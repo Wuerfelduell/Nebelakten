@@ -275,7 +275,7 @@ function zugAmArchiv(content) {
     text: TUER_TEXT, effects: { start_quests: [K6_QUEST], combat: SCHAFFNER2 } });
   const t2 = freieKachel(archiv, { near: t1, seed: 'k6_zug' });
   archiv.interactables.push({ id: 'k6_zug_hoch', kind: 'read', tile: t2, prompt: 'Mit dem zweiten Zug hinauf', title: 'Der zweite Zug', marker: true,
-    visible_if: { requires_flags: ['k4_arrived'], requires_alle_flag: SCHAFFNER2 }, text: HOCH_TEXT, effects: { start_quests: [K6_QUEST], travel: { map: HIMMEL2, spawn: 'default' } } });
+    visible_if: { requires_flags: ['k4_arrived'], requires_alle_flag: SCHAFFNER2 }, text: HOCH_TEXT, effects: { start_quests: [K6_QUEST], sets_flags: ['k6_oben'], travel: { map: HIMMEL2, spawn: 'default' } } });
 }
 
 /** Starling im Fallbuch: Vera trägt ihn ein zweites Mal ein. */
