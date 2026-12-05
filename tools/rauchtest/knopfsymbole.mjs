@@ -71,5 +71,7 @@ export async function pruefeKnopfsymbole(page, url, ausgabe, weiterklicken) {
   await page.waitForFunction(() => document.querySelector('.pk-hilfe [data-pad="A"]')?.textContent === '✕');
   await knopf(1);
   await page.evaluate(() => { window.__nebel.ui.close(); window.__nebel.scene().startCombat('archive_rats'); });
+  await page.waitForFunction(() => window.__nebel.ui.combatScene?.phase === 'intro');
+  await page.keyboard.press('e');
   await foto('kampf', '.cb-text .pad-only', ['✕', '○', 'Share/Create']);
 }
