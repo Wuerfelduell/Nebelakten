@@ -5,6 +5,7 @@
 // Ändert keine Spielwerte. Das Kampfprotokoll läuft ohnehin immer mit (main.js, core/Kampfprotokoll.js).
 //
 // Reine Logik ohne DOM (tests/playtest_modus.test.js); die Oberfläche steht in src/ui/PlaytestUi.js.
+import { berichtBuild, fehlerListe } from './Fehlerbericht.js';
 import { ptBrowserSpeicher, ptExportNotizen } from './Playtest.js';
 
 export const PTM_KEY = 'nebelakten-playtest-modus';
@@ -55,7 +56,7 @@ export function ptmPaketDateiname(d = new Date()) {
  * notizen: Liste aus core/Playtest.js, kampfprotokoll: Export-Text (JSON) oder Objekt aus core/Kampfprotokoll.js,
  * statistik: state.statistik(), kontext: ptKontext() von jetzt, tester: freier Name/Kürzel (optional).
  */
-export function ptmPaket({ notizen = [], kampfprotokoll = null, statistik = null, kontext = null, tester = null, now = new Date() } = {}) {
+export function ptmPaket({ notizen = [], kampfprotokoll = null, statistik = null, kontext = null, tester = null, now = new Date(), store = ptBrowserSpeicher(), build = berichtBuild() } = {}) {
   let kp = kampfprotokoll;
   if (typeof kp === 'string') { try { kp = JSON.parse(kp); } catch { kp = null; } }
   const kaempfe = Array.isArray(kp?.kaempfe) ? kp.kaempfe : [];
@@ -63,6 +64,7 @@ export function ptmPaket({ notizen = [], kampfprotokoll = null, statistik = null
   return {
     art: 'nebelakten-playtest-paket',
     version: 1,
+    build, fehler: fehlerListe(store),
     exportiert: now.toISOString(),
     tester: tester ? String(tester).slice(0, 60) : null,
     zusammenfassung: {

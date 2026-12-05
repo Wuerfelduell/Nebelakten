@@ -1,3 +1,4 @@
+import { download } from './Download.js';
 // Playtest-Notizen: Eingabe, Liste, Export und Upload (Logik in core/Playtest.js, Upload in net/PlaytestCloud.js).
 // Öffnen: Taste N (belegbar, Aktion p1_note), Pausenmenü „Playtest-Notiz“ oder der Stift-Knopf am Handy.
 // Zwei Fenster: 'notiz' (neue Notiz) und 'notizen' (Liste). Aus dem Pausenmenü geöffnet, geht es dorthin zurück.
@@ -39,15 +40,6 @@ function grabFoto(ui) {
     game.events.on('postrender', take);
     setTimeout(take, 250); // Spiel steht (Pausenmenü im Hintergrund gedrosselt): direkt nehmen
   });
-}
-
-function download(name, text, type) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: name });
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
 /** Zusammenhang für eine neue Notiz aus dem laufenden Spiel. */

@@ -33,6 +33,7 @@ import { grabThumb } from './core/Vorschaubild.js';
 import { kampfprotokollAblage } from './core/Kampfprotokoll.js';
 import { ptmAusUrl } from './core/PlaytestModus.js';
 import { kontextJetzt, ptmAnwenden } from './ui/PlaytestUi.js';
+import { berichtSpeichern } from './ui/FehlerberichtUi.js';
 import { fehlerMelder } from './ui/Spielfehler.js';
 import { galerieMerke, galerieNachtragen, setGalerieTest } from './core/Galerie.js';
 import { endeBildId } from './ui/GalerieUi.js';
@@ -70,7 +71,12 @@ function setSlot(n) {
   try { localStorage.setItem(SLOT_KEY, String(n)); } catch { /* egal */ }
 }
 const fehlerDialog = document.getElementById('spielfehler');
+const berichtErstellen = mitSpielstand => berichtSpeichern({
+  win: window, mitSpielstand, leseUi: () => ui, leseRenderer: () => game?.renderer,
+  leseKontext: () => started ? kontextJetzt(ui) : null,
+});
 const meldeFehler = fehlerMelder({
+  berichtSpeichern: berichtErstellen,
   win: window, dialog: fehlerDialog, kontextJetzt: () => kontextJetzt(ui),
   letzterStand: () => ui.netGuest ? null : saves.readSafe(slot)?.stand.savedAt,
 });
@@ -236,6 +242,7 @@ const ui = new Ui(uiRoot, state, {
   // Beschädigter Hauptstand: die Karte zeigt, was beim Laden genommen würde (neuester Autospeicher oder Sicherung)
   slots: () => SLOTS.map((n) => ({ n, save: validSave(n) ?? (saves.damaged(n) ? saves.readSafe(n)?.stand ?? null : null), thumb: saves.thumb(n) })),
   activeSlot: () => slot,
+  berichtErstellen,
   onDeleteSlot: (n) => { clearSave(n); if (Cloud.currentUser()) Cloud.deleteSave(n).then(() => cloud.refresh(), () => {}); },
   // Sicherungskopien (Hauptmenü → Spielstände). Datei-Export/-Import entfernt (Seb 01.12.2026: Stände ließen sich umschreiben).
   backups: () => SLOTS.map((n) => ({ n, save: validSave(n), backup: saves.backup(n) })),
