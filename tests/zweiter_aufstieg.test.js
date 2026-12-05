@@ -31,8 +31,12 @@ test('Bürgen: neun Calderwick-Leute mit neuen Rollen, ohne alte Akte-Zweige, au
     }
   }
   const s = gestuerzt();
+  s.applyEffects(content.endings.cwa_widerspruch);
   s.flags.add('kapitel4_done');
-  for (const m of Object.values(content.maps)) for (const n of m.npcs ?? []) if (BUERGEN[n.id]) assert.ok(!(n.visible_if?.hide_if_flags ?? []).includes('kapitel4_done'), `${m.id}/${n.id}`);
+  const plaetze = Object.values(content.maps).flatMap((m) => m.npcs ?? []);
+  for (const id of Object.keys(BUERGEN)) {
+    assert.ok(plaetze.some((n) => n.id === id && s.meets(n.visible_if)), `${id}: nach Abschluss der Nebenakte erreichbar`);
+  }
 });
 
 test('Bürgschaft: erst nach dem Bürgschein, Unterschrift hängt an dem, was sie gesehen haben', () => {

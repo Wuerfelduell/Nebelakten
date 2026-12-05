@@ -20,6 +20,7 @@
  */
 import { freieKachel } from './calderwickStory.js';
 import { HIMMEL, STURZ_ZIEL } from './aufstieg.js';
+import { AKTE_FERTIG } from './nebenakteCw.js';
 import { NARBE_FLAG } from '../core/Narbe.js';
 
 export const HIMMEL2 = 'hs_himmelsstadt2';
@@ -144,7 +145,7 @@ function buergenEinbauen(content) {
     if (m.city !== 'calderwick') continue;
     for (const n of m.npcs ?? []) {
       if (!BUERGEN[n.id] || !n.visible_if?.hide_if_flags) continue;
-      n.visible_if = { ...n.visible_if, hide_if_flags: n.visible_if.hide_if_flags.filter((f) => f !== 'kapitel4_done') };
+      n.visible_if = { ...n.visible_if, hide_if_flags: n.visible_if.hide_if_flags.filter((f) => f !== 'kapitel4_done' && f !== AKTE_FERTIG) };
     }
   }
 }
