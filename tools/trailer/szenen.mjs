@@ -20,16 +20,19 @@ async function karte(nebel, szene) {
     const welt = scene();
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('Kartenaufbau hängt: ' + d.map)), 120000);
-      welt.events.once('create', () => { clearTimeout(timer); resolve(); });
+      welt.events.once('create', () => {
+        // Schon vor dem ersten Welt-Update die Begegnungspause für diesen Take setzen.
+        welt.roamers.graceUntil = Infinity;
+        welt.patrols.graceUntil = Infinity;
+        clearTimeout(timer);
+        resolve();
+      });
       welt.scene.restart();
     });
     if (d.koop) {
       state.addP2();
       if (!welt.p2) throw new Error('Zweiter Ermittler fehlt auf der Karte');
     }
-    // Patrouillen und Streifgegner bleiben sichtbar. Ihre Begegnungspause gilt für den Take.
-    welt.roamers.graceUntil = Infinity;
-    welt.patrols.graceUntil = Infinity;
     welt.cameras.main.centerOn(welt.player.x, welt.player.y);
     // Die Auftragsmarken werden innerhalb des Canvas gezeichnet.
     welt.cameras.main.ignore([welt.goalArrow, welt.goalMark].filter(Boolean));

@@ -35,14 +35,14 @@ async function spielStarten(page, origin) {
   await page.addInitScript(() => localStorage.setItem('nebelakten-zugang', JSON.stringify({ tipps: 'aus', ruhe: 'voll' })));
   await page.goto(origin + '/?training=aus&einstieg=training', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__nebel?.ui.modal === 'title' && !window.__nebel.ui.booting, null, { timeout: 240000 });
-  await page.click('#ui [data-act="new"]');
+  await page.locator('#ui [data-act="new"]').evaluate(knopf => knopf.click());
   // Der Titel zeigt bereits eine Welt mit Spieler. Erst ihr Neustart gehört zum neuen Spielstand.
   const weltBereit = await page.evaluateHandle(() => {
     const start = { fertig: false };
     window.__nebel.scene().events.once('create', () => { start.fertig = true; });
     return start;
   });
-  await page.click('#ui [data-act="grad_normal"]');
+  await page.locator('#ui [data-act="grad_normal"]').evaluate(knopf => knopf.click());
   await page.waitForFunction(() => !document.querySelector('.ladebild'), null, { timeout: 120000 });
   await page.waitForFunction(w => w.fertig, weltBereit, { timeout: 120000 });
   await weltBereit.dispose();
@@ -153,7 +153,7 @@ async function spielOeffnen(browser, origin, fehler) {
   }
 }
 
-async function drehen({ page, nebel, startstand }, szene, ffmpeg, zeile) {
+async function drehen({ page, nebel, startstand }, szene, zeile) {
   const tmp = await mkdtemp(join(ziel, '.' + szene.id + '-'));
   try {
     await nebel.evaluate(({ state, ui }, stand) => {
@@ -181,19 +181,31 @@ async function drehen({ page, nebel, startstand }, szene, ffmpeg, zeile) {
       await rename(join(tmp, tonDatei), join(ziel, tonDatei));
       zeile.dateien.push(tonDatei);
     } else zeile.hinweis = 'Nur Bild: ' + tonFehler;
-    if (ffmpeg) {
-      await befehl('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-filter_threads', '2', '-i', join(ziel, roh), '-vf',
-        'fps=60,scale=1920:1080:flags=neighbor,tpad=stop_mode=clone:stop_duration=' + szene.dauer,
-        '-t', String(szene.dauer), '-an', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
-        '-crf', '14', '-preset', 'veryfast', '-threads', '3', '-movflags', '+faststart', join(tmp, mp4)], { windowsHide: true });
-      await rename(join(tmp, mp4), join(ziel, mp4));
-      zeile.dateien.push(mp4);
-      if (ton) {
-        await befehl('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', join(ziel, mp4), '-i', join(ziel, tonDatei),
-          '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', join(tmp, mitTon)], { windowsHide: true });
-        await rename(join(tmp, mitTon), join(ziel, mitTon));
-        zeile.dateien.push(mitTon);
-      }
+
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
+  }
+}
+
+async function konvertieren(zeile) {
+  const id = zeile.szene;
+  const roh = id + '_roh.webm';
+  const mp4 = id + '.mp4';
+  const tonDatei = id + '_ton.webm';
+  const mitTon = id + '_mit_ton.mp4';
+  const tmp = await mkdtemp(join(ziel, '.' + id + '-'));
+  try {
+    await befehl('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-filter_threads', '2', '-i', join(ziel, roh), '-vf',
+      'fps=60,scale=1920:1080:flags=neighbor,tpad=stop_mode=clone:stop_duration=' + zeile.dauer,
+      '-t', String(zeile.dauer), '-an', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
+      '-crf', '14', '-movflags', '+faststart', join(tmp, mp4)], { windowsHide: true });
+    await rename(join(tmp, mp4), join(ziel, mp4));
+    zeile.dateien.push(mp4);
+    if (zeile.dateien.includes(tonDatei)) {
+      await befehl('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', join(ziel, mp4), '-i', join(ziel, tonDatei),
+        '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', join(tmp, mitTon)], { windowsHide: true });
+      await rename(join(tmp, mitTon), join(ziel, mitTon));
+      zeile.dateien.push(mitTon);
     }
   } finally {
     await rm(tmp, { recursive: true, force: true });
@@ -222,7 +234,7 @@ try {
     fehler = zeile.fehler;
     try {
       spiel ??= await spielOeffnen(browser, origin, meldung => fehler.push(meldung));
-      await drehen(spiel, szene, ffmpeg, zeile);
+      await drehen(spiel, szene, zeile);
     }
     catch (e) { zeile.fehler.push(e.message); }
     // Ein offener Kampf oder eine fehlgeschlagene Szene endet mit ihrem Browserkontext.
@@ -235,6 +247,13 @@ try {
 } finally {
   await browser?.close();
   await server.close();
+}
+// Erst nach dem Browserlauf kodieren, damit ffmpeg und das Spiel getrennt rechnen.
+if (ffmpeg) {
+  for (const zeile of bericht.filter(z => z.dateien.length)) {
+    try { await konvertieren(zeile); }
+    catch (e) { zeile.fehler.push(e.message); }
+  }
 }
 console.log('\nSzene | Soll-Länge | Ausgabedateien | Fehler / Hinweise');
 for (const z of bericht) console.log([z.szene, z.dauer + ' s', z.dateien.join(', ') || '–', [...new Set([...z.fehler, z.hinweis].filter(Boolean))].join(', ') || '–'].join(' | '));
