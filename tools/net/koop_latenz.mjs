@@ -148,7 +148,8 @@ async function zaehler(page, host) {
     const stats = await net.pc.getStats();
     const r = [...stats.values()].find(s => s.kind === 'video' && s.type === (host ? 'outbound-rtp' : 'inbound-rtp'));
     if (!r) throw Error('Video-RTP fehlt');
-    return { ...r, codec: stats.get(r.codecId)?.mimeType, hostFrames: window.__frames, rtt: net.quality.rtt, relay: net.quality.relay };
+    const video = !host && document.querySelector('.net-video');
+    return { ...r, breite: r.frameWidth || video?.videoWidth, hoehe: r.frameHeight || video?.videoHeight, codec: stats.get(r.codecId)?.mimeType, hostFrames: window.__frames, rtt: net.quality.rtt, relay: net.quality.relay };
   }, host);
 }
 
@@ -329,7 +330,8 @@ async function versuch(kampf) {
       await guest.waitForFunction(() => /fps.*Mbit\/s/.test(document.querySelector('.net-quality')?.textContent));
       console.log('Gastdiagnose', await guest.locator('.net-quality').textContent());
     }
-    return [kampf ? 'Kampf' : 'Welt', x.codec, x.frameWidth + '×' + x.frameHeight, ...[quantil(lat,.5), quantil(lat,.9), y.rtt, ...qual.flat(), rate, rate * .45, (x.hostFrames-a.hostFrames)/sec, (y.framesDecoded-b.framesDecoded)/gs, 1000*(y.jitterBufferDelay-b.jitterBufferDelay)/(y.jitterBufferEmittedCount-b.jitterBufferEmittedCount)].map(fmt), ...(kampf ? [quantil(bytes,.5),Math.max(...bytes),fmt(bytes.length/sec)] : ['–','–','–'])].join(' | ');
+    const breite = x.breite || y.breite, hoehe = x.hoehe || y.hoehe;
+    return [kampf ? 'Kampf' : 'Welt', x.codec, breite && hoehe ? breite + '×' + hoehe : '–', ...[quantil(lat,.5), quantil(lat,.9), y.rtt, ...qual.flat(), rate, rate * .45, (x.hostFrames-a.hostFrames)/sec, (y.framesDecoded-b.framesDecoded)/gs, 1000*(y.jitterBufferDelay-b.jitterBufferDelay)/(y.jitterBufferEmittedCount-b.jitterBufferEmittedCount)].map(fmt), ...(kampf ? [quantil(bytes,.5),Math.max(...bytes),fmt(bytes.length/sec)] : ['–','–','–'])].join(' | ');
   } finally { await ctx.close(); }
 }
 
