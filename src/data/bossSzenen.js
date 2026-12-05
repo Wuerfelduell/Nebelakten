@@ -20,8 +20,14 @@ export const BOSS_SZENEN = {
   'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage', nah: true },
 };
 
-/** Begegnung → Szenen davor/danach. */
-export const BOSS_SZENEN_KAEMPFE = {
+/**
+ * AUS (Seb 05.12.2026): Die Codex-Bilder GJ/GK/GL sehen den Spielfiguren nicht ähnlich genug. Bis neue Bilder da sind,
+ * spielt das Spiel keine Boss-Szene ab. Abspieler, Bilder und diese Zuordnung bleiben als Vorrat; zum Einschalten `true`.
+ */
+export const BOSS_SZENEN_AKTIV = false;
+
+/** Vorrat: Begegnung → Szenen davor/danach (wirkt nur mit BOSS_SZENEN_AKTIV). */
+export const BOSS_SZENEN_ZUORDNUNG = {
   starling_fight: { vor: 'k1_starling/auftritt' },
   starling_stern: { vor: 'k1_starling/verwandlung' },
   wx_brandt_rein: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
@@ -29,6 +35,9 @@ export const BOSS_SZENEN_KAEMPFE = {
   wx_brandt_meister: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
   ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling/sieg' },
 };
+
+/** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (leer, solange BOSS_SZENEN_AKTIV aus ist). */
+export const BOSS_SZENEN_KAEMPFE = BOSS_SZENEN_AKTIV ? BOSS_SZENEN_ZUORDNUNG : {};
 
 export const bossSzeneFlag = (key) => `bs_${key.replace('/', '_')}`;
 
