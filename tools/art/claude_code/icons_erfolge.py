@@ -167,20 +167,59 @@ def starling_k3(t):  # gelochter Fahrschein nach oben mit Stern
     t.ell('stein', [(24, 20), (27, 23)])
 
 
+def _zwei(t):  # gemeinsames Koop-Zeichen: zwei Ermittler unten (P1 Hut, P2 Mütze)
+    t.poly('filz', [(3, 31), (4, 25), (10, 25), (11, 31)])
+    t.ell('papier', [(5, 20), (9, 24)], level=2)
+    t.poly('filz', [(3, 20), (11, 20), (10, 18), (4, 18)])
+    t.poly('leder', [(21, 31), (22, 25), (28, 25), (29, 31)])
+    t.ell('papier', [(23, 20), (27, 24)], level=2)
+    t.ell('messing', [(22, 17), (28, 21)])
+
+
+def koop_dunscar(t):  # Fabrikschlot mit Glut und Rauch
+    t.ell('asche', [(12, 0), (22, 6)])
+    t.ell('asche', [(17, 2), (26, 8)], level=1)
+    t.poly('russ', [(12, 6), (19, 6), (20, 27), (11, 27)])
+    t.line('wachs', [(12, 10), (19, 10)], 1, level=2, flat=True)
+    t.line('wachs', [(12, 16), (19, 16)], 1, level=2, flat=True)
+    t.ell('glut', [(13, 19), (18, 25)])
+    t.px('glut', [(15, 21)], level=4)
+    _zwei(t)
+
+
+def koop_briarholt(t):  # Dornenranke um eine türkise Blüte
+    t.line('gruen', [(3, 18), (8, 9), (16, 5), (24, 9), (29, 18)], 2)
+    t.px('holz', [(6, 12), (11, 6), (20, 6), (26, 12), (4, 16), (28, 15)], level=3)
+    t.ell('tuerkis', [(11, 8), (21, 18)])
+    t.ell('tuerkis', [(14, 11), (18, 15)], level=4)
+    t.px('gold', [(16, 13)], level=4)
+    _zwei(t)
+
+
+def koop_varrowmouth(t):  # Wellen der Mündung mit Segel
+    t.poly('papier', [(15, 2), (15, 14), (8, 14)])
+    t.poly('holz', [(16, 3), (17, 3), (17, 16), (16, 16)])
+    t.poly('holz', [(8, 15), (24, 15), (21, 19), (11, 19)])
+    t.line('tuerkis', [(1, 21), (6, 18), (11, 21), (16, 18), (21, 21), (26, 18), (31, 21)], 2)
+    t.line('nebel', [(13, 25), (16, 23), (19, 25)], 1, level=3)
+    _zwei(t)
+
+
 NEU = {
     'erf_thron': thron, 'erf_pfadwechsel': pfadwechsel, 'erf_pruefstein': pruefstein, 'erf_glaeubige': glaeubige,
     'erf_heimkehr': heimkehr, 'erf_drei_pfade': drei_pfade,
     'erf_nba_kettlegate': aushang('wachs'), 'erf_nba_wexmoor': aushang('moos'), 'erf_nba_dunscar': aushang('russ'), 'erf_nba_briarholt': aushang('tuerkis'),
     'erf_nachtzug': nachtzug, 'erf_online': online, 'erf_zelle': zelle, 'erf_rivale_bund': rivale_bund, 'erf_rivale_sieg': rivale_sieg,
     'erf_nebelnacht': nebelnacht, 'erf_starling_k1': starling_k1, 'erf_starling_k3': starling_k3,
+    'erf_koop_dunscar': koop_dunscar, 'erf_koop_kapitel_5': koop_briarholt, 'erf_koop_varrowmouth': koop_varrowmouth,
 }
 # Übernahme aus dem Codex-DL-Atlas (neue Id -> alte Id)
-ALT = {'erf_varrowmouth': 'erf_kapitel_6', 'erf_koop_varrowmouth': 'erf_koop_kapitel_6',
+ALT = {'erf_varrowmouth': 'erf_kapitel_6',
        # Runde 2 (04.12.2026): freie Motive aus dem alten DL-Atlas
        'erf_lueckenlos': 'erf_friedliche_stadt', 'erf_schwarzer_vermerk': 'erf_drei_feinde', 'erf_wx_akten': 'erf_register_geteilt',
        'erf_training': 'erf_zirkel_schichtbund', 'erf_feldforscher': 'erf_bestiarium_kettlegate', 'erf_gruendlich': 'erf_bestiarium_calderwick',
        'erf_lexikon': 'erf_lesestuecke_alle', 'erf_volle_kasse': 'erf_zirkel_salz', 'erf_tiergefaehrte': 'erf_tier',
-       'erf_gegen_den_strich': 'erf_boss_unberuehrt_5', 'erf_koop_dunscar': 'erf_koop_kapitel_3', 'erf_ende_vor_gericht': 'erf_zirkel_waage',
+       'erf_gegen_den_strich': 'erf_boss_unberuehrt_5', 'erf_ende_vor_gericht': 'erf_zirkel_waage',
        'erf_zunder_frei': 'erf_fasserin_bilanz', 'erf_ende_feierabend': 'erf_zirkel_lichtlose', 'erf_ende_gegenstimme': 'erf_buerge',
        'erf_ende_vollzaehlig': 'erf_grauspaeher_flucht', 'erf_ende_widerspruch': 'erf_lesestuecke_stadt', 'erf_ende_schmerzlos': 'erf_letztes_glas',
        'erf_ende_koenig': 'erf_fest', 'erf_ende_ismay': 'erf_nebelseiten', 'erf_wuerdig': 'erf_boss_unberuehrt_6'}
