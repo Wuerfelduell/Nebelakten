@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { startProxy } from './verlust_proxy.mjs';
 
 const relay = process.argv.includes('--relay');
-const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/Nebelakten/?netlocal=1');
+const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1');
 if (base.searchParams.get('netlocal') !== '1') throw Error('Die Messprobe braucht ?netlocal=1');
 const proxy = relay && startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, loss: 3 });
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'] });
@@ -126,7 +126,7 @@ async function zaehler(page, host) {
 }
 
 async function versuch(kampf) {
-  const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
   try {
     await ctx.addInitScript(relay => {
       localStorage.nebelakten_turn_url = 'data:application/json,[]';
@@ -137,10 +137,16 @@ async function versuch(kampf) {
     }, relay);
     const host = await ctx.newPage(), guest = await ctx.newPage();
     for (const page of [host, guest]) {
+      await page.bringToFront();
       page.on('pageerror', e => console.error(e.message));
       await page.goto(base.href, { waitUntil: 'domcontentloaded', timeout: 120000 });
-      await page.waitForFunction(() => window.__nebel?.ui?.net && window.__nebel.ui.modal === 'title' && !window.__nebel.ui.booting, null, { timeout: 90000 });
+      console.log('Spielseite geladen', await page.title());
+      await page.waitForFunction(() => window.__nebel?.ui?.net && window.__nebel.ui.modal === 'title' && !window.__nebel.ui.booting, null, { timeout: 180000, polling: 250 }).catch(async error => {
+        console.error(await page.evaluate(() => ({ text: document.body.innerText.slice(0, 500), modal: window.__nebel?.ui?.modal, boot: window.__nebel?.ui?.booting, net: !!window.__nebel?.ui?.net, fps: window.__nebel?.game?.loop?.actualFps }))); throw error;
+      });
     }
+    console.log('Titel geladen', kampf ? 'Kampf' : 'Welt');
+    await host.bringToFront();
     await vorbereiten(host, kampf);
     const bild = await standbild(host);
     const code = await host.evaluate(async () => {
@@ -176,15 +182,20 @@ async function versuch(kampf) {
           const r = this.add.rectangle(0, 0, 24, 24, 0).setOrigin(0);
           let hell = false;
           window.addEventListener('keydown', e => {
-            if (e.fromGuest && e.code === 'ArrowRight') { hell = !hell; r.setFillStyle(hell ? 0xffffff : 0); }
+            if (e.fromGuest && e.code === 'ArrowRight') { window.__marken = (window.__marken ?? 0) + 1; hell = !hell; r.setFillStyle(hell ? 0xffffff : 0); }
           }, true);
         } }, true);
       }
     }, kampf);
+    await guest.bringToFront();
+    await host.evaluate(() => { const ui = window.__nebel.ui; if (ui.modal === 'pause') ui.close(); });
     await sleep(600);
     const lat = [];
     for (let i = 0; i < 40; i++) {
-      lat.push(await eingabe(guest, kampf, i));
+      try { lat.push(await eingabe(guest, kampf, i)); } catch (error) {
+        console.error('Host', await host.evaluate(() => { const h = window.__nebel.ui.netHost; return [h.status, h.context(), h.inputScope(), h.lastUi?.scope, window.__frames, h.rawDown.size, window.__marken, document.hidden]; }));
+        console.error('Gast', await guest.evaluate(() => { const g = window.__nebel.ui.netGuestConn; return [g.status, g.inputScope, g.video?.currentTime, document.hidden]; })); throw error;
+      }
       await sleep(67 + i * 7 % 53);
     }
     console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90', quantil(lat, .5), quantil(lat, .9));
