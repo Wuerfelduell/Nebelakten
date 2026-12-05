@@ -73,26 +73,32 @@ function kampf(encounter) {
     async aufbau(nebel, page) {
       await karte(nebel, this);
       await nebel.evaluate(({ scene, state }, id) => {
-        if (id === 'starling_fight') state.flags.add('bs_k1_starling_auftritt');
+        if (id === 'starling_fight') {
+          state.flags.add('bs_k1_starling_auftritt');
+          state.pathway.seq = state.content.encounters[id].min_seq;
+          state.updateMaxHp();
+          state.hp = state.maxHp;
+        }
         scene().startCombat(id);
       }, this.encounter);
       await page.waitForFunction(() => window.__nebel.ui.combatScene?.phase === 'intro', null, { timeout: 120000 });
+      await nebel.evaluate(({ ui }) => ui.combatScene.onKey('confirm', 1));
     },
     async ablauf(nebel) {
       await nebel.evaluate(({ ui }) => {
         const s = ui.combatScene;
         const c = s.combat;
-        s.onKey('confirm', 1);
+        s.time.timeScale = 1.4;
         // Gleiche Takteingänge wie im Rauchtest. Nach zwei Zügen bleibt das Menü offen.
-        let zuege = 0;
+        const aktionen = s.trailerAktionen = [];
         const timer = setInterval(() => {
           if (c.outcome || !s.sys.isActive()) { clearInterval(timer); return; }
           const t = performance.now();
-          if (s.phase === 'menu' && zuege < 2) {
+          if (s.phase === 'menu' && aktionen.length < 2) {
             const skill = c.skills().find(k => k.id !== 'attack' && k.usable && k.cost > 0);
-            const id = zuege === 1 && skill ? skill.id : 'attack';
+            const id = aktionen.length === 1 && skill ? skill.id : 'attack';
             s.choose({ type: 'skill', id });
-            zuege++;
+            aktionen.push(id);
           } else if (s.phase === 'qte' && s.qte?.bar && !s.qte.bar.done) {
             const b = s.qte.bar;
             if (t >= b.start && Math.abs(s.qtePos(t) - b.zone.center) <= b.zone.perfect * 0.6) s.onKey('confirm', 1);
@@ -103,11 +109,13 @@ function kampf(encounter) {
       });
     },
     async pruefen(nebel) {
-      const ok = await nebel.evaluate(({ ui }) => {
-        const c = ui.combatScene?.combat;
-        return c && c.round >= 2 && !c.outcome;
+      const stand = await nebel.evaluate(({ ui }) => {
+        const s = ui.combatScene;
+        return { runde: s?.combat.round, phase: s?.phase, ende: s?.combat.outcome, aktionen: s?.trailerAktionen ?? [] };
       });
-      if (!ok) throw new Error('Der Ausschnitt muss mindestens eine Runde und einen offenen Kampf zeigen.');
+      if (!(stand.runde >= 2) || stand.ende || !stand.aktionen.some(id => id !== 'attack')) {
+        throw new Error('Kampfausschnitt unvollständig: ' + JSON.stringify(stand));
+      }
     },
   };
 }
@@ -178,5 +186,5 @@ export const szenen = [
       });
     },
   }),
-  szene('starling', 'Starling in der Sternwarte', 'sternwarte', [6, 8], 7, kampf('starling_fight')),
+  szene('starling', 'Starling in der Sternwarte', 'sternwarte', [6, 8], 8, kampf('starling_fight')),
 ];
