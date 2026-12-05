@@ -23,28 +23,34 @@ export function spielbild(game, profil = {}) {
   let vorher;
   let letzteKopie = -Infinity;
   let beginn = performance.now();
-  let frames = 0, langsam = 0;
+  let frames = 0, langsam = 0, verkleinern = false;
+  let bildrate = 60;
   function zeichnen() {
     const jetzt = performance.now();
     frames++;
     if (jetzt - beginn >= 2000) {
       langsam = frames * 1000 / (jetzt - beginn) < 50 ? langsam + 1 : 0;
-      if (faktor > 1 && langsam >= 2 && !profil.fest) {
-        faktor = 1;
-        ziel.width = quelle.width;
-        ziel.height = quelle.height;
-        vorher = null;
-      }
+      if (faktor > 1 && langsam >= 2 && !profil.fest) verkleinern = true;
       frames = 0; beginn = jetzt;
     }
-    if (jetzt - letzteKopie < 1000 / 60 - 1) return;
+    if (jetzt - letzteKopie < 1000 / bildrate - 1) return;
     letzteKopie = jetzt;
     lesen.drawImage(quelle, 0, 0);
     const bild = new Uint32Array(lesen.getImageData(0, 0, stufe.width, stufe.height).data.buffer);
+    let neu = true;
     if (vorher) {
       let i = 0;
       while (i < bild.length && bild[i] === vorher[i]) i++;
-      if (i === bild.length && (jetzt > anlaufBis || jetzt - letzteAusgabe < 90)) return;
+      neu = i !== bild.length;
+      if (!neu && (jetzt > anlaufBis || jetzt - letzteAusgabe < 90)) return;
+    }
+    // Ein bereits ausgeliefertes Standbild behält seine Pixel. Erst der nächste Bildwechsel braucht die kleinere Kopie.
+    if (verkleinern && neu) {
+      verkleinern = false;
+      faktor = 1;
+      ziel.width = quelle.width;
+      ziel.height = quelle.height;
+      anlaufBis = jetzt + 1800;
     }
     vorher = bild;
     letzteAusgabe = jetzt;
@@ -55,6 +61,12 @@ export function spielbild(game, profil = {}) {
   game.events.on('postrender', zeichnen);
   return {
     stream,
+    netztakt(relay, bitProSekunde) {
+      if (!relay) { bildrate = 60; return; }
+      bildrate = Math.min(30, bildrate);
+      if (bitProSekunde > 950000) bildrate = Math.max(8, Math.floor(bildrate * 800000 / bitProSekunde));
+      else if (bitProSekunde < 650000) bildrate = Math.min(30, bildrate + 2);
+    },
     auffrischen() { vorher = null; anlaufBis = performance.now() + 1800; },
     stop() { game.events.off('postrender', zeichnen); },
   };
@@ -72,7 +84,7 @@ export function bevorzugeCodec(transceiver, name) {
 }
 
 // Reserve für RTX und Spitzen über den verlustbehafteten Weg (Gesamtziel 1,2 Mbit/s).
-export const RELAY_BITRATE = 650000;
+export const RELAY_BITRATE = 400000;
 
 /** Auf Wegwechsel sofort reagieren. Ohne beobachtbaren ICE-Transport gilt dauerhaft das TURN-Budget. */
 export function videoBudget(sender, nurRelay = false) {

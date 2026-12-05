@@ -24,7 +24,7 @@ async function until(fn, ms, step = 250) {
 }
 
 const proxy = startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, loss: 3 });
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
 const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: shots ? 2 : 1 });
 await ctx.addInitScript(() => {
   // Jeder TURN-Kandidat muss durch den lokalen Verlustproxy laufen.
@@ -73,6 +73,9 @@ const hStatus = () => host.evaluate(() => window.__nebel.ui.netHost?.status);
 
 try {
   // 1) Aufbau über die Umleitung mit 3 % Verlust und ~25 ms je Strecke
+  // Zwei sichtbare Spielfenster. Die Hintergrundfälle setzt der Test anschließend gezielt.
+  await hidden(host, false);
+  await hidden(guest, false);
   const t0 = Date.now();
   await connect();
   const up = await until(async () => (await gStatus()) === 'connected' && (await hStatus()) === 'connected', 30000);
@@ -91,6 +94,8 @@ try {
   //    Tab-Wechsel von selbst) nimmt keine Gast-Tasten an, also vorher schließen.
   await guest.bringToFront();
   await host.evaluate(() => { const ui = window.__nebel.ui; if (ui.modal === 'pause') ui.close(); });
+  const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
+  await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope);
   for (let i = 0; i < 20; i++) { await guest.keyboard.down('d'); await sleep(40); await guest.keyboard.up('d'); await sleep(40); }
   await sleep(2500);
   const keys = await host.evaluate(() => window.__guestKeys);

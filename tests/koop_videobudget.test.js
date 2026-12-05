@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { videoBudget, RELAY_BITRATE } from '../src/net/Spielbild.js';
+import { spielbild, videoBudget, RELAY_BITRATE } from '../src/net/Spielbild.js';
 import { teileNachricht, leseTeil } from '../src/net/UiTeile.js';
 import { wireChannel } from '../src/net/Datenkanal.js';
 
@@ -51,4 +51,34 @@ test('Ein Ebenenwechsel rekonstruiert den vollständigen Stand und begrenzt Kopi
   assert.equal(teileNachricht(['a', alt], ['b', neu], 12, 11), null);
   assert.equal(leseTeil(alt, [[0, 100], [0, 100]]), null);
   assert.equal(leseTeil(alt, [[alt.length, 20]]), null);
+});
+
+test('Ein ruhendes Bild behält bei langsamen Renderdurchläufen bis zur nächsten Bewegung seine Auflösung', t => {
+  let zeit = 0, pixel = 0, anforderungen = 0, zeichnen;
+  t.mock.method(performance, 'now', () => zeit);
+  const spur = { requestFrame() { anforderungen++; } };
+  const ctx = { drawImage() {}, getImageData() { return { data: Uint32Array.of(pixel) }; } };
+  const ziel = { getContext: () => ctx, captureStream: () => ({ getVideoTracks: () => [spur] }) };
+  const stufe = { getContext: () => ctx };
+  const canvastypen = [ziel, stufe];
+  const doc = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => canvastypen.shift() } });
+  t.after(() => { if (doc) Object.defineProperty(globalThis, 'document', doc); else delete globalThis.document; });
+  const game = {
+    canvas: { width: 480, height: 270 },
+    events: { on(event, fn) { zeichnen = fn; }, off() {} },
+  };
+  const bild = spielbild(game);
+  for (; zeit < 5000; zeit += 100) zeichnen();
+  const imStand = anforderungen;
+  zeit += 100;
+  zeichnen();
+  assert.equal(anforderungen, imStand);
+  assert.equal(ziel.width, 960);
+  pixel++;
+  zeit += 100;
+  zeichnen();
+  assert.equal(ziel.width, 480);
+  assert.equal(anforderungen, imStand + 1);
+  bild.stop();
 });

@@ -65,6 +65,12 @@ async function readStats(pc, prev) {
     if (typeof pair.currentRoundTripTime === 'number') out.rtt = pair.currentRoundTripTime * 1000;
   }
   rep.forEach((r) => {
+    if (r.type === 'outbound-rtp' && r.kind === 'video') {
+      out.gesendet = r.bytesSent;
+      out.sendezeit = r.timestamp;
+      const ms = r.timestamp - prev.sendezeit;
+      if (ms > 0) out.videorate = (r.bytesSent - prev.gesendet) * 8000 / ms;
+    }
     if (r.type === 'inbound-rtp' && r.kind === 'video') {
       const lost = r.packetsLost ?? 0;
       const recv = r.packetsReceived ?? 0;
@@ -408,6 +414,7 @@ export class OnlineHost {
       this.quality.netRtt = st.rtt;
     }
     this.budget?.pruefen(st.relay);
+    this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay', st.videorate);
     if (pc === this.pc) this.onStatus('quality', this.quality);
   }
 
