@@ -44,8 +44,8 @@ function zeigeTafel(ui) {
     <h3>${esc(tafel.titel)}</h3>${meta}
     <div class="text">${absaetze(tafel.text)}</div>
     <div class="ab-knoepfe">
-      <button class="ab-skip" data-act="skip">${t('ueberspringen')} <span class="key">Esc</span><span class="key pad-only" data-k="-">B</span></button>
-      <button class="primary" data-act="weiter">${t('weiter')} <span class="key">E</span><span class="key pad-only" data-k="-">A</span></button>
+      <button class="ab-skip" data-act="skip">${t('ueberspringen')} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>
+      <button class="primary" data-act="weiter">${t('weiter')} <span class="key">E</span><span class="key pad-only" data-pad="A" data-pad-fest>A</span></button>
     </div>`, 'message chapterbook abspann-tafel');
   ui.sfx(uiSound('message', a.i === 0 ? 'chapter' : 'epilog'));
   el.querySelector('[data-act=weiter]').onclick = () => weiter(ui);
@@ -56,7 +56,7 @@ function zeigeCredits(ui) {
   const a = ui.abspann;
   a.phase = 'credits';
   const el = ui.open('abspann', `${creditsHtml(ui.state.content?.title ?? t('titel'))}
-    <div class="tm-credits-hint ab-credits-hint"><span class="key">E</span><span class="key pad-only" data-k="-">A</span> ${t('weiter')}</div>`, 'abspann-credits');
+    <div class="tm-credits-hint ab-credits-hint"><span class="key">E</span><span class="key pad-only" data-pad="A" data-pad-fest>A</span> ${t('weiter')}</div>`, 'abspann-credits');
   const roll = el.querySelector('.tm-credits-roll');
   el.querySelector('.tm-credits')?.addEventListener('click', () => weiter(ui));
   rollCredits(ui, roll, { onDone: () => { if (ui.modal === 'abspann' && ui.abspann === a && a.phase === 'credits') zeigeEnde(ui); } });
@@ -73,8 +73,8 @@ function zeigeEnde(ui) {
     <div class="text ab-ende-text">${absaetze(t('ende_text'))}<p class="ab-danke">${t('danke')}</p></div>
     <div class="ab-knoepfe">
       <button data-act="chronik">${CHRONIK_UI.menue[0]} <span class="key">C</span></button>
-      ${ui.onQuitToTitle ? `<button data-act="menue">${t('hauptmenue')} <span class="key">Esc</span><span class="key pad-only" data-k="-">B</span></button>` : ''}
-      <button class="primary" data-act="spielen">${t('weiterspielen')} <span class="key">E</span><span class="key pad-only" data-k="-">A</span></button>
+      ${ui.onQuitToTitle ? `<button data-act="menue">${t('hauptmenue')} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>` : ''}
+      <button class="primary" data-act="spielen">${t('weiterspielen')} <span class="key">E</span><span class="key pad-only" data-pad="A" data-pad-fest>A</span></button>
     </div>`, 'message chapterbook abspann-ende');
   ui.sfx(uiSound('message', 'chapter'));
   el.querySelector('[data-act=spielen]').onclick = () => fertig(ui);

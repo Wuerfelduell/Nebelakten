@@ -12,7 +12,7 @@ import { ZUGANG, zugang, stepZugang } from '../core/Zugang.js';
 import { GRADE, GRAD_NAMEN, GRAD_TEXTE, GRAD_STANDARD } from '../core/Schwierigkeit.js';
 import { kontoBody, kontoSub, kontoAct, bindKonto } from './KontoUi.js';
 import { freundeBody, freundeSub, freundeAct, bindFreunde, inviteBanner, pauseInviteHtml } from './FreundeUi.js';
-import { keysListHtml, keysMenuHtml, keysNoticeHtml, keysAct, isCapturing, cancelCapture, isPadCapturing } from './Tastenbelegung.js';
+import { symbolItem, keysListHtml, keysMenuHtml, keysNoticeHtml, keysAct, isCapturing, cancelCapture, isPadCapturing } from './Tastenbelegung.js';
 import { abortPadCapture } from '../core/PadMap.js';
 import { TITLE_LAYERS, CANAL_TITLE_LAYERS, dmTitleLayers, spielstandUrl, DM_CITIES, P2_LOOKS } from '../world/assets.js';
 import { fotoStart } from './Fotomodus.js';
@@ -213,7 +213,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
     </div>
     ${card}${credits}${erfolge}
     <footer class="tm-foot">
-      <span class="no-touch"><span class="key">↑</span><span class="key">↓</span> wählen · <span class="key">Enter</span> bestätigen · <span class="key">Esc</span> zurück · Gamepad: <span class="key" data-k="-">A</span> / <span class="key" data-k="-">B</span></span>${/cloud-input|net-code-input/.test(body) ? ' <span class="pad-only">· <span>Textfeld:</span> <span class="key" data-k="-">A</span> <span>Bildschirmtastatur</span></span>' : ''}
+      <span class="no-touch"><span class="key">↑</span><span class="key">↓</span> wählen · <span class="key">Enter</span> bestätigen · <span class="key">Esc</span> zurück · Gamepad: <span class="key" data-pad="A" data-pad-fest>A</span> / <span class="key" data-pad="B" data-pad-fest>B</span></span>${/cloud-input|net-code-input/.test(body) ? ' <span class="pad-only">· <span>Textfeld:</span> <span class="key" data-pad="A" data-pad-fest>A</span> <span>Bildschirmtastatur</span></span>' : ''}
       <span class="touch-only">Tippen zum Wählen</span>
       <span class="tm-stamp">Stand <span data-no-tr>${esc(typeof __BUILD__ !== 'undefined' ? __BUILD__ : 'dev')}</span></span>
     </footer>`, 'title titlemenu');
@@ -722,9 +722,9 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
           <div>Kampf: ${gk('E')} Takt · ${gk('Leertaste')} ausweichen · ${gk('F')} parieren · ${gk('1')}–${gk('9')} Fertigkeit</div>
         </div>
         <div><h4>Gamepad und Handy</h4>
-          <div>Stick laufen · A Aktion/Takt · B Geistsicht · Y Inventar</div>
-          <div>LB/RB Fähigkeit wählen, X einsetzen · Start Menü</div>
-          <div>Kampf: A Takt · X ausweichen · B parieren</div>
+          <div data-pad-text data-pp="0">Stick laufen · A Aktion/Takt · B Geistsicht · Y Inventar</div>
+          <div data-pad-text data-pp="0">LB/RB Fähigkeit wählen, X einsetzen · Start Menü</div>
+          <div data-pad-text data-pp="0">Kampf: A Takt · X ausweichen · B parieren</div>
           <div class="muted">Am Handy: Stick links, Aktionsknöpfe rechts, oben Menü, Foto und Verlassen.</div>
         </div>
       </div>
@@ -788,7 +788,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
     menu = item('back', 'Zurück', { cls: 'tm-back' });
     side = ui.statistikHtml?.() ?? '';
   } else if (view === 'controls') {
-    menu = item('back', 'Zurück', { cls: 'tm-back' });
+    menu = symbolItem(item) + item('back', 'Zurück', { cls: 'tm-back' });
     side = `<div class="controls2 pm-controls">
         <div><h4>Spieler 1 · Ermittler</h4>
           <div><span class="key">WASD</span> laufen${on ? '' : ' (allein auch <span class="key">Pfeile</span>)'}</div>
@@ -885,7 +885,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
       else if (a === 'netclose') { ui.netHost?.close(); ui.netHost = null; ui.friends?.roomClosed(); showPauseMenu(ui, '', { view: 'online' }); }
       else if (a === 'options') showPauseMenu(ui, '', { view: 'options' });
       else if (a === 'keys') showPauseMenu(ui, '', { view: 'keys', focus: 'bind' });
-      else if (view === 'keys' && keysAct(ui, a, btn, (o) => showPauseMenu(ui, '', { view: 'keys', ...o }))) return true;
+      else if ((view === 'keys' || view === 'controls') && keysAct(ui, a, btn, (o) => showPauseMenu(ui, '', { view, ...o }))) return true;
       else if (a === 'fortschritt') showPauseMenu(ui, '', { view: 'fortschritt' });
       else if (a === 'hilfe') showPauseMenu(ui, '', { view: 'hilfe' });
       else if (a === 'back') { const ziel = btn.dataset.back ?? (gast ? null : PAUSE_PARENT[view]); showPauseMenu(ui, '', ziel ? { view: ziel, focus: view } : { focus: view }); }

@@ -2502,3 +2502,17 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .bt-detail figcaption { margin-bottom: 0.25em; }
 .bt-detail img { display: block; max-width: 100%; min-height: 4em; image-rendering: pixelated; background: rgba(255, 255, 255, 0.04); }
 .bt-detail .bt-fehlt, .bestiar-bilder .bt-fehlt { width: 7.5em; height: 10em; display: flex; align-items: center; justify-content: center; color: #d66; border: 0.0625em dashed #d66; }
+
+/* Text bleibt für Vorlesen und Kopieren erhalten; die sichtbare Form braucht keine Schriftglyphe. */
+.key.ps-symbol {
+  color: transparent;
+  background-image: var(--ps-form);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 0.9em 0.9em;
+}
+.key.ps-symbol[data-symbol="✕"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2385baff' stroke-width='2'%3E%3Cpath d='M3 3l10 10M13 3L3 13'/%3E%3C/svg%3E"); }
+.key.ps-symbol[data-symbol="○"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ff918c' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3C/svg%3E"); }
+.key.ps-symbol[data-symbol="□"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f5a1d7' stroke-width='2'%3E%3Crect x='2' y='2' width='12' height='12'/%3E%3C/svg%3E"); }
+.key.ps-symbol[data-symbol="△"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2380dfac' stroke-width='2'%3E%3Cpath d='M8 2l6 12H2z'/%3E%3C/svg%3E"); }
+@media (forced-colors: active) { .key.ps-symbol { background-image: none; color: ButtonText; font-family: system-ui, sans-serif; } }

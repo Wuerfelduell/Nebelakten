@@ -80,7 +80,7 @@ export function openPadKeyboard(input, { title = null } = {}) {
       <div class="pk-titel">${String(label).replace(/[&<>"]/g, '')}</div>
       <div class="pk-feld" data-no-tr></div>
       <div class="pk-tasten">${keys}${sp}</div>
-      <div class="pk-hilfe"><span class="key" data-k="-">A</span> <span>tippen</span> · <span class="key" data-k="-">X</span> <span>löschen</span> · <span class="key" data-k="-">Y</span> <span>Groß/klein</span> · <span class="key" data-k="-">Start</span> <span>fertig</span> · <span class="key" data-k="-">B</span> <span>schließen</span></div>
+      <div class="pk-hilfe"><span class="key" data-pad="A" data-pad-fest>A</span> <span>tippen</span> · <span class="key" data-pad="X" data-pad-fest>X</span> <span>löschen</span> · <span class="key" data-pad="Y" data-pad-fest>Y</span> <span>Groß/klein</span> · <span class="key" data-pad="Start" data-pad-fest>Start</span> <span>fertig</span> · <span class="key" data-pad="B" data-pad-fest>B</span> <span>schließen</span></div>
     </div>`;
   (document.getElementById('frame') ?? document.body).appendChild(el); // im Spielrahmen: gleiche Pixelgröße wie die Oberfläche
   watchDom?.(el);

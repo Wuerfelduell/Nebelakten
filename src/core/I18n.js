@@ -355,13 +355,14 @@ const HAS_WORD = /[A-Za-zÄÖÜäöüß]{2,}/;
  * Text für die aktuelle Sprache. Führende/abschließende Leerzeichen bleiben erhalten.
  * Ohne Treffer: automatischer Übersetzer (asynchron, `onLate` wird danach aufgerufen) oder der Originaltext.
  */
-export function tr(s, onLate) {
-  return post(withNames(trLang(s, onLate && ((t) => onLate(post(withNames(t)))))));
+export function tr(s, onLate, kontext) {
+  const anzeigen = (t) => post(withNames(t), kontext);
+  return anzeigen(trLang(s, onLate && ((t) => onLate(anzeigen(t)))));
 }
 
 // --- Nachbearbeitung nach der Übersetzung (z. B. umbelegte Tasten in Sätzen, core/Keymap.js) ---------
 let POST = null;
-const post = (s) => (POST && typeof s === 'string' ? POST(s) : s);
+const post = (s, kontext) => (POST && typeof s === 'string' ? POST(s, kontext) : s);
 const plain = () => lang !== 'en' && !NAMES[0] && !NAMES[1] && !POST;
 /** Funktion, die jeden angezeigten Text nach der Übersetzung umschreibt (null = keine). Zeigt alles neu an. */
 export function setTextPost(fn) {
@@ -490,7 +491,7 @@ function doText(node) {
     SHOWN.set(node, t);
     if (node.nodeValue !== t) node.nodeValue = t;
   };
-  const out = tr(cur, set);
+  const out = tr(cur, set, node.parentElement?.closest('[data-pad-text]')?.dataset);
   if (out !== cur) set(out);
 }
 

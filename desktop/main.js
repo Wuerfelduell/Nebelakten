@@ -90,6 +90,7 @@ function ipcEinrichten() {
     'nebel:beenden': () => { win.close(); return true; },
     'nebel:vollbild': an => (an === undefined || typeof an === 'boolean') ? vollbild(an) : false,
     'nebel:steam-unlock': api => steam.unlock(api),
+    'nebel:controller-satz': () => steam.controllerSatz(),
     'nebel:steam-presence': werte => steam.presence(werte),
     'nebel:steam-sync': apis => steam.sync(apis),
   })) ipcMain.handle(kanal, (event, arg) => berechtigt(event) ? fn(arg) : false);

@@ -15,10 +15,34 @@
  * „Gamepad: X weicht aus.“ oder „R/A halten“ über padSentences() (nach der Übersetzung, also auch auf Englisch).
  */
 
+import { PAD_SYMBOLE, erkenneSatz } from './PadSymbole.js';
+import { getLang } from './I18n.js';
+
+const SYMBOL_KEY = 'nebelakten-knopfsymbole';
+let auswahl = 'auto';
+let browserSatz = 'xbox';
+let steamSatz = null;
+export const symbolWahl = () => auswahl;
+export const aktiverSatz = () => auswahl === 'auto' ? steamSatz ?? browserSatz : auswahl;
+
+export function waehleSatz(wert) {
+  if (wert === auswahl || !(wert === 'auto' || Object.hasOwn(PAD_SYMBOLE, wert))) return;
+  auswahl = wert;
+  try { localStorage.setItem(SYMBOL_KEY, wert); } catch { /* privates Fenster */ }
+  meldeAnzeige();
+}
+
+export function padGeraet(id, steam = null) {
+  const vorher = aktiverSatz();
+  browserSatz = erkenneSatz(id);
+  steamSatz = Object.hasOwn(PAD_SYMBOLE, steam) ? steam : null;
+  if (vorher !== aktiverSatz()) meldeAnzeige();
+}
+
 const STORE_KEY = 'nebelakten-gamepad';
 
 /** Knopfnamen (Standard-Gamepad-Layout der Browser). */
-export const PAD_NAMES = { 0: 'A', 1: 'B', 2: 'X', 3: 'Y', 4: 'LB', 5: 'RB', 6: 'LT', 7: 'RT', 8: 'Select', 9: 'Start', 10: 'L3', 11: 'R3', 12: '↑', 13: '↓', 14: '←', 15: '→' };
+export const PAD_NAMES = PAD_SYMBOLE.xbox;
 /** Knöpfe, die eine Rolle bekommen können (Start und Steuerkreuz bleiben fest). */
 export const PAD_BINDABLE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11];
 export const isFixedPad = (i) => !PAD_BINDABLE.includes(i);
@@ -66,7 +90,8 @@ function save() {
   } catch { /* privat/kein Speicher */ }
 }
 
-function changed() { version++; save(); listeners.forEach((fn) => fn()); }
+function meldeAnzeige() { version++; listeners.forEach((fn) => fn()); }
+function changed() { save(); meldeAnzeige(); }
 
 /** Echter Knopf, der jetzt die Rolle (Standardknopf) von Spieler p auslöst. */
 export function padBindingOf(p, role) {
@@ -128,9 +153,16 @@ export function padHeld(pad, p, role) {
 
 /** Anzeigename des Knopfs, der jetzt die Rolle (Name wie „A“ oder Nummer) von Spieler p auslöst. */
 export function padLabel(p, role) {
-  const r = typeof role === 'number' ? role : Number(Object.keys(PAD_NAMES).find((k) => PAD_NAMES[k] === role));
-  if (!Number.isFinite(r)) return String(role);
-  return PAD_NAMES[padBindingOf(p, r)] ?? `#${padBindingOf(p, r)}`;
+  const r = typeof role === 'number' ? role : PAD_NAMES.indexOf(role);
+  if (r < 0) return String(role);
+  return knopfName(p === 0 ? r : padBindingOf(p, r));
+}
+
+/** Physischer Knopf, etwa in Menüs und auf der Bildschirmtastatur. */
+export function knopfName(index) {
+  const satz = aktiverSatz();
+  if (satz === 'deck' && getLang() === 'en' && (index === 8 || index === 9)) return index === 8 ? 'View' : 'Menu';
+  return PAD_SYMBOLE[satz][index] ?? `#${index}`;
 }
 
 export function onPadChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -161,7 +193,7 @@ export function padCaptureInput(fresh) {
 
 // --- Knöpfe in Sätzen -------------------------------------------------------------------------------------------
 
-const TOKENS = /(?<![\p{L}\d-])(A|B|X|Y|LB|RB|Select)(?![\p{L}\d-])/gu;
+const TOKENS = /(?<![\p{L}\d-])(A|B|X|Y|LB|RB|LT|RT|L3|R3|Select|Start)(?![\p{L}\d-])/gu;
 const SKIP = /^(Gamepad|gamepad) (in Menüs|in menus|in the menus)/;
 const P2_BEFORE = /(Spieler 2|Player 2|player 2|Enter \(|Enter oder E \()[^\n]*$/;
 
@@ -171,13 +203,19 @@ const P2_BEFORE = /(Spieler 2|Player 2|player 2|Enter \(|Enter oder E \()[^\n]*$
  *  - „R/A halten“, „F/B“, „Enter/A“, „Ziffernblock 0/B“ (Laternennacht).
  * Spieler 2, wenn davor in der Zeile „Spieler 2“ steht oder der Knopf hinter „Enter (“ / „Ziffernblock 0/“ folgt.
  */
-export function padSentences(s) {
-  if (!hasCustomPad() || typeof s !== 'string' || s.length > 3000 || !/[ABXYS]/.test(s)) return s;
+export function padSentences(s, kontext) {
+  if ((aktiverSatz() === 'xbox' && !hasCustomPad()) || typeof s !== 'string' || s.length > 3000) return s;
   const map = (tok, p) => padLabel(p, tok);
+  if (kontext) {
+    // Menüknöpfe im selben Hinweis wie belegbare Weltaktionen bleiben physisch.
+    const fest = kontext.padFest?.split(' ') ?? [];
+    const spieler = Number(kontext.pp ?? 1);
+    return s.replace(TOKENS, (t) => map(t, fest.includes(t) ? 0 : spieler));
+  }
   // Ein Durchgang, damit ein schon ersetzter Knopf nicht noch einmal ersetzt wird
   return s.replace(/(Gamepad|gamepad)[^.\n]*|(?<=(?:^|[\s(„"])(\S{1,14})\/)(A|B)(?![\p{L}\d])/gu, (m, g, key, ab, off) => {
     if (g) {
-      if (SKIP.test(m)) return m;
+      if (SKIP.test(m)) return m.replace(TOKENS, (t) => map(t, 0));
       const p = P2_BEFORE.test(s.slice(0, off)) ? 2 : 1;
       return m.replace(TOKENS, (t) => map(t, p));
     }
@@ -186,7 +224,13 @@ export function padSentences(s) {
 }
 
 /** Beim Start laden (main.js über installKeymap). */
-export function installPadMap() { load(); }
+export function installPadMap() {
+  load();
+  try {
+    const wert = localStorage.getItem(SYMBOL_KEY);
+    auswahl = Object.hasOwn(PAD_SYMBOLE, wert) ? wert : 'auto';
+  } catch { /* kein Speicher */ }
+}
 
 /** Nur für Tests. */
-export function _resetPad() { binds = { 1: {}, 2: {} }; capture = null; version++; }
+export function _resetPad() { binds = { 1: {}, 2: {} }; capture = null; auswahl = 'auto'; browserSatz = 'xbox'; steamSatz = null; version++; }

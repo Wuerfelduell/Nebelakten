@@ -62,6 +62,7 @@ contextBridge.exposeInMainWorld('nebelDesktop', {
   steamPresence: werte => aufruf('nebel:steam-presence', werte),
   steam: {
     aktiv: info.steam,
+    controllerSatz: () => aufruf('nebel:controller-satz'),
     unlock: api => aufruf('nebel:steam-unlock', api),
     sync: apis => aufruf('nebel:steam-sync', apis),
   },

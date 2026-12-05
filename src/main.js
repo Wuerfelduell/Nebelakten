@@ -112,7 +112,7 @@ watchDom(uiRoot, document.getElementById('rotate'), document.getElementById('boo
 installKeymap(window);
 zugangAnwenden(); // Barrierefreiheit: Textgröße, Farbhilfe, Ruhe als Klassen am <html>
 kameraDaempfen(Phaser.Cameras.Scene2D.Camera); // Wackeln/Blitze je nach Einstellung gedämpft
-watchKeyHints(uiRoot);
+watchKeyHints(document.getElementById('frame') ?? uiRoot);
 
 // --- Spielstand (localStorage, Fehler werden still ignoriert) ---------------------
 const validSave = (n) => saves.valid(n);

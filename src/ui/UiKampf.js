@@ -177,7 +177,7 @@ export class UiKampf {
       const tip = o.down ? 'Besiegt.' : it?.long ?? '';
       return `<span class="${cls} foe${c.group && o.i === c.aim ? ' aim' : ''}${it?.warn ? ' warn' : ''}" data-tip="${esc(tip)}">${nr}<span class="ord-name">${esc(f.enemy.name)}</span>${it ? `<span class="ord-int">${intentIcon(it)}<span>${esc(it.label)}</span>${it.meta ? `<span class="ord-num">${esc(it.meta)}</span>` : ''}</span>` : ''}</span>`;
     });
-    el.innerHTML = `${hilfe ? `<span class="ord-r">Runde ${c.round}</span>` : ''}${items.join('<span class="ord-sep">›</span>')}<button class="ord-help" data-legend data-tip="Zustände und Begriffe erklären">?<span class="key kb-only">H</span><span class="key pad-only" data-k="-">Y</span></button>`;
+    el.innerHTML = `${hilfe ? `<span class="ord-r">Runde ${c.round}</span>` : ''}${items.join('<span class="ord-sep">›</span>')}<button class="ord-help" data-legend data-tip="Zustände und Begriffe erklären">?<span class="key kb-only">H</span><span class="key pad-only" data-pad="Y">Y</span></button>`;
   }
 
   /** Erklärtafel ein/aus (Taste H, Gamepad Y, Knopf „?“): alle Zustände dieses Kampfes, Absichten und Grundbegriffe. */
@@ -195,7 +195,7 @@ export class UiKampf {
     for (const b of this.layer.querySelectorAll('.cb-tags [data-tip], .cb-status [data-tip]')) rows.push([b.textContent.trim() || '•', b.dataset.tip]);
     if (kampfHilfe(c)) for (const i of c.livingFoes()) { const it = intentText(c.intentOf(i)); if (it) rows.push([c.foes[i].enemy.name, it.long, intentIcon(it)]); }
     for (const [k, v] of BASICS) rows.push([k, v]);
-    el.innerHTML = `<h4>Was bedeutet was?</h4><dl>${rows.map(([k, v, ico]) => `<dt>${ico ?? ''}${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="muted"><span>Schließen</span> <span class="key">?</span><span class="key kb-only">H</span><span class="key pad-only" data-k="-">Y</span></p>`;
+    el.innerHTML = `<h4>Was bedeutet was?</h4><dl>${rows.map(([k, v, ico]) => `<dt>${ico ?? ''}${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="muted"><span>Schließen</span> <span class="key">?</span><span class="key kb-only">H</span><span class="key pad-only" data-pad="Y">Y</span></p>`;
   }
 
   /** Fotomodus im Kampf (Tab, K oder Gamepad Select): nur im eigenen Zug, solange keine Abwehr läuft. */
@@ -229,7 +229,7 @@ export class UiKampf {
     if (!c.einstiegTipp || el.dataset.tipp) return;
     const t = KAMPF_TIPP;
     el.dataset.tipp = '1';
-    el.innerHTML = `<b>${esc(t.titel)}</b><span>${esc(t.text)}</span> <span class="kb-only">${esc(t.tasten)}</span><span class="pad-only">${esc(t.pad)}</span><span class="touch-only-inline">${esc(t.touch)}</span>`;
+    el.innerHTML = `<b>${esc(t.titel)}</b><span>${esc(t.text)}</span> <span class="kb-only">${esc(t.tasten)}</span><span class="pad-only" data-pad-text>${esc(t.pad)}</span><span class="touch-only-inline">${esc(t.touch)}</span>`;
   }
 
   /** Gamepad A im Menü: gewählten Eintrag einsetzen (anfangs Angriff bzw. der erste nutzbare Eintrag). */
@@ -343,11 +343,13 @@ export class UiKampf {
         ? { text: 'Zug beenden', ui: 'defend', half: true, info: '', act: { type: 'end' }, desc: 'Beende deinen Zug. Die restliche Konzentration bleibt ungenutzt.' }
         : { text: 'Zug aussetzen', ui: 'defend', half: true, info: '', act: { type: 'end' }, desc: 'Du tust in diesem Zug nichts und wartest ab.' });
       if (!c.actions) this.combatTurn('player');
+      const spieler = c.alsP2 ? 2 : c.actor;
+      const knopf = rolle => `<span class="key" data-pad="${rolle}" data-pp="${spieler}">${rolle}</span>`;
       const runde = kampfHilfe(c); // Rundenzahl nur auf Leicht
       this.layer.querySelector('.cb-text').innerHTML = fleeNote + (c.actions
         ? `<p>${esc(c.log.at(-1) ?? '')}.</p><p>${runde ? `Runde ${c.round}: ` : ''}${c.duo ? `Spieler ${c.actor} ist` : 'Du bist'} noch am Zug (${c.ap} Konzentration). Fertigkeiten kosten Konzentration, ein Gegenstand pro Zug.</p>`
         : `<p>${runde ? `Runde ${c.round}. ` : ''}${turn}Was tust du? Solange die Konzentration reicht, kannst du mehrere Fertigkeiten nacheinander einsetzen.</p>`) + (c.group ? `<p class="muted">${this.touch ? 'Ziel wechseln: Gegner antippen.' : 'Ziel wechseln: ↑ ↓ oder Gegner anklicken. Tab: Fotomodus.'}</p>` : this.touch ? '' : '<p class="muted kb-only">Tab: Fotomodus.</p>')
-        + `<p class="muted pad-only">${c.group ? 'Gamepad: Steuerkreuz wählen · A einsetzen · B zurück · LB/RB Ziel · Select Foto' : 'Gamepad: Steuerkreuz wählen · A einsetzen · B zurück · Select Foto'}</p>`;
+        + `<p class="muted pad-only"><span>Gamepad: Steuerkreuz wählen</span> · ${knopf('A')} <span>einsetzen</span> · ${knopf('B')} <span>zurück</span>${c.group ? ` · ${knopf('LB')}/${knopf('RB')} <span>Ziel wechseln</span>` : ''} · ${knopf('Select')} <span>Foto</span></p>`;
       this.layer.querySelector('.cb-help').textContent = '';
     } else if (sub === 'skills') {
       // Moor: Heilung wächst mit dem Leben, die echte Menge steht hinter der Beschreibung

@@ -9,6 +9,7 @@
 // Speichern, Seite neu laden, Fortsetzen → lokaler Koop-Start mit dem alten Einstieg (?einstieg=training) zu zweit.
 // Bei einem Fehler: Bildschirmfoto + Protokoll nach rauchtest-ergebnis/ (in CI als Artefakt hochgeladen), Exit-Code 1.
 // Spielcode wird nicht verändert; der Test nutzt nur window.__nebel (src/main.js) und die normale Oberfläche.
+import { pruefeKnopfsymbole } from './knopfsymbole.mjs';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -220,6 +221,11 @@ schritt('Lokaler Koop-Start', async () => {
   const p2 = await page.evaluate(() => !!window.__nebel.scene()?.p2);
   log(`  Training zu zweit: ${k.zuege} Züge, ${k.sek} s, Figur Spieler 2 ${p2 ? 'da' : 'nicht gefunden'}`);
   if (!p2) throw new Error('Spieler 2 hat keine Figur auf der Karte');
+});
+
+schritt('Knopfsymbole mit simuliertem DualSense', async () => {
+  page = await neueSeite(browser, 'dualsense');
+  await pruefeKnopfsymbole(page, url, OUT, weiterklicken);
 });
 
 // --- Ablauf ---------------------------------------------------------------------------

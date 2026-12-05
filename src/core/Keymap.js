@@ -14,8 +14,9 @@
  * umgeschrieben (data-k="Code" legt die Taste ausdrücklich fest, data-k="-" lässt den Hinweis stehen, z. B. Gamepad).
  */
 
+import { SATZNAMEN } from './PadSymbole.js';
 import { getLang, setTextPost } from './I18n.js';
-import { installPadMap, hasCustomPad, padSentences, padLabel, onPadChange, padVersion } from './PadMap.js';
+import { aktiverSatz, installPadMap, hasCustomPad, padSentences, padLabel, onPadChange, padVersion } from './PadMap.js';
 
 const STORE_KEY = 'nebelakten-tasten';
 
@@ -106,8 +107,10 @@ export const hasCustomKeys = () => !!remap;
 function changed() { save(); rebuild(); listeners.forEach((fn) => fn()); relabelAll(); updatePost(); }
 
 /** Sätze nachbearbeiten: Tastatur (keySentences) und Gamepad (PadMap.padSentences), nur wenn etwas umbelegt ist. */
-const bothSentences = (s) => padSentences(keySentences(s));
-function updatePost() { setTextPost(remap || hasCustomPad() ? bothSentences : null); }
+function updatePost() {
+  // Neue Funktion stößt auch beim Wechsel zwischen zwei aktiven Symbolsätzen die Übersetzung neu an.
+  setTextPost(remap || hasCustomPad() || aktiverSatz() !== 'xbox' ? (s, kontext) => padSentences(keySentences(s), kontext) : null);
+}
 
 /**
  * Aktion neu belegen. Liegt die Taste schon auf einer anderen Aktion, tauschen beide (Rückgabe: { swapped: Aktion }).
@@ -285,6 +288,11 @@ export function hintLabel(codes) {
 
 function relabel(el) {
   if (!el.dataset) return;
+  if (el.hasAttribute('data-pad-satz')) {
+    const name = SATZNAMEN[aktiverSatz()];
+    if (el.textContent !== name) el.textContent = name;
+    return;
+  }
   if (el.dataset.pad) { relabelPad(el); return; }
   if (el.dataset.k === '-') return;
   if (el.dataset.k0 === undefined) {
@@ -308,10 +316,12 @@ function relabel(el) {
 
 /** Gamepad-Hinweis `<span class="key" data-pad="A" data-pp="2">`: Knopf der eigenen Belegung (PadMap.js). */
 function relabelPad(el) {
-  const label = padLabel(el.dataset.pp === '2' ? 2 : 1, el.dataset.pad);
+  const label = padLabel(el.hasAttribute('data-pad-fest') ? 0 : Number(el.dataset.pp ?? 1), el.dataset.pad);
   const stamp = `p${padVersion()}|${label}`;
   if (el.dataset.kv === stamp) return;
   el.dataset.kv = stamp;
+  el.classList.toggle('ps-symbol', aktiverSatz() === 'playstation' && ['✕', '○', '□', '△'].includes(label));
+  el.dataset.symbol = label;
   el.setAttribute('data-no-tr', '');
   if (el.textContent !== label) el.textContent = label;
 }
@@ -326,7 +336,6 @@ export function watchKeyHints(...els) {
   roots = els.filter(Boolean);
   if (typeof MutationObserver === 'undefined') return;
   const obs = new MutationObserver((list) => {
-    if (!remap && !hasCustomPad() && !roots.some((r) => r.querySelector?.('[data-kset]'))) return;
     for (const m of list) {
       for (const n of m.addedNodes) {
         if (n.nodeType !== 1) { if (n.parentElement?.classList?.contains('key')) relabel(n.parentElement); continue; }
