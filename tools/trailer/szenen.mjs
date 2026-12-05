@@ -1,0 +1,172 @@
+// aufbau läuft per JSHandle im Spiel, ablauf steuert die fertige Szene über Playwright.
+import { DAY_NIGHT_SECONDS } from '../../src/core/Clock.js';
+
+async function karte(nebel, szene) {
+  const { map, tile, wetter = 'klar', nacht = false, koop = false, pfad, kapitel = 1 } = szene;
+  await nebel.evaluate(async ({ state, scene, ui }, d) => {
+    ui.close();
+    if (d.pfad) state.pathway = { id: d.pfad, seq: 9, digestion: 100 };
+    if (d.kapitel >= 2) state.flags.add('k2_arrived');
+    if (d.kapitel >= 3) state.flags.add('k3_arrived');
+    state.map = d.map;
+    state.position = d.tile.map((n, i) => n * 16 + (i ? 15 : 8));
+    // Eine echte Tageshälfte mit dem gewünschten Wetter wählen.
+    for (let phase = 0; ; phase++) {
+      if (phase > 200) throw new Error('Keine passende Wetterphase für ' + d.map);
+      state.playTime = phase * d.halbtag + d.halbtag / 2;
+      if (state.isNight() === d.nacht && state.wetter() === d.wetter) break;
+    }
+    state.syncClock();
+    const welt = scene();
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Kartenaufbau hängt: ' + d.map)), 120000);
+      welt.events.once('create', () => { clearTimeout(timer); resolve(); });
+      welt.scene.restart();
+    });
+    if (d.koop) {
+      state.addP2();
+      if (!welt.p2) throw new Error('Zweiter Ermittler fehlt auf der Karte');
+    }
+    // Patrouillen und Streifgegner bleiben sichtbar. Ihre Begegnungspause gilt für den Take.
+    welt.roamers.graceUntil = Infinity;
+    welt.patrols.graceUntil = Infinity;
+    welt.cameras.main.centerOn(welt.player.x, welt.player.y);
+    // Die Auftragsmarken werden innerhalb des Canvas gezeichnet.
+    welt.cameras.main.ignore([welt.goalArrow, welt.goalMark].filter(Boolean));
+  }, { map, tile, wetter, nacht, koop, pfad, kapitel, halbtag: DAY_NIGHT_SECONDS });
+}
+
+async function laufen(page, ms, tasten = ['d']) {
+  const positionen = () => page.evaluate(() => {
+    const welt = window.__nebel.scene();
+    return [welt.player, welt.p2].filter(Boolean).map(p => p.x);
+  });
+  const vorher = await positionen();
+  for (const taste of tasten) await page.keyboard.down(taste);
+  try { await page.waitForTimeout(ms); }
+  finally { for (const taste of tasten) await page.keyboard.up(taste); }
+  const nachher = await positionen();
+  if (vorher.some((x, i) => Math.abs(nachher[i] - x) < 8)) throw new Error('Laufweg blockiert');
+}
+
+function szene(id, titel, map, tile, dauer, extra = {}) {
+  return { id, titel, map, tile, dauer, aufbau(nebel) { return karte(nebel, this); },
+    ablauf: (_, page) => laufen(page, 2800), ...extra };
+}
+
+function kampf(encounter) {
+  return {
+    encounter, pfad: 'eisen',
+    async aufbau(nebel, page) {
+      await karte(nebel, this);
+      await nebel.evaluate(({ scene, state }, id) => {
+        if (id === 'starling_fight') state.flags.add('bs_k1_starling_auftritt');
+        scene().startCombat(id);
+      }, this.encounter);
+      await page.waitForFunction(() => window.__nebel.ui.combatScene?.phase === 'intro', null, { timeout: 120000 });
+    },
+    async ablauf(nebel) {
+      await nebel.evaluate(({ ui }) => {
+        const s = ui.combatScene;
+        const c = s.combat;
+        // Ein verzögertes Ortsfenster kann die Knöpfe des Kampfmenüs ersetzt haben.
+        if (!ui.layer.querySelector('.cb-text')) ui.openCombat(s);
+        s.onKey('confirm', 1);
+        // Gleiche Takteingänge wie im Rauchtest. Nach zwei Zügen bleibt das Menü offen.
+        let zuege = 0;
+        const timer = setInterval(() => {
+          if (c.outcome || !s.sys.isActive()) { clearInterval(timer); return; }
+          if (!ui.layer.querySelector('.cb-text')) ui.openCombat(s);
+          const t = performance.now();
+          if (s.phase === 'menu' && zuege < 2) {
+            const skill = c.skills().find(k => k.id !== 'attack' && k.usable && k.cost > 0);
+            const id = zuege === 1 && skill ? skill.id : 'attack';
+            s.choose({ type: 'skill', id });
+            zuege++;
+          } else if (s.phase === 'qte' && s.qte?.bar && !s.qte.bar.done) {
+            const b = s.qte.bar;
+            if (t >= b.start && Math.abs(s.qtePos(t) - b.zone.center) <= b.zone.perfect * 0.6) s.onKey('confirm', 1);
+          } else if (s.phase === 'enemy') {
+            for (const h of s.hits) if (h.by[1] && !h.by[1].result && t >= h.impact - 8) s.onKey('dodge', 1);
+          }
+        }, 4);
+      });
+    },
+    async pruefen(nebel) {
+      const ok = await nebel.evaluate(({ ui }) => {
+        const c = ui.combatScene?.combat;
+        return c && c.round >= 2 && !c.outcome;
+      });
+      if (!ok) throw new Error('Der Ausschnitt muss mindestens eine Runde und einen offenen Kampf zeigen.');
+    },
+  };
+}
+
+export const szenen = [
+  szene('nebelgasse', 'Laternenlicht in Ashgrove', 'ashgrove', [18, 5], 5, {
+    nacht: true, wetter: 'nebel', pfad: 'laterne',
+    async ablauf(nebel, page) {
+      await nebel.evaluate(({ scene }) => {
+        const { player, cameras } = scene();
+        cameras.main.stopFollow();
+        cameras.main.pan(player.x + 125, player.y, 4600, 'Sine.easeInOut');
+      });
+      await laufen(page, 3000);
+    },
+  }),
+  szene('altmarkt', 'Markttag in Kettlegate', 'altmarkt', [12, 10], 5),
+  szene('geistsicht', 'Das Siegel an der Brücke', 'ashgrove', [19, 6], 4, {
+    async ablauf(nebel, page) {
+      await page.waitForTimeout(800);
+      await page.keyboard.press('q');
+      await page.waitForFunction(() => window.__nebel.state.spiritVision);
+    },
+  }),
+  szene('fallwand', 'Das Lied und der Frost', 'ashgrove', [20, 6], 6, {
+    dom: true,
+    async aufbau(nebel) {
+      await karte(nebel, this);
+      await nebel.evaluate(({ state, ui }) => {
+        for (const id of ['frosted_lamp', 'greta_frost', 'testimony_humming', 'kit_heard']) state.addClue(id);
+        ui.openNotebook('case_01');
+      });
+    },
+    async ablauf(nebel, page) {
+      for (const sel of ['[data-fact="lamp_frozen"]', '[data-fact="lullaby"]', '[data-act="combine"]']) {
+        await page.waitForTimeout(900);
+        await page.locator(sel).click();
+      }
+      if (!await nebel.evaluate(({ state }) => state.hasConclusion('unnatural_cold'))) throw new Error('Schluss fehlt');
+    },
+  }),
+  szene('greta', 'Greta am Blumenstand', 'ashgrove', [10, 6], 6, {
+    dom: true,
+    async aufbau(nebel) {
+      await karte(nebel, this);
+      await nebel.evaluate(({ ui, content }) => ui.openDialogue({ ...content.npcs.greta, id: 'greta', dialogue: 'greta', start: 'start' }));
+    },
+    async ablauf(_, page) {
+      await page.waitForTimeout(2100);
+      await page.getByRole('button', { name: /letzte Nacht bemerkt/ }).click();
+    },
+  }),
+  szene('wexmoor', 'Regen über der versunkenen Altstadt', 'wx_altstadt', [13, 8], 5, { wetter: 'regen', kapitel: 2 }),
+  szene('chorfanatiker', 'Überfall im Lagerhaus', 'warehouse', [4, 6], 8, kampf('choir_zealots')),
+  szene('koop', 'Zwei Ermittler am Kanal', 'ashgrove', [16, 15], 5, {
+    koop: true, ablauf: (_, page) => laufen(page, 2600, ['d', 'ArrowRight']),
+  }),
+  szene('nachtzug', 'Im Speisewagen des Nachtzugs', 'ds_speisewagen', [5, 11], 4, { kapitel: 3, nacht: true }),
+  szene('kalkmarkt', 'Dunscars Kalkmarkt', 'ds_kalkmarkt', [13, 11], 5, { kapitel: 3 }),
+  szene('aufstieg', 'Der erste Trank des Laternenpfads', 'revier', [10, 7], 4, {
+    standzeit: 1400,
+    async ablauf(nebel, page) {
+      await page.waitForTimeout(650);
+      await nebel.evaluate(({ state }) => {
+        state.addItem('trank_laterne_9', 1);
+        const ergebnis = state.drink('trank_laterne_9');
+        if (!ergebnis.ok) throw new Error(ergebnis.text);
+      });
+    },
+  }),
+  szene('starling', 'Starling in der Sternwarte', 'sternwarte', [6, 8], 7, kampf('starling_fight')),
+];
