@@ -19,7 +19,7 @@ export async function pruefeKnopfsymbole(page, url, ausgabe, weiterklicken) {
       return erwartet.every(text => tasten.some(el => el.textContent === text));
     }, [selektor, symbole]);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: join(ausgabe, 'dualsense-' + name + '.png') });
+    await page.screenshot({ animations: 'disabled', path: join(ausgabe, 'dualsense-' + name + '.png') });
   }
 
   async function knopf(index) {
@@ -41,7 +41,7 @@ export async function pruefeKnopfsymbole(page, url, ausgabe, weiterklicken) {
   await klick('options');
   await klick('keys');
   await page.locator('[data-act="padsymbole"]').getByText('PlayStation').waitFor();
-  await page.screenshot({ path: join(ausgabe, 'dualsense-steuerung.png') });
+  await page.screenshot({ animations: 'disabled', path: join(ausgabe, 'dualsense-steuerung.png') });
   await klick('back');
   await klick('back');
   await klick('new');
