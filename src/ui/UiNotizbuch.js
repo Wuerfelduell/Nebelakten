@@ -7,7 +7,7 @@ import { NEWSPAPERS } from '../data/lore.js';
 import { uiSound, worldSound } from '../core/sounds.js';
 import { RARITY_NAMES, lootPreview, chanceWord } from '../core/Loot.js';
 import { BESTIARY, bestiaryUrl, ritualCardUrl } from '../world/assets.js';
-import { isSolved, knownPeople, journalQuestVisible } from '../core/journal.js';
+import { fallSichtbar, isSolved, knownPeople, journalQuestVisible } from '../core/journal.js';
 import { beastPlaces, beastSchwaechen, beastBase, BEAST_STUFEN, stadtVon } from '../core/Bestiar.js';
 import { questTarget, leadTarget, personPlaces } from '../core/Guide.js';
 import { questUebersicht, questZusammenfassung, gruppeTitel, QUEST_FILTER } from '../core/QuestBuch.js';
@@ -30,8 +30,7 @@ export class UiNotizbuch {
 
   visibleCases() {
     const s = this.state;
-    return s.content.cases.filter((c) => s.knownFacts(c.id).length > 0
-      || Object.keys(s.quests).some((q) => s.quest(q).case === c.id && c.id !== 'side'));
+    return s.content.cases.filter((c) => fallSichtbar(s, c.id));
   }
 
   renderNotebook(feedback) {

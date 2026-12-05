@@ -38,7 +38,8 @@ test('Kampf-Eigen: jede Begegnung kämpft mit ihrer eigenen Figur, keine andere 
     if (KAMPF_EIGEN[s]) assert.equal(ziel.get(id), s, id + ' nutzt ' + s);
   }
   // das bisherige Bild bleibt beim ursprünglichen Gegner
-  for (const a of man.assets) assert.ok(Object.keys(content.encounters).some((id) => !ziel.has(id) && datei(id) === BATTLE_SHEETS[a.bisher]?.[0]), a.bisher);
+  // (Ausnahme Codex HG: hg_battle_<pfad> trugen zuletzt nur noch Rivalen, die jetzt eigene Gestalten haben; das Blatt bleibt für die Spieler-Gestalt)
+  for (const a of man.assets) assert.ok(/^hg_battle_[a-z_]+$/.test(a.bisher) || Object.keys(content.encounters).some((id) => !ziel.has(id) && datei(id) === BATTLE_SHEETS[a.bisher]?.[0]), a.bisher);
 });
 
 test('Torfmutter und Schleusenuhrmacher kämpfen mit ihren schon vorhandenen eigenen Bildern statt mit Kalkbrennerin und Rangierer', () => {

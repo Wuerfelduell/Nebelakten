@@ -1,7 +1,7 @@
 // Erfolge für Steamworks vorbereiten (erst nötig, wenn die Steam-Fassung gebaut wird, siehe docs/steam-konzept).
 // Aufruf: node tools/erfolge-steam.mjs [--csv]
 // Gibt je Erfolg API-Name, versteckt, Name/Beschreibung DE+EN aus, so wie sie im Steamworks-Partnerbereich
-// eingetragen werden. Icons in 64x64: python3 tools/art/claude_code/icons_erfolge.py --steam <ordner>
+// eingetragen werden. Icons in 256x256: python3 tools/art/claude_code/icons_erfolge.py --steam <ordner>
 // Im Spiel: setErfolgBackend({ unlock: (api) => steam.activateAchievement(api) }, content.erfolge.list) aus core/Erfolge.js.
 import { steamTabelle } from '../src/data/erfolge.js';
 

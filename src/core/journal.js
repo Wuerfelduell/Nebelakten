@@ -1,5 +1,11 @@
 // Notizbuch-Helfer: gelöste Fälle fürs Archiv und die Liste der Personen, die man getroffen hat.
 
+/** Eine Fallakte ist ab der ersten bekannten Spur oder einem zugehörigen Auftrag im Notizbuch sichtbar. */
+export function fallSichtbar(state, id) {
+  return state.knownFacts(id).length > 0
+    || (id !== 'side' && Object.keys(state.quests).some(q => state.quest(q).case === id));
+}
+
 /** Ab der Ankunft bleiben alte Kettlegate-Einträge ausgeblendet, auch nach dem Laden. */
 export function leftKettlegate(state) {
   return state.flags?.has('k2_arrived') || (state.content.maps?.[state.map]?.city ?? 'kettlegate') !== 'kettlegate';

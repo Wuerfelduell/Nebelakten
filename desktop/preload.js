@@ -53,10 +53,13 @@ if (info.spiegel) {
 
 contextBridge.exposeInMainWorld('nebelDesktop', {
   istDesktop: true,
+  fehlerberichtSpeichern: text => aufruf('nebel:fehlerbericht', text),
+  istDeck: info.istDeck === true,
   version: info.version,
   beenden: () => aufruf('nebel:beenden'),
   vollbild: an => aufruf('nebel:vollbild', an),
   istVollbild: () => vollbild,
+  steamPresence: werte => aufruf('nebel:steam-presence', werte),
   steam: {
     aktiv: info.steam,
     controllerSatz: () => aufruf('nebel:controller-satz'),

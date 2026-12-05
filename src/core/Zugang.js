@@ -1,6 +1,6 @@
 // Barrierefreiheit (Optionen im Haupt- und Pausenmenü). Pro Gerät gespeichert (localStorage), nicht im Spielstand.
 // Ändert nur Darstellung und Zeitgefühl, nie Werte: Schaden, Fenster in Spielzeit, Leben und Beute bleiben gleich.
-//  - text:   Textgröße normal · groß · sehr groß (nur Fließtext, Menüs und Meldungen; Pixel-Grafik bleibt ganzzahlig)
+//  - text:   Textgröße normal · groß · sehr groß (nur Fließtext, Menüs und Meldungen; unabhängig von der Bildgröße)
 //  - farbe:  Farbhilfe aus · an (Leisten mit Mustern, Marker und Kampfringe mit Formen, Status mit Zeichen)
 //  - ruhe:   Wackeln und Blitze voll · sanft · aus (Kamera-Wackeln/-Blitze, Bildschirmbeben der Aufstiegs-Szene)
 //  - tempo:  Kampftempo bei Zeitfenstern normal · langsam · sehr langsam (Ringe, Taktleiste und Abwehrfenster laufen
@@ -12,6 +12,8 @@ const KEY = 'nebelakten-zugang';
 
 export const ZUGANG = {
   text: { stufen: ['normal', 'gross', 'sehrgross'], namen: { normal: 'Normal', gross: 'Groß', sehrgross: 'Sehr groß' } },
+  bild: { stufen: ['auto', 'scharf', 'fuellend'], namen: { auto: 'Automatisch', scharf: 'Scharf', fuellend: 'Füllend' } },
+  pad: { stufen: ['auto', 'an', 'aus'], namen: { auto: 'Automatisch', an: 'An', aus: 'Aus' } },
   farbe: { stufen: ['aus', 'an'], namen: { aus: 'Aus', an: 'An' } },
   ruhe: { stufen: ['voll', 'sanft', 'aus'], namen: { voll: 'Voll', sanft: 'Sanft', aus: 'Aus' } },
   tempo: { stufen: ['normal', 'langsam', 'sehrlangsam'], namen: { normal: 'Normal', langsam: 'Langsam', sehrlangsam: 'Sehr langsam' } },
@@ -35,7 +37,8 @@ function standard() {
   try { if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) ruhe = 'sanft'; } catch { /* egal */ }
   let kontrast = 'aus';
   try { if (globalThis.matchMedia?.('(prefers-contrast: more)')?.matches) kontrast = 'an'; } catch { /* egal */ }
-  return { text: 'normal', farbe: 'aus', ruhe, tempo: 'normal', kontrast, lesen: 'normal', klang: 'aus', tipps: 'an' };
+  const deck = globalThis.nebelDesktop?.istDeck;
+  return { text: deck ? 'gross' : 'normal', bild: deck ? 'fuellend' : 'auto', pad: deck ? 'an' : 'auto', farbe: 'aus', ruhe, tempo: 'normal', kontrast, lesen: 'normal', klang: 'aus', tipps: 'an' };
 }
 
 let werte = null;
@@ -47,6 +50,10 @@ export function zugang() {
   try {
     const s = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? 'null');
     if (s && typeof s === 'object') for (const k of Object.keys(ZUGANG)) if (ZUGANG[k].stufen.includes(s[k])) werte[k] = s[k];
+    // Erster Deck-Start: Vorgaben auch für spätere Starts ohne Steam merken.
+    if (globalThis.nebelDesktop?.istDeck && (s?.bild == null || s?.pad == null)) {
+      globalThis.localStorage?.setItem(KEY, JSON.stringify(werte));
+    }
   } catch { /* kein Speicher */ }
   return werte;
 }
@@ -89,6 +96,8 @@ export function anwenden(root = globalThis.document?.documentElement) {
   const z = zugang();
   root.classList.toggle('ts-gross', z.text === 'gross');
   root.classList.toggle('ts-sehrgross', z.text === 'sehrgross');
+  root.classList.toggle('padhilfe-an', z.pad === 'an');
+  root.classList.toggle('padhilfe-aus', z.pad === 'aus');
   root.classList.toggle('cvd', z.farbe === 'an');
   root.classList.toggle('fx-sanft', z.ruhe === 'sanft');
   root.classList.toggle('fx-aus', z.ruhe === 'aus');

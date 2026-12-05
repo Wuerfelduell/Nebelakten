@@ -11,7 +11,7 @@
  *
  * Texte stehen als [deutsch, englisch]; slWoerterbuch() erzeugt src/i18n/en/stadt_leben.json (der Test prüft Gleichheit).
  */
-import { FIGUREN } from './dunscarPassanten.js';
+import { FIGUREN, DSP_FIGUREN } from './dunscarPassanten.js';
 import { CW_FIGUREN } from './calderwickLeben.js';
 /** Codex GY (05.12.): eigene Passanten für Briarholt und Varrowmouth. */
 const GY = (pre, liste) => liste.map(([n, ...rollen]) => ({ sheet: `npc_${pre}_${n}`, rollen }));
@@ -67,7 +67,7 @@ export const SL_STADT = {
   wexmoor: { stich: [0xe6ece0, 0xd8e2d6, 0xdfe0cc, 0xc9d6d0, 0xeef0e6], figuren: [...FIGUREN, ...FEST('salzsegen')] },
   briarholt: { stich: [0xf2f0f6, 0xe4e8f0, 0xdcd6e6, 0xf0e8e0, 0xd4dce4], figuren: [...BH_FIGUREN, ...FEST('laternennacht')] },
   varrowmouth: { stich: [0xdce6ec, 0xc8d6e0, 0xe0e4d8, 0xd0dcd6, 0xbccad4], figuren: [...VM_FIGUREN, ...FEST('schichtwechsel')] },
-  dunscar: { stich: [0xe4ddcf, 0xd2cabb, 0xb9b2a8], figuren: [...FIGUREN, ...FEST('schichtwechsel')] },
+  dunscar: { stich: [0xe4ddcf, 0xd2cabb, 0xb9b2a8], figuren: [...DSP_FIGUREN, ...FEST('schichtwechsel')] }, // Codex HC: eigene Dunscarer statt Leihblätter
   calderwick: { stich: [0xe8e4f0, 0xd6dbe6, 0xc8c3d6], figuren: [...CW_FIGUREN] },
 };
 

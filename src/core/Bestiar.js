@@ -2,6 +2,7 @@
 // Nach der ersten Begegnung: Name, Bild und wo sie vorkommt. Mit Siegen kommen Beschreibung und Angriffe,
 // dann die Beute, zuletzt die Schwächen samt Kampftipp. Oben im Reiter zeigt „Für deinen Pfad gesucht“,
 // welche Gegner eine noch fehlende Pfad-Zutat fallen lassen (core/Bedarf.js). Formeln bleiben geheim (hiddenLoot).
+import { STADT_NAMEN } from './Travel.js';
 import { hiddenLoot } from './Loot.js';
 import { lieblingszug } from './Gewoehnung.js';
 import { unparierbar } from './kampfWerte.js';
@@ -11,7 +12,7 @@ export { unparierbar };
 /** Siege, ab denen ein Teil der Seite lesbar wird. Einmalige Gegner (Bosse, Story-Kämpfe) zeigen alles nach dem ersten Sieg. */
 export const BEAST_STUFEN = { info: 1, beute: 3, schwaechen: 5 };
 
-export const STADT_NAMEN = { kettlegate: 'Kettlegate', wexmoor: 'Wexmoor', dunscar: 'Dunscar', calderwick: 'Calderwick', briarholt: 'Briarholt', varrowmouth: 'Varrowmouth', himmel: 'Himmel' };
+export { STADT_NAMEN };
 
 /** Elite-Varianten und Kampfphasen zählen zum Grundgegner. */
 export const beastBase = (id) => String(id ?? '').replace(/_phase\d+$/, '').replace(/_elite$/, '');
