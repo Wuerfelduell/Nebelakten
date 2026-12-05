@@ -262,7 +262,7 @@ export class DunscarPassanten {
       const pool = eigen.length && (Math.random() < 0.65 || !cw.length) ? eigen : cw;
       if (pool.length) return { key: pick(pool), tint: this.pfadStich() };
     }
-    const blaetter = (this.cw ? [...FIGUREN, ...CW_FIGUREN, ...CW_FIGUREN] : FIGUREN).filter((f) => f.rollen.includes(rolle) && s.textures.exists(f.sheet));
+    const blaetter = (this.cw ? CW_FIGUREN : FIGUREN).filter((f) => f.rollen.includes(rolle) && s.textures.exists(f.sheet));
     if (blaetter.length) return { key: pick(blaetter).sheet, tint: pick(this.cw ? CW_FARBSTICH : FARBSTICH) };
     // nur falls keine Lauf-Blätter geladen sind: Arbeitskleidung aus dem Zeichner
     const pal = PALETTEN.filter((p) => p.rollen.includes(rolle));

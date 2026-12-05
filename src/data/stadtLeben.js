@@ -13,6 +13,14 @@
  */
 import { FIGUREN } from './dunscarPassanten.js';
 import { CW_FIGUREN } from './calderwickLeben.js';
+/** Codex GY (05.12.): eigene Passanten für Briarholt und Varrowmouth. */
+const GY = (pre, liste) => liste.map(([n, ...rollen]) => ({ sheet: `npc_${pre}_${n}`, rollen }));
+const BH_FIGUREN = GY('bhp', [['kurgast_herr', 'wohnen', 'markt'], ['kurgast_dame', 'markt', 'wohnen'], ['krankenschwester', 'arbeiter', 'nacht'],
+  ['rollstuhlschieber', 'arbeiter'], ['kutscher', 'arbeiter', 'nacht'], ['heizer', 'arbeiter', 'wohnen'], ['glasgaertnerin', 'markt', 'arbeiter'],
+  ['blumenmaedchen', 'markt', 'kind'], ['kapellmusiker', 'markt', 'nacht'], ['stiller_patient', 'wohnen', 'nacht']]);
+const VM_FIGUREN = GY('vmp', [['fischer', 'arbeiter'], ['netzfrau', 'arbeiter', 'wohnen'], ['zollknecht', 'arbeiter', 'nacht'], ['muschelverkaeuferin', 'markt'],
+  ['schauerfrau', 'arbeiter'], ['salzsiederin', 'arbeiter', 'markt'], ['oberstadt_kaufmann', 'markt', 'wohnen'], ['kielwirtin_gast', 'nacht', 'wohnen'],
+  ['wattlaeufer', 'arbeiter', 'nacht'], ['botenjunge', 'kind', 'markt']]);
 
 /** Straßenkarten je Stadt mit Art (Dichte). Briarholt-Karten gelten auch für ihre __warm-Fassung. */
 export const SL_KARTEN = {
@@ -57,10 +65,10 @@ const FEST = (n) => [1, 2, 3, 4].map((i) => ({ sheet: `npc_fs_${n}_gast_${i}`, r
 export const SL_STADT = {
   kettlegate: { stich: [0xffffff, 0xf0ece4, 0xe2e0dc, 0xece4d8, 0xdcdfe6], figuren: [...FIGUREN.slice(0, 18), ...FEST('laternennacht')] },
   wexmoor: { stich: [0xe6ece0, 0xd8e2d6, 0xdfe0cc, 0xc9d6d0, 0xeef0e6], figuren: [...FIGUREN, ...FEST('salzsegen')] },
-  briarholt: { stich: [0xf2f0f6, 0xe4e8f0, 0xdcd6e6, 0xf0e8e0, 0xd4dce4], figuren: [...CW_FIGUREN, ...FIGUREN.slice(4, 12), ...FEST('laternennacht')] },
-  varrowmouth: { stich: [0xdce6ec, 0xc8d6e0, 0xe0e4d8, 0xd0dcd6, 0xbccad4], figuren: [...FIGUREN.filter((f) => !f.sheet.includes('kgl_e')), ...CW_FIGUREN, ...FEST('schichtwechsel')] },
+  briarholt: { stich: [0xf2f0f6, 0xe4e8f0, 0xdcd6e6, 0xf0e8e0, 0xd4dce4], figuren: [...BH_FIGUREN, ...FEST('laternennacht')] },
+  varrowmouth: { stich: [0xdce6ec, 0xc8d6e0, 0xe0e4d8, 0xd0dcd6, 0xbccad4], figuren: [...VM_FIGUREN, ...FEST('schichtwechsel')] },
   dunscar: { stich: [0xe4ddcf, 0xd2cabb, 0xb9b2a8], figuren: [...FIGUREN, ...FEST('schichtwechsel')] },
-  calderwick: { stich: [0xe8e4f0, 0xd6dbe6, 0xc8c3d6], figuren: [...CW_FIGUREN, ...FIGUREN.slice(0, 12)] },
+  calderwick: { stich: [0xe8e4f0, 0xd6dbe6, 0xc8c3d6], figuren: [...CW_FIGUREN] },
 };
 
 export const SL_ROLLEN = {

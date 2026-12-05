@@ -509,9 +509,13 @@ export const VM_MAP_MARKERS_URL = `${BASE}ui/vm_pins.png`;
 export const GD_MAP_MARKERS = Object.fromEntries(['haus_vey', 'waisenhaus', 'kontor_thorne', 'resonanzkammer', 'traumkeller', 'wx_altstadt',
   'wx_vergessmoor', 'wx_salzwatt', 'ds_schlackengrube'].map((id, i) => [id, i]));
 export const GD_MAP_MARKERS_URL = `${BASE}ui/GD_marker.png`;
+/** Codex GZ Block 3 (05.12.): Pfadviertel (0–9) und Himmelsstadt (10), 11 Spalten, Zeile 2 hervorgehoben. */
+export const GZ_MAP_MARKERS = Object.fromEntries(['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'].map((p, i) => [`o3_${p}`, i]));
+export const GZ_MAP_MARKERS_URL = `${BASE}ui/GZ_marker.png`;
 export const mapMarkerOf = (map) => {
-  if (map?.startsWith('hs_')) return mapMarkerOf('ds_letzter_bahnsteig'); // Himmelsstadt: Platzhalter bis zu einem eigenen Marker
-  if (map?.startsWith('o3_')) return mapMarkerOf('ds_rufschlucht'); // Orte der Sequenz 3 leihen sich einen Dunscarer Marker
+  if (GZ_MAP_MARKERS[map] !== undefined) return [GZ_MAP_MARKERS_URL, GZ_MAP_MARKERS[map], 11];
+  if (map?.startsWith('hs_')) return [GZ_MAP_MARKERS_URL, 10, 11]; // Himmelsstadt (alle Teilkarten)
+  if (map?.startsWith('o3_')) return mapMarkerOf('ds_rufschlucht'); // weitere Orte der Sequenz 3 leihen sich einen Dunscarer Marker
   if (GD_MAP_MARKERS[map] !== undefined) return [GD_MAP_MARKERS_URL, GD_MAP_MARKERS[map], 9];
   if (O_MAP_MARKERS[map] !== undefined) return [O_MAP_MARKERS_URL, O_MAP_MARKERS[map], 3, true];
   if (X_MAP_MARKERS[map] !== undefined) return [X_MAP_MARKERS_URL, X_MAP_MARKERS[map], 2, true];
@@ -3522,6 +3526,17 @@ for (const id of SKRIPT_FIGUREN) {
   SHEETS[id] = `characters/${id}_walk.png`;
   CHARACTER_SHEETS[`npc_${id}`] = id;
 }
+/** Codex GY (05.12.): eigene Passanten ab Kapitel 4 (characters/<id>.png, 64x128), statt der Leihblätter aus Kettlegate/Wexmoor/Dunscar. */
+export const GY_PASSANTEN = [
+  ...['fallgast', 'setzerin', 'rohrpostlaeufer', 'quittungshaendler', 'fallblatt_verkaeufer', 'witwe', 'ex_kapitaen', 'archivgehilfe', 'treppennachtwache', 'kind_fallbuch'].map((n) => `cwp_${n}`),
+  ...['kurgast_herr', 'kurgast_dame', 'krankenschwester', 'rollstuhlschieber', 'kutscher', 'heizer', 'glasgaertnerin', 'blumenmaedchen', 'kapellmusiker', 'stiller_patient'].map((n) => `bhp_${n}`),
+  ...['fischer', 'netzfrau', 'zollknecht', 'muschelverkaeuferin', 'schauerfrau', 'salzsiederin', 'oberstadt_kaufmann', 'kielwirtin_gast', 'wattlaeufer', 'botenjunge'].map((n) => `vmp_${n}`),
+  ...['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'].map((p) => `pvp_glaeubig_${p}`),
+];
+for (const id of GY_PASSANTEN) {
+  SHEETS[id] = `characters/${id}.png`;
+  CHARACTER_SHEETS[`npc_${id}`] = id;
+}
 
 /** Menschliche Gegner ohne eigene Grafik: umgefärbte Codex-Gegner (tools/art/varianten/gegner.py). Neu → Basis-Sheet (Größe und Animationen). */
 export const GEGNER_VARIANTEN = {
@@ -3724,7 +3739,9 @@ export const FD_BOSSE = ['wrackmutter', 'leuchtfeuerwaechter', 'pegelherrin', 'p
   ...HG_PATHS.flatMap((p) => [`s1b_${p}`, `o3_${p}_vize`, `hg_schwellenwaechter_${p}`, `hg_heiligenwaechter_${p}`, `hg_grenzwaechter_${p}`, `hg_engelswaechter_${p}`]),
   ...['aschmann', 'vell', 'dorn', 'hollin'].map((n) => `k4s_kg_${n}`),
   'ph_namenlose_echo', 'ph_leuchtfeuer_elite', 'ph_buergermeister_echo', 'k6_schaffner2',
-  ...['prellbock', 'kalklicht', 'bruchfaden', 'vielrufer', 'grundwasser'].map((n) => `ph_ds_${n}`)];
+  ...['prellbock', 'kalklicht', 'bruchfaden', 'vielrufer', 'grundwasser'].map((n) => `ph_ds_${n}`),
+  // Codex GZ (05.12.): Gilden-Oberhäupter und Herzen der Pfadviertel. Laterne/Uhr-Oberhaupt fehlen bewusst (Gesicht weicht vom Kampfblatt ab, Seb entscheidet).
+  ...HG_PATHS.filter((p) => !['laterne', 'sq_uhr'].includes(p)).map((p) => `o3_${p}_tiefe`), ...HG_PATHS.map((p) => `o3_${p}_herz`)];
 for (const id of FD_BOSSE) {
   const datei = `FD_boss_${id.replace(/^enemy_/, '').replace(/^hs2_/, 'hs_')}`; // zweiter Aufstieg: dieselben drei Engel
   BOSS_INTROS[id] = `${id}_fd`;
@@ -3843,10 +3860,9 @@ for (const [id, bg] of Object.entries(KULISSENATLAS_BATTLE)) {
 /** Kulissenatlas-200-a (Codex-Eingang): Kampfkulissen für Orte, die bisher gar keine hatten (graue Ersatzbühne): die zehn Pfadviertel,
  * Lichtamt, Runddepot und die Nebelseite (Nebelfassungen mit dichtem Bodennebel). Sternwarte/Katakomben/Speisewagen der Nebelseite nehmen die Kulisse des echten Orts. */
 export const KULISSENATLAS_A_BATTLE = {
-  o3_laterne: 'bg_kaa_kettlegate_glasergasse', o3_faden: 'bg_kaa_kettlegate_hinterhofwaescherei', o3_maske: 'bg_kaa_calderwick_saal_der_siegel',
-  o3_echo: 'bg_kaa_unterstadt_pfeilersaal', o3_kessel: 'bg_kaa_unterstadt_siphonkammer_dampfaustritt', o3_eisen: 'bg_kaa_dunscar_kettenpruefhof',
-  o3_schluessel: 'bg_kaa_calderwick_gerichtsvorhof', o3_sq_waage: 'bg_kaa_kettlegate_kohlenwaage', o3_sq_moor: 'bg_kaa_wexmoor_torfziegelhof',
-  o3_sq_uhr: 'bg_kaa_kettlegate_uhrmacherpassage', wx_lichtamt: 'bg_kaa_varrowmouth_leuchttonnenhof', ds_runddepot: 'bg_kaa_dunscar_riemenhalle',
+  // Pfadviertel: eigene Kulissen aus Codex GZ (bg_o3_<pfad>), vorher bg_kaa_*-Leihen
+  ...Object.fromEntries(HG_PATHS.map((p) => [`o3_${p}`, `bg_o3_${p}`])),
+  wx_lichtamt: 'bg_kaa_varrowmouth_leuchttonnenhof', ds_runddepot: 'bg_kaa_dunscar_riemenhalle',
   ns_altmarkt: 'bg_kaa_kettlegate_droschkenwendeplatz_dichter_bodennebel', ns_salzmarkt: 'bg_kaa_wexmoor_salzschuppen_dichter_bodennebel',
   ns_flossfriedhof: 'bg_kaa_wexmoor_weidendamm_dichter_bodennebel', ns_torfbrueche: 'bg_kaa_wexmoor_korbweidenplatz_dichter_bodennebel',
   ns_bahnhof: 'bg_kaa_dunscar_kranfundament_dichter_bodennebel', ns_schwellenring: 'bg_kaa_dunscar_kesselfriedhof_russwolke',
@@ -3876,6 +3892,8 @@ for (const p of OBERHAUPT_PFADE) {
   ANIM_ALIASES[k] = ANIM_ALIASES[`hg_battle_${p}`];
   TURN_PORTRAITS[`o3_${p}_tiefe`] = 0;
   TURN_PORTRAIT_URLS[`o3_${p}_tiefe`] = [`${BASE}ui/zug_o3_oberhaupt_${p}.png`, 1];
+  TURN_PORTRAITS[`o3_${p}_herz`] = 0; // Codex GZ: eigenes Zugbild des Herzens
+  TURN_PORTRAIT_URLS[`o3_${p}_herz`] = [`${BASE}ui/zug_o3_herz_${p}.png`, 1];
   // Codex GB: Herz des Viertels und Verdau-Probe, gleiches Raster
   for (const art of ['herz', 'verdau']) {
     const h = `enemy_o3_${art}_${p}`;

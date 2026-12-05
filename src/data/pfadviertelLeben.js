@@ -82,7 +82,7 @@ export const PVL = {
   laterne: {
     glaeubige: ['Lichtgläubige', 'Light-Faithful'],
     vorbeter: { id: 'pvl_vb_laterne', name: 'Schwester Odila Wachs', nameEn: 'Sister Odila Wachs', rolle: ['Vorbeterin der Lichtgläubigen', 'Prayer leader of the Light-Faithful'], blatt: 'i_ow_schleier_seherin' },
-    figuren: ['npc_kgl_e_laternenanzuender', 'npc_cwn_e_laternenwart', 'npc_k3h_lampenwart', 'npc_tm_ds_lampe'],
+    figuren: ['npc_pvp_glaeubig_laterne', 'npc_kgl_e_laternenanzuender'],
     requisiten: ['kgm_kerzenstand', 'bhk_stillenlaterne', 'wxr_lichtmessbank'],
     gemurmel: [
       ['Man sieht heute Abend ja die Hand vor Augen. Fast.', 'You can actually see your hand in front of your face tonight. Almost.'],
@@ -114,7 +114,7 @@ export const PVL = {
   faden: {
     glaeubige: ['Fadengläubige', 'Thread-Faithful'],
     vorbeter: { id: 'pvl_vb_faden', name: 'Meister Arvid Knoll', nameEn: 'Master Arvid Knoll', rolle: ['Knotenhüter der Fadengläubigen', 'Knot keeper of the Thread-Faithful'], blatt: 'fa2_bieter_zirkel' },
-    figuren: ['npc_ez_spinnerin', 'npc_vn_hausiererin', 'npc_vn_kartenzeichnerin'],
+    figuren: ['npc_pvp_glaeubig_faden', 'npc_ez_spinnerin'],
     requisiten: ['kgm_amulettgestell', 'cwk_heftlade', 'kgm_kerzenstand'],
     gemurmel: [
       ['Ich hab heute geträumt, ich sei Bäcker. Ich bin kein Bäcker.', 'Today I dreamt I was a baker. I am not a baker.'],
@@ -146,7 +146,7 @@ export const PVL = {
   maske: {
     glaeubige: ['Maskengläubige', 'Mask-Faithful'],
     vorbeter: { id: 'pvl_vb_maske', name: 'Mutter Ysabeau Gips', nameEn: 'Mother Ysabeau Gips', rolle: ['Maskenhüterin der Maskengläubigen', 'Mask keeper of the Mask-Faithful'], blatt: 'c_cultist' },
-    figuren: ['npc_ez_maskenwirt', 'npc_maskenmacher', 'npc_vn_fahrender_richter'],
+    figuren: ['npc_pvp_glaeubig_maske', 'npc_ez_maskenwirt'],
     requisiten: ['kgm_maskenstaender', 'kgm_kerzenstand', 'cwk_siegelpresse'],
     gemurmel: [
       ['Steht mir das Gesicht? Ich hab es gestern gefunden.', 'Does this face suit me? I found it yesterday.'],
@@ -178,7 +178,7 @@ export const PVL = {
   echo: {
     glaeubige: ['Hallgläubige', 'Echo-Faithful'],
     vorbeter: { id: 'pvl_vb_echo', name: 'Kantorin Mirella Ton', nameEn: 'Cantor Mirella Ton', rolle: ['Kantorin der Hallgläubigen', 'Cantor of the Echo-Faithful'], blatt: 'j_lilian_echo' },
-    figuren: ['npc_ez_glockenfischer', 'npc_vn_wanderprediger', 'npc_vn_landarzt'],
+    figuren: ['npc_pvp_glaeubig_echo', 'npc_ez_glockenfischer'],
     requisiten: ['dsk_laeutewerk', 'dsk_telegrafenpult', 'kgm_kerzenstand'],
     gemurmel: [
       ['Psst. Sonst kommt es wieder.', 'Shh. Or it will come back.'],
@@ -210,7 +210,7 @@ export const PVL = {
   kessel: {
     glaeubige: ['Sudgläubige', 'Brew-Faithful'],
     vorbeter: { id: 'pvl_vb_kessel', name: 'Mutter Hilde Schöpfer', nameEn: 'Mother Hilde Schöpfer', rolle: ['Suppenpriesterin der Sudgläubigen', 'Soup priestess of the Brew-Faithful'], blatt: 'fa2_bieter_witwe' }, // vorher Dessa Orrens Blatt; die steht jetzt im Kielraum von Varrowmouth
-    figuren: ['npc_vn_hausiererin', 'npc_k3e_wagenputzer_schicht', 'npc_vn_landarzt'],
+    figuren: ['npc_pvp_glaeubig_kessel', 'npc_k3e_wagenputzer_schicht'],
     requisiten: ['dsk_glasblaeserbank', 'kgm_gewuerzstand', 'cwk_anrichte'],
     gemurmel: [
       ['Riechst du das? Lorbeer. Oder Nachbar.', 'Can you smell that? Bay leaf. Or neighbour.'],
@@ -242,7 +242,7 @@ export const PVL = {
   eisen: {
     glaeubige: ['Eisengläubige', 'Iron-Faithful'],
     vorbeter: { id: 'pvl_vb_eisen', name: 'Altgeselle Brun Hammerschlag', nameEn: 'Senior Journeyman Brun Hammerschlag', rolle: ['Vorbeter der Eisengläubigen', 'Prayer leader of the Iron-Faithful'], blatt: 'i_ow_rost_schmied' },
-    figuren: ['npc_rost_schlaeger', 'npc_dsz_sb_vorarbeiterin', 'npc_vn_kutscherin'],
+    figuren: ['npc_pvp_glaeubig_eisen', 'npc_rost_schlaeger'],
     requisiten: ['dsk_kalkkarren', 'dsk_schlackenkuebel', 'fasserin_werkbank'],
     gemurmel: [
       ['Jeder Schritt wiegt doppelt. Gewöhnt man sich dran.', 'Every step weighs double. You get used to it.'],
@@ -274,7 +274,7 @@ export const PVL = {
   schluessel: {
     glaeubige: ['Schlüsselgläubige', 'Key-Faithful'],
     vorbeter: { id: 'pvl_vb_schluessel', name: 'Pförtnerin Agathe Riegel', nameEn: 'Gatekeeper Agathe Riegel', rolle: ['Pförtnerin der Schlüsselgläubigen', 'Porter of the Key-Faithful'], blatt: 'aj_kg_kopfgeld_siegelbrecher' },
-    figuren: ['npc_k3e_aufseher_a', 'npc_vn_zoellner', 'npc_vn_waisenjunge'],
+    figuren: ['npc_pvp_glaeubig_schluessel', 'npc_k3e_aufseher_a'],
     requisiten: ['dsk_hebelbank', 'bhk_glashauslaterne', 'bhk_probenkiste'],
     gemurmel: [
       ['Ich wohne hier. Glaube ich. Gestern wohnte ich drüben.', 'I live here. I think. Yesterday I lived over there.'],
@@ -306,7 +306,7 @@ export const PVL = {
   sq_waage: {
     glaeubige: ['Waagegläubige', 'Scale-Faithful'],
     vorbeter: { id: 'pvl_vb_sq_waage', name: 'Zählmeisterin Hedwig Pfund', nameEn: 'Tallymistress Hedwig Pfund', rolle: ['Zählmeisterin der Waagegläubigen', 'Tally mistress of the Scale-Faithful'], blatt: 'aj_kg_kopfgeld_pfandvogt' },
-    figuren: ['npc_fa2_bieter_witwe', 'npc_vn_fahrender_richter', 'npc_vn_zoellner'],
+    figuren: ['npc_pvp_glaeubig_sq_waage', 'npc_fa2_bieter_witwe'],
     requisiten: ['cwk_quittungsstand', 'kgm_kaesestand', 'kgm_kerzenstand'],
     gemurmel: [
       ['Atme sparsam. Hier kostet alles.', 'Breathe sparingly. Everything costs here.'],
@@ -338,7 +338,7 @@ export const PVL = {
   sq_moor: {
     glaeubige: ['Moorgläubige', 'Bog-Faithful'],
     vorbeter: { id: 'pvl_vb_sq_moor', name: 'Ahnin Wibke Reet', nameEn: 'Elder Wibke Reet', rolle: ['Ahnin der Moorgläubigen', 'Elder of the Bog-Faithful'], blatt: 'sk_flut_novize' },
-    figuren: ['npc_wxn_torfgraeber', 'npc_ez_torfmutter', 'npc_vn_landarzt'],
+    figuren: ['npc_pvp_glaeubig_sq_moor', 'npc_wxn_torfgraeber'],
     requisiten: ['wxr_torfpresse', 'wxr_versunkener_karren', 'wxr_totenfloss'],
     gemurmel: [
       ['Bleib nicht stehen. Die Straße merkt sich, wo du stehst.', 'Don\'t stand still. The street remembers where you stand.'],
@@ -370,7 +370,7 @@ export const PVL = {
   sq_uhr: {
     glaeubige: ['Stundengläubige', 'Hour-Faithful'],
     vorbeter: { id: 'pvl_vb_sq_uhr', name: 'Küster Benedikt Takt', nameEn: 'Sexton Benedikt Takt', rolle: ['Küster der Stundengläubigen', 'Sexton of the Hour-Faithful'], blatt: 'fa2_bieter_reeder' },
-    figuren: ['npc_uhrmacherin', 'npc_kgl_e_uhrlehrling', 'npc_ez_schleusenuhr'],
+    figuren: ['npc_pvp_glaeubig_sq_uhr', 'npc_uhrmacherin'],
     requisiten: ['dsk_stempeluhr', 'bhk_reissbrett', 'kgm_kerzenstand'],
     gemurmel: [
       ['Wie spät ist es? Bei mir ist noch gestern.', 'What time is it? For me it\'s still yesterday.'],
