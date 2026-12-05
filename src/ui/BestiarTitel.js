@@ -60,10 +60,11 @@ export function gegnerAssets(content, id) {
   return out;
 }
 
-function detailHtml(content, id) {
+function detailHtml(content, id, pos = '') {
   const name = content.encounters[id]?.name ?? id;
   const teile = gegnerAssets(content, id).map(([t, u, h]) => `<figure><figcaption><b>${esc(t)}</b>${h ? ` <span class="muted">${esc(h)}</span>` : ''}</figcaption>${u ? `<img src="${esc(u)}" alt="">` : '<span class="bt-fehlt">Kein Bild</span>'}</figure>`);
-  return `<div class="bt-kopf"><button type="button" class="bt-zurueck">← Zurück</button><strong>${esc(name)}</strong><span class="muted">${esc(id)}</span></div>${teile.join('')}`;
+  return `<div class="bt-kopf"><button type="button" class="bt-zurueck">← Zurück</button><strong>${esc(name)}</strong><span class="muted">${esc(id)}</span>
+    <span class="bt-blaettern"><button type="button" class="bt-vor" data-dir="-1">‹ Vorheriger</button><span class="muted">${esc(pos)}</span><button type="button" class="bt-vor" data-dir="1">Nächster ›</button></span></div>${teile.join('')}`;
 }
 
 /** Seite rechts: Bildergalerie der bekannten Gegner mit Namenssuche. */
@@ -114,12 +115,30 @@ export function bindBestiarTitel(ui, el) {
   side.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) fehlt({ target: img }); });
   // Klick auf einen Gegner: alle Grafiken (Kampfblatt, Phasen, Büste, Kartenfigur)
   const grid = side.querySelector('.bestiar-bilder'), detail = side.querySelector('.bt-detail');
-  const zu = () => { detail.hidden = true; detail.innerHTML = ''; grid.hidden = false; side.querySelector('.beast-searchbar').hidden = false; };
+  let offen = null; // gerade gezeigte Karte
+  const zu = () => { detail.hidden = true; detail.innerHTML = ''; grid.hidden = false; side.querySelector('.beast-searchbar').hidden = false; const li = offen; offen = null; li?.focus?.(); };
+  // Seb 05.12.: in der Großansicht der Reihe nach weiterklicken (Reihenfolge wie im Raster, Suchfilter gilt)
+  const reihe = () => [...grid.querySelectorAll('li[data-id]')].filter((li) => !li.hidden);
   const auf = (li) => {
-    detail.innerHTML = detailHtml(ui.state.content, li.dataset.id);
+    offen = li;
+    const r = reihe(), i = r.indexOf(li);
+    detail.innerHTML = detailHtml(ui.state.content, li.dataset.id, `${i + 1} / ${r.length}`);
     detail.hidden = false; grid.hidden = true; side.querySelector('.beast-searchbar').hidden = true;
-    detail.querySelector('.bt-zurueck').onclick = (e) => { e.stopPropagation(); zu(); li.focus?.(); };
+    detail.querySelector('.bt-zurueck').onclick = (e) => { e.stopPropagation(); zu(); };
+    detail.querySelectorAll('.bt-vor').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); blaettern(Number(b.dataset.dir)); }; });
     side.scrollTop = 0;
+  };
+  const blaettern = (dir) => {
+    const r = reihe();
+    if (!offen || r.length < 2) return;
+    ui.sfx?.('ui_hover');
+    auf(r[(r.indexOf(offen) + dir + r.length) % r.length]);
+  };
+  // Für titleKey: ←/→ (auch Gamepad) blättert, Esc/B schließt die Großansicht. false = nicht offen.
+  ui.bestiarDetail = (k) => {
+    if (!offen || !detail.isConnected || detail.hidden) return false;
+    if (k === 'escape' || k === 'backspace') zu(); else blaettern(k);
+    return true;
   };
   grid.onclick = (e) => { const li = e.target.closest?.('li[data-id]'); if (li) auf(li); };
   grid.onkeydown = (e) => { const li = e.target.closest?.('li[data-id]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); auf(li); } };

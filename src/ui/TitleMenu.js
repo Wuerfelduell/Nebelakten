@@ -623,6 +623,7 @@ export function titleKey(ui, k) {
   else if (k === 'arrowdown' || k === 's') { const r = raster(1); focusItem(ui, r >= 0 ? r : ui.titleSel + 1); }
   else if (k === 'arrowleft' || k === 'a' || k === 'arrowright' || k === 'd') {
     const dir = k === 'arrowleft' || k === 'a' ? -1 : 1;
+    if (ui.titleView === 'bestiar' && ui.bestiarDetail?.(dir)) return true; // Bestiarium-Großansicht: ←/→ blättert
     const blaettern = ui.galZeige && ui.layer.querySelector('[data-act=galblaettern]'); // Galerie-Großansicht: ←/→ blättert immer
     if (blaettern) ui.titleAct?.(blaettern, dir);
     else if (!(cur?.dataset.lr && ui.titleAct?.(cur, dir))) focusItem(ui, ui.titleSel + dir);
@@ -632,6 +633,7 @@ export function titleKey(ui, k) {
     else { ui.sfx?.('ui_klick'); (ui.titleContinue ?? ui.titleNew)?.(); }
   }
   else if (k === 'n' && ui.modal === 'title' && ui.titleView === 'main') ui.titleNew();
+  else if ((k === 'escape' || k === 'backspace') && ui.titleView === 'bestiar' && ui.bestiarDetail?.(k)) return true;
   else if ((k === 'escape' || k === 'backspace') && ui.titleView !== 'main') { const b = ui.layer.querySelector('[data-act=galzu], [data-act=back]'); if (b) ui.titleAct?.(b); }
   else if (k === 'escape' && ui.modal === 'pause') ui.close();
   else return false;
