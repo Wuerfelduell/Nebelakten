@@ -16,6 +16,7 @@ import { keysListHtml, keysMenuHtml, keysNoticeHtml, keysAct, isCapturing, cance
 import { abortPadCapture } from '../core/PadMap.js';
 import { TITLE_LAYERS, CANAL_TITLE_LAYERS, dmTitleLayers, spielstandUrl, DM_CITIES, P2_LOOKS } from '../world/assets.js';
 import { fotoStart } from './Fotomodus.js';
+import { berichtAktion } from './FehlerberichtUi.js';
 import { notizStart, ptmUmschalten, paketExport } from './PlaytestUi.js';
 import { ptmAn } from '../core/PlaytestModus.js';
 import { esc } from './esc.js';
@@ -96,9 +97,12 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
       ${item('slots', 'Spielstände')}
       ${item('koop', 'Zu zweit spielen')}
       ${item('options', 'Optionen')}
+      ${item('hilfe', 'Hilfe')}
       ${item('extras', 'Extras', { sub: extrasSub(ui) })}
       ${lang()}
     </nav>`;
+  } else if (view === 'hilfe') {
+    body = `<h3 class="tm-head">Hilfe</h3><nav class="tm-menu">${berichtEintraege(item)}${back()}</nav>`;
   } else if (view === 'extras') {
     body = `<h3 class="tm-head">Extras</h3>
       <nav class="tm-menu">
@@ -248,6 +252,12 @@ const PAUSE_PARENT = { anzeige: 'options', erfolge: 'fortschritt', statistik: 'f
 function fortschrittSub(ui) {
   const s = ui.state;
   return [s.erfolgeDefs().length ? 'Erfolge' : '', 'Statistik', CHRONIK_UI.menue[0], abspannVerfuegbar(s) ? 'Abspann' : ''].filter(Boolean).join(' · ');
+}
+
+function berichtEintraege(item) {
+  return `${item('fehlerbericht', 'Fehlerbericht erstellen', { sub: 'Datei für Fehlermeldungen (Steam-Diskussionen oder an den Entwickler)' })}
+    ${item('berichtstand', '<span aria-hidden="true">☑</span> <span>Spielstand mitschicken (hilft beim Nachstellen)</span>', { attrs: 'role="checkbox" aria-checked="true"' })}
+    <div class="tm-notice" data-berichtmeldung role="status" data-no-tr></div>`;
 }
 
 function extrasSub(ui) {
@@ -495,6 +505,17 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     const n = Number(btn.dataset.slot);
     const has = !!slots.find((x) => x.n === n)?.save;
     if (dir && a !== 'vol' && a !== 'lang' && a !== 'wetterfx' && a !== 'lichtstufe' && a !== 'zgstufe' && a !== 'gradstufe' && a !== 'galblaettern') return false;
+    if (a === 'berichtstand') {
+      const an = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(an));
+      btn.querySelector('[aria-hidden]').textContent = an ? '☑' : '☐';
+      return true;
+    }
+    if (a === 'fehlerbericht') {
+      const mitStand = el.querySelector('[data-act="berichtstand"]').getAttribute('aria-checked') === 'true';
+      void berichtAktion(btn, el.querySelector('[data-berichtmeldung]'), ui.berichtErstellen, mitStand);
+      return true;
+    }
     if (extra?.(a, btn)) return true;
     if (ui.modal === 'title' && galerieAct(ui, a, btn, dir, re)) return true;
     if (view === 'keys' && keysAct(ui, a, btn, (o) => re('keys', o))) return true;
@@ -511,7 +532,7 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     else if (a === 'credits') re('credits');
     else if (a === 'erfolge') re('erfolge');
     else if (a === 'bestiar') re('bestiar');
-    else if (a === 'extras') re('extras');
+    else if (a === 'extras' || a === 'hilfe') re(a);
     else if (a === 'galerie') re('galerie');
     else if (a === 'back') re(btn.dataset.back ?? TITLE_PARENT[view] ?? 'main', { focus: view });
     else if (a === 'join') re('join', { focus: 'netjoin' });
@@ -729,7 +750,8 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
       ${abspannVerfuegbar(s) ? item('abspann', ABSPANN_UI.ansehen[0], { sub: ABSPANN_UI.ansehen_sub[0] }) : ''}
       ${item('back', 'Zurück', { cls: 'tm-back' })}`;
   } else if (view === 'hilfe') {
-    menu = `${item('controls', 'Steuerung')}
+    menu = `${berichtEintraege(item)}
+      ${item('controls', 'Steuerung')}
       ${item('lexikon', 'Lexikon', { sub: 'Spielsysteme nachschlagen (im Notizbuch)' })}
       ${item('notiz', 'Playtest-Notiz', { sub: 'Notiz mit Ort, Kapitel und Pfad festhalten, Liste und Export' })}
       ${item('ptmodus', ptmAn() ? 'Playtest-Modus: an' : 'Playtest-Modus: aus', { sub: 'Notiz-Knopf im Bild und Erinnerung nach schweren Kämpfen' })}

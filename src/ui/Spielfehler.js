@@ -2,7 +2,8 @@ import { getLang, tr } from '../core/I18n.js';
 import { ptLaden, ptNeu, ptSpeichern } from '../core/Playtest.js';
 import { ptmAn } from '../core/PlaytestModus.js';
 
-const FEHLER_KEY = 'nebelakten-spielfehler';
+import { FEHLER_KEY } from '../core/Fehlerbericht.js';
+import { berichtAktion } from './FehlerberichtUi.js';
 
 /** Harmlose Browsermeldungen (Größenbeobachter, fremde Skripte/Erweiterungen) lösen keinen Fehlerdialog aus. */
 export function harmloserFehler(fehler, quelle = '') {
@@ -14,8 +15,11 @@ export function harmloserFehler(fehler, quelle = '') {
 }
 
 /** Unabhängig von der Spielszene: funktioniert auch bei stehendem Phaser oder gesperrtem Speicher. */
-export function fehlerMelder({ win, dialog, kontextJetzt, letzterStand }) {
+export function fehlerMelder({ win, dialog, kontextJetzt, letzterStand, berichtSpeichern }) {
   let meldet = false;
+  const knopf = dialog?.querySelector('[data-fehlerbericht]');
+  knopf?.addEventListener('click', () => berichtAktion(knopf, dialog.querySelector('[data-berichtmeldung]'),
+    berichtSpeichern, dialog.querySelector('[data-berichtstand]').checked));
   dialog?.querySelector('[data-neuladen]')?.addEventListener('click', () => win.location.reload());
   // Die Spielsteuerung hört schon in der Capture-Phase auf window (auch Enter und Escape).
   for (const typ of ['keydown', 'keyup']) win.addEventListener(typ, (e) => {
@@ -27,7 +31,11 @@ export function fehlerMelder({ win, dialog, kontextJetzt, letzterStand }) {
     meldet = true;
     try {
       if (dialog) {
-        if (!dialog.open) dialog.showModal();
+        if (!dialog.open) {
+          const status = dialog.querySelector('[data-berichtmeldung]');
+          if (status) status.textContent = '';
+          dialog.showModal();
+        }
         const zeit = letzterStand();
         const text = Number.isFinite(zeit) && zeit > 0
           ? tr('Dein Spiel wurde zuletzt um {0} gespeichert.').replace('{0}', new Date(zeit).toLocaleTimeString(getLang()))

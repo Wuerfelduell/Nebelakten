@@ -82,3 +82,27 @@ test('Harmlose Browsermeldungen öffnen keinen Fehlerdialog', async () => {
   assert.equal(harmloserFehler(new Error('x'), 'chrome-extension://abc/inject.js:1:1'), true);
   assert.equal(harmloserFehler(new TypeError('Cannot read properties of undefined'), 'main.js:1:1'), false);
 });
+
+test('Fehlerdialog speichert bei defekter Szene ohne state und zeigt den wirklichen Dateinamen', async () => {
+  const { berichtSpeichern } = await import('../src/ui/FehlerberichtUi.js');
+  const { optionen, dialog } = aufbau();
+  const knopf = new EventTarget();
+  const status = {};
+  const name = 'nebelakten-fehlerbericht-20261205-1200.json';
+  let inhalt;
+  optionen.win.nebelDesktop = { fehlerberichtSpeichern: async text => { inhalt = JSON.parse(text); return name; } };
+  const elemente = { '[data-fehlerbericht]': knopf, '[data-berichtmeldung]': status, '[data-berichtstand]': { checked: false }, p: {} };
+  dialog.querySelector = s => elemente[s];
+  const defekt = () => { throw Error('Szene fehlt'); };
+  fehlerMelder({ ...optionen, kontextJetzt: defekt, berichtSpeichern: mitSpielstand => berichtSpeichern({
+    win: optionen.win, mitSpielstand, leseUi: defekt, leseRenderer: defekt, leseKontext: defekt,
+  }) })('error', 'Karte fehlt');
+  knopf.dispatchEvent(new Event('click'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(inhalt.fehler[0].meldung, 'Karte fehlt');
+  assert.equal(inhalt.kontext.karte, null);
+  assert.ok(!('spielstand' in inhalt));
+  assert.equal(knopf.disabled, false);
+  assert.ok(status.textContent.startsWith(name));
+  assert.match(status.textContent, /Häng die Datei/);
+});
