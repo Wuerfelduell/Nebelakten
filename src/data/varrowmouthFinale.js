@@ -1,5 +1,5 @@
 /**
- * Kapitel 7, Finale (Seb 2026-12-02, Story-Umbau): Ismay Harrow ist ein verteilter König der Engel (Sequenz 1).
+ * Kapitel 7, Finale (Seb 2026-12-02, Story-Umbau): Ismay Harrow ist eine verteilte Königin der Engel (Sequenz 1).
  *
  * - Akt V: Wer die Schlusszeile vollständig vorliest, schließt das Register und setzt Ismay wieder zusammen. Die Bezeichnung
  *   wächst Zeile für Zeile bis „Königin der Engel, Sequenz 1“. Sie dankt dir, erkennt Starlings Rest und die Formel in dir
