@@ -304,8 +304,9 @@ export function applyRivale(content) {
         ...rest,
         name: rivaleText('gegner', pid, nr),
         // Sequenz 9-5: eigenes Kampfblatt je Pfad (tools/art/rivalen/rivalen.py), ab 4 die Halbgott-Gestalt
-        sheet: seq <= 4 && content.pathways[pid] ? `hg_battle_${pid}` : nr === 2 && RIVALEN2_EIGEN.includes(pid) ? `enemy_rv2_${pid}` : `enemy_rv_${pid}`,
-        ...(seq <= 4 ? {} : { eigenes_blatt: true }), // Codex EY/EZ: eigene Figuren, keine Elite-Rötung
+        sheet: seq <= 4 && content.pathways[pid] ? `hg_battle_${pid}__${nr === 2 ? 'rv2' : 'rv'}` : // Codex HG: eigene Halbgott-Gestalt je Rivale
+           nr === 2 && RIVALEN2_EIGEN.includes(pid) ? `enemy_rv2_${pid}` : `enemy_rv_${pid}`,
+        eigenes_blatt: true, // Codex EY/EZ/HG: eigene Figuren, keine Elite-Rötung
         hp: Math.round(base.hp * f),
         attacks: scale(base.attacks),
         ...(phase2 ? { phase2: { ...phase2, attacks: scale(phase2.attacks) } } : {}),

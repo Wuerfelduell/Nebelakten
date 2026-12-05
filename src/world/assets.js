@@ -3600,6 +3600,8 @@ Object.assign(GEGNER_VARIANTEN, WAECHTER_VARIANTEN);
 /** Gestalt-Kampfblätter je Pfad (tools/art/claude_code/hgb_varianten.py): __vh Halbgott des Vorhofs, __vz Stellvertretung, __s1 Seq-1-Beyonder. */
 export const HGB_VARIANTEN = Object.fromEntries(HG_PATHS.flatMap((p) => ['vh', 'vz', 's1'].map((a) => [`hg_battle_${p}__${a}`, `hg_battle_${p}`])));
 Object.assign(GEGNER_VARIANTEN, HGB_VARIANTEN);
+/** Codex HG (05.12.): Rivalen in Halbgott-Gestalt (Seq 4–1), Raster und Animationen wie hg_battle_<pfad>. */
+for (const p of HG_PATHS) for (const r of ['rv', 'rv2']) GEGNER_VARIANTEN[`hg_battle_${p}__${r}`] = `hg_battle_${p}`;
 /** Gestalt Seq 3/2 (Codex DZ2/EA2): manifest-gestalt3/-2b sind nicht im Ladeformat; das Raster gleicht hg_battle_<pfad>, also dessen Animationen. Ohne das standen die Formen im Kampf starr auf Bild 0. */
 for (const p of HG_PATHS) for (const st of ['s3', 's2']) GEGNER_VARIANTEN[`hg_battle_${p}_${st}`] = `hg_battle_${p}`;
 for (const p of GESTALT_S1) GEGNER_VARIANTEN[`hg_battle_${p}_s1`] = `hg_battle_${p}`;

@@ -157,6 +157,23 @@ export const SKRIPT_SHEETS = {
   vg_cw_tintenschatten_elite: 'enemy_vg_cw_tintenschatten__vg_cw_tintenschatten_elite',
   wachsmann_elite: 'enemy_wachsmann__wachsmann_elite',
   weisslicht_elite: 'enemy_weisslicht__weisslicht_elite',
+  // Codex HF (05.12.): eigene Blätter für Boss-Phasen und Rückkehr-Bosse
+  ph_buergermeister_echo: 'enemy_buergermeister__ph_buergermeister_echo',
+  k3o_gallowmere_phase2: 'enemy_gallowmere__k3o_gallowmere_phase2',
+  k3k_signalbrecher_phase2: 'enemy_k3k_signalbrecher__k3k_signalbrecher_phase2',
+  ph_namenlose_echo: 'enemy_namenlose__ph_namenlose_echo',
+  k3o_unterschicht_phase2: 'enemy_unterschicht__k3o_unterschicht_phase2',
+  k3o_unterschicht_phase3: 'enemy_unterschicht__k3o_unterschicht_phase3',
+  vg_all_boss_landvermesser_phase2: 'enemy_vg_all_boss_landvermesser__vg_all_boss_landvermesser_phase2',
+  vg_all_boss_schlafkutsche_phase2: 'enemy_vg_all_boss_schlafkutsche__vg_all_boss_schlafkutsche_phase2',
+  vg_bh_boss_glasgaertner_phase2: 'enemy_vg_bh_boss_glasgaertner__vg_bh_boss_glasgaertner_phase2',
+  vg_bh_boss_mutterwurzel_phase2: 'enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase2',
+  vg_bh_boss_mutterwurzel_phase3: 'enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase3',
+  vg_bh_boss_waescherei_phase2: 'enemy_vg_bh_boss_waescherei__vg_bh_boss_waescherei_phase2',
+  vg_cw_boss_bleisammler_phase2: 'enemy_vg_cw_boss_bleisammler__vg_cw_boss_bleisammler_phase2',
+  vg_cw_boss_blinder_zusteller_phase2: 'enemy_vg_cw_boss_blinder_zusteller__vg_cw_boss_blinder_zusteller_phase2',
+  vg_cw_boss_nullfundament_phase2: 'enemy_vg_cw_boss_nullfundament__vg_cw_boss_nullfundament_phase2',
+  vg_cw_boss_nullfundament_phase3: 'enemy_vg_cw_boss_nullfundament__vg_cw_boss_nullfundament_phase3',
 };
 
 /**
@@ -198,6 +215,8 @@ export const EIGENE_FIGUREN = new Set([
   'vg_bh_bluetenkopf_elite', 'vg_bh_dampfschwester_elite', 'vg_bh_glasmotte_elite', 'vg_bh_rohrwurm_elite', 'vg_bh_sudtraeger_elite', 'vg_bh_waeschegeist_elite',
   'vg_bh_wurzelgaenger_elite', 'vg_cw_durchschlag_elite', 'vg_cw_leerfracht_elite', 'vg_cw_letternlaeufer_elite', 'vg_cw_registerratte_elite', 'vg_cw_rohrpostwespe_elite',
   'vg_cw_seilbahnwaechter_elite', 'vg_cw_stempelhand_elite', 'vg_cw_tintenschatten_elite', 'wachsmann_elite', 'weisslicht_elite',
+  // Codex HF (05.12.)
+  'ph_buergermeister_echo', 'k3o_gallowmere_phase2', 'k3k_signalbrecher_phase2', 'ph_namenlose_echo', 'k3o_unterschicht_phase2', 'k3o_unterschicht_phase3', 'vg_all_boss_landvermesser_phase2', 'vg_all_boss_schlafkutsche_phase2', 'vg_bh_boss_glasgaertner_phase2', 'vg_bh_boss_mutterwurzel_phase2', 'vg_bh_boss_mutterwurzel_phase3', 'vg_bh_boss_waescherei_phase2', 'vg_cw_boss_bleisammler_phase2', 'vg_cw_boss_blinder_zusteller_phase2', 'vg_cw_boss_nullfundament_phase2', 'vg_cw_boss_nullfundament_phase3',
 ]);
 
 /** Codex EP2: eigene Gilden-Oberhäupter (Seq 3, Heilige in halber Verwandlung) je Pfad, battle/enemy_o3_oberhaupt_<pfad>.png + ui/zug_o3_oberhaupt_<pfad>.png. */
@@ -229,6 +248,8 @@ export const EIGENE_BLAETTER = new Set([
   'enemy_wx_brandt', 'enemy_wx_pfandleiherin',
   ...['bojenbrecher', 'gleispluenderer', 'linsendieb', 'moorhehler', 'pfahlraeuber', 'salzfaelscher', 'torfschneider', 'wattgaenger'].map((n) => `enemy_wxk_${n}`),
   ...['falschgeldpraeger', 'kanalschmuggler', 'laternendieb', 'nachtkraemer'].map((n) => `enemy_wxs_${n}`),
+  // Codex HG (05.12.): Rivalen in Halbgott-Gestalt
+  ...['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'].flatMap((p) => [`hg_battle_${p}__rv`, `hg_battle_${p}__rv2`]),
 ]);
 
 /** Setzt die eigenen Blätter (ganz zuletzt, nach allen Umbauten der Begegnungen). */
