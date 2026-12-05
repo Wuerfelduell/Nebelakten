@@ -250,7 +250,7 @@ export function buildContent({ campaign, quests, cases, maps, dialogues, items =
   applyStadtLeben(content); // Tagesabläufe: Passanten in Kettlegate, Wexmoor, Briarholt, Varrowmouth, Unterstand bei Regen, Gäste in den Schenken (nach allen Kulissen)
   applyChiffren(content); // Minispiel Geheimschrift: ein bis zwei verschlüsselte Zettel je Stadt nahe dem Ankunftsort (nach allen Kulissen und Einwohnern)
   applyEinwohnerGeplauder(content); // mehr Geplauder: Gerede je Tageszeit, Wetter, Taten, Kapitel und Ruf auf den öffentlichen Karten aller Städte
-  applyVmFinale(content); // Seb 2026-12-02: Kapitel-7-Finale (Ismay als verteilter König der Engel, drei Tage, Duell, neue Enden)
+  applyVmFinale(content); // Seb 2026-12-02: Kapitel-7-Finale (Ismay als verteilte Königin der Engel, drei Tage, Duell, neue Enden)
   applyIsmayHinweise(content); // Story-Umbau K7 Teil 2: Spuren auf Ismay in Akt I–IV, Harrow kämpft nicht selbst
   applyStarlingBogen(content); // Seb 2026-11-30: Starling immer eine Stufe voraus (Dunscar-Kampf, Fahrschein am Thron, Beute)
   gateStarlingHinweise(content); // Seb 2026-11-18: Starling-Gerüchte erst im Fall „Finde Starling“ (ganz zuletzt)

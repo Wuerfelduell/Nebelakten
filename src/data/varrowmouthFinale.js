@@ -1,12 +1,12 @@
 /**
- * Kapitel 7, Finale (Seb 2026-12-02, Story-Umbau): Ismay Harrow ist ein verteilter König der Engel (Sequenz 1).
+ * Kapitel 7, Finale (Seb 2026-12-02, Story-Umbau): Ismay Harrow ist eine verteilte Königin der Engel (Sequenz 1).
  *
  * - Akt V: Wer die Schlusszeile vollständig vorliest, schließt das Register und setzt Ismay wieder zusammen. Die Bezeichnung
  *   wächst Zeile für Zeile bis „Königin der Engel, Sequenz 1“. Sie dankt dir, erkennt Starlings Rest und die Formel in dir
  *   („Du brauchst meine Überreste. Ich brauche deine.“) und gibt dir drei Tage.
  * - Die drei Tage (Tams Lotsenkammer): je Tag zwei Vorbereitungen, man schafft bewusst nicht alles. Stadt schützen
  *   (STADT) oder das Duell vorbereiten (KAMPF, ab zwei davon die Schwachstelle im Duell). Jeder Abend verändert die Stadt.
- * - Das Duell am alten Leuchtfeuer: König gegen König, im Koop gemeinsam. Ebbe und Flut stehen still (keine Gezeitenregel).
+ * - Das Duell gegen Ismay am alten Leuchtfeuer, im Koop gemeinsam. Ebbe und Flut stehen still (keine Gezeitenregel).
  *   Sieg: Ismays Rest und das Ende „Der Letzte von uns“ mit dem Schluss-Twist (der Alte hat kein Ritual gegeben).
  *   Niederlage: echtes Ende „Ismay siegt“, sie nimmt Starlings Rest (keine Wiederholung).
  * - Romanze (Seb 2026-12-02): an jedem der drei Tage ein Treffen mit Ismay, es kostet einen Platz. Sie greift trotzdem an,
@@ -17,7 +17,7 @@
  *   die Epiloge greifen sie auf. Die Stadt-Texte hängen an der einzelnen Handlung (geräumte Schlickgassen bleiben leer),
  *   Tams Vorbereitung aus der Akte zählt als halbe Handlung. Jedes Treffen hat eine Frage mit zwei Antworten (ANTWORT),
  *   im zweiten erzählt Ismay, wie sie die Krone schon einmal abgelegt hat (Hintergrund fürs geheime Ende; es hängt an ROMANZE und der Abwehr-Regel).
- * Grafik: Ismays Gestalt aus Codex FJ (enemy_ismay_koenigin); Schlussbilder (FM) noch mit den alten Varrowmouth-Bildern.
+ * Grafik: Ismays Gestalt aus Codex FJ (enemy_ismay_koenigin); die drei Schlussbilder sind in ENDING_IMAGES ihren Enden zugeordnet.
  * Interne Flags behalten wie das ganze Kapitel die Codex-Namen `k6_*`. Englisch: src/i18n/en/vm_finale.json (VM_FINALE_EN).
  */
 import { freieKachel } from './calderwickStory.js';

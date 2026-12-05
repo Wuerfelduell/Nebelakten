@@ -373,13 +373,13 @@ export function varrowmouthPack(f) {
   const tr = dialogues.k6_traeger;
   if (tr && map.vm_registerkeller) {
     const st = tr.nodes.k6_traeger_start;
-    const wer = (n) => ({ text: `Spieler ${n} liest; gemeinsam bestätigen.`, next: `k6_traeger_p${n}`, requires_flags: ['koop_aktiv'], hide_if_flags: [`k6_schliessender_p${n}`, 'k6_done'] });
+    const wer = (n) => ({ text: `Spieler ${n} liest; gemeinsam bestätigen.`, next: `k6_traeger_p${n}`, requires_flags: ['koop_aktiv'], hide_if_flags: [`k6_schliessender_p${n}`, 'k6_enthuellt', 'k6_done'] });
     dialogues.k6_traeger = { ...tr, nodes: { ...tr.nodes,
       k6_traeger_start: { ...st, choices: [wer(1), wer(2), { text: 'Noch offen lassen.' }] },
       k6_traeger_p1: { ...tr.nodes.k6_traeger_p1, clears_flags: ['k6_schliessender_p2'] },
       k6_traeger_p2: { ...tr.nodes.k6_traeger_p2, clears_flags: ['k6_schliessender_p1'] } } };
     map.vm_registerkeller.interactables.push({ id: 'k6_traeger_station', kind: 'dialogue', dialogue: 'k6_traeger', title: 'Wer liest die Schlusszeile?', prompt: 'Wer liest die Schlusszeile?',
-      tile: platz('vm_registerkeller', 'treppe'), visible_if: { requires_flags: ['k6_akt5_done', 'koop_aktiv', 'gezeit_ebbe'], hide_if_flags: ['k6_done'] } });
+      tile: platz('vm_registerkeller', 'treppe'), visible_if: { requires_flags: ['k6_akt5_done', 'koop_aktiv', 'gezeit_ebbe'], hide_if_flags: ['k6_enthuellt', 'k6_done'] } });
   }
   for (const n of Object.values(map)) n.interactables = n.interactables.filter((i) => i.kind !== 'dialogue' || dialogues[i.dialogue]);
 
