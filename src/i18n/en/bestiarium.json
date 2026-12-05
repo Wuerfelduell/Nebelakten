@@ -61,5 +61,8 @@
  "Kartenfigur": "Map sprite",
  "← Zurück": "← Back",
  "‹ Vorheriger": "‹ Previous",
- "Nächster ›": "Next ›"
+ "Nächster ›": "Next ›",
+ "Einpassen": "Fit",
+ "Verkleinern": "Zoom out",
+ "Vergrößern": "Zoom in"
 }

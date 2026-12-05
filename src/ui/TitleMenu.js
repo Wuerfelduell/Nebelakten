@@ -633,7 +633,7 @@ export function titleKey(ui, k) {
     else { ui.sfx?.('ui_klick'); (ui.titleContinue ?? ui.titleNew)?.(); }
   }
   else if (k === 'n' && ui.modal === 'title' && ui.titleView === 'main') ui.titleNew();
-  else if ((k === 'escape' || k === 'backspace') && ui.titleView === 'bestiar' && ui.bestiarDetail?.(k)) return true;
+  else if ((k === 'escape' || k === 'backspace' || k === '+' || k === '=' || k === '-') && ui.titleView === 'bestiar' && ui.bestiarDetail?.(k)) return true;
   else if ((k === 'escape' || k === 'backspace') && ui.titleView !== 'main') { const b = ui.layer.querySelector('[data-act=galzu], [data-act=back]'); if (b) ui.titleAct?.(b); }
   else if (k === 'escape' && ui.modal === 'pause') ui.close();
   else return false;

@@ -2492,7 +2492,12 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .bt-detail { display: flex; flex-direction: column; gap: 0.8em; }
 .bt-detail .bt-kopf { display: flex; gap: 0.8em; align-items: baseline; }
 .bt-detail .bt-blaettern { margin-left: auto; display: flex; gap: 0.6em; align-items: baseline; }
+.bt-detail .bt-kopf { flex-wrap: wrap; }
+.bt-detail .bt-zoom { display: flex; gap: 0.4em; align-items: baseline; }
+.bt-detail .bt-zoomwert { min-width: 4.5em; text-align: center; }
 .bt-detail figure { margin: 0; }
+.bt-detail.bt-gezoomt figure { overflow: auto; max-width: 100%; }
+.bt-detail.bt-gezoomt figure img { max-width: none; cursor: grab; touch-action: none; }
 .bt-detail figcaption { margin-bottom: 0.25em; }
 .bt-detail img { display: block; max-width: 100%; min-height: 4em; image-rendering: pixelated; background: rgba(255, 255, 255, 0.04); }
 .bt-detail .bt-fehlt, .bestiar-bilder .bt-fehlt { width: 7.5em; height: 10em; display: flex; align-items: center; justify-content: center; color: #d66; border: 0.0625em dashed #d66; }
