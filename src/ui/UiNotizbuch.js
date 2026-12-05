@@ -1,6 +1,7 @@
 // Teil der HTML-Oberfläche (Klasse Ui, src/ui/Ui.js): Notizbuch: Aufbau, Suche, Bestiarium, Aufträge, Inventar-Reiter.
 // Die Methoden werden per mixin() auf Ui.prototype übertragen; „this“ ist immer die Ui.
 import { getLang, NAME_MAX, tr } from '../core/I18n.js';
+import { keyName } from '../core/Keymap.js';
 import { TIER_KAMPF } from '../core/Tiere.js';
 import { NEWSPAPERS } from '../data/lore.js';
 import { uiSound, worldSound } from '../core/sounds.js';
@@ -74,7 +75,7 @@ export class UiNotizbuch {
       <div class="feedback">${feedback}</div>
       <div class="actions">
         ${isCase ? `<button class="primary" data-act="combine" ${this.selected.length === 2 ? '' : 'disabled'}>Verknüpfen <span class="key">V</span></button>` : ''}
-        ${isCase && this.state.autoLinkFrei() ? `<button data-act="autocombine" title="Zieht alle Verbindungen, deren Informationen schon im Notizbuch stehen">Auto-Verknüpfen <span class="key" data-pad="A" data-pad-fest>A</span></button>` : ''}
+        ${isCase && this.state.autoLinkFrei() ? `<button data-act="autocombine" title="Zieht alle Verbindungen, deren Informationen schon im Notizbuch stehen">Auto-Verknüpfen <span class="key" data-k="KeyA">${keyName('KeyA')}</span></button>` : ''}
         <button data-act="close">Schließen <span class="key">J</span></button>
       </div>`, 'notebook journal');
     this.notebookTabs = tabs;
