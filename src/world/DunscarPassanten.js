@@ -5,7 +5,7 @@ import { speechBubble } from './WexmoorLife.js';
 import { createCharacterSheet, TILE } from './textures.js';
 import { RASTER } from '../data/dunscarKulisse.js';
 import {
-  DICHTE, FIGUREN, FARBSTICH, PALETTEN, ROLLEN, RICHTUNG, TRATSCH, EREIGNISSE, TAKT, tagesabschnitt, gemurmelFuer,
+  DICHTE, FIGUREN, DSP_FIGUREN, FARBSTICH, PALETTEN, ROLLEN, RICHTUNG, TRATSCH, EREIGNISSE, TAKT, tagesabschnitt, gemurmelFuer,
 } from '../data/dunscarPassanten.js';
 import { CW_FIGUREN, CW_DICHTE, CW_FARBSTICH, CW_ROLLEN, CW_TRATSCH, CW_EREIGNISSE, cwGemurmelFuer } from '../data/calderwickLeben.js';
 import { PVL, PVL_DICHTE, pvlEreignisse, pvlGemurmelFuer, pvlTratsch } from '../data/pfadviertelLeben.js';
@@ -254,7 +254,7 @@ export class DunscarPassanten {
       const alle = (this.def.figuren ?? st.figuren).filter((f) => s.textures.exists(f.sheet));
       const passend = alle.filter((f) => f.rollen.includes(rolle));
       const pool = passend.length ? passend : alle;
-      if (pool.length) return { key: pick(pool).sheet, tint: pick(st.stich) };
+      if (pool.length) { const f = pick(pool); return { key: f.sheet, tint: f.eigen ? 0xffffff : pick(st.stich) }; }
     }
     if (this.pv) { // Gläubige: meist Figuren, die zum Pfad passen, sonst Calderwicker, leicht in der Pfadfarbe
       const eigen = (PVL[this.pv]?.figuren ?? []).filter((k) => s.textures.exists(k));
@@ -262,6 +262,9 @@ export class DunscarPassanten {
       const pool = eigen.length && (Math.random() < 0.65 || !cw.length) ? eigen : cw;
       if (pool.length) return { key: pick(pool), tint: this.pfadStich() };
     }
+    // Codex HC: in Dunscar eigene Straßenleute ohne Farbstich; die alten Leihblätter nur, falls die neuen nicht geladen sind
+    const dsp = this.cw ? [] : DSP_FIGUREN.filter((f) => f.rollen.includes(rolle) && s.textures.exists(f.sheet));
+    if (dsp.length) return { key: pick(dsp).sheet, tint: 0xffffff };
     const blaetter = (this.cw ? CW_FIGUREN : FIGUREN).filter((f) => f.rollen.includes(rolle) && s.textures.exists(f.sheet));
     if (blaetter.length) return { key: pick(blaetter).sheet, tint: pick(this.cw ? CW_FARBSTICH : FARBSTICH) };
     // nur falls keine Lauf-Blätter geladen sind: Arbeitskleidung aus dem Zeichner

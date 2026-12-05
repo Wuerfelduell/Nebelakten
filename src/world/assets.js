@@ -5,6 +5,7 @@
 import { BESTIAR_KARTEN } from './bestiarKarten.js';
 import { VM_GEGNER_NEU, VM_BOSSE_NEU } from '../data/vmBlaetter.js';
 import { SKRIPT_SHEETS, OBERHAUPT_PFADE } from '../data/skriptSheets.js';
+import { DSP_IDS } from '../data/dspIds.js';
 import { PATHWAY_STANDIN } from '../data/sequenzen.js';
 import { KFX_SHEETS } from './SkillFx.js';
 import { BH_DACH_TEXTUREN } from '../data/briarholtKulisse.js';
@@ -1279,13 +1280,7 @@ const BESTIARY_PACK = {};
 export const BESTIARY_FILES = {}; // Seiten ohne Paket-Präfix im Dateinamen (Paket AJ)
 for (const [datei, ids] of Object.entries(BESTIAR_KARTEN)) for (const id of ids) BESTIARY_FILES[id] ??= datei;
 // Seb 05.12.: Gegner ohne eigene Seite, die dasselbe Kampfblatt wie ein Gegner mit Seite tragen, zeigen dessen Seite
-Object.assign(BESTIARY_FILES, {
-  rost_streife: 'X_rost_schlaeger', hs2_starling: 'X_starling_fight', ds_starling: 'X_starling_fight', rivale_jagd_5: 'F_k3k_staubschmuggler',
-  nba_mangelfrau_ziel: 'F_vg_bh_waeschegeist', nba_kurkoffer_ziel: 'F_vg_bh_wurzelgaenger', cwx_cw_gleisfuss_waechter: 'F_vg_cw_registerratte',
-  cwx_cw_setzergasse_waechter: 'F_vg_cw_letternlaeufer', cwx_cw_quittungsmarkt_waechter: 'F_vg_cw_stempelhand',
-  cwx_cw_witwenterrasse_waechter: 'F_vg_cw_durchschlag', cwx_cw_kronenarchiv_waechter: 'F_vg_cw_tintenschatten',
-  nba_namenszeile_ziel: 'F_vg_cw_letternlaeufer', nba_kabinenkasse_ziel: 'F_vg_cw_seilbahnwaechter',
-});
+Object.assign(BESTIARY_FILES, { hs2_starling: 'X_starling_fight' }); // Codex HA (05.12.): die übrigen Leihseiten haben jetzt eigene Karten (bestiarKarten.js)
 export const bestiaryUrl = (id) => (/^(bn_|vme_)/.test(id) ? `${BASE}ui/bestiar/${id}.png` : BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : `${BASE}ui/bestiary/${BESTIARY_PACK[id] ?? (G_MONSTERS[id] ? 'G' : 'F')}_${id}.png`);
 /** Ausrüstung aus Paket F: Items mit 16er- und 32er-Icon unter items/ (Werte kommen mit den Daten). */
 export const F_EQUIPMENT = ['mantel_wolle', 'mantel_gewachst', 'mantel_polizei', 'mantel_samt', 'mantel_flicken', 'mantel_leder', 'mantel_chor',
@@ -3533,6 +3528,11 @@ export const GY_PASSANTEN = [
   ...['fischer', 'netzfrau', 'zollknecht', 'muschelverkaeuferin', 'schauerfrau', 'salzsiederin', 'oberstadt_kaufmann', 'kielwirtin_gast', 'wattlaeufer', 'botenjunge'].map((n) => `vmp_${n}`),
   ...['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'].map((p) => `pvp_glaeubig_${p}`),
 ];
+/** Codex HC (05.12.): eigene Dunscarer Passanten statt eingefärbter Leihblätter. */
+for (const id of DSP_IDS) {
+  SHEETS[`dsp_${id}`] = `characters/dsp_${id}_walk.png`;
+  CHARACTER_SHEETS[`npc_dsp_${id}`] = `dsp_${id}`;
+}
 for (const id of GY_PASSANTEN) {
   SHEETS[id] = `characters/${id}.png`;
   CHARACTER_SHEETS[`npc_${id}`] = id;
@@ -3600,18 +3600,24 @@ Object.assign(GEGNER_VARIANTEN, WAECHTER_VARIANTEN);
 /** Gestalt-Kampfblätter je Pfad (tools/art/claude_code/hgb_varianten.py): __vh Halbgott des Vorhofs, __vz Stellvertretung, __s1 Seq-1-Beyonder. */
 export const HGB_VARIANTEN = Object.fromEntries(HG_PATHS.flatMap((p) => ['vh', 'vz', 's1'].map((a) => [`hg_battle_${p}__${a}`, `hg_battle_${p}`])));
 Object.assign(GEGNER_VARIANTEN, HGB_VARIANTEN);
+/** Codex HG (05.12.): Rivalen in Halbgott-Gestalt (Seq 4–1), Raster und Animationen wie hg_battle_<pfad>. */
+for (const p of HG_PATHS) for (const r of ['rv', 'rv2']) GEGNER_VARIANTEN[`hg_battle_${p}__${r}`] = `hg_battle_${p}`;
 /** Gestalt Seq 3/2 (Codex DZ2/EA2): manifest-gestalt3/-2b sind nicht im Ladeformat; das Raster gleicht hg_battle_<pfad>, also dessen Animationen. Ohne das standen die Formen im Kampf starr auf Bild 0. */
 for (const p of HG_PATHS) for (const st of ['s3', 's2']) GEGNER_VARIANTEN[`hg_battle_${p}_${st}`] = `hg_battle_${p}`;
 for (const p of GESTALT_S1) GEGNER_VARIANTEN[`hg_battle_${p}_s1`] = `hg_battle_${p}`;
 /** Letzte Leihgruppen (tools/art/claude_code/themen_varianten.py): enemy_<basis>__<begegnung>, gesetzt in data/skriptSheets.js. */
 export const THEMEN_VARIANTEN = Object.fromEntries(Object.values(SKRIPT_SHEETS).map((s) => [s, s.split('__')[0]]));
 Object.assign(GEGNER_VARIANTEN, THEMEN_VARIANTEN);
+// Codex HA (05.12.): Variante einer Variante (z. B. enemy_wxk_moorhehler__rivale_jagd_6) nimmt Raster und Animationen des Ursprungsblatts
+for (const [neu, base] of Object.entries(THEMEN_VARIANTEN)) { let b = base; while (GEGNER_VARIANTEN[b] && GEGNER_VARIANTEN[b] !== b) b = GEGNER_VARIANTEN[b]; GEGNER_VARIANTEN[neu] = b; }
 // Kartenfiguren derselben Gegner: characters/<basis>__o3_<pfad>.png neben dem Basisbild
 for (const [neu, base] of Object.entries(O3_VARIANTEN)) {
   const ow = OVERWORLD_SHEETS[base.replace(/^enemy_/, '')];
   if (ow) OVERWORLD_SHEETS[neu.replace(/^enemy_/, '')] = [ow[0].replace(/\.png$/, `__${neu.split('__')[1]}.png`), ow[1], ow[2]];
 }
+const SPAETE_VARIANTEN = []; // Basisblatt wird erst weiter unten angelegt (z. B. enemy_k4s_kg_*, Codex HA)
 for (const [neu, base] of Object.entries(GEGNER_VARIANTEN)) {
+  if (!BATTLE_SHEETS[base]) { SPAETE_VARIANTEN.push([neu, base]); continue; }
   BATTLE_SHEETS[neu] = [`battle/${neu}.png`, ...BATTLE_SHEETS[base].slice(1)];
   if (ANIM_ALIASES[base]) ANIM_ALIASES[neu] = ANIM_ALIASES[base];
   if (BATTLE_SHEET_SCALE[base]) BATTLE_SHEET_SCALE[neu] = BATTLE_SHEET_SCALE[base];
@@ -3901,4 +3907,17 @@ for (const p of OBERHAUPT_PFADE) {
     GEGNER_VARIANTEN[h] = `hg_battle_${p}`;
     ANIM_ALIASES[h] = ANIM_ALIASES[`hg_battle_${p}`];
   }
+}
+// Codex HA (05.12.): Varianten, deren Basisblatt erst spät registriert wird
+for (const [neu, base] of SPAETE_VARIANTEN) {
+  if (!BATTLE_SHEETS[base]) continue;
+  BATTLE_SHEETS[neu] = [`battle/${neu}.png`, ...BATTLE_SHEETS[base].slice(1)];
+  if (ANIM_ALIASES[base]) ANIM_ALIASES[neu] = ANIM_ALIASES[base];
+  if (BATTLE_SHEET_SCALE[base]) BATTLE_SHEET_SCALE[neu] = BATTLE_SHEET_SCALE[base];
+}
+// Codex HD/HE (05.12.): eigene Dialogporträts statt Vorrats-Bildern aus nachtarchiv/nb2/future200 (Id → Porträtdatei der Person)
+export const HD_PORTRAETS = {'kgl_e_laternenanzuender': 'kgl_e_laternenanzuender', 'kgl_e_leichenwaescherin': 'kgl_e_leichenwaescherin', 'kgl_e_kutscher': 'kgl_e_kutscher', 'kgl_e_nachtwaechter': 'kgl_e_nachtwaechter', 'nba_rattenschwaenze_geber': 'nba_rattenschwaenze_geber', 'kgl_e_uhrlehrling': 'kgl_e_uhrlehrling', 'nba_ratsakte_geber': 'nba_ratsakte_geber', 'nba_schreiber_geber': 'nba_schreiber_geber', 'dsz_flickerin': 'dsz_flickerin', 'dsz_brenner': 'dsz_brenner', 'dsz_aschenleserin': 'dsz_aschenleserin', 'dsz_glasblaeserin': 'dsz_glasblaeserin', 'dsz_stellwerker': 'dsz_stellwerker', 'dsz_telegrafistin': 'dsz_telegrafistin', 'dsz_rangierer': 'dsz_rangierer', 'dsz_apotheker': 'dsz_apotheker', 'ds_ok_endbahnhof': 'ds_ok_endbahnhof', 'ds_ok_schwellenring': 'ds_ok_schwellenring', 'ds_ok_arbeiterbogen': 'ds_ok_arbeiterbogen', 'ds_ok_kalkmarkt': 'ds_ok_kalkmarkt', 'nba_prediger_geber': 'nba_prediger_geber', 'dsg_heizer': 'dsg_heizer', 'dsg_naeherin': 'dsg_naeherin', 'dsa_apothekerin': 'dsa_apothekerin', 'dsa_lehrling': 'dsa_lehrling', 'cwn_aufzugswaerter': 'cwn_aufzugswaerter', 'cwn_e_bote': 'cwn_e_bote', 'cwn_e_laternenwart': 'cwn_e_laternenwart', 'cwn_e_griffmacherin': 'cwn_e_griffmacherin', 'cwn_e_nachtsetzer': 'cwn_e_nachtsetzer', 'nba_namenszeile_geber': 'nba_namenszeile_geber', 'cwo_marktstand': 'cwo_marktstand', 'cwn_e_marktfrau': 'cwn_e_marktfrau', 'cwz_tuersteherin': 'cwz_tuersteherin', 'cwn_e_fensterputzerin': 'cwn_e_fensterputzerin', 'nba_kapseln_geber': 'nba_kapseln_geber', 'cwn_e_waescherin': 'cwn_e_waescherin', 'cwn_e_archivdienerin': 'cwn_e_archivdienerin', 'nba_witwentinte_geber': 'nba_witwentinte_geber', 'cwz_bleisetzer': 'cwz_bleisetzer', 'cwz_waffenwart': 'cwz_waffenwart', 'cwz_schneiderin': 'cwz_schneiderin', 'cwz_kesselflicker': 'cwz_kesselflicker', 'cwz_letternfrau': 'cwz_letternfrau', 'cwz_pfandmeister': 'cwz_pfandmeister', 'cwz_schaetzerin': 'cwz_schaetzerin', 'cwz_kassenwart': 'cwz_kassenwart', 'cwz_sammlerin': 'cwz_sammlerin', 'cwz_aschehaendler': 'cwz_aschehaendler', 'bhn_e_bote': 'bhn_e_bote', 'bhn_e_naeherin': 'bhn_e_naeherin', 'nba_postkarten_geber': 'nba_postkarten_geber', 'bhn_e_koechin': 'bhn_e_koechin', 'vme_schauermann': 'vme_schauermann', 'nba_ladung_geber': 'vme_schauermann', 'vme_fischer': 'vme_fischer', 'nba_lampenoel_geber': 'vme_fischer', 'vme_netzflickerin': 'vme_netzflickerin', 'nba_netz_geber': 'vme_netzflickerin', 'vme_schlicklaeuferin': 'vme_schlicklaeuferin', 'nba_botschaften_geber': 'vme_schlicklaeuferin', 'vme_wrackgaenger': 'vme_wrackgaenger', 'nba_galion_geber': 'vme_wrackgaenger', 'vme_muschelsammlerin': 'vme_muschelsammlerin', 'nba_muschel_geber': 'vme_muschelsammlerin', 'vme_pegelwaerter': 'vme_pegelwaerter', 'vme_registerschreiber': 'vme_registerschreiber'};
+for (const [id, person] of Object.entries(HD_PORTRAETS)) {
+  PORTRAITS[id] = `${person}_emotions.png`;
+  delete NB2_PORTRAETS[id]; delete NA_PORTRAETS[id]; delete CW_VORRAT_PORTRAETS[id]; // Vorrats-Bild ist ersetzt
 }
