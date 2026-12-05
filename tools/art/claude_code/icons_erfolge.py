@@ -2,12 +2,12 @@
 
 Aufruf (im Repo-Wurzelordner):
   python3 tools/art/claude_code/icons_erfolge.py            -> public/sprites/ui/erfolge2_icons.png (+ _offen, + _32)
-  python3 tools/art/claude_code/icons_erfolge.py --steam DIR -> zusätzlich je Erfolg DIR/<API>.png und DIR/<API>_offen.png in 64x64
+  python3 tools/art/claude_code/icons_erfolge.py --steam DIR -> zusätzlich je Erfolg DIR/<API>.png und DIR/<API>_offen.png in 256x256
 
 Reihenfolge = Reihenfolge in src/data/erfolge.js (per node gelesen); 8 Spalten.
 """
-import json, os, subprocess, sys
-from PIL import Image
+import argparse, json, os, subprocess, sys
+from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 from formen import Teile, M
 
@@ -246,6 +246,11 @@ def ids():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--steam', metavar='DIR')
+    parser.add_argument('--steam-groesse', type=int, choices=(64, 128, 256), default=256)
+    parser.add_argument('--uebersicht', metavar='PNG', help='Vergleichstafel mit beiden Zuständen')
+    args = parser.parse_args()
     liste = ids()
     bed = json.load(open(os.path.join(ROOT, 'src', 'data', 'packs', 'erfolge', 'bedingungen.json')))
     alt16 = Image.open(os.path.join(UI, 'erfolge_icons.png')).convert('RGBA')
@@ -272,14 +277,28 @@ def main():
     a16.save(os.path.join(UI, 'erfolge2_icons.png'))
     offen(a16).save(os.path.join(UI, 'erfolge2_icons_offen.png'))
     a32.save(os.path.join(UI, 'erfolge2_icons_32.png'))
-    if '--steam' in sys.argv:
-        d = sys.argv[sys.argv.index('--steam') + 1]
-        os.makedirs(d, exist_ok=True)
-        for api, im in einzel.items():
-            big = im.resize((64, 64), Image.NEAREST)
-            bg = Image.new('RGBA', (64, 64), (26, 28, 44, 255))
-            Image.alpha_composite(bg, big).save(os.path.join(d, f'{api}.png'))
-            Image.alpha_composite(bg, offen(big)).save(os.path.join(d, f'{api}_offen.png'))
+    if args.steam:
+        os.makedirs(args.steam, exist_ok=True)
+    if args.uebersicht:
+        spalten = 4
+        tafel = Image.new('RGB', (spalten * 250, 36 + ((len(liste) + spalten - 1) // spalten) * 94), (34, 37, 51))
+        stift = ImageDraw.Draw(tafel)
+        stift.text((12, 10), 'Steam-Erfolge  |  links erreicht  /  rechts gesperrt', fill='white')
+    if args.steam or args.uebersicht:
+        for i, (api, im) in enumerate(einzel.items()):
+            x, y = 12 + i % 4 * 250, 36 + i // 4 * 94
+            for j, (suffix, motiv) in enumerate([('', im), ('_offen', offen(im))]):
+                grund = Image.new('RGBA', motiv.size, (26, 28, 44, 255))
+                symbol = Image.alpha_composite(grund, motiv).convert('RGB')
+                if args.steam:
+                    symbol.resize((args.steam_groesse,) * 2, Image.Resampling.NEAREST).save(
+                        os.path.join(args.steam, f'{api}{suffix}.png'))
+                if args.uebersicht:
+                    tafel.paste(symbol.resize((64, 64), Image.Resampling.NEAREST), (x + j * 70, y))
+            if args.uebersicht:
+                stift.text((x, y + 66), api, fill=(226, 225, 214))
+        if args.uebersicht:
+            tafel.save(args.uebersicht, optimize=True)
     print(len(liste), 'Erfolge,', len(NEU), 'neu gezeichnet')
 
 

@@ -19,7 +19,25 @@ function verbinden(laden, appId, namen, warn = console.warn) {
       return client.achievement.isActivated(api) || client.achievement.activate(api);
     } catch { return false; } // Fehlende Steamworks-Definitionen dürfen das Spiel nie stoppen.
   }
+  const schluessel = ['kapitel', 'ort', 'fall', 'spieler', 'steam_player_group', 'steam_player_group_size', 'steam_display'];
+  const gesetzt = new Map();
+  function presence(werte) {
+    if (!client?.localplayer?.setRichPresence || !werte || typeof werte !== 'object' || Array.isArray(werte)) return false;
+    if (!Object.hasOwn(werte, 'steam_display') || !Object.entries(werte).every(([k, v]) =>
+      schluessel.includes(k) && typeof v === 'string' && v.length > 0 && v.length <= 60 && !/[\x00-\x1f\x7f]/.test(v))) return false;
+    try {
+      // Der Aufruf liefert void. Fehlende Schlüssel löschen, dann den Anzeigetoken umstellen.
+      for (const k of schluessel) {
+        const v = Object.hasOwn(werte, k) ? werte[k] : null;
+        if ((gesetzt.get(k) ?? null) === v) continue;
+        client.localplayer.setRichPresence(k, v);
+        gesetzt.set(k, v);
+      }
+      return true;
+    } catch { return false; }
+  }
   return {
+    presence,
     aktiv: !!client,
     istDeck,
     unlock,

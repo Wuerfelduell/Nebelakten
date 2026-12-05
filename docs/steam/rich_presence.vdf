@@ -1,0 +1,47 @@
+"lang"
+{
+    "english"
+    {
+        "tokens"
+        {
+            "#Hauptmenue" "In the main menu"
+            "#Erkunden" "Chapter %kapitel% · %ort% · Case %fall%"
+            "#Fallakte" "Chapter %kapitel% · %ort% · {#Akte_%fall%}"
+            "#Unterwegs" "Chapter %kapitel% · %ort%"
+            "#Kapitel" "Chapter %kapitel%"
+            "#Kampf" "In combat"
+            "#KoopLokal" "Local co-op with %spieler% players"
+            "#KoopOnline" "Online co-op with %spieler% players"
+            "#Akte_kapitel2" "The Moor City"
+            "#Akte_k2a_tinte" "The Telegraphist's Ink"
+            "#Akte_k2a_bittere_mittel" "Bitter Remedies"
+            "#Akte_k2a_hafenrecht" "Harbour Law"
+            "#Akte_k2a_letztes_bild" "The Last Painting"
+            "#Akte_kapitel3" "Revenge on Starling"
+            "#Akte_k3_nachtzug" "The Last Train to Dunscar"
+            "#Akte_kapitel3_starling" "Find Starling"
+        }
+    }
+    "german"
+    {
+        "tokens"
+        {
+            "#Hauptmenue" "Im Hauptmenü"
+            "#Erkunden" "Kapitel %kapitel% · %ort% · Fall %fall%"
+            "#Fallakte" "Kapitel %kapitel% · %ort% · {#Akte_%fall%}"
+            "#Unterwegs" "Kapitel %kapitel% · %ort%"
+            "#Kapitel" "Kapitel %kapitel%"
+            "#Kampf" "Im Kampf"
+            "#KoopLokal" "Lokaler Koop mit %spieler% Spielern"
+            "#KoopOnline" "Online-Koop mit %spieler% Spielern"
+            "#Akte_kapitel2" "Die Moorstadt"
+            "#Akte_k2a_tinte" "Die Tinte des Telegrafisten"
+            "#Akte_k2a_bittere_mittel" "Bittere Mittel"
+            "#Akte_k2a_hafenrecht" "Hafenrecht"
+            "#Akte_k2a_letztes_bild" "Das letzte Bild"
+            "#Akte_kapitel3" "Rache an Starling"
+            "#Akte_k3_nachtzug" "Der letzte Zug nach Dunscar"
+            "#Akte_kapitel3_starling" "Finde Starling"
+        }
+    }
+}
