@@ -27,6 +27,8 @@ const proxy = startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, los
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: shots ? 2 : 1 });
 await ctx.addInitScript(() => {
+  // Jeder TURN-Kandidat muss durch den lokalen Verlustproxy laufen.
+  localStorage.setItem('nebelakten_turn_url', 'data:application/json,[]');
   localStorage.setItem('nebelakten_turn', JSON.stringify({ urls: 'turn:127.0.0.1:3479?transport=udp', username: 'nebel', credential: 'akten' }));
   localStorage.setItem('nebelakten_relay', '1');
 });

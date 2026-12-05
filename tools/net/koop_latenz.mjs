@@ -168,7 +168,8 @@ async function pingprobe(host) {
     };
     try {
       for (let i = 0; i < 16; i++) {
-        const ui = { ...h.lastUi, t: 'ui' };
+        const { html, cls, rev, scope } = h.lastUi;
+        const ui = { t: 'ui', html, cls, rev, scope };
         for (let n = 0; n < 8; n++) h.send(ui);
         for (const weg of i % 2 ? [0, 1] : [1, 0]) {
           const start = performance.now(), ts = start + (weg + 1) / 100;
@@ -284,7 +285,7 @@ async function versuch(kampf) {
         const h = ui.netHost, send = h.send;
         h.send = msg => {
           const ok = send(msg);
-          if (ok && msg.t === 'ui') window.__bytes.push(new TextEncoder().encode(ui.root.innerHTML).length);
+          if (ok && (msg.t === 'ui' || msg.t === 'ut')) window.__bytes.push(new TextEncoder().encode(ui.root.innerHTML).length);
           return ok;
         };
       } else {

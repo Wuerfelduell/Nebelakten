@@ -1,3 +1,5 @@
+import { gueltigeTeile } from './UiTeile.js';
+
 // Geordneter Koop-Kanal: Gastbefehle passen in ein Paket, nur das Host-Bild braucht Fragmente.
 const CHUNK = 16000;
 const MAX_PARTS = 512;
@@ -8,6 +10,7 @@ const NUMPAD_KEYS = new Set(['Enter', 'Home', 'End', 'PageUp', 'PageDown', 'Arro
 
 const fields = Object.fromEntries(Object.entries({
   k: ['code', 'd', 'key', 'scope'], c: ['path', 'rev', 'fx', 'fy'], v: ['path', 'rev', 'value', 'submit'],
+  ut: ['i', 'base', 'rev', 'teile'], teilbereit: [], vollstand: [],
   ui: ['html', 'cls', 'rev', 'scope'], gast: ['a'], ping: ['ts'], pong: ['ts'], hidden: ['v'], bye: [], rj: ['s'],
   part: ['id', 'n', 'i', 's'],
 }).map(([type, keys]) => [type, new Set(['t', ...(type === 'part' ? [] : ['seq']), ...keys])]));
@@ -25,11 +28,16 @@ function hasKnownFields(m) {
 
 function validMessage(m, source) {
   if (!hasKnownFields(m)) return false;
+  if (source === 'ping' && m.t !== 'ping' && m.t !== 'pong') return false;
   const fromHost = source === 'host';
   const legacy = source === 'altgast';
   switch (m.t) {
     case 'ping':
     case 'pong': return Number.isFinite(m.ts) && m.ts >= 0 && m.ts <= Number.MAX_SAFE_INTEGER;
+    case 'teilbereit':
+    case 'vollstand': return source === 'gast';
+    case 'ut': return fromHost && revision(m.base) && revision(m.rev) && m.rev > m.base &&
+      Number.isInteger(m.i) && m.i >= 0 && m.i < 65536 && gueltigeTeile(m.teile);
     case 'bye': return true;
     case 'hidden': return typeof m.v === 'boolean';
     case 'ui': return fromHost && typeof m.html === 'string' && typeof m.cls === 'string' && m.cls.length <= 1024 &&

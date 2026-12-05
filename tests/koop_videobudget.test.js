@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { videoBudget, RELAY_BITRATE } from '../src/net/Spielbild.js';
+import { teileNachricht, leseTeil } from '../src/net/UiTeile.js';
+import { wireChannel } from '../src/net/Datenkanal.js';
+
+test('Ein Wegwechsel während der direkten Freigabe setzt das TURN-Limit zuletzt', async () => {
+  const ice = new EventTarget();
+  let typ = 'host';
+  ice.getSelectedCandidatePair = () => ({ local: { type: 'host' }, remote: { type: typ } });
+  let freigeben;
+  const raten = [];
+  const sender = {
+    transport: { iceTransport: ice },
+    getParameters: () => ({ encodings: [{}] }),
+    async setParameters(p) {
+      raten.push(p.encodings[0].maxBitrate);
+      if (raten.length === 1) await new Promise(resolve => { freigeben = resolve; });
+    },
+  };
+  const budget = videoBudget(sender);
+  typ = 'relay';
+  ice.dispatchEvent(new Event('selectedcandidatepairchange'));
+  freigeben();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(raten, [4000000, RELAY_BITRATE]);
+  budget.stop();
+  typ = 'host';
+  ice.dispatchEvent(new Event('selectedcandidatepairchange'));
+  assert.equal(raten.length, 2);
+});
+
+test('Über den ungeordneten Kanal kommen nur gültige Ping- und Pong-Nachrichten an', () => {
+  const kanal = {}, empfangen = [];
+  wireChannel(kanal, m => empfangen.push(m.t), { source: 'ping' });
+  const nachricht = m => kanal.onmessage({ data: JSON.stringify(m) });
+  nachricht({ t: 'bye', seq: 1 });
+  nachricht({ t: 'ping', ts: 12, seq: 2 });
+  nachricht({ t: 'pong', ts: 13, seq: 3 });
+  nachricht({ t: 'ping', ts: '13', seq: 4 });
+  nachricht({ t: 'pong', ts: 12, seq: 1 });
+  assert.deepEqual(empfangen, ['ping', 'pong']);
+});
+
+test('Ein Ebenenwechsel rekonstruiert den vollständigen Stand und begrenzt Kopierverweise', () => {
+  const alt = '<div>' + '<b>Eintrag</b>'.repeat(200) + '</div>';
+  const neu = '<div>' + '<b class="sel">Neu</b>' + '<b>Eintrag</b>'.repeat(198) + '<i>Ende</i></div>';
+  const m = teileNachricht(['<p/>', alt], ['<p/>', neu], 12, 11);
+  assert.equal(m.i, 1);
+  assert.equal(leseTeil(alt, m.teile), neu);
+  assert.equal(teileNachricht(['a', alt], ['b', neu], 12, 11), null);
+  assert.equal(leseTeil(alt, [[0, 100], [0, 100]]), null);
+  assert.equal(leseTeil(alt, [[alt.length, 20]]), null);
+});

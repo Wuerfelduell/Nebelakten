@@ -105,3 +105,9 @@ Nachweis (`proof` in `join`) wieder an; jeder andere hört „voll“, auch mit 
 - Gast geht regulär: Der Raum bekommt sofort einen **neuen Code**, der alte Treffpunkt meldet „geschlossen“.
 - Gast kommt nach einem Abriss nicht zurück: nach Wiederverbindungsfrist + 15 s ebenfalls neuer Code.
 - Ältere Gäste ohne Nachweis treten normal bei, kommen nach einem Abriss aber nicht mehr in denselben Raum.
+
+### Video-Diagnose beim Gast
+
+Mit `localStorage.nebelakten_netdiag = '1'` in der Entwicklerkonsole ergänzt die Qualitätsanzeige Auflösung, decodierte Bilder pro Sekunde, den mittleren Jitterpuffer in Millisekunden, ankommende Video-Mbit/s und Codec. Die Werte beziehen sich auf das letzte Messintervall. Mit `localStorage.removeItem('nebelakten_netdiag')` verschwindet der Zusatz beim nächsten Update.
+
+Neue Gäste bestätigen den Empfang von UI-Teilständen. Ändert sich nur eine oberste Ebene, überträgt der Host die neuen Textstücke sowie Verweise auf die vorherige Revision. Der Gast prüft die Grenzen, filtert das HTML und passt diese Ebene an. Ein anderer Eingabekontext, mehrere geänderte Ebenen oder eine fehlende Basis lösen einen Vollstand aus. Ältere Gäste erhalten das bisherige Protokoll.
