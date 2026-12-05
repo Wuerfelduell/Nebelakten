@@ -288,4 +288,10 @@ export const BESTIAR_KARTEN = {
   gr_vme_salzkruste_elite: ['nba_sarg_ziel'],
   gr_vme_tauwerk_elite: ['nba_netz_ziel'],
   gr_wrackmutter_neu: ['wrackmutter'],
+  // Codex GX Block 2 (05.12.): Varrowmouth-Eliten und Nebelseite. Block 1 (Ritualwächter) nicht eingebaut: Figuren weichen vom Kampfblatt ab.
+  gx_vme_zollgeist_elite: ['vme_zollgeist_elite'],
+  gx_vme_pegelknecht_elite: ['vme_pegelknecht_elite'],
+  gx_nsw_umrissgaenger: ['nsw_umrissgaenger_kettlegate', 'nsw_umrissgaenger_wexmoor', 'nsw_umrissgaenger_dunscar'],
+  gx_nsw_lampenfresser: ['nsw_lampenfresser_kettlegate', 'nsw_lampenfresser_wexmoor', 'nsw_lampenfresser_dunscar'],
+  gx_nsw_rueckwaertsgeher: ['nsw_rueckwaertsgeher_kettlegate', 'nsw_rueckwaertsgeher_wexmoor', 'nsw_rueckwaertsgeher_dunscar'],
 };
