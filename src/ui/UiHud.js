@@ -142,7 +142,7 @@ export class UiHud {
   tippHtml(t) {
     const zeile = (cls, text) => (text ? `<div class="et-bed ${cls}">${esc(text)}</div>` : '');
     return `<b class="et-titel">${esc(t.titel)}</b><p class="et-text">${esc(t.text)}</p>
-      ${zeile('kb-only', t.tasten)}${zeile('pad-only', t.pad)}${zeile('touch-only', t.touch)}
+      ${zeile('kb-only', t.tasten)}${t.pad ? `<div class="et-bed pad-only" data-pad-text data-pad-fest="A LB RB">${esc(t.pad)}</div>` : ''}${zeile('touch-only', t.touch)}
       <div class="et-knoepfe"><button data-tipp="ok">Verstanden</button><button data-tipp="aus" class="muted">Tipps aus</button></div>`;
   }
 

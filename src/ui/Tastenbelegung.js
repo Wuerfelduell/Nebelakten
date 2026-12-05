@@ -1,6 +1,7 @@
 import { KEY_ACTIONS, bindingOf, keyName, setBinding, resetBindings, conflicts, captureNextKey, cancelCapture as cancelKeyCapture, isCapturing as isKeyCapturing, hasCustomKeys } from '../core/Keymap.js';
-import { PAD_ROLES, PAD_NAMES, padBindingOf, setPadBinding, resetPad, padConflicts, hasCustomPad, capturePad, cancelPadCapture, isPadCapturing } from '../core/PadMap.js';
+import { PAD_ROLES, PAD_NAMES, padLabel, knopfName, symbolWahl, waehleSatz, aktiverSatz, padBindingOf, setPadBinding, resetPad, padConflicts, hasCustomPad, capturePad, cancelPadCapture, isPadCapturing } from '../core/PadMap.js';
 import { getLang } from '../core/I18n.js';
+import { SATZNAMEN } from '../core/PadSymbole.js';
 import { esc } from './esc.js';
 
 /**
@@ -45,7 +46,7 @@ export function keysListHtml(capturing = null) {
       const wait = capturing === `pad${p}:${r.btn}`;
       return `<button class="tm-item tk-row tk-pad${wait ? ' tk-wait' : ''}${dup.has(r.btn) ? ' tk-dup' : ''}" data-act="padbind" data-pbind="${p}:${r.btn}">
       <span class="tm-flame"></span><span class="tk-name"><span class="tm-label">${esc(r.label)}</span>${r.sub ? `<small class="tm-sub">${esc(r.sub)}</small>` : ''}</span>
-      ${wait ? '<span class="tk-key tk-press">Knopf drücken …</span>' : `<span class="key tk-key${btn !== r.btn ? ' tk-changed' : ''}" data-k="-" data-no-tr>${esc(PAD_NAMES[btn] ?? `#${btn}`)}</span>`}</button>`;
+      ${wait ? '<span class="tk-key tk-press">Knopf drücken …</span>' : `<span class="key tk-key${btn !== r.btn ? ' tk-changed' : ''}" data-pad="${PAD_NAMES[r.btn]}" data-pp="${p}" data-no-tr>${esc(padLabel(p, r.btn))}</span>`}</button>`;
     }).join('');
   };
   return `<div class="tk-list">
@@ -54,15 +55,22 @@ export function keysListHtml(capturing = null) {
     <p class="pm-lead muted tm-small">Fest: <span class="key" data-k="-">Esc</span> Menü · <span class="key" data-k="-">Tab</span> Notizbuch · <span class="key" data-k="-">1</span>–<span class="key" data-k="-">9</span> Auswahl und Welt-Fähigkeiten (Spieler 2 Ziffernblock).</p>
     <h4 class="tk-head">Gamepad · Spieler 1</h4>${padRows(1)}
     <h4 class="tk-head">Gamepad · Spieler 2</h4>${padRows(2)}
-    <p class="pm-lead muted tm-small">Gamepad fest: <span class="key" data-k="-">Start</span> Menü · Steuerkreuz und Sticks laufen und wählen. In Menüs und im Notizbuch: <span class="key" data-k="-">A</span> bestätigen · <span class="key" data-k="-">B</span> zurück. Allein steuert jedes Gamepad Spieler 1, zu zweit mit einem Gamepad gilt die Belegung von Spieler 2. Online spielt der Gast mit der Standardbelegung. Das Handy bleibt wie es ist.</p>
+    <p class="pm-lead muted tm-small">Gamepad fest: <span class="key" data-pad="Start" data-pad-fest>Start</span> Menü · Steuerkreuz und Sticks laufen und wählen. In Menüs und im Notizbuch: <span class="key" data-pad="A" data-pad-fest>A</span> bestätigen · <span class="key" data-pad="B" data-pad-fest>B</span> zurück. Allein steuert jedes Gamepad Spieler 1, zu zweit mit einem Gamepad gilt die Belegung von Spieler 2. Online spielt der Gast mit der Standardbelegung. Das Handy bleibt wie es ist.</p>
   </div>`;
 }
 
-/** Linke Spalte: Zurücksetzen und Zurück. item = Menüpunkt-Baukasten des jeweiligen Menüs. */
+/** Die Handwahl ist auch in der Steuerungsübersicht erreichbar. */
+export function symbolItem(item) {
+  const modus = symbolWahl() === 'auto' ? '<span>Automatisch</span> · ' : '';
+  const aktiv = `<span class="key" data-pad-satz data-no-tr>${SATZNAMEN[aktiverSatz()]}</span>`;
+  return item('padsymbole', 'Knopfsymbole', { sub: modus + aktiv, cls: 'no-touch' });
+}
+
 export function keysMenuHtml(item) {
-  return `${item('keyreset1', 'Spieler 1 zurücksetzen')}
+  return `${symbolItem(item)}
+    ${item('keyreset1', 'Spieler 1 zurücksetzen')}
     ${item('keyreset2', 'Spieler 2 zurücksetzen')}
-    ${hasCustomPad() ? item('padreset', 'Gamepad zurücksetzen', { sub: 'Beide Spieler wieder A, B, X, Y wie am Anfang' }) : ''}
+    ${hasCustomPad() ? item('padreset', 'Gamepad zurücksetzen', { sub: 'Standardbelegung für beide Spieler' }) : ''}
     ${hasCustomKeys() || hasCustomPad() ? item('keyresetall', 'Alles zurücksetzen', { sub: 'Alle Tasten und Knöpfe wie am Anfang' }) : ''}
     ${item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' })}`;
 }
@@ -78,6 +86,12 @@ export function keysNoticeHtml(notice) {
  * Gibt true zurück, wenn die Aktion hierher gehörte.
  */
 export function keysAct(ui, a, btn, re) {
+  if (a === 'padsymbole') {
+    const werte = ['auto', ...Object.keys(SATZNAMEN)];
+    waehleSatz(werte[(werte.indexOf(symbolWahl()) + 1) % werte.length]);
+    re({ focus: a });
+    return true;
+  }
   if (a === 'bind') {
     const id = btn.dataset.bind;
     const act = KEY_ACTIONS.find((x) => x.id === id);
@@ -110,18 +124,18 @@ export function keysAct(ui, a, btn, re) {
     cancelKeyCapture();
     const sel = [...ui.layer.querySelectorAll('.tm-item')].indexOf(btn);
     const label = en() ? (PAD_ROLE_EN[role] ?? r.label) : r.label;
-    const prompt = en() ? `Press the new gamepad button for “${label}” (Player ${p}). Start or Esc cancels.` : `Neuen Gamepad-Knopf für „${label}“ (Spieler ${p}) drücken. Start oder Esc bricht ab.`;
+    const prompt = en() ? `Press the new gamepad button for “${label}” (Player ${p}). ${knopfName(9)} or Esc cancels.` : `Neuen Gamepad-Knopf für „${label}“ (Spieler ${p}) drücken. ${knopfName(9)} oder Esc bricht ab.`;
     re({ capturing: `pad${p}:${role}`, sel, notice: prompt });
     capturePad((b) => {
       if (b === null || b === undefined) { re({ sel, notice: en() ? 'Cancelled, nothing changed.' : 'Abgebrochen, nichts geändert.' }); return; }
       const old = padBindingOf(p, role);
       const res = setPadBinding(p, role, b);
-      const name = PAD_NAMES[b] ?? `#${b}`;
+      const name = knopfName(b);
       let notice;
       if (res.fixed) notice = en() ? `${name} is reserved (menu or D-pad). Pick another button.` : `${name} ist fest belegt (Menü oder Steuerkreuz). Bitte einen anderen Knopf wählen.`;
       else if (res.swapped) {
         const o = en() ? (PAD_ROLE_EN[res.swapped.btn] ?? res.swapped.label) : res.swapped.label;
-        notice = en() ? `Warning: ${name} was already “${o}”. Swapped: that is now on ${PAD_NAMES[old]}.` : `Achtung: ${name} war schon „${o}“. Getauscht: das liegt jetzt auf ${PAD_NAMES[old]}.`;
+        notice = en() ? `Warning: ${name} was already “${o}”. Swapped: that is now on ${knopfName(old)}.` : `Achtung: ${name} war schon „${o}“. Getauscht: das liegt jetzt auf ${knopfName(old)}.`;
       } else notice = en() ? `Saved: “${label}” (Player ${p}) is now on ${name}.` : `Gespeichert: „${label}“ (Spieler ${p}) liegt jetzt auf ${name}.`;
       ui.sfx?.(res.fixed || res.swapped ? 'ui_fehler' : 'ui_klick');
       re({ sel, notice });

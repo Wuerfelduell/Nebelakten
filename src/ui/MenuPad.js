@@ -14,6 +14,7 @@
 //  - Welt: Start öffnet das Pausenmenü.
 // Kampf und Welt-Steuerung von Spieler 2 laufen weiter über Phaser (CombatScene/WorldScene), der Fotomodus liest das
 // Gamepad selbst (Fotomodus.js), der Online-Gast schickt sein Gamepad zum Host (net/Online.js).
+import { padAnzeige } from '../core/PadAnzeige.js';
 import { titleKey } from './TitleMenu.js';
 import { isCapturing, abortCapture } from '../core/Keymap.js';
 import { isPadCapturing, padCaptureInput } from '../core/PadMap.js';
@@ -73,6 +74,7 @@ const SIMPLE = new Set(['abspann', 'message', 'ending', 'zwischenszene', 'bosssz
 /** Startet die Gamepad-Schleife für die Oberfläche (einmal, nur die ganze Oberfläche, keine Splitscreen-Hälfte). */
 export function startMenuPad(ui) {
   if (ui.isHalf || ui.menuPadLoop || typeof navigator === 'undefined' || !navigator.getGamepads || typeof requestAnimationFrame === 'undefined') return;
+  const anzeige = padAnzeige();
   const edgeByOwner = new Map();
   let prevT = 0;
   let padOn = false;
@@ -89,8 +91,9 @@ export function startMenuPad(ui) {
     prevT = t;
     const now = readPads();
     setPadOn(!!now);
+    const pads = now ? [...navigator.getGamepads()].filter((p) => p && p.connected !== false) : [];
+    anzeige(pads, t);
     if (!now) { edgeByOwner.clear(); return; }
-    const pads = [...navigator.getGamepads()].filter((p) => p && p.connected !== false);
     const indices = pads.map((p) => p.index);
     const localKoop = !!ui.state?.hasP2?.() && !ui.onlineP2;
     for (const owner of [1, 2]) {

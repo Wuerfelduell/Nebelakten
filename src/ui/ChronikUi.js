@@ -178,7 +178,7 @@ export function showChronik(ui, { zurueck = null } = {}) {
     <div class="ch-knoepfe">
       <button data-act="bild">${ct('bild_speichern')}</button>
       ${kannTeilen() ? `<button data-act="teilen">${ct('teilen')}</button>` : ''}
-      <button class="primary" data-act="zu">${ct('schliessen')} <span class="key">Esc</span><span class="key pad-only" data-k="-">B</span></button>
+      <button class="primary" data-act="zu">${ct('schliessen')} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>
     </div>`, 'chronik');
   el.querySelector('[data-act=zu]').onclick = () => chronikSchliessen(ui);
   el.querySelector('[data-act=bild]').onclick = () => chronikExport(ui, false);

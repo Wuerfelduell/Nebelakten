@@ -59,6 +59,7 @@ contextBridge.exposeInMainWorld('nebelDesktop', {
   istVollbild: () => vollbild,
   steam: {
     aktiv: info.steam,
+    controllerSatz: () => aufruf('nebel:controller-satz'),
     unlock: api => aufruf('nebel:steam-unlock', api),
     sync: apis => aufruf('nebel:steam-sync', apis),
   },

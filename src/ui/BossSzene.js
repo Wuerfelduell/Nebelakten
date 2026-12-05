@@ -49,7 +49,7 @@ export function zeigeBossSzene(ui, key, onDone, { ersetzen = false } = {}) {
       ${b.nah ? `<img class="bs-nah" src="${u(b.nah)}" alt="">` : ''}
       <div class="zw-balken oben"></div><div class="zw-balken unten"></div>
       <div class="zw-knoepfe bs-knoepfe">
-        <button class="zw-skip" data-act="skip">${esc(ZW_TEXTE.ueberspringen)} <span class="key">Esc</span><span class="key pad-only" data-k="-">B</span></button>
+        <button class="zw-skip" data-act="skip">${esc(ZW_TEXTE.ueberspringen)} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>
       </div>
     </div>`, 'zw bs');
   bs.el = el;

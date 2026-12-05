@@ -17,7 +17,25 @@ function verbinden(laden, appId, namen, warn = console.warn) {
       return client.achievement.isActivated(api) || client.achievement.activate(api);
     } catch { return false; } // Fehlende Steamworks-Definitionen dürfen das Spiel nie stoppen.
   }
+  let eingabeBereit = false;
+  function controllerSatz() {
+    if (!client?.input) return null;
+    try {
+      if (!eingabeBereit) { client.input.init(); eingabeBereit = true; }
+      const typen = client.input.getControllers().map(pad => pad.getType());
+      const saetze = typen.map(typ => {
+        if (['PS3Controller', 'PS4Controller', 'PS5Controller'].includes(typ)) return 'playstation';
+        if (['SwitchJoyConPair', 'SwitchJoyConSingle', 'SwitchProController'].includes(typ)) return 'switch';
+        if (typ === 'SteamDeckController') return 'deck';
+        if (['XBox360Controller', 'XBoxOneController'].includes(typ)) return 'xbox';
+        return null;
+      });
+      // Steam-Handles lassen sich keinem Browser-Index eindeutig zuordnen.
+      return saetze.length && saetze.every(s => s === saetze[0]) ? saetze[0] : null;
+    } catch { return null; }
+  }
   return {
+    controllerSatz,
     aktiv: !!client,
     unlock,
     sync(apis) {

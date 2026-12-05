@@ -6,6 +6,25 @@ const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { dateipfad, intern, extern, handler } = require('../lib/protokoll.cjs');
 const { verbinden } = require('../lib/steam.cjs');
+
+test('Steam Input liefert nur einen eindeutig zuordenbaren Symbolsatz', () => {
+  let typen = [];
+  let starts = 0;
+  const input = {
+    init: () => { starts++; },
+    getControllers: () => typen.map(typ => ({ getType: () => typ })),
+  };
+  const steam = verbinden(() => ({ init: () => ({ achievement: {}, input }) }), 480, []);
+  for (const [geraete, satz] of [
+    [[], null], [['GenericGamepad'], null], [['SteamDeckController'], 'deck'],
+    [['PS4Controller', 'PS5Controller'], 'playstation'], [['SwitchProController'], 'switch'],
+    [['XBoxOneController'], 'xbox'], [['PS5Controller', 'XBox360Controller'], null],
+  ]) {
+    typen = geraete;
+    assert.equal(steam.controllerSatz(), satz);
+  }
+  assert.equal(starts, 1);
+});
 const fenster = require('../lib/fenster.cjs');
 
 test('Protokoll sperrt fremde Herkunft, Traversal und Windows-Sonderpfade', () => {
