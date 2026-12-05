@@ -5,6 +5,8 @@ async function karte(nebel, szene) {
   const { map, tile, wetter = 'klar', nacht = false, koop = false, pfad, kapitel = 1 } = szene;
   await nebel.evaluate(async ({ state, scene, ui }, d) => {
     ui.close();
+    // Der Probespielstand kennt die Einführung. Sonst hält die Trank-Tour den Gang oder Kampf an.
+    state.flags.add('tour_trank');
     if (d.pfad) state.pathway = { id: d.pfad, seq: 9, digestion: 100 };
     if (d.kapitel >= 2) state.flags.add('k2_arrived');
     if (d.kapitel >= 3) state.flags.add('k3_arrived');
@@ -35,7 +37,8 @@ async function karte(nebel, szene) {
     }
     welt.cameras.main.centerOn(welt.player.x, welt.player.y);
     // Die Auftragsmarken werden innerhalb des Canvas gezeichnet.
-    welt.cameras.main.ignore([welt.goalArrow, welt.goalMark].filter(Boolean));
+    const ortsschilder = welt.interactables.flatMap(ort => ort.parts ?? []).filter(teil => teil.type === 'Text');
+    welt.cameras.main.ignore([welt.goalArrow, welt.goalMark, ...ortsschilder].filter(Boolean));
   }, { map, tile, wetter, nacht, koop, pfad, kapitel, halbtag: DAY_NIGHT_SECONDS });
 }
 
@@ -49,7 +52,14 @@ async function laufen(page, ms, tasten = ['d']) {
   try { await page.waitForTimeout(ms); }
   finally { for (const taste of tasten) await page.keyboard.up(taste); }
   const nachher = await positionen();
-  if (vorher.some((x, i) => Math.abs(nachher[i] - x) < 8)) throw new Error('Laufweg blockiert');
+  if (vorher.some((x, i) => Math.abs(nachher[i] - x) < 8)) {
+    const ort = await page.evaluate(() => {
+      const { scene, ui } = window.__nebel;
+      const w = scene();
+      return [w.mapDef.id, w.player.x, w.player.y, ui.modal ?? 'Welt', ui.layer.innerText.slice(0, 100)].join(' · ');
+    });
+    throw new Error('Laufweg blockiert: ' + ort);
+  }
 }
 
 function szene(id, titel, map, tile, dauer, extra = {}) {
@@ -72,14 +82,11 @@ function kampf(encounter) {
       await nebel.evaluate(({ ui }) => {
         const s = ui.combatScene;
         const c = s.combat;
-        // Ein verzögertes Ortsfenster kann die Knöpfe des Kampfmenüs ersetzt haben.
-        if (!ui.layer.querySelector('.cb-text')) ui.openCombat(s);
         s.onKey('confirm', 1);
         // Gleiche Takteingänge wie im Rauchtest. Nach zwei Zügen bleibt das Menü offen.
         let zuege = 0;
         const timer = setInterval(() => {
           if (c.outcome || !s.sys.isActive()) { clearInterval(timer); return; }
-          if (!ui.layer.querySelector('.cb-text')) ui.openCombat(s);
           const t = performance.now();
           if (s.phase === 'menu' && zuege < 2) {
             const skill = c.skills().find(k => k.id !== 'attack' && k.usable && k.cost > 0);

@@ -3,7 +3,7 @@ export function tonVorbereiten() {
   // Headless-Chromium rendert den echten Spielton auch ohne angeschlossenen Lautsprecher.
   const StandardContext = window.AudioContext;
   window.AudioContext = class extends StandardContext {
-    constructor(optionen = {}) { super({ ...optionen, sinkId: { type: 'none' } }); }
+    constructor(optionen = {}) { super({ latencyHint: 'playback', ...optionen, sinkId: { type: 'none' } }); }
   };
   if (window.webkitAudioContext === StandardContext) window.webkitAudioContext = window.AudioContext;
   const verbinden = AudioNode.prototype.connect;

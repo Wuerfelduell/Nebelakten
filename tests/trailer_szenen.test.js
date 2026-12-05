@@ -16,6 +16,10 @@ test('Trailer hat eindeutige Szenen mit spielbaren Orten und Kämpfen aus K1–K
     const map = content.maps[s.map];
     assert.ok(map, s.map);
     assert.ok(['kettlegate', 'wexmoor', 'dunscar'].includes(map.city ?? 'kettlegate'), s.map);
-    if (s.encounter) assert.ok(content.encounters[s.encounter], s.encounter);
+    if (s.encounter) {
+      assert.ok(content.encounters[s.encounter], s.encounter);
+      const gegner = [...(map.interactables ?? []), ...(map.roamers ?? [])];
+      assert.ok(gegner.some(g => g.encounter === s.encounter), s.encounter + ' auf ' + s.map);
+    }
   }
 });

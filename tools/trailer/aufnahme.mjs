@@ -23,7 +23,7 @@ function beobachte(page, origin, fehler) {
     if (m.type() !== 'error') return;
     const url = m.location().url;
     if (url && !url.startsWith(origin + '/')) return;
-    if (!/ERR_CACHE_MISS|ERR_ABORTED|net::ERR_FAILED.*sw\.js/.test(m.text())) fehler(m.text());
+    if (!/ERR_CACHE_MISS|ERR_ABORTED|net::ERR_FAILED.*sw\.js/.test(m.text())) fehler([m.text(), url].filter(Boolean).join(' · '));
   });
   page.on('response', r => {
     if (r.status() >= 400 && r.url().startsWith(origin + '/')) fehler('HTTP ' + r.status() + ' ' + r.url());
@@ -33,8 +33,12 @@ function beobachte(page, origin, fehler) {
 async function spielStarten(page, origin) {
   await page.addInitScript(tonVorbereiten);
   await page.addInitScript(() => localStorage.setItem('nebelakten-zugang', JSON.stringify({ tipps: 'aus', ruhe: 'voll' })));
-  await page.goto(origin + '/?training=aus&einstieg=training', { waitUntil: 'domcontentloaded' });
+  await page.goto(origin + '/?training=aus&einstieg=training', { waitUntil: 'commit', timeout: 120000 });
   await page.waitForFunction(() => window.__nebel?.ui.modal === 'title' && !window.__nebel.ui.booting, null, { timeout: 240000 });
+  // Eine echte Eingabe schaltet Musik und Geräusche schon vor der ersten Einstellung frei.
+  await page.keyboard.press('Shift');
+  // Eine echte Eingabe startet den Musikleiter, auch bei einer einzeln gewählten Kampfszene.
+  await page.keyboard.press('Shift');
   await page.locator('#ui [data-act="new"]').evaluate(knopf => knopf.click());
   // Der Titel zeigt bereits eine Welt mit Spieler. Erst ihr Neustart gehört zum neuen Spielstand.
   const weltBereit = await page.evaluateHandle(() => {
@@ -49,13 +53,18 @@ async function spielStarten(page, origin) {
   await page.waitForFunction(() => window.__nebel.scene()?.player && window.__nebel.state.flags.has('training_nach'));
   // Das Spiel lädt seine Kampfgrafik nach dem Titel im Hintergrund. Erst danach
   // ist auch für den ersten Schwenk die volle Renderzeit verfügbar.
-  await page.waitForFunction(() => window.__nebel.nachladen().fertigMs != null, null, { polling: 500, timeout: 300000 });
+  await page.evaluate(() => {
+    const n = window.__nebel;
+    if (n.nachladen().fertigMs == null) n.scene().kampfbilderAbwarten(() => {});
+  });
+  await page.waitForFunction(() => window.__nebel.nachladen().fertigMs != null && !window.__nebel.scene().kampfWartet,
+    null, { polling: 500, timeout: 300000 });
   return page.evaluateHandle(() => window.__nebel);
 }
 
 // Für die beiden Oberflächenszenen speist die Screenshotfolge ein getrenntes Aufnahme-Canvas.
 async function seitenbild(page, leinwand) {
-  const png = await page.screenshot({ type: 'png', timeout: 5000 });
+  const png = await page.screenshot({ type: 'png', timeout: 30000 });
   await leinwand.evaluate(async (canvas, base64) => {
     const bild = new Image();
     bild.src = 'data:image/png;base64,' + base64;
@@ -196,7 +205,7 @@ async function konvertieren(zeile) {
   const tmp = await mkdtemp(join(ziel, '.' + id + '-'));
   try {
     await befehl('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-filter_threads', '2', '-i', join(ziel, roh), '-vf',
-      'fps=60,scale=1920:1080:flags=neighbor,tpad=stop_mode=clone:stop_duration=' + zeile.dauer,
+      'scale=1920:1080:flags=neighbor,fps=60,tpad=stop_mode=clone:stop_duration=' + zeile.dauer,
       '-t', String(zeile.dauer), '-an', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
       '-crf', '14', '-movflags', '+faststart', join(tmp, mp4)], { windowsHide: true });
     await rename(join(tmp, mp4), join(ziel, mp4));
@@ -225,7 +234,7 @@ const bericht = [];
 let spiel;
 let fehler;
 try {
-  browser = await chromium.launch({ args: ['--disable-webgl', '--autoplay-policy=no-user-gesture-required'] });
+  browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--audio-buffer-size=1024'] });
   const origin = 'http://127.0.0.1:' + server.httpServer.address().port;
   for (const szene of auswahl) {
     const zeile = { szene: szene.id, dauer: szene.dauer, dateien: [], fehler: [] };
