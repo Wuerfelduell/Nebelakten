@@ -91,6 +91,12 @@ Das Steam-Overlay wird vor Electrons Start über `electronEnableSteamOverlay()` 
 
 **`steam_appid.txt` gehört niemals ins Depot.** Ein normaler Build ohne `--steam-test` entfernt die Datei; die SteamPipe-Vorlage schließt sie zusätzlich aus.
 
+## Rich Presence
+
+Lade [rich_presence.vdf](../docs/steam/rich_presence.vdf) unter **Steamworks → App-Admin → Community → Rich Presence** für die Nebelakten-App hoch. Prüfe Deutsch und Englisch und veröffentliche die Änderung. Die Sprache der Freundesliste bestimmt die Anzeige. [Anleitung von Valve](https://partner.steamgames.com/doc/features/enhancedrichpresence)
+
+Starte die Desktop-Fassung mit angemeldetem Steam-Client. Prüfe Hauptmenü, Erkundung, Kampf und Koop mit einem zweiten Konto in der Freundesliste. Beim Wechsel kann die Aktualisierung bis zu fünf Sekunden dauern. Die Test-App 480 (Spacewar) hat eigene Anzeigetoken. Die Nebelakten-Texte erscheinen erst mit der Lokalisierung der eigenen App. Die gesendeten Schlüssel kannst du im [Rich-Presence-Prüfer](https://steamcommunity.com/dev/testrichpresence) kontrollieren.
+
 ## Erfolge in Steamworks anlegen
 
 Erzeuge im Hauptordner die vorhandene Definitionstabelle:
@@ -99,7 +105,15 @@ Erzeuge im Hauptordner die vorhandene Definitionstabelle:
 node tools/erfolge-steam.mjs
 ```
 
-Lege die 67 Einträge in Steamworks unter Statistiken/Erfolge mit exakt diesen `api`-Namen, Übersetzungen, Sichtbarkeiten und passenden Icons an und veröffentliche die Steamworks-Konfiguration. Der Desktop-Build übernimmt dieselben Namen automatisch; es gibt kein zweites manuelles Mapping.
+Erzeuge die Upload-Symbole aus den Pixelvorlagen mit Python und Pillow:
+
+```powershell
+python tools/art/claude_code/icons_erfolge.py --steam desktop/steam-icons --uebersicht docs/steam/erfolge_uebersicht.png
+```
+
+Der Export schreibt je Erfolg zwei **256 × 256 px** große PNGs. Ordne `<API>.png` dem erreichten und `<API>_offen.png` dem gesperrten Zustand zu. Die [Übersichtstafel](../docs/steam/erfolge_uebersicht.png) zeigt beide nebeneinander. Der Ordner `desktop/steam-icons/` ist vom Versionsarchiv ausgeschlossen.
+
+Lege die Einträge in Steamworks unter Statistiken/Erfolge mit exakt diesen `api`-Namen, Übersetzungen, Sichtbarkeiten und passenden Icons an und veröffentliche die Steamworks-Konfiguration. Der Desktop-Build übernimmt dieselben Namen automatisch; es gibt kein zweites manuelles Mapping.
 
 Beim Start werden bereits global erreichte Erfolge abgeglichen. Danach werden neue Erfolge gemeldet. Unbekannte oder in Steamworks noch nicht angelegte Namen dürfen das Spiel nicht stoppen. Der vorhandene Schutz in `src/core/Erfolge.js` verhindert Meldungen aus Testmodus-Spielständen; die Desktop-Tests prüfen dies mit echten Spielzuständen.
 

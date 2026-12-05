@@ -58,6 +58,7 @@ test('Steam-Ausfälle, fremde APIs und wiederholte Synchronisierung sind unschä
   assert.equal(aus.aktiv, false);
   assert.equal(aus.unlock('ACH_A'), false);
   assert.equal(aus.sync(['ACH_A']), false);
+  assert.equal(aus.presence({ steam_display: '#Hauptmenue' }), false);
   aus.overlay();
   const frei = new Set();
   const aktiviert = [];
@@ -76,6 +77,26 @@ test('Steam-Ausfälle, fremde APIs und wiederholte Synchronisierung sind unschä
   assert.equal(steam.sync('ACH_A'), false);
   assert.deepEqual(aktiviert, ['ACH_A', 'ACH_B']);
   steam.overlay();
+});
+
+test('Steam Presence begrenzt die Eingaben und räumt nicht mehr sichtbare Schlüssel auf', () => {
+  const aktiv = new Map();
+  const client = { achievement: {}, localplayer: { setRichPresence(k, v) {
+    if (v === null) aktiv.delete(k);
+    else aktiv.set(k, v);
+  } } };
+  const steam = verbinden(() => ({ init: () => client }), 480, []);
+  const menue = { steam_display: '#Hauptmenue' };
+  for (const falsch of [null, [], {}, { ...menue, raumcode: 'privat' }, { ...menue, fall: 'x'.repeat(61) },
+    { ...menue, ort: 123 }, { ...menue, ort: 'A\0B' }]) assert.equal(steam.presence(falsch), false);
+  assert.equal(aktiv.size, 0);
+  assert.ok(steam.presence({ steam_display: '#KoopLokal', spieler: '2', steam_player_group: 'gruppe', steam_player_group_size: '2' }));
+  assert.ok(steam.presence({ steam_display: '#Erkunden', ort: 'Wexmoor', kapitel: '2', fall: '4' }));
+  assert.deepEqual(Object.fromEntries(aktiv), { steam_display: '#Erkunden', ort: 'Wexmoor', kapitel: '2', fall: '4' });
+  assert.ok(steam.presence(menue));
+  assert.deepEqual(Object.fromEntries(aktiv), menue);
+  client.localplayer.setRichPresence = () => { throw Error('Steam beendet'); };
+  assert.equal(steam.presence({ steam_display: '#Kampf' }), false);
 });
 
 test('Fensterzustand überlebt Neustart, beschädigte Einstellungen fallen sicher zurück', async t => {

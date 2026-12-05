@@ -44,6 +44,7 @@ import { PING_MS, activityOf, liveInvites, addFriendText } from './core/Freunde.
 import { runSync, slotStatus } from './core/CloudSync.js';
 import { createSlotKonto } from './core/SlotKonto.js';
 import { setErfolgBackend } from './core/Erfolge.js';
+import { onlineGruppenId, presenceAus, presenceStart } from './core/SteamPresence.js';
 import { ERFOLGE } from './data/erfolge.js';
 
 // Nur Desktop: vorhandenes Profil mit Steam abgleichen. Erfolge.js sperrt Testmodus-Stände bereits vor jeder Meldung.
@@ -290,6 +291,23 @@ const ui = new Ui(uiRoot, state, {
     restartWorld();
   },
 });
+
+if (globalThis.nebelDesktop?.steam?.aktiv) {
+  let lokaleGruppe;
+  state.on('party', ({ active }) => { if (!active) lokaleGruppe = null; });
+  presenceStart(async () => {
+    const gast = ui.netGuestConn?.status === 'connected' && ui.netGuestConn;
+    const host = ui.netHost?.status === 'connected' && ui.netHost;
+    const online = gast || host;
+    const lokal = started && state.hasP2() && !online;
+    if (lokal) lokaleGruppe ??= crypto.randomUUID();
+    else lokaleGruppe = null;
+    // Der Gast sieht die Welt des Hosts. Dessen übertragener Eingabekontext beginnt mit Welt, Menü oder Kampf.
+    const kampf = gast ? gast.inputScope?.startsWith('["combat",') : started && (game?.scene.isActive('combat') || game?.scene.isActive('combat2'));
+    const koop = online ? await onlineGruppenId(gast ? gast.peerToken : host.token) : lokaleGruppe;
+    return presenceAus(started ? state : null, { koop, online: !!online, kampf });
+  }, globalThis.nebelDesktop.steamPresence);
+}
 
 ui.audio = audio;
 klangHinweiseVerdrahten(audio, (t) => ui.klangHinweis(t), klangHinweiseAn); // Barrierefreiheit: Klang-Hinweise als Untertitel
