@@ -186,3 +186,28 @@ for r in rows("technik"):
                    num(mean(x["totals"]["heal"] for x in r["runs"])), num(mean(x["totals"]["shield"] for x in r["runs"]))])
 checks += table(["Gegner", "Pfad", "Siege · Runden", "Fertigkeiten", "Heilung", "Schild absorbiert"], values)
 save("hu-gegenproben.md", checks)
+
+# Optional whole-campaign trajectories, one original decision seed per party.
+route_teams = [[p] for p in names] + [["schluessel","eisen"],["kessel","faden"],["laterne","sq_moor"],["maske","sq_waage"],["echo","sq_uhr"]]
+if "--routen" in sys.argv:
+    for party in route_teams:
+        key = "+".join(party)
+        with (source / ("route-" + key + ".jsonl")).open("w", encoding="utf-8") as out:
+            subprocess.run(["node", str(target / "hu-route.mjs"), key, "1"], stdout=out, check=True)
+if all((source / ("route-" + "+".join(party) + ".jsonl")).is_file() and
+       (source / ("route-" + "+".join(party) + ".jsonl")).stat().st_size for party in route_teams):
+    report = ["# Tatsächlicher Verlauf des Durchspiel-Bots", "", "Je Team ein vollständiger Lauf ab Spielstart bis zum Abschluss oder Stillstand, Entscheidungsseed 1. Bei den Begegnungen steht pro angetretener Sequenz (bei Koop P1/P2) die Zahl der Siege/Versuche. Ein Strich bedeutet, dass diese Route die Begegnung nicht gewählt hat. x bezeichnet eine Figur ohne Pfad. Die letzte Spalte zählt alle Versuche gegen die freiwilligen Engel zusammen. Die Spalte Notaufstieg nennt alle beim Aufstieg vorgemerkten verlorenen Kämpfe. Ein mitgelistetes Nebenziel belegt keine Hauptquest-Sperre. K7 abgeschlossen bedeutet, dass der Spielstand den Marker `kapitel7_done` gesetzt hat.", "", "Alle Zeilen stammen aus " + ref("tools/balance/hu-route.mjs", "const relevant") + ", den erfassten Einzelversuchen in " + ref("tools/durchspiel/bot.mjs", "ctx.kaempfe.push") + " und der Kapitelprüfung in " + ref("tools/durchspiel/bot.mjs", "const erreicht = KAPITEL") + ".", ""]
+    values = []
+    for party in route_teams:
+        r, = rows("route-" + "+".join(party))
+        assert r["team"] == "+".join(party) and r["seed"] == 1
+        def selected(match):
+            hits = [h for h in r["relevant"] if match(h["id"])]
+            groups = dict.fromkeys(h["seq"] for h in hits)
+            return "; ".join(str(seq) + " → " + str(sum(h["outcome"]=="won" for h in hits if h["seq"]==seq)) + "/" + str(sum(h["seq"]==seq for h in hits)) for seq in groups) or "–"
+        stops = [str(n["seq"]) + " wegen " + ", ".join(n["verloren"]) for n in r["notaufstiege"]]
+        state = "K7 abgeschlossen" if r["fertig"] else str(r["sackgasse"])
+        values.append([" + ".join(names[p] for p in party), state, "; ".join(stops) or "–",
+                       *[selected(lambda name: name==key) for key in ["price_wx_fight","ph_ds_prellbock","hs2_starling","pegelherrin_register"]],selected(lambda name:name.startswith("s1b_"))])
+    report += table(["Pfad oder Paar", "Ziel", "Notaufstieg auf Seq", "Price", "Prellbock", "Starling am Thron", "Register", "s1b gesamt"], values)
+    save("hu-routen.md", report)

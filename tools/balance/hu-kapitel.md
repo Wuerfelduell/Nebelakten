@@ -2,7 +2,7 @@
 
 Jede Zelle enthält Siege/Versuche und die mittlere Rundenzahl getrennt für Siege (S) und Niederlagen (N). Timeout bezeichnet 80 gespielte Runden einer Phase. Folgephasen zählen zum selben Versuch. Vier Startwerte pro Zelle. Je Kapitel werden die real platzierten Streifgegner und ihre Elitevarianten nach zwei Kriterien gesichtet. Druck ist die mittlere rohe Schlagfolge je Gegnerzug nach Schadensfaktor. Ausdauer ist Druck mal Solo-LP. Zusätzlich spielt eine Feldprobe Eisen und Waage auf Seed 1 gegen jeden Kandidaten und wählt pro Rang die geringste Siegzahl, dann die geringste Summe der inversen Siegrundenzahlen, dann die frühesten Niederlagen. Die Spitzen werden mit allen Teams erneut gemessen. Gleiche Spitzen erscheinen einmal. Die Kriterien erfassen weder Gift noch Rüstung oder Handlungsentzug vollständig.
 
-Quellen für alle Zellen sind `tools/balance/hu-kampf.mjs:78`, `tools/balance/hu-szenarien.mjs:86` und `tools/balance/hu-lauf.mjs:17`.
+Quellen für alle Zellen sind `tools/balance/hu-kampf.mjs:78`, `tools/balance/hu-szenarien.mjs:92` und `tools/balance/hu-lauf.mjs:17`.
 
 ## K1 · Sequenz 7
 

@@ -26,7 +26,13 @@ export function party(ids, seq, chapter, seed, {form = true, artifacts = true, p
     s.pathway = {id, seq, digestion: 60};
     if (seq <= 2) s.flags.add('weltwandel_' + id);
     if (id === 'sq_moor' && seq <= 4) {
-      const materials = ['zirkel_ritualdolch','zirkel_bannglocke','ossuarklinge','zirkel_salzharpune','zirkel_moorkette'];
+      // A second Moor can repeat these Dunscar drops without duplicating unique weapons.
+      const materials = index && ids[0] === 'sq_moor'
+        ? ['ds_beute_kalkopal','ds_beute_signalsilber','vs_smaragd','vs_rohsaphir','vs_goldbarren']
+        : ['zirkel_ritualdolch','zirkel_bannglocke','ossuarklinge','zirkel_salzharpune','zirkel_moorkette'];
+      if (index && ids[0] === 'sq_moor') for (const key of materials) {
+        assert.ok(content.loot.schichtgaenger.drops.some(d => d.item === key && d.chance > 0));
+      }
       s.seq4().decayed = materials.map(key => {
         const item = s.item(key);
         assert.ok(item.occult || ['selten','okkult'].includes(item.rarity), key);

@@ -89,7 +89,7 @@ Auswertung über die gleichen vier Seeds, Kampfquelle `tools/balance/hu-kampf.mj
 | 5 | 2 | `s1b_eisen` | Laterne + Moor | Engel, bis 300 Runden | 0/4 · 4× timeout |
 | 5 | 2 | `s1b_eisen` | Laterne + Laterne | Engel, bis 300 Runden | 0/4 · N52,0 |
 | 5 | 2 | `s1b_sq_moor` | Moor | Engel, bis 300 Runden | 4/4 · S50,5 |
-| 5 | 2 | `s1b_sq_moor` | Moor + Moor | Engel, bis 300 Runden | 4/4 · S139,2 |
+| 5 | 2 | `s1b_sq_moor` | Moor + Moor | Engel, bis 300 Runden | 4/4 · S168,5 |
 | 5 | 2 | `s1b_sq_moor` | Laterne + Moor | Engel, bis 300 Runden | 4/4 · S257,0 |
 | 5 | 2 | `s1b_sq_moor` | Laterne + Laterne | Engel, bis 300 Runden | 0/4 · N31,8 |
 | 3 | 5 | `ph_ds_prellbock` | Eisen | Aufgabenregeln | 1/4 · S12,0 · N6,7 |

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { Combat, TAKT, skillBars, isPrecise, judgeDefense, isPerfectDodge } from '../../src/core/Combat.js';
 import { seeded, SKILLED_HIT } from '../../tests/helpers.js';
-import { content, party } from './hu-szenarien.mjs';
+import { party } from './hu-szenarien.mjs';
 
 const totalHp = c => c.foes.reduce((sum, f) => sum + f.enemy.hp, 0);
 const actors = c => Object.keys(c.fighters).map(Number);
