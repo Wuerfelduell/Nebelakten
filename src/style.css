@@ -2491,6 +2491,7 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .bestiar-bilder[hidden], .bt-detail[hidden], .bestiarside .beast-searchbar[hidden] { display: none; }
 .bt-detail { display: flex; flex-direction: column; gap: 0.8em; }
 .bt-detail .bt-kopf { display: flex; gap: 0.8em; align-items: baseline; }
+.bt-detail .bt-blaettern { margin-left: auto; display: flex; gap: 0.6em; align-items: baseline; }
 .bt-detail figure { margin: 0; }
 .bt-detail figcaption { margin-bottom: 0.25em; }
 .bt-detail img { display: block; max-width: 100%; min-height: 4em; image-rendering: pixelated; background: rgba(255, 255, 255, 0.04); }
