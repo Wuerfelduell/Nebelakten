@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
 PREVIEWS = ROOT / "docs/art/vergleich_HI"
 DIRECTIONS = ("unten", "links", "rechts", "oben")
 BACKDROP = (70, 67, 71)
@@ -80,7 +80,7 @@ def check_sheet(number, entry):
 
 
 def main():
-    manifest = json.loads((ROOT / "manifest-HI.json").read_text(encoding="utf-8"))
+    manifest = json.loads((PREVIEWS / "manifest-HI.json").read_text(encoding="utf-8"))
     require(tuple(manifest["directions"]) == DIRECTIONS and manifest["fps"] == 4, "Reihenfolge oder Tempo")
     sheets = manifest["sheets"]
     require(len(sheets) == len({s["file"] for s in sheets}) == len({s["source"] for s in sheets}) == 12,

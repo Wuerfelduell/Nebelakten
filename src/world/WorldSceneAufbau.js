@@ -1,6 +1,6 @@
 // Weltszene: Karte, Lampen, Objekte, Figuren, Spieler, Wetter und Zielmarker aufbauen.
 import { TILE, SOLID_KEYS, TILE_INDEX, hash2, createCharacterSheet } from './textures.js';
-import { buildingFacades, facadeAtNight, VM_FLUT, WX2_TILE_ANIMS, themeKeys, PROP_ORIGINS, playSheetAnim, DISGUISE_SHEETS, P2_LOOKS, skinKeyOf, HG_PATHS, MAP_WEATHER } from './assets.js';
+import { buildingFacades, facadeAtNight, VM_FLUT, WX2_TILE_ANIMS, themeKeys, PROP_ORIGINS, playSheetAnim, DISGUISE_SHEETS, P2_LOOKS, skinKeyOf, IDLE_SKINS, idleKeyOf, HG_PATHS, MAP_WEATHER } from './assets.js';
 import { tileIndexFor } from './weltThemen.js';
 import Phaser from 'phaser';
 import { dekoLicht } from './lichtPlan.js';
@@ -338,6 +338,16 @@ export class WorldSceneAufbau {
       DIRS.forEach((dir, row) => {
         if (this.anims.exists(`${key}-walk-${dir}`)) return;
         this.anims.create({ key: `${key}-walk-${dir}`, frames: this.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }), frameRate: key.startsWith('hg_form_') ? 6 : 8, repeat: -1 });
+      });
+    }
+    // Codex HI: Stand-Animation je Richtung, Schlüssel <skin>-idle-<dir>. Ruhig: meist Atmen, jedes zweite Mal Blinzeln (Spalte 3).
+    for (const skin of IDLE_SKINS) {
+      const tex = idleKeyOf(skin);
+      if (!this.textures.exists(tex)) continue;
+      DIRS.forEach((dir, row) => {
+        if (this.anims.exists(`${skin}-idle-${dir}`)) return;
+        const f = (n, duration) => ({ key: tex, frame: row * 4 + n, duration });
+        this.anims.create({ key: `${skin}-idle-${dir}`, frames: [f(0, 700), f(1, 450), f(0, 450), f(3, 450), f(0, 900), f(1, 450), f(2, 220), f(3, 450)], repeat: -1 });
       });
     }
     this.playerKey = this.skinKey();

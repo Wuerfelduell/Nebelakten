@@ -2459,6 +2459,14 @@ for (const look of Object.keys(P2_LOOKS)) {
 }
 /** Lauf-Sheet einer Figur in Verkleidung (Texturschlüssel), sonst ihr Mantel. */
 export const skinKeyOf = (base, worn) => (worn && DISGUISE_SHEETS[worn] ? `${base}_${worn}` : base);
+/** Codex HI: Stand-Animation (Atmen, Blinzeln) je Spielfigur und Verkleidung. Textur <skin>_idle, 16x32, Reihen wie das Laufblatt,
+ *  Spalte 1 pixelgleich zum Stand-Frame (kein Sprung beim Wechsel). Ritual-/Gestalt-Blätter haben keins. */
+export const IDLE_SKINS = ['player', ...Object.keys(P2_LOOKS)].flatMap((b) => [b, ...Object.keys(DISGUISE_SHEETS).map((w) => skinKeyOf(b, w))]);
+export const idleKeyOf = (skin) => `${skin}_idle`;
+for (const skin of IDLE_SKINS) {
+  const [base, worn] = skin.split('_');
+  ANIM_SHEETS[idleKeyOf(skin)] = [`characters/${base}_idle${worn ? `_${worn}` : ''}.png`, 16, 32];
+}
 /** Kampf-Sheets einer Figur: Grund, Zauberposen, Waffen. */
 export const battleSheetsOf = (look) => (look ? { base: `${look}_battle`, skills: `${look}_skills`, weapons: `${look}_weapons` }
   : { base: 'battle_player', skills: 'battle_player_skills', weapons: 'battle_player_weapons' });
