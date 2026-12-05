@@ -2,6 +2,7 @@
 import { installKeymap, watchKeyHints } from './core/Keymap.js';
 import Phaser from 'phaser';
 import './style.css';
+import { bildFaktor } from './core/Bildgroesse.js';
 import { content } from './data/index.js';
 import { GameState, SAVE_REV } from './core/GameState.js';
 import { WorldScene, WorldScene2, VIEW_W, VIEW_H } from './world/WorldScene.js';
@@ -37,7 +38,7 @@ import { berichtSpeichern } from './ui/FehlerberichtUi.js';
 import { fehlerMelder } from './ui/Spielfehler.js';
 import { galerieMerke, galerieNachtragen, setGalerieTest } from './core/Galerie.js';
 import { endeBildId } from './ui/GalerieUi.js';
-import { anwenden as zugangAnwenden, kameraDaempfen, klangHinweiseAn } from './core/Zugang.js';
+import { zugang, onZugang, anwenden as zugangAnwenden, kameraDaempfen, klangHinweiseAn } from './core/Zugang.js';
 import { klangHinweiseVerdrahten } from './core/KlangHinweise.js';
 import * as Cloud from './net/Cloud.js';
 import * as Freunde from './net/Freunde.js';
@@ -387,20 +388,16 @@ const starteSpiel = () => { game = new Phaser.Game({
 const wbBereit = woerterbuchBereit().then(() => document.getElementById('boot')?.classList.remove('wb-wartet'));
 Promise.all([swBereit(), wbBereit]).then(starteSpiel);
 
-// Ganzzahlige Skalierung: Pixel bleiben scharf (480x270 -> 960x540, 1440x810, ...).
-// Auf kleinen Bildschirmen (Handy) wird stattdessen stufenlos auf die volle Fläche skaliert.
 function fit() {
   const w = window.visualViewport?.width ?? window.innerWidth;
   const h = window.visualViewport?.height ?? window.innerHeight;
-  const raw = Math.min(w / VIEW_W, h / VIEW_H);
-  const k = raw < 2 || document.documentElement.classList.contains('touch') && raw < 3
-    ? Math.max(0.5, Math.floor(raw * 20) / 20)
-    : Math.floor(raw);
+  const k = bildFaktor(w, h, zugang().bild, document.documentElement.classList.contains('touch'));
   frame.style.width = `${VIEW_W * k}px`;
   frame.style.height = `${VIEW_H * k}px`;
   frame.style.setProperty('--k', k);
   game?.scale?.refresh(); // Eingabe-Koordinaten an die neue Größe anpassen
 }
+onZugang(k => { if (k === 'bild') fit(); });
 window.addEventListener('resize', fit);
 window.visualViewport?.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));

@@ -283,6 +283,7 @@ export class Ui {
 
   /** Touch-Modus: Tastenhinweise ausblenden, Kampfknöpfe zeigen. Schaltet sich beim ersten Fingertipp ein. */
   setTouch(on) {
+    if (globalThis.nebelDesktop?.istDeck) on = false; // Deck-Touchscreen behält das Gamepad-Layout.
     if (this.touch === on) return;
     this.touch = on;
     document.documentElement.classList.toggle('touch', on);

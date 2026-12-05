@@ -66,6 +66,36 @@ export const FIGUREN = [
   { sheet: 'npc_fs_laternennacht_gast_4', rollen: ['markt'] },
 ];
 
+/** Codex HC (05.12.): eigene Dunscarer Straßenleute (characters/dsp_<id>_walk.png), ohne Farbstich. Ersetzen in Dunscar die eingefärbten Leihblätter aus FIGUREN (die bleiben für Kettlegate/Wexmoor). */
+export { DSP_IDS } from './dspIds.js';
+export const DSP_FIGUREN = [
+  { sheet: 'npc_dsp_heizer', rollen: ['arbeiter', 'nacht'], eigen: true },
+  { sheet: 'npc_dsp_kalkbrennerin', rollen: ['arbeiter'], eigen: true },
+  { sheet: 'npc_dsp_streckenlaeufer', rollen: ['arbeiter'], eigen: true },
+  { sheet: 'npc_dsp_bremser', rollen: ['arbeiter'], eigen: true },
+  { sheet: 'npc_dsp_schlackenkarrer', rollen: ['arbeiter'], eigen: true },
+  { sheet: 'npc_dsp_lohnschreiber', rollen: ['arbeiter', 'markt'], eigen: true },
+  { sheet: 'npc_dsp_rangierer', rollen: ['arbeiter'], eigen: true },
+  { sheet: 'npc_dsp_kohlentraegerin', rollen: ['arbeiter'], eigen: true },
+  { sheet: 'npc_dsp_kalkhaendlerin', rollen: ['markt'], eigen: true },
+  { sheet: 'npc_dsp_brotfrau', rollen: ['markt'], eigen: true },
+  { sheet: 'npc_dsp_knopfhaendler', rollen: ['markt'], eigen: true },
+  { sheet: 'npc_dsp_pfandleiherbote', rollen: ['markt'], eigen: true },
+  { sheet: 'npc_dsp_fischverkaeuferin', rollen: ['markt'], eigen: true },
+  { sheet: 'npc_dsp_schreiber_alt', rollen: ['markt', 'wohnen'], eigen: true },
+  { sheet: 'npc_dsp_waschfrau', rollen: ['wohnen'], eigen: true },
+  { sheet: 'npc_dsp_mutter_kind', rollen: ['wohnen'], eigen: true },
+  { sheet: 'npc_dsp_grossmutter', rollen: ['wohnen'], eigen: true },
+  { sheet: 'npc_dsp_schichtbub', rollen: ['kind'], eigen: true },
+  { sheet: 'npc_dsp_kalkmaedchen', rollen: ['kind'], eigen: true },
+  { sheet: 'npc_dsp_laufbursche', rollen: ['kind'], eigen: true },
+  { sheet: 'npc_dsp_nachtwaechter', rollen: ['nacht'], eigen: true },
+  { sheet: 'npc_dsp_trinker', rollen: ['nacht'], eigen: true },
+  { sheet: 'npc_dsp_laternenmann', rollen: ['nacht'], eigen: true },
+  { sheet: 'npc_dsp_schlafwandlerin', rollen: ['nacht'], eigen: true },
+  { sheet: 'npc_dsp_totengraeber', rollen: ['nacht'], eigen: true },
+];
+
 /** Farbstiche (Phaser-Tint, multipliziert): Kalkstaub, Ruß, Rost, Schlacke, kaltes Signalblau. */
 export const FARBSTICH = [0xe4ddcf, 0xd2cabb, 0xb9b2a8, 0xd8b9a0, 0xc4cbd6, 0xcfc3a6, 0xa9a39b];
 

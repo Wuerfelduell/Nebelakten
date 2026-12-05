@@ -158,6 +158,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
         ${slider('musik', 'Musik', l.musik)}
         ${slider('schichten', 'Dynamische Musik', l.schichten ?? 1)}
         ${slider('effekte', 'Geräusche', l.effekte)}
+        ${ui.touch ? '' : item('anzeige', 'Anzeige')}
         ${fxItem()}
         ${lichtItem()}
         ${zugangItem(item)}
@@ -171,6 +172,8 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
       <nav class="tm-menu">${GRADE.map((g) => item(`grad_${g}`, GRAD_NAMEN[g], { sub: GRAD_TEXTE[g], cls: g === GRAD_STANDARD ? 'tm-primary' : '' })).join('')}
         ${item('back', 'Zurück', { cls: 'tm-back', attrs: `data-back="${ui.gradWahl?.opts?.koop ? 'koop' : 'main'}"` })}</nav>
       <div class="tm-text muted tm-small">Lässt sich später jederzeit im Pausenmenü unter Optionen ändern. Zu zweit gilt der Grad dieses Spielstands, online also der des Gastgebers.</div>`;
+  } else if (view === 'anzeige') {
+    body = `<h3 class="tm-head">Anzeige</h3><nav class="tm-menu">${anzeigeMenuHtml(item)}</nav>`;
   } else if (view === 'zugang') {
     body = `<h3 class="tm-head">Barrierefreiheit</h3>
       <nav class="tm-menu">${zugangMenuHtml()}${item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' })}</nav>`;
@@ -242,8 +245,8 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
 }
 
 /** Übergeordnete Ansicht für „Zurück“ (Hauptmenü bzw. Pausenmenü). */
-const TITLE_PARENT = { konto: 'extras', erfolge: 'extras', credits: 'extras', galerie: 'extras', bestiar: 'extras' };
-const PAUSE_PARENT = { erfolge: 'fortschritt', statistik: 'fortschritt', controls: 'hilfe' };
+const TITLE_PARENT = { anzeige: 'options', konto: 'extras', erfolge: 'extras', credits: 'extras', galerie: 'extras', bestiar: 'extras' };
+const PAUSE_PARENT = { anzeige: 'options', erfolge: 'fortschritt', statistik: 'fortschritt', controls: 'hilfe' };
 
 /** Unterzeilen der Sammelpunkte: was darin steckt. */
 function fortschrittSub(ui) {
@@ -445,6 +448,8 @@ function zugangItem(item) {
 }
 
 const ZUGANG_TEXTE = {
+  bild: ['Bildgröße', 'Automatisch füllt das Fenster, wenn bei scharfen Pixeln zu viel Fläche frei bleibt.'],
+  pad: ['Gamepad-Hinweise', 'Automatisch zeigt die Knopfhilfen, sobald ein Gamepad verbunden ist.'],
   text: ['Textgröße', 'Dialoge, Meldungen und Menüs größer. Grafiken bleiben gleich.'],
   farbe: ['Farbhilfe', 'Leisten mit Mustern, Kampfringe und Marker mit Formen, Status mit Zeichen.'],
   ruhe: ['Wackeln und Blitze', 'Bildschirmwackeln, Blitze und Flackern dämpfen oder abschalten.'],
@@ -455,9 +460,12 @@ const ZUGANG_TEXTE = {
   tipps: ['Einstiegstipps', 'Kurze Karten, wenn in Kettlegate etwas zum ersten Mal wichtig wird: Hinweise, Verknüpfen, Pfad, Unruhe.'],
 };
 
-/** Barrierefreiheit: je Einstellung ein Eintrag, ← → oder Klick schaltet weiter (core/Zugang.js). */
+function anzeigeMenuHtml(item) {
+  return zugangStufeHtml('bild') + zugangStufeHtml('pad') + item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' });
+}
+
 function zugangMenuHtml() {
-  return Object.keys(ZUGANG).filter((k) => k !== 'tipps').map(zugangStufeHtml).join('');
+  return Object.keys(ZUGANG).filter((k) => !['tipps', 'bild', 'pad'].includes(k)).map(zugangStufeHtml).join('');
 }
 
 /** Ein Eintrag einer Zugang-Einstellung (← → oder Klick schaltet weiter). */
@@ -520,7 +528,7 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     else if (a === 'slots') re('slots', { sel: 0 });
     else if (a === 'koop') re('koop');
     else if (a === 'konto') { re('konto', { focus: ui.cloud?.user() ? 'ksync' : 'kanmelden' }); ui.cloud?.open(); }
-    else if (a === 'options') re('options');
+    else if (a === 'options' || a === 'anzeige') re(a);
     else if (a === 'credits') re('credits');
     else if (a === 'erfolge') re('erfolge');
     else if (a === 'bestiar') re('bestiar');
@@ -753,7 +761,9 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
     const l = ui.audio?.levels ?? { master: 0.8, musik: 0.65, effekte: 0.8 };
     menu = `${ui.canFullscreen?.() !== false ? item('fullscreen', ui.fullscreenLabel()) : ''}
       ${slider('master', 'Lautstärke', l.master)}${slider('musik', 'Musik', l.musik)}${slider('schichten', 'Dynamische Musik', l.schichten ?? 1)}${slider('effekte', 'Geräusche', l.effekte)}
-      ${gradItem(s)}${fxItem()}${lichtItem()}${zugangItem(item)}${zugangStufeHtml('tipps')}${keysItem(item)}${lang()}${item('back', 'Zurück', { cls: 'tm-back' })}`;
+      ${gradItem(s)}${ui.touch ? '' : item('anzeige', 'Anzeige')}${fxItem()}${lichtItem()}${zugangItem(item)}${zugangStufeHtml('tipps')}${keysItem(item)}${lang()}${item('back', 'Zurück', { cls: 'tm-back' })}`;
+  } else if (view === 'anzeige') {
+    menu = anzeigeMenuHtml(item);
   } else if (view === 'zugang') {
     menu = `${zugangMenuHtml()}${item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' })}`;
   } else if (view === 'keys') {

@@ -11,6 +11,8 @@ function verbinden(laden, appId, namen, warn = console.warn) {
     warn(`Steam nicht verfügbar; Nebelakten läuft ohne Steam weiter: ${error.message}`);
     client = null;
   }
+  let istDeck = false;
+  try { istDeck = client?.utils?.isSteamRunningOnSteamDeck?.() === true; } catch { /* Steam ist nicht erreichbar. */ }
   function unlock(api) {
     if (!client || typeof api !== 'string' || !erlaubt.has(api)) return false;
     try {
@@ -19,6 +21,7 @@ function verbinden(laden, appId, namen, warn = console.warn) {
   }
   return {
     aktiv: !!client,
+    istDeck,
     unlock,
     sync(apis) {
       if (!Array.isArray(apis) || apis.length > erlaubt.size) return false;

@@ -74,7 +74,7 @@ function oeffneExtern(url) {
 
 function ipcEinrichten() {
   ipcMain.on('nebel:info', event => {
-    event.returnValue = berechtigt(event) ? { version: app.getVersion(), steam: steam.aktiv, vollbild: win.isFullScreen(), spiegel: SPIEGEL_MUSTER.source } : {};
+    event.returnValue = berechtigt(event) ? { version: app.getVersion(), steam: steam.aktiv, istDeck: steam.istDeck, vollbild: win.isFullScreen(), spiegel: SPIEGEL_MUSTER.source } : {};
   });
   // Spiegel: Start-Abgleich und Abschluss synchron (vor den Spielskripten bzw. vor dem Schließen), sonst asynchron.
   ipcMain.on('nebel:spiegel-start', (event, lokal) => { event.returnValue = berechtigt(event) ? spiegel.start(lokal) : {}; });

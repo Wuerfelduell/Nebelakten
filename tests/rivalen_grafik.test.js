@@ -30,7 +30,8 @@ test('Rivalen Seq 9-5 kämpfen im Blatt ihres Pfads, ab Seq 4 in der Halbgott-Ge
     if (!m || !e.rivale) continue;
     const seq = Number(m[2]);
     const zweit = id.startsWith('rivale2_') && RIVALEN2_EIGEN.includes(e.rivale); // Codex EY: Rivale 2 mit eigenem Blatt
-    assert.equal(e.sheet, seq <= 4 ? 'hg_battle_' + e.rivale : (zweit ? 'enemy_rv2_' : 'enemy_rv_') + e.rivale, id);
+    // Codex HG: ab Seq 4 die eigene Halbgott-Gestalt des Rivalen (hg_battle_<pfad>__rv / __rv2)
+    assert.equal(e.sheet, seq <= 4 ? 'hg_battle_' + e.rivale + (id.startsWith('rivale2_') ? '__rv2' : '__rv') : (zweit ? 'enemy_rv2_' : 'enemy_rv_') + e.rivale, id);
     n++;
   }
   assert.ok(n >= 150, n + ' Rivalen-Kämpfe');
