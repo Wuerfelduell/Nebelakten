@@ -1,0 +1,2 @@
+/** Codex HC (05.12.): eigene Dunscarer Straßenleute (characters/dsp_<id>_walk.png). Eigene Datei, damit assets.js sie ohne Ringimport laden kann. */
+export const DSP_IDS = ['heizer', 'kalkbrennerin', 'streckenlaeufer', 'bremser', 'schlackenkarrer', 'lohnschreiber', 'rangierer', 'kohlentraegerin', 'kalkhaendlerin', 'brotfrau', 'knopfhaendler', 'pfandleiherbote', 'fischverkaeuferin', 'schreiber_alt', 'waschfrau', 'mutter_kind', 'grossmutter', 'schichtbub', 'kalkmaedchen', 'laufbursche', 'nachtwaechter', 'trinker', 'laternenmann', 'schlafwandlerin', 'totengraeber'];

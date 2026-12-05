@@ -2,6 +2,23 @@
 // Neue Lieferungen hier ergänzen (Zuordnung steht in der Einbau-Notiz des jeweiligen Prompts).
 // Seb 05.12.: Rivalen-Stufen 1–4 zeigen die Karte ihrer eigenen Person (gr_rv_/gr_rv2_<pfad>) statt der gemeinsamen Halbgott-Karte, die sich Corvin und Ada usw. teilten.
 export const BESTIAR_KARTEN = {
+  // Codex HA (05.12.): eigene Karten für Gegner, die sich bisher eine Karte teilten (stehen oben, weil die erste Zuordnung gilt)
+  ha_cwx_cw_gleisfuss_waechter: ['cwx_cw_gleisfuss_waechter'],
+  ha_cwx_cw_kronenarchiv_waechter: ['cwx_cw_kronenarchiv_waechter'],
+  ha_cwx_cw_quittungsmarkt_waechter: ['cwx_cw_quittungsmarkt_waechter'],
+  ha_cwx_cw_setzergasse_waechter: ['cwx_cw_setzergasse_waechter'],
+  ha_cwx_cw_witwenterrasse_waechter: ['cwx_cw_witwenterrasse_waechter'],
+  ha_ds_starling: ['ds_starling'],
+  ha_ds_starling_gestalt: ['ds_starling_gestalt'],
+  ha_nba_kabinenkasse_ziel: ['nba_kabinenkasse_ziel'],
+  ha_nba_kurkoffer_ziel: ['nba_kurkoffer_ziel'],
+  ha_nba_mangelfrau_ziel: ['nba_mangelfrau_ziel'],
+  ha_nba_namenszeile_ziel: ['nba_namenszeile_ziel'],
+  ha_rivale_jagd_1: ['rivale_jagd_1', 'rivale_jagd_2', 'rivale_jagd_3', 'rivale_jagd_4'],
+  ha_rivale_jagd_5: ['rivale_jagd_5'],
+  ha_rivale_jagd_6: ['rivale_jagd_6'],
+  ha_rivale_jagd_7: ['rivale_jagd_7', 'rivale_jagd_8', 'rivale_jagd_9'],
+  ha_rost_streife: ['rost_streife'],
   gr_chorfanatiker__hkr_kettlegate_boss: ['hkr_kettlegate_boss'],
   gr_falschgeldpraeger__kopfgeld_falschgeldpraeger: ['kopfgeld_falschgeldpraeger'],
   gr_glaskraehe__nba_kraehennest_ziel: ['nba_kraehennest_ziel'],

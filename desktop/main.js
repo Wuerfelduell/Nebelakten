@@ -1,6 +1,7 @@
 const { app, BrowserWindow, Menu, protocol, session, net, ipcMain, shell } = require('electron');
 const path = require('node:path');
 const { START_URL, intern, extern, handler } = require('./lib/protokoll.cjs');
+const { berichtSchreiben } = require('./lib/fehlerbericht.cjs');
 const fenster = require('./lib/fenster.cjs');
 const { verbinden } = require('./lib/steam.cjs');
 const { SPIEGEL_MUSTER, erstellen: spiegelErstellen } = require('./lib/spiegel.cjs');
@@ -73,13 +74,19 @@ function oeffneExtern(url) {
 
 function ipcEinrichten() {
   ipcMain.on('nebel:info', event => {
-    event.returnValue = berechtigt(event) ? { version: app.getVersion(), steam: steam.aktiv, vollbild: win.isFullScreen(), spiegel: SPIEGEL_MUSTER.source } : {};
+    event.returnValue = berechtigt(event) ? { version: app.getVersion(), steam: steam.aktiv, istDeck: steam.istDeck, vollbild: win.isFullScreen(), spiegel: SPIEGEL_MUSTER.source } : {};
   });
   // Spiegel: Start-Abgleich und Abschluss synchron (vor den Spielskripten bzw. vor dem Schließen), sonst asynchron.
   ipcMain.on('nebel:spiegel-start', (event, lokal) => { event.returnValue = berechtigt(event) ? spiegel.start(lokal) : {}; });
   ipcMain.on('nebel:spiegel-sync', (event, diff) => { if (berechtigt(event)) spiegel.aenderungen(diff); event.returnValue = true; });
   ipcMain.on('nebel:spiegel', (event, diff) => { if (berechtigt(event)) spiegel.aenderungen(diff); });
   for (const [kanal, fn] of Object.entries({
+    'nebel:fehlerbericht': async text => {
+      const datei = await berichtSchreiben(app.getPath('userData'), text);
+      if (!datei) return false;
+      shell.showItemInFolder(datei);
+      return path.basename(datei);
+    },
     'nebel:beenden': () => { win.close(); return true; },
     'nebel:vollbild': an => (an === undefined || typeof an === 'boolean') ? vollbild(an) : false,
     'nebel:steam-unlock': api => steam.unlock(api),

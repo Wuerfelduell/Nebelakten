@@ -1,0 +1,143 @@
+{
+  "directions": [
+    "unten",
+    "links",
+    "rechts",
+    "oben"
+  ],
+  "fps": 4,
+  "sheets": [
+    {
+      "file": "public/sprites/characters/player_idle.png",
+      "source": "public/sprites/characters/03_01_investigator_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/player_idle_torfkittel.png",
+      "source": "public/sprites/characters/R_spieler_torfkittel.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/player_idle_fischerjacke.png",
+      "source": "public/sprites/characters/R_spieler_fischerjacke.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/player_idle_akademierobe.png",
+      "source": "public/sprites/characters/R_spieler_akademierobe.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2a_idle.png",
+      "source": "public/sprites/characters/p2a_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2a_idle_torfkittel.png",
+      "source": "public/sprites/characters/p2a_torfkittel.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2a_idle_fischerjacke.png",
+      "source": "public/sprites/characters/p2a_fischerjacke.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2a_idle_akademierobe.png",
+      "source": "public/sprites/characters/p2a_akademierobe.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2b_idle.png",
+      "source": "public/sprites/characters/p2b_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2b_idle_torfkittel.png",
+      "source": "public/sprites/characters/p2b_torfkittel.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2b_idle_fischerjacke.png",
+      "source": "public/sprites/characters/p2b_fischerjacke.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    },
+    {
+      "file": "public/sprites/characters/p2b_idle_akademierobe.png",
+      "source": "public/sprites/characters/p2b_akademierobe.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16
+    }
+  ]
+}

@@ -56,6 +56,7 @@ test('Dateien werden mit MIME, Range und HEAD ausgeliefert; fehlende Dateien und
 test('Steam-Ausfälle, fremde APIs und wiederholte Synchronisierung sind unschädlich', () => {
   const aus = verbinden(() => { throw Error('DLL fehlt'); }, 480, ['ACH_A'], () => {});
   assert.equal(aus.aktiv, false);
+  assert.equal(aus.istDeck, false);
   assert.equal(aus.unlock('ACH_A'), false);
   assert.equal(aus.sync(['ACH_A']), false);
   assert.equal(aus.presence({ steam_display: '#Hauptmenue' }), false);
@@ -63,13 +64,14 @@ test('Steam-Ausfälle, fremde APIs und wiederholte Synchronisierung sind unschä
   const frei = new Set();
   const aktiviert = [];
   const steam = verbinden(() => ({
-    init: () => ({ achievement: {
+    init: () => ({ utils: { isSteamRunningOnSteamDeck: () => true }, achievement: {
       isActivated: api => frei.has(api),
       activate: api => { if (api === 'ACH_FEHLT') throw Error('Unbekannt in Steamworks'); aktiviert.push(api); frei.add(api); return true; },
     } }),
     electronEnableSteamOverlay: () => { throw Error('Overlay fehlt'); },
   }), 480, ['ACH_A', 'ACH_B', 'ACH_FEHLT'], () => {});
   assert.equal(steam.aktiv, true);
+  assert.equal(steam.istDeck, true);
   steam.sync(['ACH_A', 'ACH_A']);
   steam.sync(['ACH_A', 'ACH_B']);
   assert.equal(steam.unlock('ACH_FREMD'), false);
@@ -111,4 +113,28 @@ test('Fensterzustand überlebt Neustart, beschädigte Einstellungen fallen siche
   assert.equal(fenster.lesen(file).vollbild, true);
   await fs.writeFile(file, JSON.stringify({ width: -1, height: 999999, vollbild: 'ja' }));
   assert.deepEqual(fenster.lesen(file), { vollbild: true, width: 1280, height: 720 });
+});
+
+test('Fehlerbericht schreibt ausschließlich lokale JSON-Berichte und überschreibt keine Datei', async t => {
+  const { berichtSchreiben } = require('../lib/fehlerbericht.cjs');
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'nebel-bericht-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const daten = JSON.stringify({ art: 'nebelakten-fehlerbericht', version: 1 });
+  assert.equal(await berichtSchreiben(root, { pfad: 'fremd', text: daten }), false);
+  assert.equal(await berichtSchreiben(root, '{}'), false);
+  assert.equal(await berichtSchreiben(root, 'ö'.repeat(4 * 1024 * 1024 + 1)), false);
+  const aussen = path.join(root, 'aussen');
+  const ordner = path.join(root, 'fehlerberichte');
+  await fs.mkdir(aussen);
+  await fs.symlink(aussen, ordner, process.platform === 'win32' ? 'junction' : 'dir');
+  assert.equal(await berichtSchreiben(root, daten), false);
+  assert.deepEqual(await fs.readdir(aussen), []);
+  await fs.unlink(ordner);
+  const dateien = await Promise.all([berichtSchreiben(root, daten), berichtSchreiben(root, daten)]);
+  assert.notEqual(dateien[0], dateien[1]);
+  for (const datei of dateien) {
+    assert.equal(path.dirname(datei), ordner);
+    assert.match(path.basename(datei), /^nebelakten-fehlerbericht-\d{8}-\d{4}(?:-\d+)?\.json$/);
+    assert.equal(await fs.readFile(datei, 'utf8'), daten);
+  }
 });

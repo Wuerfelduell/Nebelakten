@@ -11,7 +11,7 @@ globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v
 
 test('Standard: alles aus/normal, Einstellungen bleiben gespeichert', () => {
   store.clear(); _resetZugang();
-  assert.deepEqual(zugang(), { text: 'normal', farbe: 'aus', ruhe: 'voll', tempo: 'normal', kontrast: 'aus', lesen: 'normal', klang: 'aus', tipps: 'an' });
+  assert.deepEqual(zugang(), { text: 'normal', bild: 'auto', pad: 'auto', farbe: 'aus', ruhe: 'voll', tempo: 'normal', kontrast: 'aus', lesen: 'normal', klang: 'aus', tipps: 'an' });
   setZugang('text', 'gross');
   setZugang('tempo', 'langsam');
   setZugang('farbe', 'quatsch'); // ungültig: bleibt

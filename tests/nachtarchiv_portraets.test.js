@@ -9,7 +9,7 @@ const content = loadContent();
 const npcIds = new Set(Object.values(content.maps).flatMap((m) => (m.npcs ?? []).map((n) => n.id)));
 
 test('Nachtarchiv: jede Zuordnung zeigt auf eine echte Figur und ein vorhandenes 64er-Bild', () => {
-  assert.ok(Object.keys(NA_PORTRAETS).length >= 13);
+  // Codex HD/HE (05.12.): die meisten Vorrats-Zuordnungen sind durch eigene Porträts ersetzt (HD_PORTRAETS); die übrigen müssen weiter stimmen
   for (const [id, motiv] of Object.entries(NA_PORTRAETS)) {
     assert.ok(npcIds.has(id), `Figur ${id}`);
     assert.ok(!NB2_PORTRAETS[id], `${id} hat schon ein Stadtarchiv-Porträt`);
