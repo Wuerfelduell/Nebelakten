@@ -1,0 +1,17 @@
+{
+  "characters": 20,
+  "pngFiles": 200,
+  "differentFileDigests": 200,
+  "populatedCells": 1000,
+  "animationSheets": 160,
+  "staticImages": 40,
+  "maxColorsInOnePNG": 28,
+  "visibleColorsUsedAcrossPack": 31,
+  "alphaValues": [
+    0,
+    255
+  ],
+  "manifestPathsAndIndicesChecked": true,
+  "baselineChecked": true,
+  "everyFrameContainsArtwork": true
+}

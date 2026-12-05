@@ -1,0 +1,41 @@
+name: Rauchtest (Browser)
+
+# Spielt die wichtigsten Wege einmal headless im Browser an (tools/rauchtest/rauchtest.mjs):
+# Titel ohne Fehler/404, neues Spiel, Holt-Training, ein Kampf, Notizbuch/Lexikon, Speichern+Laden, lokaler Koop.
+# Die Unit-Tests (npm test) laufen in deploy.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rauchtest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rauchtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Playwright-Browser
+        run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Rauchtest
+        run: node tools/rauchtest/rauchtest.mjs
+      - name: Bildschirmfotos und Protokoll bei Fehlern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rauchtest-ergebnis
+          path: rauchtest-ergebnis/
+          retention-days: 7

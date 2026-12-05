@@ -1,0 +1,102 @@
+{
+  "pathway": "schluessel",
+  "producerReviews": [
+    {
+      "source": "generation.json",
+      "field": "manualChecks",
+      "recordedAssessment": {
+        "standing": true,
+        "rightFacingBattle": true,
+        "trueBackView": true,
+        "specialHumanFrames": [
+          20,
+          21
+        ],
+        "kneelingLastFrame": true,
+        "grownCrown": true,
+        "references": [
+          "hg_battle_schluessel_s3.png",
+          "hg_battle_schluessel.png",
+          "hg_form_schluessel_still.png"
+        ]
+      }
+    },
+    {
+      "source": "generation.json",
+      "field": "visualReview",
+      "recordedAssessment": {
+        "wholeBattleSheet": true,
+        "mapFourDirections": true,
+        "trueBackWithoutFace": true,
+        "faceCrownCoreIcon": true,
+        "specialHumanPhase": true,
+        "kneelingHumanWithLightFinal": true,
+        "noCellBleedAfterExport": true,
+        "coherentCellHeightDuringAttacks": true
+      }
+    },
+    {
+      "source": "generation.json",
+      "field": "specialClosingReview",
+      "recordedAssessment": {
+        "frames": [
+          18,
+          19
+        ],
+        "fullyMatchesRequestedClosing": true,
+        "observation": "Existing first-variant poses provide a visible beginning of closure: the grown crown draws upward/inward from its wide idle fan in frame18, then curves around the head, neck and upper shoulders in frame19. The dark mantle gathers before the plain-human phase. This is a beginning wrap rather than a full-body cocoon; a full cocoon is not required by the user.",
+        "action": "Replaced only final battle cells18/19 with actual generated cells18/19 from the earlier own battle.png variant. No new painting, anatomy, effects or synthetic crown geometry.",
+        "sourceFile": "battle.png",
+        "sourceSha256": "9a1bd1703727f8bc7e6473b4072f5d007c3b0d02bcffa7564f1c75c6d7ca9c2d",
+        "sourceGeneratedFile": "exec-7539ab0e-108e-4d42-9554-0ac1a700d104.png",
+        "sourceCellSize": [
+          209,
+          209
+        ],
+        "sourceFrameCrops": {
+          "18": [
+            68,
+            5,
+            169,
+            206
+          ],
+          "19": [
+            58,
+            5,
+            167,
+            205
+          ]
+        },
+        "exportSizes": {
+          "18": [
+            60,
+            94
+          ],
+          "19": [
+            64,
+            94
+          ]
+        },
+        "resampling": "nearest-neighbour with same physical scaling as main battle export",
+        "palette": "mapped to existing final battle palette without changing other frames",
+        "footline": 94,
+        "changedCellsVerified": [
+          18,
+          19
+        ],
+        "allOtherCellsPixelIdentical": true
+      }
+    }
+  ],
+  "rootBattleReviewed": true,
+  "rootAvailableCharactersReviewed": true,
+  "rootIconsReviewed": true,
+  "missingCharacterViewReviewed": null,
+  "rootReviewScope": "Root confirmed all 10 battle sheets, all 8 available map sheets in a 2x contact sheet, and all 10 icons in a 4x contact sheet. No review is claimed for a missing new map sheet.",
+  "rootReviewSource": "Explicit final review in this task, 2026-11-30.",
+  "notAFullAcceptance": true,
+  "openIssues": [
+    "Silhouetten-IoU 0.587769: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.137769)."
+  ],
+  "technicalEvidence": "verification.json; current PNG hashes checked by prepare_path.py."
+}

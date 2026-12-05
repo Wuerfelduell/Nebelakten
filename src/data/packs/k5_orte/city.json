@@ -1,0 +1,85 @@
+{
+ "id": "briarholt",
+ "title": "Stadtkarte von Briarholt",
+ "map_image": "ui/bh_karte.png",
+ "fog_image": "ui/bh_karte_nebel.png",
+ "overlay_image": "ui/bh_karte_leitungen.png",
+ "pins": {
+  "bh_kutschenhof": [
+   75,
+   226
+  ],
+  "bh_kutschenhof__warm": [
+   75,
+   226
+  ],
+  "bh_kesselgrund": [
+   282,
+   206
+  ],
+  "bh_kesselgrund__warm": [
+   282,
+   206
+  ],
+  "bh_winterpromenade": [
+   328,
+   122
+  ],
+  "bh_winterpromenade__warm": [
+   328,
+   122
+  ],
+  "bh_glasgaerten": [
+   112,
+   50
+  ],
+  "bh_glasgaerten__warm": [
+   112,
+   50
+  ],
+  "bh_stillenhaeuser": [
+   170,
+   124
+  ],
+  "bh_stillenhaeuser__warm": [
+   170,
+   124
+  ],
+  "bh_wurzelkranz": [
+   305,
+   48
+  ],
+  "bh_wurzelkranz__warm": [
+   305,
+   48
+  ],
+  "bh_buegelraum": [
+   240,
+   238
+  ],
+  "bh_kaltes_palmhaus": [
+   160,
+   72
+  ],
+  "bh_kaltes_palmhaus__warm": [
+   160,
+   72
+  ],
+  "bh_verlassene_waescherei": [
+   340,
+   232
+  ],
+  "bh_verlassene_waescherei__warm": [
+   340,
+   232
+  ],
+  "bh_wurzelkammer": [
+   430,
+   122
+  ],
+  "bh_wurzelkammer__warm": [
+   430,
+   122
+  ]
+ }
+}

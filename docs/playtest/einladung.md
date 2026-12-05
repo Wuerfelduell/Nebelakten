@@ -1,0 +1,39 @@
+# Einladung an Tester (Vorlage)
+
+Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus [checkliste-seb.md](checkliste-seb.md) ersetzen, `[DATUM]` und `[KANAL]` ausfüllen. Die Varianten bitte nicht erwähnen.
+
+## Deutsch
+
+> Hey [Name]!
+>
+> Ich arbeite seit einer Weile an meinem eigenen Spiel, **Die Nebelakten**: ein 2D-Pixel-Mystery im viktorianisch-okkulten Nebel. Du löst Fälle, wählst einen übernatürlichen Pfad und kämpfst rundenbasiert mit Taktgefühl. Bevor es auf Steam in den Early Access geht, brauche ich ein paar ehrliche Augen, die es noch nie gesehen haben.
+>
+> Hättest du bis **[DATUM]** Lust auf eine Runde von etwa einer Stunde? Es läuft direkt im Browser, nichts zu installieren:
+>
+> **[LINK]**
+>
+> Am besten am Rechner mit Chrome, Edge oder Firefox, kein privates Fenster. Spiel einfach drauflos, bis der erste Fall gelöst ist (30–45 Minuten). Danach spielst du nur weiter, wenn du Lust hast. Wann du aufhörst, ist für mich genauso spannend.
+>
+> Wenn dir etwas auffällt, drück **N** und schreib einen Satz dazu, vor allem wenn du **nicht weiterkommst** (Blocker), **verwirrt** bist oder dir **etwas wünschst**. Am Ende bitte **Esc → Hilfe → Playtest-Paket exportieren** und mir die Datei über [KANAL] schicken, dazu den kurzen Fragebogen.
+>
+> Anleitung und Fragebogen: [Anleitung](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester.md) · [Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)
+>
+> Bitte vorher nichts nachlesen und sei gern gnadenlos ehrlich. Danke dir!
+
+## English
+
+> Hi [Name]!
+>
+> I've been working on my own game, **Nebelakten**: a 2D pixel mystery set in a Victorian, occult fog. You solve cases, choose a supernatural path and fight in rhythm-based turns. Before it goes into Early Access on Steam, I need a few honest pairs of eyes that have never seen it.
+>
+> Would you be up for a session of about an hour by **[DATE]**? It runs right in the browser, nothing to install:
+>
+> **[LINK]**
+>
+> Best on a computer with Chrome, Edge or Firefox, not in a private window. Switch the language under Options → Language. Just play until the first case is solved (30–45 minutes). After that, only keep going if you feel like it. When you stop is just as interesting to me.
+>
+> Whenever something stands out, press **N** and write a sentence, especially when you're **stuck** (blocker), **confused**, or **wish for something**. At the end, please use **Esc → Help → Export playtest package** and send me the file via [CHANNEL], plus the short questionnaire.
+>
+> Please don't look anything up beforehand, and feel free to be brutally honest. Thank you!
+
+Hinweis: Anleitung und Fragebogen gibt es nur auf Deutsch. Für englischsprachige Tester reicht die Einladung, die drei Fragen kannst du ihnen direkt stellen: *Where did you get stuck? What confused you? What did you wish for? Did you keep playing after the first case, and why (not)?*

@@ -1,0 +1,321 @@
+{
+  "batch": "el-gestalt1-eisen",
+  "pathway": "eisen",
+  "scope": "Exported pixels and only the named repository image references at commit 3deb2a5e09a67980e0ebcc4230a2e91a928605cd.",
+  "technicalPassed": true,
+  "comparativeChecksPassed": false,
+  "overallPassed": false,
+  "assets": [
+    {
+      "file": "public/sprites/battle/hg_battle_eisen_s1.png",
+      "width": 576,
+      "height": 576,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "visibleColorCount": 23,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "04a1f2e48997136d1ddfe8d2a20a5f445fcb20a866cd9a8451d9096ca62f2dbc",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "movementVsIdle0": {
+        "attack1": {
+          "changedPixels": [
+            0,
+            3095,
+            4222,
+            4222,
+            4153,
+            2253
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "attack2": {
+          "changedPixels": [
+            0,
+            2727,
+            3819,
+            3819,
+            2484,
+            176
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "special": {
+          "changedPixels": [
+            958,
+            1843,
+            4190,
+            4190,
+            1280,
+            1280
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "defeated": {
+          "changedPixels": [
+            603,
+            2639,
+            3311,
+            3599,
+            3655,
+            4214
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        }
+      },
+      "attack1Frames3And4Identical": true,
+      "idleFootlines": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "idleFootlineStable": true,
+      "idleOpaqueArea": 4349,
+      "idleBoundingBox": [
+        14,
+        3,
+        84,
+        95
+      ]
+    },
+    {
+      "file": "public/sprites/characters/hg_form_eisen_s1.png",
+      "width": 128,
+      "height": 192,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "visibleColorCount": 21,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "015dcd6f793a235af8b53167c3d1d039d2762a297a93c0a1af32ea61b5b59976",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "footlines": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "feetAtY46": true,
+      "frontDifferentFromBack": true
+    },
+    {
+      "file": "public/sprites/ui/hg_zug_eisen_s1.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "visibleColorCount": 21,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "db2e98d685fac8926f3bac1e948c7941a0e342060cd70d956d7e12a960006026",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true
+    }
+  ],
+  "references": [
+    {
+      "file": "public/sprites/battle/hg_battle_eisen_s3.png",
+      "kind": "seq3",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 5434,
+      "newIdleArea": 4349,
+      "bottomCenteredSilhouetteIoU": 0.6553299492385787,
+      "newAreaAtLeastReference": false,
+      "newAreaRatio": 0.8003312476996688,
+      "silhouetteIoUBelow045": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.03561782579338285,
+        0.03475754493048491,
+        0.037826230591344566,
+        0.03728596575452072,
+        0.03799541434654438,
+        0.03319362950544845,
+        0.0333553500660502,
+        0.031848212773166185,
+        0.03467062902426944,
+        0.03467062902426944,
+        0.03315003927729772,
+        0.036535859269282815,
+        0.041086701324836494,
+        0.03741379310344828,
+        0.03274853801169591,
+        0.03273322422258593,
+        0.03395747381783561,
+        0.03129657228017884,
+        0.032705010472047685,
+        0.03617613357341627,
+        0.009630818619582664,
+        0.008232370301335818,
+        0.044929396662387676,
+        0.04267832906047354,
+        0.02572347266881029,
+        0.033793907108373565,
+        0.035119840213049265,
+        0.032356428934440115,
+        0.03517501715854496,
+        0.030763971970603314,
+        0.03455983493810179,
+        0.03481180420569005,
+        0.02893001489044884,
+        0.021094112192860455,
+        0.033299180327868855,
+        0.01661951909476662
+      ],
+      "maxSamePositionColorSimilarity": 0.044929396662387676,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_battle_eisen.png",
+      "kind": "seq4",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 4416,
+      "newIdleArea": 4349,
+      "bottomCenteredSilhouetteIoU": 0.5529766123316796,
+      "newAreaAtLeastReference": false,
+      "newAreaRatio": 0.9848278985507246,
+      "newAreaAtLeast115Percent": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.035929203539823006,
+        0.039992952783650455,
+        0.03813855843247026,
+        0.03643724696356275,
+        0.03930677148472396,
+        0.03349367539640121,
+        0.03313630664517284,
+        0.03257213666135599,
+        0.03260869565217391,
+        0.02834149755073478,
+        0.02731958762886598,
+        0.0368532955350815,
+        0.03536629375676651,
+        0.044070961718020545,
+        0.043084721216509775,
+        0.03239663504564167,
+        0.026541095890410957,
+        0.03298245614035088,
+        0.044112078758046194,
+        0.04418123707463809,
+        0.01347647327546825,
+        0.008260010773927096,
+        0.03127792672028597,
+        0.03610723694405703,
+        0.041058887088060506,
+        0.0408781226343679,
+        0.03924528301886793,
+        0.03580901856763926,
+        0.0436551979282279,
+        0.040979147778785134,
+        0.03530851249781507,
+        0.004735883424408015,
+        0.004623334239869459,
+        0.028361695028361694,
+        0.047020818377602296,
+        0.030257186081694403
+      ],
+      "maxSamePositionColorSimilarity": 0.047020818377602296,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_form_eisen_still.png",
+      "kind": "human_still",
+      "status": "REQUIRES_VISUAL_REVIEW",
+      "reason": "Human poses are independently drawn. Matching the supplied human still form is not asserted."
+    }
+  ],
+  "manualReviewRequired": [
+    "Material/style match to named repository templates",
+    "Crown and halo read as grown anatomy, not a separate frame",
+    "Calm perfected creature identity and four map directions",
+    "Special frames 3/4 human; defeated final frame kneeling human",
+    "Human still-form resemblance"
+  ],
+  "deviations": [
+    "Final assets were constructed frame by frame at native pixel resolution with Pillow, not rendered frame by frame by the image model.",
+    "The image-model attempts were not used as final sprites because their grids/designs did not meet the EL brief.",
+    "Reference geometry and pixel similarity are measured when the named files are present. Visual/material matching and human still-form resemblance are not approved.",
+    "Map IoU is not asserted: the EL brief names battle references, not a preceding map sheet."
+  ],
+  "notes": [
+    "No game source, integration, or docs/art/README.md changed.",
+    "No automatic merging.",
+    "32-color global palette; transparent pixels canonical RGBA (0,0,0,0).",
+    "Seq-4 clearly-larger area threshold is explicitly interpreted as 1.15x."
+  ]
+}

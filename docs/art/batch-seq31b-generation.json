@@ -1,0 +1,851 @@
+{
+  "batch": "seq31b",
+  "tool": "built-in image_gen.imagegen",
+  "baseCommit": "93deb03b80e8db5f0647170fb620cd7dffc22e14",
+  "assetCount": 43,
+  "styleBlock": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.",
+  "paletteSource": "public/sprites/manifest-fasserin.json",
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#6fe0d0",
+    "#496b64",
+    "#334d47",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "postprocess": [
+    "Pillow nearest-neighbor to native target raster; no smoothing.",
+    "32 tiles sliced from 8x4 generator atlas; packed row-major into first two 16-cell rows.",
+    "40 props sliced from 8x5 atlas, alpha threshold 160, cropped and fitted inside 32x16 regions with 1px transparent margin.",
+    "Fixed reference palette; nearest color without diffusion dithering. Visible palette indices 0..31; transparent index 32.",
+    "Neutral source pixels (HSV saturation below 50/255) map only to the same palette's slate/fog ramp, avoiding accidental violet stone.",
+    "All unused sheet cells completely transparent. Scene backgrounds completely opaque."
+  ],
+  "references": [
+    "public/sprites/manifest-halbgott.json",
+    "public/sprites/manifest-seq31a.json",
+    "public/sprites/characters/A_player_drink.png",
+    "public/sprites/ui/hg_seq2_laterne.png"
+  ],
+  "assets": [
+    {
+      "id": "vm_register",
+      "file": "tilesets/vm_register.png",
+      "width": 256,
+      "height": 256,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: production modular tile atlas, NOT a room illustration. Generate exactly 32 square tile designs in a tightly packed 8-column x 4-row grid without gutters, each intended to become 16x16 native pixels. Render at 1024x512 for clean nearest-neighbor reduction. Grid positions from left to right:\nrow 1: wet stone floor; flagstone floor; pale stone floor; water-edge floor; wall face; wall top; stone plinth; plinth end.\nrow 2: outer corner NW; outer corner NE; outer corner SW; outer corner SE; inner corner NW; inner corner NE; inner corner SW; inner corner SE.\nrow 3: empty register shelf; full register shelf with closed blank ledgers; left shelf end; right shelf end; waterline frame A; waterline frame B shifted single ripple; plain closed wooden door; narrow window slit.\nrow 4: stair top; stair middle; stair bottom; stair landing; pale light patch frame A; pale light patch frame B, subtly brighter; door threshold; drain grate.\nEvery square is precisely one tile. Entire square of stone terrain filled opaque, no outline. Props and light overlay tiles may use true alpha. Nothing crosses tile boundaries. No grid lines, no labels. The final atlas is 256x256 with these cells packed into the first 32 slots; remaining slots will be transparent.",
+      "transparent": true,
+      "sourceGrid": [
+        8,
+        4
+      ],
+      "targetGrid": [
+        16,
+        16
+      ],
+      "sourceFile": "exec-2f725b8c-5a70-4f2d-af0b-40aeed4d5a82.png",
+      "sourceSha256": "5cdbf214fd69fb519fc0c182a3fc32ff6830ee1866803948a2d1d90ded4eb7b7",
+      "sourceSize": [
+        1774,
+        887
+      ],
+      "outputSha256": "7179690595ced4299547e13893ff360fa94c514841014a20da9c91c6d74c077f"
+    },
+    {
+      "id": "vm_register_props",
+      "file": "props/vm_register_props.png",
+      "width": 256,
+      "height": 128,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: one production sprite atlas of exactly 40 separate small props, arranged in EXACTLY 8 columns x 5 rows. Each cell has aspect 2:1, and each prop fits entirely inside its cell with transparent air on all sides. Render 1536x480 if possible. No connecting backgrounds, no floor, no shadows outside the prop.\nEach row has two paths, four props each, in this order:\nRow 1: hook gas lamp, standing gas lamp, empty lamp hook, lamp oil can; net peg, rope coil, open net section, cleat.\nRow 2: empty mask on hanger, wooden coat hanger, hanging empty mask pair, small mask stand; open-bottom bell with NO clapper, small open-bottom bell with NO clapper, detached bell yoke, bare bell hanger.\nRow 3: clear glass kettle with clear water, clear glass flask, brass kettle stand, brass tap; riveted bridge bearing, short steel diagonal brace, steel beam, riveted joint plate.\nRow 4: open wooden door leaf, open iron door leaf, brass door hinge, door handle; balanced customs scale, small cylindrical weight, flat weight set, empty weighing pan.\nRow 5: peat bale with pale abstract strata lines, layered peat block, pale memory-line stone without lettering, small peat basket; vertical water-level pointer without numbers, pendulum, brass clock gear, gauge float.\nTop-down three-quarter view. Deep blue-grey outlines. Keep silhouettes readable at final 32x16 pixels per prop. Exactly these props, no extras. True transparent background. Final sheet uses 8 columns of 32x16 regions in first five rows; bottom 48 pixels empty.",
+      "transparent": true,
+      "sourceGrid": [
+        8,
+        5
+      ],
+      "targetGrid": [
+        8,
+        8
+      ],
+      "sourceFile": "exec-ded397ab-0d8a-4c86-83a4-acb2ba433c34.png",
+      "sourceSha256": "0556f03a2fc0bbac5d2303a42bf6e6c93ee0d023600929ea62c0359948357d49",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "outputSha256": "90713933d9be272fcc84030a86b6be9159f1e3ca8bc6b1964c27759703683b7a"
+    },
+    {
+      "id": "bg_vm_register_laterne",
+      "file": "battle/bg_vm_register_laterne.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a narrow Victorian lamp chamber with exactly ten wall lamps, five along either side, empty register shelves, pale wet stone. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-2a7f0d6e-555e-4a13-98c4-beb3ffa2d950.png",
+      "sourceSha256": "87a69ffcf7f118039f9ec29934b19c23c82eebd99f06270e0f9d679bd4a2ed43",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "dc3186d61bec239b1421614ee8aa96b617d96acde7c929615be218917b9bcea1"
+    },
+    {
+      "id": "hg_seq3_laterne",
+      "file": "ui/hg_seq3_laterne.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: slender long dark Victorian coat and gas-lantern head with a brimmed metal cap, hands like small lamps. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a narrow Victorian lamp chamber with exactly ten wall lamps, five along either side, empty register shelves, pale wet stone, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled laterne. Preserve its specific proportions, silhouette, attire and material colors. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_laterne.png",
+        "public/sprites/battle/hg_form_laterne_still.png"
+      ],
+      "sourceFile": "exec-ba4ad6f8-cbef-4881-990d-ac654a060898.png",
+      "sourceSha256": "506433ee45a229dc0cad6b21f7812317b6fc1dc4bd963f39723e2a1076b2d7d5",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "1668edccb97927101f462647173087e01714510ba76f3be16ebac973e4a2fd65",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_laterne",
+      "file": "ui/hg_seq1_laterne.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: slender long dark Victorian coat and gas-lantern head with a brimmed metal cap, hands like small lamps, with clear glass, a single steady flame without flicker, hands relaxed. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a narrow Victorian lamp chamber with exactly ten wall lamps, five along either side, empty register shelves, pale wet stone. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_laterne_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_laterne.png",
+        "public/sprites/battle/hg_form_laterne_still.png"
+      ],
+      "sourceFile": "exec-ade976b8-eb06-4fcd-ac3e-d88c307d0213.png",
+      "sourceSha256": "ad4ec0b2b2df625ebfb485a4e763a99aea0fd2dc363e55ff35563caf94d9845d",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "72808556cb2da392f1a29bbfbf2b982dd7103943bca61ed4f95696c07ef42a71",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_laterne",
+      "file": "sequences/abspann_laterne.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a city where every visible window is honestly lit, warm lamplight revealing modest inhabited rooms, no deceptive dark windows. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-6cf0a101-7e72-4bb7-9b52-3be42818ecab.png",
+      "sourceSha256": "9a959612dd5b4ff7ee52f2c6cfa98e33141e607fbdf4cf9ffb9355f76076fc68",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "4085afec6ff2aa1c92580c568a2a48e187f90d4677ac20d6779f5d9b6dc73c16"
+    },
+    {
+      "id": "bg_vm_register_faden",
+      "file": "battle/bg_vm_register_faden.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a room with a taut rope-net floor suspended over still clear water, mooring pegs and empty register shelves. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-4fc27715-4679-41da-b745-bfee8005d492.png",
+      "sourceSha256": "ea9302312d04768bddbe1b789331f76bbaeb652bcb5adeccee09ec2f6c73e0fb",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "6333efe76bd846f746946c16d840947ab2f17e98bf0f6ea2e5f5f2d12dccfda9"
+    },
+    {
+      "id": "hg_seq3_faden",
+      "file": "ui/hg_seq3_faden.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a slender upright bundle of sewn threads, small round woven head, six thin branching thread arms, long narrow spindle legs. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a room with a taut rope-net floor suspended over still clear water, mooring pegs and empty register shelves, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled faden. Preserve its specific proportions, silhouette, attire and material colors. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_faden.png",
+        "public/sprites/battle/hg_form_faden_still.png"
+      ],
+      "sourceFile": "exec-839b7075-9f5d-4034-bfd2-b9183f18e668.png",
+      "sourceSha256": "dcd13e35efdf6f207c6b438451d6e83c4fcfd3a471d42376c616097d27637cc6",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "d72694479c174d8de0262646ab43d23002bdd89bb5ef5a7a8d15acf8b25a3ab5",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_faden",
+      "file": "ui/hg_seq1_faden.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a slender upright bundle of sewn threads, small round woven head, six thin branching thread arms, long narrow spindle legs, with loose open threads with unknotted ends, arms resting freely. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a room with a taut rope-net floor suspended over still clear water, mooring pegs and empty register shelves. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_faden_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_faden.png",
+        "public/sprites/battle/hg_form_faden_still.png"
+      ],
+      "sourceFile": "exec-f6b88739-88c6-425a-8425-b9611eca3521.png",
+      "sourceSha256": "020d8920724a95497411450256b6b0d31b8109a8c7a87d4f02131b5a2e5282e3",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "4cd942bf41fdfb53c7ee657dd312b743b8a09c941091e2d501e28c7e4ef2768a",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_faden",
+      "file": "sequences/abspann_faden.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a wide loose network of threads connecting separate houses like friendly footbridges, slack strands, open doors, no houses bound or trapped. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-8c113b59-c3fd-41e9-9fe2-e9e9e9d10259.png",
+      "sourceSha256": "1658d7285aa8ce51eefa1595b827c4ba7ee0fd63454ddd7afc50b63526194e76",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "a1b2bc2878b57741b04c5940b96245ee9f2c8928e280c3153135d2cd049f9308"
+    },
+    {
+      "id": "bg_vm_register_maske",
+      "file": "battle/bg_vm_register_maske.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a quiet wardrobe room with empty ivory masks on coat hangers, dark wooden racks and neatly closed cupboards. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-495af48c-9147-435c-a818-a966d3b37981.png",
+      "sourceSha256": "c74d3208d8f58338ed31ea2a39ad0038f5c435cb2426c4818233e1f56b61c250",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "1d3b3ffd4508ff2a8a484e1a53295931815f0abb816691323168ad6c1ce5a6fc"
+    },
+    {
+      "id": "hg_seq3_maske",
+      "file": "ui/hg_seq3_maske.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a slender dark layered Victorian cloak with a cluster of ivory faces around the head. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a quiet wardrobe room with empty ivory masks on coat hangers, dark wooden racks and neatly closed cupboards, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled maske. Preserve its specific proportions, silhouette, attire and material colors. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_maske.png",
+        "public/sprites/battle/hg_form_maske_still.png"
+      ],
+      "sourceFile": "exec-02a00848-5f4a-4bd8-9118-e42475893495.png",
+      "sourceSha256": "1353d94f37445c156dcb9d5450ef322919f6a38fd4216ba672dd42142e62a108",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "d8cf1ce92c0b18c1698745f6139da89b5376d789d90e4bbf2cc36b8b5b41798a",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_maske",
+      "file": "ui/hg_seq1_maske.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a slender dark layered Victorian cloak with a cluster of ivory faces around the head, with one single own human face facing forward, peripheral masks turned aside and empty. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a quiet wardrobe room with empty ivory masks on coat hangers, dark wooden racks and neatly closed cupboards. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_maske_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_maske.png",
+        "public/sprites/battle/hg_form_maske_still.png"
+      ],
+      "sourceFile": "exec-2e50026b-0705-4f1e-baa4-d2af55d0a69c.png",
+      "sourceSha256": "559f471a00baafd81277f294300546fd412286546ef3c7fae6d55f4b1c211c89",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "c2139a35502a0b639099dd7780c0211856ab03db085c290a2b58905602262391",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_maske",
+      "file": "sequences/abspann_maske.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a town square with several small clearly visible human faces, uncovered faces, varied plain Victorian everyday clothes, gentle daylight. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-b397dfe8-bd40-42bd-a9ad-ce297c175045.png",
+      "sourceSha256": "818d00f8b3a3a1fcfa09152017a9de79f22732b199ceed4d29ccde5b5b0fb44d",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "237ebbdad5958038a9456f9d9b8ea2c6ae4eef16404d2ef6a6c543ed268a3b20"
+    },
+    {
+      "id": "bg_vm_register_echo",
+      "file": "battle/bg_vm_register_echo.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a still bell chamber, a large open-bottom brass bell visibly lacking a clapper, small unused bells and register shelves. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-d9291480-54ad-420c-969e-b0c7a20bdb4f.png",
+      "sourceSha256": "14958aaf5fedde2c21cfa49f28acc9908588c437c01ef36485dc0f2aa6d26433",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "3b6199468470b048d9565166e194b66d8fd530f2612f76180ea5080a69911e52"
+    },
+    {
+      "id": "hg_seq3_echo",
+      "file": "ui/hg_seq3_echo.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a tall hollow translucent grey-blue bell-shaped shrouded figure, no human head, arched hollow throat openings in the cloak. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a still bell chamber, a large open-bottom brass bell visibly lacking a clapper, small unused bells and register shelves, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled echo. Preserve its specific proportions, silhouette, attire and material colors. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_echo.png",
+        "public/sprites/battle/hg_form_echo_still.png"
+      ],
+      "sourceFile": "exec-a9153f4a-1798-4fc9-9874-45384f86a8f3.png",
+      "sourceSha256": "cbf7b27793e5952c2964f860063aa246c420ce2410bac898c68ef94aa3776e5b",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "70473ce8e3ffc5f0d0d9ac2309e850fe34f3e3856c0bbac967ee6c929e4a60af",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_echo",
+      "file": "ui/hg_seq1_echo.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a tall hollow translucent grey-blue bell-shaped shrouded figure, no human head, arched hollow throat openings in the cloak, with all throat openings silent, air utterly still, motionless hem. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a still bell chamber, a large open-bottom brass bell visibly lacking a clapper, small unused bells and register shelves. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_echo_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_echo.png",
+        "public/sprites/battle/hg_form_echo_still.png"
+      ],
+      "sourceFile": "exec-45b7fdf4-f000-400a-a6e6-11265ec4e5fd.png",
+      "sourceSha256": "357f67030a973d0d06eefb2717794fcdee8f266c87290f8f9f63c600bce17856",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "58dc475280ac086fa962c881fbc76ced951037c5ac873816b124790055d50121",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_echo",
+      "file": "sequences/abspann_echo.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a small quiet Victorian room, one seated person listening attentively to another, uncluttered furniture, pale window light, no sound symbols. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-1db248d4-b9e2-4ee8-8228-f0ceb3fb7440.png",
+      "sourceSha256": "17a1bcf8ada768b5022a8928bd49a7113bc8a459e22d07b1356543ca10001c90",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "47d44cf1fe5db4d530c462e90dd329dc8312c2d7c968b5a8f181e2a52b231b0d"
+    },
+    {
+      "id": "bg_vm_register_kessel",
+      "file": "battle/bg_vm_register_kessel.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: an orderly alchemical kitchen with clear glass kettles containing clear liquid, brass pipework, no steam, empty register shelves. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-99b6d52c-1376-49f4-8732-564a0826f83d.png",
+      "sourceSha256": "a656e8f50432ee89e61d19d2d29c607a882d7639f810de156934ca223f2af403",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "5db4195acc186d5f512b4941073b5dc62a72da17014426a152fc9333e7ae03a0"
+    },
+    {
+      "id": "hg_seq3_kessel",
+      "file": "ui/hg_seq3_kessel.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a broad brass kettle torso on short stout legs, rounded kettle helmet, cylindrical glass shoulder and forearm vessels. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: an orderly alchemical kitchen with clear glass kettles containing clear liquid, brass pipework, no steam, empty register shelves, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled kessel. Preserve its specific proportions, silhouette, attire and material colors. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_kessel.png",
+        "public/sprites/battle/hg_form_kessel_still.png"
+      ],
+      "sourceFile": "exec-a10f9676-7f87-43d5-bf85-ce84b15b9269.png",
+      "sourceSha256": "33d736cb48cc112c357d4d2e7b61001f94be95dd4845060da6f21220df6d085b",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "8079cd3b60c72e7596e1ed3cc909e21ca5ad61da9127a2bac3c2b57837f9a632",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_kessel",
+      "file": "ui/hg_seq1_kessel.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a broad brass kettle torso on short stout legs, rounded kettle helmet, cylindrical glass shoulder and forearm vessels, with clear liquids in all glass vessels, no bubbles or steam. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: an orderly alchemical kitchen with clear glass kettles containing clear liquid, brass pipework, no steam, empty register shelves. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_kessel_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_kessel.png",
+        "public/sprites/battle/hg_form_kessel_still.png"
+      ],
+      "sourceFile": "exec-31698844-a300-4969-98a9-53820efce234.png",
+      "sourceSha256": "e3a3137d37e233e69c620a314f372cdc2bf889c3e11eb3bd8276380fe3869c1f",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "a0bb182b05279e8e5684873246d652c2070eed9339e972e6c1b1bc1985a49a6d",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_kessel",
+      "file": "sequences/abspann_kessel.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a clear canal through a working Victorian town, cobbled banks, modest footbridge, visibly clean water through which stones can be seen. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-3a1ee770-c238-49c4-bf52-5832267ad7ac.png",
+      "sourceSha256": "3d4ef89e9308032715c720efd04f0253e830ef8669bb3480ec6fe8df67f4c781",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "c7f4c55ab4c00427083ba67b0767a9249fc701b99f1f3116eab4fd0a5255b0c3"
+    },
+    {
+      "id": "bg_vm_register_eisen",
+      "file": "battle/bg_vm_register_eisen.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a bridge bearing chamber below a cobbled street, broad riveted iron beams and stone supports, pale daylight through openings. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-b549b998-cabc-42e2-b9cf-f0b47e1e2dae.png",
+      "sourceSha256": "50bcb706a191820af93c7836523646a95619c2536440277c6b503297629c7f5d",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "26711a5ffe7e679fd9d56b6eb387ffe07c0519221d1643edbc6d17718ad68444"
+    },
+    {
+      "id": "hg_seq3_eisen",
+      "file": "ui/hg_seq3_eisen.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a very broad squat riveted iron colossus, square recessed head and massive blocky arms, bridge-like metalwork above shoulders. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a bridge bearing chamber below a cobbled street, broad riveted iron beams and stone supports, pale daylight through openings, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled eisen. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_eisen.png",
+        "public/sprites/battle/hg_form_eisen_still.png"
+      ],
+      "sourceFile": "exec-b7b79b7e-ce3d-44e6-bc53-d769bd5994f1.png",
+      "sourceSha256": "d57902d5931a2f565b56d2d24e83317681eb2b8f754f22785b3c26b9cc5579e6",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "bf9f8769f5f3808f3656bbe2e4e02c2700c930b56a463b09c76af03a9f29d2d6",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_eisen",
+      "file": "ui/hg_seq1_eisen.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a very broad squat riveted iron colossus, square recessed head and massive blocky arms, bridge-like metalwork above shoulders, with carrying a small separate bridge securely on the shoulders, relaxed dependable stance. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a bridge bearing chamber below a cobbled street, broad riveted iron beams and stone supports, pale daylight through openings. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_eisen_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_eisen.png",
+        "public/sprites/battle/hg_form_eisen_still.png"
+      ],
+      "sourceFile": "exec-e8d7dc90-c334-4030-8d32-da848304921f.png",
+      "sourceSha256": "2c33d2858982f0aa8e57628b6decdd57a50cb333830c4ecf02a99e157687d118",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "95e2a7c7efe36836eec83413ccef158514358c1cfab3e18c56486b5854f59d54",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_eisen",
+      "file": "sequences/abspann_eisen.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a strong intact iron bridge over calm water, stable stone abutments and balanced riveted arches, tiny pedestrians crossing peacefully. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-21facf87-5310-4934-98c6-726582fcde73.png",
+      "sourceSha256": "d5e218f4aca1fe8d7fe34bf55ee67cf8cda85fa9f92970ed2c610ac301630257",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "9d544011e946a37e79dd29e7c053afc3288b21511efbb1f0a9a5f36815c00210"
+    },
+    {
+      "id": "bg_vm_register_schluessel",
+      "file": "battle/bg_vm_register_schluessel.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a sunlit corridor of open wooden doors, pale stone floor, simple brass fittings and register cabinets. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-cbe3f3c1-48c2-4a72-998d-8cd5835140c9.png",
+      "sourceSha256": "61dd29414f0a04f2bc4be8e5bb17833c5ac011432fc4814d052ea0961086392e",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "4ec1d770dd12ce910c600ea01a604769e36a5a591349fb0957c834ffb262b2f4"
+    },
+    {
+      "id": "hg_seq3_schluessel",
+      "file": "ui/hg_seq3_schluessel.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a slender dark hooded doorkeeper with an ivory face and tall arched doorway set into its chest. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a sunlit corridor of open wooden doors, pale stone floor, simple brass fittings and register cabinets, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled schluessel. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_schluessel.png",
+        "public/sprites/battle/hg_form_schluessel_still.png"
+      ],
+      "sourceFile": "exec-7f6646fa-4142-4fcf-a07c-dcc12ae266f2.png",
+      "sourceSha256": "380287ada2401ba473a3ce20dede5580864df39c98390e0716efea2f1a59d3f0",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "5f1fd826f233634812e8ef7067d52b3aea37a4a1641768b1b4dd7cbaec94c3fa",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_schluessel",
+      "file": "ui/hg_seq1_schluessel.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a slender dark hooded doorkeeper with an ivory face and tall arched doorway set into its chest, with chest door wide open with quiet warm light inside, arms lowered. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a sunlit corridor of open wooden doors, pale stone floor, simple brass fittings and register cabinets. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_schluessel_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_schluessel.png",
+        "public/sprites/battle/hg_form_schluessel_still.png"
+      ],
+      "sourceFile": "exec-f68f2bfb-42a2-4b83-9c79-fda03dda5a99.png",
+      "sourceSha256": "39a36e4f289b910ff62af0a4a4a2cdaa0323c0bcf43825ce0c8c413bd4c1e85b",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "46c798ce21ef4d2d8db34097b103727c8108128ffa1ee67d0fdaa87fde1668ef",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_schluessel",
+      "file": "sequences/abspann_schluessel.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a Victorian street in full daylight with every visible doorway open, inviting views into simple interiors, nobody blocked. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-3fdf4fdb-5133-4f68-9d20-91bcf08353c2.png",
+      "sourceSha256": "00a8969c7acdbca98842a52c689eb0828382fe475d4003886561bdb2bc972874",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "0148b2bc4cbaeaa1ed28c936c26fa52e7b5f64cd34c45ea214c5ac5259aef978"
+    },
+    {
+      "id": "bg_vm_register_sq_waage",
+      "file": "battle/bg_vm_register_sq_waage.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a bright customs weighing hall with a large balanced beam scale, weights set aside, empty ledger shelves. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-8ee6f001-2441-49f3-9ead-609aefe71b0f.png",
+      "sourceSha256": "9c2ac8e82eb2748ef2c282c271c6ddfc3f2c10821cd45cc40e7febee4fce69da",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "e37f0aeffeae8a28cd109e314b187a5b244ce0ffd12e3696a8618db72d1c8c4a"
+    },
+    {
+      "id": "hg_seq3_sq_waage",
+      "file": "ui/hg_seq3_sq_waage.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a bent cloaked weight carrier with a long horizontal balance beam across shoulders and two hanging pans. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a bright customs weighing hall with a large balanced beam scale, weights set aside, empty ledger shelves, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled sq_waage. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_sq_waage.png",
+        "public/sprites/battle/hg_form_sq_waage_still.png"
+      ],
+      "sourceFile": "exec-e313b53c-3eb1-4f37-a940-3d5f48630dcf.png",
+      "sourceSha256": "1c17d7e33ef3fb27ee92d81a6100e251f2e89ee138d14f765e4e816b62e65c56",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "54c59d0a84a7391d20e4e1f8b04e17277f1a3482af162277b6a55c5a6b850115",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_sq_waage",
+      "file": "ui/hg_seq1_sq_waage.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a bent cloaked weight carrier with a long horizontal balance beam across shoulders and two hanging pans, with both beam arms level, chains loose, balanced pans. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a bright customs weighing hall with a large balanced beam scale, weights set aside, empty ledger shelves. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_sq_waage_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_sq_waage.png",
+        "public/sprites/battle/hg_form_sq_waage_still.png"
+      ],
+      "sourceFile": "exec-207e242a-5931-4175-b280-ced29ae173b5.png",
+      "sourceSha256": "1f451348331e53721275e8e8d697100711bbe97c2df688da1c0087a304eeb353",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "f51ae82ed509ac9fdc1e7d1819aa96535700ce1a654d4c32daf9c0302d2a206a",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_sq_waage",
+      "file": "sequences/abspann_sq_waage.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a large balanced weighing scale in a bright customs courtyard, both pans completely empty, no collateral, weights neatly resting nearby. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-5710cce6-4fee-4195-a1c6-ffbc1bc2b9dd.png",
+      "sourceSha256": "aa7618a6e9855167c1570a9bfe59167acd54548fc5be13d6873bc7694c5914b2",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "56b0da514d4d6bbf563d047524fa631fc68f6b4e36ee58bf85a0230d02a9043d"
+    },
+    {
+      "id": "bg_vm_register_sq_moor",
+      "file": "battle/bg_vm_register_sq_moor.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a pale-lit cellar peat chamber, layered peat blocks marked by quiet pale lines, stone walls and narrow window. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-e1d4e02c-01ef-487d-a9cf-651f14636c56.png",
+      "sourceSha256": "1bd82879d7133ce5b7023440538eaa6abb75241f492f165bc5db77eb5fee7983",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "66cf3b86d94563b70f761a0da12b3c875618b686d136042116dfb349004bc6fa"
+    },
+    {
+      "id": "hg_seq3_sq_moor",
+      "file": "ui/hg_seq3_sq_moor.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a broad stocky peat-bodied figure, horizontal brown sediment layers, small squared head, thick hanging arms. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a pale-lit cellar peat chamber, layered peat blocks marked by quiet pale lines, stone walls and narrow window, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled sq_moor. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_sq_moor.png",
+        "public/sprites/battle/hg_form_sq_moor_still.png"
+      ],
+      "sourceFile": "exec-f54fbe4e-952b-480a-907b-38aaf39316c9.png",
+      "sourceSha256": "1cbd80f8795e3ec23a72c4e75da9e88730987093c98296a22cd57e609c91ad54",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "b5486d55a899dabb562755aac9d7f6d5ce3a2f86ba519f7b63a4ff8efebac688",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_sq_moor",
+      "file": "ui/hg_seq1_sq_moor.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a broad stocky peat-bodied figure, horizontal brown sediment layers, small squared head, thick hanging arms, with light marks in the peat strata suggesting remembered names through abstract nonalphabetic marks, no literal letters. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a pale-lit cellar peat chamber, layered peat blocks marked by quiet pale lines, stone walls and narrow window. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_sq_moor_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_sq_moor.png",
+        "public/sprites/battle/hg_form_sq_moor_still.png"
+      ],
+      "sourceFile": "exec-5412dc21-844d-4b44-9dbe-9ae82c06061e.png",
+      "sourceSha256": "c9f7813270156014d1b6b1a617be7ae05cbe5854ee6b4239ff79022062db17be",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "956d2e0d4a96a3e72f9f8b66e0cc6d1ee63cfbfd9448732d0878c9ad7ad6d8b6",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_sq_moor",
+      "file": "sequences/abspann_sq_moor.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a peat field at dawn, dark neat earth layers holding pale abstract memory marks, remembered names suggested without readable lettering, peaceful mossy paths. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-63e05c1a-50b3-4ed3-9d70-02aca9f678ff.png",
+      "sourceSha256": "285d7440c7c5be38db4bf46dbd4b0d15b5edf901acd21f8cf1a5ca2ae8c7bf7f",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "d06debff5238bfaf682d7ab8596be770e00f03d5b886275e9a1802a55f34495a"
+    },
+    {
+      "id": "bg_vm_register_sq_uhr",
+      "file": "battle/bg_vm_register_sq_uhr.png",
+      "width": 480,
+      "height": 270,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: full-bleed opaque battle background, 480x270 native pixel canvas, 16:9. Scene: a tidy water-level clock works, large numeral-free clock mechanism, vertical level gauge, aligned pendulum and still water channel. A small adapted customs-register ritual room in Varrowmouth. Walls and room objects across the rear and sides; broad unobstructed floor for a witness trial in the central foreground. Only two faint stationary witness silhouettes at the extreme lateral edges, never central characters. Quiet, clear, pale, orderly; no attack effects. Cinematic but orthographic top-down 3/4. Simplified readable architectural shapes. Opaque background.",
+      "transparent": false,
+      "sourceFile": "exec-35aa1e93-ed4c-4866-bac7-fb390c83959a.png",
+      "sourceSha256": "7f5996c07650b387aa61faac802c2e8329c44e21d32b718f0bbce9721bd46fd2",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "f89efe2adb0e8d7bb9fd7f662afaa6a2a2d0d2bec4101b5dbab854c77a68cacb"
+    },
+    {
+      "id": "hg_seq3_sq_uhr",
+      "file": "ui/hg_seq3_sq_uhr.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque sequence card, 240x135 native pixels, 16:9. Subject: a tall thin brass pendulum figure with rounded clock head, narrow Victorian coat, long hanging central pendulum. This is the third sequence, tension remains in posture and material; a small restrained turquoise occult accent, not an explosion. Full body in central third, figure occupies about 65% image height. Background: a tidy water-level clock works, large numeral-free clock mechanism, vertical level gauge, aligned pendulum and still water channel, more shadowed and tense than the final peaceful form, still readable. Keep the specific silhouette, no wings, no generic human replacement. Crisp native pixel shapes. No text. Opaque full-bleed scene.\nInput image is the CO character reference board: use ONLY the figure labelled sq_uhr. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_sq_uhr.png",
+        "public/sprites/battle/hg_form_sq_uhr_still.png"
+      ],
+      "sourceFile": "exec-c96b60bf-0a86-4619-bc0f-38ca4f68a3e4.png",
+      "sourceSha256": "1978519b1d816b5d68bd96a43381bd5a23e7ce95f655d3b964ae8138c9469a44",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "38dbba3c148c884aa368f533cf8f900c84aedd21edcfbcad9c93754b9ededcb2",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "hg_seq1_sq_uhr",
+      "file": "ui/hg_seq1_sq_uhr.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque final sequence card, 240x135 native pixels, 16:9. Subject: a tall thin brass pendulum figure with rounded clock head, narrow Victorian coat, long hanging central pendulum, with two previously separate outlines perfectly coincident, single sharp silhouette, pendulum poised. Full body centered occupying about 65% image height. This is completion, calm and bright. Background: a tidy water-level clock works, large numeral-free clock mechanism, vertical level gauge, aligned pendulum and still water channel. Still, orderly and welcoming pale daylight, zero turquoise storm, no aura, no energy swirls or combat pose. Keep exact specific creature silhouette. Opaque full-bleed scene, no text.\nInput image is the DC1 still-form reference board: use ONLY the figure labelled hg_form_sq_uhr_still. Preserve its specific proportions, silhouette, attire and material colors, with only the stated final-form changes. This is a new scene adaptation of that existing character, not a redesign. Do not copy any board label into the image.",
+      "transparent": false,
+      "references": [
+        "public/sprites/characters/hg_form_sq_uhr.png",
+        "public/sprites/battle/hg_form_sq_uhr_still.png"
+      ],
+      "sourceFile": "exec-e1a77f8a-f822-493e-adeb-957fae4d1697.png",
+      "sourceSha256": "bd26cb49060c2edfce5d8a822a16886faf68fbbf2a0b8d01b79ad7e9cac224d3",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "bb5883e5a40725a3764e73c3192b677f548db24b7688cfd208001bbd53a0d6ee",
+      "referencePreparation": "Viewed CO first-frame board and DC1 still first-frame board; nearest-neighbor enlargement only."
+    },
+    {
+      "id": "abspann_sq_uhr",
+      "file": "sequences/abspann_sq_uhr.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing credits illustration, 240x135 native pixels, 16:9. Show what a quiet final form gives the world: a working public clock above a canal, numeral-free face, clear separated hands and a gently advanced pendulum position, quiet everyday life continuing. Original foggy Victorian industrial Varrowmouth. Human-scale peaceful composition with enough open breathing room, brighter muted stone and fog, clean readable silhouettes, melancholy but resolved. No hero closeup required. No written signs, numbers, letters, text or credits; only the image. No supernatural storm. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-5915cc6b-c6ab-45bc-a383-3d212ca3562d.png",
+      "sourceSha256": "90cf31cd80a38bf769a384064309acfbfc58e6404f3650976101323ce1aa00a3",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "30fcd75108dd32f8336f9f6829c3a8e58378dd485df6783cb3adf11c38b6dc53"
+    },
+    {
+      "id": "abspann_verzicht",
+      "file": "sequences/abspann_verzicht.png",
+      "width": 240,
+      "height": 135,
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\n\nUse case: stylized-concept.\nAsset type: single opaque closing card, 240x135 native pixels, 16:9. A lone ordinary human investigator in a modest slate Victorian coat stands on a wooden jetty at low tide, back in three-quarter view, looking at a small alchemical bottle visibly floating in the shallow water below. Exposed wet mud banks and mooring posts show the ebb. Bottle separated clearly from the person and jetty. Pale quiet morning, human choice and closure, no supernatural form or magic. Wide peaceful composition, no lettering. Opaque full-bleed.",
+      "transparent": false,
+      "sourceFile": "exec-4d9eea95-bf3c-42d0-8db7-39a2524cfa4b.png",
+      "sourceSha256": "3a4fc8eafb12afe315aca1010bcd2e44aeee743777ed8275d1c9aafdb8b50edb",
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "outputSha256": "998b2a201fa1ae48d3b14564a28dfc0be4eda02f9c0e5bf2c2938c8e2bd3cf4f"
+    }
+  ],
+  "targetedCorrections": [
+    {
+      "id": "hg_seq3_kessel",
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\nUse case: identity-preserve. Edit the first image, keeping its entire alchemical kitchen room and composition. Replace ONLY the central floating blue bell ghost with the BRASS KETTLE CREATURE from the second reference image: broad solid brass boiler torso, round kettle helmet with two round eye ports, two thick solid boots touching floor, stout metal arms and hands, tall glass shoulder vessels and smaller glass forearm vessels, worn dark brown straps and coat details. Small turquoise accent in one vessel, tension remains. NOT a bell, NOT a ghost, no floating cloth body. Keep creature about 65% image height. Output one opaque 16:9 pixel-art sequence card intended for 240x135. No text.",
+      "inputFiles": [
+        "exec-923492ab-921f-441f-8745-6186a28ee8ea.png",
+        "ref-kessel.png"
+      ],
+      "reason": "Correct creature identity"
+    },
+    {
+      "id": "hg_seq3_echo",
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\nUse case: precise-object-edit. In the supplied scene remove ONLY the black vertical clapper/stem from INSIDE the large hanging brass bell at top center. Its entire opening must be unobstructed empty dark hollow space, with NO hanging clapper and NO stem. The separate small loop ON TOP OF THE CENTRAL GHOST FIGURE remains: it is part of the ghost silhouette and must not connect to the room bell. Preserve everything else exactly: ghost, room, palette, composition, 16:9 opaque output. No text.",
+      "inputFiles": [
+        "exec-66214e58-b928-45af-bd4c-298bb4a9dfe2.png"
+      ],
+      "reason": "Remove bell clapper"
+    }
+  ],
+  "visualReview": {
+    "status": "pass",
+    "reviewedAssets": 43,
+    "reviewedAt": "native 240x135 cards; 480x270 backgrounds; enlarged tile and prop cells",
+    "notes": [
+      "Ten room motifs and edge witnesses inspected.",
+      "Sequence 3 Kessel corrected to the actual kettle creature; Echo room bell opening cleared.",
+      "Sequence 1 forms calm and brighter; no energy storms.",
+      "All credits motifs including human refusal at low tide and floating bottle inspected.",
+      "No readable lettering in delivered art; peat memory marks abstract.",
+      "Prop row cuts aligned to observed alpha gutters; no neighboring-row contamination."
+    ]
+  }
+}

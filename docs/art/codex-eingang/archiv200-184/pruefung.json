@@ -1,0 +1,40 @@
+{
+  "status": "partial",
+  "planned_asset_count": 200,
+  "asset_count": 184,
+  "missing_asset_ids": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+  ],
+  "unique_pixel_hashes": 184,
+  "transparent_pngs": 184,
+  "binary_alpha": true,
+  "palette_32_colors": true,
+  "size_counts": {
+    "32x32": 106,
+    "64x64": 54,
+    "32x64": 24
+  },
+  "all_have_transparent_margin": true,
+  "all_files_load": true,
+  "generation_source_count": 184,
+  "limitations": [
+    "Statische Einzelbilder, keine Animationen",
+    "Requisiten sind keine nahtlosen Autotiles",
+    "Keine Integration oder Laufzeittests im Spiel"
+  ]
+}

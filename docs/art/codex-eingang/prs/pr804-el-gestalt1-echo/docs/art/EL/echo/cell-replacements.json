@@ -1,0 +1,22 @@
+{
+  "pathway": "echo",
+  "sourceImage": "exec-8cae5fd0-9708-42fc-ba44-4cdec2db9043.png",
+  "sourceSha256": "0f8b70f3d65bff86259be5a51f219bb3613402ae1c636c9d6d6cdc055ce5eb8f",
+  "sourceGrid": [
+    6,
+    6
+  ],
+  "sourceCell": [
+    209,
+    209
+  ],
+  "replacedZeroBasedIndices": [
+    18,
+    19,
+    31,
+    32
+  ],
+  "sourceCellsAreActualGeneratedPoses": true,
+  "operation": "Extract corresponding generated cell; identical NN sampling, binary-alpha,1px outline,palette export; replace only listed cells. No art drawn.",
+  "purpose": "Use real generated closing spiral poses and visible broken-bell defeat poses from first variant; preserve final calm upright idle and both final unfolding rings."
+}

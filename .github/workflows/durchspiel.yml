@@ -1,0 +1,68 @@
+name: Durchspiel (Browser, ganze Geschichte)
+
+# Ein Bot spielt die ganze Hauptgeschichte im gebauten Spiel durch (tools/durchspiel/browser.mjs):
+# Kettlegate → Wexmoor → Dunscar → Calderwick → Briarholt → Thron → Varrowmouth, mit wechselnden Entscheidungen.
+# Jede betretene Karte wird in der echten Weltszene aufgebaut, je Kapitel läuft ein Kampf in der echten Kampfszene.
+# Meldet Abstürze, Sackgassen, fehlende Inhalte und kaputte Texte; Bericht + Bildschirmfotos als Artefakt.
+# Danach spielt derselbe Bot ohne Browser und speichert/lädt alle 2 Runden (tools/durchspiel/speichertest.mjs, nachts im Koop).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Startwert (andere Entscheidungen)
+        default: '1'
+      pfad:
+        description: Pfad des Bots
+        default: eisen
+  schedule:
+    - cron: '17 3 * * *' # jede Nacht mit wechselndem Startwert und Pfad
+
+permissions:
+  contents: read
+
+concurrency:
+  group: durchspiel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  durchspiel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SEED: ${{ inputs.seed || '1' }}
+      PFAD: ${{ inputs.pfad || 'eisen' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Playwright-Browser
+        run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Nächtlichen Startwert wählen
+        if: github.event_name == 'schedule'
+        run: |
+          PFADE=(eisen laterne maske echo kessel faden schluessel sq_waage sq_moor sq_uhr)
+          TAG=$(( $(date +%s) / 86400 ))
+          echo "SEED=$(( TAG % 97 + 1 ))" >> "$GITHUB_ENV"
+          echo "PFAD=${PFADE[$(( TAG % 10 ))]}" >> "$GITHUB_ENV"
+      - name: Durchspielen
+        run: node tools/durchspiel/browser.mjs --seed "$SEED" --pfad "$PFAD"
+      - name: Speichern und Laden mitten im Durchspiel
+        if: always()
+        run: node tools/durchspiel/speichertest.mjs --seeds "$SEED" --pfad "$PFAD" --alle 2 ${{ github.event_name == 'schedule' && '--koop' || '' }}
+      - name: Bericht in die Zusammenfassung
+        if: always()
+        run: test -f durchspiel-ergebnis/bericht.md && cat durchspiel-ergebnis/bericht.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Bericht und Bildschirmfotos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: durchspiel-ergebnis
+          path: durchspiel-ergebnis/
+          retention-days: 14

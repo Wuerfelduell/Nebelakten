@@ -1,0 +1,1153 @@
+{
+  "batch": "kalterofen",
+  "generator": "image_gen",
+  "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\nCreate one precise sprite atlas, logical size 320x160 pixels enlarged with nearest neighbor. Five equal vertical panels each 64x160. No gutters between panels, no labels, no drawn grid. Each panel top 128 pixels is a walk sheet: 4 columns of 16x32 frames and four rows in order FRONT (down), LEFT profile, RIGHT profile, BACK (up). Each row four walking poses: left step, passing, right step, passing; feet at local y30. Same outfit in all directions. Small adult proportional characters like references, not big chibi heads. Each panel bottom 32 pixels contains a 24x24 enlarged head portrait at x0 y132. Remaining space transparent except panel five: two 16x32 sitting/sewing frames at x32 and x48 y128.\nPanels left to right:\n1 Selma Grau: older broad woman, rust brown leather furnace apron, grey hair under tied brown headscarf, iron poker hooked to belt. Broad triangular silhouette.\n2 Jonas Brenn: sturdy lime burner, soot stained face, rolled-up sleeves and bare forearms, brown work trousers, large iron hammer carried diagonally over shoulder. Square shoulders.\n3 Ilse Aschgrund: gaunt older woman, long violet-grey cloak, thin grey hair, holding shallow metal ash tray in both grey-fingertipped hands. Narrow tall silhouette.\n4 Ruben Loesch: old dented brass firefighter helmet with brim and crest, moss green workcoat, carrying bucket full of small brass coins. Helmet and bucket visible in each direction.\n5 Hanne Saum: middle aged woman, lime dust in dark tied-up hair, patched slate and brown vest, long sewing needle at corner of mouth, sewing bag at hip. In bottom two sitting frames she sits on a wooden crate sewing a cloth, hands change position.\nWarm ember orange #ff9a5a only tiny stitch or clasp accents. No ground shadows, no scenery. Keep all 80 walk poses and all 5 heads and two seated poses separately within their cells. References show target sprite density and portrait style.",
+  "references": [
+    "public/sprites/characters/ds_einwohner_1.png",
+    "public/sprites/portraits/heads/wx_pfandleiherin.png"
+  ],
+  "source": "exec-650c4df3-2aa2-4b50-a59c-63f57fcd5436.png",
+  "baseCommit": "6740b9580d4232227305257ba1f283b34b1bee30",
+  "sourceSha256": "dcf29d989e5b541b2bc90e6805636a38db7e42b77b0690ade77c47649c341501",
+  "postprocessing": {
+    "resampling": "NEAREST; each detected alpha silhouette cropped separately",
+    "alphaThreshold": 128,
+    "palette": "manifest-fasserin palette, turquoise replaced by ember #ff9a5a",
+    "quantization": "nearest RGB palette entry, no dithering",
+    "outline": "native 1px deep blue-grey silhouette boundary",
+    "nativePixelCleanup": "poker hook, lime dust, patch stitches, sewing needle, ember clasps",
+    "baseline": 30,
+    "walkRegions": [
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 0,
+        "source": [
+          15,
+          0,
+          101,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 1,
+        "source": [
+          107,
+          0,
+          188,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 2,
+        "source": [
+          194,
+          0,
+          274,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 3,
+        "source": [
+          280,
+          0,
+          359,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 0,
+        "source": [
+          381,
+          0,
+          460,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 1,
+        "source": [
+          465,
+          0,
+          544,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 2,
+        "source": [
+          550,
+          0,
+          629,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 3,
+        "source": [
+          636,
+          0,
+          713,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 0,
+        "source": [
+          743,
+          0,
+          807,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 1,
+        "source": [
+          825,
+          0,
+          889,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 2,
+        "source": [
+          908,
+          0,
+          973,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 3,
+        "source": [
+          992,
+          0,
+          1055,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 0,
+        "source": [
+          1085,
+          0,
+          1160,
+          180
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 1,
+        "source": [
+          1169,
+          0,
+          1245,
+          180
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 2,
+        "source": [
+          1255,
+          0,
+          1330,
+          180
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 3,
+        "source": [
+          1339,
+          0,
+          1413,
+          180
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 0,
+        "source": [
+          1441,
+          0,
+          1512,
+          180
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 1,
+        "source": [
+          1529,
+          0,
+          1596,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 2,
+        "source": [
+          1613,
+          0,
+          1680,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 3,
+        "source": [
+          1699,
+          0,
+          1766,
+          180
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 4,
+        "source": [
+          19,
+          180,
+          95,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 5,
+        "source": [
+          109,
+          180,
+          179,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 6,
+        "source": [
+          193,
+          180,
+          265,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 7,
+        "source": [
+          279,
+          180,
+          349,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 4,
+        "source": [
+          381,
+          180,
+          454,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 5,
+        "source": [
+          465,
+          180,
+          538,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 6,
+        "source": [
+          547,
+          180,
+          621,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 7,
+        "source": [
+          634,
+          180,
+          706,
+          340
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 4,
+        "source": [
+          740,
+          180,
+          803,
+          340
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 5,
+        "source": [
+          823,
+          180,
+          887,
+          340
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 6,
+        "source": [
+          907,
+          180,
+          970,
+          340
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 7,
+        "source": [
+          990,
+          180,
+          1056,
+          340
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 4,
+        "source": [
+          1081,
+          180,
+          1151,
+          340
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 5,
+        "source": [
+          1167,
+          180,
+          1236,
+          340
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 6,
+        "source": [
+          1253,
+          180,
+          1323,
+          340
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 7,
+        "source": [
+          1338,
+          180,
+          1406,
+          340
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 4,
+        "source": [
+          1445,
+          180,
+          1509,
+          340
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 5,
+        "source": [
+          1531,
+          180,
+          1594,
+          340
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 6,
+        "source": [
+          1615,
+          180,
+          1677,
+          340
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 7,
+        "source": [
+          1703,
+          180,
+          1763,
+          340
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 8,
+        "source": [
+          19,
+          340,
+          94,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 9,
+        "source": [
+          106,
+          340,
+          177,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 10,
+        "source": [
+          191,
+          340,
+          263,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 11,
+        "source": [
+          278,
+          340,
+          352,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 8,
+        "source": [
+          388,
+          340,
+          460,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 9,
+        "source": [
+          469,
+          340,
+          543,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 10,
+        "source": [
+          552,
+          340,
+          628,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 11,
+        "source": [
+          638,
+          340,
+          711,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 8,
+        "source": [
+          743,
+          340,
+          806,
+          505
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 9,
+        "source": [
+          824,
+          340,
+          889,
+          505
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 10,
+        "source": [
+          908,
+          340,
+          973,
+          505
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 11,
+        "source": [
+          991,
+          340,
+          1057,
+          505
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 8,
+        "source": [
+          1093,
+          340,
+          1161,
+          505
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 9,
+        "source": [
+          1178,
+          340,
+          1247,
+          505
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 10,
+        "source": [
+          1264,
+          340,
+          1331,
+          505
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 11,
+        "source": [
+          1347,
+          340,
+          1417,
+          505
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 8,
+        "source": [
+          1444,
+          340,
+          1507,
+          505
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 9,
+        "source": [
+          1531,
+          340,
+          1592,
+          505
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 10,
+        "source": [
+          1615,
+          340,
+          1677,
+          505
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 11,
+        "source": [
+          1700,
+          340,
+          1765,
+          505
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 12,
+        "source": [
+          11,
+          505,
+          97,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 13,
+        "source": [
+          102,
+          505,
+          186,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 14,
+        "source": [
+          190,
+          505,
+          272,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_ofenmutter_walk",
+        "frame": 15,
+        "source": [
+          276,
+          505,
+          358,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 12,
+        "source": [
+          385,
+          505,
+          459,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 13,
+        "source": [
+          467,
+          505,
+          542,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 14,
+        "source": [
+          550,
+          505,
+          628,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_brenner_walk",
+        "frame": 15,
+        "source": [
+          636,
+          505,
+          711,
+          675
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 12,
+        "source": [
+          743,
+          505,
+          805,
+          675
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 13,
+        "source": [
+          825,
+          505,
+          887,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 14,
+        "source": [
+          908,
+          505,
+          972,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_aschenleserin_walk",
+        "frame": 15,
+        "source": [
+          992,
+          505,
+          1055,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 12,
+        "source": [
+          1086,
+          505,
+          1159,
+          675
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 13,
+        "source": [
+          1169,
+          505,
+          1242,
+          675
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 14,
+        "source": [
+          1255,
+          505,
+          1328,
+          675
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_loeschmeister_walk",
+        "frame": 15,
+        "source": [
+          1338,
+          505,
+          1412,
+          675
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 12,
+        "source": [
+          1441,
+          505,
+          1511,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 13,
+        "source": [
+          1527,
+          505,
+          1595,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 14,
+        "source": [
+          1612,
+          505,
+          1680,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_flickerin_walk",
+        "frame": 15,
+        "source": [
+          1697,
+          505,
+          1766,
+          675
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      }
+    ],
+    "headsSourceRow": [
+      680,
+      887
+    ],
+    "headSize": 24,
+    "sitSize": [
+      32,
+      32
+    ],
+    "outputEncoding": "indexed PNG; index 0 transparent, remaining indices shared palette"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "batch": "maud_oda",
+  "status": "exported; runtime integration pending",
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#252b38",
+    "#1a1c2c",
+    "#494b3a",
+    "#2d2629",
+    "#686850",
+    "#58433c",
+    "#413433",
+    "#715648",
+    "#425360",
+    "#303b49",
+    "#e0c9a1",
+    "#cfb18a",
+    "#92745a",
+    "#b4ac91",
+    "#b3946e",
+    "#8b8870",
+    "#dbd2b3",
+    "#ba8942",
+    "#95a5a5",
+    "#586c78",
+    "#886332",
+    "#5f4829",
+    "#eee2c5",
+    "#dbac5d",
+    "#71858b",
+    "#f0ce80",
+    "#6fe0d0",
+    "#3d414a",
+    "#8a8e96",
+    "#c9c2ad",
+    "#e8b860",
+    "#d0a050"
+  ],
+  "assets": [
+    {
+      "id": "wx_pfandleiherin_walk",
+      "file": "characters/wx_pfandleiherin_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 5
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 5
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 5
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 5
+        }
+      },
+      "baseline": 30,
+      "replacesSha256": "c1c3bb0d7653ed3d9846ca92663ff806104d9afe8be5f004d0e3bd89b226d6cc"
+    },
+    {
+      "id": "enemy_wx_pfandleiherin",
+      "file": "battle/enemy_wx_pfandleiherin.png",
+      "width": 288,
+      "height": 240,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 5
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 10
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 7
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 5
+        }
+      },
+      "baseline": 46,
+      "facing": "left",
+      "emptyFrames": [
+        4,
+        5,
+        21,
+        22,
+        23,
+        28,
+        29
+      ],
+      "heldFrames": [
+        8,
+        9
+      ],
+      "replacesSha256": "cf9ba62d7da64eab4a8e363be6c813218d984c5dbddeeca411a37b2d9f6ed4b0"
+    },
+    {
+      "id": "wx_pfandleiherin_posen",
+      "file": "characters/wx_pfandleiherin_posen.png",
+      "width": 96,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "pruefen": {
+          "frames": [
+            0,
+            1
+          ],
+          "frameRate": 3
+        },
+        "muenzen": {
+          "frames": [
+            2,
+            3
+          ],
+          "frameRate": 3
+        },
+        "wiegen": {
+          "frames": [
+            4,
+            5
+          ],
+          "frameRate": 3
+        }
+      },
+      "baseline": 30
+    },
+    {
+      "id": "fasserin_arbeit",
+      "file": "characters/fasserin_arbeit.png",
+      "width": 256,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "arbeiten": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 4
+        }
+      },
+      "baseline": 30
+    },
+    {
+      "id": "fasserin_gelungen",
+      "file": "ui/fasserin_gelungen.png",
+      "width": 240,
+      "height": 135,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "transparent": false,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1
+        }
+      }
+    },
+    {
+      "id": "fasserin_missglueckt",
+      "file": "ui/fasserin_missglueckt.png",
+      "width": 240,
+      "height": 135,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "transparent": false,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1
+        }
+      }
+    }
+  ]
+}

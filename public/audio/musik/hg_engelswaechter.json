@@ -1,0 +1,237 @@
+{
+  "format": "nebel-musik-1",
+  "id": "hg_engelswaechter",
+  "titel": "Der Engelswächter",
+  "bpm": 104,
+  "takt": [
+    3,
+    4
+  ],
+  "loop": true,
+  "lautstaerke": 0.6,
+  "hall": 0.45,
+  "spuren": {
+    "melodie": {
+      "instrument": "streicher",
+      "lautstaerke": 0.32,
+      "pan": 0.15
+    },
+    "chor": {
+      "instrument": "chor_ah",
+      "lautstaerke": 0.2,
+      "pan": -0.15
+    },
+    "ostinato": {
+      "instrument": "streicher_tief",
+      "lautstaerke": 0.15,
+      "pan": -0.25
+    },
+    "bass": {
+      "instrument": "kontrabass",
+      "lautstaerke": 0.26,
+      "pan": 0
+    },
+    "pauke": {
+      "instrument": "pauke",
+      "lautstaerke": 0.22,
+      "pan": 0
+    },
+    "glocke": {
+      "instrument": "glocke",
+      "lautstaerke": 0.12,
+      "pan": 0.3
+    },
+    "amboss": {
+      "instrument": "amboss",
+      "lautstaerke": 0.1,
+      "pan": 0.35
+    }
+  },
+  "muster": {
+    "intro_melodie": {
+      "spur": "melodie",
+      "takte": 2,
+      "noten": "r:12 | r:12"
+    },
+    "intro_chor": {
+      "spur": "chor",
+      "takte": 2,
+      "noten": "[e3,g3,b3]:12@0.4 | [f3,a3,c4]:12@0.45"
+    },
+    "intro_ostinato": {
+      "spur": "ostinato",
+      "takte": 2,
+      "noten": "r:12 | r:12"
+    },
+    "intro_bass": {
+      "spur": "bass",
+      "takte": 2,
+      "noten": "r:12 | r:12"
+    },
+    "intro_pauke": {
+      "spur": "pauke",
+      "takte": 2,
+      "noten": "e2:2@0.4 e2:2@0.45 e2:2@0.5 e2:2@0.55 e2:2@0.6 e2:2@0.65 | e2:4@0.7 r:4 b1:2@0.45 e2:2@0.55"
+    },
+    "intro_glocke": {
+      "spur": "glocke",
+      "takte": 2,
+      "noten": "e5:12@0.3 | f5:12@0.3"
+    },
+    "intro_amboss": {
+      "spur": "amboss",
+      "takte": 2,
+      "noten": "r:12 | r:12"
+    },
+    "A_melodie": {
+      "spur": "melodie",
+      "takte": 8,
+      "noten": "b4:4 e5:4 g5:4 | f5:8 e5:4 | a5:4 c6:4 a5:4 | g5:8 f5:4 | g5:4 b5:4 d6:4 | c6:6 a5:2 f5:4 | e5:4 g5:4 b5:4 | e5:12"
+    },
+    "A_chor": {
+      "spur": "chor",
+      "takte": 8,
+      "noten": "[e3,g3,b3]:12@0.42 | [e3,g3,b3]:12@0.42 | [f3,a3,c4]:12@0.42 | [f3,a3,c4]:12@0.42 | [g3,b3,d4]:12@0.42 | [f3,a3,c4]:12@0.42 | [e3,g3,b3]:12@0.42 | [e3,g3,b3]:12@0.42"
+    },
+    "A_ostinato": {
+      "spur": "ostinato",
+      "takte": 8,
+      "noten": "e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | g3:2@0.55 g4:2@0.38 d4:2@0.45 g4:2@0.38 g3:2@0.5 g4:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38"
+    },
+    "A_bass": {
+      "spur": "bass",
+      "takte": 8,
+      "noten": "e2:4@0.65 e2:4@0.45 b2:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | g2:4@0.65 g2:4@0.45 d3:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5"
+    },
+    "A_pauke": {
+      "spur": "pauke",
+      "takte": 1,
+      "noten": "e2:4@0.7 r:4 b1:2@0.45 e2:2@0.55"
+    },
+    "A_glocke": {
+      "spur": "glocke",
+      "takte": 8,
+      "noten": "e5:12@0.28 | e5:12@0.28 | f5:12@0.28 | f5:12@0.28 | g5:12@0.28 | f5:12@0.28 | e5:12@0.28 | e5:12@0.28"
+    },
+    "A_amboss": {
+      "spur": "amboss",
+      "takte": 1,
+      "noten": "r:8 x:4@0.3"
+    },
+    "B_melodie": {
+      "spur": "melodie",
+      "takte": 8,
+      "noten": "c6:6 b5:2 a5:4 | e5:12 | f5:4 a5:4 c6:4 | b5:8 a5:4 | a5:4 f5:4 d5:4 | f5:8 a5:4 | g#5:4 b5:4 e6:4 | b5:12"
+    },
+    "B_chor": {
+      "spur": "chor",
+      "takte": 8,
+      "noten": "[a3,c4,e4]:12@0.42 | [a3,c4,e4]:12@0.42 | [f3,a3,c4]:12@0.42 | [f3,a3,c4]:12@0.42 | [d3,f3,a3]:12@0.42 | [d3,f3,a3]:12@0.42 | [e3,g#3,b3]:12@0.42 | [e3,g#3,b3]:12@0.42"
+    },
+    "B_ostinato": {
+      "spur": "ostinato",
+      "takte": 8,
+      "noten": "a2:2@0.55 a3:2@0.38 e3:2@0.45 a3:2@0.38 a2:2@0.5 a3:2@0.38 | a2:2@0.55 a3:2@0.38 e3:2@0.45 a3:2@0.38 a2:2@0.5 a3:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | d3:2@0.55 d4:2@0.38 a3:2@0.45 d4:2@0.38 d3:2@0.5 d4:2@0.38 | d3:2@0.55 d4:2@0.38 a3:2@0.45 d4:2@0.38 d3:2@0.5 d4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38"
+    },
+    "B_bass": {
+      "spur": "bass",
+      "takte": 8,
+      "noten": "a1:4@0.65 a1:4@0.45 e2:4@0.5 | a1:4@0.65 a1:4@0.45 e2:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | d2:4@0.65 d2:4@0.45 a2:4@0.5 | d2:4@0.65 d2:4@0.45 a2:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5"
+    },
+    "B_pauke": {
+      "spur": "pauke",
+      "takte": 1,
+      "noten": "e2:4@0.7 r:4 b1:2@0.45 e2:2@0.55"
+    },
+    "B_glocke": {
+      "spur": "glocke",
+      "takte": 8,
+      "noten": "a5:12@0.28 | a5:12@0.28 | f5:12@0.28 | f5:12@0.28 | d5:12@0.28 | d5:12@0.28 | e5:12@0.28 | e5:12@0.28"
+    },
+    "B_amboss": {
+      "spur": "amboss",
+      "takte": 1,
+      "noten": "r:8 x:4@0.3"
+    },
+    "C_melodie": {
+      "spur": "melodie",
+      "takte": 8,
+      "noten": "e6:8 d6:4 | c6:8 a5:4 | b5:8 g5:4 | a5:8 e5:4 | f5:4 a5:4 c6:4 | d6:4 b5:4 g5:4 | g#5:6 b5:6 | e6:12@0.65"
+    },
+    "C_chor": {
+      "spur": "chor",
+      "takte": 8,
+      "noten": "[e4,g4,b4]:12@0.45 | [f4,a4,c5]:12@0.45 | [g4,b4,d5]:12@0.45 | [a4,c5,e5]:12@0.45 | [f4,a4,c5]:12@0.45 | [g4,b4,d5]:12@0.45 | [e4,g#4,b4]:12@0.45 | [e4,g#4,b4]:12@0.45"
+    },
+    "C_ostinato": {
+      "spur": "ostinato",
+      "takte": 8,
+      "noten": "e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | g3:2@0.55 g4:2@0.38 d4:2@0.45 g4:2@0.38 g3:2@0.5 g4:2@0.38 | a2:2@0.55 a3:2@0.38 e3:2@0.45 a3:2@0.38 a2:2@0.5 a3:2@0.38 | f3:2@0.55 f4:2@0.38 c4:2@0.45 f4:2@0.38 f3:2@0.5 f4:2@0.38 | g3:2@0.55 g4:2@0.38 d4:2@0.45 g4:2@0.38 g3:2@0.5 g4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38 | e3:2@0.55 e4:2@0.38 b3:2@0.45 e4:2@0.38 e3:2@0.5 e4:2@0.38"
+    },
+    "C_bass": {
+      "spur": "bass",
+      "takte": 8,
+      "noten": "e2:4@0.65 e2:4@0.45 b2:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | g2:4@0.65 g2:4@0.45 d3:4@0.5 | a1:4@0.65 a1:4@0.45 e2:4@0.5 | f2:4@0.65 f2:4@0.45 c3:4@0.5 | g2:4@0.65 g2:4@0.45 d3:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5 | e2:4@0.65 e2:4@0.45 b2:4@0.5"
+    },
+    "C_pauke": {
+      "spur": "pauke",
+      "takte": 1,
+      "noten": "e2:4@0.7 r:4 b1:2@0.45 e2:2@0.55"
+    },
+    "C_glocke": {
+      "spur": "glocke",
+      "takte": 8,
+      "noten": "e5:12@0.28 | f5:12@0.28 | g5:12@0.28 | a5:12@0.28 | f5:12@0.28 | g5:12@0.28 | e5:12@0.28 | e5:12@0.28"
+    },
+    "C_amboss": {
+      "spur": "amboss",
+      "takte": 1,
+      "noten": "r:8 x:4@0.3"
+    }
+  },
+  "abschnitte": {
+    "intro": [
+      "intro_melodie",
+      "intro_chor",
+      "intro_ostinato",
+      "intro_bass",
+      "intro_pauke",
+      "intro_glocke",
+      "intro_amboss"
+    ],
+    "A": [
+      "A_melodie",
+      "A_chor",
+      "A_ostinato",
+      "A_bass",
+      "A_pauke",
+      "A_glocke",
+      "A_amboss"
+    ],
+    "B": [
+      "B_melodie",
+      "B_chor",
+      "B_ostinato",
+      "B_bass",
+      "B_pauke",
+      "B_glocke",
+      "B_amboss"
+    ],
+    "C": [
+      "C_melodie",
+      "C_chor",
+      "C_ostinato",
+      "C_bass",
+      "C_pauke",
+      "C_glocke",
+      "C_amboss"
+    ]
+  },
+  "ablauf": [
+    "intro",
+    "A",
+    "B",
+    "C"
+  ],
+  "loop_ab": 1
+}

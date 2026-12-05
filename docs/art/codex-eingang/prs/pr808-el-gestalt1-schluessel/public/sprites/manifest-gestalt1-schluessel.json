@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "batch": "el-gestalt1-schluessel",
+  "pathway": "schluessel",
+  "title": "Die unverwehrte Tür",
+  "status": "draft",
+  "draft": true,
+  "availableAssetCount": 3,
+  "expectedAssetCount": 3,
+  "missingAssets": [],
+  "missingAssetsScope": "new Imagegen delivery; an older branch file may remain unchanged",
+  "openIssues": [
+    "Silhouetten-IoU 0.587769: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.137769)."
+  ],
+  "existingBranchNotes": [
+    "Der bestehende Branch enthält eine frühere Pillow-Variante und deren Zusatzdateien. Diese fremden Begleitdateien bleiben erhalten.",
+    "Das ältere public/sprites/manifest-el-gestalt1-schluessel.json und ältere Reports beziehen sich auf den vorherigen Branch-Stand. Für die neu gelieferten Grafiken sind docs/art/EL/schluessel/verification.json und public/sprites/manifest-gestalt1-schluessel.json maßgeblich."
+  ],
+  "replacesPackage": "EG",
+  "paletteMaxVisibleColors": 32,
+  "sourceCommit": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "assets": [
+    {
+      "id": "hg_battle_schluessel_s1",
+      "file": "battle/hg_battle_schluessel_s1.png",
+      "width": 576,
+      "height": 576,
+      "kind": "battle",
+      "transparent": true,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "baseline": 94,
+      "facing": "right",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "ee5860b3b67a6c74736a9260b22997fd5c03f5ae75cefb15cc19ad7451e6e4fa"
+    },
+    {
+      "id": "hg_form_schluessel_s1",
+      "file": "characters/hg_form_schluessel_s1.png",
+      "width": 128,
+      "height": 192,
+      "kind": "walk",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "baseline": 46,
+      "motion": "standing breathing, no hovering",
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        }
+      },
+      "sha256": "6a04c420d32eaedd2f43e29d3f907fada0d0de5704d8f4cf86c0b6e92c3b7e46"
+    },
+    {
+      "id": "hg_zug_schluessel_s1",
+      "file": "ui/hg_zug_schluessel_s1.png",
+      "width": 32,
+      "height": 32,
+      "kind": "portrait",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "sha256": "7f425e3af0356983a7299080b7fd304c2ee545c996e78610ca12d56a19157ec4"
+    }
+  ],
+  "references": [
+    {
+      "file": "battle/hg_battle_schluessel_s3.png",
+      "sha256": "1674f187f1648efd8a836c458a428754206f2431eeea1f566707d1f1a73f22a9"
+    },
+    {
+      "file": "battle/hg_battle_schluessel.png",
+      "sha256": "47aec007c7190abe70641e0540794caf49b1718d78ea25dc2fd6f98e7220a986"
+    },
+    {
+      "file": "battle/hg_form_schluessel_still.png",
+      "sha256": "f8e4b67a114e1950373e8ee4257ca4daee3cd1fe2269f7ad9cffc0859fc14fa1"
+    }
+  ],
+  "silhouette": {
+    "referenceS3Area": 3568,
+    "referenceS4Area": 3126,
+    "newS1Area": 3650,
+    "areaRatioS3": 1.023,
+    "areaRatioS4": 1.1676,
+    "iouRawCells": 0.587769,
+    "iouBottomCentreRegistered": 0.587769,
+    "iouTarget": 0.45,
+    "registration": "Unscaled alpha-mask bounding boxes, horizontally centred in a 96x96 cell, lowest opaque pixel y=94. No dilation, erosion or rotation."
+  }
+}

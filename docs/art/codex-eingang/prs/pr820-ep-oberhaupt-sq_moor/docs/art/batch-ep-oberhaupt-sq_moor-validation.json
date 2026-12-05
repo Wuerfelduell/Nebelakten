@@ -1,0 +1,140 @@
+{
+  "batch": "ep-oberhaupt-sq_moor",
+  "assets": [
+    {
+      "file": "public/sprites/battle/enemy_o3_oberhaupt_sq_moor.png",
+      "width": 576,
+      "height": 576,
+      "mode": "RGBA",
+      "visible_colors": 17,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "eb25b0b247c3792ac2c4b362b5cb6cf77dcb57db12669d2132a75d2efdd9a958",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    },
+    {
+      "file": "public/sprites/ui/zug_o3_oberhaupt_sq_moor.png",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "visible_colors": 17,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "7a6e646849fd7290f041b19752b62a8e46f3763e3738603ee908af55e5a0c0df",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    }
+  ],
+  "movement": {
+    "attack1": {
+      "changed_pixels": [
+        125,
+        1653,
+        3094,
+        3094,
+        3251,
+        2608
+      ],
+      "maximum": 3251,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "attack2": {
+      "changed_pixels": [
+        125,
+        1685,
+        2472,
+        3126,
+        3271,
+        2332
+      ],
+      "maximum": 3271,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "special": {
+      "changed_pixels": [
+        125,
+        1432,
+        3079,
+        3580,
+        3501,
+        1868
+      ],
+      "maximum": 3580,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "defeated": {
+      "changed_pixels": [
+        0,
+        2200,
+        2640,
+        2966,
+        3054,
+        3181
+      ],
+      "maximum": 3181,
+      "minimum_required": 800,
+      "passed": true
+    }
+  },
+  "attack1_frames_3_and_4_identical": true,
+  "reference_comparison": {
+    "public/sprites/battle/hg_battle_sq_moor.png": {
+      "available": true,
+      "compared_frames": 36,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.0771826233656685,
+      "passed": true
+    },
+    "public/sprites/battle/enemy_ez_torfmutter.png": {
+      "available": true,
+      "compared_frames": 30,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.06347527109230362,
+      "passed": true
+    }
+  },
+  "preview": {
+    "file": "docs/art/batch-ep-oberhaupt-sq_moor-preview.png",
+    "scale": 3,
+    "background": "#2a2a33",
+    "state": "complete"
+  },
+  "local_technical_checks_passed": true,
+  "all_checks_passed": true,
+  "visual_review": {
+    "human_not_monster": true,
+    "faces_left": true,
+    "last_frame_kneeling_not_dead": true,
+    "no_text_in_game_assets": true,
+    "review_method": "manual visual inspection; not an automated semantic guarantee"
+  },
+  "notes": [
+    "No src/ changes. No runtime integration.",
+    "All final animation frames were constructed on a native 96x96 pixel grid. No interpolation or resampling of game frames.",
+    "Reference availability and preview completeness are recorded explicitly above."
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "batch": "rivalen_figur",
+  "passed": true,
+  "checked": 30,
+  "rawFramesChecked": true,
+  "assets": [
+    {
+      "file": "characters/rv_laterne_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 12,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_laterne_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 10,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_laterne_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 13,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_faden_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 13,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_faden_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 12,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_faden_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 15,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_maske_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 11,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_maske_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 11,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_maske_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 13,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_echo_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 14,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_echo_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 10,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_echo_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 15,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_kessel_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 14,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_kessel_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 11,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_kessel_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 17,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_eisen_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 14,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_eisen_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 12,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_eisen_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 15,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_schluessel_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 12,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_schluessel_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 11,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_schluessel_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 14,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_sq_waage_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 15,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_sq_waage_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 13,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_sq_waage_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 15,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_sq_moor_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 15,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_sq_moor_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 12,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_sq_moor_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 14,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_sq_uhr_1_walk.png",
+      "template": "characters/fasserin_walk.png",
+      "dimensions": [
+        64,
+        128
+      ],
+      "frames": 16,
+      "colors": 12,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_sq_uhr_1.png",
+      "template": "portraits/heads/vmn_fischerin.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "colors": 13,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_sq_uhr_1_emotions.png",
+      "template": "portraits/fasserin_emotions.png",
+      "dimensions": [
+        256,
+        64
+      ],
+      "frames": 4,
+      "colors": 16,
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

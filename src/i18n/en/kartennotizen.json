@@ -1,0 +1,20 @@
+{
+  "Markierung setzen": "Place marker",
+  "Markieren beenden": "Stop marking",
+  "Markierung verschieben": "Move marker",
+  "Markierung bearbeiten": "Edit marker",
+  "Neue Markierung": "New marker",
+  "Klicke oder tippe auf die Karte. Pfeiltasten oder Stick bewegen das Fadenkreuz, Enter oder A setzt. Esc oder B bricht ab.": "Click or tap the map. Arrow keys or the stick move the crosshair, Enter or A places it. Esc or B cancels.",
+  "Kurze Notiz (freiwillig)": "Short note (optional)",
+  "Notiz schreiben": "Write note",
+  "Verschieben": "Move",
+  "Stern": "Star",
+  "Kreuz": "Cross",
+  "Handel": "Trade",
+  "Freund": "Friend",
+  "Auge": "Eye",
+  "Fahne": "Flag",
+  "Höchstens {0} Markierungen je Stadt. Lösche zuerst eine alte.": "At most {0} markers per city. Delete an old one first.",
+  "Keine Stadtkarte.": "No city map.",
+  "Markierung nicht gefunden.": "Marker not found."
+}

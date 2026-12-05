@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://gwjmemntmldzkynyxnvd.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="robots" content="noindex">
+<title>Nebelakten Playtest</title>
+<link rel="icon" href="icon-192.png">
+<style>
+/* Ein Notizzettel aus Marlowes Revier: dunkles Nebelblau, Papier für die Fragen, Messing als Akzent. */
+:root{--bg:#141a22;--ink:#1d2229;--paper:#f3efe4;--line:#d6cfbd;--muted:#5b5f66;--acc:#b8862b;--acc-ink:#fff;--err:#a3332a;--ok:#2f6b46}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.kopf{color:#e9e4d6;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 18px max(5vw,16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
+.kopf h1{font:600 clamp(30px,7vw,42px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 8px}
+.kopf p{margin:0;color:#b9bcc2}
+main{max-width:720px;margin:0 auto;padding:0 max(3vw,10px,env(safe-area-inset-right,0px)) 48px max(3vw,10px,env(safe-area-inset-left,0px))}
+form{background:var(--paper);border-radius:10px;padding:clamp(16px,4vw,28px)}
+fieldset{border:0;margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+fieldset:last-of-type{border-bottom:0}
+legend,.frage{font-weight:650;font-size:17px;margin-bottom:8px;padding:0}
+.hilfe{color:var(--muted);font-size:14px;margin:-4px 0 8px}
+label.feld{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #b9b19b;border-radius:6px;background:#fffdf8;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}
+.wahl label{position:relative}
+.wahl input{position:absolute;opacity:0;inset:0;margin:0}
+.wahl span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:8px 14px;border:1px solid #b9b19b;border-radius:22px;background:#fffdf8;cursor:pointer;user-select:none}
+.wahl input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wahl input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.skala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.skala span{width:100%;min-width:0;padding:8px 0}
+.enden{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
+.bild{margin-top:6px}
+.bild img{display:block;max-height:180px;margin-top:8px;border-radius:6px;border:1px solid var(--line)}
+button{font:inherit;font-weight:650;font-size:17px;min-height:50px;width:100%;border:0;border-radius:8px;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.meldung{margin:12px 0 0;font-weight:600}
+.meldung.fehler{color:var(--err)}
+.danke{background:var(--paper);border-radius:10px;padding:28px;text-align:left}
+.danke h2{font:600 28px/1.1 Georgia,serif;margin:0 0 8px}
+.danke button{margin-top:16px;width:auto;padding:0 20px;background:var(--ink)}
+.pflicht{color:var(--err)}
+.sprache{float:right;color:#e9c77a;font-weight:600;text-decoration:none;border:1px solid #6b5a33;border-radius:16px;padding:4px 12px;margin:0 0 8px 12px}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <h1>Nebelakten: Playtest-Bogen</h1>
+  <p>Danke fürs Testen! Füll den Bogen nach jedem Kapitel kurz aus, das dauert 2–3 Minuten. Alles außer dem Kapitel ist freiwillig. Ehrlich ist besser als nett.</p>
+</header>
+<main>
+<form id="bogen" novalidate>
+  <fieldset>
+    <legend>Wer und was</legend>
+    <label class="feld" for="name">Dein Name oder Kürzel</label>
+    <input type="text" id="name" maxlength="60" autocomplete="nickname">
+    <div class="frage" style="margin-top:14px">Welchen Teil hast du gerade gespielt? <span class="pflicht">*</span></div>
+    <div class="wahl" id="kapitel">
+      <label><input type="radio" name="kapitel" value="einstieg"><span>Einstieg (erste 30 Min)</span></label>
+      <label><input type="radio" name="kapitel" value="k1"><span>Kapitel 1</span></label>
+      <label><input type="radio" name="kapitel" value="k2"><span>Kapitel 2</span></label>
+      <label><input type="radio" name="kapitel" value="k3"><span>Kapitel 3</span></label>
+    </div>
+    <label class="feld" for="pfad">Dein Pfad (falls schon gewählt)</label>
+    <input type="text" id="pfad" maxlength="60">
+    <div class="frage" style="margin-top:14px">Wie hast du gespielt?</div>
+    <div class="wahl">
+      <label><input type="radio" name="modus" value="solo"><span>Allein</span></label>
+      <label><input type="radio" name="modus" value="koop_lokal"><span>Zu zweit am selben Gerät</span></label>
+      <label><input type="radio" name="modus" value="koop_online"><span>Zu zweit online</span></label>
+    </div>
+    <label class="feld" for="spielzeit">Ungefähre Spielzeit für diesen Teil</label>
+    <input type="text" id="spielzeit" maxlength="40" placeholder="z. B. 45 Min">
+  </fieldset>
+
+  <fieldset id="nurEinstieg" hidden>
+    <legend>Die ersten 30 Minuten</legend>
+    <div class="frage">Hast du sofort verstanden, was du tun sollst?</div>
+    <div class="wahl skala" data-name="einstieg_verstanden"></div>
+    <div class="enden"><span>gar nicht</span><span>sofort</span></div>
+    <label class="feld" for="einstieg_30min">Wie waren die ersten 30 Minuten?</label>
+    <textarea id="einstieg_30min" maxlength="2000"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Probleme</legend>
+    <label class="feld" for="blocker">Bist du irgendwo hängen geblieben oder ist das Spiel abgestürzt? Wo genau?</label>
+    <textarea id="blocker" maxlength="2000"></textarea>
+    <label class="feld" for="verwirrung">Wo wusstest du nicht weiter, oder was war unklar?</label>
+    <textarea id="verwirrung" maxlength="2000"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Geschichte und Kämpfe</legend>
+    <div class="frage">Wie spannend war die Geschichte?</div>
+    <div class="wahl skala" data-name="spannung"></div>
+    <div class="enden"><span>langweilig</span><span>sehr spannend</span></div>
+    <label class="feld" for="gepackt">Was hat dich am meisten gepackt?</label>
+    <textarea id="gepackt" maxlength="2000"></textarea>
+    <div class="frage" style="margin-top:14px">Wie waren die Kämpfe?</div>
+    <div class="wahl">
+      <label><input type="radio" name="kaempfe" value="leicht"><span>Zu leicht</span></label>
+      <label><input type="radio" name="kaempfe" value="passend"><span>Passend</span></label>
+      <label><input type="radio" name="kaempfe" value="schwer"><span>Zu schwer</span></label>
+    </div>
+    <label class="feld" for="kampf_welcher">Welcher Kampf fällt dir dazu ein?</label>
+    <input type="text" id="kampf_welcher" maxlength="300">
+    <label class="feld" for="genervt">Was hat genervt oder sich gezogen?</label>
+    <textarea id="genervt" maxlength="2000"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dein Urteil</legend>
+    <div class="frage">Würdest du weiterspielen oder es kaufen?</div>
+    <div class="wahl skala" data-name="weiterspielen"></div>
+    <div class="enden"><span>auf keinen Fall</span><span>sofort</span></div>
+    <div class="frage" style="margin-top:16px">Würdest du es einem Freund zeigen, um es mit ihm zusammen zu spielen?</div>
+    <div class="wahl skala" data-name="freund"></div>
+    <div class="enden"><span>eher nicht</span><span>auf jeden Fall</span></div>
+    <label class="feld" for="freund_warum">Warum?</label>
+    <input type="text" id="freund_warum" maxlength="1000">
+  </fieldset>
+
+  <fieldset>
+    <legend>Sonst noch was?</legend>
+    <label class="feld" for="freitext">Alles, was du noch loswerden willst</label>
+    <textarea id="freitext" maxlength="4000"></textarea>
+    <label class="feld" for="screenshot">Bildschirmfoto (freiwillig, eins)</label>
+    <div class="bild"><input type="file" id="screenshot" accept="image/*"><img id="vorschau" alt="Vorschau deines Bildschirmfotos" hidden></div>
+  </fieldset>
+
+  <button type="submit" id="senden">Abschicken</button>
+  <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+</form>
+<div class="danke" id="danke" hidden>
+  <h2>Danke!</h2>
+  <p>Dein Bogen ist angekommen. Nach dem nächsten Kapitel kannst du gleich wieder hier einen ausfüllen.</p>
+  <button type="button" id="nochmal">Bogen für das nächste Kapitel</button>
+</div>
+</main>
+<script src="fragebogen.js"></script>
+</body>
+</html>

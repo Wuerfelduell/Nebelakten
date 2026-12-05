@@ -1,0 +1,21 @@
+// Englische Typografie für alles, was im englischen Modus angezeigt wird (core/I18n.js) und für die
+// Wörterbücher (tools/i18n-glaetten.mjs): „15 %“ → „15%“, gerade "…" → “…”, ’ als Apostroph → '.
+// Die deutschen Texte bleiben unberührt.
+
+const OPEN_BEFORE = /[\s(\[—–\-/]/;
+
+/** Gerade doppelte Anführungszeichen nach dem Zeichen davor öffnend oder schließend setzen. */
+function curly(s) {
+  if (!s.includes('"') || /[<=]/.test(s)) return s;
+  return s.replace(/"/g, (q, i) => (i === 0 || OPEN_BEFORE.test(s[i - 1]) ? '“' : '”'));
+}
+
+export function typoEn(s) {
+  if (typeof s !== 'string' || !s) return s;
+  let t = s;
+  if (t.includes('%')) t = t.replace(/(\d|\})[ \u00a0\u202f]%/g, '$1%');
+  if (t.includes('’')) t = t.replace(/(\w)’(\w)/g, "$1'$2").replace(/(s)’(?=[\s,.;:!?)]|$)/g, "$1'");
+  if (t.includes('"')) t = curly(t);
+  if (t.includes('the The ')) t = t.replace(/\bthe The /g, 'the ');
+  return t;
+}

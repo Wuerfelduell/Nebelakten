@@ -1,0 +1,626 @@
+{
+  "id": "ashgrove",
+  "name": "Ashgrove Lane",
+  "facade": "putz",
+  "ambient": {
+    "night": 0.88,
+    "fog": 0.4
+  },
+  "rows": [
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "#WW##WW###WW##WW####WW####WW###WW##WW####WW###WW##WWWW##WW###WW#",
+    "##D#######D####D########D########D#########D#######D########D###",
+    ",,,,L,,,,,,,,,L,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,L,,,,,,,,,,,L,,,,,",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    ",,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "ffffffffffffffffff,,,,ffffffffffffffffffffffffffffffff,,,,ffffff",
+    "~~~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~====~~~~~~",
+    "~~~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~====~~~~~~",
+    "~~~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~====~~~~~~",
+    "ffffffffffffffffff,,,,ffffffffffffffffffffffffffffffff,,,,ffffff",
+    ",,,,,,,,L,,,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,",
+    "................................................................",
+    "................................................................",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "####D#########D#######D#######D###########,,,#######D###########",
+    "##WW###WW###WW####WW####WW#####WW###WW###W,,,W##WW#####WW###WW##",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR,,,RRRRRRRRRRRRRRRRRRR",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#...............L......................#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#.gggg...CC...............VV..ggYgg....#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#.gYgg...C....................ggggg....#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#.gggg.................................#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#.....L.................L.........CCV..#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#.............V........................#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR#......................................#",
+    "RRRRRRRRRRRRRRRRRRRRRRRR########################################"
+  ],
+  "spawns": {
+    "default": [
+      1,
+      5
+    ],
+    "tavern": [
+      51,
+      3
+    ],
+    "yard": [
+      43,
+      21
+    ],
+    "vey": [
+      33,
+      3
+    ],
+    "waisenhaus": [
+      22,
+      16
+    ]
+  },
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        0,
+        5
+      ],
+      "prompt": "Stadtkarte öffnen",
+      "marker": false,
+      "reach": 20
+    },
+    {
+      "id": "lamp_bridge",
+      "clue": "frosted_lamp",
+      "tile": [
+        22,
+        7
+      ],
+      "prompt": "Laterne untersuchen",
+      "marker": false
+    },
+    {
+      "id": "pole",
+      "clue": "dropped_pole",
+      "tile": [
+        25,
+        13
+      ],
+      "prompt": "Stange untersuchen",
+      "sprite": "anzuenderstange"
+    },
+    {
+      "id": "scratches",
+      "clue": "wall_scratches",
+      "tile": [
+        17,
+        12
+      ],
+      "prompt": "Geländer untersuchen",
+      "sprite": "scratches"
+    },
+    {
+      "id": "bottle",
+      "clue": "gin_bottle",
+      "tile": [
+        33,
+        5
+      ],
+      "prompt": "Flasche untersuchen",
+      "sprite": "bottle"
+    },
+    {
+      "id": "seal",
+      "clue": "wax_seal",
+      "tile": [
+        20,
+        6
+      ],
+      "prompt": "Siegel untersuchen",
+      "sprite": "seal",
+      "hidden": true
+    },
+    {
+      "id": "prints",
+      "clue": "footprints",
+      "tile": [
+        21,
+        15
+      ],
+      "prompt": "Spuren untersuchen",
+      "sprite": "footprint",
+      "hidden": true
+    },
+    {
+      "id": "coat",
+      "clue": "wet_coat",
+      "tile": [
+        21,
+        17
+      ],
+      "prompt": "Mantel untersuchen",
+      "sprite": "coat"
+    },
+    {
+      "id": "coins",
+      "clue": "kit_coins",
+      "tile": [
+        13,
+        6
+      ],
+      "prompt": "Münzen untersuchen",
+      "sprite": "coins",
+      "visible_if": {
+        "requires_quests_active": [
+          "pickpocket"
+        ]
+      }
+    },
+    {
+      "id": "hound",
+      "kind": "combat",
+      "encounter": "fog_hound",
+      "tile": [
+        61,
+        6
+      ],
+      "sprite": "hound",
+      "sprite_scale": 0.5,
+      "marker": false,
+      "solid": [
+        20,
+        10
+      ],
+      "prompt": "Dem Nebelhund entgegentreten",
+      "visible_if": {
+        "requires_quests_active": [
+          "fog_hound"
+        ],
+        "hide_if_flags": [
+          "hound_defeated"
+        ]
+      }
+    },
+    {
+      "id": "tavern_door",
+      "kind": "door",
+      "to": "tavern",
+      "spawn": "default",
+      "tile": [
+        51,
+        2
+      ],
+      "prompt": "Zum Ertrunkenen Mond",
+      "marker": true
+    },
+    {
+      "id": "yard_dice",
+      "clue": "yard_dice",
+      "tile": [
+        57,
+        24
+      ],
+      "sprite": "coins",
+      "prompt": "Unter die lose Kiste schauen",
+      "visible_if": {
+        "requires_quests_active": [
+          "dice"
+        ]
+      }
+    },
+    {
+      "id": "yard_sign",
+      "kind": "read",
+      "tile": [
+        43,
+        20
+      ],
+      "sprite": "paper",
+      "prompt": "Zettel an der Hofmauer lesen",
+      "title": "Zettel an der Hofmauer",
+      "text": "„Hinterhof der Ashgrove Lane. Abstellen von Fässern nur für Anwohner. Gez. Halloway.“\n\nDarunter ist mit Kreide ein Würfel gemalt, mit sechs Augen auf jeder Seite.",
+      "done_flag": "read_yard_sign"
+    },
+    {
+      "id": "vey_door",
+      "kind": "door",
+      "to": "haus_vey",
+      "spawn": "default",
+      "tile": [
+        33,
+        2
+      ],
+      "prompt": "Das Haus Vey betreten",
+      "marker": true,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_05"
+        ]
+      }
+    },
+    {
+      "id": "brigid_door",
+      "kind": "door",
+      "to": "waisenhaus",
+      "spawn": "default",
+      "tile": [
+        22,
+        17
+      ],
+      "prompt": "Das Waisenhaus St. Brigid betreten",
+      "marker": true,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_08"
+        ]
+      }
+    },
+    {
+      "id": "eintreiber",
+      "kind": "combat",
+      "encounter": "pfandeintreiber",
+      "tile": [
+        18,
+        15
+      ],
+      "sprite": "npc:holt",
+      "marker": false,
+      "prompt": "Den Mann mit dem Schuldbuch ansprechen",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_08"
+        ],
+        "hide_if_flags": [
+          "pfandeintreiber_defeated"
+        ]
+      }
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "footprint",
+      "tile": [
+        20,
+        12
+      ],
+      "hidden": true
+    },
+    {
+      "sprite": "footprint",
+      "tile": [
+        20,
+        13
+      ],
+      "hidden": true
+    },
+    {
+      "sprite": "footprint",
+      "tile": [
+        21,
+        14
+      ],
+      "hidden": true
+    },
+    {
+      "sprite": "footprint",
+      "tile": [
+        22,
+        16
+      ],
+      "hidden": true
+    },
+    {
+      "sprite": "d_shop_zeitung",
+      "tile": [
+        6,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_bestatter",
+      "tile": [
+        28,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_buchladen",
+      "tile": [
+        38,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_kneipe",
+      "tile": [
+        56,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_strassenmoebel_police_box",
+      "tile": [
+        12,
+        3
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_bruecken_rowboat",
+      "tile": [
+        30,
+        10
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_bruecken_narrowboat",
+      "tile": [
+        44,
+        10
+      ],
+      "offset": [
+        8,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_bruecken_culvert",
+      "tile": [
+        8,
+        8
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_strassenmoebel_sandwich_board",
+      "tile": [
+        26,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "d_elend_props_laundry",
+      "tile": [
+        38,
+        21
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "d_elend_props_water_pump",
+      "tile": [
+        46,
+        22
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        10,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_elend_props_junk",
+      "tile": [
+        30,
+        26
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_wohnung_coal_scuttle",
+      "tile": [
+        27,
+        21
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "greta",
+      "tile": [
+        10,
+        5
+      ],
+      "facing": "down",
+      "visible_if": {
+        "hide_if_flags": [
+          "greta_stall_open"
+        ]
+      }
+    },
+    {
+      "id": "halloway",
+      "tile": [
+        24,
+        16
+      ],
+      "facing": "left"
+    },
+    {
+      "id": "price",
+      "tile": [
+        4,
+        14
+      ],
+      "facing": "right"
+    },
+    {
+      "id": "kit",
+      "tile": [
+        37,
+        14
+      ],
+      "facing": "left",
+      "visible_if": {
+        "requires_quests_active": [
+          "pickpocket"
+        ],
+        "hide_if_flags": [
+          "kit_resolved"
+        ]
+      }
+    },
+    {
+      "id": "pip",
+      "tile": [
+        28,
+        5
+      ],
+      "facing": "down"
+    },
+    {
+      "id": "barnaby",
+      "tile": [
+        6,
+        6
+      ],
+      "facing": "down",
+      "dialogue": "barnaby_free",
+      "visible_if": {
+        "requires_flags": [
+          "barnaby_free"
+        ]
+      }
+    },
+    {
+      "id": "waescherin",
+      "tile": [
+        40,
+        13
+      ],
+      "facing": "left",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_05"
+        ]
+      }
+    },
+    {
+      "id": "rattenfaenger",
+      "tile": [
+        26,
+        15
+      ],
+      "facing": "left",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_08"
+        ]
+      }
+    }
+  ]
+}

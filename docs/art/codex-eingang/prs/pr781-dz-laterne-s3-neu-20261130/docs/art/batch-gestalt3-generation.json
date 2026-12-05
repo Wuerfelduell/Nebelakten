@@ -1,0 +1,538 @@
+{
+  "batch": "gestalt3",
+  "scope": [
+    "laterne"
+  ],
+  "generator": "built-in image_gen",
+  "method": "Individual pose generation, integer nearest-neighbor reduction, palette mapping, binary alpha, sheet assembly.",
+  "poses": [
+    {
+      "kind": "battle",
+      "name": "idle",
+      "row": 0,
+      "col": 0,
+      "pose": "Neutral standing pose facing right; approved evolved design used as identity reference for all remaining frames."
+    },
+    {
+      "kind": "battle",
+      "name": "idle",
+      "row": 0,
+      "col": 1,
+      "pose": "Inhale subtly, chest raised 1 logical pixel, side lanterns tilt slightly inward."
+    },
+    {
+      "kind": "battle",
+      "name": "idle",
+      "row": 0,
+      "col": 2,
+      "pose": "End of inhale, same feet, shoulders raised just1pixel, chains drawn gently taut."
+    },
+    {
+      "kind": "battle",
+      "name": "idle",
+      "row": 0,
+      "col": 3,
+      "pose": "Exhale, shoulders relax1pixel, left little lantern drifts a little outward."
+    },
+    {
+      "kind": "battle",
+      "name": "idle",
+      "row": 0,
+      "col": 4,
+      "pose": "Lower point of breath, fingers relaxed, two lanterns gently swing opposite directions."
+    },
+    {
+      "kind": "battle",
+      "name": "idle",
+      "row": 0,
+      "col": 5,
+      "pose": "Return toward neutral, torso upright, chain lanterns settling."
+    },
+    {
+      "kind": "battle",
+      "name": "attack1",
+      "row": 1,
+      "col": 0,
+      "pose": "Begin close-range attack, right arm lifts across chest, body turns slightly toward right."
+    },
+    {
+      "kind": "battle",
+      "name": "attack1",
+      "row": 1,
+      "col": 1,
+      "pose": "WINDUP HELD POSE: lean slightly left, right arm drawn far back, right shoulder chain-lantern pulled back ready to sweep."
+    },
+    {
+      "kind": "battle",
+      "name": "attack1",
+      "row": 1,
+      "col": 3,
+      "pose": "STRIKE: right arm and one chain-lantern sweep strongly toward RIGHT in a short broad amber arc; bent front knee, coat trailing left."
+    },
+    {
+      "kind": "battle",
+      "name": "attack1",
+      "row": 1,
+      "col": 4,
+      "pose": "FOLLOW THROUGH: arm extended to RIGHT, lantern at far right on taut chain, curved amber trail fading."
+    },
+    {
+      "kind": "battle",
+      "name": "attack1",
+      "row": 1,
+      "col": 5,
+      "pose": "Recover: right arm lowers, lantern returns beside shoulder, upright stance."
+    },
+    {
+      "kind": "battle",
+      "name": "attack2",
+      "row": 2,
+      "col": 0,
+      "pose": "Prepare ranged light attack, raise right palm toward RIGHT, chest glass begins to glow."
+    },
+    {
+      "kind": "battle",
+      "name": "attack2",
+      "row": 2,
+      "col": 1,
+      "pose": "WINDUP HELD POSE: both lanterns pulled inward, right hand cupped at chest, concentrated amber light."
+    },
+    {
+      "kind": "battle",
+      "name": "attack2",
+      "row": 2,
+      "col": 3,
+      "pose": "RELEASE: extend right arm fully RIGHT, narrow bright amber light lance projects from palm toward right cell margin, body left of center."
+    },
+    {
+      "kind": "battle",
+      "name": "attack2",
+      "row": 2,
+      "col": 4,
+      "pose": "SUSTAIN: three small separate amber lamp flames travel to RIGHT, lantern chains stretch with force, torso left of center."
+    },
+    {
+      "kind": "battle",
+      "name": "attack2",
+      "row": 2,
+      "col": 5,
+      "pose": "Recover: beam gone, last small spark near hand, right arm lowering, lanterns resettling."
+    },
+    {
+      "kind": "battle",
+      "name": "special",
+      "row": 3,
+      "col": 0,
+      "pose": "Gather power, both hands drawn inward around glass chest, two small lanterns closer to shoulders."
+    },
+    {
+      "kind": "battle",
+      "name": "special",
+      "row": 3,
+      "col": 1,
+      "pose": "Raise both hands, two chain lanterns lift, warm amber curved light bands form around body."
+    },
+    {
+      "kind": "battle",
+      "name": "special",
+      "row": 3,
+      "col": 2,
+      "pose": "Arms open, large warm amber circle around figure with three lamp-flame accents, body centered."
+    },
+    {
+      "kind": "battle",
+      "name": "special",
+      "row": 3,
+      "col": 3,
+      "pose": "Peak: upright still center, TWO broad amber rings around full figure, both small lanterns orbit at shoulder height; stays fully inside cell."
+    },
+    {
+      "kind": "battle",
+      "name": "special",
+      "row": 3,
+      "col": 4,
+      "pose": "Light rings break into separate amber sparks, arms gradually lower, lantern chains curl."
+    },
+    {
+      "kind": "battle",
+      "name": "special",
+      "row": 3,
+      "col": 5,
+      "pose": "Finish: arms lowered, small faint amber ring at feet disperses, ordinary chest light remains."
+    },
+    {
+      "kind": "battle",
+      "name": "hurt",
+      "row": 4,
+      "col": 0,
+      "pose": "Beginning impact, chest flame briefly dim, shoulders tighten."
+    },
+    {
+      "kind": "battle",
+      "name": "hurt",
+      "row": 4,
+      "col": 1,
+      "pose": "Recoil: torso tilts back toward LEFT, right leg braced, lanterns jerk right."
+    },
+    {
+      "kind": "battle",
+      "name": "hurt",
+      "row": 4,
+      "col": 2,
+      "pose": "Strong recoil: torso leans LEFT, glass chest light flickers, coat folds shift, lantern chains snap taut."
+    },
+    {
+      "kind": "battle",
+      "name": "hurt",
+      "row": 4,
+      "col": 3,
+      "pose": "Recover from recoil, one knee bent, head lowered slightly, arms guard chest."
+    },
+    {
+      "kind": "battle",
+      "name": "hurt",
+      "row": 4,
+      "col": 4,
+      "pose": "Straighten back up, lanterns still swinging, chest flame stable again."
+    },
+    {
+      "kind": "battle",
+      "name": "hurt",
+      "row": 4,
+      "col": 5,
+      "pose": "Return to alert idle, shoulders not completely relaxed yet."
+    },
+    {
+      "kind": "battle",
+      "name": "defeated",
+      "row": 5,
+      "col": 0,
+      "pose": "Begin defeat: lantern light dims, shoulders droop, arms lower, one small lantern cracks."
+    },
+    {
+      "kind": "battle",
+      "name": "defeated",
+      "row": 5,
+      "col": 1,
+      "pose": "Knees buckle, head bows, one hanging lantern falls as brass and glass fragments, main chest light shrinks."
+    },
+    {
+      "kind": "battle",
+      "name": "defeated",
+      "row": 5,
+      "col": 2,
+      "pose": "Sink to one knee, body reduced in height, coat pooling, both side lanterns disintegrate into glass and chain fragments."
+    },
+    {
+      "kind": "battle",
+      "name": "defeated",
+      "row": 5,
+      "col": 3,
+      "pose": "Collapse low into crouch facing right, lantern head and torso break into dark brass ribs and glass shards, weak amber ember remains."
+    },
+    {
+      "kind": "battle",
+      "name": "defeated",
+      "row": 5,
+      "col": 4,
+      "pose": "Very low kneeling dark figure almost extinguished, fragments lie on floor, small amber ember in hands."
+    },
+    {
+      "kind": "battle",
+      "name": "defeated",
+      "row": 5,
+      "col": 5,
+      "pose": "Final defeated pose: low slumped kneeling figure among brass, glass and chain fragments, almost no light except tiny amber ember. No standing body."
+    },
+    {
+      "kind": "characters",
+      "name": "down",
+      "row": 0,
+      "col": 0,
+      "pose": "DOWN toward viewer, face and three chest panes visible. Walk frame 1: neutral feet, arms relaxed"
+    },
+    {
+      "kind": "characters",
+      "name": "down",
+      "row": 0,
+      "col": 1,
+      "pose": "DOWN toward viewer, face and three chest panes visible. Walk frame 2: left foot advances, right foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "down",
+      "row": 0,
+      "col": 2,
+      "pose": "DOWN toward viewer, face and three chest panes visible. Walk frame 3: feet pass each other, upright body"
+    },
+    {
+      "kind": "characters",
+      "name": "down",
+      "row": 0,
+      "col": 3,
+      "pose": "DOWN toward viewer, face and three chest panes visible. Walk frame 4: right foot advances, left foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "left",
+      "row": 1,
+      "col": 0,
+      "pose": "LEFT, left-facing 3/4 side view, toes LEFT. Walk frame 1: neutral feet, arms relaxed"
+    },
+    {
+      "kind": "characters",
+      "name": "left",
+      "row": 1,
+      "col": 1,
+      "pose": "LEFT, left-facing 3/4 side view, toes LEFT. Walk frame 2: left foot advances, right foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "left",
+      "row": 1,
+      "col": 2,
+      "pose": "LEFT, left-facing 3/4 side view, toes LEFT. Walk frame 3: feet pass each other, upright body"
+    },
+    {
+      "kind": "characters",
+      "name": "left",
+      "row": 1,
+      "col": 3,
+      "pose": "LEFT, left-facing 3/4 side view, toes LEFT. Walk frame 4: right foot advances, left foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "right",
+      "row": 2,
+      "col": 0,
+      "pose": "RIGHT, right-facing 3/4 side view, toes RIGHT. Walk frame 1: neutral feet, arms relaxed"
+    },
+    {
+      "kind": "characters",
+      "name": "right",
+      "row": 2,
+      "col": 1,
+      "pose": "RIGHT, right-facing 3/4 side view, toes RIGHT. Walk frame 2: left foot advances, right foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "right",
+      "row": 2,
+      "col": 2,
+      "pose": "RIGHT, right-facing 3/4 side view, toes RIGHT. Walk frame 3: feet pass each other, upright body"
+    },
+    {
+      "kind": "characters",
+      "name": "right",
+      "row": 2,
+      "col": 3,
+      "pose": "RIGHT, right-facing 3/4 side view, toes RIGHT. Walk frame 4: right foot advances, left foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "up",
+      "row": 3,
+      "col": 0,
+      "pose": "UP away from viewer: TRUE BACK VIEW. Back of lantern cap and opaque back brass plate, back of long coat, rear chain attachments. NO front glass chest, NO front hands, head is at TOP of image. Walk frame 1: neutral feet, arms relaxed"
+    },
+    {
+      "kind": "characters",
+      "name": "up",
+      "row": 3,
+      "col": 1,
+      "pose": "UP away from viewer: TRUE BACK VIEW. Back of lantern cap and opaque back brass plate, back of long coat, rear chain attachments. NO front glass chest, NO front hands, head is at TOP of image. Walk frame 2: left foot advances, right foot retreats, arms counter-swing"
+    },
+    {
+      "kind": "characters",
+      "name": "up",
+      "row": 3,
+      "col": 2,
+      "pose": "UP away from viewer: TRUE BACK VIEW. Back of lantern cap and opaque back brass plate, back of long coat, rear chain attachments. NO front glass chest, NO front hands, head is at TOP of image. Walk frame 3: feet pass each other, upright body"
+    },
+    {
+      "kind": "characters",
+      "name": "up",
+      "row": 3,
+      "col": 3,
+      "pose": "UP away from viewer: TRUE BACK VIEW. Back of lantern cap and opaque back brass plate, back of long coat, rear chain attachments. NO front glass chest, NO front hands, head is at TOP of image. Walk frame 4: right foot advances, left foot retreats, arms counter-swing"
+    }
+  ],
+  "palette": [
+    [
+      26,
+      28,
+      44
+    ],
+    [
+      235,
+      205,
+      141
+    ],
+    [
+      187,
+      174,
+      149
+    ],
+    [
+      48,
+      59,
+      73
+    ],
+    [
+      45,
+      38,
+      41
+    ],
+    [
+      37,
+      43,
+      56
+    ],
+    [
+      88,
+      67,
+      60
+    ],
+    [
+      73,
+      75,
+      58
+    ],
+    [
+      113,
+      86,
+      72
+    ],
+    [
+      66,
+      83,
+      96
+    ],
+    [
+      113,
+      133,
+      139
+    ],
+    [
+      104,
+      104,
+      80
+    ],
+    [
+      73,
+      61,
+      89
+    ],
+    [
+      208,
+      160,
+      80
+    ],
+    [
+      166,
+      108,
+      77
+    ],
+    [
+      51,
+      77,
+      71
+    ],
+    [
+      73,
+      107,
+      100
+    ],
+    [
+      146,
+      116,
+      90
+    ],
+    [
+      232,
+      184,
+      96
+    ],
+    [
+      88,
+      108,
+      120
+    ],
+    [
+      136,
+      99,
+      50
+    ],
+    [
+      240,
+      206,
+      128
+    ],
+    [
+      131,
+      81,
+      64
+    ],
+    [
+      149,
+      165,
+      165
+    ],
+    [
+      139,
+      136,
+      112
+    ],
+    [
+      102,
+      85,
+      114
+    ],
+    [
+      179,
+      148,
+      110
+    ],
+    [
+      238,
+      226,
+      197
+    ],
+    [
+      207,
+      177,
+      138
+    ],
+    [
+      224,
+      201,
+      161
+    ],
+    [
+      168,
+      180,
+      192
+    ]
+  ],
+  "corrections": [
+    {
+      "frame": "battle_defeated_4",
+      "prompt": "Remove all gray/white fog, haze, background and floor. Preserve exact kneeling pose, creature and brass/glass debris with ember. Real transparency; crisp pixel edges. One frame."
+    }
+  ],
+  "holds": {
+    "battle_attack1_2": "battle_attack1_1",
+    "battle_attack2_2": "battle_attack2_1"
+  },
+  "source_pixel_hashes": {
+    "characters/hg_form_laterne.png": "2a4c8635bbd8804d209feb13076e463fa034f5e13502692eca8e9aeafba51bdc",
+    "battle/hg_battle_laterne.png": "594ffee24f6b36bbbe2d5845d07f6251773fdcb801d868f9999053210b0f5e42",
+    "ui/hg_zug_laterne.png": "0273010bddc7e72c5881df87823c4ace3c2704376f5d25688699cce56d17db2c"
+  },
+  "style": "Top-down 3/4 pixel art for dark atmospheric Victorian industrial occult mystery game. Crisp uniform square pixels, no anti-aliasing/blur/gradients. 2-3 shade steps per material, top-left light, 1 logical pixel outline #1a1c2c. Max32 muted slate blue, soot brown, brass, bone #ebcd8d/#bbae95, warm amber light. Real transparent alpha background, no text/numbers/watermarks. No chibi, anime or 3D.",
+  "prompt_template": "ONE SINGLE SPRITE ANIMATION FRAME, never sheet. Image1 is the approved new Sequence3 Lantern creature. Preserve EXACT costume, proportions, head, materials, main colors: brass lantern head, torso a glowing lantern housing with THREE glass panes and dark brass ribs, dark blue-grey open long coat, TWO small lanterns floating on chains at shoulders. Image2 is matching original Sequence4 animation frame for action timing and camera only; use the evolved design from Image1. POSE: {pose}. Render ONE isolated full-body frame using hard enlarged pixel blocks, no fine subpixel details, no backdrop. Keep transparent open space.",
+  "battle_prompt": "BATTLE: facing RIGHT, 3/4 view. Design on96x96 logical pixel cell. Neutral standing figure approx60x90 logical pixels. Full action/effects can span90px wide. Feet/floor y93. All edges stay2px from cell boundary.",
+  "map_prompt": "WORLD MAP SPRITE: design specifically for32x48 logical pixels, body approx24x45px, floor baseline y46. Simplify details intelligently for very small game size. Entire body including lanterns fits, 1px horizontal margin. This is a map sprite, not battle art.",
+  "defeated_prompt": "Preserve same figure scale as the standing reference, collapsed body becomes LOWER and SMALLER in frame. Never enlarge kneeling pose to standing height.",
+  "reference_rule": "Each pose uses raw/laterne/battle_idle_0.png and the corresponding original Sequence4 frame. Base idle0 was generated and refined from Sequence4 Lantern idle0; retain lantern head and dark coat, enlarge body into brass three-window lantern, two shoulder lanterns on chains."
+}

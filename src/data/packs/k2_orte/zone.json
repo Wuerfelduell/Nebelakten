@@ -1,0 +1,352 @@
+{
+  "wx_torfbrueche": {
+    "name": "Die Torfbrüche",
+    "tier": 3,
+    "travel": {
+      "name": "Die Torfbrüche",
+      "desc": "Gefahr ☠☠☠. Alte Stollen unter dem Moorrand. Jonas kennt den trockenen Eingang.",
+      "requires_flags": [
+        "k2o_torf_offen"
+      ],
+      "city": "wexmoor"
+    },
+    "lose_to": {
+      "map": "wx_torfstich",
+      "spawn": "default"
+    },
+    "lose_money": 0.35,
+    "lose_text": "Jonas zieht dich am Sicherungsseil zurück in den Torfstich. „Einmal am Tag darf man dumm sein. Für heute reicht es.“ Deine Notizen und Auftragsgegenstände bleiben bei dir.",
+    "flee_text": "Du folgst dem Seil zum Licht am Stollenmund. Hinter dir fällt ein Tropfen, dann lange keiner.",
+    "elite_drops": [
+      {
+        "item": "torfbernstein",
+        "chance": 0.15
+      }
+    ],
+    "loot_tables": {},
+    "encounters": {
+      "torfleiche": {
+        "name": "Torfleiche",
+        "sprite": "wild",
+        "sheet": "enemy_torfleiche",
+        "occult": true,
+        "hp": 65,
+        "intro": "Der Torf hebt eine Gestalt im alten Arbeitskittel auf. In der Brusttasche steckt eine Lohntüte ohne Namen.",
+        "attacks": [
+          {
+            "name": "Schwere Hände",
+            "damage": 8,
+            "hits": [
+              850,
+              1350
+            ]
+          },
+          {
+            "name": "Torfwurf",
+            "damage": 13,
+            "hits": [
+              1500
+            ]
+          },
+          {
+            "name": "Stollendruck",
+            "damage": 18,
+            "hits": [
+              2200
+            ]
+          }
+        ],
+        "on_win": {},
+        "win_text": "Der Kittel fällt in sich zusammen. Die Lohntüte bleibt geschlossen.",
+        "loot": {
+          "money": [
+            5,
+            11
+          ],
+          "drops": [
+            {
+              "item": "torfbernstein",
+              "chance": 0.06
+            }
+          ]
+        },
+        "roam": {
+          "speed": 18,
+          "chase": 50,
+          "aggro": 74
+        },
+        "elite": {
+          "name": "Der letzte Vorarbeiter"
+        }
+      },
+      "grubenlicht": {
+        "name": "Grubenlicht",
+        "sprite": "wild",
+        "sheet": "enemy_grubenlicht",
+        "occult": true,
+        "hp": 56,
+        "intro": "Eine Grubenlampe schwebt auf Augenhöhe. Ihr Glas dreht sich dir zu, obwohl kein Bügel es hält.",
+        "attacks": [
+          {
+            "name": "Flackerstöße",
+            "damage": 5,
+            "hits": [
+              700,
+              1050,
+              1400
+            ]
+          },
+          {
+            "name": "Linsensprung",
+            "damage": 12,
+            "hits": [
+              1300
+            ]
+          },
+          {
+            "name": "Weißbrand",
+            "damage": 18,
+            "hits": [
+              2200
+            ]
+          }
+        ],
+        "on_win": {},
+        "win_text": "Die Flamme faltet sich zusammen. Das Glas bleibt einen Moment länger in der Luft.",
+        "loot": {
+          "money": [
+            5,
+            11
+          ],
+          "drops": [
+            {
+              "item": "grubenglas",
+              "chance": 0.65
+            },
+            {
+              "item": "torfbernstein",
+              "chance": 0.04
+            }
+          ]
+        },
+        "roam": {
+          "speed": 22,
+          "chase": 54,
+          "aggro": 80
+        },
+        "elite": {
+          "name": "Licht der letzten Schicht"
+        }
+      },
+      "torfwurm": {
+        "name": "Torfwurm",
+        "sprite": "wild",
+        "sheet": "enemy_torfwurm",
+        "occult": false,
+        "hp": 66,
+        "intro": "Die Stollenwand zieht einen Faden über den Gang. Dahinter öffnet sich ein Maul, langsam wie eine schwere Tür.",
+        "attacks": [
+          {
+            "name": "Fadenschlag",
+            "damage": 8,
+            "hits": [
+              900,
+              1400
+            ]
+          },
+          {
+            "name": "Kieferklammer",
+            "damage": 13,
+            "hits": [
+              1500
+            ]
+          },
+          {
+            "name": "Stollenbruch",
+            "damage": 20,
+            "hits": [
+              2300
+            ]
+          }
+        ],
+        "on_win": {},
+        "win_text": "Der Wurm zieht sich in seinen Gang zurück. Der letzte Faden reißt mit einem Ton wie nasses Papier.",
+        "loot": {
+          "money": [
+            5,
+            11
+          ],
+          "drops": [
+            {
+              "item": "wurmseide",
+              "chance": 0.7
+            },
+            {
+              "item": "torfbernstein",
+              "chance": 0.04
+            }
+          ]
+        },
+        "roam": {
+          "speed": 16,
+          "chase": 48,
+          "aggro": 69
+        },
+        "elite": {
+          "name": "Alter Stollenweber"
+        }
+      },
+      "schlickhund": {
+        "name": "Schlickhund",
+        "sprite": "wild",
+        "sheet": "enemy_schlickhund",
+        "occult": false,
+        "hp": 59,
+        "intro": "Ein Hund aus Schlick schnuppert an deinen Fußspuren. Sein Halsband ist nur der Abdruck eines Halsbands.",
+        "attacks": [
+          {
+            "name": "Bissfolge",
+            "damage": 6,
+            "hits": [
+              750,
+              1100
+            ]
+          },
+          {
+            "name": "Sprung",
+            "damage": 12,
+            "hits": [
+              1300
+            ]
+          },
+          {
+            "name": "Schlicksturz",
+            "damage": 17,
+            "hits": [
+              2100
+            ]
+          }
+        ],
+        "on_win": {},
+        "win_text": "Der Hund legt sich hin. Als du blinzelst, liegt dort nur ein warmer Haufen Schlick.",
+        "loot": {
+          "money": [
+            5,
+            11
+          ],
+          "drops": [
+            {
+              "item": "schlickzahn",
+              "chance": 0.75
+            },
+            {
+              "item": "torfbernstein",
+              "chance": 0.04
+            }
+          ]
+        },
+        "roam": {
+          "speed": 30,
+          "chase": 65,
+          "aggro": 87
+        },
+        "elite": {
+          "name": "Hund der Nachtschicht"
+        }
+      },
+      "moorbraut": {
+        "name": "Die Moorbraut",
+        "sprite": "wild",
+        "sheet": "enemy_moorbraut",
+        "occult": true,
+        "boss": true,
+        "fleeable": false,
+        "hp": 208,
+        "intro": "Das Brautkleid bleibt still, während der Torf darunter aufsteigt. Zweihundert Jahre hat das Siegel einen Namen festgehalten. Jetzt schlägt es nach der Hand, die ihn zurückholen will.",
+        "attacks": [
+          {
+            "name": "Schleierschlag",
+            "damage": 10,
+            "hits": [
+              950,
+              1500
+            ]
+          },
+          {
+            "name": "Schlickfäden",
+            "damage": 5,
+            "hits": [
+              650,
+              950,
+              1250,
+              1550,
+              1850
+            ]
+          },
+          {
+            "name": "Siegelgriff",
+            "damage": 14,
+            "hits": [
+              1400
+            ]
+          },
+          {
+            "name": "Zweihundert Winter Stille",
+            "action": "taunt",
+            "value": 12,
+            "text": "Die Moorbraut sieht dich an, und für einen Atemzug bist du so lange allein wie sie. -12 Nerven."
+          },
+          {
+            "name": "Zweihundert Winter",
+            "damage": 22,
+            "hits": [
+              2400
+            ]
+          }
+        ],
+        "on_win": {
+          "sets_flags": [
+            "k2o_ring_geborgen"
+          ],
+          "gives_items": {
+            "brautring": 1
+          }
+        },
+        "win_text": "Das Siegel springt. Marta öffnet die Hand, und du kannst den Ring nehmen. Sie wartet auf deine Entscheidung.",
+        "loot": {
+          "repeat": false,
+          "money": [
+            45,
+            60
+          ],
+          "drops": [
+            {
+              "item": "brautschleier",
+              "chance": 1
+            },
+            {
+              "item": "torfbernstein",
+              "chance": 0.25
+            }
+          ]
+        },
+        "roam": {
+          "speed": 0,
+          "chase": 0,
+          "aggro": 0
+        },
+        "armor": 3,
+        "ramp": 0.03
+      }
+    },
+    "drain": 2,
+    "ambush": 0.25,
+    "hp_mult": {
+      "normal": 2,
+      "elite": 1.6,
+      "boss": 1.4
+    },
+    "dmg_mult": 1.5,
+    "duo_full": true
+  }
+}

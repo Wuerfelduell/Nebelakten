@@ -1,0 +1,34 @@
+EL Maske / Das unvermietete Gesicht
+Artwork generated with built-in image_gen; no programmatic figure generation.
+Background was regenerated with true alpha after the first sheet had unwanted cell lines.
+
+===== maske_battle_prompt =====
+STYLE GUIDE: Nebelakten Victorian occult pixel art, top-down3/4, crisp hard pixel clusters,1px deepblue #1a1c2c outline, max32muted soot brown, slate grey, bronze and ivory #bbae95/#ebcd8d colors, amber inner light, turquoise only a hairline edge. No antialiasing, blur, gradients, text, borders, watermark, background, chibi, anime or vector.
+Generate ONE exact6-column6-row36-frame animation sprite sheet, evenly divided square cells, squarecanvas1152x1152; every192squarecell represents96logicalpixels at2x. All sprites face RIGHT in a three-quarter view, fit wholly in their own cell with1logicalpixelmargin. Feet grounded at cellbottom.
+Reference shows sequence3 Maske, palette/material reference ONLY. Design a wholly new final perfected sequence1 'The Unrented Face': tall calm upright LIVING being with ONE OWN human face with open quiet eyes, serene mouth, slim torso, two long arms and two feet. The little closed ivory masks lie resting on both shoulders. Long dark soot-brown Victorian theater-mantle hangs in a narrow vertical column, not broad wings. A GRAND TALL REIF/CROWN OF CLOSED MASKS grows anatomically from the back of skull and shoulder blades. Its lower mask roots are connected into the back like a living organic skeletal headdress. Not a floating symbol ring or frame. Create a very large substantial upper mask crown, near84pixels wide across the TOP40pixels of each96cell, tall arched closed ivory faces with dark copper edges. Dense layered grown mask anatomy occupies this upper silhouette, to give a larger footprint than reference. Calm ownface sits within lowercrowncenter, never a blank mask over ownface. Warm amber heart shines from inside chest. Narrow standing body below crown, long arms at ease, almost symmetrical and mercifully unsettling. NO multiple heads on stalks, no spread wings, no suspension.
+Each row exactly6frames, same character scale except specifichumantransformations:
+ROW1 IDLE: calm barely visible breathing, crown gently pulses, eyesopen.
+ROW2 ATTACK1: gather, windup, holdwindup, broad measured right-arm sweep, mantle follows hand right, settle.
+ROW3 ATTACK2: closed shoulder masks lift from bodily roots and reach far right as living grasping chains of mask plates; buildup, extending, peak near rightedge, return. Still connected to body and no outsidecell.
+ROW4 SPECIAL 'closing': 1 grownmaskcrown folds aroundbody;2 mantlecloses;3 SMALL ORDINARY HUMAN in a plain dark Victorian coat with tiny warm chestcore, NO maskcrown or divine anatomy;4 same ordinary human claspshands;5 tallbeing unfolds with great calm internal lightring;6 full tallbeing and quiet broad ring.
+ROW5 HURT: little backward recoil, arms drawin, heart briefly dims thenrecovers.
+ROW6 DEFEATED: crowncracks; masksfall; bodykneels; mantlelosesmagic; human kneels; FINALsmallhuman kneeling holding tinyamberlight in bothhands, NO giantcrown, no extraparts.
+Rich textured body in muted materials, very substantial crown and narrow lower silhouette.36 separate nonoverlapping cells, no labels or scenery.
+
+===== maske_clean_prompt =====
+This is a production SPRITE SHEET. Remove ALL background pixels and ALL thin dark grid lines from this image. Every empty area must be exact alpha0, including between legs, around crown roots, and outside the shapes. Keep the36characters and effects intact in exactly their current6x6cells. Do not paint a dark background or checkerboard. Do not change framing, poses, sizes, colors or row order. The central ownface of every divine form has quietly OPEN eyes; the SMALL MASKS in the grown crown and on shoulders have CLOSED eyes. Preserve that distinction. Keep the first36frame layout including ordinary humans in row4cols3-4 and kneeling human in lastcell. No borders, no labels. Clean hard pixel edges and transparent background are mandatory.
+
+===== maske_char_prompt =====
+STYLE GUIDE: Nebelakten dark Victorian occult top-down3/4 pixel art, crisp hard pixels,1px #1a1c2c outline, max32muted soot brown/copper/ivory #bbae95 and #ebcd8d, warm amber chestlight, no blur or gradients, true transparent alpha background, no labels/grid/borders.
+Create an EXACT4COLUMN by4ROW world-map spritesheet of the perfected MASK living being in reference. Portrait2:3canvas1024x1536, each256x384cell represents32x48logicalpixels at8x. Eachcell contains complete upright calm standing figure about30x46logicalpx with feet fixed aty46 and1pxmargin.
+Character: one OWN calm natural human face with clearly OPEN eyes, tall narrow dark Victorian mantle, two ordinary long arms, two grounded feet, small CLOSED ivory masks resting on shoulders. A grand broad UPPER CROWN of many small CLOSED masks grows from the back of skull and shoulders on copper-dark organic roots: NOT multiple heads on stalks and NOT a frame. Crown covers upper third of sprite, body tall and narrow beneath it. Warm amber heart from chest, muted bone ivory masks and face, deepsootcloth.
+Rows top to bottom are critical:
+1 FRONT SOUTH facing viewer,4subtly distinct quiet breathing poses with own openeyes and chestheart visible.
+2 LEFT WEST profile,4breathingframes, face/nose pointsleft.
+3 RIGHT EAST profile,4breathingframes, face/nose pointsright.
+4 TRUE REAR NORTH,4breathingframes, BACK of naturalhead/robe/shoulders and crownroots visible, NO FACE and NO HEART shown, head stays atTOP. Do not rotate upside down.
+Feet do not move, no walking/hovering. Crown pulses, upperbody breathes1logicalpixel. Same identity and clothing asreference. Keep crownroot shapes genuinely attached tobody. Everycell fullyisolated by clearalpha0 gutters. No dark background or cell outlines.
+
+===== maske_icon_prompt =====
+Create one 32x32 logical-pixel turn-order portrait icon for Nebelakten, enlarged with clean hard square pixels. TRUE transparent background, no box/frame/text. Reference is the perfected Mask living being. Crop/design a bust from chest to very large upper crown: ONE OWN natural human face with clearly OPEN eyes looking RIGHT and closed mouth, dark Victorian mantle, warm amber chest core. Small ivory masks with CLOSED eyes rest on shoulders. A crown/diadem of several CLOSED ivory masks on copper-dark roots grows visibly out of head and shoulderbones. Not a stack of alternate heads and not a separate frame. At32x32, own open-eyed face must remain readable in lower-middle, crown over top, amber core atbottom. Max24muted colors: deepblue #1a1c2c outline, soot brown dark cloth, bronze, bone ivory #bbae95/#ebcd8d, amber. No smoothing, no gradients, no purewhite, no glow background.
+

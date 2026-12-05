@@ -1,0 +1,140 @@
+{
+  "batch": "ep-oberhaupt-eisen",
+  "assets": [
+    {
+      "file": "public/sprites/battle/enemy_o3_oberhaupt_eisen.png",
+      "width": 576,
+      "height": 576,
+      "mode": "RGBA",
+      "visible_colors": 16,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "283d9f58e8c2424b14c175e0e2e3b5052aced2011a981973a04b8985c9d8e20e",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    },
+    {
+      "file": "public/sprites/ui/zug_o3_oberhaupt_eisen.png",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "visible_colors": 16,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "1c1122e44e5d6c25a585637c6302c2f8e9fcae7d4a3d14c7c5f07421fb039d22",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    }
+  ],
+  "movement": {
+    "attack1": {
+      "changed_pixels": [
+        296,
+        1729,
+        3139,
+        3139,
+        3601,
+        2526
+      ],
+      "maximum": 3601,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "attack2": {
+      "changed_pixels": [
+        296,
+        1978,
+        2447,
+        3083,
+        3258,
+        2347
+      ],
+      "maximum": 3258,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "special": {
+      "changed_pixels": [
+        296,
+        1641,
+        3004,
+        3262,
+        3235,
+        1894
+      ],
+      "maximum": 3262,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "defeated": {
+      "changed_pixels": [
+        0,
+        2594,
+        3131,
+        3380,
+        3518,
+        3526
+      ],
+      "maximum": 3526,
+      "minimum_required": 800,
+      "passed": true
+    }
+  },
+  "attack1_frames_3_and_4_identical": true,
+  "reference_comparison": {
+    "public/sprites/battle/hg_battle_eisen.png": {
+      "available": true,
+      "compared_frames": 36,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.08401976935749589,
+      "passed": true
+    },
+    "public/sprites/battle/enemy_ez_torfmutter.png": {
+      "available": true,
+      "compared_frames": 30,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.04822265086800771,
+      "passed": true
+    }
+  },
+  "preview": {
+    "file": "docs/art/batch-ep-oberhaupt-eisen-preview.png",
+    "scale": 3,
+    "background": "#2a2a33",
+    "state": "complete"
+  },
+  "local_technical_checks_passed": true,
+  "all_checks_passed": true,
+  "visual_review": {
+    "human_not_monster": true,
+    "faces_left": true,
+    "last_frame_kneeling_not_dead": true,
+    "no_text_in_game_assets": true,
+    "review_method": "manual visual inspection; not an automated semantic guarantee"
+  },
+  "notes": [
+    "No src/ changes. No runtime integration.",
+    "All final animation frames were constructed on a native 96x96 pixel grid. No interpolation or resampling of game frames.",
+    "Reference availability and preview completeness are recorded explicitly above."
+  ]
+}

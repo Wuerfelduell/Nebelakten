@@ -1,0 +1,688 @@
+{
+  "ivy": {
+    "start": [
+      {
+        "node": "after_good",
+        "requires_flags": [
+          "hester_saved"
+        ]
+      },
+      {
+        "node": "after_bad",
+        "requires_flags": [
+          "hester_lost"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Bist du von der Polizei? Bitte, du musst Hester finden. Alle sagen, sie sei weggelaufen. Das stimmt nicht!",
+        "choices": [
+          {
+            "text": "Erzähl mir von der Nacht.",
+            "next": "night",
+            "hide_if_clues": [
+              "ivy_saw_moll"
+            ]
+          },
+          {
+            "text": "Hat Hester etwas hinterlassen?",
+            "next": "diary",
+            "hide_if_clues": [
+              "hester_diary"
+            ]
+          },
+          {
+            "text": "Hast du etwas verloren?",
+            "next": "med",
+            "hide_if_quests": [
+              "medallion"
+            ]
+          },
+          {
+            "text": "Ich habe Hesters Medaillon gefunden. Es lag in der Ruine.",
+            "next": "returned",
+            "requires_clues": [
+              "medallion"
+            ],
+            "hide_if_flags": [
+              "medallion_returned"
+            ]
+          },
+          {
+            "text": "Ich tue, was ich kann."
+          }
+        ],
+        "text_wieder": "Ivy springt auf, als sie dich sieht. „Gibt es was Neues von Hester?“"
+      },
+      "night": {
+        "text": "Ich konnte nicht schlafen. Hester war schon fort. Vom Fenster aus sah ich den Totengräber mit seiner Laterne, hinten bei den Kindergräbern. Mitten in der Nacht.",
+        "gives_clues": [
+          "ivy_saw_moll"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Ivy.",
+            "next": "start"
+          }
+        ]
+      },
+      "diary": {
+        "text": "Ihr Tagebuch. Ich habe es gelesen, obwohl ich das nicht darf. Hier. Lies die letzte Seite.",
+        "gives_clues": [
+          "hester_diary"
+        ],
+        "choices": [
+          {
+            "text": "Ich passe darauf auf.",
+            "next": "start"
+          }
+        ]
+      },
+      "med": {
+        "text": "Hester trug Großmutters Medaillon. Sie hat es nie abgelegt. Es ist auch fort. Wenn du es findest, weißt du, wo sie war.",
+        "start_quests": [
+          "medallion"
+        ],
+        "choices": [
+          {
+            "text": "Ich suche danach.",
+            "next": "start"
+          }
+        ]
+      },
+      "returned": {
+        "text": "In der Ruine? Dann war sie wirklich dort, und nicht auf dem Weg aus der Stadt! Danke. Bitte, finde auch sie.",
+        "sets_flags": [
+          "medallion_returned"
+        ],
+        "complete_quests": [
+          "medallion"
+        ],
+        "choices": [
+          {
+            "text": "Versprochen.",
+            "next": "start"
+          }
+        ]
+      },
+      "after_good": {
+        "text": "Hester liegt drüben im Krankenzimmer des Reviers. Sie erinnert sich nur langsam. Ich werde nie vergessen, was du getan hast.",
+        "choices": [
+          {
+            "text": "Pass auf sie auf."
+          }
+        ]
+      },
+      "after_bad": {
+        "text": "Geh. Bitte. Geh einfach.",
+        "choices": [
+          {
+            "text": "..."
+          }
+        ]
+      }
+    }
+  },
+  "anselm": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Gott zum Gruße. Du kommst wegen des Grabes? Oder wegen des Mädchens?",
+        "texte": [
+          {
+            "requires_flags": [
+              "c2_wrong"
+            ],
+            "text": "Küster Anselm steht wieder am Tor, grauer als vorher. Nach drei Nächten in der Zelle hat man ihn gehen lassen: Das Kassenbuch bewies verkaufte Grabbeigaben, aber nichts gegen Hester. „Du schon wieder. Du kommst wegen des Grabes? Oder wegen des Mädchens, das niemand mehr sucht?“"
+          }
+        ],
+        "choices": [
+          {
+            "text": "Erzähl mir vom Grab.",
+            "next": "grave",
+            "hide_if_clues": [
+              "anselm_grave"
+            ]
+          },
+          {
+            "text": "Hast du nachts etwas gehört?",
+            "next": "song",
+            "hide_if_clues": [
+              "anselm_song"
+            ]
+          },
+          {
+            "text": "Wer könnte das Grab geöffnet haben?",
+            "next": "who",
+            "hide_if_clues": [
+              "anselm_silver"
+            ]
+          },
+          {
+            "text": "Gibt es hier Räume unter der Kapelle?",
+            "next": "crypt",
+            "requires_honor": 35,
+            "hide_if_clues": [
+              "anselm_crypt"
+            ]
+          },
+          {
+            "text": "Man sagt, du verkaufst Grabbeigaben.",
+            "next": "accused",
+            "requires_any_clues": [
+              "moll_blames",
+              "rook_anselm"
+            ],
+            "hide_if_clues": [
+              "anselm_book"
+            ]
+          },
+          {
+            "text": "Hast du etwas gegen ... Unheiliges?",
+            "next": "salt",
+            "requires_facts": [
+              "crypt"
+            ],
+            "hide_if_flags": [
+              "got_salt"
+            ]
+          },
+          {
+            "text": "Kanntest du einen Thomas Rook?",
+            "next": "rook",
+            "requires_flags": [
+              "briefed_03"
+            ],
+            "hide_if_clues": [
+              "anselm_rook"
+            ]
+          },
+          {
+            "text": "Wurden hier Silberleuchter gestohlen?",
+            "next": "candles",
+            "requires_quests_active": [
+              "barnaby_case"
+            ],
+            "hide_if_clues": [
+              "anselm_candles"
+            ]
+          },
+          {
+            "text": "Gott zum Gruße."
+          }
+        ]
+      },
+      "grave": {
+        "text": "Jemand hat Lilians Grab geöffnet. Lilian Vey, die Tochter der Chorleiterin. Das Kind lag in der Erde mit seiner Spieldose. Die ist fort.",
+        "gives_clues": [
+          "anselm_grave"
+        ],
+        "choices": [
+          {
+            "text": "Eine Spieldose?",
+            "next": "box"
+          }
+        ]
+      },
+      "box": {
+        "text": "Sie spielte immer dasselbe Wiegenlied. Die Mutter hat es ihr jeden Abend vorgesungen. Damals, als hier noch gesungen wurde.",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "song": {
+        "text": "Nachts singt es in der Ruine. Ein Wiegenlied. Und neulich lief ein Mädchen im Nachthemd an mir vorbei, als hätte es mich nicht gesehen. Ich dachte, ich träume.",
+        "gives_clues": [
+          "anselm_song"
+        ],
+        "choices": [
+          {
+            "text": "Ein Mädchen im Nachthemd ...",
+            "next": "start"
+          }
+        ]
+      },
+      "who": {
+        "text": "Ich will niemanden beschuldigen. Aber Moll, der Totengräber, zahlt seit einer Woche im Wirtshaus mit Silber. Ein Totengräber! Woher hat er das?",
+        "gives_clues": [
+          "anselm_silver"
+        ],
+        "choices": [
+          {
+            "text": "Gute Frage.",
+            "next": "start"
+          }
+        ]
+      },
+      "crypt": {
+        "text": "Dir, einem Ermittler des Reviers, kann ich es sagen. Unter dem Altar gibt es eine Krypta. Der Eingang wurde nach dem Brand zugemauert. Dachte ich jedenfalls.",
+        "gives_clues": [
+          "anselm_crypt"
+        ],
+        "choices": [
+          {
+            "text": "Danke für dein Vertrauen.",
+            "next": "start"
+          }
+        ]
+      },
+      "accused": {
+        "text": "Wer sagt das? Moll? Oder dieser junge Constable? Schau in mein Kassenbuch, es liegt hinten auf dem Stein. Jede Münze ist verzeichnet.",
+        "choices": [
+          {
+            "text": "Das werde ich.",
+            "next": "start"
+          }
+        ]
+      },
+      "salt": {
+        "text": "Du willst hinunter. Ich sehe es dir an.\n\nNimm das. Geweihtes Salz, noch vom alten Pfarrer. Wirf es, wenn etwas aus Asche nach dir greift. Und komm lebend wieder herauf.",
+        "gives_items": {
+          "bannsalz": 2
+        },
+        "sets_flags": [
+          "got_salt"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Küster.",
+            "next": "start"
+          }
+        ]
+      },
+      "rook": {
+        "text": "Thomas? Er sang die Soli. Miriam liebte ihn wie einen Sohn. Nach dem Brand stand er tagelang vor der Ruine und weinte. Heute trägt er eine Uniform, habe ich gehört. Gott sei Dank.",
+        "gives_clues": [
+          "anselm_rook"
+        ],
+        "choices": [
+          {
+            "text": "Ja. Gott sei Dank.",
+            "next": "start"
+          }
+        ]
+      },
+      "candles": {
+        "text": "Gestohlen? Ich habe die Leuchter selbst verkauft, an den Pfandleiher in Ashgrove. Für die Dachbalken. Es steht im Kirchenbuch, sieh selbst nach. Wer behauptet so etwas?",
+        "gives_clues": [
+          "anselm_candles"
+        ],
+        "choices": [
+          {
+            "text": "Ein Polizeibericht.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "moll": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Ich grab nur. Ich red nicht.",
+        "choices": [
+          {
+            "text": "Lilian Veys Grab wurde geöffnet.",
+            "next": "blame",
+            "requires_clues": [
+              "open_grave"
+            ],
+            "hide_if_clues": [
+              "moll_blames"
+            ]
+          },
+          {
+            "text": "Du hast das Grab geöffnet, und Vey hat dich dafür in Silber bezahlt.",
+            "next": "confess",
+            "requires_conclusions": [
+              "grave_for_vey"
+            ],
+            "hide_if_clues": [
+              "moll_confession"
+            ]
+          },
+          {
+            "text": "Revier Kettlegate. Rede jetzt, oder du redest in der Zelle.",
+            "next": "confess",
+            "requires_honor": 50,
+            "hide_if_clues": [
+              "moll_confession"
+            ]
+          },
+          {
+            "text": "Schon gut."
+          }
+        ]
+      },
+      "blame": {
+        "text": "Und? Ich hab's nicht gewesen. Frag doch den Küster! Der verkauft heimlich Sachen aus den Gräbern. Ich grab nur.",
+        "gives_clues": [
+          "moll_blames"
+        ],
+        "choices": [
+          {
+            "text": "Wir sprechen uns noch.",
+            "next": "start"
+          }
+        ]
+      },
+      "confess": {
+        "text": "*Er lässt den Spaten sinken.* Sie hat bezahlt. Miriam. Ich schulde ihr was, von früher. Ich sollte die Spieldose der Kleinen holen.\n\nSie ist unten. Unter dem Altar. Das Mädchen auch. Ich wollte das nicht.",
+        "gives_clues": [
+          "moll_confession"
+        ],
+        "sets_flags": [
+          "moll_confessed"
+        ],
+        "choices": [
+          {
+            "text": "Rühr dich nicht von der Stelle."
+          }
+        ]
+      }
+    }
+  },
+  "kit_ebba": {
+    "start": [
+      {
+        "node": "done",
+        "requires_clues": [
+          "kit_moll_night"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Mister! Hab auf dich gewartet. Wie abgemacht, Augen offen gehalten. Moll hat nachts gebuddelt, hinten bei den kleinen Gräbern. Dann is' er mit 'ner Kiste in die Ruine.",
+        "gives_clues": [
+          "kit_moll_night"
+        ],
+        "choices": [
+          {
+            "text": "Gute Arbeit, Kit."
+          }
+        ]
+      },
+      "done": {
+        "text": "Ich bleib in der Nähe, Mister.",
+        "choices": [
+          {
+            "text": "Danke."
+          }
+        ]
+      }
+    }
+  },
+  "hester": {
+    "start": [
+      {
+        "node": "again",
+        "requires_flags": [
+          "hester_found"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "*Hester steht im Kreis. Ihre Augen sind offen, aber leer. Sie summt.*\n\n„... schlaf, Kind, das Wasser wacht ...“",
+        "sets_flags": [
+          "hester_found"
+        ],
+        "choices": [
+          {
+            "text": "Hester! Wach auf!",
+            "next": "nowake"
+          }
+        ],
+        "mood": "trance"
+      },
+      "nowake": {
+        "text": "Sie reagiert nicht. Ihre Hände sind eiskalt. Allein bekommst du sie hier nicht heraus. Das Revier muss Hilfe schicken. Sag Inspektorin Marlowe, was du herausgefunden hast.",
+        "choices": [
+          {
+            "text": "Halte durch, Hester."
+          }
+        ],
+        "mood": "trance"
+      },
+      "again": {
+        "text": "*Sie summt weiter, kaum hörbar.*",
+        "choices": [
+          {
+            "text": "Ich hole Hilfe."
+          }
+        ],
+        "mood": "trance"
+      }
+    }
+  },
+  "musicbox": {
+    "start": [
+      {
+        "node": "broken",
+        "requires_flags": [
+          "box_destroyed"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Eine kleine Spieldose aus rotem Holz, kalt wie Eis. Sie spielt von selbst. Mit jedem Ton wird Hester ein wenig blasser.",
+        "gives_clues": [
+          "music_box",
+          "box_engraving"
+        ],
+        "choices": [
+          {
+            "text": "Die Spieldose zerschlagen.",
+            "next": "smash",
+            "requires_conclusions": [
+              "vey_motive"
+            ]
+          },
+          {
+            "text": "Die Spieldose zerschlagen.",
+            "next": "smash_unsure",
+            "hide_if_conclusions": [
+              "vey_motive"
+            ]
+          },
+          {
+            "text": "Lieber nichts anfassen."
+          }
+        ]
+      },
+      "smash": {
+        "text": "Das Holz splittert. Die Melodie bricht mitten im Ton ab. Hester holt tief Luft, als wäre sie aus tiefem Wasser aufgetaucht, und schläft dann ruhig weiter.",
+        "sets_flags": [
+          "box_destroyed"
+        ],
+        "honor": 5,
+        "honor_reason": "Ritual unterbrochen",
+        "choices": [
+          {
+            "text": "Weiter."
+          }
+        ]
+      },
+      "smash_unsure": {
+        "text": "Deine Hand zögert. Du weißt nicht, was diese Spieldose ist und was geschieht, wenn du sie zerstörst. Verstehe zuerst, was Vey wirklich will.",
+        "choices": [
+          {
+            "text": "(Notizbuch: Was will Vey?)"
+          }
+        ]
+      },
+      "broken": {
+        "text": "Nur noch Splitter und ein verstummter Kamm aus Messing.",
+        "choices": [
+          {
+            "text": "Weiter."
+          }
+        ]
+      }
+    }
+  },
+  "agnes": {
+    "start": [
+      {
+        "node": "late",
+        "requires_flags": [
+          "briefed_03"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Eine alte Frau in Schwarz legt Blumen auf ein Grab. „Hier liegt mein Mann. Er hat die Orgel gespielt, früher, für den Chor.“",
+        "choices": [
+          {
+            "text": "Du warst im Chor?",
+            "next": "choir"
+          },
+          {
+            "text": "Stellst du die schwarzen Kerzen vor die Altmarkt-Kapelle?",
+            "next": "candles",
+            "requires_quests_active": [
+              "black_candles"
+            ],
+            "hide_if_clues": [
+              "agnes_candles"
+            ]
+          },
+          {
+            "text": "Kanntest du einen Felix Dunmore?",
+            "next": "felix",
+            "requires_quests_active": [
+              "case_04"
+            ],
+            "hide_if_clues": [
+              "agnes_felix"
+            ]
+          },
+          {
+            "text": "Mein Beileid."
+          }
+        ],
+        "text_wieder": "Agnes Crane steht wieder am Grab ihres Mannes. „Du schon wieder. Setz dich ruhig, er hat nichts dagegen.“"
+      },
+      "choir": {
+        "text": "Zwanzig Jahre. Bis zum Brand. Ich rede nicht gern darüber. Miriam war ... sie war nicht immer so. Sie hat nur ihr Kind zu sehr geliebt.",
+        "choices": [
+          {
+            "text": "Verstehe.",
+            "next": "start"
+          }
+        ]
+      },
+      "late": {
+        "text": "Agnes Crane blickt nicht von dem Grab auf. „Du kommst wegen Miriam. Alle kommen jetzt wegen Miriam.“",
+        "choices": [
+          {
+            "text": "Kennst du Thomas Rook?",
+            "next": "rook",
+            "hide_if_clues": [
+              "agnes_rook"
+            ]
+          },
+          {
+            "text": "Was plant Miriam als Nächstes?",
+            "next": "bell",
+            "hide_if_clues": [
+              "agnes_bell"
+            ]
+          },
+          {
+            "text": "Stellst du die schwarzen Kerzen vor die Altmarkt-Kapelle?",
+            "next": "candles",
+            "requires_quests_active": [
+              "black_candles"
+            ],
+            "hide_if_clues": [
+              "agnes_candles"
+            ]
+          },
+          {
+            "text": "Kanntest du einen Felix Dunmore?",
+            "next": "felix",
+            "requires_quests_active": [
+              "case_04"
+            ],
+            "hide_if_clues": [
+              "agnes_felix"
+            ]
+          },
+          {
+            "text": "Ich lasse dich in Ruhe."
+          }
+        ]
+      },
+      "rook": {
+        "text": "Der kleine Thomas. Miriam hat ihn bei sich aufgenommen, als seine Mutter starb. Er würde alles für sie tun. Alles.",
+        "gives_clues": [
+          "agnes_rook"
+        ],
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "late"
+          }
+        ]
+      },
+      "bell": {
+        "text": "Sie hat es damals gesagt, in der letzten Probe vor dem Brand: „Drei Stimmen öffnen die Tür. Das Licht, das Kind, die Glocke.“\n\nDie Laterne hat sie. Ein Kind hat sie schon einmal geholt. Fehlt nur die Glocke. Schau in den Glockenstuhl, wenn du mir nicht glaubst.",
+        "gives_clues": [
+          "agnes_bell"
+        ],
+        "choices": [
+          {
+            "text": "Das werde ich.",
+            "next": "late"
+          }
+        ]
+      },
+      "candles": {
+        "text": "Agnes schweigt lange. Dann wischt sie Erde von einem Grabstein.\n\n„Pater Ambrose hält mich für eine Hexe, nicht wahr?“",
+        "gives_clues": [
+          "agnes_candles"
+        ],
+        "choices": [
+          {
+            "text": "Nicht mehr lange."
+          }
+        ]
+      },
+      "felix": {
+        "text": "Agnes lächelt traurig.",
+        "gives_clues": [
+          "agnes_felix"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Mrs. Crane."
+          }
+        ]
+      }
+    }
+  }
+}

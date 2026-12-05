@@ -1,0 +1,187 @@
+{
+  "batch": "titel",
+  "status": "PASS",
+  "files": [
+    {
+      "file": "ui/titel/logo.png",
+      "size": [
+        320,
+        64
+      ],
+      "visible_colors": 8,
+      "alpha": [
+        0,
+        255
+      ],
+      "cells": [
+        {
+          "frame": 0,
+          "opaque_pixels": 4666,
+          "bbox": [
+            63,
+            18,
+            258,
+            46
+          ]
+        }
+      ],
+      "sha256": "2f9657e24628d42f84cfc4feabbc9feac0b8699b5d2b404deb45d4e73061e85b",
+      "status": "PASS"
+    },
+    {
+      "file": "ui/titel/logo_2x.png",
+      "size": [
+        640,
+        128
+      ],
+      "visible_colors": 8,
+      "alpha": [
+        0,
+        255
+      ],
+      "cells": [
+        {
+          "frame": 0,
+          "opaque_pixels": 18664,
+          "bbox": [
+            126,
+            36,
+            516,
+            92
+          ]
+        }
+      ],
+      "sha256": "38ef0041c7c49c4ecb3a78026958afe22e4a4a5f2477516503feb8be86d0160d",
+      "status": "PASS"
+    },
+    {
+      "file": "ui/titel/logo_glimmen.png",
+      "size": [
+        1280,
+        64
+      ],
+      "visible_colors": 2,
+      "alpha": [
+        0,
+        255
+      ],
+      "cells": [
+        {
+          "frame": 0,
+          "opaque_pixels": 48,
+          "bbox": [
+            79,
+            20,
+            98,
+            43
+          ]
+        },
+        {
+          "frame": 1,
+          "opaque_pixels": 43,
+          "bbox": [
+            125,
+            20,
+            145,
+            43
+          ]
+        },
+        {
+          "frame": 2,
+          "opaque_pixels": 49,
+          "bbox": [
+            171,
+            20,
+            193,
+            43
+          ]
+        },
+        {
+          "frame": 3,
+          "opaque_pixels": 42,
+          "bbox": [
+            220,
+            20,
+            239,
+            43
+          ]
+        }
+      ],
+      "sha256": "d19107b80f241c0999a6233d1baf89e7f17eef5f1ed1b2bf981fa4d490bb37d2",
+      "status": "PASS"
+    },
+    {
+      "file": "ui/titel/emblem.png",
+      "size": [
+        64,
+        64
+      ],
+      "visible_colors": 17,
+      "alpha": [
+        0,
+        255
+      ],
+      "cells": [
+        {
+          "frame": 0,
+          "opaque_pixels": 1540,
+          "bbox": [
+            10,
+            6,
+            53,
+            58
+          ]
+        }
+      ],
+      "sha256": "350583c179863d6ee47a340bba00e3a63eea51132f00ebbc80ac66d1ffab7fbb",
+      "status": "PASS"
+    },
+    {
+      "file": "ui/titel/favicon.png",
+      "size": [
+        32,
+        32
+      ],
+      "visible_colors": 6,
+      "alpha": [
+        0,
+        255
+      ],
+      "cells": [
+        {
+          "frame": 0,
+          "opaque_pixels": 520,
+          "bbox": [
+            4,
+            4,
+            30,
+            29
+          ]
+        }
+      ],
+      "sha256": "07f9da37dc8befefdee52d3802688f7cff07fda0e3a29ba52f9d44429354e2fe",
+      "status": "PASS"
+    }
+  ],
+  "exact_2x": true,
+  "glimmer_centers": [
+    89.33333333333333,
+    134.2093023255814,
+    183.10204081632654,
+    227.9047619047619
+  ],
+  "manual_review": {
+    "spelling": "N-E-B-E-L-A-K-T-E-N",
+    "subtitle": false,
+    "title_backgrounds": [
+      "Kettlegate",
+      "Wexmoor",
+      "Dunscar",
+      "Calderwick",
+      "Briarholt",
+      "Varrowmouth"
+    ],
+    "favicon_16px": "folder and enclosed lantern light reviewed"
+  },
+  "scope": "Sprite assets only; no runtime integration."
+}

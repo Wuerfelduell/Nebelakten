@@ -1,0 +1,110 @@
+{
+  "koop_zuschauer": {
+    "s4r_laterne": [
+      "Ich bleibe außerhalb des Lichts; das Öl musst du selbst tragen.",
+      "Die schwache Laterne sehe ich auch, aber ich darf sie nicht nachfüllen."
+    ],
+    "s4r_faden": [
+      "Ich halte Wache bei deinem Schlaf, doch in den Traum folge ich dir nicht.",
+      "Du hast die Fäden gespannt; ich darf keinen davon übernehmen."
+    ],
+    "s4r_maske": [
+      "Ich erkenne dich kaum in diesem Gesicht.",
+      "Die Herausforderung gehört dir; meine Hände bleiben unten."
+    ],
+    "s4r_echo": [
+      "Ich bleibe auf Abstand; du wirst meine Stimme gleich nicht mehr hören.",
+      "Wenn du wieder hören kannst, bin ich noch hier."
+    ],
+    "s4r_kessel": [
+      "Ich stelle mich vom Kessel weg; diese Mischung musst du selbst verantworten.",
+      "Auch die letzte Flasche werfe ich nicht für dich."
+    ],
+    "s4r_eisen": [
+      "Ich sehe, wie die Riemen einschneiden; abnehmen darf ich dir nichts.",
+      "Du stehst noch; ich bleibe außerhalb der Prüfung."
+    ],
+    "s4r_schluessel": [
+      "Dein Körper atmet; ich fasse ihn nicht an.",
+      "Ich sehe deinen Schatten gehen, aber ich kann ihn nicht begleiten."
+    ],
+    "s4r_sq_waage": [
+      "Ich behalte meine Geldbörse bei mir; dein Kapital muss reichen.",
+      "Ich kaufe dir nichts vom Tisch weg."
+    ],
+    "s4r_sq_moor": [
+      "Die alten Stücke sind fort; ich kann dir keines ersetzen.",
+      "Auch das Moorwasser musst du selbst trinken."
+    ],
+    "s4r_sq_uhr": [
+      "Ich lenke keinen Angriff ab; du musst ihn selbst abwarten.",
+      "Ich bleibe still, damit du nach deinem eigenen Takt gehst."
+    ]
+  },
+  "maske_zweifel": [
+    "Die Gabe antwortet noch, wenn ich sie rufe; ich prüfe es inzwischen jedes Mal.",
+    "Du trugst keine Spur von Macht, und trotzdem lag ich am Boden.",
+    "Ich habe die Handbewegung wiederholt; daran kann es nicht gelegen haben.",
+    "Vorher wusste ich, was ein gewöhnlicher Mensch mir anhaben konnte.",
+    "Wenn jemand die Ärmel hochschiebt, achte ich jetzt auf die Hände.",
+    "Du hättest mich töten können; mit dieser Gewissheit werde ich nicht fertig.",
+    "Man nennt mich noch {name}, als sei seitdem nichts geschehen.",
+    "Ich führe meine Kräfte nicht mehr vor; ich möchte keine Fragen beantworten."
+  ],
+  "gerede": [
+    "Im Moor war es hell, aber nur zwischen den Laternen; dahinter blieb alles schwarz.",
+    "Die Tiere gingen immer auf die kleinste Flamme los.",
+    "Jemand füllte Öl nach, während ihm die Hände zitterten.",
+    "Ein Schläfer hatte am Morgen Druckstellen um alle Finger.",
+    "Fünf Spuren aus fremden Gegenden, sagte er; im Bett war trotzdem nur Platz für ihn.",
+    "Der gewöhnlich gekleidete Mensch ließ den Besiegten einfach aufstehen.",
+    "Seit dem Duell probiert der Begabte seine Kunst, bevor jemand zusieht.",
+    "Die Glocke schlug, und der Fremde drehte sich nicht einmal um.",
+    "Er sah den Wagen erst, als dessen Schatten über seine Schuhe fiel.",
+    "Am Kessel beschlug das Glas innen, obwohl der Sud warm war.",
+    "Eine Flasche lag im Staub und glomm länger als die Kohlen im Ofen.",
+    "Der Mensch mit den schweren Taschen hatte nicht einmal einen Helm auf.",
+    "Die Dielen sind noch eingedrückt, wo er während des Kampfes stand.",
+    "Vor dem Haus stand jemand regungslos; sein Atem ging ganz normal.",
+    "Der Schatten ging um die Ecke, während der Körper stehen blieb.",
+    "Ein Käufer nahm alles vom Zirkeltisch, sogar die Ladenhüter.",
+    "Die Händler verlangten ihre gewöhnlichen Preise; das machte es erst seltsam.",
+    "Im Moor legte jemand Kostbarkeiten ab und kam mit einem unförmigen Stück zurück.",
+    "Nach jedem Schlag griff der Fremde wieder nach einer Flasche trüben Wassers.",
+    "Der Kämpfer wartete auf den Angriff, obwohl das Monster schon schwankte."
+  ],
+  "zeitung": [
+    {
+      "ueberschrift": "Ungewöhnliche Lichter im Watt",
+      "text": "Mehrere Laternen brannten ohne erkennbare Aufsicht. Die Hafenwache bittet um Meldungen."
+    },
+    {
+      "ueberschrift": "Schlaf ohne Ruhe",
+      "text": "Eine schlafende Person wurde mit dunklen Druckstellen an den Händen aufgefunden. Nach dem Erwachen verlangte sie weder Verband noch Erklärung."
+    },
+    {
+      "ueberschrift": "Zweifel nach Duell",
+      "text": "Ein bekannter Begabter verlor gegen einen gewöhnlich gekleideten Herausforderer. Der Verlierer verweigerte jede weitere Vorführung."
+    },
+    {
+      "ueberschrift": "Zirkelstände geräumt",
+      "text": "Nach Angaben aus Händlerkreisen erwarb eine Person den vollständigen Bestand eines geheimen Treffens. Ein Zusammenhang mit dem anschließend beobachteten Kampf ist nicht bestätigt."
+    },
+    {
+      "ueberschrift": "Funde im Moor",
+      "text": "Mehrere seltene Gegenstände sind spurlos verschwunden. Zurück blieb ein Gegenstand unbekannter Herkunft."
+    }
+  ],
+  "lesestueck": [
+    {
+      "id": "s4r_abhandlung",
+      "titel": "Über Prüfungen der vierten Stufe",
+      "text": "Die vierte Stufe ist in den Aufzeichnungen selten mit einem Ort verbunden. Häufiger wird eine Handlung beschrieben, die bis zu ihrem Ende ausgehalten werden muss. Beim Licht ist es das Nachfüllen unter Bedrängnis, beim Gewicht der unveränderte Stand. Wer einen Helfer an seine Stelle setzt, legt eine andere Prüfung ab. Ein Begleiter kann bleiben, aber nicht eingreifen. Den Abschluss bildet der Schwellenwächter, auch wenn die eigentliche Arbeit zuvor ganz anders aussah. Seine Niederlage ersetzt den Trank nicht. Nach einem Fehlschlag geht ein Teil der Verdauung verloren, nicht das Recht auf einen neuen Versuch. Auf den letzten Seiten stehen deshalb mehr Vorbereitungslisten als Berichte über Siege."
+    },
+    {
+      "id": "s4r_brief",
+      "titel": "Brief ohne Absender",
+      "text": "Ich habe den ganzen Tisch überblickt und trotzdem falsch gerechnet. Das Geld für die Formel hatte ich mitgenommen. Die kleinen Waren daneben erschienen mir zu belanglos, um sie mitzuzählen. Als mein Kapital erschöpft war, lag noch etwas zwischen den leeren Kästen. Der Händler änderte seinen Preis nicht. Ich konnte ihm schlecht vorwerfen, dass er mich nicht auf meine Prüfung vorbereitet hatte. Mein alter Besitz lag unberührt im Lager, aber er half mir nicht durch diesen Versuch. Jetzt nehme ich wieder Arbeit an, bis ich einen neuen Anlauf bezahlen kann. Falls du vor demselben Tisch stehst, rechne auch das mit, was du nicht haben willst."
+    }
+  ]
+}

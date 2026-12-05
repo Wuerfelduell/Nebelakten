@@ -1,0 +1,1726 @@
+{
+  "batch": "stellwerk",
+  "generator": "image_gen",
+  "prompts": [
+    "undefined\nCreate one exact sprite atlas, four equal-width character panels side by side. Each panel contains a 4-column x 4-row walk sheet above ONE head portrait. Total atlas 16 walking columns x 4 walking rows, then a fifth bottom row containing four head portraits. No text or grid lines or border. All backgrounds transparent. Every walk cell represents 16x32 logical pixels, feet at y30; 4 poses left step/passing/right step/passing. Rows strictly: front facing down, left profile, right profile, back facing up. Deliberate visible alternating feet, not identical static stances. Keep tools, bags, hat consistent across all directions. No ground shadows. Heads are 24x24 logical pixels. Small adult proportions, simple bold pixel clusters readable at 16x32, no painterly microtexture.\nFour panels left to right:\n1. Corvin Lathe, tall very upright older railway signal master. Long slate-navy duty jacket with two rows brass buttons, peaked uniform cap, leather gloves, short greying moustache. Tall straight silhouette, coat below knees.\n2. Mira Tackt, middle aged woman telegraph operator. Muted burgundy blouse and dark skirt, distinctive separate grey sleeve protectors, wired headphone arch resting around neck (NOT on ears), visible earpieces on chest, pencil tucked behind ear, neatly pinned brown hair. Head portrait includes pencil and headphone arch at base.\n3. Ansgar Weich, sturdy older railway points keeper. Moss-green workcoat, heavy boots, oil can with long spout carried in hand, small signal lantern at belt with ONE tiny red #ff5a5a accent. Flat working cap, bushy eyebrows. Tools readable in silhouette.\n4. Bertolt Fund, stooped thin elderly scavenger. Grey-olive patched coat, soft cap, bulky sack slung over one shoulder, long thin fingers holding sack strap. Bent neck and hunch, asymmetrical sack silhouette. No lantern.\nBottom row: one enlarged head portrait for each respective character, matching outfit/hair/cap. No extra props or variations. Signal red only lantern/accent; no magic glow. Match attached sprite density/style.",
+    "undefined\nCreate one exact sprite atlas of THREE female market traders in three equal-width panels side by side. Each panel is FOUR columns and FOUR rows of walking frames. Total sheet 12 columns x4 rows. Logical size 192x128 pixels, enlarged with hard pixel edges. Each cell 16x32 logical pixels with foot baseline y30. NO portraits or extra rows. Each row four distinct walk poses: left foot forward, passing, right foot forward, passing. Rows strict: DOWN front, LEFT profile, RIGHT profile, UP back. All 48 frames isolated transparent, no grid lines, no shadows, no letters. Small adult proportions, large readable pixel clusters, avoid detailed rendering. Tools and bundles consistent through directions.\nPanel 1 Greta Hask, mature WOMAN weapons merchant: short dark cropped hair (no hat), strong shoulders, soot-brown leather apron over slate work clothes, rolled leather blade bag held at side, three sheathed blade hilts visible in roll; stout boots.\nPanel 2 Wilma Rook, mature WOMAN clothing merchant: brown hair in a high bun, pale tailor measuring tape around neck with tiny dark tick marks no numbers, muted olive-grey dress, large cylindrical rolled cloth bolt tucked under one arm. Tape and bolt visible from front and profiles, bun from back.\nPanel 3 Hester Wynn, old WOMAN herb merchant: tied dusty grey headscarf, green apron over long soot-purple skirt, woven backpack basket filled with sprigs and herbs projecting above shoulders. Basket clearly visible in back view and sticks out in profile, leafy silhouette. No extra magic colors.\nDunscar setting: lime dust, soot, worn work clothes, muted common palette. No bright red needed for these traders. Style only from references."
+  ],
+  "references": [
+    "public/sprites/characters/ds_einwohner_1.png",
+    "public/sprites/portraits/heads/wx_pfandleiherin.png"
+  ],
+  "baseCommit": "6740b9580d4232227305257ba1f283b34b1bee30",
+  "sources": [
+    {
+      "file": "exec-810104c0-1325-4648-9cc4-8d18c4b636f0.png",
+      "sha256": "ce040f54f6aa4317533638b84d2c8450b08610b5b51d2e925639400324403f4e"
+    },
+    {
+      "file": "exec-96754415-ab2c-409d-83f8-2941330e3058.png",
+      "sha256": "41ab023867cb9cffd5a1640555d35b03f520626df07c299f323307367d8ec3ed"
+    }
+  ],
+  "postprocessing": {
+    "resampling": "NEAREST; individually cropped alpha silhouettes",
+    "alphaThreshold": 160,
+    "palette": "manifest-fasserin, turquoise replaced by signal red #ff5a5a",
+    "quantization": "nearest RGB excluding signal red; red added only to belt lantern",
+    "outline": "native 1px deep blue-grey silhouette boundary",
+    "cleanup": [
+      "brass buttons",
+      "headphone arch and pencil",
+      "single red belt lantern pixel per Ansgar frame",
+      "post-resize alpha bounds aligned to baseline y30"
+    ],
+    "baseline": 30,
+    "encoding": "indexed PNG, transparent index 0",
+    "walkRegions": [
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 0,
+        "source": 0,
+        "box": [
+          103,
+          0,
+          165,
+          150
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 1,
+        "source": 0,
+        "box": [
+          202,
+          0,
+          260,
+          150
+        ],
+        "targetSize": [
+          12,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 2,
+        "source": 0,
+        "box": [
+          291,
+          0,
+          351,
+          150
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 3,
+        "source": 0,
+        "box": [
+          383,
+          0,
+          442,
+          150
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 0,
+        "source": 0,
+        "box": [
+          653,
+          0,
+          709,
+          150
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 1,
+        "source": 0,
+        "box": [
+          749,
+          0,
+          802,
+          150
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 2,
+        "source": 0,
+        "box": [
+          839,
+          0,
+          895,
+          150
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 3,
+        "source": 0,
+        "box": [
+          932,
+          0,
+          982,
+          150
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 0,
+        "source": 0,
+        "box": [
+          1163,
+          0,
+          1257,
+          150
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 1,
+        "source": 0,
+        "box": [
+          1272,
+          0,
+          1349,
+          150
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 2,
+        "source": 0,
+        "box": [
+          1358,
+          0,
+          1441,
+          150
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 3,
+        "source": 0,
+        "box": [
+          1455,
+          0,
+          1532,
+          150
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 0,
+        "source": 0,
+        "box": [
+          1724,
+          0,
+          1796,
+          150
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 1,
+        "source": 0,
+        "box": [
+          1828,
+          0,
+          1890,
+          150
+        ],
+        "targetSize": [
+          13,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 2,
+        "source": 0,
+        "box": [
+          1913,
+          0,
+          1983,
+          150
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 3,
+        "source": 0,
+        "box": [
+          2007,
+          0,
+          2075,
+          150
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 4,
+        "source": 0,
+        "box": [
+          103,
+          150,
+          161,
+          285
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 5,
+        "source": 0,
+        "box": [
+          199,
+          150,
+          253,
+          285
+        ],
+        "targetSize": [
+          12,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 6,
+        "source": 0,
+        "box": [
+          289,
+          150,
+          354,
+          285
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 7,
+        "source": 0,
+        "box": [
+          386,
+          150,
+          439,
+          285
+        ],
+        "targetSize": [
+          12,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 4,
+        "source": 0,
+        "box": [
+          645,
+          150,
+          701,
+          285
+        ],
+        "targetSize": [
+          13,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 5,
+        "source": 0,
+        "box": [
+          745,
+          150,
+          795,
+          285
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 6,
+        "source": 0,
+        "box": [
+          836,
+          150,
+          894,
+          285
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 7,
+        "source": 0,
+        "box": [
+          931,
+          150,
+          981,
+          285
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 4,
+        "source": 0,
+        "box": [
+          1158,
+          150,
+          1252,
+          285
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 5,
+        "source": 0,
+        "box": [
+          1274,
+          150,
+          1339,
+          285
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 6,
+        "source": 0,
+        "box": [
+          1361,
+          150,
+          1441,
+          285
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 7,
+        "source": 0,
+        "box": [
+          1463,
+          150,
+          1527,
+          285
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 4,
+        "source": 0,
+        "box": [
+          1725,
+          150,
+          1798,
+          285
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 5,
+        "source": 0,
+        "box": [
+          1824,
+          150,
+          1894,
+          285
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 6,
+        "source": 0,
+        "box": [
+          1914,
+          150,
+          1988,
+          285
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 7,
+        "source": 0,
+        "box": [
+          2010,
+          150,
+          2080,
+          285
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 8,
+        "source": 0,
+        "box": [
+          102,
+          285,
+          162,
+          418
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 9,
+        "source": 0,
+        "box": [
+          199,
+          285,
+          253,
+          418
+        ],
+        "targetSize": [
+          12,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 10,
+        "source": 0,
+        "box": [
+          291,
+          285,
+          355,
+          418
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 11,
+        "source": 0,
+        "box": [
+          388,
+          285,
+          441,
+          418
+        ],
+        "targetSize": [
+          12,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 8,
+        "source": 0,
+        "box": [
+          647,
+          285,
+          705,
+          418
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 9,
+        "source": 0,
+        "box": [
+          747,
+          285,
+          797,
+          418
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 10,
+        "source": 0,
+        "box": [
+          838,
+          285,
+          897,
+          418
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 11,
+        "source": 0,
+        "box": [
+          936,
+          285,
+          985,
+          418
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 8,
+        "source": 0,
+        "box": [
+          1185,
+          285,
+          1262,
+          418
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 9,
+        "source": 0,
+        "box": [
+          1284,
+          285,
+          1339,
+          418
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 10,
+        "source": 0,
+        "box": [
+          1367,
+          285,
+          1443,
+          418
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 11,
+        "source": 0,
+        "box": [
+          1474,
+          285,
+          1552,
+          418
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 8,
+        "source": 0,
+        "box": [
+          1728,
+          285,
+          1803,
+          418
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 9,
+        "source": 0,
+        "box": [
+          1825,
+          285,
+          1894,
+          418
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 10,
+        "source": 0,
+        "box": [
+          1919,
+          285,
+          1991,
+          418
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 11,
+        "source": 0,
+        "box": [
+          2012,
+          285,
+          2086,
+          418
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 12,
+        "source": 0,
+        "box": [
+          101,
+          418,
+          166,
+          575
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 13,
+        "source": 0,
+        "box": [
+          197,
+          418,
+          258,
+          575
+        ],
+        "targetSize": [
+          12,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 14,
+        "source": 0,
+        "box": [
+          288,
+          418,
+          351,
+          575
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_stellwerker_walk",
+        "frame": 15,
+        "source": 0,
+        "box": [
+          381,
+          418,
+          444,
+          575
+        ],
+        "targetSize": [
+          13,
+          28
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 12,
+        "source": 0,
+        "box": [
+          649,
+          418,
+          709,
+          575
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 13,
+        "source": 0,
+        "box": [
+          745,
+          418,
+          802,
+          575
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 14,
+        "source": 0,
+        "box": [
+          836,
+          418,
+          895,
+          575
+        ],
+        "targetSize": [
+          12,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_telegrafistin_walk",
+        "frame": 15,
+        "source": 0,
+        "box": [
+          927,
+          418,
+          985,
+          575
+        ],
+        "targetSize": [
+          11,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 12,
+        "source": 0,
+        "box": [
+          1179,
+          418,
+          1267,
+          575
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 13,
+        "source": 0,
+        "box": [
+          1277,
+          418,
+          1362,
+          575
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 14,
+        "source": 0,
+        "box": [
+          1370,
+          418,
+          1452,
+          575
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_weichenwaerter_walk",
+        "frame": 15,
+        "source": 0,
+        "box": [
+          1463,
+          418,
+          1555,
+          575
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 12,
+        "source": 0,
+        "box": [
+          1730,
+          418,
+          1804,
+          575
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 13,
+        "source": 0,
+        "box": [
+          1827,
+          418,
+          1896,
+          575
+        ],
+        "targetSize": [
+          13,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 14,
+        "source": 0,
+        "box": [
+          1918,
+          418,
+          1991,
+          575
+        ],
+        "targetSize": [
+          14,
+          25
+        ]
+      },
+      {
+        "asset": "dsz_fundsammler_walk",
+        "frame": 15,
+        "source": 0,
+        "box": [
+          2012,
+          418,
+          2079,
+          575
+        ],
+        "targetSize": [
+          13,
+          25
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 0,
+        "source": 1,
+        "box": [
+          70,
+          0,
+          191,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 1,
+        "source": 1,
+        "box": [
+          250,
+          0,
+          371,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 2,
+        "source": 1,
+        "box": [
+          423,
+          0,
+          547,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 3,
+        "source": 1,
+        "box": [
+          601,
+          0,
+          716,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 0,
+        "source": 1,
+        "box": [
+          780,
+          0,
+          898,
+          185
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 1,
+        "source": 1,
+        "box": [
+          952,
+          0,
+          1068,
+          185
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 2,
+        "source": 1,
+        "box": [
+          1122,
+          0,
+          1240,
+          185
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 3,
+        "source": 1,
+        "box": [
+          1300,
+          0,
+          1414,
+          185
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 0,
+        "source": 1,
+        "box": [
+          1473,
+          0,
+          1594,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 1,
+        "source": 1,
+        "box": [
+          1654,
+          0,
+          1768,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 2,
+        "source": 1,
+        "box": [
+          1827,
+          0,
+          1952,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 3,
+        "source": 1,
+        "box": [
+          2004,
+          0,
+          2127,
+          185
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 4,
+        "source": 1,
+        "box": [
+          65,
+          185,
+          181,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 5,
+        "source": 1,
+        "box": [
+          257,
+          185,
+          346,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 6,
+        "source": 1,
+        "box": [
+          419,
+          185,
+          529,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 7,
+        "source": 1,
+        "box": [
+          608,
+          185,
+          700,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 4,
+        "source": 1,
+        "box": [
+          781,
+          185,
+          880,
+          362
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 5,
+        "source": 1,
+        "box": [
+          960,
+          185,
+          1055,
+          362
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 6,
+        "source": 1,
+        "box": [
+          1128,
+          185,
+          1228,
+          362
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 7,
+        "source": 1,
+        "box": [
+          1310,
+          185,
+          1398,
+          362
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 4,
+        "source": 1,
+        "box": [
+          1479,
+          185,
+          1596,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 5,
+        "source": 1,
+        "box": [
+          1658,
+          185,
+          1766,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 6,
+        "source": 1,
+        "box": [
+          1830,
+          185,
+          1944,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 7,
+        "source": 1,
+        "box": [
+          2009,
+          185,
+          2120,
+          362
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 8,
+        "source": 1,
+        "box": [
+          55,
+          362,
+          172,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 9,
+        "source": 1,
+        "box": [
+          239,
+          362,
+          336,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 10,
+        "source": 1,
+        "box": [
+          408,
+          362,
+          527,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 11,
+        "source": 1,
+        "box": [
+          595,
+          362,
+          689,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 8,
+        "source": 1,
+        "box": [
+          775,
+          362,
+          878,
+          540
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 9,
+        "source": 1,
+        "box": [
+          949,
+          362,
+          1039,
+          540
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 10,
+        "source": 1,
+        "box": [
+          1121,
+          362,
+          1223,
+          540
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 11,
+        "source": 1,
+        "box": [
+          1298,
+          362,
+          1386,
+          540
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 8,
+        "source": 1,
+        "box": [
+          1469,
+          362,
+          1588,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 9,
+        "source": 1,
+        "box": [
+          1647,
+          362,
+          1759,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 10,
+        "source": 1,
+        "box": [
+          1822,
+          362,
+          1938,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 11,
+        "source": 1,
+        "box": [
+          2002,
+          362,
+          2116,
+          540
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 12,
+        "source": 1,
+        "box": [
+          48,
+          540,
+          171,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 13,
+        "source": 1,
+        "box": [
+          224,
+          540,
+          347,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 14,
+        "source": 1,
+        "box": [
+          403,
+          540,
+          523,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_waffenhaendler_walk",
+        "frame": 15,
+        "source": 1,
+        "box": [
+          577,
+          540,
+          698,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 12,
+        "source": 1,
+        "box": [
+          770,
+          540,
+          879,
+          724
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 13,
+        "source": 1,
+        "box": [
+          943,
+          540,
+          1053,
+          724
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 14,
+        "source": 1,
+        "box": [
+          1116,
+          540,
+          1227,
+          724
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_schneider_walk",
+        "frame": 15,
+        "source": 1,
+        "box": [
+          1290,
+          540,
+          1400,
+          724
+        ],
+        "targetSize": [
+          14,
+          28
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 12,
+        "source": 1,
+        "box": [
+          1474,
+          540,
+          1593,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 13,
+        "source": 1,
+        "box": [
+          1654,
+          540,
+          1772,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 14,
+        "source": 1,
+        "box": [
+          1830,
+          540,
+          1946,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      },
+      {
+        "asset": "ds_kraeuterfrau_walk",
+        "frame": 15,
+        "source": 1,
+        "box": [
+          2004,
+          540,
+          2128,
+          724
+        ],
+        "targetSize": [
+          14,
+          27
+        ]
+      }
+    ],
+    "headsSourceRegion": [
+      0,
+      575,
+      2172,
+      724
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "pathway": "sq_uhr",
+  "title": "Die gewaehrte Minute",
+  "technicalPass": false,
+  "availableAssetsTechnicalPass": true,
+  "missingAssets": [
+    "hg_form_sq_uhr_s1.png"
+  ],
+  "silhouetteTargetPass": false,
+  "geometry": {
+    "referenceS3Area": 3239,
+    "referenceS4Area": 2132,
+    "newS1Area": 4071,
+    "areaRatioS3": 1.2569,
+    "areaRatioS4": 1.9095,
+    "iouRawCells": 0.491532,
+    "iouBottomCentreRegistered": 0.491532,
+    "iouTarget": 0.45,
+    "registration": "Unscaled alpha-mask bounding boxes, horizontally centred in a 96x96 cell, lowest opaque pixel y=94. No dilation, erosion or rotation."
+  },
+  "battleRowOrder": [
+    "idle",
+    "attack1",
+    "attack2",
+    "special",
+    "hurt",
+    "defeated"
+  ],
+  "animation": {
+    "idle": {
+      "uniqueFrames": 6,
+      "maxAlphaDifferenceFromIdle": 252
+    },
+    "attack1": {
+      "uniqueFrames": 6,
+      "maxAlphaDifferenceFromIdle": 420
+    },
+    "attack2": {
+      "uniqueFrames": 6,
+      "maxAlphaDifferenceFromIdle": 1571
+    },
+    "special": {
+      "uniqueFrames": 6,
+      "maxAlphaDifferenceFromIdle": 2973
+    },
+    "hurt": {
+      "uniqueFrames": 6,
+      "maxAlphaDifferenceFromIdle": 613
+    },
+    "defeated": {
+      "uniqueFrames": 6,
+      "maxAlphaDifferenceFromIdle": 3664
+    }
+  },
+  "specialHumanAreas": [
+    1242,
+    1198
+  ],
+  "assets": [
+    {
+      "file": "hg_battle_sq_uhr_s1.png",
+      "size": [
+        576,
+        576
+      ],
+      "visibleColors": 24,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "464876a61a4eb1678cb04f6ec047011a6a735faf527200acdd0cd576fd96e6a5",
+      "cells": [
+        {
+          "index": 0,
+          "area": 4071,
+          "bbox": [
+            5,
+            4,
+            90,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "0f663c27a6b0d380cbda13a5a90346fcba046ab2c2a3c7c75465426cc4363baf"
+        },
+        {
+          "index": 1,
+          "area": 4068,
+          "bbox": [
+            5,
+            4,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "5457ace6f20d9d727e895e01da6370d6b464fbe1d81cefea45bef87850acec10"
+        },
+        {
+          "index": 2,
+          "area": 4071,
+          "bbox": [
+            5,
+            4,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "217da597f7aefb412fe5905b77393bcccce0e06ed4168d763a3b15680c561149"
+        },
+        {
+          "index": 3,
+          "area": 4087,
+          "bbox": [
+            5,
+            4,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "5256b1cb6747ca5b07b59c325af6f0d79d3e66d72da53683c9e2b9685b0bd988"
+        },
+        {
+          "index": 4,
+          "area": 4097,
+          "bbox": [
+            5,
+            4,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "cd5da7135b1ccfc18be3e9ad60bb227db7429fd7193e9bf9e3d9e75d10c0f05f"
+        },
+        {
+          "index": 5,
+          "area": 4091,
+          "bbox": [
+            5,
+            4,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "5f4c81d1990ef1de368c0f42a454bac2c562e94e86fb318343ce81b570f7e981"
+        },
+        {
+          "index": 6,
+          "area": 4245,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "aeb13fcbd387b032dfed72f71e520c093919e78666c3dcf0e7217a2eababcbea"
+        },
+        {
+          "index": 7,
+          "area": 4206,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "2b97c9276ff02d6289aeea50334dba70e2ff53665d97057b144a3049d86d03ef"
+        },
+        {
+          "index": 8,
+          "area": 4253,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "dd046bdb6c3c0b738a236848878d84071f8a1b24398859b13183e9aeb8cd3087"
+        },
+        {
+          "index": 9,
+          "area": 4193,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "3d9caa293f56b4a72644648f0f963e5a4274c180d3c4ca1a7025f948627881ba"
+        },
+        {
+          "index": 10,
+          "area": 4194,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "440881ed8ed4aa040db16957b6ae00beed7b788b30a898f837a09c36edfacfb3"
+        },
+        {
+          "index": 11,
+          "area": 4269,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "6c5b8e7c07fd332207eef87f8474717ba06bf4a7fd307bac6cbd5a6855602503"
+        },
+        {
+          "index": 12,
+          "area": 4245,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "1d46c32e17c1cb2b984bc326b9cc2078f0282a3133043b73338acffba65132a8"
+        },
+        {
+          "index": 13,
+          "area": 4628,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "da1d3607b1d13c0d2c8252ba21bf5c39fff27df906f89697f9c9ef5d976ffcd5"
+        },
+        {
+          "index": 14,
+          "area": 5033,
+          "bbox": [
+            2,
+            4,
+            93,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "c257a710cd6c89c9962d1b12bb966f2795a60b972a2d9d8f6906ef482b5471bc"
+        },
+        {
+          "index": 15,
+          "area": 5452,
+          "bbox": [
+            4,
+            4,
+            95,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "812d2765b81d452e9b6628ccab3c226f009207f409ede90e7a0bf6caee54436f"
+        },
+        {
+          "index": 16,
+          "area": 5126,
+          "bbox": [
+            1,
+            4,
+            94,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "097916a28e53c294aacc7d59fcaa8f1e4ebe94fc88f5ece613ac7e91bc824d81"
+        },
+        {
+          "index": 17,
+          "area": 4391,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "849fa8962da06445240a378cec12af245c4c9a97b9c56325aed620ed25709a80"
+        },
+        {
+          "index": 18,
+          "area": 4525,
+          "bbox": [
+            6,
+            4,
+            90,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "2515b94242300743ba5027daa58cea86c3716bef764681a409e1963acf561b1b"
+        },
+        {
+          "index": 19,
+          "area": 4288,
+          "bbox": [
+            5,
+            3,
+            90,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "bfd096068f2ec10bab68d5e1ae7af0f14ac632260d5cf3a7a226543b17fb7a8f"
+        },
+        {
+          "index": 20,
+          "area": 1242,
+          "bbox": [
+            35,
+            29,
+            60,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "5d0a959497e16a2d504455c18ccd56b3cf51810a42fc37b3656d58ae261c0209"
+        },
+        {
+          "index": 21,
+          "area": 1198,
+          "bbox": [
+            35,
+            30,
+            60,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "4adf494885e77abe01abe1ab6d4589d630261081562fe0eb26acf7a95ef1f354"
+        },
+        {
+          "index": 22,
+          "area": 4529,
+          "bbox": [
+            5,
+            4,
+            90,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "9a711fc0f8cdf140c560651f8dd026d6b0ed014c2ac641cc7177e68561f4074a"
+        },
+        {
+          "index": 23,
+          "area": 4154,
+          "bbox": [
+            5,
+            3,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "3d17fd14a5c5bbbadcfc29434fa40aa8476559fe17af94170385197472e67b1f"
+        },
+        {
+          "index": 24,
+          "area": 4209,
+          "bbox": [
+            3,
+            5,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "347dbabb1a89fa04358efcec57a621132f3e19386874dd8281b03459930637b8"
+        },
+        {
+          "index": 25,
+          "area": 4422,
+          "bbox": [
+            3,
+            5,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "a6d8be3cfdc0542db4bdd94cb211148df6ffdfba7e9ffd81bd320410c5415d38"
+        },
+        {
+          "index": 26,
+          "area": 4260,
+          "bbox": [
+            4,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "fa742492baa102604bbc9b060dc856aaba7ca5546b564a484f23aabe37672c19"
+        },
+        {
+          "index": 27,
+          "area": 4242,
+          "bbox": [
+            3,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "04b8a8830ebb2612ca8d0a08426dae0527257badcbbd5eb6fcd80b7bda33e6f5"
+        },
+        {
+          "index": 28,
+          "area": 4155,
+          "bbox": [
+            4,
+            4,
+            92,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "995dadfccd0a261130c48179d90de0ae6431c1c1c63a7e6ee0b28cd28f3355b0"
+        },
+        {
+          "index": 29,
+          "area": 4115,
+          "bbox": [
+            4,
+            4,
+            91,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "2cfe21016d75d9b1f0ebeed52b4273c4dd44a2fa4405370331d6575933ae9b7a"
+        },
+        {
+          "index": 30,
+          "area": 3941,
+          "bbox": [
+            6,
+            3,
+            90,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "ae4f847d26e6292ef9336ead8b60153ad6383c55bb60082b9464f76a65251c3b"
+        },
+        {
+          "index": 31,
+          "area": 2993,
+          "bbox": [
+            9,
+            5,
+            86,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "cf4ef5875f1062cdfe73867c3eda7a627d5c98aeba6d998f51bbf694e073280d"
+        },
+        {
+          "index": 32,
+          "area": 1709,
+          "bbox": [
+            17,
+            12,
+            79,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "2e69fac9123bbb46c01cbdd8a169dc19c9b06ef4c7078da406b6d2defea5a897"
+        },
+        {
+          "index": 33,
+          "area": 1205,
+          "bbox": [
+            33,
+            32,
+            62,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "cf4fd154b53e533393551141fd21ed905e023793121f4eecd278d101cd9509bc"
+        },
+        {
+          "index": 34,
+          "area": 1154,
+          "bbox": [
+            29,
+            44,
+            66,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "b456d2ff3cbdc72d731493f4221f1cb0421329317ec493c4984ef80ea04baa88"
+        },
+        {
+          "index": 35,
+          "area": 927,
+          "bbox": [
+            30,
+            54,
+            66,
+            95
+          ],
+          "borderPixels": 0,
+          "sha256": "1d360e94b845ce50e1b8b93eb7e8bbc26d94bc0b0e77410713f15659212983ad"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "hg_form_sq_uhr_s1.png",
+      "missing": true,
+      "issues": [
+        "missing file: characters/hg_form_sq_uhr_s1.png"
+      ]
+    },
+    {
+      "file": "hg_zug_sq_uhr_s1.png",
+      "size": [
+        32,
+        32
+      ],
+      "visibleColors": 21,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "34a658d56e2054c341dd4264f3238c572d8ee3c5697efae999811542aa1a5f69",
+      "cells": [
+        {
+          "index": 0,
+          "area": 602,
+          "bbox": [
+            1,
+            1,
+            31,
+            31
+          ],
+          "borderPixels": 0,
+          "sha256": "6d57cc74a38194aac8d92e3bca226b29c18a793f075bd9379dcdb8b93b6f1bb1"
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "issues": [
+    "missing file: characters/hg_form_sq_uhr_s1.png"
+  ],
+  "manualChecksRequired": [
+    "living body with path-grown crown",
+    "right-facing battle anatomy",
+    "special frames 20/21 simple human",
+    "defeated frame 35 kneeling human holding light",
+    "character rows down,left,right,true rear",
+    "standing feet, no hovering",
+    "palette/material identity against Sequence 3 and Sequence 4"
+  ]
+}

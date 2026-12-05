@@ -1,0 +1,233 @@
+{
+  "batch": "sfx6",
+  "base": "audio/sfx/",
+  "formats": [
+    "ogg",
+    "mp3"
+  ],
+  "sounds": {
+    "kg_gassen_tag": {
+      "group": "stadtklang",
+      "volume": 0.17,
+      "duration": 12,
+      "note": "Kettlegate am Tag: fernes Stimmengewirr, Hufe auf Pflaster, Nebelwind.",
+      "loop": true
+    },
+    "kg_gassen_nacht": {
+      "group": "stadtklang",
+      "volume": 0.15,
+      "duration": 14,
+      "note": "Kettlegate bei Nacht: Wind in den Gassen, Gaslaternen zischen leise, ein Fensterladen knarrt.",
+      "loop": true
+    },
+    "taverne_abend": {
+      "group": "stadtklang",
+      "volume": 0.22,
+      "duration": 10,
+      "note": "Schenke am Abend: volles wortloses Gemurmel, Lachen, Krüge, eine Fiedel im Hintergrund.",
+      "loop": true
+    },
+    "wx_ufer_tag": {
+      "group": "stadtklang",
+      "volume": 0.17,
+      "duration": 12,
+      "note": "Wexmoor am Tag: Wasser an Pfählen und Bohlen, ferne Stimmen, Wind über dem Moor.",
+      "loop": true
+    },
+    "wx_ufer_nacht": {
+      "group": "stadtklang",
+      "volume": 0.16,
+      "duration": 14,
+      "note": "Wexmoor bei Nacht: Wasser gluckst, Grillen, Frösche weit draußen.",
+      "loop": true
+    },
+    "cw_terrassen_tag": {
+      "group": "stadtklang",
+      "volume": 0.22,
+      "duration": 12,
+      "note": "Calderwick am Tag: Rohrpost saust in den Wänden, Stempel und Papier, gedämpftes Amtsgemurmel.",
+      "loop": true
+    },
+    "cw_terrassen_nacht": {
+      "group": "stadtklang",
+      "volume": 0.14,
+      "duration": 14,
+      "note": "Calderwick bei Nacht: Röhren summen tief, ab und zu saust eine späte Kapsel vorbei, Wind an den Terrassen.",
+      "loop": true
+    },
+    "bh_warm_draussen": {
+      "group": "stadtklang",
+      "volume": 0.15,
+      "duration": 10,
+      "note": "Briarholt warm: Dampf zischt aus Leitungen, Tauwasser tropft, die Rohre brummen.",
+      "loop": true
+    },
+    "innen_ruhe": {
+      "group": "stadtklang",
+      "volume": 0.08,
+      "duration": 12,
+      "note": "Stille Stube: leises Raumrauschen, eine Wanduhr tickt, das Holz arbeitet.",
+      "loop": true
+    },
+    "regen_dach": {
+      "group": "stadtklang",
+      "volume": 0.18,
+      "duration": 10,
+      "note": "Regen auf Dächern von drinnen: gedämpftes Prasseln, Tropfen in der Rinne, Wasser gurgelt im Fallrohr.",
+      "loop": true
+    },
+    "atmo_sturm": {
+      "group": "stadtklang",
+      "volume": 0.2,
+      "duration": 12,
+      "note": "Sturm draußen: Böen schwellen an, schwerer Regen, Wind pfeift um die Ecken.",
+      "loop": true
+    },
+    "sturm_drinnen": {
+      "group": "stadtklang",
+      "volume": 0.17,
+      "duration": 12,
+      "note": "Sturm von drinnen: Wind heult an den Fenstern, Regen trommelt aufs Dach, ein Laden klappert.",
+      "loop": true
+    },
+    "hufe_vorbei": {
+      "group": "stadtklang",
+      "volume": 0.32,
+      "duration": 4.2,
+      "note": "Ein Pferd trabt vorbei: Hufe auf Pflaster schwellen an und ab."
+    },
+    "hund_fern": {
+      "group": "stadtklang",
+      "volume": 0.2,
+      "duration": 1.4,
+      "note": "Ein Hund bellt weit weg, zweimal.",
+      "variants": 2
+    },
+    "eule": {
+      "group": "stadtklang",
+      "volume": 0.18,
+      "duration": 1.8,
+      "note": "Eule in der Nacht: ein kurzer und ein langer weicher Ruf.",
+      "variants": 2
+    },
+    "schenke_laerm": {
+      "group": "stadtklang",
+      "volume": 0.22,
+      "duration": 2.4,
+      "note": "Aus der Schenke: kurzer Lachausbruch, Krüge stoßen an.",
+      "variants": 2
+    },
+    "donner_fern": {
+      "group": "stadtklang",
+      "volume": 0.3,
+      "duration": 4.5,
+      "note": "Ferner Donner rollt über die Dächer.",
+      "variants": 2
+    },
+    "tropfen_rinne": {
+      "group": "stadtklang",
+      "volume": 0.16,
+      "duration": 0.7,
+      "note": "Tropfen fällt aus der Dachrinne auf Blech oder in eine Pfütze.",
+      "variants": 3
+    },
+    "turmuhr_schlag": {
+      "group": "stadtklang",
+      "volume": 0.22,
+      "duration": 5.2,
+      "note": "Turmuhr schlägt dreimal in der Ferne."
+    },
+    "dielen_knarren": {
+      "group": "stadtklang",
+      "volume": 0.14,
+      "duration": 0.9,
+      "note": "Alte Dielen knarren irgendwo im Haus.",
+      "variants": 2
+    },
+    "fensterladen": {
+      "group": "stadtklang",
+      "volume": 0.2,
+      "duration": 0.8,
+      "note": "Ein Fensterladen schlägt im Wind.",
+      "variants": 2
+    },
+    "schritt_nass": {
+      "group": "schritte",
+      "volume": 0.3,
+      "duration": 0.26,
+      "note": "Nasser Tritt auf Pflaster: harter Absatz, kleine Pfütze spritzt.",
+      "variants": 3
+    },
+    "schritt_fliese": {
+      "group": "schritte",
+      "volume": 0.26,
+      "duration": 0.2,
+      "note": "Absatz auf Steinfliesen in Halle oder Amt: hell, kurz nachhallend.",
+      "variants": 3
+    },
+    "schritt_reif": {
+      "group": "schritte",
+      "volume": 0.28,
+      "duration": 0.26,
+      "note": "Tritt auf gefrorenen Boden: Reif knistert, harter Grund darunter.",
+      "variants": 3
+    },
+    "ds_zug_pfiff_fern": {
+      "group": "stadtklang_noten",
+      "volume": 0.3,
+      "duration": 3.616,
+      "note": "Dunscar: Dampfpfeife eines fernen Zuges (Notenklang ds_klaenge_welt)."
+    },
+    "ds_zug_bremse": {
+      "group": "stadtklang_noten",
+      "volume": 0.22,
+      "duration": 2.838,
+      "note": "Dunscar: Zug bremst kreischend ein (Notenklang ds_klaenge_welt)."
+    },
+    "ds_schalter_klingel": {
+      "group": "stadtklang_noten",
+      "volume": 0.25,
+      "duration": 1.554,
+      "note": "Dunscar: Schalterglocke am Bahnhof (Notenklang ds_klaenge_welt)."
+    },
+    "ds_kalkstaub": {
+      "group": "stadtklang_noten",
+      "volume": 0.25,
+      "duration": 1.609,
+      "note": "Dunscar: Windstoß wirbelt Kalkstaub auf (Notenklang ds_klaenge_welt)."
+    },
+    "ds_klopfen_fern": {
+      "group": "stadtklang_noten",
+      "volume": 0.25,
+      "duration": 1.799,
+      "note": "Dunscar: fernes Klopfen im Bruch (Notenklang ds_klaenge_welt)."
+    },
+    "ds_walze_start": {
+      "group": "stadtklang_noten",
+      "volume": 0.25,
+      "duration": 1.901,
+      "note": "Dunscar: Phonographenwalze wird aufgezogen (Notenklang ds_klaenge_welt)."
+    },
+    "ds_geruest_wind": {
+      "group": "stadtklang_noten",
+      "volume": 0.12,
+      "duration": 8.0,
+      "note": "Dunscar: Wind im Gerüst, Metall klingt nach (Notenklang ds_klaenge_welt, Schleife).",
+      "loop": true
+    },
+    "ds_stimmen_murmeln": {
+      "group": "stadtklang_noten",
+      "volume": 0.14,
+      "duration": 8.0,
+      "note": "Dunscar: ferne Stimmen über den Bahnvierteln (Notenklang ds_klaenge_welt, Schleife).",
+      "loop": true
+    },
+    "ds_phonograph": {
+      "group": "stadtklang_noten",
+      "volume": 0.22,
+      "duration": 8.0,
+      "note": "Dunscar: Phonograph knistert in der Stube (Notenklang ds_klaenge_welt, Schleife).",
+      "loop": true
+    }
+  }
+}

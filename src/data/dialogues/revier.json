@@ -1,0 +1,2854 @@
+{
+  "marlowe": {
+    "start": [
+      {
+        "node": "brief_01",
+        "hide_if_flags": [
+          "briefed_01"
+        ]
+      },
+      {
+        "node": "report_good",
+        "requires_flags": [
+          "case_01_closed",
+          "elias_rescued"
+        ],
+        "hide_if_flags": [
+          "reported_01"
+        ]
+      },
+      {
+        "node": "report_bad",
+        "requires_flags": [
+          "case_01_closed"
+        ],
+        "hide_if_flags": [
+          "reported_01"
+        ]
+      },
+      {
+        "node": "brief_04",
+        "requires_flags": [
+          "case_03_closed",
+          "epilogue3_seen"
+        ],
+        "hide_if_flags": [
+          "briefed_04"
+        ]
+      },
+      {
+        "node": "epilogue4",
+        "requires_flags": [
+          "case_04_closed",
+          "felix_arrested"
+        ],
+        "hide_if_flags": [
+          "epilogue4_seen"
+        ]
+      },
+      {
+        "node": "epilogue4_bad",
+        "requires_flags": [
+          "case_04_closed",
+          "c4_wrong"
+        ],
+        "hide_if_flags": [
+          "epilogue4_seen"
+        ]
+      },
+      {
+        "node": "epilogue5",
+        "requires_flags": [
+          "case_05_closed",
+          "vey_arrested"
+        ],
+        "hide_if_flags": [
+          "epilogue5_seen"
+        ]
+      },
+      {
+        "node": "epilogue5_early",
+        "requires_flags": [
+          "case_05_closed",
+          "vey_fled",
+          "bell_rang"
+        ],
+        "hide_if_flags": [
+          "epilogue5_seen"
+        ]
+      },
+      {
+        "node": "epilogue5_fled",
+        "requires_flags": [
+          "case_05_closed",
+          "vey_fled"
+        ],
+        "hide_if_flags": [
+          "epilogue5_seen"
+        ]
+      },
+      {
+        "node": "epilogue5_bad",
+        "requires_flags": [
+          "case_05_closed",
+          "c5_wrong"
+        ],
+        "hide_if_flags": [
+          "epilogue5_seen"
+        ]
+      },
+      {
+        "node": "epilogue6",
+        "requires_flags": [
+          "case_06_closed",
+          "mews_arrested"
+        ],
+        "hide_if_flags": [
+          "epilogue6_seen"
+        ]
+      },
+      {
+        "node": "epilogue6_bad",
+        "requires_flags": [
+          "case_06_closed",
+          "c6_wrong"
+        ],
+        "hide_if_flags": [
+          "epilogue6_seen"
+        ]
+      },
+      {
+        "node": "epilogue78",
+        "requires_flags": [
+          "case_08_closed",
+          "wren_arrested"
+        ],
+        "hide_if_flags": [
+          "epilogue78_seen"
+        ]
+      },
+      {
+        "node": "epilogue7_bad",
+        "requires_flags": [
+          "c7_wrong"
+        ],
+        "hide_if_flags": [
+          "epilogue7_seen"
+        ]
+      },
+      {
+        "node": "epilogue8_bad",
+        "requires_flags": [
+          "c8_wrong"
+        ],
+        "hide_if_flags": [
+          "epilogue8_seen"
+        ]
+      },
+      {
+        "node": "nan_reminder",
+        "requires_flags": [
+          "case_07_closed"
+        ],
+        "hide_if_flags": [
+          "briefed_08",
+          "nan_reminder_seen"
+        ]
+      },
+      {
+        "node": "farewell9",
+        "requires_flags": [
+          "case_09_closed"
+        ],
+        "hide_if_flags": [
+          "farewell9_seen"
+        ]
+      },
+      {
+        "node": "brief_09",
+        "requires_flags": [
+          "epilogue78_seen"
+        ],
+        "hide_if_flags": [
+          "briefed_09"
+        ]
+      },
+      {
+        "node": "brief_09",
+        "requires_flags": [
+          "epilogue8_seen"
+        ],
+        "hide_if_flags": [
+          "briefed_09"
+        ]
+      },
+      {
+        "node": "brief_07",
+        "requires_flags": [
+          "case_06_closed",
+          "epilogue6_seen"
+        ],
+        "hide_if_flags": [
+          "briefed_07"
+        ]
+      },
+      {
+        "node": "brief_06",
+        "requires_flags": [
+          "case_05_closed",
+          "epilogue5_seen"
+        ],
+        "hide_if_flags": [
+          "briefed_06"
+        ]
+      },
+      {
+        "node": "brief_05",
+        "requires_flags": [
+          "case_04_closed",
+          "epilogue4_seen"
+        ],
+        "hide_if_flags": [
+          "briefed_05"
+        ]
+      },
+      {
+        "node": "epilogue3",
+        "requires_flags": [
+          "case_03_closed",
+          "rook_arrested"
+        ],
+        "hide_if_flags": [
+          "briefed_04"
+        ]
+      },
+      {
+        "node": "epilogue3_bad",
+        "requires_flags": [
+          "case_03_closed"
+        ],
+        "hide_if_flags": [
+          "briefed_04"
+        ]
+      },
+      {
+        "node": "brief_03a",
+        "requires_flags": [
+          "case_02_closed",
+          "hester_saved"
+        ],
+        "hide_if_flags": [
+          "briefed_03"
+        ]
+      },
+      {
+        "node": "brief_03b",
+        "requires_flags": [
+          "case_02_closed"
+        ],
+        "hide_if_flags": [
+          "briefed_03"
+        ]
+      },
+      {
+        "node": "hub"
+      }
+    ],
+    "nodes": {
+      "brief_01": {
+        "text": "Du bist also der Neue. Setz dich nicht, wir haben keine Zeit.\n\nEin Lampenanzünder, Elias Thorne, ist heute Nacht in Ashgrove Lane verschwunden. Seine Laterne an der Brücke ist erloschen. Constable Price hält es für einen Unfall. Ich nicht. Geh hin und sieh dir die Laterne an. Und rede mit Greta, der Blumenfrau an der Ecke: Die hört nachts mehr als die ganze Wache.\n\nGlaub nicht alles, was man dir erzählt. Auch meinen eigenen Leuten nicht. Wenn du festhängst, komm wieder. Einen Rat habe ich immer.",
+        "sets_flags": [
+          "briefed_01",
+          "travel_ashgrove"
+        ],
+        "start_quests": [
+          "case_01"
+        ],
+        "complete_quests": [
+          "arrival"
+        ],
+        "choices": [
+          {
+            "text": "Was zählt hier im Revier?",
+            "next": "about_honor"
+          },
+          {
+            "text": "Ich mache mich auf den Weg."
+          }
+        ]
+      },
+      "about_honor": {
+        "text": "Dein Ruf. Löst du Fälle sauber und stellst Gauner, öffnen sich Türen: Akten, Zeugen, meine Geduld. Beschuldigst du Unschuldige, stehst du wieder auf der Straße.\n\nUnd noch etwas: Eine Aussage ist nur eine Vermutung. Erst wenn eine zweite Quelle dasselbe sagt, glaube ich es.",
+        "choices": [
+          {
+            "text": "Verstanden.",
+            "next": "hub"
+          }
+        ]
+      },
+      "report_good": {
+        "text": "Elias Thorne lebt. Gute Arbeit, wirklich.\n\nVey. Diesen Namen habe ich seit zwölf Jahren nicht mehr gehört.",
+        "sets_flags": [
+          "reported_01"
+        ],
+        "complete_quests": [
+          "report_01"
+        ],
+        "choices": [
+          {
+            "text": "Du kennst sie?",
+            "next": "brief_02"
+          }
+        ]
+      },
+      "report_bad": {
+        "text": "Elias Thorne ist tot. Das Revier vergisst so etwas nicht, und ich auch nicht.\n\nTrotzdem: Ich brauche jeden, der denken kann.",
+        "sets_flags": [
+          "reported_01"
+        ],
+        "complete_quests": [
+          "report_01"
+        ],
+        "choices": [
+          {
+            "text": "Was gibt es?",
+            "next": "brief_02"
+          }
+        ]
+      },
+      "brief_02": {
+        "text": "Später. Es gibt Neues: Hester Marsh, vierzehn, ist verschwunden. Am selben Morgen fand der Küster von St. Ebba ein geöffnetes Kindergrab.\n\nConstable Rook meint, das Mädchen sei einfach weggelaufen. Prüf das.",
+        "gives_clues": [
+          "police_runaway"
+        ],
+        "sets_flags": [
+          "travel_ebba",
+          "briefed_02"
+        ],
+        "start_quests": [
+          "case_02"
+        ],
+        "choices": [
+          {
+            "text": "Ich sehe mir die Ruine an."
+          }
+        ]
+      },
+      "hub": {
+        "text": "Ja?",
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Hast du einen Rat für mich?",
+            "next": "advice"
+          },
+          {
+            "text": "Was weißt du über Miriam Vey?",
+            "next": "secret",
+            "requires_quests_active": [
+              "case_02"
+            ],
+            "requires_honor": 50,
+            "hide_if_clues": [
+              "marlowe_secret"
+            ]
+          },
+          {
+            "text": "Jemand hat das Augen-Siegel in Barnabys Zellengitter geritzt. Von außen.",
+            "next": "cell",
+            "requires_clues": [
+              "cell_sigil"
+            ],
+            "hide_if_flags": [
+              "cell_reported"
+            ]
+          },
+          {
+            "text": "Ich weiß, was mit Hester geschehen ist.",
+            "next": "accuse",
+            "requires_quests_active": [
+              "case_02"
+            ]
+          },
+          {
+            "text": "Hast du je etwas von einer Glocke gehört?",
+            "next": "bell",
+            "requires_honor": 50,
+            "requires_flags": [
+              "briefed_03"
+            ],
+            "hide_if_clues": [
+              "marlowe_bell"
+            ]
+          },
+          {
+            "text": "Ich weiß, wer der Maulwurf ist.",
+            "next": "accuse3",
+            "requires_quests_active": [
+              "case_03"
+            ],
+            "hide_if_flags": [
+              "case_03_raid"
+            ]
+          },
+          {
+            "text": "Barnaby sitzt unschuldig. Ich habe Beweise.",
+            "next": "barnaby",
+            "requires_likely": [
+              "barnaby_innocent"
+            ],
+            "requires_quests_active": [
+              "barnaby_case"
+            ],
+            "hide_if_flags": [
+              "barnaby_free"
+            ]
+          },
+          {
+            "text": "Ich weiß, wer die Stimmen stiehlt.",
+            "next": "accuse4",
+            "requires_quests_active": [
+              "case_04"
+            ],
+            "hide_if_flags": [
+              "case_04_showdown"
+            ]
+          },
+          {
+            "text": "Ich weiß, wo die Glocke hängt.",
+            "next": "accuse5",
+            "requires_quests_active": [
+              "case_05"
+            ],
+            "hide_if_flags": [
+              "case_05_showdown"
+            ]
+          },
+          {
+            "text": "Ich weiß, wer der dreizehnte Gast ist.",
+            "next": "accuse6",
+            "requires_quests_active": [
+              "case_06"
+            ],
+            "hide_if_flags": [
+              "case_06_showdown"
+            ]
+          },
+          {
+            "text": "Ich weiß, wie Thorne ertrunken ist.",
+            "next": "accuse7",
+            "requires_quests_active": [
+              "case_07"
+            ],
+            "hide_if_flags": [
+              "case_78_showdown"
+            ]
+          },
+          {
+            "text": "Es geht um St. Brigid.",
+            "next": "accuse78",
+            "requires_quests_active": [
+              "case_08"
+            ],
+            "hide_if_flags": [
+              "case_78_showdown"
+            ]
+          },
+          {
+            "text": "Nichts weiter."
+          },
+          {
+            "text": "Was stand in dem anonymen Brief?",
+            "next": "letters9",
+            "requires_quests_active": [
+              "case_09"
+            ],
+            "hide_if_clues": [
+              "marlowe_letters"
+            ]
+          },
+          {
+            "text": "Ich weiß, wer hinter allen Fällen steckt.",
+            "next": "accuse9",
+            "requires_quests_active": [
+              "case_09"
+            ],
+            "hide_if_flags": [
+              "case_09_showdown"
+            ]
+          }
+        ]
+      },
+      "standing": {
+        "rank": true,
+        "text": "Marlowe mustert dich.",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "hub"
+          }
+        ]
+      },
+      "advice": {
+        "hint": true,
+        "text": "Marlowe schiebt die Akten zur Seite und sieht dich an, als zähle sie deine Notizen durch.",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "hub"
+          }
+        ]
+      },
+      "secret": {
+        "text": "Ich war damals dabei, als junge Constable. Als St. Ebba brannte, hat Miriam Vey nicht geweint. Sie hat gesungen. Und gesagt: Jedes Licht, das ich nehme, bringt dich ein Stück zurück.\n\nSie meinte ihre Tochter Lilian.",
+        "gives_clues": [
+          "marlowe_secret"
+        ],
+        "choices": [
+          {
+            "text": "Danke für dein Vertrauen.",
+            "next": "hub"
+          }
+        ]
+      },
+      "cell": {
+        "text": "Von außen? Dann war es einer von uns.\n\nDas bleibt unter uns, verstanden? Kein Wort zu den Constables. Danke.",
+        "sets_flags": [
+          "cell_reported"
+        ],
+        "complete_quests": [
+          "cell_knock"
+        ],
+        "choices": [
+          {
+            "text": "Kein Wort.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse": {
+        "text": "Ich höre.",
+        "choices": [
+          {
+            "text": "Hester ist weggelaufen, wie Constable Rook sagt.",
+            "next": "end_runaway"
+          },
+          {
+            "text": "Küster Anselm steckt dahinter.",
+            "next": "end_anselm"
+          },
+          {
+            "text": "Moll hat für Vey das Grab geöffnet, und Veys Lied hat Hester in die Krypta gelockt. Sie liegt dort unten.",
+            "requires_conclusions": [
+              "grave_for_vey",
+              "lured_by_vey"
+            ],
+            "requires_flags": [
+              "hester_found"
+            ],
+            "next": [
+              {
+                "node": "end_good",
+                "requires_certain": [
+                  "grave_for_vey",
+                  "lured_by_vey"
+                ]
+              },
+              {
+                "node": "unsure"
+              }
+            ]
+          },
+          {
+            "text": "Mehr noch: Vey wollte mit Hesters Leben ihre Tochter Lilian zurückholen. Ich habe die Spieldose zerstört.",
+            "requires_conclusions": [
+              "grave_for_vey",
+              "lured_by_vey",
+              "vey_motive"
+            ],
+            "requires_flags": [
+              "hester_found",
+              "box_destroyed"
+            ],
+            "next": [
+              {
+                "node": "end_perfect",
+                "requires_certain": [
+                  "grave_for_vey",
+                  "lured_by_vey",
+                  "vey_motive"
+                ]
+              },
+              {
+                "node": "unsure"
+              }
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "unsure": {
+        "text": "Vermutungen. Ich brauche Informationen, die mindestens zwei Quellen bestätigen. Komm wieder, wenn du sicher bist.",
+        "choices": [
+          {
+            "text": "Verstanden.",
+            "next": "hub"
+          }
+        ]
+      },
+      "end_runaway": {
+        "text": "Marlowe seufzt und schließt die Akte.",
+        "ending": "c2_runaway"
+      },
+      "end_anselm": {
+        "text": "Marlowe schickt zwei Constables los.",
+        "ending": "c2_anselm"
+      },
+      "end_good": {
+        "text": "Marlowe ist schon aufgestanden, bevor du fertig bist. „Holt, vier Mann, Laternen. Sofort.“",
+        "ending": "c2_good"
+      },
+      "end_perfect": {
+        "text": "Marlowe sieht dich lange an. Dann greift sie selbst nach ihrem Mantel.",
+        "ending": "c2_perfect"
+      },
+      "epilogue": {
+        "text": "Vey ist noch da draußen. Und jemand in diesem Revier ritzt Augen in meine Gitter.\n\nRuh dich aus, Ermittler. Der nächste Fall kommt bestimmt.\n\n(Ende von Fall 2. Fall 3 folgt.)",
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Gute Nacht, Inspektorin."
+          }
+        ]
+      },
+      "brief_03a": {
+        "text": "Hester Marsh ist heute Morgen aufgewacht. Dr. Fenwick ist bei ihr, drüben im Krankenzimmer.\n\nSie sagt, ein Mann im Polizeimantel habe sie in die Krypta getragen. Ein Polizist. Einer von uns.\n\nIch kann niemandem hier trauen. Außer dir, vielleicht. Finde heraus, wer es war, und wohin dieser Chor verschwunden ist. Leise.",
+        "choices": [
+          {
+            "text": "Ich fange beim Arzt an.",
+            "next": "brief_03_more"
+          }
+        ],
+        "sets_flags": [
+          "briefed_03"
+        ],
+        "start_quests": [
+          "case_03"
+        ]
+      },
+      "brief_03b": {
+        "text": "Hester Marsh kann uns nichts sagen. Aber Dr. Fenwick hat sich die Krypta angesehen und Fasern gefunden, die da nicht hingehören. Polizeistoff.\n\nEiner von uns hat Vey geholfen. Ich kann niemandem hier trauen. Außer dir, vielleicht. Finde heraus, wer es war, und wohin dieser Chor verschwunden ist. Leise.",
+        "choices": [
+          {
+            "text": "Ich fange beim Arzt an.",
+            "next": "brief_03_more"
+          }
+        ],
+        "sets_flags": [
+          "briefed_03"
+        ],
+        "start_quests": [
+          "case_03"
+        ]
+      },
+      "brief_03_more": {
+        "text": "Noch etwas: Halt die Augen offen. Wer hier gegen Vey arbeitet, schläft in letzter Zeit schlecht. Und wer für sie arbeitet, schläft gar nicht.",
+        "choices": [
+          {
+            "text": "Verstanden.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue3": {
+        "text": "Rook. Ein Junge, den ich selbst eingestellt habe. Ich hätte es sehen müssen.\n\nVey ist noch irgendwo da draußen. Aber Kettlegate schläft heute ein bisschen ruhiger. Dank dir.",
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Gute Nacht, Inspektorin.",
+            "next": "hub_end"
+          }
+        ],
+        "sets_flags": [
+          "epilogue3_seen"
+        ]
+      },
+      "hub_end": {
+        "text": "Gute Nacht. Und schließ die Tür ab. Man weiß nie, wer noch singt.",
+        "choices": [
+          {
+            "text": "(gehen)"
+          }
+        ]
+      },
+      "bell": {
+        "text": "Marlowe schweigt lange. Dann schließt sie die Tür.",
+        "gives_clues": [
+          "marlowe_bell"
+        ],
+        "choices": [
+          {
+            "text": "Danke, dass du es mir sagst.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse3": {
+        "text": "Wer?",
+        "choices": [
+          {
+            "text": "Sergeant Holt.",
+            "next": "end_holt"
+          },
+          {
+            "text": "Constable Rook. Und der Chor trifft sich im Lagerhaus 7 am Kanalhafen.",
+            "next": [
+              {
+                "node": "raid",
+                "requires_certain": [
+                  "rook_mole",
+                  "choir_docks"
+                ]
+              },
+              {
+                "node": "unsure3"
+              }
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "unsure3": {
+        "text": "Das ist ein schwerer Vorwurf gegen einen Constable. Ich brauche Informationen, die mindestens zwei Quellen bestätigen. Für beides: wer, und wo.",
+        "choices": [
+          {
+            "text": "Verstanden.",
+            "next": "hub"
+          }
+        ]
+      },
+      "end_holt": {
+        "text": "Marlowe sieht dich an, als hättest du sie geschlagen. Dann ruft sie Holt herein.",
+        "ending": "c3_holt"
+      },
+      "raid": {
+        "text": "Marlowe steht auf. „Rook ist heute nicht zum Dienst erschienen. Das sagt mir genug.“\n\n„Price wartet mit zwei Mann am Kanalhafen. Geh vor, du kennst den Fall besser als jeder von uns. Und nimm etwas zum Verbinden mit.“",
+        "sets_flags": [
+          "case_03_raid",
+          "travel_docks"
+        ],
+        "honor": 3,
+        "honor_reason": "Den Maulwurf enttarnt",
+        "choices": [
+          {
+            "text": "Zum Kanalhafen."
+          }
+        ]
+      },
+      "barnaby": {
+        "text": "Wieder Rook? ... Gut. Holt soll ihn rauslassen. Und Barnaby bekommt eine Entschuldigung vom Revier. Schriftlich.",
+        "sets_flags": [
+          "barnaby_free"
+        ],
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "hub"
+          }
+        ],
+        "complete_quests": [
+          "barnaby_case"
+        ]
+      },
+      "epilogue3_bad": {
+        "text": "Holt ist fort. Rook ist fort. Und ich habe den Falschen gehen lassen, weil du es mir gesagt hast.\n\nIch weiß nicht, ob ich dir noch einmal glauben kann. Beweis es mir.",
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Ich werde es beweisen.",
+            "next": "hub_end"
+          }
+        ],
+        "sets_flags": [
+          "epilogue3_seen"
+        ]
+      },
+      "brief_04": {
+        "text": "Gut, dass du da bist. Lies das.\n\nMadame Odile Varenne, die Diva des Lumen-Theaters am Nordtor, hat mitten im zweiten Akt ihre Stimme verloren. Einfach so. Und in derselben Nacht ist die Turmuhr am Nordtor auf 3:33 stehen geblieben. Seitdem schlägt sie nachts drei Töne.\n\nPrice hat schon einen Verdächtigen, den stummen Maskenmacher. Mir ist das zu bequem. Drei Töne, Ermittler. Du weißt, wessen Lied das ist.",
+        "sets_flags": [
+          "briefed_04",
+          "travel_nordtor",
+          "travel_sternwarte"
+        ],
+        "start_quests": [
+          "case_04"
+        ],
+        "gives_clues": [
+          "police_mask"
+        ],
+        "choices": [
+          {
+            "text": "Ich fahre zum Nordtor.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue4": {
+        "text": "Felix Dunmore sitzt unten in der Zelle und summt. Fenwick sagt, er wird nie wieder singen können. Ich weiß nicht, ob das eine Strafe ist oder eine Gnade.\n\nUnd die Glocke im Turm ... Price schwört, er hat sie von selbst schlagen hören. Vey ist noch da draußen, und sie hat jetzt, was sie wollte.\n\n(Ende von Fall 4. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue4_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Wir finden sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue4_bad": {
+        "text": "Pell sitzt noch unten in der Zelle. Er hat mir auf seiner Tafel geschrieben, dass er dir verzeiht. Ich weiß nicht, ob ich das kann.\n\nDie Turmuhr singt jede Nacht. Und jede Woche verliert eine Sängerin ihre Stimme.\n\n(Ende von Fall 4. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue4_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Es tut mir leid.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse4": {
+        "text": "Marlowe legt den Füller weg. „Wer?“",
+        "choices": [
+          {
+            "text": "Der Maskenmacher Jonas Pell.",
+            "next": "end_pell"
+          },
+          {
+            "text": "Der Souffleur Felix Dunmore. Er bringt die Stimmen durch den alten Gaskanal in den Uhrturm.",
+            "next": [
+              {
+                "node": "showdown4",
+                "requires_certain": [
+                  "felix_thief",
+                  "tower_lair"
+                ]
+              },
+              {
+                "node": "unsure4"
+              }
+            ],
+            "requires_conclusions": [
+              "felix_thief",
+              "tower_lair"
+            ]
+          },
+          {
+            "text": "Der Souffleur Felix Dunmore. Wo er die Stimmen versteckt, weiß ich nicht.",
+            "next": "early4",
+            "requires_conclusions": [
+              "felix_thief"
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "end_pell": {
+        "text": "Marlowe nickt langsam. „Price wird zufrieden sein.“",
+        "ending": "c4_mask",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "unsure4": {
+        "text": "„Das klingt gut. Aber es klingt auch nach einer Geschichte.“ Marlowe tippt auf deine Notizen. „Bring mir für beides eine zweite Quelle, dann schicke ich Price mit.“",
+        "choices": [
+          {
+            "text": "Ich hole sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early4": {
+        "text": "„Dann verhaften wir einen Souffleur und hoffen, dass er redet.“ Marlowe greift nach der Klingel für Price. „Bist du sicher, dass du nicht weitersuchen willst?“",
+        "choices": [
+          {
+            "text": "Verhafte ihn.",
+            "next": "early4_go"
+          },
+          {
+            "text": "Ich suche weiter.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early4_go": {
+        "text": "Marlowe klingelt.",
+        "ending": "c4_early",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "showdown4": {
+        "text": "Marlowe steht auf und nimmt ihren Mantel vom Haken. „Um 3:33 schlägt die Uhr. Dann wird er dort sein, wo die Stimmen sind.“\n\n„Price sperrt das Theater ab. Du gehst durch den Turm hinauf. Und Ermittler: Hol die Stimmen zurück, wenn du kannst. Nicht nur den Mann.“",
+        "sets_flags": [
+          "case_04_showdown"
+        ],
+        "honor": 3,
+        "honor_reason": "Den Stimmendieb enttarnt",
+        "choices": [
+          {
+            "text": "Zum Uhrturm."
+          }
+        ]
+      },
+      "brief_05": {
+        "text": "Marlowe legt eine Liste vor dich: sieben Frauennamen. „Alle aus dem alten Chor von St. Ebba. Alle verschwunden, in einer Woche. Und nachts hört man am Kanal eine Glocke, die es nicht gibt.\n\nDie Gießerei Brannock glüht seit Tagen, obwohl Brannock behauptet, sie sei zu. Price will die Rostbrüder hochnehmen. Ich will wissen, was Miriam Vey mit einer Glocke vorhat.“",
+        "sets_flags": [
+          "briefed_05",
+          "travel_giesserei"
+        ],
+        "start_quests": [
+          "case_05"
+        ],
+        "gives_clues": [
+          "police_rost"
+        ],
+        "choices": [
+          {
+            "text": "Ich fahre zur Gießerei.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse5": {
+        "text": "Marlowe dreht die Liste mit den sieben Namen um. „Wer, und wo?“",
+        "choices": [
+          {
+            "text": "Die Rostbrüder. Price hat recht.",
+            "next": "end_rust"
+          },
+          {
+            "text": "Miriam Vey, unter fremdem Gesicht. Sie hat die Stimmen in eine Glocke gegossen, und die schlägt bei Neumond unter der Gießerei.",
+            "next": [
+              {
+                "node": "showdown5",
+                "requires_certain": [
+                  "voice_bell",
+                  "veiled_vey"
+                ]
+              },
+              {
+                "node": "unsure5"
+              }
+            ],
+            "requires_conclusions": [
+              "voice_bell",
+              "veiled_vey"
+            ],
+            "requires_any_clues": [
+              "brannock_hour",
+              "ezra_hum"
+            ]
+          },
+          {
+            "text": "Miriam Vey hat die Gießerei gemietet. Wo die Glocke ist, weiß ich nicht.",
+            "next": "early5",
+            "requires_conclusions": [
+              "veiled_vey"
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "showdown5": {
+        "text": "Marlowe ist schon auf den Beinen. „Neumond ist heute Nacht.“\n\n„Price riegelt den Kanal ab. Du gehst in die Kammer hinunter. Und Ermittler: Diesmal entkommt sie uns nicht.“",
+        "sets_flags": [
+          "case_05_showdown"
+        ],
+        "honor": 3,
+        "honor_reason": "Miriam Veys Glocke gefunden",
+        "choices": [
+          {
+            "text": "Zur Gießerei."
+          }
+        ]
+      },
+      "unsure5": {
+        "text": "„Ich glaube dir. Aber wenn wir Vey stellen und uns irren, verschwindet sie wieder für Jahre.“ Marlowe tippt zweimal auf deine Notizen. „Zweite Quellen. Für beides.“",
+        "choices": [
+          {
+            "text": "Ich hole sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early5": {
+        "text": "„Dann schicke ich Price mit zwanzig Mann zur Gießerei, und wir hoffen, dass die Glocke dort hängt.“ Marlowe wartet. „Oder du suchst weiter.“",
+        "choices": [
+          {
+            "text": "Schick ihn.",
+            "next": "early5_go"
+          },
+          {
+            "text": "Ich suche weiter.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early5_go": {
+        "text": "Marlowe klingelt nach Price.",
+        "ending": "c5_early",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "end_rust": {
+        "text": "Marlowe sieht dich lange an. „Wie du meinst.“",
+        "ending": "c5_rust",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "epilogue5": {
+        "text": "Miriam Vey sitzt in der tiefsten Zelle, die wir haben, und Fenwick hat Kreide auf jede Wand gezeichnet. Sie spricht kein Wort. Nur nachts summt sie ein Wiegenlied.\n\nDie sieben Frauen sind zu Hause. Sie singen wieder, sagt man in Ashgrove. Gute Arbeit, Ermittler.\n\n(Ende von Fall 5. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue5_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Danke.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue5_early": {
+        "text": "Price hat Haus um Haus durchsucht. Schleier, Silber, Noten, aber keine Vey. Und in der Neumondnacht hat die Glocke unter der Stadt geschlagen. Die sieben Frauen sind nicht zurückgekommen.\n\nIrgendwann sehen wir Vey wieder. Ich hoffe, wir erkennen sie dann.\n\n(Ende von Fall 5. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue5_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Wir finden sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue5_fled": {
+        "text": "Die Glocke ist zerbrochen. Fünf der Frauen sind wieder da, aber stumm, zwei fehlen noch. Und Vey ist durch den Kanal entkommen, mit einem neuen Gesicht, nehme ich an.\n\nIrgendwann sehen wir sie wieder. Ich hoffe, wir erkennen sie dann.\n\n(Ende von Fall 5. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue5_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Wir finden sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue5_bad": {
+        "text": "Price hat acht Rostbrüder eingesperrt. Und in der Neumondnacht hat die Glocke unter der Stadt geschlagen. Jeder in Ashgrove hat sie gehört.\n\nSeitdem stehen in den Fenstern Kinder, die keiner kennt. Sie winken.\n\n(Ende von Fall 5. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue5_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Es tut mir leid.",
+            "next": "hub"
+          }
+        ]
+      },
+      "brief_06": {
+        "text": "Marlowe schiebt dir eine Fotoplatte über den Tisch. „Der Ball der Ashcombes, vor vier Tagen. Zwölf Gäste. Zähl sie.“\n\nDreizehn. „Und seitdem wirft keiner der Abgelichteten einen Schatten. Drei liegen im Bett und werden immer dünner. Price will die Wahrsagerin vom Ball einsperren, eine Madame Orsolya vom Jahrmarkt am Nordtor. Fall klar, sagt er. Ich sage: Fahr zur Villa.“",
+        "sets_flags": [
+          "briefed_06",
+          "travel_ballsaal"
+        ],
+        "start_quests": [
+          "case_06"
+        ],
+        "gives_clues": [
+          "police_seer"
+        ],
+        "choices": [
+          {
+            "text": "Ich fahre zur Villa Ashcombe.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse6": {
+        "text": "„Wer ist der dreizehnte Gast?“",
+        "choices": [
+          {
+            "text": "Madame Orsolya. Sie hat die Gäste verflucht.",
+            "next": "end_seer"
+          },
+          {
+            "text": "Lucan Mews, Whitlocks Assistent. Er stiehlt die Schatten mit Silber aus dem Spiegelkabinett am Nordtor.",
+            "next": [
+              {
+                "node": "showdown6",
+                "requires_certain": [
+                  "shadow_bath",
+                  "thirteenth"
+                ]
+              },
+              {
+                "node": "unsure6"
+              }
+            ],
+            "requires_conclusions": [
+              "shadow_bath",
+              "thirteenth"
+            ]
+          },
+          {
+            "text": "Lucan Mews. Wie er es macht, weiß ich nicht genau.",
+            "next": "early6",
+            "requires_conclusions": [
+              "thirteenth"
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "showdown6": {
+        "text": "Marlowe greift nach dem Mantel. „Price lässt die Wahrsagerin in Ruhe. Du gehst ins Kabinett. Er wird dort sein, wo die Spiegel sind.“",
+        "sets_flags": [
+          "case_06_showdown"
+        ],
+        "honor": 3,
+        "honor_reason": "Den dreizehnten Gast enttarnt",
+        "choices": [
+          {
+            "text": "Zum Nordtor."
+          }
+        ]
+      },
+      "unsure6": {
+        "text": "„Ein Assistent, der Schatten stiehlt.“ Marlowe reibt sich die Augen. „Gib mir für beides eine zweite Quelle. Dann glaube ich es auch.“",
+        "choices": [
+          {
+            "text": "Ich hole sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early6": {
+        "text": "„Wir können ihn verhaften. Ob die Gäste ihre Schatten zurückbekommen, ist eine andere Frage.“",
+        "choices": [
+          {
+            "text": "Verhafte ihn.",
+            "next": "early6_go"
+          },
+          {
+            "text": "Ich suche weiter.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early6_go": {
+        "text": "Marlowe klingelt.",
+        "ending": "c6_early",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "end_seer": {
+        "text": "„Price wird zufrieden sein“, sagt Marlowe. Sie klingt nicht so.",
+        "ending": "c6_seer",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "epilogue6": {
+        "text": "Lucan Mews hat in der Zelle keinen Schatten, nicht einmal seinen eigenen. Fenwick meint, er hatte nie einen. Er sei so geboren worden und habe sich nur genommen, was ihm fehlte.\n\nDas macht es nicht besser. Aber es erklärt etwas.\n\n(Ende von Fall 6. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue6_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Danke.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue6_bad": {
+        "text": "Madame Orsolya sitzt in der Zelle und legt sich selbst die Karten. Gestern hat sie zu Price gesagt: „Morgen gehört dein Schatten einem anderen.“ Price lacht nicht mehr.\n\nUnd auf jeder neuen Fotoplatte in der Stadt steht ein Gast zu viel.\n\n(Ende von Fall 6. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue6_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Es tut mir leid.",
+            "next": "hub"
+          }
+        ]
+      },
+      "brief_07": {
+        "text": "Marlowe wirft dir eine Akte zu. „Josiah Thorne, Bankier, Kontor am Altmarkt. Heute Morgen tot aufgefunden. Ertrunken.“\n\nSie wartet, bis du aufsiehst. „Im Sessel. In einem verriegelten Raum. Mit trockenen Kleidern. Price will den Neffen hängen sehen, der erbt alles.\n\nAch, und die kleine Kettle vom Nachtmarkt hat zweimal nach dir gefragt. Irgendwas mit Waisenkindern. Ich habe ihr gesagt, du hast zu tun.“",
+        "sets_flags": [
+          "briefed_07"
+        ],
+        "start_quests": [
+          "case_07"
+        ],
+        "gives_clues": [
+          "police_thorne",
+          "police_heir"
+        ],
+        "choices": [
+          {
+            "text": "Ich gehe zum Kontor.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse7": {
+        "text": "„Wer hat Thorne ertränkt?“",
+        "choices": [
+          {
+            "text": "Der Neffe, Edmund Thorne.",
+            "next": "end_heir"
+          },
+          {
+            "text": "Ein Kind kam durch den Kohleschacht und brachte Kanalwasser. Geschickt hat es Miss Wren von St. Brigid.",
+            "next": [
+              {
+                "node": "wren7",
+                "requires_certain": [
+                  "d7_child",
+                  "link_motive"
+                ]
+              },
+              {
+                "node": "unsure7"
+              }
+            ],
+            "requires_conclusions": [
+              "d7_child",
+              "link_motive"
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "end_heir": {
+        "text": "Marlowe unterschreibt den Haftbefehl, ohne dich anzusehen.",
+        "ending": "c7_heir",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "unsure7": {
+        "text": "„Eine Waisenhausleiterin, die einen Bankier durch ein Kind ertränkt.“ Marlowe reibt sich die Schläfen. „Ich brauche für beides eine zweite Quelle, sonst lacht mich der Richter aus.“",
+        "choices": [
+          {
+            "text": "Ich hole sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "wren7": {
+        "text": "Marlowe sieht dich lange an. „Wenn das stimmt, ist das nicht nur Thornes Fall. Dann gehört Nans Fall dazu.“",
+        "choices": [
+          {
+            "text": "Ja. Lösen wir beide zusammen.",
+            "next": "hub",
+            "requires_quests_active": [
+              "case_08"
+            ]
+          },
+          {
+            "text": "Verhafte Miss Wren.",
+            "next": "wren7_go",
+            "hide_if_flags": [
+              "briefed_08"
+            ]
+          },
+          {
+            "text": "Verhafte Miss Wren.",
+            "next": "wren7_go",
+            "requires_quests_done": [
+              "case_08"
+            ]
+          }
+        ]
+      },
+      "wren7_go": {
+        "text": "Marlowe klingelt nach Price.",
+        "ending": "c7_wren",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "accuse78": {
+        "text": "Marlowe legt die Akte Thorne neben deine Notizen über St. Brigid. „Erklär mir das.“",
+        "choices": [
+          {
+            "text": "Der Rattenfänger lockt die Kinder weg.",
+            "next": "end_piper"
+          },
+          {
+            "text": "Miss Wren führt die Kinder an Traumfäden. Benji hat Thorne im Schlaf das Wasser gebracht, weil Thorne St. Brigid räumen wollte.",
+            "next": [
+              {
+                "node": "showdown78",
+                "requires_certain": [
+                  "d8_thread",
+                  "link_motive"
+                ]
+              },
+              {
+                "node": "unsure78"
+              }
+            ],
+            "requires_conclusions": [
+              "d8_thread",
+              "link_motive"
+            ]
+          },
+          {
+            "text": "Miss Wren vergiftet die Kinder mit ihrem Tee.",
+            "next": "early78",
+            "requires_conclusions": [
+              "d8_tea"
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "end_piper": {
+        "text": "„Price wird sich freuen. Er mag keine Flöten.“",
+        "ending": "c8_piper",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "unsure78": {
+        "text": "„Fäden, die keiner sieht.“ Marlowe tippt auf deine Notizen. „Zwei Quellen für die Fäden und zwei für den Grund. Dann gehe ich mit dir da runter.“",
+        "choices": [
+          {
+            "text": "Ich hole sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early78": {
+        "text": "„Dann holen wir sie beim Abendtee. Aber wohin die Kinder gehen und wo der Junge ist, wissen wir dann immer noch nicht.“",
+        "choices": [
+          {
+            "text": "Hol sie.",
+            "next": "early78_go"
+          },
+          {
+            "text": "Ich suche weiter.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early78_go": {
+        "text": "Marlowe klingelt.",
+        "ending": "c8_early",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "showdown78": {
+        "text": "Marlowe steht auf und knöpft den Mantel zu. „Zwei Fälle, eine Frau. Price sperrt Ashgrove ab, und keiner trinkt heute Abend Tee.“\n\n„Geh in den Keller. Und Ermittler: Bring mir den Jungen.“",
+        "sets_flags": [
+          "case_78_showdown"
+        ],
+        "honor": 3,
+        "honor_reason": "Zwei Fälle als einen erkannt",
+        "choices": [
+          {
+            "text": "Nach St. Brigid."
+          }
+        ]
+      },
+      "epilogue78": {
+        "text": "Zwei Akten, ein Deckel. So etwas hatte ich in zwanzig Jahren nicht. Price hat gefragt, wie du darauf gekommen bist. Ich habe gesagt: Er liest die Akten, die nicht zusammengehören.\n\nMiss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\n(Ende von Fall 7 und 8. Mehr Fälle folgen.)",
+        "sets_flags": [
+          "epilogue78_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Danke.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue7_bad": {
+        "text": "Edmund Thorne sitzt unten. Sein Anwalt hat drei Zeugen aus dem Ankerhof, die schwören, dass er die ganze Nacht dort war. Ich fürchte, wir haben den Falschen.\n\nUnd die Akte bleibt offen, ob sie zu ist oder nicht.",
+        "sets_flags": [
+          "epilogue7_seen"
+        ],
+        "choices": [
+          {
+            "text": "Es tut mir leid.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue8_bad": {
+        "text": "Der Rattenfänger sitzt in der Zelle neben dem Neffen von Thorne, falls du den auch geholt hast. Er spielt nicht mehr. Nan war hier und hat mich angeschrien.\n\nIn Ashgrove wandern die Kinder weiter.",
+        "sets_flags": [
+          "epilogue8_seen"
+        ],
+        "choices": [
+          {
+            "text": "Es tut mir leid.",
+            "next": "hub"
+          }
+        ]
+      },
+      "brief_09": {
+        "text": "Marlowe steht am Fenster und winkt dich heran, ohne sich umzudrehen. „Siehst du den da? Neben dem Kirchturm.“\n\nEin Stern. Mitten am Tag.\n\n„Professor Starling von der Sternwarte ist seit drei Nächten verschwunden. Price glaubt an eine Entführung.“ Sie dreht sich um und legt einen Umschlag in ihre Schublade. „Und das kam heute für Price. Ohne Absender. Es geht um dich.“",
+        "sets_flags": [
+          "briefed_09",
+          "travel_sternwarte"
+        ],
+        "start_quests": [
+          "case_09"
+        ],
+        "gives_clues": [
+          "police_star",
+          "police_starling"
+        ],
+        "scene": "brief",
+        "choices": [
+          {
+            "text": "Was steht in dem Brief?",
+            "next": "letters9"
+          },
+          {
+            "text": "Ich fahre zur Sternwarte.",
+            "next": "hub"
+          }
+        ]
+      },
+      "letters9": {
+        "text": "Marlowe zieht die Schublade wieder auf und liest vor, ohne dich anzusehen.",
+        "gives_clues": [
+          "marlowe_letters"
+        ],
+        "choices": [
+          {
+            "text": "Das ist eine Falle.",
+            "next": "letters9b"
+          }
+        ]
+      },
+      "letters9b": {
+        "text": "„Vermutlich. Aber Price zählt die Briefe, und Price kann zählen. Finde heraus, wer sie schreibt, bevor er es tut.“",
+        "choices": [
+          {
+            "text": "Verstanden.",
+            "next": "hub"
+          }
+        ]
+      },
+      "accuse9": {
+        "text": "Marlowe schließt die Tür. „Price hat heute einen Haftbefehl beantragt. Gegen dich. Ich habe ihn bis morgen früh liegen lassen.“ Sie setzt sich. „Also. Wer steckt hinter allem?“",
+        "choices": [
+          {
+            "text": "Miriam Vey. Der Chor hat nie aufgehört.",
+            "next": "vey9",
+            "hide_if_flags": [
+              "vey_arrested"
+            ]
+          },
+          {
+            "text": "Professor Starling. Jeder Fall war eine Ernte für seinen Stern, und in der Neumondnacht holt er ihn herunter.",
+            "next": [
+              {
+                "node": "showdown9",
+                "requires_certain": [
+                  "d9_ernte",
+                  "d9_stern"
+                ]
+              },
+              {
+                "node": "unsure9"
+              }
+            ],
+            "requires_conclusions": [
+              "d9_ernte",
+              "d9_stern"
+            ]
+          },
+          {
+            "text": "Starling. Lass die Sternwarte stürmen.",
+            "next": "early9",
+            "requires_conclusions": [
+              "d9_ernte"
+            ]
+          },
+          {
+            "text": "Noch nicht.",
+            "next": "hub"
+          }
+        ]
+      },
+      "unsure9": {
+        "text": "„Ein Professor, der Sterne erntet.“ Marlowe reibt sich die Augen. „Wenn ich damit zum Polizeipräsidenten gehe, verhaftet er uns beide. Zwei Quellen für die Ernte, zwei für die Nacht. Dann gehe ich mit.“",
+        "choices": [
+          {
+            "text": "Ich hole sie.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early9": {
+        "text": "„Dann schicke ich Price hin, noch heute. Aber wenn der Professor nicht da ist, steht Price morgen mit leeren Händen da. Und dich kennt er schon.“",
+        "choices": [
+          {
+            "text": "Schick ihn.",
+            "next": "early9_go"
+          },
+          {
+            "text": "Ich suche weiter.",
+            "next": "hub"
+          }
+        ]
+      },
+      "early9_go": {
+        "text": "Marlowe klingelt nach Price.",
+        "ending": "c9_early",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "vey9": {
+        "text": "Marlowe sieht dich lange an. Dann unterschreibt sie eine Fahndung.",
+        "ending": "c9_vey",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "showdown9": {
+        "text": "Marlowe nimmt ihren Mantel vom Haken und hängt ihn wieder hin. „Ich kann nicht mitkommen. Wenn ich jetzt gehe, schickt Price mir jemanden hinterher.“\n\n„Bis die Sonne aufgeht, bist du mein Ermittler. Fahr zur Sternwarte. Ich halte Price auf, so lange ich kann.“",
+        "sets_flags": [
+          "case_09_showdown"
+        ],
+        "honor": 3,
+        "honor_reason": "Den Drahtzieher erkannt",
+        "choices": [
+          {
+            "text": "Zur Sternwarte."
+          }
+        ]
+      },
+      "farewell9": {
+        "text": "Marlowe sieht von ihren Akten auf und erschrickt nicht einmal. „Du dürftest gar nicht hier sein. Price hängt dein Gesicht an jede Laterne.“\n\nSie schiebt dir eine Tasse Tee hin. „Trink aus und geh durch den Hof. Und schreib mir aus Wexmoor. Ohne Absender.“\n\n(Ende von Kapitel 1. Kettlegate bleibt offen für Nebenaufträge.)",
+        "sets_flags": [
+          "farewell9_seen"
+        ],
+        "choices": [
+          {
+            "text": "Danke. Für alles.",
+            "next": "hub"
+          }
+        ]
+      },
+      "nan_reminder": {
+        "text": "Marlowe sieht nicht von der Akte auf. „Thorne ist abgeheftet. Und du stehst hier herum.\n\nDie kleine Kettle vom Nachtmarkt hat heute wieder nach dir gefragt. Zum dritten Mal. Waisenkinder, die nachts herumlaufen, ein Junge, der fehlt. Ich habe keinen Constable dafür übrig, und Price lacht sie aus.\n\nGeh zum Nachtmarkt und hör dir an, was sie zu sagen hat. Von mir bekommst du den nächsten Fall erst, wenn das erledigt ist.“",
+        "sets_flags": [
+          "nan_reminder_seen"
+        ],
+        "choices": [
+          {
+            "text": "Ich gehe zu Nan.",
+            "next": "hub"
+          },
+          {
+            "text": "Was weiß sie denn?",
+            "next": "nan_reminder2"
+          }
+        ]
+      },
+      "nan_reminder2": {
+        "text": "„Dass die Kinder aus St. Brigid in Ashgrove barfuß am Kanal stehen, mitten in der Nacht, mit offenen Augen. Mehr hat sie mir nicht gesagt. Sie redet nur mit dir.“\n\n(Fall 8 beginnt bei Nan Kettle am Nachtmarkt, nicht im Revier.)",
+        "choices": [
+          {
+            "text": "Ich gehe zu Nan.",
+            "next": "hub"
+          }
+        ]
+      }
+    }
+  },
+  "pimm": {
+    "start": [
+      {
+        "node": "returned",
+        "requires_flags": [
+          "file_returned"
+        ]
+      },
+      {
+        "node": "return",
+        "requires_flags": [
+          "has_file_47"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Archiv. Bitte nichts anfassen, was du nicht anfassen darfst.",
+        "choices": [
+          {
+            "text": "Was darf ich denn anfassen?",
+            "next": "rules"
+          },
+          {
+            "text": "Du wirkst besorgt.",
+            "next": "lost",
+            "hide_if_quests": [
+              "lost_file"
+            ]
+          },
+          {
+            "text": "Kann man prüfen, wo Holt nachts war?",
+            "next": "ledger",
+            "requires_any_clues": [
+              "planted_note",
+              "rook_holt"
+            ],
+            "hide_if_clues": [
+              "pimm_ledger"
+            ]
+          },
+          {
+            "text": "Was raschelt da hinten?",
+            "next": "rats",
+            "hide_if_quests": [
+              "archive_rats"
+            ]
+          },
+          {
+            "text": "Die Ratten sind fort.",
+            "next": "rats_done",
+            "requires_flags": [
+              "rats_defeated"
+            ],
+            "hide_if_flags": [
+              "rats_reported"
+            ]
+          },
+          {
+            "text": "Fehlt im Archiv noch etwas?",
+            "next": "hymnal",
+            "requires_quests_done": [
+              "case_03"
+            ],
+            "hide_if_quests": [
+              "lost_hymnal"
+            ]
+          },
+          {
+            "text": "Hier ist das Gesangbuch.",
+            "next": [
+              {
+                "node": "hymnal_back_read",
+                "requires_flags": [
+                  "hymnal_opened"
+                ]
+              },
+              {
+                "node": "hymnal_back"
+              }
+            ],
+            "requires_items": [
+              "verlorenes_gesangbuch"
+            ]
+          },
+          {
+            "text": "Auf Wiedersehen."
+          }
+        ]
+      },
+      "rules": {
+        "text": "Die Schränke links öffnen sich nach Rang. Unglücksakten ab Rang Ermittler, die versiegelten ab Vertrauter des Reviers. Vorschrift ist Vorschrift.",
+        "choices": [
+          {
+            "text": "Verstehe.",
+            "next": "start"
+          }
+        ]
+      },
+      "lost": {
+        "text": "Akte 47 fehlt. Irgendein Constable hat sie mitgenommen und nie zurückgebracht. Wenn du sie findest, lege ich beim Revier ein gutes Wort für dich ein.",
+        "start_quests": [
+          "lost_file"
+        ],
+        "choices": [
+          {
+            "text": "Ich halte die Augen offen.",
+            "next": "start"
+          }
+        ]
+      },
+      "return": {
+        "text": "Akte 47! Wo war sie? ... Bei Price. Natürlich.\n\nDanke. Das werde ich nicht vergessen.",
+        "sets_flags": [
+          "file_returned"
+        ],
+        "complete_quests": [
+          "lost_file"
+        ],
+        "gives_clues": [
+          "file_47"
+        ],
+        "choices": [
+          {
+            "text": "Was steht eigentlich drin?",
+            "next": "content"
+          }
+        ]
+      },
+      "content": {
+        "text": "Verschwundene Lampenanzünder. Drei in zwölf Jahren, alle im Herbst, alle am Kanal. Niemand hat je eine Verbindung gezogen. Vielleicht wollte das auch niemand.",
+        "choices": [
+          {
+            "text": "Interessant.",
+            "next": "start"
+          }
+        ]
+      },
+      "returned": {
+        "text": "Ah, mein Lieblingsermittler. Was kann ich tun?",
+        "choices": [
+          {
+            "text": "Was darf ich anfassen?",
+            "next": "rules"
+          },
+          {
+            "text": "Kann man prüfen, wo Holt nachts war?",
+            "next": "ledger",
+            "requires_any_clues": [
+              "planted_note",
+              "rook_holt"
+            ],
+            "hide_if_clues": [
+              "pimm_ledger"
+            ]
+          },
+          {
+            "text": "Was raschelt da hinten?",
+            "next": "rats",
+            "hide_if_quests": [
+              "archive_rats"
+            ]
+          },
+          {
+            "text": "Die Ratten sind fort.",
+            "next": "rats_done",
+            "requires_flags": [
+              "rats_defeated"
+            ],
+            "hide_if_flags": [
+              "rats_reported"
+            ]
+          },
+          {
+            "text": "Fehlt im Archiv noch etwas?",
+            "next": "hymnal",
+            "requires_quests_done": [
+              "case_03"
+            ],
+            "hide_if_quests": [
+              "lost_hymnal"
+            ]
+          },
+          {
+            "text": "Hier ist das Gesangbuch.",
+            "next": [
+              {
+                "node": "hymnal_back_read",
+                "requires_flags": [
+                  "hymnal_opened"
+                ]
+              },
+              {
+                "node": "hymnal_back"
+              }
+            ],
+            "requires_items": [
+              "verlorenes_gesangbuch"
+            ]
+          },
+          {
+            "text": "Nichts, danke."
+          }
+        ]
+      },
+      "ledger": {
+        "text": "Holt? Seine Frau liegt im Hospital. Das Revier zeichnet die Besucherbücher gegen, Vorschrift. Moment ...\n\nHier. Beide Nächte. Bis zum Morgen. Unterschrieben von der Oberschwester. Wer behauptet etwas anderes?",
+        "gives_clues": [
+          "pimm_ledger"
+        ],
+        "choices": [
+          {
+            "text": "Niemand mehr.",
+            "next": "start"
+          }
+        ]
+      },
+      "rats": {
+        "text": "Ratten! Seit einer Woche. Sie fressen ausgerechnet die Unglücksakten. Nur die. Als hätte ihnen jemand gesagt, welche.\n\nWenn du keine Angst vor Ungeziefer hast: hinten links, hinter dem letzten Regal.",
+        "start_quests": [
+          "archive_rats"
+        ],
+        "choices": [
+          {
+            "text": "Ich sehe nach.",
+            "next": "start"
+          }
+        ]
+      },
+      "rats_done": {
+        "text": "Eine Ratte mit einem eingebrannten Auge? ... Ich will es gar nicht wissen. Danke. Nimm das, mein Vater schwor darauf.",
+        "sets_flags": [
+          "rats_reported"
+        ],
+        "choices": [
+          {
+            "text": "Gern geschehen.",
+            "next": "start"
+          }
+        ],
+        "complete_quests": [
+          "archive_rats"
+        ]
+      },
+      "hymnal": {
+        "text": "Sie senkt die Stimme. „Das Gesangbuch des Hospitalchors. Beschlagnahmt in St. Ebba, Asservat Nummer 112. Letzte Woche war das Fach leer, und das Siegel lag auf dem Boden.\n\nRook hat es nicht genommen, der sitzt. Aber eine Marktfrau sagt, Mr. Quill hat so ein Buch in der Vitrine. Hol es zurück, bitte. Und schlag es nicht auf. Ich meine das ernst.“",
+        "start_quests": [
+          "lost_hymnal"
+        ],
+        "choices": [
+          {
+            "text": "Ich gehe zu Quill.",
+            "next": [
+              {
+                "node": "returned",
+                "requires_flags": [
+                  "file_returned"
+                ]
+              },
+              {
+                "node": "start"
+              }
+            ]
+          }
+        ]
+      },
+      "hymnal_back": {
+        "text": "Miss Pimm nimmt das Buch mit zwei Fingern, als wäre es nass, und schließt es in eine Kassette aus Blei. „Ungeöffnet. Gut. Manche Dinge sollen einfach im Regal bleiben.“",
+        "takes_items": {
+          "verlorenes_gesangbuch": 1
+        },
+        "sets_flags": [
+          "hymnal_returned"
+        ],
+        "complete_quests": [
+          "lost_hymnal"
+        ],
+        "choices": [
+          {
+            "text": "Gern geschehen."
+          }
+        ]
+      },
+      "hymnal_back_read": {
+        "text": "Sie riecht an den Seiten und verzieht das Gesicht. „Du hast es aufgeschlagen. Das sieht man dir an, du summst.“ Sie schließt es in eine Kassette aus Blei. „Wenn du nachts Musik hörst, die sonst niemand hört, komm zu mir. Nicht zu Marlowe. Zu mir.“",
+        "takes_items": {
+          "verlorenes_gesangbuch": 1
+        },
+        "sets_flags": [
+          "hymnal_returned"
+        ],
+        "complete_quests": [
+          "lost_hymnal"
+        ],
+        "choices": [
+          {
+            "text": "Ich merke es mir."
+          }
+        ]
+      }
+    }
+  },
+  "holt": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Sergeant Holt, Wachhabender. Was gibt's?",
+        "choices": [
+          {
+            "text": "Wie bekomme ich hier Ansehen?",
+            "next": "honor"
+          },
+          {
+            "text": "Hast du einen Tipp für mich?",
+            "next": "tip"
+          },
+          {
+            "text": "Wie gut kennst du Constable Rook?",
+            "next": "rook",
+            "requires_clues": [
+              "cell_sigil"
+            ]
+          },
+          {
+            "text": "Kannst du mir beibringen, mich zu verteidigen?",
+            "next": "spar_intro",
+            "hide_if_flags": [
+              "won_sparring"
+            ]
+          },
+          {
+            "text": "Noch eine Runde Übungskampf?",
+            "next": "spar_again",
+            "requires_flags": [
+              "won_sparring"
+            ]
+          },
+          {
+            "text": "Steht mir eine Dienstausrüstung zu?",
+            "next": "gear",
+            "requires_honor": 20,
+            "hide_if_flags": [
+              "got_gear"
+            ]
+          },
+          {
+            "text": "Was weißt du über Rooks Herkunft?",
+            "next": "rook3",
+            "requires_quests_active": [
+              "case_03"
+            ],
+            "hide_if_clues": [
+              "holt_rook"
+            ]
+          },
+          {
+            "text": "Ich weiß, dass du in den Nächten im Hospital warst.",
+            "next": "holt_clear",
+            "requires_clues": [
+              "pimm_ledger"
+            ],
+            "hide_if_flags": [
+              "rook_lore"
+            ]
+          },
+          {
+            "text": "Barnaby ist unschuldig. Lass ihn frei.",
+            "next": "barnaby",
+            "requires_likely": [
+              "barnaby_innocent"
+            ],
+            "requires_quests_active": [
+              "barnaby_case"
+            ],
+            "hide_if_flags": [
+              "barnaby_free"
+            ]
+          },
+          {
+            "text": "Marktwart Grimes kassiert am Altmarkt Schutzgeld.",
+            "next": "grimes",
+            "requires_likely": [
+              "grimes_bribes"
+            ],
+            "requires_quests_active": [
+              "greta_stall"
+            ],
+            "requires_honor": 20
+          },
+          {
+            "text": "Ich will doch noch mit dir trainieren.",
+            "next": "training_go_fall",
+            "requires_flags": [
+              "training_abgelehnt"
+            ],
+            "hide_if_flags": [
+              "training_done"
+            ]
+          },
+          {
+            "text": "Bis später."
+          }
+        ],
+        "text_wieder": "Holt sieht von der Wachliste auf. „Ah, du. Was gibt's?“"
+      },
+      "honor": {
+        "text": "Fälle lösen. Gauner stellen. Nicht lügen und keinen Falschen beschuldigen. Wer oben steht, sieht mehr Akten und bekommt mehr Antworten. Lies die Dienstvorschriften da hinten am Regal.",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "tip": {
+        "hint": true,
+        "text": "Holt lehnt sich zurück. „Dann der Reihe nach.“",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "rook": {
+        "text": "Rook? Neu hier. Kam vor einem halben Jahr aus der alten Kapellengemeinde von St. Ebba. Fleißig, immer als Erster da und als Letzter weg. Wieso fragst du?",
+        "choices": [
+          {
+            "text": "Nur so.",
+            "next": "start"
+          }
+        ],
+        "gives_clues": [
+          "holt_rook"
+        ]
+      },
+      "spar_intro": {
+        "text": "Verteidigen? In Kettlegate? Kluger Gedanke. Hör zu:\n\nWenn einer ausholt, siehst du einen Ring auf dich zukommen. Leertaste, und du weichst aus. Das klappt fast immer. F, und du parierst. Das ist schwerer, das Fenster ist eng. Aber wer pariert, sammelt Konzentration und schlägt sofort zurück. Wer alle Schläge pariert, setzt zum Gegenschlag an.\n\nUnd wenn du selbst zuschlägst: im richtigen Moment drücken, dann trifft es richtig. Konzentration brauchst du für Fertigkeiten. Zeig mal.",
+        "choices": [
+          {
+            "text": "Auf geht's.",
+            "next": "spar_go"
+          },
+          {
+            "text": "Ein andermal.",
+            "next": "start"
+          }
+        ]
+      },
+      "spar_go": {
+        "text": "Holt stellt sich breitbeinig hin. „Keine Sorge, ich halte mich zurück.“",
+        "combat": "sparring",
+        "choices": [
+          {
+            "text": "(Kampf beginnen)"
+          }
+        ]
+      },
+      "spar_again": {
+        "text": "Immer gern. Die Knochen werden nicht jünger, aber meine Fäuste schon gar nicht.",
+        "choices": [
+          {
+            "text": "Los.",
+            "next": "spar_go"
+          },
+          {
+            "text": "Lieber nicht.",
+            "next": "start"
+          }
+        ]
+      },
+      "gear": {
+        "text": "Hilfsermittler, ja? Dann steht dir ein Schlagstock zu. Und ein Verband, falls du ihn ins Gesicht bekommst. Unterschreib hier.",
+        "gives_items": {
+          "schlagstock": 1,
+          "verband": 1
+        },
+        "sets_flags": [
+          "got_gear"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Sergeant.",
+            "next": "start"
+          }
+        ]
+      },
+      "rook3": {
+        "text": "Rook? Kam vor einem halben Jahr aus der alten Kapellengemeinde von St. Ebba. Hat mal erzählt, er habe als Junge im Chor gesungen. Wieso?",
+        "gives_clues": [
+          "holt_rook"
+        ],
+        "choices": [
+          {
+            "text": "Nur so.",
+            "next": "start"
+          }
+        ]
+      },
+      "holt_clear": {
+        "text": "Holt reibt sich die Augen. „Jemand wollte mir das anhängen, was? Meine Frau liegt im Sterben, und irgendein Schwein schreibt Zettel in meinem Namen.“\n\n„Hör zu: Wenn es Rook ist ... Ich hab ihn trainiert. Nach dem dritten Schlag lässt er die Deckung fallen. Immer. Merk dir das.“",
+        "sets_flags": [
+          "rook_lore"
+        ],
+        "honor": 2,
+        "honor_reason": "Holt vertraut dir",
+        "choices": [
+          {
+            "text": "Danke, Sergeant.",
+            "next": "start"
+          }
+        ]
+      },
+      "barnaby": {
+        "text": "Holt liest die Notizen zweimal. „Rooks Bericht. Natürlich.“ Er nimmt den Schlüsselbund vom Haken. „Barnaby! Raus mit dir. Und lass dich nicht wieder erwischen, wobei auch immer.“",
+        "sets_flags": [
+          "barnaby_free"
+        ],
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ],
+        "complete_quests": [
+          "barnaby_case"
+        ]
+      },
+      "grimes": {
+        "text": "Holt liest deine Notizen zweimal. Dann steht er auf und nimmt seinen Helm vom Haken.\n\n„Grimes. Ich hab’s immer geahnt und nie beweisen können.“\n\nAm Abend hat der Altmarkt einen neuen Marktwart, und Greta bekommt ihren Stand umsonst.",
+        "sets_flags": [
+          "grimes_gone",
+          "greta_stall_open"
+        ],
+        "complete_quests": [
+          "greta_stall"
+        ],
+        "honor": 3,
+        "honor_reason": "Einen korrupten Constable gemeldet",
+        "choices": [
+          {
+            "text": "Danke, Sergeant.",
+            "next": "start"
+          }
+        ]
+      },
+      "training_start": {
+        "text": "Ein breiter Mann in Uniform stellt sich dir in den Weg. „Sergeant Holt, Wachhabender. Du bist der Neue? Bevor du zur Inspektorin gehst, komm mit mir auf die Matte. Hier draußen hat jeder ein Messer, und ich schicke niemanden raus, der sich nicht wehren kann.“\n\n„Ich sag dir jeden Schritt an: zuschlagen, ausweichen, parieren, Fertigkeiten, Gegenstände. Oben im Kampf steht immer, was gerade dran ist.“",
+        "choices": [
+          {
+            "text": "Dann los.",
+            "next": "training_go"
+          }
+        ]
+      },
+      "training_go": {
+        "text": "Holt wirft dir einen Verband zu. „Den brauchst du gleich. Fang an, wann du willst.“",
+        "gives_items": {
+          "verband": 1
+        },
+        "combat": "holt_training",
+        "choices": [
+          {
+            "text": "(Übungskampf beginnen)"
+          }
+        ]
+      },
+      "training_nach": {
+        "text": "Holt klopft sich den Staub von der Hose. „Drei Dinge noch, dann lass ich dich zu Marlowe.“\n\n„Erstens: Halt die Augen offen. Mit Q schaust du genauer hin. Manche nennen das Geistsicht: Du siehst Spuren, die sonst keiner sieht, und um manche Leute ein Schimmern. Das zehrt an den Nerven, also nicht zu lange.“\n\n„Zweitens: Alles, was du findest und hörst, landet in deinem Notizbuch (J). Dort verknüpfst du Hinweise, bis ein Verdacht steht, und erst dann klagst du jemanden an. Wer den Falschen beschuldigt, verliert Ansehen.“",
+        "choices": [
+          {
+            "text": "Und drittens?",
+            "next": "training_nach2"
+          }
+        ]
+      },
+      "training_nach2": {
+        "text": "„Drittens, und das bleibt unter uns: In dieser Stadt trinken manche Leute Tränke, die sie verändern. Die nennen sich Beyonder. Wer so einen Trank trinkt, muss ihn verdauen, indem er so handelt, wie es sein Pfad verlangt. Sonst frisst ihn die Unruhe auf. Wenn dir jemals einer so ein Fläschchen anbietet: Erst lesen, dann trinken.“",
+        "sets_flags": [
+          "training_nach"
+        ],
+        "choices": [
+          {
+            "text": "Und wie wird man so einer?",
+            "next": "training_pfade"
+          }
+        ]
+      },
+      "training_pfade": {
+        "text": "„Wie man stärker wird? Ich hab’s nur von anderen, aber es heißt, es gibt zehn Pfade. Jeder hat seinen eigenen Grundsatz: Der eine kämpft, der andere täuscht, der dritte redet mit den Toten. Du suchst dir einen aus und bleibst dabei. Wer zwei mischt, verliert den Verstand.“\n\n„Der erste Trank macht dich zur Sequenz 9. Für jeden weiteren brauchst du eine Formel und die Zutaten, und trinken darfst du ihn erst, wenn der alte verdaut ist. Je kleiner die Zahl, desto stärker bist du.“",
+        "choices": [
+          {
+            "text": "Und wo krieg ich so was?",
+            "next": "training_nach3",
+            "hide_if_flags": [
+              "einstieg_fall"
+            ]
+          },
+          {
+            "text": "Und wo krieg ich so was?",
+            "next": "training_nach_fall2",
+            "requires_flags": [
+              "einstieg_fall"
+            ]
+          }
+        ]
+      },
+      "training_nach3": {
+        "text": "„Verbände, Riechsalz und Bannsalz kriegst du auf dem Nachtmarkt unter der Krähenbrücke. Da gibt’s auch die Fläschchen, von denen ich rede, und Leute, die sie dir erklären. Von mir hast du das nicht.“\n\n„Und jetzt ab zu Inspektorin Marlowe, Büro hinten rechts. Wenn du wieder üben willst, ich steh hier.“",
+        "choices": [
+          {
+            "text": "Danke, Sergeant."
+          }
+        ]
+      },
+      "training_gefahr": {
+        "text": "Schritte hinter dir, schwer und eilig. Sergeant Holt, der Wachhabende aus dem Revier, holt dich ein und ringt nach Luft.\n\n„Marlowe schickt mich. Wenn da draußen wirklich was im Nebel lauert, gehst du da nicht ungeübt rein. Ich hab noch keinen verloren, der sich wehren konnte, und mit dir fang ich nicht an.“\n\n„Fünf Minuten, hier und jetzt. Ich sag dir jeden Schritt an: zuschlagen, ausweichen, parieren, Fertigkeiten, Gegenstände. Oben im Kampf steht immer, was gerade dran ist.“",
+        "choices": [
+          {
+            "text": "Dann los.",
+            "next": "training_go_fall"
+          }
+        ]
+      },
+      "training_vorher": {
+        "text": "Holt packt dich am Ärmel, bevor du losgehst. „Langsam. Du willst dich mit was prügeln und hast noch nie mit mir geübt?“\n\n„Ich hab noch keinen verloren, der sich wehren konnte, und mit dir fang ich nicht an. Fünf Minuten, hier und jetzt. Ich sag dir jeden Schritt an: zuschlagen, ausweichen, parieren, Fertigkeiten, Gegenstände. Danach kannst du es noch mal versuchen.“",
+        "choices": [
+          {
+            "text": "Dann los.",
+            "next": "training_go_fall"
+          }
+        ]
+      },
+      "training_go_fall": {
+        "text": "Holt wirft dir einen Verband zu. „Den brauchst du gleich. Fang an, wann du willst.“",
+        "gives_items": {
+          "verband": 1
+        },
+        "combat": "holt_training",
+        "choices": [
+          {
+            "text": "(Übungskampf beginnen)"
+          }
+        ]
+      },
+      "training_ausgang": {
+        "text": "Sergeant Holt, der Wachhabende, stellt sich dir in den Weg, bevor du die Tür erreichst. „Moment. Du willst da raus? Da draußen wird es gefährlich: Nebel, Messer, und manchmal Schlimmeres. Ich schicke ungern jemanden auf die Straße, der sich nicht wehren kann.“\n\n„Wie wär’s vorher mit einer Runde Training mit mir? Fünf Minuten, hier und jetzt. Ich sag dir jeden Schritt an: zuschlagen, ausweichen, parieren, Fertigkeiten, Gegenstände.“",
+        "texte": [
+          {
+            "requires_flags": [
+              "rats_defeated"
+            ],
+            "text": "Sergeant Holt, der Wachhabende, stellt sich dir in den Weg, bevor du die Tür erreichst. „Moment. Pimm sagt, du hast ihr die Ratten aus dem Archiv gejagt. Nicht schlecht. Aber da draußen wird es gefährlich, und ein Kerl mit Messer ist was anderes als Ungeziefer.“\n\n„Wie wär’s vorher mit einer Runde Training mit mir? Fünf Minuten, hier und jetzt. Ich sag dir jeden Schritt an: zuschlagen, ausweichen, parieren, Fertigkeiten, Gegenstände.“"
+          }
+        ],
+        "choices": [
+          {
+            "text": "Ja, gern.",
+            "next": "training_go_fall"
+          },
+          {
+            "text": "Nein, ich bin schon geübt.",
+            "next": "training_ausgang_nein"
+          }
+        ]
+      },
+      "training_ausgang_nein": {
+        "text": "Holt mustert dich einen Moment, dann tritt er beiseite. „Wie du meinst. Verbände und Riechsalz gibt’s auf dem Nachtmarkt unter der Krähenbrücke, falls doch mal was schiefgeht.“\n\n„Und wenn du’s dir anders überlegst: Ich steh hier.“",
+        "sets_flags": [
+          "training_abgelehnt"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Sergeant."
+          }
+        ]
+      },
+      "training_nach_fall": {
+        "text": "Holt klopft sich den Staub von der Hose. „Gut. Eins noch, und das bleibt unter uns.“\n\n„In dieser Stadt trinken manche Leute Tränke, die sie verändern. Die nennen sich Beyonder. Wer so einen Trank trinkt, muss ihn verdauen, indem er so handelt, wie es sein Pfad verlangt. Sonst frisst ihn die Unruhe auf. Wenn dir jemals einer so ein Fläschchen anbietet: Erst lesen, dann trinken.“",
+        "sets_flags": [
+          "training_nach"
+        ],
+        "choices": [
+          {
+            "text": "Und wie wird man so einer?",
+            "next": "training_pfade"
+          }
+        ]
+      },
+      "training_nach_fall2": {
+        "text": "„Verbände, Riechsalz und Bannsalz kriegst du auf dem Nachtmarkt unter der Krähenbrücke. Da gibt’s auch die Fläschchen, von denen ich rede. Von mir hast du das nicht. Und jetzt zurück an deinen Fall. Wenn du üben willst, ich steh im Revier.“",
+        "choices": [
+          {
+            "text": "Danke, Sergeant."
+          }
+        ]
+      }
+    }
+  },
+  "rook": {
+    "start": [
+      {
+        "node": "case3",
+        "requires_quests_active": [
+          "case_03"
+        ]
+      },
+      {
+        "node": "case2",
+        "requires_quests_active": [
+          "case_02"
+        ]
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Constable Rook. Du bist der neue Ermittler? Viel Glück. Hier glaubt einem keiner was.",
+        "choices": [
+          {
+            "text": "Danke."
+          }
+        ],
+        "text_wieder": "Rook nickt dir zu. „Immer noch dran? Viel Glück.“"
+      },
+      "case2": {
+        "text": "Wegen der kleinen Marsh? Ausgerissen, ganz sicher. Die wollte schon immer weg aus Kettlegate. Ich würde da keine Zeit verschwenden.",
+        "gives_clues": [
+          "rook_runaway"
+        ],
+        "choices": [
+          {
+            "text": "Und der Küster von St. Ebba?",
+            "next": "anselm"
+          },
+          {
+            "text": "Danke."
+          }
+        ]
+      },
+      "anselm": {
+        "text": "Der? Würde mich nicht wundern, wenn der Gräber plündert. Merkwürdiger Kauz. Lebt ganz allein in der Ruine.",
+        "gives_clues": [
+          "rook_anselm"
+        ],
+        "choices": [
+          {
+            "text": "Ich behalte es im Kopf."
+          }
+        ]
+      },
+      "case3": {
+        "text": "Rook sieht sich um, dann senkt er die Stimme. „Du suchst den, der Vey hilft, oder? Ich ... ich hab was gesehen.“",
+        "choices": [
+          {
+            "text": "Was hast du gesehen?",
+            "next": "case3_holt",
+            "hide_if_clues": [
+              "rook_holt"
+            ]
+          },
+          {
+            "text": "Wo warst du in den Nächten, als Hester verschwand?",
+            "next": "case3_nights",
+            "requires_any_clues": [
+              "duty_roster",
+              "price_rook"
+            ]
+          },
+          {
+            "text": "Später."
+          }
+        ]
+      },
+      "case3_holt": {
+        "text": "Holt. Ich hab ihn nachts im Keller gesehen, mit einem Brief. Sag's keinem, er ist mein Vorgesetzter.",
+        "gives_clues": [
+          "rook_holt"
+        ],
+        "choices": [
+          {
+            "text": "Ich behalte es für mich.",
+            "next": "case3"
+          }
+        ]
+      },
+      "case3_nights": {
+        "text": "Auf Wache, natürlich. In Ashgrove.\n\nRook lächelt. Seine Hand zuckt dabei zur Brusttasche, als wollte er etwas verstecken.",
+        "choices": [
+          {
+            "text": "Natürlich.",
+            "next": "case3"
+          }
+        ]
+      }
+    }
+  },
+  "barnaby": {
+    "start": [
+      {
+        "node": "proud",
+        "requires_honor": 35
+      },
+      {
+        "node": "start"
+      }
+    ],
+    "nodes": {
+      "start": {
+        "text": "Psst. Du. Du bist kein richtiger Bulle, oder? Mit dir kann man reden.",
+        "choices": [
+          {
+            "text": "Warum flüsterst du?",
+            "next": "knock",
+            "hide_if_quests": [
+              "cell_knock"
+            ]
+          },
+          {
+            "text": "Kennst du den Totengräber Moll?",
+            "next": "moll",
+            "requires_quests_active": [
+              "case_02"
+            ],
+            "hide_if_clues": [
+              "barnaby_silver"
+            ]
+          },
+          {
+            "text": "Warum sitzt du eigentlich?",
+            "next": "why",
+            "hide_if_quests": [
+              "barnaby_case"
+            ]
+          },
+          {
+            "text": "Hast du den gesehen, der klopft?",
+            "next": "saw",
+            "requires_flags": [
+              "briefed_03"
+            ],
+            "hide_if_clues": [
+              "barnaby_saw"
+            ]
+          },
+          {
+            "text": "Bis dann."
+          }
+        ],
+        "text_wieder": "Psst. Du schon wieder. Gut. Mit dir kann man reden."
+      },
+      "knock": {
+        "text": "Jede Nacht klopft es. Dreimal. An den Gittern. Und wenn ich hinsehe, ist keiner da. Nur so 'ne Kälte, die dir in die Knochen kriecht.",
+        "start_quests": [
+          "cell_knock"
+        ],
+        "choices": [
+          {
+            "text": "Ich sehe mir das an.",
+            "next": "start"
+          }
+        ]
+      },
+      "moll": {
+        "text": "Moll? Hat mir beim Würfeln letzte Woche in Silber bezahlt. Silber mit so 'nem komischen Auge drauf. Ein Totengräber mit Silber, ich bitte dich.",
+        "gives_clues": [
+          "barnaby_silver"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Barnaby.",
+            "next": "start"
+          }
+        ]
+      },
+      "proud": {
+        "text": "Ah, der feine Herr Ermittler. Jetzt, wo die Bullen dich mögen, red ich nicht mehr mit dir.",
+        "choices": [
+          {
+            "text": "Was ist mit dem Klopfen?",
+            "next": "knock",
+            "hide_if_quests": [
+              "cell_knock"
+            ]
+          },
+          {
+            "text": "Kennst du Moll?",
+            "next": "moll_refuse",
+            "requires_quests_active": [
+              "case_02"
+            ],
+            "hide_if_clues": [
+              "barnaby_silver"
+            ]
+          },
+          {
+            "text": "Warum sitzt du eigentlich?",
+            "next": "why",
+            "hide_if_quests": [
+              "barnaby_case"
+            ]
+          },
+          {
+            "text": "Wie du meinst."
+          }
+        ]
+      },
+      "moll_refuse": {
+        "text": "Frag doch deine neuen Freunde mit den Helmen.",
+        "choices": [
+          {
+            "text": "(Hohes Ansehen öffnet nicht jede Tür.)"
+          }
+        ]
+      },
+      "why": {
+        "text": "Silberleuchter aus St. Ebba, sagt der Bericht. Hab ich nie gesehen, die Dinger! Der junge Constable hat mich geschnappt, als ich nachts an der Ruine pinkeln war. Hat mir die Leuchter einfach vor die Füße gelegt.\n\nFrag den Küster. Frag irgendwen. Ich bin vieles, aber kein Kirchendieb.",
+        "gives_clues": [
+          "police_report_barnaby"
+        ],
+        "start_quests": [
+          "barnaby_case"
+        ],
+        "choices": [
+          {
+            "text": "Ich höre mich um.",
+            "next": "start"
+          }
+        ]
+      },
+      "saw": {
+        "text": "Das Klopfen? Das war einer von euch. Junges Gesicht, blonde Haare unter dem Helm. Hat mir zugezwinkert und das Auge in die Gitter geritzt. Derselbe, der mich eingebuchtet hat.",
+        "gives_clues": [
+          "barnaby_saw"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Barnaby.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "elias": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Du hast mich gefunden. Ich ... danke dir. Marlowe lässt mich hier schlafen, bis ich wieder bei Kräften bin.",
+        "choices": [
+          {
+            "text": "Woran erinnerst du dich?",
+            "next": "memory",
+            "requires_quests_active": [
+              "case_02"
+            ],
+            "hide_if_clues": [
+              "song_memory"
+            ]
+          },
+          {
+            "text": "Woran erinnerst du dich?",
+            "next": "memory_early",
+            "hide_if_quests": [
+              "case_02"
+            ]
+          },
+          {
+            "text": "Ich glaube, die gehört dir.",
+            "next": "watch",
+            "requires_items": [
+              "taschenuhr"
+            ],
+            "requires_flags": [
+              "watch_owner_known"
+            ]
+          },
+          {
+            "text": "Ruh dich aus."
+          }
+        ],
+        "text_wieder": "Elias richtet sich auf der Pritsche auf. „Ermittler. Schön, dich zu sehen. Mir geht's jeden Tag ein bisschen besser.“"
+      },
+      "memory": {
+        "text": "Das Lied hat mich bei meinem Namen gerufen, verstehst du? Ich bin einfach losgelaufen. Ins Wasser. Wenn das Lied jetzt jemand anderen ruft ...",
+        "gives_clues": [
+          "song_memory"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Elias.",
+            "next": "start"
+          }
+        ]
+      },
+      "memory_early": {
+        "text": "An ein Lied. Mehr nicht. Frag mich ein andermal, wenn mein Kopf klarer ist.",
+        "choices": [
+          {
+            "text": "Natürlich.",
+            "next": "start"
+          }
+        ]
+      },
+      "watch": {
+        "text": "Elias starrt die Uhr an. Dann lacht er, zum ersten Mal, seit du ihn kennst.\n\n„Gretas Geschenk. Ich musste sie versetzen, als das Geld knapp war. Deshalb hab ich mich auf diese Frau eingelassen, auf Vey ... Danke. Nimm das, mir hilft es nicht mehr.“",
+        "takes_items": {
+          "taschenuhr": 1
+        },
+        "gives_items": {
+          "riechsalz": 1
+        },
+        "sets_flags": [
+          "watch_returned"
+        ],
+        "complete_quests": [
+          "lost_watch"
+        ],
+        "choices": [
+          {
+            "text": "Pass auf dich auf.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "hester_awake": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Hester sitzt aufrecht im Bett, eine Decke um die Schultern. Ihre Augen sind klar. „Du bist der, der mich gefunden hat, oder?“",
+        "choices": [
+          {
+            "text": "Woran erinnerst du dich?",
+            "next": "memory",
+            "hide_if_clues": [
+              "hester_coat"
+            ]
+          },
+          {
+            "text": "Kanntest du den Mann?",
+            "next": "knew",
+            "requires_clues": [
+              "hester_coat"
+            ]
+          },
+          {
+            "text": "Ruh dich aus."
+          }
+        ],
+        "mood": "erleichtert",
+        "text_wieder": "Hester zieht die Decke enger um die Schultern und lächelt schwach. „Du schon wieder. Gut. Dann fühlt sich das hier weniger wie ein Traum an.“"
+      },
+      "memory": {
+        "text": "An das Lied. Und dann an Arme, die mich getragen haben. Ich hab die Messingknöpfe gesehen, so wie bei den Constables. Und er hat mitgesummt. Er kannte das Lied, jede Note.",
+        "gives_clues": [
+          "hester_coat"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Hester.",
+            "next": "start"
+          }
+        ],
+        "mood": "verwirrt"
+      },
+      "knew": {
+        "text": "Ich hab sein Gesicht nicht gesehen. Nur blonde Haare unter dem Helm. Und er roch nach Kerzenwachs.",
+        "choices": [
+          {
+            "text": "Das hilft mir.",
+            "next": "start"
+          }
+        ],
+        "mood": "zaghaft"
+      }
+    }
+  },
+  "fenwick": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Dr. Fenwick, Polizeiarzt. Wenn du nicht blutest, fass dich kurz.",
+        "choices": [
+          {
+            "text": "Was hast du in der Krypta gefunden?",
+            "next": "fibres",
+            "requires_flags": [
+              "briefed_03"
+            ],
+            "hide_if_clues": [
+              "fenwick_fibres"
+            ]
+          },
+          {
+            "text": "Kannst du mich zusammenflicken?",
+            "next": "heal"
+          },
+          {
+            "text": "Dein Tonikum ist berühmt.",
+            "next": "tonic",
+            "hide_if_flags": [
+              "fenwick_tonic"
+            ]
+          },
+          {
+            "text": "Hast du Madame Varenne untersucht?",
+            "next": "throat",
+            "requires_quests_active": [
+              "case_04"
+            ],
+            "hide_if_clues": [
+              "fenwick_throat"
+            ]
+          },
+          {
+            "text": "Auf Wiedersehen."
+          }
+        ],
+        "text_wieder": "Wieder du. Wenn du nicht blutest, fass dich kurz."
+      },
+      "fibres": {
+        "text": "Fasern. Am Kreidekreis in der Krypta. Dunkelblau, dicht gewalkt. So einen Stoff bekommen in Kettlegate nur die Constables. Ich habe es Marlowe gesagt. Sie hat sehr lange geschwiegen.",
+        "gives_clues": [
+          "fenwick_fibres"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Doktor.",
+            "next": "start"
+          }
+        ]
+      },
+      "heal": {
+        "text": "Fenwick tupft, näht und murmelt etwas über Leute, die sich mit Geistern prügeln. „So. Fass nichts Okkultes an, bevor das verheilt ist.“",
+        "heal": "full",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "tonic": {
+        "text": "Berühmt ist übertrieben. Bitter ist es. Hier, eine Flasche. Gegen Kratzer und gegen Kettlegate.",
+        "gives_items": {
+          "tonikum": 1
+        },
+        "sets_flags": [
+          "fenwick_tonic"
+        ],
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "throat": {
+        "text": "Fenwick putzt seine Brille, obwohl sie sauber ist.",
+        "gives_clues": [
+          "fenwick_throat"
+        ],
+        "choices": [
+          {
+            "text": "Danke, Doktor.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  }
+}

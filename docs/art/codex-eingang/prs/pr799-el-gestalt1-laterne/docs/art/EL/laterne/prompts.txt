@@ -1,0 +1,93 @@
+## laterneBattlePrompt
+
+Use case: stylized-concept. Production sprite-sheet redesign for Nebelakten EL, Lantern path, final perfected mythical living form "Das unbequeme Licht".
+The attached triptych is reference only: LEFT is current Sequence 3 (soot, brass and glowing lantern organs, creature proportions and shading fidelity), MIDDLE is Sequence 4 palette, RIGHT is the quiet dark-coated human only for special and defeated poses. Redesign it into Sequence 1, do not merely scale it or put a ring behind the existing sprite.
+
+OUTPUT ONE COMPLETE TRANSPARENT BATTLE SPRITE SHEET. Exactly 6 columns by 6 rows = 36 separate fully contained frames, uniformly sized square cells, zero grid lines, zero labels, no outer canvas margin. Logical canvas 576x576 pixels, each cell 96x96; render at a clear integer multiple if needed, never mix cell sizes. All characters in right-facing 3/4 view and identical identity, every row aligned by its feet. 1px logical transparent cell border. No frame may touch another. Every normal figure ~86 wide including crown and ~92 tall, feet at y94 (logical); do not shrink the human-sized final form to the previous sequence's silhouette. Transparent background throughout.
+
+SUBJECT: A very tall, calm and nearly symmetric LIVING being with recognizable face, torso, two long arms, hands, and two standing feet. Its body is a perfectly still upright amber flame within translucent glass skin whose dark brass rib-bones grow continuously from chest through shoulders into a tall crown/halo. A quiet face with TWO open bright eyes, no mouth roar, no pointed bird beak. Heavy soot-black mantle trails down behind legs, with structured folds. Crown exactly SIX small steady flame tips atop brass-grown ribs. Halo consists of quiet upright light cones held between brass ribs sprouting from upper spine and head; these make an organic tall aureole, visibly joined to shoulder anatomy with overlaps and shading. NOT detached circular frame, NOT wings, not hovering, not an object or lamp post. Tall narrow lower body, large upper aureole. Internal light in chest and face, deep soot-brown and blue-grey shadows for contrast, warm amber and bone-white highlights (#ebcd8d, #bbae95), turquoise only a very fine sparse edge. Patient, merciful, dignified and uncanny. Head plus crown in upper third, feet grounded.
+
+PIXEL STYLE: match reference game's detailed hard-edged pixel art, 1 logical pixel #1a1c2c contour, max32 muted colors, 2-3 shade steps per material, no blur, no smooth gradients, no anti-aliasing, no painterly texture, no anime or chibi. Crisp pixel clusters; never vector shapes. No text, numerals, watermark, numbers, floor scenery, or cast background.
+
+ANIMATION ROWS EXACTLY:
+ROW1 idle, six nearly identical calm standing frames: tiny chest breath and slow change in halo intensity, no flickering flame.
+ROW2 attack1, six phases of one broad quiet rightward arm-and-brass-light-rib sweep: preparation, arm drawn back, held preparation, held preparation, long complete sweep right, recovered calm. Different actual limb poses, not translated clones.
+ROW3 attack2, six phases: chest opens slightly; light channels into the right hand; layered fully shaded amber LIGHT CONE with dark outline grows far RIGHT; broad peak cone near right cell edge; recedes; rest. Light cone grows from anatomy, no flat pasted triangle.
+ROW4 special "Schliessen": frame1 brass halo folds close around body; frame2 almost cocooned; frames3 AND4 visibly a SMALL SIMPLE NORMAL HUMAN in dark long coat with warm core in chest (like right reference, human head, NO huge crown, no halo); frame5 fully unfurls into tall being with a large calm light ring grown from ribs; frame6 settled fully unfolded illuminated ring. Human phase occupies about half height with feet on same baseline.
+ROW5 hurt, six phases: barely affected, slight lean back, core momentarily dim, return to stillness, maintain face and grounded feet.
+ROW6 defeated, six phases: light retracts into chest; six crown flames fade; brass crown ribs crumble to pieces; being lowers; smaller human sinks to knee; LAST frame is plain kneeling HUMAN with bare unadorned head, dark coat, holding a tiny warm light in BOTH hands. NO lying corpse; no crown or aura around final human.
+
+Focus on the beautiful quiet vertical living silhouette and correct 6x6 layout. Every frame separately drawn and complete.
+
+## laterneBattlePrompt2
+
+Edit the attached EL Lantern battle sprite sheet into the FINAL strong upright perfected silhouette while retaining its excellent 6x6 animation storyboard. The second image is the older Sequence3/4 reference, for palette and material ONLY.
+
+CRITICAL SILHOUETTE CHANGE across every mythical-being frame:
+1. Make the being perfectly upright and nearly symmetric: vertical central spine, squared level shoulders, two standing feet. Head and chest face slightly RIGHT in 3/4, but the anatomy is almost front-facing. NO forward hunch or lean. NO long cloak fan trailing to the LEFT. The soot cloak now falls straight down in two roughly balanced vertical columns.
+2. A MUCH LARGER architectural-organic CROWN/AUREOLE fills the TOP HALF of each cell: approximately 82 pixels wide by 44 pixels tall at logical96. Its brass rib bones visibly grow from collarbones, shoulder blades and back of the skull, sweeping UPWARD and inward to form an oval vault with six steady flames at its top. Between ribs are substantial shaded translucent ivory-and-amber light cones. The upper aureole must have substantial solid visual mass, not thin wire outlines, not flat shapes. Dark brass outlines and joints. It is part of the body, NOT a detached round object behind it, not wings. Keep the torso comparatively slim, 32-38 logical px, with open arms dropping on both sides.
+3. Total silhouette in each idle cell about86wide x92tall, opaque body area around4000-4400 pixels of a96x96cell. Use substantial upper crown mass and layered glass ribs, not a wide skirt. This is an upright candle-shaped living flame deity with a large upper organic aureole, not the old leaning lantern-man silhouette.
+4. Face is a smooth living flame with TWO peaceful bright open eyes. No glass lantern box enclosing the face. No hat. Six small flame tips are its anatomical crown. Core strongly amber, face/bone-white highlights. Soot mantle very dark navy-brown.
+5. Body connects continuously from halo to head to long glass/brass ribbed torso to standing legs; all skin/garment materials shaded with 2-3 crisp steps. It is alive, merciful and unsettling.
+
+Preserve the storyboard and improve frame alignment:
+OUTPUT EXACTLY SIX columns and SIX rows, equal-sized96x96 logical cells (576x576logical canvas, can render integer scale), no gap or margin between cells, no borders/text. Each feet baseline y94, clear1px padding, every shape inside its OWN cell. Every figure is entirely drawn. Keep ALL36 frames.
+Row1 six almost motionless breaths, crown pulses.
+Row2 broad calm rightward arm/light-rib strike, real pose changes.
+Row3 layered well-outlined light cone cast from hand far RIGHT, attack effects stop before cell edge.
+Row4 special: crown folds around being in1-2; completely plain small HUMAN dark coat warm chest core in3-4 (no crown, no aureole); full being unfolds with calm large light ring in5-6.
+Row5 restrained hurt leaning back then recovery.
+Row6 crown crumbles and body sinks; last is unmistakably HUMAN kneeling, bare head, holding tiny light in both hands. No lying corpse.
+Special small human frames have normal human proportions and keep same ground line.
+
+Retain game style: hard-edged pixel-art sprite clusters, dark1px #1a1c2coutline, 32muted colors maximum, brass/soot shades, amber #ebcd8d bone #bbae95. No gradients, anti-aliasing, blur, smooth painted details. TURQUOISE at most sparsefineedge. No purewhite. Genuine transparent background, no solidground, no debris specks outside silhouettes, no red/green/blue fringe pixels. No lettering or labels. Main goal: larger upper aureole and genuinely different tall symmetric body silhouette, not enlargement of the prior pose.
+
+## laterneKeyPrompt
+
+Redesign the creature in the attached sheet as ONE SINGLE perfected Lantern mythical sprite, not a sheet. This is a new living final stage, not a person wearing an ornamental circle.
+
+Draw ONE full-body standing sprite in an exact square transparent cell, suitable for logical96x96px, shown enlarged8x. Strong top-heavy crowned silhouette, recognizable body, 3/4 facing RIGHT, with a straight vertical stance.
+Silhouette structure is ESSENTIAL:
+- The upper forty percent is an enormous broad yet upright organic diadem, almost spanning the entire cell width (86 of96logicalpixels). Six thick still cones of amber light arc up from the shoulders and crown of the head, each supported by dark brass rib bones. They form a full oval vault above and beside the head, substantial shaded ivory/amber surfaces, part of the living anatomy, no empty circle background. SIX small steady flames are the tips. Crown top at y2, width from x5 to x90, bottomjoinschest at y44.
+- Below it the standing body is strikingly NARROW: torso, mantle and hips together only28-30logicalpixels wide, straight vertical, not a skirt or a rectangle. Long bare flame-and-brass forearms drop down separated from the torso, hands open. Slim soot cloak hangs in two vertical trails touching the feet, no cloth extended sideways. Two distinct legs and feet stand on groundline y94.
+- Head around y33 with a LIVING FLAME FACE, TWO distinct calm bright eyes, closed serene mouth. REMOVE the lamp housing/helmet/hat from the current design. The head itself is amber flame, no flickering points. It is not a lantern object. Small horns/ribs directly connect crown into skull.
+- Torso has visible glass-and-brass ribs, warm amber core in chest, and long flowing humanoid flame shape within. A living mysterious entity with face, torso, limbs, not a dressed priest.
+- Head and chest remain calm and almost symmetric, gaze slightly right. Merciful but eerie. No walking, hovering, wings or motionblur.
+- Around4000solidpixels in a96squarecell. Achieve volume in the BIG UPPER diadem, do NOT widen lower cloak. Uppercrown about3timeswiderthanlowerbody.
+
+Match the current dark detailed pixel-art shading: deep navy/soot brown mantle and outlines #1a1c2c, aged brass with 3 shade levels, bone #ebcd8d/#bbae95 and amber innerlight. Crisp actual pixels, no gradients or anti-aliasing, no purewhite, maximum32mutedcolors. Not chibi or anime, no painterly finish. No backdrop, no ground line, no floating detached lights, no grid, no labels. Preserve true transparent alpha. SINGLE full-body image only.
+
+## laterneBattlePromptFinal
+
+Make the FINAL battle sprite sheet for this exact perfected living Lantern entity. Reference1 is the detailed identity master. Reference2 is its intended compact96x96game rendering; preserve those proportions and hard pixel density. The head is a living flame with TWO bright quiet eyes, NO hat or lamp box. Six steady flame tips, a large organic vaulted crown of light-cones and brass ribs growing directly from shoulder blades and skull. Slim vertical torso and long arms, glass/brass ribcage with amber inner core, upright standing legs, soot cloak in balanced narrow vertical trails. Nearly symmetric body, face/gaze slightly RIGHT. Calm, merciful, uncanny. Keep lower torso and cloak deliberately slender and the upper crown substantial, expanding almost to both sides of thecell. All mythical frames about86wide92tall; the big upper crown holds most of the mass. The entire shape must remain living, anatomical, and upright, NOT a person standing in a separate frame. Exactly SIX little crown flames.
+
+OUTPUT a square transparent 6columns ×6rows grid with36individual animation frames. Logical576x576, equal96x96cells, no outer margins, labels, gridlines, gaps or text. One full figure percell,1px clearborder, feetbaseline94. Consistent anatomy and scale. Hard-edged detailed pixel-art, max32mutedcolors, dark #1a1c2c1pxoutline, shadedsoot/brass/amber/bonewhite, no gradients, no blur, no antialiasing. Bright amber innerlight but darkshadowed mantle for contrast. Real transparentalpha, NOgroundplatform, NOT flat geometric art. NOdecorativespecks outsidecharacters.
+
+Row1 IDLE: six frames almoststill, torso1pxbreath, six-flame crown softlychangesbrightness but doesNOTflicker.
+Row2 ATTACK1: preparatoryrest;drawrightarmback;widewindup;SAMEwindupheld;longcalmrightwardstrike with brass-light ribs following thearm;returnrest. Actual6phaseposes, no clonedshift.
+Row3 ATTACK2: chestcorebeginsglow;rightpalmopens;layeredamberlightcone growsrightfrompalm;fullbroadshadedconewithoutline reachesalmostrightcellboundary;conerecedes;rest. NOclipping, keepbodyidentical.
+Row4 SPECIAL closing:1crownfoldsinwardaroundthebody;2compactclosedbeing;3PLAINSMALLHUMAN in sootdarklongcoat, realhumanhead, noflamehead, nohalo, smallamberchestlight;4sameplainhumanatgroundline;5finalcreaturefullyunfurlswithlargecalmringoflightfromitsbrassribs;6fullysettledcreaturewithquietring. Human3and4 shouldbeaboutHALFheight ofcreature andvisiblynarrower.
+Row5 HURT:littleleanback,slightcoreflicker,regainsbalance,rest. Staysuprightfeetgrounded.
+Row6 DEFEATED:1corelightcontracts;2crownflamesfade;3crownbrassribsbreak;4kneelingdecline;5creaturebecomesplainhumanononeknee;6plainhumanwithbareheadkneelinginthesoatdarkcoat, holdingatinywarmlightinBOTHhands. FinalhumanhasNOcrownandnohalo,isnotlyingdown.
+
+Make every sprite entirely contained. Keep all sixrowsandall sixcolumns. Follow identitymasterratherthantheoldlanternman.
+
+## laterneCharPrompt
+
+Use the attached single living Lantern entity as the exact identity for a FOUR-DIRECTION CHARACTER SPRITE SHEET, final perfected stage for Nebelakten. The second image is its intended pixel-art proportion. Living flame face with two calm open glowing eyes, six small steady flames on an organic brass/light-cone crown grown from head and upper back, glass-and-brass ribcage with amber heart, two long arms, slender standing legs, dark soot mantle in vertical trails. Large crown, slim lower body, upright and calm. Do NOT put a lantern object or a hat over the face.
+
+OUTPUT one transparent sheet, EXACTLY FOUR columns and FOUR rows, logical128x192 pixels. Each cell32wide×48tall, cells all equal, no outer margins, no labels, no gaps, no gridlines. Every figure about30wide×46tall, feet at local y46 with transparent bottom row. A living tall being, not chibi. No walking: all16 frames are gentle breathing in place with fixed feet. 1px chest breath and subtle crown brightness, no fire flickering.
+Row1 FOUR FRONT / DOWN views, near-symmetric shoulders, full face, two eyes, chest core, two hands, two feet.
+Row2 FOUR TRUE LEFT profiles; head looks left, chest and crown in correct side perspective.
+Row3 FOUR TRUE RIGHT profiles; head looks right, crown side perspective.
+Row4 FOUR TRUE BACK / UP views: back of flame head, back of grown brass crown and its roots into shoulder blades, back of soot mantle; NO eyes and NO front chest core visible. NOT front face rotated upside down. Feet remain at bottom, head remains at top.
+All four columns in a row retain exact same direction and identity; tiny breathing differences, no stepping or sideways shifts.
+Preserve the halo as substantial shaded cone surfaces and connected rib anatomy, not a generic disconnected circle. Six flame tips, dark aged brass outlines, warm amber/bone #ebcd8d/#bbae95 innerlight, charcoal/navy soot mantle, sparse turquoise edge at most. Crisp hard-edge game pixels, max32muted colors, 1pxdark #1a1c2coutline, 2-3shade steps, no blur, gradients or anti-aliasing, no vector shapes, no anime, no text. Genuine transparent alpha. Do not add ground shadow that makes it appear hovering. Every frame entirely inside its cell with transparent1px border.
+
+## laterneIconPrompt
+
+Create ONE32x32logical pixel-art turn-order icon of the exact same living perfected Lantern entity shown in the two references. Close crop includes its calm living FLAME FACE with TWO open bright eyes looking slightly RIGHT, the SIX tiny steady crown flames on the thick anatomically-grown brass ribs/amber light cones, and the chest's warm glowing core at the bottom. Preserve the face from reference1, no lamp housing or helmet. Large organic crown growing out of skull and shoulders, slim glass/brass torso. Expression merciful and uncanny. Detail must be readable at32x32, bold clear pixel clusters with a 1px #1a1c2c dark outline. Very dark soot/navy and aged brass, warm amber #ebcd8d and bone #bbae95 inner light, minimal turquoise only fine edge. Max32 muted colors. No smooth shading, antialiasing, blur, gradients, letters, numbers, watermark, UI frame, scenery, or duplicate icons. Genuine transparent background. A single complete icon only, logical32x32 square enlarged at integer scale if needed, 1logicalpx clear margin.
+
+## laterneBeamFixPrompt
+
+undefined

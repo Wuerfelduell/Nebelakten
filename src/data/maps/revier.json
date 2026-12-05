@@ -1,0 +1,941 @@
+{
+  "id": "revier",
+  "name": "Polizeirevier Kettlegate",
+  "ambient": {
+    "night": 0.6,
+    "fog": 0
+  },
+  "rows": [
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIEEIIIIIIIIIIIIIIII",
+    "IBBBBBwwwwwwwwwwwwwwwwwBBBBwwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwwwwTTTwwwwwwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwTTwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IIIIIIIIwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwHwwwwwwwwwwwwTTTTTwwwwI",
+    "IwwwwwwHwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwHwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwHwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwHwwwwwwwwwwwwwwwwwwwwwI",
+    "IIIIIIIIIIIIIIEEIIIIIIIIIIIIII"
+  ],
+  "lights": [
+    {
+      "tile": [
+        8,
+        3
+      ],
+      "radius": 70,
+      "intensity": 1,
+      "color": "#ffb060",
+      "glow": 0.28,
+      "flicker": 0.08
+    },
+    {
+      "tile": [
+        10,
+        3
+      ],
+      "radius": 70,
+      "intensity": 1,
+      "color": "#ffb060",
+      "glow": 0.28,
+      "flicker": 0.08
+    },
+    {
+      "tile": [
+        3,
+        6
+      ],
+      "radius": 70,
+      "intensity": 1,
+      "color": "#ffb060",
+      "glow": 0.28,
+      "flicker": 0.08
+    },
+    {
+      "tile": [
+        27,
+        6
+      ],
+      "radius": 70,
+      "intensity": 1,
+      "color": "#ffb060",
+      "glow": 0.28,
+      "flicker": 0.08
+    },
+    {
+      "tile": [
+        13,
+        12
+      ],
+      "radius": 70,
+      "intensity": 1,
+      "color": "#ffb060",
+      "glow": 0.28,
+      "flicker": 0.08
+    },
+    {
+      "tile": [
+        26,
+        13
+      ],
+      "radius": 70,
+      "intensity": 1,
+      "color": "#ffb060",
+      "glow": 0.28,
+      "flicker": 0.08
+    }
+  ],
+  "spawns": {
+    "default": [
+      14,
+      13
+    ],
+    "start": [
+      16,
+      6
+    ]
+  },
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        14,
+        14
+      ],
+      "prompt": "Revier verlassen (Stadtkarte)",
+      "marker": false,
+      "reach": 26
+    },
+    {
+      "id": "rules",
+      "kind": "read",
+      "tile": [
+        24,
+        2
+      ],
+      "prompt": "Dienstvorschriften lesen",
+      "marker": false,
+      "title": "Dienstvorschriften des Reviers Kettlegate",
+      "text": "§ 3: Ansehen erwirbt sich, wer Fälle sauber löst, Gauner stellt und dem Revier keine Schande macht. Wer Unschuldige beschuldigt, verliert es.\n\n§ 7: Zeugen lügen. Constables irren. Eine Aussage ist eine Vermutung, bis eine zweite, unabhängige Quelle sie stützt.\n\n§ 12: Das Archiv öffnet sich nach Rang. Ermittler (35) erhalten Einsicht in Unglücksakten, Vertraute des Reviers (50) auch in die versiegelten Schränke."
+    },
+    {
+      "id": "archive_a",
+      "kind": "read",
+      "tile": [
+        2,
+        2
+      ],
+      "prompt": "Aktenschrank öffnen",
+      "marker": false,
+      "title": "Akte: Der Brand von St. Ebba",
+      "lock": {
+        "requires_honor": 35,
+        "text": "Miss Pimm räuspert sich: „Dieser Schrank ist Ermittlern vorbehalten.“",
+        "footer": "Benötigt Rang Ermittler (Ansehen 35)."
+      },
+      "text": "Vor zwölf Jahren brannte die Kapelle St. Ebba während einer Chorprobe nieder. Unter den Toten: Lilian Vey, sieben Jahre, Tochter der Chorleiterin. Ihre Leiche wurde nie ganz geborgen.\n\nNotiz eines Constables: Die Mutter schrie am Grab, sie werde ihr Kind zurückholen, „koste es, was es wolle“.\n\nBeigelegt: ein alter Bauplan. Unter dem Altarraum ist eine Krypta eingezeichnet.",
+      "done_flag": "read_archive_a",
+      "effects": {
+        "gives_clues": [
+          "fire_report",
+          "church_plan"
+        ]
+      }
+    },
+    {
+      "id": "archive_b",
+      "kind": "read",
+      "tile": [
+        4,
+        2
+      ],
+      "prompt": "Versiegelten Schrank öffnen",
+      "marker": false,
+      "title": "Versiegelte Akte: Der Chor von St. Ebba",
+      "lock": {
+        "requires_honor": 50,
+        "text": "Ein schweres Schloss. Miss Pimm schüttelt den Kopf: „Nur für Vertraute des Reviers.“",
+        "footer": "Benötigt Rang Vertrauter des Reviers (Ansehen 50)."
+      },
+      "text": "Mitgliederliste des Kapellenchors, vom Revier beschlagnahmt nach dem Brand. Leitung: Miriam Vey. Unter den Helfern: „J. Moll, Bälgetreter der Orgel“.\n\nRandnotiz in Inspektorin Marlowes Handschrift: „Der Chor hat sich nie aufgelöst. Er singt nur woanders.“",
+      "done_flag": "read_archive_b",
+      "effects": {
+        "gives_clues": [
+          "choir_members"
+        ]
+      }
+    },
+    {
+      "id": "cell_sigil",
+      "clue": "cell_sigil",
+      "tile": [
+        7,
+        11
+      ],
+      "prompt": "Gitter untersuchen",
+      "sprite": "seal",
+      "hidden": true
+    },
+    {
+      "id": "medkit",
+      "kind": "read",
+      "tile": [
+        28,
+        10
+      ],
+      "sprite": "medkit",
+      "prompt": "Verbandskasten öffnen",
+      "title": "Verbandskasten",
+      "text": "Ein Blechkasten mit rotem Kreuz. Zwei saubere Verbände liegen obenauf. Niemand wird sie vermissen.",
+      "done_flag": "took_medkit",
+      "effects": {
+        "gives_items": {
+          "verband": 2
+        }
+      },
+      "lock": {
+        "hide_if_flags": [
+          "took_medkit"
+        ],
+        "text": "Der Kasten ist leer. Holt wird ihn irgendwann auffüllen.",
+        "footer": ""
+      }
+    },
+    {
+      "id": "cot",
+      "kind": "rest",
+      "tile": [
+        27,
+        7
+      ],
+      "sprite": "cot",
+      "prompt": "Auf der Pritsche ausruhen",
+      "marker": false,
+      "title": "Pritsche im Wachraum",
+      "text": "Du legst dich eine Stunde hin. Durch die Wand hörst du Holt schnarchen. Als du aufstehst, schmerzt nichts mehr."
+    },
+    {
+      "id": "evidence",
+      "kind": "read",
+      "tile": [
+        27,
+        2
+      ],
+      "sprite": "file",
+      "prompt": "Asservatenschrank öffnen",
+      "marker": false,
+      "title": "Asservatenkammer",
+      "text": "Beschlagnahmte Dinge aus alten Fällen. Ganz hinten ein Stockdegen mit Silbereinlage, laut Zettel aus dem Nachlass eines Exorzisten, und zwei Beutel geweihtes Salz.\n\nMarlowe hat einen Zettel angeheftet: „Für den Vertrauten des Reviers. Bring ihn heil zurück.“",
+      "done_flag": "took_evidence",
+      "effects": {
+        "gives_items": {
+          "stockdegen": 1,
+          "bannsalz": 2
+        }
+      },
+      "lock": {
+        "requires_honor": 50,
+        "text": "Abgeschlossen. Den Schlüssel bekommen nur Vertraute des Reviers.",
+        "footer": "Benötigt Rang Vertrauter des Reviers (Ansehen 50).",
+        "pick": true
+      }
+    },
+    {
+      "id": "boots",
+      "kind": "clue",
+      "clue": "ash_boots",
+      "tile": [
+        17,
+        14
+      ],
+      "prompt": "Stiefelregal ansehen",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_03"
+        ]
+      }
+    },
+    {
+      "id": "roster",
+      "kind": "clue",
+      "clue": "duty_roster",
+      "tile": [
+        12,
+        7
+      ],
+      "sprite": "paper",
+      "prompt": "Dienstbuch aufschlagen",
+      "reach": 26,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_03"
+        ]
+      }
+    },
+    {
+      "id": "holt_desk",
+      "kind": "clue",
+      "clue": "planted_note",
+      "tile": [
+        21,
+        10
+      ],
+      "sprite": "paper",
+      "prompt": "Holts Schublade durchsehen",
+      "reach": 26,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_03"
+        ]
+      }
+    },
+    {
+      "id": "locker",
+      "kind": "clue",
+      "clue": "rook_locker",
+      "tile": [
+        19,
+        14
+      ],
+      "sprite": "locker",
+      "prompt": "Rooks Spind öffnen",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_03"
+        ]
+      },
+      "lock": {
+        "requires_conclusions": [
+          "rook_mole"
+        ],
+        "text": "Rooks Spind. Ohne begründeten Verdacht darfst du ihn nicht aufbrechen. Holt würde dir die Hand abhacken.",
+        "footer": "Verknüpfe zuerst im Notizbuch, wer der Maulwurf ist."
+      }
+    },
+    {
+      "id": "rats",
+      "kind": "combat",
+      "encounter": "archive_rats",
+      "tile": [
+        1,
+        7
+      ],
+      "sprite": "rats",
+      "sprite_scale": 0.4,
+      "marker": false,
+      "prompt": "Hinter das Regal leuchten",
+      "visible_if": {
+        "requires_quests_active": [
+          "archive_rats"
+        ],
+        "hide_if_flags": [
+          "rats_defeated"
+        ]
+      }
+    },
+    {
+      "id": "zellen9",
+      "kind": "dialogue",
+      "dialogue": "zellen9",
+      "title": "Zellengang",
+      "role": "",
+      "tile": [
+        7,
+        13
+      ],
+      "marker": true,
+      "prompt": "Bei den Gefangenen nachfragen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "h_fundbuero_shelves",
+      "tile": [
+        9,
+        11
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "h_fundbuero_counter",
+      "tile": [
+        11,
+        13
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "h_fundbuero_evidence_bag",
+      "tile": [
+        8,
+        13
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "h_fundbuero_cursed_box",
+      "tile": [
+        9,
+        13
+      ],
+      "offset": [
+        4,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "b_revier_aktenschrank",
+      "tile": [
+        7,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_pinnwand",
+      "tile": [
+        9,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_steckbriefe",
+      "tile": [
+        16,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_garderobe",
+      "tile": [
+        19,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_uhr",
+      "tile": [
+        2,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "b_revier_waffenschrank",
+      "tile": [
+        4,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_telefontisch",
+      "tile": [
+        27,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_archiv_regal_a",
+      "tile": [
+        10,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_archiv_regal_b",
+      "tile": [
+        19,
+        7
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_archiv_leiter",
+      "tile": [
+        9,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_tresen",
+      "tile": [
+        26,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_revier_schreibtisch",
+      "tile": [
+        21,
+        13
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_archiv_akte",
+      "tile": [
+        21,
+        7
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "i2_revier_pult",
+      "tile": [
+        16,
+        9
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_revier_wartebank",
+      "tile": [
+        14,
+        10
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_revier_asservatenschrank",
+      "tile": [
+        11,
+        2
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_revier_aktenschrank",
+      "tile": [
+        14,
+        2
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_hund",
+      "tile": [
+        12,
+        9
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "marlowe",
+      "tile": [
+        21,
+        3
+      ],
+      "facing": "down",
+      "reach": 36
+    },
+    {
+      "id": "pimm",
+      "tile": [
+        6,
+        4
+      ],
+      "facing": "down"
+    },
+    {
+      "id": "holt",
+      "tile": [
+        22,
+        9
+      ],
+      "facing": "down",
+      "reach": 36,
+      "visible_if": {
+        "hide_if_flags": [
+          "holt_suspended"
+        ]
+      }
+    },
+    {
+      "id": "rook",
+      "tile": [
+        17,
+        12
+      ],
+      "facing": "left",
+      "visible_if": {
+        "hide_if_flags": [
+          "case_03_raid"
+        ]
+      }
+    },
+    {
+      "id": "barnaby",
+      "tile": [
+        6,
+        12
+      ],
+      "facing": "right",
+      "reach": 36,
+      "visible_if": {
+        "hide_if_flags": [
+          "barnaby_free"
+        ]
+      }
+    },
+    {
+      "id": "elias",
+      "tile": [
+        14,
+        8
+      ],
+      "facing": "down",
+      "visible_if": {
+        "requires_flags": [
+          "elias_rescued"
+        ]
+      }
+    },
+    {
+      "id": "hester",
+      "tile": [
+        26,
+        6
+      ],
+      "facing": "down",
+      "dialogue": "hester_awake",
+      "static": true,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_03"
+        ],
+        "hide_if_flags": [
+          "hester_lost"
+        ]
+      }
+    },
+    {
+      "id": "fenwick",
+      "tile": [
+        24,
+        6
+      ],
+      "facing": "right",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_03"
+        ]
+      }
+    }
+  ]
+}

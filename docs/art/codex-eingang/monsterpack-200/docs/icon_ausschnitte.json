@@ -1,0 +1,821 @@
+[
+  {
+    "id": "m200_138",
+    "name": "Nebelkiefer · Icon",
+    "parent_asset_id": "m200_001",
+    "source_number": 1,
+    "source_crop": [
+      33,
+      212,
+      716,
+      606
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_138_nebelkiefer_icon.png"
+  },
+  {
+    "id": "m200_139",
+    "name": "Torfkriecher · Icon",
+    "parent_asset_id": "m200_002",
+    "source_number": 2,
+    "source_crop": [
+      74,
+      341,
+      763,
+      461
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_139_torfkriecher_icon.png"
+  },
+  {
+    "id": "m200_140",
+    "name": "Schilfschnitter · Icon",
+    "parent_asset_id": "m200_003",
+    "source_number": 3,
+    "source_crop": [
+      248,
+      158,
+      472,
+      529
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_140_schilfschnitter_icon.png"
+  },
+  {
+    "id": "m200_141",
+    "name": "Irrlichtqualle · Icon",
+    "parent_asset_id": "m200_004",
+    "source_number": 4,
+    "source_crop": [
+      256,
+      16,
+      724,
+      728
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_141_irrlichtqualle_icon.png"
+  },
+  {
+    "id": "m200_142",
+    "name": "Sumpfspalter · Icon",
+    "parent_asset_id": "m200_005",
+    "source_number": 5,
+    "source_crop": [
+      18,
+      382,
+      809,
+      421
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_142_sumpfspalter_icon.png"
+  },
+  {
+    "id": "m200_143",
+    "name": "Moorglocke · Icon",
+    "parent_asset_id": "m200_006",
+    "source_number": 6,
+    "source_crop": [
+      77,
+      188,
+      788,
+      699
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_143_moorglocke_icon.png"
+  },
+  {
+    "id": "m200_144",
+    "name": "Wurzelkeiler · Icon",
+    "parent_asset_id": "m200_009",
+    "source_number": 9,
+    "source_crop": [
+      59,
+      230,
+      783,
+      612
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_144_wurzelkeiler_icon.png"
+  },
+  {
+    "id": "m200_145",
+    "name": "Brackenspringer · Icon",
+    "parent_asset_id": "m200_012",
+    "source_number": 12,
+    "source_crop": [
+      76,
+      87,
+      652,
+      811
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_145_brackenspringer_icon.png"
+  },
+  {
+    "id": "m200_146",
+    "name": "Moddermaul · Icon",
+    "parent_asset_id": "m200_014",
+    "source_number": 14,
+    "source_crop": [
+      40,
+      252,
+      925,
+      686
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_146_moddermaul_icon.png"
+  },
+  {
+    "id": "m200_147",
+    "name": "Pfahlhüter · Icon",
+    "parent_asset_id": "m200_015",
+    "source_number": 15,
+    "source_crop": [
+      232,
+      18,
+      541,
+      592
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_147_pfahlhueter_icon.png"
+  },
+  {
+    "id": "m200_148",
+    "name": "Erlenwitwe · Icon",
+    "parent_asset_id": "m200_017",
+    "source_number": 17,
+    "source_crop": [
+      57,
+      35,
+      820,
+      760
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_148_erlenwitwe_icon.png"
+  },
+  {
+    "id": "m200_149",
+    "name": "Das Kronenmoor · Icon",
+    "parent_asset_id": "m200_019",
+    "source_number": 19,
+    "source_crop": [
+      13,
+      31,
+      963,
+      774
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_149_kronenmoor_icon.png"
+  },
+  {
+    "id": "m200_150",
+    "name": "Knochensucher · Icon",
+    "parent_asset_id": "m200_021",
+    "source_number": 21,
+    "source_crop": [
+      74,
+      232,
+      961,
+      604
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/02_gruft/m200_150_knochensucher_icon.png"
+  },
+  {
+    "id": "m200_151",
+    "name": "Rippenhund · Icon",
+    "parent_asset_id": "m200_026",
+    "source_number": 26,
+    "source_crop": [
+      137,
+      155,
+      693,
+      676
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/02_gruft/m200_151_rippenhund_icon.png"
+  },
+  {
+    "id": "m200_152",
+    "name": "Pfahlrochen · Icon",
+    "parent_asset_id": "m200_028",
+    "source_number": 51,
+    "source_crop": [
+      125,
+      440,
+      540,
+      300
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_152_pfahlrochen_icon.png"
+  },
+  {
+    "id": "m200_153",
+    "name": "Tangspindel · Icon",
+    "parent_asset_id": "m200_029",
+    "source_number": 52,
+    "source_crop": [
+      70,
+      310,
+      640,
+      390
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_153_tangspindel_icon.png"
+  },
+  {
+    "id": "m200_154",
+    "name": "Muschelbeißer · Icon",
+    "parent_asset_id": "m200_030",
+    "source_number": 53,
+    "source_crop": [
+      65,
+      85,
+      1040,
+      610
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_154_muschelbeisser_icon.png"
+  },
+  {
+    "id": "m200_155",
+    "name": "Hafenstelzer · Icon",
+    "parent_asset_id": "m200_031",
+    "source_number": 54,
+    "source_crop": [
+      65,
+      25,
+      490,
+      590
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_155_hafenstelzer_icon.png"
+  },
+  {
+    "id": "m200_156",
+    "name": "Schlickpanzer · Icon",
+    "parent_asset_id": "m200_032",
+    "source_number": 55,
+    "source_crop": [
+      280,
+      170,
+      480,
+      430
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_156_schlickpanzer_icon.png"
+  },
+  {
+    "id": "m200_157",
+    "name": "Wrackorakel · Icon",
+    "parent_asset_id": "m200_033",
+    "source_number": 56,
+    "source_crop": [
+      55,
+      355,
+      570,
+      515
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_157_wrackorakel_icon.png"
+  },
+  {
+    "id": "m200_158",
+    "name": "Riffwidder · Icon",
+    "parent_asset_id": "m200_034",
+    "source_number": 57,
+    "source_crop": [
+      65,
+      80,
+      660,
+      590
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_158_riffwidder_icon.png"
+  },
+  {
+    "id": "m200_159",
+    "name": "Sturmkrake · Icon",
+    "parent_asset_id": "m200_035",
+    "source_number": 58,
+    "source_crop": [
+      200,
+      265,
+      490,
+      420
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_159_sturmkrake_icon.png"
+  },
+  {
+    "id": "m200_160",
+    "name": "Ebbenmaul · Icon",
+    "parent_asset_id": "m200_036",
+    "source_number": 59,
+    "source_crop": [
+      10,
+      350,
+      650,
+      470
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_160_ebbenmaul_icon.png"
+  },
+  {
+    "id": "m200_161",
+    "name": "Glockenqualle · Icon",
+    "parent_asset_id": "m200_037",
+    "source_number": 60,
+    "source_crop": [
+      255,
+      120,
+      865,
+      520
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_161_glockenqualle_icon.png"
+  },
+  {
+    "id": "m200_162",
+    "name": "Sichelbeterin · Icon",
+    "parent_asset_id": "m200_040",
+    "source_number": 63,
+    "source_crop": [
+      190,
+      25,
+      440,
+      345
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_162_sichelbeterin_icon.png"
+  },
+  {
+    "id": "m200_163",
+    "name": "Kokonwandler · Icon",
+    "parent_asset_id": "m200_047",
+    "source_number": 70,
+    "source_crop": [
+      220,
+      120,
+      600,
+      590
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_163_kokonwandler_icon.png"
+  },
+  {
+    "id": "m200_164",
+    "name": "Rußrüssler · Icon",
+    "parent_asset_id": "m200_049",
+    "source_number": 72,
+    "source_crop": [
+      85,
+      260,
+      580,
+      750
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_164_russruessler_icon.png"
+  },
+  {
+    "id": "m200_165",
+    "name": "Chitinbischof · Icon",
+    "parent_asset_id": "m200_053",
+    "source_number": 76,
+    "source_crop": [
+      60,
+      0,
+      620,
+      500
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_165_chitinbischof_icon.png"
+  },
+  {
+    "id": "m200_166",
+    "name": "Webstuhlkönigin · Icon",
+    "parent_asset_id": "m200_056",
+    "source_number": 79,
+    "source_crop": [
+      220,
+      255,
+      430,
+      410
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_166_webstuhlkoenigin_icon.png"
+  },
+  {
+    "id": "m200_167",
+    "name": "Bohrmaul · Icon",
+    "parent_asset_id": "m200_063",
+    "source_number": 86,
+    "source_crop": [
+      155,
+      345,
+      635,
+      400
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/05_industrie/m200_167_bohrmaul_icon.png"
+  },
+  {
+    "id": "m200_168",
+    "name": "Wurzelkriecher · Icon",
+    "parent_asset_id": "m200_064",
+    "source_number": 101,
+    "source_crop": [
+      80,
+      400,
+      440,
+      400
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_168_wurzelkriecher_icon.png"
+  },
+  {
+    "id": "m200_169",
+    "name": "Sporenbalg · Icon",
+    "parent_asset_id": "m200_065",
+    "source_number": 102,
+    "source_crop": [
+      130,
+      20,
+      680,
+      820
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_169_sporenbalg_icon.png"
+  },
+  {
+    "id": "m200_170",
+    "name": "Borkenwitwe · Icon",
+    "parent_asset_id": "m200_066",
+    "source_number": 103,
+    "source_crop": [
+      260,
+      10,
+      520,
+      520
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_170_borkenwitwe_icon.png"
+  },
+  {
+    "id": "m200_171",
+    "name": "Flechtenkauz · Icon",
+    "parent_asset_id": "m200_069",
+    "source_number": 106,
+    "source_crop": [
+      165,
+      90,
+      900,
+      740
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_171_flechtenkauz_icon.png"
+  },
+  {
+    "id": "m200_172",
+    "name": "Samenschlinger · Icon",
+    "parent_asset_id": "m200_077",
+    "source_number": 114,
+    "source_crop": [
+      120,
+      30,
+      640,
+      1020
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_172_samenschlinger_icon.png"
+  },
+  {
+    "id": "m200_173",
+    "name": "Harzritter · Icon",
+    "parent_asset_id": "m200_078",
+    "source_number": 115,
+    "source_crop": [
+      390,
+      20,
+      400,
+      470
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_173_harzritter_icon.png"
+  },
+  {
+    "id": "m200_174",
+    "name": "Nachtblütenrufer · Icon",
+    "parent_asset_id": "m200_081",
+    "source_number": 118,
+    "source_crop": [
+      30,
+      0,
+      650,
+      730
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_174_nachtbluetenrufer_icon.png"
+  },
+  {
+    "id": "m200_175",
+    "name": "Kreidegreifer · Icon",
+    "parent_asset_id": "m200_088",
+    "source_number": 125,
+    "source_crop": [
+      440,
+      375,
+      610,
+      585
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_175_kreidegreifer_icon.png"
+  },
+  {
+    "id": "m200_176",
+    "name": "Tintenpuls · Icon",
+    "parent_asset_id": "m200_089",
+    "source_number": 126,
+    "source_crop": [
+      200,
+      30,
+      920,
+      570
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_176_tintenpuls_icon.png"
+  },
+  {
+    "id": "m200_177",
+    "name": "Salzkokon · Icon",
+    "parent_asset_id": "m200_091",
+    "source_number": 128,
+    "source_crop": [
+      300,
+      50,
+      700,
+      800
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_177_salzkokon_icon.png"
+  },
+  {
+    "id": "m200_178",
+    "name": "Maskenknäuel · Icon",
+    "parent_asset_id": "m200_093",
+    "source_number": 130,
+    "source_crop": [
+      140,
+      280,
+      500,
+      600
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_178_maskenknaeuel_icon.png"
+  },
+  {
+    "id": "m200_179",
+    "name": "Wachssammler · Icon",
+    "parent_asset_id": "m200_097",
+    "source_number": 134,
+    "source_crop": [
+      285,
+      65,
+      750,
+      850
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_179_wachssammler_icon.png"
+  },
+  {
+    "id": "m200_180",
+    "name": "Siegelfresser · Icon",
+    "parent_asset_id": "m200_100",
+    "source_number": 137,
+    "source_crop": [
+      170,
+      35,
+      570,
+      550
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_180_siegelfresser_icon.png"
+  },
+  {
+    "id": "m200_181",
+    "name": "Ascheorakel · Icon",
+    "parent_asset_id": "m200_101",
+    "source_number": 138,
+    "source_crop": [
+      285,
+      0,
+      720,
+      620
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_181_ascheorakel_icon.png"
+  },
+  {
+    "id": "m200_182",
+    "name": "Der Stumme Chor · Icon",
+    "parent_asset_id": "m200_102",
+    "source_number": 139,
+    "source_crop": [
+      540,
+      10,
+      350,
+      420
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_182_stummer_chor_icon.png"
+  },
+  {
+    "id": "m200_183",
+    "name": "Spiegelschlurfer · Icon",
+    "parent_asset_id": "m200_104",
+    "source_number": 141,
+    "source_crop": [
+      155,
+      25,
+      590,
+      840
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_183_spiegelschlurfer_icon.png"
+  },
+  {
+    "id": "m200_184",
+    "name": "Spiegelschnecke · Icon",
+    "parent_asset_id": "m200_107",
+    "source_number": 151,
+    "source_crop": [
+      650,
+      200,
+      600,
+      600
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_184_spiegelschnecke_icon.png"
+  },
+  {
+    "id": "m200_185",
+    "name": "Schattenstelze · Icon",
+    "parent_asset_id": "m200_108",
+    "source_number": 152,
+    "source_crop": [
+      250,
+      15,
+      520,
+      520
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_185_schattenstelze_icon.png"
+  },
+  {
+    "id": "m200_186",
+    "name": "Glasrochen · Icon",
+    "parent_asset_id": "m200_109",
+    "source_number": 153,
+    "source_crop": [
+      270,
+      330,
+      480,
+      450
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_186_glasrochen_icon.png"
+  },
+  {
+    "id": "m200_187",
+    "name": "Spiegelhirsch · Icon",
+    "parent_asset_id": "m200_111",
+    "source_number": 155,
+    "source_crop": [
+      200,
+      240,
+      480,
+      420
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_187_spiegelhirsch_icon.png"
+  },
+  {
+    "id": "m200_188",
+    "name": "Schattenrichter · Icon",
+    "parent_asset_id": "m200_112",
+    "source_number": 156,
+    "source_crop": [
+      480,
+      380,
+      390,
+      400
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_188_schattenrichter_icon.png"
+  },
+  {
+    "id": "m200_189",
+    "name": "Scherbenkrake · Icon",
+    "parent_asset_id": "m200_113",
+    "source_number": 157,
+    "source_crop": [
+      340,
+      590,
+      520,
+      380
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_189_scherbenkrake_icon.png"
+  },
+  {
+    "id": "m200_190",
+    "name": "Fensterjäger · Icon",
+    "parent_asset_id": "m200_114",
+    "source_number": 158,
+    "source_crop": [
+      520,
+      260,
+      430,
+      570
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_190_fensterjaeger_icon.png"
+  },
+  {
+    "id": "m200_191",
+    "name": "Spiegelfürstin · Icon",
+    "parent_asset_id": "m200_115",
+    "source_number": 159,
+    "source_crop": [
+      540,
+      310,
+      350,
+      400
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_191_spiegelfuerstin_icon.png"
+  },
+  {
+    "id": "m200_192",
+    "name": "Dunkelrachen · Icon",
+    "parent_asset_id": "m200_116",
+    "source_number": 160,
+    "source_crop": [
+      60,
+      270,
+      580,
+      580
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_192_dunkelrachen_icon.png"
+  },
+  {
+    "id": "m200_193",
+    "name": "Mörtelkrabbler · Icon",
+    "parent_asset_id": "m200_117",
+    "source_number": 161,
+    "source_crop": [
+      560,
+      360,
+      600,
+      420
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_193_moertelkrabbler_icon.png"
+  },
+  {
+    "id": "m200_194",
+    "name": "Ziegelbeißer · Icon",
+    "parent_asset_id": "m200_118",
+    "source_number": 162,
+    "source_crop": [
+      90,
+      240,
+      630,
+      550
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_194_ziegelbeisser_icon.png"
+  },
+  {
+    "id": "m200_195",
+    "name": "Kalkhüpfer · Icon",
+    "parent_asset_id": "m200_119",
+    "source_number": 163,
+    "source_crop": [
+      60,
+      250,
+      730,
+      570
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_195_kalkhuepfer_icon.png"
+  },
+  {
+    "id": "m200_196",
+    "name": "Säulenwurm · Icon",
+    "parent_asset_id": "m200_120",
+    "source_number": 164,
+    "source_crop": [
+      160,
+      260,
+      560,
+      500
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_196_saeulenwurm_icon.png"
+  },
+  {
+    "id": "m200_197",
+    "name": "Dachziegelfalter · Icon",
+    "parent_asset_id": "m200_121",
+    "source_number": 165,
+    "source_crop": [
+      350,
+      250,
+      600,
+      600
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_197_dachziegelfalter_icon.png"
+  },
+  {
+    "id": "m200_198",
+    "name": "Rinnenkriecher · Icon",
+    "parent_asset_id": "m200_122",
+    "source_number": 166,
+    "source_crop": [
+      80,
+      150,
+      530,
+      520
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_198_rinnenkriecher_icon.png"
+  },
+  {
+    "id": "m200_199",
+    "name": "Schlosskröte · Icon",
+    "parent_asset_id": "m200_123",
+    "source_number": 167,
+    "source_crop": [
+      240,
+      410,
+      650,
+      550
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_199_schlosskroete_icon.png"
+  },
+  {
+    "id": "m200_200",
+    "name": "Brunnenhals · Icon",
+    "parent_asset_id": "m200_126",
+    "source_number": 170,
+    "source_crop": [
+      50,
+      90,
+      660,
+      460
+    ],
+    "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_200_brunnenhals_icon.png"
+  }
+]

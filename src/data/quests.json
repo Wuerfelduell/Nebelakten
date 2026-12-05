@@ -1,0 +1,1470 @@
+{
+  "arrival": {
+    "title": "Erster Tag im Revier",
+    "kind": "main",
+    "case": "case_01",
+    "summary": "Melde dich bei Inspektorin Marlowe.",
+    "steps": [
+      {
+        "text": "Sprich mit Inspektorin Marlowe (Büro hinten rechts)",
+        "done": {
+          "requires_flags": [
+            "briefed_01"
+          ]
+        }
+      }
+    ]
+  },
+  "case_01": {
+    "title": "Fall 1: Die erloschene Laterne",
+    "kind": "main",
+    "case": "case_01",
+    "summary": "Der Lampenanzünder Elias Thorne ist in Ashgrove Lane verschwunden. Nur seine Laterne an der Brücke brennt nicht mehr.",
+    "steps": [
+      {
+        "text": "Reise nach Ashgrove Lane (Ausgang des Reviers) und untersuche die erloschene Laterne",
+        "done": {
+          "requires_clues": [
+            "frosted_lamp"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, ob es ein Unfall war",
+        "done": {
+          "requires_conclusions": [
+            "unnatural_cold"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wer dahintersteckt",
+        "done": {
+          "requires_conclusions": [
+            "vey_sigil"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, ob Elias noch lebt",
+        "done": {
+          "requires_conclusions": [
+            "elias_alive"
+          ]
+        }
+      },
+      {
+        "text": "Sichere die Schlussfolgerungen mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "unnatural_cold",
+            "vey_sigil",
+            "elias_alive"
+          ]
+        }
+      },
+      {
+        "text": "Nenne Constable Price deine Lösung",
+        "done": {
+          "requires_flags": [
+            "case_01_closed"
+          ]
+        }
+      }
+    ]
+  },
+  "report_01": {
+    "title": "Bericht an Marlowe",
+    "kind": "main",
+    "case": "case_01",
+    "summary": "Fall 1 ist abgeschlossen. Die Inspektorin erwartet deinen Bericht.",
+    "steps": [
+      {
+        "text": "Berichte Inspektorin Marlowe im Revier",
+        "done": {
+          "requires_flags": [
+            "reported_01"
+          ]
+        }
+      }
+    ]
+  },
+  "case_02": {
+    "title": "Fall 2: Asche von St. Ebba",
+    "kind": "main",
+    "case": "case_02",
+    "summary": "Die vierzehnjährige Hester Marsh ist verschwunden. Am selben Morgen fand man auf dem Friedhof von St. Ebba ein geöffnetes Kindergrab.",
+    "steps": [
+      {
+        "text": "Reise zur Ruine von St. Ebba",
+        "done": {
+          "requires_any_clues": [
+            "open_grave",
+            "hester_diary",
+            "anselm_grave"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wer das Grab geöffnet hat und warum",
+        "done": {
+          "requires_conclusions": [
+            "grave_for_vey"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, was Hester in jener Nacht tat",
+        "done": {
+          "requires_conclusions": [
+            "lured_by_vey"
+          ]
+        }
+      },
+      {
+        "text": "Besiege, was Hester in der Krypta bewacht",
+        "done": {
+          "requires_flags": [
+            "warden_defeated"
+          ]
+        }
+      },
+      {
+        "text": "Finde Hester",
+        "done": {
+          "requires_flags": [
+            "hester_found"
+          ]
+        }
+      },
+      {
+        "text": "Sichere die Schlussfolgerungen mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "grave_for_vey",
+            "lured_by_vey"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Verstehe, was Vey wirklich will (Archiv, Inspektorin)",
+        "done": {
+          "requires_certain": [
+            "vey_motive"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Inspektorin Marlowe",
+        "done": {
+          "requires_flags": [
+            "case_02_closed"
+          ]
+        }
+      }
+    ]
+  },
+  "pickpocket": {
+    "title": "Der Taschendieb von Ashgrove",
+    "kind": "side",
+    "case": "side",
+    "summary": "Jemand hat Gretas Kasse gestohlen.",
+    "steps": [
+      {
+        "text": "Finde heraus, wer der Dieb ist",
+        "done": {
+          "requires_likely": [
+            "kit_thief"
+          ]
+        }
+      },
+      {
+        "text": "Stell den Dieb zur Rede",
+        "done": {
+          "requires_flags": [
+            "kit_resolved"
+          ]
+        }
+      }
+    ]
+  },
+  "lost_file": {
+    "title": "Die verlegte Akte",
+    "kind": "side",
+    "case": "side",
+    "summary": "Miss Pimm vermisst Akte 47. Zuletzt hat sie ein Constable mitgenommen.",
+    "steps": [
+      {
+        "text": "Finde heraus, welcher Constable Akte 47 hat",
+        "done": {
+          "requires_flags": [
+            "has_file_47"
+          ]
+        }
+      },
+      {
+        "text": "Bring die Akte zu Miss Pimm",
+        "done": {
+          "requires_flags": [
+            "file_returned"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 6,
+      "honor_reason": "Akte 47 zurückgebracht"
+    }
+  },
+  "cell_knock": {
+    "title": "Das Klopfen in der Zelle",
+    "kind": "side",
+    "case": "side",
+    "summary": "Häftling Barnaby schwört, dass es nachts an seinen Gittern klopft.",
+    "steps": [
+      {
+        "text": "Untersuche die Zellengitter (Geistsicht?)",
+        "done": {
+          "requires_clues": [
+            "cell_sigil"
+          ]
+        }
+      },
+      {
+        "text": "Melde den Fund Inspektorin Marlowe",
+        "done": {
+          "requires_flags": [
+            "cell_reported"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 5,
+      "honor_reason": "Verdacht im Revier gemeldet"
+    }
+  },
+  "medallion": {
+    "title": "Hesters Medaillon",
+    "kind": "side",
+    "case": "side",
+    "summary": "Ivy glaubt, dass Hester ihr Medaillon in der Nacht trug, als sie verschwand.",
+    "steps": [
+      {
+        "text": "Suche das Medaillon auf dem Friedhof und in der Ruine",
+        "done": {
+          "requires_clues": [
+            "medallion"
+          ]
+        }
+      },
+      {
+        "text": "Bring es Ivy zurück",
+        "done": {
+          "requires_flags": [
+            "medallion_returned"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Ivy geholfen"
+    }
+  },
+  "fog_hound": {
+    "title": "Das Heulen am Kanal",
+    "kind": "side",
+    "case": "side",
+    "summary": "Greta hört nachts ein Heulen aus dem Nebel am Kanal. Etwas hat den Hund des Bäckers geholt.",
+    "steps": [
+      {
+        "text": "Frag in Ashgrove herum, was im Nebel lauert (optional: Kit)",
+        "done": {
+          "requires_flags": [
+            "hound_lore"
+          ]
+        }
+      },
+      {
+        "text": "Stell dich dem Ding am Ostende des Kanals",
+        "done": {
+          "requires_flags": [
+            "hound_defeated"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 5,
+      "honor_reason": "Den Nebelhund vertrieben",
+      "gives_items": {
+        "bannsalz": 1
+      }
+    }
+  },
+  "case_03": {
+    "title": "Fall 3: Der Chor singt woanders",
+    "kind": "main",
+    "case": "case_03",
+    "summary": "Die Spuren aus der Krypta führen ins Revier. Jemand dort arbeitet für Miriam Vey.",
+    "steps": [
+      {
+        "text": "Sprich mit Dr. Fenwick im Krankenzimmer des Reviers",
+        "done": {
+          "requires_any_clues": [
+            "fenwick_fibres",
+            "hester_coat"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wer im Revier für Vey arbeitet",
+        "done": {
+          "requires_conclusions": [
+            "rook_mole"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wo sich der Chor versammelt",
+        "done": {
+          "requires_conclusions": [
+            "choir_docks"
+          ]
+        }
+      },
+      {
+        "text": "Sichere beides mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "rook_mole",
+            "choir_docks"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Was will Vey als Nächstes? (St. Ebba, Agnes Crane)",
+        "done": {
+          "requires_certain": [
+            "vey_bell"
+          ]
+        }
+      },
+      {
+        "text": "Nenne Inspektorin Marlowe den Maulwurf",
+        "done": {
+          "requires_flags": [
+            "case_03_raid"
+          ]
+        }
+      },
+      {
+        "text": "Stürme das Lagerhaus 7 am Kanalhafen",
+        "done": {
+          "requires_flags": [
+            "case_03_closed"
+          ]
+        }
+      }
+    ]
+  },
+  "lost_watch": {
+    "title": "Die Uhr ohne Besitzer",
+    "kind": "side",
+    "case": "side",
+    "summary": "Mr. Halloway hat eine versetzte Taschenuhr, die nie abgeholt wurde. Die Gravur lautet „Für E., von G.“",
+    "steps": [
+      {
+        "text": "Finde heraus, wem die Uhr gehört",
+        "done": {
+          "requires_flags": [
+            "watch_owner_known"
+          ]
+        }
+      },
+      {
+        "text": "Bring die Uhr zurück",
+        "done": {
+          "requires_flags": [
+            "watch_returned"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Eine Uhr heimgebracht"
+    }
+  },
+  "archive_rats": {
+    "title": "Ratten im Archiv",
+    "kind": "side",
+    "case": "side",
+    "summary": "Etwas frisst sich durch Miss Pimms Unglücksakten. Sie hört es nachts rascheln, hinten links in der Ecke.",
+    "steps": [
+      {
+        "text": "Vertreibe, was in der Archivecke haust",
+        "done": {
+          "requires_flags": [
+            "rats_defeated"
+          ]
+        }
+      },
+      {
+        "text": "Gib Miss Pimm Bescheid",
+        "done": {
+          "requires_flags": [
+            "rats_reported"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Das Archiv gerettet",
+      "gives_items": {
+        "bannsalz": 1
+      }
+    }
+  },
+  "barnaby_case": {
+    "title": "Barnabys Unschuld",
+    "kind": "side",
+    "case": "side",
+    "summary": "Barnaby schwört, er habe die Silberleuchter von St. Ebba nie angerührt. Der Festnahmebericht sagt etwas anderes.",
+    "steps": [
+      {
+        "text": "Finde zwei Quellen dafür, dass Barnaby unschuldig ist",
+        "done": {
+          "requires_likely": [
+            "barnaby_innocent"
+          ]
+        }
+      },
+      {
+        "text": "Leg Sergeant Holt die Beweise vor",
+        "done": {
+          "requires_flags": [
+            "barnaby_free"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 6,
+      "honor_reason": "Einen Unschuldigen befreit"
+    }
+  },
+  "drowned": {
+    "title": "Der Ertrunkene vom Kanalhafen",
+    "kind": "side",
+    "case": "side",
+    "summary": "Tobias' Bruder Nate ist vor einer Woche in den Kanal gestürzt. Seitdem riecht es nachts am Steg nach Wachs, und das Wasser ist eiskalt.",
+    "steps": [
+      {
+        "text": "Untersuche den Steg (Geistsicht?)",
+        "done": {
+          "requires_flags": [
+            "ghost_spoken"
+          ]
+        }
+      },
+      {
+        "text": "Erzähl Tobias, was mit Nate geschah",
+        "done": {
+          "requires_flags": [
+            "tobias_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Nate Lowe kann ruhen",
+      "gives_items": {
+        "tonikum": 1
+      }
+    }
+  },
+  "pip_headline": {
+    "title": "Die Schlagzeile",
+    "kind": "side",
+    "case": "side",
+    "summary": "Benji, der Zeitungsjunge, braucht eine Geschichte für die Morgenausgabe. Sonst bekommt er keinen Lohn.",
+    "steps": [
+      {
+        "text": "Gib Benji eine Geschichte (überleg dir, welche)",
+        "done": {
+          "requires_flags": [
+            "pip_story"
+          ]
+        }
+      }
+    ]
+  },
+  "dice": {
+    "title": "Gezinkte Würfel",
+    "kind": "side",
+    "case": "side",
+    "summary": "Im Ertrunkenen Mond betrügt jemand am Würfeltisch. Wirtin Maud verdächtigt Tobias Lowe.",
+    "steps": [
+      {
+        "text": "Finde zwei Quellen dafür, wer betrügt",
+        "done": {
+          "requires_likely": [
+            "silas_cheats"
+          ]
+        }
+      },
+      {
+        "text": "Stell den Falschspieler",
+        "done": {
+          "requires_flags": [
+            "silas_resolved"
+          ]
+        }
+      },
+      {
+        "text": "Erzähl Maud, was du herausgefunden hast",
+        "done": {
+          "requires_flags": [
+            "dice_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Einen Falschspieler überführt"
+    }
+  },
+  "lamp_round": {
+    "title": "Laternenrunde",
+    "kind": "side",
+    "case": "side",
+    "summary": "Der alte Lampenanzünder Wick schafft die Leiter nicht mehr. Die vier Laternen am Brunnen vereisen jede Nacht.",
+    "steps": [
+      {
+        "text": "Zünde die vier Laternen am Brunnen wieder an",
+        "done": {
+          "requires_flags": [
+            "lamp1_lit",
+            "lamp2_lit",
+            "lamp3_lit",
+            "lamp4_lit"
+          ]
+        }
+      },
+      {
+        "text": "Kehre zu Wick zurück",
+        "done": {
+          "requires_flags": [
+            "lamps_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Dem Altmarkt das Licht zurückgegeben"
+    }
+  },
+  "quill_mirror": {
+    "title": "Der Spiegel von Mr. Quill",
+    "kind": "side",
+    "case": "side",
+    "summary": "In Mr. Quills Auslage steht ein Spiegel, vor dem die Leute stehen bleiben und nicht mehr weitergehen.",
+    "steps": [
+      {
+        "text": "Untersuche den Spiegel genauer",
+        "done": {
+          "requires_clues": [
+            "mirror_sigil"
+          ]
+        }
+      },
+      {
+        "text": "Brich den Bann des Spiegels",
+        "done": {
+          "requires_flags": [
+            "mirror_banished"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Mr. Quill",
+        "done": {
+          "requires_flags": [
+            "quill_rewarded"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Einen Spuk beendet"
+    }
+  },
+  "blind_ned": {
+    "title": "Was der blinde Ned hört",
+    "kind": "side",
+    "case": "side",
+    "summary": "Ned sitzt am Brunnen und hört alles, was am Altmarkt geflüstert wird. Seine erfrorenen Hände brauchen einen Verband.",
+    "steps": [
+      {
+        "text": "Bring Ned einen Verband",
+        "done": {
+          "requires_flags": [
+            "ned_helped"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 2,
+      "honor_reason": "Einem Bettler geholfen"
+    }
+  },
+  "black_candles": {
+    "title": "Die schwarzen Kerzen",
+    "kind": "side",
+    "case": "side",
+    "summary": "Jeden Morgen stehen sieben schwarze Kerzen vor der Altmarkt-Kapelle. Pater Ambrose glaubt, Veys Chor verhöhnt ihn.",
+    "steps": [
+      {
+        "text": "Finde zwei Quellen dafür, wer die Kerzen aufstellt",
+        "done": {
+          "requires_likely": [
+            "candles_agnes"
+          ]
+        }
+      },
+      {
+        "text": "Sag es Pater Ambrose",
+        "done": {
+          "requires_flags": [
+            "candles_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Eine Witwe vor falschem Verdacht bewahrt"
+    }
+  },
+  "greta_stall": {
+    "title": "Gretas Stand",
+    "kind": "side",
+    "case": "side",
+    "summary": "Greta will Blumen am Altmarkt verkaufen. Marktwart Grimes verlangt Geld, das sie nicht hat.",
+    "steps": [
+      {
+        "text": "Finde Beweise gegen Grimes",
+        "done": {
+          "requires_likely": [
+            "grimes_bribes"
+          ]
+        }
+      },
+      {
+        "text": "Sorge dafür, dass Greta ihren Stand bekommt",
+        "done": {
+          "requires_flags": [
+            "greta_stall_open"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Greta zu ihrem Stand verholfen"
+    }
+  },
+  "case_04": {
+    "title": "Fall 4: Die gestohlenen Stimmen",
+    "kind": "main",
+    "case": "case_04",
+    "summary": "Die Diva des Lumen-Theaters hat über Nacht ihre Stimme verloren. Seitdem schlägt die Turmuhr am Nordtor um 3:33 drei falsche Töne.",
+    "steps": [
+      {
+        "text": "Sieh dich im Lumen-Theater am Nordtor um",
+        "done": {
+          "requires_any_clues": [
+            "diva_singing",
+            "mirror_frost",
+            "prompter_box"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wer die Stimmen stiehlt",
+        "done": {
+          "requires_conclusions": [
+            "felix_thief"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wohin die Stimmen gebracht werden",
+        "done": {
+          "requires_conclusions": [
+            "tower_lair"
+          ]
+        }
+      },
+      {
+        "text": "Sichere beides mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "felix_thief",
+            "tower_lair"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Wie bekommt man die Stimmen zurück? (Uhrturm, Sternwarte)",
+        "done": {
+          "requires_certain": [
+            "vials_choir"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Inspektorin Marlowe",
+        "done": {
+          "requires_flags": [
+            "case_04_showdown"
+          ]
+        }
+      },
+      {
+        "text": "Stell den Täter im Uhrturm",
+        "done": {
+          "requires_flags": [
+            "case_04_closed"
+          ]
+        }
+      }
+    ]
+  },
+  "toad": {
+    "title": "Die Kröte im Kanal",
+    "kind": "side",
+    "case": "side",
+    "summary": "Mott Gale bekommt keinen Arbeiter mehr in die alten Gaskanäle. Dort unten quakt etwas, das größer ist als ein Hund.",
+    "steps": [
+      {
+        "text": "Finde, was in den Gaskanälen haust",
+        "done": {
+          "requires_flags": [
+            "toad_defeated"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Mott",
+        "done": {
+          "requires_flags": [
+            "toad_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Die Gaskanäle gesäubert"
+    }
+  },
+  "clockwork": {
+    "title": "Das Uhrwerk schweigt nicht",
+    "kind": "side",
+    "case": "side",
+    "summary": "Der Uhrwerkwächter, den Hettie Brass’ alter Meister gebaut hat, läuft nachts durch den Turm, obwohl ihn niemand aufzieht.",
+    "steps": [
+      {
+        "text": "Halte den Uhrwerkwächter an",
+        "done": {
+          "requires_flags": [
+            "clockwork_stopped"
+          ]
+        }
+      },
+      {
+        "text": "Sprich mit Hettie",
+        "done": {
+          "requires_flags": [
+            "clockwork_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Einen Uhrwerkwächter angehalten"
+    }
+  },
+  "masked_thief": {
+    "title": "Der Maskenspieler",
+    "kind": "side",
+    "case": "side",
+    "summary": "Jemand trägt eine von Jonas Pells Masken und bestiehlt im Foyer des Lumen-Theaters die Gäste. Die Polizei verdächtigt den Schlachterlehrling Finn.",
+    "steps": [
+      {
+        "text": "Finde zwei Quellen dafür, wer hinter der Maske steckt",
+        "done": {
+          "requires_likely": [
+            "crabb_masks"
+          ]
+        }
+      },
+      {
+        "text": "Stell den Maskenspieler",
+        "done": {
+          "requires_flags": [
+            "crabb_caught"
+          ]
+        }
+      },
+      {
+        "text": "Gib Pell seine Maske zurück",
+        "done": {
+          "requires_flags": [
+            "mask_returned"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Den Maskenspieler enttarnt"
+    }
+  },
+  "empty_hooks": {
+    "title": "Leere Haken",
+    "kind": "side",
+    "case": "side",
+    "summary": "Im Schlachthof am Nordtor verschwinden nachts Fässer mit Ochsenblut. Meister Bram Okes verdächtigt seinen Lehrling.",
+    "steps": [
+      {
+        "text": "Finde zwei Quellen dafür, wer stiehlt",
+        "done": {
+          "requires_likely": [
+            "knox_steals"
+          ]
+        }
+      },
+      {
+        "text": "Stell den Dieb",
+        "done": {
+          "requires_flags": [
+            "knox_caught"
+          ]
+        }
+      },
+      {
+        "text": "Sprich mit Bram",
+        "done": {
+          "requires_flags": [
+            "hooks_told"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 4,
+      "honor_reason": "Einen Dieb im Schlachthof gestellt"
+    }
+  },
+  "starglass": {
+    "title": "Gestohlenes Sternglas",
+    "kind": "side",
+    "case": "side",
+    "summary": "Aus Professor Starlings Gesteinsschrank fehlen Splitter aus dem Meteoritenkrater. Sein Teleskop zeigt nachts Lichter im Uhrturm.",
+    "steps": [
+      {
+        "text": "Finde die Splitter",
+        "done": {
+          "requires_items": [
+            "sternsplitter"
+          ]
+        }
+      },
+      {
+        "text": "Bring sie Professor Starling",
+        "done": {
+          "requires_flags": [
+            "starglass_returned"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Sternglas zurückgebracht"
+    }
+  },
+  "lost_hymnal": {
+    "title": "Das verschwundene Gesangbuch",
+    "kind": "side",
+    "case": "side",
+    "summary": "Aus Miss Pimms Asservatenkammer fehlt das Gesangbuch des Hospitalchors von St. Ebba. Angeblich steht es jetzt in Mr. Quills Vitrine auf dem Altmarkt.",
+    "steps": [
+      {
+        "text": "Hol das Gesangbuch bei Mr. Quill",
+        "done": {
+          "requires_flags": [
+            "hymnal_got"
+          ]
+        }
+      },
+      {
+        "text": "Bring es Miss Pimm ins Revier",
+        "done": {
+          "requires_flags": [
+            "hymnal_returned"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Ein Beweisstück zurückgebracht"
+    }
+  },
+  "case_05": {
+    "title": "Fall 5: Der Chor in der Glocke",
+    "kind": "main",
+    "case": "case_05",
+    "summary": "Sieben Frauen aus Veys altem Chor sind verschwunden. Nachts hört man eine Glocke, die es nicht gibt, und die Gießerei Brannock am Kanal glüht.",
+    "steps": [
+      {
+        "text": "Sieh dich in der Glockengießerei Brannock um",
+        "done": {
+          "requires_any_clues": [
+            "giessform_seen",
+            "brannock_lady",
+            "tam_night"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, was in der Gießerei gegossen wurde",
+        "done": {
+          "requires_conclusions": [
+            "voice_bell"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wer hinter dem Schleier steckt (Haus Vey in Ashgrove)",
+        "done": {
+          "requires_conclusions": [
+            "veiled_vey"
+          ]
+        }
+      },
+      {
+        "text": "Sichere beides mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "voice_bell",
+            "veiled_vey"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Wie bricht man die Glocke? (Uhrmacherin, Sternwarte)",
+        "done": {
+          "requires_certain": [
+            "break_bell"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Inspektorin Marlowe",
+        "done": {
+          "requires_flags": [
+            "case_05_showdown"
+          ]
+        }
+      },
+      {
+        "text": "Stell Miriam Vey in der Resonanzkammer",
+        "done": {
+          "requires_flags": [
+            "case_05_closed"
+          ]
+        }
+      }
+    ]
+  },
+  "case_06": {
+    "title": "Fall 6: Der dreizehnte Gast",
+    "kind": "main",
+    "case": "case_06",
+    "summary": "Auf jeder Fotoplatte vom Ball der Ashcombes steht ein Fremder. Seitdem werfen die Abgelichteten keinen Schatten mehr.",
+    "steps": [
+      {
+        "text": "Sprich mit Lady Ashcombe in ihrer Villa",
+        "done": {
+          "requires_any_clues": [
+            "ashcombe_shadow",
+            "ashcombe_seer"
+          ]
+        }
+      },
+      {
+        "text": "Sieh dir das Atelier Whitlock am Altmarkt an",
+        "done": {
+          "requires_any_clues": [
+            "silver_bath",
+            "ada_bath"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wie die Schatten verschwinden",
+        "done": {
+          "requires_conclusions": [
+            "shadow_bath"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wer der dreizehnte Gast ist",
+        "done": {
+          "requires_conclusions": [
+            "thirteenth"
+          ]
+        }
+      },
+      {
+        "text": "Sichere beides mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "shadow_bath",
+            "thirteenth"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Wie bekommen die Gäste ihre Schatten zurück?",
+        "done": {
+          "requires_certain": [
+            "shadow_man"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Inspektorin Marlowe",
+        "done": {
+          "requires_flags": [
+            "case_06_showdown"
+          ]
+        }
+      },
+      {
+        "text": "Stell den dreizehnten Gast im Spiegelkabinett",
+        "done": {
+          "requires_flags": [
+            "case_06_closed"
+          ]
+        }
+      }
+    ]
+  },
+  "wundertonikum": {
+    "title": "Das Wundertonikum",
+    "kind": "side",
+    "case": "side",
+    "summary": "Bess Hagan vom Hafen schwört, Dr. Pratts Wundertonikum vom Nachtmarkt habe ihren Mann vergiftet.",
+    "steps": [
+      {
+        "text": "Finde heraus, was im Tonikum steckt",
+        "done": {
+          "requires_any_clues": [
+            "owen_tonic",
+            "pratt_crate"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, woran Jack Hagan wirklich krank ist",
+        "done": {
+          "requires_likely": [
+            "husband_fish"
+          ]
+        }
+      },
+      {
+        "text": "Stell Dr. Pratt zur Rede",
+        "done": {
+          "requires_flags": [
+            "pratt_resolved"
+          ]
+        }
+      }
+    ],
+    "reward": {
+      "honor": 3,
+      "honor_reason": "Einen Quacksalber entlarvt"
+    }
+  },
+  "case_07": {
+    "title": "Fall 7: Ertrunken im Trockenen",
+    "kind": "main",
+    "case": "case_07",
+    "summary": "Der Bankier Josiah Thorne ist in seinem verschlossenen Kontor am Altmarkt ertrunken. Seine Kleidung ist trocken. Price hält den Neffen für schuldig.",
+    "steps": [
+      {
+        "text": "Sieh dir das Kontor Thorne am Altmarkt an",
+        "done": {
+          "requires_any_clues": [
+            "finch_found",
+            "water_glass",
+            "chute_prints"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wie jemand in das verschlossene Kontor kam",
+        "done": {
+          "requires_conclusions": [
+            "d7_child"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, woher das Wasser stammt",
+        "done": {
+          "requires_conclusions": [
+            "d7_canal"
+          ]
+        }
+      },
+      {
+        "text": "Wer hatte einen Grund? Lies Thornes Briefe",
+        "done": {
+          "requires_any_clues": [
+            "pfaendung_letter",
+            "clara_protest"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Marlowe, wer Thorne getötet hat",
+        "done": {
+          "requires_flags": [
+            "case_07_closed"
+          ]
+        }
+      }
+    ],
+    "lead": {
+      "requires_flags": [
+        "epilogue6_seen"
+      ],
+      "hide_if_quests": [
+        "case_07"
+      ],
+      "text": "Inspektorin Marlowe hat einen neuen Fall für dich. Sprich sie im Revier an.",
+      "target": {
+        "map": "revier",
+        "id": "marlowe",
+        "label": "Inspektorin Marlowe"
+      }
+    }
+  },
+  "case_08": {
+    "title": "Fall 8: Die Schlafwandler von St. Brigid",
+    "kind": "main",
+    "case": "case_08",
+    "summary": "Nan Kettle sagt, die Kinder aus dem Waisenhaus St. Brigid in Ashgrove wandeln nachts im Schlaf. Ein Junge namens Benji ist verschwunden.",
+    "steps": [
+      {
+        "text": "Besuche das Waisenhaus St. Brigid in Ashgrove",
+        "done": {
+          "requires_any_clues": [
+            "molly_walk",
+            "tea_tin",
+            "benji_bed"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, was die Kinder wandeln lässt",
+        "done": {
+          "requires_conclusions": [
+            "d8_tea"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wohin die Kinder gehen und wer sie führt",
+        "done": {
+          "requires_conclusions": [
+            "d8_thread"
+          ]
+        }
+      },
+      {
+        "text": "Finde Miss Wrens Grund: Was hat St. Brigid mit Thorne zu tun?",
+        "done": {
+          "requires_certain": [
+            "link_motive"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Hängen deine beiden offenen Fälle zusammen?",
+        "done": {
+          "requires_conclusions": [
+            "link_benji"
+          ]
+        },
+        "skip_if": {
+          "requires_quests_done": [
+            "case_07"
+          ]
+        }
+      },
+      {
+        "text": "Berichte Marlowe, was in St. Brigid geschieht",
+        "done": {
+          "requires_flags": [
+            "case_08_closed"
+          ]
+        }
+      }
+    ],
+    "lead": {
+      "requires_flags": [
+        "briefed_07"
+      ],
+      "hide_if_quests": [
+        "case_08"
+      ],
+      "text": "Nan Kettle wartet am Nachtmarkt auf dich. Es geht um die Waisenkinder von St. Brigid. Diesen Fall bekommst du nicht von Marlowe.",
+      "target": {
+        "map": "nachtmarkt",
+        "id": "kind_streuner",
+        "label": "Nan Kettle"
+      }
+    }
+  },
+  "kopfgeld_laternendieb": {
+    "title": "Kopfgeld: „Funzel“ Moe Harker",
+    "kind": "side",
+    "case": "side",
+    "wanted": "laternendieb",
+    "summary": "Ein Laternendieb, der am Altmarkt die Gasstrümpfe stiehlt. Die Gassen sind seitdem dunkel, und in dunklen Gassen passiert mehr als Diebstahl.",
+    "steps": [
+      {
+        "text": "Stelle das Ziel (Altmarkt, nachts)",
+        "done": {
+          "requires_flags": [
+            "won_kopfgeld_laternendieb"
+          ]
+        }
+      },
+      {
+        "text": "Hol dir das Kopfgeld am Brett im Revier",
+        "done": {
+          "requires_flags": [
+            "kopfgeld_laternendieb_paid"
+          ]
+        }
+      }
+    ]
+  },
+  "kopfgeld_falschgeldpraeger": {
+    "title": "Kopfgeld: Silas Penn, der Präger",
+    "kind": "side",
+    "case": "side",
+    "wanted": "falschgeldpraeger",
+    "summary": "Falsche Schillinge auf dem Altmarkt, eingeschleppt vom Nachtmarkt. Die Händler schlagen sich gegenseitig, weil keiner mehr weiß, was echt ist.",
+    "steps": [
+      {
+        "text": "Stelle das Ziel (Altmarkt)",
+        "done": {
+          "requires_flags": [
+            "won_kopfgeld_falschgeldpraeger"
+          ]
+        }
+      },
+      {
+        "text": "Hol dir das Kopfgeld am Brett im Revier",
+        "done": {
+          "requires_flags": [
+            "kopfgeld_falschgeldpraeger_paid"
+          ]
+        }
+      }
+    ]
+  },
+  "kopfgeld_nachtkraemer": {
+    "title": "Kopfgeld: Dr. Quincy Vale",
+    "kind": "side",
+    "case": "side",
+    "wanted": "nachtkraemer",
+    "summary": "Ein Krämer verkauft am Nordtor „Mut in Flaschen“. Drei Tote. Er ist schwer zu fassen, weil er nie zweimal am selben Platz steht.",
+    "steps": [
+      {
+        "text": "Stelle das Ziel (Nordtor)",
+        "done": {
+          "requires_flags": [
+            "won_kopfgeld_nachtkraemer"
+          ]
+        }
+      },
+      {
+        "text": "Hol dir das Kopfgeld am Brett im Revier",
+        "done": {
+          "requires_flags": [
+            "kopfgeld_nachtkraemer_paid"
+          ]
+        }
+      }
+    ]
+  },
+  "kopfgeld_koenigin": {
+    "title": "Kopfgeld: Die Schmugglerkönigin",
+    "kind": "side",
+    "case": "side",
+    "wanted": "schmugglerkoenigin",
+    "summary": "Mag Ashdown, die Schmugglerkönigin, beherrscht die Kanäle. Marlowe hat das höchste Kopfgeld der Stadt auf sie ausgesetzt. Ihre Leute verraten sie nicht, aber vielleicht ihre Ware.",
+    "steps": [
+      {
+        "text": "Optional: Finde ihren Fluchtweg heraus (Schmuggler am Hafen verhören)",
+        "done": {
+          "requires_flags": [
+            "koenigin_route"
+          ]
+        }
+      },
+      {
+        "text": "Stelle die Schmugglerkönigin (Hafen, nachts)",
+        "done": {
+          "requires_flags": [
+            "won_schmugglerkoenigin"
+          ]
+        }
+      },
+      {
+        "text": "Hol dir das Kopfgeld am Brett im Revier",
+        "done": {
+          "requires_flags": [
+            "kopfgeld_koenigin_paid"
+          ]
+        }
+      }
+    ]
+  },
+  "case_09": {
+    "title": "Fall 9: Der Sternsammler",
+    "kind": "main",
+    "case": "case_09",
+    "summary": "Über Kettlegate steht ein neuer Stern, Professor Starling ist verschwunden, und im Revier gehen anonyme Briefe über dich ein.",
+    "steps": [
+      {
+        "text": "Sieh dich in der Sternwarte um",
+        "done": {
+          "requires_any_clues": [
+            "packed_lenses",
+            "letters9",
+            "blotter9",
+            "sternkarte9",
+            "scope9",
+            "ledger9"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, was deine alten Fälle verbindet",
+        "done": {
+          "requires_conclusions": [
+            "d9_ernte"
+          ]
+        }
+      },
+      {
+        "text": "Finde heraus, wann und wo der Stern fällt",
+        "done": {
+          "requires_conclusions": [
+            "d9_stern"
+          ]
+        }
+      },
+      {
+        "text": "Optional: Wer schreibt die Briefe über dich?",
+        "done": {
+          "requires_conclusions": [
+            "d9_falle"
+          ]
+        },
+        "skip_if": {
+          "requires_flags": [
+            "starling_beaten"
+          ]
+        }
+      },
+      {
+        "text": "Stelle den Drahtzieher",
+        "done": {
+          "requires_n_flags": {
+            "n": 1,
+            "of": [
+              "starling_beaten",
+              "case_09_closed"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Tritt vor den Spiegel des Teleskops und entscheide",
+        "done": {
+          "requires_flags": [
+            "case_09_closed"
+          ]
+        },
+        "target": {
+          "map": "sternwarte",
+          "id": "spiegel9",
+          "label": "Spiegel des Teleskops"
+        }
+      }
+    ],
+    "lead": [
+      {
+        "requires_flags": [
+          "epilogue78_seen"
+        ],
+        "hide_if_quests": [
+          "case_09"
+        ],
+        "text": "Inspektorin Marlowe hat Post bekommen, die dich betrifft. Sprich sie im Revier an.",
+        "target": {
+          "map": "revier",
+          "id": "marlowe",
+          "label": "Inspektorin Marlowe"
+        }
+      },
+      {
+        "requires_flags": [
+          "epilogue8_seen"
+        ],
+        "hide_if_quests": [
+          "case_09"
+        ],
+        "text": "Inspektorin Marlowe hat Post bekommen, die dich betrifft. Sprich sie im Revier an.",
+        "target": {
+          "map": "revier",
+          "id": "marlowe",
+          "label": "Inspektorin Marlowe"
+        }
+      }
+    ]
+  }
+}

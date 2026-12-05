@@ -1,0 +1,474 @@
+{
+  "prompts": {
+    "idle": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: six idle frames for the new sequence-2 mythical form in Nebelakten.\nReference: use LEFT/MIDDLE creatures only for dark material palette and pixel style. Do not copy anatomy. RIGHT creature is an obsolete rejected design; do not copy it.\nA hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCreate a professional game animation source storyboard. Exactly SIX individually drawn full-body frames, arranged EXACTLY 3 columns and 2 rows, read left to right then next row. Canvas 1536x1024 pixels, six fixed 512x512 square cells, no visible gridlines. In EACH cell reserve 16 px empty transparent border around a centered 480x480 working region. Render as a 96x96 logical sprite enlarged exactly 5x nearest-neighbor; all pixel clusters align to the 5 px grid. Creature including wings occupies ~86x88 logical pixels, within physical x41..471 and y31..471 per cell, never touch any cell border. A tiny hard dark oval shadow at logical y92/93 stays in place; being hovers 2-3 pixels above it. Broad filled wings, opaque silhouette over 3900 logical pixels; much broader than the old creature. Consistent size, anatomy, materials and camera in every frame. Fully transparent background everywhere outside the hard silhouette; no soft haze, no bloom, no colored glow outside body, no floor, no shadows larger than the small hard oval. NO labels or text. Draw each animation frame intentionally; no changing anatomy between frames.\nFrames: 1 calm full open cloud wings, hanging long glass hands, visible face and heart; 2 body floats one pixel upward, steam lobe curls slightly; 3 body two pixels upward, elixir surface tilts subtly; 4 one pixel upward, tiny fingers relax; 5 base height, cloud lobes settle; 6 base height, heart returns to resting brightness. Wings occupy upper 2/3 of cell, tapering torso and tubes leave some negative space below. No walking legs.",
+    "attack1": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: six frames of attack1 for the SAME elixir angel as the attached reference. Preserve exact character identity, materials and wings. Reference is approved idle SOURCE, all cells same angel.\nA hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCreate a professional game animation source storyboard. Exactly SIX individually drawn full-body frames, arranged EXACTLY 3 columns and 2 rows, read left to right then next row. Canvas 1536x1024 pixels, six fixed 512x512 square cells, no visible gridlines. In EACH cell reserve 16 px empty transparent border around a centered 480x480 working region. Render as a 96x96 logical sprite enlarged exactly 5x nearest-neighbor; all pixel clusters align to the 5 px grid. Creature including wings occupies ~86x88 logical pixels, within physical x41..471 and y31..471 per cell, never touch any cell border. A tiny hard dark oval shadow at logical y92/93 stays in place; being hovers 2-3 pixels above it. Broad filled wings, opaque silhouette over 3900 logical pixels; much broader than the old creature. Consistent size, anatomy, materials and camera in every frame. Fully transparent background everywhere outside the hard silhouette; no soft haze, no bloom, no colored glow outside body, no floor, no shadows larger than the small hard oval. NO labels or text. Draw each animation frame intentionally; no changing anatomy between frames.\nSix MELEE WING-BEAT frames; all face RIGHT. 1 settle; 2 arms bend and huge steam wings lift backward to the left; 3 clear wind-up, torso leans left, BOTH cloud wings compressed behind the back to the left, hands drawn to chest; 4 EXACT SAME wind-up POSE as frame 3; 5 explosively beat both solid steam wings FORWARD toward the right, body lunges right and both hands thrust right, huge upper-right cloud volume, dramatically different silhouette; 6 recover with wings folded forward and head still to right. Show anatomical wing motion, not an overlaid symbol or graphic.",
+    "attack2": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: six frames of attack2 for the SAME elixir angel as the attached reference. Preserve exact character identity, materials and wings. Reference is approved idle SOURCE, all cells same angel.\nA hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCreate a professional game animation source storyboard. Exactly SIX individually drawn full-body frames, arranged EXACTLY 3 columns and 2 rows, read left to right then next row. Canvas 1536x1024 pixels, six fixed 512x512 square cells, no visible gridlines. In EACH cell reserve 16 px empty transparent border around a centered 480x480 working region. Render as a 96x96 logical sprite enlarged exactly 5x nearest-neighbor; all pixel clusters align to the 5 px grid. Creature including wings occupies ~86x88 logical pixels, within physical x41..471 and y31..471 per cell, never touch any cell border. A tiny hard dark oval shadow at logical y92/93 stays in place; being hovers 2-3 pixels above it. Broad filled wings, opaque silhouette over 3900 logical pixels; much broader than the old creature. Consistent size, anatomy, materials and camera in every frame. Fully transparent background everywhere outside the hard silhouette; no soft haze, no bloom, no colored glow outside body, no floor, no shadows larger than the small hard oval. NO labels or text. Draw each animation frame intentionally; no changing anatomy between frames.\nSix RANGED ELIXIR ATTACK frames. 1 raised hands cup turquoise-green elixir at ribcage; 2 both long glass arms extend toward RIGHT; 3 torso leans left while one glass palm directs a solid shaded arc of elixir toward RIGHT; 4 full attack: character shifts left in cell, a thick curved jet of green elixir emerges physically from the right hand, travels right until near margin, stepped dark outlined shading, tiny distinct droplets, no flat triangle or pasted wedge; 5 recoil, jet breaks into several hard-edged shaded drops with wings folded; 6 recover. Head always facing RIGHT. The jet is illustrated as curved liquid with volume and a dark outline; wings change pose distinctly and are NOT an idle image with pasted effect.",
+    "special": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: six frames of special for the SAME elixir angel as the attached reference. Preserve exact character identity, materials and wings. Reference is approved idle SOURCE, all cells same angel.\nA hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCreate a professional game animation source storyboard. Exactly SIX individually drawn full-body frames, arranged EXACTLY 3 columns and 2 rows, read left to right then next row. Canvas 1536x1024 pixels, six fixed 512x512 square cells, no visible gridlines. In EACH cell reserve 16 px empty transparent border around a centered 480x480 working region. Render as a 96x96 logical sprite enlarged exactly 5x nearest-neighbor; all pixel clusters align to the 5 px grid. Creature including wings occupies ~86x88 logical pixels, within physical x41..471 and y31..471 per cell, never touch any cell border. A tiny hard dark oval shadow at logical y92/93 stays in place; being hovers 2-3 pixels above it. Broad filled wings, opaque silhouette over 3900 logical pixels; much broader than the old creature. Consistent size, anatomy, materials and camera in every frame. Fully transparent background everywhere outside the hard silhouette; no soft haze, no bloom, no colored glow outside body, no floor, no shadows larger than the small hard oval. NO labels or text. Draw each animation frame intentionally; no changing anatomy between frames.\nSix SPECIAL FULL-REVELATION frames. 1 calm; 2 long tube arms spread and steam wings lift; 3 cloud wings unfold to widest U-shaped pair of dense layered cloud arches, the homunculus HEART rises visibly in turquoise elixir; 4 largest full unfolding: dense wing volumes cover broad upper left/right with elegant lobes, hands uplifted, torso glass shines with three hard shade bands, tiny homunculus heart bright turquoise; 5 head lifts, cloud lobes curl upward, arms out to sides; 6 settle to slightly expanded open form. Distinct expanded silhouette and arm positions. No circular halo, no symbol ring, no outside glows. Heart brightness stays INSIDE the glass torso only.",
+    "hurt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: six frames of hurt for the SAME elixir angel as the attached reference. Preserve exact character identity, materials and wings. Reference is approved idle SOURCE, all cells same angel.\nA hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCreate a professional game animation source storyboard. Exactly SIX individually drawn full-body frames, arranged EXACTLY 3 columns and 2 rows, read left to right then next row. Canvas 1536x1024 pixels, six fixed 512x512 square cells, no visible gridlines. In EACH cell reserve 16 px empty transparent border around a centered 480x480 working region. Render as a 96x96 logical sprite enlarged exactly 5x nearest-neighbor; all pixel clusters align to the 5 px grid. Creature including wings occupies ~86x88 logical pixels, within physical x41..471 and y31..471 per cell, never touch any cell border. A tiny hard dark oval shadow at logical y92/93 stays in place; being hovers 2-3 pixels above it. Broad filled wings, opaque silhouette over 3900 logical pixels; much broader than the old creature. Consistent size, anatomy, materials and camera in every frame. Fully transparent background everywhere outside the hard silhouette; no soft haze, no bloom, no colored glow outside body, no floor, no shadows larger than the small hard oval. NO labels or text. Draw each animation frame intentionally; no changing anatomy between frames.\nSix HURT-REACTION frames. 1 angel flinches, glass fingers curl; 2 torso tips backward LEFT and goggles face turns slightly upward; 3 strongly recoiling left, steam wings folded partly over face defensively; 4 hover much lower, arms crossed protect retort heart, cloud wings drooping; 5 recovers with one wing raised and hands dropping; 6 upright again with wings slowly recovering. Show visibly different body angles and wing poses, do not reuse idle images.",
+    "defeated": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: six frames of defeated for the SAME elixir angel as the attached reference. Preserve exact character identity, materials and wings. Reference is approved idle SOURCE, all cells same angel.\nA hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCreate a professional game animation source storyboard. Exactly SIX individually drawn full-body frames, arranged EXACTLY 3 columns and 2 rows, read left to right then next row. Canvas 1536x1024 pixels, six fixed 512x512 square cells, no visible gridlines. In EACH cell reserve 16 px empty transparent border around a centered 480x480 working region. Render as a 96x96 logical sprite enlarged exactly 5x nearest-neighbor; all pixel clusters align to the 5 px grid. Creature including wings occupies ~86x88 logical pixels, within physical x41..471 and y31..471 per cell, never touch any cell border. A tiny hard dark oval shadow at logical y92/93 stays in place; being hovers 2-3 pixels above it. Broad filled wings, opaque silhouette over 3900 logical pixels; much broader than the old creature. Consistent size, anatomy, materials and camera in every frame. Fully transparent background everywhere outside the hard silhouette; no soft haze, no bloom, no colored glow outside body, no floor, no shadows larger than the small hard oval. NO labels or text. Draw each animation frame intentionally; no changing anatomy between frames.\nSix DEFEATED collapse frames, monotonic fall. 1 wings sag and torso starts sinking; 2 shoulders tear loose from cloud wings, TWO wing masses detach and fall outward/down, glass arms limp; 3 creature drops lower, separate torn cloud masses descend alongside, stopper crown tilts; 4 torso bent nearly horizontal and wings lie as scattered dark dense cloud clumps near ground; 5 body lands and glass limb tubes sprawl horizontally near bottom, face sideways but still recognizable; 6 FINAL FRAME: defeated living being lies fully PRONE HORIZONTALLY along the bottom of the cell, head at right, retort torso sideways, dim homunculus inside, limbs stretched on ground, detached steam wing remnants on both sides. No gore, no standing figure, no hovering in final frame. Keep full creature scale, let fall create empty upper area. Shadows same ground line.",
+    "map": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: exact 4-direction hovering overworld character spritesheet. SAME elixir angel as reference. A hovering ELIXIR ANGEL, a LIVING humanoid being of alchemical anatomy. Recognizable somber human face wearing circular tarnished copper safety goggles, an organically grown stopper crown. A transparent smoky GLASS RETORT forms its ribcage/torso; COPPER curved bands grown as ribs; inside a restrained luminous turquoise-green elixir bath and a small clearly visible homunculus HEART. Two long articulated ARMS of curved glass tubes with copper joints and delicate glass fingers. Broad fully solid WINGS of dense sculpted steam clouds grown from its shoulders, dark slate-grey shadows and pale mist-grey highlights in hard pixel steps, no feather wings. Torso narrow relative to the huge cloud wings, below hanging coiled tubes and wisps of dense condensed steam instead of legs. Creature first, never a bottle or machine with added eyes. Nearly symmetrical broad soaring silhouette but face and pose slightly turned RIGHT. Huge cloud wings at upper left and upper right dominate the shape. Dark copper, soot, slate outlines; no beige wash, no ambient glows, tiny turquoise restricted to enclosed elixir and heart.\nCanvas 1024×1536, exactly FOUR columns × FOUR rows. Each of 16 cells 256×384 physical pixels = 32×48 logical pixels at integer8× nearest-neighbor enlargement. NO gridlines, labels or text. Keep 8 physical px clear margin in EVERY cell. Same anatomy simplified into very clear chunky pixel groups; wings 28 logical pixels across; total creature 42 logical pixels high. Faces must be legible. Small static dark shadow at logical y44-46, creature bottom y41-42, hovering2-3px above shadow, NO walking legs.\nROW1: front facing DOWN toward viewer; four distinct hover frames body base/up1/up2/up1, tiny cloud-lobe and arm movement, FACE goggles and homunculus heart clearly visible. ROW2: true profile facing LEFT; same four hover phases with cloud wings behind the torso, goggle side profile and glass arm silhouette. ROW3: true profile facing RIGHT, four hover phases. ROW4: TRUE REAR VIEW facing UP away from viewer, four hover phases; show back of stopper crown and goggle strap, copper spine bands and dense steam wings attached at shoulderblades, NO eyes, NO nose, NO front torso heart on back. Each pose carefully redrawn as that direction. Back is not a mirrored front. Every frame contains a full creature, nearly fills cell, never overlaps neighboring cells. Transparent background including gaps; no halos, haze, glows or floor. Clouds have solid hard outlines and3stepped shades, not soft mist. Only16-32colors.",
+    "icon": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: square32×32pixel UI turn portrait at exact32× enlarged (1024×1024source), true transparent background. Same living ELIXIR ANGEL as reference. Crop CLOSE on face and upper glass-retort ribcage TOGETHER: somber human face with dark copper goggles and cork-stopper crown occupies upperhalf, smokyglass chest with curved copperribs and small turquoisegreen HOMUNCULUS HEART occupies lowerhalf. Small hints of solidsteamwing atshoulders. Strongdarkoutline #1a1c2c, only24mutedcolors,1logicalpixelclearborder. Face andheartclearly readable at32pixels. No frame around icon, no text, no background or glow, no featherwings. Identity exactly like attached reference."
+  },
+  "files": {
+    "idle": "/workspace/scratch/d1b193f85112/generated_images/exec-edccbaab-2b0d-42ba-86a3-c0a0615630d2.png",
+    "attack1": "/workspace/scratch/d1b193f85112/generated_images/exec-27d6da8d-add4-4af0-911a-188c3a6227c3.png",
+    "attack2": "/workspace/scratch/d1b193f85112/generated_images/exec-84c133f6-b7c5-49b4-8f48-6145b424d157.png",
+    "special": "/workspace/scratch/d1b193f85112/generated_images/exec-482bf0dc-de36-4256-8854-b7503d6337d3.png",
+    "hurt": "/workspace/scratch/d1b193f85112/generated_images/exec-6146a6be-c29d-4e19-bcbf-7670931172e2.png",
+    "defeated": "/workspace/scratch/d1b193f85112/generated_images/exec-cd972859-fcd2-4be9-94ad-1a5a31e662d1.png",
+    "map": "/workspace/scratch/d1b193f85112/generated_images/exec-d675cc85-21ed-4986-8dc0-c2a75b6f60b4.png",
+    "icon": "/workspace/scratch/d1b193f85112/generated_images/exec-f6324fd2-1aea-409d-baf3-8cc47e23e614.png"
+  },
+  "path": "kessel",
+  "tool": "built-in image_gen.imagegen",
+  "referenceRevision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "intent": "Generated individual animation poses in six-frame storyboards, extracted each frame and assembled into exact sheets.",
+  "processing": {
+    "battle": "Each512x512sourcecell: central480x480crop; integer5xNearestNeighbor reduction;3pxdownplacement; binaryalpha128; fixedsmallshadow;1pxborder; common32colorpalette; attack1frame4copiesframe3 mandatedhold.",
+    "map": "Exact256x384sourcecells; integer8xNearestNeighbor reduction; binaryalpha128; fixedshadowy44-46;1pxborder; common32colorpalette.",
+    "ui": "Paddedwithoutscalingto1344square; integer42xNearestNeighbor reduction; binaryalpha128;1pxborder;32colorpalette.",
+    "palette": "32 source-derived material colors: 15neutral shades plus outline #1a1c2c,9copper/bone shades,7teal-green elixir shades. Material-specific nearest-color assignment, no dithering. Preserves small color accents against broad gray steam wings."
+  },
+  "frameStats": [
+    {
+      "animation": "idle",
+      "frame": 0,
+      "bbox": [
+        1,
+        7,
+        95,
+        94
+      ],
+      "area": 4065
+    },
+    {
+      "animation": "idle",
+      "frame": 1,
+      "bbox": [
+        1,
+        5,
+        95,
+        94
+      ],
+      "area": 4041
+    },
+    {
+      "animation": "idle",
+      "frame": 2,
+      "bbox": [
+        1,
+        3,
+        95,
+        94
+      ],
+      "area": 3994
+    },
+    {
+      "animation": "idle",
+      "frame": 3,
+      "bbox": [
+        1,
+        5,
+        95,
+        94
+      ],
+      "area": 4014
+    },
+    {
+      "animation": "idle",
+      "frame": 4,
+      "bbox": [
+        1,
+        6,
+        95,
+        94
+      ],
+      "area": 4085
+    },
+    {
+      "animation": "idle",
+      "frame": 5,
+      "bbox": [
+        1,
+        7,
+        95,
+        94
+      ],
+      "area": 4084
+    },
+    {
+      "animation": "attack1",
+      "frame": 0,
+      "bbox": [
+        1,
+        8,
+        95,
+        94
+      ],
+      "area": 3997
+    },
+    {
+      "animation": "attack1",
+      "frame": 1,
+      "bbox": [
+        1,
+        3,
+        85,
+        94
+      ],
+      "area": 3649
+    },
+    {
+      "animation": "attack1",
+      "frame": 2,
+      "bbox": [
+        1,
+        8,
+        74,
+        94
+      ],
+      "area": 3129
+    },
+    {
+      "animation": "attack1",
+      "frame": 3,
+      "bbox": [
+        1,
+        8,
+        74,
+        94
+      ],
+      "area": 3129
+    },
+    {
+      "animation": "attack1",
+      "frame": 4,
+      "bbox": [
+        1,
+        3,
+        95,
+        94
+      ],
+      "area": 4175
+    },
+    {
+      "animation": "attack1",
+      "frame": 5,
+      "bbox": [
+        1,
+        11,
+        95,
+        94
+      ],
+      "area": 4130
+    },
+    {
+      "animation": "attack2",
+      "frame": 0,
+      "bbox": [
+        1,
+        8,
+        95,
+        94
+      ],
+      "area": 4060
+    },
+    {
+      "animation": "attack2",
+      "frame": 1,
+      "bbox": [
+        1,
+        9,
+        93,
+        94
+      ],
+      "area": 3757
+    },
+    {
+      "animation": "attack2",
+      "frame": 2,
+      "bbox": [
+        1,
+        7,
+        95,
+        94
+      ],
+      "area": 3697
+    },
+    {
+      "animation": "attack2",
+      "frame": 3,
+      "bbox": [
+        1,
+        7,
+        95,
+        94
+      ],
+      "area": 3527
+    },
+    {
+      "animation": "attack2",
+      "frame": 4,
+      "bbox": [
+        1,
+        8,
+        95,
+        94
+      ],
+      "area": 3490
+    },
+    {
+      "animation": "attack2",
+      "frame": 5,
+      "bbox": [
+        1,
+        7,
+        95,
+        94
+      ],
+      "area": 4210
+    },
+    {
+      "animation": "special",
+      "frame": 0,
+      "bbox": [
+        3,
+        10,
+        91,
+        94
+      ],
+      "area": 3689
+    },
+    {
+      "animation": "special",
+      "frame": 1,
+      "bbox": [
+        2,
+        8,
+        92,
+        94
+      ],
+      "area": 3804
+    },
+    {
+      "animation": "special",
+      "frame": 2,
+      "bbox": [
+        1,
+        3,
+        95,
+        94
+      ],
+      "area": 4138
+    },
+    {
+      "animation": "special",
+      "frame": 3,
+      "bbox": [
+        1,
+        3,
+        95,
+        94
+      ],
+      "area": 4666
+    },
+    {
+      "animation": "special",
+      "frame": 4,
+      "bbox": [
+        1,
+        3,
+        94,
+        94
+      ],
+      "area": 4100
+    },
+    {
+      "animation": "special",
+      "frame": 5,
+      "bbox": [
+        1,
+        5,
+        95,
+        94
+      ],
+      "area": 4215
+    },
+    {
+      "animation": "hurt",
+      "frame": 0,
+      "bbox": [
+        1,
+        5,
+        95,
+        94
+      ],
+      "area": 4217
+    },
+    {
+      "animation": "hurt",
+      "frame": 1,
+      "bbox": [
+        1,
+        3,
+        88,
+        94
+      ],
+      "area": 4032
+    },
+    {
+      "animation": "hurt",
+      "frame": 2,
+      "bbox": [
+        2,
+        3,
+        92,
+        94
+      ],
+      "area": 4479
+    },
+    {
+      "animation": "hurt",
+      "frame": 3,
+      "bbox": [
+        1,
+        23,
+        95,
+        94
+      ],
+      "area": 3938
+    },
+    {
+      "animation": "hurt",
+      "frame": 4,
+      "bbox": [
+        1,
+        3,
+        91,
+        94
+      ],
+      "area": 4252
+    },
+    {
+      "animation": "hurt",
+      "frame": 5,
+      "bbox": [
+        1,
+        6,
+        95,
+        94
+      ],
+      "area": 4335
+    },
+    {
+      "animation": "defeated",
+      "frame": 0,
+      "bbox": [
+        1,
+        6,
+        93,
+        94
+      ],
+      "area": 3945
+    },
+    {
+      "animation": "defeated",
+      "frame": 1,
+      "bbox": [
+        1,
+        11,
+        93,
+        94
+      ],
+      "area": 3776
+    },
+    {
+      "animation": "defeated",
+      "frame": 2,
+      "bbox": [
+        1,
+        28,
+        95,
+        94
+      ],
+      "area": 3564
+    },
+    {
+      "animation": "defeated",
+      "frame": 3,
+      "bbox": [
+        1,
+        40,
+        95,
+        94
+      ],
+      "area": 3043
+    },
+    {
+      "animation": "defeated",
+      "frame": 4,
+      "bbox": [
+        1,
+        49,
+        95,
+        94
+      ],
+      "area": 2586
+    },
+    {
+      "animation": "defeated",
+      "frame": 5,
+      "bbox": [
+        1,
+        61,
+        95,
+        94
+      ],
+      "area": 2091
+    }
+  ],
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "reference_files": {
+    "battle/hg_battle_kessel.png": {
+      "sha256": "965a73f2e7461a30b132e19f4f354c5e43416434dd949517fb5bdcf08db265e4",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_kessel_s3.png": {
+      "sha256": "415235ee69bc3aa064631b95a98c1d44d45a7ced53ec5da548d92a0d101767ce",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_kessel_s2.png": {
+      "sha256": "5d4ab28baa0b827aeac2fa6df08e5a390403e9d11552824a8035d08c94e43fa8",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_kessel_s3.png": {
+      "sha256": "240b82f2751702de723c576d409924cbfd521ea03c7a37f6eed27e567413b4fb",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_kessel_s2.png": {
+      "sha256": "812476705463583a77895824b4869f6647df94ee8992009ad30d804661314918",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_kessel_s3.png": {
+      "sha256": "f427db0f7ec62f1511fd0dcf8515d4a0b22d9e9c92007d283d221492bd01e0ea",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_kessel_s2.png": {
+      "sha256": "18de2749af6d8922118737ed2c166e3b8cf8ed688d606e42e34190cd892e4abc",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "manifest-halbgott.json": {
+      "sha256": "b0d7885ef9f521eb0ef99a7063ef51e4c57c748d4c84a8b6ca941ca84e0e49fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    }
+  },
+  "validation_script": "tools/art/ek-gestalt2-kessel/check.py"
+}

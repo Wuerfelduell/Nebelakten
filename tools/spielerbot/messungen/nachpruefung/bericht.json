@@ -1,0 +1,601 @@
+{
+  "ziel": "kapitel3_done",
+  "profil": "normal",
+  "seed": 1,
+  "ergebnis": "Kampf-Wand",
+  "beleg": null,
+  "schritte": 325,
+  "orte": [
+    "Ashgrove Lane",
+    "Polizeirevier Kettlegate",
+    "Ruine von St. Ebba",
+    "Katakomben unter St. Ebba · Gefahr ☠☠",
+    "Krypta unter St. Ebba"
+  ],
+  "notizen": [
+    "Neuer Hinweis: Halloway: Elias im Keller",
+    "Neuer Hinweis: Eintrag im Pfandbuch",
+    "Bestätigt: Eine Frau namens Vey war hinter Elias' silbernem Laternenschlüssel her.",
+    "Neuer Hinweis: Halloway: Ruhige Nacht",
+    "Widerlegt: Es war eine ruhige Nacht. Niemand hat etwas gehört.",
+    "Neuer Hinweis: Tropfnasser Mantel",
+    "Bestätigt: Elias ist nach dem Sturz zum Pfandhaus gegangen.",
+    "Neuer Hinweis: Price: Betrunken in den Kanal",
+    "Neuer Hinweis: Revier: Weggelaufen",
+    "Neuer Hinweis: Offenes Grab",
+    "Neuer Hinweis: Molls Spaten",
+    "Neuer Hinweis: Silber in Molls Jacke",
+    "Vermutung Lilian Veys Grab wurde geöffnet. Darin fehlt eine kleine Kiste. 1×",
+    "Vermutung Totengräber Moll hat Lilian Veys Grab geöffnet. 1×",
+    "Vermutung Moll wurde mit Silber des Chors bezahlt. 1×",
+    "Vermutung Hester ist von zu Hause weggelaufen. 1×",
+    "Schlussfolgerung: Moll grub für Vey",
+    "Moll grub für Vey Vermutung Moll hat Lilians Grab geöffnet, und Vey hat ihn dafür bezahlt. Er holte die Spieldose für sie.",
+    "Neuer Hinweis: Ivy: Die Laterne am Grab",
+    "Bestätigt: Totengräber Moll hat Lilian Veys Grab geöffnet.",
+    "Neuer Hinweis: Hesters Tagebuch",
+    "Neuer Hinweis: Notenblatt am Altar",
+    "sehr wahrscheinlich Totengräber Moll hat Lilian Veys Grab geöffnet. 2×",
+    "Vermutung Ein Lied aus der Ruine hat Hester nachts gelockt. 1×",
+    "Vermutung Das Lied ist Miriam Veys Wiegenlied für ihre Tochter Lilian. 1×",
+    "Schlussfolgerung: Veys Lied lockte Hester",
+    "Veys Lied lockte Hester Vermutung Hester ist nicht weggelaufen. Veys Wiegenlied für Lilian hat sie nachts in die Ruine gelockt.",
+    "Neuer Hinweis: Hesters Medaillon",
+    "Bestätigt: Ein Lied aus der Ruine hat Hester nachts gelockt.",
+    "Widerlegt: Hester ist von zu Hause weggelaufen.",
+    "Neuer Hinweis: Anselm: Das Grab der Kleinen",
+    "Bestätigt: Lilian Veys Grab wurde geöffnet. Darin fehlt eine kleine Kiste.",
+    "Neuer Hinweis: Anselm: Moll prahlt mit Silber",
+    "Bestätigt: Moll wurde mit Silber des Chors bezahlt.",
+    "Neuer Hinweis: Anselm: Gesang in der Nacht",
+    "Neuer Hinweis: Moll: Der Küster plündert",
+    "Neuer Hinweis: Moll: Unter dem Altar"
+  ],
+  "gespraeche": [
+    {
+      "schritt": 4,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Geschlossen. Komm morgen wieder.",
+      "fragen": [
+        "1 Kanntest du Elias Thorne?",
+        "2 Elias' Spur führt direkt zu deiner Tür.",
+        "3 Elias ist nicht ertrunken. Er ist zu dir gekommen.",
+        "4 Schon gut."
+      ]
+    },
+    {
+      "schritt": 5,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Jeder kannte ihn. Hat jeden Abend die Laternen angezündet. Mehr weiß ich nicht. Gute Nacht.",
+      "fragen": [
+        "1 Hm."
+      ]
+    },
+    {
+      "schritt": 7,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "*seufzt* Er ist unten im Keller. Halb erfroren, redet immer wieder von einem Lied. Ich wollte nicht, dass sie ihn findet. Bitte sag es nur jemandem, dem du traust.",
+      "fragen": [
+        "1 Ich kümmere mich darum."
+      ]
+    },
+    {
+      "schritt": 8,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Geschlossen. Komm morgen wieder.",
+      "fragen": [
+        "1 Kanntest du Elias Thorne?",
+        "2 Elias' Spur führt direkt zu deiner Tür.",
+        "3 Schon gut."
+      ]
+    },
+    {
+      "schritt": 11,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "... Du bist hartnäckig. Na gut. Elias war gestern hier und hat seinen silbernen Laternenschlüssel verpfändet. Eine Frau hat ihn am selben Abend gekauft. Schau selbst ins Buch.",
+      "fragen": [
+        "1 Und was war heute Nacht?"
+      ]
+    },
+    {
+      "schritt": 12,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Heute Nacht? Nichts. Ich habe nichts gehört. Gar nichts. Es war eine ruhige Nacht.",
+      "fragen": [
+        "1 (Er weicht deinem Blick aus.)"
+      ]
+    },
+    {
+      "schritt": 13,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Geschlossen. Komm morgen wieder.",
+      "fragen": [
+        "1 Kanntest du Elias Thorne?",
+        "2 Schon gut."
+      ]
+    },
+    {
+      "schritt": 31,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Ein Lampenanzünder fällt betrunken in den Kanal, und die schicken mir einen Ermittler. Was willst du?",
+      "fragen": [
+        "1 Was weißt du bisher?",
+        "2 Ich weiß, was mit Elias passiert ist.",
+        "3 Ich sehe mich noch um."
+      ]
+    },
+    {
+      "schritt": 32,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Elias Thorne, zweiundfünfzig, verschwunden seit Mitternacht. Seine Laterne an der Brücke ist aus. Der Mann war ein Säufer, das weiß jeder. Gin und Kanal, Fall erledigt.",
+      "fragen": [
+        "1 Wir werden sehen."
+      ]
+    },
+    {
+      "schritt": 34,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Na dann. Ich höre. Was ist mit Elias Thorne passiert?",
+      "fragen": [
+        "1 Er war betrunken und ist im Kanal ertrunken.",
+        "2 Miriam Vey hat ihn mit einem Ritual in den Kanal gelockt. Er ist tot.",
+        "3 Vey wollte ihn mit einem Ritual holen. Aber Elias lebt, er ist im Keller des Pfandhauses.",
+        "4 Ich brauche noch Zeit."
+      ]
+    },
+    {
+      "schritt": 35,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Price nickt zufrieden und klappt sein Notizbuch zu.",
+      "fragen": [
+        "1 Weiter"
+      ]
+    },
+    {
+      "schritt": 82,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "Elias Thorne ist tot. Das Revier vergisst so etwas nicht, und ich auch nicht. Trotzdem: Ich brauche jeden, der denken kann.",
+      "fragen": [
+        "1 Was gibt es?"
+      ]
+    },
+    {
+      "schritt": 83,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "Später. Es gibt Neues: Hester Marsh, vierzehn, ist verschwunden. Am selben Morgen fand der Küster von St. Ebba ein geöffnetes Kindergrab. Constable Rook meint, das Mädchen sei einfach weggelaufen. Prüf das.",
+      "fragen": [
+        "1 Ich sehe mir die Ruine an."
+      ]
+    },
+    {
+      "schritt": 164,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "Bist du von der Polizei? Bitte, du musst Hester finden. Alle sagen, sie sei weggelaufen. Das stimmt nicht!",
+      "fragen": [
+        "1 Erzähl mir von der Nacht.",
+        "2 Hat Hester etwas hinterlassen?",
+        "3 Hast du etwas verloren?",
+        "4 Etwas schenken …",
+        "5 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 166,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "Ivy springt auf, als sie dich sieht. „Gibt es was Neues von Hester?“",
+      "fragen": [
+        "1 Erzähl mir von der Nacht.",
+        "2 Hat Hester etwas hinterlassen?",
+        "3 Hast du etwas verloren?",
+        "4 Etwas schenken …",
+        "5 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 167,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "Hester trug Großmutters Medaillon. Sie hat es nie abgelegt. Es ist auch fort. Wenn du es findest, weißt du, wo sie war.",
+      "fragen": [
+        "1 Ich suche danach."
+      ]
+    },
+    {
+      "schritt": 168,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "„Sonst noch was?“",
+      "fragen": [
+        "1 Erzähl mir von der Nacht.",
+        "2 Hat Hester etwas hinterlassen?",
+        "3 Etwas schenken …",
+        "4 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 170,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "„Frag ruhig weiter.“",
+      "fragen": [
+        "1 Erzähl mir von der Nacht.",
+        "2 Hat Hester etwas hinterlassen?",
+        "3 Etwas schenken …",
+        "4 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 171,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "Ich konnte nicht schlafen. Hester war schon fort. Vom Fenster aus sah ich den Totengräber mit seiner Laterne, hinten bei den Kindergräbern. Mitten in der Nacht.",
+      "fragen": [
+        "1 Danke, Ivy."
+      ]
+    },
+    {
+      "schritt": 172,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "„Noch etwas?“",
+      "fragen": [
+        "1 Hat Hester etwas hinterlassen?",
+        "2 Etwas schenken …",
+        "3 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 175,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "Ihr Tagebuch. Ich habe es gelesen, obwohl ich das nicht darf. Hier. Lies die letzte Seite.",
+      "fragen": [
+        "1 Ich passe darauf auf."
+      ]
+    },
+    {
+      "schritt": 176,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "„Frag ruhig weiter.“",
+      "fragen": [
+        "1 Etwas schenken …",
+        "2 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 214,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Gott zum Gruße. Du kommst wegen des Grabes? Oder wegen des Mädchens?",
+      "fragen": [
+        "1 Erzähl mir vom Grab.",
+        "2 Hast du nachts etwas gehört?",
+        "3 Wer könnte das Grab geöffnet haben?",
+        "4 Gott zum Gruße."
+      ]
+    },
+    {
+      "schritt": 215,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Jemand hat Lilians Grab geöffnet. Lilian Vey, die Tochter der Chorleiterin. Das Kind lag in der Erde mit seiner Spieldose. Die ist fort.",
+      "fragen": [
+        "1 Eine Spieldose?"
+      ]
+    },
+    {
+      "schritt": 216,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Sie spielte immer dasselbe Wiegenlied. Die Mutter hat es ihr jeden Abend vorgesungen. Damals, als hier noch gesungen wurde.",
+      "fragen": [
+        "1 Danke."
+      ]
+    },
+    {
+      "schritt": 217,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Gott zum Gruße. Du kommst wegen des Grabes? Oder wegen des Mädchens?",
+      "fragen": [
+        "1 Hast du nachts etwas gehört?",
+        "2 Wer könnte das Grab geöffnet haben?",
+        "3 Gott zum Gruße."
+      ]
+    },
+    {
+      "schritt": 220,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Ich will niemanden beschuldigen. Aber Moll, der Totengräber, zahlt seit einer Woche im Wirtshaus mit Silber. Ein Totengräber! Woher hat er das?",
+      "fragen": [
+        "1 Gute Frage."
+      ]
+    },
+    {
+      "schritt": 221,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Gott zum Gruße. Du kommst wegen des Grabes? Oder wegen des Mädchens?",
+      "fragen": [
+        "1 Hast du nachts etwas gehört?",
+        "2 Gott zum Gruße."
+      ]
+    },
+    {
+      "schritt": 224,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Nachts singt es in der Ruine. Ein Wiegenlied. Und neulich lief ein Mädchen im Nachthemd an mir vorbei, als hätte es mich nicht gesehen. Ich dachte, ich träume.",
+      "fragen": [
+        "1 Ein Mädchen im Nachthemd ..."
+      ]
+    },
+    {
+      "schritt": 225,
+      "sprecher": "Küster Anselm Hüter der Ruine Neutral",
+      "text": "Gott zum Gruße. Du kommst wegen des Grabes? Oder wegen des Mädchens?",
+      "fragen": [
+        "1 Gott zum Gruße."
+      ]
+    },
+    {
+      "schritt": 236,
+      "sprecher": "Edda Senn Leichenwäscherin Neutral",
+      "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.",
+      "fragen": [
+        "1 Ende"
+      ]
+    },
+    {
+      "schritt": 245,
+      "sprecher": "Agnes Crane Witwe, einst im Chor Neutral",
+      "text": "Eine alte Frau in Schwarz legt Blumen auf ein Grab. „Hier liegt mein Mann. Er hat die Orgel gespielt, früher, für den Chor.“",
+      "fragen": [
+        "1 Du warst im Chor?",
+        "2 Mein Beileid."
+      ]
+    },
+    {
+      "schritt": 274,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "Ivy springt auf, als sie dich sieht. „Gibt es was Neues von Hester?“",
+      "fragen": [
+        "1 Ich habe Hesters Medaillon gefunden. Es lag in der Ruine.",
+        "2 Etwas schenken …",
+        "3 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 275,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "In der Ruine? Dann war sie wirklich dort, und nicht auf dem Weg aus der Stadt! Danke. Bitte, finde auch sie.",
+      "fragen": [
+        "1 Versprochen."
+      ]
+    },
+    {
+      "schritt": 276,
+      "sprecher": "Ivy Marsh Hesters Schwester Neutral",
+      "text": "„Sonst noch was?“",
+      "fragen": [
+        "1 Etwas schenken …",
+        "2 Ich tue, was ich kann."
+      ]
+    },
+    {
+      "schritt": 294,
+      "sprecher": "Moll Totengräber Neutral",
+      "text": "Ich grab nur. Ich red nicht.",
+      "fragen": [
+        "1 Lilian Veys Grab wurde geöffnet.",
+        "2 Du hast das Grab geöffnet, und Vey hat dich dafür in Silber bezahlt.",
+        "3 Schon gut."
+      ]
+    },
+    {
+      "schritt": 295,
+      "sprecher": "Moll Totengräber Neutral",
+      "text": "Und? Ich hab's nicht gewesen. Frag doch den Küster! Der verkauft heimlich Sachen aus den Gräbern. Ich grab nur.",
+      "fragen": [
+        "1 Wir sprechen uns noch."
+      ]
+    },
+    {
+      "schritt": 296,
+      "sprecher": "Moll Totengräber Neutral",
+      "text": "„Noch etwas?“",
+      "fragen": [
+        "1 Du hast das Grab geöffnet, und Vey hat dich dafür in Silber bezahlt.",
+        "2 Schon gut."
+      ]
+    },
+    {
+      "schritt": 297,
+      "sprecher": "Moll Totengräber Neutral",
+      "text": "*Er lässt den Spaten sinken.* Sie hat bezahlt. Miriam. Ich schulde ihr was, von früher. Ich sollte die Spieldose der Kleinen holen. Sie ist unten. Unter dem Altar. Das Mädchen auch. Ich wollte das nicht.",
+      "fragen": [
+        "1 Rühr dich nicht von der Stelle."
+      ]
+    }
+  ],
+  "meilensteine": [
+    {
+      "schritt": 36,
+      "beleg": "Fall 1: Die erloschene Laterne – Akte geschlossen"
+    }
+  ],
+  "wegweiser": "Dem Aschewächter entgegentreten · hier",
+  "sperren": [],
+  "blockiert": [],
+  "sackgasse": null,
+  "kampfwand": "Aschewächter",
+  "kaempfe": [
+    {
+      "gegner": "Aschewächter",
+      "boss": false,
+      "versuche": 3,
+      "siege": 0,
+      "ausgaenge": [
+        "Ohnmacht",
+        "Ohnmacht",
+        "Ohnmacht"
+      ],
+      "schlaege": 27,
+      "abgewehrt": 14,
+      "kassierteTreffer": 13,
+      "traenke": 0,
+      "verbaende": 2,
+      "angriffe": {
+        "meister": 0,
+        "perfect": 1,
+        "good": 9,
+        "miss": 11
+      },
+      "zustellversatzMs": [
+        32,
+        38,
+        110,
+        92,
+        -18,
+        3,
+        47,
+        26,
+        -3,
+        30,
+        -11,
+        -6,
+        30,
+        47,
+        56,
+        186,
+        25,
+        138,
+        23,
+        37,
+        21,
+        151,
+        138,
+        70,
+        58,
+        -46,
+        -1,
+        18,
+        48,
+        -18,
+        29,
+        33,
+        61,
+        -7,
+        29,
+        32,
+        8,
+        23,
+        25,
+        24,
+        47,
+        237,
+        5,
+        120,
+        2,
+        -21,
+        46,
+        -7,
+        -14,
+        33
+      ],
+      "abwehrquote": 0.5185185185185185,
+      "siegquote": 0
+    }
+  ],
+  "fehler": [],
+  "fotos": [
+    {
+      "datei": "01-start.png",
+      "bildtext": "Fortsetzen des regulär gespeicherten Testlaufs",
+      "schritt": 0
+    },
+    {
+      "datei": "02-unterwegs.png",
+      "bildtext": "Unterwegs · Ashgrove Lane",
+      "schritt": 1
+    },
+    {
+      "datei": "03-ergebnis.png",
+      "bildtext": "Kampf-Wand",
+      "schritt": 325
+    }
+  ],
+  "fortgesetzt": {
+    "quelle": "Normale Menüsicherung aus dem vorherigen K3-Lauf",
+    "zeit": "2026-12-05T10:01:50.160Z",
+    "ort": "Ashgrove Lane",
+    "sha256": "6225c0ef5fc1b57a2079bfa3bd86b535f40231abffbb398b0c8971be79ec1221"
+  },
+  "nachlese": {
+    "kapitel": 1,
+    "karte": "ebba",
+    "spielSekunden": 545,
+    "spieluhr": "13:10",
+    "tag": 1,
+    "erledigt": [
+      "arrival",
+      "case_01",
+      "report_01",
+      "medallion"
+    ],
+    "fallEnden": {
+      "case_01": "c1_drowned"
+    }
+  },
+  "echtSekunden": 471,
+  "handel": {
+    "kaeufe": [],
+    "vorBossen": []
+  },
+  "bossliste": [
+    {
+      "kapitel": 1,
+      "id": "miss_wren",
+      "name": "Miss Imogen Wren"
+    },
+    {
+      "kapitel": 1,
+      "id": "starling_fight",
+      "name": "Professor Lucius Starling"
+    },
+    {
+      "kapitel": 1,
+      "id": "starling_stern",
+      "name": "Lucius Starling, Sequenz 4"
+    },
+    {
+      "kapitel": 2,
+      "id": "leuchtfeuer",
+      "name": "Das Leuchtfeuer"
+    },
+    {
+      "kapitel": 3,
+      "id": "ds_gb_weichenfresser",
+      "name": "Weichenfresser"
+    },
+    {
+      "kapitel": 3,
+      "id": "ds_gb_bruchmeister",
+      "name": "Bruchmeister"
+    },
+    {
+      "kapitel": 3,
+      "id": "ds_gb_schluchtrufer",
+      "name": "Schluchtrufer"
+    },
+    {
+      "kapitel": 3,
+      "id": "ds_gb_tiefenvorarbeiter",
+      "name": "Tiefenvorarbeiter"
+    },
+    {
+      "kapitel": 3,
+      "id": "sg_schlackenvorhauer",
+      "name": "Schlackenvorhauer"
+    },
+    {
+      "kapitel": 3,
+      "id": "ds_starling",
+      "name": "Lucius Starling"
+    },
+    {
+      "kapitel": 3,
+      "id": "ds_starling_gestalt",
+      "name": "Lucius Starling, Sequenz 3"
+    }
+  ],
+  "messreihen": {}
+}

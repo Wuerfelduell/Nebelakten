@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "batch": "overlays",
+ "palette": "manifest-halbgott.json",
+ "erzeugt": "python3 tools/art/overlays/overlays.py",
+ "hinweis": "Alpha im Bild binär; im Spiel mit der empfohlenen Deckkraft (alpha) und Mischart (blend) zeichnen, wie die Wetterkacheln C_08",
+ "assets": [
+  {
+   "id": "ov_regenschleier",
+   "file": "fx/ov_regenschleier.png",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "frames": 4,
+   "zweck": "Regenschleier, schräg, Kachel 64",
+   "alpha": 0.5,
+   "blend": "NORMAL",
+   "kachelbar": true,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "sha256": "e4aa037caba21f9bd7347b954bec514ba853c883ff1ba39643fefa2985fe0cf3"
+  },
+  {
+   "id": "ov_schneefall",
+   "file": "fx/ov_schneefall.png",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "frames": 4,
+   "zweck": "Schneefall mit leichtem Pendeln, Kachel 64",
+   "alpha": 0.85,
+   "blend": "NORMAL",
+   "kachelbar": true,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 6,
+     "repeat": -1
+    }
+   },
+   "sha256": "07b362eeda76b7e1759f53eeb1c547f3c7223b26f94522816151d07f737c5995"
+  },
+  {
+   "id": "ov_nebelbank",
+   "file": "fx/ov_nebelbank.png",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "frames": 4,
+   "zweck": "treibende Nebelbänke, nahtlos in beide Richtungen",
+   "alpha": 0.35,
+   "blend": "NORMAL",
+   "kachelbar": true,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 3,
+     "repeat": -1
+    }
+   },
+   "sha256": "a6343d7f371a2b47a547d2c736e6f6d9d9ab14a73ed02a4411e7846e690535e3"
+  },
+  {
+   "id": "ov_lichtkegel",
+   "file": "fx/ov_lichtkegel.png",
+   "frameWidth": 48,
+   "frameHeight": 64,
+   "frames": 2,
+   "zweck": "Lichtkegel einer Laterne nach unten, flackert",
+   "alpha": 0.35,
+   "blend": "ADD",
+   "kachelbar": false,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1
+     ],
+     "frameRate": 4,
+     "repeat": -1
+    }
+   },
+   "sha256": "88c70cb2de9cac9026fcf52e68c30a2b9e67904dd8878abef6f8986c0f5cccc3"
+  },
+  {
+   "id": "ov_gluehwuermchen",
+   "file": "fx/ov_gluehwuermchen.png",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "frames": 4,
+   "zweck": "Glühwürmchen über dem Moor, kreisen und blinken",
+   "alpha": 0.9,
+   "blend": "ADD",
+   "kachelbar": true,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 4,
+     "repeat": -1
+    }
+   },
+   "sha256": "8a78ba37afff2dbcef2bb3b5fe265b24b3ff065504a0c6a8bdccce7673e58c59"
+  },
+  {
+   "id": "ov_funkenflug",
+   "file": "fx/ov_funkenflug.png",
+   "frameWidth": 32,
+   "frameHeight": 64,
+   "frames": 4,
+   "zweck": "aufsteigende Funken über Glut oder Esse",
+   "alpha": 0.9,
+   "blend": "ADD",
+   "kachelbar": "senkrecht",
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 8,
+     "repeat": -1
+    }
+   },
+   "sha256": "fda3caa79be3596e6335eaa20e597f45dee9b37ef953ad19fba8e39ac484b34f"
+  },
+  {
+   "id": "ov_gullydampf",
+   "file": "fx/ov_gullydampf.png",
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "frames": 4,
+   "zweck": "Dampf steigt aus einem Gullygitter",
+   "alpha": 0.5,
+   "blend": "NORMAL",
+   "kachelbar": false,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 5,
+     "repeat": -1
+    }
+   },
+   "sha256": "fe5eaf31835e3413418f75ada77acadc8d0563414ce68436bd7917c5cf189745"
+  },
+  {
+   "id": "ov_mondlicht",
+   "file": "fx/ov_mondlicht.png",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "frames": 2,
+   "zweck": "schräge Mondlicht-Streifen, Kachel 64",
+   "alpha": 0.25,
+   "blend": "ADD",
+   "kachelbar": true,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1
+     ],
+     "frameRate": 2,
+     "repeat": -1
+    }
+   },
+   "sha256": "413f0e74b9a66c09d8b3c663835935222bc11db288bd54c85aa94b604427e274"
+  },
+  {
+   "id": "ov_staubtanz",
+   "file": "fx/ov_staubtanz.png",
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "frames": 4,
+   "zweck": "Staubflocken in einem Lichtstrahl (Innenräume)",
+   "alpha": 0.6,
+   "blend": "ADD",
+   "kachelbar": false,
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 3,
+     "repeat": -1
+    }
+   },
+   "sha256": "c6286da9dae41ba791c5038e453c52c7f39649d79c3a0261ce3a80b55b0fce08"
+  },
+  {
+   "id": "ov_gischt",
+   "file": "fx/ov_gischt.png",
+   "frameWidth": 64,
+   "frameHeight": 32,
+   "frames": 4,
+   "zweck": "Gischt an Kaimauern, waagerecht kachelbar",
+   "alpha": 0.6,
+   "blend": "NORMAL",
+   "kachelbar": "waagerecht",
+   "animations": {
+    "loop": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 6,
+     "repeat": -1
+    }
+   },
+   "sha256": "4f220cb2496729fee8a6dd620b942dbb483d71ef167f1155921eeb323b3fe858"
+  }
+ ]
+}

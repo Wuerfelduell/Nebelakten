@@ -1,0 +1,60 @@
+{
+  "format": "nebel-musik-1",
+  "base": "audio/musik/",
+  "tracks": {
+    "hs_himmel": {
+      "file": "hs_himmel.json",
+      "mood": "hs_himmel",
+      "volume": 0.62
+    },
+    "cw_pfadviertel": {
+      "file": "cw_pfadviertel.json",
+      "mood": "cw_pfadviertel",
+      "volume": 0.62
+    },
+    "cw_pfadviertel_boss": {
+      "file": "cw_pfadviertel_boss.json",
+      "mood": "cw_pfadviertel_boss",
+      "volume": 0.62
+    },
+    "nebelseite": {
+      "file": "nebelseite.json",
+      "mood": "nebelseite",
+      "volume": 0.62
+    },
+    "nebelnacht": {
+      "file": "nebelnacht.json",
+      "mood": "nebelnacht",
+      "volume": 0.62
+    },
+    "hg_engelswaechter": {
+      "file": "hg_engelswaechter.json",
+      "mood": "hg_engelswaechter",
+      "volume": 0.62
+    }
+  },
+  "zuordnung": {
+    "maps": {
+      "o3_laterne": "cw_pfadviertel",
+      "o3_faden": "cw_pfadviertel",
+      "o3_maske": "cw_pfadviertel",
+      "o3_echo": "cw_pfadviertel",
+      "o3_kessel": "cw_pfadviertel",
+      "o3_eisen": "cw_pfadviertel",
+      "o3_schluessel": "cw_pfadviertel",
+      "o3_sq_waage": "cw_pfadviertel",
+      "o3_sq_moor": "cw_pfadviertel",
+      "o3_sq_uhr": "cw_pfadviertel",
+      "hs_himmelsstadt": "hs_himmel",
+      "hs_himmelsstadt2": "hs_himmel"
+    },
+    "kampf": {
+      "o3_tiefe": "cw_pfadviertel_boss",
+      "hg_engelswaechter": "hg_engelswaechter"
+    },
+    "ereignisse": {
+      "nebelseite": "nebelseite",
+      "nebelnacht": "nebelnacht"
+    }
+  }
+}

@@ -1,0 +1,740 @@
+{
+  "batch": "seq31b",
+  "status": "pass",
+  "expectedPngAssets": 43,
+  "validatedPngAssets": 43,
+  "paletteUnionVisibleColors": 32,
+  "occupiedTileCells": 32,
+  "propRegions": 40,
+  "totalAssetBytes": 693401,
+  "checks": [
+    "exact filenames and dimensions",
+    "indexed common palette <=32 visible colors",
+    "binary alpha and opaque scenes",
+    "16px tile/region coordinates",
+    "empty cells and transparent prop margins",
+    "non-overlapping 40 regions",
+    "animation frames and speeds",
+    "complete path mappings and canonical names",
+    "unique images and provenance hashes",
+    "sequence1 brighter than sequence3",
+    "complete style-prefixed prompt coverage",
+    "preview and README"
+  ],
+  "limits": "Palette, alpha and geometry checks are automatic. Silhouette, motifs, no text and visual pixel quality were reviewed manually at native size; the script does not infer narrative content.",
+  "visualReview": {
+    "status": "pass",
+    "reviewedAssets": 43,
+    "reviewedAt": "native 240x135 cards; 480x270 backgrounds; enlarged tile and prop cells",
+    "notes": [
+      "Ten room motifs and edge witnesses inspected.",
+      "Sequence 3 Kessel corrected to the actual kettle creature; Echo room bell opening cleared.",
+      "Sequence 1 forms calm and brighter; no energy storms.",
+      "All credits motifs including human refusal at low tide and floating bottle inspected.",
+      "No readable lettering in delivered art; peat memory marks abstract.",
+      "Prop row cuts aligned to observed alpha gutters; no neighboring-row contamination."
+    ]
+  },
+  "sequenceLuminance": [
+    {
+      "path": "laterne",
+      "sequence3": 57.36,
+      "sequence1": 104.23
+    },
+    {
+      "path": "faden",
+      "sequence3": 55.39,
+      "sequence1": 81.87
+    },
+    {
+      "path": "maske",
+      "sequence3": 53.63,
+      "sequence1": 82.78
+    },
+    {
+      "path": "echo",
+      "sequence3": 62.78,
+      "sequence1": 93.54
+    },
+    {
+      "path": "kessel",
+      "sequence3": 59.09,
+      "sequence1": 98.04
+    },
+    {
+      "path": "eisen",
+      "sequence3": 67.78,
+      "sequence1": 96.01
+    },
+    {
+      "path": "schluessel",
+      "sequence3": 93.58,
+      "sequence1": 106.99
+    },
+    {
+      "path": "sq_waage",
+      "sequence3": 77.67,
+      "sequence1": 110.82
+    },
+    {
+      "path": "sq_moor",
+      "sequence3": 61.21,
+      "sequence1": 80.94
+    },
+    {
+      "path": "sq_uhr",
+      "sequence3": 56.71,
+      "sequence1": 98.84
+    }
+  ],
+  "assets": [
+    {
+      "file": "tilesets/vm_register.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "P",
+      "visibleColors": 26,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7179690595ced4299547e13893ff360fa94c514841014a20da9c91c6d74c077f",
+      "bytes": 4141,
+      "status": "pass"
+    },
+    {
+      "file": "props/vm_register_props.png",
+      "size": [
+        256,
+        128
+      ],
+      "mode": "P",
+      "visibleColors": 26,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "90713933d9be272fcc84030a86b6be9159f1e3ca8bc6b1964c27759703683b7a",
+      "bytes": 5127,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_verzicht.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "998b2a201fa1ae48d3b14564a28dfc0be4eda02f9c0e5bf2c2938c8e2bd3cf4f",
+      "bytes": 9942,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_laterne.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "dc3186d61bec239b1421614ee8aa96b617d96acde7c929615be218917b9bcea1",
+      "bytes": 32070,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_laterne.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 26,
+      "alpha": [
+        255
+      ],
+      "sha256": "1668edccb97927101f462647173087e01714510ba76f3be16ebac973e4a2fd65",
+      "bytes": 12214,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_laterne.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "72808556cb2da392f1a29bbfbf2b982dd7103943bca61ed4f95696c07ef42a71",
+      "bytes": 12684,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_laterne.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "4085afec6ff2aa1c92580c568a2a48e187f90d4677ac20d6779f5d9b6dc73c16",
+      "bytes": 14424,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_faden.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "6333efe76bd846f746946c16d840947ab2f17e98bf0f6ea2e5f5f2d12dccfda9",
+      "bytes": 37357,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_faden.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "d72694479c174d8de0262646ab43d23002bdd89bb5ef5a7a8d15acf8b25a3ab5",
+      "bytes": 10629,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_faden.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "4cd942bf41fdfb53c7ee657dd312b743b8a09c941091e2d501e28c7e4ef2768a",
+      "bytes": 13485,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_faden.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "a1b2bc2878b57741b04c5940b96245ee9f2c8928e280c3153135d2cd049f9308",
+      "bytes": 12419,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_maske.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 32,
+      "alpha": [
+        255
+      ],
+      "sha256": "1d3b3ffd4508ff2a8a484e1a53295931815f0abb816691323168ad6c1ce5a6fc",
+      "bytes": 32903,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_maske.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "d8cf1ce92c0b18c1698745f6139da89b5376d789d90e4bbf2cc36b8b5b41798a",
+      "bytes": 10265,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_maske.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 28,
+      "alpha": [
+        255
+      ],
+      "sha256": "c2139a35502a0b639099dd7780c0211856ab03db085c290a2b58905602262391",
+      "bytes": 10975,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_maske.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "237ebbdad5958038a9456f9d9b8ea2c6ae4eef16404d2ef6a6c543ed268a3b20",
+      "bytes": 14088,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_echo.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "3b6199468470b048d9565166e194b66d8fd530f2612f76180ea5080a69911e52",
+      "bytes": 31555,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_echo.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "70473ce8e3ffc5f0d0d9ac2309e850fe34f3e3856c0bbac967ee6c929e4a60af",
+      "bytes": 10241,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_echo.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "58dc475280ac086fa962c881fbc76ced951037c5ac873816b124790055d50121",
+      "bytes": 12675,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_echo.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 28,
+      "alpha": [
+        255
+      ],
+      "sha256": "47d44cf1fe5db4d530c462e90dd329dc8312c2d7c968b5a8f181e2a52b231b0d",
+      "bytes": 10227,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_kessel.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 32,
+      "alpha": [
+        255
+      ],
+      "sha256": "5db4195acc186d5f512b4941073b5dc62a72da17014426a152fc9333e7ae03a0",
+      "bytes": 29584,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_kessel.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "8079cd3b60c72e7596e1ed3cc909e21ca5ad61da9127a2bac3c2b57837f9a632",
+      "bytes": 11265,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_kessel.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "a0bb182b05279e8e5684873246d652c2070eed9339e972e6c1b1bc1985a49a6d",
+      "bytes": 13449,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_kessel.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "c7f4c55ab4c00427083ba67b0767a9249fc701b99f1f3116eab4fd0a5255b0c3",
+      "bytes": 13894,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_eisen.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 32,
+      "alpha": [
+        255
+      ],
+      "sha256": "26711a5ffe7e679fd9d56b6eb387ffe07c0519221d1643edbc6d17718ad68444",
+      "bytes": 32315,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_eisen.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "bf9f8769f5f3808f3656bbe2e4e02c2700c930b56a463b09c76af03a9f29d2d6",
+      "bytes": 10344,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_eisen.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "95e2a7c7efe36836eec83413ccef158514358c1cfab3e18c56486b5854f59d54",
+      "bytes": 13318,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_eisen.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "9d544011e946a37e79dd29e7c053afc3288b21511efbb1f0a9a5f36815c00210",
+      "bytes": 10028,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_schluessel.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "4ec1d770dd12ce910c600ea01a604769e36a5a591349fb0957c834ffb262b2f4",
+      "bytes": 27854,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_schluessel.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "5f1fd826f233634812e8ef7067d52b3aea37a4a1641768b1b4dd7cbaec94c3fa",
+      "bytes": 11510,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_schluessel.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 25,
+      "alpha": [
+        255
+      ],
+      "sha256": "46c798ce21ef4d2d8db34097b103727c8108128ffa1ee67d0fdaa87fde1668ef",
+      "bytes": 12742,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_schluessel.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "0148b2bc4cbaeaa1ed28c936c26fa52e7b5f64cd34c45ea214c5ac5259aef978",
+      "bytes": 16595,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_sq_waage.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "e37f0aeffeae8a28cd109e314b187a5b244ce0ffd12e3696a8618db72d1c8c4a",
+      "bytes": 31568,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_sq_waage.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "54c59d0a84a7391d20e4e1f8b04e17277f1a3482af162277b6a55c5a6b850115",
+      "bytes": 11628,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_sq_waage.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "f51ae82ed509ac9fdc1e7d1819aa96535700ce1a654d4c32daf9c0302d2a206a",
+      "bytes": 11612,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_sq_waage.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "56b0da514d4d6bbf563d047524fa631fc68f6b4e36ee58bf85a0230d02a9043d",
+      "bytes": 11138,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_sq_moor.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 29,
+      "alpha": [
+        255
+      ],
+      "sha256": "66cf3b86d94563b70f761a0da12b3c875618b686d136042116dfb349004bc6fa",
+      "bytes": 28256,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_sq_moor.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 27,
+      "alpha": [
+        255
+      ],
+      "sha256": "b5486d55a899dabb562755aac9d7f6d5ce3a2f86ba519f7b63a4ff8efebac688",
+      "bytes": 9813,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_sq_moor.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 26,
+      "alpha": [
+        255
+      ],
+      "sha256": "956d2e0d4a96a3e72f9f8b66e0cc6d1ee63cfbfd9448732d0878c9ad7ad6d8b6",
+      "bytes": 12204,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_sq_moor.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "d06debff5238bfaf682d7ab8596be770e00f03d5b886275e9a1802a55f34495a",
+      "bytes": 12812,
+      "status": "pass"
+    },
+    {
+      "file": "battle/bg_vm_register_sq_uhr.png",
+      "size": [
+        480,
+        270
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "f89efe2adb0e8d7bb9fd7f662afaa6a2a2d0d2bec4101b5dbab854c77a68cacb",
+      "bytes": 27932,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq3_sq_uhr.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 31,
+      "alpha": [
+        255
+      ],
+      "sha256": "38dbba3c148c884aa368f533cf8f900c84aedd21edcfbcad9c93754b9ededcb2",
+      "bytes": 10882,
+      "status": "pass"
+    },
+    {
+      "file": "ui/hg_seq1_sq_uhr.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "bb5883e5a40725a3764e73c3192b677f548db24b7688cfd208001bbd53a0d6ee",
+      "bytes": 13550,
+      "status": "pass"
+    },
+    {
+      "file": "sequences/abspann_sq_uhr.png",
+      "size": [
+        240,
+        135
+      ],
+      "mode": "P",
+      "visibleColors": 30,
+      "alpha": [
+        255
+      ],
+      "sha256": "30fcd75108dd32f8336f9f6829c3a8e58378dd485df6783cb3adf11c38b6dc53",
+      "bytes": 11687,
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

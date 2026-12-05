@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "batch": "el-gestalt1-echo",
+  "pathway": "echo",
+  "title": "Die letzte Zuhörstelle",
+  "status": "draft",
+  "draft": true,
+  "availableAssetCount": 2,
+  "expectedAssetCount": 3,
+  "missingAssets": [
+    "public/sprites/characters/hg_form_echo_s1.png"
+  ],
+  "missingAssetsScope": "new Imagegen delivery; an older branch file may remain unchanged",
+  "openIssues": [
+    "Silhouetten-IoU 0.659055: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.209055).",
+    "Fehlende Neulieferung: public/sprites/characters/hg_form_echo_s1.png. Ein älteres Branch-Asset ist damit nicht als geprüft oder ersetzt bezeichnet."
+  ],
+  "existingBranchNotes": [
+    "Der bestehende Branch enthält eine frühere Pillow-Variante und deren Zusatzdateien. Diese fremden Begleitdateien bleiben erhalten.",
+    "Das ältere public/sprites/manifest-el-gestalt1-echo.json und ältere Reports beziehen sich auf den vorherigen Branch-Stand. Für die neu gelieferten Grafiken sind docs/art/EL/echo/verification.json und public/sprites/manifest-gestalt1-echo.json maßgeblich.",
+    "Ein auf dem bestehenden Branch bereits vorhandenes Karten-PNG bleibt unverändert erhalten. Es ist keine geprüfte Imagegen-Neulieferung dieses Pakets, wird hier nicht als geliefert gezählt und steht nicht in der neuen Assetliste."
+  ],
+  "replacesPackage": "EG",
+  "paletteMaxVisibleColors": 32,
+  "sourceCommit": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "assets": [
+    {
+      "id": "hg_battle_echo_s1",
+      "file": "battle/hg_battle_echo_s1.png",
+      "width": 576,
+      "height": 576,
+      "kind": "battle",
+      "transparent": true,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "baseline": 94,
+      "facing": "right",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "45f0e3cf14c74991809ca50337f734e9c8efb1ff2bbdaa82b3a8c82f20be54e1"
+    },
+    {
+      "id": "hg_zug_echo_s1",
+      "file": "ui/hg_zug_echo_s1.png",
+      "width": 32,
+      "height": 32,
+      "kind": "portrait",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "sha256": "c74bbe7144defccdb443d69d58051aec64606ebc3add74fca779efe26f2d2528"
+    }
+  ],
+  "references": [
+    {
+      "file": "battle/hg_battle_echo_s3.png",
+      "sha256": "65753fe21d624d9a4345ddb8f46b3fde90b3c8bd58400d5a8fb74ca4bb1bc1c0"
+    },
+    {
+      "file": "battle/hg_battle_echo.png",
+      "sha256": "edb0a85c1838ed6c81c67ce6a1ed06f82651ce238fe46d0e12bde40266cdd85f"
+    },
+    {
+      "file": "battle/hg_form_echo_still.png",
+      "sha256": "b2d150308a834f521feb2f77343429800a06fe553c3a8afddc7c04ce4f11e583"
+    }
+  ],
+  "silhouette": {
+    "referenceS3Area": 4615,
+    "referenceS4Area": 2949,
+    "newS1Area": 4903,
+    "areaRatioS3": 1.0624,
+    "areaRatioS4": 1.6626,
+    "iouRawCells": 0.649281,
+    "iouBottomCentreRegistered": 0.659055,
+    "iouTarget": 0.45,
+    "registration": "Unscaled alpha-mask bounding boxes, horizontally centred in a 96x96 cell, lowest opaque pixel y=94. No dilation, erosion or rotation."
+  }
+}

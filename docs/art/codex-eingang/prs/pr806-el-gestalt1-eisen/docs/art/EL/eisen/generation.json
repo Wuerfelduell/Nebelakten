@@ -1,0 +1,861 @@
+{
+  "tool": "built-in image_gen",
+  "sources": [
+    {
+      "file": "battle.png",
+      "sha256": "9347e221c6855cf22841f2fcfad9381a6beceedd1bda5f4d416d4ea2d2f21a7f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "battle-large.png",
+      "sha256": "bc80d553fd1a1dc599499919111d6fa61915306a7b107f41bd3d3beefcd9bf86",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "characters.png",
+      "sha256": "e2c9ee75d0ef78958178851bb40513032d8fda08e4726b8ae4b3a15f8d2945e9",
+      "size": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "file": "icon.png",
+      "sha256": "4b6043a417af5576f5e4646630f589ae804ea9dd106af36209c674e9c05a934f",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "selectedBattle": "battle-large.png",
+  "alphaThreshold": 128,
+  "palette": "31 shared visible colors, includes #1a1c2c",
+  "resampling": "nearest-neighbour",
+  "battleScaleXY": [
+    0.5911949685534591,
+    0.46078431372549017
+  ],
+  "battleFrameCrops": [
+    {
+      "frame": 0,
+      "sourceBBox": [
+        24,
+        2,
+        183,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 1,
+      "sourceBBox": [
+        24,
+        2,
+        183,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 2,
+      "sourceBBox": [
+        24,
+        2,
+        183,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 3,
+      "sourceBBox": [
+        23,
+        2,
+        183,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 4,
+      "sourceBBox": [
+        24,
+        2,
+        183,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 5,
+      "sourceBBox": [
+        24,
+        2,
+        183,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 6,
+      "sourceBBox": [
+        23,
+        0,
+        180,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        94,
+        95
+      ]
+    },
+    {
+      "frame": 7,
+      "sourceBBox": [
+        24,
+        0,
+        190,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 8,
+      "sourceBBox": [
+        24,
+        0,
+        192,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 9,
+      "sourceBBox": [
+        23,
+        0,
+        195,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 10,
+      "sourceBBox": [
+        24,
+        0,
+        201,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 11,
+      "sourceBBox": [
+        24,
+        0,
+        185,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 12,
+      "sourceBBox": [
+        23,
+        0,
+        181,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        94,
+        95
+      ]
+    },
+    {
+      "frame": 13,
+      "sourceBBox": [
+        23,
+        0,
+        194,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 14,
+      "sourceBBox": [
+        16,
+        0,
+        195,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 15,
+      "sourceBBox": [
+        4,
+        0,
+        209,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 16,
+      "sourceBBox": [
+        18,
+        0,
+        201,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 17,
+      "sourceBBox": [
+        24,
+        0,
+        185,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 18,
+      "sourceBBox": [
+        18,
+        0,
+        187,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 19,
+      "sourceBBox": [
+        16,
+        0,
+        191,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 20,
+      "sourceBBox": [
+        74,
+        64,
+        138,
+        205
+      ],
+      "exportBBox": [
+        29,
+        30,
+        67,
+        95
+      ]
+    },
+    {
+      "frame": 21,
+      "sourceBBox": [
+        75,
+        64,
+        140,
+        205
+      ],
+      "exportBBox": [
+        29,
+        30,
+        67,
+        95
+      ]
+    },
+    {
+      "frame": 22,
+      "sourceBBox": [
+        18,
+        0,
+        187,
+        205
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 23,
+      "sourceBBox": [
+        18,
+        0,
+        188,
+        205
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 24,
+      "sourceBBox": [
+        21,
+        0,
+        180,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 25,
+      "sourceBBox": [
+        20,
+        0,
+        191,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 26,
+      "sourceBBox": [
+        23,
+        0,
+        196,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 27,
+      "sourceBBox": [
+        21,
+        0,
+        187,
+        206
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 28,
+      "sourceBBox": [
+        22,
+        0,
+        185,
+        205
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 29,
+      "sourceBBox": [
+        23,
+        0,
+        185,
+        205
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 30,
+      "sourceBBox": [
+        21,
+        0,
+        183,
+        205
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 31,
+      "sourceBBox": [
+        18,
+        0,
+        184,
+        205
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 32,
+      "sourceBBox": [
+        15,
+        9,
+        194,
+        205
+      ],
+      "exportBBox": [
+        1,
+        5,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 33,
+      "sourceBBox": [
+        16,
+        29,
+        189,
+        205
+      ],
+      "exportBBox": [
+        1,
+        14,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 34,
+      "sourceBBox": [
+        38,
+        87,
+        158,
+        203
+      ],
+      "exportBBox": [
+        12,
+        42,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 35,
+      "sourceBBox": [
+        40,
+        93,
+        155,
+        203
+      ],
+      "exportBBox": [
+        14,
+        44,
+        82,
+        95
+      ]
+    }
+  ],
+  "technicalCorrections": [
+    {
+      "frame": 0,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 1,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 2,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 3,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 4,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 5,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 6,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 7,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 8,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 9,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 10,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 11,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 12,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 13,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 14,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 15,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 16,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208",
+        {
+          "edgeFragmentArea": 13,
+          "bbox": [
+            0,
+            86,
+            1,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 17,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 18,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 19,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 20,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 21,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 22,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 23,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 24,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 25,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 26,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 27,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 28,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    },
+    {
+      "frame": 29,
+      "corrections": [
+        "removed incoming next-row crown tip at source y206..208"
+      ]
+    }
+  ],
+  "battleRowOrder": [
+    "idle",
+    "attack1",
+    "attack2",
+    "special",
+    "hurt",
+    "defeated"
+  ],
+  "characterRowOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "scope": "Only EL art for eisen",
+  "silhouetteNote": "IoU <0.45 is a design target. This export preserves coherent generated anatomy and sufficient alpha area; see measured result in verification.json, including target miss if applicable. No masks were repositioned to improve the score.",
+  "manualChecks": {
+    "standing": true,
+    "rightFacingBattle": true,
+    "trueBackView": true,
+    "specialHumanFrames": [
+      20,
+      21
+    ],
+    "kneelingLastFrame": true,
+    "grownCrown": true,
+    "references": [
+      "hg_battle_eisen_s3.png",
+      "hg_battle_eisen.png",
+      "hg_form_eisen_still.png"
+    ]
+  },
+  "originalGeneratedFiles": {
+    "battle.png": "exec-0be75b11-3ce0-4bad-8d6a-5e1e84e76aa9.png",
+    "battle-large.png": "exec-7b200704-63cd-4136-9183-4ad7e8c5c5b1.png",
+    "characters.png": "exec-9f61628b-9a4a-4a22-a7ea-a5a993ebcf46.png",
+    "icon.png": "exec-a8d76ae2-efed-4179-b037-e71552bc6d40.png"
+  },
+  "visualReview": {
+    "wholeBattleSheet": true,
+    "mapFourDirections": true,
+    "trueBackWithoutFace": true,
+    "faceCrownCoreIcon": true,
+    "specialHumanPhase": true,
+    "kneelingHumanWithLightFinal": true,
+    "noCellBleedAfterExport": true,
+    "coherentCellHeightDuringAttacks": true
+  },
+  "knownLimitations": [
+    "IoU target <0.45 not met; measured 0.616188, anatomy and mass retained.",
+    "Special frames22/23 unfold and brighten the grown iron arch; an additional full-body light ring is not present. The targeted image_gen correction was blocked by usage_limit_reached (HTTP429).",
+    "Special closing is partial: frame18 remains close to idle; frame19 visibly wraps the shoulder plates around the upper torso, while the upper crown arch remains open."
+  ],
+  "blockedCorrection": {
+    "tool": "built-in image_gen",
+    "result": "HTTP429 usage_limit_reached",
+    "resetSecondsReported": 59036,
+    "source": "special-end-source.png",
+    "promptFile": "special-end-correction.txt",
+    "newImageCreated": false
+  },
+  "specialClosingReview": {
+    "frames": [
+      18,
+      19
+    ],
+    "fullyMatchesRequestedClosing": false,
+    "observation": "Frame18 is still nearly open, with a subtle inward settling of the arms/shoulder plates. Frame19 folds the shoulder plates and hands inward around the upper torso, giving a clearly visible partial cocoon. The crown arch above the head remains open; closing is strongest around the chest and less explicit in the upper arch.",
+    "action": "Documented as partial closing rather than complete enclosure; no sprite pixels changed."
+  },
+  "existingRawVariantReview": {
+    "reviewed": [
+      "battle.png special22/23",
+      "battle-large.png special22/23",
+      "special-end-source.png (crop of battle-large.png)",
+      "characters.png",
+      "icon.png"
+    ],
+    "suitableExistingFullLightRingFrames": false,
+    "observations": "Both generated battle variants only reopen the iron shoulder-arch; neither contains the requested separate large calm luminous ring. The cropped correction input is identical to corrected battle frames22/23. Character and icon assets do not contain an effect frame that could replace these battle poses coherently.",
+    "replacementPerformed": false,
+    "recommendation": "Keep as draft until the missing light-ring effect and the partial closing motion are resolved with suitable generated artwork."
+  }
+}

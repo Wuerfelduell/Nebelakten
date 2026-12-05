@@ -1,0 +1,1676 @@
+{
+  "sparring": {
+    "name": "Sergeant Holt",
+    "sprite": "npc:holt",
+    "practice": true,
+    "fleeable": true,
+    "hp": 34,
+    "intro": "Holt krempelt die Ärmel hoch. „Leertaste zum Ausweichen, F zum Parieren. Wer im letzten Moment pariert, darf zurückschlagen.“",
+    "attacks": [
+      {
+        "name": "Gerader Stoß",
+        "damage": 5,
+        "hits": [
+          900
+        ]
+      },
+      {
+        "name": "Doppelschlag",
+        "damage": 4,
+        "hits": [
+          800,
+          1250
+        ]
+      },
+      {
+        "name": "Finte",
+        "damage": 6,
+        "hits": [
+          1500
+        ]
+      }
+    ],
+    "on_win": {},
+    "first_win": {
+      "gives_items": {
+        "verband": 1
+      },
+      "honor": 2,
+      "honor_reason": "Übungskampf gegen Holt gewonnen"
+    },
+    "win_text": "Holt landet auf dem Hosenboden und lacht. „Nicht schlecht! Wer so pariert, überlebt in Kettlegate eine Nacht länger.“"
+  },
+  "holt_training": {
+    "name": "Sergeant Holt",
+    "sprite": "npc:holt",
+    "practice": true,
+    "training": true,
+    "fleeable": false,
+    "hp": 60,
+    "intro": "Holt stellt sich auf die Matte im Hinterhof. „Ich sag dir jeden Schritt an. Oben steht, was als Nächstes kommt. Keine Sorge: Hier geht keiner zu Boden, bevor ich es will.“",
+    "attacks": [
+      {
+        "name": "Gerader Stoß",
+        "damage": 5,
+        "hits": [
+          900
+        ]
+      },
+      {
+        "name": "Doppelschlag",
+        "damage": 4,
+        "hits": [
+          800,
+          1250
+        ]
+      },
+      {
+        "name": "Finte",
+        "damage": 6,
+        "hits": [
+          1500
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "training_done"
+      ]
+    },
+    "win_text": "Holt landet auf dem Hosenboden und lacht. „Na also. Jetzt weißt du, wie es geht. Komm, ich erzähl dir noch was.“"
+  },
+  "fog_hound": {
+    "name": "Nebelhund",
+    "sprite": "hound",
+    "occult": true,
+    "fleeable": true,
+    "hp": 34,
+    "intro": "Aus dem Nebel am Kanal schält sich etwas mit zu vielen Zähnen. Seine Augen glühen grün wie Veys Siegel.",
+    "attacks": [
+      {
+        "name": "Sprung",
+        "damage": 6,
+        "hits": [
+          1000
+        ]
+      },
+      {
+        "name": "Schnappen",
+        "damage": 4,
+        "hits": [
+          650,
+          950,
+          1250
+        ]
+      },
+      {
+        "name": "Lauern ... Biss",
+        "damage": 9,
+        "hits": [
+          1800
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "hound_lore"
+      ]
+    },
+    "weak_text": "Kit hat dir verraten, dass Licht den Hund blendet. Er weicht vor deiner Laterne zurück.",
+    "on_win": {
+      "sets_flags": [
+        "hound_defeated"
+      ],
+      "complete_quests": [
+        "fog_hound"
+      ]
+    },
+    "on_lose": {},
+    "lose_text": "Du wachst auf dem Pflaster auf. Der Hund ist fort, deine Rippen schmerzen. Greta hat dir einen Schal unter den Kopf geschoben.",
+    "win_text": "Der Hund zerfällt zu Nebel, der über das Geländer in den Kanal rinnt. Zurück bleibt ein Halsband mit einem eingebrannten Auge im Kreis."
+  },
+  "ash_warden": {
+    "name": "Aschewächter",
+    "sprite": "warden",
+    "occult": true,
+    "fleeable": false,
+    "hp": 46,
+    "intro": "Asche wirbelt vom Boden auf und formt eine Gestalt in einer Chorrobe. Wo das Gesicht sein sollte, glüht ein Auge im Kreis.",
+    "attacks": [
+      {
+        "name": "Aschenhieb",
+        "damage": 7,
+        "hits": [
+          1000
+        ]
+      },
+      {
+        "name": "Chorus",
+        "damage": 4,
+        "hits": [
+          700,
+          1000,
+          1300,
+          1600
+        ]
+      },
+      {
+        "name": "Zögern ... Schlag",
+        "damage": 10,
+        "hits": [
+          2000
+        ]
+      },
+      {
+        "name": "Zwei Stimmen",
+        "damage": 6,
+        "hits": [
+          900,
+          1600
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "box_destroyed"
+      ]
+    },
+    "weak_text": "Die Spieldose ist zerschlagen. Ohne ihre Melodie zerfällt der Wächter schneller.",
+    "on_win": {
+      "sets_flags": [
+        "warden_defeated"
+      ],
+      "honor": 4,
+      "honor_reason": "Aschewächter besiegt"
+    },
+    "lose_to": {
+      "map": "ebba",
+      "spawn": "altar"
+    },
+    "lose_text": "Kälte, dann nichts. Du kommst an der Treppe zur Krypta wieder zu dir. Irgendwer oder irgendetwas hat dich hinaufgeschleift.",
+    "win_text": "Der Wächter fällt in sich zusammen. Nur ein Häufchen Asche und ein verkohltes Notenblatt bleiben. Der Weg zu Hester ist frei."
+  },
+  "archive_rats": {
+    "name": "Aktenfresser",
+    "sprite": "rats",
+    "fleeable": true,
+    "hp": 24,
+    "intro": "Hinter dem Regal quillt ein Knäuel Ratten hervor, die Mäuler voller Papier. Eine von ihnen hat ein Auge im Kreis auf dem Rücken, wie eingebrannt.",
+    "attacks": [
+      {
+        "name": "Gewusel",
+        "damage": 3,
+        "hits": [
+          600,
+          900,
+          1200
+        ]
+      },
+      {
+        "name": "Anspringen",
+        "damage": 5,
+        "hits": [
+          1100
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "rats_defeated"
+      ]
+    },
+    "win_text": "Die Ratten fliehen in die Mauerritzen. Zurück bleibt angefressenes Papier und eine Ratte mit verbranntem Fell. Pimm wird das nicht gern hören."
+  },
+  "choir_zealots": {
+    "name": "Chorfanatiker",
+    "sprite": "npc:cultist",
+    "fleeable": false,
+    "hp": 42,
+    "intro": "Zwei Gestalten in grauen Kutten treten aus dem Kerzenlicht. „Die Tür wird sich öffnen“, singen sie im Chor, und ziehen Kerzenleuchter aus Messing.",
+    "attacks": [
+      {
+        "name": "Leuchterhieb",
+        "damage": 6,
+        "hits": [
+          950
+        ]
+      },
+      {
+        "name": "Im Chor",
+        "damage": 4,
+        "hits": [
+          700,
+          1000,
+          1450
+        ]
+      },
+      {
+        "name": "Verzögerter Schlag",
+        "damage": 8,
+        "hits": [
+          1700
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "won_sparring"
+      ]
+    },
+    "weak_text": "Holts Übungskampf zahlt sich aus: Die Fanatiker holen weit aus und lassen die Deckung offen.",
+    "on_win": {
+      "sets_flags": [
+        "zealots_defeated"
+      ]
+    },
+    "lose_to": {
+      "map": "docks",
+      "spawn": "default"
+    },
+    "lose_text": "Du wachst am Kai auf, Price beugt sich über dich. „Die haben dich rausgeworfen wie einen Sack Kartoffeln. Noch mal?“",
+    "win_text": "Die Fanatiker sinken auf die Knie und hören auf zu singen. Hinten im Lagerhaus wartet jemand in einem Polizeimantel."
+  },
+  "rook_fight": {
+    "name": "Constable Rook",
+    "sprite": "npc:rook",
+    "fleeable": false,
+    "hp": 50,
+    "intro": "Rook zieht seinen Schlagstock. „Du verstehst das nicht. Sie hat mir eine Familie gegeben, als ich keine hatte.“",
+    "attacks": [
+      {
+        "name": "Dienstschlag",
+        "damage": 6,
+        "hits": [
+          850
+        ]
+      },
+      {
+        "name": "Drei Schläge",
+        "damage": 5,
+        "hits": [
+          700,
+          1050,
+          1400
+        ]
+      },
+      {
+        "name": "Täuschung",
+        "damage": 9,
+        "hits": [
+          1900
+        ]
+      },
+      {
+        "name": "Doppelt",
+        "damage": 6,
+        "hits": [
+          800,
+          1500
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "rook_lore"
+      ]
+    },
+    "weak_text": "Holt hat dich gewarnt: Nach dem dritten Schlag lässt Rook die Deckung fallen. Du wartest genau darauf.",
+    "on_win": {
+      "sets_flags": [
+        "rook_defeated"
+      ]
+    },
+    "lose_to": {
+      "map": "docks",
+      "spawn": "default"
+    },
+    "lose_text": "Ein Schlag gegen die Schläfe, dann Kälte. Price hat dich aus dem Lagerhaus gezogen. „Rook ist noch drin. Wir müssen zurück.“",
+    "win_text": "Rook lässt den Schlagstock fallen und sinkt gegen die Kisten. Hinter dem Altar raschelt ein grauer Mantel."
+  },
+  "silas_fight": {
+    "name": "Silas der Falschspieler",
+    "sprite": "npc:silas",
+    "fleeable": false,
+    "hp": 30,
+    "intro": "Silas tritt den Stuhl zurück. In seiner Hand klappt ein Messer auf. Die Gäste drücken sich an die Wand.",
+    "attacks": [
+      {
+        "name": "Messerstich",
+        "damage": 5,
+        "hits": [
+          900
+        ]
+      },
+      {
+        "name": "Finte",
+        "damage": 4,
+        "hits": [
+          500,
+          1300
+        ]
+      },
+      {
+        "name": "Stuhl",
+        "damage": 8,
+        "hits": [
+          1600
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "silas_resolved",
+        "silas_beaten"
+      ],
+      "honor": 2,
+      "honor_reason": "Einen Falschspieler gestellt"
+    },
+    "on_lose": {},
+    "lose_text": "Du kommst auf den Dielen zu dir. Silas ist fort, aber sein Hut liegt noch da. Maud hält dir einen nassen Lappen hin. „Der kommt wieder. Der kann nicht anders.“",
+    "win_text": "Silas landet zwischen den Stühlen. Maud nimmt ihm die Börse ab, bevor er wieder Luft bekommt. Ein Constable führt ihn ab."
+  },
+  "mirror_shade": {
+    "name": "Spiegelschatten",
+    "sprite": "apparition",
+    "occult": true,
+    "fleeable": true,
+    "hp": 38,
+    "intro": "Dein Spiegelbild bleibt stehen, als du dich bewegst. Dann lächelt es und steigt aus dem Rahmen.",
+    "attacks": [
+      {
+        "name": "Kaltes Greifen",
+        "damage": 5,
+        "hits": [
+          800,
+          1100
+        ]
+      },
+      {
+        "name": "Splitterregen",
+        "damage": 3,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Dein eigenes Gesicht",
+        "damage": 10,
+        "hits": [
+          1900
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_clues": [
+        "quill_receipt"
+      ]
+    },
+    "weak_text": "Du sprichst laut aus, woher der Spiegel stammt: „M. V., für den Chor.“ Der Schatten zuckt zusammen, als hätte ihn jemand beim Namen gerufen.",
+    "on_win": {
+      "sets_flags": [
+        "mirror_banished"
+      ],
+      "gives_items": {
+        "spiegelscherbe": 1
+      }
+    },
+    "on_lose": {},
+    "lose_text": "Du sitzt auf dem Pflaster vor Quills Laden. Im Spiegel steht noch immer jemand, der aussieht wie du, und wartet.",
+    "win_text": "Der Schatten zerspringt in tausend kalte Funken. Im Spiegel ist nur noch die Straße. Ganz unten im Rahmen ist ein Riss, in Form eines Auges."
+  },
+  "kanalkroete": {
+    "name": "Kanalkröte",
+    "sprite": "rats",
+    "fleeable": true,
+    "hp": 96,
+    "intro": "Das Wasser in der Kammer wölbt sich. Eine Kröte, groß wie ein Kutschpferd, schiebt sich hervor. Ihre Haut glänzt giftig gelb im Licht des Leuchtmooses.",
+    "attacks": [
+      {
+        "name": "Zungenschlag",
+        "damage": 10,
+        "hits": [
+          700
+        ]
+      },
+      {
+        "name": "Giftspritzer",
+        "damage": 6,
+        "hits": [
+          600,
+          850,
+          1100
+        ]
+      },
+      {
+        "name": "Bauchplatscher",
+        "damage": 17,
+        "hits": [
+          1900
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "mott_toad_tip"
+      ]
+    },
+    "weak_text": "Mott hat gesagt: Kröten hassen trockenes Salz. Du hältst den Beutel bereit, und sie weicht zurück.",
+    "on_win": {
+      "sets_flags": [
+        "toad_defeated"
+      ],
+      "gives_items": {
+        "kroetenschleim": 2
+      }
+    },
+    "on_lose": {},
+    "lose_text": "Du wachst an der Leiter auf, voller Schleim. Mott hat dich herausgezogen. „Ich sagte doch, groß.“",
+    "lose_to": {
+      "map": "gaskanaele",
+      "spawn": "default"
+    },
+    "win_text": "Die Kröte gleitet zurück ins schwarze Wasser und taucht nicht wieder auf. Am Rand bleibt eine Schleimspur, die man gut verkaufen könnte.",
+    "max_round_dmg": 0.34
+  },
+  "gasgeist": {
+    "name": "Gasgeist",
+    "sprite": "apparition",
+    "occult": true,
+    "fleeable": true,
+    "hp": 86,
+    "intro": "Aus einem lecken Rohr quillt blassgelbes Gas und formt ein Gesicht mit leeren Augen. Es singt drei Töne, und der Gang wird kalt.",
+    "attacks": [
+      {
+        "name": "Erstickender Hauch",
+        "damage": 7,
+        "hits": [
+          900,
+          1300
+        ]
+      },
+      {
+        "name": "Flackern",
+        "damage": 4,
+        "hits": [
+          500,
+          800,
+          1100,
+          1400
+        ]
+      },
+      {
+        "name": "Verpuffung",
+        "damage": 14,
+        "hits": [
+          2000
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "mott_valve_tip"
+      ]
+    },
+    "weak_text": "Mott hat dir das Ventil gezeigt. Du drehst es zu, und der Geist wird dünn und durchscheinend.",
+    "on_win": {
+      "sets_flags": [
+        "gasgeist_defeated"
+      ],
+      "gives_items": {
+        "leuchtmoos": 1
+      }
+    },
+    "on_lose": {},
+    "lose_to": {
+      "map": "gaskanaele",
+      "spawn": "default"
+    },
+    "lose_text": "Hustend kommst du an der Leiter wieder zu dir. Der Gang vor dir glimmt noch immer gelb.",
+    "win_text": "Der Geist zerfasert, und das Gas sinkt als feiner Staub zu Boden. Dahinter liegt der Gang zum Uhrturm frei.",
+    "max_round_dmg": 0.34
+  },
+  "uhrwerkwaechter": {
+    "name": "Uhrwerkwächter",
+    "sprite": "warden",
+    "fleeable": true,
+    "hp": 77,
+    "intro": "Zahnräder rasseln. Eine Messingfigur in Wächteruniform dreht den Kopf mit einem Ruck zu dir. Auf ihrer Brust tickt ein Uhrwerk, und jemand hat ein Auge in das Zifferblatt geritzt.",
+    "attacks": [
+      {
+        "name": "Taktschlag",
+        "damage": 8,
+        "hits": [
+          1000
+        ]
+      },
+      {
+        "name": "Viertelstunde",
+        "damage": 5,
+        "hits": [
+          600,
+          900,
+          1200,
+          1500
+        ]
+      },
+      {
+        "name": "Volle Stunde",
+        "damage": 13,
+        "hits": [
+          2100
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_flags": [
+        "hettie_key_tip"
+      ]
+    },
+    "weak_text": "Hettie hat dir gesagt, wo der Aufzugschlüssel sitzt. Nach jedem Schlag stockt das Werk für einen Atemzug.",
+    "on_win": {
+      "sets_flags": [
+        "clockwork_stopped"
+      ],
+      "gives_items": {
+        "spinnenseide": 2
+      }
+    },
+    "on_lose": {},
+    "lose_to": {
+      "map": "uhrturm",
+      "spawn": "default"
+    },
+    "lose_text": "Du rollst die Treppe hinunter. Oben tickt der Wächter weiter, Schritt für Schritt.",
+    "win_text": "Die Feder springt mit einem Klang wie eine Saite. Der Wächter bleibt mitten im Schritt stehen. In seinem Werk hängt silbrige Spinnenseide.",
+    "max_round_dmg": 0.34
+  },
+  "maskenspieler": {
+    "name": "Der Maskenspieler",
+    "sprite": "npc:maskenmacher",
+    "fleeable": false,
+    "hp": 83,
+    "intro": "Eine Gestalt mit weißer Halbmaske verbeugt sich übertrieben tief. „Applaus, Applaus! Leider muss der Herr Ermittler die Vorstellung früh verlassen.“",
+    "attacks": [
+      {
+        "name": "Degenstoß",
+        "damage": 8,
+        "hits": [
+          800
+        ]
+      },
+      {
+        "name": "Finte und Stoß",
+        "damage": 7,
+        "hits": [
+          600,
+          1400
+        ]
+      },
+      {
+        "name": "Großer Auftritt",
+        "damage": 12,
+        "hits": [
+          1800
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "crabb_caught"
+      ],
+      "gives_items": {
+        "pells_maske": 1
+      },
+      "honor": 2,
+      "honor_reason": "Den Maskenspieler gestellt"
+    },
+    "on_lose": {},
+    "lose_text": "Der Maskenspieler tippt dir mit dem Degen an die Nase und verschwindet hinter dem Vorhang. Das Publikum, das es nicht gibt, klatscht.",
+    "win_text": "Die Maske fällt. Darunter ein rotes, verschwitztes Gesicht: Lionel Crabb. „Ich war gut, oder? Sag, dass ich gut war.“",
+    "max_round_dmg": 0.34
+  },
+  "schlachtergehilfe": {
+    "name": "Knox, der Schlachtergehilfe",
+    "sprite": "npc:schlachtermeister",
+    "fleeable": false,
+    "hp": 90,
+    "intro": "Knox wischt die Hände an der Schürze ab und greift nach einem Fleischerhaken. „Der Meister hätte dem Jungen geglaubt. Jetzt muss ich mir was überlegen.“",
+    "attacks": [
+      {
+        "name": "Hakenschwung",
+        "damage": 9,
+        "hits": [
+          1000
+        ]
+      },
+      {
+        "name": "Rempeln",
+        "damage": 5,
+        "hits": [
+          600,
+          950
+        ]
+      },
+      {
+        "name": "Fassstoß",
+        "damage": 13,
+        "hits": [
+          1900
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "knox_caught"
+      ],
+      "honor": 2,
+      "honor_reason": "Einen Dieb gestellt"
+    },
+    "on_lose": {},
+    "lose_text": "Du liegst zwischen den Salzfässern. Knox ist fort, sein Karren auch. Finn hält dir einen Eimer Wasser hin.",
+    "win_text": "Knox sitzt im Sägemehl und hält sich den Arm. Bram steht in der Tür und sagt kein Wort. Das ist schlimmer als jedes Geschrei.",
+    "max_round_dmg": 0.34
+  },
+  "felix_fight": {
+    "name": "Felix Dunmore",
+    "sprite": "npc:souffleur",
+    "occult": true,
+    "fleeable": false,
+    "hp": 86,
+    "intro": "Felix steht zwischen den Zahnrädern, umgeben von Phiolen voller Licht. Als er den Mund öffnet, singt nicht er, sondern ein Dutzend fremder Stimmen zugleich.",
+    "attacks": [
+      {
+        "name": "Fremde Arie",
+        "damage": 8,
+        "hits": [
+          900,
+          1500
+        ]
+      },
+      {
+        "name": "Chor",
+        "damage": 5,
+        "hits": [
+          600,
+          850,
+          1100,
+          1350
+        ]
+      },
+      {
+        "name": "Der hohe Ton",
+        "damage": 13,
+        "hits": [
+          2100
+        ]
+      },
+      {
+        "name": "Souffliert",
+        "damage": 8,
+        "hits": [
+          700
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_certain": [
+        "vials_choir"
+      ]
+    },
+    "weak_text": "Du weißt, wie die Phiolen funktionieren. Du hältst den Takt der Uhr gegen seinen Gesang, und die fremden Stimmen geraten durcheinander.",
+    "on_win": {
+      "sets_flags": [
+        "felix_beaten"
+      ]
+    },
+    "lose_to": {
+      "map": "uhrturm",
+      "spawn": "default"
+    },
+    "lose_text": "Die Stimmen drücken dich zu Boden, bis du nichts mehr hörst. Du wachst am Fuß der Treppe auf. Oben singt es noch.",
+    "win_text": "Felix sinkt gegen ein Zahnrad. Die fremden Stimmen verstummen, nur seine eigene bleibt, brüchig und klein. „Sie hat mich nie gehört“, flüstert er. „Kein einziges Mal.“",
+    "armor": 1,
+    "ramp": 0.04,
+    "max_round_dmg": 0.2
+  },
+  "gesangbuchgeist": {
+    "name": "Chor der Seiten",
+    "sprite": "apparition",
+    "occult": true,
+    "fleeable": true,
+    "hp": 32,
+    "intro": "Die Seiten blättern von selbst. Aus den Noten steigt Nebel und formt einen Mund, dann sieben. Sie singen alle denselben Ton.",
+    "attacks": [
+      {
+        "name": "Falscher Ton",
+        "damage": 4,
+        "hits": [
+          700,
+          1000
+        ]
+      },
+      {
+        "name": "Kanon",
+        "damage": 3,
+        "hits": [
+          500,
+          800,
+          1100,
+          1400
+        ]
+      },
+      {
+        "name": "Schlussakkord",
+        "damage": 9,
+        "hits": [
+          1800
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_clues": [
+        "hymnal_list"
+      ]
+    },
+    "weak_text": "Du liest die Namen aus dem Einband laut vor. Der Chor gerät aus dem Takt, die Münder zerfasern.",
+    "on_win": {
+      "sets_flags": [
+        "hymnal_ghost_banished",
+        "hymnal_read"
+      ],
+      "gives_clues": [
+        "hymnal_ash"
+      ]
+    },
+    "on_lose": {},
+    "lose_text": "Du wachst mit dem Buch auf dem Schoß auf. Es ist zugeklappt. Dein Hals tut weh, als hättest du stundenlang gesungen.",
+    "win_text": "Der Nebel sinkt zurück zwischen die Seiten. Auf der letzten ist etwas stehen geblieben, das vorher nicht da war."
+  },
+  "chorwaechter": {
+    "name": "Chorwächter",
+    "sprite": "npc:cultist",
+    "hp": 104,
+    "fleeable": true,
+    "intro": "Ein Mann in weißer Chorrobe tritt aus dem Ofenschatten. Er singt einen einzigen Ton und hört nicht auf.",
+    "attacks": [
+      {
+        "name": "Taktstock",
+        "damage": 8,
+        "hits": [
+          700,
+          1000
+        ]
+      },
+      {
+        "name": "Gehaltener Ton",
+        "action": "taunt",
+        "value": 8,
+        "text": "Der Ton bohrt sich in dein Ohr. -8 Nerven."
+      },
+      {
+        "name": "Fortissimo",
+        "damage": 15,
+        "hits": [
+          1800
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "chorwaechter_defeated"
+      ]
+    },
+    "win_text": "Der Ton bricht ab. Der Mann sinkt zusammen und atmet, als hätte er es seit Tagen nicht getan.",
+    "max_round_dmg": 0.34
+  },
+  "stimmenfresser": {
+    "name": "Stimmenfresser",
+    "sprite": "apparition",
+    "occult": true,
+    "hp": 108,
+    "fleeable": true,
+    "intro": "Im Schatten hinter Lilians Bett bewegt sich ein Mund ohne Gesicht. Er flüstert mit deiner Stimme deinen Namen.",
+    "attacks": [
+      {
+        "name": "Flüstern",
+        "damage": 4,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ],
+        "nerves": 2
+      },
+      {
+        "name": "Verschlucken",
+        "damage": 11,
+        "hits": [
+          1500
+        ]
+      },
+      {
+        "name": "Stille",
+        "action": "veil",
+        "value": 0,
+        "text": "Es wird ganz still. Nur ein präziser Treffer findet den Mund."
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "stimmenfresser_defeated"
+      ]
+    },
+    "win_text": "Der Mund schließt sich und ist nur noch ein Fleck an der Wand.",
+    "max_round_dmg": 0.34
+  },
+  "bronzeengel": {
+    "name": "Bronzener Engel",
+    "sprite": "warden",
+    "occult": true,
+    "hp": 126,
+    "fleeable": false,
+    "intro": "An der Treppe steht eine Engelsfigur aus frischer Bronze, noch warm vom Guss. Als du näherkommst, hebt sie den Klöppel wie ein Schwert.",
+    "attacks": [
+      {
+        "name": "Glockenschlag",
+        "damage": 11,
+        "hits": [
+          1200
+        ]
+      },
+      {
+        "name": "Nachklang",
+        "damage": 4,
+        "hits": [
+          600,
+          900,
+          1200,
+          1500
+        ]
+      },
+      {
+        "name": "Bronzehaut",
+        "action": "guard",
+        "value": 6,
+        "text": "Das Metall wird dicker. Panzer 6."
+      },
+      {
+        "name": "Sturz",
+        "damage": 16,
+        "hits": [
+          2100
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "bronzeengel_defeated"
+      ],
+      "gives_items": {
+        "glockenzunge": 1
+      }
+    },
+    "lose_to": {
+      "map": "giesserei",
+      "spawn": "kammer"
+    },
+    "lose_text": "Du wachst auf der Treppe auf. Unten summt die Glocke weiter.",
+    "win_text": "Der Engel kippt und zerspringt am Boden in zwei Hälften. Sein Klöppel rollt dir vor die Füße.",
+    "armor": 1,
+    "max_round_dmg": 0.25
+  },
+  "glockenecho": {
+    "name": "Glockenecho",
+    "sprite": "apparition",
+    "occult": true,
+    "hp": 90,
+    "fleeable": true,
+    "intro": "Ein Ton hängt in der Luft, der nicht aufhört. Er wird dichter, bis er eine Gestalt hat.",
+    "attacks": [
+      {
+        "name": "Widerhall",
+        "damage": 8,
+        "hits": [
+          800,
+          1300
+        ]
+      },
+      {
+        "name": "Überlagerung",
+        "damage": 5,
+        "hits": [
+          500,
+          750,
+          1000
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "glockenecho_defeated"
+      ]
+    },
+    "win_text": "Das Echo verklingt.",
+    "max_round_dmg": 0.34
+  },
+  "miriam": {
+    "name": "Miriam Vey",
+    "sprite": "npc:miriam",
+    "occult": true,
+    "boss": true,
+    "hp": 115,
+    "fleeable": false,
+    "intro": "Miriam Vey steht vor der Glocke, das geliehene Gesicht halb abgestreift. „Du hättest zuhören sollen, Ermittler. Nur ein einziges Mal zuhören.“\n\nSie hebt den Taktstock, und die Glocke antwortet.",
+    "attacks": [
+      {
+        "name": "Wiegenlied",
+        "action": "taunt",
+        "value": 15,
+        "text": "Lilians Wiegenlied, ganz leise. Deine Augen werden schwer. -15 Nerven."
+      },
+      {
+        "name": "Sieben Stimmen",
+        "damage": 5,
+        "hits": [
+          600,
+          850,
+          1100,
+          1350
+        ]
+      },
+      {
+        "name": "Taktstock",
+        "damage": 9,
+        "hits": [
+          800,
+          1200
+        ]
+      },
+      {
+        "name": "Der erste Schlag",
+        "damage": 16,
+        "hits": [
+          2200
+        ]
+      },
+      {
+        "name": "Ein fremdes Gesicht",
+        "action": "heal",
+        "value": 8,
+        "text": "Sie streicht über ihr Gesicht, und die Wunde gehört plötzlich jemand anderem. +8 Leben."
+      }
+    ],
+    "weak_if": {
+      "requires_certain": [
+        "break_bell"
+      ]
+    },
+    "weak_text": "Du hältst Hetties Stimmgabel hoch. Der falsche Ton zittert durch die Kammer, und die Glocke stöhnt. Vey verliert den Takt.",
+    "on_win": {
+      "sets_flags": [
+        "vey_beaten"
+      ],
+      "honor": 5,
+      "honor_reason": "Miriam Vey bezwungen"
+    },
+    "lose_to": {
+      "map": "giesserei",
+      "spawn": "kammer"
+    },
+    "lose_text": "Du kommst oben in der Gießerei zu dir. Aus der Kammer klingt ein Wiegenlied. Es ist noch nicht Neumond. Noch nicht ganz.",
+    "win_text": "Vey sinkt gegen die Glocke. Der Taktstock fällt ihr aus der Hand. Die Glocke summt weiter, sieben Stimmen tief.",
+    "armor": 1,
+    "ramp": 0.02,
+    "max_round_dmg": 0.2
+  },
+  "schattenabzug": {
+    "name": "Schattenabzug",
+    "sprite": "apparition",
+    "occult": true,
+    "hp": 94,
+    "fleeable": true,
+    "intro": "Ein Schatten löst sich von der Wand, obwohl niemand vor ihr steht. Er hat die Umrisse eines Offiziers.",
+    "attacks": [
+      {
+        "name": "Kalter Griff",
+        "damage": 7,
+        "hits": [
+          900
+        ]
+      },
+      {
+        "name": "Flackern",
+        "damage": 4,
+        "hits": [
+          500,
+          800,
+          1100
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "schattenabzug_defeated"
+      ]
+    },
+    "win_text": "Der Schatten fällt zu Boden und kriecht unter einen Stuhl. Dort bleibt er liegen, als würde er auf jemanden warten.",
+    "max_round_dmg": 0.34
+  },
+  "negativ_geist": {
+    "name": "Negativgeist",
+    "sprite": "apparition",
+    "occult": true,
+    "hp": 115,
+    "fleeable": true,
+    "intro": "Im roten Licht der Dunkelkammer steht eine Gestalt, weiß, wo sie schwarz sein sollte. Ein Mensch, umgekehrt.",
+    "attacks": [
+      {
+        "name": "Blitzlicht",
+        "damage": 9,
+        "hits": [
+          1000
+        ],
+        "nerves": 4
+      },
+      {
+        "name": "Umkehrung",
+        "damage": 6,
+        "hits": [
+          600,
+          900
+        ]
+      },
+      {
+        "name": "Überbelichtung",
+        "damage": 16,
+        "hits": [
+          1900
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "negativ_geist_defeated"
+      ],
+      "gives_items": {
+        "belichtungsmesser": 1
+      }
+    },
+    "win_text": "Die Gestalt verblasst wie eine Platte im Tageslicht.",
+    "max_round_dmg": 0.34
+  },
+  "silberbad_schleim": {
+    "name": "Silberbadschleim",
+    "sprite": "rats",
+    "occult": true,
+    "hp": 112,
+    "fleeable": true,
+    "intro": "Die Pfütze glänzt wie flüssiger Spiegel. Dann richtet sie sich auf und zeigt dir dein Gesicht, falsch herum.",
+    "attacks": [
+      {
+        "name": "Spritzer",
+        "damage": 4,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Ätzendes Silber",
+        "damage": 9,
+        "hits": [
+          1300
+        ],
+        "bleed": [
+          2,
+          2
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "silberbad_schleim_defeated"
+      ],
+      "gives_items": {
+        "schattenrest": 1
+      }
+    },
+    "win_text": "Der Schleim zerfließt. Zurück bleibt ein Fetzen Dunkelheit, der sich in eine leere Flasche flüchtet.",
+    "max_round_dmg": 0.34
+  },
+  "dreizehnter_gast": {
+    "name": "Der dreizehnte Gast",
+    "sprite": "npc:cultist",
+    "occult": true,
+    "boss": true,
+    "hp": 130,
+    "fleeable": false,
+    "intro": "Lucan Mews tritt aus den Spiegeln, und mit ihm zwölf Schatten, die nicht seine sind. „Sie waren so schön auf den Platten. Ich wollte nur auch einmal da sein.“",
+    "attacks": [
+      {
+        "name": "Zwölf Schatten",
+        "damage": 7,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Blitzpulver",
+        "damage": 11,
+        "hits": [
+          1100
+        ],
+        "nerves": 5
+      },
+      {
+        "name": "Geborgter Leib",
+        "action": "heal",
+        "value": 8,
+        "text": "Ein fremder Schatten legt sich über seine Wunde. +8 Leben."
+      },
+      {
+        "name": "Spiegelsturz",
+        "damage": 18,
+        "hits": [
+          2000
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_certain": [
+        "shadow_bath"
+      ]
+    },
+    "weak_text": "Du weißt, woher seine Schatten kommen. Du zerschlägst den nächsten Spiegel, und Lucan zuckt zusammen, als hätte man ihm eine Rippe gebrochen.",
+    "on_win": {
+      "sets_flags": [
+        "mews_beaten"
+      ],
+      "honor": 4,
+      "honor_reason": "Den dreizehnten Gast gestellt"
+    },
+    "lose_to": {
+      "map": "nordtor",
+      "spawn": "kabinett"
+    },
+    "lose_text": "Du stehst draußen vor dem Kabinett und weißt nicht, wie du dorthin gekommen bist. Dein Schatten ist noch da. Fast ganz.",
+    "win_text": "Lucan fällt, und die fremden Schatten fallen von ihm ab. Darunter ist ein dünner junger Mann, der zittert.",
+    "tint": "#b8c4d8",
+    "armor": 1,
+    "ramp": 0.02,
+    "max_round_dmg": 0.2
+  },
+  "pratt_fight": {
+    "name": "Dr. Horatio Pratt",
+    "sprite": "npc:silas",
+    "hp": 94,
+    "fleeable": true,
+    "intro": "Pratt zieht einen Stockdegen aus seinem Gehstock. „Meine Kunden sind zufrieden, Herr Polizist!“",
+    "attacks": [
+      {
+        "name": "Degenstich",
+        "damage": 7,
+        "hits": [
+          700,
+          1050
+        ]
+      },
+      {
+        "name": "Flasche ins Gesicht",
+        "damage": 10,
+        "hits": [
+          1300
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "pratt_resolved",
+        "pratt_gone"
+      ],
+      "complete_quests": [
+        "wundertonikum"
+      ]
+    },
+    "win_text": "Pratt sitzt zwischen seinen zerbrochenen Flaschen und rechnet laut nach, wie viel ihn das kostet.",
+    "max_round_dmg": 0.34
+  },
+  "ertrunkener": {
+    "name": "Der Ertrunkene",
+    "sprite": "apparition",
+    "tint": "#7ab0a0",
+    "occult": true,
+    "hp": 119,
+    "fleeable": true,
+    "intro": "Im Kohlenkeller steht eine Gestalt, aus der Wasser rinnt, ohne dass der Boden nass wird. Sie hat Thornes Gesicht, nur aufgedunsen.",
+    "attacks": [
+      {
+        "name": "Schwall",
+        "damage": 10,
+        "hits": [
+          1100
+        ]
+      },
+      {
+        "name": "Gurgeln",
+        "damage": 5,
+        "hits": [
+          500,
+          800,
+          1100
+        ],
+        "nerves": 2
+      },
+      {
+        "name": "Nach unten ziehen",
+        "damage": 15,
+        "hits": [
+          1900
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "ertrunkener_defeated"
+      ]
+    },
+    "win_text": "Die Gestalt fällt in sich zusammen. Zurück bleibt ein Geruch nach Kanal.",
+    "max_round_dmg": 0.34
+  },
+  "pfandeintreiber": {
+    "name": "Der Pfandeintreiber",
+    "sprite": "npc:holt",
+    "tint": "#a08a6a",
+    "hp": 126,
+    "fleeable": true,
+    "intro": "Ein breiter Mann mit Melone und Schuldbuch versperrt dir den Weg. „Thorne ist tot, aber die Schulden leben. Und Schnüffler zahlen extra.“",
+    "attacks": [
+      {
+        "name": "Faustschlag",
+        "damage": 10,
+        "hits": [
+          900
+        ]
+      },
+      {
+        "name": "Schlagring",
+        "damage": 6,
+        "hits": [
+          600,
+          900
+        ]
+      },
+      {
+        "name": "Kopfstoß",
+        "damage": 16,
+        "hits": [
+          1700
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "pfandeintreiber_defeated"
+      ],
+      "gives_items": {
+        "schuldbuch": 1
+      }
+    },
+    "win_text": "Er lässt das Schuldbuch fallen und rennt.",
+    "armor": 1,
+    "max_round_dmg": 0.34
+  },
+  "traumfaden": {
+    "name": "Gewebe aus Traumfäden",
+    "sprite": "apparition",
+    "tint": "#b0b8f0",
+    "occult": true,
+    "hp": 101,
+    "fleeable": false,
+    "intro": "Zwischen dir und dem Webstuhl hängen tausend Fäden. Als du näherkommst, ziehen sie sich zu einer Gestalt zusammen, die wie ein schlafendes Kind atmet.",
+    "attacks": [
+      {
+        "name": "Umspinnen",
+        "damage": 5,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Wiegenlied",
+        "action": "taunt",
+        "value": 10,
+        "text": "Ein Kinderlied, ganz nah am Ohr. -10 Nerven."
+      },
+      {
+        "name": "Reißen",
+        "damage": 15,
+        "hits": [
+          1300
+        ]
+      },
+      {
+        "name": "Albtraum",
+        "damage": 20,
+        "hits": [
+          2000
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "traumfaden_defeated"
+      ]
+    },
+    "lose_to": {
+      "map": "waisenhaus",
+      "spawn": "keller"
+    },
+    "win_text": "Die Fäden reißen und sinken zu Boden wie Staub.",
+    "armor": 2,
+    "max_round_dmg": 0.25
+  },
+  "miss_wren": {
+    "name": "Miss Imogen Wren",
+    "sprite": "npc:cultist",
+    "tint": "#c8c8d8",
+    "occult": true,
+    "boss": true,
+    "hp": 150,
+    "fleeable": false,
+    "intro": "Miss Wren sitzt am Webstuhl und webt, ohne aufzusehen. „Du verstehst das nicht. Er hätte sie auf die Straße gesetzt. Ich habe ihn nur im Schlaf besucht.“\n\nSie hebt die Schere.",
+    "attacks": [
+      {
+        "name": "Schlaflied",
+        "action": "taunt",
+        "value": 18,
+        "text": "Sie summt. Deine Lider werden schwer. -18 Nerven."
+      },
+      {
+        "name": "Fadenhieb",
+        "damage": 8,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Silberschere",
+        "damage": 14,
+        "hits": [
+          900,
+          1300
+        ]
+      },
+      {
+        "name": "Kanalwasser",
+        "damage": 17,
+        "hits": [
+          2100
+        ]
+      },
+      {
+        "name": "Ein Kind als Schild",
+        "action": "guard",
+        "value": 10,
+        "text": "Ein schlafender Schatten stellt sich vor sie. Panzer 10."
+      }
+    ],
+    "weak_if": {
+      "requires_certain": [
+        "d8_thread"
+      ]
+    },
+    "weak_text": "Du weißt, woran sie hängt: an den Fäden. Jeder Treffer am Webstuhl trifft auch sie.",
+    "on_win": {
+      "sets_flags": [
+        "wren_beaten"
+      ],
+      "gives_items": {
+        "silberschere": 1
+      },
+      "honor": 4,
+      "honor_reason": "Miss Wren gestellt"
+    },
+    "lose_to": {
+      "map": "waisenhaus",
+      "spawn": "keller"
+    },
+    "win_text": "Die Schere fällt. Miss Wren sinkt neben den Webstuhl und summt weiter, ganz leise.",
+    "armor": 3,
+    "max_round_dmg": 0.2,
+    "ramp": 0.03
+  },
+  "sternlicht": {
+    "name": "Gefallenes Sternlicht",
+    "sprite": "apparition",
+    "tint": "#e8f0ff",
+    "occult": true,
+    "hp": 104,
+    "fleeable": false,
+    "intro": "Aus dem Okular tropft Licht auf die Dielen und richtet sich auf. Es hat viele Stimmen, und keine davon gehört ihm.",
+    "attacks": [
+      {
+        "name": "Funkenregen",
+        "damage": 4,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Fremde Stimme",
+        "action": "taunt",
+        "value": 10,
+        "text": "Es singt mit Madame Varennes Stimme. -10 Nerven."
+      },
+      {
+        "name": "Lichtpeitsche",
+        "damage": 11,
+        "hits": [
+          1300
+        ]
+      },
+      {
+        "name": "Gleißen",
+        "damage": 15,
+        "hits": [
+          2000
+        ]
+      }
+    ],
+    "on_win": {
+      "sets_flags": [
+        "sternlicht_defeated"
+      ]
+    },
+    "lose_to": {
+      "map": "sternwarte",
+      "spawn": "default"
+    },
+    "win_text": "Das Licht zerfällt in Funken, die zum Teleskop zurückkriechen.",
+    "max_round_dmg": 0.34
+  },
+  "starling_fight": {
+    "name": "Professor Lucius Starling",
+    "sprite": "npc:cultist",
+    "tint": "#e0e8ff",
+    "occult": true,
+    "boss": true,
+    "hp": 84,
+    "armor": 3,
+    "fleeable": false,
+    "min_seq": 7,
+    "intro": "Starling dreht sich vom Okular weg und lächelt, als hätte er dich zum Tee erwartet. „Mein bester Ermittler! Du kommst genau richtig. Ohne dich hätte ich nichts davon ernten können.“ Deinen Namen sagt er nicht. Er nennt dich „der, der benennt“, als wäre das ein Titel.\n\nEr hebt eine Linse, und darin brennt ein Stück Stern. „Price hat heute meinen vierten Brief bekommen. Du hast noch bis zum Morgengrauen, dann gehört dein Gesicht ihm.“",
+    "attacks": [
+      {
+        "name": "Brennglas",
+        "damage": 10,
+        "hits": [
+          900,
+          1300
+        ]
+      },
+      {
+        "name": "Gestohlene Stimme",
+        "action": "taunt",
+        "value": 14,
+        "text": "Er spricht mit Elias’ Stimme: „Hilf mir.“ -14 Nerven."
+      },
+      {
+        "name": "Sternregen",
+        "damage": 5,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250,
+          1500
+        ]
+      },
+      {
+        "name": "Ernte",
+        "action": "drain",
+        "value": 2,
+        "heal": 4,
+        "heal_per_ap": 2,
+        "text": "Er hält dir die Linse hin, und deine Konzentration fließt als dünner Lichtfaden hinein. Er wird heller."
+      },
+      {
+        "name": "Geliehener Schatten",
+        "action": "guard",
+        "value": 6,
+        "text": "Ein fremder Schatten legt sich wie ein Mantel um ihn. Panzer 6."
+      },
+      {
+        "name": "Fallender Stern",
+        "damage": 18,
+        "hits": [
+          2100
+        ]
+      }
+    ],
+    "weak_if": {
+      "requires_certain": [
+        "d9_ernte"
+      ]
+    },
+    "weak_text": "Du weißt, woraus sein Licht besteht: aus fremden Stimmen, Schatten und Träumen. Du rufst ihre Namen, und es flackert.",
+    "on_win": {
+      "sets_flags": [
+        "starling_phase1"
+      ],
+      "heal": 25,
+      "nerves": 25,
+      "combat": "starling_stern"
+    },
+    "lose_to": {
+      "map": "sternwarte",
+      "spawn": "default"
+    },
+    "lose_text": "Das Brennglas findet dich. Du kommst am Fuß der Treppe zu dir, und oben am Okular steht Starling wieder, als hätte es dich nie gegeben.",
+    "win_text": "Die Linse zerspringt. Starling taumelt gegen das Teleskop, und für einen Atemzug glaubst du, es sei vorbei. Du holst Luft, der Kopf wird klarer (+25 Leben, +25 Nerven).\n\nDann richtet er sich auf, ganz gerade, und klopft sich den Staub vom Ärmel. „Gut. Wirklich gut.“ Er legt die Scherben auf den Tisch. „Dann hören wir jetzt auf zu spielen.“",
+    "max_round_dmg": 0.2
+  },
+  "starling_stern": {
+    "name": "Lucius Starling, Sequenz 4",
+    "sprite": "npc:cultist",
+    "tint": "#f4f8ff",
+    "occult": true,
+    "boss": true,
+    "hp": 3600,
+    "armor": 3,
+    "fleeable": false,
+    "min_seq": 4,
+    "intro": "Licht läuft Starlings Arme hinauf, ruhig und ohne Eile. Über seinem Kopf hängt ein Zeichen, das du in keinem Buch gesehen hast und trotzdem lesen kannst: Sequenz 4. Halbgott.\n\n„Die Linse war für dich, nicht für mich“, sagt er. „Damit du glaubst, du hättest eine Chance. Hast du auch, rechnerisch. Pariere alles, jeden einzelnen Schlag, so lange, bis ich falle.“ Er lächelt. „Einmal daneben, und wir sind fertig.“",
+    "attacks": [
+      {
+        "name": "Hand des Halbgotts",
+        "damage": 400,
+        "hits": [
+          900,
+          1500
+        ],
+        "unparryable": false
+      },
+      {
+        "name": "Sternregen",
+        "damage": 400,
+        "hits": [
+          500,
+          750,
+          1000,
+          1250,
+          1500
+        ],
+        "unparryable": false
+      },
+      {
+        "name": "Brennglas ohne Glas",
+        "damage": 400,
+        "hits": [
+          700,
+          1300,
+          1900
+        ],
+        "unparryable": false
+      },
+      {
+        "name": "Fallender Stern",
+        "damage": 400,
+        "hits": [
+          2100
+        ],
+        "unparryable": false
+      }
+    ],
+    "weak_if": {
+      "requires_certain": [
+        "d9_ernte"
+      ]
+    },
+    "weak_text": "Du kennst jedes der fünf Lichter beim Namen. Wenn du sie rufst, zögert das Licht, und darunter ist nur ein alter Mann.",
+    "on_win": {
+      "sets_flags": [
+        "starling_beaten",
+        "starling_k1_sieg"
+      ],
+      "honor": 15,
+      "honor_reason": "Einen Halbgott geschlagen",
+      "starling_beute": "k1"
+    },
+    "lose_to": {
+      "map": "sternwarte",
+      "spawn": "default"
+    },
+    "lose_text": "Du siehst den Schlag nicht kommen. Du spürst nur, wie der Boden dich trifft, und dann liegst du da, und über dir dreht sich die Kuppel.\n\nStarling hockt sich neben dich, die Hände auf den Knien, wie ein Arzt am Krankenbett. „Weißt du, warum ich dich nicht töte? Weil du noch zu leicht bist. Das Licht in dir reicht für eine Laterne, nicht für einen Turm.“\n\n„Die Briefe an Price waren von mir. Alle vier. Ein Ermittler, dem keiner glaubt, stört keine Ernte, und er muss weg aus Kettlegate. Ich habe dafür gesorgt, dass du weißt, wohin.“ Er steht auf. „Steig. Werd schwer. Ich komm ernten, wenn es sich lohnt.“\n\nAls du wieder sitzen kannst, ist er fort, und mit ihm das Hauptbuch. Nur der Stern hängt noch im Spiegel des Teleskops und summt. Unten am Hügel schwanken Laternen.",
+    "win_text": "Starling fällt. Nicht weit, nur auf ein Knie, aber er fällt, und für einen Moment ist es in der Kuppel ganz still.\n\nEr sieht zu dir hoch, und zum ersten Mal ist kein Spott in seinem Gesicht. „Du bist schneller reif, als ich dachte.“ Er lacht leise, fast stolz. „Das ändert nichts. Nur den Zeitpunkt.“ Unter deinem Schlag zerfällt er nicht wie ein Mensch, sondern wie ein Bild auf Glas. Was du getroffen hast, war seine Erscheinung. Der Mann selbst war nie ganz hier.\n\nDann ist da nur noch Licht, wo er stand. Auf dem Boden liegt etwas, das er zurückgelassen hat, ob aus Versehen oder mit Absicht, weißt du nicht. Der Stern hängt noch im Spiegel des Teleskops. Unten am Hügel schwanken Laternen.",
+    "scene": "starling_phase2",
+    "sheet": "enemy_starling2",
+    "duo_hp_mult": 1.6,
+    "on_lose": {
+      "sets_flags": [
+        "starling_beaten",
+        "starling_k1_niederlage"
+      ]
+    },
+    "charge": false,
+    "ward": false
+  }
+}

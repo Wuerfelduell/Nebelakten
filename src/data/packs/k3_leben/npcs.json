@@ -1,0 +1,120 @@
+{
+  "k3e_schichtwitwe": {
+    "name": "Schichtwitwe",
+    "role": "Schichtwitwe",
+    "dialogue": "k3e_schichtwitwe",
+    "palette": {
+      "coat": "#665b50",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_kalkjunge": {
+    "name": "Kalkjunge",
+    "role": "Kalkjunge",
+    "dialogue": "k3e_kalkjunge",
+    "palette": {
+      "coat": "#7b7059",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_wagenputzer": {
+    "name": "Wagenputzer",
+    "role": "Wagenputzer",
+    "dialogue": "k3e_wagenputzer",
+    "palette": {
+      "coat": "#46535b",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_zeitungsfrau": {
+    "name": "Lotte",
+    "role": "Zeitungsfrau",
+    "dialogue": "k3e_zeitungsfrau",
+    "palette": {
+      "coat": "#70565c",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_bahnbettler": {
+    "name": "Bahnbettler",
+    "role": "Bahnbettler",
+    "dialogue": "k3e_bahnbettler",
+    "palette": {
+      "coat": "#514d49",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_steinmetzgeselle": {
+    "name": "Steinmetzgeselle",
+    "role": "Steinmetzgeselle",
+    "dialogue": "k3e_steinmetzgeselle",
+    "palette": {
+      "coat": "#747263",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_teesaalgast": {
+    "name": "Teesaalgast",
+    "role": "Teesaalgast",
+    "dialogue": "k3e_teesaalgast",
+    "palette": {
+      "coat": "#62596c",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_signalkind": {
+    "name": "Signalkind",
+    "role": "Signalkind",
+    "dialogue": "k3e_signalkind",
+    "palette": {
+      "coat": "#536973",
+      "hat": "#34363b",
+      "skin": "#bc967b",
+      "hair": "#706457",
+      "legs": "#373b42"
+    }
+  },
+  "k3e_aufseher_a": {
+    "name": "Bahnaufseher",
+    "role": "Nachtaufsicht am Endbahnhof",
+    "palette": {
+      "coat": "#3b4250",
+      "hat": "#262a33",
+      "skin": "#b8906f",
+      "hair": "#4a4038",
+      "legs": "#2e3139"
+    }
+  },
+  "k3e_aufseher_b": {
+    "name": "Bahnaufseherin",
+    "role": "Nachtaufsicht am Signalhang",
+    "palette": {
+      "coat": "#44485a",
+      "hat": "#262a33",
+      "skin": "#c39a7d",
+      "hair": "#6b5a4a",
+      "legs": "#2e3139"
+    }
+  }
+}

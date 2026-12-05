@@ -1,0 +1,259 @@
+{
+  "batch": "dunscarwert",
+  "generator": "image_gen",
+  "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nGrid: strict 16x16 pixel tiles. Overworld characters are 16x32 pixels per frame. Every pixel must align to the grid; no half pixels, no sub-pixel detail.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces or for fake transparency. 1px dark outline in deep blue-grey (around #1a1c2c, not pure black) on characters, props and icons; terrain tiles have no outline.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white; warm amber/yellow only for gas lamp light and candles; turquoise #6fe0d0 or deep violet reserved for occult/supernatural things. Avoid saturated primaries and pure black/white.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites (the engine adds lighting).\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: transparent background (PNG with alpha) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\nGenerate a clean atlas of exactly seventeen inventory icons, six columns by three rows (18 evenly spaced square cells, last bottom right cell completely empty transparent). Aspect ratio 2:1. No labels, no grid lines, no sheet borders. Each icon centered isolated in its own equal square cell, generous transparent gutters. Read left-to-right then top-to-bottom. Pixel-art icons designed to remain readable at 16x16, detail at 32x32; large deliberate pixel clusters, simple recognizable silhouette, 2-3 shades per material. Deep blue-grey 1px contours. NOT painterly or realistic, no microtexture. No text or digits anywhere. No drop shadows or backdrop. All actual backgrounds fully transparent.\nMaterial hierarchy first three: matte dull brass, bright cool silver, rich muted gold with one amber highlight. Desaturated palette from reference. Red only signal glass, insulation and ribbon. No magical colored dots except exactly one turquoise point in key teeth and spike tip, plus lantern's cold flame. The four impossible objects (hourglass, mirror, music cylinder, safe dial) may have a thin dark violet edge but no floating glow.\nCell subjects in exact row-major order:\n1. Round matte brass shift token with an actual small punched hole at top, three stamped straight notches instead of digits, worn edge. No coin stack.\n2. Bright silver wire wound in a compact spool, one clearly projecting loose wire end with small red insulation sleeve. Distinct coil silhouette.\n3. Asymmetric raw gold nugget with pale lime and grey rock remnants, one warm amber highlight. Not a cut crystal.\n4. Mechanical brass heart, two lobes tapering to a point, small exposed gear, lime-white mortar smeared into joints.\n5. Railway pocket watch with suspension loop, pale dial without numerals, hands at 4:12, a single crack in its glass.\n6. Thick round red signal glass lens inside heavy dark iron rim, one bright reflection inside red glass.\n7. Narrow closed soot-black payroll ledger in three-quarter view, lime dust on cover, red bookmark sticking out. No writing.\n8. Pneumatic mail capsule: horizontal brass cylinder with brown leather end caps, blank light rectangular address panel, dent.\n9. Clear glass key with circular bow and teeth, cold grey transparent-looking facets, exactly one turquoise dot inside teeth.\n10. Amulet with staring glass eye inside iron oval setting, thin loop of chain above, dark pupil.\n11. Hourglass with most sand in upper bulb, a narrow upward stream ending in a tiny upward fork, fine violet rim without aura.\n12. Small oval hand mirror and handle, dark mirror face containing only one narrow pale vertical slit, fine violet edge.\n13. Horizontal brass music box cylinder with pins arranged in a heartbeat zigzag, visible axle tips, fine violet rim.\n14. Heavy circular bank safe combination dial with central knob, radial tick marks only no numbers, crack, fine violet edge.\n15. Long hooked railway iron spike weapon pointing diagonally FROM BOTTOM LEFT TO TOP RIGHT, engraved grooves, one turquoise dot at pointed upper right tip. Bent hook head at lower left.\n16. Short extremely chunky furnace hammer weapon diagonally FROM BOTTOM LEFT wooden grip TO TOP RIGHT heavy rectangular head, soot-dark head with pale lime crust.\n17. Small old railway lantern with top carry handle, iron frame and cold turquoise flame inside instead of amber.\n18. Empty fully transparent cell.\nThe reference images are STYLE AND PIXEL DENSITY ONLY; do not copy their silhouettes.",
+  "references": [
+    "public/sprites/items/ratssiegel.png",
+    "public/sprites/items/silberstaub.png",
+    "public/sprites/items/salzkristall.png",
+    "public/sprites/items/32/uhr_taschen.png"
+  ],
+  "subjects": [
+    [
+      "ds_beute_messingmarke",
+      "Round matte brass shift token with an actual small punched hole at top, three stamped straight notches instead of digits, worn edge. No coin stack."
+    ],
+    [
+      "ds_beute_signalsilber",
+      "Bright silver wire wound in a compact spool, one clearly projecting loose wire end with small red insulation sleeve. Distinct coil silhouette."
+    ],
+    [
+      "ds_beute_schichtgold",
+      "Asymmetric raw gold nugget with pale lime and grey rock remnants, one warm amber highlight. Not a cut crystal."
+    ],
+    [
+      "dsz_kalkherz",
+      "Mechanical brass heart, two lobes tapering to a point, small exposed gear, lime-white mortar smeared into joints."
+    ],
+    [
+      "dsz_weichenuhr",
+      "Railway pocket watch with suspension loop, pale dial without numerals, hands at 4:12, a single crack in its glass."
+    ],
+    [
+      "dsz_signallinse",
+      "Thick round red signal glass lens inside heavy dark iron rim, one bright reflection inside red glass."
+    ],
+    [
+      "dsz_lohnbuch",
+      "Narrow closed soot-black payroll ledger in three-quarter view, lime dust on cover, red bookmark sticking out. No writing."
+    ],
+    [
+      "dsz_rohrpost",
+      "Pneumatic mail capsule: horizontal brass cylinder with brown leather end caps, blank light rectangular address panel, dent."
+    ],
+    [
+      "dsz_glasschluessel",
+      "Clear glass key with circular bow and teeth, cold grey transparent-looking facets, exactly one turquoise dot inside teeth."
+    ],
+    [
+      "dsz_augenamulett",
+      "Amulet with staring glass eye inside iron oval setting, thin loop of chain above, dark pupil."
+    ],
+    [
+      "dsz_sanduhr",
+      "Hourglass with most sand in upper bulb, a narrow upward stream ending in a tiny upward fork, fine violet rim without aura."
+    ],
+    [
+      "dsz_spiegel",
+      "Small oval hand mirror and handle, dark mirror face containing only one narrow pale vertical slit, fine violet edge."
+    ],
+    [
+      "dsz_herzwalze",
+      "Horizontal brass music box cylinder with pins arranged in a heartbeat zigzag, visible axle tips, fine violet rim."
+    ],
+    [
+      "dsz_tresorscheibe",
+      "Heavy circular bank safe combination dial with central knob, radial tick marks only no numbers, crack, fine violet edge."
+    ],
+    [
+      "dsz_schienennagel",
+      "Long hooked railway iron spike weapon pointing diagonally FROM BOTTOM LEFT TO TOP RIGHT, engraved grooves, one turquoise dot at pointed upper right tip. Bent hook head at lower left."
+    ],
+    [
+      "dsz_ofenhammer",
+      "Short extremely chunky furnace hammer weapon diagonally FROM BOTTOM LEFT wooden grip TO TOP RIGHT heavy rectangular head, soot-dark head with pale lime crust."
+    ],
+    [
+      "dsz_geisterlaterne",
+      "Small old railway lantern with top carry handle, iron frame and cold turquoise flame inside instead of amber."
+    ]
+  ],
+  "baseCommit": "6740b9580d4232227305257ba1f283b34b1bee30",
+  "sourceFile": "exec-851789c6-384e-45cf-bd1e-3c4c02715cb6.png",
+  "sourceSha256": "6684e4bbccae351358712e62c46f44d23fa13312ff2becc69937082e678dfee3",
+  "postprocessing": {
+    "cropRegions": [
+      {
+        "id": "ds_beute_messingmarke",
+        "sourceBox": [
+          47,
+          0,
+          264,
+          310
+        ]
+      },
+      {
+        "id": "ds_beute_signalsilber",
+        "sourceBox": [
+          348,
+          0,
+          570,
+          310
+        ]
+      },
+      {
+        "id": "ds_beute_schichtgold",
+        "sourceBox": [
+          630,
+          0,
+          853,
+          310
+        ]
+      },
+      {
+        "id": "dsz_kalkherz",
+        "sourceBox": [
+          919,
+          0,
+          1154,
+          310
+        ]
+      },
+      {
+        "id": "dsz_weichenuhr",
+        "sourceBox": [
+          1219,
+          0,
+          1436,
+          310
+        ]
+      },
+      {
+        "id": "dsz_signallinse",
+        "sourceBox": [
+          1495,
+          0,
+          1748,
+          310
+        ]
+      },
+      {
+        "id": "dsz_lohnbuch",
+        "sourceBox": [
+          31,
+          310,
+          262,
+          590
+        ]
+      },
+      {
+        "id": "dsz_rohrpost",
+        "sourceBox": [
+          307,
+          310,
+          586,
+          590
+        ]
+      },
+      {
+        "id": "dsz_glasschluessel",
+        "sourceBox": [
+          621,
+          310,
+          858,
+          590
+        ]
+      },
+      {
+        "id": "dsz_augenamulett",
+        "sourceBox": [
+          905,
+          310,
+          1154,
+          590
+        ]
+      },
+      {
+        "id": "dsz_sanduhr",
+        "sourceBox": [
+          1227,
+          310,
+          1424,
+          590
+        ]
+      },
+      {
+        "id": "dsz_spiegel",
+        "sourceBox": [
+          1531,
+          310,
+          1713,
+          590
+        ]
+      },
+      {
+        "id": "dsz_herzwalze",
+        "sourceBox": [
+          15,
+          590,
+          293,
+          887
+        ]
+      },
+      {
+        "id": "dsz_tresorscheibe",
+        "sourceBox": [
+          326,
+          590,
+          570,
+          887
+        ]
+      },
+      {
+        "id": "dsz_schienennagel",
+        "sourceBox": [
+          609,
+          590,
+          868,
+          887
+        ]
+      },
+      {
+        "id": "dsz_ofenhammer",
+        "sourceBox": [
+          905,
+          590,
+          1154,
+          887
+        ]
+      },
+      {
+        "id": "dsz_geisterlaterne",
+        "sourceBox": [
+          1233,
+          590,
+          1421,
+          887
+        ]
+      }
+    ],
+    "resampling": "NEAREST, independent master reductions to 14px/28px longest side inside 16px/32px cells",
+    "alphaThreshold": 160,
+    "quantization": "nearest RGB, shared 32-color palette, no dithering",
+    "paletteSource": "manifest-fasserin; two moss greens replaced by signal red shades #592b3c/#b45b65",
+    "outline": "native 1px inward silhouette boundary; violet lower-right edge only on four impossible artifacts",
+    "nativeCleanup": [
+      "punched token hole",
+      "watch hands at 4:12 and glass crack",
+      "single turquoise pixel in glass key teeth and spike tip",
+      "upward sand stream/fork",
+      "safe dial crack",
+      "mirror slit and handle visibility",
+      "glass key shaft highlight",
+      "red insulation and lens reflection",
+      "single amber nugget highlight"
+    ],
+    "encoding": "indexed PNG with transparent palette index 0",
+    "emptyAtlasCell": "last cell omitted; no exported empty variants"
+  }
+}

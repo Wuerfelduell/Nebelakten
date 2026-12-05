@@ -1,0 +1,321 @@
+{
+  "batch": "el-gestalt1-laterne",
+  "pathway": "laterne",
+  "scope": "Exported pixels and only the named repository image references at commit 3deb2a5e09a67980e0ebcc4230a2e91a928605cd.",
+  "technicalPassed": true,
+  "comparativeChecksPassed": false,
+  "overallPassed": false,
+  "assets": [
+    {
+      "file": "public/sprites/battle/hg_battle_laterne_s1.png",
+      "width": 576,
+      "height": 576,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "visibleColorCount": 20,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "c38a48733964dd044e2ae70b569a270106dfbd9737da85396dc1eb96e0913ea7",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "movementVsIdle0": {
+        "attack1": {
+          "changedPixels": [
+            0,
+            3062,
+            3899,
+            3899,
+            3947,
+            2487
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "attack2": {
+          "changedPixels": [
+            0,
+            2797,
+            4087,
+            4087,
+            3135,
+            153
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "special": {
+          "changedPixels": [
+            910,
+            1933,
+            4107,
+            4107,
+            1267,
+            1267
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "defeated": {
+          "changedPixels": [
+            546,
+            2738,
+            3254,
+            3563,
+            3595,
+            4174
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        }
+      },
+      "attack1Frames3And4Identical": true,
+      "idleFootlines": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "idleFootlineStable": true,
+      "idleOpaqueArea": 4387,
+      "idleBoundingBox": [
+        5,
+        3,
+        93,
+        95
+      ]
+    },
+    {
+      "file": "public/sprites/characters/hg_form_laterne_s1.png",
+      "width": 128,
+      "height": 192,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "visibleColorCount": 20,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "81f9a92610db21e239b8b7105e4aedaf08e09f58e89fc217e790c1944cd1625a",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "footlines": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "feetAtY46": true,
+      "frontDifferentFromBack": true
+    },
+    {
+      "file": "public/sprites/ui/hg_zug_laterne_s1.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "visibleColorCount": 18,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "8b83637b5553a6e9e659248334c256e0cf4b02cff599e2b3af8070982e200107",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true
+    }
+  ],
+  "references": [
+    {
+      "file": "public/sprites/battle/hg_battle_laterne_s3.png",
+      "kind": "seq3",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 3562,
+      "newIdleArea": 4387,
+      "bottomCenteredSilhouetteIoU": 0.590118023604721,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 1.2316114542391914,
+      "silhouetteIoUBelow045": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.06628184713375797,
+        0.0630808779909037,
+        0.06219440641502053,
+        0.06622126154450776,
+        0.06163420999799237,
+        0.06832423691125934,
+        0.0677113561617334,
+        0.06277261520955812,
+        0.059320510515908684,
+        0.059320510515908684,
+        0.05628968594474,
+        0.055970149253731345,
+        0.06207166634031721,
+        0.05439656853187756,
+        0.05992704533611256,
+        0.05334692490655794,
+        0.04538216560509554,
+        0.06423442654764215,
+        0.06055079336129856,
+        0.06,
+        0.015203040608121624,
+        0.011525688611056847,
+        0.0666015306953265,
+        0.06872393661384488,
+        0.059654339342129714,
+        0.058693244739756366,
+        0.05161060686954974,
+        0.05804132973944295,
+        0.06304222093695779,
+        0.06747269890795632,
+        0.07399836467702371,
+        0.06351157549682442,
+        0.044322709163346616,
+        0.04355155942680528,
+        0.043246445497630334,
+        0.03117206982543641
+      ],
+      "maxSamePositionColorSimilarity": 0.07399836467702371,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_battle_laterne.png",
+      "kind": "seq4",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 2179,
+      "newIdleArea": 4387,
+      "bottomCenteredSilhouetteIoU": 0.4865293185419968,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 2.013308857273979,
+      "newAreaAtLeast115Percent": true,
+      "samePositionColorSimilarityPerFrame": [
+        0.015185856754306438,
+        0.015628539071347678,
+        0.014450867052023121,
+        0.0132168458781362,
+        0.015444015444015444,
+        0.014532243415077202,
+        0.011719630380887988,
+        0.015507310589277802,
+        0.01952610794207986,
+        0.011521652761223678,
+        0.011806130903065452,
+        0.012913110089735173,
+        0.009530292716133424,
+        0.014359434597262733,
+        0.013544891640866873,
+        0.01437103396789847,
+        0.01475807958154306,
+        0.013207969554510857,
+        0.0097997443544951,
+        0.009055627425614488,
+        0.0026642984014209592,
+        0.002771362586605081,
+        0.006150857882809971,
+        0.00890518596123625,
+        0.01717983043284248,
+        0.009879253567508232,
+        0.01191969887076537,
+        0.015688802922845475,
+        0.01333032083145052,
+        0.013324299909665764,
+        0.005232029117379436,
+        0.0,
+        0.0,
+        0.0,
+        0.022886674049464747,
+        0.023143164693218515
+      ],
+      "maxSamePositionColorSimilarity": 0.023143164693218515,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_form_laterne_still.png",
+      "kind": "human_still",
+      "status": "REQUIRES_VISUAL_REVIEW",
+      "reason": "Human poses are independently drawn. Matching the supplied human still form is not asserted."
+    }
+  ],
+  "manualReviewRequired": [
+    "Material/style match to named repository templates",
+    "Crown and halo read as grown anatomy, not a separate frame",
+    "Calm perfected creature identity and four map directions",
+    "Special frames 3/4 human; defeated final frame kneeling human",
+    "Human still-form resemblance"
+  ],
+  "deviations": [
+    "Final assets were constructed frame by frame at native pixel resolution with Pillow, not rendered frame by frame by the image model.",
+    "The image-model attempts were not used as final sprites because their grids/designs did not meet the EL brief.",
+    "Reference geometry and pixel similarity are measured when the named files are present. Visual/material matching and human still-form resemblance are not approved.",
+    "Map IoU is not asserted: the EL brief names battle references, not a preceding map sheet."
+  ],
+  "notes": [
+    "No game source, integration, or docs/art/README.md changed.",
+    "No automatic merging.",
+    "32-color global palette; transparent pixels canonical RGBA (0,0,0,0).",
+    "Seq-4 clearly-larger area threshold is explicitly interpreted as 1.15x."
+  ]
+}

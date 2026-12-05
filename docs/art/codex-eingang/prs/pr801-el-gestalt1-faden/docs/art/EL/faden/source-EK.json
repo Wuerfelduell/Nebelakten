@@ -1,0 +1,60 @@
+{
+  "pathway": "faden",
+  "observedAt": "2026-11-30T20:00:10.214360+01:00",
+  "repository": "Wuerfelduell/Nebelakten",
+  "branch": "art/ek-gestalt2-faden",
+  "branchCommitSha": "ddd0ee6be7892aaddad0bb87f46bae006635aa7c",
+  "newVisualVerified": true,
+  "rgbaPixelsDifferentFromOldMain": 204902,
+  "comparisonSemantics": "Transparent RGB normalized to zero before pixel comparison; visible RGBA change verified, not only different encoded bytes.",
+  "oldMainSeq2": {
+    "ref": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+    "path": "public/sprites/battle/hg_battle_faden_s2.png",
+    "gitBlobSha": "a09fc49cdb4561dabed17f62b442506c0f8093e4",
+    "sha256": "3128b5418d0332945d026e38d6a798d92a2f4b3a1de99ea16373b114ef831222",
+    "size": [
+      576,
+      576
+    ],
+    "url": "https://github.com/Wuerfelduell/Nebelakten/blob/3deb2a5e09a67980e0ebcc4230a2e91a928605cd/public/sprites/battle/hg_battle_faden_s2.png"
+  },
+  "newEKSeq2": {
+    "ref": "ddd0ee6be7892aaddad0bb87f46bae006635aa7c",
+    "path": "public/sprites/battle/hg_battle_faden_s2.png",
+    "gitBlobSha": "39e56adf3a3af8c560e5e905e0b327ea8752169a",
+    "sha256": "0ae0c5b7c11ef6053f9a52d69fea98150e97ecb38fb81e06b74d6ad6f276afbf",
+    "size": [
+      576,
+      576
+    ],
+    "url": "https://github.com/Wuerfelduell/Nebelakten/blob/ddd0ee6be7892aaddad0bb87f46bae006635aa7c/public/sprites/battle/hg_battle_faden_s2.png"
+  },
+  "currentSeq3": {
+    "ref": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+    "path": "public/sprites/battle/hg_battle_faden_s3.png",
+    "gitBlobSha": "ae86ed625f83fdfe9032aedb98ed42fd949d6247",
+    "sha256": "f99ef71eb5ef8dd4ffca0b67ccacb0f1b884c63098be1de64c27ecbe09a1fc32",
+    "size": [
+      576,
+      576
+    ],
+    "url": "https://github.com/Wuerfelduell/Nebelakten/blob/3deb2a5e09a67980e0ebcc4230a2e91a928605cd/public/sprites/battle/hg_battle_faden_s3.png"
+  },
+  "newELSeq1": {
+    "path": "public/sprites/battle/hg_battle_faden_s1.png",
+    "sha256": "ed3253da38cebd711055d1f9cb0209cbcc5ab6b40dfca31b696a2b143621f8a6",
+    "size": [
+      576,
+      576
+    ]
+  },
+  "idleAreas": {
+    "seq3": 3902,
+    "newEK2": 4642,
+    "newEL1": 3927
+  },
+  "preview": "preview-ek.png",
+  "timing": "Exact EK branch did not exist during initial EL reference lookup. This comparison was added after the EL assets had been generated, without changing EL runtime artwork.",
+  "previewMethod": "Unmodified first96x96frame of each source; integer4x nearest-neighbour enlargement on neutral background. No new artwork.",
+  "retrieval": "Read-only GitHub connector, commit-pinned file request; git lazy-blob HTTP fetch was blocked by CONNECT403."
+}

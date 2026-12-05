@@ -1,0 +1,1268 @@
+{
+  "batch": "rivalen_figur",
+  "method": "Individually drawn pixel motifs, 8× working PNG per frame, integer nearest-neighbor sampling, indexed palette, and scripted packing.",
+  "styleGuide": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces. 1px dark outline in deep blue-grey (#1a1c2c, not pure black) on characters, creatures, props and icons.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white (#ebcd8d / #bbae95 instead of pure white); warm amber only for lamp light and holy light; turquoise #6fe0d0 or deep violet reserved for occult/supernatural effects, used sparingly.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites.\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: TRANSPARENT background (real alpha channel, no checkerboard, no white or black backdrop) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.",
+  "frames": [
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_laterne_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_laterne_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_laterne_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_laterne_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_laterne_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_laterne_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_laterne_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_laterne_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_laterne_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_laterne_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_laterne_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_laterne_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_laterne_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_laterne_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_laterne_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_laterne_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_laterne_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_laterne_1.png",
+      "frame": 0,
+      "raw": "raw/rv_laterne_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest."
+    },
+    {
+      "asset": "portraits/rv_laterne_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_laterne_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_laterne_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_laterne_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_laterne_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_laterne_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_laterne_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_laterne_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Corvin Ashby, vain and loud, chin held high, man around thirty, long pale coat with brass buttons, neat moustache and a pocket lantern pinned to the chest. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_faden_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_faden_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_faden_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_faden_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_faden_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_faden_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_faden_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_faden_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_faden_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_faden_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_faden_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_faden_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_faden_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_faden_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_faden_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_faden_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_faden_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_faden_1.png",
+      "frame": 0,
+      "raw": "raw/rv_faden_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile."
+    },
+    {
+      "asset": "portraits/rv_faden_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_faden_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_faden_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_faden_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_faden_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_faden_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_faden_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_faden_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Mirela Stroud, patient and sly woman around forty, black lace dress, wrist pincushion, red thread wound around the fingers, narrow smile. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_maske_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_maske_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_maske_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_maske_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_maske_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_maske_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_maske_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_maske_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_maske_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_maske_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_maske_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_maske_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_maske_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_maske_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_maske_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_maske_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_maske_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_maske_1.png",
+      "frame": 0,
+      "raw": "raw/rv_maske_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat."
+    },
+    {
+      "asset": "portraits/rv_maske_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_maske_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_maske_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_maske_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_maske_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_maske_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_maske_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_maske_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Silas Morrel, charming and duplicitous man around thirty-five, elegant frock coat, porcelain half-mask on the belt, off-kilter hat. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_echo_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_echo_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_echo_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_echo_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_echo_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_echo_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_echo_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_echo_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_echo_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_echo_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_echo_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_echo_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_echo_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_echo_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_echo_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_echo_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_echo_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_echo_1.png",
+      "frame": 0,
+      "raw": "raw/rv_echo_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord."
+    },
+    {
+      "asset": "portraits/rv_echo_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_echo_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_echo_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_echo_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_echo_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_echo_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_echo_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_echo_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Petra Sandor, quiet and persistent young woman with downward gaze, fog-gray hooded coat and a brass ear trumpet on a cord. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_kessel_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_kessel_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_kessel_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_kessel_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_kessel_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_kessel_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_kessel_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_kessel_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_kessel_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_kessel_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_kessel_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_kessel_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_kessel_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_kessel_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_kessel_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_kessel_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_kessel_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_kessel_1.png",
+      "frame": 0,
+      "raw": "raw/rv_kessel_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin."
+    },
+    {
+      "asset": "portraits/rv_kessel_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_kessel_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_kessel_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_kessel_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_kessel_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_kessel_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_kessel_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_kessel_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Bram Sutter, hospitable and dangerous heavyset man around fifty, apron over waistcoat, flask and small copper cup, ruddy cheeks, broad grin. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_eisen_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_eisen_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_eisen_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_eisen_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_eisen_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_eisen_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_eisen_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_eisen_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_eisen_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_eisen_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_eisen_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_eisen_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_eisen_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_eisen_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_eisen_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_eisen_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_eisen_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_eisen_1.png",
+      "frame": 0,
+      "raw": "raw/rv_eisen_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow."
+    },
+    {
+      "asset": "portraits/rv_eisen_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_eisen_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_eisen_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_eisen_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_eisen_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_eisen_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_eisen_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_eisen_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Garrick Holm, blunt and stubborn broad man, close-cropped hair, worker jacket, one riveted glove, scar through one brow. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_schluessel_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_schluessel_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_schluessel_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_schluessel_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_schluessel_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_schluessel_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_schluessel_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_schluessel_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_schluessel_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_schluessel_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_schluessel_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_schluessel_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_schluessel_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_schluessel_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_schluessel_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_schluessel_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_schluessel_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_schluessel_1.png",
+      "frame": 0,
+      "raw": "raw/rv_schluessel_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt."
+    },
+    {
+      "asset": "portraits/rv_schluessel_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_schluessel_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_schluessel_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_schluessel_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_schluessel_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_schluessel_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_schluessel_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_schluessel_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Nell Quist, quick cheeky young woman with a sly grin, flat cap, many pockets and a rolled set of lock picks at the belt. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_waage_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_sq_waage_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_sq_waage_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_sq_waage_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_sq_waage_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_sq_waage_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_sq_waage_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_sq_waage_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_sq_waage_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_sq_waage_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_sq_waage_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_sq_waage_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_sq_waage_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_sq_waage_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_sq_waage_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_waage_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_sq_waage_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_sq_waage_1.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_waage_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain."
+    },
+    {
+      "asset": "portraits/rv_sq_waage_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_waage_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_sq_waage_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_sq_waage_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_sq_waage_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_sq_waage_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_sq_waage_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_sq_waage_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Ottoline Brack, cool and exact woman around forty-five, severe suit, pince-nez, ledger under the arm, tiny gold scales dangling from her watch chain. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_moor_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 1 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_sq_moor_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_sq_moor_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 3 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_sq_moor_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_sq_moor_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 1 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_sq_moor_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_sq_moor_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 3 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_sq_moor_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_sq_moor_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 1 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_sq_moor_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_sq_moor_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 3 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_sq_moor_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_sq_moor_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 1 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_sq_moor_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_sq_moor_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 3 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_moor_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_sq_moor_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_sq_moor_1.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_moor_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back."
+    },
+    {
+      "asset": "portraits/rv_sq_moor_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_moor_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_sq_moor_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_sq_moor_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_sq_moor_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_sq_moor_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_sq_moor_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_sq_moor_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Fenna Caddow, slow and implacable tall woman, oilskin coat, muddy boots, cotton grass in hair and peat spade on her back. Expression: respectful."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_uhr_1/walk_down_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 1 of 4, facing down. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 1,
+      "raw": "raw/rv_sq_uhr_1/walk_down_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 2 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 2,
+      "raw": "raw/rv_sq_uhr_1/walk_down_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 3 of 4, facing down. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 3,
+      "raw": "raw/rv_sq_uhr_1/walk_down_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 4 of 4, facing down. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 4,
+      "raw": "raw/rv_sq_uhr_1/walk_left_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 1 of 4, facing left. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 5,
+      "raw": "raw/rv_sq_uhr_1/walk_left_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 2 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 6,
+      "raw": "raw/rv_sq_uhr_1/walk_left_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 3 of 4, facing left. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 7,
+      "raw": "raw/rv_sq_uhr_1/walk_left_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 4 of 4, facing left. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 8,
+      "raw": "raw/rv_sq_uhr_1/walk_right_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 1 of 4, facing right. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 9,
+      "raw": "raw/rv_sq_uhr_1/walk_right_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 2 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 10,
+      "raw": "raw/rv_sq_uhr_1/walk_right_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 3 of 4, facing right. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 11,
+      "raw": "raw/rv_sq_uhr_1/walk_right_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 4 of 4, facing right. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 12,
+      "raw": "raw/rv_sq_uhr_1/walk_up_1.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 1 of 4, facing up. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 13,
+      "raw": "raw/rv_sq_uhr_1/walk_up_2.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 2 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 14,
+      "raw": "raw/rv_sq_uhr_1/walk_up_3.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 3 of 4, facing up. Feet on pixel row 30. Idle foot tap."
+    },
+    {
+      "asset": "characters/rv_sq_uhr_1_walk.png",
+      "frame": 15,
+      "raw": "raw/rv_sq_uhr_1/walk_up_4.png",
+      "prompt": "Single 16x32 overworld character frame, transparent background: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Walking pose 4 of 4, facing up. Feet on pixel row 30."
+    },
+    {
+      "asset": "portraits/heads/rv_sq_uhr_1.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_uhr_1/head.png",
+      "prompt": "Single 24x24 head icon, neutral expression, tight frame: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle."
+    },
+    {
+      "asset": "portraits/rv_sq_uhr_1_emotions.png",
+      "frame": 0,
+      "raw": "raw/rv_sq_uhr_1/portrait_1.png",
+      "prompt": "Single 64x64 bust portrait: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Expression: neutral."
+    },
+    {
+      "asset": "portraits/rv_sq_uhr_1_emotions.png",
+      "frame": 1,
+      "raw": "raw/rv_sq_uhr_1/portrait_2.png",
+      "prompt": "Single 64x64 bust portrait: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Expression: mocking."
+    },
+    {
+      "asset": "portraits/rv_sq_uhr_1_emotions.png",
+      "frame": 2,
+      "raw": "raw/rv_sq_uhr_1/portrait_3.png",
+      "prompt": "Single 64x64 bust portrait: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Expression: angry."
+    },
+    {
+      "asset": "portraits/rv_sq_uhr_1_emotions.png",
+      "frame": 3,
+      "raw": "raw/rv_sq_uhr_1/portrait_4.png",
+      "prompt": "Single 64x64 bust portrait: Tobias Merrin, impatient and calculating gaunt man, waistcoat with three watch chains, loupe on one eye, foot tapping in idle. Expression: respectful."
+    }
+  ],
+  "promptAssembly": "Prepend styleGuide and a blank line to each frame prompt."
+}

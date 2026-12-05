@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "batch": "el-gestalt1-maske",
+  "pathway": "maske",
+  "title": "Das unvermietete Gesicht",
+  "status": "draft",
+  "draft": true,
+  "availableAssetCount": 3,
+  "expectedAssetCount": 3,
+  "missingAssets": [],
+  "missingAssetsScope": "new Imagegen delivery; an older branch file may remain unchanged",
+  "openIssues": [
+    "Silhouetten-IoU 0.522242: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.072242).",
+    "qa.json (knownAnimationDeviation): The mask crown remains around/above the head in special frames1–2, with a modest lowering/narrowing and closing of the mantle; it does not fully wrap the body. Human frames20/21 and the final light-ring unfolding are present."
+  ],
+  "existingBranchNotes": [
+    "Der bestehende Branch enthält eine frühere Pillow-Variante und deren Zusatzdateien. Diese fremden Begleitdateien bleiben erhalten.",
+    "Das ältere public/sprites/manifest-el-gestalt1-maske.json und ältere Reports beziehen sich auf den vorherigen Branch-Stand. Für die neu gelieferten Grafiken sind docs/art/EL/maske/verification.json und public/sprites/manifest-gestalt1-maske.json maßgeblich."
+  ],
+  "replacesPackage": "EG",
+  "paletteMaxVisibleColors": 32,
+  "sourceCommit": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "assets": [
+    {
+      "id": "hg_battle_maske_s1",
+      "file": "battle/hg_battle_maske_s1.png",
+      "width": 576,
+      "height": 576,
+      "kind": "battle",
+      "transparent": true,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "baseline": 94,
+      "facing": "right",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "052e2fdd6fba17423c3c2665e9449a0339148298fbcb7e2afea64233f2303f52"
+    },
+    {
+      "id": "hg_form_maske_s1",
+      "file": "characters/hg_form_maske_s1.png",
+      "width": 128,
+      "height": 192,
+      "kind": "walk",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "baseline": 46,
+      "motion": "standing breathing, no hovering",
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        }
+      },
+      "sha256": "1312eec4199b486dc4800423fcd8195e7a394268a590d055cffd052b63184252"
+    },
+    {
+      "id": "hg_zug_maske_s1",
+      "file": "ui/hg_zug_maske_s1.png",
+      "width": 32,
+      "height": 32,
+      "kind": "portrait",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "sha256": "741df86f3fce7e8421529375897840df0cebf49742fbc6675bcdc521c67721fa"
+    }
+  ],
+  "references": [
+    {
+      "file": "battle/hg_battle_maske_s3.png",
+      "sha256": "e92f2f237d3159755e1b0bfaaf33b48bce89e9096eded23aaea5bbade32743bb"
+    },
+    {
+      "file": "battle/hg_battle_maske.png",
+      "sha256": "0aad45c91e1ef689b670ac70352c9b55d3fa653281933c91e9e8a5e19e3eb48c"
+    },
+    {
+      "file": "battle/hg_form_maske_still.png",
+      "sha256": "798003c27326b75a606e9333fa61a6d96d9c55a9832aa4959040b19e199cda49"
+    }
+  ],
+  "silhouette": {
+    "referenceS3Area": 3275,
+    "referenceS4Area": 2989,
+    "newS1Area": 3432,
+    "areaRatioS3": 1.0479,
+    "areaRatioS4": 1.1482,
+    "iouRawCells": 0.522242,
+    "iouBottomCentreRegistered": 0.522242,
+    "iouTarget": 0.45,
+    "registration": "Unscaled alpha-mask bounding boxes, horizontally centred in a 96x96 cell, lowest opaque pixel y=94. No dilation, erosion or rotation."
+  }
+}

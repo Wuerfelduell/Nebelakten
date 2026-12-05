@@ -1,0 +1,315 @@
+{
+  "missing_count": 22,
+  "reset_local": "2026-12-01T12:05:53+01:00",
+  "reason": "imagegen usage_limit_reached",
+  "assets": [
+    {
+      "id": 93,
+      "slug": "muschelmund",
+      "name_de": "Muschelmund",
+      "category": "relikte",
+      "subject_en": "An open slate-gray clam shell with five chunky square pale stone teeth along each rim and one dull brass pearl inside. Wide hinged mouth silhouette, no water or beach.",
+      "use_de": "Unheimliche Küstenzutat und lebendes Behältermotiv.",
+      "tags": [
+        "Muschel",
+        "Küste",
+        "Zutat"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: inventory icon. One isolated physical object, informative slight three-quarter angle, designed as a legible 64 by 64 logical-pixel icon shown enlarged. Strong distinctive silhouette, clear material separation, object occupies roughly 75 percent of square canvas; the entire object must fit.\nSubject: An open slate-gray clam shell with five chunky square pale stone teeth along each rim and one dull brass pearl inside. Wide hinged mouth silhouette, no water or beach."
+    },
+    {
+      "id": 94,
+      "slug": "tangkrone",
+      "name_de": "Tangkrone",
+      "category": "relikte",
+      "subject_en": "A small crown-shaped circlet braided from thick dark green seaweed strips, with five upright folded points and three pale barnacle clusters. Compact open ring silhouette.",
+      "use_de": "Rangzeichen eines Küstenkults oder Krönungsrequisite.",
+      "tags": [
+        "Tang",
+        "Krone",
+        "Kult"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: inventory icon. One isolated physical object, informative slight three-quarter angle, designed as a legible 64 by 64 logical-pixel icon shown enlarged. Strong distinctive silhouette, clear material separation, object occupies roughly 75 percent of square canvas; the entire object must fit.\nSubject: A small crown-shaped circlet braided from thick dark green seaweed strips, with five upright folded points and three pale barnacle clusters. Compact open ring silhouette."
+    },
+    {
+      "id": 97,
+      "slug": "nebelharz",
+      "name_de": "Nebelharz",
+      "category": "relikte",
+      "subject_en": "An irregular chunky piece of muted amber resin containing a clearly visible milky spiral of trapped fog. Three broad fractured faces, dark ochre outer crust, no external mist.",
+      "use_de": "Gebundener Nebel als seltenes Handwerksmaterial.",
+      "tags": [
+        "Harz",
+        "Nebel",
+        "Werkstoff"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: inventory icon. One isolated physical object, informative slight three-quarter angle, designed as a legible 64 by 64 logical-pixel icon shown enlarged. Strong distinctive silhouette, clear material separation, object occupies roughly 75 percent of square canvas; the entire object must fit.\nSubject: An irregular chunky piece of muted amber resin containing a clearly visible milky spiral of trapped fog. Three broad fractured faces, dark ochre outer crust, no external mist."
+    },
+    {
+      "id": 99,
+      "slug": "schieferton",
+      "name_de": "Schieferton",
+      "category": "relikte",
+      "subject_en": "A small cracked dark ceramic reed whistle shaped like a broad fossil fish, with an ochre mouthpiece, three large round finger holes and a short fan tail. No bubbles or music notes.",
+      "use_de": "Klangwerkzeug für Wasserwesen und alte Küstenbräuche.",
+      "tags": [
+        "Pfeife",
+        "Fisch",
+        "Klang"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: inventory icon. One isolated physical object, informative slight three-quarter angle, designed as a legible 64 by 64 logical-pixel icon shown enlarged. Strong distinctive silhouette, clear material separation, object occupies roughly 75 percent of square canvas; the entire object must fit.\nSubject: A small cracked dark ceramic reed whistle shaped like a broad fossil fish, with an ochre mouthpiece, three large round finger holes and a short fan tail. No bubbles or music notes."
+    },
+    {
+      "id": 100,
+      "slug": "brunnenhaar",
+      "name_de": "Brunnenhaar",
+      "category": "relikte",
+      "subject_en": "A short thick braid of wet-looking black hair bound by a wide tarnished brass clip, ending in a single pale porcelain bead. Curved hook-shaped braid silhouette, no head or body.",
+      "use_de": "Persönliches Fundstück für Brunnenlegenden und Bindungsrituale.",
+      "tags": [
+        "Haar",
+        "Brunnen",
+        "Bindung"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: inventory icon. One isolated physical object, informative slight three-quarter angle, designed as a legible 64 by 64 logical-pixel icon shown enlarged. Strong distinctive silhouette, clear material separation, object occupies roughly 75 percent of square canvas; the entire object must fit.\nSubject: A short thick braid of wet-looking black hair bound by a wide tarnished brass clip, ending in a single pale porcelain bead. Curved hook-shaped braid silhouette, no head or body."
+    },
+    {
+      "id": 147,
+      "slug": "gruftluftschacht",
+      "name_de": "Gruftluftschacht",
+      "category": "weltobjekte",
+      "subject_en": "A squat weathered stone crypt ventilation shaft with a slanted capstone roof and a dark arched iron grille on its front, a few pale moss patches, and a cracked corner. Standalone structure, no terrain.",
+      "use_de": "Versteckter Luftweg, Geräuschquelle oder Zugangshinweis über einer Gruft.",
+      "tags": [
+        "Friedhof",
+        "Schacht",
+        "Gruft"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static RPG world prop. One freestanding object viewed from a top-down three-quarter RPG camera, with the front and top visible, facing toward the bottom of the image. Designed on a 96 by 96 logical-pixel grid shown enlarged. Entire object and base fit with padding; NO terrain or floor tile underneath. This is a placed object, not a seamless tile or an animation.\nSubject: A squat weathered stone crypt ventilation shaft with a slanted capstone roof and a dark arched iron grille on its front, a few pale moss patches, and a cracked corner. Standalone structure, no terrain."
+    },
+    {
+      "id": 148,
+      "slug": "trauerurnensockel",
+      "name_de": "Trauerurnensockel",
+      "category": "weltobjekte",
+      "subject_en": "A tall dark stone funerary urn with two elegant curled handles and a domed lid, resting on a narrow square pedestal. One pale fracture crosses the urn; no symbols, inscriptions, or surrounding scenery.",
+      "use_de": "Durchsuchbares Grabobjekt, Erinnerungsbehälter oder Ritualfokus.",
+      "tags": [
+        "Friedhof",
+        "Urne",
+        "Grabmal"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static RPG world prop. One freestanding object viewed from a top-down three-quarter RPG camera, with the front and top visible, facing toward the bottom of the image. Designed on a 96 by 96 logical-pixel grid shown enlarged. Entire object and base fit with padding; NO terrain or floor tile underneath. This is a placed object, not a seamless tile or an animation.\nSubject: A tall dark stone funerary urn with two elegant curled handles and a domed lid, resting on a narrow square pedestal. One pale fracture crosses the urn; no symbols, inscriptions, or surrounding scenery."
+    },
+    {
+      "id": 149,
+      "slug": "kerzenopferbank",
+      "name_de": "Kerzenopferbank",
+      "category": "weltobjekte",
+      "subject_en": "A waist-high wrought-iron votive candle stand with three stepped narrow shelves holding uneven ivory candle stubs. Only three tiny amber flames are lit; all wax and drips stay within the stand silhouette.",
+      "use_de": "Andachtsstelle und schaltbare Lichtquelle auf Friedhof oder in Kapelle.",
+      "tags": [
+        "Friedhof",
+        "Kerzen",
+        "Andacht"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static RPG world prop. One freestanding object viewed from a top-down three-quarter RPG camera, with the front and top visible, facing toward the bottom of the image. Designed on a 96 by 96 logical-pixel grid shown enlarged. Entire object and base fit with padding; NO terrain or floor tile underneath. This is a placed object, not a seamless tile or an animation.\nSubject: A waist-high wrought-iron votive candle stand with three stepped narrow shelves holding uneven ivory candle stubs. Only three tiny amber flames are lit; all wax and drips stay within the stand silhouette."
+    },
+    {
+      "id": 153,
+      "slug": "tunnelkartografin",
+      "name_de": "Tunnelkartografin",
+      "category": "portraits_npc",
+      "subject_en": "Young adult woman with deep brown skin, short tight curls, amber safety goggles pushed up on a leather surveyor cap, charcoal work coat with cream collar, a blank folded map edge visible at her chest, alert curious expression.",
+      "use_de": "Führt durch stillgelegte Tunnel.",
+      "tags": [
+        "unterstadt",
+        "karten",
+        "erkundung"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Young adult woman with deep brown skin, short tight curls, amber safety goggles pushed up on a leather surveyor cap, charcoal work coat with cream collar, a blank folded map edge visible at her chest, alert curious expression."
+    },
+    {
+      "id": 155,
+      "slug": "diasrestauratorin",
+      "name_de": "Glasbildrestauratorin",
+      "category": "portraits_npc",
+      "subject_en": "Middle-aged East Asian woman with straight black hair pinned by two plain brass pins, half-moon spectacles, dark blue silk work blouse and faded tan apron, holding one blue glass photographic slide at chest height, precise reserved expression.",
+      "use_de": "Entziffert beschädigte Aufnahmen und Glasnegative.",
+      "tags": [
+        "archiv",
+        "fotografie",
+        "handwerk"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Middle-aged East Asian woman with straight black hair pinned by two plain brass pins, half-moon spectacles, dark blue silk work blouse and faded tan apron, holding one blue glass photographic slide at chest height, precise reserved expression."
+    },
+    {
+      "id": 156,
+      "slug": "trauerflorist",
+      "name_de": "Trauerflorist",
+      "category": "portraits_npc",
+      "subject_en": "Adult freckled man with copper-red curly hair and short beard, worn dark bowler hat, moss-grey waistcoat, cream shirt, one dried white chrysanthemum in lapel, gentle melancholic expression.",
+      "use_de": "Liefert Blumen und hört letzte Gerüchte.",
+      "tags": [
+        "friedhof",
+        "handel",
+        "zeuge"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Adult freckled man with copper-red curly hair and short beard, worn dark bowler hat, moss-grey waistcoat, cream shirt, one dried white chrysanthemum in lapel, gentle melancholic expression."
+    },
+    {
+      "id": 157,
+      "slug": "schornsteinprueferin",
+      "name_de": "Schornsteinprüferin",
+      "category": "portraits_npc",
+      "subject_en": "Middle-aged Black woman with strong cheekbones, short natural hair under a charcoal leather hood, soot-stained collar, riveted brass inspection mirror hanging from a chest strap, resilient skeptical expression.",
+      "use_de": "Findet verborgene Schächte und Brandspuren.",
+      "tags": [
+        "stadt",
+        "handwerk",
+        "spuren"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Middle-aged Black woman with strong cheekbones, short natural hair under a charcoal leather hood, soot-stained collar, riveted brass inspection mirror hanging from a chest strap, resilient skeptical expression."
+    },
+    {
+      "id": 158,
+      "slug": "fundstellenverwalterin",
+      "name_de": "Fundstellenverwalterin",
+      "category": "portraits_npc",
+      "subject_en": "Small elderly woman with pale freckled skin, round spectacles, unruly white curls, high slate dress collar, a bundle of unmarked cream evidence tags tied at her shoulder, keen pursed-lip expression.",
+      "use_de": "Verwahrt herrenlose Gegenstände und widersprüchliche Fundberichte.",
+      "tags": [
+        "archiv",
+        "ermittlung",
+        "verwaltung"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Small elderly woman with pale freckled skin, round spectacles, unruly white curls, high slate dress collar, a bundle of unmarked cream evidence tags tied at her shoulder, keen pursed-lip expression."
+    },
+    {
+      "id": 159,
+      "slug": "praeparatorin",
+      "name_de": "Präparatorin",
+      "category": "portraits_npc",
+      "subject_en": "Broad-shouldered middle-aged woman with warm brown skin, thick dark braid, small brass pince-nez, charcoal work apron and rolled cream sleeves, a single grey moth specimen pinned to her lapel, analytical calm expression.",
+      "use_de": "Bestimmt seltene Tiere und seltsame Veränderungen.",
+      "tags": [
+        "natur",
+        "handwerk",
+        "wissen"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Broad-shouldered middle-aged woman with warm brown skin, thick dark braid, small brass pince-nez, charcoal work apron and rolled cream sleeves, a single grey moth specimen pinned to her lapel, analytical calm expression."
+    },
+    {
+      "id": 160,
+      "slug": "nachtfaehrmann",
+      "name_de": "Nachtfährmann",
+      "category": "portraits_npc",
+      "subject_en": "Older Black man with a compact salt-and-pepper beard, deeply lined face, tarred dark-blue souwester and heavy rain cape fastened with a dull brass hook, watchful compassionate eyes.",
+      "use_de": "Bringt Reisende über verborgene Wasserwege.",
+      "tags": [
+        "hafen",
+        "nacht",
+        "reise"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Older Black man with a compact salt-and-pepper beard, deeply lined face, tarred dark-blue souwester and heavy rain cape fastened with a dull brass hook, watchful compassionate eyes."
+    },
+    {
+      "id": 161,
+      "slug": "signalgehilfe",
+      "name_de": "Signalgehilfe",
+      "category": "portraits_npc",
+      "subject_en": "Young adult man with tan skin and freckles, tousled dark hair beneath a small railway cap, a slate utility jacket, unmarked brass whistle on a thin cord, oversized work gloves tucked into chest strap, eager cautious expression.",
+      "use_de": "Bemerkt falsche Signale und verdächtige Schichten.",
+      "tags": [
+        "bahn",
+        "zeuge",
+        "signal"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Young adult man with tan skin and freckles, tousled dark hair beneath a small railway cap, a slate utility jacket, unmarked brass whistle on a thin cord, oversized work gloves tucked into chest strap, eager cautious expression."
+    },
+    {
+      "id": 162,
+      "slug": "unterstadtschneiderin",
+      "name_de": "Unterstadtschneiderin",
+      "category": "portraits_npc",
+      "subject_en": "Middle-aged olive-skinned woman with black hair wrapped in a dusty violet headscarf, round strong face, navy shawl and worn tan apron, two differently shaped wooden thread spools at her collar, measured knowing smile.",
+      "use_de": "Nähen, Verkleidungen und Kontakte unter der Stadt.",
+      "tags": [
+        "unterstadt",
+        "handwerk",
+        "kleidung"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Middle-aged olive-skinned woman with black hair wrapped in a dusty violet headscarf, round strong face, navy shawl and worn tan apron, two differently shaped wooden thread spools at her collar, measured knowing smile."
+    },
+    {
+      "id": 163,
+      "slug": "souffleuse",
+      "name_de": "Souffleuse",
+      "category": "portraits_npc",
+      "subject_en": "Older woman with deep warm skin, slender face and silver cropped hair, a small velvet skullcap, high-collared charcoal dress, a blank folded cream script held at chest level, wary intense expression.",
+      "use_de": "Erinnert sich an ein gestrichenes Theaterstück.",
+      "tags": [
+        "theater",
+        "stimme",
+        "zeuge"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Older woman with deep warm skin, slender face and silver cropped hair, a small velvet skullcap, high-collared charcoal dress, a blank folded cream script held at chest level, wary intense expression."
+    },
+    {
+      "id": 164,
+      "slug": "russkurier",
+      "name_de": "Rußkurier",
+      "category": "portraits_npc",
+      "subject_en": "Young adult man with dark brown skin, angular face and short twists, round brass goggles around his neck, a weathered grey courier jacket and broad diagonal leather satchel strap, mischievous determined expression.",
+      "use_de": "Transportiert Nachrichten durch Schornsteine und Hinterhöfe.",
+      "tags": [
+        "stadt",
+        "kurier",
+        "geheimnis"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Young adult man with dark brown skin, angular face and short twists, round brass goggles around his neck, a weathered grey courier jacket and broad diagonal leather satchel strap, mischievous determined expression."
+    },
+    {
+      "id": 165,
+      "slug": "staedtischerbestatter",
+      "name_de": "Städtischer Bestatter",
+      "category": "portraits_npc",
+      "subject_en": "Heavyset older man with pale ruddy skin, thick grey beard and swept-back hair, tall black wool hat with plain grey ribbon, dark formal coat and tarnished brass collar pin, solemn practical expression.",
+      "use_de": "Kennt die Register der Verstorbenen.",
+      "tags": [
+        "friedhof",
+        "verwaltung",
+        "kontakte"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Heavyset older man with pale ruddy skin, thick grey beard and swept-back hair, tall black wool hat with plain grey ribbon, dark formal coat and tarnished brass collar pin, solemn practical expression."
+    },
+    {
+      "id": 166,
+      "slug": "wetterinstrumentenbauerin",
+      "name_de": "Wetterinstrumentenbauerin",
+      "category": "portraits_npc",
+      "subject_en": "Adult woman with warm tan skin, wavy dark auburn hair loosely pinned, asymmetrical brass magnifier on one eye, charcoal work vest over cream shirt, miniature anemometer brooch without markings, bright focused expression.",
+      "use_de": "Repariert Messgeräte und erkennt unmögliches Wetter.",
+      "tags": [
+        "sternwarte",
+        "handwerk",
+        "wetter"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Adult woman with warm tan skin, wavy dark auburn hair loosely pinned, asymmetrical brass magnifier on one eye, charcoal work vest over cream shirt, miniature anemometer brooch without markings, bright focused expression."
+    },
+    {
+      "id": 167,
+      "slug": "auktionsprotokollant",
+      "name_de": "Auktionsprotokollant",
+      "category": "portraits_npc",
+      "subject_en": "Androgynous adult with light olive skin, chin-length ink-black hair, a plain cracked ivory half-mask covering only one eye, high midnight-blue collar, narrow worn brass chain, cool appraising gaze.",
+      "use_de": "Dokumentiert stille Auktionen und verschlüsselte Gebote.",
+      "tags": [
+        "auktion",
+        "zirkel",
+        "masken"
+      ],
+      "prompt": "Use case: stylized-concept. Create exactly ONE standalone reusable game asset for NEBELAKTEN, a dark Victorian pixel-mystery RPG. Art direction: refined hand-placed pixel art, clean visible square pixel clusters, crisp stepped contours, a thin dark-navy pixel outline, hard three-tone shading, carefully simplified details that remain readable small. Muted midnight navy, slate grey, weathered brown, worn brass and dusty parchment; natural skin tones when applicable; restrained cyan or violet only on specifically supernatural details. Soft directional illumination from upper left expressed using hard color steps. Genuine transparent alpha background. One centered subject with generous transparent padding on all sides. No letters, text, numbers, watermarks, logos, UI, borders, frames, floor, scene, cast shadows, fog background, painted checkerboard, multiple views, duplicate variants or sprite sheet. No smooth vector art, photorealism, 3D render, soft airbrushed gradients or blurry edges. Square canvas PNG.\nAsset type: static dialogue portrait. A single centered head-and-shoulders character bust on transparency, facing slightly three-quarter toward viewer's right. Head, hair and both shoulders fully visible with transparent margins. Designed on a 96 by 96 logical-pixel grid shown enlarged. Expressive readable eyes and individual facial structure, restrained characterful expression. Bottom bust cut is clean and intentional. This is one portrait, not a full-body walking sprite or animation.\nSubject: Androgynous adult with light olive skin, chin-length ink-black hair, a plain cracked ivory half-mask covering only one eye, high midnight-blue collar, narrow worn brass chain, cool appraising gaze."
+    }
+  ]
+}

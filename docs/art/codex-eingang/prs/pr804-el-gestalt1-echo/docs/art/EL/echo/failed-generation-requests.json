@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "asset": "characters/hg_form_echo_s1.png",
+      "prompt": "STYLE GUIDE: Nebelakten darkVictorian occult top-down3/4 pixelart. Crisp hardpixels,1px darkblue #1a1c2c outline,2-3shadesteps, max32muted deepsoot/bronze/ivory #bbae95/#ebcd8d, amber innerlight, no purewhite, no antialiasing, blur or gradients. True TRANSPARENT background. No gridlines, labels or text.\nCreate an exact4COLUMN by4ROW world-map sprite sheet of ECHO final perfected being shown inreference. Portrait2:3canvas1024x1536; each256x384cell represents32x48logicalpixels enlarged8x. Eachsprite fits30x46logicalpx, crown near top, feet fixed atlogical y46,1pxclear transparentmargin. Samebodydesign inall16cells: tall CALM uprightlivingfigure, closedmouth, quietopeneyes, twohands joined beforeglowingamberchest, long layeredBRONZE BELL-SKIRT with twofeetstanding, darkcloth within. GRAND FLAT SPIRAL RING of substantial overlappingbronze resonatorplates grows from nape and shoulderblades directly behindhead, centered nearlysymmetrical likeanorganic shellheaddress, not wings or a frame. THREE open upturned bellmouths formcrown growing fromskull; matchreference. Head/torso/hands recognizable livinganatomy. Lightfrominside.\nROWS top tobottom:\n1 FRONT SOUTH towardsviewer,4slightlydifferent quietbreathingframes, closedmouth, bothopeneyes, joinedhands andamberheart visible.\n2 LEFT WEST PROFILE,4breathingframes, face/nose towardsleft, joinedhands infrontofchest toleft.\n3 RIGHT EAST PROFILE,4breathingframes, face/nose towardsright.\n4 TRUE BACK NORTH VIEW,4breathingframes: backofhead andbellskirt, spiral's layered roots attached tospine/shoulders. NO FACE and NO CHESTHEART visible. Head staystop, no upsidedownrotation.\nStanding still, nowalksteps, nohovering, feet do notslide. Tiny1pixel cloth/hand/crown breath differences only. Noextraground, no paintedbackground orcellframes.",
+      "transparent_background": true,
+      "referenced_image": "docs/art/EL/echo/raw/battle_source.png",
+      "error": "HTTP429 usage_limit_reached",
+      "resets_at": 1796123154
+    },
+    {
+      "asset": "ui/hg_zug_echo_s1.png (independent generation; subsequently delivered by crop)",
+      "prompt": "Create ONE turn-order icon for Nebelakten, precisely readable at32x32logicalpixels, enlarged with crisp squarepixelblocks, true transparentbackground. No frame,label orscenery. Depict ECHO perfectedbeing fromreference, a living calm bronze/cloth being, ONE ownquietface with CLOSEDmouth and openeyes facingRIGHT, hands joined overamberheart atbottomoficon. Threeupturned openbronze BELL mouths grow as crown atopskull. LargeFLAT BRONZE SPIRAL resonator grows physically frombackofhead/shoulders, upper body integrated; noindependent backgroundframe. Show face,crown,andglowingchestcore clearly within32x32. Tophalf largebronze crown, middle quietownface, bottomambercore betweenhands anddarkrobe. Warmmuted bronze #a38b69/#786452, ivory #bbae95/#ebcd8d, deepblue#1a1c2c outline, sootcloth, ambercore, max24colors,2-3tones, no purewhite, no antialiasing, gradients orbluefire. Matchreferenceidentity, no screamingmouth, no wing shapes.",
+      "transparent_background": true,
+      "referenced_image": "docs/art/EL/echo/raw/battle_source.png",
+      "error": "HTTP429 usage_limit_reached",
+      "resets_at": 1796123153
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "batch": "ep-oberhaupt-maske",
+  "assets": [
+    {
+      "file": "public/sprites/battle/enemy_o3_oberhaupt_maske.png",
+      "width": 576,
+      "height": 576,
+      "mode": "RGBA",
+      "visible_colors": 18,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "2adcd12fb67b53a51913127abedaa1581420c710199681f86d8585227f2b4b62",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    },
+    {
+      "file": "public/sprites/ui/zug_o3_oberhaupt_maske.png",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "visible_colors": 18,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "f5ec0830e4e19e51062c9a0832cc16821fff2ab79cbdccae9d9486118dde5035",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    }
+  ],
+  "movement": {
+    "attack1": {
+      "changed_pixels": [
+        108,
+        1265,
+        2596,
+        2596,
+        3157,
+        2037
+      ],
+      "maximum": 3157,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "attack2": {
+      "changed_pixels": [
+        387,
+        1626,
+        1932,
+        2484,
+        2691,
+        1895
+      ],
+      "maximum": 2691,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "special": {
+      "changed_pixels": [
+        387,
+        1301,
+        2266,
+        2666,
+        2667,
+        1587
+      ],
+      "maximum": 2667,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "defeated": {
+      "changed_pixels": [
+        0,
+        1873,
+        2239,
+        2750,
+        2792,
+        2821
+      ],
+      "maximum": 2821,
+      "minimum_required": 800,
+      "passed": true
+    }
+  },
+  "attack1_frames_3_and_4_identical": true,
+  "reference_comparison": {
+    "public/sprites/battle/hg_battle_maske.png": {
+      "available": true,
+      "compared_frames": 36,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.0510108864696734,
+      "passed": true
+    },
+    "public/sprites/battle/enemy_ez_torfmutter.png": {
+      "available": true,
+      "compared_frames": 30,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.04998538439052908,
+      "passed": true
+    }
+  },
+  "preview": {
+    "file": "docs/art/batch-ep-oberhaupt-maske-preview.png",
+    "scale": 3,
+    "background": "#2a2a33",
+    "state": "complete"
+  },
+  "local_technical_checks_passed": true,
+  "all_checks_passed": true,
+  "visual_review": {
+    "human_not_monster": true,
+    "faces_left": true,
+    "last_frame_kneeling_not_dead": true,
+    "no_text_in_game_assets": true,
+    "review_method": "manual visual inspection; not an automated semantic guarantee"
+  },
+  "notes": [
+    "No src/ changes. No runtime integration.",
+    "All final animation frames were constructed on a native 96x96 pixel grid. No interpolation or resampling of game frames.",
+    "Reference availability and preview completeness are recorded explicitly above."
+  ]
+}

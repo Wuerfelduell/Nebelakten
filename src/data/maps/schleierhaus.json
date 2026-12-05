@@ -1,0 +1,818 @@
+{
+  "id": "schleierhaus",
+  "name": "Putzmacherei Grau",
+  "tiles": "b_keller",
+  "ambient": {
+    "night": 0.72,
+    "fog": 0.08
+  },
+  "spawns": {
+    "default": [
+      14,
+      12
+    ],
+    "front": [
+      16,
+      8
+    ],
+    "back": [
+      17,
+      5
+    ]
+  },
+  "lights": [
+    {
+      "tile": [
+        6,
+        9
+      ],
+      "radius": 50,
+      "intensity": 0.6,
+      "color": "#ffb860",
+      "glow": 0.25
+    },
+    {
+      "tile": [
+        16,
+        3
+      ],
+      "radius": 46,
+      "intensity": 0.5,
+      "color": "#c8d0ff",
+      "glow": 0.3
+    },
+    {
+      "tile": [
+        25,
+        4
+      ],
+      "radius": 40,
+      "intensity": 0.55,
+      "color": "#ffb860",
+      "glow": 0.25
+    }
+  ],
+  "rows": [
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IOwwwwwwwwwIwwwwwwwwwIBBwwwwOI",
+    "IwwwwwwwwwwIwwwwwwwwwIwwwwwwwI",
+    "IwwwwwwwwwwIwwwwwwwwwIwwTTwwwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwIwwwwwwwwwIwwwwwwwI",
+    "IIIIIIIIIIIIIIIIEEIIIIIIIIIIII",
+    "I............................I",
+    "I...TTTTT..........BB........I",
+    "I............................I",
+    "I..V......................V..I",
+    "I............................I",
+    "IIIIIIIIIIIIIIEEIIIIIIIIIIIIII"
+  ],
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        14,
+        13
+      ],
+      "prompt": "Stadtkarte öffnen",
+      "marker": false,
+      "reach": 22
+    },
+    {
+      "id": "workshop",
+      "kind": "door",
+      "to": "schleierhaus",
+      "spawn": "back",
+      "tile": [
+        17,
+        7
+      ],
+      "prompt": "In die Werkstatt",
+      "marker": false,
+      "reach": 24,
+      "lock": {
+        "requires_flags": [
+          "messerin_down"
+        ],
+        "text": "Eine Tür mit Milchglas. Dahinter bewegen sich Schatten, sehr viele, aber man hört keinen Schritt. Fräulein Grau beobachtet dich im Spiegel.",
+        "footer": ""
+      }
+    },
+    {
+      "id": "to_shop",
+      "kind": "door",
+      "to": "schleierhaus",
+      "spawn": "front",
+      "tile": [
+        16,
+        7
+      ],
+      "prompt": "Zurück in den Laden",
+      "marker": false,
+      "reach": 24
+    },
+    {
+      "id": "hats",
+      "kind": "read",
+      "tile": [
+        19,
+        9
+      ],
+      "prompt": "Die Hutständer ansehen",
+      "marker": false,
+      "title": "Hüte ohne Köpfe",
+      "text": "Auf jedem Ständer ein Hut mit Schleier, und unter jedem Schleier eine Porzellanform: ein Gesicht, fein bemalt, mit Namensschild. „M. Price.“ „A. Hollis.“ Eines ist noch unbemalt.",
+      "done_flag": "read_veil_hats"
+    },
+    {
+      "id": "mirrors",
+      "kind": "read",
+      "tile": [
+        14,
+        2
+      ],
+      "prompt": "Die Spiegelwand zerschlagen",
+      "title": "Die Spiegelwand",
+      "text": "Du schlägst mit dem Stock in die Spiegel. Jeder zerspringt mit einem Seufzer, als ob jemand dahinter ausatmet. In den Scherben siehst du nur noch dich.",
+      "done_flag": "mirrors_broken",
+      "visible_if": {
+        "hide_if_flags": [
+          "seherin_down"
+        ]
+      }
+    },
+    {
+      "id": "seer",
+      "kind": "combat",
+      "encounter": "schleier_seherin",
+      "tile": [
+        17,
+        3
+      ],
+      "sprite": "npc:schleier_seherin",
+      "marker": true,
+      "solid": [
+        12,
+        10
+      ],
+      "prompt": "Der Frau zwischen den Spiegeln entgegentreten",
+      "visible_if": {
+        "hide_if_flags": [
+          "seherin_down"
+        ]
+      }
+    },
+    {
+      "id": "faces",
+      "kind": "read",
+      "tile": [
+        24,
+        4
+      ],
+      "prompt": "Das Gesichterbuch verbrennen",
+      "title": "Das Gesichterbuch",
+      "text": "Ein dickes Buch voller Zeichnungen: Gesichter von vorn, von der Seite, lachend, weinend. Auf jeder Seite ein Name. Du hältst es in die Lampe. Die Gesichter rollen sich in der Flamme zusammen, als würden sie sich abwenden.",
+      "done_flag": "faces_burned",
+      "visible_if": {
+        "requires_flags": [
+          "seherin_down"
+        ],
+        "hide_if_flags": [
+          "ysolde_resolved"
+        ]
+      }
+    },
+    {
+      "id": "ledger",
+      "clue": "ysolde_ledger",
+      "tile": [
+        25,
+        4
+      ],
+      "prompt": "Das Verzeichnis auf dem Schreibtisch lesen",
+      "visible_if": {
+        "requires_flags": [
+          "seherin_down"
+        ]
+      }
+    },
+    {
+      "id": "tilly",
+      "kind": "dialogue",
+      "dialogue": "tilly_cellar",
+      "title": "Tilly Brooks",
+      "role": "Hausmädchen",
+      "tile": [
+        5,
+        3
+      ],
+      "sprite": "npc:tilly",
+      "marker": true,
+      "solid": [
+        12,
+        10
+      ],
+      "prompt": "Hinter den Tüllvorhang sehen",
+      "visible_if": {
+        "requires_flags": [
+          "ysolde_resolved"
+        ],
+        "hide_if_flags": [
+          "tilly_freed"
+        ]
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "schleier_messerin",
+      "tile": [
+        10,
+        10
+      ],
+      "facing": "down",
+      "visible_if": {
+        "hide_if_flags": [
+          "messerin_down"
+        ]
+      }
+    },
+    {
+      "id": "schleier_mutter",
+      "tile": [
+        26,
+        5
+      ],
+      "facing": "left",
+      "visible_if": {
+        "requires_flags": [
+          "seherin_down"
+        ],
+        "hide_if_flags": [
+          "ysolde_resolved"
+        ]
+      }
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "i_schleier_dressing_table",
+      "tile": [
+        3,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_mirror",
+      "tile": [
+        8,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_hat_boxes",
+      "tile": [
+        9,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_cracked_mirror_1",
+      "tile": [
+        13,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_cracked_mirror_2",
+      "tile": [
+        15,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_mask_table",
+      "tile": [
+        19,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_hanging_veils",
+      "tile": [
+        13,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "i_schleier_hearth",
+      "tile": [
+        26,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ],
+      "light": {
+        "dy": -12,
+        "radius": 50,
+        "intensity": 0.8,
+        "color": "#ffa060",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "i_schleier_veiled_head_1",
+      "tile": [
+        23,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_ornate_box",
+      "tile": [
+        28,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "i_schleier_bottles",
+      "tile": [
+        22,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "i_schleier_hat_stand_1",
+      "tile": [
+        11,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "i_schleier_hat_stand_2",
+      "tile": [
+        23,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "i_schleier_ribbon_rack",
+      "tile": [
+        2,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_veiled_head_2",
+      "tile": [
+        9,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_storage_boxes",
+      "tile": [
+        27,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i_schleier_counter",
+      "tile": [
+        20,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_okkult_spiegel",
+      "tile": [
+        26,
+        8
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        16,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_okkult_tarot",
+      "tile": [
+        13,
+        8
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_okkult_schaedel",
+      "tile": [
+        4,
+        8
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "i2_laden_theke",
+      "tile": [
+        14,
+        4
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_laden_vitrine",
+      "tile": [
+        24,
+        2
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_laden_regal_waren",
+      "tile": [
+        10,
+        2
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_laden_kasse",
+      "tile": [
+        20,
+        5
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "i2_laden_waage",
+      "tile": [
+        9,
+        4
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "bw": true
+    }
+  ]
+}

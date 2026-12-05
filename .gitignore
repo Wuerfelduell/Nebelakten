@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-results/
+*.log
+.DS_Store
+__pycache__/
+rauchtest-ergebnis/
+durchspiel-ergebnis/
+handy-ergebnis/
+desktop/app/
+desktop/release/
+desktop/pruefergebnis/
+desktop/steam-erfolge.json
+desktop/steampipe/output/
+steam_appid.txt

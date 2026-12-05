@@ -1,0 +1,58 @@
+{
+  "batch": "sfx5",
+  "base": "audio/sfx/",
+  "formats": [
+    "ogg",
+    "mp3"
+  ],
+  "sounds": {
+    "ui_lexikon_neu": {
+      "group": "oberflaeche5",
+      "volume": 0.32,
+      "duration": 0.8,
+      "note": "Neu im Lexikon: Seite blättert um, ein kleiner gläserner Merkton."
+    },
+    "ui_rueckblick": {
+      "group": "oberflaeche5",
+      "volume": 0.34,
+      "duration": 1.9,
+      "note": "Kapitelrückblick: Mappe schlägt auf, warmer ruhiger Durakkord, eine leise Glocke."
+    },
+    "ui_foto_ausloeser": {
+      "group": "oberflaeche5",
+      "volume": 0.36,
+      "duration": 0.45,
+      "note": "Fotomodus: mechanischer Verschluss, Feder und zweiter Klick."
+    },
+    "ui_neben_an": {
+      "group": "oberflaeche5",
+      "volume": 0.32,
+      "duration": 0.7,
+      "note": "Nebenaufgabe angenommen: Bleistiftstrich und ein kurzer Holzton."
+    },
+    "ui_neben_fertig": {
+      "group": "oberflaeche5",
+      "volume": 0.32,
+      "duration": 0.95,
+      "note": "Nebenaufgabe erledigt: leiser Stempel, zwei helle aufsteigende Töne."
+    },
+    "ui_einladung": {
+      "group": "oberflaeche5",
+      "volume": 0.3,
+      "duration": 1.1,
+      "note": "Ein Freund lädt ein: zwei sanfte Türglockentöne, Quarte abwärts."
+    },
+    "ui_einladung_senden": {
+      "group": "oberflaeche5",
+      "volume": 0.28,
+      "duration": 0.7,
+      "note": "Einladung verschickt: Umschlag gleitet, kurzer Luftzug davon."
+    },
+    "ui_cloud_abgleich": {
+      "group": "oberflaeche5",
+      "volume": 0.28,
+      "duration": 1.1,
+      "note": "Cloud-Abgleich fertig: leiser Luftzug, zwei gläserne Töne steigen auf."
+    }
+  }
+}

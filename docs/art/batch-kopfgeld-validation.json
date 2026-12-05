@@ -1,0 +1,2511 @@
+{
+  "batch": "kopfgeld",
+  "passed": true,
+  "assetCount": 4,
+  "errors": [],
+  "assets": [
+    {
+      "file": "battle/enemy_k4s_kg_aschmann.png",
+      "checks": {
+        "pngAlpha": true,
+        "dimensions": true,
+        "grid": true,
+        "paletteRange": true,
+        "sharedPalette": true,
+        "binaryAlpha": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "animationsMatchTemplate": true,
+        "animationOrder": true,
+        "differentFromReference": true,
+        "allRequiredCellsNonempty": true,
+        "onePixelMargins": true,
+        "baselineEveryFrame": true,
+        "noWhiteBoundary": true,
+        "anticipationHolds": true,
+        "defeatedHold": true,
+        "meaningfulMotion": true,
+        "collapsedDefeat": true,
+        "distinctSpecialPoses": true,
+        "sourceCoverage": true,
+        "integerNearestReduction": true,
+        "stylePrefix": true,
+        "rawFramesPresentAndMatched": true
+      },
+      "visibleColors": 31,
+      "uniquePoses": 17,
+      "motion": {
+        "attack1": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1432,
+            1432,
+            1491,
+            1655,
+            352
+          ],
+          "maximum": 1655,
+          "required": 800
+        },
+        "attack2": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1252,
+            1252,
+            1681,
+            1837,
+            352
+          ],
+          "maximum": 1837,
+          "required": 800
+        },
+        "special": {
+          "alphaDifferencesFromIdle": [
+            1253,
+            1304,
+            1890,
+            1618,
+            1890,
+            1253
+          ],
+          "maximum": 1890,
+          "required": 800
+        },
+        "defeated": {
+          "alphaDifferencesFromIdle": [
+            1239,
+            1456,
+            1788,
+            2122,
+            2122,
+            2122
+          ],
+          "maximum": 2122,
+          "required": 800
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "row": "idle",
+          "bbox": [
+            28,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1610,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ffcee4f31d1fcb844e7b95d542aeac062eab85f17d321178a9433d22b12c04bd"
+        },
+        {
+          "index": 1,
+          "row": "idle",
+          "bbox": [
+            27,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1584,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5f9dff12da122e797ca4af1404327c2a407ed491ce8c35d16e94fe64ef251afd"
+        },
+        {
+          "index": 2,
+          "row": "idle",
+          "bbox": [
+            28,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1610,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ffcee4f31d1fcb844e7b95d542aeac062eab85f17d321178a9433d22b12c04bd"
+        },
+        {
+          "index": 3,
+          "row": "idle",
+          "bbox": [
+            27,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1584,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5f9dff12da122e797ca4af1404327c2a407ed491ce8c35d16e94fe64ef251afd"
+        },
+        {
+          "index": 4,
+          "row": "idle",
+          "bbox": [
+            28,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1610,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ffcee4f31d1fcb844e7b95d542aeac062eab85f17d321178a9433d22b12c04bd"
+        },
+        {
+          "index": 5,
+          "row": "idle",
+          "bbox": [
+            27,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1584,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5f9dff12da122e797ca4af1404327c2a407ed491ce8c35d16e94fe64ef251afd"
+        },
+        {
+          "index": 6,
+          "row": "attack1",
+          "bbox": [
+            28,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1610,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ffcee4f31d1fcb844e7b95d542aeac062eab85f17d321178a9433d22b12c04bd"
+        },
+        {
+          "index": 7,
+          "row": "attack1",
+          "bbox": [
+            19,
+            17,
+            77,
+            94
+          ],
+          "occupiedPixels": 2094,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "bcd01675cb74fcbe8278008dbcf0bf3b4e435060a2958cb1165dd698a1bdc398"
+        },
+        {
+          "index": 8,
+          "row": "attack1",
+          "bbox": [
+            19,
+            17,
+            77,
+            94
+          ],
+          "occupiedPixels": 2094,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "bcd01675cb74fcbe8278008dbcf0bf3b4e435060a2958cb1165dd698a1bdc398"
+        },
+        {
+          "index": 9,
+          "row": "attack1",
+          "bbox": [
+            11,
+            42,
+            85,
+            94
+          ],
+          "occupiedPixels": 1717,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5b81e42e9d6e7b93df3a0ec38d7e295e021cba716a5591dd6885669dacaf3561"
+        },
+        {
+          "index": 10,
+          "row": "attack1",
+          "bbox": [
+            12,
+            44,
+            83,
+            94
+          ],
+          "occupiedPixels": 1815,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "d412c033e4c941b36f742462f44101f84371b3628b64cfaea02db010f8e524db"
+        },
+        {
+          "index": 11,
+          "row": "attack1",
+          "bbox": [
+            27,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1584,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5f9dff12da122e797ca4af1404327c2a407ed491ce8c35d16e94fe64ef251afd"
+        },
+        {
+          "index": 12,
+          "row": "attack2",
+          "bbox": [
+            28,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1610,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ffcee4f31d1fcb844e7b95d542aeac062eab85f17d321178a9433d22b12c04bd"
+        },
+        {
+          "index": 13,
+          "row": "attack2",
+          "bbox": [
+            22,
+            19,
+            74,
+            94
+          ],
+          "occupiedPixels": 2030,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "dcfcd93e6bd760a15c0c67b272ac470547c2282b1f73f8f7b5436aeef0c1ebd2"
+        },
+        {
+          "index": 14,
+          "row": "attack2",
+          "bbox": [
+            22,
+            19,
+            74,
+            94
+          ],
+          "occupiedPixels": 2030,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "dcfcd93e6bd760a15c0c67b272ac470547c2282b1f73f8f7b5436aeef0c1ebd2"
+        },
+        {
+          "index": 15,
+          "row": "attack2",
+          "bbox": [
+            10,
+            26,
+            86,
+            94
+          ],
+          "occupiedPixels": 2283,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7a2bab6624e5b5f52d11760112abe2d5c64f77093ae6f0d3c8ace5f4ddc51d62"
+        },
+        {
+          "index": 16,
+          "row": "attack2",
+          "bbox": [
+            10,
+            37,
+            85,
+            94
+          ],
+          "occupiedPixels": 2241,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "4652519385d5f728721e56ccaea4cc157b700bdfc07a6603c6ee309e4652e90f"
+        },
+        {
+          "index": 17,
+          "row": "attack2",
+          "bbox": [
+            27,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1584,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5f9dff12da122e797ca4af1404327c2a407ed491ce8c35d16e94fe64ef251afd"
+        },
+        {
+          "index": 18,
+          "row": "special",
+          "bbox": [
+            20,
+            23,
+            76,
+            94
+          ],
+          "occupiedPixels": 2275,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "649c6bf04c2a6a47b41320bb6a270eb4422941d6d188cbeec59c1cf13df85bba"
+        },
+        {
+          "index": 19,
+          "row": "special",
+          "bbox": [
+            13,
+            21,
+            83,
+            94
+          ],
+          "occupiedPixels": 2514,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a0f2a648746337731af342d7a444b41d9cf8919fb1529cab2d947c102dd19892"
+        },
+        {
+          "index": 20,
+          "row": "special",
+          "bbox": [
+            12,
+            23,
+            83,
+            94
+          ],
+          "occupiedPixels": 2936,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a784b0a167634a4fa5af53a06dc152c06eff443b9b6ca1ff83d94fb679c8251f"
+        },
+        {
+          "index": 21,
+          "row": "special",
+          "bbox": [
+            16,
+            17,
+            80,
+            94
+          ],
+          "occupiedPixels": 2420,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "1b20b047e515199e8a9ff8768f406fc96ff3eaaf88b53a944526d37c652e4a16"
+        },
+        {
+          "index": 22,
+          "row": "special",
+          "bbox": [
+            12,
+            23,
+            83,
+            94
+          ],
+          "occupiedPixels": 2936,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a784b0a167634a4fa5af53a06dc152c06eff443b9b6ca1ff83d94fb679c8251f"
+        },
+        {
+          "index": 23,
+          "row": "special",
+          "bbox": [
+            20,
+            23,
+            76,
+            94
+          ],
+          "occupiedPixels": 2275,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "649c6bf04c2a6a47b41320bb6a270eb4422941d6d188cbeec59c1cf13df85bba"
+        },
+        {
+          "index": 24,
+          "row": "hurt",
+          "bbox": [
+            28,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1610,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ffcee4f31d1fcb844e7b95d542aeac062eab85f17d321178a9433d22b12c04bd"
+        },
+        {
+          "index": 25,
+          "row": "hurt",
+          "bbox": [
+            18,
+            19,
+            78,
+            94
+          ],
+          "occupiedPixels": 2148,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8b5acb0115f378d7d1882499c7fa739d5009471b6e9ae6350aa2dd883dd35b5f"
+        },
+        {
+          "index": 26,
+          "row": "hurt",
+          "bbox": [
+            18,
+            19,
+            78,
+            94
+          ],
+          "occupiedPixels": 2148,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8b5acb0115f378d7d1882499c7fa739d5009471b6e9ae6350aa2dd883dd35b5f"
+        },
+        {
+          "index": 27,
+          "row": "hurt",
+          "bbox": [
+            20,
+            31,
+            75,
+            94
+          ],
+          "occupiedPixels": 1967,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3f421104426d2c2653fd865f92c7792095d7e71f52f360bcbbe03035781a19fd"
+        },
+        {
+          "index": 28,
+          "row": "hurt",
+          "bbox": [
+            20,
+            31,
+            75,
+            94
+          ],
+          "occupiedPixels": 1967,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3f421104426d2c2653fd865f92c7792095d7e71f52f360bcbbe03035781a19fd"
+        },
+        {
+          "index": 29,
+          "row": "hurt",
+          "bbox": [
+            27,
+            20,
+            68,
+            94
+          ],
+          "occupiedPixels": 1584,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "5f9dff12da122e797ca4af1404327c2a407ed491ce8c35d16e94fe64ef251afd"
+        },
+        {
+          "index": 30,
+          "row": "defeated",
+          "bbox": [
+            20,
+            31,
+            75,
+            94
+          ],
+          "occupiedPixels": 1967,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3f421104426d2c2653fd865f92c7792095d7e71f52f360bcbbe03035781a19fd"
+        },
+        {
+          "index": 31,
+          "row": "defeated",
+          "bbox": [
+            20,
+            48,
+            75,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "d0d9150658f3c8630f920898bc0850b2a9d81c0588230db579e777bd98c74eec"
+        },
+        {
+          "index": 32,
+          "row": "defeated",
+          "bbox": [
+            13,
+            54,
+            83,
+            94
+          ],
+          "occupiedPixels": 1574,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "124a12faa16ce6f502e8aa5ee09827415ee3a1998ced2eaec7d017bce642a089"
+        },
+        {
+          "index": 33,
+          "row": "defeated",
+          "bbox": [
+            11,
+            73,
+            84,
+            94
+          ],
+          "occupiedPixels": 1000,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "0db27f87761705a9153c16cc0a1a627361c78c34371958ddd8d9b0fda8ed0624"
+        },
+        {
+          "index": 34,
+          "row": "defeated",
+          "bbox": [
+            11,
+            73,
+            84,
+            94
+          ],
+          "occupiedPixels": 1000,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "0db27f87761705a9153c16cc0a1a627361c78c34371958ddd8d9b0fda8ed0624"
+        },
+        {
+          "index": 35,
+          "row": "defeated",
+          "bbox": [
+            11,
+            73,
+            84,
+            94
+          ],
+          "occupiedPixels": 1000,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "0db27f87761705a9153c16cc0a1a627361c78c34371958ddd8d9b0fda8ed0624"
+        }
+      ],
+      "sha256": "61101b9946de94fe9651138c7861271d6eab878bd4db953ba59cddef365c064e"
+    },
+    {
+      "file": "battle/enemy_k4s_kg_vell.png",
+      "checks": {
+        "pngAlpha": true,
+        "dimensions": true,
+        "grid": true,
+        "paletteRange": true,
+        "sharedPalette": true,
+        "binaryAlpha": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "animationsMatchTemplate": true,
+        "animationOrder": true,
+        "differentFromReference": true,
+        "allRequiredCellsNonempty": true,
+        "onePixelMargins": true,
+        "baselineEveryFrame": true,
+        "noWhiteBoundary": true,
+        "anticipationHolds": true,
+        "defeatedHold": true,
+        "meaningfulMotion": true,
+        "collapsedDefeat": true,
+        "distinctSpecialPoses": true,
+        "sourceCoverage": true,
+        "integerNearestReduction": true,
+        "stylePrefix": true,
+        "rawFramesPresentAndMatched": true
+      },
+      "visibleColors": 29,
+      "uniquePoses": 17,
+      "motion": {
+        "attack1": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1213,
+            1213,
+            1376,
+            1383,
+            767
+          ],
+          "maximum": 1383,
+          "required": 800
+        },
+        "attack2": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1518,
+            1518,
+            1777,
+            1546,
+            767
+          ],
+          "maximum": 1777,
+          "required": 800
+        },
+        "special": {
+          "alphaDifferencesFromIdle": [
+            1453,
+            1049,
+            1290,
+            938,
+            1290,
+            1453
+          ],
+          "maximum": 1453,
+          "required": 800
+        },
+        "defeated": {
+          "alphaDifferencesFromIdle": [
+            982,
+            1066,
+            1499,
+            1799,
+            1799,
+            1799
+          ],
+          "maximum": 1799,
+          "required": 800
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "row": "idle",
+          "bbox": [
+            30,
+            24,
+            65,
+            94
+          ],
+          "occupiedPixels": 1238,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3621fdea82d15bedc035a00280d7de12f9ca0f6b217f15d7bb046034da0757bf"
+        },
+        {
+          "index": 1,
+          "row": "idle",
+          "bbox": [
+            27,
+            29,
+            69,
+            94
+          ],
+          "occupiedPixels": 1223,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "436ad1efd928acd71701549872683645a4a2b0496bf0ebdc707806c99a9285c4"
+        },
+        {
+          "index": 2,
+          "row": "idle",
+          "bbox": [
+            30,
+            24,
+            65,
+            94
+          ],
+          "occupiedPixels": 1238,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3621fdea82d15bedc035a00280d7de12f9ca0f6b217f15d7bb046034da0757bf"
+        },
+        {
+          "index": 3,
+          "row": "idle",
+          "bbox": [
+            27,
+            29,
+            69,
+            94
+          ],
+          "occupiedPixels": 1223,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "436ad1efd928acd71701549872683645a4a2b0496bf0ebdc707806c99a9285c4"
+        },
+        {
+          "index": 4,
+          "row": "idle",
+          "bbox": [
+            30,
+            24,
+            65,
+            94
+          ],
+          "occupiedPixels": 1238,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3621fdea82d15bedc035a00280d7de12f9ca0f6b217f15d7bb046034da0757bf"
+        },
+        {
+          "index": 5,
+          "row": "idle",
+          "bbox": [
+            27,
+            29,
+            69,
+            94
+          ],
+          "occupiedPixels": 1223,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "436ad1efd928acd71701549872683645a4a2b0496bf0ebdc707806c99a9285c4"
+        },
+        {
+          "index": 6,
+          "row": "attack1",
+          "bbox": [
+            30,
+            24,
+            65,
+            94
+          ],
+          "occupiedPixels": 1238,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3621fdea82d15bedc035a00280d7de12f9ca0f6b217f15d7bb046034da0757bf"
+        },
+        {
+          "index": 7,
+          "row": "attack1",
+          "bbox": [
+            21,
+            23,
+            75,
+            94
+          ],
+          "occupiedPixels": 1597,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "f40f158bb31551e7541d784a0983eeaf80afda4b638f867db071d3e410553bb0"
+        },
+        {
+          "index": 8,
+          "row": "attack1",
+          "bbox": [
+            21,
+            23,
+            75,
+            94
+          ],
+          "occupiedPixels": 1597,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "f40f158bb31551e7541d784a0983eeaf80afda4b638f867db071d3e410553bb0"
+        },
+        {
+          "index": 9,
+          "row": "attack1",
+          "bbox": [
+            10,
+            40,
+            86,
+            94
+          ],
+          "occupiedPixels": 1482,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "9c4e224615270f575d3b37a014bc07192e9588a1b376f2d8d6ffdfa4503f9306"
+        },
+        {
+          "index": 10,
+          "row": "attack1",
+          "bbox": [
+            16,
+            45,
+            79,
+            94
+          ],
+          "occupiedPixels": 1333,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ddcfba1164c46f305951a74a17777c347783a84f1d50b8703b743f9ccc086a1f"
+        },
+        {
+          "index": 11,
+          "row": "attack1",
+          "bbox": [
+            27,
+            29,
+            69,
+            94
+          ],
+          "occupiedPixels": 1223,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "436ad1efd928acd71701549872683645a4a2b0496bf0ebdc707806c99a9285c4"
+        },
+        {
+          "index": 12,
+          "row": "attack2",
+          "bbox": [
+            30,
+            24,
+            65,
+            94
+          ],
+          "occupiedPixels": 1238,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3621fdea82d15bedc035a00280d7de12f9ca0f6b217f15d7bb046034da0757bf"
+        },
+        {
+          "index": 13,
+          "row": "attack2",
+          "bbox": [
+            14,
+            17,
+            82,
+            94
+          ],
+          "occupiedPixels": 1956,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "c3953e4b6d1b8ab3b3d5e2c56a5450fe178e340fcaf5def39fe585c9c0261147"
+        },
+        {
+          "index": 14,
+          "row": "attack2",
+          "bbox": [
+            14,
+            17,
+            82,
+            94
+          ],
+          "occupiedPixels": 1956,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "c3953e4b6d1b8ab3b3d5e2c56a5450fe178e340fcaf5def39fe585c9c0261147"
+        },
+        {
+          "index": 15,
+          "row": "attack2",
+          "bbox": [
+            9,
+            22,
+            86,
+            94
+          ],
+          "occupiedPixels": 2083,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "cd0b814d8b0aefac2344960750e2fc8d3e9a431d272c39371523eb340f1cfde3"
+        },
+        {
+          "index": 16,
+          "row": "attack2",
+          "bbox": [
+            12,
+            36,
+            84,
+            94
+          ],
+          "occupiedPixels": 2030,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "fa4300af0c2bfcc90804349c18b01cfa4d9d9f4865cc024b4309db48083ad557"
+        },
+        {
+          "index": 17,
+          "row": "attack2",
+          "bbox": [
+            27,
+            29,
+            69,
+            94
+          ],
+          "occupiedPixels": 1223,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "436ad1efd928acd71701549872683645a4a2b0496bf0ebdc707806c99a9285c4"
+        },
+        {
+          "index": 18,
+          "row": "special",
+          "bbox": [
+            12,
+            28,
+            83,
+            94
+          ],
+          "occupiedPixels": 1873,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "53a3a31503629f898724f37e341f3711a1d8ab11c617efea07864618f8854774"
+        },
+        {
+          "index": 19,
+          "row": "special",
+          "bbox": [
+            17,
+            25,
+            78,
+            94
+          ],
+          "occupiedPixels": 1367,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "9be27fa0f692fa27ce8ff21811d43f1ed08d1b205369e2603029f122994a70c2"
+        },
+        {
+          "index": 20,
+          "row": "special",
+          "bbox": [
+            17,
+            30,
+            79,
+            94
+          ],
+          "occupiedPixels": 1364,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "21d6d00fca4e25800d554feac381fa133803b9b60b47293f4c19cecacf369e66"
+        },
+        {
+          "index": 21,
+          "row": "special",
+          "bbox": [
+            24,
+            27,
+            72,
+            94
+          ],
+          "occupiedPixels": 1310,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "2f904fa65079650c143cadcd9e57bb6043963374562b6d407eb3489ecd1866a4"
+        },
+        {
+          "index": 22,
+          "row": "special",
+          "bbox": [
+            17,
+            30,
+            79,
+            94
+          ],
+          "occupiedPixels": 1364,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "21d6d00fca4e25800d554feac381fa133803b9b60b47293f4c19cecacf369e66"
+        },
+        {
+          "index": 23,
+          "row": "special",
+          "bbox": [
+            12,
+            28,
+            83,
+            94
+          ],
+          "occupiedPixels": 1873,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "53a3a31503629f898724f37e341f3711a1d8ab11c617efea07864618f8854774"
+        },
+        {
+          "index": 24,
+          "row": "hurt",
+          "bbox": [
+            30,
+            24,
+            65,
+            94
+          ],
+          "occupiedPixels": 1238,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3621fdea82d15bedc035a00280d7de12f9ca0f6b217f15d7bb046034da0757bf"
+        },
+        {
+          "index": 25,
+          "row": "hurt",
+          "bbox": [
+            18,
+            29,
+            78,
+            94
+          ],
+          "occupiedPixels": 1415,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "0cb2bd48a5573c616564b7876e5e43cf38faedc586c399e181b842c081198062"
+        },
+        {
+          "index": 26,
+          "row": "hurt",
+          "bbox": [
+            18,
+            29,
+            78,
+            94
+          ],
+          "occupiedPixels": 1415,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "0cb2bd48a5573c616564b7876e5e43cf38faedc586c399e181b842c081198062"
+        },
+        {
+          "index": 27,
+          "row": "hurt",
+          "bbox": [
+            26,
+            32,
+            70,
+            94
+          ],
+          "occupiedPixels": 1428,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "857995c1d193b69fca6b7323d525b045d1255be0f2651c2b5adfaae29783f300"
+        },
+        {
+          "index": 28,
+          "row": "hurt",
+          "bbox": [
+            26,
+            32,
+            70,
+            94
+          ],
+          "occupiedPixels": 1428,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "857995c1d193b69fca6b7323d525b045d1255be0f2651c2b5adfaae29783f300"
+        },
+        {
+          "index": 29,
+          "row": "hurt",
+          "bbox": [
+            27,
+            29,
+            69,
+            94
+          ],
+          "occupiedPixels": 1223,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "436ad1efd928acd71701549872683645a4a2b0496bf0ebdc707806c99a9285c4"
+        },
+        {
+          "index": 30,
+          "row": "defeated",
+          "bbox": [
+            26,
+            32,
+            70,
+            94
+          ],
+          "occupiedPixels": 1428,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "857995c1d193b69fca6b7323d525b045d1255be0f2651c2b5adfaae29783f300"
+        },
+        {
+          "index": 31,
+          "row": "defeated",
+          "bbox": [
+            23,
+            44,
+            72,
+            94
+          ],
+          "occupiedPixels": 1166,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "aed4b17be5311461df5d91be452912c18648275b46678baf4df3e663968c785f"
+        },
+        {
+          "index": 32,
+          "row": "defeated",
+          "bbox": [
+            16,
+            47,
+            79,
+            94
+          ],
+          "occupiedPixels": 1247,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8ef5f976d5202906bce63c4c6807b52919d5001213ed3c9e103b60f2c6b23d3e"
+        },
+        {
+          "index": 33,
+          "row": "defeated",
+          "bbox": [
+            11,
+            68,
+            85,
+            94
+          ],
+          "occupiedPixels": 947,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "da876908caeb91953071454cc0cac0a124ebbe7fbf4aade091e47912dfc57afc"
+        },
+        {
+          "index": 34,
+          "row": "defeated",
+          "bbox": [
+            11,
+            68,
+            85,
+            94
+          ],
+          "occupiedPixels": 947,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "da876908caeb91953071454cc0cac0a124ebbe7fbf4aade091e47912dfc57afc"
+        },
+        {
+          "index": 35,
+          "row": "defeated",
+          "bbox": [
+            11,
+            68,
+            85,
+            94
+          ],
+          "occupiedPixels": 947,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "da876908caeb91953071454cc0cac0a124ebbe7fbf4aade091e47912dfc57afc"
+        }
+      ],
+      "sha256": "20f909e0f3f1817ab63340b1c3046b783b4547b7d4a2fe461ac7cd713d8499ce"
+    },
+    {
+      "file": "battle/enemy_k4s_kg_dorn.png",
+      "checks": {
+        "pngAlpha": true,
+        "dimensions": true,
+        "grid": true,
+        "paletteRange": true,
+        "sharedPalette": true,
+        "binaryAlpha": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "animationsMatchTemplate": true,
+        "animationOrder": true,
+        "differentFromReference": true,
+        "allRequiredCellsNonempty": true,
+        "onePixelMargins": true,
+        "baselineEveryFrame": true,
+        "noWhiteBoundary": true,
+        "anticipationHolds": true,
+        "defeatedHold": true,
+        "meaningfulMotion": true,
+        "collapsedDefeat": true,
+        "distinctSpecialPoses": true,
+        "sourceCoverage": true,
+        "integerNearestReduction": true,
+        "stylePrefix": true,
+        "rawFramesPresentAndMatched": true
+      },
+      "visibleColors": 28,
+      "uniquePoses": 17,
+      "motion": {
+        "attack1": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1471,
+            1471,
+            1482,
+            1478,
+            273
+          ],
+          "maximum": 1482,
+          "required": 800
+        },
+        "attack2": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1266,
+            1266,
+            1737,
+            1830,
+            273
+          ],
+          "maximum": 1830,
+          "required": 800
+        },
+        "special": {
+          "alphaDifferencesFromIdle": [
+            1165,
+            1228,
+            1880,
+            1350,
+            1880,
+            1165
+          ],
+          "maximum": 1880,
+          "required": 800
+        },
+        "defeated": {
+          "alphaDifferencesFromIdle": [
+            1205,
+            1099,
+            1855,
+            1983,
+            1983,
+            1983
+          ],
+          "maximum": 1983,
+          "required": 800
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "row": "idle",
+          "bbox": [
+            33,
+            19,
+            63,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7b0bf52f2ee2ac9af8e9496834ac6791fb60932c981616a0423f663385928cc9"
+        },
+        {
+          "index": 1,
+          "row": "idle",
+          "bbox": [
+            33,
+            21,
+            63,
+            94
+          ],
+          "occupiedPixels": 1261,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "76bc6557f0946c96a8c1ddb84b49a237767e2e5135c1c9ea0a54d8395738e0c5"
+        },
+        {
+          "index": 2,
+          "row": "idle",
+          "bbox": [
+            33,
+            19,
+            63,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7b0bf52f2ee2ac9af8e9496834ac6791fb60932c981616a0423f663385928cc9"
+        },
+        {
+          "index": 3,
+          "row": "idle",
+          "bbox": [
+            33,
+            21,
+            63,
+            94
+          ],
+          "occupiedPixels": 1261,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "76bc6557f0946c96a8c1ddb84b49a237767e2e5135c1c9ea0a54d8395738e0c5"
+        },
+        {
+          "index": 4,
+          "row": "idle",
+          "bbox": [
+            33,
+            19,
+            63,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7b0bf52f2ee2ac9af8e9496834ac6791fb60932c981616a0423f663385928cc9"
+        },
+        {
+          "index": 5,
+          "row": "idle",
+          "bbox": [
+            33,
+            21,
+            63,
+            94
+          ],
+          "occupiedPixels": 1261,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "76bc6557f0946c96a8c1ddb84b49a237767e2e5135c1c9ea0a54d8395738e0c5"
+        },
+        {
+          "index": 6,
+          "row": "attack1",
+          "bbox": [
+            33,
+            19,
+            63,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7b0bf52f2ee2ac9af8e9496834ac6791fb60932c981616a0423f663385928cc9"
+        },
+        {
+          "index": 7,
+          "row": "attack1",
+          "bbox": [
+            17,
+            18,
+            79,
+            94
+          ],
+          "occupiedPixels": 2133,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "75ec85979bfd810cc18000554ef1030bdcd18cbb0fc5b63256ee5530eca22893"
+        },
+        {
+          "index": 8,
+          "row": "attack1",
+          "bbox": [
+            17,
+            18,
+            79,
+            94
+          ],
+          "occupiedPixels": 2133,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "75ec85979bfd810cc18000554ef1030bdcd18cbb0fc5b63256ee5530eca22893"
+        },
+        {
+          "index": 9,
+          "row": "attack1",
+          "bbox": [
+            10,
+            49,
+            86,
+            94
+          ],
+          "occupiedPixels": 1204,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "eff409a8930c5502dc0c33a3781680c55524663ffd5c5d8a837f43957b3c9ba5"
+        },
+        {
+          "index": 10,
+          "row": "attack1",
+          "bbox": [
+            11,
+            52,
+            85,
+            94
+          ],
+          "occupiedPixels": 1358,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "f1e75b4867dfb9ae5c203d2807a8cade74e199cb69d8de873a1e5c1b86c356db"
+        },
+        {
+          "index": 11,
+          "row": "attack1",
+          "bbox": [
+            33,
+            21,
+            63,
+            94
+          ],
+          "occupiedPixels": 1261,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "76bc6557f0946c96a8c1ddb84b49a237767e2e5135c1c9ea0a54d8395738e0c5"
+        },
+        {
+          "index": 12,
+          "row": "attack2",
+          "bbox": [
+            33,
+            19,
+            63,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7b0bf52f2ee2ac9af8e9496834ac6791fb60932c981616a0423f663385928cc9"
+        },
+        {
+          "index": 13,
+          "row": "attack2",
+          "bbox": [
+            19,
+            18,
+            77,
+            94
+          ],
+          "occupiedPixels": 2010,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "cf2886fecb05248117be6cd778335fd65f6b05a6f839062c9c06eb02e9d242e2"
+        },
+        {
+          "index": 14,
+          "row": "attack2",
+          "bbox": [
+            19,
+            18,
+            77,
+            94
+          ],
+          "occupiedPixels": 2010,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "cf2886fecb05248117be6cd778335fd65f6b05a6f839062c9c06eb02e9d242e2"
+        },
+        {
+          "index": 15,
+          "row": "attack2",
+          "bbox": [
+            9,
+            26,
+            86,
+            94
+          ],
+          "occupiedPixels": 2159,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7825c7096dd383c811e5353a9a36a38a67fbaf9aab4495ca90d9326fb82291d2"
+        },
+        {
+          "index": 16,
+          "row": "attack2",
+          "bbox": [
+            10,
+            39,
+            86,
+            94
+          ],
+          "occupiedPixels": 1966,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "520b122cee02184d7ef27969e0359ce7a60725fcbe5c2cd0ab51b6b8db526262"
+        },
+        {
+          "index": 17,
+          "row": "attack2",
+          "bbox": [
+            33,
+            21,
+            63,
+            94
+          ],
+          "occupiedPixels": 1261,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "76bc6557f0946c96a8c1ddb84b49a237767e2e5135c1c9ea0a54d8395738e0c5"
+        },
+        {
+          "index": 18,
+          "row": "special",
+          "bbox": [
+            23,
+            27,
+            72,
+            94
+          ],
+          "occupiedPixels": 1695,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7726cfcf8e753c5e6a2cbf6bae6364d1a17741bc63b257e44fcb5f0a322c478d"
+        },
+        {
+          "index": 19,
+          "row": "special",
+          "bbox": [
+            20,
+            20,
+            76,
+            94
+          ],
+          "occupiedPixels": 2022,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "08ea7a8049ee09fa3f779bc4b734ab60f517bd2cebed0baad8803a53c4ece99f"
+        },
+        {
+          "index": 20,
+          "row": "special",
+          "bbox": [
+            9,
+            29,
+            86,
+            94
+          ],
+          "occupiedPixels": 2432,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a7f9d929ae5c67d49a7188b96a11b50ff7fc3353f1f12731a9e3f392d4b651e2"
+        },
+        {
+          "index": 21,
+          "row": "special",
+          "bbox": [
+            20,
+            22,
+            76,
+            94
+          ],
+          "occupiedPixels": 1812,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3a1e1b61d41cb1c2cdabc68405ad1be8f958c38123f84003d9bea59bd0b703b0"
+        },
+        {
+          "index": 22,
+          "row": "special",
+          "bbox": [
+            9,
+            29,
+            86,
+            94
+          ],
+          "occupiedPixels": 2432,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a7f9d929ae5c67d49a7188b96a11b50ff7fc3353f1f12731a9e3f392d4b651e2"
+        },
+        {
+          "index": 23,
+          "row": "special",
+          "bbox": [
+            23,
+            27,
+            72,
+            94
+          ],
+          "occupiedPixels": 1695,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7726cfcf8e753c5e6a2cbf6bae6364d1a17741bc63b257e44fcb5f0a322c478d"
+        },
+        {
+          "index": 24,
+          "row": "hurt",
+          "bbox": [
+            33,
+            19,
+            63,
+            94
+          ],
+          "occupiedPixels": 1406,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7b0bf52f2ee2ac9af8e9496834ac6791fb60932c981616a0423f663385928cc9"
+        },
+        {
+          "index": 25,
+          "row": "hurt",
+          "bbox": [
+            16,
+            20,
+            80,
+            94
+          ],
+          "occupiedPixels": 1989,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3be339d8819d42c92f922dba1e45fac2763403f1ae1bc2bb20e39afcabc9b608"
+        },
+        {
+          "index": 26,
+          "row": "hurt",
+          "bbox": [
+            16,
+            20,
+            80,
+            94
+          ],
+          "occupiedPixels": 1989,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "3be339d8819d42c92f922dba1e45fac2763403f1ae1bc2bb20e39afcabc9b608"
+        },
+        {
+          "index": 27,
+          "row": "hurt",
+          "bbox": [
+            24,
+            25,
+            71,
+            94
+          ],
+          "occupiedPixels": 1909,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "9d1186a3a284b2ab18e75ed77d2afad8e191e0536887cff5e6a193cbada97e90"
+        },
+        {
+          "index": 28,
+          "row": "hurt",
+          "bbox": [
+            24,
+            25,
+            71,
+            94
+          ],
+          "occupiedPixels": 1909,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "9d1186a3a284b2ab18e75ed77d2afad8e191e0536887cff5e6a193cbada97e90"
+        },
+        {
+          "index": 29,
+          "row": "hurt",
+          "bbox": [
+            33,
+            21,
+            63,
+            94
+          ],
+          "occupiedPixels": 1261,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "76bc6557f0946c96a8c1ddb84b49a237767e2e5135c1c9ea0a54d8395738e0c5"
+        },
+        {
+          "index": 30,
+          "row": "defeated",
+          "bbox": [
+            24,
+            25,
+            71,
+            94
+          ],
+          "occupiedPixels": 1909,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "9d1186a3a284b2ab18e75ed77d2afad8e191e0536887cff5e6a193cbada97e90"
+        },
+        {
+          "index": 31,
+          "row": "defeated",
+          "bbox": [
+            22,
+            51,
+            73,
+            94
+          ],
+          "occupiedPixels": 1179,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "17cfc28dec12a8b57d58b057058fbbb9cdf82c7537410a41af06eaa7f5823797"
+        },
+        {
+          "index": 32,
+          "row": "defeated",
+          "bbox": [
+            11,
+            53,
+            85,
+            94
+          ],
+          "occupiedPixels": 1639,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "df3483890704e821982216985ea432f20393cc278d0b59c5c74bd1fc12d15410"
+        },
+        {
+          "index": 33,
+          "row": "defeated",
+          "bbox": [
+            5,
+            74,
+            91,
+            94
+          ],
+          "occupiedPixels": 1095,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "92b03531faaee97423292b90e715db36a96367d0082acbdb250d08170bb0e0ad"
+        },
+        {
+          "index": 34,
+          "row": "defeated",
+          "bbox": [
+            5,
+            74,
+            91,
+            94
+          ],
+          "occupiedPixels": 1095,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "92b03531faaee97423292b90e715db36a96367d0082acbdb250d08170bb0e0ad"
+        },
+        {
+          "index": 35,
+          "row": "defeated",
+          "bbox": [
+            5,
+            74,
+            91,
+            94
+          ],
+          "occupiedPixels": 1095,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "92b03531faaee97423292b90e715db36a96367d0082acbdb250d08170bb0e0ad"
+        }
+      ],
+      "sha256": "4e38942ab9aac9c01cf3ecf46a8ae1f54eeac1d5b79b3eed634b7a8137d99269"
+    },
+    {
+      "file": "battle/enemy_k4s_kg_hollin.png",
+      "checks": {
+        "pngAlpha": true,
+        "dimensions": true,
+        "grid": true,
+        "paletteRange": true,
+        "sharedPalette": true,
+        "binaryAlpha": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "animationsMatchTemplate": true,
+        "animationOrder": true,
+        "differentFromReference": true,
+        "allRequiredCellsNonempty": true,
+        "onePixelMargins": true,
+        "baselineEveryFrame": true,
+        "noWhiteBoundary": true,
+        "anticipationHolds": true,
+        "defeatedHold": true,
+        "meaningfulMotion": true,
+        "collapsedDefeat": true,
+        "distinctSpecialPoses": true,
+        "sourceCoverage": true,
+        "integerNearestReduction": true,
+        "stylePrefix": true,
+        "rawFramesPresentAndMatched": true
+      },
+      "visibleColors": 27,
+      "uniquePoses": 17,
+      "motion": {
+        "attack1": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1647,
+            1647,
+            1423,
+            1703,
+            1799
+          ],
+          "maximum": 1799,
+          "required": 800
+        },
+        "attack2": {
+          "alphaDifferencesFromIdle": [
+            0,
+            1367,
+            1367,
+            1956,
+            1900,
+            1799
+          ],
+          "maximum": 1956,
+          "required": 800
+        },
+        "special": {
+          "alphaDifferencesFromIdle": [
+            1439,
+            1482,
+            1798,
+            1796,
+            1798,
+            1439
+          ],
+          "maximum": 1798,
+          "required": 800
+        },
+        "defeated": {
+          "alphaDifferencesFromIdle": [
+            1278,
+            1354,
+            1728,
+            2194,
+            2194,
+            2194
+          ],
+          "maximum": 2194,
+          "required": 800
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "row": "idle",
+          "bbox": [
+            31,
+            19,
+            65,
+            94
+          ],
+          "occupiedPixels": 1586,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8dec1ed2563173857b42ca2805b07c15ac2f92da01c7408b6d84d4a5ad63de90"
+        },
+        {
+          "index": 1,
+          "row": "idle",
+          "bbox": [
+            15,
+            23,
+            80,
+            94
+          ],
+          "occupiedPixels": 1651,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ede874d86b855a1182479b17fac57d09cdbb8e7fe6f3428aac62303f2fa5207c"
+        },
+        {
+          "index": 2,
+          "row": "idle",
+          "bbox": [
+            31,
+            19,
+            65,
+            94
+          ],
+          "occupiedPixels": 1586,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8dec1ed2563173857b42ca2805b07c15ac2f92da01c7408b6d84d4a5ad63de90"
+        },
+        {
+          "index": 3,
+          "row": "idle",
+          "bbox": [
+            15,
+            23,
+            80,
+            94
+          ],
+          "occupiedPixels": 1651,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ede874d86b855a1182479b17fac57d09cdbb8e7fe6f3428aac62303f2fa5207c"
+        },
+        {
+          "index": 4,
+          "row": "idle",
+          "bbox": [
+            31,
+            19,
+            65,
+            94
+          ],
+          "occupiedPixels": 1586,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8dec1ed2563173857b42ca2805b07c15ac2f92da01c7408b6d84d4a5ad63de90"
+        },
+        {
+          "index": 5,
+          "row": "idle",
+          "bbox": [
+            15,
+            23,
+            80,
+            94
+          ],
+          "occupiedPixels": 1651,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ede874d86b855a1182479b17fac57d09cdbb8e7fe6f3428aac62303f2fa5207c"
+        },
+        {
+          "index": 6,
+          "row": "attack1",
+          "bbox": [
+            31,
+            19,
+            65,
+            94
+          ],
+          "occupiedPixels": 1586,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8dec1ed2563173857b42ca2805b07c15ac2f92da01c7408b6d84d4a5ad63de90"
+        },
+        {
+          "index": 7,
+          "row": "attack1",
+          "bbox": [
+            13,
+            17,
+            83,
+            94
+          ],
+          "occupiedPixels": 1909,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "2d55cdee041817c6a6aace8895d943f8c7e9983740ba9d988108b1b7bbdddf4c"
+        },
+        {
+          "index": 8,
+          "row": "attack1",
+          "bbox": [
+            13,
+            17,
+            83,
+            94
+          ],
+          "occupiedPixels": 1909,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "2d55cdee041817c6a6aace8895d943f8c7e9983740ba9d988108b1b7bbdddf4c"
+        },
+        {
+          "index": 9,
+          "row": "attack1",
+          "bbox": [
+            9,
+            45,
+            86,
+            94
+          ],
+          "occupiedPixels": 1483,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a9ebe8c93ce6ce2299a2e8b3b8996c2e2f5244e2feae3d551bfa8c81fac0e3ae"
+        },
+        {
+          "index": 10,
+          "row": "attack1",
+          "bbox": [
+            10,
+            52,
+            86,
+            94
+          ],
+          "occupiedPixels": 1411,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "646860f52a973118776c337c1fcc7c86e4b5eca1bc6ad825dd4cae60c40ec85a"
+        },
+        {
+          "index": 11,
+          "row": "attack1",
+          "bbox": [
+            15,
+            23,
+            80,
+            94
+          ],
+          "occupiedPixels": 1651,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ede874d86b855a1182479b17fac57d09cdbb8e7fe6f3428aac62303f2fa5207c"
+        },
+        {
+          "index": 12,
+          "row": "attack2",
+          "bbox": [
+            31,
+            19,
+            65,
+            94
+          ],
+          "occupiedPixels": 1586,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8dec1ed2563173857b42ca2805b07c15ac2f92da01c7408b6d84d4a5ad63de90"
+        },
+        {
+          "index": 13,
+          "row": "attack2",
+          "bbox": [
+            11,
+            18,
+            85,
+            94
+          ],
+          "occupiedPixels": 1991,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8cbf265204c7b6e5f4c3ee41dbdf1760984a280d915c3803f0eb3ac2806b914d"
+        },
+        {
+          "index": 14,
+          "row": "attack2",
+          "bbox": [
+            11,
+            18,
+            85,
+            94
+          ],
+          "occupiedPixels": 1991,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8cbf265204c7b6e5f4c3ee41dbdf1760984a280d915c3803f0eb3ac2806b914d"
+        },
+        {
+          "index": 15,
+          "row": "attack2",
+          "bbox": [
+            10,
+            35,
+            86,
+            94
+          ],
+          "occupiedPixels": 1912,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "e229d2bef9b659833114b0640de21d143c71e20fea582cab0c5303bcb7b7495b"
+        },
+        {
+          "index": 16,
+          "row": "attack2",
+          "bbox": [
+            9,
+            35,
+            86,
+            94
+          ],
+          "occupiedPixels": 1814,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "7a2400016e06060655d64f64fd63392ca63f153be100e2c3eed1ea1b2159bac8"
+        },
+        {
+          "index": 17,
+          "row": "attack2",
+          "bbox": [
+            15,
+            23,
+            80,
+            94
+          ],
+          "occupiedPixels": 1651,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ede874d86b855a1182479b17fac57d09cdbb8e7fe6f3428aac62303f2fa5207c"
+        },
+        {
+          "index": 18,
+          "row": "special",
+          "bbox": [
+            11,
+            32,
+            84,
+            94
+          ],
+          "occupiedPixels": 1935,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "89453655ad462bc472b104dbb61ec952d043ebf8dc83f2483a4384b1767a3ec1"
+        },
+        {
+          "index": 19,
+          "row": "special",
+          "bbox": [
+            20,
+            16,
+            76,
+            94
+          ],
+          "occupiedPixels": 1714,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "4cf9123581a479305a8cfdc6e89570d2f18ba73a76e3444980f6ee526c5d5352"
+        },
+        {
+          "index": 20,
+          "row": "special",
+          "bbox": [
+            12,
+            41,
+            84,
+            94
+          ],
+          "occupiedPixels": 1486,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "cb89561239f6089b054693b9fc98d612708f16aedd65ce16b72a8883c0d7057d"
+        },
+        {
+          "index": 21,
+          "row": "special",
+          "bbox": [
+            10,
+            43,
+            85,
+            94
+          ],
+          "occupiedPixels": 1728,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "79cbc008cbc83804c964f67c95cd120fbac70a113e8acf70fd7a0e4a9be4d2f8"
+        },
+        {
+          "index": 22,
+          "row": "special",
+          "bbox": [
+            12,
+            41,
+            84,
+            94
+          ],
+          "occupiedPixels": 1486,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "cb89561239f6089b054693b9fc98d612708f16aedd65ce16b72a8883c0d7057d"
+        },
+        {
+          "index": 23,
+          "row": "special",
+          "bbox": [
+            11,
+            32,
+            84,
+            94
+          ],
+          "occupiedPixels": 1935,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "89453655ad462bc472b104dbb61ec952d043ebf8dc83f2483a4384b1767a3ec1"
+        },
+        {
+          "index": 24,
+          "row": "hurt",
+          "bbox": [
+            31,
+            19,
+            65,
+            94
+          ],
+          "occupiedPixels": 1586,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "8dec1ed2563173857b42ca2805b07c15ac2f92da01c7408b6d84d4a5ad63de90"
+        },
+        {
+          "index": 25,
+          "row": "hurt",
+          "bbox": [
+            10,
+            26,
+            85,
+            94
+          ],
+          "occupiedPixels": 1772,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "77705f64adaf3d0502c57a87be4d358ef6aee19a93eb32b7b239020563eae6ee"
+        },
+        {
+          "index": 26,
+          "row": "hurt",
+          "bbox": [
+            10,
+            26,
+            85,
+            94
+          ],
+          "occupiedPixels": 1772,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "77705f64adaf3d0502c57a87be4d358ef6aee19a93eb32b7b239020563eae6ee"
+        },
+        {
+          "index": 27,
+          "row": "hurt",
+          "bbox": [
+            25,
+            20,
+            71,
+            94
+          ],
+          "occupiedPixels": 1570,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "d533113150b5352289a4870e560a92444cb9b755e8f71244ed0360fed11125e6"
+        },
+        {
+          "index": 28,
+          "row": "hurt",
+          "bbox": [
+            25,
+            20,
+            71,
+            94
+          ],
+          "occupiedPixels": 1570,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "d533113150b5352289a4870e560a92444cb9b755e8f71244ed0360fed11125e6"
+        },
+        {
+          "index": 29,
+          "row": "hurt",
+          "bbox": [
+            15,
+            23,
+            80,
+            94
+          ],
+          "occupiedPixels": 1651,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "ede874d86b855a1182479b17fac57d09cdbb8e7fe6f3428aac62303f2fa5207c"
+        },
+        {
+          "index": 30,
+          "row": "defeated",
+          "bbox": [
+            25,
+            20,
+            71,
+            94
+          ],
+          "occupiedPixels": 1570,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "d533113150b5352289a4870e560a92444cb9b755e8f71244ed0360fed11125e6"
+        },
+        {
+          "index": 31,
+          "row": "defeated",
+          "bbox": [
+            16,
+            50,
+            79,
+            94
+          ],
+          "occupiedPixels": 1254,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "899fb92cb0b1ad854bc6f2827acc7a23bc74e73b230f7eafe40514589836818c"
+        },
+        {
+          "index": 32,
+          "row": "defeated",
+          "bbox": [
+            11,
+            52,
+            85,
+            94
+          ],
+          "occupiedPixels": 1464,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "921545f7252ee1a8b6956f8a70a4a2f1a223b626b3879ae569d350d498584cf0"
+        },
+        {
+          "index": 33,
+          "row": "defeated",
+          "bbox": [
+            4,
+            71,
+            91,
+            94
+          ],
+          "occupiedPixels": 1272,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a0bcd3f730916c2b6bdde85464f67b035c70cf59885f572174b05ccc3503d9c9"
+        },
+        {
+          "index": 34,
+          "row": "defeated",
+          "bbox": [
+            4,
+            71,
+            91,
+            94
+          ],
+          "occupiedPixels": 1272,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a0bcd3f730916c2b6bdde85464f67b035c70cf59885f572174b05ccc3503d9c9"
+        },
+        {
+          "index": 35,
+          "row": "defeated",
+          "bbox": [
+            4,
+            71,
+            91,
+            94
+          ],
+          "occupiedPixels": 1272,
+          "margin": true,
+          "baseline": true,
+          "noWhiteBoundary": true,
+          "pixelSha256": "a0bcd3f730916c2b6bdde85464f67b035c70cf59885f572174b05ccc3503d9c9"
+        }
+      ],
+      "sha256": "4dc4b2dcb57a53d62d7d7e79fcee60c57b851f86cc8260271ea8ba894fb70c19"
+    }
+  ],
+  "visualReviewRequired": [
+    "left-facing human identity",
+    "integrated effects",
+    "three distinct Dorn faces",
+    "weapon/body anatomy"
+  ],
+  "rawVerification": true
+}

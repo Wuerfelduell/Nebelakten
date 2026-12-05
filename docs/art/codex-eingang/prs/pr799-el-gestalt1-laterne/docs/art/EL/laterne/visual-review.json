@@ -1,0 +1,16 @@
+{
+  "pathway": "laterne",
+  "producerReviews": [],
+  "rootBattleReviewed": true,
+  "rootAvailableCharactersReviewed": true,
+  "rootIconsReviewed": true,
+  "missingCharacterViewReviewed": null,
+  "rootReviewScope": "Root confirmed all 10 battle sheets, all 8 available map sheets in a 2x contact sheet, and all 10 icons in a 4x contact sheet. No review is claimed for a missing new map sheet.",
+  "rootReviewSource": "Explicit final review in this task, 2026-11-30.",
+  "notAFullAcceptance": true,
+  "openIssues": [
+    "Silhouetten-IoU 0.457946: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.007946).",
+    "source-EK.json: EL-Idle-Fläche 3649 px ist kleiner als die neue EK-Seq-2-Fläche 4179 px (Defizit 530 px). Die Größenanforderung der letzten Stufe ist gegenüber dieser nachträglich verfügbaren Referenz noch nicht erfüllt."
+  ],
+  "technicalEvidence": "verification.json; current PNG hashes checked by prepare_path.py."
+}

@@ -1,0 +1,20 @@
+{
+  "pathway": "faden",
+  "sourceImage": "exec-12638ed7-41f9-486d-b7f6-ccdc31c4d091.png",
+  "sourceSha256": "e06deef5bad8de67b1f853893c745aaf24d1a2d4c9df3a170bf386078101cd76",
+  "sourceGrid": [
+    6,
+    6
+  ],
+  "sourceCell": [
+    209,
+    209
+  ],
+  "replacedZeroBasedIndices": [
+    18,
+    19,
+    22
+  ],
+  "sourceCellsAreActualGeneratedPoses": true,
+  "operation": "Extract corresponding generated cell; identical NN sampling, binary-alpha,1px outline,palette export; replace only listed cells. No art drawn."
+}

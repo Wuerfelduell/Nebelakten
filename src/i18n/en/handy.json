@@ -1,0 +1,22 @@
+{
+  "Laufen": "Walk",
+  "Aktion": "Action",
+  "Verlassen": "Leave",
+  "Sicher? Nochmal tippen": "Sure? Tap again",
+  "Am Handy": "On your phone",
+  "Kampf und Fenster": "Combat and windows",
+  "Auf den Boden tippen: hinlaufen · Finger halten und ziehen: folgen": "Tap the ground: walk there · Hold and drag: follow your finger",
+  "Person oder Gegenstand antippen: hinlaufen und ansprechen": "Tap a person or object: walk over and interact",
+  "Oben rechts: Notizbuch · Inventar · Pfad · Geistsicht · Menü": "Top right: notebook · inventory · pathway · Spirit Sight · menu",
+  "Unten links: Welt-Fähigkeiten antippen, der letzte Platz ist die mythische Gestalt": "Bottom left: tap world abilities, the last slot is your mythic form",
+  "Lange drücken: zeigt, was ein Knopf oder Symbol bedeutet": "Long press: shows what a button or icon means",
+  "Kampf: irgendwo tippen = Takt · Knöpfe unten rechts: Ausweichen, Parieren": "Combat: tap anywhere = beat · buttons bottom right: dodge, parry",
+  "Mehrere Gegner: Gegner antippen, um ihn anzuvisieren": "Several enemies: tap an enemy to target it",
+  "Ausrüstungs-Sets im Inventar: Anlegen oder Speichern": "Gear sets in the inventory: equip or save",
+  "Im Fall: Knopf „Auto-Verknüpfen“ zieht bekannte Verbindungen": "In a case: the “Auto-link” button draws known connections",
+  "Online zu zweit als Gast: Stick links, Aktionsknöpfe rechts": "Online co-op as guest: stick on the left, action buttons on the right",
+  "handeln · oder ein Gamepad.": "act · or a gamepad.",
+  "Später jederzeit dazuholen oder entfernen mit": "Add or remove them any time with",
+  "Später jederzeit dazuholen oder entfernen im Menü (Zahnrad oben rechts).": "Add or remove them any time in the menu (gear top right).",
+  "Am Handy: Stick links zum Laufen, Knöpfe rechts für Aktion, Ausweichen, Parieren, Geistsicht, Inventar und Notizbuch.": "On your phone: stick on the left to walk, buttons on the right for action, dodge, parry, Spirit Sight, inventory and notebook."
+}

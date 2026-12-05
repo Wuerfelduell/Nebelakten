@@ -1,0 +1,626 @@
+{
+  "pathway": "sq_uhr",
+  "generation": "Built-in image_gen, not API/CLI. All creature art is generated; only crop, nearest-neighbour raster conversion, palette/alpha normalization and atlas assembly are procedural.",
+  "paletteReference": "public/sprites/battle/hg_battle_sq_uhr_s3.png",
+  "palette": [
+    "#1a1c2c",
+    "#342d27",
+    "#54402f",
+    "#303441",
+    "#272732",
+    "#594739",
+    "#474748",
+    "#6b3b32",
+    "#626879",
+    "#444956",
+    "#86684f",
+    "#c3a064",
+    "#35443a",
+    "#bbae95",
+    "#ad8966",
+    "#716858",
+    "#77736d",
+    "#53684a",
+    "#ebcd8d",
+    "#886635",
+    "#e0cba6",
+    "#a8a397",
+    "#a1a66d",
+    "#a35c3c",
+    "#798a53",
+    "#6fe0d0"
+  ],
+  "exports": [
+    {
+      "kind": "battle",
+      "source": "/workspace/scratch/d62ea5768f26/el-work/sq_uhr/battle-source-v2.png",
+      "sourceSha256": "adec536b674f024038a14cb129302a04c940259f0337766e7b4443d9eb704397",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "output": "public/sprites/battle/hg_battle_sq_uhr_s1.png",
+      "nearestNeighbourScale": [
+        0.44976076555023925,
+        0.44976076555023925
+      ],
+      "frames": [
+        {
+          "cell": 0,
+          "sourceRegion": [
+            11,
+            3,
+            188,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            91
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceRegion": [
+            218,
+            2,
+            191,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            91
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceRegion": [
+            427,
+            3,
+            191,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            91
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceRegion": [
+            636,
+            3,
+            191,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            91
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceRegion": [
+            845,
+            2,
+            191,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            91
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceRegion": [
+            1054,
+            3,
+            192,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            91
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceRegion": [
+            6,
+            211,
+            198,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceRegion": [
+            215,
+            211,
+            198,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceRegion": [
+            424,
+            211,
+            197,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceRegion": [
+            633,
+            211,
+            198,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceRegion": [
+            842,
+            211,
+            198,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceRegion": [
+            1051,
+            212,
+            197,
+            202
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 12,
+          "sourceRegion": [
+            6,
+            420,
+            197,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 13,
+          "sourceRegion": [
+            215,
+            420,
+            198,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 14,
+          "sourceRegion": [
+            424,
+            420,
+            203,
+            203
+          ],
+          "destinationBox": [
+            2,
+            4,
+            91,
+            91
+          ]
+        },
+        {
+          "cell": 15,
+          "sourceRegion": [
+            627,
+            421,
+            209,
+            202
+          ],
+          "destinationBox": [
+            1,
+            4,
+            94,
+            91
+          ]
+        },
+        {
+          "cell": 16,
+          "sourceRegion": [
+            836,
+            420,
+            207,
+            203
+          ],
+          "destinationBox": [
+            1,
+            4,
+            93,
+            91
+          ]
+        },
+        {
+          "cell": 17,
+          "sourceRegion": [
+            1051,
+            420,
+            197,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 18,
+          "sourceRegion": [
+            12,
+            629,
+            186,
+            203
+          ],
+          "destinationBox": [
+            6,
+            4,
+            84,
+            91
+          ]
+        },
+        {
+          "cell": 19,
+          "sourceRegion": [
+            219,
+            629,
+            190,
+            204
+          ],
+          "destinationBox": [
+            5,
+            3,
+            85,
+            92
+          ]
+        },
+        {
+          "cell": 20,
+          "sourceRegion": [
+            494,
+            686,
+            55,
+            146
+          ],
+          "destinationBox": [
+            35,
+            29,
+            25,
+            66
+          ]
+        },
+        {
+          "cell": 21,
+          "sourceRegion": [
+            704,
+            687,
+            55,
+            145
+          ],
+          "destinationBox": [
+            35,
+            30,
+            25,
+            65
+          ]
+        },
+        {
+          "cell": 22,
+          "sourceRegion": [
+            846,
+            629,
+            189,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            91
+          ]
+        },
+        {
+          "cell": 23,
+          "sourceRegion": [
+            1054,
+            629,
+            191,
+            204
+          ],
+          "destinationBox": [
+            5,
+            3,
+            86,
+            92
+          ]
+        },
+        {
+          "cell": 24,
+          "sourceRegion": [
+            6,
+            838,
+            198,
+            201
+          ],
+          "destinationBox": [
+            3,
+            5,
+            89,
+            90
+          ]
+        },
+        {
+          "cell": 25,
+          "sourceRegion": [
+            216,
+            839,
+            197,
+            201
+          ],
+          "destinationBox": [
+            3,
+            5,
+            89,
+            90
+          ]
+        },
+        {
+          "cell": 26,
+          "sourceRegion": [
+            426,
+            838,
+            196,
+            203
+          ],
+          "destinationBox": [
+            4,
+            4,
+            88,
+            91
+          ]
+        },
+        {
+          "cell": 27,
+          "sourceRegion": [
+            634,
+            839,
+            197,
+            202
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "cell": 28,
+          "sourceRegion": [
+            844,
+            839,
+            196,
+            202
+          ],
+          "destinationBox": [
+            4,
+            4,
+            88,
+            91
+          ]
+        },
+        {
+          "cell": 29,
+          "sourceRegion": [
+            1054,
+            839,
+            193,
+            202
+          ],
+          "destinationBox": [
+            4,
+            4,
+            87,
+            91
+          ]
+        },
+        {
+          "cell": 30,
+          "sourceRegion": [
+            11,
+            1046,
+            187,
+            204
+          ],
+          "destinationBox": [
+            6,
+            3,
+            84,
+            92
+          ]
+        },
+        {
+          "cell": 31,
+          "sourceRegion": [
+            225,
+            1051,
+            171,
+            199
+          ],
+          "destinationBox": [
+            9,
+            5,
+            77,
+            90
+          ]
+        },
+        {
+          "cell": 32,
+          "sourceRegion": [
+            446,
+            1066,
+            137,
+            184
+          ],
+          "destinationBox": [
+            17,
+            12,
+            62,
+            83
+          ]
+        },
+        {
+          "cell": 33,
+          "sourceRegion": [
+            692,
+            1111,
+            65,
+            139
+          ],
+          "destinationBox": [
+            33,
+            32,
+            29,
+            63
+          ]
+        },
+        {
+          "cell": 34,
+          "sourceRegion": [
+            890,
+            1137,
+            82,
+            114
+          ],
+          "destinationBox": [
+            29,
+            44,
+            37,
+            51
+          ]
+        },
+        {
+          "cell": 35,
+          "sourceRegion": [
+            1099,
+            1158,
+            81,
+            92
+          ],
+          "destinationBox": [
+            30,
+            54,
+            36,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "ui",
+      "source": "/workspace/scratch/d62ea5768f26/el-work/sq_uhr/icon-source.png",
+      "sourceSha256": "b50d218f49e90a5d98572db8879ac8f51761da2b5656cd70268e16a24f2f1e62",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "output": "public/sprites/ui/hg_zug_sq_uhr_s1.png",
+      "nearestNeighbourScale": [
+        0.024077046548956663,
+        0.024077046548956663
+      ],
+      "frames": [
+        {
+          "cell": 0,
+          "sourceRegion": [
+            4,
+            13,
+            1246,
+            1230
+          ],
+          "destinationBox": [
+            1,
+            1,
+            30,
+            30
+          ]
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "characters/hg_form_sq_uhr_s1.png"
+  ],
+  "generatorBlocker": "HTTP429 usage_limit_reached, resets_at1796123153"
+}

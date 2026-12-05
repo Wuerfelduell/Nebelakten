@@ -1,0 +1,1021 @@
+{
+  "package": "ek-gestalt2-sq_waage",
+  "path": "sq_waage",
+  "generator": "built-in image_gen",
+  "prompts": [
+    {
+      "asset": "battle",
+      "animation": "idle",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: six distinct chronological frames of ONE idle-hover animation for a 96x96 battle sprite. Reference image is PALETTE/MATERIAL ONLY; center is Seq3; the required new Seq2 has a completely new broad winged anatomy. A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nCompose on a TRUE TRANSPARENT 1536x1024 canvas as EXACTLY 3 columns by 2 rows of 512x512 cells, six complete full-body views of the SAME creature. No title, labels, grid, background or extra items. Each frame independently drawn with identical anatomy and palette. Center each at x256 within cell. Creature and shadow fit in centered inner480x480 cell (margin16) and occupy ~440x440, wide dense wings ensure at least half the innercell opaque. 5x enlarged pixel style designed to reduce to96x96. Thick crisp pixel steps, not painted textures. Leave clear transparent space between every frame and at every boundary.\nTimeline reading order left-to-right then bottom: idle1 neutral broad drooping chain-wings, idle2 body rises5px wing tips slightly lift, idle3 body rises10px chains curl inward, idle4 apex with pans swaying right, idle5 descends5px pans swing left, idle6 near starting pose wings settle. Same tiny dark shadow at same bottom position in all six; no halo or glow outside body. Four arms remain legible; face and ribs contrast with dark wings. No symbol ring, no scales carried as equipment. Arms and wings are anatomically attached.",
+      "source": "raw/idle.png"
+    },
+    {
+      "asset": "battle",
+      "animation": "attack1",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: exactly six frames of one battle animation of the SAME Scales angel. Reference is the new angel identity to preserve exactly. A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nLayout: TRUE TRANSPARENT1536x1024 canvas, exactly3columns×2rows, each512×512cell. Inner480px canvas starts16px from each edge. Center figures atcellx256. Creature ~440×440px, broad dense wing mass, complete unobstructed body, consistent scale. 5× enlarged pixelart for96×96cells. Crisp large pixel clusters, only32colors, no smooth shadows or ambientglow, no ground plane, no labels, no grid. Detached tiny dark shadow atsame bottom ofeachcell. Reading order left-to-right thenbottom. Independently draw anatomy changing with eachpose; not samepose with added effects. Right-facing head andattack direction. Preserve four arms, hornbalance, blindfold, chestheart, chain/panwing anatomy anddarkpalette.\nAnimation attack1, six-frame rightward wing strike. Frame1: gather arms, wings begin folding backward. Frame2: shoulders twist to left in anticipation, chainwings arched far behind body. Frame3: held strongest anticipation pose, front arms raised, wings drawn back. Frame4: EXACT SAME held anticipation asframe3. Frame5: explosive rightward sweep, torso leansright, broad forward wing with swinging brasspans whips across rightside with dimensional shadows. Frame6: return with wings recoiling and pans displaced. No energybeam; movement is wingbone and chainwing mass.",
+      "source": "raw/attack1.png"
+    },
+    {
+      "asset": "battle",
+      "animation": "attack2",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: exactly six frames of one battle animation of the SAME Scales angel. Reference is the new angel identity to preserve exactly. A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nLayout: TRUE TRANSPARENT1536x1024 canvas, exactly3columns×2rows, each512×512cell. Inner480px canvas starts16px from each edge. Center figures atcellx256. Creature ~440×440px, broad dense wing mass, complete unobstructed body, consistent scale. 5× enlarged pixelart for96×96cells. Crisp large pixel clusters, only32colors, no smooth shadows or ambientglow, no ground plane, no labels, no grid. Detached tiny dark shadow atsame bottom ofeachcell. Reading order left-to-right thenbottom. Independently draw anatomy changing with eachpose; not samepose with added effects. Right-facing head andattack direction. Preserve four arms, hornbalance, blindfold, chestheart, chain/panwing anatomy anddarkpalette.\nAnimation attack2, ranged judgment chain. Frame1: lower hands cup the glowing heart, wings partlyfolded. Frame2: upperhands point towardright, bronze links gather in apalm. Frame3: coiled chain of bronze weights begins springing from the rightpalm. Frame4: full ranged attack to theright, an elongated sculpted linked-chain lash with three distinct dark bronze weighingpans and small violetcores extends fromhand to justbefore rightcellborder; layeredcontours, engraved highlights, depth andshadow, no flat wedge. Frame5: chainwhip curls and recoils, body counterleansleft. Frame6: lastlinks withdraw and arms settle. Preserve the full creature, scale andhead direction.",
+      "source": "raw/attack2.png"
+    },
+    {
+      "asset": "battle",
+      "animation": "special",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: exactly six frames of one battle animation of the SAME Scales angel. Reference is the new angel identity to preserve exactly. A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nLayout: TRUE TRANSPARENT1536x1024 canvas, exactly3columns×2rows, each512×512cell. Inner480px canvas starts16px from each edge. Center figures atcellx256. Creature ~440×440px, broad dense wing mass, complete unobstructed body, consistent scale. 5× enlarged pixelart for96×96cells. Crisp large pixel clusters, only32colors, no smooth shadows or ambientglow, no ground plane, no labels, no grid. Detached tiny dark shadow atsame bottom ofeachcell. Reading order left-to-right thenbottom. Independently draw anatomy changing with eachpose; not samepose with added effects. Right-facing head andattack direction. Preserve four arms, hornbalance, blindfold, chestheart, chain/panwing anatomy anddarkpalette.\nAnimation special, full heavenly judgment unfolding. Frame1: hunched wings drawnin, fourhands closedoverheart. Frame2: twoarmpairs rise and chestopens, violetheart intensifies. Frame3: bothhuge chain/panwings fan upward andout, blindfold streamsleft. Frame4: maximumenthronement pose, allfourhands spread, ribs exposebright compactviolet heart; bothwings full symmetric arc, many brasspans catch sparse amberedgehighlights. Frame5: wingchains andpans swing outward, heart settles. Frame6: wings beginlowering. No orb,rune ring,framing device,external halo orvector effect. Creature anatomy itself unfolds.",
+      "source": "raw/special.png"
+    },
+    {
+      "asset": "battle",
+      "animation": "hurt",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: exactly six frames of one battle animation of the SAME Scales angel. Reference is the new angel identity to preserve exactly. A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nLayout: TRUE TRANSPARENT1536x1024 canvas, exactly3columns×2rows, each512×512cell. Inner480px canvas starts16px from each edge. Center figures atcellx256. Creature ~440×440px, broad dense wing mass, complete unobstructed body, consistent scale. 5× enlarged pixelart for96×96cells. Crisp large pixel clusters, only32colors, no smooth shadows or ambientglow, no ground plane, no labels, no grid. Detached tiny dark shadow atsame bottom ofeachcell. Reading order left-to-right thenbottom. Independently draw anatomy changing with eachpose; not samepose with added effects. Right-facing head andattack direction. Preserve four arms, hornbalance, blindfold, chestheart, chain/panwing anatomy anddarkpalette.\nAnimation hurt, visible right-to-left recoil. Frame1: startled shoulders and arms tighten. Frame2: chest recoilsleft, head tiltsback, frontwing crumplesinward. Frame3: mostsevere recoilleft, crossedfourarms shieldheart, balancehorns tilted. Frame4: body hangs unevenly, onechainwing droops low, blindfoldwhipsright. Frame5: regainsvertical axis, arms unfold. Frame6: nearupright but weakened wingpose. Keep wingsattached, living anatomy, dimensionaldarkshading. No impactgraphic oroverlay.",
+      "source": "raw/hurt.png"
+    },
+    {
+      "asset": "battle",
+      "animation": "defeated",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: exactly six frames of one battle animation of the SAME Scales angel. Reference is the new angel identity to preserve exactly. A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nLayout: TRUE TRANSPARENT1536x1024 canvas, exactly3columns×2rows, each512×512cell. Inner480px canvas starts16px from each edge. Center figures atcellx256. Creature ~440×440px, broad dense wing mass, complete unobstructed body, consistent scale. 5× enlarged pixelart for96×96cells. Crisp large pixel clusters, only32colors, no smooth shadows or ambientglow, no ground plane, no labels, no grid. Detached tiny dark shadow atsame bottom ofeachcell. Reading order left-to-right thenbottom. Independently draw anatomy changing with eachpose; not samepose with added effects. Right-facing head andattack direction. Preserve four arms, hornbalance, blindfold, chestheart, chain/panwing anatomy anddarkpalette.\nAnimation defeated, actual sequential collapse, NOT standing shrinking figures. Frame1: heartdims, headbows, chainwings sag. Frame2: outerwing chains SNAP atshoulders, heavy pan-feathers FALL away while fourarms fold to chest. Frame3: both wings visibly detached dropping beside creature; body sinks, knees/robe fold under. Frame4: judge hitsground, torso bends sideways, fallen chainwings pilebeside it. Frame5: body fully tipsonto rightside, head horizontal, arms slack. Frame6 FINAL: creature lies clearly HORIZONTAL prone onside, extinguishedheart, loosefourarms and crown closeground, two collapsedchainwing heaps separated beside body. Finalframe occupying lowerthirdofcell, still substantial readable corpse, no hovering,no upright figure,no vapor disappearance. Eachframe complete andinsidecell.",
+      "source": "raw/defeated.png"
+    },
+    {
+      "asset": "map",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: overworld hovering animation sheet, one Scales angel, exact16 separate frames. Reference image is the identity to match (not layout). A living angelic Scales creature, not an object: a tall blind magistrate with gaunt bone face and long blindfold ribbon trailing behind, two distinct pairs of skeletal arms (four hands) emerging from a ribbed, dark flowing humanlike torso. A small balance-beam grows into the skull as curved brass horns. Huge broad wings grow from the shoulderblades: layered hanging dark iron and old-brass chains with numerous small bronze weighing pans arranged like broad scalloped vanes, densely woven into two weighty textured wings. Clearly head, chest, arms, legs dissolving into a tapering robe. Occult muted purple ember heart inside the ribs. Wide nearly symmetrical sacred hovering silhouette, about as wide as tall. Blindfold face turns THREE-QUARTER RIGHT, short visible right-facing nose. Dark soot, slate and tarnished bronze body with bone highlights, rich depth contrast like reference center Seq3. Not gold uniform, no pale beige wash. A tiny detached dark shadow below, creature floats above it, no standing feet.\nCanvas TRUE TRANSPARENT1024x1536, EXACT4columns ×4rows. Eachcell256pxwide384pxtall. Inside eachcell use centered224×336 canvas (left16,top24), for final32×48 at7× enlargement. Fill nearlyfullheight andwidth, body about210pxwide285pxtall, wings compressed into vertical arcs but clearly visible. Headwear remains identifiable brass balancehorns; four skeletalhands, darkchain/panwing texture, violetheart. Consistent highcontrast pixelclusters, NOT tiny highresolution paintings. Front/back wing silhouettes broad30pixel final width. Small stationary dark ovalshadow centeredx128 at y340 within eachcell, about84x14px, creature endsnear y312 leavingtwo-three finalpixel gap. Neverwalk, no legs stepping.\nRow1 is full FRONT facing DOWN toward viewer, fourframes hover: neutral,rise7px,neutral,lower7px; chainpans swing. Row2 true LEFT-facing SIDE view, four distinct hoverposes; nose left, torso left, farwing foreshortened. Row3 true RIGHT-facing SIDEview, nose right, asymmetrical arm poses adjusted, fourhoverframes. Row4 TRUE BACK VIEW facingUP away: backofskull and blindfold knot, nape, spine, shoulderblades with chainwings growing fromback; NO face,NO eyes,NO frontal ribs/heart visible. Samefourhoverposes. Actual rear anatomy, do not verticallyflip the front. No text, labels, grid, backgroundgradient, glow or groundplane. Every full body insideitscell, no overlap.",
+      "source": "raw/map.png"
+    },
+    {
+      "asset": "ui",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset type: 32x32 turn-order portrait, generated at1024x1024 for exact32× integer reduction. Reference is the SAME Scales angel identity. Tight readable head-and-chest portrait on transparent background, front-threequarter right: gaunt blind judge face with dark blindfold, small brass balancebeam horns growing fromskull, four shoulder sockets suggested atedges, darkbone/brass ribs around violet emberheart clearly visible inlowercenter. Headandheart BOTH read at32x32. Strongdarkoutline, blockypixelclusters32logicalpixels, no finegrain, no background, no text. 16–32mutedcolors, darksoot basebonehighlights, purple onlysmallheart. Cropout wings belowshoulders, fill900×900 centered withtransparent64pxpadding. Do not draw wholebody orframe.",
+      "source": "raw/ui.png"
+    }
+  ],
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "generation_status": "All requested image assets generated and exported; 55 of 57 numerical checks pass. Two silhouette threshold deviations remain and are explicitly disclosed.",
+  "postprocessing": {
+    "alpha_threshold": 128,
+    "palette": "28 median-cut colors from actual generated visible pixels plus 3 reserved violet motif colors and required outline #1a1c2c; no dithering; final visible counts are in validation report.",
+    "dither": false,
+    "artwork_redrawn_procedurally": false,
+    "held_frame_copy": [
+      8,
+      9
+    ],
+    "map_shadow": "Generated first-frame shadow strip y44..46 retained stationary across four frames in each direction",
+    "frames": [
+      {
+        "kind": "battle",
+        "row": "idle",
+        "frame": 0,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          14,
+          16,
+          494,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "idle",
+        "frame": 1,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          18,
+          16,
+          498,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "idle",
+        "frame": 2,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          20,
+          16,
+          500,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "idle",
+        "frame": 3,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 165,
+        "removed_final_border_pixels": 15
+      },
+      {
+        "kind": "battle",
+        "row": "idle",
+        "frame": 4,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 9,
+        "removed_final_border_pixels": 5
+      },
+      {
+        "kind": "battle",
+        "row": "idle",
+        "frame": 5,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          17,
+          16,
+          497,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack1",
+        "frame": 0,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          15,
+          16,
+          495,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack1",
+        "frame": 1,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          0,
+          16,
+          480,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack1",
+        "frame": 2,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          0,
+          16,
+          480,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack1",
+        "frame": 3,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          0,
+          16,
+          480,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack1",
+        "frame": 4,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 1304,
+        "removed_final_border_pixels": 45
+      },
+      {
+        "kind": "battle",
+        "row": "attack1",
+        "frame": 5,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 357,
+        "removed_final_border_pixels": 19
+      },
+      {
+        "kind": "battle",
+        "row": "attack2",
+        "frame": 0,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          14,
+          16,
+          494,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack2",
+        "frame": 1,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "attack2",
+        "frame": 2,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 281,
+        "removed_final_border_pixels": 13
+      },
+      {
+        "kind": "battle",
+        "row": "attack2",
+        "frame": 3,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 1592,
+        "removed_final_border_pixels": 31
+      },
+      {
+        "kind": "battle",
+        "row": "attack2",
+        "frame": 4,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 714,
+        "removed_final_border_pixels": 8
+      },
+      {
+        "kind": "battle",
+        "row": "attack2",
+        "frame": 5,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 19,
+        "removed_final_border_pixels": 4
+      },
+      {
+        "kind": "battle",
+        "row": "special",
+        "frame": 0,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          20,
+          16,
+          500,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "special",
+        "frame": 1,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          18,
+          16,
+          498,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "special",
+        "frame": 2,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 487,
+        "removed_final_border_pixels": 26
+      },
+      {
+        "kind": "battle",
+        "row": "special",
+        "frame": 3,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 652,
+        "removed_final_border_pixels": 32
+      },
+      {
+        "kind": "battle",
+        "row": "special",
+        "frame": 4,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 288,
+        "removed_final_border_pixels": 21
+      },
+      {
+        "kind": "battle",
+        "row": "special",
+        "frame": 5,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          21,
+          16,
+          501,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "hurt",
+        "frame": 0,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          12,
+          16,
+          492,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 3
+      },
+      {
+        "kind": "battle",
+        "row": "hurt",
+        "frame": 1,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          3,
+          16,
+          483,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 91,
+        "removed_final_border_pixels": 8
+      },
+      {
+        "kind": "battle",
+        "row": "hurt",
+        "frame": 2,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          18,
+          16,
+          498,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 151,
+        "removed_final_border_pixels": 4
+      },
+      {
+        "kind": "battle",
+        "row": "hurt",
+        "frame": 3,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          12,
+          16,
+          492,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 126,
+        "removed_final_border_pixels": 6
+      },
+      {
+        "kind": "battle",
+        "row": "hurt",
+        "frame": 4,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 7
+      },
+      {
+        "kind": "battle",
+        "row": "hurt",
+        "frame": 5,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 71,
+        "removed_final_border_pixels": 10
+      },
+      {
+        "kind": "battle",
+        "row": "defeated",
+        "frame": 0,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          15,
+          16,
+          495,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 0,
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "battle",
+        "row": "defeated",
+        "frame": 1,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 36,
+        "removed_final_border_pixels": 4
+      },
+      {
+        "kind": "battle",
+        "row": "defeated",
+        "frame": 2,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 746,
+        "removed_final_border_pixels": 22
+      },
+      {
+        "kind": "battle",
+        "row": "defeated",
+        "frame": 3,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 52,
+        "removed_final_border_pixels": 11
+      },
+      {
+        "kind": "battle",
+        "row": "defeated",
+        "frame": 4,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 336,
+        "removed_final_border_pixels": 7
+      },
+      {
+        "kind": "battle",
+        "row": "defeated",
+        "frame": 5,
+        "source_cell": [
+          512,
+          512
+        ],
+        "crop": [
+          16,
+          16,
+          496,
+          496
+        ],
+        "integer_reduction": 5,
+        "visible_source_pixels_outside_crop": 915,
+        "removed_final_border_pixels": 27
+      },
+      {
+        "kind": "map",
+        "frame": 0,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 1,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 1
+      },
+      {
+        "kind": "map",
+        "frame": 2,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 3,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 4,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 5,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 6,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 7,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 8,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 9,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 10,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 11,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 12,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 13,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 14,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "map",
+        "frame": 15,
+        "source_cell": [
+          256,
+          384
+        ],
+        "integer_reduction": 8,
+        "registration_translation": [
+          0,
+          2
+        ],
+        "removed_final_border_pixels": 0
+      },
+      {
+        "kind": "ui",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "padded_size": [
+          1344,
+          1344
+        ],
+        "integer_reduction": 42,
+        "removed_final_border_pixels": 0
+      }
+    ],
+    "source_sha256": {
+      "idle.png": "583fe137f25848b3a106474e2abe6698a672ee06b95d12e5ef3fcf23b0019109",
+      "attack2.png": "8550aa41dceaf4c7b6f546aba792357916c3ad6e4ceded7da22e1c89cb98d971",
+      "attack1.png": "3266a3910535985f7c9a361a04e177fd64cb655091cc437b570f14083e2d0c30",
+      "ui.png": "6e5cb76051f404110d44a1fe7c2b178e9229ddc9a159a7f4190eefdef0e16444",
+      "map.png": "6e1332eb2880197a9a0716509999308b7528df797c8ca69294691577006f9f78",
+      "hurt.png": "f9a4ecef6256df61a92bfa9bdad0b6e26bc501c5242985fca7e99884e131a9f9",
+      "defeated.png": "535110793aea067215ae42eedd06b4b15fb20b298e866fed9230b13720a0966d",
+      "special.png": "1bae1747ef49fb427a9184ff7aba2e14d1a1167d3868c19dfb8a908b0952affd"
+    },
+    "crop_warning": "Some generated source poses extended outside the 480px export crop or onto a final cell boundary. All source/cell losses are reported per frame. Total source pixels outside crops: 8392 at source resolution; total removed final border pixels: 329. No hidden scale distortion."
+  },
+  "reference_files": {
+    "battle/hg_battle_sq_waage.png": {
+      "sha256": "fcc0240c36c76a747ba684d8e8b957f7bd680543f147112214f29a180b2023d8",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_sq_waage_s3.png": {
+      "sha256": "057bdd73f6f2523e98d6073619d8172dc05f425cb590f6e4601081f4fa897500",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_sq_waage_s2.png": {
+      "sha256": "01cf560be25b928b8bcdcecd5fdfdc6aea07929f5adf8cb0afb7588a873e30df",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_sq_waage_s3.png": {
+      "sha256": "9c16311a29ac0e4f76ebf545f755b31c6af78029fd7c9511c7887adf186150e0",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_sq_waage_s2.png": {
+      "sha256": "422f284efb15cefcf5a92fa9b3383baeabbd53e1ca9b5e021dfd5ee71bba939d",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_sq_waage_s3.png": {
+      "sha256": "47b568d913949ab9db3ef271e6e82cbc7be750148e7f03bf704ba9055b29659d",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_sq_waage_s2.png": {
+      "sha256": "d1802ff8ae05c986c09c2d47695af96046da3a15eeea894a23eec7422ea79c68",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "manifest-halbgott.json": {
+      "sha256": "b0d7885ef9f521eb0ef99a7063ef51e4c57c748d4c84a8b6ca941ca84e0e49fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    }
+  },
+  "validation_script": "tools/art/ek-gestalt2-sq_waage/check.py",
+  "visual_review": {
+    "performed": true,
+    "reviewed": [
+      "3x full battle sheet",
+      "all four map directions including true rear",
+      "turn portrait closeup",
+      "living four-arm judge anatomy",
+      "wing collapse and final prone body"
+    ],
+    "remaining_numeric_deviations": [
+      "battle silhouette IoU 0.5120638455827765 exceeds strict <0.45",
+      "map silhouette IoU 0.6051660516605166 exceeds strict <0.60"
+    ]
+  }
+}

@@ -1,0 +1,481 @@
+// Die Beobachtung verlässt das sichtbare HTML nicht. Auch beim Blättern wählt das Spiel
+// den Fokus selbst. Enter, Ziffern und Buchstaben kommen über dieselbe Tastatur wie beim Spieler.
+export async function liesFenster(page) {
+  return page.evaluate(() => {
+    const root = document.querySelector('#ui');
+    const lesbar = (el, ganz = false) => {
+      if (!el || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+      const r = el.getBoundingClientRect();
+      let links = Math.max(0, r.left), rechts = Math.min(innerWidth, r.right);
+      let oben = Math.max(0, r.top), unten = Math.min(innerHeight, r.bottom);
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        const stil = getComputedStyle(p), rahmen = p.getBoundingClientRect();
+        if (/auto|scroll|hidden|clip/.test(stil.overflowX)) {
+          links = Math.max(links, rahmen.left); rechts = Math.min(rechts, rahmen.right);
+        }
+        if (/auto|scroll|hidden|clip/.test(stil.overflowY)) {
+          oben = Math.max(oben, rahmen.top); unten = Math.min(unten, rahmen.bottom);
+        }
+      }
+      return rechts > links && unten > oben && (!ganz ||
+        (links <= r.left + 1 && rechts >= r.right - 1 && oben <= r.top + 1 && unten >= r.bottom - 1));
+    };
+    const text = (el) => lesbar(el) ? el.innerText.replace(/\s+/gu, ' ').trim() : '';
+    const liste = (scope, sel) => [...(scope?.querySelectorAll(sel) ?? [])].filter((el) => lesbar(el));
+    const suche = (scope, sel) => text(liste(scope, sel)[0]);
+    const ladebild = liste(document, '#boot, #ui .ladebild:not(.out)')[0];
+    if (ladebild) return { art: 'laden', titel: suche(ladebild, '.lb-kicker'), text: suche(ladebild, '.lb-ort'),
+      kapitelText: /^Kapitel\s+\d+/i.test(suche(ladebild, '.lb-kicker')) ? suche(ladebild, '.lb-kicker') : null, kapitel3Beleg: null,
+      ziel: '', ort: '', uhr: '', sprecher: '', knoepfe: [], toasts: [], notizen: [], sperren: [], fallBeleg: null, fall1Beleg: null };
+    const panel = liste(root, '.layer > .panel, .layer > .combat')[0];
+    const ist = (klasse) => panel?.classList.contains(klasse);
+    // HUD und Meldungen bleiben hinter den Menüs im DOM. Auf der Welt und
+    // neben einem kleinen Gesprächsfenster sind sie nur außerhalb der Tafel lesbar.
+    const imHudSichtbar = (el) => {
+      if (!el || root?.querySelector('.layer.has-titlescene, .layer.tm-layer')) return false;
+      if (!panel) return true;
+      if (!ist('dialogue') && !ist('message')) return false;
+      const box = el.getBoundingClientRect(), deckel = panel.getBoundingClientRect();
+      return box.bottom <= deckel.top || box.top >= deckel.bottom || box.right <= deckel.left || box.left >= deckel.right;
+    };
+    const hud = (sel) => text(liste(root, sel).find(imHudSichtbar));
+    const sprecher = suche(panel, '.speaker');
+    const namensschild = liste(panel, '.speaker')[0];
+    const name = [...(namensschild?.childNodes ?? [])].filter((n) => n.nodeType === Node.TEXT_NODE)
+      .map((n) => n.textContent).join(' ').trim();
+    const toasts = liste(root, '.toasts .toast:not(.out)').filter(imHudSichtbar).map(text);
+    const ziel = hud('.hud .goal').replace(/^➤\s*/, '');
+    const anfang = suche(panel, '.ending .sub');
+    const archiv = liste(panel, '.archive-list button').map(text);
+    const ersterFall = /\bFall\s+(?:0*1|I)(?=\s|:|\b)/i;
+    const fallBeleg = ist('ending') && anfang ? `${anfang} – ${suche(panel, 'h1')}` : null;
+    const fall1Beleg = (ist('ending') && ersterFall.test(anfang)
+      ? `${anfang} – ${suche(panel, 'h1')}` : archiv.find((t) => ersterFall.test(t))) || null;
+    const art = !panel ? 'welt' : ist('combat') ? 'kampf' : ist('pausemenu2') ? 'pause'
+      : ist('titlemenu') ? 'titel' : ist('brew') ? 'kessel' : ist('shop') && panel.querySelector('[data-buy], [data-mode="buy"]') ? 'handel'
+      : panel.querySelector('[data-act="call"]') ? 'horchstelle' : ist('journal') ? 'buch' : ist('citymap') ? 'karte'
+      : ist('dialogue') && panel.querySelector('ol.choices') ? 'dialog'
+      : ist('message') || ist('ending') || panel.querySelector('button.next, .zw-weiter') ? 'text' : 'menü';
+    const kopf = suche(panel, 'h1,h2,h3');
+    const lesetext = suche(panel, '.text');
+    const tafelsatz = [kopf, lesetext, suche(panel, '.footer')].filter(Boolean).join(' · ');
+    const kapitelText = art === 'text' && /\bKapitel\s+(?:[1-7]|I{1,3}|IV)\b/i.test(kopf) ? kopf : null;
+    const endeK3 = /^(?:Ende (?:von |des )?Kapitel[s]?\s*(?:3|III)|Kapitel\s*(?:3|III)\s*(?:[–:·-]\s*)?(?:ist\s+)?(?:zu Ende|abgeschlossen|beendet))\b/i;
+    const eaEnde = /\b(?:(?:EA[- ]Inhalt|Early[- ]Access(?:[- ]Inhalt)?)\s+endet (?:hier|an dieser Stelle)|(?:hier|damit) endet (?:der |das )?(?:EA[- ]Inhalt|Early[- ]Access))\b/i;
+    const kapitel3Beleg = art === 'text' && (endeK3.test(kopf) || eaEnde.test(tafelsatz)) ? tafelsatz : null;
+    const knoepfe = liste(panel, 'button').map((b) => {
+      const taste = suche(b, '.key, .num');
+      // Auf der Stadtkarte erscheint der Ortsname erst beim Anwählen: der
+      // Name im durchsichtigen Schild gehört bis dahin nicht zur Beobachtung.
+      const beschriftung = b.matches('.pin')
+        ? suche(b, '.tag') || (b.matches('.pad-sel') ? suche(panel, '.mapbar h3') : '') || `Kartenmarke ${taste}`.trim()
+        : suche(b, '.tm-label') || text(b);
+      const zeile = b.closest('li.item, .recipes li, .quest');
+      const aussage = b.matches('.fact') && lesbar(b, true) ? [...b.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE)
+        .map((n) => n.textContent).join(' ').trim() : '';
+      return {
+        text: beschriftung, taste, fokus: b.matches('.pad-sel, .tm-item.sel') || document.activeElement === b,
+        gesperrt: b.disabled || b.matches('.locked, [aria-disabled=true]'),
+        grund: suche(b, '.lockinfo'), wahl: !!b.closest('ol.choices'),
+        reiter: b.matches('.tabs > .tab[data-tab]'), fakt: b.matches('.fact'), aussage,
+        aktiv: b.matches('.sel'), widerlegt: b.matches('.fact.refuted'),
+        zielmarke: suche(b, '.goaltag'), reiseziel: b.matches('.pin, .unpinned button'),
+        modus: b.matches('.modes .mode'),
+        kontext: suche(zeile, '.qname, strong'), auftragsziel: suche(zeile, '.qgoal'),
+        offeneAkte: b.matches('[data-quest-case]') && !b.closest('.quest.done'),
+        hauptauftrag: b.matches('.quest.active .qhead') && /^Hauptfall$/i.test(suche(b, '.qkind')),
+        verfolgt: !!suche(b, '.track'),
+        kategorie: b.matches('[data-itemcat]'), trank: b.matches('[data-drink]'), brauen: b.matches('[data-brew]'),
+        rufmuster: b.matches('[data-pattern]'), richtung: b.matches('[data-dir]'), bedeutung: suche(zeile, '.desc'),
+      };
+    });
+    const notizen = [...toasts.filter((t) => /^(Neuer Hinweis|Bestätigt|Widerlegt|Schlussfolgerung|Querverbindung):/i.test(t)),
+      ...knoepfe.filter((b) => b.fakt && b.aussage).map((b) => b.text),
+      ...liste(panel, '.concl li:not(.empty)').filter((el) => lesbar(el, true)).map(text)];
+    if (suche(panel, '.factline') && /im Notizbuch vermerkt/i.test(suche(panel, '.footer'))) {
+      notizen.push(`Neuer Hinweis: ${suche(panel, 'h3')}`);
+    }
+    const infoTitel = liste(panel, 'h4').map(text).find((t) => /^Informationen\s*\(\d+\)/i.test(t));
+    const rezepte = liste(panel, '.recipes li').flatMap((zeile) => {
+      const zutaten = [...zeile.querySelectorAll('.ing')].filter((el) => !/oder\s*$/i.test(el.previousSibling?.textContent ?? ''));
+      if (!zutaten.length || !zutaten.every(el => lesbar(el, true)) || !suche(zeile, 'strong')) return [];
+      return [{ name: suche(zeile, 'strong'), fertig: zutaten.every((el) => {
+        const zahl = text(el).match(/(\d+)\s*\/\s*(\d+)$/);
+        return zahl && Number(zahl[1]) >= Number(zahl[2]);
+      }), seq: Number(suche(zeile, '.muted').match(/Seq\.\s*(\d+)/)?.[1]) || null }];
+    });
+    return {
+      art, ziel, toasts, notizen, fallBeleg, fall1Beleg, sprecher, name, knoepfe, uhr: hud('.hud .uhr'),
+      prompt: hud('.prompt:not(.prompt2)'),
+      ort: hud('.hud .place'), titel: kopf, kapitelText, kapitel3Beleg, rezepte,
+      pfad: suche(panel, '.pathhead'), hilfe: suche(panel, '.nb-body .lead'), text: lesetext, rueckmeldung: suche(panel, '.feedback'),
+      horchhinweise: art === 'horchstelle' ? liste(panel, '.hints li').map(text).join(' ') : '',
+      neueSpur: suche(panel, '.quest.lead .qgoal'),
+      anzahlFakten: infoTitel ? Number(infoTitel.match(/\d+/)[0]) : null,
+      feldFokus: document.activeElement?.matches('input,textarea,select') ?? false,
+      sperren: knoepfe.filter((b) => b.wahl && b.gesperrt).map((b) => ({
+        sprecher, option: b.grund && b.text.endsWith(b.grund) ? b.text.slice(0, -b.grund.length).trim() : b.text,
+        grund: b.grund,
+      })),
+    };
+  });
+}
+
+async function taste(page, key) {
+  await page.keyboard.down(key);
+  try { await page.waitForTimeout(45); } finally { await page.keyboard.up(key); }
+  await page.waitForTimeout(100);
+}
+
+const wegwoerter = new Set('aber alle auch auf aus beim bei das dein dem den der des die dort durch eine einen einer eines erst hier ihre nach noch oder schlüsse schon sich sind soll und vom von vor was wie wird zur zum'.split(' '));
+function woerter(text) {
+  return (text.toLocaleLowerCase('de').match(/[\p{L}\p{N}]+/gu) ?? [])
+    .filter((w) => w.length >= 3 && !wegwoerter.has(w));
+}
+function treffer(text, ziel) {
+  const woerterImZiel = woerter(ziel);
+  return woerter(text).filter((w) => woerterImZiel.includes(w)).length;
+}
+// Aussage und Fallthema liefern die Wörter. Statusabzeichen, Quellenzahlen
+// und Querverweise unter demselben Knopf sind keine inhaltliche Gemeinsamkeit.
+function paarWert(a, b, thema) {
+  const unwichtig = /^(wurde|wird|war|waren|sein|einer|eine|hatte|sich|hat|etwas|jemand|sehr|nicht|noch|schon)$/;
+  const staemme = (t) => [...new Set(woerter(t).filter(w => /^\p{L}+$/u.test(w) && !unwichtig.test(w))
+    .map(w => w.length >= 6 ? w.replace(/(?:ern|en|er|es|e|s)$/, '') : w.length >= 4 ? w.replace(/s$/, '') : w))];
+  const links = staemme(a.aussage), rechts = staemme(b.aussage), ziel = staemme(thema);
+  const passt = (x, y) => x === y || (Math.min(x.length, y.length) >= 5 && (x.includes(y) || y.includes(x)));
+  const bezug = links.filter(x => rechts.some(y => passt(x, y))).length;
+  return 3 * bezug + [...new Set([...links, ...rechts])].filter(x => ziel.some(y => passt(x, y))).length;
+}
+function istAbschied(text) {
+  if (text.includes('?')) return false;
+  return /\b(tschüss|auf wiedersehen|gehen|verlassen|muss (?:los|weiter)|mache mich auf den weg|leben sie wohl|verabschieden|schon gut|das war alles|end(?:e|en)|bis (?:bald|später))\b/i.test(text)
+    || /^\d*\s*danke[.,!]/i.test(text);
+}
+const fallReiter = /\bFall\s+(\d+|[IVXL]+)\b/i;
+const buchZiel = /notizbuch|schluss\s+ziehen|verknüpf|\(J\)/i;
+const ziffer = (b) => /^[1-9]$/.test(b?.taste);
+
+// Für Knöpfe ohne Ziffer: sichtbaren Rahmen mit Pfeilen zum Knopf bewegen.
+// Im Notizbuch führt ↑ vom ersten Reiter direkt ans untere Ende, ohne im Suchfeld zu landen.
+export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
+  if (ziffer(knopf)) { await taste(page, knopf.taste); return true; }
+  let art;
+  for (let i = 0; i < 80; i++) {
+    const s = await liesFenster(page);
+    art ??= s.art;
+    if (s.art !== art) return false;
+    if (s.feldFokus) await taste(page, 'Escape');
+    const aktuell = s.knoepfe.find((b) => b.fokus && (knopf.aussage ? b.aussage === knopf.aussage && !b.widerlegt : b.text === knopf.text)
+      && (!knopf.kontext || b.kontext === knopf.kontext) && !b.gesperrt);
+    if (aktuell) { await taste(page, 'Enter'); return true; }
+    await taste(page, richtung);
+  }
+  return false;
+}
+
+export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
+  const kampagne = bis === 'kapitel3_done';
+  let wert = Number(seed) >>> 0;
+  const zufall = () => { wert = (Math.imul(wert, 1664525) + 1013904223) >>> 0; return wert / 4294967296; };
+  const antworten = new Map(), paare = new Set(), reiseBesucht = new Set();
+  const bekannteFakten = new Map(), geleseneNotizen = new Set();
+  const nachgelesen = new Set();
+  const erschoepfteAkten = new Set(), automatischVerknuepft = new Set();
+  const kartennamen = new Map();
+  let kartenSchritte = 0;
+  let aktiverAuftrag = '', akte = '', vorherigeToasts = new Set();
+  let fallBeendet = false, leeresHudGeprueft = false, spurLesen = false, spurZiel = '', spurSeiten = 0;
+  let inventarPruefen = false, aufstieg = null, kesselRezept = '', kesselOrt = '', sequenz = null, gebraut = false;
+  let leseKontext = '', umfang = null, umgeblaettert = false;
+  let dialogfolge = [], erneut = [], dialogWarOffen = false;
+  let rueckfrage = null;
+  let letztesZiel = '', buchErschoepft = '';
+  async function liesAkte(page, start, kontext) {
+    if (kontext !== leseKontext || (start.anzahlFakten != null && umfang !== start.anzahlFakten)) {
+      bekannteFakten.clear(); umfang = start.anzahlFakten; umgeblaettert = false; leseKontext = kontext;
+    }
+    let sicht = start, ersterFokus = '';
+    for (let i = 0; i < 100; i++) {
+      for (const b of sicht.knoepfe.filter(b => b.fakt && b.aussage)) {
+        bekannteFakten.set(b.aussage, b);
+        nachgelesen.add(b.text);
+      }
+      umfang ??= sicht.anzahlFakten;
+      if (umgeblaettert || (umfang != null && bekannteFakten.size >= umfang)) { umgeblaettert = true; break; }
+      const fokus = sicht.knoepfe.find(b => b.fakt && b.fokus)?.aussage;
+      if (fokus && ersterFokus === fokus) { umgeblaettert = true; break; }
+      if (fokus && !ersterFokus) ersterFokus = fokus;
+      if (sicht.feldFokus) await taste(page, 'Escape');
+      await taste(page, 'ArrowUp');
+      sicht = await liesFenster(page);
+      if (sicht.art !== 'buch') break;
+    }
+    return sicht;
+  }
+  async function kontrolliereVerbindung(page, ziel) {
+    const s = await liesFenster(page);
+    if (s.art !== 'buch') return '';
+    for (const notiz of s.notizen) nachgelesen.add(notiz);
+    await taste(page, 'j');
+    const welt = await liesFenster(page);
+    // Bei gleichem Auftrag wieder zum Buch zurückkehren. Ein veränderter
+    // Wegweiser bleibt fürs Foto, den Bericht und den nächsten Schritt sichtbar.
+    if (welt.art === 'welt' && welt.ziel === ziel && buchZiel.test(ziel)) {
+      await page.waitForTimeout(170);
+      await taste(page, 'j');
+    }
+    return s.rueckmeldung;
+  }
+  return {
+    wiederhole() { erneut = [...dialogfolge]; },
+    liesNeueNotizen() { const n = [...nachgelesen]; nachgelesen.clear(); return n; },
+    nebenziel() { return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null; },
+    async schritt(page, s) {
+      if (s.art !== 'dialog') dialogWarOffen = false;
+      if (s.art !== 'karte') { kartennamen.clear(); kartenSchritte = 0; }
+      if (s.ziel && s.ziel !== letztesZiel) erschoepfteAkten.clear();
+      if (s.fallBeleg) { fallBeendet = true; leeresHudGeprueft = false; }
+      if (s.ziel) { letztesZiel = s.ziel; leeresHudGeprueft = false; spurZiel = ''; }
+      else if (s.art === 'welt' && s.ort) letztesZiel = '';
+      const ziel = s.ziel || letztesZiel;
+      for (const notiz of s.notizen) {
+        if (!geleseneNotizen.has(notiz)) {
+          buchErschoepft = ''; erschoepfteAkten.clear(); automatischVerknuepft.clear();
+          if (/^(Neuer Hinweis|Bestätigt|Widerlegt):/i.test(notiz)) leseKontext = '';
+        }
+        geleseneNotizen.add(notiz);
+      }
+      if (kampagne && (s.art === 'welt' || s.toasts?.length)) {
+        for (const t of s.toasts ?? []) {
+          if (t.startsWith('Neuer Auftrag:')) aktiverAuftrag = t.slice('Neuer Auftrag:'.length).trim();
+          if (!vorherigeToasts.has(t) && /^(Erhalten:|Bereit für den nächsten Trank)/i.test(t)) inventarPruefen = true;
+        }
+        vorherigeToasts = new Set(s.toasts);
+      }
+      const offen = s.knoepfe.filter((b) => !b.gesperrt);
+      const druecke = async (key, beschreibung) => { await taste(page, key); return beschreibung; };
+      if (s.art === 'kampf' || s.art === 'laden') return null;
+      if (s.art === 'welt') {
+        if (kampagne && fallBeendet && s.ort && !ziel && !leeresHudGeprueft) {
+          leeresHudGeprueft = true; spurLesen = true; spurSeiten = 0;
+          return druecke('j', 'Fall beendet: im Auftragsbuch nach dem nächsten Hauptfall suchen');
+        }
+        if (kampagne && inventarPruefen && !buchZiel.test(ziel)) {
+          inventarPruefen = false; aufstieg = 'inventar';
+          return druecke('i', 'Inventar auf einen regulär trinkbaren Aufstiegstrank prüfen');
+        }
+        if (buchZiel.test(ziel) && buchErschoepft !== ziel) {
+          return druecke('j', 'Notizbuch öffnen');
+        }
+        if (!buchZiel.test(ziel)) buchErschoepft = '';
+        if (rueckfrage?.ziel === ziel && s.prompt?.includes(rueckfrage.name)) {
+          rueckfrage = null;
+          return druecke('e', 'Dieselbe Person nach einer noch offenen Antwort fragen');
+        }
+        return null;
+      }
+      if (s.art === 'kessel') {
+        const wahl = offen.find((b) => b.brauen && /\bBrauen\b/i.test(b.text) && !/mit Rest/i.test(b.text)
+          && (!kesselRezept || b.kontext === kesselRezept));
+        if (kampagne && !gebraut && wahl && await waehleKnopf(page, wahl)) {
+          gebraut = true;
+          inventarPruefen = true;
+          return `Aufstiegstrank am Kessel brauen: ${wahl.kontext}`;
+        }
+        gebraut = false; kesselRezept = '';
+        return druecke('Escape', 'Braukessel schließen');
+      }
+      if (s.art === 'handel') return druecke('Escape', 'Laden verlassen');
+      if (kampagne && s.art === 'horchstelle') {
+        const hinweis = ziel + ' ' + s.horchhinweise;
+        // Gewählte Muster und Richtungen tragen einen gesperrten Knopf. Den
+        // sichtbaren Bedeutungstext mit dem Gehörten vergleichen.
+        for (const art of ['rufmuster', 'richtung']) {
+          const auswahl = s.knoepfe.filter((b) => b[art]).map((b) => ({
+            b, passt: treffer([b.text, b.kontext, b.bedeutung].join(' '), hinweis),
+          })).sort((a, b) => b.passt - a.passt || Number(b.b.gesperrt) - Number(a.b.gesperrt));
+          if (auswahl[0]?.passt && !auswahl[0].b.gesperrt) {
+            const b = auswahl[0].b;
+            if (await waehleKnopf(page, { ...b, taste: '' })) return `Horchstelle: ${b.kontext || b.text}`;
+          }
+        }
+        const ruf = offen.find((b) => /^Rufen\b/i.test(b.text));
+        if (ruf && await waehleKnopf(page, ruf)) return 'Horchstelle: gehörtes Muster rufen';
+        return druecke('Escape', 'Horchstelle ohne möglichen Ruf verlassen');
+      }
+      if (s.art === 'titel') {
+        const knopf = offen.find((b) => /^(Neues Spiel|Normal)$/i.test(b.text));
+        if (!knopf) return 'Titelmenü lädt';
+        return await waehleKnopf(page, knopf, 'ArrowDown') ? `Titelmenü: ${knopf.text}` : 'Titelmenü wechselt';
+      }
+      if (s.art === 'dialog') {
+        // Denselben sichtbaren Fragenkatalog wiedererkennen, auch wenn die Begrüßung wechselt.
+        const fragen = offen.filter((b) => b.wahl);
+        const schluessel = JSON.stringify([ziel, s.sprecher, fragen.map((b) => b.text)]);
+        const wahlen = antworten.get(schluessel) ?? new Map();
+        antworten.set(schluessel, wahlen);
+        const reihe = fragen.map((b) => ({
+          b, oft: wahlen.get(b.text) ?? 0, passt: treffer(b.text, ziel), ende: istAbschied(b.text),
+          los: zufall(),
+        })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) || b.passt - a.passt || a.los - b.los);
+        if (!dialogWarOffen) { dialogfolge = []; dialogWarOffen = true; rueckfrage = null; }
+        // Nach einer Ohnmacht kennt der Spieler die Antworten, mit denen er
+        // den Kampf ausgelöst hat. Nur weiterbenutzen, solange sie angeboten werden.
+        const wieder = erneut[0];
+        const bekannt = wieder?.schluessel === schluessel && fragen.find((b) => b.text === wieder.text);
+        const wahl = bekannt || reihe[0]?.b;
+        if (bekannt) erneut.shift();
+        if (!wahl) return 'Gespräch: keine offene Antwort sichtbar';
+        if (ziffer(wahl)) await taste(page, wahl.taste);
+        else {
+          // Bei zweistelligen Nummern unterstützt das Spiel nur den nativen Knopffokus.
+          for (let i = 0; i < 70; i++) {
+            const fokus = await page.evaluate(() => document.activeElement?.innerText?.replace(/\s+/gu, ' ').trim());
+            if (fokus === wahl.text) break;
+            await taste(page, 'Tab');
+          }
+          const erreicht = await page.evaluate(() => document.activeElement?.innerText?.replace(/\s+/gu, ' ').trim());
+          if (erreicht !== wahl.text) return `Antwort nicht fokussierbar: ${wahl.text}`;
+          await taste(page, 'Space');
+        }
+        wahlen.set(wahl.text, (wahlen.get(wahl.text) ?? 0) + 1);
+        if (s.name && treffer(s.name, ziel)) {
+          const ungelesen = fragen.some((b) => !wahlen.has(b.text) && !istAbschied(b.text));
+          if (ungelesen) rueckfrage = { name: s.name, ziel, schluessel };
+          else if (rueckfrage?.schluessel === schluessel) rueckfrage = null;
+        }
+        dialogfolge.push({ schluessel, text: wahl.text });
+        return `Gespräch ${s.sprecher}: ${wahl.text}`;
+      }
+      if (s.art === 'buch') {
+        if (spurLesen) {
+          const tab = offen.find((b) => b.reiter && /\bAufträge$/i.test(b.text));
+          if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';
+          const hauptfall = offen.find((b) => b.hauptauftrag && !b.verfolgt);
+          if (hauptfall && await waehleKnopf(page, hauptfall)) {
+            aktiverAuftrag = hauptfall.kontext;
+            spurZiel = hauptfall.auftragsziel.replace(/^➤\s*/, '');
+            spurLesen = false;
+            await taste(page, 'j');
+            return `Hauptfall verfolgen: ${aktiverAuftrag}`;
+          }
+          spurZiel ||= (offen.find((b) => b.hauptauftrag && b.verfolgt)?.auftragsziel || s.neueSpur || '').replace(/^➤\s*/, '');
+          if (!spurZiel && spurSeiten++ < 2) return druecke('PageDown', 'Auftragsbuch nach einer neuen Spur durchsehen');
+          spurLesen = false;
+          return druecke('j', spurZiel ? `Spur aus dem Auftragsbuch: ${spurZiel}` : 'Auftragsbuch ohne neue Ortsangabe schließen');
+        }
+        if (kampagne && aufstieg === 'inventar') {
+          const trank = offen.find((b) => b.trank);
+          if (trank && await waehleKnopf(page, trank)) {
+            aufstieg = null;
+            return `Aufstiegstrank trinken: ${trank.kontext}`;
+          }
+          const kategorie = offen.find((b) => b.kategorie && /Tränke.*Heilmittel/i.test(b.text));
+          if (kategorie && !kategorie.aktiv && await waehleKnopf(page, kategorie, 'ArrowDown')) {
+            return 'Inventar: Tränke und Heilmittel prüfen';
+          }
+          const pfad = offen.find((b) => b.reiter && /\bPfad$/i.test(b.text));
+          if (pfad && await waehleKnopf(page, pfad)) {
+            aufstieg = 'pfad';
+            return 'Pfadseite mit den bekannten Formeln aufschlagen';
+          }
+          aufstieg = null;
+          return druecke('j', 'Inventar schließen');
+        }
+        if (kampagne && aufstieg === 'pfad') {
+          sequenz = Number(s.pfad?.match(/Sequenz\s+(\d+)/i)?.[1]) || (/keinen Trank getrunken/i.test(s.hilfe) ? 10 : sequenz);
+          if (/Nachtmarkt/i.test(s.hilfe) && /Kessel/i.test(s.hilfe)) kesselOrt = 'Nachtmarkt';
+          // Am Ende der Pfadseite stehen die Formeln. Mit Fokus auf dem
+          // ersten Reiter bringt ↑ den sichtbaren Fokus zum letzten Knopf.
+          const schliessen = s.knoepfe.find((b) => /^Schließen\b/i.test(b.text) && b.fokus);
+          if (!schliessen) { aufstieg = 'formeln'; return druecke('ArrowUp', 'Zur Formelliste am Seitenende blättern'); }
+          aufstieg = 'formeln';
+        }
+        if (kampagne && aufstieg === 'formeln') {
+          const rezept = s.rezepte.find((r) => r.fertig && (sequenz === null || r.seq === sequenz - 1));
+          kesselRezept = rezept?.name ?? '';
+          aufstieg = null;
+          return druecke('j', rezept ? `Zutaten für ${rezept.name} vollständig: Kessel suchen` : 'Pfadseite nach Prüfung der Zutaten schließen');
+        }
+        if (!buchZiel.test(ziel)) return druecke('j', 'Notizbuch nach neuem Wegweiser schließen');
+        const vorgabe = (ziel + ' ' + aktiverAuftrag).match(fallReiter)?.[1]?.toUpperCase();
+        const akten = offen.filter((b) => b.reiter && fallReiter.test(b.text) && !erschoepfteAkten.has(b.text));
+        const passend = akten.find((b) => b.text.match(fallReiter)[1].toUpperCase() === (kampagne ? vorgabe : '1'));
+        const auftrag = offen.find((b) => b.offeneAkte && b.kontext && aktiverAuftrag === b.kontext);
+        if (kampagne && !akte && auftrag && !passend && await waehleKnopf(page, auftrag)) {
+          akte = auftrag.kontext;
+          return `Schlüsse zum sichtbaren Auftrag: ${akte}`;
+        }
+        const reiter = passend ?? akten.find((b) => b.aktiv) ?? akten.at(-1);
+        if (reiter) akte = reiter.text;
+        if (reiter && !reiter.aktiv) {
+          await waehleKnopf(page, reiter);
+          return `Fallakte öffnen: ${reiter.text}`;
+        }
+        if (!akte && !s.knoepfe.some(b => b.fakt)) { buchErschoepft = ziel; return druecke('j', 'Keine offene Fallakte sichtbar'); }
+        const gelesen = await liesAkte(page, s, JSON.stringify([akte, ziel]));
+        if (gelesen.art !== 'buch') return 'Fallakte wurde geschlossen';
+        const alle = [...bekannteFakten.values()].filter(b => !b.widerlegt);
+        const auto = [...offen, ...gelesen.knoepfe].find((b) => !b.gesperrt && /^Auto-Verknüpfen\b/i.test(b.text));
+        if (auto && !automatischVerknuepft.has(akte)) {
+          automatischVerknuepft.add(akte);
+          await taste(page, 'a');
+          return `Auto-Verknüpfen in der Fallakte · ${await kontrolliereVerbindung(page, ziel)}`;
+        }
+        const id = (paar) => JSON.stringify([akte, ...paar.map((b) => b.aussage).sort()]);
+        const versuche = (automatischVerknuepft.has(akte) ? [] : alle).flatMap((a, i) => alle.slice(i + 1).map((b) => [a, b]))
+          .filter((p) => !paare.has(id(p)));
+        const thema = ziel + ' ' + aktiverAuftrag;
+        versuche.sort(([a, b], [c, d]) => paarWert(c, d, thema) - paarWert(a, b, thema));
+        const paar = versuche[0];
+        if (paar) {
+          for (const b of paar) {
+            const ok = await waehleKnopf(page, b);
+            const nach = await liesFenster(page);
+            if (!ok || !nach.knoepfe.some(e => e.aussage === b.aussage && e.aktiv)) {
+              // Beim Neuzeichnen kann ein Knopf aus dem Bild rücken. Über
+              // die normale Tastatur zurück zur markierten Aussage blättern.
+              let markierung = false;
+              for (let i = 0; ok && i < 35; i++) {
+                const blick = await liesFenster(page);
+                const eintrag = blick.knoepfe.find(e => e.aussage === b.aussage);
+                if (eintrag) { markierung = eintrag.aktiv; break; }
+                if (blick.feldFokus) await taste(page, 'Escape');
+                await taste(page, 'ArrowDown');
+              }
+              if (!markierung) { leseKontext = ''; await taste(page, 'j'); return `Markierung nicht bestätigt: ${b.aussage}`; }
+            }
+          }
+          await taste(page, 'v');
+          paare.add(id(paar));
+          const rueckmeldung = await kontrolliereVerbindung(page, ziel);
+          return `Verknüpfen: „${paar[0].aussage}“ + „${paar[1].aussage}“${rueckmeldung ? ' · ' + rueckmeldung : ''}`;
+        }
+        erschoepfteAkten.add(akte);
+        if (!kampagne || !akten.some((b) => !erschoepfteAkten.has(b.text))) buchErschoepft = ziel;
+        akte = '';
+        return druecke('j', 'Notizbuch schließen');
+      }
+      if (s.art === 'karte') {
+        const modi = offen.filter((b) => b.modus);
+        const orte = offen.filter((b) => b.reiseziel && b.taste).map((b) => {
+          if (!/^Kartenmarke\b/.test(b.text)) kartennamen.set(b.taste, b.text);
+          return { ...b, text: kartennamen.get(b.taste) ?? b.text };
+        });
+        const bekanntesZiel = orte.find((b) => /^ziel$/i.test(b.zielmarke))
+          ?? orte.filter((b) => treffer(b.text, ziel)).sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
+        if (!modi.length && !bekanntesZiel && orte.some(b => !kartennamen.has(b.taste)) && kartenSchritte++ < 2 * orte.length + 4) {
+          return druecke('ArrowDown', 'Nächste Kartenmarke anwählen und Ortsnamen lesen');
+        }
+        const zielort = bekanntesZiel ?? orte.find((b) => !reiseBesucht.has(b.text));
+        const wahl = modi.find((b) => b.taste === '1') ?? zielort;
+        if (!wahl) return druecke('Escape', 'Stadtkarte schließen');
+        if (!modi.length) reiseBesucht.add(wahl.text);
+        return await waehleKnopf(page, wahl) ? `Stadtkarte: ${wahl.text}` : `Reiseziel nicht fokussierbar: ${wahl.text}`;
+      }
+      if (s.art === 'text') return druecke('e', `Weiter: ${s.titel || s.text.slice(0, 65)}`);
+      return druecke('Escape', `Fenster schließen: ${s.titel || s.art}`);
+    },
+  };
+}

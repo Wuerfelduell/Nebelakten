@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "batch": "el-gestalt1-eisen",
+  "pathway": "eisen",
+  "title": "Die bleibende Stütze",
+  "status": "draft",
+  "draft": true,
+  "availableAssetCount": 3,
+  "expectedAssetCount": 3,
+  "missingAssets": [],
+  "missingAssetsScope": "new Imagegen delivery; an older branch file may remain unchanged",
+  "openIssues": [
+    "Silhouetten-IoU 0.616188: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.166188).",
+    "generation.json (knownLimitations): Special frames22/23 unfold and brighten the grown iron arch; an additional full-body light ring is not present. The targeted image_gen correction was blocked by usage_limit_reached (HTTP429).",
+    "generation.json (knownLimitations): Special closing is partial: frame18 remains close to idle; frame19 visibly wraps the shoulder plates around the upper torso, while the upper crown arch remains open."
+  ],
+  "existingBranchNotes": [
+    "Der bestehende Branch enthält eine frühere Pillow-Variante und deren Zusatzdateien. Diese fremden Begleitdateien bleiben erhalten.",
+    "Das ältere public/sprites/manifest-el-gestalt1-eisen.json und ältere Reports beziehen sich auf den vorherigen Branch-Stand. Für die neu gelieferten Grafiken sind docs/art/EL/eisen/verification.json und public/sprites/manifest-gestalt1-eisen.json maßgeblich."
+  ],
+  "replacesPackage": "EG",
+  "paletteMaxVisibleColors": 32,
+  "sourceCommit": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "assets": [
+    {
+      "id": "hg_battle_eisen_s1",
+      "file": "battle/hg_battle_eisen_s1.png",
+      "width": 576,
+      "height": 576,
+      "kind": "battle",
+      "transparent": true,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "baseline": 94,
+      "facing": "right",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "911c89a00fd8581a898547580ecbfcc98b6ff32acab9be7a89d5d39fe9404af5"
+    },
+    {
+      "id": "hg_form_eisen_s1",
+      "file": "characters/hg_form_eisen_s1.png",
+      "width": 128,
+      "height": 192,
+      "kind": "walk",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "baseline": 46,
+      "motion": "standing breathing, no hovering",
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        }
+      },
+      "sha256": "6747ee8589796140d406464a166515c34c9fba80b375f4af79ed014d24731359"
+    },
+    {
+      "id": "hg_zug_eisen_s1",
+      "file": "ui/hg_zug_eisen_s1.png",
+      "width": 32,
+      "height": 32,
+      "kind": "portrait",
+      "transparent": true,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "sha256": "955ead33b7755a2ed53a6604f047b806dcc6dee68919dca8e5649c830d9f1556"
+    }
+  ],
+  "references": [
+    {
+      "file": "battle/hg_battle_eisen_s3.png",
+      "sha256": "a2f66a03f24a553308e004532e39a7c1e34c966cf8cad5dc544027ff63c225ed"
+    },
+    {
+      "file": "battle/hg_battle_eisen.png",
+      "sha256": "3acea6682df81b18cfa318b5e277c7f9553d8cb3c9477e5c108a5ea069adb721"
+    },
+    {
+      "file": "battle/hg_form_eisen_still.png",
+      "sha256": "21c3323837266f830643e4e03e282daee54160d1882fe06ce2cf70b57e7b3893"
+    }
+  ],
+  "silhouette": {
+    "referenceS3Area": 5434,
+    "referenceS4Area": 4416,
+    "newS1Area": 5548,
+    "areaRatioS3": 1.021,
+    "areaRatioS4": 1.2563,
+    "iouRawCells": 0.616188,
+    "iouBottomCentreRegistered": 0.616188,
+    "iouTarget": 0.45,
+    "registration": "Unscaled alpha-mask bounding boxes, horizontally centred in a 96x96 cell, lowest opaque pixel y=94. No dilation, erosion or rotation."
+  }
+}

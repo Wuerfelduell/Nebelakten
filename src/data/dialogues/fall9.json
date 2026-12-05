@@ -1,0 +1,189 @@
+{
+  "zellen9": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Der Zellengang riecht nach Kalk und kaltem Tee. Hinter den Gittern sitzen Leute, die du selbst hierher gebracht hast. Einige sehen auf, als du vorbeigehst.",
+        "choices": [
+          {
+            "text": "Zu Felix Dunmore",
+            "next": "felix",
+            "requires_flags": [
+              "felix_arrested"
+            ],
+            "hide_if_clues": [
+              "felix9"
+            ]
+          },
+          {
+            "text": "Zu Lucan Mews",
+            "next": "mews",
+            "requires_flags": [
+              "mews_arrested"
+            ],
+            "hide_if_clues": [
+              "mews9"
+            ]
+          },
+          {
+            "text": "Zu Miss Wren",
+            "next": "wren",
+            "requires_flags": [
+              "wren_arrested"
+            ],
+            "hide_if_clues": [
+              "wren9"
+            ]
+          },
+          {
+            "text": "Zu Miriam Vey",
+            "next": "vey",
+            "requires_flags": [
+              "vey_arrested"
+            ],
+            "hide_if_clues": [
+              "vey9"
+            ]
+          },
+          {
+            "text": "Weitergehen."
+          }
+        ]
+      },
+      "felix": {
+        "text": "Felix summt, als du ihn nach dem Sternglas fragst.",
+        "gives_clues": [
+          "felix9"
+        ],
+        "choices": [
+          {
+            "text": "Zurück in den Gang.",
+            "next": "start"
+          }
+        ]
+      },
+      "mews": {
+        "text": "Lucan Mews sitzt unter der einzigen Lampe, damit er sicher ist, dass es ihn noch gibt.",
+        "gives_clues": [
+          "mews9"
+        ],
+        "choices": [
+          {
+            "text": "Zurück in den Gang.",
+            "next": "start"
+          }
+        ]
+      },
+      "wren": {
+        "text": "Miss Wren faltet die Hände, als hättest du sie zum Tee besucht.",
+        "gives_clues": [
+          "wren9"
+        ],
+        "choices": [
+          {
+            "text": "Zurück in den Gang.",
+            "next": "start"
+          }
+        ]
+      },
+      "vey": {
+        "text": "Die letzte Zelle ist kalt, obwohl der Ofen daneben glüht.",
+        "gives_clues": [
+          "vey9"
+        ],
+        "choices": [
+          {
+            "text": "Zurück in den Gang.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "sternspiegel9": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": "Das Teleskop glüht. In seinem Spiegel, groß wie ein Wagenrad, hängt der Stern, so nah, dass du die Lichter darin erkennst: Stimmen, Schatten, schlafende Kinder.\n\nStarling ist fort. Auf dem Schreibtisch liegt ein Bogen Briefpapier mit Sternwasserzeichen, sauber gefaltet, an dich adressiert. Durch das offene Fenster hörst du Hunde, und unten am Hügel schwanken Laternen.",
+        "choices": [
+          {
+            "text": "Den Brief auf dem Schreibtisch lesen.",
+            "next": "briefe",
+            "hide_if_flags": [
+              "starling_briefe_seen"
+            ]
+          },
+          {
+            "text": "Warum ausgerechnet ich?",
+            "next": "warum",
+            "requires_flags": [
+              "starling_briefe_seen"
+            ],
+            "hide_if_flags": [
+              "starling_warum_seen"
+            ]
+          },
+          {
+            "text": "Den Spiegel drehen, bis der Stern sich selbst sieht, und jedes Licht beim Namen nach Hause rufen.",
+            "next": "perfect",
+            "requires_certain": [
+              "d9_ernte"
+            ],
+            "requires_conclusions": [
+              "d9_falle"
+            ]
+          },
+          {
+            "text": "Den Spiegel zerschlagen.",
+            "next": "smash"
+          },
+          {
+            "text": "Noch nicht."
+          }
+        ]
+      },
+      "perfect": {
+        "text": "Du legst beide Hände an den Messingring.",
+        "ending": "c9_perfect",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "smash": {
+        "text": "Du hebst den Schlagstock.",
+        "ending": "c9_good",
+        "choices": [
+          {
+            "text": "…"
+          }
+        ]
+      },
+      "briefe": {
+        "text": "„Mein Bester, die vier Briefe an Price waren von mir. Wer sonst kennt deine Fälle so gut? Erst der Ermittler, der immer als Erster am Tatort ist. Dann der, der Beweisstücke in seinem Schrank behält. Dann der, der zu viel über den Stern weiß. Zuletzt der, der nachts in die Sternwarte einbricht und einen alten Mann zusammenschlägt. Den Haftbefehl schreibt Price selbst.\n\nDu kannst Kettlegate heute Nacht verlassen oder morgen in einer Zelle. Ich habe dafür gesorgt, dass du weißt, wohin. L. S.“",
+        "sets_flags": [
+          "starling_briefe_seen"
+        ],
+        "choices": [
+          {
+            "text": "Zurück zum Spiegel.",
+            "next": "start"
+          }
+        ]
+      },
+      "warum": {
+        "text": "Unter den Brief hat er noch eine Zeile gesetzt, kleiner, wie nachträglich: „Weil ein Ermittler mit sauberem Namen die Ernte gestört hätte. Und weil du noch gebraucht wirst. Nicht hier. In Wexmoor wartet ein Turm, der dich wärmer halten wird als jede Zelle.“\n\nDer Stern im Spiegel summt, als wäre er einverstanden.",
+        "sets_flags": [
+          "starling_warum_seen"
+        ],
+        "choices": [
+          {
+            "text": "Zurück zum Spiegel.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  }
+}

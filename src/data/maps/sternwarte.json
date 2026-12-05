@@ -1,0 +1,357 @@
+{
+  "id": "sternwarte",
+  "name": "Sternwarte am Krater",
+  "ambient": {
+    "night": 0.8,
+    "fog": 0.1
+  },
+  "spawns": {
+    "default": [
+      8,
+      11
+    ]
+  },
+  "lights": [
+    {
+      "tile": [
+        8,
+        3
+      ],
+      "radius": 70,
+      "intensity": 0.45,
+      "color": "#8a9ad8",
+      "glow": 0.18
+    }
+  ],
+  "rows": [
+    "IIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIII",
+    "IOwwwwwwwwwwwwwwOI",
+    "IwBBBwwwwwwwwTTTwI",
+    "IwwwwwwwCCwwwwwwwI",
+    "IwwwwwwwCCwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwI",
+    "IwBwwwwwwwwwwwwwwI",
+    "IwBwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwKwI",
+    "IwwwwwwwwwwwwwwwwI",
+    "IIIIIIIIEEIIIIIIII"
+  ],
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        8,
+        12
+      ],
+      "prompt": "Stadtkarte öffnen",
+      "marker": false,
+      "reach": 24
+    },
+    {
+      "id": "scope",
+      "kind": "read",
+      "tile": [
+        10,
+        6
+      ],
+      "prompt": "Durch das Teleskop schauen",
+      "marker": false,
+      "title": "Teleskop",
+      "text": "Das Teleskop zeigt nicht zum Himmel, sondern auf die Stadt. Im Okular: der Uhrturm am Nordtor. Hinter dem Zifferblatt treiben kleine, kalte Lichter, wie Glühwürmchen in einem Glas.",
+      "done_flag": "read_scope"
+    },
+    {
+      "id": "charts",
+      "kind": "read",
+      "tile": [
+        5,
+        3
+      ],
+      "sprite": "paper",
+      "prompt": "Sternkarten ansehen",
+      "title": "Sternkarten",
+      "text": "Starling hat einen Stern rot eingekreist, auf jeder Karte ein Stück weiter im Zentrum. Daneben in winziger Schrift: „Kommt näher. Warum?“",
+      "done_flag": "read_charts"
+    },
+    {
+      "id": "lenses9",
+      "clue": "packed_lenses",
+      "tile": [
+        14,
+        3
+      ],
+      "prompt": "Die Linsenkästen ansehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    },
+    {
+      "id": "letters9",
+      "clue": "letters9",
+      "tile": [
+        13,
+        3
+      ],
+      "sprite": "paper",
+      "prompt": "Die Briefentwürfe lesen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    },
+    {
+      "id": "blotter9",
+      "clue": "blotter9",
+      "tile": [
+        7,
+        3
+      ],
+      "prompt": "Das Löschpapier ansehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    },
+    {
+      "id": "karte9",
+      "clue": "sternkarte9",
+      "tile": [
+        4,
+        4
+      ],
+      "sprite": "paper",
+      "prompt": "Die neueste Sternkarte ansehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    },
+    {
+      "id": "ledger9",
+      "clue": "ledger9",
+      "tile": [
+        2,
+        10
+      ],
+      "hidden": true,
+      "prompt": "Hinter den Büchern nachsehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    },
+    {
+      "id": "scope9",
+      "clue": "scope9",
+      "tile": [
+        8,
+        6
+      ],
+      "prompt": "Durch das Teleskop nach oben schauen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_09"
+        ]
+      }
+    },
+    {
+      "id": "sternlicht9",
+      "kind": "combat",
+      "encounter": "sternlicht",
+      "tile": [
+        8,
+        9
+      ],
+      "sprite": "apparition",
+      "marker": false,
+      "prompt": "Dem Licht entgegengehen",
+      "visible_if": {
+        "requires_flags": [
+          "case_09_showdown"
+        ],
+        "hide_if_flags": [
+          "sternlicht_defeated"
+        ]
+      }
+    },
+    {
+      "id": "starling9",
+      "kind": "combat",
+      "encounter": "starling_fight",
+      "tile": [
+        12,
+        7
+      ],
+      "sprite": "npc:astronom",
+      "marker": true,
+      "prompt": "Professor Starling stellen",
+      "visible_if": {
+        "requires_flags": [
+          "case_09_showdown",
+          "sternlicht_defeated"
+        ],
+        "hide_if_flags": [
+          "starling_beaten"
+        ]
+      }
+    },
+    {
+      "id": "spiegel9",
+      "kind": "dialogue",
+      "dialogue": "sternspiegel9",
+      "title": "Der Spiegel des Teleskops",
+      "role": "",
+      "tile": [
+        9,
+        7
+      ],
+      "marker": true,
+      "prompt": "Vor den Spiegel treten",
+      "visible_if": {
+        "requires_flags": [
+          "starling_beaten"
+        ],
+        "hide_if_flags": [
+          "case_09_closed"
+        ]
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "astronom",
+      "tile": [
+        12,
+        7
+      ],
+      "facing": "left",
+      "visible_if": {
+        "hide_if_flags": [
+          "briefed_09"
+        ]
+      }
+    }
+  ],
+  "tiles": "sternwarte",
+  "decor": [
+    {
+      "sprite": "d_sternwarte_props_telescope",
+      "tile": [
+        10,
+        5
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "d_sternwarte_props_meteorite",
+      "tile": [
+        4,
+        7
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        26,
+        10,
+        0,
+        -5
+      ],
+      "light": {
+        "dy": -10,
+        "radius": 36,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.2
+      }
+    },
+    {
+      "sprite": "d_sternwarte_props_weather_vane",
+      "tile": [
+        15,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "d_sternwarte_props_survey_stakes",
+      "tile": [
+        6,
+        11
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_sternwarte_props_supply_crate",
+      "tile": [
+        13,
+        11
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_sternwarte_star_glass",
+      "tile": [
+        8,
+        9
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5,
+      "light": {
+        "radius": 30,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.3
+      }
+    }
+  ]
+}

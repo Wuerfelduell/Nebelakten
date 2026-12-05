@@ -1,0 +1,2513 @@
+{
+  "passed": true,
+  "pngFiles": 200,
+  "monsters": 22,
+  "uniqueFileHashes": 200,
+  "paletteMaxVisibleColors": 32,
+  "binaryAlpha": true,
+  "errors": [],
+  "files": [
+    {
+      "file": "animations/monster200/nm200_russschlund_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "9fb2e1064a6f635bf402bfb6530d73ba669acab2064dac9216837c9453d0a7fc"
+    },
+    {
+      "file": "animations/monster200/nm200_russschlund_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "aac8007379bebf6e88392663d61f8b86cd3f1151a163ce5685c725c59328fec2"
+    },
+    {
+      "file": "animations/monster200/nm200_russschlund_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "6d025187df342130b975e751462e2516f3a1119af18f7b1b358a7797baf1f67a"
+    },
+    {
+      "file": "animations/monster200/nm200_russschlund_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "6cb9a2e2c4e405db3f2bc3ad7dde4ba9ba92aab37f7d7ecfd2713e24f53d5f5a"
+    },
+    {
+      "file": "animations/monster200/nm200_russschlund_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "172c78ec49247f88985742d791bc40595d0d34d3e20d97545788f89b49e569a8"
+    },
+    {
+      "file": "battle/nm200_russschlund.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 28,
+      "sha256": "8b0388c0cf149e48614001a7565dd5e89b12a6b7091f0c644b6658557ac82909"
+    },
+    {
+      "file": "portraits/monster200/nm200_russschlund.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "727109bed34b3e376c8f5e647184e1668f2a0fa1cb18df6cbee087ac40a62da6"
+    },
+    {
+      "file": "characters/monster200/nm200_russschlund_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 23,
+      "sha256": "adb18d79a36b00f48dbd090cc5be1f388950aa2db94d205f1e151a5cf60e4a33"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_russschlund.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "3e06db4a90c3f86ce6214556200509bc993df719d7d67002c02fec0d2cb97e85"
+    },
+    {
+      "file": "animations/monster200/nm200_nietenschrecke_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "758d9d9d1589dac9b3a10e843f23096a5605778674c29377223f244f64ebde29"
+    },
+    {
+      "file": "animations/monster200/nm200_nietenschrecke_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "660a4768106d1e5368fc068cd6674951198e375c6c62f5c0620e2eae5e211a03"
+    },
+    {
+      "file": "animations/monster200/nm200_nietenschrecke_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "d1ea2d3768b4ab9a5df5fe4cd5cd420f985ff7d2f6ae945bbfb5a946afc9193f"
+    },
+    {
+      "file": "animations/monster200/nm200_nietenschrecke_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "7eef10f38d3c1269982939323bb154e7b0f4971622328b160ed0cf5217fcbce6"
+    },
+    {
+      "file": "animations/monster200/nm200_nietenschrecke_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "c2d55995d52dffcb8bf10da79c37647203d4cdb448f5a6622adae45c7b8db8b8"
+    },
+    {
+      "file": "battle/nm200_nietenschrecke.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 30,
+      "sha256": "c0dbfe1ec9504c4ba072f292a90194201d4e37685adc39c29e4f75f8017c26e4"
+    },
+    {
+      "file": "portraits/monster200/nm200_nietenschrecke.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "fa79c6ac6ca35b49a6c7924c3a86161ad5255360ce20cf4b363df87d248f82e6"
+    },
+    {
+      "file": "characters/monster200/nm200_nietenschrecke_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 25,
+      "sha256": "458d2d4bf01c7ac141a727e8bf48411799b95fad67c8b453eb6e0baf4a07152d"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_nietenschrecke.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 18,
+      "sha256": "14d283c1ee285ab345ffd6b6054161e725627b325131e75dc2207bc7e7d51f3b"
+    },
+    {
+      "file": "animations/monster200/nm200_glasbauch_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 31,
+      "sha256": "606589fbb6db3fd5a0dee2ea0379134435878dbd2bac657cc637434d0dfdc9e5"
+    },
+    {
+      "file": "animations/monster200/nm200_glasbauch_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 31,
+      "sha256": "ef9ae3fb80f2bf1871a454383b0f3f84b45cfbbe3b8624dae9e3ab16cfab974c"
+    },
+    {
+      "file": "animations/monster200/nm200_glasbauch_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 32,
+      "sha256": "68d127ecca9c622c145933d910366299b0a3fe9033f1795348b3c747be7c1e02"
+    },
+    {
+      "file": "animations/monster200/nm200_glasbauch_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 30,
+      "sha256": "4573242380d252c57ece33203029667817edd94bf2682422ed4dd858a3a97bc6"
+    },
+    {
+      "file": "animations/monster200/nm200_glasbauch_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "0f1d1b0ef9e4662ee94651f21e3ef7c1fdbab8e681746d85ff7249b36721f365"
+    },
+    {
+      "file": "battle/nm200_glasbauch.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 32,
+      "sha256": "c9ff349051a3426779929d06c717ab689612e5ea5667516d9984fad026e2f242"
+    },
+    {
+      "file": "portraits/monster200/nm200_glasbauch.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "bb4e6f2ea006708e952f04db100150e910b6e3837c57dbf8d892f0c3b249ca6d"
+    },
+    {
+      "file": "characters/monster200/nm200_glasbauch_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 28,
+      "sha256": "34e39ef33b67f36283b1aafb0e73657b700fc963b571e98b7baad6a974fcfee5"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_glasbauch.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 22,
+      "sha256": "a87d204804e63f3a573295a14e5024e136f8a1cc7ef5dc73b78a74c5ab453798"
+    },
+    {
+      "file": "animations/monster200/nm200_kettenschnapper_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "86185c8a5ad2506b544b68c6e5be9dea6c87a92aa75b7ef8db7444cccafb31bb"
+    },
+    {
+      "file": "animations/monster200/nm200_kettenschnapper_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "65ba344a088ebf95442a1bfd080a162405d14da9be531b2576818b0ea28f3638"
+    },
+    {
+      "file": "animations/monster200/nm200_kettenschnapper_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 30,
+      "sha256": "ab365371b9370c901b9f258b865c5a7238e9cc24c90d8d798c98c6ff10ce6914"
+    },
+    {
+      "file": "animations/monster200/nm200_kettenschnapper_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 31,
+      "sha256": "65fd3fae9c69d400ff5f2ecc53a657f09b226a16bcaafd9ca6a64e8568bde0ec"
+    },
+    {
+      "file": "animations/monster200/nm200_kettenschnapper_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "c7cacb1d70aceefe3658fa56ab34893912f7ef92468a02e589ce2e7dc682eaf4"
+    },
+    {
+      "file": "battle/nm200_kettenschnapper.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 31,
+      "sha256": "916e655f655ff533b426187dc47bd2c55c3d7250231ed21825705dfc15e48c3d"
+    },
+    {
+      "file": "portraits/monster200/nm200_kettenschnapper.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "6a3a957e727207a2c2861f8aa3fa01e01fefd9ceab0f95287dfd73f37ddb7742"
+    },
+    {
+      "file": "characters/monster200/nm200_kettenschnapper_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 21,
+      "sha256": "491d6ddb5a67763e46beb79fe6a64aa2887b20947ee8a866cd041644cc1481fa"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_kettenschnapper.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "51ef8bc89af3bdafa4f08ffc3e3769496076bfa6b2f634cd09c15615c02d08c8"
+    },
+    {
+      "file": "animations/monster200/nm200_schlackenkoloss_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "05794c6e23786bffaf879f7d13c7476de10fc797eaecd4e1ebd0b346b2f1de59"
+    },
+    {
+      "file": "animations/monster200/nm200_schlackenkoloss_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 30,
+      "sha256": "b8d62fc88c7ab43055cd01d7c76079cef78ecfc5db180daf98fe5a1228a998a9"
+    },
+    {
+      "file": "animations/monster200/nm200_schlackenkoloss_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 30,
+      "sha256": "334c9c257280f0dfb3625ae56ba0563ef1e391f81847da0691df37ef3c84afe1"
+    },
+    {
+      "file": "animations/monster200/nm200_schlackenkoloss_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 30,
+      "sha256": "7ade57b7e542de99087b4fcd4a055502c6e379f2a009e0529a2d75fee36afdf9"
+    },
+    {
+      "file": "animations/monster200/nm200_schlackenkoloss_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "44876a2b262e3d5a5d1f1370659a2d0f94697350f3a48f96e5c217cab49b9437"
+    },
+    {
+      "file": "battle/nm200_schlackenkoloss.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 30,
+      "sha256": "cafc2927f47ff534dca19cb62086841e7a59c9e8f368232f404da1898e16b8dd"
+    },
+    {
+      "file": "portraits/monster200/nm200_schlackenkoloss.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "5304990b075f60aee89091beeb8822208f0477fb0639c6a34836ff8b739e2213"
+    },
+    {
+      "file": "characters/monster200/nm200_schlackenkoloss_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 24,
+      "sha256": "f512d19244009decf7dbbf17fa7e23ccb85739da40cdf813b83bcf29467cc542"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_schlackenkoloss.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 20,
+      "sha256": "d96d9740df0f68650bb4cf92fdcc723664007248a60c6158bc1acddb186d04f6"
+    },
+    {
+      "file": "animations/monster200/nm200_moorlauerer_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "4dc2c6ff5ce6aa4a954721c3ad8b0ef7c6eac1ea9785e5bf6bfd83d9a765111e"
+    },
+    {
+      "file": "animations/monster200/nm200_moorlauerer_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "c4f3273f8dcebbee5d74c5ec664121cda2008f6a801577582bc4ba7995d95739"
+    },
+    {
+      "file": "animations/monster200/nm200_moorlauerer_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "5f5ca8aef891cbce4cb3f1f5a5cc266ef3a8368a0375969922ca9a8425cf2d82"
+    },
+    {
+      "file": "animations/monster200/nm200_moorlauerer_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "f94a85a6ccf874bdcf9e9b6b26f3d29c614e4fe738ec036e85a4752275d85ba7"
+    },
+    {
+      "file": "animations/monster200/nm200_moorlauerer_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "6854b09e11fa87fb15dc543d50aaed3bb21e7f23c94a84b2a99ea2948e3a495f"
+    },
+    {
+      "file": "battle/nm200_moorlauerer.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 26,
+      "sha256": "715817585b5d405b7dd42c32829abdd0bcea5043d5eca1da47d0dd442029e3af"
+    },
+    {
+      "file": "portraits/monster200/nm200_moorlauerer.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 16,
+      "sha256": "626936bed6feb106516a23ba66f74c783c3da5c3db2ed3551215f8aab17a1349"
+    },
+    {
+      "file": "characters/monster200/nm200_moorlauerer_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 14,
+      "sha256": "847f252ee6753770e930ce00d4a70cb7f1557a581eac172cf3ba3fcc787aa00a"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_moorlauerer.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 16,
+      "sha256": "7f03433c84f6fb52cb8f8015c6ba46273cf2537cee461c7d8bb532daa235717d"
+    },
+    {
+      "file": "animations/monster200/nm200_torfkrabbe_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 20,
+      "sha256": "d5c3a30dbc58961488f4ef25212375c033dad8849624d54d72867498e76be4f6"
+    },
+    {
+      "file": "animations/monster200/nm200_torfkrabbe_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "c615e043d02c8b7ffa5150196bbe023ee42913bc93bd5d8f7606fe169e9b02ab"
+    },
+    {
+      "file": "animations/monster200/nm200_torfkrabbe_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 19,
+      "sha256": "e34eddfc7eb91d273abe42b3be5725d38a844c3c4e64fda85a784294f59084ad"
+    },
+    {
+      "file": "animations/monster200/nm200_torfkrabbe_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 18,
+      "sha256": "c31dc226aafe35711584164f24a6b4bc98f9ac11ea0929301b54e2c595a5cdf1"
+    },
+    {
+      "file": "animations/monster200/nm200_torfkrabbe_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 20,
+      "sha256": "5520ace189fee41c176d222bec8005dd76e027098231aaa913645fca67f82f32"
+    },
+    {
+      "file": "battle/nm200_torfkrabbe.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 23,
+      "sha256": "9adbae23f2cd00e3ebe2538a1d3355a7686157d811bb45510c8059e3b4466b3d"
+    },
+    {
+      "file": "portraits/monster200/nm200_torfkrabbe.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 14,
+      "sha256": "7c87f356ae10418b93179cbb5d9551a7b08eb09ccccae8fc8566c69839cb584e"
+    },
+    {
+      "file": "characters/monster200/nm200_torfkrabbe_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 12,
+      "sha256": "2b49bc9e069a267f59197266168b681d0542bd0f98d1e5d8eb859c4eee33bdf8"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_torfkrabbe.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 14,
+      "sha256": "2a8b21d610ca84ad00f2f2dc9faeaab797943855dc0d59b673b69d9331765f7a"
+    },
+    {
+      "file": "animations/monster200/nm200_schilfhexe_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "def78705593acb316e607957b3b60866b75a0f75b3904cde3fdce24ded2fa84b"
+    },
+    {
+      "file": "animations/monster200/nm200_schilfhexe_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "5ff2d9dd19ec5b6f6d1ceb09232602bbe4f2c34c3e9552e1231e8ba50be9bac7"
+    },
+    {
+      "file": "animations/monster200/nm200_schilfhexe_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "c29b8782beb8423b488dab5595d6b9d69bae040848b3bc4af053ecfef0858d9e"
+    },
+    {
+      "file": "animations/monster200/nm200_schilfhexe_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "694420629cc08ef625e3114b33941bd6e0aee92340b9ec5050678e4b8e33340d"
+    },
+    {
+      "file": "animations/monster200/nm200_schilfhexe_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "1540370d20885db43dfb41e9ef2d89aa2a286011a050aa0c559bb6c1d1c1efb7"
+    },
+    {
+      "file": "battle/nm200_schilfhexe.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 26,
+      "sha256": "5a1a09b73cd87497d4285a36f8c9b158569643f92c47c820ee40092e9d2caa2f"
+    },
+    {
+      "file": "portraits/monster200/nm200_schilfhexe.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 18,
+      "sha256": "7aa5696b489b4a8cfdfbd6d09ade9de245643f38c581e570ab58e0533f97c144"
+    },
+    {
+      "file": "characters/monster200/nm200_schilfhexe_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 18,
+      "sha256": "00b3e873900f7919a505c58386d6fb7eab1e8da0f8a661c50db8d8642649170a"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_schilfhexe.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 16,
+      "sha256": "647ef4a360ba3047ce9121a05c871b7159c55690631454ba8c99c37134528859"
+    },
+    {
+      "file": "animations/monster200/nm200_pilztraeger_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "703b8f4c65794bd6c7775a6a71d63592cd6e4cd18d31187cc12200eba919b8f8"
+    },
+    {
+      "file": "animations/monster200/nm200_pilztraeger_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "7b46d3a64f44c81444860b1d2d70effae4646074e3521960145d617e1936760c"
+    },
+    {
+      "file": "animations/monster200/nm200_pilztraeger_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "4b1072545df5d03ff9116967cd06f830853184d7b2e86d6617a641bdfeb92489"
+    },
+    {
+      "file": "animations/monster200/nm200_pilztraeger_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "5b5c25220575d0afe493d39d36e3394cca825d68647a91f35d1339ae3fb421ba"
+    },
+    {
+      "file": "animations/monster200/nm200_pilztraeger_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "14402644a31f4e733f9ec8012732f41a39c7780140faa0d220223506e215cd66"
+    },
+    {
+      "file": "battle/nm200_pilztraeger.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 24,
+      "sha256": "9d142f24f010947bf06c900abf17503048f153c1cb2fb8f2bf463406cc9dd4f8"
+    },
+    {
+      "file": "portraits/monster200/nm200_pilztraeger.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 16,
+      "sha256": "421d34cc2d7932075b40e5150e9e10994bbe51db0599aa3c00ad3e012ead2dda"
+    },
+    {
+      "file": "characters/monster200/nm200_pilztraeger_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 16,
+      "sha256": "96c0289d90a3ab8bed1c1b198b5ef51ec4594522b0fd7f1b50b2032999cb9a6f"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_pilztraeger.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 15,
+      "sha256": "3315b713ae6c6ec0908c820123857c9d11de2a29217d5198d40c7e752c0934b1"
+    },
+    {
+      "file": "animations/monster200/nm200_wurzelmaul_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "d419bce03c6439899271c3b43a1a11d1b2d2eeab6b1df28e85e34abc1a6d39a7"
+    },
+    {
+      "file": "animations/monster200/nm200_wurzelmaul_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "a07ce41043e37f86544189547bc4c48619f5aeb2776d9b311204fd8678e88ae8"
+    },
+    {
+      "file": "animations/monster200/nm200_wurzelmaul_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 26,
+      "sha256": "3c7deec321ee2446dd6309e36bce9b09197f28bce2bd1a8aeb8cf14ed9c86438"
+    },
+    {
+      "file": "animations/monster200/nm200_wurzelmaul_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "ced51d19a4843394ee9e3e6551d5dcb9778fe497d77a7e969cedcbcd624a88f9"
+    },
+    {
+      "file": "animations/monster200/nm200_wurzelmaul_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "7e1c9d2c465adecd2b23ce74b9a17930244c91ad7e01aaff2126ebafddd8cb09"
+    },
+    {
+      "file": "battle/nm200_wurzelmaul.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 27,
+      "sha256": "c743180f7126113e655f345a999c74fd8002bf74e5f08892c3ccc3b91d8ab3da"
+    },
+    {
+      "file": "portraits/monster200/nm200_wurzelmaul.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "30b6d6d4b96ede5d8b1c55020f042e5f9af14a3fdde5e97071834d60ccbaf4c0"
+    },
+    {
+      "file": "characters/monster200/nm200_wurzelmaul_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 19,
+      "sha256": "03cc83507645a81fa3a881ac9cabd33e5b9fbd211d917af4d343782003e6e941"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_wurzelmaul.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 21,
+      "sha256": "bc625ea63733d657562ca05af03009f95797034fc7bb4418712d414482582dd5"
+    },
+    {
+      "file": "animations/monster200/nm200_salzkriecher_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 26,
+      "sha256": "d726668f1d348fb9ddcec3c89e20f0f8159ccfb7b727b3c67debadcf425d75bd"
+    },
+    {
+      "file": "animations/monster200/nm200_salzkriecher_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "ef1c5ce59c0550c0c00dac9414ad963908d95291376fb72220b1985d10b73e8b"
+    },
+    {
+      "file": "animations/monster200/nm200_salzkriecher_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "5e098b3ebc2fe1fe0ceeb97465fca8a3469e80928d2f2a257f67bdc396ed20b4"
+    },
+    {
+      "file": "animations/monster200/nm200_salzkriecher_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "e5a19756b9b98c4ecec0b13856f77199ed84c86a0101f95b0049b453b5c7b272"
+    },
+    {
+      "file": "animations/monster200/nm200_salzkriecher_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "1fe96603ee4d2068501c24abd1035baa98c21b076c21a829c299ba168ef2fd51"
+    },
+    {
+      "file": "battle/nm200_salzkriecher.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 29,
+      "sha256": "cd39e5257fbdb3afafea0b03f2b9614c124eaf1561cc6475a9ff53c959dc1eab"
+    },
+    {
+      "file": "portraits/monster200/nm200_salzkriecher.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "dc081995b698d7c33f97897f7abbfeaaec7328400b962bf5cb63f5144b4b9998"
+    },
+    {
+      "file": "characters/monster200/nm200_salzkriecher_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 21,
+      "sha256": "9dc1121359401fc17de7d812fe30b0a734aa3043768973e2ab8c01150bda9d49"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_salzkriecher.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 20,
+      "sha256": "20eb3936c990ede3bc249e5f8eda124a3e4397fc6fc757b9b05d09c9666f5ee3"
+    },
+    {
+      "file": "animations/monster200/nm200_tangwandler_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "9fbfd8f2d8e30ecc033429d0572f9973b35e9d2a9f9aa2c3dbf82043bcf7034e"
+    },
+    {
+      "file": "animations/monster200/nm200_tangwandler_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "b1c0ad6638533770b0a860d1feac48a088e3146b763f0d711ed1e9801981d4ba"
+    },
+    {
+      "file": "animations/monster200/nm200_tangwandler_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "68436e793c31198e7804e0a0271eccd60e0eff73cc81466a608430df2bff7309"
+    },
+    {
+      "file": "animations/monster200/nm200_tangwandler_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "becf6fb10022688cbaffb46b1264483ea6496e148b7a80a1bc87173c166a61d2"
+    },
+    {
+      "file": "animations/monster200/nm200_tangwandler_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "1977943deebfb177c51f2d0873f7fbfc5c3fa47f203026adfb55f7a72a47cb0a"
+    },
+    {
+      "file": "battle/nm200_tangwandler.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 26,
+      "sha256": "8ca779aa40e1fd17052e0e062f65a55943ba42920114890282ab904ca1d0c605"
+    },
+    {
+      "file": "portraits/monster200/nm200_tangwandler.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "69ed3cbcda5ecb208188c5d93f27fc6413dbb91397aadaf6c1b72c8c5dbe5040"
+    },
+    {
+      "file": "characters/monster200/nm200_tangwandler_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 23,
+      "sha256": "aae82dd67fc0332ec2100d56841af1a8f0d213157acd681c20d9d0f716e1e5ff"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_tangwandler.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "b002d3f23a04185988be47cbbe19bd550fa9a5d0fc942f62d5374b68a4d0b9db"
+    },
+    {
+      "file": "animations/monster200/nm200_glockenqualle_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "111f39c901edf7412505ddfe60b5ba9d92b75fbf8579d2f1ac6ad2752a182b96"
+    },
+    {
+      "file": "animations/monster200/nm200_glockenqualle_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "0409cbfed33162278e4dc5185297ac1486f8b8743816b649694021951b239e8c"
+    },
+    {
+      "file": "animations/monster200/nm200_glockenqualle_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "7149307d27b7f48edc5407bd3248b601486d1afa87fe4244546e2f2fed351c06"
+    },
+    {
+      "file": "animations/monster200/nm200_glockenqualle_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "517051437905c8112d8327287f2d87c621ff4f1ba225ab961de6448e138bc32f"
+    },
+    {
+      "file": "animations/monster200/nm200_glockenqualle_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "76e373f7f2cb559334b77e7cc410fe93ad736214ff353263ffc63ff3065a09d1"
+    },
+    {
+      "file": "battle/nm200_glockenqualle.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 25,
+      "sha256": "d1284b1e9c5382f2b09c3f72da339ba32f9d7caf84f1afc5aaa12eab74bcec8a"
+    },
+    {
+      "file": "portraits/monster200/nm200_glockenqualle.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "2e395a8fc0a1fc304a58cb9e924bab47af460d45506f24a25a4528a7e730b5f4"
+    },
+    {
+      "file": "characters/monster200/nm200_glockenqualle_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 22,
+      "sha256": "a9edace3d5454cdbcff9214f7d15c5c8ecd8544fac3f51310d510dd337718a03"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_glockenqualle.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "f489e71d171e030e0c7e11d183da10197846d53f53e1a90a1fe46fdbdc847820"
+    },
+    {
+      "file": "animations/monster200/nm200_ankeraal_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "3a2e9aaee71535e17c94317c045c87d998c1a6fd7352707eb6bf3ff150b2d767"
+    },
+    {
+      "file": "animations/monster200/nm200_ankeraal_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "55032e475e3aa9f5b97d6720a4cf3c94412492953d2e40e03631cfb98af34ea1"
+    },
+    {
+      "file": "animations/monster200/nm200_ankeraal_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "fe41f76e49aa0785a871fb995d4be3d642b450e588dc3078af9657fabaac2744"
+    },
+    {
+      "file": "animations/monster200/nm200_ankeraal_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "f849211a0bc601a82e39c1be38a70a0feedc348e5b12ffa9626685583c0ace81"
+    },
+    {
+      "file": "animations/monster200/nm200_ankeraal_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "570079a8b605001b46be00f053d43558c92ae0425d829f86b9f7e5457a24a913"
+    },
+    {
+      "file": "battle/nm200_ankeraal.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 26,
+      "sha256": "af1233011189c3e37b2909a5fe0fd2fd87768dfd2cfe00fa9b3af616967a2bfc"
+    },
+    {
+      "file": "portraits/monster200/nm200_ankeraal.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "995097e7cc8b21f9c387bb2de5e6741ffe98acdd47450d2326a0a2c545e48644"
+    },
+    {
+      "file": "characters/monster200/nm200_ankeraal_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 22,
+      "sha256": "042478c54e766e4a3b2117b6cf1dcd180fbaa9daae44ffe3db8062906601163f"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_ankeraal.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 20,
+      "sha256": "7a27b1b96bbf9ef0b9f4d432260c6a80302a6e41f91b87555e4dd765e27f253d"
+    },
+    {
+      "file": "animations/monster200/nm200_muschelbrueter_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "c121c27d0c69e5d21b3521947fa635c3710379b1c59b71ff10fae3fd016228e0"
+    },
+    {
+      "file": "animations/monster200/nm200_muschelbrueter_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "420e1b9fe3cc594a51eb46de522b2f76c255ea3e6ac85c2f4435b5970a79afe0"
+    },
+    {
+      "file": "animations/monster200/nm200_muschelbrueter_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "469f2338a5b60bae26276a0f2b898e62e1eba52aa22df38d57cd634b65b37763"
+    },
+    {
+      "file": "animations/monster200/nm200_muschelbrueter_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "2dff7a69aa3180bccf23cb7b65d7aac96c3088b3b3102f52c611000e4080c02f"
+    },
+    {
+      "file": "animations/monster200/nm200_muschelbrueter_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "b6d4f315b919f24e1716266270ce1f5c6b244220ca96442b22e239219d7df9d3"
+    },
+    {
+      "file": "battle/nm200_muschelbrueter.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 29,
+      "sha256": "8dacf04c997a047c3635d40e7722dd040cfeed628757a0c617f2c758ad05c39a"
+    },
+    {
+      "file": "portraits/monster200/nm200_muschelbrueter.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "8f185062eaae3fcaed3adf79d1da659016cc9190e7a2810dfb7036bead6eecf2"
+    },
+    {
+      "file": "characters/monster200/nm200_muschelbrueter_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 25,
+      "sha256": "3d301c119958e56402bf54941d2924cb44f52d85bb201a4e2be6b2b4c85a96d5"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_muschelbrueter.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 23,
+      "sha256": "b508e45320288bbc0e9d783782b8d975e2ebc0d8a289dddc2339faa926b4594c"
+    },
+    {
+      "file": "animations/monster200/nm200_fadenwolf_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "d9c1ce194564aad48490f7ca81cc18726065292cd934efed876614ffc5a0fcb0"
+    },
+    {
+      "file": "animations/monster200/nm200_fadenwolf_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "721077015281979eb73bd68752eb4263c9d0843f781aedcac75d203265102fd9"
+    },
+    {
+      "file": "animations/monster200/nm200_fadenwolf_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "6460a813a6bcf76fe5a7b07dd33f98e05e1b9999d28e83803746d6875cdf7c82"
+    },
+    {
+      "file": "animations/monster200/nm200_fadenwolf_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "144f2a9ebf302a888b78df1ef29b09fd3143119d4bf8fe55dfae830dbd2121c6"
+    },
+    {
+      "file": "animations/monster200/nm200_fadenwolf_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "23935f89348347bbd6cce8058a519d1d2219f2ff5727a4d516e951537968a903"
+    },
+    {
+      "file": "battle/nm200_fadenwolf.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 24,
+      "sha256": "19999b1232af7ebd8f3ce23ae6158a38eaf1e6940d3a2a69528ae5b395722f00"
+    },
+    {
+      "file": "portraits/monster200/nm200_fadenwolf.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "2b96b6b62acfbfd56540bfa4ea17d73bdcebd9266ee804f7202eb7bcb6ebdcb7"
+    },
+    {
+      "file": "characters/monster200/nm200_fadenwolf_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 20,
+      "sha256": "98f9c6674c5b636611112f55058531c4b3541050a71d0c1f3ad2e1c2bb999557"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_fadenwolf.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 21,
+      "sha256": "3fa5d5a717760de1eaf17d7e46f786fadebbee627cc1c76ea4e900d3ce531c22"
+    },
+    {
+      "file": "animations/monster200/nm200_porzellanschreier_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "cb81db73e0971edf247f19626e138aa03b7167e612097d0b3b64af6c28de521b"
+    },
+    {
+      "file": "animations/monster200/nm200_porzellanschreier_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "9b81c82041bf9933d9fedd14904cf7a5d377e95d0a899de10c129cf7856bf9a7"
+    },
+    {
+      "file": "animations/monster200/nm200_porzellanschreier_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "04cd6649fa2a758e6ea070c39a055f4e3547d8838140cc49594b182580a7d9c2"
+    },
+    {
+      "file": "animations/monster200/nm200_porzellanschreier_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "b11f663e4b63340e549d545da7b83333a0b6c99841b0dfc5c101cfdd40670b6c"
+    },
+    {
+      "file": "animations/monster200/nm200_porzellanschreier_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "42654b1c11ce63bf0093e0bae45205c9ed4715a16243ae358e47d86ee611c9be"
+    },
+    {
+      "file": "battle/nm200_porzellanschreier.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 24,
+      "sha256": "e9c536ae6523cbfffa96c7963654b1bbf3d197bc3b7e72bf822f31133dc7222f"
+    },
+    {
+      "file": "portraits/monster200/nm200_porzellanschreier.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "d14a0c69421cdfbfc76bab693b302c2aa71048241402285925a876adc73120a5"
+    },
+    {
+      "file": "characters/monster200/nm200_porzellanschreier_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 22,
+      "sha256": "62e9212969c54d9dd0168aee0a2d8d031ebd7f46263415f9abfe9ce6f295e55f"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_porzellanschreier.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 21,
+      "sha256": "3c69762ecaa490d86ebd4b76c4a7a29a720f21b05acef0e4d3e28dd31a633660"
+    },
+    {
+      "file": "animations/monster200/nm200_siegelmotte_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 26,
+      "sha256": "ca5f4ff833927b1a2740730476420a1eca1825b279cfd2aebc36cbf6eea856f7"
+    },
+    {
+      "file": "animations/monster200/nm200_siegelmotte_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "d9e48a6b5fde992bdd6968157646a076cd64bbd93c4f32a34b84b43edae82419"
+    },
+    {
+      "file": "animations/monster200/nm200_siegelmotte_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "d94ea9867448171958d508588ede00ad42db20636b94e5d10eaa936cb11957f7"
+    },
+    {
+      "file": "animations/monster200/nm200_siegelmotte_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 26,
+      "sha256": "532189e3c2c5a5360940564673fbd0cde13f3ce5067da81afddb01d78539a5f0"
+    },
+    {
+      "file": "animations/monster200/nm200_siegelmotte_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 26,
+      "sha256": "6a5f40859a95333b94d6178af415a96938033090f2b4bb35c0da87650e0b1509"
+    },
+    {
+      "file": "battle/nm200_siegelmotte.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 28,
+      "sha256": "50b116aa789b30065c798f97b4472beaa4dafd8c8aa5b7b87e26a2e6e04ed4f8"
+    },
+    {
+      "file": "portraits/monster200/nm200_siegelmotte.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "fcb3f311a44c57fbcb9bd17f68808371d3add4c4acffd30adf55abc31e53b9ef"
+    },
+    {
+      "file": "characters/monster200/nm200_siegelmotte_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 20,
+      "sha256": "4d1d2d723c6b579bb3779ba74b09c4fbc152b7edbbedbe2b7caab6311a433c25"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_siegelmotte.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "662c1b9a6f1105ebe0e259913e10440a10fa91bdbdff3d1401aa287adc07205f"
+    },
+    {
+      "file": "animations/monster200/nm200_schattenmarder_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "c1f4440fd13bb8124684aa053b19a2c0f06f5ea2d6d60287a48e0071f876a627"
+    },
+    {
+      "file": "animations/monster200/nm200_schattenmarder_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "9a3df9d3a60fba814044a13a29016cc93877eb23a18d2cce51391e23969cc4b8"
+    },
+    {
+      "file": "animations/monster200/nm200_schattenmarder_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "1102d0f07b07d712222da6566037fb458abea12f53eac6a20aa0698ef8bff803"
+    },
+    {
+      "file": "animations/monster200/nm200_schattenmarder_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 22,
+      "sha256": "f34f0b367bab97253caa69e39c33e0192234f1ac7dd49c9af6ecf7f8c5eb26b3"
+    },
+    {
+      "file": "animations/monster200/nm200_schattenmarder_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "2690c327556bd5eb2972f48e4922331d22d0a3cd3d55af12db0354a215de3f2b"
+    },
+    {
+      "file": "battle/nm200_schattenmarder.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 24,
+      "sha256": "109781eaa7da3ea5b2d7b2e2279640a649faefe13057acf3eef40fbe24167eee"
+    },
+    {
+      "file": "portraits/monster200/nm200_schattenmarder.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 19,
+      "sha256": "44163e41f7ddf20cb01be5fabbc01bdadceaa92f92e8d16b425c6ec5644c2a1a"
+    },
+    {
+      "file": "characters/monster200/nm200_schattenmarder_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 15,
+      "sha256": "3b7aaa22f026c2851989fbc8f3e4c5a7d109e1ae883b8f7410dbfad83604ac5c"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_schattenmarder.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 15,
+      "sha256": "90ef84c2e932dd383222c65626ee4d22600c5086656ae6539e94a7799f06096d"
+    },
+    {
+      "file": "animations/monster200/nm200_pendelspinner_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "4486be3cacc33aec6463913c21b282542ce71a2bf8d65376f2911f163d9674c6"
+    },
+    {
+      "file": "animations/monster200/nm200_pendelspinner_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "de2370cea602cbbb397e55a9ec193739b5e9b04fb948d7997f0112fc7d567044"
+    },
+    {
+      "file": "animations/monster200/nm200_pendelspinner_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 30,
+      "sha256": "c53e2c7dcaadd442fad3177f13bad2848eda57982b19f7fdac49a5b88b93a1b9"
+    },
+    {
+      "file": "animations/monster200/nm200_pendelspinner_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 31,
+      "sha256": "393f42c504451665aee472d37777513c934791d45eed400fd786e7d2ee1d7f64"
+    },
+    {
+      "file": "animations/monster200/nm200_pendelspinner_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "a5c5f16132bcb18e5c6f913d1af58c11f0082fdbfb98378d9da1a8f581e442ed"
+    },
+    {
+      "file": "battle/nm200_pendelspinner.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 31,
+      "sha256": "627f83c80d9af5d45c7719b2f9648e18d231d3327411becbe085eda6e50684c4"
+    },
+    {
+      "file": "portraits/monster200/nm200_pendelspinner.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "f9719fad7aaa37454661ff85c788165c54c1d8f6e9b7a2490be2b22c460c4d40"
+    },
+    {
+      "file": "characters/monster200/nm200_pendelspinner_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 22,
+      "sha256": "e1a903d5fa764f7ac3e77229f667a82c9e9253668283bd327c7b67b2a51f79b3"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_pendelspinner.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "c63b0d2768a9c7f92009f08db9b11da122556d3d306cf28b57cb7844cefed9d2"
+    },
+    {
+      "file": "animations/monster200/nm200_gruftkauz_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "1d7fb3e4139515d194fdbba7956274a4ed1cc968dbbb91a0c0f25ed5a7a16e49"
+    },
+    {
+      "file": "animations/monster200/nm200_gruftkauz_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "be762e8c7d205289a17856e7b9cc2496b412ea91ccaf295beead27339c8b2cfb"
+    },
+    {
+      "file": "animations/monster200/nm200_gruftkauz_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "a8e5e1c0a266b47e7abc2a350283f2f84ac7ed0dea8467cbde69ae82ba73e430"
+    },
+    {
+      "file": "animations/monster200/nm200_gruftkauz_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "3b0df2d614e56119dbb318c624666f7aa050247fc1902ad6f7f8854cd8a42e0f"
+    },
+    {
+      "file": "animations/monster200/nm200_gruftkauz_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 23,
+      "sha256": "7255549a28c508eacafaef01066109cb497fbb8781efc943ac07d58b0b98677f"
+    },
+    {
+      "file": "battle/nm200_gruftkauz.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 24,
+      "sha256": "b90773dc4cb2ec1de16d180a4b2b550b800c5087388f453936d715ed455ab3e2"
+    },
+    {
+      "file": "portraits/monster200/nm200_gruftkauz.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 21,
+      "sha256": "ab7eeac1e0ccc576d9e3651e74d96084d358eb0b9a08606e3880355334f903ed"
+    },
+    {
+      "file": "characters/monster200/nm200_gruftkauz_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 21,
+      "sha256": "60512b4de71de724d5079d8a330a990a25cedef859fa41aa4bc94fa025d38f3e"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_gruftkauz.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 19,
+      "sha256": "409bb93428114e8c376247d9e88ff348a0c9c6a2ad34d75ff1426cfe2678595f"
+    },
+    {
+      "file": "animations/monster200/nm200_aschenhirsch_idle.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 25,
+      "sha256": "6ea4cb89ff03b9993da618a588032cdc1f8d4ba1fb26717cda967e1bc75b4683"
+    },
+    {
+      "file": "animations/monster200/nm200_aschenhirsch_attack1.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 27,
+      "sha256": "746c862f7eb698a4325e8880a7195148067fa6af6634db951978c1a2726e4827"
+    },
+    {
+      "file": "animations/monster200/nm200_aschenhirsch_attack2.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 29,
+      "sha256": "6a10c1349ee3e3079715f8dea7b813a36a4c48a074c2b3e9d8ac865fc3bac408"
+    },
+    {
+      "file": "animations/monster200/nm200_aschenhirsch_hurt.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 28,
+      "sha256": "05fe7b7bf10f3edfdf2ac90bacf698d20f624e8691daa3da4cbe048085b5d0d7"
+    },
+    {
+      "file": "animations/monster200/nm200_aschenhirsch_defeated.png",
+      "width": 384,
+      "height": 64,
+      "visibleColors": 26,
+      "sha256": "250aa0df70d158e6c389c1255f85903c68ca97509de3d9a57ff9e625235513b1"
+    },
+    {
+      "file": "battle/nm200_aschenhirsch.png",
+      "width": 384,
+      "height": 320,
+      "visibleColors": 30,
+      "sha256": "3164a933188725f1b3fa8a96386519c6b9f309d806d080f35f95922b0152b851"
+    },
+    {
+      "file": "portraits/monster200/nm200_aschenhirsch.png",
+      "width": 64,
+      "height": 64,
+      "visibleColors": 24,
+      "sha256": "fbec7a4eebd856c88e8bf9412f4ac238fcb72b0b9e5e881f2912f4e51a05f39d"
+    },
+    {
+      "file": "characters/monster200/nm200_aschenhirsch_stand.png",
+      "width": 32,
+      "height": 48,
+      "visibleColors": 23,
+      "sha256": "0ca5c28ae7c6dbb9cbe47106f148ff42be875feb225c4e8db666df9b72714944"
+    },
+    {
+      "file": "ui/heads/monster200/nm200_aschenhirsch.png",
+      "width": 24,
+      "height": 24,
+      "visibleColors": 20,
+      "sha256": "74c2ede2d9537dd990c238e9927f0fc91675db19d2372a0ee187b496f10feb9a"
+    },
+    {
+      "file": "ui/monster200/nm200_heads_atlas.png",
+      "width": 528,
+      "height": 24,
+      "visibleColors": 31,
+      "sha256": "96a0aa719029d0761c115df3c26c40867a416db6a269e8077ce6e77b0e0cecda"
+    },
+    {
+      "file": "ui/monster200/nm200_portraits_atlas.png",
+      "width": 1408,
+      "height": 64,
+      "visibleColors": 31,
+      "sha256": "84137c2b0314621e4f69eb70ae1e31b34bc00d565cecbeb47fab195b7a5190e9"
+    }
+  ],
+  "animationChecks": [
+    {
+      "asset": "nm200_russschlund_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_russschlund_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_russschlund_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_russschlund_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_russschlund_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_russschlund",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_russschlund",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_russschlund",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_russschlund",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_russschlund",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_nietenschrecke_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_nietenschrecke_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_nietenschrecke_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_nietenschrecke_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_nietenschrecke_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_nietenschrecke",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_nietenschrecke",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_nietenschrecke",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_nietenschrecke",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_nietenschrecke",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glasbauch_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glasbauch_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glasbauch_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glasbauch_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glasbauch_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glasbauch",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glasbauch",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glasbauch",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glasbauch",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glasbauch",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_kettenschnapper_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_kettenschnapper_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_kettenschnapper_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_kettenschnapper_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_kettenschnapper_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_kettenschnapper",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_kettenschnapper",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_kettenschnapper",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_kettenschnapper",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_kettenschnapper",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schlackenkoloss_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schlackenkoloss_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schlackenkoloss_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schlackenkoloss_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schlackenkoloss_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schlackenkoloss",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schlackenkoloss",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schlackenkoloss",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schlackenkoloss",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schlackenkoloss",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_moorlauerer_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_moorlauerer_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_moorlauerer_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_moorlauerer_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_moorlauerer_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_moorlauerer",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_moorlauerer",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_moorlauerer",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_moorlauerer",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_moorlauerer",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_torfkrabbe_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_torfkrabbe_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_torfkrabbe_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_torfkrabbe_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_torfkrabbe_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_torfkrabbe",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_torfkrabbe",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_torfkrabbe",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_torfkrabbe",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_torfkrabbe",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schilfhexe_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schilfhexe_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schilfhexe_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schilfhexe_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schilfhexe_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schilfhexe",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schilfhexe",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schilfhexe",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schilfhexe",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schilfhexe",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pilztraeger_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pilztraeger_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pilztraeger_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pilztraeger_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pilztraeger_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pilztraeger",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pilztraeger",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pilztraeger",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pilztraeger",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pilztraeger",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_wurzelmaul_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_wurzelmaul_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_wurzelmaul_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_wurzelmaul_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_wurzelmaul_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_wurzelmaul",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_wurzelmaul",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_wurzelmaul",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_wurzelmaul",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_wurzelmaul",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_salzkriecher_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_salzkriecher_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_salzkriecher_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_salzkriecher_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_salzkriecher_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_salzkriecher",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_salzkriecher",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_salzkriecher",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_salzkriecher",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_salzkriecher",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_tangwandler_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_tangwandler_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_tangwandler_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_tangwandler_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_tangwandler_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_tangwandler",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_tangwandler",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_tangwandler",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_tangwandler",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_tangwandler",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glockenqualle_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glockenqualle_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glockenqualle_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glockenqualle_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glockenqualle_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glockenqualle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_glockenqualle",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glockenqualle",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glockenqualle",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_glockenqualle",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_ankeraal_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_ankeraal_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_ankeraal_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_ankeraal_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_ankeraal_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_ankeraal",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_ankeraal",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_ankeraal",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_ankeraal",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_ankeraal",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_muschelbrueter_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_muschelbrueter_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_muschelbrueter_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_muschelbrueter_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_muschelbrueter_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_muschelbrueter",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_muschelbrueter",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_muschelbrueter",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_muschelbrueter",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_muschelbrueter",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_fadenwolf_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_fadenwolf_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_fadenwolf_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_fadenwolf_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_fadenwolf_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_fadenwolf",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_fadenwolf",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_fadenwolf",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_fadenwolf",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_fadenwolf",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_porzellanschreier_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_porzellanschreier_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_porzellanschreier_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_porzellanschreier_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_porzellanschreier_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_porzellanschreier",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_porzellanschreier",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_porzellanschreier",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_porzellanschreier",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_porzellanschreier",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_siegelmotte_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_siegelmotte_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_siegelmotte_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_siegelmotte_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_siegelmotte_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_siegelmotte",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_siegelmotte",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_siegelmotte",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_siegelmotte",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_siegelmotte",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schattenmarder_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schattenmarder_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schattenmarder_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schattenmarder_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schattenmarder_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schattenmarder",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_schattenmarder",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schattenmarder",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schattenmarder",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_schattenmarder",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pendelspinner_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pendelspinner_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pendelspinner_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pendelspinner_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pendelspinner_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pendelspinner",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_pendelspinner",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pendelspinner",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pendelspinner",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_pendelspinner",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_gruftkauz_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_gruftkauz_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_gruftkauz_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_gruftkauz_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_gruftkauz_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_gruftkauz",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_gruftkauz",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_gruftkauz",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_gruftkauz",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_gruftkauz",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_aschenhirsch_idle",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_aschenhirsch_attack1",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_aschenhirsch_attack2",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_aschenhirsch_hurt",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_aschenhirsch_defeated",
+      "animation": "defeated",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_aschenhirsch",
+      "animation": "idle",
+      "distinctPoses": 4
+    },
+    {
+      "asset": "nm200_aschenhirsch",
+      "animation": "attack1",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_aschenhirsch",
+      "animation": "attack2",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_aschenhirsch",
+      "animation": "hurt",
+      "distinctPoses": 5
+    },
+    {
+      "asset": "nm200_aschenhirsch",
+      "animation": "defeated",
+      "distinctPoses": 4
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+{
+  "tool": "built-in image_gen",
+  "selectedBattle": "battle-source-v4.png",
+  "sources": [
+    {
+      "file": "battle-source-v4.png",
+      "sha256": "1c7e129cc362119391ba7b3e3296cafc8d7a79eed25590402d15ab12842dccf5",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "characters-source.png",
+      "sha256": "96758db135c049f7013b5379b1f335820c2f22ea48533cf710fb1f3b02b9c449",
+      "size": [
+        916,
+        1717
+      ]
+    },
+    {
+      "file": "icon-source.png",
+      "sha256": "3d5b04697f5f9e3ad95d29dda2d3d0876ae807a3569b4c4dd5ece37c47a18050",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "key-source.png",
+      "sha256": "bb7787e08ff9a3a24e842e8edb6706247b549c42b13c1fb83f4e351a5e88a6ed",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "paletteSource": "battle/hg_battle_laterne_s3.png, all 32 visible reference colors",
+  "palette": [
+    "#1a1c2c",
+    "#40312e",
+    "#31313c",
+    "#22232f",
+    "#503e37",
+    "#282b35",
+    "#393944",
+    "#45434b",
+    "#604a3d",
+    "#71574a",
+    "#302823",
+    "#836550",
+    "#92683b",
+    "#96765a",
+    "#ee912e",
+    "#ad8a68",
+    "#53505a",
+    "#f4aa43",
+    "#6b4a30",
+    "#e36e2a",
+    "#f8e3a8",
+    "#f5c15f",
+    "#c5a27c",
+    "#ca5325",
+    "#f5d384",
+    "#a74225",
+    "#7e3629",
+    "#67616a",
+    "#82787a",
+    "#d5b68f",
+    "#ebcd8d",
+    "#bbae95"
+  ],
+  "resampling": "ImageMagick point/nearest-neighbour; no artistically drawn geometry added",
+  "alphaThreshold": 128,
+  "battleScaleXY": [
+    0.4868421052631579,
+    0.4696969696969697
+  ],
+  "battleCrops": [
+    {
+      "frame": 0,
+      "sourceBox": [
+        29,
+        5,
+        181,
+        203
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 1,
+      "sourceBox": [
+        237,
+        5,
+        390,
+        204
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 2,
+      "sourceBox": [
+        447,
+        5,
+        599,
+        204
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 3,
+      "sourceBox": [
+        656,
+        5,
+        808,
+        204
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 4,
+      "sourceBox": [
+        865,
+        5,
+        1017,
+        204
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 5,
+      "sourceBox": [
+        1074,
+        5,
+        1226,
+        203
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 6,
+      "sourceBox": [
+        29,
+        215,
+        181,
+        413
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 7,
+      "sourceBox": [
+        237,
+        215,
+        390,
+        413
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 8,
+      "sourceBox": [
+        447,
+        214,
+        599,
+        413
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 9,
+      "sourceBox": [
+        656,
+        214,
+        807,
+        413
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 10,
+      "sourceBox": [
+        865,
+        214,
+        1025,
+        413
+      ],
+      "exportSize": [
+        78,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 11,
+      "sourceBox": [
+        1074,
+        214,
+        1226,
+        413
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 12,
+      "sourceBox": [
+        28,
+        423,
+        181,
+        622
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 13,
+      "sourceBox": [
+        236,
+        423,
+        389,
+        622
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        10,
+        2
+      ]
+    },
+    {
+      "frame": 14,
+      "sourceBox": [
+        446,
+        423,
+        602,
+        622
+      ],
+      "exportSize": [
+        76,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 15,
+      "sourceBox": [
+        655,
+        423,
+        836,
+        622
+      ],
+      "exportSize": [
+        88,
+        93
+      ],
+      "offset": [
+        7,
+        2
+      ]
+    },
+    {
+      "frame": 16,
+      "sourceBox": [
+        836,
+        423,
+        1025,
+        622
+      ],
+      "exportSize": [
+        92,
+        93
+      ],
+      "offset": [
+        1,
+        2
+      ]
+    },
+    {
+      "frame": 17,
+      "sourceBox": [
+        1074,
+        423,
+        1226,
+        622
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 18,
+      "sourceBox": [
+        39,
+        632,
+        173,
+        831
+      ],
+      "exportSize": [
+        65,
+        93
+      ],
+      "offset": [
+        16,
+        2
+      ]
+    },
+    {
+      "frame": 19,
+      "sourceBox": [
+        266,
+        634,
+        366,
+        831
+      ],
+      "exportSize": [
+        49,
+        93
+      ],
+      "offset": [
+        25,
+        2
+      ]
+    },
+    {
+      "frame": 20,
+      "sourceBox": [
+        498,
+        720,
+        547,
+        831
+      ],
+      "exportSize": [
+        24,
+        52
+      ],
+      "offset": [
+        36,
+        43
+      ]
+    },
+    {
+      "frame": 21,
+      "sourceBox": [
+        707,
+        722,
+        755,
+        830
+      ],
+      "exportSize": [
+        23,
+        51
+      ],
+      "offset": [
+        36,
+        44
+      ]
+    },
+    {
+      "frame": 22,
+      "sourceBox": [
+        846,
+        630,
+        1036,
+        831
+      ],
+      "exportSize": [
+        92,
+        94
+      ],
+      "offset": [
+        2,
+        1
+      ]
+    },
+    {
+      "frame": 23,
+      "sourceBox": [
+        1062,
+        630,
+        1242,
+        831
+      ],
+      "exportSize": [
+        88,
+        94
+      ],
+      "offset": [
+        5,
+        1
+      ]
+    },
+    {
+      "frame": 24,
+      "sourceBox": [
+        28,
+        842,
+        181,
+        1040
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 25,
+      "sourceBox": [
+        236,
+        841,
+        383,
+        1040
+      ],
+      "exportSize": [
+        72,
+        93
+      ],
+      "offset": [
+        10,
+        2
+      ]
+    },
+    {
+      "frame": 26,
+      "sourceBox": [
+        443,
+        841,
+        595,
+        1040
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        9,
+        2
+      ]
+    },
+    {
+      "frame": 27,
+      "sourceBox": [
+        656,
+        842,
+        804,
+        1040
+      ],
+      "exportSize": [
+        72,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 28,
+      "sourceBox": [
+        865,
+        842,
+        1016,
+        1040
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 29,
+      "sourceBox": [
+        1074,
+        842,
+        1226,
+        1040
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 30,
+      "sourceBox": [
+        28,
+        1051,
+        181,
+        1249
+      ],
+      "exportSize": [
+        74,
+        93
+      ],
+      "offset": [
+        11,
+        2
+      ]
+    },
+    {
+      "frame": 31,
+      "sourceBox": [
+        237,
+        1053,
+        391,
+        1248
+      ],
+      "exportSize": [
+        75,
+        92
+      ],
+      "offset": [
+        11,
+        3
+      ]
+    },
+    {
+      "frame": 32,
+      "sourceBox": [
+        445,
+        1055,
+        601,
+        1247
+      ],
+      "exportSize": [
+        76,
+        90
+      ],
+      "offset": [
+        10,
+        5
+      ]
+    },
+    {
+      "frame": 33,
+      "sourceBox": [
+        653,
+        1078,
+        810,
+        1247
+      ],
+      "exportSize": [
+        76,
+        79
+      ],
+      "offset": [
+        10,
+        16
+      ]
+    },
+    {
+      "frame": 34,
+      "sourceBox": [
+        879,
+        1128,
+        998,
+        1247
+      ],
+      "exportSize": [
+        58,
+        56
+      ],
+      "offset": [
+        18,
+        39
+      ]
+    },
+    {
+      "frame": 35,
+      "sourceBox": [
+        1090,
+        1146,
+        1204,
+        1247
+      ],
+      "exportSize": [
+        56,
+        47
+      ],
+      "offset": [
+        19,
+        48
+      ]
+    }
+  ],
+  "characterCrops": [
+    {
+      "frame": 0,
+      "sourceBox": [
+        14,
+        23,
+        221,
+        355
+      ],
+      "exportSize": [
+        28,
+        45
+      ],
+      "offset": [
+        2,
+        2
+      ]
+    },
+    {
+      "frame": 1,
+      "sourceBox": [
+        240,
+        20,
+        449,
+        355
+      ],
+      "exportSize": [
+        29,
+        46
+      ],
+      "offset": [
+        1,
+        1
+      ]
+    },
+    {
+      "frame": 2,
+      "sourceBox": [
+        467,
+        18,
+        678,
+        355
+      ],
+      "exportSize": [
+        29,
+        46
+      ],
+      "offset": [
+        1,
+        1
+      ]
+    },
+    {
+      "frame": 3,
+      "sourceBox": [
+        694,
+        23,
+        902,
+        355
+      ],
+      "exportSize": [
+        28,
+        45
+      ],
+      "offset": [
+        2,
+        2
+      ]
+    },
+    {
+      "frame": 4,
+      "sourceBox": [
+        56,
+        387,
+        209,
+        755
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 5,
+      "sourceBox": [
+        284,
+        385,
+        437,
+        755
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 6,
+      "sourceBox": [
+        512,
+        385,
+        666,
+        755
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 7,
+      "sourceBox": [
+        740,
+        386,
+        890,
+        755
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 8,
+      "sourceBox": [
+        20,
+        787,
+        174,
+        1151
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 9,
+      "sourceBox": [
+        248,
+        786,
+        403,
+        1151
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 10,
+      "sourceBox": [
+        476,
+        785,
+        631,
+        1151
+      ],
+      "exportSize": [
+        19,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 11,
+      "sourceBox": [
+        703,
+        787,
+        859,
+        1151
+      ],
+      "exportSize": [
+        20,
+        46
+      ],
+      "offset": [
+        6,
+        1
+      ]
+    },
+    {
+      "frame": 12,
+      "sourceBox": [
+        14,
+        1203,
+        223,
+        1539
+      ],
+      "exportSize": [
+        28,
+        45
+      ],
+      "offset": [
+        2,
+        2
+      ]
+    },
+    {
+      "frame": 13,
+      "sourceBox": [
+        240,
+        1199,
+        451,
+        1539
+      ],
+      "exportSize": [
+        29,
+        46
+      ],
+      "offset": [
+        1,
+        1
+      ]
+    },
+    {
+      "frame": 14,
+      "sourceBox": [
+        467,
+        1199,
+        679,
+        1539
+      ],
+      "exportSize": [
+        29,
+        46
+      ],
+      "offset": [
+        1,
+        1
+      ]
+    },
+    {
+      "frame": 15,
+      "sourceBox": [
+        694,
+        1202,
+        905,
+        1539
+      ],
+      "exportSize": [
+        29,
+        46
+      ],
+      "offset": [
+        1,
+        1
+      ]
+    }
+  ],
+  "characterRowOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "battleRowOrder": [
+    "idle",
+    "attack1",
+    "attack2",
+    "special",
+    "hurt",
+    "defeated"
+  ]
+}

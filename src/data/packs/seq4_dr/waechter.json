@@ -1,0 +1,180 @@
+{
+  "s4r_laterne": {
+    "intro": [
+      "Du hast Öl nachgefüllt, während deine Hände zitterten.",
+      "Nun lass die Flammen zusammenarbeiten."
+    ],
+    "zwischenrufe": [
+      "Eine einzelne Flamme lässt mich unberührt.",
+      "Deine hellste Laterne schützt nicht die schwächste.",
+      "Du kannst mich nicht niederschlagen.",
+      "Drei brennende Laternen genügen für Sonnenaufgang."
+    ],
+    "sieg_spieler": [
+      "Das Licht fällt von mehreren Seiten.",
+      "Du darfst den Trank nehmen."
+    ],
+    "sieg_waechter": "Die Nacht war länger als dein Vorrat.",
+    "immun": "Eine einzelne Flamme erreicht ihn nicht.",
+    "sonnenaufgang": "Drei Laternen brennen zusammen. Der Morgen trifft den Wächter."
+  },
+  "s4r_faden": {
+    "intro": [
+      "Du hast fünf fremde Leben an deinen Schlaf gebunden.",
+      "Ich bin der letzte Knoten."
+    ],
+    "zwischenrufe": [
+      "Du hast die Fäden selbst gespannt.",
+      "Keines der Gebiete war dem anderen gleich.",
+      "Die fünf sind gefallen; die Prüfung ist noch offen.",
+      "An deinen Fingern stehen noch die Abdrücke."
+    ],
+    "sieg_spieler": [
+      "Der letzte Knoten gibt nach.",
+      "Behalte den Weg zurück zum Erwachen."
+    ],
+    "sieg_waechter": "Du hast dich in deinen eigenen Fäden verfangen."
+  },
+  "s4r_maske": {
+    "intro": [
+      "Der andere lebt und prüft noch immer seine Hände.",
+      "Jetzt prüfe ich, wer hinter deinem gewöhnlichen Gesicht steht."
+    ],
+    "zwischenrufe": [
+      "Sein Zweifel braucht keinen Zeugen mehr.",
+      "Du hast ihm die Ausrede eines stärkeren Zaubers genommen.",
+      "Das fremde Gesicht sitzt noch.",
+      "Er wird seine Gabe wieder prüfen."
+    ],
+    "sieg_spieler": [
+      "Du hast den Gegner leben lassen und mich bezwungen.",
+      "Die Schwelle steht dir offen."
+    ],
+    "sieg_waechter": "Das Gesicht hat gehalten; du nicht."
+  },
+  "s4r_echo": {
+    "intro": [
+      "Der Wächter steht vor dir, das Pfadsiegel matt vor der Brust.",
+      "Sein Mund bleibt geschlossen."
+    ],
+    "zwischenrufe": [
+      "Staub haftet an den Nähten seines Mantels.",
+      "Das Pfadsiegel bleibt farblos.",
+      "Im Saum stecken kleine Kalksplitter.",
+      "Sein Gesicht bleibt ohne Ausdruck."
+    ],
+    "sieg_spieler": [
+      "Der Wächter senkt den Kopf.",
+      "Seine Gestalt löst sich lautlos auf."
+    ],
+    "sieg_waechter": "Der Wächter dreht sich ab; seine Schritte bleiben unhörbar."
+  },
+  "s4r_kessel": {
+    "intro": [
+      "Fünf Sude liegen dir im Magen.",
+      "Zeig, was nach dem Schlucken noch wirkt."
+    ],
+    "zwischenrufe": [
+      "Das Glas ist hier deine Waffe.",
+      "Deine Faust gehört nicht in diese Mischung.",
+      "Ein Rückstand arbeitet länger als ein Wurf.",
+      "Heilen darfst du dich; verletzen müssen mich die Tränke."
+    ],
+    "sieg_spieler": [
+      "Deine Mischung hat mich erreicht.",
+      "Der nächste Trank dient deinem Aufstieg."
+    ],
+    "sieg_waechter": "Deine Flaschen haben nicht ausgereicht."
+  },
+  "s4r_eisen": {
+    "intro": [
+      "Du hast den Schutz abgelegt und die Last behalten.",
+      "Ich warte nicht auf einen bequemeren Stand."
+    ],
+    "zwischenrufe": [
+      "Deine Treffer zählen, auch wenn ich noch stehe.",
+      "Ein Schritt zur Seite würde die Prüfung brechen.",
+      "Die Last muss bis zum Ende bleiben.",
+      "Parieren darfst du."
+    ],
+    "sieg_spieler": [
+      "Du stehst noch unter derselben Last.",
+      "Nun darf ich fallen."
+    ],
+    "sieg_waechter": "Die Last ist geblieben, aber dein Stand hat nachgegeben.",
+    "runde_1": "Die Last zieht an deinen Schultern; bleib darunter.",
+    "runde_2": "Deine Arme zittern; die Last bleibt dieselbe.",
+    "runde_3": "Du darfst mich treffen, aber noch nicht beenden.",
+    "runde_4": "Du hast den Stand behalten; halte auch die Bedingungen.",
+    "runde_5": "Noch hält mich die fünfte Runde; erst die nächste gibt mich frei.",
+    "verwundbar": "Die sechste Runde beginnt; jetzt kannst du mich töten."
+  },
+  "s4r_schluessel": {
+    "intro": [
+      "Dein Körper steht dort und atmet ohne dich.",
+      "Komm mit dem, was sich von ihm lösen konnte."
+    ],
+    "zwischenrufe": [
+      "Deine Ausrüstung wartet beim Körper.",
+      "Die Schattenattacke bleibt dir.",
+      "Die nächste Fähigkeit wählst du nicht selbst.",
+      "Hier lässt sich nichts verbinden oder schienen."
+    ],
+    "sieg_spieler": [
+      "Dein Schatten hat seinen eigenen Weg getragen.",
+      "Kehre in den wartenden Körper zurück."
+    ],
+    "sieg_waechter": "Dein Schatten löst sich auf; dein Körper wird dich überleben."
+  },
+  "s4r_sq_waage": {
+    "intro": [
+      "Auf dem Tisch ist nichts mehr zu kaufen.",
+      "Nun sehen wir, was dein Einkauf im Kampf wert ist."
+    ],
+    "zwischenrufe": [
+      "Das Kapital hast du gewählt, nicht die Preise.",
+      "Auch die unbrauchbare Ware gehörte zum Angebot.",
+      "Dein alter Besitz bleibt im Lager.",
+      "Deine Fähigkeiten stehen nicht auf der Rechnung."
+    ],
+    "sieg_spieler": [
+      "Du hast alles gekauft und damit bestanden.",
+      "Dein alter Besitz kann wieder ausgegeben werden."
+    ],
+    "sieg_waechter": "Der Einkauf war vollständig; für den Sieg hat er nicht gereicht."
+  },
+  "s4r_sq_moor": {
+    "intro": [
+      "Fünf alte Dinge haben ihre Form verloren.",
+      "Ich prüfe, was du daraus zusammenhältst."
+    ],
+    "zwischenrufe": [
+      "Das Relikt trägt noch fremde Eigenschaften.",
+      "Die nächste Runde braucht wieder Moorwasser.",
+      "Der Wert der alten Stücke schützt dich nicht.",
+      "Behalte das neue Relikt bei dir."
+    ],
+    "sieg_spieler": [
+      "Das neue Stück hält.",
+      "Behalte es nach dem Aufstieg."
+    ],
+    "sieg_waechter": "Die Reste haben zusammengehalten, du nicht."
+  },
+  "s4r_sq_uhr": {
+    "intro": [
+      "Drei Monster haben angegriffen und dich nicht aus dem Takt gebracht.",
+      "Bei mir darfst du dir höchstens drei Ausweichfehler leisten."
+    ],
+    "zwischenrufe": [
+      "Normales Ausweichen bleibt ein Fehler.",
+      "Eine Parade ist kein Ausweichmanöver.",
+      "Du darfst auch selbst angreifen.",
+      "Der vierte Fehler beendet unsere Prüfung."
+    ],
+    "sieg_spieler": [
+      "Du hast den Augenblick getroffen.",
+      "Die nächste Bewegung gehört dem Trank."
+    ],
+    "sieg_waechter": "Du hast den erlaubten Spielraum verloren."
+  }
+}

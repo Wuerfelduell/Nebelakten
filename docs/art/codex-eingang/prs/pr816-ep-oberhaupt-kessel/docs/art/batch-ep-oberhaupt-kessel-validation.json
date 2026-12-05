@@ -1,0 +1,140 @@
+{
+  "batch": "ep-oberhaupt-kessel",
+  "assets": [
+    {
+      "file": "public/sprites/battle/enemy_o3_oberhaupt_kessel.png",
+      "width": 576,
+      "height": 576,
+      "mode": "RGBA",
+      "visible_colors": 19,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "d65c419ccb2b41f5841e7576257e926ae686e1dda4928279fd916de1b0596cb3",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    },
+    {
+      "file": "public/sprites/ui/zug_o3_oberhaupt_kessel.png",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "visible_colors": 16,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "1ab5d527e501508187fdec19716f7f7fb7e74b883a89222db054d227a0cfabd5",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    }
+  ],
+  "movement": {
+    "attack1": {
+      "changed_pixels": [
+        277,
+        1622,
+        3271,
+        3271,
+        3701,
+        2532
+      ],
+      "maximum": 3701,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "attack2": {
+      "changed_pixels": [
+        277,
+        1896,
+        2353,
+        3110,
+        3307,
+        2294
+      ],
+      "maximum": 3307,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "special": {
+      "changed_pixels": [
+        277,
+        1551,
+        2890,
+        3401,
+        3398,
+        1845
+      ],
+      "maximum": 3401,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "defeated": {
+      "changed_pixels": [
+        0,
+        2472,
+        2924,
+        3266,
+        3392,
+        3429
+      ],
+      "maximum": 3429,
+      "minimum_required": 800,
+      "passed": true
+    }
+  },
+  "attack1_frames_3_and_4_identical": true,
+  "reference_comparison": {
+    "public/sprites/battle/hg_battle_kessel.png": {
+      "available": true,
+      "compared_frames": 36,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.09476309226932668,
+      "passed": true
+    },
+    "public/sprites/battle/enemy_ez_torfmutter.png": {
+      "available": true,
+      "compared_frames": 30,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.10619961078676675,
+      "passed": true
+    }
+  },
+  "preview": {
+    "file": "docs/art/batch-ep-oberhaupt-kessel-preview.png",
+    "scale": 3,
+    "background": "#2a2a33",
+    "state": "complete"
+  },
+  "local_technical_checks_passed": true,
+  "all_checks_passed": true,
+  "visual_review": {
+    "human_not_monster": true,
+    "faces_left": true,
+    "last_frame_kneeling_not_dead": true,
+    "no_text_in_game_assets": true,
+    "review_method": "manual visual inspection; not an automated semantic guarantee"
+  },
+  "notes": [
+    "No src/ changes. No runtime integration.",
+    "All final animation frames were constructed on a native 96x96 pixel grid. No interpolation or resampling of game frames.",
+    "Reference availability and preview completeness are recorded explicitly above."
+  ]
+}
