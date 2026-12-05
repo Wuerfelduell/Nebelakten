@@ -1,0 +1,6385 @@
+{
+  "pack": "nebelakten_monsterpack200",
+  "version": 1,
+  "asset_count": 200,
+  "distinct_monsters": 137,
+  "monster_sprites": 137,
+  "derived_bestiary_icons": 63,
+  "description": "200 PNG-Assets: 137 eigenständig generierte Monster und 63 gezielte Bestiarium-Detailicons aus denselben Zeichnungen.",
+  "production_note": "Die Bildgenerierung erreichte nach 137 Monstern das Tageslimit. Die 63 zusätzlichen Assets sind eindeutig verknüpfte Detailicons, keine weiteren Monster.",
+  "format": "PNG RGBA",
+  "alpha": "binary_0_255",
+  "max_visible_colors": 31,
+  "animations": false,
+  "integration_status": "reserve_not_integrated",
+  "assets": [
+    {
+      "number": 1,
+      "id": "m200_001",
+      "source_number": 1,
+      "kind": "monster_sprite",
+      "name": "Nebelkiefer",
+      "slug": "nebelkiefer",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_001_nebelkiefer.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        13,
+        60,
+        60
+      ],
+      "sha256": "14004ecb74756aa5bbdfbfb356a2a850f93c99b981f92c7429c79de4841a0298",
+      "bytes": 3945
+    },
+    {
+      "number": 2,
+      "id": "m200_002",
+      "source_number": 2,
+      "kind": "monster_sprite",
+      "name": "Torfkriecher",
+      "slug": "torfkriecher",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_002_torfkriecher.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        31,
+        60,
+        60
+      ],
+      "sha256": "f111e29d5008141355fd7995085d7f9a62d694a9ae3be7c987c2fd4f9124001d",
+      "bytes": 2988
+    },
+    {
+      "number": 3,
+      "id": "m200_003",
+      "source_number": 3,
+      "kind": "monster_sprite",
+      "name": "Schilfschnitter",
+      "slug": "schilfschnitter",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_003_schilfschnitter.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        8,
+        4,
+        56,
+        60
+      ],
+      "sha256": "75d33357a51a21a37c5dc098b130d8166a9b070f5c40aed0afe545a3c18fd704",
+      "bytes": 3063
+    },
+    {
+      "number": 4,
+      "id": "m200_004",
+      "source_number": 4,
+      "kind": "monster_sprite",
+      "name": "Irrlichtqualle",
+      "slug": "irrlichtqualle",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_004_irrlichtqualle.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        11,
+        4,
+        53,
+        60
+      ],
+      "sha256": "61565031f39028fa22920d4b3c4bd482d6648a0d067274b692bbdaf57a3f0069",
+      "bytes": 3489
+    },
+    {
+      "number": 5,
+      "id": "m200_005",
+      "source_number": 5,
+      "kind": "monster_sprite",
+      "name": "Sumpfspalter",
+      "slug": "sumpfspalter",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_005_sumpfspalter.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        34,
+        60,
+        60
+      ],
+      "sha256": "09aca8ad12551fa994bd3182d2124211d493ede6b8c0c833564b974979d60354",
+      "bytes": 2451
+    },
+    {
+      "number": 6,
+      "id": "m200_006",
+      "source_number": 6,
+      "kind": "monster_sprite",
+      "name": "Moorglocke",
+      "slug": "moorglocke",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_006_moorglocke.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        23,
+        60,
+        60
+      ],
+      "sha256": "b25efce0becb9917e826af8db7f085f814fb180fab82ed1686d79fa4e74a3190",
+      "bytes": 3066
+    },
+    {
+      "number": 7,
+      "id": "m200_007",
+      "source_number": 7,
+      "kind": "monster_sprite",
+      "name": "Nebelstorch",
+      "slug": "nebelstorch",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_007_nebelstorch.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 25,
+      "bbox": [
+        4,
+        4,
+        60,
+        60
+      ],
+      "sha256": "959cf688a443374bb21bb5ab65c1bfc902d2c8e3765e5a643a39b456c0e92949",
+      "bytes": 3626
+    },
+    {
+      "number": 8,
+      "id": "m200_008",
+      "source_number": 8,
+      "kind": "monster_sprite",
+      "name": "Schlammfaust",
+      "slug": "schlammfaust",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_008_schlammfaust.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 31,
+      "bbox": [
+        4,
+        8,
+        60,
+        60
+      ],
+      "sha256": "616bdaf33ccbd3acc661d2c315e23d630892b9da07d9274f7d8437abc417ef3e",
+      "bytes": 4269
+    },
+    {
+      "number": 9,
+      "id": "m200_009",
+      "source_number": 9,
+      "kind": "monster_sprite",
+      "name": "Wurzelkeiler",
+      "slug": "wurzelkeiler",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_009_wurzelkeiler.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        25,
+        60,
+        60
+      ],
+      "sha256": "377e60834228cd627efe0eb2cc332e7633c86e75c1ff9433cce7364a063da7c7",
+      "bytes": 2904
+    },
+    {
+      "number": 10,
+      "id": "m200_010",
+      "source_number": 10,
+      "kind": "monster_sprite",
+      "name": "Torfsauger",
+      "slug": "torfsauger",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_010_torfsauger.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        5,
+        4,
+        59,
+        60
+      ],
+      "sha256": "6fdffbe14200b7f51671303bb76513ea6b7b5080ef9e2ae6311578d18169b978",
+      "bytes": 4809
+    },
+    {
+      "number": 11,
+      "id": "m200_011",
+      "source_number": 11,
+      "kind": "monster_sprite",
+      "name": "Sumpfschirm",
+      "slug": "sumpfschirm",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_011_sumpfschirm.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 24,
+      "bbox": [
+        4,
+        6,
+        60,
+        60
+      ],
+      "sha256": "c91becd087827688ff546cbc76e8f5435ad3c5f6f74caf65b78a869c1b5fb922",
+      "bytes": 4169
+    },
+    {
+      "number": 12,
+      "id": "m200_012",
+      "source_number": 12,
+      "kind": "monster_sprite",
+      "name": "Brackenspringer",
+      "slug": "brackenspringer",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_012_brackenspringer.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        5,
+        6,
+        60,
+        60
+      ],
+      "sha256": "825569d44354a349fdbb7872fd1b297ce3d9b5e3d7359eebe4fd10a20613288f",
+      "bytes": 4697
+    },
+    {
+      "number": 13,
+      "id": "m200_013",
+      "source_number": 13,
+      "kind": "monster_sprite",
+      "name": "Uferstelzer",
+      "slug": "uferstelzer",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_013_uferstelzer.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        16,
+        60,
+        60
+      ],
+      "sha256": "327c1a32e6e9caa2fe5e0e4466bd45b339d8629b3766e9067228acc5af0afaca",
+      "bytes": 3005
+    },
+    {
+      "number": 14,
+      "id": "m200_014",
+      "source_number": 14,
+      "kind": "monster_sprite",
+      "name": "Moddermaul",
+      "slug": "moddermaul",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_014_moddermaul.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        15,
+        60,
+        60
+      ],
+      "sha256": "04a7f3c89b16a709eeccc5c8d7b40dd8ab7a1af68e4e0ddcf4cc531417cb53a3",
+      "bytes": 4614
+    },
+    {
+      "number": 15,
+      "id": "m200_015",
+      "source_number": 15,
+      "kind": "monster_sprite",
+      "name": "Pfahlhüter",
+      "slug": "pfahlhueter",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_015_pfahlhueter.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        8,
+        4,
+        88,
+        92
+      ],
+      "sha256": "cfcb682f931edb287f4d40338f15eda2342c585a6d697e6569d406c4e38d671e",
+      "bytes": 9237
+    },
+    {
+      "number": 16,
+      "id": "m200_016",
+      "source_number": 16,
+      "kind": "monster_sprite",
+      "name": "Nebelspindel",
+      "slug": "nebelspindel",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_016_nebelspindel.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        33,
+        91,
+        91
+      ],
+      "sha256": "efd5b958aa5fc731cf54622572adcaf2d1f07cd725cc2e08ff0c0aa374b76ab3",
+      "bytes": 5154
+    },
+    {
+      "number": 17,
+      "id": "m200_017",
+      "source_number": 17,
+      "kind": "monster_sprite",
+      "name": "Erlenwitwe",
+      "slug": "erlenwitwe",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_017_erlenwitwe.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        5,
+        4,
+        91,
+        92
+      ],
+      "sha256": "9f92191ea502b917980a8ff2d308a533d91118b5ec718d38e685a7d46e9246bd",
+      "bytes": 8600
+    },
+    {
+      "number": 18,
+      "id": "m200_018",
+      "source_number": 18,
+      "kind": "monster_sprite",
+      "name": "Torfkoloss",
+      "slug": "torfkoloss",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_018_torfkoloss.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        13,
+        92,
+        92
+      ],
+      "sha256": "c390119961d8b4bc4f5ec261e1958f0702dfe7028b2bf673f3e87be5afb9dca8",
+      "bytes": 9569
+    },
+    {
+      "number": 19,
+      "id": "m200_019",
+      "source_number": 19,
+      "kind": "monster_sprite",
+      "name": "Das Kronenmoor",
+      "slug": "kronenmoor",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_019_kronenmoor.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 31,
+      "bbox": [
+        4,
+        14,
+        124,
+        92
+      ],
+      "sha256": "8f7b72a772c6c3847c5b81e23daf0022f23107a0f1e9f530d553f2bffcda2030",
+      "bytes": 13142
+    },
+    {
+      "number": 20,
+      "id": "m200_020",
+      "source_number": 20,
+      "kind": "monster_sprite",
+      "name": "Stillwasser-Fährmann",
+      "slug": "stillwasserfaehrmann",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/01_moor/m200_020_stillwasserfaehrmann.png",
+      "usage": "Moorpfade, überflutete Ruinen, Nebelgebiete",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        7,
+        4,
+        121,
+        92
+      ],
+      "sha256": "abccef8c79997e6e35dbb65430079e190e769bc8d5b2137b4da9bd910050ddcb",
+      "bytes": 11505
+    },
+    {
+      "number": 21,
+      "id": "m200_021",
+      "source_number": 21,
+      "kind": "monster_sprite",
+      "name": "Knochensucher",
+      "slug": "knochensucher",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_021_knochensucher.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        32,
+        60,
+        60
+      ],
+      "sha256": "b4080100b1dff9bb204a872ea1b5449adcad0513b7365d919cdba37e26a7038e",
+      "bytes": 2531
+    },
+    {
+      "number": 22,
+      "id": "m200_022",
+      "source_number": 22,
+      "kind": "monster_sprite",
+      "name": "Sargkrabbe",
+      "slug": "sargkrabbe",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_022_sargkrabbe.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 25,
+      "bbox": [
+        4,
+        19,
+        60,
+        60
+      ],
+      "sha256": "5bbf2b80fbae3a8cfa3221d9ad31ff6e984df9e73520afb51f1a426afcf166de",
+      "bytes": 3899
+    },
+    {
+      "number": 23,
+      "id": "m200_023",
+      "source_number": 23,
+      "kind": "monster_sprite",
+      "name": "Aschenmotte",
+      "slug": "aschenmotte",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_023_aschenmotte.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        10,
+        60,
+        60
+      ],
+      "sha256": "ad540571f278bfa23fdedfb2345cab1cdf05052762ade6ac769846fa11116bb8",
+      "bytes": 3927
+    },
+    {
+      "number": 24,
+      "id": "m200_024",
+      "source_number": 24,
+      "kind": "monster_sprite",
+      "name": "Urnenläufer",
+      "slug": "urnenlaeufer",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_024_urnenlaeufer.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        9,
+        4,
+        54,
+        60
+      ],
+      "sha256": "a27b3b55eccdb2aa96074c89516757da08dbec68ef5449f28f4ae6afa24f9aaf",
+      "bytes": 3948
+    },
+    {
+      "number": 25,
+      "id": "m200_025",
+      "source_number": 25,
+      "kind": "monster_sprite",
+      "name": "Beinrad",
+      "slug": "beinrad",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_025_beinrad.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        8,
+        60,
+        60
+      ],
+      "sha256": "7c3ed37f58868e33a66f9f087c0066fc78d2638334b3f81506ccf687a9ea41e0",
+      "bytes": 5056
+    },
+    {
+      "number": 26,
+      "id": "m200_026",
+      "source_number": 26,
+      "kind": "monster_sprite",
+      "name": "Rippenhund",
+      "slug": "rippenhund",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_026_rippenhund.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        23,
+        60,
+        60
+      ],
+      "sha256": "0f960a9743b07108c721bf65edb21bbafe5b1e64a206804a0547c347580eacd0",
+      "bytes": 3493
+    },
+    {
+      "number": 27,
+      "id": "m200_027",
+      "source_number": 27,
+      "kind": "monster_sprite",
+      "name": "Wachszehrer",
+      "slug": "wachszehrer",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/02_gruft/m200_027_wachszehrer.png",
+      "usage": "Gruften, Friedhöfe, verlassene Mausoleen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        4,
+        59,
+        60
+      ],
+      "sha256": "48c9ba68de1f7d6f582a8dbbda5e8f3209f0f3ef5e6eca4b44b9ed1d3e422bc7",
+      "bytes": 4703
+    },
+    {
+      "number": 28,
+      "id": "m200_028",
+      "source_number": 51,
+      "kind": "monster_sprite",
+      "name": "Pfahlrochen",
+      "slug": "pfahlrochen",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_028_pfahlrochen.png",
+      "usage": "Seltener Jäger an überschwemmten Stegen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        26,
+        60,
+        60
+      ],
+      "sha256": "2f189a1a537778014e72f14bba74807f898c84b99137c6f18815245ef7fe05cc",
+      "bytes": 2504
+    },
+    {
+      "number": 29,
+      "id": "m200_029",
+      "source_number": 52,
+      "kind": "monster_sprite",
+      "name": "Tangspindel",
+      "slug": "tangspindel",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_029_tangspindel.png",
+      "usage": "Hinterhalt in Tangbänken und Schleusen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        9,
+        60,
+        59
+      ],
+      "sha256": "7b7d53d73a5269f489f103d3022d368a0fefa01af1445df92262942468c6083e",
+      "bytes": 4440
+    },
+    {
+      "number": 30,
+      "id": "m200_030",
+      "source_number": 53,
+      "kind": "monster_sprite",
+      "name": "Muschelbeißer",
+      "slug": "muschelbeisser",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_030_muschelbeisser.png",
+      "usage": "Gepanzerter Gegner in Kanälen und Hafenbecken.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        26,
+        60,
+        60
+      ],
+      "sha256": "781f6b8ae116dd6d0c48d288d06e3a71fb5e16591763ed6f34bd2820b024a54a",
+      "bytes": 3527
+    },
+    {
+      "number": 31,
+      "id": "m200_031",
+      "source_number": 54,
+      "kind": "monster_sprite",
+      "name": "Hafenstelzer",
+      "slug": "hafenstelzer",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_031_hafenstelzer.png",
+      "usage": "Schneller Gegner auf Kais und schmalen Brücken.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        5,
+        60,
+        60
+      ],
+      "sha256": "74b61c624cc519e857577f7602cf8921131ff5337be9c9da91bc78f96469b27e",
+      "bytes": 3093
+    },
+    {
+      "number": 32,
+      "id": "m200_032",
+      "source_number": 55,
+      "kind": "monster_sprite",
+      "name": "Schlickpanzer",
+      "slug": "schlickpanzer",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_032_schlickpanzer.png",
+      "usage": "Eliteblocker an Schleusen und trockengefallenen Werften.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        40,
+        92,
+        92
+      ],
+      "sha256": "24c9f93df02697f0753cd8fc7cc46c30ad0acce80c98143a472745e5ff7378e7",
+      "bytes": 6511
+    },
+    {
+      "number": 33,
+      "id": "m200_033",
+      "source_number": 56,
+      "kind": "monster_sprite",
+      "name": "Wrackorakel",
+      "slug": "wrackorakel",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_033_wrackorakel.png",
+      "usage": "Unheimlicher Wächter gesunkener Archive.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        14,
+        92,
+        92
+      ],
+      "sha256": "267d950d6b57694f276ace31417097e36fcbc469d13933db6e407694e57e8d88",
+      "bytes": 9654
+    },
+    {
+      "number": 34,
+      "id": "m200_034",
+      "source_number": 57,
+      "kind": "monster_sprite",
+      "name": "Riffwidder",
+      "slug": "riffwidder",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_034_riffwidder.png",
+      "usage": "Sturmangreifer an felsigen Küsten.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        10,
+        92,
+        92
+      ],
+      "sha256": "2335019a68ef72bdc902e7d8c6a410ed93bc55659f6aeae05e7734555ff1e9ff",
+      "bytes": 8209
+    },
+    {
+      "number": 35,
+      "id": "m200_035",
+      "source_number": 58,
+      "kind": "monster_sprite",
+      "name": "Sturmkrake",
+      "slug": "sturmkrake",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_035_sturmkrake.png",
+      "usage": "Elitegegner in Sturmflut- und Hafenabschnitten.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 25,
+      "bbox": [
+        4,
+        13,
+        92,
+        92
+      ],
+      "sha256": "7a27fe421e0d2e3fe7df290c92c5cc88a7ec07f70777f02742f8b9d178906b13",
+      "bytes": 8766
+    },
+    {
+      "number": 36,
+      "id": "m200_036",
+      "source_number": 59,
+      "kind": "monster_sprite",
+      "name": "Ebbenmaul",
+      "slug": "ebbenmaul",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_036_ebbenmaul.png",
+      "usage": "Boss einer trockengefallenen Hafenmündung.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        19,
+        124,
+        92
+      ],
+      "sha256": "7f6ca2f786011b36588feaedddd91513c29b4d6549b4989bd12b13f23ca2dcb0",
+      "bytes": 11145
+    },
+    {
+      "number": 37,
+      "id": "m200_037",
+      "source_number": 60,
+      "kind": "monster_sprite",
+      "name": "Glockenqualle",
+      "slug": "glockenqualle",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/03_gezeiten/m200_037_glockenqualle.png",
+      "usage": "Schwebender Boss unter einem versunkenen Leuchtturm.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 27,
+      "bbox": [
+        19,
+        4,
+        108,
+        92
+      ],
+      "sha256": "4c7ca1e589c2ebd11bb67e7b5f09b877817d8e9a2ed86d107ab376366a8a553d",
+      "bytes": 9337
+    },
+    {
+      "number": 38,
+      "id": "m200_038",
+      "source_number": 61,
+      "kind": "monster_sprite",
+      "name": "Nahtspinne",
+      "slug": "nahtspinne",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_038_nahtspinne.png",
+      "usage": "Netzleger in verlassenen Wohnhäusern.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        23,
+        60,
+        60
+      ],
+      "sha256": "a78a71e224d40acad198586ac0256bef28b17755b2a94ef53504c19fb8e51171",
+      "bytes": 2881
+    },
+    {
+      "number": 39,
+      "id": "m200_039",
+      "source_number": 62,
+      "kind": "monster_sprite",
+      "name": "Kammkriecher",
+      "slug": "kammkriecher",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_039_kammkriecher.png",
+      "usage": "Gegner in niedrigen Tunneln und Kellern.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        31,
+        59,
+        60
+      ],
+      "sha256": "0eb19564ac0f96ae5c9c9a9faf69b8712f3b6b1f7833e46d3ce0ac27571cc227",
+      "bytes": 2569
+    },
+    {
+      "number": 40,
+      "id": "m200_040",
+      "source_number": 63,
+      "kind": "monster_sprite",
+      "name": "Sichelbeterin",
+      "slug": "sichelbeterin",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_040_sichelbeterin.png",
+      "usage": "Schneller Duellant zwischen Hecken und Ruinen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        8,
+        58,
+        60
+      ],
+      "sha256": "45ca3e7643ccb221f0a2e15ba2af9eb5bbefffccdfc9bf5bf922cdf82add36ea",
+      "bytes": 3443
+    },
+    {
+      "number": 41,
+      "id": "m200_041",
+      "source_number": 64,
+      "kind": "monster_sprite",
+      "name": "Trauermotte",
+      "slug": "trauermotte",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_041_trauermotte.png",
+      "usage": "Schwebender Störer in dunklen Straßen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        19,
+        60,
+        60
+      ],
+      "sha256": "56c0f33da6031187e1e7922b362659edb6d99318ae7c69b5101e11d91e1011ed",
+      "bytes": 3689
+    },
+    {
+      "number": 42,
+      "id": "m200_042",
+      "source_number": 65,
+      "kind": "monster_sprite",
+      "name": "Eisenzecke",
+      "slug": "eisenzecke",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_042_eisenzecke.png",
+      "usage": "Kleiner gepanzerter Parasitengegner.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        29,
+        60,
+        60
+      ],
+      "sha256": "e89c6ac9a7e5bc7bb1efc5d0fa801149f6b7b9694d2627089d0e05c4621f2a4b",
+      "bytes": 3051
+    },
+    {
+      "number": 43,
+      "id": "m200_043",
+      "source_number": 66,
+      "kind": "monster_sprite",
+      "name": "Harzstachel",
+      "slug": "harzstachel",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_043_harzstachel.png",
+      "usage": "Giftgegner für Harzlager und Werkstätten.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        10,
+        60,
+        60
+      ],
+      "sha256": "006bb52387e24e95c31e66f3c524ee79afd961fafb7cb84ebf73c804714dc040",
+      "bytes": 3555
+    },
+    {
+      "number": 44,
+      "id": "m200_044",
+      "source_number": 67,
+      "kind": "monster_sprite",
+      "name": "Sargkäfer",
+      "slug": "sargkaefer",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_044_sargkaefer.png",
+      "usage": "Schwerer Nahkämpfer in Grüften.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 24,
+      "bbox": [
+        4,
+        21,
+        60,
+        60
+      ],
+      "sha256": "cb2fc3271a92e1cb128b7d70c3663c7633097179a01f4efd727f86695cd4a841",
+      "bytes": 2784
+    },
+    {
+      "number": 45,
+      "id": "m200_045",
+      "source_number": 68,
+      "kind": "monster_sprite",
+      "name": "Astschrecke",
+      "slug": "astschrecke",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_045_astschrecke.png",
+      "usage": "Getarnter Gegner in verfluchten Gärten.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        16,
+        60,
+        60
+      ],
+      "sha256": "6eab24d85d0af2a48588950ff7923185a87ef08192bb836b6491ad4cf4b8b702",
+      "bytes": 3233
+    },
+    {
+      "number": 46,
+      "id": "m200_046",
+      "source_number": 69,
+      "kind": "monster_sprite",
+      "name": "Glasflügler",
+      "slug": "glasfluegler",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_046_glasfluegler.png",
+      "usage": "Fliegender Gegner für Gewächshäuser und Fensterhallen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        22,
+        60,
+        60
+      ],
+      "sha256": "4702c146c8c50f33d3db5e4069fdabbecbed463deca945147e98976e03127922",
+      "bytes": 2907
+    },
+    {
+      "number": 47,
+      "id": "m200_047",
+      "source_number": 70,
+      "kind": "monster_sprite",
+      "name": "Kokonwandler",
+      "slug": "kokonwandler",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_047_kokonwandler.png",
+      "usage": "Langsamer Verwandlungsgegner in Nestern.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        9,
+        4,
+        55,
+        60
+      ],
+      "sha256": "2e2414724c5519398415cde921a2427b40cb40548ff43aa691a07d754cd28186",
+      "bytes": 4658
+    },
+    {
+      "number": 48,
+      "id": "m200_048",
+      "source_number": 71,
+      "kind": "monster_sprite",
+      "name": "Schleimspindel",
+      "slug": "schleimspindel",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_048_schleimspindel.png",
+      "usage": "Zäher Gegner in feuchten Kellergewölben.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        27,
+        60,
+        60
+      ],
+      "sha256": "36719302fcd9d5bdf8cc4cf4ce78fdd2a6cb4c7dba0c5ec1cb6b376cd91d2b5a",
+      "bytes": 3294
+    },
+    {
+      "number": 49,
+      "id": "m200_049",
+      "source_number": 72,
+      "kind": "monster_sprite",
+      "name": "Rußrüssler",
+      "slug": "russruessler",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_049_russruessler.png",
+      "usage": "Vorratsfresser in Kornkammern und Lagerhallen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        16,
+        60,
+        60
+      ],
+      "sha256": "b54f4b15aa31f431bffd6972b0dc5636271fb00e39b5630fde24b036673f238c",
+      "bytes": 3342
+    },
+    {
+      "number": 50,
+      "id": "m200_050",
+      "source_number": 73,
+      "kind": "monster_sprite",
+      "name": "Siegelwespe",
+      "slug": "siegelwespe",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_050_siegelwespe.png",
+      "usage": "Bewacher verbotener Schriftstücke und Nester.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        7,
+        60,
+        60
+      ],
+      "sha256": "53bbe77fc2df4f6847ddf45f3527b47e2df0f1ec311cea23192013cce5437df6",
+      "bytes": 3968
+    },
+    {
+      "number": 51,
+      "id": "m200_051",
+      "source_number": 74,
+      "kind": "monster_sprite",
+      "name": "Knochenameise",
+      "slug": "knochenameise",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_051_knochenameise.png",
+      "usage": "Schwarmgegner in Ossuarien und unterirdischen Gängen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 23,
+      "bbox": [
+        4,
+        27,
+        60,
+        60
+      ],
+      "sha256": "77fa3849fb407e65645cf3be4493f09583b5bd666368dd24dfdaff8aa2496e63",
+      "bytes": 3069
+    },
+    {
+      "number": 52,
+      "id": "m200_052",
+      "source_number": 75,
+      "kind": "monster_sprite",
+      "name": "Falltürwitwe",
+      "slug": "falltuerwitwe",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_052_falltuerwitwe.png",
+      "usage": "Elite-Hinterhalt in Pflasterstraßen und Schachtöffnungen.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        36,
+        92,
+        92
+      ],
+      "sha256": "5e5631fdc5c22fda135fcb29c258f068ce0ee150b1f43422408d5108878569a8",
+      "bytes": 6389
+    },
+    {
+      "number": 53,
+      "id": "m200_053",
+      "source_number": 76,
+      "kind": "monster_sprite",
+      "name": "Chitinbischof",
+      "slug": "chitinbischof",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_053_chitinbischof.png",
+      "usage": "Ritualwächter eines unterirdischen Insektenkults.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        5,
+        4,
+        91,
+        92
+      ],
+      "sha256": "236ba77c23ee1a9b36733fe328b547ac7f00d418c78ac9114d5d857a897ca7aa",
+      "bytes": 7545
+    },
+    {
+      "number": 54,
+      "id": "m200_054",
+      "source_number": 77,
+      "kind": "monster_sprite",
+      "name": "Seidenschnitter",
+      "slug": "seidenschnitter",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_054_seidenschnitter.png",
+      "usage": "Schneller Elitegegner in großen Netzsälen.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        13,
+        92,
+        92
+      ],
+      "sha256": "cc67592db857a68b3b764ab42bb712835d9b6c7592120ed43591a2179d241265",
+      "bytes": 8293
+    },
+    {
+      "number": 55,
+      "id": "m200_055",
+      "source_number": 78,
+      "kind": "monster_sprite",
+      "name": "Harzkoloss",
+      "slug": "harzkoloss",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_055_harzkoloss.png",
+      "usage": "Gepanzerte Elite vor Harzkammern und Brutstätten.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        41,
+        92,
+        92
+      ],
+      "sha256": "983b1fc740779eefecd821067d9b210aa1c8622a5c6611ac0142f33674568c9a",
+      "bytes": 5054
+    },
+    {
+      "number": 56,
+      "id": "m200_056",
+      "source_number": 79,
+      "kind": "monster_sprite",
+      "name": "Webstuhlkönigin",
+      "slug": "webstuhlkoenigin",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_056_webstuhlkoenigin.png",
+      "usage": "Boss einer verfallenen Seidenfabrik.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 31,
+      "bbox": [
+        5,
+        4,
+        123,
+        92
+      ],
+      "sha256": "501a0192eb4180ad80487feb8d95f9a561771d015d69aeaa32628137c72854fc",
+      "bytes": 13262
+    },
+    {
+      "number": 57,
+      "id": "m200_057",
+      "source_number": 80,
+      "kind": "monster_sprite",
+      "name": "Nachtbrut",
+      "slug": "nachtbrut",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/04_spinnen/m200_057_nachtbrut.png",
+      "usage": "Fliegender Boss eines okkulten Brutbaums.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        4,
+        124,
+        92
+      ],
+      "sha256": "ca48c1bb55140ad83dffa9ebe1b55766d099e9cdcdcb3630f770306f38deca9b",
+      "bytes": 12885
+    },
+    {
+      "number": 58,
+      "id": "m200_058",
+      "source_number": 81,
+      "kind": "monster_sprite",
+      "name": "Zahnradnager",
+      "slug": "zahnradnager",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/05_industrie/m200_058_zahnradnager.png",
+      "usage": "Kleiner Störer in Maschinenräumen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        26,
+        60,
+        60
+      ],
+      "sha256": "a71b17a6a71a37511841489090dc498c9d428bbb89fc1653f4f75bbdbde7702f",
+      "bytes": 3347
+    },
+    {
+      "number": 59,
+      "id": "m200_059",
+      "source_number": 82,
+      "kind": "monster_sprite",
+      "name": "Nietenschlund",
+      "slug": "nietenschlund",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/05_industrie/m200_059_nietenschlund.png",
+      "usage": "Werkshund einer verlassenen Gießerei.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 25,
+      "bbox": [
+        4,
+        25,
+        60,
+        60
+      ],
+      "sha256": "1ec0478dc61771f0bdbf65a5827f9272faec54605dcaae1db85974292a69de6c",
+      "bytes": 3255
+    },
+    {
+      "number": 60,
+      "id": "m200_060",
+      "source_number": 83,
+      "kind": "monster_sprite",
+      "name": "Glockenkrabbe",
+      "slug": "glockenkrabbe",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/05_industrie/m200_060_glockenkrabbe.png",
+      "usage": "Alarmgegner für Werkstätten und Pförtnerhäuser.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        22,
+        60,
+        60
+      ],
+      "sha256": "61939ca66b9be85c567c7848ccef7d2bba65027a9b1ff8edfa54d4637c442680",
+      "bytes": 2863
+    },
+    {
+      "number": 61,
+      "id": "m200_061",
+      "source_number": 84,
+      "kind": "monster_sprite",
+      "name": "Ofenechse",
+      "slug": "ofenechse",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/05_industrie/m200_061_ofenechse.png",
+      "usage": "Feuergegner in Heizkellern und Schmelzhallen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        30,
+        60,
+        60
+      ],
+      "sha256": "386dcaab00151ecbe062c83d0de83fabb1f2b3e81d3f99248f1f746674925978",
+      "bytes": 2869
+    },
+    {
+      "number": 62,
+      "id": "m200_062",
+      "source_number": 85,
+      "kind": "monster_sprite",
+      "name": "Schienenkriecher",
+      "slug": "schienenkriecher",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/05_industrie/m200_062_schienenkriecher.png",
+      "usage": "Patrouille in stillgelegten Bahnabschnitten.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        32,
+        60,
+        60
+      ],
+      "sha256": "987b267a1b8408589b40da4142a06828271df9e6f584d66ed1a2ab6cf5b76d06",
+      "bytes": 3068
+    },
+    {
+      "number": 63,
+      "id": "m200_063",
+      "source_number": 86,
+      "kind": "monster_sprite",
+      "name": "Bohrmaul",
+      "slug": "bohrmaul",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/05_industrie/m200_063_bohrmaul.png",
+      "usage": "Tunnelgegner in Minen und Fundamentschächten.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        25,
+        60,
+        60
+      ],
+      "sha256": "6ed329a833a8ae2240df8431c5ea2f064a9904784bc50296ee0a6e084bfacea6",
+      "bytes": 3823
+    },
+    {
+      "number": 64,
+      "id": "m200_064",
+      "source_number": 101,
+      "kind": "monster_sprite",
+      "name": "Wurzelkriecher",
+      "slug": "wurzelkriecher",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_064_wurzelkriecher.png",
+      "usage": "Waldwege, Wurzelkeller",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        27,
+        60,
+        60
+      ],
+      "sha256": "714a675b4be0e7e4c6adf71a41dc73801d40299f722a4df0c6f2fa2ceb8996d0",
+      "bytes": 3555
+    },
+    {
+      "number": 65,
+      "id": "m200_065",
+      "source_number": 102,
+      "kind": "monster_sprite",
+      "name": "Sporenbalg",
+      "slug": "sporenbalg",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_065_sporenbalg.png",
+      "usage": "Pilzhöhlen, verlassene Gärten",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        7,
+        4,
+        57,
+        60
+      ],
+      "sha256": "6fc0bf75bded805bfc58857e3b9d9bf7834770870a5e7f92439ae95e30be6fa5",
+      "bytes": 4216
+    },
+    {
+      "number": 66,
+      "id": "m200_066",
+      "source_number": 103,
+      "kind": "monster_sprite",
+      "name": "Borkenwitwe",
+      "slug": "borkenwitwe",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_066_borkenwitwe.png",
+      "usage": "Waldlichtungen, Hinterhalte",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 31,
+      "bbox": [
+        13,
+        4,
+        51,
+        60
+      ],
+      "sha256": "22b1c385ec7aa2f066351537cfaa76a0889c8ab6499baee9e92ecc9824096c55",
+      "bytes": 3253
+    },
+    {
+      "number": 67,
+      "id": "m200_067",
+      "source_number": 104,
+      "kind": "monster_sprite",
+      "name": "Moosmaul",
+      "slug": "moosmaul",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_067_moosmaul.png",
+      "usage": "Bodenfallen, Waldwächter",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        14,
+        60,
+        60
+      ],
+      "sha256": "79988127284b702391e1e90a21650dba0905edda05d079ef28e19f375b6da849",
+      "bytes": 4248
+    },
+    {
+      "number": 68,
+      "id": "m200_068",
+      "source_number": 105,
+      "kind": "monster_sprite",
+      "name": "Zapfenschreiter",
+      "slug": "zapfenschreiter",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_068_zapfenschreiter.png",
+      "usage": "Nadelwälder, frühe Gegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        8,
+        4,
+        56,
+        60
+      ],
+      "sha256": "2559bd31ca1b809aa0490d32bcf32d7a81b4111a9008773cda1dd5a592ecbce0",
+      "bytes": 3785
+    },
+    {
+      "number": 69,
+      "id": "m200_069",
+      "source_number": 106,
+      "kind": "monster_sprite",
+      "name": "Flechtenkauz",
+      "slug": "flechtenkauz",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_069_flechtenkauz.png",
+      "usage": "Waldruinen, Späher",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        10,
+        4,
+        54,
+        60
+      ],
+      "sha256": "3c0915dbc12af14ce3482abe200bb3977add73de102557e65a7f35f3c354f2dd",
+      "bytes": 4676
+    },
+    {
+      "number": 70,
+      "id": "m200_070",
+      "source_number": 107,
+      "kind": "monster_sprite",
+      "name": "Pilzspindel",
+      "slug": "pilzspindel",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_070_pilzspindel.png",
+      "usage": "Pilzhaine, Magiegegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        11,
+        4,
+        52,
+        60
+      ],
+      "sha256": "4a3189a55284bf68f08da8a9bbe5c31c8d9a61d21e7484229ff70490bdebd56f",
+      "bytes": 2956
+    },
+    {
+      "number": 71,
+      "id": "m200_071",
+      "source_number": 108,
+      "kind": "monster_sprite",
+      "name": "Harzschleicher",
+      "slug": "harzschleicher",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_071_harzschleicher.png",
+      "usage": "Harzgruben, langsame Gegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        24,
+        60,
+        60
+      ],
+      "sha256": "9c4fc93314e34f36c0e2a966383ef5e69bbfe4408af4705eb283d7d5768c3bea",
+      "bytes": 3356
+    },
+    {
+      "number": 72,
+      "id": "m200_072",
+      "source_number": 109,
+      "kind": "monster_sprite",
+      "name": "Dorneneber",
+      "slug": "dorneneber",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_072_dorneneber.png",
+      "usage": "Dornengestrüpp, Sturmgegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        19,
+        60,
+        60
+      ],
+      "sha256": "63f78099a2e91e7b41e39d8f715c7d7e484c66572800580f8722ea8351226222",
+      "bytes": 3798
+    },
+    {
+      "number": 73,
+      "id": "m200_073",
+      "source_number": 110,
+      "kind": "monster_sprite",
+      "name": "Knorrenpanzer",
+      "slug": "knorrenpanzer",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_073_knorrenpanzer.png",
+      "usage": "Alte Wälder, Panzergegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        17,
+        60,
+        60
+      ],
+      "sha256": "c01801dc778e501b81b687b04d20e4efa2c6b6f15795bbf6b345fbc8cc8e8cea",
+      "bytes": 4036
+    },
+    {
+      "number": 74,
+      "id": "m200_074",
+      "source_number": 111,
+      "kind": "monster_sprite",
+      "name": "Porlingbuckel",
+      "slug": "porlingbuckel",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_074_porlingbuckel.png",
+      "usage": "Pilzkeller, Nahkämpfer",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        10,
+        60,
+        60
+      ],
+      "sha256": "771de6ee5fbb85319a2061e85a96710392033c85416f89a88793b6b244f3f404",
+      "bytes": 4886
+    },
+    {
+      "number": 75,
+      "id": "m200_075",
+      "source_number": 112,
+      "kind": "monster_sprite",
+      "name": "Farnklinge",
+      "slug": "farnklinge",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_075_farnklinge.png",
+      "usage": "Waldpfade, schnelle Gegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        4,
+        60,
+        60
+      ],
+      "sha256": "72ad9b31b718dbbd4cc86bc4c42e1dce233fc0bef3a691a5611345dbac3cf177",
+      "bytes": 4313
+    },
+    {
+      "number": 76,
+      "id": "m200_076",
+      "source_number": 113,
+      "kind": "monster_sprite",
+      "name": "Knollenlaus",
+      "slug": "knollenlaus",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_076_knollenlaus.png",
+      "usage": "Wurzelkammern, Schwarmgegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 23,
+      "bbox": [
+        4,
+        8,
+        60,
+        60
+      ],
+      "sha256": "ad53a2b5f95d66851b61e18b08717793adf14483da53abdfe195f2364d135cf9",
+      "bytes": 4211
+    },
+    {
+      "number": 77,
+      "id": "m200_077",
+      "source_number": 114,
+      "kind": "monster_sprite",
+      "name": "Samenschlinger",
+      "slug": "samenschlinger",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_077_samenschlinger.png",
+      "usage": "Gewächshäuser, Fallenmonster",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        7,
+        4,
+        56,
+        60
+      ],
+      "sha256": "19aa87a9bfdcd60953453778626a5b8cfe7677ebcc491834bcb01285c35489c4",
+      "bytes": 3979
+    },
+    {
+      "number": 78,
+      "id": "m200_078",
+      "source_number": 115,
+      "kind": "monster_sprite",
+      "name": "Harzritter",
+      "slug": "harzritter",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_078_harzritter.png",
+      "usage": "Elitewächter alter Wälder",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        5,
+        4,
+        91,
+        92
+      ],
+      "sha256": "4d5315da42393f18e1ef6a97d1ddb9c66a1006ea84391848a732f480041dd343",
+      "bytes": 10356
+    },
+    {
+      "number": 79,
+      "id": "m200_079",
+      "source_number": 116,
+      "kind": "monster_sprite",
+      "name": "Dornenzange",
+      "slug": "dornenzange",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_079_dornenzange.png",
+      "usage": "Dornenlabyrinthe, Elitejäger",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        15,
+        92,
+        92
+      ],
+      "sha256": "b93279e2afa331c5cf7c28021ed76435d279e2684001a85f2aa07d1dac74ad42",
+      "bytes": 7597
+    },
+    {
+      "number": 80,
+      "id": "m200_080",
+      "source_number": 117,
+      "kind": "monster_sprite",
+      "name": "Myzelhirte",
+      "slug": "myzelhirte",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_080_myzelhirte.png",
+      "usage": "Pilzkolonien, Beschwörer",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        6,
+        4,
+        90,
+        92
+      ],
+      "sha256": "7ae14cec5e7762147498ce8b58f9ca3c615b722007b4db5bd4d309af5950f2dd",
+      "bytes": 10223
+    },
+    {
+      "number": 81,
+      "id": "m200_081",
+      "source_number": 118,
+      "kind": "monster_sprite",
+      "name": "Nachtblütenrufer",
+      "slug": "nachtbluetenrufer",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_081_nachtbluetenrufer.png",
+      "usage": "Verfluchte Gärten, Elitezauberer",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 31,
+      "bbox": [
+        11,
+        4,
+        85,
+        92
+      ],
+      "sha256": "1229740c81a05441cff77a9c54141546b2a4c90b0d09d8dc720ff47f74bd16f9",
+      "bytes": 8610
+    },
+    {
+      "number": 82,
+      "id": "m200_082",
+      "source_number": 119,
+      "kind": "monster_sprite",
+      "name": "Der Hohle Forst",
+      "slug": "hohler_forst",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_082_hohler_forst.png",
+      "usage": "Waldgebiet-Boss",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 26,
+      "bbox": [
+        6,
+        4,
+        121,
+        92
+      ],
+      "sha256": "8b89c0c433ded77efb1fe66161b52eda3dfa2f55daf70fce3fc9bd2e13cca22c",
+      "bytes": 14193
+    },
+    {
+      "number": 83,
+      "id": "m200_083",
+      "source_number": 120,
+      "kind": "monster_sprite",
+      "name": "Sporenkrone",
+      "slug": "sporenkrone",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/06_wald/m200_083_sporenkrone.png",
+      "usage": "Pilzreich-Boss",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        6,
+        4,
+        122,
+        92
+      ],
+      "sha256": "a5a6509aade924d9cea3959230e83e498e05fec6b6b4e1f7976914555ff8415a",
+      "bytes": 15112
+    },
+    {
+      "number": 84,
+      "id": "m200_084",
+      "source_number": 121,
+      "kind": "monster_sprite",
+      "name": "Kerzenkriecher",
+      "slug": "kerzenkriecher",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_084_kerzenkriecher.png",
+      "usage": "Ritualkeller, frühe Gegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        17,
+        60,
+        60
+      ],
+      "sha256": "9afc95db2b40f97bcf584b32975cd8b85730fb44ed19bd84e281a34e93836f54",
+      "bytes": 3841
+    },
+    {
+      "number": 85,
+      "id": "m200_085",
+      "source_number": 122,
+      "kind": "monster_sprite",
+      "name": "Siegelbeißer",
+      "slug": "siegelbeisser",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_085_siegelbeisser.png",
+      "usage": "Verbotene Archive, Siegelräume",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        10,
+        60,
+        60
+      ],
+      "sha256": "61f6b4aa9adbd195135422c6f2e0774e58350589b6a2f9317b41665c74f69232",
+      "bytes": 3520
+    },
+    {
+      "number": 86,
+      "id": "m200_086",
+      "source_number": 123,
+      "kind": "monster_sprite",
+      "name": "Weihrauchwurm",
+      "slug": "weihrauchwurm",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_086_weihrauchwurm.png",
+      "usage": "Tempelruinen, Ritualzirkel",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        20,
+        60,
+        60
+      ],
+      "sha256": "c8f9a3c4e0167af5abfde42d62c64dd88aff4634016d729755d07586e279688a",
+      "bytes": 3436
+    },
+    {
+      "number": 87,
+      "id": "m200_087",
+      "source_number": 124,
+      "kind": "monster_sprite",
+      "name": "Glockengänger",
+      "slug": "glockengaenger",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_087_glockengaenger.png",
+      "usage": "Verlassene Kapellen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        13,
+        4,
+        50,
+        60
+      ],
+      "sha256": "06eec3b3de8ffcc10f931a54ce56a7bb248e8818a0bb5fce9ed171c38a1273ba",
+      "bytes": 2549
+    },
+    {
+      "number": 88,
+      "id": "m200_088",
+      "source_number": 125,
+      "kind": "monster_sprite",
+      "name": "Kreidegreifer",
+      "slug": "kreidegreifer",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_088_kreidegreifer.png",
+      "usage": "Beschwörungskreise, Siegelwachen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        9,
+        60,
+        60
+      ],
+      "sha256": "58631423882a637ee73efd3c753c3a88ff1cbbe0047aa9a7ff7858df2c007f2d",
+      "bytes": 3210
+    },
+    {
+      "number": 89,
+      "id": "m200_089",
+      "source_number": 126,
+      "kind": "monster_sprite",
+      "name": "Tintenpuls",
+      "slug": "tintenpuls",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_089_tintenpuls.png",
+      "usage": "Archive, Schreibstuben",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        7,
+        4,
+        57,
+        60
+      ],
+      "sha256": "758709a2a64dfd51a41efbe272909dd639e278204a1b0e1273a1c88dde620846",
+      "bytes": 3375
+    },
+    {
+      "number": 90,
+      "id": "m200_090",
+      "source_number": 127,
+      "kind": "monster_sprite",
+      "name": "Dochtwächter",
+      "slug": "dochtwaechter",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_090_dochtwaechter.png",
+      "usage": "Ritualtore, Panzergegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        17,
+        60,
+        60
+      ],
+      "sha256": "6d6b6d4d3b104ceb227b4daef33009c13cd71100b9592cb582525c37bff93b5c",
+      "bytes": 4509
+    },
+    {
+      "number": 91,
+      "id": "m200_091",
+      "source_number": 128,
+      "kind": "monster_sprite",
+      "name": "Salzkokon",
+      "slug": "salzkokon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_091_salzkokon.png",
+      "usage": "Salzkammern, Bannräume",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        6,
+        4,
+        58,
+        60
+      ],
+      "sha256": "a7bb0c60d2bda3feaaf13d792e435ba2d7724aac705d20cc2f94b8a92db6ba92",
+      "bytes": 4390
+    },
+    {
+      "number": 92,
+      "id": "m200_092",
+      "source_number": 129,
+      "kind": "monster_sprite",
+      "name": "Pergamentfalte",
+      "slug": "pergamentfalte",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_092_pergamentfalte.png",
+      "usage": "Verbotene Bibliotheken",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 25,
+      "bbox": [
+        5,
+        4,
+        59,
+        60
+      ],
+      "sha256": "7046f15d2f1210d2e8926932112c486d39896668956799bbea071c5345e54b24",
+      "bytes": 4422
+    },
+    {
+      "number": 93,
+      "id": "m200_093",
+      "source_number": 130,
+      "kind": "monster_sprite",
+      "name": "Maskenknäuel",
+      "slug": "maskenknaeuel",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_093_maskenknaeuel.png",
+      "usage": "Maskenzirkel, Täuschungsgegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        6,
+        4,
+        57,
+        60
+      ],
+      "sha256": "75fca0d5b09040e8951ba3d07db3cd1769ad9d63c6487553c0b3c2a51f35def5",
+      "bytes": 4591
+    },
+    {
+      "number": 94,
+      "id": "m200_094",
+      "source_number": 131,
+      "kind": "monster_sprite",
+      "name": "Gebetsknoten",
+      "slug": "gebetsknoten",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_094_gebetsknoten.png",
+      "usage": "Zirkelverstecke, Fesselgegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 25,
+      "bbox": [
+        8,
+        4,
+        56,
+        60
+      ],
+      "sha256": "c233113c0fe3f6dd670aa05cbeb17153cf7983fe4bef51c59f2a2f56478184f1",
+      "bytes": 3939
+    },
+    {
+      "number": 95,
+      "id": "m200_095",
+      "source_number": 132,
+      "kind": "monster_sprite",
+      "name": "Opferschale",
+      "slug": "opferschale",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_095_opferschale.png",
+      "usage": "Altarräume, Wächter",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        24,
+        60,
+        60
+      ],
+      "sha256": "8debc24ab3bf96aa992d93798aeaa7e9c1f8ef08b76b118a9230346ce413d70b",
+      "bytes": 3293
+    },
+    {
+      "number": 96,
+      "id": "m200_096",
+      "source_number": 133,
+      "kind": "monster_sprite",
+      "name": "Zirkelzunge",
+      "slug": "zirkelzunge",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_096_zirkelzunge.png",
+      "usage": "Ritualzirkel, schnelle Gegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 25,
+      "bbox": [
+        4,
+        10,
+        60,
+        60
+      ],
+      "sha256": "1a9ca3feba8e73e73de85bede5c242041bf6b9d5b0f881d9cc1d7fc2c8f86181",
+      "bytes": 4026
+    },
+    {
+      "number": 97,
+      "id": "m200_097",
+      "source_number": 134,
+      "kind": "monster_sprite",
+      "name": "Wachssammler",
+      "slug": "wachssammler",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_097_wachssammler.png",
+      "usage": "Kerzenhallen, Greifgegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        10,
+        4,
+        54,
+        60
+      ],
+      "sha256": "d6980f95d7186484c2482dcb02408f895fba56bf62874614f15293d554aa473d",
+      "bytes": 4532
+    },
+    {
+      "number": 98,
+      "id": "m200_098",
+      "source_number": 135,
+      "kind": "monster_sprite",
+      "name": "Messingliturg",
+      "slug": "messingliturg",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_098_messingliturg.png",
+      "usage": "Ritual-Elitewächter",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        7,
+        92,
+        92
+      ],
+      "sha256": "688f7e543909eab4211b344ab6624e92a3015237c9599cc56eabd9a9d8db83c5",
+      "bytes": 9072
+    },
+    {
+      "number": 99,
+      "id": "m200_099",
+      "source_number": 136,
+      "kind": "monster_sprite",
+      "name": "Neunfacher Seher",
+      "slug": "neunfacher_seher",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_099_neunfacher_seher.png",
+      "usage": "Zirkelorakel, Elitezauberer",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 27,
+      "bbox": [
+        9,
+        4,
+        87,
+        92
+      ],
+      "sha256": "410384284c50fe2ad65ce933247311f3f25a613bde634705b9c4083f725f408f",
+      "bytes": 9030
+    },
+    {
+      "number": 100,
+      "id": "m200_100",
+      "source_number": 137,
+      "kind": "monster_sprite",
+      "name": "Siegelfresser",
+      "slug": "siegelfresser",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_100_siegelfresser.png",
+      "usage": "Siegelkammern, Elitebrecher",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        12,
+        92,
+        92
+      ],
+      "sha256": "4d27191695ffb94b888de633735f68f56013c672a3721af0a1fc52445cbb63d1",
+      "bytes": 9251
+    },
+    {
+      "number": 101,
+      "id": "m200_101",
+      "source_number": 138,
+      "kind": "monster_sprite",
+      "name": "Ascheorakel",
+      "slug": "ascheorakel",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_101_ascheorakel.png",
+      "usage": "Aschetempel, Beschwörer",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        11,
+        92,
+        92
+      ],
+      "sha256": "96c6ec2783d6e1f0b1993cc941cdfd79347e4f4a000211f4f535de4e7be812c7",
+      "bytes": 8541
+    },
+    {
+      "number": 102,
+      "id": "m200_102",
+      "source_number": 139,
+      "kind": "monster_sprite",
+      "name": "Der Stumme Chor",
+      "slug": "stummer_chor",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_102_stummer_chor.png",
+      "usage": "Zirkel-Boss",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        12,
+        4,
+        115,
+        92
+      ],
+      "sha256": "851b5ef331cc181f4d582d05be84a690b504ad4b74f3875df24675877a791195",
+      "bytes": 14125
+    },
+    {
+      "number": 103,
+      "id": "m200_103",
+      "source_number": 140,
+      "kind": "monster_sprite",
+      "name": "Der Letzte Altar",
+      "slug": "letzter_altar",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/07_rituale/m200_103_letzter_altar.png",
+      "usage": "Ritual-Endgegner",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        7,
+        4,
+        121,
+        92
+      ],
+      "sha256": "823468cd9cd5b5283a64ee9cb281fe252376745f327041e2d9b96f5f20a91ab3",
+      "bytes": 11471
+    },
+    {
+      "number": 104,
+      "id": "m200_104",
+      "source_number": 141,
+      "kind": "monster_sprite",
+      "name": "Spiegelschlurfer",
+      "slug": "spiegelschlurfer",
+      "category": "08_schatten",
+      "category_label": "Schatten & Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_104_spiegelschlurfer.png",
+      "usage": "Spiegelgänge, Nachtbegegnungen",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        7,
+        4,
+        56,
+        60
+      ],
+      "sha256": "a2de8e993873c0b4cf70077889028016875611bf8a8b2430f0416b87020cef91",
+      "bytes": 3291
+    },
+    {
+      "number": 105,
+      "id": "m200_105",
+      "source_number": 142,
+      "kind": "monster_sprite",
+      "name": "Faltenhund",
+      "slug": "faltenhund",
+      "category": "08_schatten",
+      "category_label": "Schatten & Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_105_faltenhund.png",
+      "usage": "Schattenviertel, Verfolger",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 24,
+      "bbox": [
+        5,
+        27,
+        60,
+        60
+      ],
+      "sha256": "f2ae2b848dc75ca100f762fbcf141e52fdfde5a54cbeb8d27b3afc975325d44b",
+      "bytes": 2511
+    },
+    {
+      "number": 106,
+      "id": "m200_106",
+      "source_number": 143,
+      "kind": "monster_sprite",
+      "name": "Glaslarve",
+      "slug": "glaslarve",
+      "category": "08_schatten",
+      "category_label": "Schatten & Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_106_glaslarve.png",
+      "usage": "Spiegelkeller, kleine Gegner",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        21,
+        60,
+        60
+      ],
+      "sha256": "a6a1f02f203244eb4cbec735755da62d742de0961a51b25adfd384c1204d3447",
+      "bytes": 3224
+    },
+    {
+      "number": 107,
+      "id": "m200_107",
+      "source_number": 151,
+      "kind": "monster_sprite",
+      "name": "Spiegelschnecke",
+      "slug": "spiegelschnecke",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_107_spiegelschnecke.png",
+      "usage": "Für Spiegelkabinette und verlassene Salons.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        14,
+        60,
+        60
+      ],
+      "sha256": "1cb4c9808aed2c9e319a68de756fd3b911d64f715d352efcb68731e9736ee7f9",
+      "bytes": 4206
+    },
+    {
+      "number": 108,
+      "id": "m200_108",
+      "source_number": 152,
+      "kind": "monster_sprite",
+      "name": "Schattenstelze",
+      "slug": "schattenstelze",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_108_schattenstelze.png",
+      "usage": "Für enge Gassen und Lichtfallen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        8,
+        4,
+        54,
+        60
+      ],
+      "sha256": "4a644bfb645341b13a6083eb536ba9d2b713fbfc34eb136459aaba6599b7fbee",
+      "bytes": 2682
+    },
+    {
+      "number": 109,
+      "id": "m200_109",
+      "source_number": 153,
+      "kind": "monster_sprite",
+      "name": "Glasrochen",
+      "slug": "glasrochen",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_109_glasrochen.png",
+      "usage": "Für schwebende Gegner in Spiegelräumen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        24,
+        60,
+        60
+      ],
+      "sha256": "4c7e48a2d71e7f0ddf8d0a9b161f3ad8d5e362c1b8cdd9057b39764f680a8d9b",
+      "bytes": 2569
+    },
+    {
+      "number": 110,
+      "id": "m200_110",
+      "source_number": 154,
+      "kind": "monster_sprite",
+      "name": "Doppelmaul",
+      "slug": "doppelmaul",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_110_doppelmaul.png",
+      "usage": "Für Gegner mit zwei Angriffsrichtungen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        7,
+        27,
+        57,
+        57
+      ],
+      "sha256": "9165a0746c6d3c1e6ae3dc12c85b23a34d4d1f81b50884091870e01790d4474b",
+      "bytes": 2803,
+      "technical_cleanup": "Three isolated alpha specks removed during technical export at (59,23), (4,59), (59,59)."
+    },
+    {
+      "number": 111,
+      "id": "m200_111",
+      "source_number": 155,
+      "kind": "monster_sprite",
+      "name": "Spiegelhirsch",
+      "slug": "spiegelhirsch",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_111_spiegelhirsch.png",
+      "usage": "Elitewächter für Spiegelhallen und Schattenhöfe.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        8,
+        4,
+        88,
+        92
+      ],
+      "sha256": "aacc82357dd5c806ea9651bb12cedc694d77aa47a904e2984a3ab26aff306d38",
+      "bytes": 7349
+    },
+    {
+      "number": 112,
+      "id": "m200_112",
+      "source_number": 156,
+      "kind": "monster_sprite",
+      "name": "Schattenrichter",
+      "slug": "schattenrichter",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_112_schattenrichter.png",
+      "usage": "Elitegegner für verbotene Verhörzimmer.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        14,
+        92,
+        92
+      ],
+      "sha256": "afbc393ce3f421646cff9f52ae591fba957cc0a1a0e33b5363ba0790cffaa8f6",
+      "bytes": 8030
+    },
+    {
+      "number": 113,
+      "id": "m200_113",
+      "source_number": 157,
+      "kind": "monster_sprite",
+      "name": "Scherbenkrake",
+      "slug": "scherbenkrake",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_113_scherbenkrake.png",
+      "usage": "Elitegegner für überflutete Spiegelgewölbe.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 25,
+      "bbox": [
+        8,
+        4,
+        87,
+        92
+      ],
+      "sha256": "432c377902619caf51b6760637b28d62538ec0e7b66f61038c86df969850db44",
+      "bytes": 8895
+    },
+    {
+      "number": 114,
+      "id": "m200_114",
+      "source_number": 158,
+      "kind": "monster_sprite",
+      "name": "Fensterjäger",
+      "slug": "fensterjaeger",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_114_fensterjaeger.png",
+      "usage": "Für Hinterhalte an dunklen Fenstern.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        7,
+        92,
+        92
+      ],
+      "sha256": "b2924515a3b926a40976735bf7c4b84e709bdb4442117507a462f91384d83183",
+      "bytes": 7258
+    },
+    {
+      "number": 115,
+      "id": "m200_115",
+      "source_number": 159,
+      "kind": "monster_sprite",
+      "name": "Spiegelfürstin",
+      "slug": "spiegelfuerstin",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_115_spiegelfuerstin.png",
+      "usage": "Boss für ein verfluchtes Spiegelkabinett.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        27,
+        4,
+        100,
+        92
+      ],
+      "sha256": "ae5ce969a51882eb94c68d4686ef5f4fd6d31e10ccd2a5bebb3efc0350b7be34",
+      "bytes": 8734
+    },
+    {
+      "number": 116,
+      "id": "m200_116",
+      "source_number": 160,
+      "kind": "monster_sprite",
+      "name": "Dunkelrachen",
+      "slug": "dunkelrachen",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/08_schatten/m200_116_dunkelrachen.png",
+      "usage": "Boss für den Übergang in die Schattenwelt.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        8,
+        124,
+        92
+      ],
+      "sha256": "e87e73a441fa4bb4bb5b4cc367874ca5e5e84f7aab876c3b5ac59b261358243b",
+      "bytes": 12833
+    },
+    {
+      "number": 117,
+      "id": "m200_117",
+      "source_number": 161,
+      "kind": "monster_sprite",
+      "name": "Mörtelkrabbler",
+      "slug": "moertelkrabbler",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_117_moertelkrabbler.png",
+      "usage": "Für Keller und eingestürzte Mauern.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        29,
+        60,
+        60
+      ],
+      "sha256": "e2867231f27405c7777e1122520c9d4e28dd7b59ec490ebc852133c76c393ea8",
+      "bytes": 2703
+    },
+    {
+      "number": 118,
+      "id": "m200_118",
+      "source_number": 162,
+      "kind": "monster_sprite",
+      "name": "Ziegelbeißer",
+      "slug": "ziegelbeisser",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_118_ziegelbeisser.png",
+      "usage": "Für Fabrikruinen und Ofengänge.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        30,
+        60,
+        60
+      ],
+      "sha256": "37fc7994d740a8bd2ad073c8f026a94837e0516db9f2d8b5df9eac117c8621ca",
+      "bytes": 3042
+    },
+    {
+      "number": 119,
+      "id": "m200_119",
+      "source_number": 163,
+      "kind": "monster_sprite",
+      "name": "Kalkhüpfer",
+      "slug": "kalkhuepfer",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_119_kalkhuepfer.png",
+      "usage": "Für Kalkgruben und feuchte Fundamente.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        8,
+        60,
+        60
+      ],
+      "sha256": "8b95894f0cd2f96bc449877b07433f35ba8d5ccee6856218877196532d03d20f",
+      "bytes": 4006
+    },
+    {
+      "number": 120,
+      "id": "m200_120",
+      "source_number": 164,
+      "kind": "monster_sprite",
+      "name": "Säulenwurm",
+      "slug": "saeulenwurm",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_120_saeulenwurm.png",
+      "usage": "Für Tempelreste und alte Säulenhallen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        25,
+        60,
+        60
+      ],
+      "sha256": "4b911d75c7d3aed8cdce439918ddd4533e822e3c81ebbf9ff61a88add531e9b2",
+      "bytes": 4025
+    },
+    {
+      "number": 121,
+      "id": "m200_121",
+      "source_number": 165,
+      "kind": "monster_sprite",
+      "name": "Dachziegelfalter",
+      "slug": "dachziegelfalter",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_121_dachziegelfalter.png",
+      "usage": "Für Dächer und verlassene Dachböden.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        27,
+        60,
+        60
+      ],
+      "sha256": "6993d7f49fade0a47e0730c7cdd2b4ec4f2b58f7b54acc28848d86c75cea83b3",
+      "bytes": 3395
+    },
+    {
+      "number": 122,
+      "id": "m200_122",
+      "source_number": 166,
+      "kind": "monster_sprite",
+      "name": "Rinnenkriecher",
+      "slug": "rinnenkriecher",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_122_rinnenkriecher.png",
+      "usage": "Für Fassaden und Abwasserkanäle.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        28,
+        60,
+        60
+      ],
+      "sha256": "f2d2dc7b1436102f8a92c86419219a7cebf42ed6a0abc60aee28a76defdb77fc",
+      "bytes": 2946
+    },
+    {
+      "number": 123,
+      "id": "m200_123",
+      "source_number": 167,
+      "kind": "monster_sprite",
+      "name": "Schlosskröte",
+      "slug": "schlosskroete",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_123_schlosskroete.png",
+      "usage": "Für verschlossene Keller und Schatzräume.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        9,
+        60,
+        60
+      ],
+      "sha256": "1a4c0dcafb5be8edd789403b3b0f51c7d18d6f074d72c13f22ab51f87bd7240c",
+      "bytes": 3920
+    },
+    {
+      "number": 124,
+      "id": "m200_124",
+      "source_number": 168,
+      "kind": "monster_sprite",
+      "name": "Plattenläufer",
+      "slug": "plattenlaeufer",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_124_plattenlaeufer.png",
+      "usage": "Für gepflasterte Höfe und unterirdische Wege.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        27,
+        59,
+        60
+      ],
+      "sha256": "9fc4d24ccfa9041de4621a630c1b9350ea5fd063b69e83ba2634f5a2096c888e",
+      "bytes": 2489
+    },
+    {
+      "number": 125,
+      "id": "m200_125",
+      "source_number": 169,
+      "kind": "monster_sprite",
+      "name": "Stuckflatterer",
+      "slug": "stuckflatterer",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_125_stuckflatterer.png",
+      "usage": "Für Herrenhäuser und verfallene Theater.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 26,
+      "bbox": [
+        4,
+        13,
+        60,
+        60
+      ],
+      "sha256": "851e2231bc90eff7a43504086af8f7e9974c826a970c87397102074a4093023e",
+      "bytes": 4038
+    },
+    {
+      "number": 126,
+      "id": "m200_126",
+      "source_number": 170,
+      "kind": "monster_sprite",
+      "name": "Brunnenhals",
+      "slug": "brunnenhals",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_126_brunnenhals.png",
+      "usage": "Für Brunnenplätze und unterirdische Zisternen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        9,
+        60,
+        60
+      ],
+      "sha256": "0a139415c32a9843d03134a1e296cc638c1053ba0f719f55ad750532566cf578",
+      "bytes": 4037
+    },
+    {
+      "number": 127,
+      "id": "m200_127",
+      "source_number": 171,
+      "kind": "monster_sprite",
+      "name": "Fensterkauz",
+      "slug": "fensterkauz",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_127_fensterkauz.png",
+      "usage": "Für Nachtwachen an verlassenen Gebäuden.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        11,
+        4,
+        53,
+        60
+      ],
+      "sha256": "bc3ee080556958a5a8915b42829aa74e65d16c4dc7eeead9da08fc777fea919d",
+      "bytes": 4509
+    },
+    {
+      "number": 128,
+      "id": "m200_128",
+      "source_number": 172,
+      "kind": "monster_sprite",
+      "name": "Treppenkriecher",
+      "slug": "treppenkriecher",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_128_treppenkriecher.png",
+      "usage": "Für Treppenhäuser und verschüttete Tunnel.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        18,
+        60,
+        60
+      ],
+      "sha256": "cc6f9805b030549ce860bca4261e5d223db2dfe426455e287a2908d7c7414766",
+      "bytes": 3674
+    },
+    {
+      "number": 129,
+      "id": "m200_129",
+      "source_number": 173,
+      "kind": "monster_sprite",
+      "name": "Ziegenfratze",
+      "slug": "ziegenfratze",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_129_ziegenfratze.png",
+      "usage": "Für Gesimse und zerfallene Kapellen.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        16,
+        60,
+        60
+      ],
+      "sha256": "48a81b424cfc03eb6f919ac6a0b307d55c0d5fb2ba3fe0153a50f98cd7a1ea91",
+      "bytes": 4651
+    },
+    {
+      "number": 130,
+      "id": "m200_130",
+      "source_number": 174,
+      "kind": "monster_sprite",
+      "name": "Mosaikschlange",
+      "slug": "mosaikschlange",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_130_mosaikschlange.png",
+      "usage": "Für Badehäuser und antike Gewölbe.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        7,
+        4,
+        57,
+        60
+      ],
+      "sha256": "44e7f6a30234f34401afdc8f5599d4cb003ef8c0484a3bc02fa75c1b5a7d4236",
+      "bytes": 3991
+    },
+    {
+      "number": 131,
+      "id": "m200_131",
+      "source_number": 175,
+      "kind": "monster_sprite",
+      "name": "Torwucht",
+      "slug": "torwucht",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_131_torwucht.png",
+      "usage": "Eliteblockade für Burgtore und Festungen.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        10,
+        4,
+        85,
+        92
+      ],
+      "sha256": "8c3818ce8c0772a265de70ceae12385fccf340f92d073b73eeaa54365d3f96c3",
+      "bytes": 7579
+    },
+    {
+      "number": 132,
+      "id": "m200_132",
+      "source_number": 176,
+      "kind": "monster_sprite",
+      "name": "Kaminbestie",
+      "slug": "kaminbestie",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_132_kaminbestie.png",
+      "usage": "Elitegegner für verlassene Kesselhäuser.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        5,
+        92,
+        92
+      ],
+      "sha256": "8374932ecde3397f4d2adc090cc77bb7d0fb37cd1c928ab3d73e25d860c655bc",
+      "bytes": 7497
+    },
+    {
+      "number": 133,
+      "id": "m200_133",
+      "source_number": 177,
+      "kind": "monster_sprite",
+      "name": "Glockenfresser",
+      "slug": "glockenfresser",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_133_glockenfresser.png",
+      "usage": "Elitegegner für Glockentürme und Klöster.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 31,
+      "bbox": [
+        4,
+        4,
+        92,
+        92
+      ],
+      "sha256": "70a12d3d5e88d8390e671b4c08b9c3aa89bb461059731315c00157730bda1ff9",
+      "bytes": 8771
+    },
+    {
+      "number": 134,
+      "id": "m200_134",
+      "source_number": 178,
+      "kind": "monster_sprite",
+      "name": "Gewölbespinne",
+      "slug": "gewolbespinne",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "elite",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_134_gewolbespinne.png",
+      "usage": "Elitejäger unter eingestürzten Gewölben.",
+      "frame_count": 1,
+      "anchor": [
+        48,
+        92
+      ],
+      "width": 96,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        4,
+        25,
+        92,
+        92
+      ],
+      "sha256": "a58f4043d2435742e2ca60773d637aed4204a74338424b54b5d4ecf951259267",
+      "bytes": 7510
+    },
+    {
+      "number": 135,
+      "id": "m200_135",
+      "source_number": 179,
+      "kind": "monster_sprite",
+      "name": "Domkoloss",
+      "slug": "domkoloss",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_135_domkoloss.png",
+      "usage": "Boss für Kathedralruinen und alte Heiligtümer.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 29,
+      "bbox": [
+        9,
+        4,
+        119,
+        92
+      ],
+      "sha256": "458494052cd9bcf1a59e63e28ec5925ee5bf353ec7c433e2104cd014cb57d332",
+      "bytes": 12791
+    },
+    {
+      "number": 136,
+      "id": "m200_136",
+      "source_number": 180,
+      "kind": "monster_sprite",
+      "name": "Mauerbrut",
+      "slug": "mauerbrut",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "boss",
+      "path": "public/sprites/monsters/monster200/09_ruinen/m200_136_mauerbrut.png",
+      "usage": "Boss für eine lebende Festungsmauer.",
+      "frame_count": 1,
+      "anchor": [
+        64,
+        92
+      ],
+      "width": 128,
+      "height": 96,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        7,
+        124,
+        92
+      ],
+      "sha256": "cbfd6c34ec4901d046cce2c7cdc277f48e938175cebf8a3a03a26ef6d0ce0f32",
+      "bytes": 14208
+    },
+    {
+      "number": 137,
+      "id": "m200_137",
+      "source_number": 181,
+      "kind": "monster_sprite",
+      "name": "Sternmilbe",
+      "slug": "sternmilbe",
+      "category": "10_kosmos",
+      "category_label": "Kosmos und Endspiel",
+      "tier": "normal",
+      "path": "public/sprites/monsters/monster200/10_kosmos/m200_137_sternmilbe.png",
+      "usage": "Für kosmische Risse und späte Rituale.",
+      "frame_count": 1,
+      "anchor": [
+        32,
+        60
+      ],
+      "width": 64,
+      "height": 64,
+      "visible_colors": 28,
+      "bbox": [
+        4,
+        8,
+        60,
+        60
+      ],
+      "sha256": "443deed53cb95ce4044dede1e4f1e3cea753e16ea54b14418b16f01cf1d7d247",
+      "bytes": 4116
+    },
+    {
+      "number": 138,
+      "id": "m200_138",
+      "source_number": 1,
+      "kind": "bestiary_icon",
+      "name": "Nebelkiefer · Icon",
+      "slug": "nebelkiefer_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_001",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_138_nebelkiefer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        33,
+        212,
+        716,
+        606
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        6,
+        45,
+        42
+      ],
+      "sha256": "1f6564c31b695ed1b869a860a518d4bb761778a185997a49e5290fe8f0d3242f",
+      "bytes": 2981
+    },
+    {
+      "number": 139,
+      "id": "m200_139",
+      "source_number": 2,
+      "kind": "bestiary_icon",
+      "name": "Torfkriecher · Icon",
+      "slug": "torfkriecher_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_002",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_139_torfkriecher_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        74,
+        341,
+        763,
+        461
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        11,
+        45,
+        37
+      ],
+      "sha256": "889798a9cbe5ddc7221abb76e46fdf46532440367762325f26b8d1e01cf378a0",
+      "bytes": 2315
+    },
+    {
+      "number": 140,
+      "id": "m200_140",
+      "source_number": 3,
+      "kind": "bestiary_icon",
+      "name": "Schilfschnitter · Icon",
+      "slug": "schilfschnitter_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_003",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_140_schilfschnitter_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        248,
+        158,
+        472,
+        529
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        5,
+        3,
+        42,
+        45
+      ],
+      "sha256": "4322d69f6c094f7ef37b063a902c51715f22cd307b8007485bc6b06333946c37",
+      "bytes": 3190
+    },
+    {
+      "number": 141,
+      "id": "m200_141",
+      "source_number": 4,
+      "kind": "bestiary_icon",
+      "name": "Irrlichtqualle · Icon",
+      "slug": "irrlichtqualle_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_004",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_141_irrlichtqualle_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        256,
+        16,
+        724,
+        728
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        3,
+        45,
+        45
+      ],
+      "sha256": "69282201ac80333db271b57364e562ff27c197624dbaab8dcae5ae5ac1a8d8f6",
+      "bytes": 2919
+    },
+    {
+      "number": 142,
+      "id": "m200_142",
+      "source_number": 5,
+      "kind": "bestiary_icon",
+      "name": "Sumpfspalter · Icon",
+      "slug": "sumpfspalter_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_005",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_142_sumpfspalter_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        18,
+        382,
+        809,
+        421
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        13,
+        45,
+        35
+      ],
+      "sha256": "6c243be5d9370943aea63f8cb4b89fa8b85c8b1b7824c0139abfd6ba5604f486",
+      "bytes": 2117
+    },
+    {
+      "number": 143,
+      "id": "m200_143",
+      "source_number": 6,
+      "kind": "bestiary_icon",
+      "name": "Moorglocke · Icon",
+      "slug": "moorglocke_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_006",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_143_moorglocke_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        77,
+        188,
+        788,
+        699
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 23,
+      "bbox": [
+        3,
+        5,
+        45,
+        42
+      ],
+      "sha256": "0c3b7de1a2c3c875ba69eee66213b061333d91c8641019339f37abbba2e93753",
+      "bytes": 2516
+    },
+    {
+      "number": 144,
+      "id": "m200_144",
+      "source_number": 9,
+      "kind": "bestiary_icon",
+      "name": "Wurzelkeiler · Icon",
+      "slug": "wurzelkeiler_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_009",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_144_wurzelkeiler_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        59,
+        230,
+        783,
+        612
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        7,
+        45,
+        40
+      ],
+      "sha256": "164944fc7eb96b798a67af69adca19b79a2f6134c816749a3de4095e99b5d68a",
+      "bytes": 2487
+    },
+    {
+      "number": 145,
+      "id": "m200_145",
+      "source_number": 12,
+      "kind": "bestiary_icon",
+      "name": "Brackenspringer · Icon",
+      "slug": "brackenspringer_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_012",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_145_brackenspringer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        76,
+        87,
+        652,
+        811
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        8,
+        3,
+        41,
+        45
+      ],
+      "sha256": "bd2c0fcc5679932c875d7b1ab1991971908b8abaaf50e6250a913d1eafb23224",
+      "bytes": 2718
+    },
+    {
+      "number": 146,
+      "id": "m200_146",
+      "source_number": 14,
+      "kind": "bestiary_icon",
+      "name": "Moddermaul · Icon",
+      "slug": "moddermaul_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_014",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_146_moddermaul_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        40,
+        252,
+        925,
+        686
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        5,
+        8,
+        45,
+        40
+      ],
+      "sha256": "f14973a401c46a6ebc9f933895a2ddfbbf4a7229b82781d0513c1fda7baa25ac",
+      "bytes": 3133
+    },
+    {
+      "number": 147,
+      "id": "m200_147",
+      "source_number": 15,
+      "kind": "bestiary_icon",
+      "name": "Pfahlhüter · Icon",
+      "slug": "pfahlhueter_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_015",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_147_pfahlhueter_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        232,
+        18,
+        541,
+        592
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        5,
+        3,
+        42,
+        45
+      ],
+      "sha256": "8aebf8effbacab547f26c50a96fc673eac16b9a280b11f6553bdb5e3ee572182",
+      "bytes": 2802
+    },
+    {
+      "number": 148,
+      "id": "m200_148",
+      "source_number": 17,
+      "kind": "bestiary_icon",
+      "name": "Erlenwitwe · Icon",
+      "slug": "erlenwitwe_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_017",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_148_erlenwitwe_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        57,
+        35,
+        820,
+        760
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        4,
+        45,
+        43
+      ],
+      "sha256": "bdc1ebad7e3a828ee66b3a7de5729fd02dda3e747bfc2d3c9601a27999cd77f3",
+      "bytes": 3012
+    },
+    {
+      "number": 149,
+      "id": "m200_149",
+      "source_number": 19,
+      "kind": "bestiary_icon",
+      "name": "Das Kronenmoor · Icon",
+      "slug": "kronenmoor_icon",
+      "category": "01_moor",
+      "category_label": "Moor & Nebel",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_019",
+      "path": "public/sprites/monsters/monster200/bestiary/01_moor/m200_149_kronenmoor_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        13,
+        31,
+        963,
+        774
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 30,
+      "bbox": [
+        3,
+        7,
+        45,
+        41
+      ],
+      "sha256": "63f58f3d8420f4dd2e7d4ce85764bec07c857e396e9764ef69460c49297737ea",
+      "bytes": 3073
+    },
+    {
+      "number": 150,
+      "id": "m200_150",
+      "source_number": 21,
+      "kind": "bestiary_icon",
+      "name": "Knochensucher · Icon",
+      "slug": "knochensucher_icon",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_021",
+      "path": "public/sprites/monsters/monster200/bestiary/02_gruft/m200_150_knochensucher_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        74,
+        232,
+        961,
+        604
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        11,
+        45,
+        37
+      ],
+      "sha256": "3562367e9b4004242b577baa2e380ba15c3de72b46d174281e2b27540ffdced1",
+      "bytes": 2251
+    },
+    {
+      "number": 151,
+      "id": "m200_151",
+      "source_number": 26,
+      "kind": "bestiary_icon",
+      "name": "Rippenhund · Icon",
+      "slug": "rippenhund_icon",
+      "category": "02_gruft",
+      "category_label": "Knochen & Gruft",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_026",
+      "path": "public/sprites/monsters/monster200/bestiary/02_gruft/m200_151_rippenhund_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        137,
+        155,
+        693,
+        676
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        3,
+        45,
+        44
+      ],
+      "sha256": "4c36e0d952d322a9c36e89e81cd0d4331299f71eb331e76170921aa5a4626464",
+      "bytes": 3148
+    },
+    {
+      "number": 152,
+      "id": "m200_152",
+      "source_number": 51,
+      "kind": "bestiary_icon",
+      "name": "Pfahlrochen · Icon",
+      "slug": "pfahlrochen_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_028",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_152_pfahlrochen_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        125,
+        440,
+        540,
+        300
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        3,
+        12,
+        45,
+        35
+      ],
+      "sha256": "5e2e2b6e66d7dc327a99bb3ae8d91a4ddebd9c9dd7be1aa943a99173526e701f",
+      "bytes": 2088
+    },
+    {
+      "number": 153,
+      "id": "m200_153",
+      "source_number": 52,
+      "kind": "bestiary_icon",
+      "name": "Tangspindel · Icon",
+      "slug": "tangspindel_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_029",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_153_tangspindel_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        70,
+        310,
+        640,
+        390
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        11,
+        45,
+        37
+      ],
+      "sha256": "51e7a2aa601d9eb779d2290078d1daddd6d57c7186ec21ea494e5348eddbf455",
+      "bytes": 2057
+    },
+    {
+      "number": 154,
+      "id": "m200_154",
+      "source_number": 53,
+      "kind": "bestiary_icon",
+      "name": "Muschelbeißer · Icon",
+      "slug": "muschelbeisser_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_030",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_154_muschelbeisser_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        65,
+        85,
+        1040,
+        610
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        11,
+        45,
+        36
+      ],
+      "sha256": "d39806922e30adf0f610534aac8b8277a6a77fdbab9a66f511fa00e67ba385f5",
+      "bytes": 2476
+    },
+    {
+      "number": 155,
+      "id": "m200_155",
+      "source_number": 54,
+      "kind": "bestiary_icon",
+      "name": "Hafenstelzer · Icon",
+      "slug": "hafenstelzer_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_031",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_155_hafenstelzer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        65,
+        25,
+        490,
+        590
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        7,
+        3,
+        41,
+        45
+      ],
+      "sha256": "1ad2521a1385a260b7d2f84cc48b2f45b297026580b14eceda3be3259c883a57",
+      "bytes": 1975
+    },
+    {
+      "number": 156,
+      "id": "m200_156",
+      "source_number": 55,
+      "kind": "bestiary_icon",
+      "name": "Schlickpanzer · Icon",
+      "slug": "schlickpanzer_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_032",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_156_schlickpanzer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        280,
+        170,
+        480,
+        430
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        5,
+        45,
+        43
+      ],
+      "sha256": "c51a62fc18a0364bfe4a612a73d2c7112122206c16d3511ab8a9f8520494a122",
+      "bytes": 3122
+    },
+    {
+      "number": 157,
+      "id": "m200_157",
+      "source_number": 56,
+      "kind": "bestiary_icon",
+      "name": "Wrackorakel · Icon",
+      "slug": "wrackorakel_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_033",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_157_wrackorakel_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        55,
+        355,
+        570,
+        515
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        4,
+        45,
+        43
+      ],
+      "sha256": "8e408c983d9ad720196a5f931d6aae78490047bf0fecad04380e803034032b71",
+      "bytes": 3447
+    },
+    {
+      "number": 158,
+      "id": "m200_158",
+      "source_number": 57,
+      "kind": "bestiary_icon",
+      "name": "Riffwidder · Icon",
+      "slug": "riffwidder_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_034",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_158_riffwidder_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        65,
+        80,
+        660,
+        590
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 30,
+      "bbox": [
+        3,
+        4,
+        45,
+        43
+      ],
+      "sha256": "a43a2ec7afa19e3fcfeab6d18719d68b515f86c9949b44ca94b15e159e375a68",
+      "bytes": 3691
+    },
+    {
+      "number": 159,
+      "id": "m200_159",
+      "source_number": 58,
+      "kind": "bestiary_icon",
+      "name": "Sturmkrake · Icon",
+      "slug": "sturmkrake_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_035",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_159_sturmkrake_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        200,
+        265,
+        490,
+        420
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        6,
+        45,
+        42
+      ],
+      "sha256": "f853244b4b6abb848729c2dc564bcb266364938c475e24f75f49899bb3c439fa",
+      "bytes": 2938
+    },
+    {
+      "number": 160,
+      "id": "m200_160",
+      "source_number": 59,
+      "kind": "bestiary_icon",
+      "name": "Ebbenmaul · Icon",
+      "slug": "ebbenmaul_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_036",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_160_ebbenmaul_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        10,
+        350,
+        650,
+        470
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        8,
+        45,
+        39
+      ],
+      "sha256": "12bc399422498808968a3edce6a4b48dcc574f3506e4fefafd89c00e6db27aa9",
+      "bytes": 3080
+    },
+    {
+      "number": 161,
+      "id": "m200_161",
+      "source_number": 60,
+      "kind": "bestiary_icon",
+      "name": "Glockenqualle · Icon",
+      "slug": "glockenqualle_icon",
+      "category": "03_gezeiten",
+      "category_label": "Gezeiten & Küste",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_037",
+      "path": "public/sprites/monsters/monster200/bestiary/03_gezeiten/m200_161_glockenqualle_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        255,
+        120,
+        865,
+        520
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        11,
+        45,
+        37
+      ],
+      "sha256": "d10df34a089b82acc5b933b525e2d486027d8ce9023d64b66919f5c0fe62879d",
+      "bytes": 2276
+    },
+    {
+      "number": 162,
+      "id": "m200_162",
+      "source_number": 63,
+      "kind": "bestiary_icon",
+      "name": "Sichelbeterin · Icon",
+      "slug": "sichelbeterin_icon",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_040",
+      "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_162_sichelbeterin_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        190,
+        25,
+        440,
+        345
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        6,
+        45,
+        42
+      ],
+      "sha256": "96ea1a243b0d5af495b21f08da0bba7b43fb643ba5d2f8abd8ac5eb028d1c0ce",
+      "bytes": 2078
+    },
+    {
+      "number": 163,
+      "id": "m200_163",
+      "source_number": 70,
+      "kind": "bestiary_icon",
+      "name": "Kokonwandler · Icon",
+      "slug": "kokonwandler_icon",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_047",
+      "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_163_kokonwandler_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        220,
+        120,
+        600,
+        590
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        3,
+        45,
+        44
+      ],
+      "sha256": "06f6ee2336f321e622a136f31958e9cd5ab6f89717f9acd87c6b8d3c09d4d3b5",
+      "bytes": 3513
+    },
+    {
+      "number": 164,
+      "id": "m200_164",
+      "source_number": 72,
+      "kind": "bestiary_icon",
+      "name": "Rußrüssler · Icon",
+      "slug": "russruessler_icon",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_049",
+      "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_164_russruessler_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        85,
+        260,
+        580,
+        750
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 23,
+      "bbox": [
+        8,
+        3,
+        39,
+        45
+      ],
+      "sha256": "d97c685ccff2a732efc9f5228994b85644590ddad8d4637199b645a18efda852",
+      "bytes": 2218
+    },
+    {
+      "number": 165,
+      "id": "m200_165",
+      "source_number": 76,
+      "kind": "bestiary_icon",
+      "name": "Chitinbischof · Icon",
+      "slug": "chitinbischof_icon",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_053",
+      "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_165_chitinbischof_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        60,
+        0,
+        620,
+        500
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        7,
+        42,
+        41
+      ],
+      "sha256": "7003920afa45f0c811d6dc380ef63e4089b7d9419d3e74e60f454d121579322f",
+      "bytes": 1699
+    },
+    {
+      "number": 166,
+      "id": "m200_166",
+      "source_number": 79,
+      "kind": "bestiary_icon",
+      "name": "Webstuhlkönigin · Icon",
+      "slug": "webstuhlkoenigin_icon",
+      "category": "04_spinnen",
+      "category_label": "Spinnen & Chitin",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_056",
+      "path": "public/sprites/monsters/monster200/bestiary/04_spinnen/m200_166_webstuhlkoenigin_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        220,
+        255,
+        430,
+        410
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        3,
+        4,
+        45,
+        44
+      ],
+      "sha256": "85a5e1cc2f53253be14179bd43c56369a4a71c40d47875636487df0ac95a6c97",
+      "bytes": 3695
+    },
+    {
+      "number": 167,
+      "id": "m200_167",
+      "source_number": 86,
+      "kind": "bestiary_icon",
+      "name": "Bohrmaul · Icon",
+      "slug": "bohrmaul_icon",
+      "category": "05_industrie",
+      "category_label": "Maschinen & Ruß",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_063",
+      "path": "public/sprites/monsters/monster200/bestiary/05_industrie/m200_167_bohrmaul_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        155,
+        345,
+        635,
+        400
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        11,
+        45,
+        37
+      ],
+      "sha256": "db83a2199ed2215855062cb22c0a72f032e757e1fae5c667b01a1fc0823c2198",
+      "bytes": 2445
+    },
+    {
+      "number": 168,
+      "id": "m200_168",
+      "source_number": 101,
+      "kind": "bestiary_icon",
+      "name": "Wurzelkriecher · Icon",
+      "slug": "wurzelkriecher_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_064",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_168_wurzelkriecher_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        80,
+        400,
+        440,
+        400
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        4,
+        45,
+        43
+      ],
+      "sha256": "b30d45986444aa8eb0e1dbeac67eacda5808dbe6e9fd4fd87d294bff712573e7",
+      "bytes": 2926
+    },
+    {
+      "number": 169,
+      "id": "m200_169",
+      "source_number": 102,
+      "kind": "bestiary_icon",
+      "name": "Sporenbalg · Icon",
+      "slug": "sporenbalg_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_065",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_169_sporenbalg_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        130,
+        20,
+        680,
+        820
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        6,
+        3,
+        41,
+        45
+      ],
+      "sha256": "2a2e7d4e1eca85e160fd8f318d62432df1681bf2262bcea1398eb9696570099d",
+      "bytes": 2726
+    },
+    {
+      "number": 170,
+      "id": "m200_170",
+      "source_number": 103,
+      "kind": "bestiary_icon",
+      "name": "Borkenwitwe · Icon",
+      "slug": "borkenwitwe_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_066",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_170_borkenwitwe_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        260,
+        10,
+        520,
+        520
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 30,
+      "bbox": [
+        4,
+        3,
+        44,
+        45
+      ],
+      "sha256": "10670002ca672c7f186c65b9e176d1741e1b52403a492af1833069f13898e4c7",
+      "bytes": 3164
+    },
+    {
+      "number": 171,
+      "id": "m200_171",
+      "source_number": 106,
+      "kind": "bestiary_icon",
+      "name": "Flechtenkauz · Icon",
+      "slug": "flechtenkauz_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_069",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_171_flechtenkauz_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        165,
+        90,
+        900,
+        740
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        3,
+        6,
+        45,
+        41
+      ],
+      "sha256": "930b3edee5150ef2d768097e86e364a172a82b34c4ab2d63f1c1db43a837d7fb",
+      "bytes": 3150
+    },
+    {
+      "number": 172,
+      "id": "m200_172",
+      "source_number": 114,
+      "kind": "bestiary_icon",
+      "name": "Samenschlinger · Icon",
+      "slug": "samenschlinger_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_077",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_172_samenschlinger_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        120,
+        30,
+        640,
+        1020
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        11,
+        3,
+        37,
+        45
+      ],
+      "sha256": "8458b84f4a29688899a25edfce75115167841ce35fc728f17d4432e56343ed2c",
+      "bytes": 2640
+    },
+    {
+      "number": 173,
+      "id": "m200_173",
+      "source_number": 115,
+      "kind": "bestiary_icon",
+      "name": "Harzritter · Icon",
+      "slug": "harzritter_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_078",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_173_harzritter_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        390,
+        20,
+        400,
+        470
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        5,
+        3,
+        43,
+        45
+      ],
+      "sha256": "6ceee9eb49ce5eea73d8e714ab1e79ed5680f6e09468333721bab2cd84516872",
+      "bytes": 2756
+    },
+    {
+      "number": 174,
+      "id": "m200_174",
+      "source_number": 118,
+      "kind": "bestiary_icon",
+      "name": "Nachtblütenrufer · Icon",
+      "slug": "nachtbluetenrufer_icon",
+      "category": "06_wald",
+      "category_label": "Verfluchter Wald & Pilze",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_081",
+      "path": "public/sprites/monsters/monster200/bestiary/06_wald/m200_174_nachtbluetenrufer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        30,
+        0,
+        650,
+        730
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        5,
+        3,
+        42,
+        45
+      ],
+      "sha256": "d1c6c8446959a0234f5d34661db3e6f8bf0ad80b843d89be5016c0580f18bc10",
+      "bytes": 2579
+    },
+    {
+      "number": 175,
+      "id": "m200_175",
+      "source_number": 125,
+      "kind": "bestiary_icon",
+      "name": "Kreidegreifer · Icon",
+      "slug": "kreidegreifer_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_088",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_175_kreidegreifer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        440,
+        375,
+        610,
+        585
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        4,
+        45,
+        44
+      ],
+      "sha256": "b2dd30d73da3784b412b32882a4f78b608935514b1eaf7ebe58d173b57c31b48",
+      "bytes": 2850
+    },
+    {
+      "number": 176,
+      "id": "m200_176",
+      "source_number": 126,
+      "kind": "bestiary_icon",
+      "name": "Tintenpuls · Icon",
+      "slug": "tintenpuls_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_089",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_176_tintenpuls_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        200,
+        30,
+        920,
+        570
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        10,
+        45,
+        37
+      ],
+      "sha256": "3a73e2afb91d232b2b88bc7815d4e7fd318eee04c0ce702c7a9d577a9ea9cf41",
+      "bytes": 1479
+    },
+    {
+      "number": 177,
+      "id": "m200_177",
+      "source_number": 128,
+      "kind": "bestiary_icon",
+      "name": "Salzkokon · Icon",
+      "slug": "salzkokon_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_091",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_177_salzkokon_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        300,
+        50,
+        700,
+        800
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        4,
+        3,
+        43,
+        45
+      ],
+      "sha256": "60131082356b367c603f0f8e051e04d8ade1d36c2b0619e6d653d968ab1fa93b",
+      "bytes": 3093
+    },
+    {
+      "number": 178,
+      "id": "m200_178",
+      "source_number": 130,
+      "kind": "bestiary_icon",
+      "name": "Maskenknäuel · Icon",
+      "slug": "maskenknaeuel_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_093",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_178_maskenknaeuel_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        140,
+        280,
+        500,
+        600
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 30,
+      "bbox": [
+        7,
+        3,
+        41,
+        45
+      ],
+      "sha256": "4e503fbaf144039c8ba630e532c6e0c0645cb319651e879a6bf93e9a45bf9f80",
+      "bytes": 2931
+    },
+    {
+      "number": 179,
+      "id": "m200_179",
+      "source_number": 134,
+      "kind": "bestiary_icon",
+      "name": "Wachssammler · Icon",
+      "slug": "wachssammler_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_097",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_179_wachssammler_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        285,
+        65,
+        750,
+        850
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        5,
+        3,
+        42,
+        45
+      ],
+      "sha256": "7449c824db77eb757509068876a154dff20e45b8d0928526501e8e1c2eb7ff72",
+      "bytes": 3318
+    },
+    {
+      "number": 180,
+      "id": "m200_180",
+      "source_number": 137,
+      "kind": "bestiary_icon",
+      "name": "Siegelfresser · Icon",
+      "slug": "siegelfresser_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_100",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_180_siegelfresser_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        170,
+        35,
+        570,
+        550
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        3,
+        45,
+        44
+      ],
+      "sha256": "09bb87ded9ce46859346ab29715769710f7d81c69b8d4c8761e9c79ea6dbc067",
+      "bytes": 3120
+    },
+    {
+      "number": 181,
+      "id": "m200_181",
+      "source_number": 138,
+      "kind": "bestiary_icon",
+      "name": "Ascheorakel · Icon",
+      "slug": "ascheorakel_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_101",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_181_ascheorakel_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        285,
+        0,
+        720,
+        620
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        6,
+        45,
+        41
+      ],
+      "sha256": "519c81e29b30c1fd7b7644df299f72d05ae940db20096c2dc1d3502ad6e35976",
+      "bytes": 2883
+    },
+    {
+      "number": 182,
+      "id": "m200_182",
+      "source_number": 139,
+      "kind": "bestiary_icon",
+      "name": "Der Stumme Chor · Icon",
+      "slug": "stummer_chor_icon",
+      "category": "07_rituale",
+      "category_label": "Ritualwesen & Okkultes",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_102",
+      "path": "public/sprites/monsters/monster200/bestiary/07_rituale/m200_182_stummer_chor_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        540,
+        10,
+        350,
+        420
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        6,
+        3,
+        42,
+        45
+      ],
+      "sha256": "b683e34edc46a98e004033c60c777621f14541f5866ec23d8307f8d23a58dbb8",
+      "bytes": 3339
+    },
+    {
+      "number": 183,
+      "id": "m200_183",
+      "source_number": 141,
+      "kind": "bestiary_icon",
+      "name": "Spiegelschlurfer · Icon",
+      "slug": "spiegelschlurfer_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten & Spiegel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_104",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_183_spiegelschlurfer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        155,
+        25,
+        590,
+        840
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 23,
+      "bbox": [
+        9,
+        3,
+        38,
+        45
+      ],
+      "sha256": "b4295478ce497fb3860e8e379c5bebceb4fd4d3489f86d077c4742183e4545a3",
+      "bytes": 2008
+    },
+    {
+      "number": 184,
+      "id": "m200_184",
+      "source_number": 151,
+      "kind": "bestiary_icon",
+      "name": "Spiegelschnecke · Icon",
+      "slug": "spiegelschnecke_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_107",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_184_spiegelschnecke_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        650,
+        200,
+        600,
+        600
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 25,
+      "bbox": [
+        3,
+        3,
+        45,
+        45
+      ],
+      "sha256": "c93a94db6f8cb8b7085a5026209bbf2f677a6b015e5aa9af0faa9b597a8fa462",
+      "bytes": 3673
+    },
+    {
+      "number": 185,
+      "id": "m200_185",
+      "source_number": 152,
+      "kind": "bestiary_icon",
+      "name": "Schattenstelze · Icon",
+      "slug": "schattenstelze_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_108",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_185_schattenstelze_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        250,
+        15,
+        520,
+        520
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 24,
+      "bbox": [
+        3,
+        4,
+        45,
+        45
+      ],
+      "sha256": "83e2fc9c99f5b09cb9cf4d171cb2f5b772619ec6470c5015194dc7ecf01af782",
+      "bytes": 2673
+    },
+    {
+      "number": 186,
+      "id": "m200_186",
+      "source_number": 153,
+      "kind": "bestiary_icon",
+      "name": "Glasrochen · Icon",
+      "slug": "glasrochen_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_109",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_186_glasrochen_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        270,
+        330,
+        480,
+        450
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 28,
+      "bbox": [
+        3,
+        4,
+        45,
+        43
+      ],
+      "sha256": "43e3485d91e26f5f92f94b8f82f488a2d2929138fa4016fd671b9431b8d8d47e",
+      "bytes": 2728
+    },
+    {
+      "number": 187,
+      "id": "m200_187",
+      "source_number": 155,
+      "kind": "bestiary_icon",
+      "name": "Spiegelhirsch · Icon",
+      "slug": "spiegelhirsch_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_111",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_187_spiegelhirsch_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        200,
+        240,
+        480,
+        420
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        5,
+        45,
+        42
+      ],
+      "sha256": "d214ce889184a25c5cb6eb539ddbe9e5918dacf29a411189674fae809dd5cf6b",
+      "bytes": 2809
+    },
+    {
+      "number": 188,
+      "id": "m200_188",
+      "source_number": 156,
+      "kind": "bestiary_icon",
+      "name": "Schattenrichter · Icon",
+      "slug": "schattenrichter_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_112",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_188_schattenrichter_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        480,
+        380,
+        390,
+        400
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        3,
+        44,
+        45
+      ],
+      "sha256": "78b255aed3d13baa2a908ca17a7b1297bb5b4121be748df694d8d28b749dd0f5",
+      "bytes": 3238
+    },
+    {
+      "number": 189,
+      "id": "m200_189",
+      "source_number": 157,
+      "kind": "bestiary_icon",
+      "name": "Scherbenkrake · Icon",
+      "slug": "scherbenkrake_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_113",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_189_scherbenkrake_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        340,
+        590,
+        520,
+        380
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 25,
+      "bbox": [
+        3,
+        8,
+        45,
+        39
+      ],
+      "sha256": "c03e0a72575b2a827be7d774b87fb1fc89fe84a8fd1acbee650323f416a2e5dc",
+      "bytes": 2876
+    },
+    {
+      "number": 190,
+      "id": "m200_190",
+      "source_number": 158,
+      "kind": "bestiary_icon",
+      "name": "Fensterjäger · Icon",
+      "slug": "fensterjaeger_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "elite",
+      "parent_asset_id": "m200_114",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_190_fensterjaeger_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        520,
+        260,
+        430,
+        570
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        8,
+        3,
+        40,
+        45
+      ],
+      "sha256": "7ee7f02333c7f04d8adf247450824329ecaaefb5dc6438ad29ce304139a8400d",
+      "bytes": 2982
+    },
+    {
+      "number": 191,
+      "id": "m200_191",
+      "source_number": 159,
+      "kind": "bestiary_icon",
+      "name": "Spiegelfürstin · Icon",
+      "slug": "spiegelfuerstin_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_115",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_191_spiegelfuerstin_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        540,
+        310,
+        350,
+        400
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        5,
+        3,
+        42,
+        45
+      ],
+      "sha256": "e7470166081fcffcaca0f50943758f54f026197bfb9be4d124ef8a82dd3d684b",
+      "bytes": 3686
+    },
+    {
+      "number": 192,
+      "id": "m200_192",
+      "source_number": 160,
+      "kind": "bestiary_icon",
+      "name": "Dunkelrachen · Icon",
+      "slug": "dunkelrachen_icon",
+      "category": "08_schatten",
+      "category_label": "Schatten und Spiegel",
+      "tier": "icon",
+      "source_tier": "boss",
+      "parent_asset_id": "m200_116",
+      "path": "public/sprites/monsters/monster200/bestiary/08_schatten/m200_192_dunkelrachen_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        60,
+        270,
+        580,
+        580
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        3,
+        3,
+        45,
+        45
+      ],
+      "sha256": "825a580dd010df8b898dd171aaa01226c7616bf12298cb01c1ab517b2c0b3157",
+      "bytes": 3748
+    },
+    {
+      "number": 193,
+      "id": "m200_193",
+      "source_number": 161,
+      "kind": "bestiary_icon",
+      "name": "Mörtelkrabbler · Icon",
+      "slug": "moertelkrabbler_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_117",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_193_moertelkrabbler_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        560,
+        360,
+        600,
+        420
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 26,
+      "bbox": [
+        3,
+        9,
+        45,
+        38
+      ],
+      "sha256": "4e34a080c1d6c910d8fe29e30827822b5851ae261e6440e68af92a6dcdd10b37",
+      "bytes": 2336
+    },
+    {
+      "number": 194,
+      "id": "m200_194",
+      "source_number": 162,
+      "kind": "bestiary_icon",
+      "name": "Ziegelbeißer · Icon",
+      "slug": "ziegelbeisser_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_118",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_194_ziegelbeisser_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        90,
+        240,
+        630,
+        550
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 25,
+      "bbox": [
+        5,
+        5,
+        45,
+        42
+      ],
+      "sha256": "400433099aeb1e853b4394f53b9a2c481602116069e2a7241d74c6653bee031e",
+      "bytes": 2722
+    },
+    {
+      "number": 195,
+      "id": "m200_195",
+      "source_number": 163,
+      "kind": "bestiary_icon",
+      "name": "Kalkhüpfer · Icon",
+      "slug": "kalkhuepfer_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_119",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_195_kalkhuepfer_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        60,
+        250,
+        730,
+        570
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 25,
+      "bbox": [
+        5,
+        7,
+        45,
+        40
+      ],
+      "sha256": "4b71447d31bb71c8844a0c64a275a0dc8f1461c0675d01d1bed7370421c3eba5",
+      "bytes": 2456
+    },
+    {
+      "number": 196,
+      "id": "m200_196",
+      "source_number": 164,
+      "kind": "bestiary_icon",
+      "name": "Säulenwurm · Icon",
+      "slug": "saeulenwurm_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_120",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_196_saeulenwurm_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        160,
+        260,
+        560,
+        500
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 25,
+      "bbox": [
+        3,
+        5,
+        45,
+        43
+      ],
+      "sha256": "c8a8284e7b067e0ba2d51d2c2a8f9878e29c57b2ab56d21c6bdd01d751789adf",
+      "bytes": 3832
+    },
+    {
+      "number": 197,
+      "id": "m200_197",
+      "source_number": 165,
+      "kind": "bestiary_icon",
+      "name": "Dachziegelfalter · Icon",
+      "slug": "dachziegelfalter_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_121",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_197_dachziegelfalter_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        350,
+        250,
+        600,
+        600
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        3,
+        3,
+        45,
+        45
+      ],
+      "sha256": "c385faae64e21ae3db1f13d7a09a5f1bc314ba2559e390f88d6cbd2dcc64038b",
+      "bytes": 3811
+    },
+    {
+      "number": 198,
+      "id": "m200_198",
+      "source_number": 166,
+      "kind": "bestiary_icon",
+      "name": "Rinnenkriecher · Icon",
+      "slug": "rinnenkriecher_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_122",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_198_rinnenkriecher_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        80,
+        150,
+        530,
+        520
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 29,
+      "bbox": [
+        5,
+        3,
+        45,
+        44
+      ],
+      "sha256": "5b194868e98f06351a42ef216a47e72fd293237b8f4d0d12f8ef672c84c6070f",
+      "bytes": 2662
+    },
+    {
+      "number": 199,
+      "id": "m200_199",
+      "source_number": 167,
+      "kind": "bestiary_icon",
+      "name": "Schlosskröte · Icon",
+      "slug": "schlosskroete_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_123",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_199_schlosskroete_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        240,
+        410,
+        650,
+        550
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 25,
+      "bbox": [
+        3,
+        6,
+        45,
+        42
+      ],
+      "sha256": "e01918cfefb3ab1145c1576a30af0f387197453d2d5ecc1fcf5c367b9d09525b",
+      "bytes": 2968
+    },
+    {
+      "number": 200,
+      "id": "m200_200",
+      "source_number": 170,
+      "kind": "bestiary_icon",
+      "name": "Brunnenhals · Icon",
+      "slug": "brunnenhals_icon",
+      "category": "09_ruinen",
+      "category_label": "Ruinen und Mauerwerk",
+      "tier": "icon",
+      "source_tier": "normal",
+      "parent_asset_id": "m200_126",
+      "path": "public/sprites/monsters/monster200/bestiary/09_ruinen/m200_200_brunnenhals_icon.png",
+      "usage": "Bestiarium, Gegnerauswahl und Journal: gezielter Kopf- oder Kernausschnitt.",
+      "frame_count": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "source_crop": [
+        50,
+        90,
+        660,
+        460
+      ],
+      "derivation": "detail crop from the same generated creature artwork; not an additional monster",
+      "width": 48,
+      "height": 48,
+      "visible_colors": 27,
+      "bbox": [
+        5,
+        10,
+        45,
+        38
+      ],
+      "sha256": "f67a7329171fb968f1a989f91249ea57bfd3116d96be4fba890489f0079ed2b0",
+      "bytes": 1924
+    }
+  ]
+}

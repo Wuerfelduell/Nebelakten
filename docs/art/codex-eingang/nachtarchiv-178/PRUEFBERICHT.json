@@ -1,0 +1,15 @@
+{
+  "complete": false,
+  "asset_png_count": 178,
+  "expected": 200,
+  "canvas": [
+    256,
+    256
+  ],
+  "mode": "RGBA",
+  "duplicate_pixel_images": [],
+  "transparent_border_px": 12,
+  "visually_reviewed_count": 178,
+  "errors": [],
+  "passed": true
+}

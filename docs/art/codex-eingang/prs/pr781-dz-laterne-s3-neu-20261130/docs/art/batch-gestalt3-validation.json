@@ -1,0 +1,666 @@
+{
+  "scope": "Laterne only; other paths unchanged",
+  "passed": true,
+  "checks": [
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png dimensions",
+      "passed": true,
+      "detail": "(128, 192)"
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png <=32 RGBA colors",
+      "passed": true,
+      "detail": "25"
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png binary alpha",
+      "passed": true,
+      "detail": "[0, 255]"
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png no white pixels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 0 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 0 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 1 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 1 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 2 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 2 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 3 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 3 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 4 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 4 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 5 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 5 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 6 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 6 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 7 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 7 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 8 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 8 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 9 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 9 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 10 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 10 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 11 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 11 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 12 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 12 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 13 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 13 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 14 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 14 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 15 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png frame 15 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/characters/hg_form_laterne_s3.png differs from Sequence 4 pixels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png dimensions",
+      "passed": true,
+      "detail": "(576, 576)"
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png <=32 RGBA colors",
+      "passed": true,
+      "detail": "29"
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png binary alpha",
+      "passed": true,
+      "detail": "[0, 255]"
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png no white pixels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 0 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 0 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 1 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 1 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 2 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 2 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 3 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 3 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 4 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 4 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 5 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 5 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 6 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 6 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 7 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 7 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 8 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 8 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 9 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 9 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 10 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 10 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 11 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 11 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 12 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 12 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 13 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 13 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 14 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 14 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 15 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 15 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 16 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 16 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 17 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 17 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 18 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 18 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 19 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 19 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 20 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 20 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 21 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 21 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 22 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 22 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 23 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 23 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 24 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 24 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 25 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 25 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 26 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 26 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 27 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 27 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 28 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 28 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 29 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 29 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 30 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 30 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 31 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 31 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 32 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 32 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 33 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 33 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 34 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 34 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 35 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png frame 35 clear horizontal margin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hold frames 7 and 8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hold frames 13 and 14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "idle animated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attack1 animated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attack2 animated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "special animated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hurt animated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "defeated animated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "attack1 and attack2 distinct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/battle/hg_battle_laterne_s3.png differs from Sequence 4 pixels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png dimensions",
+      "passed": true,
+      "detail": "(32, 32)"
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png <=32 RGBA colors",
+      "passed": true,
+      "detail": "20"
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png binary alpha",
+      "passed": true,
+      "detail": "[0, 255]"
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png no white pixels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png frame 0 not empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "public/sprites/ui/hg_zug_laterne_s3.png differs from Sequence 4 pixels",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "batch": "starling3",
+ "source": "Codex EM (Runde 15), Zip starling3.zip 2026-11-30",
+ "assets": [
+  {
+   "id": "enemy_starling_s3",
+   "file": "battle/starling_s3.png",
+   "width": 1024,
+   "height": 896,
+   "transparent": true,
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 7,
+   "facing": "left",
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 6,
+     "repeat": -1
+    },
+    "attack": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "special": {
+     "frames": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "cast": {
+     "frames": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "hit": {
+     "frames": [
+      32,
+      33,
+      34
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "phase_in": {
+     "frames": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "frameRate": 6,
+     "repeat": 0
+    },
+    "defeat": {
+     "frames": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    }
+   },
+   "notes": "Seq 3 Sternernter: Himmelsstadt (hs_starling). phase_in aus der Menschenform, defeat endet mit knieendem Menschen.",
+   "baseline": 124
+  },
+  {
+   "id": "enemy_starling_s2",
+   "file": "battle/starling_s2.png",
+   "width": 1024,
+   "height": 896,
+   "transparent": true,
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 7,
+   "facing": "left",
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 6,
+     "repeat": -1
+    },
+    "attack": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "special": {
+     "frames": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "cast": {
+     "frames": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "hit": {
+     "frames": [
+      32,
+      33,
+      34
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "phase_in": {
+     "frames": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "frameRate": 6,
+     "repeat": 0
+    },
+    "defeat": {
+     "frames": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    }
+   },
+   "notes": "Seq 2 Hand des Alten: Thron K6 (hs2_starling) Phase 2. phase_in aus dem frierenden Mann, defeat endet mit liegendem Menschen.",
+   "baseline": 124
+  },
+  {
+   "id": "X_08_boss_starling_s3",
+   "file": "ui/X_08_boss_starling_s3.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "X_08_boss_starling_s2",
+   "file": "ui/X_08_boss_starling_s2.png",
+   "width": 160,
+   "height": 160
+  },
+  {
+   "id": "zug_starling_s3",
+   "file": "ui/zug_starling_s3.png",
+   "width": 32,
+   "height": 32
+  },
+  {
+   "id": "zug_starling_s2",
+   "file": "ui/zug_starling_s2.png",
+   "width": 32,
+   "height": 32
+  },
+  {
+   "id": "enemy_starling_s1",
+   "file": "battle/starling_s1.png",
+   "width": 1024,
+   "height": 896,
+   "transparent": true,
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 7,
+   "facing": "left",
+   "animations": {
+    "idle": {
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "frameRate": 6,
+     "repeat": -1
+    },
+    "attack": {
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "special": {
+     "frames": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "cast": {
+     "frames": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "hit": {
+     "frames": [
+      32,
+      33,
+      34
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    },
+    "phase_in": {
+     "frames": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "frameRate": 6,
+     "repeat": 0
+    },
+    "defeat": {
+     "frames": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+     ],
+     "frameRate": 8,
+     "repeat": 0
+    }
+   },
+   "notes": "Seq 1 König der Engel (Codex FK, 02.12.): Thron in Kapitel 6 (hs2_starling, Fahrschein-Gestalt). phase_in aus dem frierenden alten Mann, defeat endet als kniender alter Mann.",
+   "baseline": 124
+  }
+ ]
+}

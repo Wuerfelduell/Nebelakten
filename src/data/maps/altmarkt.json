@@ -1,0 +1,1060 @@
+{
+  "id": "altmarkt",
+  "name": "Altmarkt",
+  "facade": "holz",
+  "ambient": {
+    "night": 0.86,
+    "fog": 0.35
+  },
+  "tiles": "altmarkt",
+  "rows": [
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "#WW##WW###WWW#####WW##WW###WW####WWW###WW##WW###WW##WW##",
+    "###D#######D#########D########D########D#######D########",
+    ",,,,,L,,,,,,,,,,,L,,,,,,,,,,,L,,,,,,,,,,,L,,,,,,,,,,L,,,",
+    "........................................................",
+    "..gggg............................................gggg..",
+    "..gYgg............................................gYgg..",
+    "..gggg............................................gggg..",
+    "......TTT...TTT...........................TTT...TTT.....",
+    "......C.V...C.V...........................C.V...C.V.....",
+    "........................................................",
+    "........................................................",
+    "........................QQQQQQQQ........................",
+    "........................Q~~~~~~Q........................",
+    "........................Q~~~~~~Q........................",
+    "........................Q~~~~~~Q........................",
+    "........................Q~~~~~~Q........................",
+    "........................QQQQQQQQ........................",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    "......TTT...TTT...........................TTT...TTT.....",
+    "......C.V...C.V...........................C.V...C.V.....",
+    "........................................................",
+    "..gggg............................................gggg..",
+    "..gYgg............................................gYgg..",
+    "..gggg............................................gggg..",
+    ",,,,,,,,L,,,,,,,,,,,,,L,,,,,,,,,,,L,,,,,,,,,,,,,L,,,,,,,",
+    "####D#########D#######D########D#######D#########D######",
+    "##WW###WW###WW####WW####WW#####WW###WW#####WW###WW######",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+  ],
+  "spawns": {
+    "default": [
+      1,
+      15
+    ],
+    "atelier": [
+      30,
+      3
+    ],
+    "kontor": [
+      39,
+      3
+    ]
+  },
+  "decor": [
+    {
+      "sprite": "mirror",
+      "tile": [
+        36,
+        3
+      ],
+      "alpha": 1,
+      "depth": 60
+    },
+    {
+      "sprite": "market_stall_0",
+      "tile": [
+        7,
+        8
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_1",
+      "tile": [
+        13,
+        8
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_2",
+      "tile": [
+        43,
+        8
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_3",
+      "tile": [
+        49,
+        8
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_0",
+      "tile": [
+        7,
+        21
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_1",
+      "tile": [
+        13,
+        21
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_2",
+      "tile": [
+        43,
+        21
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "market_stall_3",
+      "tile": [
+        49,
+        21
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "fountain",
+      "tile": [
+        27,
+        14
+      ],
+      "alpha": 1,
+      "offset": [
+        8,
+        8
+      ],
+      "ysort": true
+    },
+    {
+      "sprite": "fruit_cart",
+      "tile": [
+        20,
+        6
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8
+      ]
+    },
+    {
+      "sprite": "weighing_scale",
+      "tile": [
+        10,
+        9
+      ],
+      "alpha": 1,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        7
+      ],
+      "ysort": true,
+      "solid": [
+        10,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "veg_basket",
+      "tile": [
+        15,
+        9
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "veg_crate",
+      "tile": [
+        41,
+        9
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "veg_basket",
+      "tile": [
+        51,
+        22
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "creatures",
+      "tile": [
+        29,
+        11
+      ],
+      "alpha": 1,
+      "anim": [
+        "creatures",
+        "pigeons"
+      ],
+      "ysort": true,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        7
+      ]
+    },
+    {
+      "sprite": "creatures",
+      "tile": [
+        31,
+        19
+      ],
+      "alpha": 1,
+      "anim": [
+        "creatures",
+        "pigeons"
+      ],
+      "ysort": true,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        7
+      ],
+      "flip": true
+    },
+    {
+      "sprite": "creatures",
+      "tile": [
+        52,
+        10
+      ],
+      "alpha": 1,
+      "anim": [
+        "creatures",
+        "cat_walk"
+      ],
+      "ysort": true,
+      "origin": [
+        0.5,
+        1
+      ],
+      "offset": [
+        0,
+        7
+      ]
+    },
+    {
+      "sprite": "d_shop_baeckerei",
+      "tile": [
+        7,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_schneider",
+      "tile": [
+        16,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_uhrmacher",
+      "tile": [
+        25,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_pfandhaus",
+      "tile": [
+        43,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_shop_fotograf",
+      "tile": [
+        52,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "depth": 40
+    },
+    {
+      "sprite": "d_strassenmoebel_drinking_fountain",
+      "tile": [
+        18,
+        11
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        10,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_strassenmoebel_handcart",
+      "tile": [
+        39,
+        11
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "d_strassenmoebel_milk_churns",
+      "tile": [
+        33,
+        4
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "d_strassenmoebel_bollard",
+      "tile": [
+        23,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_strassenmoebel_bollard",
+      "tile": [
+        32,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_strassenmoebel_bollard",
+      "tile": [
+        23,
+        17
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_strassenmoebel_bollard",
+      "tile": [
+        32,
+        17
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "d_strassenmoebel_hitching_post",
+      "tile": [
+        47,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "d_strassenmoebel_chestnut_smoke",
+      "tile": [
+        30,
+        25
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ],
+      "light": {
+        "dy": -14,
+        "radius": 46,
+        "intensity": 0.8,
+        "color": "#ffb060",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "d_strassenmoebel_umbrella",
+      "tile": [
+        17,
+        20
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    }
+  ],
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        0,
+        15
+      ],
+      "prompt": "Stadtkarte öffnen",
+      "marker": false,
+      "reach": 20
+    },
+    {
+      "id": "notice",
+      "kind": "read",
+      "tile": [
+        5,
+        4
+      ],
+      "sprite": "paper",
+      "prompt": "Marktordnung lesen",
+      "title": "Marktordnung am Altmarkt",
+      "text": "„Standgebühren werden ausschließlich von der Marktverwaltung erhoben und quittiert. Beschwerden an das Polizeirevier Kettlegate.“\n\nDarunter hat jemand mit Kohle geschrieben: „Quittiert? Ha!“",
+      "done_flag": "read_market_notice"
+    },
+    {
+      "id": "lamp1",
+      "kind": "read",
+      "tile": [
+        20,
+        10
+      ],
+      "lamp": {
+        "requires_flags": [
+          "lamp1_lit"
+        ]
+      },
+      "prompt": "Laterne neu anzünden",
+      "title": "Vereiste Laterne",
+      "text": "Du kratzt den Reif von der Laterne an der nordwestlichen Brunnenecke. Er ist hart wie Glas und riecht nach Kerzenwachs. Der Docht fängt beim dritten Versuch Feuer.",
+      "done_flag": "lamp1_lit",
+      "visible_if": {
+        "requires_quests_active": [
+          "lamp_round"
+        ],
+        "hide_if_flags": [
+          "lamp1_lit"
+        ]
+      }
+    },
+    {
+      "id": "lamp2",
+      "kind": "read",
+      "tile": [
+        35,
+        10
+      ],
+      "lamp": {
+        "requires_flags": [
+          "lamp2_lit"
+        ]
+      },
+      "prompt": "Laterne neu anzünden",
+      "title": "Vereiste Laterne",
+      "text": "Die Laterne an der nordöstlichen Ecke ist so vereist, dass die Klappe klemmt. Mit Wicks Anzünder bekommst du sie auf. Warmes Licht fällt auf den Brunnen.",
+      "done_flag": "lamp2_lit",
+      "visible_if": {
+        "requires_quests_active": [
+          "lamp_round"
+        ],
+        "hide_if_flags": [
+          "lamp2_lit"
+        ]
+      }
+    },
+    {
+      "id": "lamp3",
+      "kind": "read",
+      "tile": [
+        20,
+        19
+      ],
+      "lamp": {
+        "requires_flags": [
+          "lamp3_lit"
+        ]
+      },
+      "prompt": "Laterne neu anzünden",
+      "title": "Vereiste Laterne",
+      "text": "Auf dem Glas der südwestlichen Laterne sind Eisblumen gewachsen, alle in dieselbe Richtung, zum Brunnen hin. Du wischst sie weg und zündest den Docht an.",
+      "done_flag": "lamp3_lit",
+      "visible_if": {
+        "requires_quests_active": [
+          "lamp_round"
+        ],
+        "hide_if_flags": [
+          "lamp3_lit"
+        ]
+      }
+    },
+    {
+      "id": "lamp4",
+      "kind": "read",
+      "tile": [
+        35,
+        19
+      ],
+      "lamp": {
+        "requires_flags": [
+          "lamp4_lit"
+        ]
+      },
+      "prompt": "Laterne neu anzünden",
+      "title": "Vereiste Laterne",
+      "text": "Die südöstliche Laterne ist am schlimmsten vereist. Als du die Haube abnimmst, fällt dir etwas auf. Dann brennt auch sie.",
+      "done_flag": "lamp4_lit",
+      "visible_if": {
+        "requires_quests_active": [
+          "lamp_round"
+        ],
+        "hide_if_flags": [
+          "lamp4_lit"
+        ]
+      },
+      "effects": {
+        "gives_clues": [
+          "lamp_sigil"
+        ]
+      }
+    },
+    {
+      "id": "mirror",
+      "kind": "read",
+      "tile": [
+        36,
+        4
+      ],
+      "prompt": "In den Spiegel schauen",
+      "title": "Spiegel in Quills Auslage",
+      "text": "Ein hoher Spiegel in vergoldetem Rahmen. Dein Spiegelbild sieht müde aus. Als du dich abwendest, dreht es sich einen Herzschlag zu spät mit.\n\nMit bloßem Auge ist nichts zu erkennen. Vielleicht sieht man mehr, wenn man anders hinsieht.",
+      "visible_if": {
+        "requires_quests_active": [
+          "quill_mirror"
+        ],
+        "hide_if_clues": [
+          "mirror_sigil"
+        ]
+      }
+    },
+    {
+      "id": "mirror_sigil",
+      "clue": "mirror_sigil",
+      "tile": [
+        37,
+        4
+      ],
+      "hidden": true,
+      "sprite": "seal",
+      "prompt": "Zeichen am Spiegel untersuchen",
+      "visible_if": {
+        "requires_quests_active": [
+          "quill_mirror"
+        ]
+      }
+    },
+    {
+      "id": "mirror_fight",
+      "kind": "combat",
+      "encounter": "mirror_shade",
+      "tile": [
+        36,
+        4
+      ],
+      "marker": true,
+      "prompt": "Den Spiegel bannen",
+      "visible_if": {
+        "requires_clues": [
+          "mirror_sigil"
+        ],
+        "hide_if_flags": [
+          "mirror_banished"
+        ]
+      }
+    },
+    {
+      "id": "wax",
+      "clue": "candle_wax",
+      "tile": [
+        24,
+        27
+      ],
+      "sprite": "candle",
+      "prompt": "Wachsreste untersuchen",
+      "visible_if": {
+        "requires_quests_active": [
+          "black_candles"
+        ]
+      }
+    },
+    {
+      "id": "ledger",
+      "clue": "grimes_ledger",
+      "tile": [
+        43,
+        22
+      ],
+      "sprite": "file",
+      "prompt": "Heft unter dem Fass ansehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "greta_stall"
+        ]
+      }
+    },
+    {
+      "id": "atelier_door",
+      "kind": "door",
+      "to": "atelier",
+      "spawn": "default",
+      "tile": [
+        30,
+        2
+      ],
+      "prompt": "Das Atelier Whitlock betreten",
+      "marker": true,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_06"
+        ]
+      }
+    },
+    {
+      "id": "kontor_door",
+      "kind": "door",
+      "to": "kontor_thorne",
+      "spawn": "default",
+      "tile": [
+        39,
+        2
+      ],
+      "prompt": "Das Kontor Thorne betreten",
+      "marker": true,
+      "visible_if": {
+        "requires_flags": [
+          "briefed_07"
+        ]
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "wick",
+      "tile": [
+        7,
+        4
+      ],
+      "facing": "down"
+    },
+    {
+      "id": "ned",
+      "tile": [
+        23,
+        15
+      ],
+      "facing": "right",
+      "static": true
+    },
+    {
+      "id": "quill",
+      "tile": [
+        38,
+        3
+      ],
+      "facing": "down"
+    },
+    {
+      "id": "ambrose",
+      "tile": [
+        20,
+        27
+      ],
+      "facing": "down"
+    },
+    {
+      "id": "grimes",
+      "tile": [
+        46,
+        22
+      ],
+      "facing": "left",
+      "visible_if": {
+        "hide_if_flags": [
+          "grimes_gone"
+        ]
+      }
+    },
+    {
+      "id": "greta",
+      "tile": [
+        13,
+        10
+      ],
+      "facing": "up",
+      "visible_if": {
+        "requires_flags": [
+          "greta_stall_open"
+        ]
+      }
+    },
+    {
+      "id": "kuenstler",
+      "tile": [
+        20,
+        20
+      ],
+      "facing": "right",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_05"
+        ]
+      }
+    },
+    {
+      "id": "sufragette",
+      "tile": [
+        38,
+        6
+      ],
+      "facing": "down",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_07"
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "tile": [
+        27,
+        14
+      ],
+      "radius": 64,
+      "intensity": 0.55,
+      "color": "#7aa8d8",
+      "glow": 0.22
+    },
+    {
+      "tile": [
+        29,
+        15
+      ],
+      "radius": 40,
+      "intensity": 0.4,
+      "color": "#7aa8d8",
+      "glow": 0.15
+    }
+  ],
+  "police": true,
+  "patrols": [
+    {
+      "id": "constable_brunnen",
+      "figur": "grimes",
+      "route": [
+        [
+          20,
+          10
+        ],
+        [
+          36,
+          10
+        ],
+        [
+          36,
+          19
+        ],
+        [
+          20,
+          19
+        ]
+      ],
+      "speed": 28,
+      "wait": 1400,
+      "visible_if": {
+        "requires_flags": [
+          "kapitel1_done"
+        ]
+      }
+    },
+    {
+      "id": "constable_nordseite",
+      "figur": "grimes",
+      "route": [
+        [
+          1,
+          4
+        ],
+        [
+          46,
+          4
+        ],
+        [
+          46,
+          11
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "speed": 26,
+      "wait": 1800,
+      "visible_if": {
+        "requires_flags": [
+          "kapitel1_done"
+        ]
+      }
+    }
+  ]
+}

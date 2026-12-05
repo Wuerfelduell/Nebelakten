@@ -1,0 +1,678 @@
+{
+  "id": "waisenhaus",
+  "name": "Waisenhaus St. Brigid",
+  "tiles": "m_waisenhaus",
+  "ambient": {
+    "night": 0.86,
+    "fog": 0.08
+  },
+  "spawns": {
+    "default": [
+      7,
+      15
+    ],
+    "keller": [
+      4,
+      13
+    ]
+  },
+  "lights": [
+    {
+      "tile": [
+        9,
+        7
+      ],
+      "radius": 44,
+      "intensity": 0.4,
+      "color": "#e8b060",
+      "glow": 0.25
+    },
+    {
+      "tile": [
+        22,
+        6
+      ],
+      "radius": 40,
+      "intensity": 0.3,
+      "color": "#9ab0d8",
+      "glow": 0.25
+    }
+  ],
+  "rows": [
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IwwwOwwwwwwwOwwIwwwwwwOwwwwwwI",
+    "IwBBBBwwwwwwwwwIwTTwTTwTTwTTwI",
+    "IwwwwwwwwwwwwwwIwTTwTTwTTwTTwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwTTTTTwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwTTTTTwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwIwTTwTTwTTwTTwI",
+    "IwwwwwwwwwwwwwwIwTTwTTwTTwTTwI",
+    "IwVVwwwwwwwwwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwwwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwIwwwwwwwwwwwwwI",
+    "IwwwwwwwwwwwwwwIwwwwwwwwwwwwwI",
+    "IIIIIIIEEIIIIIIIIIIIIIIIIIIIII"
+  ],
+  "npcs": [
+    {
+      "id": "gouvernante",
+      "tile": [
+        10,
+        9
+      ],
+      "facing": "down",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_08"
+        ],
+        "hide_if_flags": [
+          "case_78_showdown"
+        ]
+      }
+    },
+    {
+      "id": "molly",
+      "tile": [
+        21,
+        12
+      ],
+      "facing": "left",
+      "visible_if": {
+        "requires_flags": [
+          "briefed_08"
+        ]
+      }
+    }
+  ],
+  "interactables": [
+    {
+      "id": "out",
+      "kind": "door",
+      "to": "ashgrove",
+      "spawn": "waisenhaus",
+      "tile": [
+        7,
+        16
+      ],
+      "prompt": "Hinaus nach Ashgrove",
+      "marker": false,
+      "reach": 22
+    },
+    {
+      "id": "tea",
+      "clue": "tea_tin",
+      "tile": [
+        3,
+        4
+      ],
+      "prompt": "Die Teedose im Regal ansehen",
+      "effects": {
+        "gives_items": {
+          "schlaftee": 1
+        }
+      },
+      "visible_if": {
+        "requires_quests_active": [
+          "case_08"
+        ]
+      }
+    },
+    {
+      "id": "gowns",
+      "clue": "muddy_gowns",
+      "tile": [
+        27,
+        12
+      ],
+      "prompt": "Den Wäschekorb durchsehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_08"
+        ]
+      }
+    },
+    {
+      "id": "benjibed",
+      "clue": "benji_bed",
+      "tile": [
+        26,
+        6
+      ],
+      "prompt": "Benjis leeres Bett ansehen",
+      "visible_if": {
+        "requires_quests_active": [
+          "case_08"
+        ]
+      }
+    },
+    {
+      "id": "threads",
+      "clue": "thread_vision",
+      "tile": [
+        22,
+        6
+      ],
+      "prompt": "Den Fäden über den Betten folgen",
+      "hidden": true,
+      "visible_if": {
+        "requires_quests_active": [
+          "case_08"
+        ]
+      }
+    },
+    {
+      "id": "keller",
+      "kind": "door",
+      "to": "traumkeller",
+      "spawn": "default",
+      "tile": [
+        3,
+        13
+      ],
+      "sprite": "m_waisenhaus_props_locked_cellar_door",
+      "marker": true,
+      "prompt": "In den Keller hinabsteigen",
+      "lock": {
+        "requires_flags": [
+          "case_78_showdown"
+        ],
+        "text": "Die Kellertür ist verriegelt. Den Schlüssel trägt Miss Wren am Gürtel, und wenn du hier einbrichst, ist sie gewarnt, bevor du unten bist.",
+        "footer": "Bring Marlowe die Fäden und Miss Wrens Grund. Dann lässt sie das Haus absperren, und du gehst hinunter."
+      },
+      "visible_if": {
+        "requires_conclusions": [
+          "d8_thread"
+        ],
+        "hide_if_flags": [
+          "case_08_closed"
+        ]
+      }
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "m_waisenhaus_props_dining_table",
+      "tile": [
+        9,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_range",
+      "tile": [
+        8,
+        3
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1,
+      "solid": [
+        28,
+        10
+      ],
+      "light": {
+        "radius": 40,
+        "intensity": 0.5,
+        "color": "#ff9a40",
+        "flicker": 0.2
+      }
+    },
+    {
+      "sprite": "m_waisenhaus_props_sink",
+      "tile": [
+        11,
+        3
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1,
+      "solid": [
+        10,
+        6
+      ]
+    },
+    {
+      "sprite": "m_waisenhaus_props_tea_jar",
+      "tile": [
+        3,
+        4
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_matron_desk",
+      "tile": [
+        12,
+        10
+      ],
+      "offset": [
+        8,
+        0
+      ],
+      "ysort": true,
+      "alpha": 1,
+      "solid": [
+        28,
+        10
+      ]
+    },
+    {
+      "sprite": "m_waisenhaus_props_uniform_cupboard",
+      "tile": [
+        13,
+        14
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1,
+      "solid": [
+        12,
+        6
+      ]
+    },
+    {
+      "sprite": "m_waisenhaus_props_mending_basket",
+      "tile": [
+        11,
+        11
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_hopscotch",
+      "tile": [
+        8,
+        14
+      ],
+      "offset": [
+        8,
+        0
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_rag_doll",
+      "tile": [
+        19,
+        6
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_black_footprints",
+      "tile": [
+        22,
+        11
+      ],
+      "offset": [
+        8,
+        0
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_chest",
+      "tile": [
+        28,
+        13
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        17,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        18,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        20,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        21,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        23,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        24,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_empty_warm",
+      "tile": [
+        26,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        27,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        17,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        18,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        20,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        21,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        23,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        24,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_made",
+      "tile": [
+        26,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "m_waisenhaus_props_bed_slept",
+      "tile": [
+        27,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "ysort": true,
+      "alpha": 1
+    },
+    {
+      "sprite": "b_moebel_esstisch",
+      "tile": [
+        2,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_moebel_schrank",
+      "tile": [
+        18,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    }
+  ]
+}

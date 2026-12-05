@@ -1,0 +1,889 @@
+{
+  "pathway": "sq_moor",
+  "generation": "Built-in image_gen, not API/CLI. All creature art is generated; only crop, nearest-neighbour raster conversion, palette/alpha normalization and atlas assembly are procedural.",
+  "paletteReference": "public/sprites/battle/hg_battle_sq_moor_s3.png",
+  "palette": [
+    "#1a1c2c",
+    "#342d27",
+    "#594739",
+    "#272732",
+    "#716858",
+    "#474748",
+    "#35443a",
+    "#352d3b",
+    "#53684a",
+    "#54402f",
+    "#798a53",
+    "#86684f",
+    "#77736d",
+    "#ad8966",
+    "#303441",
+    "#568d8b",
+    "#a8a397",
+    "#76535b",
+    "#a1a66d",
+    "#bbae95",
+    "#626879",
+    "#51404b",
+    "#444956",
+    "#e0cba6",
+    "#34575c",
+    "#886635",
+    "#6fe0d0",
+    "#c3a064",
+    "#6b3b32",
+    "#887197",
+    "#a35c3c",
+    "#ebcd8d"
+  ],
+  "exports": [
+    {
+      "kind": "battle",
+      "source": "/workspace/scratch/d62ea5768f26/el-work/sq_moor/battle-source-v2.png",
+      "sourceSha256": "e7c4edcf2c941ca55bfddfc058b38b9c34b539ec682cbc8499fc9b68c5f2db66",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "output": "public/sprites/battle/hg_battle_sq_moor_s1.png",
+      "nearestNeighbourScale": [
+        0.4433497536945813,
+        0.4433497536945813
+      ],
+      "externalOutline": "1px #1a1c2c after nearest-neighbour export",
+      "frames": [
+        {
+          "cell": 0,
+          "sourceRegion": [
+            10,
+            2,
+            191,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceRegion": [
+            220,
+            3,
+            191,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceRegion": [
+            428,
+            2,
+            192,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceRegion": [
+            637,
+            2,
+            192,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceRegion": [
+            846,
+            2,
+            191,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceRegion": [
+            1055,
+            2,
+            192,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceRegion": [
+            10,
+            212,
+            192,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceRegion": [
+            219,
+            211,
+            192,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceRegion": [
+            427,
+            211,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceRegion": [
+            635,
+            211,
+            194,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceRegion": [
+            845,
+            211,
+            193,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceRegion": [
+            1054,
+            211,
+            193,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 12,
+          "sourceRegion": [
+            9,
+            421,
+            193,
+            201
+          ],
+          "destinationBox": [
+            5,
+            5,
+            86,
+            89
+          ]
+        },
+        {
+          "cell": 13,
+          "sourceRegion": [
+            218,
+            421,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 14,
+          "sourceRegion": [
+            426,
+            420,
+            197,
+            203
+          ],
+          "destinationBox": [
+            4,
+            4,
+            87,
+            90
+          ]
+        },
+        {
+          "cell": 15,
+          "sourceRegion": [
+            636,
+            420,
+            200,
+            203
+          ],
+          "destinationBox": [
+            3,
+            4,
+            89,
+            90
+          ]
+        },
+        {
+          "cell": 16,
+          "sourceRegion": [
+            845,
+            420,
+            193,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 17,
+          "sourceRegion": [
+            1054,
+            420,
+            193,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 18,
+          "sourceRegion": [
+            10,
+            629,
+            192,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 19,
+          "sourceRegion": [
+            218,
+            629,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 20,
+          "sourceRegion": [
+            493,
+            701,
+            54,
+            131
+          ],
+          "destinationBox": [
+            36,
+            36,
+            24,
+            58
+          ]
+        },
+        {
+          "cell": 21,
+          "sourceRegion": [
+            701,
+            700,
+            55,
+            132
+          ],
+          "destinationBox": [
+            36,
+            35,
+            24,
+            59
+          ]
+        },
+        {
+          "cell": 22,
+          "sourceRegion": [
+            845,
+            628,
+            193,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 23,
+          "sourceRegion": [
+            1055,
+            629,
+            192,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 24,
+          "sourceRegion": [
+            9,
+            838,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 25,
+          "sourceRegion": [
+            218,
+            838,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 26,
+          "sourceRegion": [
+            428,
+            837,
+            192,
+            203
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 27,
+          "sourceRegion": [
+            636,
+            838,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 28,
+          "sourceRegion": [
+            846,
+            838,
+            192,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 29,
+          "sourceRegion": [
+            1054,
+            838,
+            193,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            86,
+            90
+          ]
+        },
+        {
+          "cell": 30,
+          "sourceRegion": [
+            10,
+            1047,
+            192,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 31,
+          "sourceRegion": [
+            219,
+            1047,
+            192,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 32,
+          "sourceRegion": [
+            428,
+            1047,
+            191,
+            202
+          ],
+          "destinationBox": [
+            5,
+            4,
+            85,
+            90
+          ]
+        },
+        {
+          "cell": 33,
+          "sourceRegion": [
+            699,
+            1117,
+            57,
+            132
+          ],
+          "destinationBox": [
+            35,
+            35,
+            25,
+            59
+          ]
+        },
+        {
+          "cell": 34,
+          "sourceRegion": [
+            892,
+            1138,
+            77,
+            111
+          ],
+          "destinationBox": [
+            31,
+            45,
+            34,
+            49
+          ]
+        },
+        {
+          "cell": 35,
+          "sourceRegion": [
+            1094,
+            1149,
+            89,
+            100
+          ],
+          "destinationBox": [
+            28,
+            50,
+            39,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "characters",
+      "source": "/workspace/scratch/d62ea5768f26/el-work/sq_moor/characters-source.png",
+      "sourceSha256": "aaef80c544c367dc1cc5adf012a0971f905f0d0c1e7614a4a5498ac04e46fcee",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "output": "public/sprites/characters/hg_form_sq_moor_s1.png",
+      "nearestNeighbourScale": [
+        0.12448132780082988,
+        0.13846153846153847
+      ],
+      "externalOutline": "native generated outline retained",
+      "frames": [
+        {
+          "cell": 0,
+          "sourceRegion": [
+            9,
+            31,
+            240,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceRegion": [
+            265,
+            31,
+            240,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceRegion": [
+            521,
+            31,
+            240,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceRegion": [
+            777,
+            30,
+            241,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceRegion": [
+            43,
+            409,
+            198,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceRegion": [
+            299,
+            409,
+            198,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceRegion": [
+            555,
+            409,
+            198,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceRegion": [
+            812,
+            409,
+            197,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceRegion": [
+            16,
+            793,
+            198,
+            325
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceRegion": [
+            272,
+            793,
+            198,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceRegion": [
+            528,
+            793,
+            198,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceRegion": [
+            784,
+            793,
+            198,
+            324
+          ],
+          "destinationBox": [
+            3,
+            2,
+            25,
+            45
+          ]
+        },
+        {
+          "cell": 12,
+          "sourceRegion": [
+            9,
+            1182,
+            239,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 13,
+          "sourceRegion": [
+            265,
+            1182,
+            239,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 14,
+          "sourceRegion": [
+            521,
+            1182,
+            239,
+            319
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        },
+        {
+          "cell": 15,
+          "sourceRegion": [
+            777,
+            1182,
+            239,
+            320
+          ],
+          "destinationBox": [
+            1,
+            3,
+            30,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "ui",
+      "source": "/workspace/scratch/d62ea5768f26/el-work/sq_moor/icon-source.png",
+      "sourceSha256": "2b8db99d3cb865ce297803c9f408369227a5d74c3da9db5bae78be3f95cb34f1",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "output": "public/sprites/ui/hg_zug_sq_moor_s1.png",
+      "nearestNeighbourScale": [
+        0.024232633279483037,
+        0.024232633279483037
+      ],
+      "externalOutline": "native generated outline retained",
+      "frames": [
+        {
+          "cell": 0,
+          "sourceRegion": [
+            23,
+            11,
+            1208,
+            1238
+          ],
+          "destinationBox": [
+            1,
+            1,
+            29,
+            30
+          ]
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "generatorBlocker": null
+}

@@ -1,0 +1,2569 @@
+{
+  "version": 1,
+  "batch": "russ_und_salz",
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "paletteMaxVisibleColorsPerMonster": 32,
+  "assets": [
+    {
+      "id": "enemy_rs_dochtwidder_idle",
+      "monster": "enemy_rs_dochtwidder",
+      "name": "Dochtwidder",
+      "file": "battle/russ_und_salz/dochtwidder/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "91e97b0de9b485f6556722e86cc9169050adb7a7c0f775bcf986db34cd44f5a8"
+    },
+    {
+      "id": "enemy_rs_dochtwidder_attack",
+      "monster": "enemy_rs_dochtwidder",
+      "name": "Dochtwidder",
+      "file": "battle/russ_und_salz/dochtwidder/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5175942713ae4872fbe7b1769d62c4aef41b8c73f54b4458ccb76d6d86d29ced"
+    },
+    {
+      "id": "enemy_rs_dochtwidder_special",
+      "monster": "enemy_rs_dochtwidder",
+      "name": "Dochtwidder",
+      "file": "battle/russ_und_salz/dochtwidder/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "c8ec8223146244b7bce6f52d7fef2176f763784879f774a42f1f6400444d2582"
+    },
+    {
+      "id": "enemy_rs_dochtwidder_hurt",
+      "monster": "enemy_rs_dochtwidder",
+      "name": "Dochtwidder",
+      "file": "battle/russ_und_salz/dochtwidder/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "e204b8f9729b0feb58e80136059f7710fd6fd314a10bcff2bf1be9dc180abc2b"
+    },
+    {
+      "id": "enemy_rs_dochtwidder_defeated",
+      "monster": "enemy_rs_dochtwidder",
+      "name": "Dochtwidder",
+      "file": "battle/russ_und_salz/dochtwidder/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "ddfa1af50340abcd07b3d6626db4155d5b94b90f78a417cfeb2363d8d7d74b72"
+    },
+    {
+      "id": "enemy_rs_sielreiher_idle",
+      "monster": "enemy_rs_sielreiher",
+      "name": "Sielreiher",
+      "file": "battle/russ_und_salz/sielreiher/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "419c198846a79f17bdf176192f4945da7f10cc4b2ca4c630f16a9ffc1e6be41d"
+    },
+    {
+      "id": "enemy_rs_sielreiher_attack",
+      "monster": "enemy_rs_sielreiher",
+      "name": "Sielreiher",
+      "file": "battle/russ_und_salz/sielreiher/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "9f2dc616af55a61cbed4b4a077c9632d78f61847544bfada6bc75a953adf14b3"
+    },
+    {
+      "id": "enemy_rs_sielreiher_special",
+      "monster": "enemy_rs_sielreiher",
+      "name": "Sielreiher",
+      "file": "battle/russ_und_salz/sielreiher/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "7b661572b54c635439feb1f2544fd2474c54b4fceae2afa1d46e2406dbb005ad"
+    },
+    {
+      "id": "enemy_rs_sielreiher_hurt",
+      "monster": "enemy_rs_sielreiher",
+      "name": "Sielreiher",
+      "file": "battle/russ_und_salz/sielreiher/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "2cdc6e772d9f9b39ab2a7d1339d12ff6c23f1dcb435260da4c937f2067e6e16b"
+    },
+    {
+      "id": "enemy_rs_sielreiher_defeated",
+      "monster": "enemy_rs_sielreiher",
+      "name": "Sielreiher",
+      "file": "battle/russ_und_salz/sielreiher/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "189daf88174defc9c414fd7733766a3668df9db8b69b85b929aacbeac6e0a61a"
+    },
+    {
+      "id": "enemy_rs_bleiglasfalter_idle",
+      "monster": "enemy_rs_bleiglasfalter",
+      "name": "Bleiglasfalter",
+      "file": "battle/russ_und_salz/bleiglasfalter/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "a56957c55bc9bc79520e089ecb7d2ed5b2ffe0035cf73dfefdb37c817ade71f4"
+    },
+    {
+      "id": "enemy_rs_bleiglasfalter_attack",
+      "monster": "enemy_rs_bleiglasfalter",
+      "name": "Bleiglasfalter",
+      "file": "battle/russ_und_salz/bleiglasfalter/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "50e07d76ef4c64a7b005d4b79a686466be6d8b1f20dc8575741118671a19a0cd"
+    },
+    {
+      "id": "enemy_rs_bleiglasfalter_special",
+      "monster": "enemy_rs_bleiglasfalter",
+      "name": "Bleiglasfalter",
+      "file": "battle/russ_und_salz/bleiglasfalter/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "7e5c8261772f8bf1d9bf0bf823873973b59ebf92cbe13e00fba3f32e64d2ed23"
+    },
+    {
+      "id": "enemy_rs_bleiglasfalter_hurt",
+      "monster": "enemy_rs_bleiglasfalter",
+      "name": "Bleiglasfalter",
+      "file": "battle/russ_und_salz/bleiglasfalter/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "410d6af166ec46163613bcf2665a5bb24fb3028c3e34b99e5b1a62ef13e4af2c"
+    },
+    {
+      "id": "enemy_rs_bleiglasfalter_defeated",
+      "monster": "enemy_rs_bleiglasfalter",
+      "name": "Bleiglasfalter",
+      "file": "battle/russ_und_salz/bleiglasfalter/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "7f7181b8a37213555c1d0f452845dd5bd96578e49b4ccd9a87ab51bfa7c68b74"
+    },
+    {
+      "id": "enemy_rs_aktenmarder_idle",
+      "monster": "enemy_rs_aktenmarder",
+      "name": "Aktenmarder",
+      "file": "battle/russ_und_salz/aktenmarder/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "b65108f1e42bb1dd144101ae733ac65be5d21a310accdcd53a6b786d3d562d87"
+    },
+    {
+      "id": "enemy_rs_aktenmarder_attack",
+      "monster": "enemy_rs_aktenmarder",
+      "name": "Aktenmarder",
+      "file": "battle/russ_und_salz/aktenmarder/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "94a724be23e44a7bdad9d83019732d0ab15db77a77a27c8824855a7c9f5c8428"
+    },
+    {
+      "id": "enemy_rs_aktenmarder_special",
+      "monster": "enemy_rs_aktenmarder",
+      "name": "Aktenmarder",
+      "file": "battle/russ_und_salz/aktenmarder/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "037c71f9f17a18fa8eeda4feff1231a31bd3f9ba4b041d5e0cb82b7c198599cb"
+    },
+    {
+      "id": "enemy_rs_aktenmarder_hurt",
+      "monster": "enemy_rs_aktenmarder",
+      "name": "Aktenmarder",
+      "file": "battle/russ_und_salz/aktenmarder/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "366f3ea1193b2e64ae5124f132bb2ba03492da6eb48399e9ae6a6ee32d299332"
+    },
+    {
+      "id": "enemy_rs_aktenmarder_defeated",
+      "monster": "enemy_rs_aktenmarder",
+      "name": "Aktenmarder",
+      "file": "battle/russ_und_salz/aktenmarder/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "e23c5e26585dcdc523d269ccd720670a649ccf08e0ce1f2c6026d90874b1a4cd"
+    },
+    {
+      "id": "enemy_rs_schieferrochen_idle",
+      "monster": "enemy_rs_schieferrochen",
+      "name": "Schieferrochen",
+      "file": "battle/russ_und_salz/schieferrochen/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "00be4383a06ec8a1224320b20d454c7eda195b5918da24ecb503c8dc8e7bead2"
+    },
+    {
+      "id": "enemy_rs_schieferrochen_attack",
+      "monster": "enemy_rs_schieferrochen",
+      "name": "Schieferrochen",
+      "file": "battle/russ_und_salz/schieferrochen/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "a4264295b4b6267fb025a1941492af7a6b09ca2d3a5018d815abeda4ab57472e"
+    },
+    {
+      "id": "enemy_rs_schieferrochen_special",
+      "monster": "enemy_rs_schieferrochen",
+      "name": "Schieferrochen",
+      "file": "battle/russ_und_salz/schieferrochen/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "b12fe45c40abe8157637116e56defcf10ac31d048d67d337798064f89e924edb"
+    },
+    {
+      "id": "enemy_rs_schieferrochen_hurt",
+      "monster": "enemy_rs_schieferrochen",
+      "name": "Schieferrochen",
+      "file": "battle/russ_und_salz/schieferrochen/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "c32129b70df80326d80d5ce4e1c2cec2f3913fa0cf6bf82bb950ab4bf0cc5907"
+    },
+    {
+      "id": "enemy_rs_schieferrochen_defeated",
+      "monster": "enemy_rs_schieferrochen",
+      "name": "Schieferrochen",
+      "file": "battle/russ_und_salz/schieferrochen/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "6852c7841809b4afd1953e739275b47dec84196c55f2de64f7fa3f4461519556"
+    },
+    {
+      "id": "enemy_rs_spindelspinne_idle",
+      "monster": "enemy_rs_spindelspinne",
+      "name": "Spindelspinne",
+      "file": "battle/russ_und_salz/spindelspinne/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "233dbe7ec4d1ecc62081ef26174085e75a9216c83cb98ba4540e9d40961bc223"
+    },
+    {
+      "id": "enemy_rs_spindelspinne_attack",
+      "monster": "enemy_rs_spindelspinne",
+      "name": "Spindelspinne",
+      "file": "battle/russ_und_salz/spindelspinne/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "8bab4f897333fff80e6a51ccb30d4fc6f9c2c0054f04f05cc91981d6b9bc97c7"
+    },
+    {
+      "id": "enemy_rs_spindelspinne_special",
+      "monster": "enemy_rs_spindelspinne",
+      "name": "Spindelspinne",
+      "file": "battle/russ_und_salz/spindelspinne/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "429b4b9079e01caaa71b6f935c40ca6eac2548b7088746c64016a1ac2ae748a0"
+    },
+    {
+      "id": "enemy_rs_spindelspinne_hurt",
+      "monster": "enemy_rs_spindelspinne",
+      "name": "Spindelspinne",
+      "file": "battle/russ_und_salz/spindelspinne/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "889161ae07e726de92a47648198116d146675e7ef0867ac685ce3158da97b382"
+    },
+    {
+      "id": "enemy_rs_spindelspinne_defeated",
+      "monster": "enemy_rs_spindelspinne",
+      "name": "Spindelspinne",
+      "file": "battle/russ_und_salz/spindelspinne/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "7d69f28efdc69913fbb98beaeac36f27d436112a89b77a7130759d8cb161f312"
+    },
+    {
+      "id": "enemy_rs_glockenschnecke_idle",
+      "monster": "enemy_rs_glockenschnecke",
+      "name": "Glockenschnecke",
+      "file": "battle/russ_und_salz/glockenschnecke/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "ddbe22015e8ac5ab2df1c322ea5ea8c4ee097ec2c7411ea68231130c6f74a8e5"
+    },
+    {
+      "id": "enemy_rs_glockenschnecke_attack",
+      "monster": "enemy_rs_glockenschnecke",
+      "name": "Glockenschnecke",
+      "file": "battle/russ_und_salz/glockenschnecke/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d516998431aac9bc5acb3154413c0bbe10ced693250f267818fefba80b40c3f4"
+    },
+    {
+      "id": "enemy_rs_glockenschnecke_special",
+      "monster": "enemy_rs_glockenschnecke",
+      "name": "Glockenschnecke",
+      "file": "battle/russ_und_salz/glockenschnecke/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "57cf21f138691cb6c9654464a38ea55dd615abd60dfd08eccdec5fbf824a8dff"
+    },
+    {
+      "id": "enemy_rs_glockenschnecke_hurt",
+      "monster": "enemy_rs_glockenschnecke",
+      "name": "Glockenschnecke",
+      "file": "battle/russ_und_salz/glockenschnecke/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5ae913a9e67a2a6d6dceefbf8090edadb8b2b5c82f974fb300dba27e1d27c217"
+    },
+    {
+      "id": "enemy_rs_glockenschnecke_defeated",
+      "monster": "enemy_rs_glockenschnecke",
+      "name": "Glockenschnecke",
+      "file": "battle/russ_und_salz/glockenschnecke/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "5cf6a1aa9956bab9a58c64e855ca62c4919bdc5195e42a060756703c2727c776"
+    },
+    {
+      "id": "enemy_rs_moorhirsch_idle",
+      "monster": "enemy_rs_moorhirsch",
+      "name": "Torfkronenhirsch",
+      "file": "battle/russ_und_salz/moorhirsch/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "f8bd5fb44a32db692c25861b31bcd7c9a9965177363208f5913e156612c0c16e"
+    },
+    {
+      "id": "enemy_rs_moorhirsch_attack",
+      "monster": "enemy_rs_moorhirsch",
+      "name": "Torfkronenhirsch",
+      "file": "battle/russ_und_salz/moorhirsch/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "40d062157bf4b9fb407549f587e6fd6216afcc70fdca9ceddb82d3e6c5afe554"
+    },
+    {
+      "id": "enemy_rs_moorhirsch_special",
+      "monster": "enemy_rs_moorhirsch",
+      "name": "Torfkronenhirsch",
+      "file": "battle/russ_und_salz/moorhirsch/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "2a2adf9a8697559ac9a1394ebfd88a2e2e5f6cf22f64589e4a764ccb8b536b2c"
+    },
+    {
+      "id": "enemy_rs_moorhirsch_hurt",
+      "monster": "enemy_rs_moorhirsch",
+      "name": "Torfkronenhirsch",
+      "file": "battle/russ_und_salz/moorhirsch/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "99b6c8bd4fd284c06282d1bd1152458a81c8dc0ef78b356adacb1df2e347db56"
+    },
+    {
+      "id": "enemy_rs_moorhirsch_defeated",
+      "monster": "enemy_rs_moorhirsch",
+      "name": "Torfkronenhirsch",
+      "file": "battle/russ_und_salz/moorhirsch/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "7517a72bbcc625988d538108ee114637901dd226bb52db5cab066c532543a68b"
+    },
+    {
+      "id": "enemy_rs_zinnkrabbe_idle",
+      "monster": "enemy_rs_zinnkrabbe",
+      "name": "Zinnkrabbe",
+      "file": "battle/russ_und_salz/zinnkrabbe/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "822abfa96d7afecce3cdd123099607e5bff05fa7432b7c3b08e6fc5076a9aa9c"
+    },
+    {
+      "id": "enemy_rs_zinnkrabbe_attack",
+      "monster": "enemy_rs_zinnkrabbe",
+      "name": "Zinnkrabbe",
+      "file": "battle/russ_und_salz/zinnkrabbe/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "512f9e004c558e45d1858361ad899e43905b83c0f533f949b55f408b38fa1baa"
+    },
+    {
+      "id": "enemy_rs_zinnkrabbe_special",
+      "monster": "enemy_rs_zinnkrabbe",
+      "name": "Zinnkrabbe",
+      "file": "battle/russ_und_salz/zinnkrabbe/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "f2d9bb98400a248c8ab681d0c09ef0e8539ff03f8b79caee67078713668893bc"
+    },
+    {
+      "id": "enemy_rs_zinnkrabbe_hurt",
+      "monster": "enemy_rs_zinnkrabbe",
+      "name": "Zinnkrabbe",
+      "file": "battle/russ_und_salz/zinnkrabbe/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "38bf6a5a0dce6e250fa9e5cce1eff38967c9f76d26e67ec01c58018ca6672c8c"
+    },
+    {
+      "id": "enemy_rs_zinnkrabbe_defeated",
+      "monster": "enemy_rs_zinnkrabbe",
+      "name": "Zinnkrabbe",
+      "file": "battle/russ_und_salz/zinnkrabbe/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "e39b43455f0418b027c11408bd30ec91071844066ec81d82a81e41a3de7dc168"
+    },
+    {
+      "id": "enemy_rs_glasunke_idle",
+      "monster": "enemy_rs_glasunke",
+      "name": "Ampullenunke",
+      "file": "battle/russ_und_salz/glasunke/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "44c140ee6178755eec2251ead67b90330d2e9cf87aa48a2b6c138512de224bc0"
+    },
+    {
+      "id": "enemy_rs_glasunke_attack",
+      "monster": "enemy_rs_glasunke",
+      "name": "Ampullenunke",
+      "file": "battle/russ_und_salz/glasunke/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d6909babbab1e4058fb1d24c85309e1171cd44315d75884a5da47b66192085fa"
+    },
+    {
+      "id": "enemy_rs_glasunke_special",
+      "monster": "enemy_rs_glasunke",
+      "name": "Ampullenunke",
+      "file": "battle/russ_und_salz/glasunke/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "ceee9df8c773e4217cd2ae3ba73e30be208c2badea81ea8dcdaafd35faca21a3"
+    },
+    {
+      "id": "enemy_rs_glasunke_hurt",
+      "monster": "enemy_rs_glasunke",
+      "name": "Ampullenunke",
+      "file": "battle/russ_und_salz/glasunke/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "c53aa25c0314b4b48a48955a1d96e23be3809f84b17b07d32af722de9ecf1f47"
+    },
+    {
+      "id": "enemy_rs_glasunke_defeated",
+      "monster": "enemy_rs_glasunke",
+      "name": "Ampullenunke",
+      "file": "battle/russ_und_salz/glasunke/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "dcb190228775dac8c5d616842d4ff9282a63069014cfa20816076ce02dbfddbe"
+    },
+    {
+      "id": "enemy_rs_fundushund_idle",
+      "monster": "enemy_rs_fundushund",
+      "name": "Fundushund",
+      "file": "battle/russ_und_salz/fundushund/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "dd0e21ac09e0f5f535431338320ccc6d35449a64abfdb5c7807ede358315ad2d"
+    },
+    {
+      "id": "enemy_rs_fundushund_attack",
+      "monster": "enemy_rs_fundushund",
+      "name": "Fundushund",
+      "file": "battle/russ_und_salz/fundushund/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "aea148008562e58e02a817f1b53093d0618b9aa3d1abecc41cc117567f4dbb37"
+    },
+    {
+      "id": "enemy_rs_fundushund_special",
+      "monster": "enemy_rs_fundushund",
+      "name": "Fundushund",
+      "file": "battle/russ_und_salz/fundushund/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "65c5e4319c36b629a47e1cb43bfdf7f8ecd078380e4cfef678a8b5c4b7bc2d84"
+    },
+    {
+      "id": "enemy_rs_fundushund_hurt",
+      "monster": "enemy_rs_fundushund",
+      "name": "Fundushund",
+      "file": "battle/russ_und_salz/fundushund/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "255c28b76cca7f5d34b1773fc3e8f45606c164ea41fe936e22411809ee59fdef"
+    },
+    {
+      "id": "enemy_rs_fundushund_defeated",
+      "monster": "enemy_rs_fundushund",
+      "name": "Fundushund",
+      "file": "battle/russ_und_salz/fundushund/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "0198058cf870ec3334210d0a29f06a6dd5b7ad1e18856c2f9a3d6fc8e14307e0"
+    },
+    {
+      "id": "enemy_rs_salzauster_idle",
+      "monster": "enemy_rs_salzauster",
+      "name": "Salzauster",
+      "file": "battle/russ_und_salz/salzauster/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "b75cf4e84b4a4b21eb64426e25112af01143a836e04ceb2e4e53bf7d088d8e3a"
+    },
+    {
+      "id": "enemy_rs_salzauster_attack",
+      "monster": "enemy_rs_salzauster",
+      "name": "Salzauster",
+      "file": "battle/russ_und_salz/salzauster/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "ef19fecfeeb3ff94c1f387f4a1709e335bcaccc2e1633f99ac3bd0ac50b9a51a"
+    },
+    {
+      "id": "enemy_rs_salzauster_special",
+      "monster": "enemy_rs_salzauster",
+      "name": "Salzauster",
+      "file": "battle/russ_und_salz/salzauster/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "b5090ece64334c740db40365c4017283aa942f3655c24c6387326f6a05b2f440"
+    },
+    {
+      "id": "enemy_rs_salzauster_hurt",
+      "monster": "enemy_rs_salzauster",
+      "name": "Salzauster",
+      "file": "battle/russ_und_salz/salzauster/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "6caa69465f3866ed9c70aa75a2a22bfa510a9be82907f9578c3369b9861ff723"
+    },
+    {
+      "id": "enemy_rs_salzauster_defeated",
+      "monster": "enemy_rs_salzauster",
+      "name": "Salzauster",
+      "file": "battle/russ_und_salz/salzauster/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "580dbbbcb8b552b68e560a2dfc048745c4fe36c45bb31c738e971058ba34e4d9"
+    },
+    {
+      "id": "enemy_rs_kesselkeiler_idle",
+      "monster": "enemy_rs_kesselkeiler",
+      "name": "Kesselkeiler",
+      "file": "battle/russ_und_salz/kesselkeiler/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "bead0fbf751036f56e23ced46bbf1fbe8dbacc1b1296d45f6afab6374b72882a"
+    },
+    {
+      "id": "enemy_rs_kesselkeiler_attack",
+      "monster": "enemy_rs_kesselkeiler",
+      "name": "Kesselkeiler",
+      "file": "battle/russ_und_salz/kesselkeiler/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d3be0c04a7f759a64ce0f6f073092628d3f6c80ed7e429e4f30327479756c015"
+    },
+    {
+      "id": "enemy_rs_kesselkeiler_special",
+      "monster": "enemy_rs_kesselkeiler",
+      "name": "Kesselkeiler",
+      "file": "battle/russ_und_salz/kesselkeiler/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "08e93a91aeb81c054b17de75bb3752cb762a5c4335bf50a4b3a550d9456269b5"
+    },
+    {
+      "id": "enemy_rs_kesselkeiler_hurt",
+      "monster": "enemy_rs_kesselkeiler",
+      "name": "Kesselkeiler",
+      "file": "battle/russ_und_salz/kesselkeiler/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5897298f1fa08aaf9be9d9fcb6a16cc19e84b31a4ac31f28c36168d5916f65db"
+    },
+    {
+      "id": "enemy_rs_kesselkeiler_defeated",
+      "monster": "enemy_rs_kesselkeiler",
+      "name": "Kesselkeiler",
+      "file": "battle/russ_und_salz/kesselkeiler/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "fd82795a7305e6904c0370b1fa2f34355e4c3057e9d5f70ca305d59c1cc525eb"
+    },
+    {
+      "id": "enemy_rs_kalkgeier_idle",
+      "monster": "enemy_rs_kalkgeier",
+      "name": "Kalkgeier",
+      "file": "battle/russ_und_salz/kalkgeier/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "cbc33360070fc4ad2fc3768e6834be05595f1653e2fd4cea32cc82cf68594502"
+    },
+    {
+      "id": "enemy_rs_kalkgeier_attack",
+      "monster": "enemy_rs_kalkgeier",
+      "name": "Kalkgeier",
+      "file": "battle/russ_und_salz/kalkgeier/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "115789eea79ba29e80f38226dda171848a409af149674981525be41bca4d4aae"
+    },
+    {
+      "id": "enemy_rs_kalkgeier_special",
+      "monster": "enemy_rs_kalkgeier",
+      "name": "Kalkgeier",
+      "file": "battle/russ_und_salz/kalkgeier/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "be134fbc272e0754bc50b22c73ed589b49d47fd9a03c880397ea48130eeb5303"
+    },
+    {
+      "id": "enemy_rs_kalkgeier_hurt",
+      "monster": "enemy_rs_kalkgeier",
+      "name": "Kalkgeier",
+      "file": "battle/russ_und_salz/kalkgeier/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "7c5ebb764406e3bec3aeb002defdea59056f7060bcb90dfb2d3571ca223404a3"
+    },
+    {
+      "id": "enemy_rs_kalkgeier_defeated",
+      "monster": "enemy_rs_kalkgeier",
+      "name": "Kalkgeier",
+      "file": "battle/russ_und_salz/kalkgeier/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "b48eb35ae7ba3313dd11f4d23b570ecc31c5991bc29950ad303502891bb814c5"
+    },
+    {
+      "id": "enemy_rs_spiegelmolch_idle",
+      "monster": "enemy_rs_spiegelmolch",
+      "name": "Spiegelmolch",
+      "file": "battle/russ_und_salz/spiegelmolch/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "5803a886dccbaa1d82f958a4e530fb99b9aa6a0c4235290b5439e8daa42c328b"
+    },
+    {
+      "id": "enemy_rs_spiegelmolch_attack",
+      "monster": "enemy_rs_spiegelmolch",
+      "name": "Spiegelmolch",
+      "file": "battle/russ_und_salz/spiegelmolch/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "045974a32a5699a6069cb2a8bbd17703d51ca724b2c95018e3a47f3a3d3c5c0c"
+    },
+    {
+      "id": "enemy_rs_spiegelmolch_special",
+      "monster": "enemy_rs_spiegelmolch",
+      "name": "Spiegelmolch",
+      "file": "battle/russ_und_salz/spiegelmolch/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "af9b77390ff8e7f2dee7fba4b8155f1866b1f42919e7726816a84ab27338719a"
+    },
+    {
+      "id": "enemy_rs_spiegelmolch_hurt",
+      "monster": "enemy_rs_spiegelmolch",
+      "name": "Spiegelmolch",
+      "file": "battle/russ_und_salz/spiegelmolch/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "aca5697b35722aa2e480ee65d5293bca8c80dfe1c298bf4f91c4c4c6ca27fb8b"
+    },
+    {
+      "id": "enemy_rs_spiegelmolch_defeated",
+      "monster": "enemy_rs_spiegelmolch",
+      "name": "Spiegelmolch",
+      "file": "battle/russ_und_salz/spiegelmolch/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "38e7d8e22f584508eb427f891dcc2aafcf683584c4d4606130ff4f9aac378a93"
+    },
+    {
+      "id": "enemy_rs_sporenbalg_idle",
+      "monster": "enemy_rs_sporenbalg",
+      "name": "Sporenbalg",
+      "file": "battle/russ_und_salz/sporenbalg/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "ea838e351c7fcf5de3fb956365414695391b3cf2c7cc667680e70a61beaed891"
+    },
+    {
+      "id": "enemy_rs_sporenbalg_attack",
+      "monster": "enemy_rs_sporenbalg",
+      "name": "Sporenbalg",
+      "file": "battle/russ_und_salz/sporenbalg/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "217cd8686f587ace7750a3e235a959aa3f46752a0ed19f06142b76f41b43d5a4"
+    },
+    {
+      "id": "enemy_rs_sporenbalg_special",
+      "monster": "enemy_rs_sporenbalg",
+      "name": "Sporenbalg",
+      "file": "battle/russ_und_salz/sporenbalg/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "e55f1df2ece87ef7b3b0fb2b42ebedd8e9d0341a1c5b54fca6fe0bb95036babe"
+    },
+    {
+      "id": "enemy_rs_sporenbalg_hurt",
+      "monster": "enemy_rs_sporenbalg",
+      "name": "Sporenbalg",
+      "file": "battle/russ_und_salz/sporenbalg/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "6e168d691a46513f330193939df629661fc3416921a9f3eeb29e28dec94e72f5"
+    },
+    {
+      "id": "enemy_rs_sporenbalg_defeated",
+      "monster": "enemy_rs_sporenbalg",
+      "name": "Sporenbalg",
+      "file": "battle/russ_und_salz/sporenbalg/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "2a6031adcf1e946d918b74a713dc621ffb22f77115f60c41ba26094ad96b4b35"
+    },
+    {
+      "id": "enemy_rs_schluesselotter_idle",
+      "monster": "enemy_rs_schluesselotter",
+      "name": "Schlüsselotter",
+      "file": "battle/russ_und_salz/schluesselotter/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "2b2fcc28688c01487855c9713b62dddbfc6d5e2f26538b9db43583bf05a18259"
+    },
+    {
+      "id": "enemy_rs_schluesselotter_attack",
+      "monster": "enemy_rs_schluesselotter",
+      "name": "Schlüsselotter",
+      "file": "battle/russ_und_salz/schluesselotter/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "585ea4830caa0e570589a1ed5fafd59076f5e93b39c4a177a5ef98fd897afcb1"
+    },
+    {
+      "id": "enemy_rs_schluesselotter_special",
+      "monster": "enemy_rs_schluesselotter",
+      "name": "Schlüsselotter",
+      "file": "battle/russ_und_salz/schluesselotter/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "bcdb88fa3d6789a54a8c7236fa4be9edad1813d28f3f37f52e201cb916b33c0b"
+    },
+    {
+      "id": "enemy_rs_schluesselotter_hurt",
+      "monster": "enemy_rs_schluesselotter",
+      "name": "Schlüsselotter",
+      "file": "battle/russ_und_salz/schluesselotter/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "a10713ccf233462bc6c5bce2567a76f8cae5639723b5ec12512ca00d98241ca0"
+    },
+    {
+      "id": "enemy_rs_schluesselotter_defeated",
+      "monster": "enemy_rs_schluesselotter",
+      "name": "Schlüsselotter",
+      "file": "battle/russ_und_salz/schluesselotter/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "29c537a79fe9c7eee0e4d736b5727e7860079478a7d5af39c646f03833ae5eee"
+    },
+    {
+      "id": "enemy_rs_garnqualle_idle",
+      "monster": "enemy_rs_garnqualle",
+      "name": "Garnqualle",
+      "file": "battle/russ_und_salz/garnqualle/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "be4e11e3159b0f8ada7afdd42e82eccc11a2fcfd98793760c9cb8f6d12a69bef"
+    },
+    {
+      "id": "enemy_rs_garnqualle_attack",
+      "monster": "enemy_rs_garnqualle",
+      "name": "Garnqualle",
+      "file": "battle/russ_und_salz/garnqualle/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "ff46f7fd13046d91d9b4a96f1658833652fc8396fb50c17f1bc9ebecc98d04cd"
+    },
+    {
+      "id": "enemy_rs_garnqualle_special",
+      "monster": "enemy_rs_garnqualle",
+      "name": "Garnqualle",
+      "file": "battle/russ_und_salz/garnqualle/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "a647e86a3ed3896dea48bca74bbacc25dcbbca0f3cfc95008e0f8cbf228f41cf"
+    },
+    {
+      "id": "enemy_rs_garnqualle_hurt",
+      "monster": "enemy_rs_garnqualle",
+      "name": "Garnqualle",
+      "file": "battle/russ_und_salz/garnqualle/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5c8d56ece6f60c39e260811a698e8eaf36249064b69ddaf717c0bbe63179ff1f"
+    },
+    {
+      "id": "enemy_rs_garnqualle_defeated",
+      "monster": "enemy_rs_garnqualle",
+      "name": "Garnqualle",
+      "file": "battle/russ_und_salz/garnqualle/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "2cbb4bdae27ff66473ca5dbc585ac913d4a45cc1133361655d02a660b818568a"
+    },
+    {
+      "id": "enemy_rs_doerrkranich_idle",
+      "monster": "enemy_rs_doerrkranich",
+      "name": "Dörrkranich",
+      "file": "battle/russ_und_salz/doerrkranich/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "99c597342970fc100399cc0c9d1b385154e80fd813211c461177ba7237dffeaf"
+    },
+    {
+      "id": "enemy_rs_doerrkranich_attack",
+      "monster": "enemy_rs_doerrkranich",
+      "name": "Dörrkranich",
+      "file": "battle/russ_und_salz/doerrkranich/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "131592fdc82c287680d5f812aaf8250d241b59098d23179d2323965e512310e5"
+    },
+    {
+      "id": "enemy_rs_doerrkranich_special",
+      "monster": "enemy_rs_doerrkranich",
+      "name": "Dörrkranich",
+      "file": "battle/russ_und_salz/doerrkranich/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "f3d5de948a500af9e123f1cf6924ee5e2d4276b8b7af9ad2db4e9f260d891826"
+    },
+    {
+      "id": "enemy_rs_doerrkranich_hurt",
+      "monster": "enemy_rs_doerrkranich",
+      "name": "Dörrkranich",
+      "file": "battle/russ_und_salz/doerrkranich/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d3002691b935b556638777a672c4b882afc8f367107771aa89e6c1a723fc5d95"
+    },
+    {
+      "id": "enemy_rs_doerrkranich_defeated",
+      "monster": "enemy_rs_doerrkranich",
+      "name": "Dörrkranich",
+      "file": "battle/russ_und_salz/doerrkranich/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "f02f662cf83fecf3d91fee39c5f5f3fd3a67f550276fe693ddd6eeb8855208ae"
+    },
+    {
+      "id": "enemy_rs_eisenassel_idle",
+      "monster": "enemy_rs_eisenassel",
+      "name": "Eisenassel",
+      "file": "battle/russ_und_salz/eisenassel/idle.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "sha256": "99ff5a43e0ce4b0692469c73b3f3b61565b0fb65375d9019ffad821f1c874509"
+    },
+    {
+      "id": "enemy_rs_eisenassel_attack",
+      "monster": "enemy_rs_eisenassel",
+      "name": "Eisenassel",
+      "file": "battle/russ_und_salz/eisenassel/attack.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "attack": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "00a6dce00e37d03cbbf0ec9aebe01228fe3a0b63d7b33b5a4be2b84f74c75b3a"
+    },
+    {
+      "id": "enemy_rs_eisenassel_special",
+      "monster": "enemy_rs_eisenassel",
+      "name": "Eisenassel",
+      "file": "battle/russ_und_salz/eisenassel/special.png",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "special": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "7143f8c4569b0efd8df2260bdab2cb72da2919165ce5c28595d67f1c2a648a97"
+    },
+    {
+      "id": "enemy_rs_eisenassel_hurt",
+      "monster": "enemy_rs_eisenassel",
+      "name": "Eisenassel",
+      "file": "battle/russ_und_salz/eisenassel/hurt.png",
+      "width": 288,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 1,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5309d10aca288b2ad4faa4a61cf2a288c61645077494e0e209a884338702a198"
+    },
+    {
+      "id": "enemy_rs_eisenassel_defeated",
+      "monster": "enemy_rs_eisenassel",
+      "name": "Eisenassel",
+      "file": "battle/russ_und_salz/eisenassel/defeated.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "b31a3d3c4e76d9635820f713f2c441017bebf455b0c47c3f83e8d1aaec18c360"
+    }
+  ]
+}

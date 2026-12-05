@@ -1,0 +1,30 @@
+{
+  "pathway": "faden",
+  "generator": "built-in image_gen",
+  "sourceFiles": {
+    "battle": "generated_images/exec-a20e4756-dd24-48d0-bdb7-68baa256969c.png",
+    "character": "generated_images/exec-2c1f1c18-473c-41bb-8bec-b631e0105b99.png",
+    "icon": "generated_images/exec-aa6d3fbe-da7a-44ef-9712-cc002d80714c.png",
+    "battleSpecialReplacements": "docs/art/EL/faden/cell-replacements.json"
+  },
+  "manualChecks": {
+    "livingBody": true,
+    "fourArms": true,
+    "needleCrownGrownFromBody": true,
+    "standingFeet": true,
+    "rightFacingBattle": true,
+    "plainHumanSpecialFrames20and21": true,
+    "finalKneelingHumanHoldingLight": true,
+    "characterRowsDownLeftRightRear": true,
+    "faceAbsentOnRear": true,
+    "amberInternalLight": true,
+    "specialClosingNote": "Actual V1 generated poses in cells18/19 show the needle fan becoming narrower while threads wrap the torso down to the hips. V1 cell22 adds the growing calm light ring. Human cells20/21 and full-form cell23 retain the final source.",
+    "characterBaselineY": 46,
+    "specialCrownNarrowsAndThreadsWrapBody": true,
+    "largeLightRingInSpecialFrames22and23": true
+  },
+  "technicalExport": "ImageMagick equal-cell crop, nearest-neighbour sampling, binary-alpha threshold, true 1 px #1a1c2c silhouette outline, 31-color game palette remap preserving original alpha. Each character cell was finally translated down by1px to place its lowest opaque pixel at y46, keeping row47 transparent.",
+  "knownDeviation": "Registered silhouette IoU 0.465556 is slightly above the target <0.45. Sprite area 3927 px exceeds Sequence 3 3902 px. The measured comparison is unscaled and is not manipulated.",
+  "referencePolicy": "Sequence 3 and Sequence 4 materials inspected. Deprecated old Sequence 2 was not used. EK description used; no matching EK branches existed at start.",
+  "knownAnimationDeviation": "Defeated sequence lowers the figure and removes the crown during the human transition. Separately falling needle fragments are not strongly visible."
+}

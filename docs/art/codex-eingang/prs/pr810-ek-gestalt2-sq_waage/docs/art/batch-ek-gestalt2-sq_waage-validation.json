@@ -1,0 +1,1406 @@
+{
+  "schema": 1,
+  "package": "ek-gestalt2-sq_waage",
+  "path": "sq_waage",
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "checks": [
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:rgba",
+      "passed": true,
+      "actual": "RGBA",
+      "expected": "RGBA"
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:dimensions",
+      "passed": true,
+      "actual": [
+        576,
+        576
+      ],
+      "expected": [
+        576,
+        576
+      ]
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:binary_alpha",
+      "passed": true,
+      "actual": [
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        255
+      ]
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:transparent_background",
+      "passed": true
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:palette",
+      "passed": true,
+      "actual": 29,
+      "expected": "16..32"
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:no_pure_white",
+      "passed": true
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:outline_color_present",
+      "passed": true,
+      "actual": true,
+      "expected": "#1a1c2c is present; continuity requires visual review"
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:cell_margin_1px",
+      "passed": true,
+      "actual": [],
+      "expected": "zero visible border pixels"
+    },
+    {
+      "check": "battle/hg_battle_sq_waage_s2.png:all_cells_occupied",
+      "passed": true,
+      "actual": [],
+      "expected": "no empty cells"
+    },
+    {
+      "check": "battle:s4:template_similarity",
+      "passed": true,
+      "actual": 0.013344970297587206,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:s3:template_similarity",
+      "passed": true,
+      "actual": 0.02653031457141468,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:old_s2:template_similarity",
+      "passed": true,
+      "actual": 0.026606611547584768,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:s3_silhouette_iou",
+      "passed": false,
+      "actual": 0.5120638455827765,
+      "expected": "<0.45"
+    },
+    {
+      "check": "battle:area_at_least_s3",
+      "passed": true,
+      "actual": {
+        "new": 4696,
+        "s3": 3451
+      },
+      "expected": "new >= s3, excluding conservatively detected shadow"
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:rgba",
+      "passed": true,
+      "actual": "RGBA",
+      "expected": "RGBA"
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:dimensions",
+      "passed": true,
+      "actual": [
+        128,
+        192
+      ],
+      "expected": [
+        128,
+        192
+      ]
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:binary_alpha",
+      "passed": true,
+      "actual": [
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        255
+      ]
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:transparent_background",
+      "passed": true
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:palette",
+      "passed": true,
+      "actual": 29,
+      "expected": "16..32"
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:no_pure_white",
+      "passed": true
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:outline_color_present",
+      "passed": true,
+      "actual": true,
+      "expected": "#1a1c2c is present; continuity requires visual review"
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:cell_margin_1px",
+      "passed": true,
+      "actual": [],
+      "expected": "zero visible border pixels"
+    },
+    {
+      "check": "characters/hg_form_sq_waage_s2.png:all_cells_occupied",
+      "passed": true,
+      "actual": [],
+      "expected": "no empty cells"
+    },
+    {
+      "check": "map:s3:template_similarity",
+      "passed": true,
+      "actual": 0.017163504968383016,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "map:old_s2:template_similarity",
+      "passed": true,
+      "actual": 0.017674118311677832,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "map:s3_silhouette_iou",
+      "passed": false,
+      "actual": 0.6051660516605166,
+      "expected": "<0.6"
+    },
+    {
+      "check": "map:area_at_least_s3",
+      "passed": true,
+      "actual": {
+        "new": 690,
+        "s3": 615
+      },
+      "expected": "new >= s3, excluding conservatively detected shadow"
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:rgba",
+      "passed": true,
+      "actual": "RGBA",
+      "expected": "RGBA"
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:dimensions",
+      "passed": true,
+      "actual": [
+        32,
+        32
+      ],
+      "expected": [
+        32,
+        32
+      ]
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:binary_alpha",
+      "passed": true,
+      "actual": [
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        255
+      ]
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:transparent_background",
+      "passed": true
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:palette",
+      "passed": true,
+      "actual": 28,
+      "expected": "16..32"
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:no_pure_white",
+      "passed": true
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:outline_color_present",
+      "passed": true,
+      "actual": true,
+      "expected": "#1a1c2c is present; continuity requires visual review"
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:cell_margin_1px",
+      "passed": true,
+      "actual": [],
+      "expected": "zero visible border pixels"
+    },
+    {
+      "check": "ui/hg_zug_sq_waage_s2.png:all_cells_occupied",
+      "passed": true,
+      "actual": [],
+      "expected": "no empty cells"
+    },
+    {
+      "check": "ui:s3:template_similarity",
+      "passed": true,
+      "actual": 0.03671328671328671,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "ui:old_s2:template_similarity",
+      "passed": true,
+      "actual": 0.023668639053254437,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:attack1_local_frames_3_4_identical",
+      "passed": true,
+      "actual": 0,
+      "expected": "0 differing pixels"
+    },
+    {
+      "check": "battle:attack1:movement",
+      "passed": true,
+      "actual": 5767,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:attack2:movement",
+      "passed": true,
+      "actual": 5107,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:special:movement",
+      "passed": true,
+      "actual": 5504,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:defeated:movement",
+      "passed": true,
+      "actual": 5964,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:idle_is_animated",
+      "passed": true
+    },
+    {
+      "check": "map:down:animated",
+      "passed": true
+    },
+    {
+      "check": "map:down:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:down:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:left:animated",
+      "passed": true
+    },
+    {
+      "check": "map:left:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:left:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:right:animated",
+      "passed": true
+    },
+    {
+      "check": "map:right:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:right:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:up:animated",
+      "passed": true
+    },
+    {
+      "check": "map:up:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:up:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:back_not_identical_or_inverted_front",
+      "passed": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "battle/hg_battle_sq_waage_s2.png",
+      "sha256": "fefcdb8345cb412ed5654ced394b30926a7e4b649cd4e0581dd752db625778a3",
+      "mode": "RGBA",
+      "size": [
+        576,
+        576
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "columns": 6,
+      "rows": 6,
+      "visible_colors": 29,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 155142,
+      "palette": [
+        "#1a1c2c",
+        "#1c1c25",
+        "#1e1e28",
+        "#20222d",
+        "#25242c",
+        "#29252c",
+        "#2d2c30",
+        "#2d2d38",
+        "#32262a",
+        "#342e33",
+        "#3b3338",
+        "#3e2e30",
+        "#3e363a",
+        "#413c3f",
+        "#4b325f",
+        "#4c3a31",
+        "#4c3e44",
+        "#564d4b",
+        "#594246",
+        "#5c402e",
+        "#635048",
+        "#6c5246",
+        "#78695c",
+        "#7c5741",
+        "#86539c",
+        "#966f50",
+        "#aa8c6f",
+        "#d299df",
+        "#dec39d"
+      ],
+      "outline_color_present": true,
+      "frames": [
+        {
+          "frame": 0,
+          "opaque_pixels": 4736,
+          "bbox": [
+            2,
+            4,
+            94,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 1,
+          "opaque_pixels": 4540,
+          "bbox": [
+            1,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 2,
+          "opaque_pixels": 4213,
+          "bbox": [
+            1,
+            1,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 3,
+          "opaque_pixels": 4200,
+          "bbox": [
+            2,
+            1,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 4,
+          "opaque_pixels": 4577,
+          "bbox": [
+            1,
+            2,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 5,
+          "opaque_pixels": 4705,
+          "bbox": [
+            2,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 6,
+          "opaque_pixels": 4315,
+          "bbox": [
+            7,
+            3,
+            90,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 7,
+          "opaque_pixels": 3906,
+          "bbox": [
+            4,
+            3,
+            83,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 8,
+          "opaque_pixels": 3934,
+          "bbox": [
+            1,
+            1,
+            84,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 9,
+          "opaque_pixels": 3934,
+          "bbox": [
+            1,
+            1,
+            84,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 10,
+          "opaque_pixels": 5031,
+          "bbox": [
+            1,
+            2,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 11,
+          "opaque_pixels": 4904,
+          "bbox": [
+            1,
+            2,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 12,
+          "opaque_pixels": 4508,
+          "bbox": [
+            3,
+            4,
+            93,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 13,
+          "opaque_pixels": 4546,
+          "bbox": [
+            1,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 14,
+          "opaque_pixels": 4388,
+          "bbox": [
+            2,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 15,
+          "opaque_pixels": 4376,
+          "bbox": [
+            1,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 16,
+          "opaque_pixels": 4428,
+          "bbox": [
+            3,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 17,
+          "opaque_pixels": 4654,
+          "bbox": [
+            2,
+            4,
+            95,
+            92
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 18,
+          "opaque_pixels": 3314,
+          "bbox": [
+            18,
+            4,
+            78,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 19,
+          "opaque_pixels": 3960,
+          "bbox": [
+            8,
+            3,
+            88,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 20,
+          "opaque_pixels": 4694,
+          "bbox": [
+            1,
+            1,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 21,
+          "opaque_pixels": 4491,
+          "bbox": [
+            1,
+            1,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 22,
+          "opaque_pixels": 4624,
+          "bbox": [
+            1,
+            1,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 23,
+          "opaque_pixels": 4744,
+          "bbox": [
+            1,
+            2,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 24,
+          "opaque_pixels": 4832,
+          "bbox": [
+            3,
+            1,
+            94,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 25,
+          "opaque_pixels": 4653,
+          "bbox": [
+            3,
+            1,
+            94,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 26,
+          "opaque_pixels": 4374,
+          "bbox": [
+            6,
+            1,
+            90,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 27,
+          "opaque_pixels": 4636,
+          "bbox": [
+            2,
+            1,
+            94,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 28,
+          "opaque_pixels": 4955,
+          "bbox": [
+            1,
+            1,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 29,
+          "opaque_pixels": 5015,
+          "bbox": [
+            1,
+            1,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 30,
+          "opaque_pixels": 4797,
+          "bbox": [
+            1,
+            6,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 31,
+          "opaque_pixels": 4341,
+          "bbox": [
+            1,
+            6,
+            92,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 32,
+          "opaque_pixels": 3817,
+          "bbox": [
+            1,
+            16,
+            95,
+            93
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 33,
+          "opaque_pixels": 3072,
+          "bbox": [
+            1,
+            27,
+            95,
+            86
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 34,
+          "opaque_pixels": 2500,
+          "bbox": [
+            1,
+            46,
+            93,
+            86
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 35,
+          "opaque_pixels": 2428,
+          "bbox": [
+            1,
+            52,
+            95,
+            86
+          ],
+          "edge_pixels": 0
+        }
+      ]
+    },
+    {
+      "file": "characters/hg_form_sq_waage_s2.png",
+      "sha256": "d1995489bdc1be348fb73b166f9594ae43e81de3ac2443f44dcb61e45c670615",
+      "mode": "RGBA",
+      "size": [
+        128,
+        192
+      ],
+      "cell": [
+        32,
+        48
+      ],
+      "columns": 4,
+      "rows": 4,
+      "visible_colors": 29,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 9888,
+      "palette": [
+        "#1a1c2c",
+        "#1c1c25",
+        "#1e1e28",
+        "#20222d",
+        "#25242c",
+        "#29252c",
+        "#2d2c30",
+        "#2d2d38",
+        "#32262a",
+        "#342e33",
+        "#3b3338",
+        "#3e2e30",
+        "#3e363a",
+        "#413c3f",
+        "#4b325f",
+        "#4c3a31",
+        "#4c3e44",
+        "#564d4b",
+        "#594246",
+        "#5c402e",
+        "#635048",
+        "#6c5246",
+        "#78695c",
+        "#7c5741",
+        "#86539c",
+        "#966f50",
+        "#aa8c6f",
+        "#d299df",
+        "#dec39d"
+      ],
+      "outline_color_present": true,
+      "frames": [
+        {
+          "frame": 0,
+          "opaque_pixels": 700,
+          "bbox": [
+            1,
+            6,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 1,
+          "opaque_pixels": 650,
+          "bbox": [
+            1,
+            5,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 2,
+          "opaque_pixels": 705,
+          "bbox": [
+            1,
+            6,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 3,
+          "opaque_pixels": 665,
+          "bbox": [
+            1,
+            7,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 4,
+          "opaque_pixels": 565,
+          "bbox": [
+            4,
+            5,
+            30,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 5,
+          "opaque_pixels": 544,
+          "bbox": [
+            4,
+            3,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 6,
+          "opaque_pixels": 569,
+          "bbox": [
+            4,
+            5,
+            30,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 7,
+          "opaque_pixels": 545,
+          "bbox": [
+            4,
+            6,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 8,
+          "opaque_pixels": 582,
+          "bbox": [
+            1,
+            5,
+            28,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 9,
+          "opaque_pixels": 552,
+          "bbox": [
+            1,
+            4,
+            28,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 10,
+          "opaque_pixels": 581,
+          "bbox": [
+            1,
+            5,
+            28,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 11,
+          "opaque_pixels": 555,
+          "bbox": [
+            1,
+            6,
+            28,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 12,
+          "opaque_pixels": 675,
+          "bbox": [
+            1,
+            5,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 13,
+          "opaque_pixels": 649,
+          "bbox": [
+            1,
+            4,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 14,
+          "opaque_pixels": 681,
+          "bbox": [
+            1,
+            6,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 15,
+          "opaque_pixels": 670,
+          "bbox": [
+            1,
+            7,
+            31,
+            46
+          ],
+          "edge_pixels": 0
+        }
+      ]
+    },
+    {
+      "file": "ui/hg_zug_sq_waage_s2.png",
+      "sha256": "58131e8e80ada31ddf3f1d29a074aa824fac3fae4cbae5e91e339e4324c0a9f5",
+      "mode": "RGBA",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "columns": 1,
+      "rows": 1,
+      "visible_colors": 28,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 475,
+      "palette": [
+        "#1a1c2c",
+        "#1c1c25",
+        "#1e1e28",
+        "#20222d",
+        "#25242c",
+        "#29252c",
+        "#2d2d38",
+        "#32262a",
+        "#342e33",
+        "#3b3338",
+        "#3e2e30",
+        "#3e363a",
+        "#413c3f",
+        "#4b325f",
+        "#4c3a31",
+        "#4c3e44",
+        "#564d4b",
+        "#594246",
+        "#5c402e",
+        "#635048",
+        "#6c5246",
+        "#78695c",
+        "#7c5741",
+        "#86539c",
+        "#966f50",
+        "#aa8c6f",
+        "#d299df",
+        "#dec39d"
+      ],
+      "outline_color_present": true,
+      "frames": [
+        {
+          "frame": 0,
+          "opaque_pixels": 475,
+          "bbox": [
+            2,
+            2,
+            30,
+            30
+          ],
+          "edge_pixels": 0
+        }
+      ]
+    }
+  ],
+  "comparisons": {
+    "battle_s4_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 106557,
+      "same_position_same_rgba_pixels": 1422,
+      "ratio": 0.013344970297587206
+    },
+    "battle_s3_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 123406,
+      "same_position_same_rgba_pixels": 3274,
+      "ratio": 0.02653031457141468
+    },
+    "battle_old_s2_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 145866,
+      "same_position_same_rgba_pixels": 3881,
+      "ratio": 0.026606611547584768
+    },
+    "battle_s3_silhouette": {
+      "raw": {
+        "intersection": 2736,
+        "union": 5451,
+        "iou": 0.5019262520638414,
+        "aligned_canvas": [
+          92,
+          89
+        ],
+        "reference_area": 3451,
+        "new_area": 4736
+      },
+      "body_without_detected_shadow": {
+        "intersection": 2759,
+        "union": 5388,
+        "iou": 0.5120638455827765,
+        "aligned_canvas": [
+          92,
+          89
+        ],
+        "reference_area": 3451,
+        "new_area": 4696
+      },
+      "removed_reference_shadow": [],
+      "removed_new_shadow": [
+        {
+          "bbox": [
+            39,
+            89,
+            58,
+            92
+          ],
+          "pixels": 40
+        }
+      ]
+    },
+    "map_s3_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 9963,
+      "same_position_same_rgba_pixels": 171,
+      "ratio": 0.017163504968383016
+    },
+    "map_old_s2_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 12391,
+      "same_position_same_rgba_pixels": 219,
+      "ratio": 0.017674118311677832
+    },
+    "map_s3_silhouette": {
+      "raw": {
+        "intersection": 513,
+        "union": 802,
+        "iou": 0.6396508728179551,
+        "aligned_canvas": [
+          30,
+          41
+        ],
+        "reference_area": 615,
+        "new_area": 700
+      },
+      "body_without_detected_shadow": {
+        "intersection": 492,
+        "union": 813,
+        "iou": 0.6051660516605166,
+        "aligned_canvas": [
+          30,
+          41
+        ],
+        "reference_area": 615,
+        "new_area": 690
+      },
+      "removed_reference_shadow": [],
+      "removed_new_shadow": [
+        {
+          "bbox": [
+            13,
+            44,
+            19,
+            46
+          ],
+          "pixels": 10
+        }
+      ]
+    },
+    "ui_s3_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 572,
+      "same_position_same_rgba_pixels": 21,
+      "ratio": 0.03671328671328671
+    },
+    "ui_old_s2_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 845,
+      "same_position_same_rgba_pixels": 20,
+      "ratio": 0.023668639053254437
+    }
+  },
+  "methods": {
+    "silhouette": "Binary alpha masks; crop to occupied bounds; align bottom-center with integer placement; no scaling.",
+    "shadow_exclusion": "Only disconnected lower-center components: y>=85% of cell, height<=max(3,h//24), width>=2*height and <=60% cell, center within20%, area<=12% foreground. Connected/ambiguous parts retained. Raw masks also reported.",
+    "pixel_similarity": "Exact same-position RGBA over opaque reference pixels; RGB of fully transparent pixels ignored.",
+    "movement": "Count of pixels whose normalized RGBA differs from idle frame0; includes changed color or alpha.",
+    "frame_numbering": "Zero-based global indexes; local frames3/4 means global8/9 in attack1."
+  },
+  "visual_review_required": [
+    "Living creature anatomy, motif grown into body",
+    "Style and material consistency",
+    "Right-facing battle poses",
+    "Four distinct map directions with true back view",
+    "Shaded dimensional ranged attack",
+    "Detached falling wings and final prone defeated pose"
+  ],
+  "battle_motion": {
+    "idle": {
+      "difference_from_idle0": [
+        0,
+        4734,
+        5156,
+        5318,
+        4991,
+        4156
+      ],
+      "unique_frames": 6
+    },
+    "attack1": {
+      "difference_from_idle0": [
+        4658,
+        4901,
+        5138,
+        5138,
+        5767,
+        5151
+      ],
+      "unique_frames": 5
+    },
+    "attack2": {
+      "difference_from_idle0": [
+        4450,
+        4676,
+        4744,
+        5107,
+        5033,
+        4472
+      ],
+      "unique_frames": 6
+    },
+    "special": {
+      "difference_from_idle0": [
+        4930,
+        4682,
+        5504,
+        5484,
+        5090,
+        4642
+      ],
+      "unique_frames": 6
+    },
+    "hurt": {
+      "difference_from_idle0": [
+        4814,
+        5164,
+        5286,
+        5330,
+        5042,
+        4998
+      ],
+      "unique_frames": 6
+    },
+    "defeated": {
+      "difference_from_idle0": [
+        4800,
+        5198,
+        5964,
+        5718,
+        5710,
+        5861
+      ],
+      "unique_frames": 6
+    }
+  },
+  "map_motion": {
+    "down": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        725,
+        508,
+        683
+      ]
+    },
+    "left": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        602,
+        404,
+        581
+      ]
+    },
+    "right": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        590,
+        414,
+        613
+      ]
+    },
+    "up": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        684,
+        497,
+        683
+      ]
+    }
+  },
+  "reference_files": {
+    "battle/hg_battle_sq_waage.png": {
+      "sha256": "fcc0240c36c76a747ba684d8e8b957f7bd680543f147112214f29a180b2023d8",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_sq_waage_s3.png": {
+      "sha256": "057bdd73f6f2523e98d6073619d8172dc05f425cb590f6e4601081f4fa897500",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_sq_waage_s2.png": {
+      "sha256": "01cf560be25b928b8bcdcecd5fdfdc6aea07929f5adf8cb0afb7588a873e30df",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_sq_waage_s3.png": {
+      "sha256": "9c16311a29ac0e4f76ebf545f755b31c6af78029fd7c9511c7887adf186150e0",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_sq_waage_s2.png": {
+      "sha256": "422f284efb15cefcf5a92fa9b3383baeabbd53e1ca9b5e021dfd5ee71bba939d",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_sq_waage_s3.png": {
+      "sha256": "47b568d913949ab9db3ef271e6e82cbc7be750148e7f03bf704ba9055b29659d",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_sq_waage_s2.png": {
+      "sha256": "d1802ff8ae05c986c09c2d47695af96046da3a15eeea894a23eec7422ea79c68",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "manifest-halbgott.json": {
+      "sha256": "b0d7885ef9f521eb0ef99a7063ef51e4c57c748d4c84a8b6ca941ca84e0e49fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    }
+  },
+  "summary": {
+    "checks": 57,
+    "passed": 55,
+    "failed": 2,
+    "all_passed": false,
+    "failed_checks": [
+      "battle:s3_silhouette_iou",
+      "map:s3_silhouette_iou"
+    ],
+    "artistic_review": "not asserted by numeric validation"
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "batch": "el-gestalt1-schluessel",
+  "pathway": "schluessel",
+  "scope": "Exported pixels and only the named repository image references at commit 3deb2a5e09a67980e0ebcc4230a2e91a928605cd.",
+  "technicalPassed": true,
+  "comparativeChecksPassed": false,
+  "overallPassed": false,
+  "assets": [
+    {
+      "file": "public/sprites/battle/hg_battle_schluessel_s1.png",
+      "width": 576,
+      "height": 576,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "visibleColorCount": 20,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "3d8e67d2d3c07534c22df49f57dd78245fdf90c28fd55a04647b7dfe5e0f6231",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "movementVsIdle0": {
+        "attack1": {
+          "changedPixels": [
+            0,
+            2844,
+            3724,
+            3724,
+            3818,
+            2219
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "attack2": {
+          "changedPixels": [
+            0,
+            2548,
+            3449,
+            3449,
+            2373,
+            164
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "special": {
+          "changedPixels": [
+            987,
+            1684,
+            3705,
+            3705,
+            1295,
+            1295
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "defeated": {
+          "changedPixels": [
+            574,
+            2480,
+            2930,
+            3184,
+            3271,
+            3769
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        }
+      },
+      "attack1Frames3And4Identical": true,
+      "idleFootlines": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "idleFootlineStable": true,
+      "idleOpaqueArea": 4015,
+      "idleBoundingBox": [
+        16,
+        2,
+        81,
+        95
+      ]
+    },
+    {
+      "file": "public/sprites/characters/hg_form_schluessel_s1.png",
+      "width": 128,
+      "height": 192,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "visibleColorCount": 20,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "abb6d13f8e4dca8b624bfbaba689218b669ad664309b68cc667646766b707c1e",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "footlines": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "feetAtY46": true,
+      "frontDifferentFromBack": true
+    },
+    {
+      "file": "public/sprites/ui/hg_zug_schluessel_s1.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "visibleColorCount": 17,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "db59880bb7150d43405d8175b7f3b8740d033535e78a2507a4d7f2a6b17c430c",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true
+    }
+  ],
+  "references": [
+    {
+      "file": "public/sprites/battle/hg_battle_schluessel_s3.png",
+      "kind": "seq3",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 3568,
+      "newIdleArea": 4015,
+      "bottomCenteredSilhouetteIoU": 0.6283014816405411,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 1.125280269058296,
+      "silhouetteIoUBelow045": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.06300900128589798,
+        0.057515501389779775,
+        0.054820415879017016,
+        0.05527532576712905,
+        0.05868443680137575,
+        0.06557022289547718,
+        0.05985686402081978,
+        0.06272903643026514,
+        0.043933483884212685,
+        0.043933483884212685,
+        0.05590321234876929,
+        0.052429667519181586,
+        0.060665790626368815,
+        0.044342187826814476,
+        0.05188015282525638,
+        0.050910514979439984,
+        0.05401606425702811,
+        0.06129247168554297,
+        0.07392753019575177,
+        0.06359129122655745,
+        0.02362008950770761,
+        0.01806083650190114,
+        0.058085335245607744,
+        0.05161887141535615,
+        0.06833407771326486,
+        0.05864399389579246,
+        0.057659574468085104,
+        0.05720871751886002,
+        0.05299183042614264,
+        0.06189640035118525,
+        0.05522993688007214,
+        0.059903603396832684,
+        0.05749219562955255,
+        0.06459593183067619,
+        0.06481481481481481,
+        0.054304635761589407
+      ],
+      "maxSamePositionColorSimilarity": 0.07392753019575177,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_battle_schluessel.png",
+      "kind": "seq4",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 3126,
+      "newIdleArea": 4015,
+      "bottomCenteredSilhouetteIoU": 0.6614704513727315,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 1.2843889955214332,
+      "newAreaAtLeast115Percent": true,
+      "samePositionColorSimilarityPerFrame": [
+        0.019320297951582868,
+        0.018373909049150206,
+        0.02583689058638508,
+        0.020166898470097356,
+        0.019654841802492808,
+        0.023206251479990527,
+        0.016779305523188067,
+        0.020223152022315203,
+        0.020249221183800622,
+        0.008828398013610447,
+        0.012779552715654952,
+        0.01756756756756757,
+        0.019860076732114647,
+        0.0170299727520436,
+        0.01870967741935484,
+        0.014650564244704019,
+        0.007211994685898652,
+        0.01877403302420267,
+        0.020029831664180694,
+        0.018211920529801324,
+        0.00644468313641246,
+        0.001054481546572935,
+        0.008198013558253192,
+        0.011633875106928999,
+        0.01800327332242226,
+        0.01994621246077992,
+        0.013157894736842105,
+        0.013870246085011185,
+        0.020465116279069766,
+        0.020233277791002143,
+        0.023837902264600714,
+        0.021549636803874093,
+        0.01937448104068641,
+        0.019682726204465335,
+        0.02031978680879414,
+        0.013692579505300354
+      ],
+      "maxSamePositionColorSimilarity": 0.02583689058638508,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_form_schluessel_still.png",
+      "kind": "human_still",
+      "status": "REQUIRES_VISUAL_REVIEW",
+      "reason": "Human poses are independently drawn. Matching the supplied human still form is not asserted."
+    }
+  ],
+  "manualReviewRequired": [
+    "Material/style match to named repository templates",
+    "Crown and halo read as grown anatomy, not a separate frame",
+    "Calm perfected creature identity and four map directions",
+    "Special frames 3/4 human; defeated final frame kneeling human",
+    "Human still-form resemblance"
+  ],
+  "deviations": [
+    "Final assets were constructed frame by frame at native pixel resolution with Pillow, not rendered frame by frame by the image model.",
+    "The image-model attempts were not used as final sprites because their grids/designs did not meet the EL brief.",
+    "Reference geometry and pixel similarity are measured when the named files are present. Visual/material matching and human still-form resemblance are not approved.",
+    "Map IoU is not asserted: the EL brief names battle references, not a preceding map sheet."
+  ],
+  "notes": [
+    "No game source, integration, or docs/art/README.md changed.",
+    "No automatic merging.",
+    "32-color global palette; transparent pixels canonical RGBA (0,0,0,0).",
+    "Seq-4 clearly-larger area threshold is explicitly interpreted as 1.15x."
+  ]
+}

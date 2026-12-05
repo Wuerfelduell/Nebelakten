@@ -1,0 +1,240 @@
+import { access, mkdir, unlink } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { setTimeout as warte } from 'node:timers/promises';
+import { preview } from 'vite';
+import { chromium } from 'playwright';
+import { Navigation } from './navigation.mjs';
+import { liesFenster, neuerFensterSpieler } from './fenster.mjs';
+import { erstelleKampfspieler } from './kampf.mjs';
+import { beobachte, messeZusammen, nachlese, schreibeBericht } from './bericht.mjs';
+import { neuesBossarchiv, spieleBossproben, BOSSE } from './bossprobe.mjs';
+import { neuerHandelsSpieler } from './handel.mjs';
+
+const { values } = parseArgs({ options: {
+  bis: { type: 'string', default: 'fall1' },
+  profil: { type: 'string', default: 'normal' },
+  seed: { type: 'string', default: '1' },
+  'nur-kampf': { type: 'string' },
+  n: { type: 'string', default: '20' },
+} });
+const einzel = values['nur-kampf'];
+if (!['normal', 'geuebt'].includes(values.profil) || !['fall1', 'kapitel3_done'].includes(values.bis) ||
+    !/^-?\d+$/.test(values.seed) || !Number.isSafeInteger(Number(values.seed)) ||
+    (einzel !== undefined && !/^[a-z0-9_]+$/.test(einzel)) ||
+    !/^[1-9]\d*$/.test(values.n) || !Number.isSafeInteger(Number(values.n))) {
+  throw new Error('Aufruf: npm run spielerbot -- [--bis fall1|kapitel3_done | --nur-kampf <gegnerId> --n 20] --profil normal|geuebt --seed <Ganzzahl>');
+}
+const basisordner = resolve('spielerbot-ergebnis');
+const ordner = einzel ? join(basisordner, 'bossproben', einzel) : basisordner;
+await mkdir(ordner, { recursive: true });
+const bilder = ['01-start.png', '02-unterwegs.png', '03-ergebnis.png'];
+for (const datei of [...bilder, 'bericht.md', 'bericht.json']) {
+  await unlink(join(ordner, datei)).catch(e => { if (e.code !== 'ENOENT') throw e; });
+}
+
+const beginn = Date.now();
+const b = {
+  ziel: einzel ?? values.bis, profil: values.profil, seed: Number(values.seed), ergebnis: 'Absturz',
+  beleg: null, schritte: 0, orte: [], notizen: [], gespraeche: [], meilensteine: [], wegweiser: '', sperren: [], blockiert: [],
+  sackgasse: null, kampfwand: null, kaempfe: [], fehler: [], fotos: [],
+};
+let server, browser, page, nav, welt, depot;
+let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
+let letzteUhr = null, uhrMinuten = 0, uhrBei = 0, fortschrittBei = 0;
+const letzte = [];
+const sperren = new Set();
+const kampf = erstelleKampfspieler({ profil: b.profil, seed: b.seed, aktion,
+  beiBeginn: page => depot?.vorSchritt(page, { art: 'kampf' }) });
+const bis = einzel ? 'kapitel3_done' : values.bis;
+const schrittgrenze = bis === 'fall1' ? 1500 : 4500;
+const ui = neuerFensterSpieler(b.seed, { bis });
+const handel = bis === 'kapitel3_done' ? neuerHandelsSpieler() : null;
+// Eine vom Aufrufer gewünschte Begegnung darf bevorzugt werden, sobald
+// ihr Name tatsächlich über einer Figur steht. Ihre Position bleibt unbekannt.
+const suchwoerter = einzel?.split('_').filter(w => w.length >= 4) ?? [];
+function sichtbarerGegner(ziele) {
+  const kandidaten = ziele.filter(z => z.art === 'npc' || z.art === 'roamer' || z.art === 'boss');
+  return kandidaten.find(z => suchwoerter.some(w => z.name.toLocaleLowerCase('de').includes(w)))?.name;
+}
+function aktion(text) {
+  if (!text) return;
+  const zeile = b.schritte + ' · ' + text;
+  depot?.notiert(text);
+  letzte.push(zeile);
+  if (letzte.length > 20) letzte.shift();
+  console.log(zeile);
+}
+function fortschritt() { uhrBei = uhrMinuten; fortschrittBei = b.schritte; }
+function liesUhr(text) {
+  const m = text?.match(/\b(\d{2}):(\d{2})\b/);
+  if (!m) return;
+  const minute = Number(m[1]) * 60 + Number(m[2]);
+  if (letzteUhr !== null) uhrMinuten += (minute - letzteUhr + 1440) % 1440;
+  letzteUhr = minute;
+}
+async function foto(index, bildtext) {
+  const datei = bilder[index];
+  await page.screenshot({ path: join(ordner, datei), timeout: 60000 });
+  b.fotos.push({ datei, bildtext, schritt: b.schritte });
+}
+function festgefahren(grund) {
+  b.ergebnis = 'Sackgasse';
+  b.sackgasse = {
+    grund, wegweiser: b.wegweiser, karte: welt?.karte ?? b.orte.at(-1), position: welt?.position,
+    sichtbareZiele: (welt?.ziele ?? []).map(z => z.name).filter(Boolean),
+    aktionen: [...letzte], sperren: [...b.sperren],
+  };
+}
+
+async function spieleGeschichte(url) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  // Derselbe reguläre Trainingseinstieg wie beim Durchspieltest. Keine Kapitelvorwahl.
+  await ctx.addInitScript(() => { localStorage.setItem('nebelakten-einstieg', 'training'); });
+  page = await ctx.newPage();
+  beobachte(page, url, () => b.schritte, b.fehler);
+  await page.goto(url);
+  await page.locator('#ui .tm-item:visible').first().waitFor({ timeout: 90000 });
+  await page.locator('#boot').waitFor({ state: 'hidden', timeout: 90000 });
+  await foto(0, 'Titel vor dem neuen Spiel');
+  nav = new Navigation(page, { aktion, blockiert: fund => b.blockiert.push(fund) });
+  fortschritt();
+
+  while (b.schritte < schrittgrenze) {
+    // Beim Laden bleibt die Weltszene unter der Tafel stehen. Eine Wartezeit
+    // ist weder ein Spielerschritt noch ein fehlgeschlagener Gehversuch.
+    await page.locator('.ladebild:visible, #boot:visible').first().waitFor({ state: 'hidden', timeout: 180000 });
+    const s = await liesFenster(page);
+    if (s.art === 'laden') { await warte(150); continue; }
+    b.schritte++;
+    if (/\bDunscar\b/i.test([s.ort, s.kapitelText].filter(Boolean).join(' '))) dunscarBetreten = true;
+    liesUhr(s.uhr);
+    if ((s.ziel || (s.art === 'welt' && s.ort)) && s.ziel !== b.wegweiser) {
+      b.wegweiser = s.ziel;
+      aktion(s.ziel ? 'Wegweiser „' + s.ziel + '“' : 'Kein Wegweiser im HUD');
+      fortschritt();
+    }
+    for (const notiz of [...s.notizen, ...ui.liesNeueNotizen()]) if (!b.notizen.includes(notiz)) {
+      b.notizen.push(notiz);
+      nav.neueNotiz();
+      fortschritt();
+    }
+    if (s.art === 'dialog') {
+      const fragen = s.knoepfe.filter(k => k.wahl).map(k => k.text);
+      if (!b.gespraeche.some(g => g.sprecher === s.sprecher && g.text === s.text && g.fragen.join('\n') === fragen.join('\n'))) {
+        b.gespraeche.push({ schritt: b.schritte, sprecher: s.sprecher, text: s.text, fragen });
+      }
+    }
+    for (const eintrag of s.sperren) {
+      const key = JSON.stringify(eintrag);
+      if (!sperren.has(key)) { sperren.add(key); b.sperren.push(eintrag); }
+    }
+    const fallBeleg = s.fallBeleg || s.fall1Beleg;
+    if (fallBeleg && !b.meilensteine.some(m => m.beleg === fallBeleg)) {
+      b.meilensteine.push({ schritt: b.schritte, beleg: fallBeleg });
+      aktion(fallBeleg);
+    }
+    if (s.fall1Beleg && bis === 'fall1') { b.ergebnis = 'Fall 1 abgeschlossen'; b.beleg = s.fall1Beleg; break; }
+    if (s.kapitelText && !b.meilensteine.some(m => m.beleg === s.kapitelText)) {
+      b.meilensteine.push({ schritt: b.schritte, beleg: s.kapitelText });
+    }
+    if (s.kapitel3Beleg && bis === 'kapitel3_done') { b.ergebnis = 'Kapitel 3 abgeschlossen'; b.beleg = s.kapitel3Beleg; break; }
+    if (starlingAusgang && /\bKapitel\s+(?:4|IV)\b/i.test(s.kapitelText ?? '')) {
+      b.ergebnis = 'Kapitel 3 abgeschlossen'; b.beleg = starlingAusgang + ' · ' + s.kapitelText; break;
+    }
+    if (starlingBeleg && bis === 'kapitel3_done' && s.art !== 'kampf') {
+      b.ergebnis = 'Starling am Ende von Kapitel 3 besiegt'; b.beleg = starlingBeleg; break;
+    }
+    const aktuell = s.art === 'welt' ? await nav.sicht() : null;
+    if (aktuell) {
+      welt = aktuell;
+      if (aktuell.karte && !b.orte.includes(aktuell.karte)) {
+        b.orte.push(aktuell.karte);
+        aktion('Ort betreten: ' + aktuell.karte);
+        fortschritt();
+      }
+    }
+    if (b.fotos.length === 1 && (aktuell?.karte || b.schritte === 25)) {
+      await foto(1, 'Unterwegs · ' + (welt?.karte ?? s.art));
+    }
+    // Die sichtbare Uhr springt alle 12,5 Spielsekunden um zehn Minuten.
+    const spielSekunden = (uhrMinuten - uhrBei) * 1.25;
+    if (b.schritte - fortschrittBei >= 60 || spielSekunden >= 180) {
+      festgefahren('Gleicher Wegweiser ohne neue Notiz oder neuen Ort seit ' + (b.schritte - fortschrittBei) +
+        ' Schritten (laut HUD rund ' + Math.round(spielSekunden) + ' Spielsekunden).');
+      break;
+    }
+    if (depot && await depot.vorSchritt(page, s, aktuell)) continue;
+    if (await kampf.spieleSchritt(page)) {
+      if (depot && kampf.letzterAusgang) {
+        await depot.nachKampf(kampf.letzterGegner, kampf.letzteId);
+        if (dunscarBetreten && /Starling.*Sequenz\s*3/i.test(kampf.letzterGegner)) {
+          starlingAusgang = 'Dunscar · ' + kampf.letzterGegner + ' · ' + kampf.letzterAusgang;
+          if (kampf.letzterAusgang === 'Sieg') starlingBeleg = starlingAusgang;
+        }
+        if (einzel && await depot.hat(einzel)) { b.ergebnis = 'Vor dem gewünschten Kampf gespeichert'; break; }
+      }
+      if (kampf.stau) { festgefahren(kampf.stau); break; }
+      if (kampf.wand) { b.kampfwand = kampf.wand; b.ergebnis = 'Kampf-Wand'; break; }
+      if (kampf.letzterAusgang === 'Ohnmacht') { nav.wiederhole(); ui.wiederhole(); }
+      continue;
+    }
+    const einkauf = await handel?.schritt(page, s, aktuell, nav, b.wegweiser);
+    if (einkauf === true) { await warte(140); continue; }
+    const eingabe = einkauf ?? await ui.schritt(page, s);
+    if (eingabe) aktion(eingabe);
+    else if (aktuell) {
+      const nebenziel = ui.nebenziel?.() || (einzel && sichtbarerGegner(aktuell.ziele));
+      await nav.schritt(nebenziel || b.wegweiser, aktuell, { wegweiser: !nebenziel });
+    }
+    await warte(140);
+  }
+  if (b.schritte >= schrittgrenze && !b.sackgasse && !b.beleg && !b.kampfwand) festgefahren('Schrittgrenze von ' + schrittgrenze + ' erreicht.');
+}
+
+try {
+  server = await preview({ logLevel: 'error', preview: { host: '127.0.0.1', port: 0 } });
+  const url = 'http://127.0.0.1:' + server.httpServer.address().port;
+  browser = await chromium.launch();
+  if (bis === 'kapitel3_done') depot = neuesBossarchiv({ ordner: basisordner, aktion, seed: b.seed });
+  if (!einzel || !await depot.hat(einzel)) await spieleGeschichte(url);
+  if (einzel && await depot.hat(einzel)) {
+    if (page) { await page.context().close(); page = null; }
+    b.messreihe = await spieleBossproben({ browser, url, ordner: basisordner, id: einzel, n: Number(values.n),
+      profil: b.profil, seed: b.seed, aktion, beobachter: p => beobachte(p, url, () => b.schritte, b.fehler) });
+    b.schritte += b.messreihe.schritte;
+    b.nachlese = b.messreihe.nachlese;
+    b.fotos = [...b.fotos, ...b.messreihe.fotos];
+    b.ergebnis = b.messreihe.ergebnis;
+    if (b.ergebnis === 'Wiederholung blockiert') {
+      festgefahren(b.messreihe.fehler.join(' · ') || 'Der gespeicherte Spielweg erreichte den Gegner nicht.');
+    }
+  } else if (einzel) b.beleg = 'Kein erspielter Vorboss-Spielstand für ' + einzel + '.';
+} catch (e) {
+  b.ergebnis = 'Absturz';
+  b.fehler.push({ schritt: b.schritte, art: 'Absturz', text: e.stack ?? String(e) });
+} finally {
+  if (page && !page.isClosed()) {
+    try {
+      await foto(2, b.ergebnis);
+      b.nachlese = await nachlese(page);
+    } catch (e) { b.fehler.push({ schritt: b.schritte, art: 'Abschlussbericht', text: e.message }); }
+  }
+  b.echtSekunden = Math.round((Date.now() - beginn) / 1000);
+  b.kaempfe = b.messreihe?.kaempfe ?? kampf.bericht();
+  if (handel) b.handel = handel.bericht;
+  if (bis === 'kapitel3_done' && !einzel) b.bossliste = BOSSE;
+  await browser?.close();
+  if (server) { server.httpServer.closeAllConnections(); await new Promise(resolve => server.httpServer.close(resolve)); }
+  await schreibeBericht(ordner, b);
+  if (einzel) {
+    // Ein Einzelaufruf in einem frischen Verzeichnis liefert auch am üblichen
+    // Einstieg den Bericht. Ein vorhandener Weltlauf wird danach ergänzt.
+    const vorhanden = await access(join(basisordner, 'bericht.json')).then(() => true, () => false);
+    if (!vorhanden) await schreibeBericht(basisordner, { ...b, fotos: b.fotos.map(f =>
+      ({ ...f, datei: 'bossproben/' + einzel + '/' + f.datei })) });
+  }
+  if (bis === 'kapitel3_done') await messeZusammen(basisordner, einzel ? null : b);
+}
+console.log(b.ergebnis + ' nach ' + b.schritte + ' Schritten · ' + join(ordner, 'bericht.md'));
+if (b.ergebnis === 'Absturz' || b.sackgasse || b.fehler.some(e => ['Absturz', 'Seitenfehler', 'Abschlussbericht'].includes(e.art))) process.exitCode = 1;

@@ -1,0 +1,641 @@
+{
+  "ziel": "fall1",
+  "profil": "normal",
+  "seed": 1,
+  "ergebnis": "Fall 1 abgeschlossen",
+  "beleg": "Fall 1: Die erloschene Laterne – Fall gelöst",
+  "schritte": 297,
+  "orte": [
+    "Polizeirevier Kettlegate",
+    "Ashgrove Lane"
+  ],
+  "notizen": [
+    "Neuer Hinweis: Vereiste Laterne",
+    "Neuer Hinweis: Greta: Raureif am Glas",
+    "Bestätigt: Die Brückenlaterne wurde von etwas Kaltem ausgelöscht.",
+    "Neuer Hinweis: Greta: Wiegenlied am Kanal",
+    "Neuer Hinweis: Greta: Die Frau im grauen Mantel",
+    "Neuer Hinweis: Umgestoßene Stände",
+    "sehr wahrscheinlich Die Brückenlaterne wurde von etwas Kaltem ausgelöscht. 2×",
+    "Vermutung Um Mitternacht erklang vom Kanal ein Wiegenlied. 1×",
+    "Vermutung Eine Frau namens Vey war hinter Elias' silbernem Laternenschlüssel her. 1×",
+    "Kein Unfall Vermutung Das Lied und der Frost gehören zusammen. Etwas hat das Licht der Laterne verschlungen. Das war ein Ritual.",
+    "Neuer Hinweis: Augen-Siegel",
+    "Vermutung An der Brücke wurde mit dem Augen-Siegel des Chors von St. Ebba gesiegelt. 1×",
+    "Die Spur führt zu M. Vey Vermutung Das Siegel des Chors an der Brücke und die Frau, die Elias' Schlüssel wollte: Miriam Vey stand letzte Nacht an der Brücke.",
+    "Neuer Hinweis: Verbogene Anzünderstange",
+    "Neuer Hinweis: Nasse Fußspuren",
+    "Vermutung Elias hat sich aus dem Kanal gezogen. 1×",
+    "Vermutung Elias ist nach dem Sturz zum Pfandhaus gegangen. 1×",
+    "Elias ist nicht ertrunken Vermutung Elias hat sich aus dem Wasser gezogen und ist zum Pfandhaus gelaufen.",
+    "Neuer Hinweis: Greta: Der Junge im großen Mantel",
+    "Neuer Hinweis: Greta: Das Zeichen des Chors",
+    "Bestätigt: An der Brücke wurde mit dem Augen-Siegel des Chors von St. Ebba gesiegelt.",
+    "Neuer Hinweis: Kit: Singsang vom Wasser",
+    "Bestätigt: Um Mitternacht erklang vom Kanal ein Wiegenlied.",
+    "Neuer Hinweis: Kit: Ein nasser Mann",
+    "Bestätigt: Elias hat sich aus dem Kanal gezogen.",
+    "Neuer Hinweis: Halloway: Elias im Keller",
+    "Neuer Hinweis: Eintrag im Pfandbuch",
+    "Bestätigt: Eine Frau namens Vey war hinter Elias' silbernem Laternenschlüssel her.",
+    "Neuer Hinweis: Halloway: Ruhige Nacht",
+    "Widerlegt: Es war eine ruhige Nacht. Niemand hat etwas gehört.",
+    "Neuer Hinweis: Tropfnasser Mantel",
+    "Bestätigt: Elias ist nach dem Sturz zum Pfandhaus gegangen.",
+    "Neuer Hinweis: Price: Betrunken in den Kanal"
+  ],
+  "gespraeche": [
+    {
+      "schritt": 12,
+      "sprecher": "Sergeant Holt Wachhabender Neutral",
+      "text": "Ein breiter Mann in Uniform stellt sich dir in den Weg. „Sergeant Holt, Wachhabender. Du bist der Neue? Bevor du zur Inspektorin gehst, komm mit mir auf die Matte. Hier draußen hat jeder ein Messer, und ich schicke niemanden raus, der sich nicht wehren kann.“ „Ich sag dir jeden Schritt an: zuschlagen, ausweichen, parieren, Fertigkeiten, Gegenstände. Oben im Kampf steht immer, was gerade dran ist.“",
+      "fragen": [
+        "1 Dann los."
+      ]
+    },
+    {
+      "schritt": 13,
+      "sprecher": "Sergeant Holt Wachhabender Neutral",
+      "text": "Holt wirft dir einen Verband zu. „Den brauchst du gleich. Fang an, wann du willst.“",
+      "fragen": [
+        "1 (Übungskampf beginnen)"
+      ]
+    },
+    {
+      "schritt": 17,
+      "sprecher": "Sergeant Holt Wachhabender Neutral",
+      "text": "Holt klopft sich den Staub von der Hose. „Drei Dinge noch, dann lass ich dich zu Marlowe.“ „Erstens: Halt die Augen offen. Mit Q schaust du genauer hin. Manche nennen das Geistsicht: Du siehst Spuren, die sonst keiner sieht, und um manche Leute ein Schimmern. Das zehrt an den Nerven, also nicht zu lange.“ „Zweitens: Alles, was du findest und hörst, landet in deinem Notizbuch (J). Dort verknüpfst du Hinweise, bis ein Verdacht steht, und erst dann klagst du jemanden an. Wer den Falschen beschuldigt, verliert Ansehen.“",
+      "fragen": [
+        "1 Und drittens?"
+      ]
+    },
+    {
+      "schritt": 18,
+      "sprecher": "Sergeant Holt Wachhabender Neutral",
+      "text": "„Drittens, und das bleibt unter uns: In dieser Stadt trinken manche Leute Tränke, die sie verändern. Die nennen sich Beyonder. Wer so einen Trank trinkt, muss ihn verdauen, indem er so handelt, wie es sein Pfad verlangt. Sonst frisst ihn die Unruhe auf. Wenn dir jemals einer so ein Fläschchen anbietet: Erst lesen, dann trinken.“",
+      "fragen": [
+        "1 Und wie wird man so einer?"
+      ]
+    },
+    {
+      "schritt": 19,
+      "sprecher": "Sergeant Holt Wachhabender Neutral",
+      "text": "„Wie man stärker wird? Ich hab’s nur von anderen, aber es heißt, es gibt zehn Pfade. Jeder hat seinen eigenen Grundsatz: Der eine kämpft, der andere täuscht, der dritte redet mit den Toten. Du suchst dir einen aus und bleibst dabei. Wer zwei mischt, verliert den Verstand.“ „Der erste Trank macht dich zur Sequenz 9. Für jeden weiteren brauchst du eine Formel und die Zutaten, und trinken darfst du ihn erst, wenn der alte verdaut ist. Je kleiner die Zahl, desto stärker bist du.“",
+      "fragen": [
+        "1 Und wo krieg ich so was?"
+      ]
+    },
+    {
+      "schritt": 20,
+      "sprecher": "Sergeant Holt Wachhabender Neutral",
+      "text": "„Verbände, Riechsalz und Bannsalz kriegst du auf dem Nachtmarkt unter der Krähenbrücke. Da gibt’s auch die Fläschchen, von denen ich rede, und Leute, die sie dir erklären. Von mir hast du das nicht.“ „Und jetzt ab zu Inspektorin Marlowe, Büro hinten rechts. Wenn du wieder üben willst, ich steh hier.“",
+      "fragen": [
+        "1 Danke, Sergeant."
+      ]
+    },
+    {
+      "schritt": 25,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "Du bist also der Neue. Setz dich nicht, wir haben keine Zeit. Ein Lampenanzünder, Elias Thorne, ist heute Nacht in Ashgrove Lane verschwunden. Seine Laterne an der Brücke ist erloschen. Constable Price hält es für einen Unfall. Ich nicht. Geh hin und sieh dir die Laterne an. Und rede mit Greta, der Blumenfrau an der Ecke: Die hört nachts mehr als die ganze Wache. Glaub nicht alles, was man dir erzählt. Auch meinen eigenen Leuten nicht. Wenn du festhängst, komm wieder. Einen Rat habe ich immer.",
+      "fragen": [
+        "1 Was zählt hier im Revier?",
+        "2 Ich mache mich auf den Weg."
+      ]
+    },
+    {
+      "schritt": 26,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "Dein Ruf. Löst du Fälle sauber und stellst Gauner, öffnen sich Türen: Akten, Zeugen, meine Geduld. Beschuldigst du Unschuldige, stehst du wieder auf der Straße. Und noch etwas: Eine Aussage ist nur eine Vermutung. Erst wenn eine zweite Quelle dasselbe sagt, glaube ich es.",
+      "fragen": [
+        "1 Verstanden."
+      ]
+    },
+    {
+      "schritt": 27,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "„Und weiter?“",
+      "fragen": [
+        "1 Wie stehe ich im Revier?",
+        "2 Hast du einen Rat für mich?",
+        "3 Etwas schenken …",
+        "4 Nichts weiter."
+      ]
+    },
+    {
+      "schritt": 28,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "Marlowe schiebt die Akten zur Seite und sieht dich an, als zähle sie deine Notizen durch. „Fall 1, Die erloschene Laterne, als Nächstes: „Reise nach Ashgrove Lane (Ausgang des Reviers) und untersuche die erloschene Laterne“. Geh zum Ort „Ashgrove Lane“ und such nach: „Laterne untersuchen“.“ „Zu „Die Brückenlaterne wurde von etwas Kaltem ausgelöscht.“ hast du noch nichts in der Hand. Versuch es hier: Laterne untersuchen (Ashgrove Lane); Sprich mit Greta (Ashgrove Lane).“ „Noch etwas, und das hast du nicht von mir: Was hinter diesen Fällen steckt, hält kein Spazierstock auf. Unter der Krähenbrücke gibt es einen Nachtmarkt. Frag dort nach Sabeth Orr.“",
+      "fragen": [
+        "1 Danke."
+      ]
+    },
+    {
+      "schritt": 29,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "„Was willst du noch wissen?“",
+      "fragen": [
+        "1 Wie stehe ich im Revier?",
+        "2 Hast du einen Rat für mich?",
+        "3 Etwas schenken …",
+        "4 Nichts weiter."
+      ]
+    },
+    {
+      "schritt": 30,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "Marlowe mustert dich. Rang: Zivilist (Ansehen 15). Das Revier duldet dich gerade so. Nächster Rang: Hilfsermittler ab 20. Constables zeigen dir Dienstbücher und Berichte.",
+      "fragen": [
+        "1 Danke."
+      ]
+    },
+    {
+      "schritt": 31,
+      "sprecher": "Inspektorin Marlowe Leiterin des Reviers Neutral",
+      "text": "„Sonst noch was?“",
+      "fragen": [
+        "1 Wie stehe ich im Revier?",
+        "2 Hast du einen Rat für mich?",
+        "3 Etwas schenken …",
+        "4 Nichts weiter."
+      ]
+    },
+    {
+      "schritt": 65,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Blumen für jemanden daheim? ... Ach, du bist der Ermittler. Wegen Elias, nicht wahr? Armer Kerl. Greta zählt die Münzen in ihrer Schürze, schon zum zweiten Mal, und presst die Lippen zusammen.",
+      "fragen": [
+        "1 Was hast du letzte Nacht bemerkt?",
+        "2 Ist dir an der Brückenlaterne etwas aufgefallen?",
+        "3 Hat in letzter Zeit jemand nach Elias gefragt?",
+        "4 Du wirkst aufgebracht.",
+        "5 Hast du das Heulen am Kanal gehört?",
+        "6 Wie laufen die Geschäfte?",
+        "7 Etwas schenken …",
+        "8 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 66,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Und ob! Heute früh war das Glas weiß wie Raureif. Im Herbst! Ich hab's mit eigenen Augen gesehen, bevor die Sonne kam.",
+      "fragen": [
+        "1 Danke."
+      ]
+    },
+    {
+      "schritt": 67,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Noch was? Frag ruhig, ich steh hier sowieso den ganzen Tag.",
+      "fragen": [
+        "1 Was hast du letzte Nacht bemerkt?",
+        "2 Hat in letzter Zeit jemand nach Elias gefragt?",
+        "3 Du wirkst aufgebracht.",
+        "4 Hast du das Heulen am Kanal gehört?",
+        "5 Wie laufen die Geschäfte?",
+        "6 Etwas schenken …",
+        "7 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 68,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Gegen Mitternacht flackerten alle Laternen gleichzeitig. Und vom Kanal kam ein Summen. Ein Wiegenlied. Mir standen die Haare zu Berge.",
+      "fragen": [
+        "1 Ein Wiegenlied?",
+        "2 Noch etwas anderes ..."
+      ]
+    },
+    {
+      "schritt": 69,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "„Schlaf, Kind, das Wasser wacht.“ Meine Großmutter hat das gesungen. Heute singt das niemand mehr. Höchstens die Damen vom alten Kapellenchor, früher.",
+      "fragen": [
+        "1 Verstehe."
+      ]
+    },
+    {
+      "schritt": 70,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Noch was? Frag ruhig, ich steh hier sowieso den ganzen Tag.",
+      "fragen": [
+        "1 Hat in letzter Zeit jemand nach Elias gefragt?",
+        "2 Du wirkst aufgebracht.",
+        "3 Hast du das Heulen am Kanal gehört?",
+        "4 Wie laufen die Geschäfte?",
+        "5 Etwas schenken …",
+        "6 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 71,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Jetzt, wo du es sagst: Gestern Abend kam eine Frau im grauen Mantel. Fragte, ob Elias den alten Silberschlüssel noch hat. Sie nannte sich Vey. Kalte Augen. Und jung. Keine dreißig, würd ich sagen.",
+      "fragen": [
+        "1 Ein Silberschlüssel?"
+      ]
+    },
+    {
+      "schritt": 72,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Für die alten Laternen am Kanal. Elias war stolz drauf. Aber er war knapp bei Kasse, das wussten alle.",
+      "fragen": [
+        "1 Danke, Greta."
+      ]
+    },
+    {
+      "schritt": 73,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Noch was? Frag ruhig, ich steh hier sowieso den ganzen Tag.",
+      "fragen": [
+        "1 Du wirkst aufgebracht.",
+        "2 Hast du das Heulen am Kanal gehört?",
+        "3 Wie laufen die Geschäfte?",
+        "4 Etwas schenken …",
+        "5 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 74,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Gehört? Ich träume davon! Jede Nacht, wenn der Nebel dick wird, heult es unten am Wasser. Gestern hat es den Hund vom Bäcker geholt. Price sagt, das seien Füchse. Füchse, die so groß sind wie ein Kalb? Wenn du Mut hast: Am Ostende, wo die Brücke im Nebel verschwindet, da lauert es.",
+      "fragen": [
+        "1 Ich sehe nach."
+      ]
+    },
+    {
+      "schritt": 75,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Noch was? Frag ruhig, ich steh hier sowieso den ganzen Tag.",
+      "fragen": [
+        "1 Du wirkst aufgebracht.",
+        "2 Wie laufen die Geschäfte?",
+        "3 Etwas schenken …",
+        "4 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 76,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Greta seufzt. „Am Altmarkt kaufen die Leute Blumen, hier kaufen sie nur Gin. Aber der Marktwart, Grimes, will Geld, das ich nicht habe.“",
+      "fragen": [
+        "1 Ich kümmere mich darum."
+      ]
+    },
+    {
+      "schritt": 210,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Ach, du schon wieder. Gibt's was Neues wegen Elias? Greta zählt die Münzen in ihrer Schürze, schon zum zweiten Mal, und presst die Lippen zusammen.",
+      "fragen": [
+        "1 Kennst du dieses Symbol? Ein Auge in einem Kreis.",
+        "2 Du wirkst aufgebracht.",
+        "3 Etwas schenken …",
+        "4 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 211,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Aufgebracht? Mir hat so ein Bengel die Kasse geklaut, gestern Abend! Ein Junge in einem viel zu großen Mantel. Kit heißt der, treibt sich immer am Ostende rum.",
+      "fragen": [
+        "1 Ich kümmere mich darum."
+      ]
+    },
+    {
+      "schritt": 212,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Noch was? Frag ruhig, ich steh hier sowieso den ganzen Tag.",
+      "fragen": [
+        "1 Kennst du dieses Symbol? Ein Auge in einem Kreis.",
+        "2 Etwas schenken …",
+        "3 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 213,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Das Auge? Damit haben die Damen vom Chor von St. Ebba ihre Briefe gesiegelt, bevor die Kapelle abbrannte. Die Chorleiterin hieß Miriam Vey.",
+      "fragen": [
+        "1 Vey ..."
+      ]
+    },
+    {
+      "schritt": 214,
+      "sprecher": "Greta Blumenverkäuferin Neutral",
+      "text": "Noch was? Frag ruhig, ich steh hier sowieso den ganzen Tag.",
+      "fragen": [
+        "1 Etwas schenken …",
+        "2 Danke, das war alles."
+      ]
+    },
+    {
+      "schritt": 238,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "Was glotzt du so, Mister?",
+      "fragen": [
+        "1 Hast du letzte Nacht etwas gehört?",
+        "2 Gretas Kasse. Her damit.",
+        "3 Weißt du was über das Ding am Kanal?",
+        "4 Etwas schenken …",
+        "5 Schon gut."
+      ]
+    },
+    {
+      "schritt": 240,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "„Und weiter?“",
+      "fragen": [
+        "1 Hast du letzte Nacht etwas gehört?",
+        "2 Gretas Kasse. Her damit.",
+        "3 Weißt du was über das Ding am Kanal?",
+        "4 Etwas schenken …",
+        "5 Schon gut."
+      ]
+    },
+    {
+      "schritt": 241,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "Das Nebelvieh? Klar. Ich hab's gesehen, von der Dachrinne aus. Es kommt nur, wo keine Laterne brennt. Als der Bäcker mit der Lampe rauskam, hat es gejault und ist zurück ins Wasser. Halt ihm deine Laterne ins Gesicht. Und lass dich nicht beißen, die Wunden werden kalt.",
+      "fragen": [
+        "1 Danke, Kit."
+      ]
+    },
+    {
+      "schritt": 242,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "„Und weiter?“",
+      "fragen": [
+        "1 Hast du letzte Nacht etwas gehört?",
+        "2 Gretas Kasse. Her damit.",
+        "3 Etwas schenken …",
+        "4 Schon gut."
+      ]
+    },
+    {
+      "schritt": 244,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "„Frag ruhig weiter.“",
+      "fragen": [
+        "1 Hast du letzte Nacht etwas gehört?",
+        "2 Gretas Kasse. Her damit.",
+        "3 Etwas schenken …",
+        "4 Schon gut."
+      ]
+    },
+    {
+      "schritt": 245,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "So'n Singsang, ganz leise, vom Wasser her. Mitten in der Nacht. Mir is' richtig kalt geworden. Und dann war die Laterne an der Brücke aus.",
+      "fragen": [
+        "1 Und gesehen?"
+      ]
+    },
+    {
+      "schritt": 246,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "Hab 'nen Mann gesehen, klatschnass, der is' an der Mauer hochgekrabbelt. Dann is' er Richtung Pfandhaus gehumpelt. Ich hab nix gemacht, ehrlich!",
+      "fragen": [
+        "1 Schon gut."
+      ]
+    },
+    {
+      "schritt": 247,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "„Noch etwas?“",
+      "fragen": [
+        "1 Gretas Kasse. Her damit.",
+        "2 Etwas schenken …",
+        "3 Schon gut."
+      ]
+    },
+    {
+      "schritt": 248,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "Beweis es doch! Wer sagt das? Eine Aussage, pfff. Das kann jeder sein.",
+      "fragen": [
+        "1 (Du brauchst eine zweite Quelle.)"
+      ]
+    },
+    {
+      "schritt": 249,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "„Was willst du noch wissen?“",
+      "fragen": [
+        "1 Gretas Kasse. Her damit.",
+        "2 Etwas schenken …",
+        "3 Schon gut."
+      ]
+    },
+    {
+      "schritt": 251,
+      "sprecher": "Kit Straßenjunge Neutral",
+      "text": "„Sonst noch was?“",
+      "fragen": [
+        "1 Gretas Kasse. Her damit.",
+        "2 Etwas schenken …",
+        "3 Schon gut."
+      ]
+    },
+    {
+      "schritt": 259,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Geschlossen. Komm morgen wieder.",
+      "fragen": [
+        "1 Kanntest du Elias Thorne?",
+        "2 Elias' Spur führt direkt zu deiner Tür.",
+        "3 Elias ist nicht ertrunken. Er ist zu dir gekommen.",
+        "4 Schon gut."
+      ]
+    },
+    {
+      "schritt": 260,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Jeder kannte ihn. Hat jeden Abend die Laternen angezündet. Mehr weiß ich nicht. Gute Nacht.",
+      "fragen": [
+        "1 Hm."
+      ]
+    },
+    {
+      "schritt": 262,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "*seufzt* Er ist unten im Keller. Halb erfroren, redet immer wieder von einem Lied. Ich wollte nicht, dass sie ihn findet. Bitte sag es nur jemandem, dem du traust.",
+      "fragen": [
+        "1 Ich kümmere mich darum."
+      ]
+    },
+    {
+      "schritt": 263,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Geschlossen. Komm morgen wieder.",
+      "fragen": [
+        "1 Kanntest du Elias Thorne?",
+        "2 Elias' Spur führt direkt zu deiner Tür.",
+        "3 Schon gut."
+      ]
+    },
+    {
+      "schritt": 266,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "... Du bist hartnäckig. Na gut. Elias war gestern hier und hat seinen silbernen Laternenschlüssel verpfändet. Eine Frau hat ihn am selben Abend gekauft. Schau selbst ins Buch.",
+      "fragen": [
+        "1 Und was war heute Nacht?"
+      ]
+    },
+    {
+      "schritt": 267,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Heute Nacht? Nichts. Ich habe nichts gehört. Gar nichts. Es war eine ruhige Nacht.",
+      "fragen": [
+        "1 (Er weicht deinem Blick aus.)"
+      ]
+    },
+    {
+      "schritt": 268,
+      "sprecher": "Mr. Halloway Pfandleiher Neutral",
+      "text": "Geschlossen. Komm morgen wieder.",
+      "fragen": [
+        "1 Kanntest du Elias Thorne?",
+        "2 Schon gut."
+      ]
+    },
+    {
+      "schritt": 290,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Ein Lampenanzünder fällt betrunken in den Kanal, und die schicken mir einen Ermittler. Was willst du?",
+      "fragen": [
+        "1 Was weißt du bisher?",
+        "2 Ich weiß, was mit Elias passiert ist.",
+        "3 Ich sehe mich noch um."
+      ]
+    },
+    {
+      "schritt": 292,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Du schon wieder. Ich hab zu tun. Was willst du?",
+      "fragen": [
+        "1 Was weißt du bisher?",
+        "2 Ich weiß, was mit Elias passiert ist.",
+        "3 Ich sehe mich noch um."
+      ]
+    },
+    {
+      "schritt": 293,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Elias Thorne, zweiundfünfzig, verschwunden seit Mitternacht. Seine Laterne an der Brücke ist aus. Der Mann war ein Säufer, das weiß jeder. Gin und Kanal, Fall erledigt.",
+      "fragen": [
+        "1 Wir werden sehen."
+      ]
+    },
+    {
+      "schritt": 295,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Na dann. Ich höre. Was ist mit Elias Thorne passiert?",
+      "fragen": [
+        "1 Er war betrunken und ist im Kanal ertrunken.",
+        "2 Miriam Vey hat ihn mit einem Ritual in den Kanal gelockt. Er ist tot.",
+        "3 Vey wollte ihn mit einem Ritual holen. Aber Elias lebt, er ist im Keller des Pfandhauses.",
+        "4 Ich brauche noch Zeit."
+      ]
+    },
+    {
+      "schritt": 296,
+      "sprecher": "Constable Price Streifenpolizist Neutral",
+      "text": "Price starrt dich einen Moment an. Dann pfeift er nach zwei Constables.",
+      "fragen": [
+        "1 Weiter"
+      ]
+    }
+  ],
+  "wegweiser": "Inspektorin Marlowe · Polizeirevier Kettlegate",
+  "sperren": [],
+  "blockiert": [],
+  "sackgasse": null,
+  "kampfwand": null,
+  "kaempfe": [
+    {
+      "gegner": "Sergeant Holt",
+      "boss": false,
+      "versuche": 1,
+      "siege": 1,
+      "ausgaenge": [
+        "Sieg"
+      ],
+      "schlaege": 12,
+      "abgewehrt": 10,
+      "kassierteTreffer": 2,
+      "traenke": 0,
+      "verbaende": 1,
+      "angriffe": {
+        "meister": 0,
+        "perfect": 1,
+        "good": 11,
+        "miss": 4
+      },
+      "zustellversatzMs": [
+        9,
+        32,
+        18,
+        45,
+        21,
+        30,
+        28,
+        -9,
+        10,
+        -33,
+        35,
+        24,
+        -22,
+        -11,
+        54,
+        -10,
+        -5,
+        10,
+        25,
+        -13,
+        44,
+        2,
+        25,
+        9,
+        11,
+        46,
+        1,
+        16,
+        11
+      ],
+      "abwehrquote": 0.8333333333333334,
+      "siegquote": 1
+    }
+  ],
+  "fehler": [],
+  "fotos": [
+    {
+      "datei": "01-start.png",
+      "bildtext": "Titel vor dem neuen Spiel",
+      "schritt": 0
+    },
+    {
+      "datei": "02-unterwegs.png",
+      "bildtext": "Unterwegs · Polizeirevier Kettlegate",
+      "schritt": 21
+    },
+    {
+      "datei": "03-ergebnis.png",
+      "bildtext": "Fall 1 abgeschlossen",
+      "schritt": 297
+    }
+  ],
+  "nachlese": {
+    "kapitel": 1,
+    "karte": "ashgrove",
+    "spielSekunden": 191,
+    "spieluhr": "08:30",
+    "tag": 1,
+    "erledigt": [
+      "arrival",
+      "case_01"
+    ],
+    "fallEnden": {
+      "case_01": "c1_good"
+    }
+  },
+  "echtSekunden": 479
+}

@@ -1,0 +1,2071 @@
+{
+  "illustration": {
+    "style": "Use case: stylized-concept. Make ONE finished full-bleed 16:9 landscape pixel-art background for Nebelakten, an original 19th-century gaslamp mystery RPG. A stage for a playable scene. No text, letters, numerals, people, animals, UI, borders, watermarks, collage or mockup. Think in an actual 480x270 pixel grid: beautifully authored, sharply stepped pixel clusters, economical limited colors, dark blue-grey edges, simple readable masses and selective exquisite detail on the landmark. Victorian period materials, atmospheric separation of foreground, middle and distant silhouettes. Luminous muted mids, depth made with clustered planes, no blurry paint, no photo textures or soft gradient. Use only desaturated slate blue, fog grey, peat green, soot brown, rust, brass, bone; amber light or a restrained supernatural accent where appropriate. Vary composition according to the specific scene; give most floors or approaches room for character sprites. Do not crop the main landmark, single coherent horizontal composition.",
+    "images": [
+      {
+        "id": "ka_001_hinterhof_der_rohrpost",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "A pneumatic dispatch courtyard with an elaborate serpentine brass pipe junction on the left wall; wet flagstones sweep to a warmly lit sorting hatch on the right."
+      },
+      {
+        "id": "ka_002_saal_der_stadtvermessung",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "A municipal survey hall with a huge tilted brass theodolite, tall frosted clerestory windows and survey rods in racks, late blue morning."
+      },
+      {
+        "id": "ka_003_unter_der_drehbruecke",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Under the opened canal swing bridge, a vast circular toothed bearing above a cobbled towpath and light leaking between girders."
+      },
+      {
+        "id": "ka_004_glockengiesserhof",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Bell founder's yard, one enormous bronze bell resting on its side near a clay mould and timber hoist, rich firelight from a distant open kiln."
+      },
+      {
+        "id": "ka_005_glaspassage_im_regen",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Eye-level view through a narrow Victorian shopping arcade with broken mint iron ribs, rain tapping its glass roof and a single red-brown shutter."
+      },
+      {
+        "id": "ka_006_fundbuero_der_droschken",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Carriage lost-property room, umbrellas suspended from a beam, battered trunks on shelves, vaulted ochre brick and one arched doorway."
+      },
+      {
+        "id": "ka_007_dach_der_sternwarte",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Observatory rooftop, open copper telescope dome behind a diagonal catwalk, luminous silver clouds over a sea of slate chimneys."
+      },
+      {
+        "id": "ka_008_schleusenwaerterkueche",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Inside a lock keeper's cramped kitchen beside a canal, broad window framing the water level, cast iron range, copper pans, a chair drawn back."
+      },
+      {
+        "id": "ka_009_treppen_am_leichentor",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Empty stone landing at an old city gate, broad wet steps curve down from a gaslit arch to canal level, sparse fog."
+      },
+      {
+        "id": "ka_010_zentraler_setzersaal",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Newspaper typesetter's hall, banks of shallow type drawers, manual press, a high clerestory and empty ink-stained working floor. No legible print."
+      },
+      {
+        "id": "ka_011_muenzkeller",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Cellar of a provincial mint, iron flywheel on an old coining press with trays of unmarked metal blanks, a little white shaft of daylight."
+      },
+      {
+        "id": "ka_012_kutschenremise",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Municipal carriage house, unhitched black coach tucked to the side, arched stalls and watered cobblestones glint in diffuse green light."
+      },
+      {
+        "id": "ka_013_gewoelbe_der_flusspost",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Subterranean boat post office, parcel chutes empty into a stone landing, long boats moored beyond a brick arch."
+      },
+      {
+        "id": "ka_014_uhrenhof_der_pfandleihe",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Pawnshop's rear courtyard with three mismatched clock housings without numerals on a wooden sorting bench, soot-marked plaster."
+      },
+      {
+        "id": "ka_015_eishaus_am_kanal",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Cross section view into a boatman's ice store, heavy doors open onto sawdust-insulated rectangular blocks of pale blue ice, wintry dawn."
+      },
+      {
+        "id": "ka_016_regenbecken",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "City stormwater basin, broad empty semicircular steps descend to a narrow pool, iron spillway towers and narrow iron footbridge."
+      },
+      {
+        "id": "ka_017_kartensaal_unter_glas",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Mapmaker's glass-roofed drafting room, a great cross-braced drawing table set to one side, rolled blank blueprints, green canvas blinds."
+      },
+      {
+        "id": "ka_018_rueckseite_des_panoptikums",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "A travelling optical theatre's backstage optical lantern and blank muslin projection screen, mirrored light box and a deep red folded curtain."
+      },
+      {
+        "id": "ka_019_lampenlager_am_viadukt",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Arcade under tall railway arches used to store vacant streetlamp heads, tiered iron racks with one glowing test fixture."
+      },
+      {
+        "id": "ka_020_verlassene_waschhalle",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Municipal laundry with long tiled troughs and white bedding hung high, wet octagonal floor tiles, morning light through steamed panes."
+      },
+      {
+        "id": "ka_021_faerbergasse",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Evening dye works alley, deep madder and ochre cloth draped over wood racks, a thin runnel down blue cobbles and a small open gate."
+      },
+      {
+        "id": "ka_022_kommissionszimmer",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Quiet municipal inquiry chamber, deep horseshoe council desk with freestanding recorder's chair, amber gas sconces and dark green panelling."
+      },
+      {
+        "id": "ka_023_zisterne_der_kapelle",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Stone chapel cistern, square opening in its vaulted ceiling casts a hard diamond of pearl light on low water and a dry walkway."
+      },
+      {
+        "id": "ka_024_zollschranke_am_osttor",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Municipal toll road at the city edge, painted timber barrier raised against a squat brick guardhouse and distant silhouettes of chimneys."
+      },
+      {
+        "id": "ka_025_balkon_ueber_den_kaminen",
+        "locale": "Kettlegate. Old canal metropolis, soot-dark metropolitan brick, worn limestone and bottle-green cast iron.",
+        "subject": "Elevated wrought iron balcony just above smoking chimney pots, a distant clocktower with plain unmarked face, thin rose-grey winter dawn."
+      },
+      {
+        "id": "ka_026_steg_am_schilfgericht",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "A public hearing platform on piles by a reed lake, a humble timber canopy and three empty benches, flat fog-blue afternoon."
+      },
+      {
+        "id": "ka_027_torfkantine",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Peat-cutters' dining cabin with board walls, a steaming copper soup urn and a long bench, ochre light through small windows."
+      },
+      {
+        "id": "ka_028_versunkener_damm",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "A collapsed earthen causeway disappears in a shallow black pond, crooked line of willow fenceposts leading to a distant dry hill."
+      },
+      {
+        "id": "ka_029_schafwollspeicher",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Wool loft deep in a stilt warehouse with high bales and a pulley hatch, daylight carving a square into a wide planked floor."
+      },
+      {
+        "id": "ka_030_schleifstein_am_bach",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Village sharpening mill, huge vertical sandstone wheel under a lean-to beside a swift black stream, velvety wet moss."
+      },
+      {
+        "id": "ka_031_pfahlhaus_der_vermesser",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Stilt hut of a bog surveyor, tide poles without numbers, diagonal gangway and reed-covered mist channels on a grey morning."
+      },
+      {
+        "id": "ka_032_markt_der_salzsaecke",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Covered salt-market at break of day, salt sacks stacked beneath a peaked open timber shed, white spill on the dark boardwalk."
+      },
+      {
+        "id": "ka_033_spiegelteich_im_birkenring",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Oval mirror-still pool surrounded by slim birches, pale trunks perfectly reflected except for one empty reflection, muted green dusk."
+      },
+      {
+        "id": "ka_034_regenstube_der_faehre",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Small ferry waiting room huddled against driving rain, bench beneath round window, damp capes by the stove, quiet central aisle."
+      },
+      {
+        "id": "ka_035_fundament_im_torfstich",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Peat cutting has revealed an ancient rectilinear stone foundation, layers of brown peat and a hand barrow, pearly morning."
+      },
+      {
+        "id": "ka_036_kapelle_der_weiden",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Abandoned wayside chapel formed by trained living willow branches, simple stone threshold and a path of wooden rounds."
+      },
+      {
+        "id": "ka_037_gewaechshaus_fuer_sumpfkraeuter",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Small marsh herb greenhouse, terracotta shelves of horsetail and sundew, rain-patched glass with a bright gap at the rear."
+      },
+      {
+        "id": "ka_038_raeucherkammer_am_schlick",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Smokehouse interior, empty iron hooks in rows against an old brick curing hearth, swirling smoke picked out by a door slit."
+      },
+      {
+        "id": "ka_039_bruecke_der_torfloren",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "Narrow wooden handcart bridge dipping over peat cuttings, rails curve through dark heather to a small overturned trolley."
+      },
+      {
+        "id": "ka_040_steinschiff_im_heidegras",
+        "locale": "Wexmoor. Peat town on a broad wet moor, reeds, weathered timber on pilings, low hills and leaden skies.",
+        "subject": "An oval boat-shaped ring of weathered standing stones among flowering heather under a huge low grey sky."
+      },
+      {
+        "id": "ka_041_die_kreideader",
+        "locale": "Dunscar. Steep coal and rail town, riveted iron, ash red masonry, weathered ochre stone and blue steam.",
+        "subject": "A brilliant chalk seam diagonally divides the dark slate face of a mine gallery, discarded iron ladder, shallow ruts below."
+      },
+      {
+        "id": "ka_042_kesselpruefstand",
+        "locale": "Dunscar. Steep coal and rail town, riveted iron, ash red masonry, weathered ochre stone and blue steam.",
+        "subject": "Enormous riveted boiler on a raised brick testing cradle, side staircase, copper piping and light streaming through high industrial windows."
+      },
+      {
+        "id": "ka_043_bremserhaeuschen",
+        "locale": "Dunscar. Steep coal and rail town, riveted iron, ash red masonry, weathered ochre stone and blue steam.",
+        "subject": "A tiny weatherbeaten brake cabin overlooking a steep funicular incline, iron brake wheel close to one edge, sunrise through vapour."
+      },
+      {
+        "id": "ka_044_kurhalle_im_morgenlicht",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Early daylight through a tall fanlight in a quiet spa pump room, a marble drinking fountain and green tiled dadoes, reflecting small pools of light."
+      },
+      {
+        "id": "ka_045_korridor_der_rollstuehle",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Long curved asylum colonnade where one antique wooden wheeled bath chair sits beside a bank of windows facing the woods."
+      },
+      {
+        "id": "ka_046_inhalatorium",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Victorian inhalation chamber with translucent porcelain bowls and branching fine brass hoses, luminous steam in a tile-lined apse."
+      },
+      {
+        "id": "ka_047_das_farnhaus",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Lush fernery below a bowed glass roof, stepping stones through moss, a broken fern frond silhouetted against diffuse daylight."
+      },
+      {
+        "id": "ka_048_liegewiese_im_raureif",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "A row of folded wooden deckchairs overlook a frost-silvered forest glade, wool blanket on the nearest chair and pale dawn."
+      },
+      {
+        "id": "ka_049_wurzelkeller_der_apotheke",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "A dispensary root cellar, genuine tree roots bulge between pale bricks, suspended herb bundles and a mortar on a wall ledge."
+      },
+      {
+        "id": "ka_050_musikpavillon_im_regen",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Woodland bandstand with a scalloped lead roof, an empty music stand and arc of wet chairs beyond a gravel promenade."
+      },
+      {
+        "id": "ka_051_gipswerkstatt",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Orthopaedic plaster workshop, white joint casts and wooden crutches arranged in racks beside a single deep ceramic sink."
+      },
+      {
+        "id": "ka_052_ankunft_unter_kastanien",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Spa carriage sweep under massive horse chestnuts, one elegant porte-cochère with amber glass, scattered chestnut husks at dusk."
+      },
+      {
+        "id": "ka_053_der_moosige_operationstrakt",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Disused surgical annexe, moss crawls through a cracked skylight onto pale tiles; empty enameled table at the side in dusty blue daylight."
+      },
+      {
+        "id": "ka_054_die_hoelzerne_lunge",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Mechanical ventilation house, one immense timber concertina bellows connected to a sheet-metal duct, jade walls and a shaft of sky."
+      },
+      {
+        "id": "ka_055_hain_der_namenssteine",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "A grove of smooth blank grey tablets circles a pale-barked copper beech, violet early morning shadows, no text or epitaphs."
+      },
+      {
+        "id": "ka_056_speisesaal_nach_der_kur",
+        "locale": "Briarholt. A woodland spa for uncanny convalescence, laurel-green tiled wards, pale stone, old trees, plum glass.",
+        "subject": "Abandoned convalescents' dining room after breakfast, long tables with a few chipped porcelain cups, windows open on distant conifers."
+      }
+    ]
+  },
+  "tilemap": {
+    "repository": "Wuerfelduell/Nebelakten",
+    "commit": "4d15fc1714b136b587100499536cce6e92157036",
+    "method": "Statische Ansichten der im Projekt definierten Karten, mit eigenem Bildausschnitt und Licht. Kacheln und Requisiten aus dem Projekt, ohne Spieler und HUD. Einige Ansichten enthalten zusätzlich platzierte Ortsrequisiten.",
+    "scenes": [
+      {
+        "id": "ka_057_revier",
+        "mapId": "revier",
+        "cameraRect": [
+          96,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_058_ashgrove",
+        "mapId": "ashgrove",
+        "cameraRect": [
+          384,
+          178,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_059_ebba",
+        "mapId": "ebba",
+        "cameraRect": [
+          320,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_060_crypt",
+        "mapId": "crypt",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_061_docks",
+        "mapId": "docks",
+        "cameraRect": [
+          224,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_062_warehouse",
+        "mapId": "warehouse",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_063_altmarkt",
+        "mapId": "altmarkt",
+        "cameraRect": [
+          192,
+          120,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_064_tavern",
+        "mapId": "tavern",
+        "cameraRect": [
+          80,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_065_nachtmarkt",
+        "mapId": "nachtmarkt",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_066_nordtor",
+        "mapId": "nordtor",
+        "cameraRect": [
+          64,
+          192,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_067_theater",
+        "mapId": "theater",
+        "cameraRect": [
+          336,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_068_uhrturm",
+        "mapId": "uhrturm",
+        "cameraRect": [
+          64,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_069_gaskanaele",
+        "mapId": "gaskanaele",
+        "cameraRect": [
+          352,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_070_schlachthof",
+        "mapId": "schlachthof",
+        "cameraRect": [
+          128,
+          72,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_071_sternwarte",
+        "mapId": "sternwarte",
+        "cameraRect": [
+          48,
+          72,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_072_marsch",
+        "mapId": "marsch",
+        "cameraRect": [
+          416,
+          24,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_073_katakomben",
+        "mapId": "katakomben",
+        "cameraRect": [
+          320,
+          240,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_074_pestgassen",
+        "mapId": "pestgassen",
+        "cameraRect": [
+          0,
+          120,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_075_kraterwald",
+        "mapId": "kraterwald",
+        "cameraRect": [
+          384,
+          336,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_076_ankerhof",
+        "mapId": "ankerhof",
+        "cameraRect": [
+          224,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_077_rostkapelle",
+        "mapId": "rostkapelle",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_078_haus_morrow",
+        "mapId": "haus_morrow",
+        "cameraRect": [
+          112,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_079_schleierhaus",
+        "mapId": "schleierhaus",
+        "cameraRect": [
+          128,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_080_giesserei",
+        "mapId": "giesserei",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_081_haus_vey",
+        "mapId": "haus_vey",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_082_resonanzkammer",
+        "mapId": "resonanzkammer",
+        "cameraRect": [
+          64,
+          48,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_083_atelier",
+        "mapId": "atelier",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_084_ballsaal",
+        "mapId": "ballsaal",
+        "cameraRect": [
+          160,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_085_spiegelkabinett",
+        "mapId": "spiegelkabinett",
+        "cameraRect": [
+          96,
+          121,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_086_kontor_thorne",
+        "mapId": "kontor_thorne",
+        "cameraRect": [
+          160,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_087_waisenhaus",
+        "mapId": "waisenhaus",
+        "cameraRect": [
+          128,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_088_traumkeller",
+        "mapId": "traumkeller",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_089_pfandhaus",
+        "mapId": "pfandhaus",
+        "cameraRect": [
+          16,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_090_bestatter",
+        "mapId": "bestatter",
+        "cameraRect": [
+          48,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_091_hafenmeisterei",
+        "mapId": "hafenmeisterei",
+        "cameraRect": [
+          48,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_092_mietskaserne",
+        "mapId": "mietskaserne",
+        "cameraRect": [
+          16,
+          25,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_093_revier_fluegel",
+        "mapId": "revier_fluegel",
+        "cameraRect": [
+          0,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_094_buero",
+        "mapId": "buero",
+        "cameraRect": [
+          16,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_095_treffen_waage",
+        "mapId": "treffen_waage",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_096_treffen_kreide",
+        "mapId": "treffen_kreide",
+        "cameraRect": [
+          48,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_097_treffen_russ",
+        "mapId": "treffen_russ",
+        "cameraRect": [
+          64,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_098_treffen_lichtlose",
+        "mapId": "treffen_lichtlose",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_099_treffen_salz",
+        "mapId": "treffen_salz",
+        "cameraRect": [
+          32,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_100_treffen_namensgilde",
+        "mapId": "treffen_namensgilde",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_101_wx_bahnhof",
+        "mapId": "wx_bahnhof",
+        "cameraRect": [
+          64,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_102_wx_torfstich",
+        "mapId": "wx_torfstich",
+        "cameraRect": [
+          224,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_103_wx_kahn",
+        "mapId": "wx_kahn",
+        "cameraRect": [
+          0,
+          9,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_104_wx_zelle",
+        "mapId": "wx_zelle",
+        "cameraRect": [
+          0,
+          0,
+          176,
+          99
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_105_wx_salzmarkt",
+        "mapId": "wx_salzmarkt",
+        "cameraRect": [
+          224,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_106_wx_bojenhafen",
+        "mapId": "wx_bojenhafen",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_107_wx_oberstadt",
+        "mapId": "wx_oberstadt",
+        "cameraRect": [
+          64,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_108_wx_pfahldorf",
+        "mapId": "wx_pfahldorf",
+        "cameraRect": [
+          192,
+          48,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_109_wx_akademie",
+        "mapId": "wx_akademie",
+        "cameraRect": [
+          32,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_110_wx_lucent",
+        "mapId": "wx_lucent",
+        "cameraRect": [
+          0,
+          0,
+          224,
+          126
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_111_wx_vergessmoor",
+        "mapId": "wx_vergessmoor",
+        "cameraRect": [
+          320,
+          96,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_112_wx_wachhaus",
+        "mapId": "wx_wachhaus",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_113_wx_leuchtturm",
+        "mapId": "wx_leuchtturm",
+        "cameraRect": [
+          448,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_114_wx_salzwatt",
+        "mapId": "wx_salzwatt",
+        "cameraRect": [
+          352,
+          48,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_115_wx_glocke",
+        "mapId": "wx_glocke",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_116_wx_altstadt",
+        "mapId": "wx_altstadt",
+        "cameraRect": [
+          160,
+          0,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_117_wx_flossfriedhof",
+        "mapId": "wx_flossfriedhof",
+        "cameraRect": [
+          64,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_118_wx_lichtamt",
+        "mapId": "wx_lichtamt",
+        "cameraRect": [
+          32,
+          72,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_119_wx_torfbrueche",
+        "mapId": "wx_torfbrueche",
+        "cameraRect": [
+          32,
+          0,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_120_treffen_schichtbund",
+        "mapId": "treffen_schichtbund",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_121_treffen_kalkofen",
+        "mapId": "treffen_kalkofen",
+        "cameraRect": [
+          32,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_122_treffen_stellwerk",
+        "mapId": "treffen_stellwerk",
+        "cameraRect": [
+          144,
+          24,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_123_treffen_salzds",
+        "mapId": "treffen_salzds",
+        "cameraRect": [
+          64,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_124_ds_endbahnhof",
+        "mapId": "ds_endbahnhof",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_125_ds_schwellenring",
+        "mapId": "ds_schwellenring",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_126_ds_arbeiterbogen",
+        "mapId": "ds_arbeiterbogen",
+        "cameraRect": [
+          0,
+          217,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_127_ds_kalkmarkt",
+        "mapId": "ds_kalkmarkt",
+        "cameraRect": [
+          195,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_128_ds_bruchstufen",
+        "mapId": "ds_bruchstufen",
+        "cameraRect": [
+          0,
+          15,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_129_ds_signalhang",
+        "mapId": "ds_signalhang",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_130_ds_speisewagen",
+        "mapId": "ds_speisewagen",
+        "cameraRect": [
+          32,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_131_ds_runddepot",
+        "mapId": "ds_runddepot",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_132_ds_pruefhaus",
+        "mapId": "ds_pruefhaus",
+        "cameraRect": [
+          96,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_133_ds_teesaal",
+        "mapId": "ds_teesaal",
+        "cameraRect": [
+          144,
+          48,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_134_ds_lohnbuero",
+        "mapId": "ds_lohnbuero",
+        "cameraRect": [
+          96,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_135_ds_nachtzug_wagen",
+        "mapId": "ds_nachtzug_wagen",
+        "cameraRect": [
+          128,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_136_ds_nachtzug_lok",
+        "mapId": "ds_nachtzug_lok",
+        "cameraRect": [
+          96,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_137_ds_rangierwueste",
+        "mapId": "ds_rangierwueste",
+        "cameraRect": [
+          32,
+          24,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_138_ds_klopfbruch",
+        "mapId": "ds_klopfbruch",
+        "cameraRect": [
+          160,
+          48,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_139_ds_rufschlucht",
+        "mapId": "ds_rufschlucht",
+        "cameraRect": [
+          160,
+          0,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_140_ds_letzter_bahnsteig",
+        "mapId": "ds_letzter_bahnsteig",
+        "cameraRect": [
+          0,
+          217,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_141_ds_unterschicht",
+        "mapId": "ds_unterschicht",
+        "cameraRect": [
+          288,
+          72,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_142_ds_schlackengrube",
+        "mapId": "ds_schlackengrube",
+        "cameraRect": [
+          224,
+          48,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_143_ds_gasthaus",
+        "mapId": "ds_gasthaus",
+        "cameraRect": [
+          144,
+          48,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_144_ds_apotheke",
+        "mapId": "ds_apotheke",
+        "cameraRect": [
+          96,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_145_cw_gleisfuss",
+        "mapId": "cw_gleisfuss",
+        "cameraRect": [
+          160,
+          178,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_146_cw_setzergasse",
+        "mapId": "cw_setzergasse",
+        "cameraRect": [
+          160,
+          24,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_147_cw_quittungsmarkt",
+        "mapId": "cw_quittungsmarkt",
+        "cameraRect": [
+          64,
+          96,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_148_cw_roehrenhof",
+        "mapId": "cw_roehrenhof",
+        "cameraRect": [
+          352,
+          96,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_149_cw_witwenterrasse",
+        "mapId": "cw_witwenterrasse",
+        "cameraRect": [
+          256,
+          120,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_150_cw_kronenarchiv",
+        "mapId": "cw_kronenarchiv",
+        "cameraRect": [
+          352,
+          48,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_151_cw_buchbinderei",
+        "mapId": "cw_buchbinderei",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_152_cw_gepaeckhalle",
+        "mapId": "cw_gepaeckhalle",
+        "cameraRect": [
+          32,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_153_cw_pfandhaus",
+        "mapId": "cw_pfandhaus",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_154_cw_sortierhalle",
+        "mapId": "cw_sortierhalle",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_155_cw_kueche",
+        "mapId": "cw_kueche",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_156_cw_archivsaal",
+        "mapId": "cw_archivsaal",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_157_cw_villa",
+        "mapId": "cw_villa",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_158_cw_druckkammer",
+        "mapId": "cw_druckkammer",
+        "cameraRect": [
+          144,
+          72,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_159_cw_alte_setzerei",
+        "mapId": "cw_alte_setzerei",
+        "cameraRect": [
+          128,
+          210,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_160_cw_sortiergrube",
+        "mapId": "cw_sortiergrube",
+        "cameraRect": [
+          288,
+          144,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_161_cw_nullfundament",
+        "mapId": "cw_nullfundament",
+        "cameraRect": [
+          288,
+          144,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_162_o3_laterne",
+        "mapId": "o3_laterne",
+        "cameraRect": [
+          195,
+          175,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_163_o3_faden",
+        "mapId": "o3_faden",
+        "cameraRect": [
+          195,
+          179,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_164_o3_maske",
+        "mapId": "o3_maske",
+        "cameraRect": [
+          195,
+          177,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_165_o3_echo",
+        "mapId": "o3_echo",
+        "cameraRect": [
+          195,
+          179,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_166_o3_kessel",
+        "mapId": "o3_kessel",
+        "cameraRect": [
+          195,
+          181,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_167_o3_eisen",
+        "mapId": "o3_eisen",
+        "cameraRect": [
+          195,
+          185,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_168_o3_schluessel",
+        "mapId": "o3_schluessel",
+        "cameraRect": [
+          0,
+          48,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_169_o3_sq_waage",
+        "mapId": "o3_sq_waage",
+        "cameraRect": [
+          195,
+          179,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_170_o3_sq_moor",
+        "mapId": "o3_sq_moor",
+        "cameraRect": [
+          0,
+          48,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_171_o3_sq_uhr",
+        "mapId": "o3_sq_uhr",
+        "cameraRect": [
+          3,
+          87,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_172_treffen_cw_bleisatz",
+        "mapId": "treffen_cw_bleisatz",
+        "cameraRect": [
+          0,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "cw_setzergasse",
+            "druckerpresse_3",
+            0.28,
+            0.5
+          ],
+          [
+            "cw_setzergasse",
+            "setzkasten",
+            0.72,
+            0.56
+          ],
+          [
+            "cw_setzergasse",
+            "papierballen",
+            0.84,
+            0.73
+          ],
+          [
+            "cw_setzergasse",
+            "brotdose",
+            0.49,
+            0.72
+          ]
+        ]
+      },
+      {
+        "id": "ka_173_bh_kutschenhof",
+        "mapId": "bh_kutschenhof",
+        "cameraRect": [
+          259,
+          7,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_174_bh_kesselgrund",
+        "mapId": "bh_kesselgrund",
+        "cameraRect": [
+          227,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_175_bh_winterpromenade",
+        "mapId": "bh_winterpromenade",
+        "cameraRect": [
+          192,
+          114,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_176_bh_glasgaerten",
+        "mapId": "bh_glasgaerten",
+        "cameraRect": [
+          3,
+          215,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_177_bh_stillenhaeuser",
+        "mapId": "bh_stillenhaeuser",
+        "cameraRect": [
+          227,
+          103,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_178_bh_wurzelkranz",
+        "mapId": "bh_wurzelkranz",
+        "cameraRect": [
+          451,
+          143,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_179_bh_buegelraum",
+        "mapId": "bh_buegelraum",
+        "cameraRect": [
+          128,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_180_bh_kutschenhalle",
+        "mapId": "bh_kutschenhalle",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_181_bh_pavillon",
+        "mapId": "bh_pavillon",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_182_bh_verkaufshalle",
+        "mapId": "bh_verkaufshalle",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_183_bh_speisesaal",
+        "mapId": "bh_speisesaal",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_184_bh_aktenraum",
+        "mapId": "bh_aktenraum",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_185_bh_labor",
+        "mapId": "bh_labor",
+        "cameraRect": [
+          144,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_186_bh_mutterhaus",
+        "mapId": "bh_mutterhaus",
+        "cameraRect": [
+          96,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_187_bh_verteilanlage",
+        "mapId": "bh_verteilanlage",
+        "cameraRect": [
+          144,
+          89,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_188_bh_kaltes_palmhaus",
+        "mapId": "bh_kaltes_palmhaus",
+        "cameraRect": [
+          0,
+          210,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_189_bh_verlassene_waescherei",
+        "mapId": "bh_verlassene_waescherei",
+        "cameraRect": [
+          288,
+          96,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_190_bh_wurzelkammer",
+        "mapId": "bh_wurzelkammer",
+        "cameraRect": [
+          0,
+          210,
+          480,
+          270
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_191_vm_zollhafen",
+        "mapId": "vm_zollhafen",
+        "cameraRect": [
+          251,
+          39,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "vm_fassaden",
+            "zollhaus_tag",
+            0.78,
+            0.51
+          ],
+          [
+            "vm_props",
+            "zollkisten_stapel",
+            0.84,
+            0.77
+          ],
+          [
+            "vm_props",
+            "kran_winde",
+            0.18,
+            0.8
+          ],
+          [
+            "vm_props",
+            "tau_rolle",
+            0.31,
+            0.86
+          ]
+        ]
+      },
+      {
+        "id": "ka_192_vm_stegviertel",
+        "mapId": "vm_stegviertel",
+        "cameraRect": [
+          288,
+          144,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "vm_fassaden",
+            "pfahlbau_nacht",
+            0.77,
+            0.55
+          ],
+          [
+            "vm_props",
+            "fischstand",
+            0.22,
+            0.64
+          ],
+          [
+            "vm_props",
+            "netz_haengend",
+            0.51,
+            0.59
+          ],
+          [
+            "vm_props",
+            "fischkorb",
+            0.18,
+            0.81
+          ],
+          [
+            "vm_props",
+            "laterne_pfahl",
+            0.9,
+            0.87
+          ]
+        ]
+      },
+      {
+        "id": "ka_193_vm_schlickgassen",
+        "mapId": "vm_schlickgassen",
+        "cameraRect": [
+          352,
+          168,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "vm_fassaden",
+            "pfahlbau_tag",
+            0.28,
+            0.58
+          ],
+          [
+            "vm_props",
+            "reuse",
+            0.47,
+            0.72
+          ],
+          [
+            "vm_props",
+            "boot_ebbe",
+            0.8,
+            0.73
+          ],
+          [
+            "vm_props",
+            "treibholz",
+            0.09,
+            0.88
+          ],
+          [
+            "vm_props",
+            "poller_holz",
+            0.75,
+            0.9
+          ]
+        ]
+      },
+      {
+        "id": "ka_194_vm_oberstrasse",
+        "mapId": "vm_oberstrasse",
+        "cameraRect": [
+          256,
+          144,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "vm_fassaden",
+            "ratsgebaeude_tag",
+            0.29,
+            0.5
+          ],
+          [
+            "vm_fassaden",
+            "reederhaus_tag",
+            0.78,
+            0.5
+          ],
+          [
+            "vm_props",
+            "laterne_pfahl",
+            0.07,
+            0.75
+          ],
+          [
+            "vm_props",
+            "laterne_pfahl",
+            0.65,
+            0.72
+          ],
+          [
+            "vm_props",
+            "zollschranke",
+            0.88,
+            0.8
+          ]
+        ]
+      },
+      {
+        "id": "ka_195_vm_wrackfeld",
+        "mapId": "vm_wrackfeld",
+        "cameraRect": [
+          528,
+          167,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_196_vm_leuchtbank",
+        "mapId": "vm_leuchtbank",
+        "cameraRect": [
+          475,
+          0,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_197_vm_registerkeller",
+        "mapId": "vm_registerkeller",
+        "cameraRect": [
+          528,
+          367,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_198_vm_grenzzaun",
+        "mapId": "vm_grenzzaun",
+        "cameraRect": [
+          283,
+          175,
+          240,
+          135
+        ],
+        "sceneryAdditions": []
+      },
+      {
+        "id": "ka_199_reise_landstrasse",
+        "mapId": "reise_landstrasse",
+        "cameraRect": [
+          288,
+          192,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "ds_bruchstufen_signalhang",
+            "signal_cabin",
+            0.75,
+            0.55
+          ],
+          [
+            "ds_endbahnhof",
+            "waiting_bench",
+            0.25,
+            0.64
+          ],
+          [
+            "ds_endbahnhof",
+            "gas_lantern",
+            0.1,
+            0.71
+          ],
+          [
+            "ds_endbahnhof",
+            "luggage_trolley",
+            0.85,
+            0.78
+          ]
+        ]
+      },
+      {
+        "id": "ka_200_hs_himmelsstadt",
+        "mapId": "hs_himmelsstadt",
+        "cameraRect": [
+          656,
+          505,
+          240,
+          135
+        ],
+        "sceneryAdditions": [
+          [
+            "cw_kronenarchiv",
+            "archivportal",
+            0.5,
+            0.43
+          ],
+          [
+            "cw_kronenarchiv",
+            "statue",
+            0.18,
+            0.58
+          ],
+          [
+            "cw_kronenarchiv",
+            "statue",
+            0.82,
+            0.58
+          ],
+          [
+            "cw_kronenarchiv",
+            "brunnen",
+            0.5,
+            0.83
+          ]
+        ]
+      }
+    ]
+  }
+}

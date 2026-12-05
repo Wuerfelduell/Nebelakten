@@ -1,0 +1,99 @@
+{
+ "version": 1,
+ "batch": "cw-pfadviertel",
+ "palette": "manifest-calderwick2.json",
+ "erzeugt": "python3 tools/art/cw_pfadviertel/assets.py",
+ "origin": "unten mittig",
+ "assets": [
+  {
+   "id": "cwp_laternenbaum",
+   "file": "props/cwp_laternenbaum.png",
+   "width": 32,
+   "height": 48,
+   "zweck": "Eisenpfahl mit Querarm und drei Laternen",
+   "ort": "o3_laterne",
+   "sha256": "b8b663281579e13939d99903c323235f71fe909808b9f4deb404c6127c7ffa75"
+  },
+  {
+   "id": "cwp_fadengestell",
+   "file": "props/cwp_fadengestell.png",
+   "width": 32,
+   "height": 40,
+   "zweck": "Spannrahmen mit Fäden und Spulen",
+   "ort": "o3_faden",
+   "sha256": "de9071887f49c9979d714c1a6957045e5a62f5bc991524defc31c1949caee311"
+  },
+  {
+   "id": "cwp_maskenstele",
+   "file": "props/cwp_maskenstele.png",
+   "width": 24,
+   "height": 44,
+   "zweck": "Steinstele mit drei Gesichtern, eins abgewandt",
+   "ort": "o3_maske",
+   "sha256": "f114f91cc6f8c951c5f91fc42fe67c6c23c0c0573834df59e48731e8247c483e"
+  },
+  {
+   "id": "cwp_schalltrichter",
+   "file": "props/cwp_schalltrichter.png",
+   "width": 32,
+   "height": 40,
+   "zweck": "Messingtrichter auf Dreibein",
+   "ort": "o3_echo",
+   "sha256": "147963dd3e93d908b5bfa0b50c221fd9e04968fd348fa8f288cc63a4401ac709"
+  },
+  {
+   "id": "cwp_sudkessel",
+   "file": "props/cwp_sudkessel.png",
+   "width": 32,
+   "height": 36,
+   "zweck": "Sudkessel auf Dreifuß über Glut, Dampf",
+   "ort": "o3_kessel",
+   "sha256": "9aba5a5b216a77de1afb7306c8cbad0116cb902cab67754fc551e9995ecc097f"
+  },
+  {
+   "id": "cwp_amboss",
+   "file": "props/cwp_amboss.png",
+   "width": 32,
+   "height": 28,
+   "zweck": "Amboss auf Klotz, Hammer, Kette mit Gewicht",
+   "ort": "o3_eisen",
+   "sha256": "73685e29a6cb1a2f28281ec86926e632059d8cf2998c890576a6ec87e236e443"
+  },
+  {
+   "id": "cwp_schluesselpfahl",
+   "file": "props/cwp_schluesselpfahl.png",
+   "width": 28,
+   "height": 44,
+   "zweck": "Pfahl mit Querholz voller Schlüssel",
+   "ort": "o3_schluessel",
+   "sha256": "f36f675bf05b2ea51328a20dad3ab0fb4abf482e1441c450f04c4ba0f8bd016f"
+  },
+  {
+   "id": "cwp_balkenwaage",
+   "file": "props/cwp_balkenwaage.png",
+   "width": 40,
+   "height": 40,
+   "zweck": "Standwaage mit Balken und zwei Schalen",
+   "ort": "o3_sq_waage",
+   "sha256": "9eedf3b0a4bd3e6f1f8d519ff1a3d7de3f508e27a729c3457a8025244f08988e"
+  },
+  {
+   "id": "cwp_wurzelstumpf",
+   "file": "props/cwp_wurzelstumpf.png",
+   "width": 32,
+   "height": 32,
+   "zweck": "Baumstumpf mit Wurzeln, Namensband, Laterne",
+   "ort": "o3_sq_moor",
+   "sha256": "f753ef733a92d92b24f212c54a5fc276dd5129495ab2fad5ce0c70c6af391c19"
+  },
+  {
+   "id": "cwp_pendelsaeule",
+   "file": "props/cwp_pendelsaeule.png",
+   "width": 24,
+   "height": 48,
+   "zweck": "Steinsäule mit Zifferblatt und Pendel",
+   "ort": "o3_sq_uhr",
+   "sha256": "cfe7524fc00ef3de8945620eaaff9603781d3230e195288cb07c3515b7f6f970"
+  }
+ ]
+}

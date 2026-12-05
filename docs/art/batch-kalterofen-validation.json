@@ -1,0 +1,1146 @@
+{
+  "batch": "kalterofen",
+  "baselineCommit": "6740b9580d4232227305257ba1f283b34b1bee30",
+  "passed": true,
+  "assetCount": 11,
+  "combinedVisibleColors": 29,
+  "errors": [],
+  "assets": [
+    {
+      "file": "public/sprites/characters/dsz_ofenmutter_walk.png",
+      "placeholderSha256": "52e259a7f5fa1a524194b85a8c1a85e09619c1e0b8131003e7aac59e82e65e82",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "baseline30": true,
+        "frameContainment": true,
+        "directionOrder": true,
+        "walkAnimations": true,
+        "animatedRows": true,
+        "differentFromPlaceholder": true
+      },
+      "visibleColors": 26,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "bde7f65d0f89e08e91ba0f694d46d905881abd2f0f236772b1ce5cabe03e8ace"
+        },
+        {
+          "index": 1,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "fe7684e20494511f914ebc1ade283c9df5eb989dc17852e332bdc65497f3b371"
+        },
+        {
+          "index": 2,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "928f92e5bfe2d4c29cc475b043e2537a6e37ea8bec51a887fac26e3e5498949a"
+        },
+        {
+          "index": 3,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "34ffd095c7ee5a52ddab4fe79ec712ece713eab698a55073e1a1040c2c34cfa2"
+        },
+        {
+          "index": 4,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "1bd226de147e5378e91864a846c2007251128b9dd30c0722571826e6b0a60c0c"
+        },
+        {
+          "index": 5,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "ae563ecd5591e4778f0dee396e8ba7554f5c94bd2777da7258765843562eac38"
+        },
+        {
+          "index": 6,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "3e0a4db3c9b3ca2595f4e7bd60302478ed5205fc4546d83a443a68017ab6aecb"
+        },
+        {
+          "index": 7,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "8e833792c3d1169d165fb19071556aedb5f5dd6730da1038f4268b6a3bab1dce"
+        },
+        {
+          "index": 8,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "88360a8b0add5c7bddf66de9bfa1eb0777be8acd44944788db800e1427f5e571"
+        },
+        {
+          "index": 9,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "76efd8a862481f9da2559d083e8a6d005efc74ff92abe3180f46b74953543bcf"
+        },
+        {
+          "index": 10,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "53ebf0b4174c184a2cfd10d93fbb00618c1b5558ca85fbb71e95619f035fa7d5"
+        },
+        {
+          "index": 11,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "48bc3bba89ea6901371cc6b246b7dbad90ad394dfe22c3ec775036a0eaf665f2"
+        },
+        {
+          "index": 12,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "c14e289add9d6683b49fa41a1ce8df9805b08b6c85457c1004bb007ea5ade046"
+        },
+        {
+          "index": 13,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "dd54766bc4e25b8899dfcd7c71d8ada3e301701cc02df0497383477df97d1a0a"
+        },
+        {
+          "index": 14,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "08524b696b489869ad296e097557f56894b3ae54ae0a90ffdf2e1e71ecd35fcc"
+        },
+        {
+          "index": 15,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "97bd68f3026e122ff9f304dcae30a0a88bb1b5f825452398452d3a454bba9871"
+        }
+      ],
+      "sha256": "899afca54c14f295c6b68096b9becf095a00ab9b672b2c3175810a3479cc6485"
+    },
+    {
+      "file": "public/sprites/characters/dsz_brenner_walk.png",
+      "placeholderSha256": "ca0983357cdcdad47908aa9aa5965c7dfe73eb0f8d6937d94ec5ee91e7f9f748",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "baseline30": true,
+        "frameContainment": true,
+        "directionOrder": true,
+        "walkAnimations": true,
+        "animatedRows": true,
+        "differentFromPlaceholder": true
+      },
+      "visibleColors": 23,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "d658833b4e9b10f3d5689bbe4124d32924e7a350eab437cc624b53160f4d8847"
+        },
+        {
+          "index": 1,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "7e3188e0f98ce500a786a6c6d58e6092f8c693d489697e563880c26863d18676"
+        },
+        {
+          "index": 2,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "c6fc852cc6dedf731acd145a0698112889e7b3d5373a0ecaba5effdadee9c864"
+        },
+        {
+          "index": 3,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "8be907cad8567a7b252c187748dc7177db73142d0d7e67e9109950bff6cde192"
+        },
+        {
+          "index": 4,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "a7ad2d3f08ff659cebacbaf5f0225936788be244f1ef8bbc9865345a5ba58a60"
+        },
+        {
+          "index": 5,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "56adb5b1b18d0af974493756b8608bfdf69544b53723971dc6bdfe8ded83b96f"
+        },
+        {
+          "index": 6,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "70627252adb806e3fc8fc346a7cb1fbad333136456f43391dc1c63009222a81a"
+        },
+        {
+          "index": 7,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "9669f8b956f9404041b396d6d1228f997ed472509d43993fe6c89de40b3e550d"
+        },
+        {
+          "index": 8,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "37245f3bd4b269f236cc4bcc868e4cf89e0345ff5e5924b9caa0c9af430f9cd6"
+        },
+        {
+          "index": 9,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "f452709abfd0f79f7cc2ba8500a6c681e090e7e2e37b67f4173e7e607b44bbe7"
+        },
+        {
+          "index": 10,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "9869519207d3ce6c85a039ccf0108c1cd0d0036ffb763cd56a1b147fe9c8f784"
+        },
+        {
+          "index": 11,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "22820930470d490dcd98417a8c292cea2eac24834d706672c60b04bb3688c12b"
+        },
+        {
+          "index": 12,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "0e910ed4095f750b8d3375b6f61b1ef7c38badc2be8b9594aeccb0d2c5f6f42c"
+        },
+        {
+          "index": 13,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "20beef5d30b4c81b0a9e9b8b41a3bfd522c6099653c9a1038d639cd7a64a770c"
+        },
+        {
+          "index": 14,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "7a90cb910c9a1eec06306f88e6cd7f2a4140a4227767cb24a159ca569774c1cc"
+        },
+        {
+          "index": 15,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "befce752417018ee6f0fe55761aa843ce1d15f3ea251b3ec24d3b2914aa3cfe2"
+        }
+      ],
+      "sha256": "973ef425cd282066ad59131e6a290462b66896f71a49781ca3a8b586f37f7cae"
+    },
+    {
+      "file": "public/sprites/characters/dsz_aschenleserin_walk.png",
+      "placeholderSha256": "9ade078a59a7fea035b3f20865a359e6c782995c166c846b1c3a0a50f6eb4470",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "baseline30": true,
+        "frameContainment": true,
+        "directionOrder": true,
+        "walkAnimations": true,
+        "animatedRows": true,
+        "differentFromPlaceholder": true
+      },
+      "visibleColors": 23,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "16387511bce471546bb8879228d65a680ab314e3da6a10d9381f81128be42842"
+        },
+        {
+          "index": 1,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "a78f24cda08dd4f39e319e7e92ebe63fb59126d8ae80c2b7f21d7913c3a2775f"
+        },
+        {
+          "index": 2,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "5561f87e62cfc14af65f765d17df3c39c41b976ef752c16fc0d90909263e9044"
+        },
+        {
+          "index": 3,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "3c7dbef8f5844389b5ffc10167f48df65f41738f224dcbf0d408d6ad96953cc3"
+        },
+        {
+          "index": 4,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "07b685220702ad7ab33bdbffdc130615a1457e298bc18a0349684b8a7f51494d"
+        },
+        {
+          "index": 5,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "b109adf07657b48877746cdf342e98f4d79a67978c05b7d1204a31edea0d43f3"
+        },
+        {
+          "index": 6,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "c3117a1022cbc2f730e2bf56fc898a75bf5d586aaa5bfe60983a5be3a2eb17c0"
+        },
+        {
+          "index": 7,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "4ca081b268766a0f2ff44eba61fa42425f1843380203021ee17ccd1bc89bdb47"
+        },
+        {
+          "index": 8,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "54b5548bba8a27d0358ebf4b8c4130ab03bf9ac97f515092d71c8b36fe313d8e"
+        },
+        {
+          "index": 9,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "467d0639717a312306521d5534f7d2363fe7428eb352549f4f2d8b7d8d221f40"
+        },
+        {
+          "index": 10,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "5ccd4d4a3d4b704ca1c884817eb8f1c9cf4e007627b768073e53cf703f310489"
+        },
+        {
+          "index": 11,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "a595d38845b4f4eb32f4b73ca62c7d8117902a75a6821c80a43dc486ab331d15"
+        },
+        {
+          "index": 12,
+          "bbox": [
+            2,
+            4,
+            14,
+            31
+          ],
+          "sha256": "eb398bc25530f7f3ee0e6ec5f928837b617a6b53f17fb2f1070023c9d8a390fc"
+        },
+        {
+          "index": 13,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "2170d1f4989ad67b91c8e3a42e44ec0e95135b644c3050a9fa3a44c9589983ab"
+        },
+        {
+          "index": 14,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "595f9f7af62e7f918f865c722ee5454360d475d7b8f6b40de97f2b130124ac7f"
+        },
+        {
+          "index": 15,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "ebe5000698e14cffb4ce8ee3088d8d179d8b35fe1043423e7a4ba09333474b3c"
+        }
+      ],
+      "sha256": "257ef230a44456e4fc07c5753b0c6caac0d8ea60b116bcc1bb58971b9201e9a1"
+    },
+    {
+      "file": "public/sprites/characters/dsz_loeschmeister_walk.png",
+      "placeholderSha256": "c190c31bb5fa2f47c859cc27cb345321379cf9423b1a031f2a32fd54154ef52a",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "baseline30": true,
+        "frameContainment": true,
+        "directionOrder": true,
+        "walkAnimations": true,
+        "animatedRows": true,
+        "differentFromPlaceholder": true
+      },
+      "visibleColors": 26,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "cb0dece9fd2109388cbfedbadcc45ae506acf6e10599b27af3b37c51890994ad"
+        },
+        {
+          "index": 1,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "8c324fd7e3ba51de1612a8b4fa6823ecdd0bfa6a3db07915d0920ec745c7518f"
+        },
+        {
+          "index": 2,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "833163090e012dd832f9287674844b79c5efb9063f9493176474866cb65d992b"
+        },
+        {
+          "index": 3,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "b65bf7ec4043346af2af36bda94eb0a15bab9fe05a8949e48dcadb7f131a13e4"
+        },
+        {
+          "index": 4,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "c91dbdb13d6f5f51486dc97b4e3a03ed2671610ae92ff0c64b366373584e7b71"
+        },
+        {
+          "index": 5,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "2a897f6c4e218402ab3ab5e14a0e4fcdf913c3d095a8090ed174a27c21acd52d"
+        },
+        {
+          "index": 6,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "00cdbbc4c86db998fda44e53f108d530a4f25fbc4569fd94e4b22c7834c167ec"
+        },
+        {
+          "index": 7,
+          "bbox": [
+            1,
+            3,
+            14,
+            31
+          ],
+          "sha256": "6786fd242d3413c2671067a398f5680d98497b778d980435466dacda1b7d87ac"
+        },
+        {
+          "index": 8,
+          "bbox": [
+            1,
+            3,
+            14,
+            31
+          ],
+          "sha256": "05afea100ce1b02bc121758b3afb72979b2b06728d96ff5d9f4764417d1be2e1"
+        },
+        {
+          "index": 9,
+          "bbox": [
+            1,
+            3,
+            14,
+            31
+          ],
+          "sha256": "89743c3acbcb6aba6eface9c13e4ed6b8de216a9f7d672e0032dbe89baeada8e"
+        },
+        {
+          "index": 10,
+          "bbox": [
+            1,
+            3,
+            14,
+            31
+          ],
+          "sha256": "99dd77b66d3a0c2ed6dbdd57d75dbb082dfe5377b56a74cccad08e2f77dbeb2f"
+        },
+        {
+          "index": 11,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "75f29aeef65c3ba318bf4d275641cd8bbcf53e224b0ae1b2277efa18766064a3"
+        },
+        {
+          "index": 12,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "84cb314476ba75884c554dc38e5e549313cb2211069cf6e047d3546629c27747"
+        },
+        {
+          "index": 13,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "09b48675b0c2a1027a2498e348b8a3d43c3b1eae82a2441eb0a065d5b7c1613f"
+        },
+        {
+          "index": 14,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "c5dfc21fe52a48dd4574a7eb43b7b742e226e3cb4f15c97abf2778b09ac58d17"
+        },
+        {
+          "index": 15,
+          "bbox": [
+            1,
+            3,
+            15,
+            31
+          ],
+          "sha256": "97906b9c70dc2b9f015deed354f4723dba2996506a673291368292bb8e923744"
+        }
+      ],
+      "sha256": "3e0b14c84a87482d830f4bea648ab6cd50c160c0642a4cbd1f542ca7a4de69e0"
+    },
+    {
+      "file": "public/sprites/characters/dsz_flickerin_walk.png",
+      "placeholderSha256": "8cb7dff5a4eb6475238acd23b3a5109b1ed4ae89a70792882cad9088fdce4ca4",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "baseline30": true,
+        "frameContainment": true,
+        "directionOrder": true,
+        "walkAnimations": true,
+        "animatedRows": true,
+        "differentFromPlaceholder": true
+      },
+      "visibleColors": 26,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            4,
+            15,
+            31
+          ],
+          "sha256": "e41addd3bca1c5e4a620db14921e32f15dae584f430ae8247f13e4c74c80e52a"
+        },
+        {
+          "index": 1,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "22dc82aac8cfb2daee959624f65112671c7a2ba8f3c547a32879d8dee9febe01"
+        },
+        {
+          "index": 2,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "b2da1d59187581133be0ff97597f540e89400fc955a1cf25b52b35e3db753bba"
+        },
+        {
+          "index": 3,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "1452faf3efd6dd01970ade338b615dad68f5f5a6e77743d5942a00fcd5f29ab7"
+        },
+        {
+          "index": 4,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "c6ca1a96579af59ccff192c109a6fad16f2705a0e1b9a14e84c1ec1251ab6939"
+        },
+        {
+          "index": 5,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "64c1bfa0735f650f998205a2501674c8c94f31b838ed78709af7d9f1dfba3435"
+        },
+        {
+          "index": 6,
+          "bbox": [
+            2,
+            4,
+            14,
+            31
+          ],
+          "sha256": "faf307eaaf95520d5ee5dfb4853f28559deaf1de7536c3087456639c99e87bcc"
+        },
+        {
+          "index": 7,
+          "bbox": [
+            2,
+            4,
+            14,
+            31
+          ],
+          "sha256": "47674ec3eb751d26d39992b8d7e049dffd2e9ffd64868fa2737c0b9ebf04e4ec"
+        },
+        {
+          "index": 8,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "09935242de77ac9e56262e8447590cd46b92331e1b967f278b8f590fb9cbd1ce"
+        },
+        {
+          "index": 9,
+          "bbox": [
+            2,
+            4,
+            14,
+            31
+          ],
+          "sha256": "613443841ec41a28e92a5a110159fbe43d1af69462061a56ba7677058cda5ee6"
+        },
+        {
+          "index": 10,
+          "bbox": [
+            2,
+            4,
+            14,
+            31
+          ],
+          "sha256": "4019e341144a1b116f872e029960261a5c8ff4d95eff7679b32997cd56640e26"
+        },
+        {
+          "index": 11,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "6e1da8c1a8a33cc32dcf5a080f31430bdc8d690b637eddabb816553b6e3b41e1"
+        },
+        {
+          "index": 12,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "c9e4646fa0a2ef033b28e7370b61874ba8ff1e15d82bc9c2ddc6bddafb7c5804"
+        },
+        {
+          "index": 13,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "80525cbd310421743f33a5d12bb12faf8d9009a9a69de921ae567a3f27afe481"
+        },
+        {
+          "index": 14,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "5cbbf97ae6315db78c26985dce94eeb9ed84ce3ec2a70c9f29290859aa5ed821"
+        },
+        {
+          "index": 15,
+          "bbox": [
+            1,
+            4,
+            14,
+            31
+          ],
+          "sha256": "3c2d6aaa028070acbb9ff2df233dc7b992a1d2153f67fbce88be96132b2a9455"
+        }
+      ],
+      "sha256": "136661c670c5342fedf7c94f03b7cbbcd85614bbc3f7d3e92de19cf96e3e6fa9"
+    },
+    {
+      "file": "public/sprites/portraits/heads/dsz_ofenmutter.png",
+      "placeholder": "not present at pre-export HEAD",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "headAnimation": true,
+        "newAssetAllowed": true
+      },
+      "visibleColors": 19,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            2,
+            22,
+            24
+          ],
+          "sha256": "0f3621d87875296cbcc1671dcc5320ca91eba8792296edb2e2fe8e54a7f9d690"
+        }
+      ],
+      "sha256": "b0f531ed3c695d1fb59cfbdd111293e844c54aa5eb5da9205e8923c20542b4f3"
+    },
+    {
+      "file": "public/sprites/portraits/heads/dsz_brenner.png",
+      "placeholder": "not present at pre-export HEAD",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "headAnimation": true,
+        "newAssetAllowed": true
+      },
+      "visibleColors": 18,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            2,
+            23,
+            24
+          ],
+          "sha256": "bd1c961f22866b7f699b674ef1710937cba039cf47861e59cfe896020ace2b20"
+        }
+      ],
+      "sha256": "7fd6f1cf9b8607f5b18fc91584558d31d4bfe4370e6ffdef7014b433b254cf81"
+    },
+    {
+      "file": "public/sprites/portraits/heads/dsz_aschenleserin.png",
+      "placeholder": "not present at pre-export HEAD",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "headAnimation": true,
+        "newAssetAllowed": true
+      },
+      "visibleColors": 17,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            2,
+            23,
+            24
+          ],
+          "sha256": "53aad0f05bf7fa3eb146a32e49914d06b059767ae3249d04d934719d5e87e20a"
+        }
+      ],
+      "sha256": "905e6c8ccade560274bda6c3d48c043121fb0912f2ecaf92f23b296677f19ade"
+    },
+    {
+      "file": "public/sprites/portraits/heads/dsz_loeschmeister.png",
+      "placeholder": "not present at pre-export HEAD",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "headAnimation": true,
+        "newAssetAllowed": true
+      },
+      "visibleColors": 21,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            2,
+            22,
+            24
+          ],
+          "sha256": "a1e41453720b32fd60565c533c8977503a7d039d410f8d62f1c233d74d0c63f2"
+        }
+      ],
+      "sha256": "202b9e142eab47da220b30c94ed8fccd9ec0a3e628e14dea59b903cf49a26af7"
+    },
+    {
+      "file": "public/sprites/portraits/heads/dsz_flickerin.png",
+      "placeholder": "not present at pre-export HEAD",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "headAnimation": true,
+        "newAssetAllowed": true
+      },
+      "visibleColors": 21,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            2,
+            2,
+            22,
+            24
+          ],
+          "sha256": "82ffc44799ca54b9d6580fece284ccfe885d7e8d7a6a1c7febb2648512f97ee5"
+        }
+      ],
+      "sha256": "cb5e595500c8842c24c3d67c784be358eff402b5f85f2b74684eba6abb7abc5c"
+    },
+    {
+      "file": "public/sprites/characters/dsz_flickerin_sit.png",
+      "placeholder": "not present at pre-export HEAD",
+      "checks": {
+        "png": true,
+        "dimensions": true,
+        "binaryAlpha": true,
+        "paletteLimit": true,
+        "sharedPalette": true,
+        "cleanTransparentPixels": true,
+        "manifestGeometry": true,
+        "integerGrid": true,
+        "regions": true,
+        "nonemptyFrames": true,
+        "baseline30": true,
+        "frameContainment": true,
+        "sewingAnimation": true,
+        "distinctSewingFrames": true,
+        "newAssetAllowed": true
+      },
+      "visibleColors": 21,
+      "frames": [
+        {
+          "index": 0,
+          "bbox": [
+            1,
+            6,
+            15,
+            31
+          ],
+          "sha256": "0bae663d5cf4e8d0ea454786c91385dde6b20c7d7455f21a4672066ed00c3cd5"
+        },
+        {
+          "index": 1,
+          "bbox": [
+            1,
+            6,
+            15,
+            31
+          ],
+          "sha256": "a0e82c915648accc3a83ae2fb53b412f3f2da0b8da3158d0ff325c9e12f6bb51"
+        }
+      ],
+      "sha256": "c8f3acfcbf67c80b8dc97e0072ad5be034f2b0fba3f8ccaafd4603940361194d"
+    }
+  ],
+  "gridScope": "Native integer pixel cells, exact sheet geometry, containment and baseline; visual direction/style reviewed separately."
+}

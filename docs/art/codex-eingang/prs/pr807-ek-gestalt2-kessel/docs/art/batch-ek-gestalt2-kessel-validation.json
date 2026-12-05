@@ -1,0 +1,1412 @@
+{
+  "schema": 1,
+  "package": "ek-gestalt2-kessel",
+  "path": "kessel",
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "checks": [
+    {
+      "check": "battle/hg_battle_kessel_s2.png:rgba",
+      "passed": true,
+      "actual": "RGBA",
+      "expected": "RGBA"
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:dimensions",
+      "passed": true,
+      "actual": [
+        576,
+        576
+      ],
+      "expected": [
+        576,
+        576
+      ]
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:binary_alpha",
+      "passed": true,
+      "actual": [
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        255
+      ]
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:transparent_background",
+      "passed": true
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:palette",
+      "passed": true,
+      "actual": 32,
+      "expected": "16..32"
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:no_pure_white",
+      "passed": true
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:outline_color_present",
+      "passed": true,
+      "actual": true,
+      "expected": "#1a1c2c is present; continuity requires visual review"
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:cell_margin_1px",
+      "passed": true,
+      "actual": [],
+      "expected": "zero visible border pixels"
+    },
+    {
+      "check": "battle/hg_battle_kessel_s2.png:all_cells_occupied",
+      "passed": true,
+      "actual": [],
+      "expected": "no empty cells"
+    },
+    {
+      "check": "battle:s4:template_similarity",
+      "passed": true,
+      "actual": 0.002609938013972168,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:s3:template_similarity",
+      "passed": true,
+      "actual": 0.00215016905314657,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:old_s2:template_similarity",
+      "passed": true,
+      "actual": 0.0018951228053310629,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:s3_silhouette_iou",
+      "passed": true,
+      "actual": 0.4318775662560657,
+      "expected": "<0.45"
+    },
+    {
+      "check": "battle:area_at_least_s3",
+      "passed": true,
+      "actual": {
+        "new": 4035,
+        "s3": 3637
+      },
+      "expected": "new >= s3, excluding conservatively detected shadow"
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:rgba",
+      "passed": true,
+      "actual": "RGBA",
+      "expected": "RGBA"
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:dimensions",
+      "passed": true,
+      "actual": [
+        128,
+        192
+      ],
+      "expected": [
+        128,
+        192
+      ]
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:binary_alpha",
+      "passed": true,
+      "actual": [
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        255
+      ]
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:transparent_background",
+      "passed": true
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:palette",
+      "passed": true,
+      "actual": 32,
+      "expected": "16..32"
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:no_pure_white",
+      "passed": true
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:outline_color_present",
+      "passed": true,
+      "actual": true,
+      "expected": "#1a1c2c is present; continuity requires visual review"
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:cell_margin_1px",
+      "passed": true,
+      "actual": [],
+      "expected": "zero visible border pixels"
+    },
+    {
+      "check": "characters/hg_form_kessel_s2.png:all_cells_occupied",
+      "passed": true,
+      "actual": [],
+      "expected": "no empty cells"
+    },
+    {
+      "check": "map:s3:template_similarity",
+      "passed": true,
+      "actual": 0.00931174089068826,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "map:old_s2:template_similarity",
+      "passed": true,
+      "actual": 0.001296126867947545,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "map:s3_silhouette_iou",
+      "passed": true,
+      "actual": 0.5672514619883041,
+      "expected": "<0.6"
+    },
+    {
+      "check": "map:area_at_least_s3",
+      "passed": true,
+      "actual": {
+        "new": 672,
+        "s3": 668
+      },
+      "expected": "new >= s3, excluding conservatively detected shadow"
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:rgba",
+      "passed": true,
+      "actual": "RGBA",
+      "expected": "RGBA"
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:dimensions",
+      "passed": true,
+      "actual": [
+        32,
+        32
+      ],
+      "expected": [
+        32,
+        32
+      ]
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:binary_alpha",
+      "passed": true,
+      "actual": [
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        255
+      ]
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:transparent_background",
+      "passed": true
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:palette",
+      "passed": true,
+      "actual": 31,
+      "expected": "16..32"
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:no_pure_white",
+      "passed": true
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:outline_color_present",
+      "passed": true,
+      "actual": true,
+      "expected": "#1a1c2c is present; continuity requires visual review"
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:cell_margin_1px",
+      "passed": true,
+      "actual": [],
+      "expected": "zero visible border pixels"
+    },
+    {
+      "check": "ui/hg_zug_kessel_s2.png:all_cells_occupied",
+      "passed": true,
+      "actual": [],
+      "expected": "no empty cells"
+    },
+    {
+      "check": "ui:s3:template_similarity",
+      "passed": true,
+      "actual": 0.0,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "ui:old_s2:template_similarity",
+      "passed": true,
+      "actual": 0.0011210762331838565,
+      "expected": "<=0.25 of opaque reference pixels"
+    },
+    {
+      "check": "battle:attack1_local_frames_3_4_identical",
+      "passed": true,
+      "actual": 0,
+      "expected": "0 differing pixels"
+    },
+    {
+      "check": "battle:attack1:movement",
+      "passed": true,
+      "actual": 4759,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:attack2:movement",
+      "passed": true,
+      "actual": 4936,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:special:movement",
+      "passed": true,
+      "actual": 4617,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:defeated:movement",
+      "passed": true,
+      "actual": 6276,
+      "expected": ">=800 pixels"
+    },
+    {
+      "check": "battle:idle_is_animated",
+      "passed": true
+    },
+    {
+      "check": "map:down:animated",
+      "passed": true
+    },
+    {
+      "check": "map:down:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:down:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:left:animated",
+      "passed": true
+    },
+    {
+      "check": "map:left:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:left:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:right:animated",
+      "passed": true
+    },
+    {
+      "check": "map:right:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:right:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:up:animated",
+      "passed": true
+    },
+    {
+      "check": "map:up:shadow_static_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:up:shadow_present_y44_46",
+      "passed": true
+    },
+    {
+      "check": "map:back_not_identical_or_inverted_front",
+      "passed": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "battle/hg_battle_kessel_s2.png",
+      "sha256": "e77ee980cfb7e8bf6f1dc9b889adf551aafaa4a4a3ca1c6bd92ad13daab85fd3",
+      "mode": "RGBA",
+      "size": [
+        576,
+        576
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "columns": 6,
+      "rows": 6,
+      "visible_colors": 32,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 138103,
+      "palette": [
+        "#1a1c2c",
+        "#282830",
+        "#30323b",
+        "#36353c",
+        "#374748",
+        "#3a3b43",
+        "#3c615e",
+        "#3f4149",
+        "#463730",
+        "#46454a",
+        "#4c4d54",
+        "#4c8379",
+        "#53555c",
+        "#556564",
+        "#56453c",
+        "#595c64",
+        "#5e4f43",
+        "#606268",
+        "#6b6d71",
+        "#6c867f",
+        "#6d5444",
+        "#6ea294",
+        "#74614f",
+        "#826751",
+        "#8a8a8c",
+        "#90c2ad",
+        "#916e53",
+        "#9d9c9c",
+        "#a08364",
+        "#a2a2a3",
+        "#b0afad",
+        "#cdb38e"
+      ],
+      "outline_color_present": true,
+      "frames": [
+        {
+          "frame": 0,
+          "opaque_pixels": 4065,
+          "bbox": [
+            1,
+            7,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 1,
+          "opaque_pixels": 4041,
+          "bbox": [
+            1,
+            5,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 2,
+          "opaque_pixels": 3994,
+          "bbox": [
+            1,
+            3,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 3,
+          "opaque_pixels": 4014,
+          "bbox": [
+            1,
+            5,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 4,
+          "opaque_pixels": 4085,
+          "bbox": [
+            1,
+            6,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 5,
+          "opaque_pixels": 4084,
+          "bbox": [
+            1,
+            7,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 6,
+          "opaque_pixels": 3997,
+          "bbox": [
+            1,
+            8,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 7,
+          "opaque_pixels": 3649,
+          "bbox": [
+            1,
+            3,
+            85,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 8,
+          "opaque_pixels": 3129,
+          "bbox": [
+            1,
+            8,
+            74,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 9,
+          "opaque_pixels": 3129,
+          "bbox": [
+            1,
+            8,
+            74,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 10,
+          "opaque_pixels": 4175,
+          "bbox": [
+            1,
+            3,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 11,
+          "opaque_pixels": 4130,
+          "bbox": [
+            1,
+            11,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 12,
+          "opaque_pixels": 4060,
+          "bbox": [
+            1,
+            8,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 13,
+          "opaque_pixels": 3757,
+          "bbox": [
+            1,
+            9,
+            93,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 14,
+          "opaque_pixels": 3697,
+          "bbox": [
+            1,
+            7,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 15,
+          "opaque_pixels": 3527,
+          "bbox": [
+            1,
+            7,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 16,
+          "opaque_pixels": 3490,
+          "bbox": [
+            1,
+            8,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 17,
+          "opaque_pixels": 4210,
+          "bbox": [
+            1,
+            7,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 18,
+          "opaque_pixels": 3689,
+          "bbox": [
+            3,
+            10,
+            91,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 19,
+          "opaque_pixels": 3804,
+          "bbox": [
+            2,
+            8,
+            92,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 20,
+          "opaque_pixels": 4138,
+          "bbox": [
+            1,
+            3,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 21,
+          "opaque_pixels": 4666,
+          "bbox": [
+            1,
+            3,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 22,
+          "opaque_pixels": 4100,
+          "bbox": [
+            1,
+            3,
+            94,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 23,
+          "opaque_pixels": 4215,
+          "bbox": [
+            1,
+            5,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 24,
+          "opaque_pixels": 4217,
+          "bbox": [
+            1,
+            5,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 25,
+          "opaque_pixels": 4032,
+          "bbox": [
+            1,
+            3,
+            88,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 26,
+          "opaque_pixels": 4479,
+          "bbox": [
+            2,
+            3,
+            92,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 27,
+          "opaque_pixels": 3938,
+          "bbox": [
+            1,
+            23,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 28,
+          "opaque_pixels": 4252,
+          "bbox": [
+            1,
+            3,
+            91,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 29,
+          "opaque_pixels": 4335,
+          "bbox": [
+            1,
+            6,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 30,
+          "opaque_pixels": 3945,
+          "bbox": [
+            1,
+            6,
+            93,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 31,
+          "opaque_pixels": 3776,
+          "bbox": [
+            1,
+            11,
+            93,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 32,
+          "opaque_pixels": 3564,
+          "bbox": [
+            1,
+            28,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 33,
+          "opaque_pixels": 3043,
+          "bbox": [
+            1,
+            40,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 34,
+          "opaque_pixels": 2586,
+          "bbox": [
+            1,
+            49,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 35,
+          "opaque_pixels": 2091,
+          "bbox": [
+            1,
+            61,
+            95,
+            94
+          ],
+          "edge_pixels": 0
+        }
+      ]
+    },
+    {
+      "file": "characters/hg_form_kessel_s2.png",
+      "sha256": "08c37fc5ee882adf2eef835fbb52d3d78db2faa54ace383a4c76528240456d6c",
+      "mode": "RGBA",
+      "size": [
+        128,
+        192
+      ],
+      "cell": [
+        32,
+        48
+      ],
+      "columns": 4,
+      "rows": 4,
+      "visible_colors": 32,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 10079,
+      "palette": [
+        "#1a1c2c",
+        "#20212d",
+        "#292d38",
+        "#31303a",
+        "#343540",
+        "#354041",
+        "#383a44",
+        "#414047",
+        "#475858",
+        "#4b4d54",
+        "#4d3e36",
+        "#555a63",
+        "#599a91",
+        "#5b7b78",
+        "#5d6069",
+        "#61666f",
+        "#62473a",
+        "#645547",
+        "#696c74",
+        "#749e95",
+        "#76b1a3",
+        "#795a44",
+        "#7c6c53",
+        "#87888b",
+        "#957150",
+        "#96ccbb",
+        "#a78b64",
+        "#b1b0b0",
+        "#b9b8b8",
+        "#c3c2c0",
+        "#c4a578",
+        "#dfc999"
+      ],
+      "outline_color_present": true,
+      "frames": [
+        {
+          "frame": 0,
+          "opaque_pixels": 691,
+          "bbox": [
+            1,
+            7,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 1,
+          "opaque_pixels": 681,
+          "bbox": [
+            1,
+            6,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 2,
+          "opaque_pixels": 680,
+          "bbox": [
+            1,
+            4,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 3,
+          "opaque_pixels": 694,
+          "bbox": [
+            1,
+            6,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 4,
+          "opaque_pixels": 565,
+          "bbox": [
+            4,
+            6,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 5,
+          "opaque_pixels": 561,
+          "bbox": [
+            4,
+            5,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 6,
+          "opaque_pixels": 568,
+          "bbox": [
+            4,
+            3,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 7,
+          "opaque_pixels": 562,
+          "bbox": [
+            4,
+            5,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 8,
+          "opaque_pixels": 594,
+          "bbox": [
+            1,
+            5,
+            28,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 9,
+          "opaque_pixels": 576,
+          "bbox": [
+            1,
+            5,
+            28,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 10,
+          "opaque_pixels": 581,
+          "bbox": [
+            1,
+            4,
+            27,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 11,
+          "opaque_pixels": 586,
+          "bbox": [
+            1,
+            5,
+            28,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 12,
+          "opaque_pixels": 686,
+          "bbox": [
+            1,
+            7,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 13,
+          "opaque_pixels": 695,
+          "bbox": [
+            1,
+            6,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 14,
+          "opaque_pixels": 666,
+          "bbox": [
+            1,
+            5,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        },
+        {
+          "frame": 15,
+          "opaque_pixels": 693,
+          "bbox": [
+            1,
+            6,
+            31,
+            47
+          ],
+          "edge_pixels": 0
+        }
+      ]
+    },
+    {
+      "file": "ui/hg_zug_kessel_s2.png",
+      "sha256": "cf1e409b5863e0285e8b0b9b2e546633fef24dbb82ef8800f5bc98348490685b",
+      "mode": "RGBA",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "columns": 1,
+      "rows": 1,
+      "visible_colors": 31,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 530,
+      "palette": [
+        "#141522",
+        "#171824",
+        "#181925",
+        "#181a27",
+        "#1a1c2c",
+        "#1b1c28",
+        "#292832",
+        "#375456",
+        "#3a3e47",
+        "#3a6864",
+        "#3c393e",
+        "#414650",
+        "#433f46",
+        "#4a9284",
+        "#4f3b35",
+        "#545259",
+        "#5a5e67",
+        "#5a8f82",
+        "#61626a",
+        "#63483d",
+        "#649e8e",
+        "#725142",
+        "#745645",
+        "#805a44",
+        "#838488",
+        "#89c8ac",
+        "#94684a",
+        "#9d9b9b",
+        "#ba885a",
+        "#e3b881",
+        "#f2cf9a"
+      ],
+      "outline_color_present": true,
+      "frames": [
+        {
+          "frame": 0,
+          "opaque_pixels": 530,
+          "bbox": [
+            1,
+            1,
+            31,
+            31
+          ],
+          "edge_pixels": 0
+        }
+      ]
+    }
+  ],
+  "comparisons": {
+    "battle_s4_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 88891,
+      "same_position_same_rgba_pixels": 232,
+      "ratio": 0.002609938013972168
+    },
+    "battle_s3_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 128362,
+      "same_position_same_rgba_pixels": 276,
+      "ratio": 0.00215016905314657
+    },
+    "battle_old_s2_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 145637,
+      "same_position_same_rgba_pixels": 276,
+      "ratio": 0.0018951228053310629
+    },
+    "battle_s3_silhouette": {
+      "raw": {
+        "intersection": 2121,
+        "union": 5581,
+        "iou": 0.3800394194588783,
+        "aligned_canvas": [
+          94,
+          91
+        ],
+        "reference_area": 3637,
+        "new_area": 4065
+      },
+      "body_without_detected_shadow": {
+        "intersection": 2314,
+        "union": 5358,
+        "iou": 0.4318775662560657,
+        "aligned_canvas": [
+          94,
+          91
+        ],
+        "reference_area": 3637,
+        "new_area": 4035
+      },
+      "removed_reference_shadow": [],
+      "removed_new_shadow": [
+        {
+          "bbox": [
+            41,
+            92,
+            56,
+            94
+          ],
+          "pixels": 30
+        }
+      ]
+    },
+    "map_s3_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 9880,
+      "same_position_same_rgba_pixels": 92,
+      "ratio": 0.00931174089068826
+    },
+    "map_old_s2_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 13116,
+      "same_position_same_rgba_pixels": 17,
+      "ratio": 0.001296126867947545
+    },
+    "map_s3_silhouette": {
+      "raw": {
+        "intersection": 453,
+        "union": 906,
+        "iou": 0.5,
+        "aligned_canvas": [
+          30,
+          45
+        ],
+        "reference_area": 668,
+        "new_area": 691
+      },
+      "body_without_detected_shadow": {
+        "intersection": 485,
+        "union": 855,
+        "iou": 0.5672514619883041,
+        "aligned_canvas": [
+          30,
+          45
+        ],
+        "reference_area": 668,
+        "new_area": 672
+      },
+      "removed_reference_shadow": [],
+      "removed_new_shadow": [
+        {
+          "bbox": [
+            12,
+            44,
+            21,
+            47
+          ],
+          "pixels": 19
+        }
+      ]
+    },
+    "ui_s3_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 599,
+      "same_position_same_rgba_pixels": 0,
+      "ratio": 0.0
+    },
+    "ui_old_s2_exact_pixels": {
+      "comparable": true,
+      "denominator": "opaque reference pixels",
+      "reference_opaque_pixels": 892,
+      "same_position_same_rgba_pixels": 1,
+      "ratio": 0.0011210762331838565
+    }
+  },
+  "methods": {
+    "silhouette": "Binary alpha masks; crop to occupied bounds; align bottom-center with integer placement; no scaling.",
+    "shadow_exclusion": "Only disconnected lower-center components: y>=85% of cell, height<=max(3,h//24), width>=2*height and <=60% cell, center within20%, area<=12% foreground. Connected/ambiguous parts retained. Raw masks also reported.",
+    "pixel_similarity": "Exact same-position RGBA over opaque reference pixels; RGB of fully transparent pixels ignored.",
+    "movement": "Count of pixels whose normalized RGBA differs from idle frame0; includes changed color or alpha.",
+    "frame_numbering": "Zero-based global indexes; local frames3/4 means global8/9 in attack1."
+  },
+  "visual_review_required": [
+    "Living creature anatomy, motif grown into body",
+    "Style and material consistency",
+    "Right-facing battle poses",
+    "Four distinct map directions with true back view",
+    "Shaded dimensional ranged attack",
+    "Detached falling wings and final prone defeated pose"
+  ],
+  "battle_motion": {
+    "idle": {
+      "difference_from_idle0": [
+        0,
+        3398,
+        4002,
+        3903,
+        2722,
+        2527
+      ],
+      "unique_frames": 6
+    },
+    "attack1": {
+      "difference_from_idle0": [
+        3338,
+        3987,
+        4267,
+        4267,
+        4759,
+        4571
+      ],
+      "unique_frames": 5
+    },
+    "attack2": {
+      "difference_from_idle0": [
+        4013,
+        3895,
+        4723,
+        4936,
+        4755,
+        4041
+      ],
+      "unique_frames": 6
+    },
+    "special": {
+      "difference_from_idle0": [
+        4082,
+        3841,
+        4181,
+        4617,
+        4047,
+        3929
+      ],
+      "unique_frames": 6
+    },
+    "hurt": {
+      "difference_from_idle0": [
+        4303,
+        4358,
+        4947,
+        5857,
+        4554,
+        4085
+      ],
+      "unique_frames": 6
+    },
+    "defeated": {
+      "difference_from_idle0": [
+        3889,
+        4596,
+        6068,
+        6276,
+        6173,
+        5883
+      ],
+      "unique_frames": 6
+    }
+  },
+  "map_motion": {
+    "down": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        655,
+        736,
+        643
+      ]
+    },
+    "left": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        538,
+        610,
+        502
+      ]
+    },
+    "right": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        532,
+        610,
+        430
+      ]
+    },
+    "up": {
+      "unique_frames": 4,
+      "shadow_y44_46_static": true,
+      "shadow_strip_occupied": true,
+      "difference_from_frame0": [
+        0,
+        652,
+        710,
+        641
+      ]
+    }
+  },
+  "reference_files": {
+    "battle/hg_battle_kessel.png": {
+      "sha256": "965a73f2e7461a30b132e19f4f354c5e43416434dd949517fb5bdcf08db265e4",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_kessel_s3.png": {
+      "sha256": "415235ee69bc3aa064631b95a98c1d44d45a7ced53ec5da548d92a0d101767ce",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_kessel_s2.png": {
+      "sha256": "5d4ab28baa0b827aeac2fa6df08e5a390403e9d11552824a8035d08c94e43fa8",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_kessel_s3.png": {
+      "sha256": "240b82f2751702de723c576d409924cbfd521ea03c7a37f6eed27e567413b4fb",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_kessel_s2.png": {
+      "sha256": "812476705463583a77895824b4869f6647df94ee8992009ad30d804661314918",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_kessel_s3.png": {
+      "sha256": "f427db0f7ec62f1511fd0dcf8515d4a0b22d9e9c92007d283d221492bd01e0ea",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_kessel_s2.png": {
+      "sha256": "18de2749af6d8922118737ed2c166e3b8cf8ed688d606e42e34190cd892e4abc",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "manifest-halbgott.json": {
+      "sha256": "b0d7885ef9f521eb0ef99a7063ef51e4c57c748d4c84a8b6ca941ca84e0e49fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    }
+  },
+  "summary": {
+    "checks": 57,
+    "passed": 57,
+    "failed": 0,
+    "all_passed": true,
+    "failed_checks": [],
+    "artistic_review": "not asserted by numeric validation"
+  }
+}

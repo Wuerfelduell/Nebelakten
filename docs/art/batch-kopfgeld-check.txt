@@ -1,0 +1,5 @@
+kopfgeld: 4/4 sheets; 144 required cells; PASS
+battle/enemy_k4s_kg_aschmann.png: 31 colors; 17 poses; motion maxima attack1=1655, attack2=1837, special=1890, defeated=2122
+battle/enemy_k4s_kg_vell.png: 29 colors; 17 poses; motion maxima attack1=1383, attack2=1777, special=1453, defeated=1799
+battle/enemy_k4s_kg_dorn.png: 28 colors; 17 poses; motion maxima attack1=1482, attack2=1830, special=1880, defeated=1983
+battle/enemy_k4s_kg_hollin.png: 27 colors; 17 poses; motion maxima attack1=1799, attack2=1956, special=1798, defeated=2194

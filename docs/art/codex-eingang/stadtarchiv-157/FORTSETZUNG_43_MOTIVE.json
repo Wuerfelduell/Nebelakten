@@ -1,0 +1,911 @@
+{
+  "pack": "Nebelakten Stadtarchiv NB2",
+  "plannedCount": 200,
+  "completed": 157,
+  "missing": 43,
+  "reason": "image_gen usage_limit_reached",
+  "resetAtVienna": "2026-12-01T12:05:53+01:00",
+  "timezone": "Europe/Vienna",
+  "missingByCategory": {
+    "icons": 16,
+    "props": 17,
+    "portraits": 10
+  },
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#6fe0d0",
+    "#496b64",
+    "#334d47",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "instructions": "Generate only the listed 43 missing assets, one built-in image_gen call per asset, transparent_background=true. Preserve all existing PNGs. No PR and no repository changes. Final logical export sizes are in each asset entry; use the provided 32-color palette and binary alpha. Every listed generation_prompt is self-contained.",
+  "assets": [
+    {
+      "index": 85,
+      "id": "nb2_survey_chain_bundle",
+      "name_de": "Messkettenbündel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A compact coil of dark survey chain with elongated oval links and a brass oval handle at each end.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Kette",
+        "Werkzeug"
+      ],
+      "file": "public/sprites/nb2/items/nb2_survey_chain_bundle.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A compact coil of dark survey chain with elongated oval links and a brass oval handle at each end. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 86,
+      "id": "nb2_folding_survey_rule",
+      "name_de": "Klappmaßstab",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A six-section cream folding survey rule arranged in a compact zigzag, tiny dark tick marks without numbers and brass joints.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Mass",
+        "Werkzeug"
+      ],
+      "file": "public/sprites/nb2/items/nb2_folding_survey_rule.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A six-section cream folding survey rule arranged in a compact zigzag, tiny dark tick marks without numbers and brass joints. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 87,
+      "id": "nb2_plane_table_alidade",
+      "name_de": "Kippregel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A short brass survey alidade with a flat ruler base and two upright sighting vanes, one vane pierced by a narrow slot.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Peilung",
+        "Instrument"
+      ],
+      "file": "public/sprites/nb2/items/nb2_plane_table_alidade.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A short brass survey alidade with a flat ruler base and two upright sighting vanes, one vane pierced by a narrow slot. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 88,
+      "id": "nb2_survey_marker_nail",
+      "name_de": "Messpunktnagel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A heavy iron survey nail with a wide circular brass head stamped with a simple crosshair, short tapered shaft.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Markierung",
+        "Metall"
+      ],
+      "file": "public/sprites/nb2/items/nb2_survey_marker_nail.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A heavy iron survey nail with a wide circular brass head stamped with a simple crosshair, short tapered shaft. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 89,
+      "id": "nb2_spirit_level_vial",
+      "name_de": "Libellenröhrchen",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A narrow smoky green glass spirit-level vial enclosed in a tiny brass saddle, one pale central bubble and two dark guide lines.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Neigung",
+        "Glas"
+      ],
+      "file": "public/sprites/nb2/items/nb2_spirit_level_vial.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A narrow smoky green glass spirit-level vial enclosed in a tiny brass saddle, one pale central bubble and two dark guide lines. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 90,
+      "id": "nb2_contour_trace_disk",
+      "name_de": "Höhenkurvenscheibe",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A small circular stiff cream tracing card showing three nested irregular contour loops and one tiny central pinhole, no text.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Karte",
+        "Papier"
+      ],
+      "file": "public/sprites/nb2/items/nb2_contour_trace_disk.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A small circular stiff cream tracing card showing three nested irregular contour loops and one tiny central pinhole, no text. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 91,
+      "id": "nb2_surveyor_sighting_mirror",
+      "name_de": "Peilspiegel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A palm-sized square dark mirror in a hinged brass case, one thin crosshair across the glass and a short folding stand.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Peilung",
+        "Spiegel"
+      ],
+      "file": "public/sprites/nb2/items/nb2_surveyor_sighting_mirror.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A palm-sized square dark mirror in a hinged brass case, one thin crosshair across the glass and a short folding stand. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 92,
+      "id": "nb2_acoustic_earplug_case",
+      "name_de": "Hörschutzdose",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "An open small oval tin holding two pale wax earplugs nestled in dark cloth, worn grey metal exterior.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Akustik",
+        "Schutz",
+        "Behaelter"
+      ],
+      "file": "public/sprites/nb2/items/nb2_acoustic_earplug_case.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: An open small oval tin holding two pale wax earplugs nestled in dark cloth, worn grey metal exterior. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 93,
+      "id": "nb2_metronome_pendulum",
+      "name_de": "Metronompendel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A detached dark steel metronome pendulum with a small sliding brass weight and a narrow triangular mounting end.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Akustik",
+        "Zeit",
+        "Mechanik"
+      ],
+      "file": "public/sprites/nb2/items/nb2_metronome_pendulum.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A detached dark steel metronome pendulum with a small sliding brass weight and a narrow triangular mounting end. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 94,
+      "id": "nb2_vibration_sand_plate",
+      "name_de": "Chladni-Platte",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A small square dark metal plate on a short central stem, a pale sand pattern forming four symmetrical curved lobes.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Akustik",
+        "Schwingung",
+        "Instrument"
+      ],
+      "file": "public/sprites/nb2/items/nb2_vibration_sand_plate.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A small square dark metal plate on a short central stem, a pale sand pattern forming four symmetrical curved lobes. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 95,
+      "id": "nb2_surveyor_chalk_reel",
+      "name_de": "Schlagschnurrolle",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A squat round wooden chalk-line reel with a brass crank and a short dark red cord ending in a little iron hook.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Markierung",
+        "Werkzeug"
+      ],
+      "file": "public/sprites/nb2/items/nb2_surveyor_chalk_reel.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A squat round wooden chalk-line reel with a brass crank and a short dark red cord ending in a little iron hook. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 96,
+      "id": "nb2_geological_strike_compass",
+      "name_de": "Gefügekompass",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A hinged black survey compass open at a right angle, a cream dial below and a small square sighting mirror inside the lid, no digits.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Gestein",
+        "Instrument"
+      ],
+      "file": "public/sprites/nb2/items/nb2_geological_strike_compass.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A hinged black survey compass open at a right angle, a cream dial below and a small square sighting mirror inside the lid, no digits. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 97,
+      "id": "nb2_soundproof_felt_patch",
+      "name_de": "Filzverschluss",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A thick charcoal felt pad with an oval brass fastening plate and two small leather straps, compact folded shape.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Akustik",
+        "Daemmung",
+        "Material"
+      ],
+      "file": "public/sprites/nb2/items/nb2_soundproof_felt_patch.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A thick charcoal felt pad with an oval brass fastening plate and two small leather straps, compact folded shape. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 98,
+      "id": "nb2_pendulum_sample_weight",
+      "name_de": "Pendelgewicht",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A compact polished dark stone pendulum weight shaped like a faceted teardrop, suspended from a short brass chain.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Pendel",
+        "Instrument"
+      ],
+      "file": "public/sprites/nb2/items/nb2_pendulum_sample_weight.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A compact polished dark stone pendulum weight shaped like a faceted teardrop, suspended from a short brass chain. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 99,
+      "id": "nb2_well_depth_reel",
+      "name_de": "Lotleinenhaspel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A tiny open wooden line reel with a short hanging cord and a conical iron sounding weight, side view.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Vermessung",
+        "Tiefe",
+        "Werkzeug"
+      ],
+      "file": "public/sprites/nb2/items/nb2_well_depth_reel.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A tiny open wooden line reel with a short hanging cord and a conical iron sounding weight, side view. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 100,
+      "id": "nb2_resonator_sphere",
+      "name_de": "Resonanzkugel",
+      "category": "icons",
+      "theme_de": "Akustik und Vermessung",
+      "description_en": "A hollow aged brass acoustic resonator sphere with one round open mouth and a short narrow tapered nozzle on the opposite side.",
+      "width": 32,
+      "height": 32,
+      "tags": [
+        "Akustik",
+        "Resonanz",
+        "Instrument"
+      ],
+      "file": "public/sprites/nb2/items/nb2_resonator_sphere.png",
+      "generation_prompt": "Use case: stylized-concept. Create ONE game inventory icon for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: A hollow aged brass acoustic resonator sphere with one round open mouth and a short narrow tapered nozzle on the opposite side. 32 by 32 logical pixel sprite, displayed as exact large integer pixel blocks on a 1024 by 1024 square canvas. Extremely crisp hand-clustered low-resolution pixel art, a strong legible silhouette, minimal detail. The complete icon centered within a 2-logical-pixel transparent margin on EVERY side. Transparent alpha background, no floor, no cast shadow outside silhouette. Muted slate blue, soot black, dull brass, rust, moss green and dusty mauve; maximum 32 colors; deep blue-black #1a1c2c one-logical-pixel outline; highlights from upper left. True hard-edged square pixels, no antialiasing, no blur, no smooth gradients, no text, no labels, no borders, no checkerboard painted into image. Only the specified single object/icon, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 144,
+      "id": "nb2_cracked_resonance_bell",
+      "name_de": "Gesprungene Resonanzglocke",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated medium blackened brass bell with a jagged crack, resting tilted on three pale stone blocks, muted violet residue in the crack; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Akustik",
+        "Okkult",
+        "Ruine"
+      ],
+      "file": "public/sprites/nb2/props/nb2_cracked_resonance_bell.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated medium blackened brass bell with a jagged crack, resting tilted on three pale stone blocks, muted violet residue in the crack; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 145,
+      "id": "nb2_sealed_wall_niche",
+      "name_de": "Versiegelte Mauernische",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated compact fragment of grey brick wall enclosing a shallow arched niche, crossed cream sealing strips and one dark wax seal; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Geheimnis",
+        "Mauer",
+        "Siegel"
+      ],
+      "file": "public/sprites/nb2/props/nb2_sealed_wall_niche.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated compact fragment of grey brick wall enclosing a shallow arched niche, crossed cream sealing strips and one dark wax seal; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 146,
+      "id": "nb2_root_bound_meter",
+      "name_de": "Überwucherter Messapparat",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated old brass pressure meter on a broken short pipe, tightly wrapped in dark moss-green roots, pale dial behind cracked glass; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Natur",
+        "Industrie",
+        "Ruine"
+      ],
+      "file": "public/sprites/nb2/props/nb2_root_bound_meter.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated old brass pressure meter on a broken short pipe, tightly wrapped in dark moss-green roots, pale dial behind cracked glass; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 147,
+      "id": "nb2_burned_correspondence_basket",
+      "name_de": "Verbrannter Briefkorb",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated tipped black wire letter basket containing curled half-burned cream correspondence and grey ash clumps, no flames or smoke; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Nachricht",
+        "Brand",
+        "Beweis"
+      ],
+      "file": "public/sprites/nb2/props/nb2_burned_correspondence_basket.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated tipped black wire letter basket containing curled half-burned cream correspondence and grey ash clumps, no flames or smoke; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 148,
+      "id": "nb2_abandoned_diving_locker",
+      "name_de": "Verlassener Taucherkasten",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated open dark iron storage locker with a tarnished round diving helmet on the lowest shelf and a coiled heavy hose above; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Hafen",
+        "Taucher",
+        "Verlassen"
+      ],
+      "file": "public/sprites/nb2/props/nb2_abandoned_diving_locker.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated open dark iron storage locker with a tarnished round diving helmet on the lowest shelf and a coiled heavy hose above; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 149,
+      "id": "nb2_salt_crystal_instrument",
+      "name_de": "Versalztes Instrument",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated compact brass scientific dial instrument half encrusted with pale angular salt crystals, low iron stand and one exposed black needle; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Salz",
+        "Forschung",
+        "Verlassen"
+      ],
+      "file": "public/sprites/nb2/props/nb2_salt_crystal_instrument.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated compact brass scientific dial instrument half encrusted with pale angular salt crystals, low iron stand and one exposed black needle; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 150,
+      "id": "nb2_moth_eaten_noticeboard",
+      "name_de": "Zerfressenes Anschlagbrett",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated freestanding small weathered noticeboard with tattered blank cream papers, dark moth holes and a slightly crooked wooden frame; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Stadt",
+        "Papier",
+        "Verlassen"
+      ],
+      "file": "public/sprites/nb2/props/nb2_moth_eaten_noticeboard.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated freestanding small weathered noticeboard with tattered blank cream papers, dark moth holes and a slightly crooked wooden frame; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 151,
+      "id": "nb2_hidden_listener_chair",
+      "name_de": "Lauscherstuhl",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated narrow charcoal upholstered chair with a brass listening horn secretly mounted beneath one armrest and a short dark tube winding behind it; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Geheimnis",
+        "Akustik",
+        "Moebel"
+      ],
+      "file": "public/sprites/nb2/props/nb2_hidden_listener_chair.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated narrow charcoal upholstered chair with a brass listening horn secretly mounted beneath one armrest and a short dark tube winding behind it; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 152,
+      "id": "nb2_locked_evidence_cage",
+      "name_de": "Asservatenkäfig",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated small black iron evidence cage on a square wooden foot, containing a wrapped parcel and a broken brass instrument, heavy latch without readable marks; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Ermittlung",
+        "Beweis",
+        "Sperre"
+      ],
+      "file": "public/sprites/nb2/props/nb2_locked_evidence_cage.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated small black iron evidence cage on a square wooden foot, containing a wrapped parcel and a broken brass instrument, heavy latch without readable marks; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 153,
+      "id": "nb2_abandoned_seance_table",
+      "name_de": "Verlassener Séancetisch",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated low round dark wooden table with three empty chairs suggested by only two small stools nearby, a planchette and a cracked smoked-glass disk on top; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Okkult",
+        "Moebel",
+        "Verlassen"
+      ],
+      "file": "public/sprites/nb2/props/nb2_abandoned_seance_table.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated low round dark wooden table with three empty chairs suggested by only two small stools nearby, a planchette and a cracked smoked-glass disk on top; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 154,
+      "id": "nb2_shuttered_message_slot",
+      "name_de": "Verschlossener Depeschenschlitz",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated short brick wall fragment with a narrow brass message slot covered by a thick sliding iron shutter and a dangling broken seal strip; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Nachricht",
+        "Mauer",
+        "Geheimnis"
+      ],
+      "file": "public/sprites/nb2/props/nb2_shuttered_message_slot.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated short brick wall fragment with a narrow brass message slot covered by a thick sliding iron shutter and a dangling broken seal strip; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 155,
+      "id": "nb2_broken_orrery",
+      "name_de": "Zerbrochenes Planetarium",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated fallen brass orrery on a cracked circular wooden base, two bent orbital arms and one detached muted blue sphere resting beside it; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Sternkunde",
+        "Ruine",
+        "Mechanik"
+      ],
+      "file": "public/sprites/nb2/props/nb2_broken_orrery.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated fallen brass orrery on a cracked circular wooden base, two bent orbital arms and one detached muted blue sphere resting beside it; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 156,
+      "id": "nb2_petrified_root_cabinet",
+      "name_de": "Versteinerter Wurzelschrank",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated squat glass-front specimen cabinet with dark wood sides, one pale branching mineralized root inside and tiny brass corner brackets; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Natur",
+        "Forschung",
+        "Geheimnis"
+      ],
+      "file": "public/sprites/nb2/props/nb2_petrified_root_cabinet.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated squat glass-front specimen cabinet with dark wood sides, one pale branching mineralized root inside and tiny brass corner brackets; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 157,
+      "id": "nb2_forgotten_respirator_rack",
+      "name_de": "Vergessene Maskenleiste",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated short weathered wooden wall rack holding three different old cloth-and-leather industrial respirators, muted charcoal and brown, no modern plastic; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Industrie",
+        "Schutz",
+        "Verlassen"
+      ],
+      "file": "public/sprites/nb2/props/nb2_forgotten_respirator_rack.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated short weathered wooden wall rack holding three different old cloth-and-leather industrial respirators, muted charcoal and brown, no modern plastic; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 158,
+      "id": "nb2_spilled_calibration_weights",
+      "name_de": "Verschüttete Eichgewichte",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated overturned small velvet-lined weight case with five visibly different brass calibration weights spilled in a tight cluster, no ground tile; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Vermessung",
+        "Beweis",
+        "Ruine"
+      ],
+      "file": "public/sprites/nb2/props/nb2_spilled_calibration_weights.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated overturned small velvet-lined weight case with five visibly different brass calibration weights spilled in a tight cluster, no ground tile; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 159,
+      "id": "nb2_dormant_coil_device",
+      "name_de": "Stiller Spulenapparat",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated compact Victorian experimental apparatus with two dark copper coils on a walnut base, an ivory ceramic bridge and one faint turquoise crystal inset, unpowered; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Okkult",
+        "Forschung",
+        "Mechanik"
+      ],
+      "file": "public/sprites/nb2/props/nb2_dormant_coil_device.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated compact Victorian experimental apparatus with two dark copper coils on a walnut base, an ivory ceramic bridge and one faint turquoise crystal inset, unpowered; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 160,
+      "id": "nb2_sealed_well_cap",
+      "name_de": "Versiegelter Brunnendeckel",
+      "category": "props",
+      "theme_de": "Verlassene Orte und verborgene Forschung",
+      "description_en": "An isolated circular stone well cap bound by two crossing iron straps, a single lead seal at their crossing and a few damp moss patches; top-down three-quarter view.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "Brunnen",
+        "Siegel",
+        "Geheimnis"
+      ],
+      "file": "public/sprites/nb2/props/nb2_sealed_well_cap.png",
+      "generation_prompt": "Use case: stylized-concept. Asset type: one isolated environment prop sprite for Nebelakten, an original dark Victorian pixel mystery game. SUBJECT: An isolated circular stone well cap bound by two crossing iron straps, a single lead seal at their crossing and a few damp moss patches; top-down three-quarter view. Draw ONLY this single self-contained prop. Style: authentic 64x64 logical pixel art shown enlarged on a square canvas, ideally 1024x1024 with each logical pixel a crisp 16x16 block. Top-down 3/4 perspective. At most 32 muted colors: slate blue, fog grey, soot brown, moss green, rusty red, aged brass, bone ivory; turquoise or violet ONLY for explicitly occult details. Hard 1-logical-pixel dark #1a1c2c outer outline, 2–3 clearly separated shades per material, light from upper-left. Strong readable silhouette and material details at 64px. Complete object centered with at least 2 logical pixels of transparent margin on EVERY side. Real transparent alpha background, no ground plane, no backdrop, no frame, no cast shadow beyond the object, no labels, no letters, no numbers, no watermark. No gradient, no antialiasing, no blur, no photorealism, no vector or 3D render. No extra props or characters; exact subject only. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 191,
+      "id": "nb2_npc_instrument_appraiser",
+      "name_de": "Instrumentenschätzerin",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of a mature Black woman instrument appraiser with close silver curls, small brass spectacles, elegant dark jacket and a sharply evaluative gaze.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Forschung",
+        "Frau"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_instrument_appraiser.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of a mature Black woman instrument appraiser with close silver curls, small brass spectacles, elegant dark jacket and a sharply evaluative gaze. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 192,
+      "id": "nb2_npc_fog_cartographer",
+      "name_de": "Nebelkartograph",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of an older olive-skinned man fog cartographer with a white pointed beard, soft charcoal hood, pale scarf and one weathered brass map clasp.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Nebel",
+        "Mann"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_fog_cartographer.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of an older olive-skinned man fog cartographer with a white pointed beard, soft charcoal hood, pale scarf and one weathered brass map clasp. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 193,
+      "id": "nb2_npc_herb_dyer",
+      "name_de": "Kräuterfärberin",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of a sturdy young adult woman herb dyer with pale skin, dark braid over one shoulder, faded moss-green apron and a tiny rust-colored stain on her cheek.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Kraeuter",
+        "Frau"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_herb_dyer.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of a sturdy young adult woman herb dyer with pale skin, dark braid over one shoulder, faded moss-green apron and a tiny rust-colored stain on her cheek. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 194,
+      "id": "nb2_npc_retired_diver",
+      "name_de": "Ehemaliger Taucher",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of an older man retired diver with light brown skin, close grey curls, weathered face, thick navy wool sweater and a broad brass hose clasp.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Hafen",
+        "Mann"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_retired_diver.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of an older man retired diver with light brown skin, close grey curls, weathered face, thick navy wool sweater and a broad brass hose clasp. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 195,
+      "id": "nb2_npc_archive_medium",
+      "name_de": "Archivmedium",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of an androgynous adult with very pale skin, straight dark chin-length hair, narrow ivory collar, dark plum robe and steady distant grey eyes; subtle gothic mood.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Okkult",
+        "Archiv"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_archive_medium.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of an androgynous adult with very pale skin, straight dark chin-length hair, narrow ivory collar, dark plum robe and steady distant grey eyes; subtle gothic mood. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 196,
+      "id": "nb2_npc_resonance_tester",
+      "name_de": "Resonanzprüferin",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of a young East Asian woman resonance tester with tied-back black hair, a tiny brass ear trumpet held near one shoulder, charcoal coat and concentrated expression.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Akustik",
+        "Frau"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_resonance_tester.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of a young East Asian woman resonance tester with tied-back black hair, a tiny brass ear trumpet held near one shoulder, charcoal coat and concentrated expression. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 197,
+      "id": "nb2_npc_mineral_witness",
+      "name_de": "Mineraliensammler",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of a middle-aged South Asian man mineral collector with full dark beard, dusty rust scarf, cracked leather shoulder strap and earnest deep-set eyes.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Gestein",
+        "Mann"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_mineral_witness.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of a middle-aged South Asian man mineral collector with full dark beard, dusty rust scarf, cracked leather shoulder strap and earnest deep-set eyes. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 198,
+      "id": "nb2_npc_disgraced_lecturer",
+      "name_de": "Entlassene Dozentin",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of an older fair-skinned woman dismissed lecturer with severe silver bob, round dark spectacles, threadbare formal black coat and stubborn lifted chin.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Forschung",
+        "Frau"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_disgraced_lecturer.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of an older fair-skinned woman dismissed lecturer with severe silver bob, round dark spectacles, threadbare formal black coat and stubborn lifted chin. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 199,
+      "id": "nb2_npc_night_ferryman",
+      "name_de": "Nachtfährmann",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of a tall lean Black man night ferryman with grey temples, dark broad-brim felt hat, heavy oilskin collar and quiet watchful eyes.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Hafen",
+        "Mann"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_night_ferryman.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of a tall lean Black man night ferryman with grey temples, dark broad-brim felt hat, heavy oilskin collar and quiet watchful eyes. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    },
+    {
+      "index": 200,
+      "id": "nb2_npc_cipher_performer",
+      "name_de": "Chiffrenkünstlerin",
+      "category": "portraits",
+      "theme_de": "Forschung und Randfiguren",
+      "description_en": "Head-and-shoulders portrait of a young adult brown-skinned woman cipher performer with dark pinned curls, a single ivory geometric earring, faded plum velvet collar and an ambiguous slight smile.",
+      "width": 64,
+      "height": 64,
+      "tags": [
+        "NPC",
+        "Chiffre",
+        "Frau"
+      ],
+      "file": "public/sprites/nb2/portraits/nb2_npc_cipher_performer.png",
+      "generation_prompt": "Use case: stylized-concept. Make ONE static dialogue portrait for Nebelakten, a gloomy Victorian occult mystery RPG. Subject: Head-and-shoulders portrait of a young adult brown-skinned woman cipher performer with dark pinned curls, a single ivory geometric earring, faded plum velvet collar and an ambiguous slight smile. Render as authentic hand-clustered 64x64 logical pixel art enlarged with perfectly square integer pixel blocks on a 1024x1024 square. Single head-and-shoulders bust, centered, complete hair or hat and shoulders entirely inside canvas with two logical pixels transparent padding on EVERY side; three-quarter view. True transparent alpha background, NO panel, frame, circle, backdrop, scene or floor. Maximum 32 muted colors: slate blue, soot, dusty moss, rust, dull brass, bone, natural varied muted skin tones. Deep blue-black #1a1c2c one-logical-pixel contour; light from upper left. Strong readable facial silhouette and distinct age/occupation. Crisp hard pixels, flat color clusters, no antialiasing, no blur, no smooth gradients, no realistic painting, no text, no watermark. One person only, not a sheet. Export palette (32 opaque colors plus transparent alpha): #1a1c2c, #252b38, #303b49, #d0a050, #e8b860, #92745a, #58433c, #2d2629, #715648, #886332, #686850, #494b3a, #b3946e, #cfb18a, #f0ce80, #8b8870, #425360, #e0c9a1, #a8b4c0, #586c78, #71858b, #95a5a5, #eee2c5, #893e4e, #6fe0d0, #496b64, #334d47, #493d59, #665572, #877595, #835140, #a66c4d. Favor a small suitable subset for this asset; do not use every palette color. Keep alpha genuinely transparent outside the silhouette.",
+      "generation_options": {
+        "transparent_background": true
+      }
+    }
+  ]
+}

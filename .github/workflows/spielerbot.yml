@@ -1,0 +1,51 @@
+name: Ehrlicher Spieler-Bot
+on:
+  workflow_dispatch:
+    inputs:
+      profil:
+        description: Kampfprofil
+        type: choice
+        options: [normal, geuebt]
+        default: normal
+      seed:
+        description: Startwert für Entscheidungen und Timing
+        default: '1'
+      bis:
+        description: Spielziel
+        type: choice
+        options: [fall1, kapitel3_done]
+        default: kapitel3_done
+  schedule:
+    - cron: '41 2 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Mit der Tastatur spielen
+        env:
+          PROFIL: ${{ inputs.profil || 'normal' }}
+          SEED: ${{ inputs.seed || '1' }}
+          BIS: ${{ inputs.bis || 'kapitel3_done' }}
+        run: npm run spielerbot -- --profil "$PROFIL" --seed "$SEED" --bis "$BIS"
+      - name: Bericht anzeigen
+        if: always()
+        run: if test -f spielerbot-ergebnis/bericht.md; then cat spielerbot-ergebnis/bericht.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spielerbot-ergebnis
+          path: spielerbot-ergebnis/
+          retention-days: 14

@@ -1,0 +1,321 @@
+{
+  "batch": "el-gestalt1-sq_uhr",
+  "pathway": "sq_uhr",
+  "scope": "Exported pixels and only the named repository image references at commit 3deb2a5e09a67980e0ebcc4230a2e91a928605cd.",
+  "technicalPassed": true,
+  "comparativeChecksPassed": false,
+  "overallPassed": false,
+  "assets": [
+    {
+      "file": "public/sprites/battle/hg_battle_sq_uhr_s1.png",
+      "width": 576,
+      "height": 576,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "visibleColorCount": 20,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "ca145e750239f9b6b13d8aef7dd941ab1664b58cc3051a36d159ff30196f4aa0",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "movementVsIdle0": {
+        "attack1": {
+          "changedPixels": [
+            0,
+            3228,
+            4069,
+            4069,
+            4104,
+            2565
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "attack2": {
+          "changedPixels": [
+            0,
+            2938,
+            3836,
+            3829,
+            2829,
+            288
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "special": {
+          "changedPixels": [
+            930,
+            2085,
+            4308,
+            4308,
+            1401,
+            1416
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "defeated": {
+          "changedPixels": [
+            556,
+            2838,
+            3469,
+            3735,
+            3862,
+            4366
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        }
+      },
+      "attack1Frames3And4Identical": true,
+      "idleFootlines": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "idleFootlineStable": true,
+      "idleOpaqueArea": 4583,
+      "idleBoundingBox": [
+        15,
+        1,
+        82,
+        95
+      ]
+    },
+    {
+      "file": "public/sprites/characters/hg_form_sq_uhr_s1.png",
+      "width": 128,
+      "height": 192,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "visibleColorCount": 18,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "07b08d1527585cf5aee348be566dc7494ee4a6f4dbd1ebf424c84bf95bd46305",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "footlines": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "feetAtY46": true,
+      "frontDifferentFromBack": true
+    },
+    {
+      "file": "public/sprites/ui/hg_zug_sq_uhr_s1.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "visibleColorCount": 16,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "cff83c42bff153acc4e51337702034ffa861f13837131838b020f8babdb12909",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true
+    }
+  ],
+  "references": [
+    {
+      "file": "public/sprites/battle/hg_battle_sq_uhr_s3.png",
+      "kind": "seq3",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 3239,
+      "newIdleArea": 4583,
+      "bottomCenteredSilhouetteIoU": 0.6302626094205919,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 1.4149428836060514,
+      "silhouetteIoUBelow045": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.04749010622786919,
+        0.03914664457332229,
+        0.04542651593011305,
+        0.04316546762589928,
+        0.04554995801847187,
+        0.045747556664587234,
+        0.041463414634146344,
+        0.04779336994102095,
+        0.04089657884388517,
+        0.04089657884388517,
+        0.039716039907904836,
+        0.04656319290465632,
+        0.047068052559325356,
+        0.038810581193280555,
+        0.030115146147032774,
+        0.032970949919800395,
+        0.03975993998499625,
+        0.04364915184112536,
+        0.04517012123582323,
+        0.043453070683661645,
+        0.009253671293502314,
+        0.010980543247929108,
+        0.03876357560568087,
+        0.04189403274071466,
+        0.03651743346399835,
+        0.03815764116400077,
+        0.03467355219476208,
+        0.030600461893764433,
+        0.038894575230296824,
+        0.041475614839516464,
+        0.04397463002114165,
+        0.04155900086132644,
+        0.047739399045212016,
+        0.052315093205051115,
+        0.04538291837377876,
+        0.031492248062015504
+      ],
+      "maxSamePositionColorSimilarity": 0.052315093205051115,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_battle_sq_uhr.png",
+      "kind": "seq4",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 2132,
+      "newIdleArea": 4583,
+      "bottomCenteredSilhouetteIoU": 0.45883119704540515,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 2.149624765478424,
+      "newAreaAtLeast115Percent": true,
+      "samePositionColorSimilarityPerFrame": [
+        0.023286180631120784,
+        0.02659110723626853,
+        0.029418126757516764,
+        0.02591792656587473,
+        0.025005435964340073,
+        0.025228360156589823,
+        0.021505376344086023,
+        0.02175805047867711,
+        0.02399150743099788,
+        0.01310641627543036,
+        0.017411491584445733,
+        0.02841880341880342,
+        0.024463519313304722,
+        0.024624101111353235,
+        0.02123397435897436,
+        0.011750475203041299,
+        0.013513513513513514,
+        0.02101464657185311,
+        0.02353912863927318,
+        0.023943054357204487,
+        0.011336515513126491,
+        0.007388718688051901,
+        0.010550996483001172,
+        0.017550208069477113,
+        0.027103209019947963,
+        0.026517641902257288,
+        0.016673792218896963,
+        0.015350877192982455,
+        0.01282051282051282,
+        0.01841421143847487,
+        0.024672149366525894,
+        0.00228675966155957,
+        0.015095502156500308,
+        0.016943409013893594,
+        0.01995645863570392,
+        0.012665515256188831
+      ],
+      "maxSamePositionColorSimilarity": 0.029418126757516764,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_form_sq_uhr_still.png",
+      "kind": "human_still",
+      "status": "REQUIRES_VISUAL_REVIEW",
+      "reason": "Human poses are independently drawn. Matching the supplied human still form is not asserted."
+    }
+  ],
+  "manualReviewRequired": [
+    "Material/style match to named repository templates",
+    "Crown and halo read as grown anatomy, not a separate frame",
+    "Calm perfected creature identity and four map directions",
+    "Special frames 3/4 human; defeated final frame kneeling human",
+    "Human still-form resemblance"
+  ],
+  "deviations": [
+    "Final assets were constructed frame by frame at native pixel resolution with Pillow, not rendered frame by frame by the image model.",
+    "The image-model attempts were not used as final sprites because their grids/designs did not meet the EL brief.",
+    "Reference geometry and pixel similarity are measured when the named files are present. Visual/material matching and human still-form resemblance are not approved.",
+    "Map IoU is not asserted: the EL brief names battle references, not a preceding map sheet."
+  ],
+  "notes": [
+    "No game source, integration, or docs/art/README.md changed.",
+    "No automatic merging.",
+    "32-color global palette; transparent pixels canonical RGBA (0,0,0,0).",
+    "Seq-4 clearly-larger area threshold is explicitly interpreted as 1.15x."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "batch": "figuren-eigen2",
+ "palette": "manifest-figuren_nachzuegler.json",
+ "erzeugt": "python3 tools/art/figuren/figuren2.py",
+ "layout": "64x128, Reihen unten/links/rechts/oben, je 4 Schritte (Stand, Schritt, Stand, Schritt), Fußlinie y=30",
+ "assets": [
+  {
+   "id": "fig_cwz_sammlerin",
+   "npc": "cwz_sammlerin",
+   "name": "Sammlerin Margit Asch",
+   "stadt": "Calderwick",
+   "aussehen": "grauer Haarknoten, langer weinroter Mantel, Sammelsack über der Schulter",
+   "file": "characters/fig_cwz_sammlerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "00ce412c1f8558e0e598affe89b3d107d88703c5aff0d5df4d64a09cdf0dbe45"
+  },
+  {
+   "id": "fig_cwz_tuersteherin",
+   "npc": "cwz_tuersteherin",
+   "name": "Lene Riegel",
+   "stadt": "Calderwick",
+   "aussehen": "breit, Melone, violettgrauer Mantel, Schlüsselbund am Gürtel",
+   "file": "characters/fig_cwz_tuersteherin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "abcf3a1b7d8e95e96c3f51954d28f548508e4716f723097aa41d627a00d27a35"
+  },
+  {
+   "id": "fig_cwz_waffenwart",
+   "npc": "cwz_waffenwart",
+   "name": "Waffenwartin Hedda Kling",
+   "stadt": "Calderwick",
+   "aussehen": "kurzes rotes Haar, Lederschürze über dunkler Jacke, Degen mit Messingkorb",
+   "file": "characters/fig_cwz_waffenwart_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "414dd14b3d4ec90a56e94890fbc3028648ad1d71dabb5106e11a84629dc183fa"
+  },
+  {
+   "id": "fig_cwz_letternfrau",
+   "npc": "cwz_letternfrau",
+   "name": "Letternfrau Ilse Zeile",
+   "stadt": "Calderwick",
+   "aussehen": "langes braunes Haar, beiges Kleid, Kette aus Amuletten, Setzkasten vor dem Bauch",
+   "file": "characters/fig_cwz_letternfrau_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "843b87ea55980ac277c90661b3e00aed2e03fdc901b10355c0ecc3899befdc15"
+  },
+  {
+   "id": "fig_ds_waffenhaendlerin",
+   "npc": "ds_waffenhaendlerin",
+   "name": "Waffenhändlerin Greta Hask",
+   "stadt": "Dunscar",
+   "aussehen": "schwarzer Knoten, blaugrauer Mantel, Bündel aus Stockdegen unter dem Arm",
+   "file": "characters/fig_ds_waffenhaendlerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "7ae33cb89825dcf258729cd9c8848b60a8e8366893b724eb077c6604faa06908"
+  },
+  {
+   "id": "fig_ds_kleiderhaendlerin",
+   "npc": "ds_kleiderhaendlerin",
+   "name": "Kleiderhändlerin Wilma Rook",
+   "stadt": "Dunscar",
+   "aussehen": "Federhut, olivgrünes Kleid, weißer Kragen, Hutschachtel in der Hand",
+   "file": "characters/fig_ds_kleiderhaendlerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "3a60b86f8a0bf369701deddbfa1769cc299c6292720d630cefa787ade168f179"
+  },
+  {
+   "id": "fig_ds_kraeuterfrau",
+   "npc": "ds_kraeuterfrau",
+   "name": "Kräuterhändlerin Hester Wynn",
+   "stadt": "Dunscar",
+   "aussehen": "Kapuzentuch, braunes Kleid, grüne Schürze, Kräuterkorb und Kräuterbund",
+   "file": "characters/fig_ds_kraeuterfrau_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "92d062069bebcbfb0c15af9725a898c5b0c7440094f4f8a605f91d394121fe67"
+  },
+  {
+   "id": "fig_dsa_apothekerin",
+   "npc": "dsa_apothekerin",
+   "name": "Apothekerin Edda Kalb",
+   "stadt": "Dunscar",
+   "aussehen": "grauer Knoten, heller Kittel, Brille, Arzneiflasche",
+   "file": "characters/fig_dsa_apothekerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "3b078b05e237cde5db6b3ee2c6461573e9da8da434c4f68667fc3d5fd47f05cf"
+  },
+  {
+   "id": "fig_dsg_naeherin",
+   "npc": "dsg_naeherin",
+   "name": "Näherin Lene Faden",
+   "stadt": "Dunscar",
+   "aussehen": "langes schwarzes Haar, schieferblaues Reisekleid, roter Schal, Reisetasche",
+   "file": "characters/fig_dsg_naeherin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "80b0e711f9690832417e547350c69da037b195eb3b338e270428f8c03d0476ae"
+  },
+  {
+   "id": "fig_dsg_heizer",
+   "npc": "dsg_heizer",
+   "name": "Heizer Bodo Ruß",
+   "stadt": "Dunscar",
+   "aussehen": "kahl, breit, nackte Unterarme, rußiges Unterhemd, rotes Halstuch, Kohlenschaufel",
+   "file": "characters/fig_dsg_heizer_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "6d9823715d8bdb915fbba18ce539945cd85dcc0c2e2eb8032bce0efac6896069"
+  }
+ ]
+}

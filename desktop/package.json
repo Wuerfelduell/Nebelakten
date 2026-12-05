@@ -1,0 +1,67 @@
+{
+  "name": "nebelakten-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows-Fassung von Nebelakten für Steam",
+  "author": "Wuerfelduell",
+  "main": "main.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "node scripts/bauen.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "rauchtest": "node scripts/rauchtest.mjs",
+    "abnahme": "node scripts/abnahme.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "optionalDependencies": {
+    "steamworks.js": "0.4.0"
+  },
+  "overrides": {
+    "tar": "8.1.2"
+  },
+  "build": {
+    "appId": "de.wuerfelduell.nebelakten",
+    "productName": "Nebelakten",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "app/**",
+      "steam.config.json",
+      "steam-erfolge.json",
+      "build/icon.ico"
+    ],
+    "asarUnpack": [
+      "node_modules/steamworks.js/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "node_modules/steamworks.js/dist/win64/steam_api64.dll",
+        "to": "steam_api64.dll"
+      }
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    }
+  }
+}

@@ -1,0 +1,2334 @@
+{
+  "version": 1,
+  "batch": "seq31b",
+  "codex": "DC2",
+  "status": "exported; runtime integration pending",
+  "assetCount": 43,
+  "countNote": "1 tileset + 1 props + 10 backgrounds + 20 sequence cards + 11 credits = 43, not the 42 stated in the brief.",
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#6fe0d0",
+    "#496b64",
+    "#334d47",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "paletteSource": "manifest-fasserin.json",
+  "gridNote": "Tiles and prop region origins use 16px grid. Scene cards use native 1px raster; 135/270px heights are intentionally not multiples of 16.",
+  "paths": {
+    "laterne": {
+      "mapId": "vm_register_laterne",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Lampenkammer mit zehn Lampen",
+      "sequence3Name": "Aschenprotokollant",
+      "sequence1Name": "Das unbequeme Licht",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_laterne_1",
+        "vmr_laterne_2",
+        "vmr_laterne_3",
+        "vmr_laterne_4"
+      ],
+      "background": "battle/bg_vm_register_laterne.png",
+      "sequence3": "ui/hg_seq3_laterne.png",
+      "sequence1": "ui/hg_seq1_laterne.png",
+      "credits": "sequences/abspann_laterne.png",
+      "formReference": "characters/hg_form_laterne.png"
+    },
+    "faden": {
+      "mapId": "vm_register_faden",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Netzboden über Wasser",
+      "sequence3Name": "Bruchhefter",
+      "sequence1Name": "Der offene Zusammenhang",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_faden_1",
+        "vmr_faden_2",
+        "vmr_faden_3",
+        "vmr_faden_4"
+      ],
+      "background": "battle/bg_vm_register_faden.png",
+      "sequence3": "ui/hg_seq3_faden.png",
+      "sequence1": "ui/hg_seq1_faden.png",
+      "credits": "sequences/abspann_faden.png",
+      "formReference": "characters/hg_form_faden.png"
+    },
+    "maske": {
+      "mapId": "vm_register_maske",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Garderobe mit leeren Masken",
+      "sequence3Name": "Rollenverwahrer",
+      "sequence1Name": "Das unvermietete Gesicht",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_maske_1",
+        "vmr_maske_2",
+        "vmr_maske_3",
+        "vmr_maske_4"
+      ],
+      "background": "battle/bg_vm_register_maske.png",
+      "sequence3": "ui/hg_seq3_maske.png",
+      "sequence1": "ui/hg_seq1_maske.png",
+      "credits": "sequences/abspann_maske.png",
+      "formReference": "characters/hg_form_maske.png"
+    },
+    "echo": {
+      "mapId": "vm_register_echo",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Glockenraum ohne Klöppel",
+      "sequence3Name": "Nachrufgefäß",
+      "sequence1Name": "Die letzte Zuhörstelle",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_echo_1",
+        "vmr_echo_2",
+        "vmr_echo_3",
+        "vmr_echo_4"
+      ],
+      "background": "battle/bg_vm_register_echo.png",
+      "sequence3": "ui/hg_seq3_echo.png",
+      "sequence1": "ui/hg_seq1_echo.png",
+      "credits": "sequences/abspann_echo.png",
+      "formReference": "characters/hg_form_echo.png"
+    },
+    "kessel": {
+      "mapId": "vm_register_kessel",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Siedeküche mit klaren Kesseln",
+      "sequence3Name": "Kreislaufgefäß",
+      "sequence1Name": "Der unverlorene Rest",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_kessel_1",
+        "vmr_kessel_2",
+        "vmr_kessel_3",
+        "vmr_kessel_4"
+      ],
+      "background": "battle/bg_vm_register_kessel.png",
+      "sequence3": "ui/hg_seq3_kessel.png",
+      "sequence1": "ui/hg_seq1_kessel.png",
+      "credits": "sequences/abspann_kessel.png",
+      "formReference": "characters/hg_form_kessel.png"
+    },
+    "eisen": {
+      "mapId": "vm_register_eisen",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Brückenlager unter der Straße",
+      "sequence3Name": "Gegenlast",
+      "sequence1Name": "Die bleibende Stütze",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_eisen_1",
+        "vmr_eisen_2",
+        "vmr_eisen_3",
+        "vmr_eisen_4"
+      ],
+      "background": "battle/bg_vm_register_eisen.png",
+      "sequence3": "ui/hg_seq3_eisen.png",
+      "sequence1": "ui/hg_seq1_eisen.png",
+      "credits": "sequences/abspann_eisen.png",
+      "formReference": "characters/hg_form_eisen.png"
+    },
+    "schluessel": {
+      "mapId": "vm_register_schluessel",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Türenflur mit offenen Türen",
+      "sequence3Name": "Riegelabwesenheit",
+      "sequence1Name": "Die unverwehrte Tür",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_schluessel_1",
+        "vmr_schluessel_2",
+        "vmr_schluessel_3",
+        "vmr_schluessel_4"
+      ],
+      "background": "battle/bg_vm_register_schluessel.png",
+      "sequence3": "ui/hg_seq3_schluessel.png",
+      "sequence1": "ui/hg_seq1_schluessel.png",
+      "credits": "sequences/abspann_schluessel.png",
+      "formReference": "characters/hg_form_schluessel.png"
+    },
+    "sq_waage": {
+      "mapId": "vm_register_sq_waage",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Zollwaage-Halle",
+      "sequence3Name": "Saldenhüter",
+      "sequence1Name": "Die quittierte Last",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_sq_waage_1",
+        "vmr_sq_waage_2",
+        "vmr_sq_waage_3",
+        "vmr_sq_waage_4"
+      ],
+      "background": "battle/bg_vm_register_sq_waage.png",
+      "sequence3": "ui/hg_seq3_sq_waage.png",
+      "sequence1": "ui/hg_seq1_sq_waage.png",
+      "credits": "sequences/abspann_sq_waage.png",
+      "formReference": "characters/hg_form_sq_waage.png"
+    },
+    "sq_moor": {
+      "mapId": "vm_register_sq_moor",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Torfkammer im Keller",
+      "sequence3Name": "Namensediment",
+      "sequence1Name": "Das erinnerte Fehlende",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_sq_moor_1",
+        "vmr_sq_moor_2",
+        "vmr_sq_moor_3",
+        "vmr_sq_moor_4"
+      ],
+      "background": "battle/bg_vm_register_sq_moor.png",
+      "sequence3": "ui/hg_seq3_sq_moor.png",
+      "sequence1": "ui/hg_seq1_sq_moor.png",
+      "credits": "sequences/abspann_sq_moor.png",
+      "formReference": "characters/hg_form_sq_moor.png"
+    },
+    "sq_uhr": {
+      "mapId": "vm_register_sq_uhr",
+      "mapTiles": [
+        24,
+        16
+      ],
+      "room": "Pegeluhr-Werk",
+      "sequence3Name": "Fristlauscher",
+      "sequence1Name": "Die gewährte Minute",
+      "tileset": "tilesets/vm_register.png",
+      "props": [
+        "vmr_sq_uhr_1",
+        "vmr_sq_uhr_2",
+        "vmr_sq_uhr_3",
+        "vmr_sq_uhr_4"
+      ],
+      "background": "battle/bg_vm_register_sq_uhr.png",
+      "sequence3": "ui/hg_seq3_sq_uhr.png",
+      "sequence1": "ui/hg_seq1_sq_uhr.png",
+      "credits": "sequences/abspann_sq_uhr.png",
+      "formReference": "characters/hg_form_sq_uhr.png"
+    }
+  },
+  "assets": [
+    {
+      "id": "vm_register",
+      "file": "tilesets/vm_register.png",
+      "width": 256,
+      "height": 256,
+      "kind": "tileset",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 16,
+      "rows": 16,
+      "cells": [
+        {
+          "id": "vmr_tile_wet_stone",
+          "frame": 0,
+          "column": 0,
+          "row": 0,
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_flagstone",
+          "frame": 1,
+          "column": 1,
+          "row": 0,
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_pale_stone",
+          "frame": 2,
+          "column": 2,
+          "row": 0,
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_water_edge",
+          "frame": 3,
+          "column": 3,
+          "row": 0,
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_wall",
+          "frame": 4,
+          "column": 4,
+          "row": 0,
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_wall_top",
+          "frame": 5,
+          "column": 5,
+          "row": 0,
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_plinth",
+          "frame": 6,
+          "column": 6,
+          "row": 0,
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_plinth_end",
+          "frame": 7,
+          "column": 7,
+          "row": 0,
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_outer_nw",
+          "frame": 8,
+          "column": 8,
+          "row": 0,
+          "x": 128,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_outer_ne",
+          "frame": 9,
+          "column": 9,
+          "row": 0,
+          "x": 144,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_outer_sw",
+          "frame": 10,
+          "column": 10,
+          "row": 0,
+          "x": 160,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_outer_se",
+          "frame": 11,
+          "column": 11,
+          "row": 0,
+          "x": 176,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_inner_nw",
+          "frame": 12,
+          "column": 12,
+          "row": 0,
+          "x": 192,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_inner_ne",
+          "frame": 13,
+          "column": 13,
+          "row": 0,
+          "x": 208,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_inner_sw",
+          "frame": 14,
+          "column": 14,
+          "row": 0,
+          "x": 224,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_inner_se",
+          "frame": 15,
+          "column": 15,
+          "row": 0,
+          "x": 240,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_shelf_empty",
+          "frame": 16,
+          "column": 0,
+          "row": 1,
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_shelf_full",
+          "frame": 17,
+          "column": 1,
+          "row": 1,
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_shelf_end_left",
+          "frame": 18,
+          "column": 2,
+          "row": 1,
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_shelf_end_right",
+          "frame": 19,
+          "column": 3,
+          "row": 1,
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_waterline_a",
+          "frame": 20,
+          "column": 4,
+          "row": 1,
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_waterline_b",
+          "frame": 21,
+          "column": 5,
+          "row": 1,
+          "x": 80,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_door",
+          "frame": 22,
+          "column": 6,
+          "row": 1,
+          "x": 96,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_window_slit",
+          "frame": 23,
+          "column": 7,
+          "row": 1,
+          "x": 112,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_stair_top",
+          "frame": 24,
+          "column": 8,
+          "row": 1,
+          "x": 128,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_stair_middle",
+          "frame": 25,
+          "column": 9,
+          "row": 1,
+          "x": 144,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_stair_bottom",
+          "frame": 26,
+          "column": 10,
+          "row": 1,
+          "x": 160,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_stair_landing",
+          "frame": 27,
+          "column": 11,
+          "row": 1,
+          "x": 176,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_light_a",
+          "frame": 28,
+          "column": 12,
+          "row": 1,
+          "x": 192,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_light_b",
+          "frame": 29,
+          "column": 13,
+          "row": 1,
+          "x": 208,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_threshold",
+          "frame": 30,
+          "column": 14,
+          "row": 1,
+          "x": 224,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "id": "vmr_tile_drain",
+          "frame": 31,
+          "column": 15,
+          "row": 1,
+          "x": 240,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "emptyFrames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "animations": {
+        "waterline": {
+          "frames": [
+            20,
+            21
+          ],
+          "frameRate": 2,
+          "repeat": -1
+        },
+        "light": {
+          "frames": [
+            28,
+            29
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      },
+      "lightPatchMode": "opaque light on matching stone; both frames are complete 16px tiles"
+    },
+    {
+      "id": "vm_register_props",
+      "file": "props/vm_register_props.png",
+      "width": 256,
+      "height": 128,
+      "kind": "props",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 16,
+      "rows": 8,
+      "regions": {
+        "vmr_laterne_1": {
+          "path": "laterne",
+          "description": "Hakenlampe",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            0,
+            1
+          ]
+        },
+        "vmr_laterne_2": {
+          "path": "laterne",
+          "description": "Standlampe",
+          "x": 32,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            2,
+            3
+          ]
+        },
+        "vmr_laterne_3": {
+          "path": "laterne",
+          "description": "Leerer Lampenhaken",
+          "x": 64,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            4,
+            5
+          ]
+        },
+        "vmr_laterne_4": {
+          "path": "laterne",
+          "description": "Ölkanne",
+          "x": 96,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            6,
+            7
+          ]
+        },
+        "vmr_faden_1": {
+          "path": "faden",
+          "description": "Netzpflock",
+          "x": 128,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            8,
+            9
+          ]
+        },
+        "vmr_faden_2": {
+          "path": "faden",
+          "description": "Seilrolle",
+          "x": 160,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            10,
+            11
+          ]
+        },
+        "vmr_faden_3": {
+          "path": "faden",
+          "description": "Offenes Netzstück",
+          "x": 192,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            12,
+            13
+          ]
+        },
+        "vmr_faden_4": {
+          "path": "faden",
+          "description": "Klampe",
+          "x": 224,
+          "y": 0,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            14,
+            15
+          ]
+        },
+        "vmr_maske_1": {
+          "path": "maske",
+          "description": "Maske am Bügel",
+          "x": 0,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            16,
+            17
+          ]
+        },
+        "vmr_maske_2": {
+          "path": "maske",
+          "description": "Kleiderbügel",
+          "x": 32,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            18,
+            19
+          ]
+        },
+        "vmr_maske_3": {
+          "path": "maske",
+          "description": "Leeres Maskenpaar",
+          "x": 64,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            20,
+            21
+          ]
+        },
+        "vmr_maske_4": {
+          "path": "maske",
+          "description": "Maskenständer",
+          "x": 96,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            22,
+            23
+          ]
+        },
+        "vmr_echo_1": {
+          "path": "echo",
+          "description": "Glocke ohne Klöppel",
+          "x": 128,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            24,
+            25
+          ]
+        },
+        "vmr_echo_2": {
+          "path": "echo",
+          "description": "Kleine Glocke ohne Klöppel",
+          "x": 160,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            26,
+            27
+          ]
+        },
+        "vmr_echo_3": {
+          "path": "echo",
+          "description": "Glockenjoch",
+          "x": 192,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            28,
+            29
+          ]
+        },
+        "vmr_echo_4": {
+          "path": "echo",
+          "description": "Leerer Glockenhaken",
+          "x": 224,
+          "y": 16,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            30,
+            31
+          ]
+        },
+        "vmr_kessel_1": {
+          "path": "kessel",
+          "description": "Klarer Glaskessel",
+          "x": 0,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            32,
+            33
+          ]
+        },
+        "vmr_kessel_2": {
+          "path": "kessel",
+          "description": "Glasflasche",
+          "x": 32,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            34,
+            35
+          ]
+        },
+        "vmr_kessel_3": {
+          "path": "kessel",
+          "description": "Kesselständer",
+          "x": 64,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            36,
+            37
+          ]
+        },
+        "vmr_kessel_4": {
+          "path": "kessel",
+          "description": "Messinghahn",
+          "x": 96,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            38,
+            39
+          ]
+        },
+        "vmr_eisen_1": {
+          "path": "eisen",
+          "description": "Brückenlager",
+          "x": 128,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            40,
+            41
+          ]
+        },
+        "vmr_eisen_2": {
+          "path": "eisen",
+          "description": "Diagonalstrebe",
+          "x": 160,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            42,
+            43
+          ]
+        },
+        "vmr_eisen_3": {
+          "path": "eisen",
+          "description": "Stahlträger",
+          "x": 192,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            44,
+            45
+          ]
+        },
+        "vmr_eisen_4": {
+          "path": "eisen",
+          "description": "Nietplatte",
+          "x": 224,
+          "y": 32,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            46,
+            47
+          ]
+        },
+        "vmr_schluessel_1": {
+          "path": "schluessel",
+          "description": "Offenes Holztürblatt",
+          "x": 0,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            48,
+            49
+          ]
+        },
+        "vmr_schluessel_2": {
+          "path": "schluessel",
+          "description": "Offenes Eisentürblatt",
+          "x": 32,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            50,
+            51
+          ]
+        },
+        "vmr_schluessel_3": {
+          "path": "schluessel",
+          "description": "Türscharnier",
+          "x": 64,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            52,
+            53
+          ]
+        },
+        "vmr_schluessel_4": {
+          "path": "schluessel",
+          "description": "Türgriff",
+          "x": 96,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            54,
+            55
+          ]
+        },
+        "vmr_sq_waage_1": {
+          "path": "sq_waage",
+          "description": "Zollwaage",
+          "x": 128,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            56,
+            57
+          ]
+        },
+        "vmr_sq_waage_2": {
+          "path": "sq_waage",
+          "description": "Zylindergewicht",
+          "x": 160,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            58,
+            59
+          ]
+        },
+        "vmr_sq_waage_3": {
+          "path": "sq_waage",
+          "description": "Gewichtssatz",
+          "x": 192,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            60,
+            61
+          ]
+        },
+        "vmr_sq_waage_4": {
+          "path": "sq_waage",
+          "description": "Leere Waagschale",
+          "x": 224,
+          "y": 48,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            62,
+            63
+          ]
+        },
+        "vmr_sq_moor_1": {
+          "path": "sq_moor",
+          "description": "Torfballen",
+          "x": 0,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            64,
+            65
+          ]
+        },
+        "vmr_sq_moor_2": {
+          "path": "sq_moor",
+          "description": "Torfblock",
+          "x": 32,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            66,
+            67
+          ]
+        },
+        "vmr_sq_moor_3": {
+          "path": "sq_moor",
+          "description": "Heller Linienstein",
+          "x": 64,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            68,
+            69
+          ]
+        },
+        "vmr_sq_moor_4": {
+          "path": "sq_moor",
+          "description": "Torfkorb",
+          "x": 96,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            70,
+            71
+          ]
+        },
+        "vmr_sq_uhr_1": {
+          "path": "sq_uhr",
+          "description": "Pegelzeiger",
+          "x": 128,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            72,
+            73
+          ]
+        },
+        "vmr_sq_uhr_2": {
+          "path": "sq_uhr",
+          "description": "Pendel",
+          "x": 160,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            74,
+            75
+          ]
+        },
+        "vmr_sq_uhr_3": {
+          "path": "sq_uhr",
+          "description": "Zahnrad",
+          "x": 192,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            76,
+            77
+          ]
+        },
+        "vmr_sq_uhr_4": {
+          "path": "sq_uhr",
+          "description": "Pegelschwimmer",
+          "x": 224,
+          "y": 64,
+          "width": 32,
+          "height": 16,
+          "cellsWide": 2,
+          "cellsHigh": 1,
+          "frames": [
+            78,
+            79
+          ]
+        }
+      },
+      "emptyFrames": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ]
+    },
+    {
+      "id": "bg_vm_register_laterne",
+      "file": "battle/bg_vm_register_laterne.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_laterne",
+      "file": "ui/hg_seq3_laterne.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_laterne",
+      "file": "ui/hg_seq1_laterne.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_laterne",
+      "file": "sequences/abspann_laterne.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_faden",
+      "file": "battle/bg_vm_register_faden.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_faden",
+      "file": "ui/hg_seq3_faden.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_faden",
+      "file": "ui/hg_seq1_faden.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_faden",
+      "file": "sequences/abspann_faden.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_maske",
+      "file": "battle/bg_vm_register_maske.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_maske",
+      "file": "ui/hg_seq3_maske.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_maske",
+      "file": "ui/hg_seq1_maske.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_maske",
+      "file": "sequences/abspann_maske.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_echo",
+      "file": "battle/bg_vm_register_echo.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_echo",
+      "file": "ui/hg_seq3_echo.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_echo",
+      "file": "ui/hg_seq1_echo.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_echo",
+      "file": "sequences/abspann_echo.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_kessel",
+      "file": "battle/bg_vm_register_kessel.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_kessel",
+      "file": "ui/hg_seq3_kessel.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_kessel",
+      "file": "ui/hg_seq1_kessel.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_kessel",
+      "file": "sequences/abspann_kessel.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_eisen",
+      "file": "battle/bg_vm_register_eisen.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_eisen",
+      "file": "ui/hg_seq3_eisen.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_eisen",
+      "file": "ui/hg_seq1_eisen.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_eisen",
+      "file": "sequences/abspann_eisen.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_schluessel",
+      "file": "battle/bg_vm_register_schluessel.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_schluessel",
+      "file": "ui/hg_seq3_schluessel.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_schluessel",
+      "file": "ui/hg_seq1_schluessel.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_schluessel",
+      "file": "sequences/abspann_schluessel.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_sq_waage",
+      "file": "battle/bg_vm_register_sq_waage.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_sq_waage",
+      "file": "ui/hg_seq3_sq_waage.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_sq_waage",
+      "file": "ui/hg_seq1_sq_waage.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_sq_waage",
+      "file": "sequences/abspann_sq_waage.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_sq_moor",
+      "file": "battle/bg_vm_register_sq_moor.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_sq_moor",
+      "file": "ui/hg_seq3_sq_moor.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_sq_moor",
+      "file": "ui/hg_seq1_sq_moor.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_sq_moor",
+      "file": "sequences/abspann_sq_moor.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "bg_vm_register_sq_uhr",
+      "file": "battle/bg_vm_register_sq_uhr.png",
+      "width": 480,
+      "height": 270,
+      "kind": "background",
+      "transparent": false,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq3_sq_uhr",
+      "file": "ui/hg_seq3_sq_uhr.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_seq1_sq_uhr",
+      "file": "ui/hg_seq1_sq_uhr.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_sq_uhr",
+      "file": "sequences/abspann_sq_uhr.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "abspann_verzicht",
+      "file": "sequences/abspann_verzicht.png",
+      "width": 240,
+      "height": 135,
+      "kind": "scene",
+      "transparent": false,
+      "frameWidth": 240,
+      "frameHeight": 135,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "still": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      }
+    }
+  ],
+  "refusalCredits": "sequences/abspann_verzicht.png"
+}

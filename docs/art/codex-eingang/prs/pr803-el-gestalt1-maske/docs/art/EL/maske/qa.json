@@ -1,0 +1,29 @@
+{
+  "pathway": "maske",
+  "generator": "built-in image_gen",
+  "sourceFiles": {
+    "battle": "generated_images/exec-16e9f49d-41be-46ab-8347-e2b5110ddd77.png",
+    "character": "generated_images/exec-fff7ebad-d629-4f0c-9466-3ce7da3130fb.png",
+    "icon": "generated_images/exec-4ffe3727-ae38-4ac8-8a5f-bd35a6538462.png"
+  },
+  "manualChecks": {
+    "livingBody": true,
+    "ownFaceWithOpenEyes": true,
+    "closedShoulderMasks": true,
+    "closedMaskCrownGrownFromBody": true,
+    "standingFeet": true,
+    "rightFacingBattle": true,
+    "plainHumanSpecialFrames20and21": true,
+    "finalKneelingHumanHoldingLight": true,
+    "characterRowsDownLeftRightRear": true,
+    "ownFaceAbsentOnRear": true,
+    "amberInternalLight": true,
+    "specialClosingFrames1and2FullyWrapCrown": false,
+    "specialClosingNote": "The mask crown remains around/above the head in special frames1–2, with a modest lowering/narrowing and closing of the mantle; it does not fully wrap the body. Human frames20/21 and the final light-ring unfolding are present.",
+    "characterBaselineY": 46
+  },
+  "technicalExport": "ImageMagick equal-cell crop, nearest-neighbour sampling, binary-alpha threshold, true 1 px #1a1c2c silhouette outline, 31-color game palette remap preserving original alpha. Each character cell was finally translated down by1px to place its lowest opaque pixel at y46, keeping row47 transparent.",
+  "knownDeviation": "Registered silhouette IoU 0.522242 is above target <0.45. Sprite area3432px exceeds Sequence3 area3275px. Comparison uses unscaled bottom-centre registration. Anatomical design and pose readability are retained rather than deforming the silhouette to optimize the metric.",
+  "referencePolicy": "Sequence3 and Sequence4 materials inspected; deprecated old Sequence2 not used. EK description used; no matching EK branches existed at start.",
+  "knownAnimationDeviation": "The mask crown remains around/above the head in special frames1–2, with a modest lowering/narrowing and closing of the mantle; it does not fully wrap the body. Human frames20/21 and the final light-ring unfolding are present."
+}

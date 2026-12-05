@@ -1,0 +1,1961 @@
+{
+  "id": "kraterwald",
+  "name": "Kraterwald",
+  "tiles": "g_kraterwald",
+  "danger": 4,
+  "ambient": {
+    "night": 0.78,
+    "fog": 0.3
+  },
+  "spawns": {
+    "default": [
+      3,
+      6
+    ]
+  },
+  "lights": [
+    {
+      "tile": [
+        45,
+        13
+      ],
+      "radius": 42,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        18,
+        37
+      ],
+      "radius": 43,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        20,
+        18
+      ],
+      "radius": 41,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        51,
+        8
+      ],
+      "radius": 38,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        30,
+        29
+      ],
+      "radius": 39,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        37,
+        15
+      ],
+      "radius": 46,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        14,
+        7
+      ],
+      "radius": 37,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        52,
+        13
+      ],
+      "radius": 36,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        13,
+        20
+      ],
+      "radius": 40,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        49,
+        7
+      ],
+      "radius": 46,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        39,
+        19
+      ],
+      "radius": 35,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        19,
+        11
+      ],
+      "radius": 46,
+      "intensity": 0.5,
+      "color": "#6fe0d0",
+      "glow": 0.25,
+      "flicker": 0.2
+    },
+    {
+      "tile": [
+        57,
+        23
+      ],
+      "radius": 60,
+      "intensity": 0.6,
+      "color": "#6fe0d0",
+      "glow": 0.3,
+      "flicker": 0.15
+    }
+  ],
+  "rows": [
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YgYgYgggYYggggggcYYYYYYggggggggggYggggYYgggggggYgcgggYgggggY",
+    "YggggYgYgggYYYYYgYYYYYggcYggggggggYgggggggggcYcYYgYYgggYgggY",
+    "YgYggggYggYggggYggYYYgggggYgYggggggggggggggggggYYgYYYgggYgYY",
+    "YggggggggYggYgYgggYgYggggYgggggYgYggggggggcgggggggYYYYcgggYY",
+    "ppppgpppppYgYYYgggggggggcgYgggYYYYYgcgYgYggYYgggggYYYYYYYYgY",
+    "pppppppppppppggggggcgggggggYgYgppYYgppggggYYgppppppppYgggcgY",
+    "ppppppppppppppppppppppgggYYgggYpppppppYgpppppppppppppgggYggY",
+    "pppppppppppppppppppppppggggggppppppppppppppppppggYgppggggYYY",
+    "YgggpppppppppppppppppppppppppppppgYgppppppYgcgggggggggYggYgY",
+    "YgggggYppppppppppppppppppppppppppggggggggYggggggYggYgYggYggY",
+    "YYgggYggYYYYgggYgggggpppppgpppppppgggYYggcggcgggggggggYggggY",
+    "YgggggYYgYggYggYggYggYgppppppppppppgggcccccccYgggggcgYggYggY",
+    "YgccgcggggcgYggggcYggggpppppppYgpppcccccccccccggggggggYgggYY",
+    "YgcgggggggggYggYgYggYcgpppYYggYcpppppccsccsccccggggYggYggcgY",
+    "YggYgYgcgYgYYYYgggggYggpppgYgYggppppppcsssssrcccYggggYgYgggY",
+    "YggYYYYggcYYYYggYggggYpppYYYYYggccppsssssrrsccrcgggYgggggggY",
+    "YgYggcgggggYYYggcgYggppppgYYYgggcccpssssssssrccccYYYYgYYcYgY",
+    "YgcYgYggggYYggggcggggppppYcgggggcccrsspsssssrssccYYYYggggcgY",
+    "YggYYggggYYYgggYYgYYgppppgYgYYgccccsssssssssssscccYYYYgYgggY",
+    "YgYgggggYgYYYggggggggppppYgYYYgYcccsssssssssssscccYYYggcYggY",
+    "YggggggYgggYggggggcggppppggYYYYgccssssspssssssscccYYYgYggggY",
+    "YggYgYYgggcgggggggggppppYgcYgYgccccsssssssssscrccgggYgggggcY",
+    "YgggggggggggYgYYggppppppgcgYggggcccrrssssssssccccgYggggYgggY",
+    "YggYgcggggggcggYggppppppgggggYggcccssssrsssspppcggYgYggYgggY",
+    "YgggggggYggggcgpppppYYppYYggYYgYgccccssssssssppcggcggYgggYgY",
+    "YgggggggYYgggggpppppYpppYggYYYYYgYccccccccsccppppYgggYYgcYgY",
+    "YgggYgcYYYYgggpppgYYppppgYYYYYYgcggccccccccccppppgYgggggggYY",
+    "YgggYgYYYYYYggpppggpppppYYYYggYgggYYgccccccccggpppgggYggYcgY",
+    "YggggggYYYYYYpppggppppgYYYYYcYgYggggYYcccYcgYggpppgggggggYgY",
+    "YggggYgcYYYYppppYgpppgggYYYYgggggggggYYYYYgYYcYppppppgYccYgY",
+    "YgggggggYYppppppggYgcYggggggggggYYgYYYYYYYYggYgpppppppgYYgYY",
+    "YggggggYYYppppYYgggYggggggggcgggYggggYYYYYgggYgggggpppYggggY",
+    "YgggggggYYYppYYYYYYYggggggYgggYggggYgYYYggYYgggcggYgpppggggY",
+    "YgggggggYYYYYYYYYggYYggcggggYggggggggYgggggYgggcggggpppggYgY",
+    "YggggYggYYYYYYYYYgggggcYgggggggggggggggggYgggggggggcpppggggY",
+    "YggcYgggYcYYYYYYYgYgYgggggggggcggggYggggYggggYYggggcpppcgggY",
+    "YggcggggggYYYYYggggggggggccggggggggggggYggggcggYgcYgggYggggY",
+    "YggYgggYYgcYggggcYggggggggggggggYYgggggggcYgggYYYcggYgYYcggY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+  ],
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        2,
+        6
+      ],
+      "prompt": "Wald verlassen (Stadtkarte)",
+      "marker": false,
+      "reach": 20
+    },
+    {
+      "id": "warning",
+      "kind": "read",
+      "tile": [
+        3,
+        5
+      ],
+      "sprite": "warnpfahl_kraterwald",
+      "prompt": "Starlings Notiz lesen",
+      "marker": false,
+      "title": "Starlings Notiz",
+      "text": "An einen Baum genagelt: „Seit der Stern fiel, wächst hier nichts mehr, das nicht aus Glas ist. Die Krähen sehen dich zuerst. Nachts ist es schlimmer. — E. Starling“",
+      "done_flag": "read_warn_kraterwald"
+    },
+    {
+      "id": "cache_1",
+      "kind": "loot",
+      "tile": [
+        15,
+        25
+      ],
+      "table": "kraterwald_cache",
+      "container": "kiste",
+      "prompt": "Durchsuchen"
+    },
+    {
+      "id": "cache_2",
+      "kind": "loot",
+      "tile": [
+        42,
+        20
+      ],
+      "table": "kraterwald_cache",
+      "container": "beutel",
+      "prompt": "Durchsuchen"
+    },
+    {
+      "id": "cache_3",
+      "kind": "loot",
+      "tile": [
+        41,
+        36
+      ],
+      "table": "kraterwald_cache",
+      "container": "beutel",
+      "prompt": "Durchsuchen"
+    },
+    {
+      "id": "treasure",
+      "kind": "loot",
+      "tile": [
+        56,
+        26
+      ],
+      "table": "kraterwald_schatz",
+      "container": "truhe",
+      "prompt": "Truhe öffnen",
+      "done_flag": "looted_kraterwald_schatz",
+      "lock": {
+        "pick": true,
+        "text": "Die Truhe ist mit einem schweren Vorhängeschloss gesichert. Ohne Werkzeug oder geübte Finger bleibt sie zu.",
+        "footer": ""
+      }
+    }
+  ],
+  "roamers": [
+    {
+      "encounter": "glaskraehe",
+      "tile": [
+        13,
+        25
+      ]
+    },
+    {
+      "encounter": "kraterbrut",
+      "tile": [
+        20,
+        10
+      ]
+    },
+    {
+      "encounter": "splitterling",
+      "tile": [
+        19,
+        10
+      ]
+    },
+    {
+      "encounter": "glaskraehe",
+      "tile": [
+        20,
+        7
+      ]
+    },
+    {
+      "encounter": "kraterbrut",
+      "tile": [
+        40,
+        20
+      ]
+    },
+    {
+      "encounter": "splitterling",
+      "tile": [
+        42,
+        19
+      ]
+    },
+    {
+      "encounter": "glaskraehe",
+      "tile": [
+        37,
+        20
+      ]
+    },
+    {
+      "encounter": "kraterbrut",
+      "tile": [
+        48,
+        28
+      ]
+    },
+    {
+      "encounter": "splitterling",
+      "tile": [
+        43,
+        36
+      ]
+    },
+    {
+      "encounter": "glaskraehe",
+      "tile": [
+        5,
+        33
+      ]
+    },
+    {
+      "encounter": "kraterbrut",
+      "tile": [
+        4,
+        33
+      ]
+    },
+    {
+      "encounter": "splitterling",
+      "tile": [
+        33,
+        34
+      ]
+    },
+    {
+      "encounter": "glaskraehe",
+      "tile": [
+        32,
+        17
+      ]
+    },
+    {
+      "encounter": "kraterbrut",
+      "tile": [
+        31,
+        16
+      ]
+    },
+    {
+      "encounter": "splitterling",
+      "tile": [
+        41,
+        3
+      ]
+    },
+    {
+      "encounter": "glaskraehe",
+      "tile": [
+        39,
+        3
+      ]
+    },
+    {
+      "encounter": "sternhirsch",
+      "tile": [
+        57,
+        23
+      ],
+      "boss": true
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "g_rast_campfire",
+      "tile": [
+        6,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        10,
+        6,
+        0,
+        -3
+      ],
+      "light": {
+        "dy": -6,
+        "radius": 56,
+        "intensity": 0.9,
+        "color": "#ff9040",
+        "flicker": 0.35
+      }
+    },
+    {
+      "sprite": "g_rast_bedroll",
+      "tile": [
+        7,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        7,
+        18
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        48,
+        12
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        57,
+        37
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        23,
+        7
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        54,
+        7
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        32,
+        29
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        2,
+        10
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        1,
+        25
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        49,
+        35
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        8,
+        22
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        29,
+        32
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        16,
+        32
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        23,
+        33
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        10,
+        26
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        15,
+        22
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_a",
+      "tile": [
+        2,
+        31
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        15,
+        6
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        56,
+        33
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        44,
+        4
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        44,
+        34
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        35,
+        12
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        35,
+        4
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        6,
+        25
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        6,
+        14
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        35,
+        38
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        27,
+        5
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        50,
+        29
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        19,
+        38
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        5,
+        38
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        19,
+        17
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        28,
+        2
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_tree_b",
+      "tile": [
+        57,
+        11
+      ],
+      "offset": [
+        8,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_trunk",
+      "tile": [
+        55,
+        4
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_trunk",
+      "tile": [
+        24,
+        36
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_trunk",
+      "tile": [
+        49,
+        9
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_trunk",
+      "tile": [
+        1,
+        21
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_trunk",
+      "tile": [
+        22,
+        4
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_trunk",
+      "tile": [
+        48,
+        16
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        44,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        3,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        57,
+        15
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        21,
+        14
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        34,
+        24
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        16,
+        38
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        35,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        49,
+        21
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        38,
+        13
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_stump",
+      "tile": [
+        13,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        7,
+        31
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        53,
+        30
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        40,
+        26
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        16,
+        14
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        58,
+        20
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        38,
+        35
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        41,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        5,
+        28
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        9,
+        38
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        35,
+        30
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        16,
+        3
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        44,
+        28
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        44,
+        14
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_cluster",
+      "tile": [
+        31,
+        22
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "light": {
+        "dy": -14,
+        "radius": 34,
+        "intensity": 0.6,
+        "color": "#6fe0d0",
+        "flicker": 0.15
+      }
+    },
+    {
+      "sprite": "g_kraterwald_props_camp",
+      "tile": [
+        29,
+        35
+      ],
+      "offset": [
+        16,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        40,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_antlers",
+      "tile": [
+        53,
+        22
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_kraterwald_props_antlers",
+      "tile": [
+        18,
+        6
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_kraterwald_props_antlers",
+      "tile": [
+        1,
+        17
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_kraterwald_props_antlers",
+      "tile": [
+        10,
+        4
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_kraterwald_props_antlers",
+      "tile": [
+        26,
+        25
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_kraterwald_props_theodolite",
+      "tile": [
+        13,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        6,
+        4,
+        0,
+        -2
+      ]
+    },
+    {
+      "sprite": "g_kraterwald_props_theodolite",
+      "tile": [
+        49,
+        25
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        6,
+        4,
+        0,
+        -2
+      ]
+    }
+  ]
+}

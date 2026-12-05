@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "batch": "kalterofen",
+  "status": "exported; runtime integration pending",
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#ff9a5a",
+    "#496b64",
+    "#334d47",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "assets": [
+    {
+      "id": "dsz_ofenmutter_walk",
+      "file": "characters/dsz_ofenmutter_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "baseline": 30
+    },
+    {
+      "id": "dsz_brenner_walk",
+      "file": "characters/dsz_brenner_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "baseline": 30
+    },
+    {
+      "id": "dsz_aschenleserin_walk",
+      "file": "characters/dsz_aschenleserin_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "baseline": 30
+    },
+    {
+      "id": "dsz_loeschmeister_walk",
+      "file": "characters/dsz_loeschmeister_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "baseline": 30
+    },
+    {
+      "id": "dsz_flickerin_walk",
+      "file": "characters/dsz_flickerin_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "baseline": 30
+    },
+    {
+      "id": "dsz_ofenmutter",
+      "file": "portraits/heads/dsz_ofenmutter.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "dsz_brenner",
+      "file": "portraits/heads/dsz_brenner.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "dsz_aschenleserin",
+      "file": "portraits/heads/dsz_aschenleserin.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "dsz_loeschmeister",
+      "file": "portraits/heads/dsz_loeschmeister.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "dsz_flickerin",
+      "file": "portraits/heads/dsz_flickerin.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "dsz_flickerin_sit",
+      "file": "characters/dsz_flickerin_sit.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 2,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "sew": {
+          "frames": [
+            0,
+            1
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "regions": [
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "baseline": 30
+    }
+  ]
+}

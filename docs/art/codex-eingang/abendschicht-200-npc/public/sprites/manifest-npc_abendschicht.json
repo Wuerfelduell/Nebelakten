@@ -1,0 +1,7224 @@
+{
+  "version": 1,
+  "batch": "npc_abendschicht",
+  "status": "exported; runtime integration pending",
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#6fe0d0",
+    "#496b64",
+    "#334d47",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "characters": [
+    {
+      "id": "as_ada_flint",
+      "name": "Ada Flint",
+      "role": "Straßenfotografin",
+      "region": "Kettlegate",
+      "work": "Löst den Verschluss einer Balgenkamera aus.",
+      "assets": {
+        "walk": "as_ada_flint_walk",
+        "idle": "as_ada_flint_idle",
+        "look": "as_ada_flint_look",
+        "talk": "as_ada_flint_talk",
+        "greet": "as_ada_flint_greet",
+        "startled": "as_ada_flint_startled",
+        "offer": "as_ada_flint_offer",
+        "work": "as_ada_flint_work",
+        "portrait": "as_ada_flint_portrait",
+        "head": "as_ada_flint_head"
+      }
+    },
+    {
+      "id": "as_nils_wick",
+      "name": "Nils Wick",
+      "role": "Rohrpostbote",
+      "region": "Kettlegate",
+      "work": "Verschließt eine Messingkapsel.",
+      "assets": {
+        "walk": "as_nils_wick_walk",
+        "idle": "as_nils_wick_idle",
+        "look": "as_nils_wick_look",
+        "talk": "as_nils_wick_talk",
+        "greet": "as_nils_wick_greet",
+        "startled": "as_nils_wick_startled",
+        "offer": "as_nils_wick_offer",
+        "work": "as_nils_wick_work",
+        "portrait": "as_nils_wick_portrait",
+        "head": "as_nils_wick_head"
+      }
+    },
+    {
+      "id": "as_ruth_noll",
+      "name": "Ruth Noll",
+      "role": "Schriftsetzerin",
+      "region": "Kettlegate",
+      "work": "Setzt eine Letter in den Winkelhaken.",
+      "assets": {
+        "walk": "as_ruth_noll_walk",
+        "idle": "as_ruth_noll_idle",
+        "look": "as_ruth_noll_look",
+        "talk": "as_ruth_noll_talk",
+        "greet": "as_ruth_noll_greet",
+        "startled": "as_ruth_noll_startled",
+        "offer": "as_ruth_noll_offer",
+        "work": "as_ruth_noll_work",
+        "portrait": "as_ruth_noll_portrait",
+        "head": "as_ruth_noll_head"
+      }
+    },
+    {
+      "id": "as_oren_pike",
+      "name": "Oren Pike",
+      "role": "Kaminprüfer",
+      "region": "Kettlegate",
+      "work": "Prüft den Zug mit einer Rauchkerze.",
+      "assets": {
+        "walk": "as_oren_pike_walk",
+        "idle": "as_oren_pike_idle",
+        "look": "as_oren_pike_look",
+        "talk": "as_oren_pike_talk",
+        "greet": "as_oren_pike_greet",
+        "startled": "as_oren_pike_startled",
+        "offer": "as_oren_pike_offer",
+        "work": "as_oren_pike_work",
+        "portrait": "as_oren_pike_portrait",
+        "head": "as_oren_pike_head"
+      }
+    },
+    {
+      "id": "as_edda_fenn",
+      "name": "Edda Fenn",
+      "role": "Schilfflechterin",
+      "region": "Wexmoor",
+      "work": "Zieht eine lange Binse durch einen Korbrand.",
+      "assets": {
+        "walk": "as_edda_fenn_walk",
+        "idle": "as_edda_fenn_idle",
+        "look": "as_edda_fenn_look",
+        "talk": "as_edda_fenn_talk",
+        "greet": "as_edda_fenn_greet",
+        "startled": "as_edda_fenn_startled",
+        "offer": "as_edda_fenn_offer",
+        "work": "as_edda_fenn_work",
+        "portrait": "as_edda_fenn_portrait",
+        "head": "as_edda_fenn_head"
+      }
+    },
+    {
+      "id": "as_mara_voss",
+      "name": "Mara Voss",
+      "role": "Moorvermesserin",
+      "region": "Wexmoor",
+      "work": "Peilt mit einem Messingkompass.",
+      "assets": {
+        "walk": "as_mara_voss_walk",
+        "idle": "as_mara_voss_idle",
+        "look": "as_mara_voss_look",
+        "talk": "as_mara_voss_talk",
+        "greet": "as_mara_voss_greet",
+        "startled": "as_mara_voss_startled",
+        "offer": "as_mara_voss_offer",
+        "work": "as_mara_voss_work",
+        "portrait": "as_mara_voss_portrait",
+        "head": "as_mara_voss_head"
+      }
+    },
+    {
+      "id": "as_silas_dorn",
+      "name": "Silas Dorn",
+      "role": "Egelhüter",
+      "region": "Wexmoor",
+      "work": "Prüft ein verschlossenes Probenglas.",
+      "assets": {
+        "walk": "as_silas_dorn_walk",
+        "idle": "as_silas_dorn_idle",
+        "look": "as_silas_dorn_look",
+        "talk": "as_silas_dorn_talk",
+        "greet": "as_silas_dorn_greet",
+        "startled": "as_silas_dorn_startled",
+        "offer": "as_silas_dorn_offer",
+        "work": "as_silas_dorn_work",
+        "portrait": "as_silas_dorn_portrait",
+        "head": "as_silas_dorn_head"
+      }
+    },
+    {
+      "id": "as_jona_rusk",
+      "name": "Jona Rusk",
+      "role": "Blasebalgflicker",
+      "region": "Wexmoor",
+      "work": "Testet den Hub eines Lederblasebalgs.",
+      "assets": {
+        "walk": "as_jona_rusk_walk",
+        "idle": "as_jona_rusk_idle",
+        "look": "as_jona_rusk_look",
+        "talk": "as_jona_rusk_talk",
+        "greet": "as_jona_rusk_greet",
+        "startled": "as_jona_rusk_startled",
+        "offer": "as_jona_rusk_offer",
+        "work": "as_jona_rusk_work",
+        "portrait": "as_jona_rusk_portrait",
+        "head": "as_jona_rusk_head"
+      }
+    },
+    {
+      "id": "as_tessa_vale",
+      "name": "Tessa Vale",
+      "role": "Signalwärterin",
+      "region": "Dunscar",
+      "work": "Gibt mit der roten Flagge ein Rangiersignal.",
+      "assets": {
+        "walk": "as_tessa_vale_walk",
+        "idle": "as_tessa_vale_idle",
+        "look": "as_tessa_vale_look",
+        "talk": "as_tessa_vale_talk",
+        "greet": "as_tessa_vale_greet",
+        "startled": "as_tessa_vale_startled",
+        "offer": "as_tessa_vale_offer",
+        "work": "as_tessa_vale_work",
+        "portrait": "as_tessa_vale_portrait",
+        "head": "as_tessa_vale_head"
+      }
+    },
+    {
+      "id": "as_ivo_kern",
+      "name": "Ivo Kern",
+      "role": "Grubengeologe",
+      "region": "Dunscar",
+      "work": "Untersucht ein Bruchstück mit der Lupe.",
+      "assets": {
+        "walk": "as_ivo_kern_walk",
+        "idle": "as_ivo_kern_idle",
+        "look": "as_ivo_kern_look",
+        "talk": "as_ivo_kern_talk",
+        "greet": "as_ivo_kern_greet",
+        "startled": "as_ivo_kern_startled",
+        "offer": "as_ivo_kern_offer",
+        "work": "as_ivo_kern_work",
+        "portrait": "as_ivo_kern_portrait",
+        "head": "as_ivo_kern_head"
+      }
+    },
+    {
+      "id": "as_bruna_falk",
+      "name": "Bruna Falk",
+      "role": "Kesselnieterin",
+      "region": "Dunscar",
+      "work": "Schlägt eine Niete auf einem kleinen Setzstock.",
+      "assets": {
+        "walk": "as_bruna_falk_walk",
+        "idle": "as_bruna_falk_idle",
+        "look": "as_bruna_falk_look",
+        "talk": "as_bruna_falk_talk",
+        "greet": "as_bruna_falk_greet",
+        "startled": "as_bruna_falk_startled",
+        "offer": "as_bruna_falk_offer",
+        "work": "as_bruna_falk_work",
+        "portrait": "as_bruna_falk_portrait",
+        "head": "as_bruna_falk_head"
+      }
+    },
+    {
+      "id": "as_len_gable",
+      "name": "Len Gable",
+      "role": "Grubenvogelwart",
+      "region": "Dunscar",
+      "work": "Füttert den Kanarienvogel auf seiner Hand.",
+      "assets": {
+        "walk": "as_len_gable_walk",
+        "idle": "as_len_gable_idle",
+        "look": "as_len_gable_look",
+        "talk": "as_len_gable_talk",
+        "greet": "as_len_gable_greet",
+        "startled": "as_len_gable_startled",
+        "offer": "as_len_gable_offer",
+        "work": "as_len_gable_work",
+        "portrait": "as_len_gable_portrait",
+        "head": "as_len_gable_head"
+      }
+    },
+    {
+      "id": "as_inez_thorn",
+      "name": "Inez Thorn",
+      "role": "Veredlungsgärtnerin",
+      "region": "Briarholt",
+      "work": "Bindet eine Pfropfstelle mit Bast.",
+      "assets": {
+        "walk": "as_inez_thorn_walk",
+        "idle": "as_inez_thorn_idle",
+        "look": "as_inez_thorn_look",
+        "talk": "as_inez_thorn_talk",
+        "greet": "as_inez_thorn_greet",
+        "startled": "as_inez_thorn_startled",
+        "offer": "as_inez_thorn_offer",
+        "work": "as_inez_thorn_work",
+        "portrait": "as_inez_thorn_portrait",
+        "head": "as_inez_thorn_head"
+      }
+    },
+    {
+      "id": "as_fenna_grey",
+      "name": "Fenna Grey",
+      "role": "Nachtschwester",
+      "region": "Briarholt",
+      "work": "Rollt eine Leinenbinde auf.",
+      "assets": {
+        "walk": "as_fenna_grey_walk",
+        "idle": "as_fenna_grey_idle",
+        "look": "as_fenna_grey_look",
+        "talk": "as_fenna_grey_talk",
+        "greet": "as_fenna_grey_greet",
+        "startled": "as_fenna_grey_startled",
+        "offer": "as_fenna_grey_offer",
+        "work": "as_fenna_grey_work",
+        "portrait": "as_fenna_grey_portrait",
+        "head": "as_fenna_grey_head"
+      }
+    },
+    {
+      "id": "as_arvo_mott",
+      "name": "Arvo Mott",
+      "role": "Insektenarchivar",
+      "region": "Briarholt",
+      "work": "Breitet einen Nachtfalter auf einem Spannbrett aus.",
+      "assets": {
+        "walk": "as_arvo_mott_walk",
+        "idle": "as_arvo_mott_idle",
+        "look": "as_arvo_mott_look",
+        "talk": "as_arvo_mott_talk",
+        "greet": "as_arvo_mott_greet",
+        "startled": "as_arvo_mott_startled",
+        "offer": "as_arvo_mott_offer",
+        "work": "as_arvo_mott_work",
+        "portrait": "as_arvo_mott_portrait",
+        "head": "as_arvo_mott_head"
+      }
+    },
+    {
+      "id": "as_vera_pell",
+      "name": "Vera Pell",
+      "role": "Orgelstimmerin",
+      "region": "Briarholt",
+      "work": "Schlägt eine Stimmgabel an und lauscht.",
+      "assets": {
+        "walk": "as_vera_pell_walk",
+        "idle": "as_vera_pell_idle",
+        "look": "as_vera_pell_look",
+        "talk": "as_vera_pell_talk",
+        "greet": "as_vera_pell_greet",
+        "startled": "as_vera_pell_startled",
+        "offer": "as_vera_pell_offer",
+        "work": "as_vera_pell_work",
+        "portrait": "as_vera_pell_portrait",
+        "head": "as_vera_pell_head"
+      }
+    },
+    {
+      "id": "as_yara_holt",
+      "name": "Yara Holt",
+      "role": "Pegelleserin",
+      "region": "Varrowmouth",
+      "work": "Lässt ihr Messlot an der Schnur hinab.",
+      "assets": {
+        "walk": "as_yara_holt_walk",
+        "idle": "as_yara_holt_idle",
+        "look": "as_yara_holt_look",
+        "talk": "as_yara_holt_talk",
+        "greet": "as_yara_holt_greet",
+        "startled": "as_yara_holt_startled",
+        "offer": "as_yara_holt_offer",
+        "work": "as_yara_holt_work",
+        "portrait": "as_yara_holt_portrait",
+        "head": "as_yara_holt_head"
+      }
+    },
+    {
+      "id": "as_bram_lye",
+      "name": "Bram Lye",
+      "role": "Netzflicker",
+      "region": "Varrowmouth",
+      "work": "Schließt eine gerissene Netzmasche.",
+      "assets": {
+        "walk": "as_bram_lye_walk",
+        "idle": "as_bram_lye_idle",
+        "look": "as_bram_lye_look",
+        "talk": "as_bram_lye_talk",
+        "greet": "as_bram_lye_greet",
+        "startled": "as_bram_lye_startled",
+        "offer": "as_bram_lye_offer",
+        "work": "as_bram_lye_work",
+        "portrait": "as_bram_lye_portrait",
+        "head": "as_bram_lye_head"
+      }
+    },
+    {
+      "id": "as_esme_bell",
+      "name": "Esme Bell",
+      "role": "Bergungstaucherin",
+      "region": "Varrowmouth",
+      "work": "Verriegelt das Sichtfenster ihres Taucherhelms.",
+      "assets": {
+        "walk": "as_esme_bell_walk",
+        "idle": "as_esme_bell_idle",
+        "look": "as_esme_bell_look",
+        "talk": "as_esme_bell_talk",
+        "greet": "as_esme_bell_greet",
+        "startled": "as_esme_bell_startled",
+        "offer": "as_esme_bell_offer",
+        "work": "as_esme_bell_work",
+        "portrait": "as_esme_bell_portrait",
+        "head": "as_esme_bell_head"
+      }
+    },
+    {
+      "id": "as_gaspar_rinn",
+      "name": "Gaspar Rinn",
+      "role": "Nebelhornwart",
+      "region": "Varrowmouth",
+      "work": "Gibt einen Ruf mit dem Handnebelhorn.",
+      "assets": {
+        "walk": "as_gaspar_rinn_walk",
+        "idle": "as_gaspar_rinn_idle",
+        "look": "as_gaspar_rinn_look",
+        "talk": "as_gaspar_rinn_talk",
+        "greet": "as_gaspar_rinn_greet",
+        "startled": "as_gaspar_rinn_startled",
+        "offer": "as_gaspar_rinn_offer",
+        "work": "as_gaspar_rinn_work",
+        "portrait": "as_gaspar_rinn_portrait",
+        "head": "as_gaspar_rinn_head"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "as_ada_flint_walk",
+      "file": "characters/npc_abendschicht/as_ada_flint_walk.png",
+      "kind": "walk",
+      "gameId": "as_ada_flint",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_idle",
+      "file": "characters/npc_abendschicht/as_ada_flint_idle.png",
+      "kind": "idle",
+      "gameId": "as_ada_flint",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_look",
+      "file": "characters/npc_abendschicht/as_ada_flint_look.png",
+      "kind": "look",
+      "gameId": "as_ada_flint",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_talk",
+      "file": "characters/npc_abendschicht/as_ada_flint_talk.png",
+      "kind": "talk",
+      "gameId": "as_ada_flint",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_greet",
+      "file": "characters/npc_abendschicht/as_ada_flint_greet.png",
+      "kind": "greet",
+      "gameId": "as_ada_flint",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_startled",
+      "file": "characters/npc_abendschicht/as_ada_flint_startled.png",
+      "kind": "startled",
+      "gameId": "as_ada_flint",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_offer",
+      "file": "characters/npc_abendschicht/as_ada_flint_offer.png",
+      "kind": "offer",
+      "gameId": "as_ada_flint",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_work",
+      "file": "characters/npc_abendschicht/as_ada_flint_work.png",
+      "kind": "work",
+      "gameId": "as_ada_flint",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ada_flint_portrait",
+      "file": "portraits/npc_abendschicht/as_ada_flint_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_ada_flint",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_ada_flint_head",
+      "file": "ui/heads/npc_abendschicht/as_ada_flint_head.png",
+      "kind": "head",
+      "gameId": "as_ada_flint",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_nils_wick_walk",
+      "file": "characters/npc_abendschicht/as_nils_wick_walk.png",
+      "kind": "walk",
+      "gameId": "as_nils_wick",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_idle",
+      "file": "characters/npc_abendschicht/as_nils_wick_idle.png",
+      "kind": "idle",
+      "gameId": "as_nils_wick",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_look",
+      "file": "characters/npc_abendschicht/as_nils_wick_look.png",
+      "kind": "look",
+      "gameId": "as_nils_wick",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_talk",
+      "file": "characters/npc_abendschicht/as_nils_wick_talk.png",
+      "kind": "talk",
+      "gameId": "as_nils_wick",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_greet",
+      "file": "characters/npc_abendschicht/as_nils_wick_greet.png",
+      "kind": "greet",
+      "gameId": "as_nils_wick",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_startled",
+      "file": "characters/npc_abendschicht/as_nils_wick_startled.png",
+      "kind": "startled",
+      "gameId": "as_nils_wick",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_offer",
+      "file": "characters/npc_abendschicht/as_nils_wick_offer.png",
+      "kind": "offer",
+      "gameId": "as_nils_wick",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_work",
+      "file": "characters/npc_abendschicht/as_nils_wick_work.png",
+      "kind": "work",
+      "gameId": "as_nils_wick",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_nils_wick_portrait",
+      "file": "portraits/npc_abendschicht/as_nils_wick_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_nils_wick",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_nils_wick_head",
+      "file": "ui/heads/npc_abendschicht/as_nils_wick_head.png",
+      "kind": "head",
+      "gameId": "as_nils_wick",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_ruth_noll_walk",
+      "file": "characters/npc_abendschicht/as_ruth_noll_walk.png",
+      "kind": "walk",
+      "gameId": "as_ruth_noll",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_idle",
+      "file": "characters/npc_abendschicht/as_ruth_noll_idle.png",
+      "kind": "idle",
+      "gameId": "as_ruth_noll",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_look",
+      "file": "characters/npc_abendschicht/as_ruth_noll_look.png",
+      "kind": "look",
+      "gameId": "as_ruth_noll",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_talk",
+      "file": "characters/npc_abendschicht/as_ruth_noll_talk.png",
+      "kind": "talk",
+      "gameId": "as_ruth_noll",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_greet",
+      "file": "characters/npc_abendschicht/as_ruth_noll_greet.png",
+      "kind": "greet",
+      "gameId": "as_ruth_noll",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_startled",
+      "file": "characters/npc_abendschicht/as_ruth_noll_startled.png",
+      "kind": "startled",
+      "gameId": "as_ruth_noll",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_offer",
+      "file": "characters/npc_abendschicht/as_ruth_noll_offer.png",
+      "kind": "offer",
+      "gameId": "as_ruth_noll",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_work",
+      "file": "characters/npc_abendschicht/as_ruth_noll_work.png",
+      "kind": "work",
+      "gameId": "as_ruth_noll",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ruth_noll_portrait",
+      "file": "portraits/npc_abendschicht/as_ruth_noll_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_ruth_noll",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_ruth_noll_head",
+      "file": "ui/heads/npc_abendschicht/as_ruth_noll_head.png",
+      "kind": "head",
+      "gameId": "as_ruth_noll",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_oren_pike_walk",
+      "file": "characters/npc_abendschicht/as_oren_pike_walk.png",
+      "kind": "walk",
+      "gameId": "as_oren_pike",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_idle",
+      "file": "characters/npc_abendschicht/as_oren_pike_idle.png",
+      "kind": "idle",
+      "gameId": "as_oren_pike",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_look",
+      "file": "characters/npc_abendschicht/as_oren_pike_look.png",
+      "kind": "look",
+      "gameId": "as_oren_pike",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_talk",
+      "file": "characters/npc_abendschicht/as_oren_pike_talk.png",
+      "kind": "talk",
+      "gameId": "as_oren_pike",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_greet",
+      "file": "characters/npc_abendschicht/as_oren_pike_greet.png",
+      "kind": "greet",
+      "gameId": "as_oren_pike",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_startled",
+      "file": "characters/npc_abendschicht/as_oren_pike_startled.png",
+      "kind": "startled",
+      "gameId": "as_oren_pike",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_offer",
+      "file": "characters/npc_abendschicht/as_oren_pike_offer.png",
+      "kind": "offer",
+      "gameId": "as_oren_pike",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_work",
+      "file": "characters/npc_abendschicht/as_oren_pike_work.png",
+      "kind": "work",
+      "gameId": "as_oren_pike",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_oren_pike_portrait",
+      "file": "portraits/npc_abendschicht/as_oren_pike_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_oren_pike",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_oren_pike_head",
+      "file": "ui/heads/npc_abendschicht/as_oren_pike_head.png",
+      "kind": "head",
+      "gameId": "as_oren_pike",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_edda_fenn_walk",
+      "file": "characters/npc_abendschicht/as_edda_fenn_walk.png",
+      "kind": "walk",
+      "gameId": "as_edda_fenn",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_idle",
+      "file": "characters/npc_abendschicht/as_edda_fenn_idle.png",
+      "kind": "idle",
+      "gameId": "as_edda_fenn",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_look",
+      "file": "characters/npc_abendschicht/as_edda_fenn_look.png",
+      "kind": "look",
+      "gameId": "as_edda_fenn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_talk",
+      "file": "characters/npc_abendschicht/as_edda_fenn_talk.png",
+      "kind": "talk",
+      "gameId": "as_edda_fenn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_greet",
+      "file": "characters/npc_abendschicht/as_edda_fenn_greet.png",
+      "kind": "greet",
+      "gameId": "as_edda_fenn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_startled",
+      "file": "characters/npc_abendschicht/as_edda_fenn_startled.png",
+      "kind": "startled",
+      "gameId": "as_edda_fenn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_offer",
+      "file": "characters/npc_abendschicht/as_edda_fenn_offer.png",
+      "kind": "offer",
+      "gameId": "as_edda_fenn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_work",
+      "file": "characters/npc_abendschicht/as_edda_fenn_work.png",
+      "kind": "work",
+      "gameId": "as_edda_fenn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_edda_fenn_portrait",
+      "file": "portraits/npc_abendschicht/as_edda_fenn_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_edda_fenn",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_edda_fenn_head",
+      "file": "ui/heads/npc_abendschicht/as_edda_fenn_head.png",
+      "kind": "head",
+      "gameId": "as_edda_fenn",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_mara_voss_walk",
+      "file": "characters/npc_abendschicht/as_mara_voss_walk.png",
+      "kind": "walk",
+      "gameId": "as_mara_voss",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_idle",
+      "file": "characters/npc_abendschicht/as_mara_voss_idle.png",
+      "kind": "idle",
+      "gameId": "as_mara_voss",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_look",
+      "file": "characters/npc_abendschicht/as_mara_voss_look.png",
+      "kind": "look",
+      "gameId": "as_mara_voss",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_talk",
+      "file": "characters/npc_abendschicht/as_mara_voss_talk.png",
+      "kind": "talk",
+      "gameId": "as_mara_voss",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_greet",
+      "file": "characters/npc_abendschicht/as_mara_voss_greet.png",
+      "kind": "greet",
+      "gameId": "as_mara_voss",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_startled",
+      "file": "characters/npc_abendschicht/as_mara_voss_startled.png",
+      "kind": "startled",
+      "gameId": "as_mara_voss",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_offer",
+      "file": "characters/npc_abendschicht/as_mara_voss_offer.png",
+      "kind": "offer",
+      "gameId": "as_mara_voss",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_work",
+      "file": "characters/npc_abendschicht/as_mara_voss_work.png",
+      "kind": "work",
+      "gameId": "as_mara_voss",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_mara_voss_portrait",
+      "file": "portraits/npc_abendschicht/as_mara_voss_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_mara_voss",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_mara_voss_head",
+      "file": "ui/heads/npc_abendschicht/as_mara_voss_head.png",
+      "kind": "head",
+      "gameId": "as_mara_voss",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_silas_dorn_walk",
+      "file": "characters/npc_abendschicht/as_silas_dorn_walk.png",
+      "kind": "walk",
+      "gameId": "as_silas_dorn",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_idle",
+      "file": "characters/npc_abendschicht/as_silas_dorn_idle.png",
+      "kind": "idle",
+      "gameId": "as_silas_dorn",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_look",
+      "file": "characters/npc_abendschicht/as_silas_dorn_look.png",
+      "kind": "look",
+      "gameId": "as_silas_dorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_talk",
+      "file": "characters/npc_abendschicht/as_silas_dorn_talk.png",
+      "kind": "talk",
+      "gameId": "as_silas_dorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_greet",
+      "file": "characters/npc_abendschicht/as_silas_dorn_greet.png",
+      "kind": "greet",
+      "gameId": "as_silas_dorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_startled",
+      "file": "characters/npc_abendschicht/as_silas_dorn_startled.png",
+      "kind": "startled",
+      "gameId": "as_silas_dorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_offer",
+      "file": "characters/npc_abendschicht/as_silas_dorn_offer.png",
+      "kind": "offer",
+      "gameId": "as_silas_dorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_work",
+      "file": "characters/npc_abendschicht/as_silas_dorn_work.png",
+      "kind": "work",
+      "gameId": "as_silas_dorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_silas_dorn_portrait",
+      "file": "portraits/npc_abendschicht/as_silas_dorn_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_silas_dorn",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_silas_dorn_head",
+      "file": "ui/heads/npc_abendschicht/as_silas_dorn_head.png",
+      "kind": "head",
+      "gameId": "as_silas_dorn",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_jona_rusk_walk",
+      "file": "characters/npc_abendschicht/as_jona_rusk_walk.png",
+      "kind": "walk",
+      "gameId": "as_jona_rusk",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_idle",
+      "file": "characters/npc_abendschicht/as_jona_rusk_idle.png",
+      "kind": "idle",
+      "gameId": "as_jona_rusk",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_look",
+      "file": "characters/npc_abendschicht/as_jona_rusk_look.png",
+      "kind": "look",
+      "gameId": "as_jona_rusk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_talk",
+      "file": "characters/npc_abendschicht/as_jona_rusk_talk.png",
+      "kind": "talk",
+      "gameId": "as_jona_rusk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_greet",
+      "file": "characters/npc_abendschicht/as_jona_rusk_greet.png",
+      "kind": "greet",
+      "gameId": "as_jona_rusk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_startled",
+      "file": "characters/npc_abendschicht/as_jona_rusk_startled.png",
+      "kind": "startled",
+      "gameId": "as_jona_rusk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_offer",
+      "file": "characters/npc_abendschicht/as_jona_rusk_offer.png",
+      "kind": "offer",
+      "gameId": "as_jona_rusk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_work",
+      "file": "characters/npc_abendschicht/as_jona_rusk_work.png",
+      "kind": "work",
+      "gameId": "as_jona_rusk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_jona_rusk_portrait",
+      "file": "portraits/npc_abendschicht/as_jona_rusk_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_jona_rusk",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_jona_rusk_head",
+      "file": "ui/heads/npc_abendschicht/as_jona_rusk_head.png",
+      "kind": "head",
+      "gameId": "as_jona_rusk",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_tessa_vale_walk",
+      "file": "characters/npc_abendschicht/as_tessa_vale_walk.png",
+      "kind": "walk",
+      "gameId": "as_tessa_vale",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_idle",
+      "file": "characters/npc_abendschicht/as_tessa_vale_idle.png",
+      "kind": "idle",
+      "gameId": "as_tessa_vale",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_look",
+      "file": "characters/npc_abendschicht/as_tessa_vale_look.png",
+      "kind": "look",
+      "gameId": "as_tessa_vale",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_talk",
+      "file": "characters/npc_abendschicht/as_tessa_vale_talk.png",
+      "kind": "talk",
+      "gameId": "as_tessa_vale",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_greet",
+      "file": "characters/npc_abendschicht/as_tessa_vale_greet.png",
+      "kind": "greet",
+      "gameId": "as_tessa_vale",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_startled",
+      "file": "characters/npc_abendschicht/as_tessa_vale_startled.png",
+      "kind": "startled",
+      "gameId": "as_tessa_vale",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_offer",
+      "file": "characters/npc_abendschicht/as_tessa_vale_offer.png",
+      "kind": "offer",
+      "gameId": "as_tessa_vale",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_work",
+      "file": "characters/npc_abendschicht/as_tessa_vale_work.png",
+      "kind": "work",
+      "gameId": "as_tessa_vale",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_tessa_vale_portrait",
+      "file": "portraits/npc_abendschicht/as_tessa_vale_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_tessa_vale",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_tessa_vale_head",
+      "file": "ui/heads/npc_abendschicht/as_tessa_vale_head.png",
+      "kind": "head",
+      "gameId": "as_tessa_vale",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_ivo_kern_walk",
+      "file": "characters/npc_abendschicht/as_ivo_kern_walk.png",
+      "kind": "walk",
+      "gameId": "as_ivo_kern",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_idle",
+      "file": "characters/npc_abendschicht/as_ivo_kern_idle.png",
+      "kind": "idle",
+      "gameId": "as_ivo_kern",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_look",
+      "file": "characters/npc_abendschicht/as_ivo_kern_look.png",
+      "kind": "look",
+      "gameId": "as_ivo_kern",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_talk",
+      "file": "characters/npc_abendschicht/as_ivo_kern_talk.png",
+      "kind": "talk",
+      "gameId": "as_ivo_kern",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_greet",
+      "file": "characters/npc_abendschicht/as_ivo_kern_greet.png",
+      "kind": "greet",
+      "gameId": "as_ivo_kern",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_startled",
+      "file": "characters/npc_abendschicht/as_ivo_kern_startled.png",
+      "kind": "startled",
+      "gameId": "as_ivo_kern",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_offer",
+      "file": "characters/npc_abendschicht/as_ivo_kern_offer.png",
+      "kind": "offer",
+      "gameId": "as_ivo_kern",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_work",
+      "file": "characters/npc_abendschicht/as_ivo_kern_work.png",
+      "kind": "work",
+      "gameId": "as_ivo_kern",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_ivo_kern_portrait",
+      "file": "portraits/npc_abendschicht/as_ivo_kern_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_ivo_kern",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_ivo_kern_head",
+      "file": "ui/heads/npc_abendschicht/as_ivo_kern_head.png",
+      "kind": "head",
+      "gameId": "as_ivo_kern",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_bruna_falk_walk",
+      "file": "characters/npc_abendschicht/as_bruna_falk_walk.png",
+      "kind": "walk",
+      "gameId": "as_bruna_falk",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_idle",
+      "file": "characters/npc_abendschicht/as_bruna_falk_idle.png",
+      "kind": "idle",
+      "gameId": "as_bruna_falk",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_look",
+      "file": "characters/npc_abendschicht/as_bruna_falk_look.png",
+      "kind": "look",
+      "gameId": "as_bruna_falk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_talk",
+      "file": "characters/npc_abendschicht/as_bruna_falk_talk.png",
+      "kind": "talk",
+      "gameId": "as_bruna_falk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_greet",
+      "file": "characters/npc_abendschicht/as_bruna_falk_greet.png",
+      "kind": "greet",
+      "gameId": "as_bruna_falk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_startled",
+      "file": "characters/npc_abendschicht/as_bruna_falk_startled.png",
+      "kind": "startled",
+      "gameId": "as_bruna_falk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_offer",
+      "file": "characters/npc_abendschicht/as_bruna_falk_offer.png",
+      "kind": "offer",
+      "gameId": "as_bruna_falk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_work",
+      "file": "characters/npc_abendschicht/as_bruna_falk_work.png",
+      "kind": "work",
+      "gameId": "as_bruna_falk",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bruna_falk_portrait",
+      "file": "portraits/npc_abendschicht/as_bruna_falk_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_bruna_falk",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_bruna_falk_head",
+      "file": "ui/heads/npc_abendschicht/as_bruna_falk_head.png",
+      "kind": "head",
+      "gameId": "as_bruna_falk",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_len_gable_walk",
+      "file": "characters/npc_abendschicht/as_len_gable_walk.png",
+      "kind": "walk",
+      "gameId": "as_len_gable",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_idle",
+      "file": "characters/npc_abendschicht/as_len_gable_idle.png",
+      "kind": "idle",
+      "gameId": "as_len_gable",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_look",
+      "file": "characters/npc_abendschicht/as_len_gable_look.png",
+      "kind": "look",
+      "gameId": "as_len_gable",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_talk",
+      "file": "characters/npc_abendschicht/as_len_gable_talk.png",
+      "kind": "talk",
+      "gameId": "as_len_gable",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_greet",
+      "file": "characters/npc_abendschicht/as_len_gable_greet.png",
+      "kind": "greet",
+      "gameId": "as_len_gable",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_startled",
+      "file": "characters/npc_abendschicht/as_len_gable_startled.png",
+      "kind": "startled",
+      "gameId": "as_len_gable",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_offer",
+      "file": "characters/npc_abendschicht/as_len_gable_offer.png",
+      "kind": "offer",
+      "gameId": "as_len_gable",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_work",
+      "file": "characters/npc_abendschicht/as_len_gable_work.png",
+      "kind": "work",
+      "gameId": "as_len_gable",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_len_gable_portrait",
+      "file": "portraits/npc_abendschicht/as_len_gable_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_len_gable",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_len_gable_head",
+      "file": "ui/heads/npc_abendschicht/as_len_gable_head.png",
+      "kind": "head",
+      "gameId": "as_len_gable",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_inez_thorn_walk",
+      "file": "characters/npc_abendschicht/as_inez_thorn_walk.png",
+      "kind": "walk",
+      "gameId": "as_inez_thorn",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_idle",
+      "file": "characters/npc_abendschicht/as_inez_thorn_idle.png",
+      "kind": "idle",
+      "gameId": "as_inez_thorn",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_look",
+      "file": "characters/npc_abendschicht/as_inez_thorn_look.png",
+      "kind": "look",
+      "gameId": "as_inez_thorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_talk",
+      "file": "characters/npc_abendschicht/as_inez_thorn_talk.png",
+      "kind": "talk",
+      "gameId": "as_inez_thorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_greet",
+      "file": "characters/npc_abendschicht/as_inez_thorn_greet.png",
+      "kind": "greet",
+      "gameId": "as_inez_thorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_startled",
+      "file": "characters/npc_abendschicht/as_inez_thorn_startled.png",
+      "kind": "startled",
+      "gameId": "as_inez_thorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_offer",
+      "file": "characters/npc_abendschicht/as_inez_thorn_offer.png",
+      "kind": "offer",
+      "gameId": "as_inez_thorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_work",
+      "file": "characters/npc_abendschicht/as_inez_thorn_work.png",
+      "kind": "work",
+      "gameId": "as_inez_thorn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_inez_thorn_portrait",
+      "file": "portraits/npc_abendschicht/as_inez_thorn_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_inez_thorn",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_inez_thorn_head",
+      "file": "ui/heads/npc_abendschicht/as_inez_thorn_head.png",
+      "kind": "head",
+      "gameId": "as_inez_thorn",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_fenna_grey_walk",
+      "file": "characters/npc_abendschicht/as_fenna_grey_walk.png",
+      "kind": "walk",
+      "gameId": "as_fenna_grey",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_idle",
+      "file": "characters/npc_abendschicht/as_fenna_grey_idle.png",
+      "kind": "idle",
+      "gameId": "as_fenna_grey",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_look",
+      "file": "characters/npc_abendschicht/as_fenna_grey_look.png",
+      "kind": "look",
+      "gameId": "as_fenna_grey",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_talk",
+      "file": "characters/npc_abendschicht/as_fenna_grey_talk.png",
+      "kind": "talk",
+      "gameId": "as_fenna_grey",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_greet",
+      "file": "characters/npc_abendschicht/as_fenna_grey_greet.png",
+      "kind": "greet",
+      "gameId": "as_fenna_grey",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_startled",
+      "file": "characters/npc_abendschicht/as_fenna_grey_startled.png",
+      "kind": "startled",
+      "gameId": "as_fenna_grey",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_offer",
+      "file": "characters/npc_abendschicht/as_fenna_grey_offer.png",
+      "kind": "offer",
+      "gameId": "as_fenna_grey",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_work",
+      "file": "characters/npc_abendschicht/as_fenna_grey_work.png",
+      "kind": "work",
+      "gameId": "as_fenna_grey",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_fenna_grey_portrait",
+      "file": "portraits/npc_abendschicht/as_fenna_grey_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_fenna_grey",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_fenna_grey_head",
+      "file": "ui/heads/npc_abendschicht/as_fenna_grey_head.png",
+      "kind": "head",
+      "gameId": "as_fenna_grey",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_arvo_mott_walk",
+      "file": "characters/npc_abendschicht/as_arvo_mott_walk.png",
+      "kind": "walk",
+      "gameId": "as_arvo_mott",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_idle",
+      "file": "characters/npc_abendschicht/as_arvo_mott_idle.png",
+      "kind": "idle",
+      "gameId": "as_arvo_mott",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_look",
+      "file": "characters/npc_abendschicht/as_arvo_mott_look.png",
+      "kind": "look",
+      "gameId": "as_arvo_mott",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_talk",
+      "file": "characters/npc_abendschicht/as_arvo_mott_talk.png",
+      "kind": "talk",
+      "gameId": "as_arvo_mott",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_greet",
+      "file": "characters/npc_abendschicht/as_arvo_mott_greet.png",
+      "kind": "greet",
+      "gameId": "as_arvo_mott",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_startled",
+      "file": "characters/npc_abendschicht/as_arvo_mott_startled.png",
+      "kind": "startled",
+      "gameId": "as_arvo_mott",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_offer",
+      "file": "characters/npc_abendschicht/as_arvo_mott_offer.png",
+      "kind": "offer",
+      "gameId": "as_arvo_mott",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_work",
+      "file": "characters/npc_abendschicht/as_arvo_mott_work.png",
+      "kind": "work",
+      "gameId": "as_arvo_mott",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_arvo_mott_portrait",
+      "file": "portraits/npc_abendschicht/as_arvo_mott_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_arvo_mott",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_arvo_mott_head",
+      "file": "ui/heads/npc_abendschicht/as_arvo_mott_head.png",
+      "kind": "head",
+      "gameId": "as_arvo_mott",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_vera_pell_walk",
+      "file": "characters/npc_abendschicht/as_vera_pell_walk.png",
+      "kind": "walk",
+      "gameId": "as_vera_pell",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_idle",
+      "file": "characters/npc_abendschicht/as_vera_pell_idle.png",
+      "kind": "idle",
+      "gameId": "as_vera_pell",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_look",
+      "file": "characters/npc_abendschicht/as_vera_pell_look.png",
+      "kind": "look",
+      "gameId": "as_vera_pell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_talk",
+      "file": "characters/npc_abendschicht/as_vera_pell_talk.png",
+      "kind": "talk",
+      "gameId": "as_vera_pell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_greet",
+      "file": "characters/npc_abendschicht/as_vera_pell_greet.png",
+      "kind": "greet",
+      "gameId": "as_vera_pell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_startled",
+      "file": "characters/npc_abendschicht/as_vera_pell_startled.png",
+      "kind": "startled",
+      "gameId": "as_vera_pell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_offer",
+      "file": "characters/npc_abendschicht/as_vera_pell_offer.png",
+      "kind": "offer",
+      "gameId": "as_vera_pell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_work",
+      "file": "characters/npc_abendschicht/as_vera_pell_work.png",
+      "kind": "work",
+      "gameId": "as_vera_pell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_vera_pell_portrait",
+      "file": "portraits/npc_abendschicht/as_vera_pell_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_vera_pell",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_vera_pell_head",
+      "file": "ui/heads/npc_abendschicht/as_vera_pell_head.png",
+      "kind": "head",
+      "gameId": "as_vera_pell",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_yara_holt_walk",
+      "file": "characters/npc_abendschicht/as_yara_holt_walk.png",
+      "kind": "walk",
+      "gameId": "as_yara_holt",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_idle",
+      "file": "characters/npc_abendschicht/as_yara_holt_idle.png",
+      "kind": "idle",
+      "gameId": "as_yara_holt",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_look",
+      "file": "characters/npc_abendschicht/as_yara_holt_look.png",
+      "kind": "look",
+      "gameId": "as_yara_holt",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_talk",
+      "file": "characters/npc_abendschicht/as_yara_holt_talk.png",
+      "kind": "talk",
+      "gameId": "as_yara_holt",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_greet",
+      "file": "characters/npc_abendschicht/as_yara_holt_greet.png",
+      "kind": "greet",
+      "gameId": "as_yara_holt",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_startled",
+      "file": "characters/npc_abendschicht/as_yara_holt_startled.png",
+      "kind": "startled",
+      "gameId": "as_yara_holt",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_offer",
+      "file": "characters/npc_abendschicht/as_yara_holt_offer.png",
+      "kind": "offer",
+      "gameId": "as_yara_holt",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_work",
+      "file": "characters/npc_abendschicht/as_yara_holt_work.png",
+      "kind": "work",
+      "gameId": "as_yara_holt",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_yara_holt_portrait",
+      "file": "portraits/npc_abendschicht/as_yara_holt_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_yara_holt",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_yara_holt_head",
+      "file": "ui/heads/npc_abendschicht/as_yara_holt_head.png",
+      "kind": "head",
+      "gameId": "as_yara_holt",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_bram_lye_walk",
+      "file": "characters/npc_abendschicht/as_bram_lye_walk.png",
+      "kind": "walk",
+      "gameId": "as_bram_lye",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_idle",
+      "file": "characters/npc_abendschicht/as_bram_lye_idle.png",
+      "kind": "idle",
+      "gameId": "as_bram_lye",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_look",
+      "file": "characters/npc_abendschicht/as_bram_lye_look.png",
+      "kind": "look",
+      "gameId": "as_bram_lye",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_talk",
+      "file": "characters/npc_abendschicht/as_bram_lye_talk.png",
+      "kind": "talk",
+      "gameId": "as_bram_lye",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_greet",
+      "file": "characters/npc_abendschicht/as_bram_lye_greet.png",
+      "kind": "greet",
+      "gameId": "as_bram_lye",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_startled",
+      "file": "characters/npc_abendschicht/as_bram_lye_startled.png",
+      "kind": "startled",
+      "gameId": "as_bram_lye",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_offer",
+      "file": "characters/npc_abendschicht/as_bram_lye_offer.png",
+      "kind": "offer",
+      "gameId": "as_bram_lye",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_work",
+      "file": "characters/npc_abendschicht/as_bram_lye_work.png",
+      "kind": "work",
+      "gameId": "as_bram_lye",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_bram_lye_portrait",
+      "file": "portraits/npc_abendschicht/as_bram_lye_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_bram_lye",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_bram_lye_head",
+      "file": "ui/heads/npc_abendschicht/as_bram_lye_head.png",
+      "kind": "head",
+      "gameId": "as_bram_lye",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_esme_bell_walk",
+      "file": "characters/npc_abendschicht/as_esme_bell_walk.png",
+      "kind": "walk",
+      "gameId": "as_esme_bell",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_idle",
+      "file": "characters/npc_abendschicht/as_esme_bell_idle.png",
+      "kind": "idle",
+      "gameId": "as_esme_bell",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_look",
+      "file": "characters/npc_abendschicht/as_esme_bell_look.png",
+      "kind": "look",
+      "gameId": "as_esme_bell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_talk",
+      "file": "characters/npc_abendschicht/as_esme_bell_talk.png",
+      "kind": "talk",
+      "gameId": "as_esme_bell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_greet",
+      "file": "characters/npc_abendschicht/as_esme_bell_greet.png",
+      "kind": "greet",
+      "gameId": "as_esme_bell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_startled",
+      "file": "characters/npc_abendschicht/as_esme_bell_startled.png",
+      "kind": "startled",
+      "gameId": "as_esme_bell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_offer",
+      "file": "characters/npc_abendschicht/as_esme_bell_offer.png",
+      "kind": "offer",
+      "gameId": "as_esme_bell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_work",
+      "file": "characters/npc_abendschicht/as_esme_bell_work.png",
+      "kind": "work",
+      "gameId": "as_esme_bell",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_esme_bell_portrait",
+      "file": "portraits/npc_abendschicht/as_esme_bell_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_esme_bell",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_esme_bell_head",
+      "file": "ui/heads/npc_abendschicht/as_esme_bell_head.png",
+      "kind": "head",
+      "gameId": "as_esme_bell",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_gaspar_rinn_walk",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_walk.png",
+      "kind": "walk",
+      "gameId": "as_gaspar_rinn",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_idle",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_idle.png",
+      "kind": "idle",
+      "gameId": "as_gaspar_rinn",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_look",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_look.png",
+      "kind": "look",
+      "gameId": "as_gaspar_rinn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 8,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "look": {
+          "frames": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            6,
+            7,
+            0
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        8,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_talk",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_talk.png",
+      "kind": "talk",
+      "gameId": "as_gaspar_rinn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "talk": {
+          "frames": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_greet",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_greet.png",
+      "kind": "greet",
+      "gameId": "as_gaspar_rinn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "greet": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_startled",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_startled.png",
+      "kind": "startled",
+      "gameId": "as_gaspar_rinn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "startled": {
+          "frames": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_offer",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_offer.png",
+      "kind": "offer",
+      "gameId": "as_gaspar_rinn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "offer": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "frameRate": 7,
+          "repeat": 0
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_work",
+      "file": "characters/npc_abendschicht/as_gaspar_rinn_work.png",
+      "kind": "work",
+      "gameId": "as_gaspar_rinn",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "work": {
+          "frames": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      },
+      "baseline": 30,
+      "originPixels": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "as_gaspar_rinn_portrait",
+      "file": "portraits/npc_abendschicht/as_gaspar_rinn_portrait.png",
+      "kind": "portrait",
+      "gameId": "as_gaspar_rinn",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "as_gaspar_rinn_head",
+      "file": "ui/heads/npc_abendschicht/as_gaspar_rinn_head.png",
+      "kind": "head",
+      "gameId": "as_gaspar_rinn",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": 0
+        }
+      }
+    }
+  ]
+}

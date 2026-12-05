@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "batch": "el-gestalt1-sq_uhr",
+  "status": "exported; review validation deviations before integration; runtime integration pending",
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#1a1c2c",
+    "#242532",
+    "#353742",
+    "#4d515b",
+    "#483d35",
+    "#71563b",
+    "#a38250",
+    "#c1a775",
+    "#756d63",
+    "#bbae95",
+    "#ebcd8d",
+    "#3b4c59",
+    "#617781",
+    "#94a6aa",
+    "#303946",
+    "#4e5e6b",
+    "#89949b",
+    "#2d3d36",
+    "#49604a",
+    "#7a8460",
+    "#55363a",
+    "#885442",
+    "#b47953",
+    "#9b6035",
+    "#ce8f46",
+    "#e8b861",
+    "#3a6563",
+    "#4faaa1",
+    "#6fe0d0",
+    "#473d59",
+    "#76617e",
+    "#a18b9c"
+  ],
+  "assets": [
+    {
+      "id": "hg_battle_sq_uhr_s1",
+      "file": "battle/hg_battle_sq_uhr_s1.png",
+      "width": 576,
+      "height": 576,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "transparent": true,
+      "kind": "battle",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 4,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "hg_form_sq_uhr_s1",
+      "file": "characters/hg_form_sq_uhr_s1.png",
+      "width": 128,
+      "height": 192,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "transparent": true,
+      "kind": "character",
+      "animations": {
+        "down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        },
+        "left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        },
+        "right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        },
+        "up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 3,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "hg_zug_sq_uhr_s1",
+      "file": "ui/hg_zug_sq_uhr_s1.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "kind": "icon",
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1,
+          "repeat": -1
+        }
+      }
+    }
+  ]
+}

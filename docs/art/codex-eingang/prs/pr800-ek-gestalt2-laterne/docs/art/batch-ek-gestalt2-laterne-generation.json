@@ -1,0 +1,904 @@
+{
+  "path": "laterne",
+  "tool": "built-in image_gen.imagegen",
+  "referenceRevision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "prompts": [
+    {
+      "name": "idle",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-a52bbccc-2c9a-4829-9ef5-949b90e64d6a.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\nGenerate six individually drawn idle frames in EXACTLY 3 columns × 2 rows, no captions, no gridlines, transparent canvas 1152×768; each logical cell 96×96 rendered with exact 4× enlarged hard pixels, so physical cells are 384×384. Each frame uses same anatomy, position, size and right-facing three-quarter camera. Frame order row major: calm hover; rise one logical pixel with heart brighter; rise two pixels, upper lightcone wings gently arch; settle one pixel; return base; upper wing ribs relax subtly.\n\nSubject: an imposing, living hovering Leuchtfeuer-Seraph. Head a flaming FACE with one dark deep eye nucleus, turned right. Ribcage is a deep smoke-blue GLASS DOME bounded by heavy curved tarnished BRASS RIBS, vivid orange small flame HEART clearly enclosed inside glass. Long gaunt arms with distinct articulated fingers hang forward. Lower body tapers into dense hanging soot wisps. Four immense WINGS are FOUR SOLID TRIANGULAR VOLUMES OF AMBER LIGHT emanating anatomically from the shoulderblades, articulated brass rod-ribs inside every wing like lantern ribs; two upper wings arc up and outward, two lower wings extend almost horizontally. NO feathers, no bird anatomy, no halo or symbol ring. Dense dark smoke, dark brass and slate shadows dominate; amber only within head, heart and the stepped light-cone membranes. Thick readable dark outlines including around light cones. It must read as a face/ribcage/arms creature first, never as a lantern object on legs.\n\nVery broad upper silhouette, wing tips close to left and right margins, nearly symmetrical but head/arms facing right. Each creature occupies ~86 pixels wide and ~88 tall in its 96×96 logical cell; opaque silhouette area at least 3700 logical pixels. Keep all forms including wings fully contained with 1 logical pixel empty margin. A small flat dark oval shadow stays fixed at y92-93 in every cell; body hovers 2–3 pixels above it. Upper wing planes must be filled and shaded, NOT thin light rays. Show real dark glass facets and brass rib relief, not beige wash. Keep substantial transparent negative space under the wings around hanging hands. Hard pixel clusters, no fuzzy antialias or soft bloom. All six views depict the SAME angel with exactly four light-cone wings and the same skull/face and domed glass ribs. No background, no text, no frame numbers.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "attack1",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-39defa89-76e9-4802-ba99-76fde9835417.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\nGenerate precisely SIX separately drawn animation poses for ONE animation, arranged EXACTLY 3 columns ×2 rows, row-major on transparent 1536×1024 canvas, each equal512×512 cell. No gridlines/labels/text. Draw each creature and its effects entirely WITHIN THE CENTRAL 440×440 AREA of its cell, leaving at least36px empty padding on ALL sides. Important: preserve full limbs and wing tips, no cropping. Each cell will be center-cropped to480×480 and nearest-neighbor reduced by integer5, so background outside that must be transparent. Pixel art with chunky deliberate5×5pixel clusters. Dark #1a1c2c outline, rich soot/slate and tarnished brass, not beige wash, amber only in head/heart/lightcone wings. No diffuse glow outside silhouette; fully transparent background. Actual shadow is tiny dark flat oval, remains at same bottom baseline. Body hovers 2–3 logical pixels above it except death. Same right-facing3/4 orientation. Actions must change anatomy/wing pose strongly, not just added glows. Four lightcone wings are organic articulated volumes with brass ribs and stepped shading, not feathers.Row-major six frames for ATTACK1, wing strike to the RIGHT. Frame1: start wide hover, arms poised. Frame2: torso twists back left, all four wings curl backward and compress, elbows raised. Frame3: strong anticipation, wings sweep fully backward left, body leans left, ribs taut, ready to lash right. Frame4: EXACT SAME anticipation pose as frame3. Frame5: huge decisive rightward wing strike: torso and head lean right, upper+lower right wings thrust forward far right as broad shaded LIGHT CONES, arms thrust right, left wings recoil. Frame6: recovery, wings half-open, body returning to calm. Keep full creature and attack inside each cell, maximum x withincell475. Real change of pose with body and wing motion. No sword or staff.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "attack2",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-6eae9794-9017-4902-84c6-898617f2d8ab.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\nGenerate precisely SIX separately drawn animation poses for ONE animation, arranged EXACTLY 3 columns ×2 rows, row-major on transparent 1536×1024 canvas, each equal512×512 cell. No gridlines/labels/text. Draw each creature and its effects entirely WITHIN THE CENTRAL 440×440 AREA of its cell, leaving at least36px empty padding on ALL sides. Important: preserve full limbs and wing tips, no cropping. Each cell will be center-cropped to480×480 and nearest-neighbor reduced by integer5, so background outside that must be transparent. Pixel art with chunky deliberate5×5pixel clusters. Dark #1a1c2c outline, rich soot/slate and tarnished brass, not beige wash, amber only in head/heart/lightcone wings. No diffuse glow outside silhouette; fully transparent background. Actual shadow is tiny dark flat oval, remains at same bottom baseline. Body hovers 2–3 logical pixels above it except death. Same right-facing3/4 orientation. Actions must change anatomy/wing pose strongly, not just added glows. Four lightcone wings are organic articulated volumes with brass ribs and stepped shading, not feathers.Row-major six frames for ATTACK2, lantern beam from the FLAME HEART toward RIGHT. Frame1: turn ribcage slightly right, forearms pull back, heart small. Frame2: chest glass and brass ribs visibly open to expose concentrated flame heart, upper wings fold backward. Frame3: charge the heart, hands frame the opening, head faces right, narrow small amber cone begins emerging organically from heart. Frame4: firing, heart emits a WIDE VOLUMETRIC BEAM shaped like drawn stepped light cone that widens towardright, three nested amber/orange/gold shadingbands, jagged pixelendcap, strong dark rim, copper-brass optical segments and flame texture at source. The cone MUST visually originate INSIDE ribcage at heart, NOT an unrelated pasted flattriangle. Frame5: maximum forwardbeam; creature recoils left with bent arms while wings brace backwards; beam extends towithin5 logicalpixels ofrightedge; beautifully drawn hardpixel contour and innerlightvolume, no softglow. Frame6: recoil and dissipating broken amber motes, chest returningclosed. The torso shifts left to reserve beam room, fullwingtips stay inframe.\nTARGETED REFINEMENT: In frames4and5 the lightbeam must NOT have perfectly straight diagonal edges, and must NOT be a flat triangle or geometric wedge. Draw a vivid volumetric cone of flame-light with irregular stepped contours, overlapping dark-orange curved tongues, concentric broken elliptical cross-sections in perspective, a bright uneven luminous core, and a visibly rounded SCALLOPED endpoint made of separated flickering light-tongues. The outer tip must terminate completely INSIDE thecell with a full dark contour, not be cut off vertically. It is a shaded, textured volume growing directly outof the flameheart, with warm-orange shadowunderside and palegold topfacet, like a twisting beamofburning lanternlight. No smooth gradients, no softglow. Frame4 modestcone andframe5 fullerarchedcone, nottwo pasted triangles. Preserve entire creatureandhand poses aroundthesource.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "special",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-ecc12372-e076-405a-9ff5-3aadca9b83fd.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\nGenerate precisely SIX separately drawn animation poses for ONE animation, arranged EXACTLY 3 columns ×2 rows, row-major on transparent 1536×1024 canvas, each equal512×512 cell. No gridlines/labels/text. Draw each creature and its effects entirely WITHIN THE CENTRAL 440×440 AREA of its cell, leaving at least36px empty padding on ALL sides. Important: preserve full limbs and wing tips, no cropping. Each cell will be center-cropped to480×480 and nearest-neighbor reduced by integer5, so background outside that must be transparent. Pixel art with chunky deliberate5×5pixel clusters. Dark #1a1c2c outline, rich soot/slate and tarnished brass, not beige wash, amber only in head/heart/lightcone wings. No diffuse glow outside silhouette; fully transparent background. Actual shadow is tiny dark flat oval, remains at same bottom baseline. Body hovers 2–3 logical pixels above it except death. Same right-facing3/4 orientation. Actions must change anatomy/wing pose strongly, not just added glows. Four lightcone wings are organic articulated volumes with brass ribs and stepped shading, not feathers.Row-major six frames for SPECIAL, full seraphic unfurling. Frame1: four wings fold close around glass chest, long fingers coverflameheart, body slightlylow. Frame2: brass ribs open wider and flameheart grows, shoulders lift and wings begin opening. Frame3: upperwings unfold steeply upward and lowerwings faroutward; hands stretchdown andout, flamefaceelongates. Frame4: maximum full FOUR-WING spread, almostperfectly symmetric sublimeangel shape, headturnedright, both upperwing volumes largehighcones, bothlowerwingvolumes broadfans, heartpowerfulgold inside darkglass, distinctsmall face. Frame5: fullspread holdswith lowerwings pushedfartherdown and brighter innerheart; hugeopaque lightplanes stillshaded darkoutline. Frame6: powerfades and allwingsrelaxopen. Keepheartlight contained inbody andwings, no aura or ring, nobackground.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "hurt",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-2efb823c-6c6d-40e2-b89d-6ddd82075f4e.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\nGenerate precisely SIX separately drawn animation poses for ONE animation, arranged EXACTLY 3 columns ×2 rows, row-major on transparent 1536×1024 canvas, each equal512×512 cell. No gridlines/labels/text. Draw each creature and its effects entirely WITHIN THE CENTRAL 440×440 AREA of its cell, leaving at least36px empty padding on ALL sides. Important: preserve full limbs and wing tips, no cropping. Each cell will be center-cropped to480×480 and nearest-neighbor reduced by integer5, so background outside that must be transparent. Pixel art with chunky deliberate5×5pixel clusters. Dark #1a1c2c outline, rich soot/slate and tarnished brass, not beige wash, amber only in head/heart/lightcone wings. No diffuse glow outside silhouette; fully transparent background. Actual shadow is tiny dark flat oval, remains at same bottom baseline. Body hovers 2–3 logical pixels above it except death. Same right-facing3/4 orientation. Actions must change anatomy/wing pose strongly, not just added glows. Four lightcone wings are organic articulated volumes with brass ribs and stepped shading, not feathers.Row-major six frames for HURT. Frame1: calm right-facinghover. Frame2: hit fromright, head snaps left, narrowarmshunch, wingplates recoilback. Frame3: bodystronglytiltsbackleft, glassdome andbrassribs compress, flameheart smallorange; allfourwings crumpled asymmetrically. Frame4: lowerbody swingsleft and arms trail, twoupperwings uneven, facialeye looksup. Frame5: straighten gradually, wingshalf-unfold, one armraisedprotectingheart. Frame6: settle backright-facinghover andbalancedwings. Must be sixdistinctposes withmateriallychangedbodycontour, no redflash, no blood.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "defeated",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-f834bf15-669c-4eb3-b5da-bc932b186c82.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\nGenerate precisely SIX separately drawn animation poses for ONE animation, arranged EXACTLY 3 columns ×2 rows, row-major on transparent 1536×1024 canvas, each equal512×512 cell. No gridlines/labels/text. Draw each creature and its effects entirely WITHIN THE CENTRAL 440×440 AREA of its cell, leaving at least36px empty padding on ALL sides. Important: preserve full limbs and wing tips, no cropping. Each cell will be center-cropped to480×480 and nearest-neighbor reduced by integer5, so background outside that must be transparent. Pixel art with chunky deliberate5×5pixel clusters. Dark #1a1c2c outline, rich soot/slate and tarnished brass, not beige wash, amber only in head/heart/lightcone wings. No diffuse glow outside silhouette; fully transparent background. Actual shadow is tiny dark flat oval, remains at same bottom baseline. Body hovers 2–3 logical pixels above it except death. Same right-facing3/4 orientation. Actions must change anatomy/wing pose strongly, not just added glows. Four lightcone wings are organic articulated volumes with brass ribs and stepped shading, not feathers.Row-major six frames for DEFEATED. Frame1: hoveringangel beginsfailing, flameheart dims, allfourwings droopbutstillattached. Frame2: upper lightcone wings fractureatshoulder, two separatedbrass-ribpanels falling clearlybesidethebody, body sinks. Frame3: ALL FOUR wings are DETACHED and falling towardground as separateddarkbrass/lightfragments, torso collapsesforward, armsdrop, eye dim. Frame4: now winglessbeing descends, knees/sootmass touchground, glassdome tilts, loosepanels onground. Frame5: shatteredbutnongory livingcreature topplesontoitsRIGHTSIDE, headneartherightfloor, armsbentloosely, wingsfallen flatbesideit. Frame6: DEFINITIVE PRONE HORIZONTAL FINALPOSE lying onfloor, head toright, domedglassribcage horizontalnearcenter, longarmscollapsed, flamehearttinydyingember; allwingpanels completelydetached andlaidflat, soottrailpooledunderbody. Lastframe mustbe lowandwide, NOT upright, NOT kneeling, no floating. Everythinginsidecell, no gore.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "map",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-5d3996e6-688a-4fd3-a94e-31aee60d3883.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\n\nGenerate the COMPLETE OVERWORLD SPRITE SHEET for this same lantern angel, as 4 columns ×4 rows, EXACT canvas1024×1536, each cell256×384 representing32×48 logical pixels at8×. All16 frames must be separately drawn with hard8×8 pixel clusters suitable for actual32×48 readability. Same darksoot, brass and smallamber palette, same dome ribcage/flameeye, same FOUR broad lightcone wings articulated from shoulderblades. Reduce minor ornament to clear pixelclusters. Slightly topdown3/4 mapview.\n\nRows correspond only to directions: TOP ROW front facing DOWN towardviewer; SECOND ROW profile facing LEFT; THIRD ROW profile facing RIGHT; BOTTOM ROW true BACK facing UP awayfromviewer. IMPORTANT real back: rearofhead only dark flameback with NO eye, NO mouth orface; back ofsmokeglass torso with centralbrassspine, NO frontalflameheart; visible fourwing roots on scapulae. Sideviews have compressedwing width and visible facialeye lookingleft/right. Do not repeatfront orflipverticalforback.\n\nColumns in eachrow are successive floatingposes: basehover, rise1logicalpixel, rise2logicalpixels, return1logicalpixel. Wings open/relax subtly acrosscolumns, arms andsoottrail subtlymove. No walking orfeet. All cells same32×48 framing: creatureincludingwingtips entirely x1..30,y1..41. A SMALL FIXED DARK SHADOW occupiesx11..20,y44..46, equalinall16cells. Creaturebottom neverbelowlogicaly41 so a clear2px airgap abovefixedshadow. IMPORTANT everycell1pxemptyborder. Frontandback broadwingsspanabout28px, bodyheight40px, darkcorecreatureandlightplanesfillatleast650logicalpixels forsubstantialsize. No text, no numbers, noextraicons, nomotionarrows, no gridlines. All16 completeframesexactly, nobackgroundaura, transparent outsidebody.\nREVISE ONLY THE WING/LOWER-BODY SILHOUETTE OF THE GIVEN MAP SHEET, retaining the four proper directions and all16 hoverframes. The existing lower body looks too broad like a skirt and too similar to Seq3. Make the soot train sharply tapered into ONE NARROW curling strand, only about5logicalpixels wide in lowerhalf. In exchange, make BOTH UPPER LIGHT-CONE WINGS much TALLER, WIDER and SOLID: enormous broad luminous cone planes filling upperleft and upperright quarter of each frame, reaching almost to the height of the flaming face. They must read as two massive three-dimensional lanternlight fans with brass rib outlines, not small triangular bat wings. Both lowerwings stay outward angled and broad. The complete four-wing silhouette should be broader and top-heavy, with big upper wing surface, a narrow thin taper below, and open spaces beside the arms. Total filledfigure area≥670logicalpixels within32×48. Keep darksoot andglass ascore, amberonlylightplanes/head/heart. No head/heart visible in BACK row. 1pixel clear borders; fixedshadow atlogicaly44..46; body ends atlogicaly41. Preserve all4distinct directions.\nSecond targeted correction: KEEP the present big upper light-cone wings, narrow soot strand and all four views. Make the dark glass RIBCAGE DOME noticeably larger and more substantial, about12logicalpixels wide and14tall infront/back view, with a very clear flameheart inside. The present tiny torso is too small. Move the two long arms slightly outward to surround the enlarged ribcage. Preserve shoulder joints and the four large wing planes; preserve every silhouette's maximumcellbounds. Keep the flame head at its current scale. This larger torso must be DARK smoke glass with tarnishedbrass ribs, not a brighter flatyellow disc. Keep at least1logicalpx margin and fixedshadowy44..46. Purpose: totalopaque body surface at least650logicalpixels whileupperwings andnarrowlower strand keep its new silhouette. No extra ornaments.",
+      "method": "image_gen built-in"
+    },
+    {
+      "name": "icon",
+      "source": "/workspace/scratch/d1b193f85112/generated_images/exec-6dcdde17-9a77-446b-aad4-70b62c094f3e.png",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\n\nUse case: stylized-concept. Asset: precisely aligned pixel-animation sheet, new sequence-2 mythical LANTERN ANGEL for Nebelakten. Reference image gives palette/material only: the LEFT and MIDDLE old creatures are not the new silhouette. The RIGHT reference is a rejected old design, do not copy it.\n\n\nREFERENCE IMAGE is the accepted living LANTERN ANGEL identity: domed smoke-blue glass ribcage, brass ribs and flame heart; flaming face with round dark eye, long brass skeleton arms; exactly FOUR brass-rib LIGHT CONE WINGS, upper pair and deep broad lower pair, NO feathers, no bird beak. Dense dark soot lower body. Preserve this exact identity in every frame.\n\n\nCreate ONE square turn-order portrait ICON32×32 logicalpixelart at32× pixel enlargement on1024×1024canvas. Close composition depicts ONLY the flameeye FACE atuppercenter and glassdomed brassrib CHEST withsmallflameHEART below, bothreadableat32×32. Partialwingbases can framethe shouldersbutdoNOTshowfullbodyorfullwings. Right-facingthreequarter head withbrightorangegoldflamefaceanddeepdarkroundeye. Smoke-bluecurvedglassdome, tarnishedbrasscurvedribs, orangeheart enclosed. Richdarksoot/shadowcontrast with#1a1c2c outline. Exactly32×32 pixelgrid, bigcleanpixelclusters, 24–32colors, no blur orgradient. Transparentbackground, 1logicalpixelmargin ALLsides. No white, no outsideglow, noframeborder, notext. Drawfaceandheartwithcomparableimportance.",
+      "method": "image_gen built-in"
+    }
+  ],
+  "processing": {
+    "battle": "Separately designed animation poses in six-frame source storyboards; individual512x512cells cropped to central480x480; integer5xNearestNeighbor reduction; alpha threshold128; fixed shadow;1px border trim;32source-derived palette colors reserved by material; attack1localframe4 copies3 exactly.",
+    "map": "Individual256x384sourcecells, integer8xNearestNeighbor reduction, binaryalpha128, fixed shadowy44..46 and1px border trim.",
+    "ui": "Original padded without scaling to1344square; integer42xNearestNeighbor reduction, binaryalpha128,1pxmargin,source-derived palette."
+  },
+  "frameStats": [
+    {
+      "animation": "idle",
+      "frame": 0,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 13,
+      "bbox": [
+        1,
+        2,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "idle",
+      "frame": 1,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 10,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "idle",
+      "frame": 2,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 18,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "idle",
+      "frame": 3,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 16,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "idle",
+      "frame": 4,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 9,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "idle",
+      "frame": 5,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 14,
+      "bbox": [
+        1,
+        2,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "attack1",
+      "frame": 0,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 4,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "attack1",
+      "frame": 1,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        12,
+        2,
+        79,
+        95
+      ]
+    },
+    {
+      "animation": "attack1",
+      "frame": 2,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        6,
+        3,
+        82,
+        95
+      ]
+    },
+    {
+      "animation": "attack1",
+      "frame": 3,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        6,
+        3,
+        82,
+        95
+      ]
+    },
+    {
+      "animation": "attack1",
+      "frame": 4,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 2,
+      "bbox": [
+        2,
+        5,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "attack1",
+      "frame": 5,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 3,
+      "bbox": [
+        6,
+        1,
+        93,
+        95
+      ]
+    },
+    {
+      "animation": "attack2",
+      "frame": 0,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 3,
+      "bbox": [
+        3,
+        1,
+        87,
+        95
+      ]
+    },
+    {
+      "animation": "attack2",
+      "frame": 1,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 6,
+      "bbox": [
+        1,
+        1,
+        88,
+        95
+      ]
+    },
+    {
+      "animation": "attack2",
+      "frame": 2,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 3,
+      "bbox": [
+        2,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "animation": "attack2",
+      "frame": 3,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 3,
+      "bbox": [
+        1,
+        1,
+        93,
+        95
+      ]
+    },
+    {
+      "animation": "attack2",
+      "frame": 4,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 12,
+      "bbox": [
+        1,
+        1,
+        94,
+        95
+      ]
+    },
+    {
+      "animation": "attack2",
+      "frame": 5,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 13,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "special",
+      "frame": 0,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        26,
+        2,
+        72,
+        95
+      ]
+    },
+    {
+      "animation": "special",
+      "frame": 1,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        16,
+        1,
+        79,
+        95
+      ]
+    },
+    {
+      "animation": "special",
+      "frame": 2,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 3,
+      "bbox": [
+        3,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "special",
+      "frame": 3,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 15,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "special",
+      "frame": 4,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 14,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "special",
+      "frame": 5,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "animation": "hurt",
+      "frame": 0,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 4,
+      "bbox": [
+        5,
+        1,
+        90,
+        95
+      ]
+    },
+    {
+      "animation": "hurt",
+      "frame": 1,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        8,
+        3,
+        82,
+        95
+      ]
+    },
+    {
+      "animation": "hurt",
+      "frame": 2,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        8,
+        7,
+        90,
+        95
+      ]
+    },
+    {
+      "animation": "hurt",
+      "frame": 3,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 3,
+      "bbox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "animation": "hurt",
+      "frame": 4,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        5,
+        2,
+        87,
+        95
+      ]
+    },
+    {
+      "animation": "hurt",
+      "frame": 5,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        5,
+        1,
+        91,
+        95
+      ]
+    },
+    {
+      "animation": "defeated",
+      "frame": 0,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        8,
+        4,
+        86,
+        95
+      ]
+    },
+    {
+      "animation": "defeated",
+      "frame": 1,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        5,
+        6,
+        86,
+        95
+      ]
+    },
+    {
+      "animation": "defeated",
+      "frame": 2,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 1,
+      "bbox": [
+        1,
+        15,
+        93,
+        95
+      ]
+    },
+    {
+      "animation": "defeated",
+      "frame": 3,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        2,
+        14,
+        92,
+        95
+      ]
+    },
+    {
+      "animation": "defeated",
+      "frame": 4,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 0,
+      "bbox": [
+        3,
+        30,
+        87,
+        95
+      ]
+    },
+    {
+      "animation": "defeated",
+      "frame": 5,
+      "sourceCell": [
+        512,
+        512
+      ],
+      "crop": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "integerReduction": 5,
+      "borderPixelsTrimmed": 1,
+      "bbox": [
+        1,
+        47,
+        93,
+        95
+      ]
+    }
+  ],
+  "visualReview": [
+    "Living glass-ribbed flame-eye angel, four light-cone/brass-rib wings, dark soot contrast",
+    "Attack2 redrawn as shaded curved light cone originating in flame heart",
+    "All four actual map directions, rear without face or heart",
+    "Detached wings and fully prone last defeated frame"
+  ],
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "reference_files": {
+    "battle/hg_battle_laterne.png": {
+      "sha256": "a9d8cbad1178f6e9613ddf33d14d5d6aec1d4b69f7c36ba386db515762daffc1",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_laterne_s3.png": {
+      "sha256": "aa7d723405996d9860a3e0b9efe591f17943c32f46488c228b21fb9e6ce76eb7",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_laterne_s2.png": {
+      "sha256": "7448ef1e8314b9f93d39b98340ad03517118f3a689d2d50b505f609d0a3e7917",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_laterne_s3.png": {
+      "sha256": "2d2ca0cd9fbd943c044ef5ba30f258508ec3b0cf2158424bfac2160cad5dad7b",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_laterne_s2.png": {
+      "sha256": "0d74d7cf080ad1027f2ab23ca8aa7140c47dea9abb4f0cea4b0ad2dcddcc4fc7",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_laterne_s3.png": {
+      "sha256": "561dce6735c6a528ad24bec31187b2f33378567052a1dedefe70265c693a4028",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_laterne_s2.png": {
+      "sha256": "1fa54d99f889e04494b7c42d12aad145b8178d1920c85c2c4f0190facbf8e9a8",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "manifest-halbgott.json": {
+      "sha256": "b0d7885ef9f521eb0ef99a7063ef51e4c57c748d4c84a8b6ca941ca84e0e49fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    }
+  },
+  "validation_script": "tools/art/ek-gestalt2-laterne/check.py"
+}

@@ -1,0 +1,717 @@
+{
+  "tool": "built-in image_gen",
+  "sources": [
+    {
+      "file": "battle.png",
+      "sha256": "9a1bd1703727f8bc7e6473b4072f5d007c3b0d02bcffa7564f1c75c6d7ca9c2d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "battle-large.png",
+      "sha256": "36cb8a5c6dd4153dbf2d0a0835a4dae2b37c91f0b13a87e9dd2e8ef86c285a98",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "characters.png",
+      "sha256": "95bedda06f1c3702efd9a20ef41a4e342e2ab1082dbee2ea354264d55668db5b",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "icon.png",
+      "sha256": "cd006c936323f07ffb2be14b845f45a16dae3a5801feb3a401681bf46addbb15",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "selectedBattle": "battle-large.png",
+  "alphaThreshold": 128,
+  "palette": "31 shared visible colors, includes #1a1c2c",
+  "resampling": "nearest-neighbour",
+  "battleScaleXY": [
+    0.5915492957746479,
+    0.4723618090452261
+  ],
+  "battleFrameCrops": [
+    {
+      "frame": 0,
+      "sourceBBox": [
+        45,
+        3,
+        187,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 1,
+      "sourceBBox": [
+        45,
+        3,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 2,
+      "sourceBBox": [
+        46,
+        2,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 3,
+      "sourceBBox": [
+        45,
+        3,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 4,
+      "sourceBBox": [
+        45,
+        3,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 5,
+      "sourceBBox": [
+        45,
+        3,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 6,
+      "sourceBBox": [
+        45,
+        2,
+        187,
+        201
+      ],
+      "exportBBox": [
+        6,
+        1,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 7,
+      "sourceBBox": [
+        46,
+        2,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 8,
+      "sourceBBox": [
+        45,
+        2,
+        196,
+        201
+      ],
+      "exportBBox": [
+        3,
+        1,
+        92,
+        95
+      ]
+    },
+    {
+      "frame": 9,
+      "sourceBBox": [
+        43,
+        2,
+        199,
+        201
+      ],
+      "exportBBox": [
+        2,
+        1,
+        94,
+        95
+      ]
+    },
+    {
+      "frame": 10,
+      "sourceBBox": [
+        41,
+        2,
+        207,
+        201
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 11,
+      "sourceBBox": [
+        45,
+        2,
+        187,
+        201
+      ],
+      "exportBBox": [
+        6,
+        1,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 12,
+      "sourceBBox": [
+        45,
+        2,
+        186,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 13,
+      "sourceBBox": [
+        45,
+        2,
+        185,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 14,
+      "sourceBBox": [
+        46,
+        2,
+        205,
+        202
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 15,
+      "sourceBBox": [
+        40,
+        2,
+        209,
+        202
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 16,
+      "sourceBBox": [
+        43,
+        2,
+        188,
+        202
+      ],
+      "exportBBox": [
+        5,
+        1,
+        91,
+        95
+      ]
+    },
+    {
+      "frame": 17,
+      "sourceBBox": [
+        45,
+        2,
+        187,
+        202
+      ],
+      "exportBBox": [
+        6,
+        1,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 18,
+      "sourceBBox": [
+        68,
+        5,
+        169,
+        206
+      ],
+      "exportBBox": [
+        18,
+        1,
+        78,
+        95
+      ],
+      "sourceVariant": "battle.png"
+    },
+    {
+      "frame": 19,
+      "sourceBBox": [
+        58,
+        5,
+        167,
+        205
+      ],
+      "exportBBox": [
+        16,
+        1,
+        80,
+        95
+      ],
+      "sourceVariant": "battle.png"
+    },
+    {
+      "frame": 20,
+      "sourceBBox": [
+        82,
+        48,
+        142,
+        203
+      ],
+      "exportBBox": [
+        30,
+        22,
+        65,
+        95
+      ]
+    },
+    {
+      "frame": 21,
+      "sourceBBox": [
+        87,
+        48,
+        144,
+        203
+      ],
+      "exportBBox": [
+        31,
+        22,
+        65,
+        95
+      ]
+    },
+    {
+      "frame": 22,
+      "sourceBBox": [
+        39,
+        3,
+        191,
+        202
+      ],
+      "exportBBox": [
+        3,
+        1,
+        93,
+        95
+      ]
+    },
+    {
+      "frame": 23,
+      "sourceBBox": [
+        38,
+        2,
+        193,
+        202
+      ],
+      "exportBBox": [
+        2,
+        1,
+        94,
+        95
+      ]
+    },
+    {
+      "frame": 24,
+      "sourceBBox": [
+        45,
+        3,
+        186,
+        201
+      ],
+      "exportBBox": [
+        6,
+        1,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 25,
+      "sourceBBox": [
+        46,
+        3,
+        183,
+        202
+      ],
+      "exportBBox": [
+        7,
+        1,
+        88,
+        95
+      ]
+    },
+    {
+      "frame": 26,
+      "sourceBBox": [
+        37,
+        5,
+        181,
+        201
+      ],
+      "exportBBox": [
+        5,
+        2,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 27,
+      "sourceBBox": [
+        38,
+        5,
+        185,
+        201
+      ],
+      "exportBBox": [
+        4,
+        2,
+        91,
+        95
+      ]
+    },
+    {
+      "frame": 28,
+      "sourceBBox": [
+        42,
+        4,
+        183,
+        201
+      ],
+      "exportBBox": [
+        6,
+        2,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 29,
+      "sourceBBox": [
+        45,
+        4,
+        186,
+        201
+      ],
+      "exportBBox": [
+        6,
+        2,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 30,
+      "sourceBBox": [
+        45,
+        2,
+        187,
+        201
+      ],
+      "exportBBox": [
+        6,
+        1,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 31,
+      "sourceBBox": [
+        48,
+        9,
+        177,
+        202
+      ],
+      "exportBBox": [
+        10,
+        4,
+        86,
+        95
+      ]
+    },
+    {
+      "frame": 32,
+      "sourceBBox": [
+        40,
+        29,
+        170,
+        202
+      ],
+      "exportBBox": [
+        9,
+        13,
+        86,
+        95
+      ]
+    },
+    {
+      "frame": 33,
+      "sourceBBox": [
+        16,
+        43,
+        186,
+        202
+      ],
+      "exportBBox": [
+        1,
+        20,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 34,
+      "sourceBBox": [
+        34,
+        84,
+        177,
+        202
+      ],
+      "exportBBox": [
+        5,
+        39,
+        90,
+        95
+      ]
+    },
+    {
+      "frame": 35,
+      "sourceBBox": [
+        49,
+        96,
+        168,
+        201
+      ],
+      "exportBBox": [
+        13,
+        45,
+        83,
+        95
+      ]
+    }
+  ],
+  "technicalCorrections": [
+    {
+      "frame": 16,
+      "corrections": [
+        {
+          "edgeFragmentArea": 100,
+          "bbox": [
+            0,
+            49,
+            9,
+            64
+          ]
+        },
+        {
+          "edgeFragmentArea": 9,
+          "bbox": [
+            0,
+            67,
+            1,
+            76
+          ]
+        }
+      ]
+    }
+  ],
+  "battleRowOrder": [
+    "idle",
+    "attack1",
+    "attack2",
+    "special",
+    "hurt",
+    "defeated"
+  ],
+  "characterRowOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "scope": "Only EL art for schluessel",
+  "silhouetteNote": "IoU <0.45 is a design target. This export preserves coherent generated anatomy and sufficient alpha area; see measured result in verification.json, including target miss if applicable. No masks were repositioned to improve the score.",
+  "manualChecks": {
+    "standing": true,
+    "rightFacingBattle": true,
+    "trueBackView": true,
+    "specialHumanFrames": [
+      20,
+      21
+    ],
+    "kneelingLastFrame": true,
+    "grownCrown": true,
+    "references": [
+      "hg_battle_schluessel_s3.png",
+      "hg_battle_schluessel.png",
+      "hg_form_schluessel_still.png"
+    ]
+  },
+  "originalGeneratedFiles": {
+    "battle.png": "exec-7539ab0e-108e-4d42-9554-0ac1a700d104.png",
+    "battle-large.png": "exec-5165e685-fbdc-4298-bf6c-80895231c1c5.png",
+    "characters.png": "exec-50ce64fc-6d86-4da9-8d80-fd24deb260b4.png",
+    "icon.png": "exec-87d49e2d-896c-4a3b-96c3-25a6928a7539.png"
+  },
+  "visualReview": {
+    "wholeBattleSheet": true,
+    "mapFourDirections": true,
+    "trueBackWithoutFace": true,
+    "faceCrownCoreIcon": true,
+    "specialHumanPhase": true,
+    "kneelingHumanWithLightFinal": true,
+    "noCellBleedAfterExport": true,
+    "coherentCellHeightDuringAttacks": true
+  },
+  "knownLimitations": [
+    "IoU target <0.45 not met; measured0.587769. Narrow upright anatomy, complete animation and required visible area retained."
+  ],
+  "specialClosingReview": {
+    "frames": [
+      18,
+      19
+    ],
+    "fullyMatchesRequestedClosing": true,
+    "observation": "Existing first-variant poses provide a visible beginning of closure: the grown crown draws upward/inward from its wide idle fan in frame18, then curves around the head, neck and upper shoulders in frame19. The dark mantle gathers before the plain-human phase. This is a beginning wrap rather than a full-body cocoon; a full cocoon is not required by the user.",
+    "action": "Replaced only final battle cells18/19 with actual generated cells18/19 from the earlier own battle.png variant. No new painting, anatomy, effects or synthetic crown geometry.",
+    "sourceFile": "battle.png",
+    "sourceSha256": "9a1bd1703727f8bc7e6473b4072f5d007c3b0d02bcffa7564f1c75c6d7ca9c2d",
+    "sourceGeneratedFile": "exec-7539ab0e-108e-4d42-9554-0ac1a700d104.png",
+    "sourceCellSize": [
+      209,
+      209
+    ],
+    "sourceFrameCrops": {
+      "18": [
+        68,
+        5,
+        169,
+        206
+      ],
+      "19": [
+        58,
+        5,
+        167,
+        205
+      ]
+    },
+    "exportSizes": {
+      "18": [
+        60,
+        94
+      ],
+      "19": [
+        64,
+        94
+      ]
+    },
+    "resampling": "nearest-neighbour with same physical scaling as main battle export",
+    "palette": "mapped to existing final battle palette without changing other frames",
+    "footline": 94,
+    "changedCellsVerified": [
+      18,
+      19
+    ],
+    "allOtherCellsPixelIdentical": true
+  },
+  "postExportOverrides": {
+    "18": "battle.png frame18",
+    "19": "battle.png frame19"
+  }
+}

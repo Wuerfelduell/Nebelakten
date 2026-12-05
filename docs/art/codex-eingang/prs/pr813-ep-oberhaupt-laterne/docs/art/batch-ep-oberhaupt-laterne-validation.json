@@ -1,0 +1,140 @@
+{
+  "batch": "ep-oberhaupt-laterne",
+  "assets": [
+    {
+      "file": "public/sprites/battle/enemy_o3_oberhaupt_laterne.png",
+      "width": 576,
+      "height": 576,
+      "mode": "RGBA",
+      "visible_colors": 17,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "27b0dfc863a46706e1eebb362f750658ab5618bb67050858547cbf53432f9653",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    },
+    {
+      "file": "public/sprites/ui/zug_o3_oberhaupt_laterne.png",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "visible_colors": 16,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "1ecfe0e418b22ba9504be643e92502355f1bdd8cbb6656459a4f4656c217a1ee",
+      "checks": {
+        "dimensions": true,
+        "rgba": true,
+        "binary_alpha": true,
+        "visible_colors_16_to_32": true,
+        "one_pixel_clear_cell_border": true,
+        "all_required_cells_occupied": true,
+        "no_pure_white": true
+      },
+      "passed": true
+    }
+  ],
+  "movement": {
+    "attack1": {
+      "changed_pixels": [
+        180,
+        1789,
+        3080,
+        3080,
+        3643,
+        2571
+      ],
+      "maximum": 3643,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "attack2": {
+      "changed_pixels": [
+        180,
+        1794,
+        2512,
+        3122,
+        3359,
+        2432
+      ],
+      "maximum": 3359,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "special": {
+      "changed_pixels": [
+        180,
+        1623,
+        2956,
+        3476,
+        3453,
+        2042
+      ],
+      "maximum": 3476,
+      "minimum_required": 800,
+      "passed": true
+    },
+    "defeated": {
+      "changed_pixels": [
+        0,
+        2267,
+        2714,
+        3095,
+        3275,
+        3353
+      ],
+      "maximum": 3353,
+      "minimum_required": 800,
+      "passed": true
+    }
+  },
+  "attack1_frames_3_and_4_identical": true,
+  "reference_comparison": {
+    "public/sprites/battle/hg_battle_laterne.png": {
+      "available": true,
+      "compared_frames": 36,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.07515204170286707,
+      "passed": true
+    },
+    "public/sprites/battle/enemy_ez_torfmutter.png": {
+      "available": true,
+      "compared_frames": 30,
+      "metric": "identical RGBA at the same cell position / union of visible pixels; transparent-transparent excluded",
+      "max_identical_fraction": 0.12682926829268293,
+      "passed": true
+    }
+  },
+  "preview": {
+    "file": "docs/art/batch-ep-oberhaupt-laterne-preview.png",
+    "scale": 3,
+    "background": "#2a2a33",
+    "state": "complete"
+  },
+  "local_technical_checks_passed": true,
+  "all_checks_passed": true,
+  "visual_review": {
+    "human_not_monster": true,
+    "faces_left": true,
+    "last_frame_kneeling_not_dead": true,
+    "no_text_in_game_assets": true,
+    "review_method": "manual visual inspection; not an automated semantic guarantee"
+  },
+  "notes": [
+    "No src/ changes. No runtime integration.",
+    "All final animation frames were constructed on a native 96x96 pixel grid. No interpolation or resampling of game frames.",
+    "Reference availability and preview completeness are recorded explicitly above."
+  ]
+}

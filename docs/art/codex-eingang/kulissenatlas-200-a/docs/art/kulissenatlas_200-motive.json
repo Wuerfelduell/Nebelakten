@@ -1,0 +1,612 @@
+{
+  "imageSources": "ImageGen, 86 Ortsansichten",
+  "style": "Original environmental pixel art for Nebelakten, a fogbound Victorian-industrial mystery RPG. Make exactly one complete landscape environment filling the entire 16:9 frame edge to edge. Crisp intentional pixel clusters as if drawn at 240x135 or 480x270, stepped silhouettes, 2-3 values per material, no gradients, readable broad forms, not painterly, not a photograph. Muted slate blues, soot browns, tarnished brass, fog grey, moss green, bone; restrained amber gaslight, turquoise only for an occult accent. Gentle light from upper left. No people, monsters, letters, signs with text, logos, borders, UI or captions. No panels or grid. Composition reads at small scale.",
+  "layout": {
+    "battle": "Battle background, side view with a slight elevated three-quarter angle. Place storytelling props on the rear and side edges and leave a continuous, calm, walkable area across the lower middle for combat sprites.",
+    "seq": "Cinematic environmental location cutaway. Compose a distinctive foreground frame and a clear environmental focal point in the middle distance, readable at 240x135. Three planes, environmental storytelling."
+  },
+  "motifs": [
+    {
+      "id": 1,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "An open-air lost-property auction yard in Kettlegate. A crooked copper auction bell hangs in a timber gallows on the upper left; on the rear right a locked iron cage holds umbrellas. A wet flagstone apron occupies the lower half. Cold morning after rain."
+    },
+    {
+      "id": 2,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "An oval cab turnaround enclosed by high mews, rear carriage up on wooden blocks, dull ochre livery door, single puddle shaped like a horseshoe."
+    },
+    {
+      "id": 3,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Street-lamplighters' service yard, a row of tall unlit dismantled gas lamps racked against the blue brick rear wall, one amber lamp the focal point."
+    },
+    {
+      "id": 4,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Small industrial coal weighbridge, floor-level cast iron platform, suspended balance arm behind it, black coal heaps behind a low brick parapet."
+    },
+    {
+      "id": 5,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Outdoor washhouse, white sheets strung high between soot-dark tenements, two copper laundry vats at opposite edges, rhythmic sheet shadows on wet cobbles."
+    },
+    {
+      "id": 6,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Bent alley of a glazier, replacement coloured fanlights leaning under wooden awnings, shuttered brick fronts and a pale shaft of light."
+    },
+    {
+      "id": 7,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Newspaper printing court, iron printing press under rear awning, bundles of blank folded sheets, ink wheel and gutters."
+    },
+    {
+      "id": 8,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Covered clockmakers' arcade, oversize dismounted clock hands on a beam, glass roof and checker stone floor, no numerals."
+    },
+    {
+      "id": 9,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Triangular paved court around a ram-headed cast-iron public fountain placed in rear left, dry leaves and old narrow townhouses."
+    },
+    {
+      "id": 10,
+      "mode": "battle",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Landing of a steep stepped gable street, slate roofs climbing far behind the playable flat lower terrace, wet masonry under pearl sky."
+    },
+    {
+      "id": 11,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Inside a pneumatic post exchange, big branching brass delivery tubes vanish into ceiling, small leather capsules in shallow trays, one open chute prominent."
+    },
+    {
+      "id": 12,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "View down a stairwell through stacked antique looking-glasses, each reflecting only the green stair runner and empty landings."
+    },
+    {
+      "id": 13,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "A paper-flower shop interior full of cut-paper funeral wreaths, a tiny wooden flower press silhouetted against frosted window."
+    },
+    {
+      "id": 14,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Aerial view across crooked slate ridges with three differently shaped rooftop clocks, a maintenance plank crossing a deep architectural gap."
+    },
+    {
+      "id": 15,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Close street-level view of a doctor's weathered green door, worn brass bell pull and a small amber glass lamp, stairwell disappearing below the pavement."
+    },
+    {
+      "id": 16,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Look from the dark interior of a pawnbroker through a bowed shopwindow at wet cobbles; three brass spheres at upper edge and a neglected violin."
+    },
+    {
+      "id": 17,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Drawer tower of a municipal map archive, an immense folded blank map unrolls over a rolling ladder and into foreground."
+    },
+    {
+      "id": 18,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "An unexpected rooftop allotment between seven smoking chimney pots, beans climbing an old bed frame, distant gable sea."
+    },
+    {
+      "id": 19,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Inside a long curved windowed pedestrian gallery joining brick buildings high above a misty street, one cracked green glass panel."
+    },
+    {
+      "id": 20,
+      "mode": "seq",
+      "city": "Kettlegate",
+      "family": "Stadtviertel",
+      "desc": "Milliner's workroom lined with wooden hat blocks in irregular silhouettes, solitary feather hat under a bell jar in the window."
+    },
+    {
+      "id": 21,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Peat cutting yard, short squared turf stacks dry in stepped patterns by an open-sided shed; an abandoned flat hand barrow at far right."
+    },
+    {
+      "id": 22,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A broad willow causeway over peaty ditches, pollarded willows form a leaning arch, a solitary orange survey pennant left."
+    },
+    {
+      "id": 23,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Eel-weavers' clearing beside blackwater, inverted wicker eel traps drying across rear railing, reeds and cracked clay underfoot."
+    },
+    {
+      "id": 24,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A chalk-coated timber jetty on pale bog water, high-backed punt moored at the rear, white deposits on piles."
+    },
+    {
+      "id": 25,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Salt market warehouse unloading floor, crusted salt cones in a wooden pen, sliding shed doors open on grey reed marsh."
+    },
+    {
+      "id": 26,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A circular work clearing edged by uncut willow rods, half-built wicker coracle propped on its side."
+    },
+    {
+      "id": 27,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Marsh pumping field, giant weather-beaten scoop wheel rising behind a sod embankment and sluice channel."
+    },
+    {
+      "id": 28,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Small peat railway turning triangle, rusted rails with turf between sleepers, two tip wagons against pale mist at rear."
+    },
+    {
+      "id": 29,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Broad flat ford of brown moor stream, a towering split glacial boulder on the far bank with two iron staples in its face."
+    },
+    {
+      "id": 30,
+      "mode": "battle",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Courtyard of a tiny reed-thatched chapel, uneven plank paving, bell hung from a living willow."
+    },
+    {
+      "id": 31,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "High-angle view down into a freshly cut peat trench, clear strata and the corner of an old wicker door uncovered in the wall."
+    },
+    {
+      "id": 32,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Inside the cabin of a marsh cookboat, copper kettle over little stove, bunches of water mint, round window level with reeds."
+    },
+    {
+      "id": 33,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Solitary white-barked boundary birch growing on a dark peat bank, iron survey chain disappearing into black water."
+    },
+    {
+      "id": 34,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A naturalist's lean-to, open drawers of waxed marsh specimens and a fern press lit by umbrella-shaped glass roof."
+    },
+    {
+      "id": 35,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Interior of an empty eel smokehouse, hooked poles suspended from rafters, charcoal basin and smoke opening above."
+    },
+    {
+      "id": 36,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A broken reed levee seen from high bank, tea-coloured water spilling around torn wicker hurdles, gap shines pale in fog."
+    },
+    {
+      "id": 37,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Tall cloth wind vanes in a marsh meadow, distant grey rain curtains; one torn linen tail streams across foreground."
+    },
+    {
+      "id": 38,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "Look from below a low bridge out onto a perfectly circular bog pool, real silver sky reflection framed in dark roots."
+    },
+    {
+      "id": 39,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A sunken toll hut coiling into marsh sedge, tiled roof and a single glazed upper window above black water."
+    },
+    {
+      "id": 40,
+      "mode": "seq",
+      "city": "Wexmoor",
+      "family": "Moorland",
+      "desc": "A peat-cutters' discovery, lid of a small carved wooden chest exposed in the cut bank, a measuring rod resting against it, no remains."
+    },
+    {
+      "id": 41,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Sand-casting foundry apron, giant suspended empty casting ladle far left above sand moulds, light through tall factory glazing."
+    },
+    {
+      "id": 42,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Chain testing yard, immense iron links pulled tight between two rear test pillars, brick aprons overgrown at the margins."
+    },
+    {
+      "id": 43,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Rolling mill service floor, hulking paired cylindrical rolls behind guard rails, copper daylight through clerestories."
+    },
+    {
+      "id": 44,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "A level loading terrace underneath sloping coke ovens, low blue oven haze and a track lost behind a brick buttress."
+    },
+    {
+      "id": 45,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Black slag embankment with a metal stair and rusted tipping cradle to rear, level ash floor cut by cart tracks."
+    },
+    {
+      "id": 46,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Yard of an industrial fire station, brass-buttoned hand pump wagon under brick arch at the rear, folded canvas hoses."
+    },
+    {
+      "id": 47,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Textile power hall, overhead leather belts form diagonals across rafters, open boards below, muted indigo skylight."
+    },
+    {
+      "id": 48,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Brassworks interior court, heaps of empty bell moulds left and rear, a wheelbarrow of pale casting sand."
+    },
+    {
+      "id": 49,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Square service apron at base of a riveted steam crane, giant curved hook hanging to one side, hazy girder skyline."
+    },
+    {
+      "id": 50,
+      "mode": "battle",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Broad cinder path through an open yard of discarded cylindrical boilers, dark circular openings like empty eyes."
+    },
+    {
+      "id": 51,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Deep interior of a valve gallery with handwheels of diminishing size and a single brass bleed valve glowing in angled light."
+    },
+    {
+      "id": 52,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Macro architectural cutaway of a massive screw press, daylight shining through its square opening, wooden wedges on the anvil."
+    },
+    {
+      "id": 53,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "A glazed mill overseer's box suspended over rows of silent spindles; stark pale reflections on the box windows."
+    },
+    {
+      "id": 54,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Boiler control room, clusters of brass gauges with unmarked faces; cracked sight glass casts a line of amber light."
+    },
+    {
+      "id": 55,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "A naturally twisted flower-shaped clump of cooled metal in a slag field, framed by sharp silhouettes and factory haze."
+    },
+    {
+      "id": 56,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Vast storeroom of cast gears stacked like leaning millstones, overhead chain block suspended in the aisle."
+    },
+    {
+      "id": 57,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "A brick crucible kiln room, wide clay vessels arranged in horseshoe at front, one planted in cold ash."
+    },
+    {
+      "id": 58,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Empty tile-lined factory bathhouse, row of battered lockers reflected in a trough, skylight picking out one open door."
+    },
+    {
+      "id": 59,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "Broad rear panorama where factory spillwater crosses a stepped weir, four smokestacks mirrored in wet slate terraces."
+    },
+    {
+      "id": 60,
+      "mode": "seq",
+      "city": "Dunscar",
+      "family": "Industrie",
+      "desc": "View from inside a timber bell tower, single bronze factory shift bell dominates foreground, factory roofs seen through the louvers."
+    },
+    {
+      "id": 61,
+      "mode": "battle",
+      "city": "Calderwick",
+      "family": "Institutionen",
+      "desc": "Civil court courtyard flanked by grand limestone steps, rain chain drains and sober wrought iron railings."
+    },
+    {
+      "id": 62,
+      "mode": "battle",
+      "city": "Calderwick",
+      "family": "Institutionen",
+      "desc": "Wide ceremonial floor in a seal registry, red wax blocks on a rear bench and a giant lever seal press."
+    },
+    {
+      "id": 64,
+      "mode": "battle",
+      "city": "Calderwick",
+      "family": "Institutionen",
+      "desc": "Unoccupied round lecture theatre with tiered oak benches, bench at the rear and tall green shutters, no specimens or people."
+    },
+    {
+      "id": 68,
+      "mode": "battle",
+      "city": "Calderwick",
+      "family": "Institutionen",
+      "desc": "Official carriage house, covered black coach and tall spare wheels tucked under rear bays, sandstone yard."
+    },
+    {
+      "id": 101,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "A broad floor in a trawlers' net loft, large mended nets loop high overhead, a capstan and the open estuary seen through rear doors."
+    },
+    {
+      "id": 102,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Coastal navigation depot with huge red-rust bell buoys stored along a rear wall, open cobbled yard, salt mist."
+    },
+    {
+      "id": 103,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "A long ropewalk, overhead lines of taut hemp disappearing towards the horizon and distant twisting wheels, empty sandy apron."
+    },
+    {
+      "id": 104,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Oyster sorting quay, low shell heaps beside wooden sorting tables to rear, broad wet planks up front, milky estuary behind."
+    },
+    {
+      "id": 105,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "A ship caulker's yard, pitch cauldron and straight bundles of oakum sheltered beneath a tiled canopy, soot-stippled paving."
+    },
+    {
+      "id": 106,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "An angled stone breakwater with a low iron rail, pale waves crest behind the rear parapet, broad granite platforms."
+    },
+    {
+      "id": 107,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Bottom of an empty graving dock seen across flat planks, staggered timber keel blocks rise in back and layered stone walls."
+    },
+    {
+      "id": 108,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Ferry landing at slack tide, broad timber apron and hinged ramp at rear, winding machinery under a tiny corrugated roof."
+    },
+    {
+      "id": 109,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "A ballast wharf full of odd-coloured stones unloaded from distant ports, hand crane upstage and broad grey gravel pad."
+    },
+    {
+      "id": 110,
+      "mode": "battle",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Customs bonded warehouse, stacks of plain sealed tea chests and brass mesh cages on rear wall, low open tiled apron."
+    },
+    {
+      "id": 111,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Pocket beach below a quay ladder, several small stoppered bottles collected in a curve of tidewrack, green glass catches fog light."
+    },
+    {
+      "id": 112,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "An abandoned foghorn seen close from its service gantry, vast dark brass mouth overlooking a blank sea and a distant marker."
+    },
+    {
+      "id": 113,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Tide records as irregular crust bands on the interior wall of a flooded lighthouse stairwell, short wooden skiff wedged halfway up."
+    },
+    {
+      "id": 114,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Harbour pilot's tiny sleeping cabin, tide clock without numbers, oilskins and bunk alongside a porthole barely above waves."
+    },
+    {
+      "id": 115,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "View up through immense pale sails drying between old loft buildings, a fine strip of pearl sky at centre."
+    },
+    {
+      "id": 116,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Head-on view into a ship's broken stern, a rectangle of cold morning sea framed by ribs inside ribs."
+    },
+    {
+      "id": 117,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "One storm lantern set inside an abandoned lobster pot tangled in dark kelp at water's edge, far harbour barely seen."
+    },
+    {
+      "id": 118,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Chart copyist's desk in a harbour loft, glass inkwells and washed-out blank charts; open window casts a sail-shaped patch of light."
+    },
+    {
+      "id": 119,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Interior of a coastal signal station as one timber storm shutter hangs askew, a corner of rough white sea visible through the slit."
+    },
+    {
+      "id": 120,
+      "mode": "seq",
+      "city": "Varrowmouth",
+      "family": "Gezeitenhafen",
+      "desc": "Descending stone water stair whose bottom treads have grown into shell banks; cutaway view into green shallows, old brass ring on wall."
+    },
+    {
+      "id": 121,
+      "mode": "battle",
+      "city": "Unterstadt",
+      "family": "Unterirdische Orte",
+      "desc": "A level undercroft under a market, thick squat stone piers and shallow brick vaults, daylight shafts dropping from ceiling grates."
+    },
+    {
+      "id": 122,
+      "mode": "battle",
+      "city": "Unterstadt",
+      "family": "Unterirdische Orte",
+      "desc": "Sunken siphon room with paired giant U-shaped pipes, a dry stone maintenance apron and measured blue reflections."
+    }
+  ]
+}

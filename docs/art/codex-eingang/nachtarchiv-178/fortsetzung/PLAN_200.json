@@ -1,0 +1,2602 @@
+[
+  {
+    "id": 1,
+    "slug": "finsternisblende",
+    "name_de": "Finsternisblende",
+    "category": "inventar",
+    "subject_en": "A small worn brass optical aperture, overlapping crescent shutter blades almost closed around one dark circular opening, compact frontal view.",
+    "use_de": "Bauteil für Sternwarten, Lichtprüfungen oder verschlossene Projektoren.",
+    "tags": [
+      "Sternwarte",
+      "Optik",
+      "Messing"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "sternenscherbe",
+    "name_de": "Sternenscherbe",
+    "category": "inventar",
+    "subject_en": "One asymmetrical obsidian crystal shard with three tiny cold cyan stars trapped inside, sharp chipped facets and a dull pewter mounting claw.",
+    "use_de": "Seltsamer Fund oder seltene Zutat aus einem Himmelsereignis.",
+    "tags": [
+      "Sternwarte",
+      "Fundstück",
+      "Okkult"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "mondkapsel",
+    "name_de": "Mondkapsel",
+    "category": "inventar",
+    "subject_en": "A palm-sized hinged brass sphere opened slightly, showing a chalk-white miniature moon suspended inside, sturdy antique scientific object.",
+    "use_de": "Transportbehälter für Proben oder ein versiegeltes Mondrelikt.",
+    "tags": [
+      "Sternwarte",
+      "Behälter",
+      "Mond"
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "nullpunktpendel",
+    "name_de": "Nullpunktpendel",
+    "category": "inventar",
+    "subject_en": "A short antique pendulum assembly: cloudy quartz teardrop hanging inside a squared dark iron bracket, thin brass suspension, complete compact object.",
+    "use_de": "Messwerkzeug für Stillstand, Resonanz oder unsichtbare Bewegungen.",
+    "tags": [
+      "Sternwarte",
+      "Messgerät",
+      "Resonanz"
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "mondtidenrad",
+    "name_de": "Mondtidenrad",
+    "category": "inventar",
+    "subject_en": "One thick patinated brass gear with a crescent-shaped cutout and a small ivory moon insert, distinct broad teeth, slightly tilted front view.",
+    "use_de": "Mechanisches Teil für Gezeitenanzeigen oder Mondmaschinen.",
+    "tags": [
+      "Sternwarte",
+      "Mechanik",
+      "Gezeiten"
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "prismenkamm",
+    "name_de": "Prismenkamm",
+    "category": "inventar",
+    "subject_en": "A tiny horizontal brass rack holding three differently angled smoky triangular glass prisms, broad readable silhouettes, no colored rainbow.",
+    "use_de": "Optischer Einsatz für Lichtbrechung und verborgene Markierungen.",
+    "tags": [
+      "Sternwarte",
+      "Optik",
+      "Werkzeug"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "schattenokular",
+    "name_de": "Schattenokular",
+    "category": "inventar",
+    "subject_en": "A detached Victorian telescope eyepiece, short stepped gunmetal barrel and worn brass rim, its large front lens completely black with one restrained violet glint.",
+    "use_de": "Ausrüstung zum Erkennen verborgener Umrisse.",
+    "tags": [
+      "Sternwarte",
+      "Optik",
+      "Schatten"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "orbitklammer",
+    "name_de": "Orbitklammer",
+    "category": "inventar",
+    "subject_en": "A small gyroscopic clamp made of three intersecting tarnished brass rings holding a single black pearl at the center, mechanically plausible wide ring spacing.",
+    "use_de": "Fassung für schwebende Kerne oder astronomische Instrumente.",
+    "tags": [
+      "Sternwarte",
+      "Mechanik",
+      "Fassung"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "meteoritenstimmgabel",
+    "name_de": "Meteoritenstimmgabel",
+    "category": "inventar",
+    "subject_en": "A heavy two-pronged iron tuning fork with a rough charcoal meteorite welded across the handle, pale metal edges and restrained cyan vibration marks attached to the prongs.",
+    "use_de": "Resonanzwerkzeug für Steinproben und verschlossene Mechanismen.",
+    "tags": [
+      "Sternwarte",
+      "Resonanz",
+      "Meteorit"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "sternfalllot",
+    "name_de": "Sternfalllot",
+    "category": "inventar",
+    "subject_en": "A conical dark lead plumb bob with a brass cap and a short looped cord, a small icy blue glass tail set into the cone, full silhouette visible.",
+    "use_de": "Messhilfe für abweichende Schwerkraft oder verborgene Schächte.",
+    "tags": [
+      "Sternwarte",
+      "Messgerät",
+      "Schwerkraft"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "frostlinse",
+    "name_de": "Frostlinse",
+    "category": "inventar",
+    "subject_en": "One thick hexagonal pale blue optical lens with fine frost fractures and a dark iron retaining rim, viewed slightly from above, no background ice.",
+    "use_de": "Kälteresistente Linse für Beobachtungsgeräte oder Experimente.",
+    "tags": [
+      "Sternwarte",
+      "Optik",
+      "Frost"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "planetenzeiger",
+    "name_de": "Planetenzeiger",
+    "category": "inventar",
+    "subject_en": "A detached ornate orrery pointer, long tapered brass needle with a small blue stone planet on one end and a round pivot on the other, diagonally centered.",
+    "use_de": "Ersatzteil eines Himmelsmodells oder Richtungsanzeiger.",
+    "tags": [
+      "Sternwarte",
+      "Mechanik",
+      "Navigation"
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "quecksilberspiegel",
+    "name_de": "Quecksilberspiegel",
+    "category": "inventar",
+    "subject_en": "A shallow octagonal pewter dish containing a smooth dark silver liquid mirror, small opposing brass grips, clearly defined reflective center and solid rim.",
+    "use_de": "Spiegelprobe für Wahrsagerei, Optik oder Laborrätsel.",
+    "tags": [
+      "Sternwarte",
+      "Spiegel",
+      "Labor"
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "transitspule",
+    "name_de": "Transitspule",
+    "category": "inventar",
+    "subject_en": "A compact copper wire induction coil wound around a black crystalline core, two sturdy brass terminals and a dark slate mounting foot, isolated scientific component.",
+    "use_de": "Strom- oder Resonanzbauteil für alte Versuchsanlagen.",
+    "tags": [
+      "Sternwarte",
+      "Elektrik",
+      "Bauteil"
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "kometensieb",
+    "name_de": "Kometensieb",
+    "category": "inventar",
+    "subject_en": "A small round brass specimen sieve with coarse dark mesh and a short handle, three visible charcoal fragments and one pale blue speck resting inside.",
+    "use_de": "Werkzeug zum Sortieren ungewöhnlicher mineralischer Proben.",
+    "tags": [
+      "Sternwarte",
+      "Werkzeug",
+      "Probe"
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "zenitstift",
+    "name_de": "Zenitstift",
+    "category": "inventar",
+    "subject_en": "A squat antique alignment spike: ivory ceramic cone inside a heavy brass collar, tiny perpendicular fold-out iron arms, no markings or scale.",
+    "use_de": "Justierstück für Teleskope, Kuppeln und präzise Mechaniken.",
+    "tags": [
+      "Sternwarte",
+      "Justierung",
+      "Keramik"
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "nachtschieber",
+    "name_de": "Nachtschieber",
+    "category": "inventar",
+    "subject_en": "Two overlapping rectangular blackened metal optical slides in a brass guide, one square and one crescent opening, offset to show their sliding construction.",
+    "use_de": "Wechselblende für Projektionen und verschlüsselte Lichtbilder.",
+    "tags": [
+      "Sternwarte",
+      "Optik",
+      "Rätsel"
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "archivpraegeplatte",
+    "name_de": "Archivprägeplatte",
+    "category": "inventar",
+    "subject_en": "A small chipped rectangular brass embossing plate with a deeply incised eye-and-branch emblem, rounded worn corners, absolutely no letters or writing.",
+    "use_de": "Beweisstück zur Herkunft versiegelter Unterlagen.",
+    "tags": [
+      "Archiv",
+      "Prägung",
+      "Beweis"
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "gedankenklammer",
+    "name_de": "Gedankenklammer",
+    "category": "inventar",
+    "subject_en": "A heavy curved brass spring clamp holding one loop of faint violet thread between two broad padded jaws, no paper or background, clear asymmetric silhouette.",
+    "use_de": "Okkultes Werkzeug zum Binden flüchtiger Erinnerungen.",
+    "tags": [
+      "Archiv",
+      "Erinnerung",
+      "Okkult"
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "registerrolle",
+    "name_de": "Registerrolle",
+    "category": "inventar",
+    "subject_en": "A short tightly rolled dusty parchment index strip with many staggered blank side tabs, held by one dark cloth belt, no visible writing anywhere.",
+    "use_de": "Unbeschriftetes Registerstück für Archive und Ermittlungsfunde.",
+    "tags": [
+      "Archiv",
+      "Dokument",
+      "Register"
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "kohlepapierfaecher",
+    "name_de": "Kohlepapierfächer",
+    "category": "inventar",
+    "subject_en": "Three small black carbon-copy paper sheets spread as a compact fan, slate highlights on folded corners and one dull brass corner clip, completely blank.",
+    "use_de": "Verbrauchsmaterial für Abschriften oder das Sichtbarmachen von Druckspuren.",
+    "tags": [
+      "Archiv",
+      "Papier",
+      "Spur"
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "erinnerungslinse",
+    "name_de": "Erinnerungslinse",
+    "category": "inventar",
+    "subject_en": "An oval smoky glass memory lens in a simple tarnished silver rim, a tiny vague ghostlike silhouette trapped inside, one short broken chain attached.",
+    "use_de": "Fundstück für Erinnerungsrätsel oder Zeugenaussagen.",
+    "tags": [
+      "Archiv",
+      "Erinnerung",
+      "Linse"
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "schweigeplombe",
+    "name_de": "Schweigeplombe",
+    "category": "inventar",
+    "subject_en": "A thick flattened lead security seal on a short snipped loop of twisted wire, one raised closed-mouth emblem, dull grey metal and no writing.",
+    "use_de": "Nachweis eines geöffneten Behälters oder einer gebrochenen Sperre.",
+    "tags": [
+      "Archiv",
+      "Siegel",
+      "Beweis"
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "satzspiegelgitter",
+    "name_de": "Satzspiegelgitter",
+    "category": "inventar",
+    "subject_en": "A broken small rectangular printer's composing grid, black iron outer rails and several uneven blank brass spacers inside, no letters or typographic symbols.",
+    "use_de": "Druckerei-Bauteil, Werkzeug oder Fund im Zeitungsarchiv.",
+    "tags": [
+      "Archiv",
+      "Druckerei",
+      "Mechanik"
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "nachtkorrekturband",
+    "name_de": "Nachtkorrekturband",
+    "category": "inventar",
+    "subject_en": "A pair of small antique brass ribbon spools linked by a short twisted strip of dark violet cloth ribbon, one spool fuller than the other, no machine attached.",
+    "use_de": "Besonderes Farbband für Schreibmaschinen oder verborgene Abschriften.",
+    "tags": [
+      "Archiv",
+      "Schreibmaschine",
+      "Material"
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "falzbein",
+    "name_de": "Schwarzrand-Falzbein",
+    "category": "inventar",
+    "subject_en": "A curved ivory bone paper-folding tool with a broad smooth blade and a darkened split handle, tiny brass repair staple, diagonally centered.",
+    "use_de": "Buchbinderwerkzeug zum Öffnen und Bearbeiten empfindlicher Dokumente.",
+    "tags": [
+      "Archiv",
+      "Werkzeug",
+      "Buchbinderei"
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "stempelwalze",
+    "name_de": "Stumme Stempelwalze",
+    "category": "inventar",
+    "subject_en": "A palm-sized horizontal brass roller stamp with a bent black wooden handle, raised abstract maze pattern on the roller, no text or numbers.",
+    "use_de": "Werkzeug für geometrische Archivmarken und Fälschungsspuren.",
+    "tags": [
+      "Archiv",
+      "Stempel",
+      "Muster"
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "fluesterspule",
+    "name_de": "Flüsterspule",
+    "category": "inventar",
+    "subject_en": "A short black wax recording cylinder resting in an open brass end cradle, deep clean grooves and one small pale cyan crack, no label.",
+    "use_de": "Träger einer aufgezeichneten Stimme oder eines unklaren Geräuschs.",
+    "tags": [
+      "Archiv",
+      "Stimme",
+      "Aufzeichnung"
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "bleistiftstuempel",
+    "name_de": "Bleigriffel-Bündel",
+    "category": "inventar",
+    "subject_en": "A compact bundle of three very short graphite styluses of different thickness held by frayed dark string, chipped tips and worn brass ferrules, no lettering.",
+    "use_de": "Alltägliche Schreibutensilien oder ein unscheinbares Spurenträger-Set.",
+    "tags": [
+      "Archiv",
+      "Werkzeug",
+      "Graphit"
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "archivmottensieb",
+    "name_de": "Archivmottensieb",
+    "category": "inventar",
+    "subject_en": "A tiny shallow square brass sieve with a sliding dark mesh lid, one folded pale moth wing visible inside, delicate but readable specimen box.",
+    "use_de": "Hilfsmittel zum Sichern kleiner Spuren zwischen alten Akten.",
+    "tags": [
+      "Archiv",
+      "Probe",
+      "Insekt"
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "lochstreifenrolle",
+    "name_de": "Lochstreifenrolle",
+    "category": "inventar",
+    "subject_en": "A compact roll of thick yellowed paper tape with large irregular punched holes, a short curved tail showing holes clearly, no printing or symbols.",
+    "use_de": "Mechanisch lesbare Information für Automaten und Archivmaschinen.",
+    "tags": [
+      "Archiv",
+      "Information",
+      "Automat"
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "dokumentengewicht",
+    "name_de": "Raben-Dokumentengewicht",
+    "category": "inventar",
+    "subject_en": "A squat heavy iron paperweight shaped like a folded raven wing, broad angular feather ridges and a small brass inset eye, no pedestal or papers.",
+    "use_de": "Archivgegenstand mit erkennbarer Besitzer- oder Zirkelzuordnung.",
+    "tags": [
+      "Archiv",
+      "Rabe",
+      "Gewicht"
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "tintenfaenger",
+    "name_de": "Tintenfänger",
+    "category": "inventar",
+    "subject_en": "A small bent copper capillary funnel feeding a squat smoky glass bulb, one drop of violet ink visibly trapped inside, a compact antique laboratory collector.",
+    "use_de": "Werkzeug für Tintenproben und die Untersuchung veränderter Dokumente.",
+    "tags": [
+      "Archiv",
+      "Tinte",
+      "Probe"
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "gesperrter_katalogchip",
+    "name_de": "Gesperrter Katalogchip",
+    "category": "inventar",
+    "subject_en": "A thick octagonal dark slate catalog token fitted with two mismatched brass edge contacts and one central white ceramic stud, no letters or digits.",
+    "use_de": "Zugangs- oder Sortierstück einer mechanischen Registratur.",
+    "tags": [
+      "Archiv",
+      "Zugang",
+      "Registratur"
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "signalzunge",
+    "name_de": "Signalzunge",
+    "category": "inventar",
+    "subject_en": "A detached antique railway relay reed, narrow curved spring steel strip held by a chunky brass screw block, one cracked ivory ceramic spacer.",
+    "use_de": "Ersatzteil für alte Signalanlagen oder elektrische Kontakte.",
+    "tags": [
+      "Bahn",
+      "Signal",
+      "Kontakt"
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "sperrkeil",
+    "name_de": "Weichen-Sperrkeil",
+    "category": "inventar",
+    "subject_en": "A heavy triangular black iron railway locking wedge with a battered brass pull ring on its broad end, strong simple industrial silhouette.",
+    "use_de": "Blockierwerkzeug für Weichen, Türen oder große Mechanismen.",
+    "tags": [
+      "Bahn",
+      "Werkzeug",
+      "Sperre"
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "relaisanker",
+    "name_de": "Relaisanker",
+    "category": "inventar",
+    "subject_en": "A U-shaped dark iron electromagnetic relay armature with a thick copper winding on one side and one pale ceramic insulator, worn Victorian construction.",
+    "use_de": "Schaltbauteil für Maschinen und rätselhafte Steueranlagen.",
+    "tags": [
+      "Bahn",
+      "Elektrik",
+      "Relais"
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "porzellanisolator",
+    "name_de": "Rissiger Porzellanisolator",
+    "category": "inventar",
+    "subject_en": "A short stacked ivory porcelain telegraph insulator with two broad bell-shaped ridges, dark hairline crack and a rusted iron threaded base.",
+    "use_de": "Häufiges Ersatzteil oder Hinweis auf manipulierte Leitungen.",
+    "tags": [
+      "Bahn",
+      "Keramik",
+      "Leitung"
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "blindfahrmarke",
+    "name_de": "Blindfahrmarke",
+    "category": "inventar",
+    "subject_en": "A worn thick brass railway token shaped like an elongated oval with three differently sized punched holes and a torn dark cloth tie, absolutely no lettering.",
+    "use_de": "Fahrberechtigung oder Tauschobjekt eines stillgelegten Netzes.",
+    "tags": [
+      "Bahn",
+      "Marke",
+      "Zugang"
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "bremsstern",
+    "name_de": "Bremsstern",
+    "category": "inventar",
+    "subject_en": "A detached small five-spoke iron brake wheel with one broken spoke, a substantial square brass axle socket and worn edges, viewed slightly obliquely.",
+    "use_de": "Mechanisches Fundstück zum Reparieren oder Entsperren einer Anlage.",
+    "tags": [
+      "Bahn",
+      "Mechanik",
+      "Bremse"
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "weichenfeder",
+    "name_de": "Weichenfeder",
+    "category": "inventar",
+    "subject_en": "A short very thick black steel compression spring caught between two square brass plates, one thin loose retaining pin attached, compact readable object.",
+    "use_de": "Kraftspeicher für schwere Schalter und Weichenmechanismen.",
+    "tags": [
+      "Bahn",
+      "Feder",
+      "Bauteil"
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "kontaktbruecke",
+    "name_de": "Kontaktbrücke",
+    "category": "inventar",
+    "subject_en": "A short arched tarnished copper bridge with two large square contact shoes and a small ivory ceramic grip at the peak, no wire background.",
+    "use_de": "Überbrückungsstück für Schaltungen oder elektrische Rätsel.",
+    "tags": [
+      "Bahn",
+      "Elektrik",
+      "Werkzeug"
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "signalscherbe",
+    "name_de": "Signalscherbe",
+    "category": "inventar",
+    "subject_en": "A single thick angular smoky teal signal-glass shard clamped in a tiny chipped black iron corner mount, several broad facets, no glow cloud.",
+    "use_de": "Bruchstück einer beschädigten Signalleuchte oder optisches Material.",
+    "tags": [
+      "Bahn",
+      "Glas",
+      "Spur"
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "telegraphenhammer",
+    "name_de": "Telegraphenhammer",
+    "category": "inventar",
+    "subject_en": "A detached miniature telegraph sounder hammer, short brass pivot lever with a round dark iron striker and small square ceramic counterweight, diagonal view.",
+    "use_de": "Fehlendes Teil eines Nachrichtenempfängers.",
+    "tags": [
+      "Bahn",
+      "Telegraph",
+      "Nachricht"
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "schienenpruefbolzen",
+    "name_de": "Schienenprüfbolzen",
+    "category": "inventar",
+    "subject_en": "A thick stepped steel inspection bolt with a broad brass hexagonal head and a tiny crosswise hole near the tip, chipped dark coating and clean silhouette.",
+    "use_de": "Prüfwerkzeug oder Verriegelungsstift in technischen Rätseln.",
+    "tags": [
+      "Bahn",
+      "Werkzeug",
+      "Bolzen"
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "luftdruckmembran",
+    "name_de": "Luftdruckmembran",
+    "category": "inventar",
+    "subject_en": "A circular corrugated brass pressure diaphragm with a dark rubber outer ring and one central iron piston stub, shallow three-quarter view, no gauge face.",
+    "use_de": "Bauteil für Druckregler, Pumpen und pneumatische Steuerungen.",
+    "tags": [
+      "Bahn",
+      "Druck",
+      "Bauteil"
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "schichtpfeife",
+    "name_de": "Schichtpfeife",
+    "category": "inventar",
+    "subject_en": "A squat twin-chamber brass railway whistle with two unequal upright pipes and a short crooked black valve lever, well-worn and clearly mechanical.",
+    "use_de": "Signalgerät für Personal, Lockmittel oder akustische Prüfungen.",
+    "tags": [
+      "Bahn",
+      "Signal",
+      "Geräusch"
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "stellwerksnocke",
+    "name_de": "Stellwerksnocke",
+    "category": "inventar",
+    "subject_en": "An irregular pear-shaped black iron cam plate with an off-center brass bearing and one projecting short square tooth, thick industrial metal profile.",
+    "use_de": "Steuerteil einer Schaltfolge oder eines mechanischen Schlosses.",
+    "tags": [
+      "Bahn",
+      "Stellwerk",
+      "Steuerung"
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "funkenfaenger",
+    "name_de": "Funkenfänger",
+    "category": "inventar",
+    "subject_en": "A tiny tapered copper wire cage with wide readable mesh, a soot-black iron collar at its open end and one pale blue glass bead caught inside.",
+    "use_de": "Schutzeinsatz, Messprobe oder Behälter für eine ungewöhnliche Entladung.",
+    "tags": [
+      "Bahn",
+      "Elektrik",
+      "Okkult"
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "ruecklaufklinke",
+    "name_de": "Rücklaufklinke",
+    "category": "inventar",
+    "subject_en": "A stout angular ratchet pawl made of worn dark steel, hooked end, brass pivot rivet and one short tightly coiled spring along the back, isolated small mechanism.",
+    "use_de": "Sperrstück gegen Rücklauf in Uhren, Winden und Stellwerken.",
+    "tags": [
+      "Bahn",
+      "Mechanik",
+      "Sperre"
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "wurzelkompass",
+    "name_de": "Wurzelkompass",
+    "category": "relikte",
+    "subject_en": "A palm-sized crooked root ring enclosing a tarnished brass compass needle, with a single pale cyan mineral bead caught in the roots. Thick irregular circular silhouette, no dial markings.",
+    "use_de": "Fundstück für verborgene Wege und unterirdische Orientierung.",
+    "tags": [
+      "Untergrund",
+      "Wurzel",
+      "Orientierung"
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "salzglocke",
+    "name_de": "Salzglocke",
+    "category": "relikte",
+    "subject_en": "One squat bronze handbell almost buried in jagged white salt crystals, its short handle tied with a dark blue cord. Clearly visible bell mouth and heavy crusted rim.",
+    "use_de": "Rituelles Signal oder ungewöhnliches Küstenfundstück.",
+    "tags": [
+      "Salz",
+      "Glocke",
+      "Ritual"
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "schienenbluete",
+    "name_de": "Schienenblüte",
+    "category": "relikte",
+    "subject_en": "A strange flower made from six broad rusted iron petals around a lump of glossy black coal, growing from a short bent railway spike stem. Strong flower silhouette.",
+    "use_de": "Seltene Zutat aus verlassenen Bahn- und Industrieanlagen.",
+    "tags": [
+      "Eisen",
+      "Kohle",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "mauerohr",
+    "name_de": "Mauerohr",
+    "category": "relikte",
+    "subject_en": "A broken dark red brick fragment with one large sculpted terracotta human ear emerging from its face. Pale mortar clings to two edges; the ear is the clear focal point.",
+    "use_de": "Unheimlicher Hinweis auf lauschende Häuser und alte Mauern.",
+    "tags": [
+      "Mauer",
+      "Lauschen",
+      "Fundstück"
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "tiefenlot",
+    "name_de": "Tiefenlot",
+    "category": "relikte",
+    "subject_en": "A heavy pointed lead plumb bob enclosed in three curved brass cage ribs, suspended from a short coiled rope. A small subdued turquoise bead is trapped above its pointed weight.",
+    "use_de": "Werkzeug für Schächte, Brunnen und Tiefenmessungen.",
+    "tags": [
+      "Schacht",
+      "Werkzeug",
+      "Messung"
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "rinnsteinpfeife",
+    "name_de": "Rinnsteinpfeife",
+    "category": "relikte",
+    "subject_en": "A battered gray clay whistle with a bulbous bowl and a long bent rat-tail-shaped mouthpiece, chipped ochre glaze along the lip. One object, no smoke.",
+    "use_de": "Geräuschköder oder Erkennungszeichen eines Straßenbundes.",
+    "tags": [
+      "Gasse",
+      "Pfeife",
+      "Köder"
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "grubenmund",
+    "name_de": "Grubenmund",
+    "category": "relikte",
+    "subject_en": "A compact antique breathing half-mask of dark brown cracked leather, with two chunky circular copper filters and short folded head straps. The mask has a strong downward triangular outline.",
+    "use_de": "Ausrüstung für staubige Stollen oder verdorbene Luft.",
+    "tags": [
+      "Grube",
+      "Maske",
+      "Ausrüstung"
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "schlickspiegel",
+    "name_de": "Schlickspiegel",
+    "category": "relikte",
+    "subject_en": "An irregular oval shard of pitch-black mirror glass held in a thick frame of dried river mud and twisted roots. One narrow pale reflection slash, no reflected scene.",
+    "use_de": "Relikt für Spiegelphänomene und verschüttete Erinnerungen.",
+    "tags": [
+      "Spiegel",
+      "Schlick",
+      "Relikt"
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "ziegelherz",
+    "name_de": "Ziegelherz",
+    "category": "relikte",
+    "subject_en": "A hollow heart-shaped piece of fired dark red brick with one broken opening revealing a tiny warm ochre ember. Rough masonry texture and a broad readable heart silhouette.",
+    "use_de": "Magischer Kern eines alten Gebäudes oder Ofens.",
+    "tags": [
+      "Haus",
+      "Glut",
+      "Kern"
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "blinder_wegweiser",
+    "name_de": "Blinder Wegweiser",
+    "category": "relikte",
+    "subject_en": "One short broken black iron signpost arrow, completely unlettered, wrapped by a thick pale root across the arrowhead. Small rust rivets, distinct horizontal arrow silhouette.",
+    "use_de": "Wegmarke für verlassene oder verborgene Durchgänge.",
+    "tags": [
+      "Weg",
+      "Eisen",
+      "Untergrund"
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "laternenmoos",
+    "name_de": "Laternenmoos",
+    "category": "relikte",
+    "subject_en": "A tuft of deep green moss curving like a tiny lantern hood around a single dim pale cyan pearl. Two chunky root feet and a rounded drooping canopy, no container.",
+    "use_de": "Leuchtende Naturzutat für dunkle Gewölbe.",
+    "tags": [
+      "Moos",
+      "Licht",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "fadenschnecke",
+    "name_de": "Fadenschnecke",
+    "category": "relikte",
+    "subject_en": "An empty ivory spiral snail shell with a thick dusty violet thread unwinding from its opening into one large loose loop. Dark slate underside and clear spiral shape.",
+    "use_de": "Organisches Bindemittel für Fadenrituale und Spurenlesen.",
+    "tags": [
+      "Faden",
+      "Schale",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "zinnfeder",
+    "name_de": "Zinnfeder",
+    "category": "relikte",
+    "subject_en": "A single broad raven feather made of overlapping dull pewter plates, with a rusty copper quill and one visibly bent metal tip. Diagonal, clean feather silhouette.",
+    "use_de": "Mechanische oder okkulte Feder als Beute und Werkstoff.",
+    "tags": [
+      "Feder",
+      "Zinn",
+      "Werkstoff"
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "aschenlilie",
+    "name_de": "Aschenlilie",
+    "category": "relikte",
+    "subject_en": "One pale bone-colored lily with five thick pointed petals on a short charcoal-black stem, rooted in a small jagged lump of furnace clinker. Tiny ochre center, no leaves beyond two dark curls.",
+    "use_de": "Seltene Blüte aus ausgebrannten Werkstätten.",
+    "tags": [
+      "Blüte",
+      "Asche",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "uhrenschimmel",
+    "name_de": "Uhrenschimmel",
+    "category": "relikte",
+    "subject_en": "A round dusty gray fungal rosette with twelve broad charcoal radial gills around a muted brass-colored center. Organic concentric growth, one ragged edge, no clock hands or printed markings.",
+    "use_de": "Unheimlicher Pilz für Zeitmotive und verdorbene Vorräte.",
+    "tags": [
+      "Pilz",
+      "Zeit",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "salzfinger",
+    "name_de": "Salzfinger",
+    "category": "relikte",
+    "subject_en": "A compact cluster of three thick white salt crystals rising like bent fingers from a dark slate mineral base. Large angular facets with tiny muted lavender shadows.",
+    "use_de": "Kristallzutat aus tieferen Salzadern.",
+    "tags": [
+      "Salz",
+      "Kristall",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "brunnenei",
+    "name_de": "Brunnenei",
+    "category": "relikte",
+    "subject_en": "A smooth pale gray stone egg with one deep keyhole-shaped natural cavity containing a faint cyan glint. Dark mineral streaks curve around its broad lower half.",
+    "use_de": "Rätselhafter Fund aus Brunnen und Zisternen.",
+    "tags": [
+      "Brunnen",
+      "Stein",
+      "Rätsel"
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "knochensamen",
+    "name_de": "Knochensamen",
+    "category": "relikte",
+    "subject_en": "An open ribbed ivory seed pod shaped like a small curled ribcage, exposing three large glossy black seeds inside. Short dark stalk and clear open crescent silhouette.",
+    "use_de": "Saatgut oder organisches Ritualmaterial.",
+    "tags": [
+      "Samen",
+      "Knochen",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 69,
+    "slug": "quecksilberlaus",
+    "name_de": "Quecksilberlaus",
+    "category": "relikte",
+    "subject_en": "A single squat beetle preserved in an irregular black resin drop, with a polished dull silver shell and six broad angular legs clearly visible. No liquid splashes or background.",
+    "use_de": "Seltene Insektenprobe für Alchemie und Giftmischungen.",
+    "tags": [
+      "Insekt",
+      "Metall",
+      "Alchemie"
+    ]
+  },
+  {
+    "id": 70,
+    "slug": "wurzelauge",
+    "name_de": "Wurzelauge",
+    "category": "relikte",
+    "subject_en": "A knotted brown tuber with four short curled root tendrils and one large hazel stone eye set in its center. Closed woody ridges surround the eye; no face or mouth.",
+    "use_de": "Ungewöhnliche Pflanzenzutat für Wahrnehmungsmotive.",
+    "tags": [
+      "Wurzel",
+      "Auge",
+      "Wahrnehmung"
+    ]
+  },
+  {
+    "id": 71,
+    "slug": "schweigespule",
+    "name_de": "Schweigespule",
+    "category": "relikte",
+    "subject_en": "A chunky black wooden spool wrapped in wide strips of faded gray cloth, with a flat bronze tongue-shaped charm tucked under the winding. Short loose cloth tail, centered upright.",
+    "use_de": "Ritualgegenstand für Stille und versiegelte Aussagen.",
+    "tags": [
+      "Stille",
+      "Spule",
+      "Ritual"
+    ]
+  },
+  {
+    "id": 72,
+    "slug": "nachtwaage",
+    "name_de": "Nachtwaage",
+    "category": "relikte",
+    "subject_en": "A small antique hanging balance with a triangular black iron frame and two uneven shallow ivory bone pans on short brass chains. One pan visibly lower, no pedestal or text.",
+    "use_de": "Relikt für Opfer, Schuld und ungleiche Tauschgeschäfte.",
+    "tags": [
+      "Waage",
+      "Opfer",
+      "Relikt"
+    ]
+  },
+  {
+    "id": 73,
+    "slug": "schwellenzahn",
+    "name_de": "Schwellenzahn",
+    "category": "relikte",
+    "subject_en": "One large dark iron canine tooth mounted horizontally in a cracked rectangular walnut brace, secured by two broad brass bands. Worn ivory scratches along the sharp hooked tip.",
+    "use_de": "Schutzzeichen für Türen und verbotene Übergänge.",
+    "tags": [
+      "Schwelle",
+      "Zahn",
+      "Schutz"
+    ]
+  },
+  {
+    "id": 74,
+    "slug": "klagekamm",
+    "name_de": "Klagekamm",
+    "category": "relikte",
+    "subject_en": "A curved antique bone comb with five long widely spaced teeth and a thick handle carved as a closed human eyelid. Dark gray stains and one broken tooth, no writing.",
+    "use_de": "Persönliches Relikt für Trauer, Erinnerung und Geisterspuren.",
+    "tags": [
+      "Kamm",
+      "Trauer",
+      "Erinnerung"
+    ]
+  },
+  {
+    "id": 75,
+    "slug": "schattenfinger",
+    "name_de": "Schattenfinger",
+    "category": "relikte",
+    "subject_en": "An elongated blackened silver sewing thimble ending in a curved claw, with a short dusty violet ribbon tied at its open rim. Pointed diagonal silhouette, no hand.",
+    "use_de": "Kleines Artefakt für heimliche Handgriffe und Schattenrituale.",
+    "tags": [
+      "Fingerhut",
+      "Schatten",
+      "Artefakt"
+    ]
+  },
+  {
+    "id": 76,
+    "slug": "mahlsiegel",
+    "name_de": "Mahlsiegel",
+    "category": "relikte",
+    "subject_en": "A thick circular gray millstone token with a small wooden crank and a jagged mouth-like split across its center. Three broad worn grinding grooves, dark interior, no symbols or letters.",
+    "use_de": "Ritualstein für Verwandlung, Hunger und zermahlene Erinnerungen.",
+    "tags": [
+      "Mühle",
+      "Stein",
+      "Ritual"
+    ]
+  },
+  {
+    "id": 77,
+    "slug": "eidnagel",
+    "name_de": "Eidnagel",
+    "category": "relikte",
+    "subject_en": "Three long bent black iron nails bound tightly together with worn ochre copper wire to form one arrowhead-shaped bundle. Large square nail heads and blunt rusted tips.",
+    "use_de": "Bindender Gegenstand für Schwüre und versiegelte Pakte.",
+    "tags": [
+      "Nagel",
+      "Schwur",
+      "Bindung"
+    ]
+  },
+  {
+    "id": 78,
+    "slug": "erinnerungsknoten",
+    "name_de": "Erinnerungsknoten",
+    "category": "relikte",
+    "subject_en": "A heavy intricate knot of thick navy rope enclosing one pale coral bead at its center, with two short frayed rope ends. Compact rounded silhouette and clearly separated chunky loops.",
+    "use_de": "Tragbares Erinnerungsstück oder Schlüssel zu einer Aussage.",
+    "tags": [
+      "Knoten",
+      "Erinnerung",
+      "Faden"
+    ]
+  },
+  {
+    "id": 79,
+    "slug": "trauerrad",
+    "name_de": "Trauerrad",
+    "category": "relikte",
+    "subject_en": "A palm-sized rusty iron wheel with six thick spokes, its upper half draped in a folded charcoal mourning veil. One small dull brass hub, distinct wheel outline.",
+    "use_de": "Beigabe für Bestattungen und alte Fahrergilden.",
+    "tags": [
+      "Rad",
+      "Trauer",
+      "Beigabe"
+    ]
+  },
+  {
+    "id": 80,
+    "slug": "hungerbeutel",
+    "name_de": "Hungerbeutel",
+    "category": "relikte",
+    "subject_en": "A small ochre burlap drawstring pouch with an unnaturally broad dark opening lined by chunky bone toggles, resembling a toothy mouth. Short tied cords, no eyes, no contents spilling out.",
+    "use_de": "Unheimlicher Behälter für Abgaben und Opfergaben.",
+    "tags": [
+      "Beutel",
+      "Hunger",
+      "Behälter"
+    ]
+  },
+  {
+    "id": 81,
+    "slug": "tuerklopferzunge",
+    "name_de": "Türklopferzunge",
+    "category": "relikte",
+    "subject_en": "A detached antique door-knocker clapper shaped like a long copper tongue, with a thick hinge ring at the top and green patina along one curled edge. Vertical broad silhouette.",
+    "use_de": "Fundstück für verschlossene Häuser und rätselhafte Besucher.",
+    "tags": [
+      "Tür",
+      "Kupfer",
+      "Fundstück"
+    ]
+  },
+  {
+    "id": 82,
+    "slug": "schornsteinbraut",
+    "name_de": "Schornsteinbraut",
+    "category": "relikte",
+    "subject_en": "A tiny soot-black porcelain bridal figurine with a pale featureless face and a stiff veil shaped like chimney-brush bristles. Long bell-shaped skirt, one chipped ivory hand.",
+    "use_de": "Volkskundliche Figur für Feuerstellen und verschwundene Bewohner.",
+    "tags": [
+      "Puppe",
+      "Ruß",
+      "Volksglaube"
+    ]
+  },
+  {
+    "id": 83,
+    "slug": "rattenkoenigsring",
+    "name_de": "Rattenkönigsring",
+    "category": "relikte",
+    "subject_en": "A heavy dark bronze finger ring made from three intertwined sculpted rat tails, topped by three tiny blunt rat-head forms with dull brass eyes. Bold ring opening, no separate animals.",
+    "use_de": "Abzeichen für Kanalbünde und verborgene Straßenherrschaft.",
+    "tags": [
+      "Ring",
+      "Ratte",
+      "Kanal"
+    ]
+  },
+  {
+    "id": 84,
+    "slug": "schlafsammler",
+    "name_de": "Schlafsammler",
+    "category": "relikte",
+    "subject_en": "A compact rectangular wire cage of tarnished brass containing one folded navy cloth crescent, with sparse pale threads stretched diagonally across its opening. Short hanging loop, no dream scene.",
+    "use_de": "Ritualbehälter für Schlaf, Träume und gestohlene Ruhe.",
+    "tags": [
+      "Traum",
+      "Käfig",
+      "Ritual"
+    ]
+  },
+  {
+    "id": 85,
+    "slug": "regenfaenger",
+    "name_de": "Regenfänger",
+    "category": "relikte",
+    "subject_en": "A bent copper roof ornament shaped like an upward cupped crescent, holding one oversized slate-blue raindrop in its center. Short twisted mounting stem and green patina.",
+    "use_de": "Wetterrelikt für Dächer, Rinnen und verregnete Gassen.",
+    "tags": [
+      "Regen",
+      "Dach",
+      "Relikt"
+    ]
+  },
+  {
+    "id": 86,
+    "slug": "hauszahn",
+    "name_de": "Hauszahn",
+    "category": "relikte",
+    "subject_en": "An old doorstop carved from a single massive yellowed molar tooth, with a broad flat wedge base and two worn crown ridges. Dark oak splinter wedged into one side.",
+    "use_de": "Groteskes Haushaltsobjekt für lebendige Häuser.",
+    "tags": [
+      "Haus",
+      "Zahn",
+      "Alltag"
+    ]
+  },
+  {
+    "id": 87,
+    "slug": "gassenpfand",
+    "name_de": "Gassenpfand",
+    "category": "relikte",
+    "subject_en": "A tiny battered tin child's boot used as a keepsake container, with two blank folded parchment slips tucked into its cuff. Copper buckle and deeply scuffed toe, side view.",
+    "use_de": "Emotionales Pfandstück und Hinweis auf ein verlorenes Schicksal.",
+    "tags": [
+      "Schuh",
+      "Pfand",
+      "Hinweis"
+    ]
+  },
+  {
+    "id": 88,
+    "slug": "siebenschritt",
+    "name_de": "Siebenschritt",
+    "category": "relikte",
+    "subject_en": "A small antique brass boot-shaped measuring caliper with seven broad ratchet teeth along its open heel arm. Dark slate hinge and blunt pointed toe, one compact mechanical object.",
+    "use_de": "Seltsames Messgerät für Schritte, Fluchtwege und Distanzen.",
+    "tags": [
+      "Schritt",
+      "Messung",
+      "Mechanik"
+    ]
+  },
+  {
+    "id": 89,
+    "slug": "fensterwimper",
+    "name_de": "Fensterwimper",
+    "category": "relikte",
+    "subject_en": "An oversized curved black iron curtain hook with a fan of long stiff charcoal bristles along its outer curve, resembling a single eyelash. Small square brass mounting plate.",
+    "use_de": "Unheimliches Bauteil für beobachtende Fenster.",
+    "tags": [
+      "Fenster",
+      "Blick",
+      "Bauteil"
+    ]
+  },
+  {
+    "id": 90,
+    "slug": "pestvogel",
+    "name_de": "Pestvogel",
+    "category": "relikte",
+    "subject_en": "A squat antique brass bird figurine with a long closed plague-doctor beak, a bell-shaped body and two short iron feet. Dark hollow eye and small folded wing, no hat or backdrop.",
+    "use_de": "Volksheilkundliches Amulett oder Andenken an eine Seuche.",
+    "tags": [
+      "Vogel",
+      "Amulett",
+      "Volksglaube"
+    ]
+  },
+  {
+    "id": 91,
+    "slug": "gezeitenknochen",
+    "name_de": "Gezeitenknochen",
+    "category": "relikte",
+    "subject_en": "One large weathered ivory vertebra with a wide central hole and two broad side fins, marked by a single muted cyan mineral tide band. Salt-darkened crevices, no flesh.",
+    "use_de": "Meeresfund für Gezeitenrituale und uralte Kreaturen.",
+    "tags": [
+      "Knochen",
+      "Gezeiten",
+      "Meer"
+    ]
+  },
+  {
+    "id": 92,
+    "slug": "ankertraene",
+    "name_de": "Ankerträne",
+    "category": "relikte",
+    "subject_en": "A heavy teardrop-shaped dark basalt stone with a thick rusted iron mooring ring fused into its top. One pale fracture line down the stone, strong hanging-weight silhouette.",
+    "use_de": "Relikt für versunkene Schiffe und bindende Lasten.",
+    "tags": [
+      "Anker",
+      "Last",
+      "Relikt"
+    ]
+  },
+  {
+    "id": 93,
+    "slug": "muschelmund",
+    "name_de": "Muschelmund",
+    "category": "relikte",
+    "subject_en": "An open slate-gray clam shell with five chunky square pale stone teeth along each rim and one dull brass pearl inside. Wide hinged mouth silhouette, no water or beach.",
+    "use_de": "Unheimliche Küstenzutat und lebendes Behältermotiv.",
+    "tags": [
+      "Muschel",
+      "Küste",
+      "Zutat"
+    ]
+  },
+  {
+    "id": 94,
+    "slug": "tangkrone",
+    "name_de": "Tangkrone",
+    "category": "relikte",
+    "subject_en": "A small crown-shaped circlet braided from thick dark green seaweed strips, with five upright folded points and three pale barnacle clusters. Compact open ring silhouette.",
+    "use_de": "Rangzeichen eines Küstenkults oder Krönungsrequisite.",
+    "tags": [
+      "Tang",
+      "Krone",
+      "Kult"
+    ]
+  },
+  {
+    "id": 95,
+    "slug": "ertrunkener_stern",
+    "name_de": "Ertrunkener Stern",
+    "category": "relikte",
+    "subject_en": "A five-point rusted iron star wrapped diagonally in one thick knot of water-darkened rope. Chipped ochre edges and a broken lower point, no emblem frame.",
+    "use_de": "Gesunkenes Zunftzeichen oder Hafenrelikt.",
+    "tags": [
+      "Stern",
+      "Hafen",
+      "Relikt"
+    ]
+  },
+  {
+    "id": 96,
+    "slug": "sturmglas",
+    "name_de": "Sturmglas",
+    "category": "relikte",
+    "subject_en": "A broken triangular smoky glass prism with a single jagged dark lightning-shaped mineral inclusion trapped inside. Thick translucent slate facets and pale edge highlights, no glow cloud.",
+    "use_de": "Alchemistische Probe für Sturm, Druck und Vorzeichen.",
+    "tags": [
+      "Glas",
+      "Sturm",
+      "Alchemie"
+    ]
+  },
+  {
+    "id": 97,
+    "slug": "nebelharz",
+    "name_de": "Nebelharz",
+    "category": "relikte",
+    "subject_en": "An irregular chunky piece of muted amber resin containing a clearly visible milky spiral of trapped fog. Three broad fractured faces, dark ochre outer crust, no external mist.",
+    "use_de": "Gebundener Nebel als seltenes Handwerksmaterial.",
+    "tags": [
+      "Harz",
+      "Nebel",
+      "Werkstoff"
+    ]
+  },
+  {
+    "id": 98,
+    "slug": "hohllicht",
+    "name_de": "Hohllicht",
+    "category": "relikte",
+    "subject_en": "A hollow oval fossil stone with three large naturally eroded openings, revealing one dim dusty violet coal in its center. Bone-gray ribbed shell, no handle or flame.",
+    "use_de": "Natürliches Irrlichtgefäß für Höhlen und Begräbnisstätten.",
+    "tags": [
+      "Fossil",
+      "Licht",
+      "Untergrund"
+    ]
+  },
+  {
+    "id": 99,
+    "slug": "schieferton",
+    "name_de": "Schieferton",
+    "category": "relikte",
+    "subject_en": "A small cracked dark ceramic reed whistle shaped like a broad fossil fish, with an ochre mouthpiece, three large round finger holes and a short fan tail. No bubbles or music notes.",
+    "use_de": "Klangwerkzeug für Wasserwesen und alte Küstenbräuche.",
+    "tags": [
+      "Pfeife",
+      "Fisch",
+      "Klang"
+    ]
+  },
+  {
+    "id": 100,
+    "slug": "brunnenhaar",
+    "name_de": "Brunnenhaar",
+    "category": "relikte",
+    "subject_en": "A short thick braid of wet-looking black hair bound by a wide tarnished brass clip, ending in a single pale porcelain bead. Curved hook-shaped braid silhouette, no head or body.",
+    "use_de": "Persönliches Fundstück für Brunnenlegenden und Bindungsrituale.",
+    "tags": [
+      "Haar",
+      "Brunnen",
+      "Bindung"
+    ]
+  },
+  {
+    "id": 101,
+    "slug": "meridianfernrohr",
+    "name_de": "Meridianfernrohr",
+    "category": "weltobjekte",
+    "subject_en": "A long tarnished brass refractor telescope tilted upward on a heavy three-legged dark timber tripod, with a large dark blue lens and a compact eyepiece. Strong unmistakable telescope silhouette.",
+    "use_de": "Interaktives Beobachtungsgerät auf einer Sternwarte oder einem Dachboden.",
+    "tags": [
+      "Sternwarte",
+      "Beobachtung",
+      "Messing"
+    ]
+  },
+  {
+    "id": 102,
+    "slug": "transitkreis",
+    "name_de": "Alter Transitkreis",
+    "category": "weltobjekte",
+    "subject_en": "A massive upright brass semicircular measuring arc held between two squat slate stone pillars, with a short horizontal sighting tube through its center. Blank engraved tick marks without numerals.",
+    "use_de": "Messstation für Himmelsausrichtungen und räumliche Rätsel.",
+    "tags": [
+      "Sternwarte",
+      "Messgerät",
+      "Stein"
+    ]
+  },
+  {
+    "id": 103,
+    "slug": "zahnradplanetarium",
+    "name_de": "Zahnradplanetarium",
+    "category": "weltobjekte",
+    "subject_en": "A floor-standing antique mechanical orrery: five differently sized dull metal planets on staggered curved brass arms above an exposed gear box and square wooden pedestal. No orbit backdrop.",
+    "use_de": "Mechanisches Planetensystem als untersuchbares Möbel oder Rätselobjekt.",
+    "tags": [
+      "Sternwarte",
+      "Mechanik",
+      "Planeten"
+    ]
+  },
+  {
+    "id": 104,
+    "slug": "sternkartentisch",
+    "name_de": "Sternkartentisch",
+    "category": "weltobjekte",
+    "subject_en": "A broad tilted wooden drafting table holding one large curled parchment star chart, showing only sparse dots and connecting lines, a recessed brass straightedge, and a shallow lower drawer. No writing.",
+    "use_de": "Arbeitsplatz für Kartenfunde und die Planung astronomischer Rituale.",
+    "tags": [
+      "Sternwarte",
+      "Karte",
+      "Arbeitstisch"
+    ]
+  },
+  {
+    "id": 105,
+    "slug": "linsenpruefbank",
+    "name_de": "Linsenprüfbank",
+    "category": "weltobjekte",
+    "subject_en": "A narrow antique optical testing bench on four sturdy legs, carrying three large upright glass lenses in separate square brass holders along one horizontal rail. Pale cool reflections inside the lenses.",
+    "use_de": "Optisches Rätsel mit Strahlengang, Fokus oder fehlender Linse.",
+    "tags": [
+      "Sternwarte",
+      "Optik",
+      "Werkbank"
+    ]
+  },
+  {
+    "id": 106,
+    "slug": "mondwetterfahne",
+    "name_de": "Mondwetterfahne",
+    "category": "weltobjekte",
+    "subject_en": "A tall free-standing iron weather vane on a weighted four-foot base, topped by a crescent moon pierced by one long horizontal arrow. Small crossed directional rods have no letters.",
+    "use_de": "Dach- oder Hofobjekt zur Anzeige einer ungewöhnlichen Windrichtung.",
+    "tags": [
+      "Sternwarte",
+      "Wetter",
+      "Eisen"
+    ]
+  },
+  {
+    "id": 107,
+    "slug": "meteoritenwiege",
+    "name_de": "Meteoritenwiege",
+    "category": "weltobjekte",
+    "subject_en": "A large irregular charcoal meteorite held in a heavy open brass clamp above a low four-legged stone laboratory cradle, with one thin violet fissure in the rock. Entire apparatus isolated.",
+    "use_de": "Gesichertes Ausstellungsstück, Energiequelle oder spätere Beutequelle.",
+    "tags": [
+      "Sternwarte",
+      "Meteorit",
+      "Okkult"
+    ]
+  },
+  {
+    "id": 108,
+    "slug": "kuppelseilwinde",
+    "name_de": "Kuppelseilwinde",
+    "category": "weltobjekte",
+    "subject_en": "A squat antique dome-opening winch with a huge wooden wheel, brass hub, tightly wound dark rope drum, and four short timber supports. Rope ends are neatly coiled within the machine silhouette.",
+    "use_de": "Bedienpunkt für eine Sternwartenkuppel oder ein schweres Dachfenster.",
+    "tags": [
+      "Sternwarte",
+      "Seilwinde",
+      "Mechanik"
+    ]
+  },
+  {
+    "id": 109,
+    "slug": "pendelregulator",
+    "name_de": "Astronomischer Pendelregulator",
+    "category": "weltobjekte",
+    "subject_en": "A tall narrow dark walnut regulator cabinet with a long visible brass pendulum behind smoked glass and a small circular blank dial above. The dial has simple ticks and hands, no digits.",
+    "use_de": "Zeitgeber für die Sternwarte und Ausgangspunkt eines Synchronisationsrätsels.",
+    "tags": [
+      "Sternwarte",
+      "Zeit",
+      "Schrank"
+    ]
+  },
+  {
+    "id": 110,
+    "slug": "nachtlichtprisma",
+    "name_de": "Nachtlichtprisma",
+    "category": "weltobjekte",
+    "subject_en": "A large upright triangular smoky glass prism suspended in a crescent-shaped brass cradle on a three-foot pedestal. A tiny restrained cyan light sits inside the prism without external beams or glow.",
+    "use_de": "Lichtsammler oder okkulter Projektor in dunklen Innenräumen.",
+    "tags": [
+      "Sternwarte",
+      "Prisma",
+      "Okkult"
+    ]
+  },
+  {
+    "id": 111,
+    "slug": "umlaufregistratur",
+    "name_de": "Umlaufregistratur",
+    "category": "weltobjekte",
+    "subject_en": "A tall mechanical filing cabinet with two exposed vertical chains carrying six wooden document trays, a large crank on one side, and a sturdy rectangular base. Parchment folders have no labels.",
+    "use_de": "Großes Archivmöbel mit verschiebbaren Fächern und versteckten Akten.",
+    "tags": [
+      "Archiv",
+      "Akten",
+      "Mechanik"
+    ]
+  },
+  {
+    "id": 112,
+    "slug": "haengeaktenbock",
+    "name_de": "Hängeaktenbock",
+    "category": "weltobjekte",
+    "subject_en": "A waist-high freestanding iron A-frame rack holding a row of thick hanging parchment document pouches by brass hooks, with one pouch tilted outward. No marks, seals, or readable labels.",
+    "use_de": "Gut sichtbare Ablage für durchsuchbare Ermittlungsunterlagen.",
+    "tags": [
+      "Archiv",
+      "Akten",
+      "Ablage"
+    ]
+  },
+  {
+    "id": 113,
+    "slug": "planschubladenschrank",
+    "name_de": "Planschubladenschrank",
+    "category": "weltobjekte",
+    "subject_en": "A broad low walnut plan chest with five very wide shallow drawers and paired brass cup handles. One middle drawer is partly open, revealing a rolled corner of blank yellowed parchment.",
+    "use_de": "Aufbewahrung von Stadtplänen, Bauzeichnungen und alten Grenzkarten.",
+    "tags": [
+      "Archiv",
+      "Karten",
+      "Schrank"
+    ]
+  },
+  {
+    "id": 114,
+    "slug": "dokumententrockner",
+    "name_de": "Dokumententrockner",
+    "category": "weltobjekte",
+    "subject_en": "A freestanding wooden document drying rack with three horizontal rods and six irregular parchment sheets clipped vertically to them, staggered so their silhouettes remain clear. Papers carry stains but no text.",
+    "use_de": "Konservierungsplatz für nasse oder chemisch behandelte Beweismittel.",
+    "tags": [
+      "Archiv",
+      "Restaurierung",
+      "Papier"
+    ]
+  },
+  {
+    "id": 115,
+    "slug": "spindelbuchpresse",
+    "name_de": "Spindelbuchpresse",
+    "category": "weltobjekte",
+    "subject_en": "A heavy antique bookbinding press with one large vertical iron screw, a broad wooden crossbar handle, two stout timber uprights, and a thick closed dark book compressed between square plates.",
+    "use_de": "Werkzeug der Buchbinderei und schwerer Mechanismus für ein kleines Rätsel.",
+    "tags": [
+      "Archiv",
+      "Buchbinderei",
+      "Presse"
+    ]
+  },
+  {
+    "id": 116,
+    "slug": "karteipult",
+    "name_de": "Karteipult",
+    "category": "weltobjekte",
+    "subject_en": "A compact freestanding sloped wooden card-catalog lectern with a grid of twelve tiny brass-handled drawers beneath a writing shelf, one open card tray on top, and four stout legs. No lettering.",
+    "use_de": "Suchstation für Namen, Fundorte und Registereinträge.",
+    "tags": [
+      "Archiv",
+      "Register",
+      "Pult"
+    ]
+  },
+  {
+    "id": 117,
+    "slug": "archivrollwagen",
+    "name_de": "Archivrollwagen",
+    "category": "weltobjekte",
+    "subject_en": "A narrow two-tier dark timber library trolley on four iron wheels, with one tall curved push handle and several varied cloth-bound ledgers secured behind horizontal rails. No labels on spines.",
+    "use_de": "Verschiebbares Archivobjekt und Ablage für mehrere Fundstücke.",
+    "tags": [
+      "Archiv",
+      "Wagen",
+      "Bücher"
+    ]
+  },
+  {
+    "id": 118,
+    "slug": "aktenfallschacht",
+    "name_de": "Aktenfallschacht",
+    "category": "weltobjekte",
+    "subject_en": "A tall freestanding brass-and-iron document chute with a flared horizontal mail slot near the top and a square locked collection box at its base. Front panels are plain with no signage.",
+    "use_de": "Schnittstelle für Aktenabgabe, geheime Nachrichten oder ein Schachtversteck.",
+    "tags": [
+      "Archiv",
+      "Nachrichten",
+      "Schacht"
+    ]
+  },
+  {
+    "id": 119,
+    "slug": "rohrpostempfaenger",
+    "name_de": "Rohrpostempfänger",
+    "category": "weltobjekte",
+    "subject_en": "A freestanding Victorian pneumatic mail receiver, with two curved copper pipes ending in clear vertical cylinders over a small wooden cabinet. One dark capsule rests inside a cylinder. No walls or floor.",
+    "use_de": "Technischer Nachrichtenpunkt zwischen Archiv, Verwaltung und Unterstadt.",
+    "tags": [
+      "Archiv",
+      "Rohrpost",
+      "Technik"
+    ]
+  },
+  {
+    "id": 120,
+    "slug": "praegestempelmaschine",
+    "name_de": "Prägestempelmaschine",
+    "category": "weltobjekte",
+    "subject_en": "A waist-high cast iron embossing press on a narrow timber stand, with a long curved lever raised above a round brass stamping head and a shallow empty paper tray. No stamped lettering.",
+    "use_de": "Station zum Beglaubigen von Papieren oder Herstellen einer Durchlassmarke.",
+    "tags": [
+      "Archiv",
+      "Siegel",
+      "Maschine"
+    ]
+  },
+  {
+    "id": 121,
+    "slug": "kulissenportal",
+    "name_de": "Verlassenes Kulissenportal",
+    "category": "weltobjekte",
+    "subject_en": "A freestanding theater scenery portal made from a narrow dark wooden arch frame with worn burgundy velvet curtains pulled to either side and a ragged short valance. Empty transparent opening, no stage floor.",
+    "use_de": "Durchgang, versteckter Bühneneingang oder freistehende Kulisse.",
+    "tags": [
+      "Theater",
+      "Vorhang",
+      "Durchgang"
+    ]
+  },
+  {
+    "id": 122,
+    "slug": "buehnengegengewicht",
+    "name_de": "Bühnengegengewicht",
+    "category": "weltobjekte",
+    "subject_en": "A tall freestanding wooden theater rigging frame with one large pulley at the top, a taut loop of rope, and three chunky iron counterweights suspended close to the base. No ceiling or floor.",
+    "use_de": "Bedienbares Bühnengerät für ein Hebe- oder Gleichgewichtsproblem.",
+    "tags": [
+      "Theater",
+      "Seilzug",
+      "Mechanik"
+    ]
+  },
+  {
+    "id": 123,
+    "slug": "rampenlichtleiste",
+    "name_de": "Rampenlichtleiste",
+    "category": "weltobjekte",
+    "subject_en": "A low curved brass footlight bar standing on two small feet, holding five evenly spaced hooded oil lamps with dim amber glass windows facing the viewer. No external light cast or platform.",
+    "use_de": "Begrenzung einer Bühne und schaltbare Beleuchtung für einen Aufführungsraum.",
+    "tags": [
+      "Theater",
+      "Beleuchtung",
+      "Öllampen"
+    ]
+  },
+  {
+    "id": 124,
+    "slug": "souffleurkasten",
+    "name_de": "Souffleurkasten",
+    "category": "weltobjekte",
+    "subject_en": "A small shell-shaped wooden prompter's box with a curved ribbed hood, faded burgundy padded rim, and dark open front. The box is hollow and empty, shown as a standalone stage prop.",
+    "use_de": "Versteck für Notizen, Belauschungspunkt oder kleiner Geheimgang.",
+    "tags": [
+      "Theater",
+      "Versteck",
+      "Bühne"
+    ]
+  },
+  {
+    "id": 125,
+    "slug": "maskenstaender",
+    "name_de": "Maskenständer",
+    "category": "weltobjekte",
+    "subject_en": "A narrow freestanding branched iron rack bearing three clearly different empty stage masks: a long pale beaked mask, a round cracked tragedy mask, and a small dark half-mask. No living faces.",
+    "use_de": "Requisitensammlung mit mehreren möglichen Identitäts- oder Rollenhinweisen.",
+    "tags": [
+      "Theater",
+      "Masken",
+      "Requisiten"
+    ]
+  },
+  {
+    "id": 126,
+    "slug": "kostuemsarg",
+    "name_de": "Kostümtruhe",
+    "category": "weltobjekte",
+    "subject_en": "A large open traveling theater costume trunk with rounded brass corners, two upright lid straps, a folded dark velvet cape, and one tall feathered stage hat resting neatly inside. No surrounding objects.",
+    "use_de": "Durchsuchbarer Behälter für Kostüme und verborgene persönliche Gegenstände.",
+    "tags": [
+      "Theater",
+      "Kostüm",
+      "Truhe"
+    ]
+  },
+  {
+    "id": 127,
+    "slug": "schattenspielschirm",
+    "name_de": "Schattenspielschirm",
+    "category": "weltobjekte",
+    "subject_en": "A freestanding three-panel folding shadow-theater screen with dark wooden lattice edges and faded ivory cloth centers, one tiny abstract crescent cutout attached to the frame. No projected figures or backdrop.",
+    "use_de": "Raumteiler und Projektionsfläche für Schatten- oder Lichtmechaniken.",
+    "tags": [
+      "Theater",
+      "Schatten",
+      "Paravent"
+    ]
+  },
+  {
+    "id": 128,
+    "slug": "donnerblechgestell",
+    "name_de": "Donnerblechgestell",
+    "category": "weltobjekte",
+    "subject_en": "A large rippled rectangular sheet of dull blue-gray metal suspended by two hooks inside a sturdy upright wooden frame with splayed feet. The metal has broad dents and no symbols.",
+    "use_de": "Bühnengeräusch als Ablenkung oder akustischer Auslöser.",
+    "tags": [
+      "Theater",
+      "Geräusch",
+      "Metall"
+    ]
+  },
+  {
+    "id": 129,
+    "slug": "windmaschinenrad",
+    "name_de": "Windmaschinenrad",
+    "category": "weltobjekte",
+    "subject_en": "An antique theatrical wind machine consisting of a wide horizontal slatted wooden drum on a four-legged stand, a side hand crank, and a strip of heavy charcoal canvas draped over the drum.",
+    "use_de": "Mechanischer Klanggeber mit Kurbel für eine Theater- oder Ritualszene.",
+    "tags": [
+      "Theater",
+      "Wind",
+      "Kurbel"
+    ]
+  },
+  {
+    "id": 130,
+    "slug": "garderobenspiegel",
+    "name_de": "Blinder Garderobenspiegel",
+    "category": "weltobjekte",
+    "subject_en": "A small dark wooden dressing table with one large oval tarnished mirror, two built-in brass oil lamps, a single shallow drawer, and curved legs. One diagonal crack crosses the dark reflectionless glass.",
+    "use_de": "Spiegelinteraktion, Erinnerungsszene oder Fundort einer verborgenen Nachricht.",
+    "tags": [
+      "Theater",
+      "Spiegel",
+      "Garderobe"
+    ]
+  },
+  {
+    "id": 131,
+    "slug": "fahrkartendrehkreuz",
+    "name_de": "Fahrkartendrehkreuz",
+    "category": "weltobjekte",
+    "subject_en": "A heavy Victorian station turnstile with three thick brass horizontal arms rotating around a squat iron central post, a small blank ticket slot on top, and two low anchoring feet.",
+    "use_de": "Kontrollierbare Zugangssperre im Bahnhof oder in der Unterstadt.",
+    "tags": [
+      "Unterstadt",
+      "Zugang",
+      "Drehkreuz"
+    ]
+  },
+  {
+    "id": 132,
+    "slug": "weichenstellhebel",
+    "name_de": "Weichenstellhebel",
+    "category": "weltobjekte",
+    "subject_en": "A freestanding railway switch stand with one long angled iron lever, a worn red counterweight disk, a toothed brass locking quadrant, and a compact rectangular timber base. No rails around it.",
+    "use_de": "Schaltpunkt für Weichen, Türen oder verbundene Tunnelmechanik.",
+    "tags": [
+      "Unterstadt",
+      "Weiche",
+      "Hebel"
+    ]
+  },
+  {
+    "id": 133,
+    "slug": "tunnelsicherungskasten",
+    "name_de": "Tunnelsicherungskasten",
+    "category": "weltobjekte",
+    "subject_en": "A tall narrow freestanding iron electrical cabinet with one door open, revealing three oversized porcelain fuse cylinders and neatly arranged copper wiring. A small brass latch and plain panels, no warnings or text.",
+    "use_de": "Reparierbare Stromverteilung für Beleuchtung und alte Maschinen.",
+    "tags": [
+      "Unterstadt",
+      "Strom",
+      "Sicherungen"
+    ]
+  },
+  {
+    "id": 134,
+    "slug": "alterprellbock",
+    "name_de": "Alter Prellbock",
+    "category": "weltobjekte",
+    "subject_en": "A broad heavy railway buffer stop formed by two triangular riveted iron braces supporting one thick weathered timber crossbeam, with two round dark buffer pads on its front. No track or ground.",
+    "use_de": "Klar erkennbare Streckenbegrenzung oder Deckung in verlassenen Tunneln.",
+    "tags": [
+      "Unterstadt",
+      "Bahn",
+      "Hindernis"
+    ]
+  },
+  {
+    "id": 135,
+    "slug": "hebeldraisine",
+    "name_de": "Hebeldraisine",
+    "category": "weltobjekte",
+    "subject_en": "A small antique four-wheel railway handcar with a rectangular timber deck, a central upright pump mechanism, and one wide seesaw handle. Exposed iron wheels and simple brass joints; no rails beneath.",
+    "use_de": "Transportmittel als Standobjekt oder Ausgangspunkt einer Fahrsequenz.",
+    "tags": [
+      "Unterstadt",
+      "Transport",
+      "Draisine"
+    ]
+  },
+  {
+    "id": 136,
+    "slug": "kabeltrommelbock",
+    "name_de": "Kabeltrommelbock",
+    "category": "weltobjekte",
+    "subject_en": "A large wooden cable reel mounted horizontally between two sturdy iron A-frame stands, tightly wound with thick black cable and showing a short hooked cable end secured to one flange.",
+    "use_de": "Wartungsrequisit, Stromquelle-Zubehör oder verschiebbares Hindernis.",
+    "tags": [
+      "Unterstadt",
+      "Kabel",
+      "Wartung"
+    ]
+  },
+  {
+    "id": 137,
+    "slug": "wartungsfahrkorb",
+    "name_de": "Wartungsfahrkorb",
+    "category": "weltobjekte",
+    "subject_en": "A compact empty iron maintenance lift cage with vertical bars, a waist-high hinged front gate, a small overhead pulley wheel, and a shallow square base plate. No shaft or attached architecture.",
+    "use_de": "Einstieg in einen Aufzug, Versorgungsschacht oder verborgenen Zugang.",
+    "tags": [
+      "Unterstadt",
+      "Aufzug",
+      "Fahrkorb"
+    ]
+  },
+  {
+    "id": 138,
+    "slug": "tunnelluefter",
+    "name_de": "Tunnellüfter",
+    "category": "weltobjekte",
+    "subject_en": "A large circular iron ventilation fan in a squat square riveted housing standing on two feet, with five broad visible bent blades behind a simple protective ring. No wall or duct extension.",
+    "use_de": "Schaltbares Hindernis oder Luftversorgung in einem abgesperrten Tunnel.",
+    "tags": [
+      "Unterstadt",
+      "Lüftung",
+      "Maschine"
+    ]
+  },
+  {
+    "id": 139,
+    "slug": "schachtpumpenblock",
+    "name_de": "Schachtpumpenblock",
+    "category": "weltobjekte",
+    "subject_en": "A squat antique mechanical drainage pump with a large brass flywheel, two curved copper outlet pipes, a blue-gray cylinder, and a small iron base. Pipe openings are visible and do not extend outside the object.",
+    "use_de": "Entwässerung eines tieferen Bereichs oder reparaturbedürftige Tunnelmaschine.",
+    "tags": [
+      "Unterstadt",
+      "Pumpe",
+      "Wasser"
+    ]
+  },
+  {
+    "id": 140,
+    "slug": "bahnhofssignalbock",
+    "name_de": "Bahnhofssignalbock",
+    "category": "weltobjekte",
+    "subject_en": "A short freestanding railway semaphore signal on a heavy iron tripod base, with one horizontal striped arm and two small circular glass lenses, one muted amber and one dark teal. No letters or numerals.",
+    "use_de": "Signalzustand an einer Kreuzung oder visuelle Rückmeldung eines Hebelrätsels.",
+    "tags": [
+      "Unterstadt",
+      "Signal",
+      "Bahn"
+    ]
+  },
+  {
+    "id": 141,
+    "slug": "gruftportal",
+    "name_de": "Verschlossenes Gruftportal",
+    "category": "weltobjekte",
+    "subject_en": "A freestanding narrow slate stone crypt arch surrounding a sealed dark iron door with a large circular brass handle. Chipped stones and sparse moss remain within the arch silhouette; no wall or floor.",
+    "use_de": "Verschlossener Zugang zu einer Gruft oder einem unterirdischen Übergang.",
+    "tags": [
+      "Friedhof",
+      "Gruft",
+      "Tür"
+    ]
+  },
+  {
+    "id": 142,
+    "slug": "kettenobelisk",
+    "name_de": "Kettenobelisk",
+    "category": "weltobjekte",
+    "subject_en": "A short weathered slate funerary obelisk on a square stepped plinth, with a thick rusted chain wrapped diagonally around it and a single oversized iron padlock. Stone faces are unmarked.",
+    "use_de": "Markantes Grabmal für einen versiegelten Ort oder einen gebundenen Geist.",
+    "tags": [
+      "Friedhof",
+      "Grabmal",
+      "Kette"
+    ]
+  },
+  {
+    "id": 143,
+    "slug": "weidenbahre",
+    "name_de": "Verlassene Weidenbahre",
+    "category": "weltobjekte",
+    "subject_en": "An empty long wicker funeral bier on two low wooden trestles, with thick curved carrying handles at both ends and a folded dark cloth lying neatly across its center. No body or bones.",
+    "use_de": "Atmosphärisches Objekt für eine Leichenhalle oder einen Beisetzungsplatz.",
+    "tags": [
+      "Friedhof",
+      "Bahre",
+      "Weide"
+    ]
+  },
+  {
+    "id": 144,
+    "slug": "trockenertrauerschalenbrunnen",
+    "name_de": "Trockener Trauerschalenbrunnen",
+    "category": "weltobjekte",
+    "subject_en": "A low circular cracked slate fountain bowl on one stout carved pedestal, completely dry, with pale moss inside and a small broken stone finial at the center. No water, ground, or surrounding paving.",
+    "use_de": "Verlassener Mittelpunkt eines Friedhofs und mögliches Versteck.",
+    "tags": [
+      "Friedhof",
+      "Brunnen",
+      "Stein"
+    ]
+  },
+  {
+    "id": 145,
+    "slug": "grabglockenstaender",
+    "name_de": "Grabglockenständer",
+    "category": "weltobjekte",
+    "subject_en": "A narrow wrought-iron grave bell stand with a curved shepherd-hook top, one small tarnished brass bell hanging from it, and a long dark pull cord ending in a ring near a three-foot base.",
+    "use_de": "Akustischer Hinweis, Auslöser oder historisches Grabdetail.",
+    "tags": [
+      "Friedhof",
+      "Glocke",
+      "Eisen"
+    ]
+  },
+  {
+    "id": 146,
+    "slug": "grabgitterecke",
+    "name_de": "Grabgitterecke",
+    "category": "weltobjekte",
+    "subject_en": "A compact L-shaped freestanding section of old wrought-iron grave fencing, each side carrying four pointed bars and a low curled ornament, joined by one thick corner post. No grave, soil, or backdrop.",
+    "use_de": "Dekoratives Eckstück zur Einfassung eines Grabes oder kleinen Sperrbereichs.",
+    "tags": [
+      "Friedhof",
+      "Gitter",
+      "Begrenzung"
+    ]
+  },
+  {
+    "id": 147,
+    "slug": "gruftluftschacht",
+    "name_de": "Gruftluftschacht",
+    "category": "weltobjekte",
+    "subject_en": "A squat weathered stone crypt ventilation shaft with a slanted capstone roof and a dark arched iron grille on its front, a few pale moss patches, and a cracked corner. Standalone structure, no terrain.",
+    "use_de": "Versteckter Luftweg, Geräuschquelle oder Zugangshinweis über einer Gruft.",
+    "tags": [
+      "Friedhof",
+      "Schacht",
+      "Gruft"
+    ]
+  },
+  {
+    "id": 148,
+    "slug": "trauerurnensockel",
+    "name_de": "Trauerurnensockel",
+    "category": "weltobjekte",
+    "subject_en": "A tall dark stone funerary urn with two elegant curled handles and a domed lid, resting on a narrow square pedestal. One pale fracture crosses the urn; no symbols, inscriptions, or surrounding scenery.",
+    "use_de": "Durchsuchbares Grabobjekt, Erinnerungsbehälter oder Ritualfokus.",
+    "tags": [
+      "Friedhof",
+      "Urne",
+      "Grabmal"
+    ]
+  },
+  {
+    "id": 149,
+    "slug": "kerzenopferbank",
+    "name_de": "Kerzenopferbank",
+    "category": "weltobjekte",
+    "subject_en": "A waist-high wrought-iron votive candle stand with three stepped narrow shelves holding uneven ivory candle stubs. Only three tiny amber flames are lit; all wax and drips stay within the stand silhouette.",
+    "use_de": "Andachtsstelle und schaltbare Lichtquelle auf Friedhof oder in Kapelle.",
+    "tags": [
+      "Friedhof",
+      "Kerzen",
+      "Andacht"
+    ]
+  },
+  {
+    "id": 150,
+    "slug": "sarghebewinde",
+    "name_de": "Sarghebewinde",
+    "category": "weltobjekte",
+    "subject_en": "A compact cemetery lifting derrick: a heavy angled timber boom on a braced iron base, a side hand winch, and one short hanging chain ending in an empty broad lifting hook. No coffin or ground.",
+    "use_de": "Mechanisches Arbeitsgerät für eine Gruftöffnung oder ein Gewichtsproblem.",
+    "tags": [
+      "Friedhof",
+      "Seilwinde",
+      "Mechanik"
+    ]
+  },
+  {
+    "id": 151,
+    "slug": "sternkartenarchivarin",
+    "name_de": "Sternkartenarchivarin",
+    "category": "portraits_npc",
+    "subject_en": "Elderly female municipal star-chart archivist, medium warm skin, silver hair braided into a bun, small round brass monocle, midnight-blue high-collared wool coat and dusty scarf, holding a narrow rolled blank star chart across the lower chest, quietly suspicious expression.",
+    "use_de": "Auskunftsperson für vergessene Himmelsereignisse.",
+    "tags": [
+      "archiv",
+      "sternwarte",
+      "gelehrte"
+    ]
+  },
+  {
+    "id": 152,
+    "slug": "nachtfahrkartenpruefer",
+    "name_de": "Nachtfahrkartenprüfer",
+    "category": "portraits_npc",
+    "subject_en": "Gaunt elderly male ticket inspector with pale lined face, narrow white moustache, square navy railway cap with an unmarked oval brass badge, buttoned heavy coat, small ticket punch clipped to his lapel, tired discerning eyes.",
+    "use_de": "Kontrolliert nächtliche Fahrten und kennt verschwundene Fahrgäste.",
+    "tags": [
+      "bahn",
+      "stadt",
+      "zeuge"
+    ]
+  },
+  {
+    "id": 153,
+    "slug": "tunnelkartografin",
+    "name_de": "Tunnelkartografin",
+    "category": "portraits_npc",
+    "subject_en": "Young adult woman with deep brown skin, short tight curls, amber safety goggles pushed up on a leather surveyor cap, charcoal work coat with cream collar, a blank folded map edge visible at her chest, alert curious expression.",
+    "use_de": "Führt durch stillgelegte Tunnel.",
+    "tags": [
+      "unterstadt",
+      "karten",
+      "erkundung"
+    ]
+  },
+  {
+    "id": 154,
+    "slug": "glockenstimmer",
+    "name_de": "Glockenstimmer",
+    "category": "portraits_npc",
+    "subject_en": "Older broad-faced man with light skin, long grey sideburns, closed eyes and a concentrated listening expression, weathered leather apron over a slate shirt, small brass tuning fork tucked behind one ear.",
+    "use_de": "Kennt die ungewöhnlichen Klänge der Stadt.",
+    "tags": [
+      "glocken",
+      "handwerk",
+      "zeuge"
+    ]
+  },
+  {
+    "id": 155,
+    "slug": "diasrestauratorin",
+    "name_de": "Glasbildrestauratorin",
+    "category": "portraits_npc",
+    "subject_en": "Middle-aged East Asian woman with straight black hair pinned by two plain brass pins, half-moon spectacles, dark blue silk work blouse and faded tan apron, holding one blue glass photographic slide at chest height, precise reserved expression.",
+    "use_de": "Entziffert beschädigte Aufnahmen und Glasnegative.",
+    "tags": [
+      "archiv",
+      "fotografie",
+      "handwerk"
+    ]
+  },
+  {
+    "id": 156,
+    "slug": "trauerflorist",
+    "name_de": "Trauerflorist",
+    "category": "portraits_npc",
+    "subject_en": "Adult freckled man with copper-red curly hair and short beard, worn dark bowler hat, moss-grey waistcoat, cream shirt, one dried white chrysanthemum in lapel, gentle melancholic expression.",
+    "use_de": "Liefert Blumen und hört letzte Gerüchte.",
+    "tags": [
+      "friedhof",
+      "handel",
+      "zeuge"
+    ]
+  },
+  {
+    "id": 157,
+    "slug": "schornsteinprueferin",
+    "name_de": "Schornsteinprüferin",
+    "category": "portraits_npc",
+    "subject_en": "Middle-aged Black woman with strong cheekbones, short natural hair under a charcoal leather hood, soot-stained collar, riveted brass inspection mirror hanging from a chest strap, resilient skeptical expression.",
+    "use_de": "Findet verborgene Schächte und Brandspuren.",
+    "tags": [
+      "stadt",
+      "handwerk",
+      "spuren"
+    ]
+  },
+  {
+    "id": 158,
+    "slug": "fundstellenverwalterin",
+    "name_de": "Fundstellenverwalterin",
+    "category": "portraits_npc",
+    "subject_en": "Small elderly woman with pale freckled skin, round spectacles, unruly white curls, high slate dress collar, a bundle of unmarked cream evidence tags tied at her shoulder, keen pursed-lip expression.",
+    "use_de": "Verwahrt herrenlose Gegenstände und widersprüchliche Fundberichte.",
+    "tags": [
+      "archiv",
+      "ermittlung",
+      "verwaltung"
+    ]
+  },
+  {
+    "id": 159,
+    "slug": "praeparatorin",
+    "name_de": "Präparatorin",
+    "category": "portraits_npc",
+    "subject_en": "Broad-shouldered middle-aged woman with warm brown skin, thick dark braid, small brass pince-nez, charcoal work apron and rolled cream sleeves, a single grey moth specimen pinned to her lapel, analytical calm expression.",
+    "use_de": "Bestimmt seltene Tiere und seltsame Veränderungen.",
+    "tags": [
+      "natur",
+      "handwerk",
+      "wissen"
+    ]
+  },
+  {
+    "id": 160,
+    "slug": "nachtfaehrmann",
+    "name_de": "Nachtfährmann",
+    "category": "portraits_npc",
+    "subject_en": "Older Black man with a compact salt-and-pepper beard, deeply lined face, tarred dark-blue souwester and heavy rain cape fastened with a dull brass hook, watchful compassionate eyes.",
+    "use_de": "Bringt Reisende über verborgene Wasserwege.",
+    "tags": [
+      "hafen",
+      "nacht",
+      "reise"
+    ]
+  },
+  {
+    "id": 161,
+    "slug": "signalgehilfe",
+    "name_de": "Signalgehilfe",
+    "category": "portraits_npc",
+    "subject_en": "Young adult man with tan skin and freckles, tousled dark hair beneath a small railway cap, a slate utility jacket, unmarked brass whistle on a thin cord, oversized work gloves tucked into chest strap, eager cautious expression.",
+    "use_de": "Bemerkt falsche Signale und verdächtige Schichten.",
+    "tags": [
+      "bahn",
+      "zeuge",
+      "signal"
+    ]
+  },
+  {
+    "id": 162,
+    "slug": "unterstadtschneiderin",
+    "name_de": "Unterstadtschneiderin",
+    "category": "portraits_npc",
+    "subject_en": "Middle-aged olive-skinned woman with black hair wrapped in a dusty violet headscarf, round strong face, navy shawl and worn tan apron, two differently shaped wooden thread spools at her collar, measured knowing smile.",
+    "use_de": "Nähen, Verkleidungen und Kontakte unter der Stadt.",
+    "tags": [
+      "unterstadt",
+      "handwerk",
+      "kleidung"
+    ]
+  },
+  {
+    "id": 163,
+    "slug": "souffleuse",
+    "name_de": "Souffleuse",
+    "category": "portraits_npc",
+    "subject_en": "Older woman with deep warm skin, slender face and silver cropped hair, a small velvet skullcap, high-collared charcoal dress, a blank folded cream script held at chest level, wary intense expression.",
+    "use_de": "Erinnert sich an ein gestrichenes Theaterstück.",
+    "tags": [
+      "theater",
+      "stimme",
+      "zeuge"
+    ]
+  },
+  {
+    "id": 164,
+    "slug": "russkurier",
+    "name_de": "Rußkurier",
+    "category": "portraits_npc",
+    "subject_en": "Young adult man with dark brown skin, angular face and short twists, round brass goggles around his neck, a weathered grey courier jacket and broad diagonal leather satchel strap, mischievous determined expression.",
+    "use_de": "Transportiert Nachrichten durch Schornsteine und Hinterhöfe.",
+    "tags": [
+      "stadt",
+      "kurier",
+      "geheimnis"
+    ]
+  },
+  {
+    "id": 165,
+    "slug": "staedtischerbestatter",
+    "name_de": "Städtischer Bestatter",
+    "category": "portraits_npc",
+    "subject_en": "Heavyset older man with pale ruddy skin, thick grey beard and swept-back hair, tall black wool hat with plain grey ribbon, dark formal coat and tarnished brass collar pin, solemn practical expression.",
+    "use_de": "Kennt die Register der Verstorbenen.",
+    "tags": [
+      "friedhof",
+      "verwaltung",
+      "kontakte"
+    ]
+  },
+  {
+    "id": 166,
+    "slug": "wetterinstrumentenbauerin",
+    "name_de": "Wetterinstrumentenbauerin",
+    "category": "portraits_npc",
+    "subject_en": "Adult woman with warm tan skin, wavy dark auburn hair loosely pinned, asymmetrical brass magnifier on one eye, charcoal work vest over cream shirt, miniature anemometer brooch without markings, bright focused expression.",
+    "use_de": "Repariert Messgeräte und erkennt unmögliches Wetter.",
+    "tags": [
+      "sternwarte",
+      "handwerk",
+      "wetter"
+    ]
+  },
+  {
+    "id": 167,
+    "slug": "auktionsprotokollant",
+    "name_de": "Auktionsprotokollant",
+    "category": "portraits_npc",
+    "subject_en": "Androgynous adult with light olive skin, chin-length ink-black hair, a plain cracked ivory half-mask covering only one eye, high midnight-blue collar, narrow worn brass chain, cool appraising gaze.",
+    "use_de": "Dokumentiert stille Auktionen und verschlüsselte Gebote.",
+    "tags": [
+      "auktion",
+      "zirkel",
+      "masken"
+    ]
+  },
+  {
+    "id": 168,
+    "slug": "kryptenhueterin",
+    "name_de": "Kryptenhüterin",
+    "category": "portraits_npc",
+    "subject_en": "Elderly brown-skinned woman with long silver braid, a slate knitted hood and dark wool shawl, three small bone-colored stone beads at her throat, one pale blind eye and one sharp dark eye, composed expression.",
+    "use_de": "Bewacht verschlossene Familiengräber.",
+    "tags": [
+      "friedhof",
+      "krypta",
+      "wache"
+    ]
+  },
+  {
+    "id": 169,
+    "slug": "strassenbahnschaffner",
+    "name_de": "Vergessener Schaffner",
+    "category": "portraits_npc",
+    "subject_en": "Older East Asian man with square grey beard and heavy eyebrows, a battered navy conductor cap, double-breasted charcoal uniform with tarnished round buttons, a blank ticket stub tucked into breast pocket, distant thoughtful eyes.",
+    "use_de": "Zeuge einer Bahnlinie, die in keinem Plan steht.",
+    "tags": [
+      "bahn",
+      "unterstadt",
+      "zeuge"
+    ]
+  },
+  {
+    "id": 170,
+    "slug": "geisterfotografin",
+    "name_de": "Geisterfotografin",
+    "category": "portraits_npc",
+    "subject_en": "Adult pale-skinned woman with a short wavy black bob, small round cream collar and dark tailored coat, a brass camera lens strapped at chest height, faint violet reflection in one lens element only, intense skeptical expression.",
+    "use_de": "Hält Spuren fest, die Augen nicht sehen.",
+    "tags": [
+      "fotografie",
+      "okkult",
+      "ermittlung"
+    ]
+  },
+  {
+    "id": 171,
+    "slug": "orgelmechaniker",
+    "name_de": "Orgelmechaniker",
+    "category": "portraits_npc",
+    "subject_en": "Stocky adult man with deep brown skin, shaved head and neat dark beard, slate canvas cap tucked into shoulder strap, weathered tan apron with a small organ-pipe tuning tool, patient friendly expression.",
+    "use_de": "Repariert Orgeln und alte pneumatische Anlagen.",
+    "tags": [
+      "theater",
+      "handwerk",
+      "mechanik"
+    ]
+  },
+  {
+    "id": 172,
+    "slug": "traumregisterbeamtin",
+    "name_de": "Traumregisterbeamtin",
+    "category": "portraits_npc",
+    "subject_en": "Middle-aged Black woman with braided hair crowned around the head, oval brass spectacles, a midnight-blue municipal coat with parchment-colored cravat, a single faint cyan ink stain on one visible glove, exhausted but attentive expression.",
+    "use_de": "Verzeichnet wiederkehrende Träume und verschwundene Namen.",
+    "tags": [
+      "archiv",
+      "traum",
+      "verwaltung"
+    ]
+  },
+  {
+    "id": 173,
+    "slug": "grenzsteinvermesser",
+    "name_de": "Grenzsteinvermesser",
+    "category": "portraits_npc",
+    "subject_en": "Tall lean adult man with light freckled skin, long brown hair tied back, one thick scar through an eyebrow, grey field coat and unmarked brass plumb weight hanging from the collar, sober focused expression.",
+    "use_de": "Vermisst verschobene Straßen und Grundstücksgrenzen.",
+    "tags": [
+      "stadt",
+      "vermessung",
+      "spuren"
+    ]
+  },
+  {
+    "id": 174,
+    "slug": "aschesammlerin",
+    "name_de": "Aschesammlerin",
+    "category": "portraits_npc",
+    "subject_en": "Older olive-skinned woman with short iron-grey curls, weathered dark bonnet, charcoal shawl, a little closed pewter ash container suspended at the chest, deep-set kind eyes and a faint determined smile.",
+    "use_de": "Unterscheidet gewöhnliche Asche von Ritualresten.",
+    "tags": [
+      "friedhof",
+      "alchemie",
+      "wissen"
+    ]
+  },
+  {
+    "id": 175,
+    "slug": "nachtauktionaer",
+    "name_de": "Nachtauktionär",
+    "category": "portraits_npc",
+    "subject_en": "Adult South Asian man with rich brown skin, slicked-back black hair and narrow moustache, worn midnight velvet jacket, cream high collar and small brass ear trumpet near the shoulder, shrewd welcoming expression.",
+    "use_de": "Verkauft ungewöhnliche Nachlässe und heimliche Hinweise.",
+    "tags": [
+      "auktion",
+      "handel",
+      "kontakte"
+    ]
+  },
+  {
+    "id": 176,
+    "slug": "flutpegelwaerterin",
+    "name_de": "Flutpegelwärterin",
+    "category": "portraits_npc",
+    "subject_en": "Middle-aged woman with light weathered skin, copper-grey cropped hair under a dark rubber hood, heavy slate raincoat and an unmarked ivory float gauge tied at her chest, stern watchful expression.",
+    "use_de": "Bemerkt Gezeiten, die nicht zum Mond passen.",
+    "tags": [
+      "hafen",
+      "wetter",
+      "wache"
+    ]
+  },
+  {
+    "id": 177,
+    "slug": "mauerhoerer",
+    "name_de": "Mauerhörer",
+    "category": "portraits_npc",
+    "subject_en": "Slender older man with warm brown skin, bald head and wispy grey beard, a charcoal cloth headband, high-collared tan work shirt and small wooden listening cup held to one ear, deeply concentrated expression.",
+    "use_de": "Ortete Hohlräume und Stimmen hinter Wänden.",
+    "tags": [
+      "unterstadt",
+      "echo",
+      "erkundung"
+    ]
+  },
+  {
+    "id": 178,
+    "slug": "maskenrestauratorin",
+    "name_de": "Maskenrestauratorin",
+    "category": "portraits_npc",
+    "subject_en": "Young adult East Asian woman with black hair in a loose knot, round charcoal glasses, cream smock over a dark-blue blouse, a tiny plain porcelain nose-mask pinned near the shoulder, subtle wry smile.",
+    "use_de": "Erkennt Besitzer und Alter fremder Masken.",
+    "tags": [
+      "theater",
+      "masken",
+      "handwerk"
+    ]
+  },
+  {
+    "id": 179,
+    "slug": "mondkalenderdrucker",
+    "name_de": "Mondkalenderdrucker",
+    "category": "portraits_npc",
+    "subject_en": "Adult man with dark tan skin, unruly black curls and ink-stained fingertips visible near his collar, a dark apron over rolled slate sleeves, small circular moon disc tucked into a chest pocket without symbols, earnest expression.",
+    "use_de": "Druckt Kalender mit auffälligen Lücken.",
+    "tags": [
+      "archiv",
+      "mond",
+      "handwerk"
+    ]
+  },
+  {
+    "id": 180,
+    "slug": "stillerfoertner",
+    "name_de": "Stiller Pförtner",
+    "category": "portraits_npc",
+    "subject_en": "Older androgynous adult with pale skin, long silver hair pulled back, thin oval spectacles, severe midnight wool coat and a plain iron ring clasp, upright posture, unreadable calm expression.",
+    "use_de": "Hütet einen Zugang zum Nachtarchiv.",
+    "tags": [
+      "archiv",
+      "wache",
+      "geheimnis"
+    ]
+  },
+  {
+    "id": 181,
+    "slug": "registerwraith",
+    "name_de": "Registergeist",
+    "category": "portraits_kreaturen",
+    "subject_en": "Uncanny humanoid bust made from folded blank parchment strips, hollow navy face recess with two tiny cyan pinprick eyes, layered paper collar like archival folders, no letters or writing anywhere.",
+    "use_de": "Wesen aus vergessenen Akten.",
+    "tags": [
+      "archiv",
+      "geist",
+      "papier"
+    ]
+  },
+  {
+    "id": 182,
+    "slug": "sternmottenkoenigin",
+    "name_de": "Sternmottenkönigin",
+    "category": "portraits_kreaturen",
+    "subject_en": "Original large moth creature bust with smoky blue velvet fur, two branched brass-colored antennae, parchment-white geometric wing shoulders, narrow luminous violet eyes, no humanoid skin.",
+    "use_de": "Unheimlicher Bewohner einer verlassenen Sternwarte.",
+    "tags": [
+      "sternwarte",
+      "insekt",
+      "nacht"
+    ]
+  },
+  {
+    "id": 183,
+    "slug": "glasblick",
+    "name_de": "Glasblick",
+    "category": "portraits_kreaturen",
+    "subject_en": "Gaunt humanoid spirit bust with a cracked smoky-glass head and an oversized faceted empty lens in place of one eye, dark navy cloth collar, faint cyan light trapped inside the glass, no blood.",
+    "use_de": "Spiegelwesen für Fotografie- oder Glasrätsel.",
+    "tags": [
+      "glas",
+      "geist",
+      "linse"
+    ]
+  },
+  {
+    "id": 184,
+    "slug": "glockenknecht",
+    "name_de": "Glockenknecht",
+    "category": "portraits_kreaturen",
+    "subject_en": "Hunched construct bust with a small dented bronze bell for a head, deep black slit below its rim and one cold cyan glint within, riveted slate shoulder plates, frayed rope around neck, no symbols.",
+    "use_de": "Mechanischer Wächter für Türme und Krypten.",
+    "tags": [
+      "glocken",
+      "konstrukt",
+      "wache"
+    ]
+  },
+  {
+    "id": 185,
+    "slug": "tunnelmolch",
+    "name_de": "Tunnelmolch",
+    "category": "portraits_kreaturen",
+    "subject_en": "Broad salamander-like monster head and upper chest, charcoal wet scales rendered in hard pixel highlights, pale ivory gill frills, tiny amber eyes and heavy blunt snout, strange calm expression, no slime spray.",
+    "use_de": "Kreatur für tiefe Abwasserwege.",
+    "tags": [
+      "unterstadt",
+      "tier",
+      "wasser"
+    ]
+  },
+  {
+    "id": 186,
+    "slug": "maskenschwarm",
+    "name_de": "Maskenschwarm",
+    "category": "portraits_kreaturen",
+    "subject_en": "One coherent creature bust composed of three interlocked cracked ivory theatrical masks arranged as a single triangular head above a dark cloth torso, center mask with a tiny violet eye glint, clearly one entity.",
+    "use_de": "Widersprüchliche Identitäten als Gegner oder Erscheinung.",
+    "tags": [
+      "theater",
+      "masken",
+      "geist"
+    ]
+  },
+  {
+    "id": 187,
+    "slug": "schienenhund",
+    "name_de": "Schienenhund",
+    "category": "portraits_kreaturen",
+    "subject_en": "Mechanical hound head and upper chest made from dark iron rail sections, narrow copper-rimmed ears, a broad square jaw, riveted navy shoulder plates and small amber eyes, worn Victorian machinery.",
+    "use_de": "Patrouillierender Bahnwächter.",
+    "tags": [
+      "bahn",
+      "konstrukt",
+      "hund"
+    ]
+  },
+  {
+    "id": 188,
+    "slug": "wachsgaenger",
+    "name_de": "Wachsgänger",
+    "category": "portraits_kreaturen",
+    "subject_en": "Pale ivory wax humanoid bust with smooth elongated face, closed lips and hollow dark eyes, hard sculpted drips along one cheek, charcoal formal collar, small flame-shaped brass crest but no actual fire.",
+    "use_de": "Unheimliche Figur für Wachsarchive oder Rituale.",
+    "tags": [
+      "wachs",
+      "okkult",
+      "figur"
+    ]
+  },
+  {
+    "id": 189,
+    "slug": "rosthirsch",
+    "name_de": "Rosthirsch",
+    "category": "portraits_kreaturen",
+    "subject_en": "Original spectral stag head and neck with angular iron-rust plates, compact branched antlers shaped like old tram contact wires, smoky slate muzzle and two tiny cyan eyes, antlers entirely inside frame.",
+    "use_de": "Wildes Relikt zwischen Natur und Industrie.",
+    "tags": [
+      "natur",
+      "rost",
+      "tier"
+    ]
+  },
+  {
+    "id": 190,
+    "slug": "samtlauscher",
+    "name_de": "Samtlauscher",
+    "category": "portraits_kreaturen",
+    "subject_en": "Humanoid upper-body creature dressed in tattered midnight-blue theater velvet, head concealed under a broad folded cloth hood with two large pale mothlike listening ears protruding, tiny dark face and no visible mouth.",
+    "use_de": "Lauschender Gegner für Theater und geheime Treffen.",
+    "tags": [
+      "theater",
+      "echo",
+      "wesen"
+    ]
+  },
+  {
+    "id": 191,
+    "slug": "kartenfresser",
+    "name_de": "Kartenfresser",
+    "category": "portraits_kreaturen",
+    "subject_en": "Round raven-like creature bust with a thick dark slate beak holding one blank curled parchment fragment, deep blue-black feathers layered like map folds, brass-colored eye ring, clever watchful eyes.",
+    "use_de": "Stiehlt Karten oder Hinweise.",
+    "tags": [
+      "karten",
+      "vogel",
+      "archiv"
+    ]
+  },
+  {
+    "id": 192,
+    "slug": "pegelgespenst",
+    "name_de": "Pegelgespenst",
+    "category": "portraits_kreaturen",
+    "subject_en": "Narrow humanoid water-spirit bust with translucent desaturated teal face, hair shaped like rigid reeds, barnacled charcoal high collar and pale shell-like eyes, contained wet highlights with no environmental splash.",
+    "use_de": "Erscheinung an ungewöhnlichen Wasserständen.",
+    "tags": [
+      "wasser",
+      "geist",
+      "hafen"
+    ]
+  },
+  {
+    "id": 193,
+    "slug": "kellerkrone",
+    "name_de": "Kellerkrone",
+    "category": "portraits_kreaturen",
+    "subject_en": "Mushroom monarch creature head and upper body, broad layered grey-ochre cap with small ivory stalagmite-like crown growths, deep navy face cavity and tiny violet eyes, ribbed fungal shoulder mantle.",
+    "use_de": "Seltsamer Bewohner feuchter Keller.",
+    "tags": [
+      "pilz",
+      "unterstadt",
+      "natur"
+    ]
+  },
+  {
+    "id": 194,
+    "slug": "pendelschatten",
+    "name_de": "Pendelschatten",
+    "category": "portraits_kreaturen",
+    "subject_en": "Thin shadow construct bust whose head is a faceless oval brushed-brass pendulum weight suspended inside a broken dark iron arch, narrow charcoal shoulders wrapped in grey clock cable, tiny cold blue seam of light.",
+    "use_de": "Zeitgestörte Erscheinung für Uhrwerke.",
+    "tags": [
+      "uhr",
+      "schatten",
+      "konstrukt"
+    ]
+  },
+  {
+    "id": 195,
+    "slug": "saumbinder",
+    "name_de": "Saumbinder",
+    "category": "portraits_kreaturen",
+    "subject_en": "Small eerie humanoid rag-doll creature bust, face stitched from slate and parchment fabric without lettering, asymmetrical plain brass button eyes, thin dark thread hair and high frayed coat collar, no blood.",
+    "use_de": "Wesen aus Fäden und zurückgelassener Kleidung.",
+    "tags": [
+      "faden",
+      "stoff",
+      "okkult"
+    ]
+  },
+  {
+    "id": 196,
+    "slug": "staublunge",
+    "name_de": "Staublunge",
+    "category": "portraits_kreaturen",
+    "subject_en": "Birdlike ancient archive beast bust with a wide parchment-colored owl face, hollow dark eye sockets holding tiny pale cyan lights, thick navy dust-feather collar and folded grey wing shoulders, sharp but calm.",
+    "use_de": "Hüter eines verschlossenen Magazins.",
+    "tags": [
+      "archiv",
+      "vogel",
+      "staub"
+    ]
+  },
+  {
+    "id": 197,
+    "slug": "tintenmolch",
+    "name_de": "Tintenmolch",
+    "category": "portraits_kreaturen",
+    "subject_en": "Compact amphibian spirit head and shoulders made of dark blue ink, round pale slate eyes, broad flat mouth, stiff short ink tendrils like a ruff, crisp hard-edge liquid shapes and one violet highlight, no droplets outside.",
+    "use_de": "Alchemistische Fehlbildung oder Beschwörungswesen.",
+    "tags": [
+      "tinte",
+      "alchemie",
+      "wasser"
+    ]
+  },
+  {
+    "id": 198,
+    "slug": "schwellenantlitz",
+    "name_de": "Schwellenantlitz",
+    "category": "portraits_kreaturen",
+    "subject_en": "Stone guardian humanoid bust with weathered grey doorway-shaped brow, rectangular dark eye recesses, three tiny worn brass rivets along one cheek, heavy angular shoulders, sparse moss-colored pixels in cracks.",
+    "use_de": "Wächter eines verborgenen Durchgangs.",
+    "tags": [
+      "schwelle",
+      "stein",
+      "wache"
+    ]
+  },
+  {
+    "id": 199,
+    "slug": "mondkrebseinsiedler",
+    "name_de": "Mondkrebs-Einsiedler",
+    "category": "portraits_kreaturen",
+    "subject_en": "Uncanny hermit-crab creature head and upper body, pale slate segmented face, short ivory eyestalks with dark tips, a weathered brass astronomical dome shell visible behind shoulders, two compact small claws near chest.",
+    "use_de": "Küstenkreatur mit Bezug zur Sternwarte.",
+    "tags": [
+      "hafen",
+      "mond",
+      "tier"
+    ]
+  },
+  {
+    "id": 200,
+    "slug": "namenloserchor",
+    "name_de": "Namenloser Chor",
+    "category": "portraits_kreaturen",
+    "subject_en": "Single uncanny spirit bust with a vertically elongated dark velvet head holding three small ivory mouth-shaped porcelain pieces stacked down its face, no eyes, wide ragged slate choir collar and worn brass clasp, no gore.",
+    "use_de": "Stimmwesen für Echo-Rätsel und Begegnungen.",
+    "tags": [
+      "echo",
+      "stimme",
+      "geist"
+    ]
+  }
+]

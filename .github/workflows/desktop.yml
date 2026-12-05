@@ -1,0 +1,57 @@
+name: Desktop (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**']
+  pull_request:
+    paths: ['desktop/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm --prefix desktop ci
+      - run: npm --prefix desktop test
+      - name: Exe ohne Installer bauen
+        run: npm --prefix desktop run dist -- --ohne-web-build
+      - name: Titelmenü der gepackten Exe prüfen
+        run: npm --prefix desktop run rauchtest
+      # Nicht blockierend (Seb 04.12.2026: Exe läuft auf seinem PC): das Skript hakt in der Windows-CI am Prüfwerkzeug
+      # (Playwright im Electron-Fenster), nicht an der Exe. Pflicht bleibt der Starttest oben.
+      - name: Vollbild, Eingabe und Speicher der Exe prüfen (Hinweis)
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npm --prefix desktop run abnahme
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Desktop-Pruefergebnis
+          path: desktop/pruefergebnis/
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nebelakten-Windows-x64
+          path: desktop/release/win-unpacked/
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "batch": "vm-einwohner",
+ "palette": "manifest-halbgott.json",
+ "erzeugt": "python3 tools/art/figuren/vm_figuren.py",
+ "layout": "64x128, Reihen unten/links/rechts/oben, je 4 Schritte, Fußlinie y=30",
+ "assets": [
+  {
+   "id": "fig_vme_fischer",
+   "npc": "vme_fischer",
+   "name": "Joss Brack",
+   "rolle": "Fischer",
+   "aussehen": "Südwester und Ölzeug, Fischkorb",
+   "file": "characters/fig_vme_fischer_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "107c91b09aa4b21208de538a7838f67751f4105bd07343e6bf8fe5fa4b089bee"
+  },
+  {
+   "id": "fig_vme_netzflickerin",
+   "npc": "vme_netzflickerin",
+   "name": "Ama Sorr",
+   "rolle": "Netzflickerin",
+   "aussehen": "Kopftuch, petrolfarbenes Kleid, Netzbündel über der Schulter",
+   "file": "characters/fig_vme_netzflickerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "f05b4e31b7abd92f820ffd4d08e3a24b66c4c2f094c48bae7ca80beeb78055ea"
+  },
+  {
+   "id": "fig_vme_zoellnerin",
+   "npc": "vme_zoellnerin",
+   "name": "Hesk Marr",
+   "rolle": "Zöllnerin",
+   "aussehen": "Dienstmütze mit Abzeichen, dunkelblauer Mantel mit Messingknöpfen, Zollbuch",
+   "file": "characters/fig_vme_zoellnerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "440cd1b866a3348199990ade9d6ac5c0bdad805fbb97f548073562fb2fbf3ddc"
+  },
+  {
+   "id": "fig_vme_schauermann",
+   "npc": "vme_schauermann",
+   "name": "Kolt Ebber",
+   "rolle": "Schauermann",
+   "aussehen": "breit, rotes Haar, Fass auf der Schulter",
+   "file": "characters/fig_vme_schauermann_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "43c7909eace0a84b6de1762e63c6a7eb94734379652a7aaf2be72a45b09da1c9"
+  },
+  {
+   "id": "fig_vme_pegelwaerter",
+   "npc": "vme_pegelwaerter",
+   "name": "Aldo Fenn",
+   "rolle": "Pegelwärter",
+   "aussehen": "Mütze, schiefergrauer Mantel, lange Pegelstange",
+   "file": "characters/fig_vme_pegelwaerter_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "640e63f912833057e27d42fd52d0d2eb0cd9a2eb1884e66c29d4662ebb0fb708"
+  },
+  {
+   "id": "fig_vme_wrackgaenger",
+   "npc": "vme_wrackgaenger",
+   "name": "Pell Udo",
+   "rolle": "Wrackgänger",
+   "aussehen": "langes graues Haar, zerlumpter olivgrüner Mantel, Enterhaken",
+   "file": "characters/fig_vme_wrackgaenger_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "687a743eef67af9a334c8b9df55a4d9a0502868fd3f28aa4f3c2ded8c0c2c77b"
+  },
+  {
+   "id": "fig_vme_muschelsammlerin",
+   "npc": "vme_muschelsammlerin",
+   "name": "Wren Tally",
+   "rolle": "Muschelsammlerin",
+   "aussehen": "Haarknoten, cremefarbener Rock, Eimer mit Muscheln",
+   "file": "characters/fig_vme_muschelsammlerin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "8197bfa5eb1344afb2aa4e03a68b629adf39da1cd3182b65a7ad2daa5b1c72c6"
+  },
+  {
+   "id": "fig_vme_registerschreiber",
+   "npc": "vme_registerschreiber",
+   "name": "Tobin Lacke",
+   "rolle": "Registerschreiber",
+   "aussehen": "Halbglatze, Brille, grauer Rock mit Tintenflecken, Register",
+   "file": "characters/fig_vme_registerschreiber_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "132d483051da33642884fb4f3f799be8e62fe75e0c9fa713ba28d7f04a6c6b3d"
+  },
+  {
+   "id": "fig_vme_zaunwaechter",
+   "npc": "vme_zaunwaechter",
+   "name": "Brem Ostley",
+   "rolle": "Zaunwächter",
+   "aussehen": "Helm, weinroter Waffenrock, Spieß",
+   "file": "characters/fig_vme_zaunwaechter_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "657b81c80a8debe0a5039a0cbcfd494cdae08dfefa07e35c46e167a4d61bed56"
+  },
+  {
+   "id": "fig_vme_schlicklaeuferin",
+   "npc": "vme_schlicklaeuferin",
+   "name": "Nim Corrow",
+   "rolle": "Schlickläuferin",
+   "aussehen": "rotes Haar, rostfarbene Jacke, Botentasche, schlammige Beine",
+   "file": "characters/fig_vme_schlicklaeuferin_walk.png",
+   "width": 64,
+   "height": 128,
+   "frameWidth": 16,
+   "frameHeight": 32,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "framesPerRow": 4,
+   "sha256": "258fdfac1aabbb8e308db13103b9e032c9719155bbadc5d27564eaf66271f500"
+  }
+ ]
+}

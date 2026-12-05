@@ -1,0 +1,116 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+// Erst nach der letzten Eingabe. Diese Daten stehen der Spielschleife nicht zur Verfügung.
+export async function nachlese(page) {
+  return page.evaluate(() => {
+    const s = window.__nebel?.state;
+    if (!s) return null;
+    const uhr = s.uhrzeit?.();
+    const erledigt = Object.keys(s.quests ?? {}).filter(id => s.quests[id] === 'done');
+    const faelle = Object.entries(s.quests ?? {}).filter(([id]) => /^case_\d+$/.test(id))
+      .map(([id, status]) => ({ nummer: Number(id.slice(5)), status }));
+    let kapitel = 1;
+    while (kapitel < 7 && s.flags.has('kapitel' + kapitel + '_done')) kapitel++;
+    return {
+      kapitel, karte: s.map, spielSekunden: Math.round(s.playTime ?? 0),
+      spieluhr: uhr && [uhr.h, uhr.m].map(n => String(n).padStart(2, '0')).join(':'),
+      tag: s.seasonDay?.(), erledigt, faelle, fallEnden: { ...s.endings },
+    };
+  });
+}
+
+export function beobachte(page, origin, abschnitt, fehler) {
+  const meldung = (art, text) => fehler.push({ schritt: abschnitt(), art, text });
+  page.on('pageerror', e => meldung('Seitenfehler', e.stack ?? e.message));
+  page.on('crash', () => meldung('Absturz', 'Der Browser-Tab ist abgestürzt.'));
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    const url = m.location().url;
+    if (url && !url.startsWith(origin + '/')) return;
+    if (!/ERR_CACHE_MISS|ERR_ABORTED|net::ERR_FAILED.*sw\.js/.test(m.text())) meldung('Konsole', m.text());
+  });
+  page.on('response', r => {
+    if (r.status() >= 400 && r.url().startsWith(origin + '/')) meldung('HTTP', r.status() + ' ' + r.url());
+  });
+}
+
+const prozent = (n, gesamt) => gesamt ? (100 * n / gesamt).toFixed(1).replace('.', ',') + ' %' : '–';
+const ort = p => p ? [Math.round(p.x), Math.round(p.y)].join(', ') : 'unbekannt';
+export async function schreibeBericht(ordner, b) {
+  const n = b.nachlese;
+  const md = ['# Spielerprobe · ' + b.ziel, '',
+    '**' + b.ergebnis + '**' + (b.beleg ? ' · ' + b.beleg : ''), '',
+    '- Profil ' + b.profil + ', Seed ' + b.seed,
+    '- Kapitel ' + (n?.kapitel ?? 'unbekannt') + ', letzter Wegweiser „' + (b.wegweiser || '–') + '“',
+    '- Laufzeit ' + b.echtSekunden + ' s, Spielzeit ' + (n?.spielSekunden ?? '–') + ' s, Spieluhr ' + (n?.spieluhr ?? '–') + ', Tag ' + (n?.tag ?? '–'),
+    '- ' + b.schritte + ' Schritte im Weltlauf' + (b.orte.length ? ' durch ' + b.orte.join(' → ') : '')];
+  if (n?.faelle?.length) {
+    const bezeichnung = { active: 'offen', done: 'abgeschlossen', failed: 'gescheitert' };
+    md.push('- Fallstand bei Ende der Messung · ' + n.faelle.map(f => 'Fall ' + f.nummer + ' ' + (bezeichnung[f.status] ?? f.status)).join(', '));
+  }
+  if (b.meilensteine?.length) md.push('', '## Erreicht', '', ...b.meilensteine.map(m => '- Schritt ' + m.schritt + ' · ' + m.beleg));
+  md.push('', '## Sackgassen', '');
+  if (b.sackgasse) {
+    const s = b.sackgasse;
+    md.push(s.grund, '', 'Wegweiser „' + (s.wegweiser || '–') + '“. Karte ' + (s.karte ?? '–') + ', Position ' + ort(s.position) + '.',
+      '', 'Sichtbare Ziele im letzten Weltbild · ' + (s.sichtbareZiele.join(', ') || '–'), '',
+      ...s.aktionen.map(a => '- ' + a));
+    if (b.fotos.length) md.push('', '[Bild vom Abbruch](' + b.fotos.at(-1).datei + ')');
+  } else md.push('Keine gemeldet.');
+  md.push('', '## Gesperrte Antworten', '', ...(b.sperren.length ? b.sperren.map(s => '- ' + s.sprecher + ' · ' + s.option + ' · ' + s.grund) : ['Keine beobachtet.']));
+  md.push('', '## Weg blockiert', '', ...(b.blockiert.length ? b.blockiert.map(s =>
+    '- ' + s.karte + ' · Kachel (' + ort(s.kachel) + ') · ' + s.ziel + ' · ' + s.ursache + ' (' + s.versuche + ' Versuche)') : ['Keine gemeldet.']));
+  md.push('', '## Kämpfe', '');
+  if (b.kaempfe.length) {
+    md.push('| Gegner | Versuche | Siege | Siegquote | Abgewehrt | Abwehrquote | Kassiert | Heiltränke | Verbände |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    for (const k of b.kaempfe) md.push('| ' + [k.gegner, k.versuche, k.siege, prozent(k.siege, k.versuche),
+      k.abgewehrt + '/' + k.schlaege, prozent(k.abgewehrt, k.schlaege), k.kassierteTreffer, k.traenke, k.verbaende].join(' | ') + ' |');
+    md.push('', '| Angriffstakt | Gut | Perfekt | Meisterhaft | Verfehlt |', '| --- | ---: | ---: | ---: | ---: |');
+    for (const k of b.kaempfe) md.push('| ' + [k.gegner, k.angriffe.good, k.angriffe.perfect, k.angriffe.meister, k.angriffe.miss].join(' | ') + ' |');
+  } else md.push('Keinen Kampf beobachtet.');
+  if (b.kampfwand) md.push('', 'Kampf-Wand bei ' + b.kampfwand + '.');
+  if (b.handel?.kaeufe.length || b.handel?.vorBossen.length) {
+    md.push('', '## Einkäufe', '');
+    for (const k of b.handel.kaeufe) md.push('- ' + k.haendler + ' · ' + k.ware + ' für ' + k.schilling + ' Schilling, danach ' + k.restgeld + ' Schilling.');
+    for (const h of b.handel.vorBossen) md.push('- ' + h.wegweiser + ' · ' + h.grund +
+      ' Heiltränke ' + (h.bestand.Heiltrank ?? 'unbekannt') + ', Ruhetee ' + (h.bestand.Ruhetee ?? 'unbekannt') + '.');
+  }
+  if (b.messreihe) md.push('', 'Eigenständige Kampfversuche mit demselben Spielstand · ' + b.messreihe.versuche + ' von ' + b.messreihe.n + ' bestätigt.',
+    ...b.messreihe.fehler.map(s => '- ' + s));
+  if (b.bossliste) {
+    md.push('', '## Bosse K1–K3', '', '| Kapitel | Begegnung | Gegner-ID | Siege / Versuche im Lauf | Siegquote | Separate Messreihe |',
+      '| ---: | --- | --- | ---: | ---: | --- |');
+    for (const boss of b.bossliste) {
+      const k = b.kaempfe.find(k => k.id === boss.id || k.gegner === boss.name);
+      const m = b.messreihen?.[boss.id];
+      md.push('| ' + [boss.kapitel, boss.name, '`' + boss.id + '`', k ? k.siege + ' / ' + k.versuche : 'ohne Messung',
+        k ? prozent(k.siege, k.versuche) : '–', m ? '[' + m.siege + '/' + m.versuche + ' · ' + prozent(m.siege, m.versuche) + '](bossproben/' + boss.id + '/bericht.md)' : 'ohne Messung'].join(' | ') + ' |');
+    }
+  }
+  md.push('', '## Browserfehler', '', ...(b.fehler.length ? b.fehler.map(e => '- Schritt ' + e.schritt + ' · ' + e.art + ' · ' + e.text) : ['Keine beobachtet.']),
+    '', '## Fotos', '', ...b.fotos.map(f => '- [' + f.bildtext + '](' + f.datei + ')'), '');
+  await Promise.all([writeFile(join(ordner, 'bericht.md'), md.join('\n')), writeFile(join(ordner, 'bericht.json'), JSON.stringify(b, null, 2) + '\n')]);
+}
+
+// Eigenständige Aufrufe für einzelne Gegner ergänzen den Weltbericht. Es
+// zählen nur echte Versuche mit demselben Profil und Startwert.
+export async function messeZusammen(basis, weltbericht) {
+  if (!weltbericht) {
+    try { weltbericht = JSON.parse(await readFile(join(basis, 'bericht.json'), 'utf8')); }
+    catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  }
+  if (!weltbericht.bossliste) return;
+  weltbericht.messreihen = {};
+  for (const boss of weltbericht.bossliste) {
+    let b;
+    try { b = JSON.parse(await readFile(join(basis, 'bossproben', boss.id, 'bericht.json'), 'utf8')); }
+    catch (e) { if (e.code === 'ENOENT') continue; throw e; }
+    const m = b.messreihe;
+    if (m?.id !== boss.id || m.profil !== weltbericht.profil || m.seed !== weltbericht.seed) continue;
+    const k = m.kaempfe.find(k => k.id === boss.id || k.gegner === boss.name);
+    if (k?.versuche) weltbericht.messreihen[boss.id] = { siege: k.siege, versuche: k.versuche, geplant: m.n };
+  }
+  await schreibeBericht(basis, weltbericht);
+}

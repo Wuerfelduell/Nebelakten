@@ -1,0 +1,93 @@
+{
+  "batch": "maud_oda",
+  "status": "PASS",
+  "checks": [
+    "dimensions",
+    "manifest grid",
+    "shared palette",
+    "16-32 figure colors",
+    "binary alpha",
+    "opaque scenes",
+    "mandatory and empty cells",
+    "1px cell margin",
+    "outline/fringe",
+    "baseline",
+    "reference inequality",
+    "reference occupancy",
+    "held windup",
+    "movement >=200"
+  ],
+  "files": [
+    {
+      "file": "characters/wx_pfandleiherin_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 23,
+      "requiredCells": 16,
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "file": "battle/enemy_wx_pfandleiherin.png",
+      "size": [
+        288,
+        240
+      ],
+      "visibleColors": 30,
+      "requiredCells": 23,
+      "status": "PASS",
+      "issues": [],
+      "alphaMaskDifferenceVsIdle": {
+        "attack1": 391,
+        "attack2": 528,
+        "defeated": 507
+      }
+    },
+    {
+      "file": "characters/wx_pfandleiherin_posen.png",
+      "size": [
+        96,
+        32
+      ],
+      "visibleColors": 22,
+      "requiredCells": 6,
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "file": "characters/fasserin_arbeit.png",
+      "size": [
+        256,
+        32
+      ],
+      "visibleColors": 31,
+      "requiredCells": 8,
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "file": "ui/fasserin_gelungen.png",
+      "size": [
+        240,
+        135
+      ],
+      "visibleColors": 32,
+      "requiredCells": 1,
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "file": "ui/fasserin_missglueckt.png",
+      "size": [
+        240,
+        135
+      ],
+      "visibleColors": 31,
+      "requiredCells": 1,
+      "status": "PASS",
+      "issues": []
+    }
+  ]
+}

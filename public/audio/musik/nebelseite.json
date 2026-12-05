@@ -1,0 +1,185 @@
+{
+  "format": "nebel-musik-1",
+  "id": "nebelseite",
+  "titel": "Die Nebelseite",
+  "bpm": 52,
+  "takt": [
+    4,
+    4
+  ],
+  "loop": true,
+  "lautstaerke": 0.55,
+  "hall": 0.6,
+  "echo": {
+    "verzoegerung_ms": 460,
+    "rueckkopplung": 0.4,
+    "tiefpass": 1600,
+    "nass": 0.35
+  },
+  "spuren": {
+    "spieluhr": {
+      "instrument": "spieluhr",
+      "lautstaerke": 0.24,
+      "pan": 0.2
+    },
+    "glas": {
+      "instrument": "pad_glas",
+      "lautstaerke": 0.14,
+      "pan": -0.2
+    },
+    "wind": {
+      "instrument": "wind",
+      "lautstaerke": 0.08,
+      "pan": 0
+    },
+    "pedal": {
+      "instrument": "drone",
+      "lautstaerke": 0.1,
+      "pan": 0
+    },
+    "glocke": {
+      "instrument": "glocke",
+      "lautstaerke": 0.1,
+      "pan": -0.3
+    }
+  },
+  "muster": {
+    "intro_spieluhr": {
+      "spur": "spieluhr",
+      "takte": 2,
+      "noten": "r:16 | r:16"
+    },
+    "intro_glas": {
+      "spur": "glas",
+      "takte": 2,
+      "noten": "[a3,c4,e4]:16@0.35 | [e3,g#3,b3]:16@0.35"
+    },
+    "intro_wind": {
+      "spur": "wind",
+      "takte": 2,
+      "noten": "x:16@0.3 | x:16@0.3"
+    },
+    "intro_pedal": {
+      "spur": "pedal",
+      "takte": 2,
+      "noten": "a1:16@0.4 | a1:16@0.4"
+    },
+    "intro_glocke": {
+      "spur": "glocke",
+      "takte": 2,
+      "noten": "r:16 | r:16"
+    },
+    "A_spieluhr": {
+      "spur": "spieluhr",
+      "takte": 8,
+      "noten": "e5:4 a5:4 c6:4 b5:4 | a5:12 r:4 | c6:4 a5:4 f5:4 e5:4 | f5:12 r:4 | d5:4 f5:4 a5:4 g#5:4 | a5:12 r:4 | b5:4 g#5:4 e5:4 d5:4 | e5:12 r:4"
+    },
+    "A_glas": {
+      "spur": "glas",
+      "takte": 8,
+      "noten": "[a3,c4,e4]:16@0.38 | [a3,c4,e4]:16@0.38 | [f3,a3,c4]:16@0.38 | [f3,a3,c4]:16@0.38 | [d3,f3,a3]:16@0.38 | [d3,f3,a3]:16@0.38 | [e3,g#3,b3]:16@0.38 | [e3,g#3,b3]:16@0.38"
+    },
+    "A_wind": {
+      "spur": "wind",
+      "takte": 1,
+      "noten": "x:16@0.25"
+    },
+    "A_pedal": {
+      "spur": "pedal",
+      "takte": 1,
+      "noten": "a1:16@0.4"
+    },
+    "A_glocke": {
+      "spur": "glocke",
+      "takte": 8,
+      "noten": "a5:16@0.22 | r:16 | r:16 | r:16 | r:16 | r:16 | r:16 | r:16"
+    },
+    "B_spieluhr": {
+      "spur": "spieluhr",
+      "takte": 8,
+      "noten": "a5:4 f5:4 c5:4 e5:4 | f5:12 r:4 | g5:4 e5:4 c5:4 b4:4 | c5:12 r:4 | d5:4 a5:4 f5:4 d6:4 | c6:12 r:4 | b5:4 d6:4 g#5:4 b5:4 | g#5:12 r:4"
+    },
+    "B_glas": {
+      "spur": "glas",
+      "takte": 8,
+      "noten": "[f3,a3,c4]:16@0.38 | [f3,a3,c4]:16@0.38 | [e3,g3,c4]:16@0.38 | [e3,g3,c4]:16@0.38 | [d3,f3,a3]:16@0.38 | [d3,f3,a3]:16@0.38 | [g#3,b3,d4]:16@0.38 | [e3,g#3,b3]:16@0.38"
+    },
+    "B_wind": {
+      "spur": "wind",
+      "takte": 1,
+      "noten": "x:16@0.25"
+    },
+    "B_pedal": {
+      "spur": "pedal",
+      "takte": 1,
+      "noten": "a1:16@0.35"
+    },
+    "B_glocke": {
+      "spur": "glocke",
+      "takte": 8,
+      "noten": "a5:16@0.22 | r:16 | r:16 | r:16 | r:16 | r:16 | r:16 | r:16"
+    },
+    "C_spieluhr": {
+      "spur": "spieluhr",
+      "takte": 8,
+      "noten": "b5:4 c6:4 a5:4 e5:4 | e5:12 r:4 | f#5:4 a5:4 d6:4 a5:4 | f#5:12 r:4 | e5:4 f5:4 a5:4 c6:4 | a5:12 r:4 | d5:4 e5:4 g#5:4 b5:4 | b5:12 r:4"
+    },
+    "C_glas": {
+      "spur": "glas",
+      "takte": 8,
+      "noten": "[a3,c4,e4]:16@0.35 | [a3,c4,e4]:16@0.35 | [d3,f#3,a3]:16@0.35 | [d3,f#3,a3]:16@0.35 | [f3,a3,c4]:16@0.35 | [f3,a3,c4]:16@0.35 | [e3,g#3,b3]:16@0.35 | [e3,g#3,b3]:16@0.35"
+    },
+    "C_wind": {
+      "spur": "wind",
+      "takte": 1,
+      "noten": "x:16@0.3"
+    },
+    "C_pedal": {
+      "spur": "pedal",
+      "takte": 1,
+      "noten": "a1:16@0.4"
+    },
+    "C_glocke": {
+      "spur": "glocke",
+      "takte": 8,
+      "noten": "a5:16@0.22 | r:16 | r:16 | r:16 | r:16 | r:16 | r:16 | r:16"
+    }
+  },
+  "abschnitte": {
+    "intro": [
+      "intro_spieluhr",
+      "intro_glas",
+      "intro_wind",
+      "intro_pedal",
+      "intro_glocke"
+    ],
+    "A": [
+      "A_spieluhr",
+      "A_glas",
+      "A_wind",
+      "A_pedal",
+      "A_glocke"
+    ],
+    "B": [
+      "B_spieluhr",
+      "B_glas",
+      "B_wind",
+      "B_pedal",
+      "B_glocke"
+    ],
+    "C": [
+      "C_spieluhr",
+      "C_glas",
+      "C_wind",
+      "C_pedal",
+      "C_glocke"
+    ]
+  },
+  "ablauf": [
+    "intro",
+    "A",
+    "B",
+    "C"
+  ],
+  "loop_ab": 1
+}

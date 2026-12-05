@@ -1,0 +1,4564 @@
+{
+  "_info": "Geheime Treffen ab Fall 4. Alle interval_min Spielminuten beginnt reihum (order) das Treffen eines Zirkels und bleibt open_min Minuten offen. Händler mit 'gathering' würfeln je Treffen ihr Angebot ('chance' pro Eintrag, 'limit' Stück pro Treffen). Zutaten ab Sequenz 7 (auch 6 und 5) gibt es nur hier oder als Beute, nie auf dem normalen Markt. Ab Version Auktion: Jeder Zirkel hat 4 bis 5 Mitglieder (circles.*.members). Reihum bietet jedes Mitglied ein Los an (offers, 'chance' je Eintrag), die anderen bieten mit; danach ein Gesuch nach einer Zutat (wants). Zum Schluss kann man eigene Artefakte oder Formeln versteigern.",
+  "rules": {
+    "interval_min": 5,
+    "open_min": 4,
+    "order": [
+      "waage",
+      "kreide",
+      "russ"
+    ],
+    "unlock": {
+      "requires_flags": [
+        "briefed_04"
+      ]
+    },
+    "orders": {
+      "wexmoor": [
+        "lichtlose",
+        "salz"
+      ]
+    },
+    "auction": {
+      "lot_start": 0.6,
+      "step": 0.1,
+      "rival_interest": 0.65,
+      "rival_min": 0.75,
+      "rival_max": 1.45,
+      "request_chance": 0.75,
+      "request_markup": 1.4,
+      "own_min": 0.4,
+      "own_max": 0.95
+    }
+  },
+  "circles": {
+    "waage": {
+      "name": "Die Stille Waage",
+      "member_flag": "treffen_waage",
+      "map": "treffen_waage",
+      "short": "Zutaten",
+      "invite": "Ein Zettel in deiner Manteltasche, mit Silberstaub bestreut: Die Stille Waage wiegt jetzt. Gewölbe unter der Krähenbrücke. Der Treffpunkt steht jetzt auf der Stadtkarte.",
+      "members": [
+        {
+          "id": "tresswell",
+          "offers": [
+            {
+              "item": "sternglas",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "sternschlacke",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "flammenkern",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "ambossstaub",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "atemglas",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "formel_laterne_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "zahnkette",
+              "price": 390,
+              "chance": 0.3
+            },
+            {
+              "item": "amulett_wiegenlied",
+              "price": 200,
+              "chance": 0.35
+            }
+          ],
+          "wants": [
+            "irrlichtfunke"
+          ]
+        },
+        {
+          "id": "tm_halloran",
+          "offers": [
+            {
+              "item": "spiegelquecksilber",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "nachtfalterstaub",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "knotengarn",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "dietrichsilber",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "goldschimmel",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "formel_faden_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "leuchtturmlinse",
+              "price": 650,
+              "chance": 0.3
+            },
+            {
+              "item": "kleine_moorlaterne",
+              "price": 530,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "egelschleim"
+          ]
+        },
+        {
+          "id": "tm_rusk",
+          "offers": [
+            {
+              "item": "puppenglas",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "geisteressenz",
+              "price": 90,
+              "chance": 0.8
+            },
+            {
+              "item": "spiegelwachs",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "lichtperle",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "schwertsplitter",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "formel_maske_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "hut_schnabel",
+              "price": 140,
+              "chance": 0.35
+            },
+            {
+              "item": "nachtauge_brosche",
+              "price": 490,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "schnabelfeder"
+          ]
+        },
+        {
+          "id": "tm_oddny",
+          "offers": [
+            {
+              "item": "seufzerstein",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "glockenerz",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "spindelknochen",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "schattenseide",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "formel_echo_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "hungriger_ring",
+              "price": 420,
+              "chance": 0.3
+            },
+            {
+              "item": "amulett_schatten",
+              "price": 200,
+              "chance": 0.35
+            }
+          ],
+          "wants": [
+            "wachsherz"
+          ]
+        },
+        {
+          "id": "tm_ferro",
+          "offers": [
+            {
+              "item": "schwarzbernstein",
+              "price": 120,
+              "chance": 0.45
+            },
+            {
+              "item": "salamanderoel",
+              "price": 200,
+              "chance": 0.3
+            },
+            {
+              "item": "schminkasche",
+              "price": 320,
+              "chance": 0.15
+            },
+            {
+              "item": "nebelherz",
+              "price": 260,
+              "chance": 0.2
+            },
+            {
+              "item": "formel_kessel_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "bojenglocke_klein",
+              "price": 520,
+              "chance": 0.3
+            },
+            {
+              "item": "schwarzer_docht",
+              "price": 560,
+              "chance": 0.3
+            },
+            {
+              "item": "zirkel_ritualdolch",
+              "price": 260,
+              "once": true,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "moorperle",
+            "geisteressenz"
+          ]
+        }
+      ],
+      "host": "tresswell"
+    },
+    "kreide": {
+      "name": "Der Kreidezirkel",
+      "member_flag": "treffen_kreide",
+      "map": "treffen_kreide",
+      "short": "Formeln",
+      "invite": "Auf deiner Handfläche steht plötzlich ein Kreidekreis. Der Kreidezirkel tagt jetzt, Hinterzimmer am Altmarkt. Der Treffpunkt steht jetzt auf der Stadtkarte.",
+      "members": [
+        {
+          "id": "vellacourt",
+          "offers": [
+            {
+              "item": "formel_laterne_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_echo_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_faden_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "hut_chor",
+              "price": 150,
+              "chance": 0.35
+            }
+          ],
+          "wants": [
+            "papierfeder",
+            "spiegelquecksilber"
+          ]
+        },
+        {
+          "id": "tm_sallow",
+          "offers": [
+            {
+              "item": "formel_faden_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_kessel_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_maske_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "knochenwuerfel",
+              "price": 420,
+              "chance": 0.3
+            },
+            {
+              "item": "egelhaken",
+              "price": 120,
+              "chance": 0.35
+            },
+            {
+              "item": "eiserne_zunge",
+              "price": 620,
+              "chance": 0.3
+            },
+            {
+              "item": "kreidezirkel",
+              "price": 429,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "glasfeder",
+            "bronzeglocke_klein"
+          ]
+        },
+        {
+          "id": "tm_corve",
+          "offers": [
+            {
+              "item": "formel_maske_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_laterne_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_echo_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "amtskette",
+              "price": 580,
+              "chance": 0.3
+            },
+            {
+              "item": "bleierne_waage",
+              "price": 550,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "linsenscherbe",
+            "wachsdocht"
+          ]
+        },
+        {
+          "id": "tm_ashdown",
+          "offers": [
+            {
+              "item": "formel_echo_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_faden_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_kessel_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "geisteressenz",
+              "price": 90,
+              "chance": 0.3
+            },
+            {
+              "item": "hut_maskenball",
+              "price": 190,
+              "chance": 0.35
+            },
+            {
+              "item": "sanduhr_voll_asche",
+              "price": 495,
+              "chance": 0.3
+            },
+            {
+              "item": "zirkel_bannglocke",
+              "price": 300,
+              "once": true,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "fernrohr_messing",
+            "geisteressenz"
+          ]
+        },
+        {
+          "id": "tm_pemberley",
+          "offers": [
+            {
+              "item": "formel_kessel_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_maske_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_laterne_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "stille_glocke",
+              "price": 460,
+              "chance": 0.3
+            },
+            {
+              "item": "ossuarklinge",
+              "price": 220,
+              "chance": 0.35
+            },
+            {
+              "item": "doppelter_trauring",
+              "price": 510,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "sternglas"
+          ]
+        }
+      ],
+      "host": "vellacourt"
+    },
+    "russ": {
+      "name": "Die Rußgesellschaft",
+      "member_flag": "treffen_russ",
+      "map": "treffen_russ",
+      "short": "Raritäten",
+      "invite": "Rußige Fingerabdrücke an deinem Ärmel, die vorher nicht da waren. Die Rußgesellschaft handelt jetzt, Kohlenschuppen hinter der Gießerei. Der Treffpunkt steht jetzt auf der Stadtkarte.",
+      "members": [
+        {
+          "id": "kohlenjem",
+          "offers": [
+            {
+              "item": "geisteressenz",
+              "price": 90,
+              "chance": 0.7
+            },
+            {
+              "item": "schwarzbernstein",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "spiegelwachs",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "lichtperle",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "schwertsplitter",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "formel_maske_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_laterne_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "mantel_nebel",
+              "price": 220,
+              "chance": 0.35
+            }
+          ],
+          "wants": [
+            "rattenschwanz",
+            "gasgluehstrumpf",
+            "geisteressenz"
+          ]
+        },
+        {
+          "id": "tm_dot",
+          "offers": [
+            {
+              "item": "sternglas",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "sternschlacke",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "glockenerz",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "spindelknochen",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "schattenseide",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "formel_echo_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_faden_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "geweihreif",
+              "price": 220,
+              "chance": 0.35
+            },
+            {
+              "item": "spiegelmuenze",
+              "price": 650,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "rattenkrone",
+            "russklumpen"
+          ]
+        },
+        {
+          "id": "tm_brann",
+          "offers": [
+            {
+              "item": "spiegelquecksilber",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "nachtfalterstaub",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "salamanderoel",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "schminkasche",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "nebelherz",
+              "price": 260,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_kessel_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_maske_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "kupferkrone",
+              "price": 460,
+              "chance": 0.3
+            },
+            {
+              "item": "entermesser",
+              "price": 150,
+              "chance": 0.35
+            },
+            {
+              "item": "kreidestummel",
+              "price": 470,
+              "chance": 0.3
+            },
+            {
+              "item": "knoechelring_preisboxer",
+              "price": 440,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "knochenmehl",
+            "schmuggelware"
+          ]
+        },
+        {
+          "id": "tm_cobb",
+          "offers": [
+            {
+              "item": "puppenglas",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "flammenkern",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "ambossstaub",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "atemglas",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "formel_laterne_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_echo_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "mantel_moor",
+              "price": 150,
+              "chance": 0.35
+            },
+            {
+              "item": "uhrwerkherz",
+              "price": 594,
+              "chance": 0.3
+            },
+            {
+              "item": "zirkel_russhacke",
+              "price": 220,
+              "once": true,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "schaedelsplitter",
+            "brutschale"
+          ]
+        },
+        {
+          "id": "tm_sorrel",
+          "offers": [
+            {
+              "item": "seufzerstein",
+              "price": 120,
+              "chance": 0.3
+            },
+            {
+              "item": "knotengarn",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "dietrichsilber",
+              "price": 200,
+              "chance": 0.2
+            },
+            {
+              "item": "goldschimmel",
+              "price": 320,
+              "chance": 0.1
+            },
+            {
+              "item": "formel_faden_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_7",
+              "price": 400,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                8
+              ],
+              "locked_text": "Erst ab Sequenz 8 dieses Pfades"
+            },
+            {
+              "item": "formel_kessel_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "amulett_moorperle",
+              "price": 150,
+              "chance": 0.35
+            },
+            {
+              "item": "glaesernes_ohr",
+              "price": 480,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "sternhirschgeweih",
+            "hustenstaub"
+          ]
+        }
+      ],
+      "host": "kohlenjem"
+    },
+    "lichtlose": {
+      "name": "Die Lichtlosen",
+      "member_flag": "treffen_lichtlose",
+      "map": "treffen_lichtlose",
+      "short": "Schwarzlicht",
+      "city": "wexmoor",
+      "invite": "In deiner Manteltasche ist plötzlich ein Streichholz, das schwarz brennt. Die Lichtlosen treffen sich, im Keller unter dem Torfstich. Der Treffpunkt steht jetzt auf der Stadtkarte.",
+      "members": [
+        {
+          "id": "zirkel_lichtlose",
+          "offers": [
+            {
+              "item": "flammenkern",
+              "price": 200,
+              "chance": 0.25
+            },
+            {
+              "item": "schattenseide",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_laterne_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_laterne_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "laterne",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "wachshand",
+              "price": 490,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "fremdlicht_phiole",
+            "moorwasser"
+          ]
+        },
+        {
+          "id": "tm_docht",
+          "offers": [
+            {
+              "item": "dietrichsilber",
+              "price": 200,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_schluessel_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_schluessel_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "schluessel",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "mantel_giesser",
+              "price": 180,
+              "chance": 0.35
+            },
+            {
+              "item": "knoechelrosenkranz",
+              "price": 396,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "laternenoel_alt",
+            "geisteressenz"
+          ]
+        },
+        {
+          "id": "tm_mareike",
+          "offers": [
+            {
+              "item": "sternglas",
+              "price": 120,
+              "chance": 0.4
+            },
+            {
+              "item": "geisteressenz",
+              "price": 90,
+              "chance": 0.6
+            },
+            {
+              "item": "spindelknochen",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_faden_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_faden_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "faden",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "glasfibel",
+              "price": 140,
+              "chance": 0.35
+            },
+            {
+              "item": "russfingerhut",
+              "price": 580,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "torfasche"
+          ]
+        },
+        {
+          "id": "tm_fenn",
+          "offers": [
+            {
+              "item": "nachtfalterstaub",
+              "price": 120,
+              "chance": 0.4
+            },
+            {
+              "item": "lichtperle",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "schminkasche",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_maske_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_maske_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "maske",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "schwarzes_herz",
+              "price": 620,
+              "chance": 0.3
+            },
+            {
+              "item": "kerzenkrone",
+              "price": 561,
+              "chance": 0.3
+            },
+            {
+              "item": "zirkel_moorkette",
+              "price": 480,
+              "once": true,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "wachsdocht",
+            "irrlichtfunke"
+          ]
+        }
+      ],
+      "host": "zirkel_lichtlose"
+    },
+    "salz": {
+      "name": "Die Salzbrüder",
+      "member_flag": "treffen_salz",
+      "map": "treffen_salz",
+      "short": "Salzhandel",
+      "city": "wexmoor",
+      "invite": "Auf deinem Ärmel liegt eine Spur Salz in Form eines Pfeils. Die Salzbrüder öffnen ihren Speicher am Bojenhafen. Der Treffpunkt steht jetzt auf der Stadtkarte.",
+      "members": [
+        {
+          "id": "zirkel_salzbruder",
+          "offers": [
+            {
+              "item": "ambossstaub",
+              "price": 200,
+              "chance": 0.25
+            },
+            {
+              "item": "atemglas",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_eisen_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_eisen_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "eisen",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "mantel_frack",
+              "price": 200,
+              "chance": 0.35
+            },
+            {
+              "item": "pfandmarke_alt",
+              "price": 420,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "salzkristall",
+            "mantel_oelzeug",
+            "egelschleim"
+          ]
+        },
+        {
+          "id": "tm_gischt",
+          "offers": [
+            {
+              "item": "glockenerz",
+              "price": 200,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_echo_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_echo_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "echo",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "siegelring",
+              "price": 120,
+              "chance": 0.35
+            },
+            {
+              "item": "aschestundenglas",
+              "price": 528,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "schlickperle",
+            "moorwasser",
+            "geisteressenz"
+          ]
+        },
+        {
+          "id": "tm_lake",
+          "offers": [
+            {
+              "item": "sternschlacke",
+              "price": 120,
+              "chance": 0.4
+            },
+            {
+              "item": "nebelherz",
+              "price": 260,
+              "chance": 0.3
+            },
+            {
+              "item": "goldschimmel",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "formel_kessel_6",
+              "price": 640,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                7
+              ],
+              "locked_text": "Erst ab Sequenz 7 dieses Pfades"
+            },
+            {
+              "item": "formel_kessel_5",
+              "price": 900,
+              "once": true,
+              "chance": 0.4,
+              "requires_pathway": [
+                "kessel",
+                6
+              ],
+              "locked_text": "Erst ab Sequenz 6 dieses Pfades"
+            },
+            {
+              "item": "namenstaefelchen",
+              "price": 460,
+              "chance": 0.3
+            },
+            {
+              "item": "trommelfell_ausrufer",
+              "price": 410,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "moewenglas"
+          ]
+        },
+        {
+          "id": "tm_tam",
+          "offers": [
+            {
+              "item": "seufzerstein",
+              "price": 120,
+              "chance": 0.4
+            },
+            {
+              "item": "schwertsplitter",
+              "price": 320,
+              "chance": 0.25
+            },
+            {
+              "item": "hut_maske",
+              "price": 120,
+              "chance": 0.35
+            },
+            {
+              "item": "salzrosenkranz",
+              "price": 520,
+              "chance": 0.3
+            },
+            {
+              "item": "zirkel_salzharpune",
+              "price": 560,
+              "once": true,
+              "chance": 0.3
+            }
+          ],
+          "wants": [
+            "reetfaser"
+          ]
+        }
+      ],
+      "host": "zirkel_salzbruder"
+    }
+  },
+  "pins": {
+    "treffen_waage": [
+      294,
+      182
+    ],
+    "treffen_kreide": [
+      258,
+      134
+    ],
+    "treffen_russ": [
+      168,
+      232
+    ]
+  },
+  "travel": [
+    {
+      "map": "treffen_waage",
+      "spawn": "default",
+      "name": "Die Stille Waage",
+      "desc": "Geheimes Treffen im Gewölbe unter der Krähenbrücke. Zutaten ab Sequenz 7. Nur über die Stadtkarte und nur, solange es läuft.",
+      "requires_gathering": "waage"
+    },
+    {
+      "map": "treffen_kreide",
+      "spawn": "default",
+      "name": "Der Kreidezirkel",
+      "desc": "Geheimes Treffen in einem Hinterzimmer am Altmarkt. Formeln. Nur über die Stadtkarte und nur, solange es läuft.",
+      "requires_gathering": "kreide"
+    },
+    {
+      "map": "treffen_russ",
+      "spawn": "default",
+      "name": "Die Rußgesellschaft",
+      "desc": "Geheimes Treffen im Kohlenschuppen hinter der Gießerei. Raritäten aus den Gefahrengebieten. Nur über die Stadtkarte und nur, solange es läuft.",
+      "requires_gathering": "russ"
+    },
+    {
+      "map": "treffen_lichtlose",
+      "spawn": "default",
+      "name": "Die Lichtlosen",
+      "desc": "Geheimes Treffen im Keller unter dem Torfstich. Wer dort handelt, hasst das Lichtamt. Nur über die Stadtkarte und nur, solange es läuft.",
+      "requires_gathering": "lichtlose",
+      "city": "wexmoor"
+    },
+    {
+      "map": "treffen_salz",
+      "spawn": "default",
+      "name": "Die Salzbrüder",
+      "desc": "Geheimes Treffen im Salzspeicher am Bojenhafen. Zutaten aus dem Watt und von See. Nur über die Stadtkarte und nur, solange es läuft.",
+      "requires_gathering": "salz",
+      "city": "wexmoor"
+    }
+  ],
+  "placements": [
+    {
+      "map": "nachtmarkt",
+      "npc": {
+        "id": "schleierbote",
+        "tile": [
+          27,
+          5
+        ],
+        "facing": "left",
+        "reach": 36,
+        "visible_if": {
+          "requires_flags": [
+            "briefed_04"
+          ]
+        }
+      }
+    }
+  ],
+  "npcs": {
+    "schleierbote": {
+      "name": "Verschleierter Bote",
+      "role": "Vermittler",
+      "dialogue": "schleierbote",
+      "palette": {
+        "coat": "#1c1820",
+        "hat": "#0e0c10",
+        "skin": "#c8b8b0",
+        "hair": "#0e0c10",
+        "legs": "#141016",
+        "scarf": "#3a3040"
+      }
+    },
+    "tresswell": {
+      "name": "Ignaz Tresswell",
+      "role": "Waagemeister der Stillen Waage",
+      "dialogue": "tresswell",
+      "palette": {
+        "coat": "#3a3428",
+        "hat": "#1e1a14",
+        "skin": "#e0c8a8",
+        "hair": "#b0a898",
+        "legs": "#1e1a14",
+        "scarf": "#a08850"
+      }
+    },
+    "vellacourt": {
+      "name": "Ada Vellacourt",
+      "role": "Gastgeberin des Kreidezirkels",
+      "dialogue": "vellacourt",
+      "palette": {
+        "coat": "#e8e4dc",
+        "hat": "#c8c4bc",
+        "skin": "#ecd4bc",
+        "hair": "#3a2a28",
+        "legs": "#4a4448",
+        "scarf": "#6a2a3a"
+      }
+    },
+    "kohlenjem": {
+      "name": "Kohlen-Jem",
+      "role": "Wortführer der Rußgesellschaft",
+      "dialogue": "kohlenjem",
+      "palette": {
+        "coat": "#2a2624",
+        "hat": "#141210",
+        "skin": "#8a7464",
+        "hair": "#141210",
+        "legs": "#1a1816",
+        "scarf": "#8a3a20"
+      }
+    },
+    "zirkel_lichtlose": {
+      "name": "Schwester Asche",
+      "role": "Wortführerin der Lichtlosen",
+      "dialogue": "zirkel_lichtlose",
+      "palette": {
+        "coat": "#141214",
+        "hat": "#0a080a",
+        "skin": "#d8c8b8",
+        "hair": "#0a080a",
+        "legs": "#0a080a",
+        "scarf": "#3a2a40"
+      }
+    },
+    "zirkel_salzbruder": {
+      "name": "Bruder Kliff",
+      "role": "Speichermeister der Salzbrüder",
+      "dialogue": "zirkel_salzbruder",
+      "palette": {
+        "coat": "#e8e4dc",
+        "hat": "#a0a090",
+        "skin": "#c8a080",
+        "hair": "#e8e8e0",
+        "legs": "#5a5a60",
+        "scarf": "#305070"
+      }
+    },
+    "tm_halloran": {
+      "name": "Witwe Halloran",
+      "role": "Kräuterhändlerin aus Ashgrove",
+      "dialogue": "tm_halloran",
+      "palette": {
+        "coat": "#3a4a34",
+        "hat": "#20281c",
+        "skin": "#e4cbb0",
+        "hair": "#d8d0c8",
+        "legs": "#20281c",
+        "scarf": "#6a7a50"
+      }
+    },
+    "tm_rusk": {
+      "name": "Doktor Pellam Rusk",
+      "role": "Apotheker ohne Zulassung",
+      "dialogue": "tm_rusk",
+      "palette": {
+        "coat": "#2a2a34",
+        "hat": "#141418",
+        "skin": "#e8d4bc",
+        "hair": "#5a4a3a",
+        "legs": "#141418",
+        "scarf": "#8a8a9a"
+      }
+    },
+    "tm_oddny": {
+      "name": "Mags Oddny",
+      "role": "Kanalsammlerin",
+      "dialogue": "tm_oddny",
+      "palette": {
+        "coat": "#4a4030",
+        "hat": "#2a2418",
+        "skin": "#c8a888",
+        "hair": "#8a3a20",
+        "legs": "#2a2418",
+        "scarf": "#4a6a6a"
+      }
+    },
+    "tm_ferro": {
+      "name": "Der stumme Ferro",
+      "role": "Leichenwäscher",
+      "dialogue": "tm_ferro",
+      "palette": {
+        "coat": "#2a2624",
+        "hat": "#141210",
+        "skin": "#d8c8b8",
+        "hair": "#202020",
+        "legs": "#141210",
+        "scarf": "#4a4440"
+      }
+    },
+    "tm_sallow": {
+      "name": "Professor Cyprian Sallow",
+      "role": "Entlassener Dozent",
+      "dialogue": "tm_sallow",
+      "palette": {
+        "coat": "#4a3a2a",
+        "hat": "#2a2018",
+        "skin": "#e8d0b8",
+        "hair": "#c8c0b0",
+        "legs": "#2a2018",
+        "scarf": "#8a2a2a"
+      }
+    },
+    "tm_corve": {
+      "name": "Schwester Ines Corve",
+      "role": "Ehemalige Ordensfrau",
+      "dialogue": "tm_corve",
+      "palette": {
+        "coat": "#2a2a3a",
+        "hat": "#e8e4dc",
+        "skin": "#ecd8c4",
+        "hair": "#3a2a28",
+        "legs": "#1a1a24",
+        "scarf": "#4a4a6a"
+      }
+    },
+    "tm_ashdown": {
+      "name": "Lord Tobiah Ashdown",
+      "role": "Erbe mit Schulden",
+      "dialogue": "tm_ashdown",
+      "palette": {
+        "coat": "#5a2a3a",
+        "hat": "#2a1418",
+        "skin": "#f0dcc8",
+        "hair": "#c89a50",
+        "legs": "#2a1418",
+        "scarf": "#d8b860"
+      }
+    },
+    "tm_pemberley": {
+      "name": "Kit Pemberley",
+      "role": "Schreiberin im Grundbuchamt",
+      "dialogue": "tm_pemberley",
+      "palette": {
+        "coat": "#3a4a5a",
+        "hat": "#1a2430",
+        "skin": "#e8c8a8",
+        "hair": "#6a3a20",
+        "legs": "#1a2430",
+        "scarf": "#c8a050"
+      }
+    },
+    "tm_dot": {
+      "name": "Rattenkönigin Dot",
+      "role": "Kammerjägerin",
+      "dialogue": "tm_dot",
+      "palette": {
+        "coat": "#4a3a30",
+        "hat": "#241a14",
+        "skin": "#d0b090",
+        "hair": "#7a6a5a",
+        "legs": "#241a14",
+        "scarf": "#9a6a3a"
+      }
+    },
+    "tm_brann": {
+      "name": "Hakenhand Brann",
+      "role": "Plünderer aus dem Krater",
+      "dialogue": "tm_brann",
+      "palette": {
+        "coat": "#3a3430",
+        "hat": "#1a1614",
+        "skin": "#b89878",
+        "hair": "#3a2a20",
+        "legs": "#1a1614",
+        "scarf": "#6a3a20"
+      }
+    },
+    "tm_cobb": {
+      "name": "Die Cobb-Zwillinge",
+      "role": "Zwei Schmuggler, ein Mantel",
+      "dialogue": "tm_cobb",
+      "palette": {
+        "coat": "#2a3a3a",
+        "hat": "#141c1c",
+        "skin": "#d8b898",
+        "hair": "#a85a2a",
+        "legs": "#141c1c",
+        "scarf": "#8a8a3a"
+      }
+    },
+    "tm_sorrel": {
+      "name": "Old Sorrel",
+      "role": "Knochenhändlerin",
+      "dialogue": "tm_sorrel",
+      "palette": {
+        "coat": "#3a2a2a",
+        "hat": "#1a1414",
+        "skin": "#c8b8a8",
+        "hair": "#e0e0e0",
+        "legs": "#1a1414",
+        "scarf": "#5a3a3a"
+      }
+    },
+    "tm_docht": {
+      "name": "Bruder Docht",
+      "role": "Kerzenzieher",
+      "dialogue": "tm_docht",
+      "palette": {
+        "coat": "#1e1a18",
+        "hat": "#0e0c0a",
+        "skin": "#c8b0a0",
+        "hair": "#1e1a18",
+        "legs": "#0e0c0a",
+        "scarf": "#3a2a20"
+      }
+    },
+    "tm_mareike": {
+      "name": "Die blinde Mareike",
+      "role": "Seherin ohne Augen",
+      "dialogue": "tm_mareike",
+      "palette": {
+        "coat": "#2a2430",
+        "hat": "#141018",
+        "skin": "#d8c8c0",
+        "hair": "#a0a0a8",
+        "legs": "#141018",
+        "scarf": "#4a3a5a"
+      }
+    },
+    "tm_fenn": {
+      "name": "Fenn der Torfstecher",
+      "role": "Moorarbeiter",
+      "dialogue": "tm_fenn",
+      "palette": {
+        "coat": "#3a3424",
+        "hat": "#1a1810",
+        "skin": "#b0987a",
+        "hair": "#4a3a28",
+        "legs": "#1a1810",
+        "scarf": "#5a5030"
+      }
+    },
+    "tm_gischt": {
+      "name": "Bruder Gischt",
+      "role": "Fischer",
+      "dialogue": "tm_gischt",
+      "palette": {
+        "coat": "#3a4a5a",
+        "hat": "#1a2430",
+        "skin": "#c8a888",
+        "hair": "#5a4a3a",
+        "legs": "#1a2430",
+        "scarf": "#8aa0b0"
+      }
+    },
+    "tm_lake": {
+      "name": "Mutter Lake",
+      "role": "Netzflickerin",
+      "dialogue": "tm_lake",
+      "palette": {
+        "coat": "#4a4a40",
+        "hat": "#24241c",
+        "skin": "#d8c0a8",
+        "hair": "#c8c8c0",
+        "legs": "#24241c",
+        "scarf": "#6a7a8a"
+      }
+    },
+    "tm_tam": {
+      "name": "Der Bootsjunge Tam",
+      "role": "Laufbursche der Brüder",
+      "dialogue": "tm_tam",
+      "palette": {
+        "coat": "#5a4a3a",
+        "hat": "#2a2018",
+        "skin": "#e0c0a0",
+        "hair": "#c87a3a",
+        "legs": "#2a2018",
+        "scarf": "#3a5a7a"
+      }
+    },
+    "fasserin": {
+      "name": "Oda Kessel",
+      "role": "Fasserin, fasst Beute zu Artefakten",
+      "dialogue": "fasserin",
+      "palette": {
+        "coat": "#4a3a50",
+        "hat": "#2a2030",
+        "skin": "#dcc0a0",
+        "hair": "#8a8090",
+        "legs": "#2a2030",
+        "scarf": "#c0a060"
+      }
+    }
+  },
+  "merchants": {},
+  "dialogues": {
+    "schleierbote": {
+      "start": "start",
+      "nodes": {
+        "start": {
+          "text": "Eine Gestalt unter einem schwarzen Schleier, reglos wie ein Laternenpfahl. „Du bist der Polizist, der Fragen stellt, die man besser nicht stellt. Manche Leute hier würden dir gern Antworten verkaufen.“",
+          "choices": [
+            {
+              "text": "Was für Leute?",
+              "next": "who"
+            },
+            {
+              "text": "Der Stillen Waage beitreten (40 Schilling).",
+              "next": "join_waage",
+              "requires_money": 40,
+              "hide_if_flags": [
+                "treffen_waage"
+              ]
+            },
+            {
+              "text": "Dem Kreidezirkel beitreten (60 Schilling).",
+              "next": "join_kreide",
+              "requires_money": 60,
+              "requires_beyonder": true,
+              "hide_if_flags": [
+                "treffen_kreide"
+              ]
+            },
+            {
+              "text": "Und der Kreidezirkel?",
+              "next": "kreide_no",
+              "requires_beyonder": false,
+              "hide_if_flags": [
+                "treffen_kreide"
+              ]
+            },
+            {
+              "text": "Der Rußgesellschaft beitreten (1 Geisteressenz und 25 Schilling).",
+              "next": "join_russ",
+              "requires_items": [
+                "geisteressenz"
+              ],
+              "requires_money": 25,
+              "hide_if_flags": [
+                "treffen_russ"
+              ]
+            },
+            {
+              "text": "Und die Rußgesellschaft?",
+              "next": "russ_no",
+              "hide_if_items": [
+                "geisteressenz"
+              ],
+              "hide_if_flags": [
+                "treffen_russ"
+              ]
+            },
+            {
+              "text": "Wann treffen sie sich?",
+              "next": "when"
+            },
+            {
+              "text": "Kein Interesse."
+            }
+          ]
+        },
+        "who": {
+          "text": "„Kittering verkauft dir Reste. Was wirklich zählt, geht nicht über den Tresen. Es gibt drei Zirkel. Die Stille Waage handelt mit Zutaten, die man auf keinem Markt findet. Der Kreidezirkel tauscht Formeln. Und die Rußgesellschaft verkauft, was sie selbst aus den schlimmen Ecken der Stadt holt.“\n\nDer Schleier bewegt sich, als würde darunter jemand lächeln. „Dass du Polizist bist, stört dort niemanden. Solange du es draußen lässt.“",
+          "choices": [
+            {
+              "text": "Wie komme ich hinein?",
+              "next": "start"
+            },
+            {
+              "text": "Ich überlege es mir."
+            }
+          ]
+        },
+        "when": {
+          "text": "„Jede Glockenrunde trifft sich ein Zirkel, reihum. Etwa alle fünf Minuten. Ein Treffen dauert nicht lange, vier Minuten, dann sind alle wieder fort. Wer dazugehört, wird gerufen. Du wirst es merken.“\n\nOben links unter deiner Börse siehst du, wann dein nächstes Treffen ist.",
+          "choices": [
+            {
+              "text": "Verstanden.",
+              "next": "start"
+            }
+          ]
+        },
+        "join_waage": {
+          "text": "Der Bote nimmt die Münzen, ohne sie zu zählen, und drückt dir ein kleines Bleigewicht in die Hand. „Das ist dein Name, ab jetzt. Wenn die Waage wiegt, weißt du es.“",
+          "takes_money": 40,
+          "sets_flags": [
+            "treffen_waage"
+          ],
+          "choices": [
+            {
+              "text": "Und die anderen Zirkel?",
+              "next": "start"
+            },
+            {
+              "text": "Danke."
+            }
+          ]
+        },
+        "join_kreide": {
+          "text": "Der Bote zieht mit Kreide einen Kreis auf deinen Handrücken. Er verschwindet, sobald du hinsiehst. „Der Zirkel nimmt nur, wer schon getrunken hat. Du hast. Willkommen.“",
+          "takes_money": 60,
+          "sets_flags": [
+            "treffen_kreide"
+          ],
+          "choices": [
+            {
+              "text": "Und die anderen Zirkel?",
+              "next": "start"
+            },
+            {
+              "text": "Danke."
+            }
+          ]
+        },
+        "kreide_no": {
+          "text": "„Der Kreidezirkel nimmt nur Leute, die schon auf einem Pfad gehen. Trink erst einen Trank. Dann reden wir weiter. Es kostet 60 Schilling.“",
+          "choices": [
+            {
+              "text": "Verstehe.",
+              "next": "start"
+            }
+          ]
+        },
+        "join_russ": {
+          "text": "Der Bote hält die Phiole gegen das Licht, nickt und lässt sie unter dem Schleier verschwinden. „Ein Pfand. Damit wissen sie, dass du selbst schon in den dunklen Ecken warst.“ Er wischt dir mit einem rußigen Daumen über den Ärmel.",
+          "takes_money": 25,
+          "takes_items": {
+            "geisteressenz": 1
+          },
+          "sets_flags": [
+            "treffen_russ"
+          ],
+          "choices": [
+            {
+              "text": "Und die anderen Zirkel?",
+              "next": "start"
+            },
+            {
+              "text": "Danke."
+            }
+          ]
+        },
+        "russ_no": {
+          "text": "„Die Rußgesellschaft will ein Pfand. Eine Geisteressenz, aus einem Wesen, das du selbst erledigt hast. Und 25 Schilling. Gefahrengebiete gibt es genug.“",
+          "choices": [
+            {
+              "text": "Verstehe.",
+              "next": "start"
+            }
+          ]
+        }
+      }
+    },
+    "tresswell": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "waage"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Ein kleiner Mann mit Lupe vor dem Auge legt Ware auf eine Messingwaage. Kerzen tropfen. Niemand spricht lauter als ein Flüstern.",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "waage"
+            },
+            {
+              "text": "Ich gehe."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Die Kerzen sind aus, die Waage steht leer. Tresswell packt seine Gewichte ein. „Die Waage ruht. Warte auf das nächste Mal.“",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "vellacourt": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "kreide"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Eine Dame in hellem Kleid, Kreide an den Fingern. Auf dem Tisch liegen Formeln, jede mit einem Stein beschwert. „Lesen ist umsonst. Abschreiben nicht.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "kreide"
+            },
+            {
+              "text": "Ich gehe."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Die Tafel ist sauber gewischt. Ada Vellacourt zieht ihre Handschuhe an. „Der Zirkel ist geschlossen. Du hörst von uns.“",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "kohlenjem": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "russ"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Ein Hüne mit rußschwarzem Gesicht sitzt auf einer Kiste. Neben ihm liegen Säcke, Phiolen und Dinge, die sich noch bewegen. „Alles frisch aus dem Krater. Fast alles.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "russ"
+            },
+            {
+              "text": "Ich gehe."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Die Säcke sind fort, die Glut ist aus. Kohlen-Jem schultert eine Kiste. „Vorbei für heute. Wer zu lange bleibt, fällt auf.“",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "zirkel_lichtlose": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "lichtlose"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Im Keller brennt kein Licht. Trotzdem siehst du alles, als würde die Dunkelheit selbst leuchten. Eine Frau in Schwarz breitet Phiolen auf einem Tuch aus. „Das Amt verbrennt Menschen. Wir verkaufen nur, was übrig bleibt.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "lichtlose"
+            },
+            {
+              "text": "Ich gehe."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Der Keller ist leer, nur ein schwarzes Streichholz liegt auf dem Boden. Die Lichtlosen sind fort.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "zirkel_salzbruder": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "salz"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Zwischen Salzbergen steht ein Mann in weißer Schürze an einer Waage. „Bruder Kliff. Die Brüder haben gesagt, dass du kommst. Wiegen wir.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "salz"
+            },
+            {
+              "text": "Ich gehe."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Die Waage ist abgedeckt, die Salzberge sind festgetreten. „Nächste Flut“, sagt ein Lehrjunge und fegt dich hinaus.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_halloran": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "waage"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Ich nehme nur, was frisch ist. Der Rest schmeckt nach Grab.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "waage"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Witwe Halloran ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_rusk": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "waage"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Dosierung ist alles. Und Diskretion.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "waage"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Doktor Pellam Rusk ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_oddny": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "waage"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Was im Kanal treibt, gehört dem, der zuerst nass wird.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "waage"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Mags Oddny ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_ferro": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "waage"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Er hebt nur zwei Finger. Das heißt hier „zwei Schilling mehr“.",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "waage"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Der stumme Ferro ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_sallow": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "kreide"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Jede Formel ist ein Brief von einem Toten. Ich sammle Post.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "kreide"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Professor Cyprian Sallow ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_corve": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "kreide"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Ich bete noch. Nur nicht mehr zu denselben.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "kreide"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Schwester Ines Corve ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_ashdown": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "kreide"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Mein Vater hat das Vermögen versoffen. Ich vertrinke es lieber.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "kreide"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Lord Tobiah Ashdown ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_pemberley": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "kreide"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Ich schreibe alles ab. Auch, was ich nicht soll.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "kreide"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Kit Pemberley ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_dot": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "russ"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Ich zahl gut für alles, was quiekt. Oder gequiekt hat.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "russ"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Rattenkönigin Dot ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_brann": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "russ"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Er klopft mit dem Haken auf den Tisch. „Weiter.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "russ"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Hakenhand Brann ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_cobb": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "russ"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Wir bieten zusammen.“ „Und wir zahlen getrennt.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "russ"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Die Cobb-Zwillinge ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_sorrel": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "russ"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Knochen lügen nicht. Ihre Besitzer schon.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "russ"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Old Sorrel ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_docht": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "lichtlose"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Wir zünden nichts an. Wir lassen nur ausgehen.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "lichtlose"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Bruder Docht ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_mareike": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "lichtlose"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Ich sehe besser, seit das Licht weg ist.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "lichtlose"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Die blinde Mareike ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_fenn": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "lichtlose"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Im Torf liegt mehr als Torf. Frag nicht.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "lichtlose"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Fenn der Torfstecher ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_gischt": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "salz"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Was das Meer gibt, verkaufen wir weiter. Was es nimmt, nicht.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "salz"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Bruder Gischt ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_lake": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "salz"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Salz in der Wunde heilt. Salz im Tee nicht.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "salz"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Mutter Lake ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "tm_tam": {
+      "start": [
+        {
+          "node": "open",
+          "requires_gathering": "salz"
+        },
+        {
+          "node": "closed"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "„Ich bin nur zum Tragen da. Sagt Bruder Kliff.“",
+          "choices": [
+            {
+              "text": "Die Runde eröffnen.",
+              "auction": "salz"
+            },
+            {
+              "text": "Später."
+            }
+          ]
+        },
+        "closed": {
+          "text": "Der Bootsjunge Tam ist nicht mehr da. Nur ein leerer Stuhl.",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    },
+    "fasserin": {
+      "start": [
+        {
+          "node": "open"
+        }
+      ],
+      "nodes": {
+        "open": {
+          "text": "Eine Frau mit Lederschürze und einer Lupe auf der Stirn sitzt abseits der Runde. Vor ihr liegen Zangen, Draht und ein Fläschchen Quecksilber. „Ich fasse, was andere wegwerfen. Bring mir Beute, die nicht stillhält.“",
+          "choices": [
+            {
+              "text": "Gut."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "maps": [
+    {
+      "id": "treffen_waage",
+      "name": "Gewölbe der Stillen Waage",
+      "ambient": {
+        "night": 0.9,
+        "fog": 0.12
+      },
+      "rows": [
+        "||||||||||||||||||",
+        "||||||||||||||||||",
+        "|ssKssssssssssKss|",
+        "|ssssssssssssssss|",
+        "|ssssssssssssssss|",
+        "|ssssssssssssssss|",
+        "|sKssssssssssssKs|",
+        "|ssssssssssssssss|",
+        "|ssssssssssssssss|",
+        "|ssssssssssssssss|",
+        "||||||||||||||||||"
+      ],
+      "spawns": {
+        "default": [
+          9,
+          8
+        ]
+      },
+      "lights": [
+        {
+          "tile": [
+            9,
+            4
+          ],
+          "radius": 60,
+          "intensity": 0.8,
+          "color": "#e0b070",
+          "glow": 0.3,
+          "flicker": 0.2
+        }
+      ],
+      "npcs": [
+        {
+          "id": "tresswell",
+          "tile": [
+            9,
+            3
+          ],
+          "facing": "down",
+          "reach": 40
+        },
+        {
+          "id": "tm_halloran",
+          "tile": [
+            6,
+            4
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_rusk",
+          "tile": [
+            13,
+            4
+          ],
+          "facing": "left",
+          "reach": 34
+        },
+        {
+          "id": "tm_oddny",
+          "tile": [
+            5,
+            7
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_ferro",
+          "tile": [
+            14,
+            7
+          ],
+          "facing": "left",
+          "reach": 34
+        }
+      ],
+      "interactables": [
+        {
+          "id": "out",
+          "kind": "travel",
+          "tile": [
+            9,
+            9
+          ],
+          "sprite": "stairs",
+          "prompt": "Hinauf in die Stadt",
+          "marker": false,
+          "reach": 22
+        },
+        {
+          "id": "waage_regeln",
+          "kind": "read",
+          "tile": [
+            5,
+            4
+          ],
+          "sprite": "file",
+          "prompt": "Die Tafel lesen",
+          "marker": false,
+          "title": "Regeln der Stillen Waage",
+          "text": "Erstens: Kein Name verlässt dieses Gewölbe.\nZweitens: Gewogen wird in Silber, gezahlt in Schilling.\nDrittens: Was hier liegt, liegt nur, solange die Kerzen brennen.\n\nDarunter, in anderer Schrift: „Die Waage lügt nicht. Die Händler schon.“"
+        }
+      ],
+      "decor": [
+        {
+          "sprite": "circle",
+          "tile": [
+            9,
+            6
+          ],
+          "depth": 40,
+          "alpha": 0.4
+        },
+        {
+          "sprite": "o_waage_props_table",
+          "tile": [
+            9,
+            4
+          ],
+          "alpha": 1,
+          "solid": [
+            44,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_waage_props_scale",
+          "tile": [
+            10,
+            4
+          ],
+          "alpha": 1,
+          "offset": [
+            0,
+            -1
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "depth": 181
+        },
+        {
+          "sprite": "o_waage_props_weights",
+          "tile": [
+            8,
+            4
+          ],
+          "alpha": 1,
+          "offset": [
+            0,
+            -3
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "depth": 181
+        },
+        {
+          "sprite": "o_waage_props_cabinet",
+          "tile": [
+            3,
+            2
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            10
+          ]
+        },
+        {
+          "sprite": "o_waage_props_cabinet",
+          "tile": [
+            14,
+            2
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            10
+          ]
+        },
+        {
+          "sprite": "o_waage_props_curtain",
+          "tile": [
+            9,
+            1
+          ],
+          "alpha": 1,
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "depth": 40
+        },
+        {
+          "sprite": "o_waage_props_bench",
+          "tile": [
+            5,
+            8
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            0
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            6
+          ]
+        },
+        {
+          "sprite": "o_waage_props_bench",
+          "tile": [
+            12,
+            8
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            0
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            6
+          ]
+        },
+        {
+          "sprite": "o_waage_props_candles",
+          "tile": [
+            2,
+            6
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "light": {
+            "dy": -6,
+            "radius": 36,
+            "intensity": 0.7,
+            "color": "#e0b070",
+            "flicker": 0.3
+          },
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_waage_props_candles",
+          "tile": [
+            15,
+            6
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "light": {
+            "dy": -6,
+            "radius": 36,
+            "intensity": 0.7,
+            "color": "#e0b070",
+            "flicker": 0.3
+          },
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_waage_props_candles",
+          "tile": [
+            6,
+            2
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "light": {
+            "dy": -6,
+            "radius": 36,
+            "intensity": 0.7,
+            "color": "#e0b070",
+            "flicker": 0.3
+          },
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_waage_props_candles",
+          "tile": [
+            12,
+            2
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "light": {
+            "dy": -6,
+            "radius": 36,
+            "intensity": 0.7,
+            "color": "#e0b070",
+            "flicker": 0.3
+          },
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        }
+      ],
+      "tiles": "o_waage"
+    },
+    {
+      "id": "treffen_kreide",
+      "name": "Hinterzimmer des Kreidezirkels",
+      "tiles": "o_kreide",
+      "ambient": {
+        "night": 0.74,
+        "fog": 0.05
+      },
+      "rows": [
+        "IIIIIIIIIIIIIIIIII",
+        "IIIIIIIIIIIIIIIIII",
+        "IBBBBBwwwwwwBBBBBI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwI",
+        "IIIIIIIIIEEIIIIIII"
+      ],
+      "spawns": {
+        "default": [
+          9,
+          9
+        ]
+      },
+      "npcs": [
+        {
+          "id": "vellacourt",
+          "tile": [
+            9,
+            3
+          ],
+          "facing": "down",
+          "reach": 40
+        },
+        {
+          "id": "tm_sallow",
+          "tile": [
+            6,
+            4
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_corve",
+          "tile": [
+            13,
+            4
+          ],
+          "facing": "left",
+          "reach": 34
+        },
+        {
+          "id": "tm_ashdown",
+          "tile": [
+            5,
+            7
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_pemberley",
+          "tile": [
+            14,
+            7
+          ],
+          "facing": "left",
+          "reach": 34
+        }
+      ],
+      "interactables": [
+        {
+          "id": "out",
+          "kind": "travel",
+          "tile": [
+            9,
+            10
+          ],
+          "prompt": "Durch die Hintertür hinaus",
+          "marker": false,
+          "reach": 22
+        },
+        {
+          "id": "kreide_tafel",
+          "kind": "read",
+          "tile": [
+            14,
+            4
+          ],
+          "sprite": "file",
+          "prompt": "Die Kreidetafel betrachten",
+          "marker": false,
+          "title": "Kreidetafel",
+          "text": "Formeln, halb weggewischt. Nur die Überschriften sind noch zu lesen, jede in einer anderen Handschrift. Wer etwas aufschreibt, wischt es vor dem Gehen wieder weg.\n\nIn der Ecke ein Kreis aus Kreide, darin ein durchgestrichenes Auge."
+        }
+      ],
+      "decor": [
+        {
+          "sprite": "o_kreide_props_table",
+          "tile": [
+            5,
+            6
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            10
+          ]
+        },
+        {
+          "sprite": "o_kreide_props_table",
+          "tile": [
+            12,
+            6
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            10
+          ]
+        },
+        {
+          "sprite": "o_kreide_props_lamp",
+          "tile": [
+            5,
+            6
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            -4
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "depth": 213,
+          "light": {
+            "dy": -4,
+            "radius": 40,
+            "intensity": 0.7,
+            "color": "#e8c080",
+            "flicker": 0.15
+          }
+        },
+        {
+          "sprite": "o_kreide_props_lamp",
+          "tile": [
+            12,
+            6
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            -4
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "depth": 213,
+          "light": {
+            "dy": -4,
+            "radius": 40,
+            "intensity": 0.7,
+            "color": "#e8c080",
+            "flicker": 0.15
+          }
+        },
+        {
+          "sprite": "o_kreide_props_chair_a",
+          "tile": [
+            4,
+            6
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_chair_b",
+          "tile": [
+            7,
+            6
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_chair_c",
+          "tile": [
+            11,
+            6
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_chair_a",
+          "tile": [
+            14,
+            6
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_lectern",
+          "tile": [
+            7,
+            3
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_scroll_rack",
+          "tile": [
+            2,
+            4
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            10
+          ]
+        },
+        {
+          "sprite": "o_kreide_props_telescope",
+          "tile": [
+            15,
+            8
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_chalk_box",
+          "tile": [
+            10,
+            8
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "o_kreide_props_dust",
+          "tile": [
+            9,
+            5
+          ],
+          "alpha": 0.5,
+          "offset": [
+            8,
+            0
+          ],
+          "depth": 300
+        },
+        {
+          "sprite": "fireplace",
+          "tile": [
+            9,
+            1
+          ],
+          "alpha": 1,
+          "origin": [
+            0.5,
+            1
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "depth": 60,
+          "light": {
+            "dy": -10,
+            "radius": 70,
+            "intensity": 0.9,
+            "flicker": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "treffen_russ",
+      "name": "Kohlenschuppen der Rußgesellschaft",
+      "tiles": "o_russ",
+      "ambient": {
+        "night": 0.86,
+        "fog": 0.22
+      },
+      "rows": [
+        "IIIIIIIIIIIIIIIIIIII",
+        "IIIIIIIIIIIIIIIIIIII",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IIIIIIIIIIEEIIIIIIII"
+      ],
+      "spawns": {
+        "default": [
+          10,
+          9
+        ]
+      },
+      "lights": [
+        {
+          "tile": [
+            10,
+            5
+          ],
+          "radius": 50,
+          "intensity": 0.7,
+          "color": "#e07040",
+          "glow": 0.25,
+          "flicker": 0.3
+        }
+      ],
+      "npcs": [
+        {
+          "id": "kohlenjem",
+          "tile": [
+            10,
+            3
+          ],
+          "facing": "down",
+          "reach": 40
+        },
+        {
+          "id": "tm_dot",
+          "tile": [
+            6,
+            4
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_brann",
+          "tile": [
+            13,
+            4
+          ],
+          "facing": "left",
+          "reach": 34
+        },
+        {
+          "id": "tm_cobb",
+          "tile": [
+            5,
+            7
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_sorrel",
+          "tile": [
+            14,
+            7
+          ],
+          "facing": "left",
+          "reach": 34
+        }
+      ],
+      "interactables": [
+        {
+          "id": "out",
+          "kind": "travel",
+          "tile": [
+            10,
+            10
+          ],
+          "prompt": "Hinaus in den Nebel",
+          "marker": false,
+          "reach": 22
+        },
+        {
+          "id": "russ_liste",
+          "kind": "read",
+          "tile": [
+            4,
+            4
+          ],
+          "sprite": "file",
+          "prompt": "Den angekohlten Zettel lesen",
+          "marker": false,
+          "title": "Angekohlter Zettel",
+          "text": "Eine Liste mit Waren und Preisen, die Hälfte verbrannt. Hinter jedem Posten steht ein Ort: „Krater“, „Pestgassen“, „Katakomben“. Wer hier verkauft, hat sich das Zeug selbst geholt. Oder jemandem abgenommen, der es sich selbst geholt hat."
+        }
+      ],
+      "decor": [
+        {
+          "sprite": "o_russ_props_counter",
+          "tile": [
+            10,
+            4
+          ],
+          "alpha": 1,
+          "solid": [
+            44,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_russ_props_coal_scale",
+          "tile": [
+            13,
+            4
+          ],
+          "alpha": 1,
+          "solid": [
+            8,
+            6
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_russ_props_stove",
+          "tile": [
+            2,
+            3
+          ],
+          "alpha": 1,
+          "solid": [
+            10,
+            8
+          ],
+          "light": {
+            "dy": -8,
+            "radius": 50,
+            "intensity": 0.8,
+            "color": "#e07040",
+            "flicker": 0.3
+          },
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true
+        },
+        {
+          "sprite": "o_russ_props_lantern",
+          "tile": [
+            6,
+            1
+          ],
+          "alpha": 1,
+          "offset": [
+            0,
+            8
+          ],
+          "depth": 40,
+          "light": {
+            "dy": 0,
+            "radius": 40,
+            "intensity": 0.6,
+            "color": "#e09050",
+            "flicker": 0.3
+          }
+        },
+        {
+          "sprite": "o_russ_props_lantern",
+          "tile": [
+            14,
+            1
+          ],
+          "alpha": 1,
+          "offset": [
+            0,
+            8
+          ],
+          "depth": 40,
+          "light": {
+            "dy": 0,
+            "radius": 40,
+            "intensity": 0.6,
+            "color": "#e09050",
+            "flicker": 0.3
+          }
+        },
+        {
+          "sprite": "o_russ_props_hooks",
+          "tile": [
+            17,
+            1
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "depth": 40
+        },
+        {
+          "sprite": "o_russ_props_cage",
+          "tile": [
+            16,
+            6
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            10
+          ]
+        },
+        {
+          "sprite": "o_russ_props_coal_cart",
+          "tile": [
+            4,
+            8
+          ],
+          "alpha": 1,
+          "offset": [
+            8,
+            0
+          ],
+          "ysort": true,
+          "solid": [
+            28,
+            6
+          ]
+        },
+        {
+          "sprite": "o_russ_props_stool",
+          "tile": [
+            8,
+            6
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "o_russ_props_stool",
+          "tile": [
+            12,
+            7
+          ],
+          "alpha": 1,
+          "ysort": true
+        }
+      ]
+    },
+    {
+      "id": "treffen_lichtlose",
+      "name": "Keller der Lichtlosen",
+      "city": "wexmoor",
+      "tiles": "s_lichtlose",
+      "ambient": {
+        "night": 0.86,
+        "fog": 0.2
+      },
+      "rows": [
+        "IIIIIIIIIIIIIIIIIIII",
+        "IIIIIIIIIIIIIIIIIIII",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IIIIIIIIIIEEIIIIIIII"
+      ],
+      "spawns": {
+        "default": [
+          10,
+          9
+        ]
+      },
+      "lights": [
+        {
+          "tile": [
+            10,
+            5
+          ],
+          "radius": 50,
+          "intensity": 0.7,
+          "color": "#6050a0",
+          "glow": 0.25,
+          "flicker": 0.3
+        }
+      ],
+      "npcs": [
+        {
+          "id": "zirkel_lichtlose",
+          "tile": [
+            10,
+            3
+          ],
+          "facing": "down",
+          "reach": 40
+        },
+        {
+          "id": "tm_docht",
+          "tile": [
+            6,
+            4
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_mareike",
+          "tile": [
+            13,
+            4
+          ],
+          "facing": "left",
+          "reach": 34
+        },
+        {
+          "id": "tm_fenn",
+          "tile": [
+            5,
+            7
+          ],
+          "facing": "right",
+          "reach": 34
+        }
+      ],
+      "interactables": [
+        {
+          "id": "out",
+          "kind": "travel",
+          "tile": [
+            10,
+            10
+          ],
+          "prompt": "Hinaus in die Moorstadt",
+          "marker": false,
+          "reach": 22
+        },
+        {
+          "id": "notiz",
+          "kind": "read",
+          "tile": [
+            4,
+            4
+          ],
+          "sprite": "file",
+          "prompt": "Den Zettel an der Wand lesen",
+          "marker": false,
+          "title": "Keller der Lichtlosen",
+          "text": "„Regeln: Kein Licht vom Amt. Keine Namen. Wer eine Laterne mitbringt, lässt sie draußen.“\n\nDarunter in kleinerer Schrift: „Mara bürgt für die Neuen. Fitz auch, aber Fitz bürgt für jeden.“"
+        }
+      ],
+      "decor": [
+        {
+          "sprite": "s_lichtlose_props_embers",
+          "tile": [
+            10,
+            6
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            28,
+            10,
+            0,
+            -4
+          ]
+        },
+        {
+          "sprite": "s_lichtlose_props_blindfolds",
+          "tile": [
+            3,
+            2
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "s_lichtlose_props_blindfolds",
+          "tile": [
+            16,
+            2
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "s_lichtlose_props_covered_lantern",
+          "tile": [
+            2,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "s_lichtlose_props_covered_lantern",
+          "tile": [
+            17,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "s_lichtlose_props_table",
+          "tile": [
+            10,
+            4
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            28,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_lichtlose_props_ash_shelves",
+          "tile": [
+            6,
+            2
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            28,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_lichtlose_props_carving",
+          "tile": [
+            13,
+            2
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        }
+      ]
+    },
+    {
+      "id": "treffen_salz",
+      "name": "Salzspeicher der Salzbrüder",
+      "city": "wexmoor",
+      "tiles": "s_salz",
+      "ambient": {
+        "night": 0.86,
+        "fog": 0.2
+      },
+      "rows": [
+        "IIIIIIIIIIIIIIIIIIII",
+        "IIIIIIIIIIIIIIIIIIII",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IwwwwwwwwwwwwwwwwwwI",
+        "IIIIIIIIIIEEIIIIIIII"
+      ],
+      "spawns": {
+        "default": [
+          10,
+          9
+        ]
+      },
+      "lights": [
+        {
+          "tile": [
+            10,
+            5
+          ],
+          "radius": 50,
+          "intensity": 0.7,
+          "color": "#e0d8b0",
+          "glow": 0.25,
+          "flicker": 0.3
+        }
+      ],
+      "npcs": [
+        {
+          "id": "zirkel_salzbruder",
+          "tile": [
+            10,
+            3
+          ],
+          "facing": "down",
+          "reach": 40
+        },
+        {
+          "id": "tm_gischt",
+          "tile": [
+            6,
+            4
+          ],
+          "facing": "right",
+          "reach": 34
+        },
+        {
+          "id": "tm_lake",
+          "tile": [
+            13,
+            4
+          ],
+          "facing": "left",
+          "reach": 34
+        },
+        {
+          "id": "tm_tam",
+          "tile": [
+            5,
+            7
+          ],
+          "facing": "right",
+          "reach": 34
+        }
+      ],
+      "interactables": [
+        {
+          "id": "out",
+          "kind": "travel",
+          "tile": [
+            10,
+            10
+          ],
+          "prompt": "Hinaus in die Moorstadt",
+          "marker": false,
+          "reach": 22
+        },
+        {
+          "id": "notiz",
+          "kind": "read",
+          "tile": [
+            4,
+            4
+          ],
+          "sprite": "file",
+          "prompt": "Den Zettel an der Wand lesen",
+          "marker": false,
+          "title": "Salzspeicher der Salzbrüder",
+          "text": "Eine Tafel mit Preisen in Salz statt Schilling. Ganz unten: „Wer im Watt eine Glocke läuten hört, kommt nicht wieder. Wer zweimal läuten hört, soll Ole fragen.“"
+        }
+      ],
+      "decor": [
+        {
+          "sprite": "s_salz_props_table",
+          "tile": [
+            10,
+            4
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            44,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_salz_props_salt_a",
+          "tile": [
+            3,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            28,
+            10,
+            0,
+            -4
+          ],
+          "cover": true
+        },
+        {
+          "sprite": "s_salz_props_salt_b",
+          "tile": [
+            16,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            28,
+            10,
+            0,
+            -4
+          ],
+          "cover": true
+        },
+        {
+          "sprite": "s_salz_props_sacks",
+          "tile": [
+            2,
+            3
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            12,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_salz_props_sacks",
+          "tile": [
+            17,
+            3
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            12,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_salz_props_fish_barrel",
+          "tile": [
+            15,
+            5
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            12,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_salz_props_lantern",
+          "tile": [
+            10,
+            2
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        },
+        {
+          "sprite": "s_salz_props_ledger",
+          "tile": [
+            7,
+            3
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            10,
+            6,
+            0,
+            -2
+          ]
+        },
+        {
+          "sprite": "s_salz_props_anchor",
+          "tile": [
+            13,
+            8
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true,
+          "solid": [
+            24,
+            8,
+            0,
+            -4
+          ]
+        },
+        {
+          "sprite": "s_salz_props_banner",
+          "tile": [
+            5,
+            2
+          ],
+          "offset": [
+            0,
+            8
+          ],
+          "origin": [
+            0.5,
+            1
+          ],
+          "alpha": 1,
+          "ysort": true
+        }
+      ]
+    }
+  ],
+  "artisan": {
+    "_info": "Die Fasserin: Mit `chance` (30 %) sitzt sie bei einem geheimen Treffen dabei. Sie nimmt ein einzelnes starkes Beutestück (`needs`, genau ein Stück) und den Fasserlohn (`fee`) in Auftrag; das Artefakt liegt erst beim nächsten Treffen desselben Zirkels bereit (der Gastgeber übergibt es, auch ohne sie). Ob die Fassung gelingt, entscheidet `erfolg`: lineare Chance von `max` (schwächstes Artefakt, Preis `price_min`) bis `min` (stärkstes, `price_max`), auf 5 % gerundet; bei Misserfolg ist das Stück hin und `erstattung` des Lohns kommt zurück. Pro Treffen bietet sie `offers` Rezepte aus dem Pool an.",
+    "npc": "fasserin",
+    "chance": 0.3,
+    "offers": 4,
+    "erfolg": {
+      "min": 0.4,
+      "max": 0.8,
+      "price_min": 120,
+      "price_max": 200,
+      "erstattung": 0.5
+    },
+    "recipes": [
+      {
+        "id": "krone_der_sieben",
+        "needs": {
+          "rattenkrone": 1
+        },
+        "fee": 120,
+        "line": "Sieben Schwänze, drei dazu. Ein Reif, der Geld riecht."
+      },
+      {
+        "id": "sternlicht_gespinst",
+        "needs": {
+          "sternhirschgeweih": 1
+        },
+        "fee": 160,
+        "line": "Licht spinnt sich nur um Perlmutt. Halt still, es blendet."
+      },
+      {
+        "id": "glaskielfeder",
+        "needs": {
+          "glasfeder": 1
+        },
+        "fee": 110,
+        "line": "Zwei Glasfedern, zwei echte dazwischen. So schneidet sie den Wind."
+      },
+      {
+        "id": "herzkerze",
+        "needs": {
+          "wachsherz": 1
+        },
+        "fee": 100,
+        "line": "Ein Herz, ein Docht, der nicht kürzer wird. Sie wird schlagen, nicht brennen."
+      },
+      {
+        "id": "perlenpaar",
+        "needs": {
+          "moorperle": 1
+        },
+        "fee": 130,
+        "line": "Zwei Perlen aus zwei Wassern. Sie erzählen sich vom Ertrinken."
+      },
+      {
+        "id": "geisterspindel",
+        "needs": {
+          "geisterkern": 1
+        },
+        "fee": 120,
+        "line": "Den Kern auf den Faden gespult. Was da wohnt, wird wach."
+      },
+      {
+        "id": "leuchtturmmonokel",
+        "needs": {
+          "fernrohr_messing": 1
+        },
+        "fee": 150,
+        "line": "Die Scherbe ins Messing, und du siehst, was der Turm sah."
+      },
+      {
+        "id": "namenssiegel",
+        "needs": {
+          "madenwachs": 1
+        },
+        "fee": 100,
+        "line": "Der Name auf dem Splitter kommt ins Wachs. Dann gehört er dir."
+      },
+      {
+        "id": "gluehglocke",
+        "needs": {
+          "bronzeglocke_klein": 1
+        },
+        "fee": 110,
+        "line": "Die Glut in die Glocke. Sie wird nie wieder kalt und nie wieder leise."
+      },
+      {
+        "id": "doppelsiegel",
+        "needs": {
+          "medaille_polizei": 1
+        },
+        "fee": 90,
+        "line": "Rat und Polizei auf einem Siegel. Händler verbeugen sich, Beute scheut."
+      },
+      {
+        "id": "glasnerv",
+        "needs": {
+          "geisterkern": 1
+        },
+        "fee": 170,
+        "line": "Zwei Federn, ein Kern. Halt still, der Nerv weiß noch nicht, wem er gehört."
+      },
+      {
+        "id": "nervenfaden_weberin",
+        "needs": {
+          "madenwachs": 1
+        },
+        "fee": 140,
+        "line": "Straff gespult. Wenn er singt, bist du zu lange im Kampf."
+      },
+      {
+        "id": "moorzunder",
+        "needs": {
+          "irrlichtfunke": 1
+        },
+        "fee": 120,
+        "line": "Funken ins Wachs, Wachs in den Kopf. Löschen kann ich ihn nicht."
+      }
+    ]
+  }
+}

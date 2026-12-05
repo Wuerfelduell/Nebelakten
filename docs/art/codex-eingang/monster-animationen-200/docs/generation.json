@@ -1,0 +1,273 @@
+{
+  "method": "built-in image generation; one original 20-pose atlas per monster; mechanical crop, nearest-neighbour resampling and shared-palette export",
+  "style": "Use case: stylized-concept. Asset type: game monster animation sprite sheet for Nebelakten, an original foggy Victorian occult pixel-art mystery. Crisp hand-placed pixel art with hard edges, 1px dark blue-grey outline, limited muted 32-color palette: #1a1c2c outlines, slate blues and fog greys, soot brown, moss green, rust, aged brass, bone cream; amber only for fire/light, restrained turquoise #6fe0d0 and deep violet only for occult details. Top-left light, 2-3 shade steps. Slightly elevated 3/4 front view, facing left, orthographic. Eerie and melancholic, no gore, no chibi, no anime, no painterly texture or smooth gradients.",
+  "layout": "LAYOUT IS CRITICAL: one evenly spaced 4 COLUMNS by 5 ROWS sprite sheet, exactly 20 separate full-body poses of THE SAME creature. Tall canvas 1024x1280 if possible, cells all equally sized square. Each creature occupies at most 75% width and 78% height of its cell, with generous transparent margins; no limb crosses a cell boundary. Feet on the same baseline in every cell. No perspective or scale changes between frames. Actual transparent alpha background, no colored backdrop, no floor, no grid, no separators, absolutely no labels or letters. Row 1: 4 idle breathing poses (rest, inhale, full inhale, exhale). Row 2: 4 clear poses for ATTACK ONE (anticipation crouch, wind-up, contact extension, recovery). Row 3: 4 clear poses for ATTACK TWO (anticipation, wind-up, maximum effect, recovery). Row 4: 4 hurt poses (flinch, recoil, settle, regained balance). Row 5: 4 defeat poses (stagger, collapse halfway, nearly down, fully collapsed on ground); non-gory. Make attacks visibly change the limbs and body posture, not just translate the sprite. Keep identity, anatomy, colors and limb count coherent. Fill all 20 cells. Every pose must include the entire creature, including antlers, wings and tail.",
+  "monsters": [
+    {
+      "index": 1,
+      "id": "russschlund",
+      "name": "Rußschlund",
+      "habitat": "Industrie",
+      "subject": "A stocky four-legged chimney beast: soot-furred bulldog-like body, broad living jaw, cracked terracotta chimney growing from its back, amber throat, stubby clawed feet. Natural beast anatomy, no clothes.",
+      "attack1": "snaps its huge jaw forward",
+      "attack2": "coughs a small amber cinder cloud"
+    },
+    {
+      "index": 2,
+      "id": "nietenschrecke",
+      "name": "Nietenschrecke",
+      "habitat": "Industrie",
+      "subject": "A predatory six-legged iron mantis with rusted rivet armor, long sickle forearms, thin turquoise compound eyes and folded steel wingcases. Insect silhouette, tall angled forearms.",
+      "attack1": "slashes with its sickle arms",
+      "attack2": "unfolds steel wings and emits a turquoise spark arc"
+    },
+    {
+      "index": 3,
+      "id": "glasbauch",
+      "name": "Glasbauch",
+      "habitat": "Industrie",
+      "subject": "A squat living alchemical toad, coppery mottled skin, enormous translucent glassy belly holding pale turquoise liquid, bulging dull gold eyes, four splayed feet and short tail. A creature, not a kettle prop.",
+      "attack1": "whips a long dark tongue",
+      "attack2": "belly glows then spits turquoise droplets"
+    },
+    {
+      "index": 4,
+      "id": "kettenschnapper",
+      "name": "Kettenschnapper",
+      "habitat": "Industrie",
+      "subject": "A low crocodilian foundry beast with iron-plate scales, long toothy snout, thick chain growing organically as its tail and rust-brown back. Four powerful short legs, bone fangs.",
+      "attack1": "lunges forward and bites",
+      "attack2": "swings its heavy chain tail"
+    },
+    {
+      "index": 5,
+      "id": "schlackenkoloss",
+      "name": "Schlackenkoloss",
+      "habitat": "Industrie",
+      "subject": "A hulking bipedal slag ogre with broad basalt shoulders, massive forearms, small recessed expressive face, amber furnace cracks in the chest, stony legs and rusted rebar horns. Creature rather than building.",
+      "attack1": "raises and slams one enormous fist",
+      "attack2": "opens chest fissures and pulses amber embers"
+    },
+    {
+      "index": 6,
+      "id": "moorlauerer",
+      "name": "Moorlauerer",
+      "habitat": "Moor",
+      "subject": "An emaciated antlerless swamp stag with moss-hung spine, six thin legs, long drooping muzzle and pale turquoise eyes, peat-brown skin and trailing roots. Eerie but no exposed wounds.",
+      "attack1": "lowers head and charges",
+      "attack2": "stamps rootlike feet to sprout a small thorn burst"
+    },
+    {
+      "index": 7,
+      "id": "torfkrabbe",
+      "name": "Torfkrabbe",
+      "habitat": "Moor",
+      "subject": "A broad marsh crab carrying a knotted peat-shell, six compact walking legs, one oversized moss-covered claw, pale barnacles, small eyes on stalks. Forest-brown and muted green.",
+      "attack1": "raises and snaps its great claw",
+      "attack2": "hunkers down and shakes loose peat dust"
+    },
+    {
+      "index": 8,
+      "id": "schilfhexe",
+      "name": "Schilfhexe",
+      "habitat": "Moor",
+      "subject": "A stooped reed creature with a narrow wooden face and visible hollow eyes, long fingered twig arms, two root feet, a grown fan of dry reeds as hair, ragged moss torso. Living plant hag without hat or broom.",
+      "attack1": "rakes with long twig fingers",
+      "attack2": "spreads reed hair and exhales a violet spore puff"
+    },
+    {
+      "index": 9,
+      "id": "pilztraeger",
+      "name": "Pilzträger",
+      "habitat": "Moor",
+      "subject": "A squat mushroom-backed salamander with pale bone belly, four fleshy feet, a friendly-unsettling broad face, cluster of muted moss and violet mushroom caps growing from its back, thick curled tail.",
+      "attack1": "swipes sideways with its tail",
+      "attack2": "bows and releases a small violet spore cloud"
+    },
+    {
+      "index": 10,
+      "id": "wurzelmaul",
+      "name": "Wurzelmaul",
+      "habitat": "Moor",
+      "subject": "A large carnivorous root worm with a thick segmented wood-and-peat body, circular flower-like wooden jaw, small claw forelimbs, curled lower body and pale turquoise mouth center. No human face.",
+      "attack1": "uncoils and snaps its wooden jaw",
+      "attack2": "opens petal jaws and lashes small root tendrils"
+    },
+    {
+      "index": 11,
+      "id": "salzkriecher",
+      "name": "Salzkriecher",
+      "habitat": "Küste",
+      "subject": "A seal-like brine predator with a long flexible neck, four flipper-claws, salt-crystal dorsal crest, slate skin and small amber eyes, angular bone-white salt on shoulders.",
+      "attack1": "lunges with sharp flipper claws",
+      "attack2": "shakes a little fan of salt crystals"
+    },
+    {
+      "index": 12,
+      "id": "tangwandler",
+      "name": "Tangwandler",
+      "habitat": "Küste",
+      "subject": "A tall two-legged kelp creature with visible fish-like head, sweeping green frond arms, barnacled riblike torso, trailing seaweed hair, two sturdy webbed feet and subdued turquoise eyes.",
+      "attack1": "whips a kelp arm forward",
+      "attack2": "fans both frond arms into a curling wave"
+    },
+    {
+      "index": 13,
+      "id": "glockenqualle",
+      "name": "Glockenqualle",
+      "habitat": "Küste",
+      "subject": "A floating bell-shaped jellyfish creature with a translucent slate-purple dome, small living face inside the bell, six long ribbon tentacles, aged brass rim grown into flesh and a tiny turquoise central light. Hovering.",
+      "attack1": "stabs forward with two tentacles",
+      "attack2": "contracts its bell and radiates a short occult pulse"
+    },
+    {
+      "index": 14,
+      "id": "ankeraal",
+      "name": "Ankeraal",
+      "habitat": "Küste",
+      "subject": "A coiled muscular sea eel with slate-blue scales, a split anchor-shaped bony tail, narrow elongated jaw, two small fin arms and pale turquoise gills, grounded in a stable curled pose.",
+      "attack1": "snaps its long jaw outward",
+      "attack2": "swings the heavy forked tail"
+    },
+    {
+      "index": 15,
+      "id": "muschelbrueter",
+      "name": "Muschelbrüter",
+      "habitat": "Küste",
+      "subject": "A broad monstrous hermit crab with an asymmetrical spiral shell covered in small pale mussels, rust-brown claws, six jointed legs and two little eyes peering beneath the shell.",
+      "attack1": "jabs with its right claw",
+      "attack2": "raises shell and shakes a small shell fragment burst"
+    },
+    {
+      "index": 16,
+      "id": "fadenwolf",
+      "name": "Fadenwolf",
+      "habitat": "Okkult",
+      "subject": "A lean four-legged wolf of knotted dark thread, bone-white stitched muzzle, trailing loose-thread mane, long needlelike ears and dim violet eyes. Clear animal anatomy, no costume.",
+      "attack1": "leaps into a forward bite",
+      "attack2": "raises its thread mane and lashes loose filaments"
+    },
+    {
+      "index": 17,
+      "id": "porzellanschreier",
+      "name": "Porzellanschreier",
+      "habitat": "Okkult",
+      "subject": "A long-armed crouching porcelain gremlin with two small legs, a single cracked ivory face, hollow expressive eye sockets, slate joints, jagged collar and tiny violet light in its mouth. No blood.",
+      "attack1": "claws with one elongated arm",
+      "attack2": "tilts back its single face and projects a violet cry"
+    },
+    {
+      "index": 18,
+      "id": "siegelmotte",
+      "name": "Siegelmotte",
+      "habitat": "Okkult",
+      "subject": "A large occult moth with four broad muted-violet wings, bone-colored wax-seal-shaped natural markings without letters, six tiny insect legs, a furry slate thorax and amber eyes. Hovering symmetrical insect.",
+      "attack1": "darts with pointed forelegs",
+      "attack2": "opens all four wings to release violet dust"
+    },
+    {
+      "index": 19,
+      "id": "schattenmarder",
+      "name": "Schattenmarder",
+      "habitat": "Okkult",
+      "subject": "A sleek mustelid shadow beast with a long arched back, four pointed feet, expressive narrow masked face, twin ribbon tails and a thin turquoise inner stripe. Deep slate body clearly readable.",
+      "attack1": "pounces and claws",
+      "attack2": "curls its twin tails into a dark crescent"
+    },
+    {
+      "index": 20,
+      "id": "pendelspinner",
+      "name": "Pendelspinner",
+      "habitat": "Okkult",
+      "subject": "An eight-legged clockwork spider with a small living face between fangs, dull brass segmented abdomen, exposed small pendulum under the belly, soot-dark legs and amber eyes. Broad arachnid silhouette.",
+      "attack1": "stabs with its front pair of legs",
+      "attack2": "swings abdomen pendulum and projects a little amber time ripple"
+    },
+    {
+      "index": 21,
+      "id": "gruftkauz",
+      "name": "Gruftkauz",
+      "habitat": "Gruft",
+      "subject": "A broad nocturnal owl beast standing on two strong talons, pale carved-bone facial disk, slate feathers, ragged broad wings and a narrow violet glow in the eyes. Fully animal, not a person.",
+      "attack1": "pecks and rakes with one talon",
+      "attack2": "spreads and beats its broad wings"
+    },
+    {
+      "index": 25,
+      "id": "aschenhirsch",
+      "name": "Aschenhirsch",
+      "habitat": "Gruft",
+      "subject": "An elegant four-legged ash stag with a split charcoal mask face, branching ivory antlers, slate-grey fur, trailing ash mane and a little amber glow beneath its ribs. Clear deer anatomy and long legs.",
+      "attack1": "lowers its ivory antlers and thrusts",
+      "attack2": "raises head as amber ash curls from its mane"
+    }
+  ],
+  "sourceLayout": {
+    "columns": 4,
+    "rows": 5
+  },
+  "exportFrameMapping": {
+    "idle": {
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "attack1": {
+      "indices": [
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "attack2": {
+      "indices": [
+        8,
+        8,
+        9,
+        10,
+        11,
+        0
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "hurt": {
+      "indices": [
+        12,
+        13,
+        14,
+        15,
+        0,
+        0
+      ],
+      "fps": 9,
+      "loop": false
+    },
+    "defeated": {
+      "indices": [
+        16,
+        17,
+        18,
+        19,
+        19,
+        19
+      ],
+      "fps": 6,
+      "loop": false
+    }
+  },
+  "paletteSource": "https://github.com/Wuerfelduell/Nebelakten/blob/main/public/sprites/manifest-fasserin.json",
+  "formatSource": "https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/art/codex_CO_halbgott_grafik.md"
+}

@@ -1,0 +1,186 @@
+{
+  "format": "nebel-musik-1",
+  "base": "audio/musik/",
+  "tracks": {
+    "vm_ankunft": {
+      "file": "vm_ankunft.json",
+      "mood": "vm_ankunft",
+      "volume": 0.62
+    },
+    "vm_zollhafen_ebbe": {
+      "file": "vm_zollhafen_ebbe.json",
+      "mood": "vm_zollhafen_ebbe",
+      "volume": 0.62
+    },
+    "vm_zollhafen_flut": {
+      "file": "vm_zollhafen_flut.json",
+      "mood": "vm_zollhafen_flut",
+      "volume": 0.62
+    },
+    "vm_stege_ebbe": {
+      "file": "vm_stege_ebbe.json",
+      "mood": "vm_stege_ebbe",
+      "volume": 0.62
+    },
+    "vm_stege_flut": {
+      "file": "vm_stege_flut.json",
+      "mood": "vm_stege_flut",
+      "volume": 0.62
+    },
+    "vm_schlick": {
+      "file": "vm_schlick.json",
+      "mood": "vm_schlick",
+      "volume": 0.62
+    },
+    "vm_oberstrasse_tag": {
+      "file": "vm_oberstrasse_tag.json",
+      "mood": "vm_oberstrasse_tag",
+      "volume": 0.62
+    },
+    "vm_oberstrasse_nacht": {
+      "file": "vm_oberstrasse_nacht.json",
+      "mood": "vm_oberstrasse_nacht",
+      "volume": 0.62
+    },
+    "vm_wrackfeld": {
+      "file": "vm_wrackfeld.json",
+      "mood": "vm_wrackfeld",
+      "volume": 0.62
+    },
+    "vm_leuchtbank_ebbe": {
+      "file": "vm_leuchtbank_ebbe.json",
+      "mood": "vm_leuchtbank_ebbe",
+      "volume": 0.62
+    },
+    "vm_leuchtbank_flut": {
+      "file": "vm_leuchtbank_flut.json",
+      "mood": "vm_leuchtbank_flut",
+      "volume": 0.62
+    },
+    "vm_kielraum": {
+      "file": "vm_kielraum.json",
+      "mood": "vm_kielraum",
+      "volume": 0.62
+    },
+    "vm_pegelrat": {
+      "file": "vm_pegelrat.json",
+      "mood": "vm_pegelrat",
+      "volume": 0.62
+    },
+    "vm_registerkeller": {
+      "file": "vm_registerkeller.json",
+      "mood": "vm_registerkeller",
+      "volume": 0.62
+    },
+    "vm_gezeitenwechsel": {
+      "file": "vm_gezeitenwechsel.json",
+      "mood": "vm_gezeitenwechsel",
+      "volume": 0.62
+    },
+    "vm_kampf": {
+      "file": "vm_kampf.json",
+      "mood": "vm_kampf",
+      "volume": 0.62
+    },
+    "vm_boss_wrackmutter": {
+      "file": "vm_boss_wrackmutter.json",
+      "mood": "vm_boss_wrackmutter",
+      "volume": 0.62
+    },
+    "vm_boss_leuchtfeuer": {
+      "file": "vm_boss_leuchtfeuer.json",
+      "mood": "vm_boss_leuchtfeuer",
+      "volume": 0.62
+    },
+    "vm_boss_pegelherrin_1": {
+      "file": "vm_boss_pegelherrin_1.json",
+      "mood": "vm_boss_pegelherrin_1",
+      "volume": 0.62
+    },
+    "vm_boss_pegelherrin_2": {
+      "file": "vm_boss_pegelherrin_2.json",
+      "mood": "vm_boss_pegelherrin_2",
+      "volume": 0.62
+    },
+    "hg_grenzbezirk": {
+      "file": "hg_grenzbezirk.json",
+      "mood": "hg_grenzbezirk",
+      "volume": 0.62
+    },
+    "hg_grenzwaechter": {
+      "file": "hg_grenzwaechter.json",
+      "mood": "hg_grenzwaechter",
+      "volume": 0.62
+    },
+    "hg_aufstieg_2": {
+      "file": "hg_aufstieg_2.json",
+      "mood": "hg_aufstieg_2",
+      "volume": 0.62
+    },
+    "finale_register": {
+      "file": "finale_register.json",
+      "mood": "finale_register",
+      "volume": 0.62
+    },
+    "finale_aufstieg_1": {
+      "file": "finale_aufstieg_1.json",
+      "mood": "finale_aufstieg_1",
+      "volume": 0.62
+    },
+    "finale_verzicht": {
+      "file": "finale_verzicht.json",
+      "mood": "finale_verzicht",
+      "volume": 0.62
+    },
+    "abspann_k6": {
+      "file": "abspann_k6.json",
+      "mood": "abspann_k6",
+      "volume": 0.62
+    }
+  },
+  "zuordnung": {
+    "maps": {
+      "vm_zollhafen": {
+        "ebbe": "vm_zollhafen_ebbe",
+        "flut": "vm_zollhafen_flut"
+      },
+      "vm_stegviertel": {
+        "ebbe": "vm_stege_ebbe",
+        "flut": "vm_stege_flut"
+      },
+      "vm_schlickgassen": "vm_schlick",
+      "vm_oberstrasse": {
+        "tag": "vm_oberstrasse_tag",
+        "nacht": "vm_oberstrasse_nacht"
+      },
+      "vm_wrackfeld": "vm_wrackfeld",
+      "vm_leuchtbank": {
+        "ebbe": "vm_leuchtbank_ebbe",
+        "flut": "vm_leuchtbank_flut"
+      },
+      "vm_registerkeller": "vm_registerkeller",
+      "vm_grenzzaun": "hg_grenzbezirk"
+    },
+    "kampf": {
+      "varrowmouth": "vm_kampf",
+      "wrackmutter": "vm_boss_wrackmutter",
+      "leuchtfeuerwaechter": "vm_boss_leuchtfeuer",
+      "pegelherrin": "vm_boss_pegelherrin_1",
+      "pegelherrin_register": "vm_boss_pegelherrin_2",
+      "hg_grenzwaechter": "hg_grenzwaechter",
+      "hg_heiligenwaechter": "s4r_waechter"
+    },
+    "ereignisse": {
+      "vm_ankunft": "vm_ankunft",
+      "vm_gezeitenwechsel": "vm_gezeitenwechsel",
+      "vm_kielraum": "vm_kielraum",
+      "vm_pegelrat": "vm_pegelrat",
+      "hoch_2": "hg_grenzbezirk",
+      "hoch_1": "finale_register",
+      "hg_aufstieg_2": "hg_aufstieg_2",
+      "finale_aufstieg_1": "finale_aufstieg_1",
+      "finale_verzicht": "finale_verzicht",
+      "abspann_k6": "abspann_k6"
+    }
+  }
+}

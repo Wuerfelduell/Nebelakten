@@ -1,0 +1,1480 @@
+{
+  "id": "katakomben",
+  "name": "Katakomben unter St. Ebba",
+  "tiles": "g_katakomben",
+  "danger": 2,
+  "ambient": {
+    "night": 0.86,
+    "fog": 0.12
+  },
+  "spawns": {
+    "default": [
+      6,
+      5
+    ]
+  },
+  "lights": [
+    {
+      "tile": [
+        46,
+        33
+      ],
+      "radius": 60,
+      "intensity": 0.6,
+      "color": "#c05050",
+      "glow": 0.3,
+      "flicker": 0.15
+    },
+    {
+      "tile": [
+        45,
+        13
+      ],
+      "radius": 40,
+      "intensity": 0.6,
+      "color": "#6fe0d0",
+      "glow": 0.35,
+      "flicker": 0.25
+    }
+  ],
+  "rows": [
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIssssssIIKssssssIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIssrsBsIIssrsrssIIIIKsssssIIIIIIIIIIIIII",
+    "IIKssssssIIIIsssBrssssssssssIIIIssrrssIIIssssssIIIII",
+    "IIsBsssssIIIIssssssssssssssssssssssrssIIIssssssIIIII",
+    "IIsssssssssIIsssssKIIsssBsssssssssrrsssIIssssssIIIII",
+    "IIsrsssrsssssssssIIIIsssssssIIIIsssssKsssssssssIIIII",
+    "IIssssssKsssssssIIIIIsssssssIIIIIIIsssssssssssKIIIII",
+    "IIIIsssIIIIIIIIIIIIIIIIIssIIIIIIIIIssIIIIIIsssIIIIII",
+    "IIIIsssIIIIIIIIIIIIIIIIIssssIIIIIIIssIIIIIIIssIIIIII",
+    "IKssssssIIIssssssssIIIIIssssIIIIKsssssIIIIIIssIIIIII",
+    "IssssssssssssssssssIIIIIIIsssIIIssssrsIIIIIIssIIIIII",
+    "IsrssrrssssssssssssIIKsssssssIIIsrssssIIIKsssssssIII",
+    "IsssssssIIIsssssssssssssssssIIIIssssssIIIssssssssIII",
+    "IssssssKIIIsssssssssssssssssssssssssrsIIIssssssssIII",
+    "IIIsssIIIIIssssssssIIssssssssssssssssKIIIssssssssIII",
+    "IIIsssIIIIIsssssssKIIsssssKIIIIIsssIIIIIIsssssssKIII",
+    "IIIssIIIIIIIIIIsssIIIIIsssIIIIIIIIIIIIIIIIIIIssIIIII",
+    "IIIssIIIIIIIIIIIssIIIIIIssIIIIIIIIIIIIIIIIIIIssIIIII",
+    "IIsssIIIIIIKsssssssIIIIKsssssIIIIIIIIIIIIKsssssssIII",
+    "IIsssIIIIIIssssssssIIIsssssssIIKsssssssIIsGsGsGssIII",
+    "IssssssssIIsssssssssssssssBssIIssssssssIIssssssssIII",
+    "IssssssssIIssssssssssssssssssssssssssssssssssssssIII",
+    "IssssssssssssssssssssIIssssssssssssssssssssssssssIII",
+    "IssssssssssssssssssssIIssrBsssIssssssssIssGsGsGssIII",
+    "IsssssssKIIsssssssKIIIIssssssIIIIIIIIIIIIssssssssIII",
+    "IIIIIssIIIIIIIIIIIIIIIIIIIIssIIIIIIIIIIIIIIIIsssIIII",
+    "IIIIIssIIIIIIIIIIIIIIIIIIIIssIIIIIIIIIIIIIIIIsssIIII",
+    "IIKssssssIIIIIIIIIIIIIIIIIIssIIIIIIIIIIIIKssssssIIII",
+    "IIsGsGsGsIIIIIIIIIIIIIIKsssssIIKsssssssIIsssssssIIII",
+    "IIsssssssIIKssssssIIIIIssrrssIIsGsGsGssIIssssrssIIII",
+    "IIssssssssssssssssIIIIIssBsssIIssssssssIIssssBssIIII",
+    "IIssssssssssssssssIIIIIssssssIIssssssssssssrssssIIII",
+    "IIsGsGsGsIIsssssssIIIIIsssssKIIsGsGsGsssssssrsssIIII",
+    "IIsssssssIIsssssssIIIIIIIIIIIIIsssssssKIIsssssssIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"
+  ],
+  "interactables": [
+    {
+      "id": "exit",
+      "kind": "travel",
+      "tile": [
+        5,
+        5
+      ],
+      "prompt": "Hinauf zur Ruine (Stadtkarte)",
+      "marker": false,
+      "reach": 20
+    },
+    {
+      "id": "warning",
+      "kind": "read",
+      "tile": [
+        6,
+        4
+      ],
+      "sprite": "warnpfahl_katakomben",
+      "prompt": "Kreidezeichen lesen",
+      "marker": false,
+      "title": "Kreidezeichen",
+      "text": "Am Torbogen stehen Striche, wie ein Kalender. Daneben in Küster Anselms Schrift: „Wer hier unten Kerzen sieht, die er nicht angezündet hat, soll umkehren.“\n\nDie letzte Zeile ist verwischt.",
+      "done_flag": "read_warn_katakomben"
+    },
+    {
+      "id": "cache_1",
+      "kind": "loot",
+      "tile": [
+        43,
+        5
+      ],
+      "table": "katakomben_cache",
+      "container": "kiste",
+      "prompt": "Durchsuchen"
+    },
+    {
+      "id": "cache_2",
+      "kind": "loot",
+      "tile": [
+        14,
+        23
+      ],
+      "table": "katakomben_cache",
+      "container": "beutel",
+      "prompt": "Durchsuchen"
+    },
+    {
+      "id": "cache_3",
+      "kind": "loot",
+      "tile": [
+        46,
+        14
+      ],
+      "table": "katakomben_cache",
+      "container": "beutel",
+      "prompt": "Durchsuchen"
+    },
+    {
+      "id": "treasure",
+      "kind": "loot",
+      "tile": [
+        46,
+        31
+      ],
+      "table": "katakomben_schatz",
+      "container": "truhe",
+      "prompt": "Truhe öffnen",
+      "done_flag": "looted_katakomben_schatz",
+      "lock": {
+        "pick": true,
+        "text": "Die Truhe ist mit einem schweren Vorhängeschloss gesichert. Ohne Werkzeug oder geübte Finger bleibt sie zu.",
+        "footer": ""
+      }
+    },
+    {
+      "id": "schrein",
+      "kind": "loot",
+      "tile": [
+        45,
+        13
+      ],
+      "table": "katakomben_schrein",
+      "container": "okkulter_schrein",
+      "prompt": "Schrein öffnen",
+      "done_flag": "looted_katakomben_schrein",
+      "lock": {
+        "requires_items": [
+          "ossuarschluessel"
+        ],
+        "text": "Ein Schrein aus vergilbten Knochen, verschlossen mit einem Schloss in Form eines Schädels. Das Schlüsselloch ist ein leeres Auge.",
+        "footer": "Wer hütet hier unten den Schlüssel?"
+      },
+      "effects": {
+        "takes_items": {
+          "ossuarschluessel": 1
+        }
+      }
+    }
+  ],
+  "roamers": [
+    {
+      "encounter": "knochenwurm",
+      "tile": [
+        45,
+        5
+      ]
+    },
+    {
+      "encounter": "kerzenfresser",
+      "tile": [
+        32,
+        23
+      ]
+    },
+    {
+      "encounter": "schaedelschwarm",
+      "tile": [
+        33,
+        22
+      ]
+    },
+    {
+      "encounter": "knochenwurm",
+      "tile": [
+        34,
+        14
+      ]
+    },
+    {
+      "encounter": "kerzenfresser",
+      "tile": [
+        12,
+        23
+      ]
+    },
+    {
+      "encounter": "schaedelschwarm",
+      "tile": [
+        14,
+        24
+      ]
+    },
+    {
+      "encounter": "knochenwurm",
+      "tile": [
+        37,
+        6
+      ]
+    },
+    {
+      "encounter": "kerzenfresser",
+      "tile": [
+        45,
+        15
+      ]
+    },
+    {
+      "encounter": "schaedelschwarm",
+      "tile": [
+        44,
+        14
+      ]
+    },
+    {
+      "encounter": "knochenwurm",
+      "tile": [
+        16,
+        32
+      ]
+    },
+    {
+      "encounter": "kerzenfresser",
+      "tile": [
+        14,
+        14
+      ]
+    },
+    {
+      "encounter": "schaedelschwarm",
+      "tile": [
+        14,
+        12
+      ]
+    },
+    {
+      "encounter": "knochenwurm",
+      "tile": [
+        25,
+        13
+      ]
+    },
+    {
+      "encounter": "kerzenfresser",
+      "tile": [
+        26,
+        14
+      ]
+    },
+    {
+      "encounter": "schaedelschwarm",
+      "tile": [
+        46,
+        28
+      ]
+    },
+    {
+      "encounter": "ossuarwaechter",
+      "tile": [
+        46,
+        33
+      ],
+      "boss": true
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "g_rast_campfire",
+      "tile": [
+        9,
+        7
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        10,
+        6,
+        0,
+        -3
+      ],
+      "light": {
+        "dy": -6,
+        "radius": 56,
+        "intensity": 0.9,
+        "color": "#ff9040",
+        "flicker": 0.35
+      }
+    },
+    {
+      "sprite": "g_rast_bedroll",
+      "tile": [
+        10,
+        7
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        17,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        25,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        26,
+        19
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        47,
+        19
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        12,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        27,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        40,
+        32
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        44,
+        28
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        35,
+        2
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_sarcophagus",
+      "tile": [
+        44,
+        19
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        14,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_pillar",
+      "tile": [
+        39,
+        6
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_pillar",
+      "tile": [
+        33,
+        20
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_pillar",
+      "tile": [
+        18,
+        19
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_pillar",
+      "tile": [
+        31,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_pillar",
+      "tile": [
+        11,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_pillar",
+      "tile": [
+        36,
+        29
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        12,
+        6,
+        0,
+        -3
+      ]
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        28,
+        4
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        4,
+        28
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        2,
+        19
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        15,
+        30
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        20,
+        13
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        15,
+        1
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        3,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        30,
+        22
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        22,
+        20
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        8,
+        28
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        37,
+        20
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        14,
+        19
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        32,
+        29
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_candelabra",
+      "tile": [
+        10,
+        31
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        8,
+        4,
+        0,
+        -2
+      ],
+      "light": {
+        "dy": -20,
+        "radius": 40,
+        "intensity": 0.7,
+        "color": "#ffc070",
+        "flicker": 0.25
+      }
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        5,
+        21
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        29,
+        14
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        14,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        37,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        33,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        25,
+        29
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        20,
+        3
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_chain",
+      "tile": [
+        9,
+        23
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_web",
+      "tile": [
+        42,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_web",
+      "tile": [
+        40,
+        22
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_web",
+      "tile": [
+        7,
+        10
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_web",
+      "tile": [
+        23,
+        12
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_web",
+      "tile": [
+        46,
+        3
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "g_katakomben_props_angel",
+      "tile": [
+        3,
+        15
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_angel",
+      "tile": [
+        17,
+        16
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_angel",
+      "tile": [
+        27,
+        32
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_angel",
+      "tile": [
+        23,
+        15
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_angel",
+      "tile": [
+        25,
+        25
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_offering",
+      "tile": [
+        46,
+        25
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_offering",
+      "tile": [
+        5,
+        34
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_offering",
+      "tile": [
+        27,
+        22
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_offering",
+      "tile": [
+        7,
+        31
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    },
+    {
+      "sprite": "g_katakomben_props_offering",
+      "tile": [
+        3,
+        25
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "alpha": 1,
+      "depth": 5
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "batch": "ep-oberhaupt-sq_moor",
+  "character": "Moorälteste",
+  "branch": "art/ep-oberhaupt-sq_moor",
+  "base": "main",
+  "styleBlock": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.",
+  "subject": "An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human.",
+  "final_method": "Model-authored native-pixel Pillow drawing, each frame built separately at 96x96; independent native 32x32 bust. No template tracing and no scaling of final game frames.",
+  "imagegen_attempts": {
+    "prompt_argument": null,
+    "verified_generation_ids": [],
+    "used_as_final_pixels": false,
+    "reason": "Generated sheets did not meet the exact alpha/raster/row contract; they were not substituted for game-ready files."
+  },
+  "references": [
+    "public/sprites/battle/hg_battle_sq_moor.png",
+    "public/sprites/battle/enemy_ez_torfmutter.png"
+  ],
+  "specification_prompts": [
+    {
+      "frame": 0,
+      "animation": "idle",
+      "column": 0,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, idle, displayed frame 1 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Dignified breathing; 1 px chest movement, feet anchored. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 1,
+      "animation": "idle",
+      "column": 1,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, idle, displayed frame 2 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Dignified breathing; 1 px chest movement, feet anchored. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 2,
+      "animation": "idle",
+      "column": 2,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, idle, displayed frame 3 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Dignified breathing; 1 px chest movement, feet anchored. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 3,
+      "animation": "idle",
+      "column": 3,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, idle, displayed frame 4 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Dignified breathing; 1 px chest movement, feet anchored. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 4,
+      "animation": "idle",
+      "column": 4,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, idle, displayed frame 5 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Dignified breathing; 1 px chest movement, feet anchored. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 5,
+      "animation": "idle",
+      "column": 5,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, idle, displayed frame 6 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Dignified breathing; 1 px chest movement, feet anchored. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 6,
+      "animation": "attack1",
+      "column": 0,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack1, displayed frame 1 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Melee anticipation, displayed frames 3 and 4 are the exact same wind-up pose; leftward strike and recovery. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 7,
+      "animation": "attack1",
+      "column": 1,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack1, displayed frame 2 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Melee anticipation, displayed frames 3 and 4 are the exact same wind-up pose; leftward strike and recovery. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 8,
+      "animation": "attack1",
+      "column": 2,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack1, displayed frame 3 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Melee anticipation, displayed frames 3 and 4 are the exact same wind-up pose; leftward strike and recovery. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 9,
+      "animation": "attack1",
+      "column": 3,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack1, displayed frame 4 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Melee anticipation, displayed frames 3 and 4 are the exact same wind-up pose; leftward strike and recovery. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 10,
+      "animation": "attack1",
+      "column": 4,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack1, displayed frame 5 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Melee anticipation, displayed frames 3 and 4 are the exact same wind-up pose; leftward strike and recovery. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 11,
+      "animation": "attack1",
+      "column": 5,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack1, displayed frame 6 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Melee anticipation, displayed frames 3 and 4 are the exact same wind-up pose; leftward strike and recovery. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 12,
+      "animation": "attack2",
+      "column": 0,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack2, displayed frame 1 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Ranged attack towards the left, projectile stops short of the cell boundary. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 13,
+      "animation": "attack2",
+      "column": 1,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack2, displayed frame 2 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Ranged attack towards the left, projectile stops short of the cell boundary. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 14,
+      "animation": "attack2",
+      "column": 2,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack2, displayed frame 3 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Ranged attack towards the left, projectile stops short of the cell boundary. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 15,
+      "animation": "attack2",
+      "column": 3,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack2, displayed frame 4 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Ranged attack towards the left, projectile stops short of the cell boundary. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 16,
+      "animation": "attack2",
+      "column": 4,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack2, displayed frame 5 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Ranged attack towards the left, projectile stops short of the cell boundary. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 17,
+      "animation": "attack2",
+      "column": 5,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, attack2, displayed frame 6 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Ranged attack towards the left, projectile stops short of the cell boundary. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 18,
+      "animation": "special",
+      "column": 0,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, special, displayed frame 1 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Profession-specific strongest ability; the person remains human and earthly. Shaded roots break out of the ground, without turning the woman into a creature. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 19,
+      "animation": "special",
+      "column": 1,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, special, displayed frame 2 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Profession-specific strongest ability; the person remains human and earthly. Shaded roots break out of the ground, without turning the woman into a creature. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 20,
+      "animation": "special",
+      "column": 2,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, special, displayed frame 3 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Profession-specific strongest ability; the person remains human and earthly. Shaded roots break out of the ground, without turning the woman into a creature. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 21,
+      "animation": "special",
+      "column": 3,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, special, displayed frame 4 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Profession-specific strongest ability; the person remains human and earthly. Shaded roots break out of the ground, without turning the woman into a creature. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 22,
+      "animation": "special",
+      "column": 4,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, special, displayed frame 5 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Profession-specific strongest ability; the person remains human and earthly. Shaded roots break out of the ground, without turning the woman into a creature. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 23,
+      "animation": "special",
+      "column": 5,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, special, displayed frame 6 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Profession-specific strongest ability; the person remains human and earthly. Shaded roots break out of the ground, without turning the woman into a creature. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 24,
+      "animation": "hurt",
+      "column": 0,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, hurt, displayed frame 1 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Recoil backwards and recover, no blood. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 25,
+      "animation": "hurt",
+      "column": 1,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, hurt, displayed frame 2 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Recoil backwards and recover, no blood. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 26,
+      "animation": "hurt",
+      "column": 2,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, hurt, displayed frame 3 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Recoil backwards and recover, no blood. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 27,
+      "animation": "hurt",
+      "column": 3,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, hurt, displayed frame 4 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Recoil backwards and recover, no blood. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 28,
+      "animation": "hurt",
+      "column": 4,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, hurt, displayed frame 5 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Recoil backwards and recover, no blood. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 29,
+      "animation": "hurt",
+      "column": 5,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, hurt, displayed frame 6 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Recoil backwards and recover, no blood. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 30,
+      "animation": "defeated",
+      "column": 0,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, defeated, displayed frame 1 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Descend gradually onto the knees. Last frame remains alive and kneeling, never a corpse. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 31,
+      "animation": "defeated",
+      "column": 1,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, defeated, displayed frame 2 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Descend gradually onto the knees. Last frame remains alive and kneeling, never a corpse. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 32,
+      "animation": "defeated",
+      "column": 2,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, defeated, displayed frame 3 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Descend gradually onto the knees. Last frame remains alive and kneeling, never a corpse. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 33,
+      "animation": "defeated",
+      "column": 3,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, defeated, displayed frame 4 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Descend gradually onto the knees. Last frame remains alive and kneeling, never a corpse. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 34,
+      "animation": "defeated",
+      "column": 4,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, defeated, displayed frame 5 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Descend gradually onto the knees. Last frame remains alive and kneeling, never a corpse. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    },
+    {
+      "frame": 35,
+      "animation": "defeated",
+      "column": 5,
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Single 96x96 battle sprite frame, defeated, displayed frame 6 of 6. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human. Descend gradually onto the knees. Last frame remains alive and kneeling, never a corpse. Facing LEFT. Transparent one-pixel border. Approximate human boss height 86 pixels.",
+      "role": "native drawing specification; not claimed to be an individually submitted imagegen call"
+    }
+  ],
+  "icon_specification": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Native 32x32 head-and-shoulders bust, facing LEFT. An old human woman in a coat built of peat layers, cotton grass in her hair, muddy feet, and a gnarled root staff; still unmistakably human.",
+  "semantic_notes": {
+    "special": "Shaded roots break out of the ground, without turning the woman into a creature.",
+    "defeated": "kneeling, alive",
+    "sequence": 3,
+    "species": "human",
+    "facing": "left",
+    "feet_baseline_y": 92
+  }
+}

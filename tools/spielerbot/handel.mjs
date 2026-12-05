@@ -1,0 +1,312 @@
+import { setTimeout as warte } from 'node:timers/promises';
+import { waehleKnopf } from './fenster.mjs';
+
+function vorratsart(z) {
+  if (/^Ruhetee$/iu.test(z.name)) return 'Ruhetee';
+  if (/heiltrank|heiltonikum/iu.test(z.name)
+    || /tonikum|heiltrunk/iu.test(z.name) && /heil|leben|lebenspunkte/iu.test(z.beschreibung)) return 'Heiltrank';
+  return null;
+}
+const haendler = /händl|handel|apothek|kräuterfrau|pfandleih|waffenschmied|kaufmann|kauffrau|waffenladen|krämer|verkäufer/iu;
+const markt = /markt|apotheke|warenhaus|basar|handelsplatz/iu;
+const ladenOeffnen = /\b(?:handeln|kaufen|einkaufen)\b|(?:was|waren|sortiment|angebot).*(?:zeig|verkauf|anschau|hast|ansehen)|(?:zeig|kauf|verkauf|an(?:sehen|schauen)).*(?:ware|angebot|sortiment)|zum laden/i;
+const boss = /\b(wren|starling|kapitelboss|gebietsboss|boss|bosskampf|endgegner|endkampf|finale|duell|oberhaupt)\b|herausfordern|(?:den|die) .+ stellen\b/iu;
+const kurz = s => s.replace(/\s+/gu, ' ').trim();
+
+async function taste(page, key) {
+  await page.keyboard.down(key);
+  try { await warte(45); } finally { await page.keyboard.up(key); }
+  await warte(110);
+}
+
+// Pro Seite nur den Ausschnitt der scrollbaren Warenliste lesen. Der
+// Preis trägt dieselbe Ziffer, die ein Spieler über die Tastatur eingibt.
+function auslage() {
+  const panel = document.querySelector('#ui .layer > .panel');
+  if (!panel?.checkVisibility()) return null;
+  const liste = panel.querySelector('.shoplist, ul.items');
+  if (!liste || !liste.checkVisibility()) return null;
+  const rahmen = liste.getBoundingClientRect();
+  const sichtbar = el => {
+    if (!el?.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    const r = el.getBoundingClientRect();
+    return r.bottom > Math.max(0, rahmen.top) && r.top < Math.min(innerHeight, rahmen.bottom);
+  };
+  const zeilen = [];
+  for (const li of liste.querySelectorAll('li.item')) {
+    const kopf = li.querySelector('strong');
+    if (!sichtbar(kopf)) continue;
+    const name = kopf.innerText.trim();
+    const knopf = [...li.querySelectorAll('button')].find(k => sichtbar(k) && (k.matches('.pricetag') || k.innerText.trim() === 'Ausrüsten'));
+    const bestandsschild = [...li.querySelectorAll('span.muted')].find(t => /^\(hast\s/.test(t.innerText));
+    const stapel = kopf.nextSibling?.nodeType === Node.TEXT_NODE ? kopf.nextSibling.textContent.match(/×\s*(\d+)/) : null;
+    const bestand = liste.matches('.shoplist')
+      ? !bestandsschild ? 0 : sichtbar(bestandsschild) ? Number(bestandsschild.innerText.match(/\d+/)?.[0]) : null
+      : Number(stapel?.[1] ?? 1);
+    const desc = li.querySelector('.desc');
+    const besser = [...li.querySelectorAll('.vergleich .cmp.gut')].find(z => sichtbar(z) && /^Angriff\s/i.test(z.innerText.trim()));
+    const waffenwert = [...li.querySelectorAll('.offerinfo .note')].some(z => sichtbar(z) && /^Angriff\s+\d+/i.test(z.innerText.trim()));
+    const nachteil = [...li.querySelectorAll('.vergleich .cmp.schlecht')].some(sichtbar);
+    const angriff = waffenwert && !nachteil && besser?.innerText.match(/Angriff\s+(\d+)\s*\(\s*vorher\s+(\d+)\s*\)/i);
+    const preis = knopf?.innerText.match(/(\d+)\s*Sch\./i);
+    zeilen.push({
+      name, bestand, beschreibung: sichtbar(desc) ? desc.innerText.trim() : '', preis: preis ? Number(preis[1]) : null,
+      kraft: angriff && Number(angriff[1]) > Number(angriff[2]) ? Number(angriff[1]) : 0,
+      taste: knopf?.querySelector('.key')?.innerText.trim(), knopf: knopf?.innerText,
+      aktiv: !!knopf && !knopf.disabled, fokus: !!knopf && (knopf.matches('.pad-sel') || document.activeElement === knopf),
+      ausgeruestet: /ausgerüstet/iu.test(li.innerText),
+    });
+  }
+  return {
+    laden: liste.matches('.shoplist'), verkauf: panel.querySelector('.tabs .sel')?.innerText.trim() === 'Verkaufen',
+    titel: panel.querySelector('h3')?.innerText.trim(), geld: Number(panel.querySelector('.purse')?.innerText.match(/(\d+)\s+Schilling/u)?.[1] ?? 0),
+    feedback: panel.querySelector('.feedback')?.innerText.trim(), zeilen,
+    oben: liste.scrollTop <= 1, unten: liste.scrollTop + liste.clientHeight >= liste.scrollHeight - 2,
+  };
+}
+
+async function suche(page, pruefe) {
+  // Das Spiel setzt die Scrolldistanz für Bild↑/Bild↓ selbst.
+  let s = await page.evaluate(auslage);
+  if (!s) return null;
+  for (let i = 0; !s.oben && i < 30; i++) {
+    await taste(page, 'PageUp');
+    s = await page.evaluate(auslage);
+    if (!s) return null;
+  }
+  const bekannt = new Set();
+  for (let i = 0; i < 40; i++) {
+    const treffer = s.zeilen.find(pruefe);
+    if (treffer) return treffer;
+    const ausschnitt = s.zeilen.map(z => z.name).join('|');
+    if (s.unten || bekannt.has(ausschnitt)) return null;
+    bekannt.add(ausschnitt);
+    await taste(page, 'PageDown');
+    s = await page.evaluate(auslage);
+    if (!s) return null;
+  }
+  return null;
+}
+
+async function auswaehlen(page, ziel) {
+  if (ziel.taste && /^[1-9]$/.test(ziel.taste)) { await taste(page, ziel.taste); return true; }
+  for (let i = 0; i < 100; i++) {
+    const s = await page.evaluate(auslage);
+    if (!s) break;
+    if (s.zeilen.some(z => z.name === ziel.name && z.aktiv && z.fokus)) {
+      await taste(page, 'Enter');
+      return true;
+    }
+    await taste(page, 'ArrowDown');
+  }
+  return false;
+}
+
+async function einkaufen(page, bericht, vorhaben) {
+  let s = await page.evaluate(auslage);
+  if (s.verkauf) { await taste(page, 'v'); s = await page.evaluate(auslage); }
+  if (!s?.laden || s.verkauf) return {};
+  const titel = s.titel;
+  let waffe = null;
+  // Jede Transaktion wird an Geldstand und sichtbarer Warenzeile nachgeprüft.
+  for (let i = 0; i < 21; i++) {
+    let ziel = null;
+    if (vorhaben) ziel = await suche(page, z => {
+      const art = vorratsart(z);
+      return art && z.aktiv && z.preis > 0 && z.preis <= s.geld && Number.isInteger(z.bestand)
+        && Math.max(z.bestand, vorhaben.bestand[art] ?? 0) < 10;
+    });
+    const versorgt = !vorhaben || Object.values(vorhaben.bestand).every(n => n >= 10);
+    if (!ziel && !waffe && versorgt) ziel = await suche(page, z => z.aktiv && z.preis > 0 && z.preis <= s.geld && z.kraft > 0 && z.bestand === 0);
+    if (!ziel || !await auswaehlen(page, ziel)) break;
+    const neu = await page.evaluate(auslage);
+    if (!neu?.laden || s.geld - neu.geld !== ziel.preis) break;
+    bericht.kaeufe.push({ haendler: titel, ware: ziel.name, schilling: ziel.preis, vorher: ziel.bestand,
+      rueckmeldung: neu.feedback, restgeld: neu.geld });
+    const art = vorratsart(ziel);
+    if (vorhaben && art) vorhaben.bestand[art] = Math.max(vorhaben.bestand[art] ?? 0, ziel.bestand) + 1;
+    if (ziel.kraft) waffe = ziel.name;
+    s = neu;
+  }
+  const stand = {};
+  for (const name of ['Heiltrank', 'Ruhetee']) {
+    const ware = await suche(page, z => vorratsart(z) === name && Number.isInteger(z.bestand));
+    if (ware) stand[name] = Math.max(vorhaben?.bestand[name] ?? 0, ware.bestand);
+  }
+  await taste(page, 'Escape');
+  return { waffe, stand, titel, restgeld: s.geld };
+}
+
+export function neuerHandelsSpieler() {
+  const bericht = { kaeufe: [], vorBossen: [] };
+  const laeden = new Map(), maerkte = new Set(), ausgaenge = new Map(), wege = new Map(), bedient = new Set(), vorbereitet = new Set();
+  let ort = '', person = null, vorhaben = null, ausruesten = '', inventarOffen = false;
+  const ortsname = text => kurz(text).split(/\s*·\s*Gefahr/i)[0].toLowerCase();
+  const punktname = p => p.prompt || p.name;
+  const ladenKey = p => p.karte + '/' + p.name;
+  function merkeLaden(p) {
+    if (p?.karte && p.name) laeden.set(ladenKey(p), { ...p, belegt: !!(p.belegt || laeden.get(ladenKey(p))?.belegt) });
+  }
+  function anbieter() {
+    return [...laeden.values()].filter(p => !vorhaben.versucht.has(ladenKey(p)))
+      .sort((a, b) => Number(b.karte === ort) - Number(a.karte === ort) || Number(!!b.belegt) - Number(!!a.belegt))[0];
+  }
+  function beende(grund) {
+    bericht.vorBossen.push({ wegweiser: vorhaben.ziel, einkaufsort: ort, grund, bestand: { ...vorhaben.bestand } });
+    vorhaben = null;
+  }
+  function route(nach) {
+    // Die Wege entstehen nur aus zuvor tatsächlich durchquerten Türen.
+    const wartend = [{ von: ort, erster: null }], gesehen = new Set([ort]);
+    while (wartend.length) {
+      const { von, erster } = wartend.shift();
+      if (von === nach) return erster;
+      if (ausgaenge.has(von) && von !== ort) return erster;
+      for (const [ziel, p] of wege.get(von) ?? []) if (!gesehen.has(ziel)) {
+        gesehen.add(ziel);
+        wartend.push({ von: ziel, erster: erster ?? p });
+      }
+    }
+    return ausgaenge.get(ort);
+  }
+  return {
+    bericht,
+    async schritt(page, s, welt, nav, ziel) {
+      const kontakt = nav.letzterKontakt;
+      if (welt) {
+        if (ort && ort !== welt.karte && kontakt?.karte === ort && kontakt.art === 'door') {
+          if (!wege.has(ort)) wege.set(ort, new Map());
+          wege.get(ort).set(welt.karte, kontakt);
+        }
+        ort = welt.karte;
+        for (const p of welt.ziele) {
+          if (p.art === 'travel' || /stadtkarte/i.test(p.prompt)) ausgaenge.set(ort, { ...p, karte: ort });
+          if (haendler.test(p.beschriftung || p.name)) {
+            const laden = { ...p, karte: ort };
+            if (!laeden.has(ladenKey(laden))) merkeLaden(laden);
+          }
+        }
+      }
+      if (s.art === 'dialog' && kontakt?.karte === ort) {
+        person = { ...kontakt, name: s.name || kontakt.name };
+        const angebot = s.knoepfe.find(b => b.wahl && !b.gesperrt && ladenOeffnen.test(b.text));
+        if (angebot || haendler.test(s.sprecher)) merkeLaden({ ...person, belegt: !!angebot });
+        if (angebot && (vorhaben || !bedient.has(ladenKey(person))) && /^[1-9]$/.test(angebot.taste)) {
+          bedient.add(ladenKey(person));
+          await taste(page, angebot.taste);
+          return 'Waren ansehen bei ' + person.name;
+        }
+        if (vorhaben?.laden && vorhaben.laden.karte === ort && !angebot &&
+          (vorhaben.laden.name === person.name || Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20)) {
+          vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null;
+        }
+      }
+      if ((s.art === 'handel' || s.art === 'buch') && (await page.evaluate(auslage))?.laden) {
+        const kauf = await einkaufen(page, bericht, vorhaben);
+        ausruesten ||= kauf.waffe ?? '';
+        if (person?.karte === ort) { merkeLaden({ ...person, belegt: true }); bedient.add(ladenKey(person)); }
+        if (vorhaben) {
+          if (vorhaben.laden) vorhaben.versucht.add(ladenKey(vorhaben.laden));
+          if (person) vorhaben.versucht.add(ladenKey(person));
+          Object.assign(vorhaben.bestand, kauf.stand);
+          vorhaben.laden = null;
+          if (kauf.restgeld <= 0) vorhaben.grund = 'Alle verfügbaren Schilling ausgegeben.';
+          if (['Heiltrank','Ruhetee'].every(n => vorhaben.bestand[n] >= 10)) vorhaben.grund = 'Mindestens zehn Heiltränke und zehn Ruhetee bestätigt.';
+          if (vorhaben.grund) vorhaben.rueckweg = true;
+        }
+        return 'Waren und Kasse geprüft bei ' + (kauf.titel ?? ort);
+      }
+      if (ausruesten && welt && !inventarOffen) {
+        inventarOffen = true;
+        await taste(page, 'i');
+        return 'Inventar für ' + ausruesten + ' öffnen';
+      }
+      if (ausruesten && inventarOffen && s.art === 'buch') {
+        const name = ausruesten;
+        const passend = z => z.name === name && (z.ausgeruestet || z.knopf?.trim() === 'Ausrüsten');
+        let waffe = await suche(page, passend);
+        if (!waffe) {
+          const reiter = s.knoepfe.find(b => b.kategorie && !b.gesperrt && /waffen|^alle\b/i.test(b.text));
+          if (reiter && await waehleKnopf(page, reiter)) waffe = await suche(page, passend);
+        }
+        if (waffe?.aktiv && !waffe.ausgeruestet) await auswaehlen(page, waffe);
+        const belegt = await suche(page, z => z.name === name && z.ausgeruestet);
+        await taste(page, 'Escape');
+        const eintrag = bericht.kaeufe.findLast(k => k.ware === name);
+        if (eintrag) eintrag.ausgeruestet = !!belegt;
+        ausruesten = ''; inventarOffen = false;
+        return name + (belegt ? ' ausgerüstet' : ' im Inventar nicht als ausgerüstet bestätigt');
+      }
+      if (s.art === 'karte') {
+        if (kontakt?.karte === ort) ausgaenge.set(ort, kontakt);
+        for (const b of s.knoepfe.filter(b => b.reiseziel && !b.gesperrt && markt.test(b.text))) {
+          maerkte.add(kurz(b.text).replace(/^\d+\s*/, '').replace(/\s+(?:Ziel|hier)\b.*/iu, ''));
+        }
+      }
+      if (!vorhaben && welt && boss.test(ziel) && !vorbereitet.has(ziel)) {
+        vorbereitet.add(ziel);
+        vorhaben = { ziel, zurueck: ort, schritte: 0, bestand: { Heiltrank: null, Ruhetee: null }, versucht: new Set(),
+          rueckweg: false, mittellos: welt.geld === 0 };
+        await taste(page, 'i');
+        vorhaben.inventar = true;
+        return 'Vor dem Boss die Vorräte im Inventar zählen';
+      }
+      if (!vorhaben) return null;
+      if (vorhaben.inventar && s.art === 'buch') {
+        const alle = s.knoepfe.find(b => b.kategorie && !b.gesperrt && /^alle\b/i.test(b.text));
+        if (alle?.aktiv || (alle && await waehleKnopf(page, alle))) {
+          const stapel = new Map();
+          await suche(page, z => {
+            const art = vorratsart(z);
+            if (art) stapel.set(z.name, { art, n: z.bestand });
+            return false;
+          });
+          if ((await page.evaluate(auslage))?.unten) {
+            for (const art of ['Heiltrank','Ruhetee']) vorhaben.bestand[art] = [...stapel.values()]
+              .filter(e => e.art === art).reduce((summe, e) => summe + e.n, 0);
+          }
+        }
+        vorhaben.inventar = false;
+        const voll = Object.values(vorhaben.bestand).every(n => n >= 10);
+        vorhaben.rueckweg = voll || vorhaben.mittellos;
+        if (voll) vorhaben.grund = 'Beide Vorräte waren schon im Inventar vollständig.';
+        else if (vorhaben.mittellos) vorhaben.grund = 'Das HUD zeigt null Schilling für den Einkauf.';
+        await taste(page, 'Escape');
+        return 'Inventar geprüft, Vorräte im Einkaufsbericht vermerkt';
+      }
+      if (vorhaben.laden?.markt && ortsname(ort) === ortsname(vorhaben.laden.karte) && welt) {
+        const befragt = welt.ziele.find(p => p.art === 'npc' && !vorhaben.versucht.has(ladenKey({ ...p, karte: ort })));
+        if (befragt) vorhaben.laden = { ...befragt, karte: ort };
+        else { vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null; }
+      }
+      if (!vorhaben.laden && !vorhaben.rueckweg) {
+        vorhaben.laden = anbieter() ?? [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
+          .find(p => !vorhaben.versucht.has(ladenKey(p)));
+        if (vorhaben.laden?.markt && ortsname(ort) === ortsname(vorhaben.laden.karte)) return null;
+      }
+      if (!vorhaben.laden) vorhaben.rueckweg = true;
+      if (vorhaben.rueckweg && ort === vorhaben.zurueck) {
+        beende(vorhaben.grund ?? (vorhaben.versucht.size ? 'Erreichbare Angebote für die fehlenden Vorräte ausgeschöpft.'
+          : 'Vor dem Kampf war noch kein erreichbarer Händler bekannt.'));
+        return null;
+      }
+      const nach = vorhaben.rueckweg ? vorhaben.zurueck : vorhaben.laden.karte;
+      if (s.art === 'karte') {
+        const modi = s.knoepfe.filter(b => b.modus && !b.gesperrt);
+        const knopf = modi.find(b => b.taste === '1') ?? s.knoepfe.find(b => b.reiseziel && !b.gesperrt && b.text.toLowerCase().includes(ortsname(nach)));
+        if (knopf && /^[1-9]$/.test(knopf.taste)) { await taste(page, knopf.taste); return 'Kutschenfahrt: ' + knopf.text; }
+        beende('Gewünschter Ort auf der geöffneten Stadtkarte nicht anwählbar: ' + nach);
+        return null;
+      }
+      if (!welt) return null;
+      const p = ort === nach ? vorhaben.laden : route(nach);
+      if (!p || ++vorhaben.schritte > 45) {
+        beende(p ? 'Händlerweg nach 45 Suchschritten aufgegeben.' : 'Kein beobachteter Weg zum Einkauf oder zurück.');
+        return null;
+      }
+      const name = punktname(p);
+      await nav.schritt(name, welt, { wegweiser: false, gemerkt: { name, x: p.x, y: p.y } });
+      return true;
+    },
+  };
+}

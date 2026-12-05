@@ -1,0 +1,883 @@
+{
+  "title": "Nebelakten",
+  "start": {
+    "map": "revier",
+    "spawn": "start",
+    "honor": 15,
+    "quests": [
+      "arrival"
+    ],
+    "hp": 40,
+    "items": {
+      "spazierstock": 1,
+      "verband": 2
+    },
+    "weapon": "spazierstock",
+    "intro_title": "Kettlegate, im Morgengrauen",
+    "intro": "Du bist neu in der Stadt: ein freier Ermittler, den das Polizeirevier Kettlegate anheuert, wenn die Constables nicht weiterwissen. Und in letzter Zeit wissen sie oft nicht weiter.\n\nNoch traut dir hier niemand. Dein Ansehen bei der Polizei entscheidet, welche Akten du lesen darfst und wer mit dir redet. Inspektorin Marlowe hat dich auf Empfehlung eines früheren Kollegen angefordert. Der Rest des Reviers hält dich für einen Scharlatan.\n\nBevor du zu Inspektorin Marlowe darfst, nimmt dich Sergeant Holt zur Übung auf die Matte. Danach meldest du dich in ihrem Büro hinten rechts.",
+    "intro_fall": "Du bist neu in der Stadt: ein freier Ermittler, den das Polizeirevier Kettlegate anheuert, wenn die Constables nicht weiterwissen. Und in letzter Zeit wissen sie oft nicht weiter.\n\nNoch traut dir hier niemand. Dein Ansehen bei der Polizei entscheidet, welche Akten du lesen darfst und wer mit dir redet. Inspektorin Marlowe hat dich auf Empfehlung eines früheren Kollegen angefordert. Der Rest des Reviers hält dich für einen Scharlatan.\n\nInspektorin Marlowe wartet schon in ihrem Büro hinten rechts. Heute Nacht ist ein Lampenanzünder verschwunden."
+  },
+  "ranks": [
+    {
+      "min": 0,
+      "name": "Zivilist",
+      "text": "Das Revier duldet dich gerade so."
+    },
+    {
+      "min": 20,
+      "name": "Hilfsermittler",
+      "text": "Constables zeigen dir Dienstbücher und Berichte."
+    },
+    {
+      "min": 35,
+      "name": "Ermittler",
+      "text": "Das Archiv öffnet seine Unglücksakten. Zeugen nehmen dich ernst."
+    },
+    {
+      "min": 50,
+      "name": "Vertrauter des Reviers",
+      "text": "Versiegelte Akten, vertrauliche Gespräche mit der Inspektorin. Verdächtige knicken schneller ein."
+    },
+    {
+      "min": 70,
+      "name": "Geachteter Ermittler",
+      "text": "Ganz Kettlegate kennt deinen Namen. Marlowe überlässt dir ein eigenes Büro im hinteren Flügel des Reviers, mit Lagerschrank."
+    }
+  ],
+  "travel": [
+    {
+      "map": "revier",
+      "spawn": "default",
+      "name": "Polizeirevier Kettlegate",
+      "desc": "Inspektorin Marlowe, Archiv, Zellen."
+    },
+    {
+      "map": "ashgrove",
+      "spawn": "default",
+      "name": "Ashgrove Lane",
+      "desc": "Gaslaternen am Kanal. Fall 1.",
+      "requires_flags": [
+        "travel_ashgrove"
+      ]
+    },
+    {
+      "map": "ebba",
+      "spawn": "default",
+      "name": "Ruine von St. Ebba",
+      "desc": "Friedhof und abgebrannte Kapelle. Fall 2.",
+      "requires_flags": [
+        "travel_ebba"
+      ]
+    },
+    {
+      "map": "docks",
+      "spawn": "default",
+      "name": "Kanalhafen",
+      "desc": "Lagerhäuser, Kräne, kaltes Wasser. Fall 3.",
+      "requires_flags": [
+        "travel_docks"
+      ]
+    },
+    {
+      "map": "altmarkt",
+      "spawn": "default",
+      "name": "Altmarkt",
+      "desc": "Brunnen, Marktstände, Kapelle. Nebenaufträge.",
+      "requires_flags": [
+        "travel_ashgrove"
+      ]
+    },
+    {
+      "map": "nordtor",
+      "spawn": "default",
+      "name": "Nordtor-Viertel",
+      "desc": "Lumen-Theater, Uhrturm, Schlachthof. Fall 4.",
+      "requires_flags": [
+        "travel_nordtor"
+      ]
+    },
+    {
+      "map": "sternwarte",
+      "spawn": "default",
+      "name": "Sternwarte am Krater",
+      "desc": "Ein Hügel vor der Stadt, ein Teleskop, ein Professor.",
+      "requires_flags": [
+        "travel_sternwarte"
+      ]
+    },
+    {
+      "map": "giesserei",
+      "spawn": "default",
+      "name": "Glockengießerei Brannock",
+      "desc": "Am Kanal, hinter dem Hafen. Nachts glühen die Öfen. Fall 5.",
+      "requires_flags": [
+        "travel_giesserei"
+      ]
+    },
+    {
+      "map": "ballsaal",
+      "spawn": "default",
+      "name": "Villa Ashcombe",
+      "desc": "Ballsaal im Villenviertel. Fall 6.",
+      "requires_flags": [
+        "travel_ballsaal"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "case_01",
+      "title": "Fall 1: Die erloschene Laterne"
+    },
+    {
+      "id": "case_02",
+      "title": "Fall 2: Asche von St. Ebba"
+    },
+    {
+      "id": "case_03",
+      "title": "Fall 3: Der Chor singt woanders"
+    },
+    {
+      "id": "case_04",
+      "title": "Fall 4: Die gestohlenen Stimmen"
+    },
+    {
+      "id": "case_05",
+      "title": "Fall 5: Der Chor in der Glocke"
+    },
+    {
+      "id": "case_06",
+      "title": "Fall 6: Der dreizehnte Gast"
+    },
+    {
+      "id": "case_07",
+      "title": "Fall 7: Ertrunken im Trockenen"
+    },
+    {
+      "id": "case_08",
+      "title": "Fall 8: Die Schlafwandler von St. Brigid"
+    },
+    {
+      "id": "case_09",
+      "title": "Fall 9: Der Sternsammler"
+    },
+    {
+      "id": "kapitel2",
+      "title": "Kapitel 2: Die Moorstadt"
+    },
+    {
+      "id": "side",
+      "title": "Nebenfälle"
+    }
+  ],
+  "npcs": {
+    "marlowe": {
+      "name": "Inspektorin Marlowe",
+      "role": "Leiterin des Reviers",
+      "dialogue": "marlowe",
+      "palette": {
+        "coat": "#3a3248",
+        "hat": "#241f2c",
+        "skin": "#e8c4a0",
+        "hair": "#8a8a90",
+        "legs": "#241f2c"
+      }
+    },
+    "pimm": {
+      "name": "Miss Pimm",
+      "role": "Archivarin",
+      "dialogue": "pimm",
+      "palette": {
+        "coat": "#5a5a4a",
+        "hat": "#3a3a30",
+        "skin": "#e0bc98",
+        "hair": "#a0603a",
+        "legs": "#3a3a30"
+      }
+    },
+    "holt": {
+      "name": "Sergeant Holt",
+      "role": "Wachhabender",
+      "dialogue": "holt",
+      "palette": {
+        "coat": "#2c3550",
+        "hat": "#1f2538",
+        "skin": "#c89a74",
+        "hair": "#2a1e16",
+        "legs": "#1f2538"
+      }
+    },
+    "rook": {
+      "name": "Constable Rook",
+      "role": "junger Constable",
+      "dialogue": "rook",
+      "palette": {
+        "coat": "#34405a",
+        "hat": "#222a3e",
+        "skin": "#f0d0b0",
+        "hair": "#c8a060",
+        "legs": "#222a3e"
+      }
+    },
+    "barnaby": {
+      "name": "Barnaby",
+      "role": "Häftling",
+      "dialogue": "barnaby",
+      "palette": {
+        "coat": "#5a4e3e",
+        "hat": "#3a3228",
+        "skin": "#c8a080",
+        "hair": "#7a7a70",
+        "legs": "#3a3228"
+      }
+    },
+    "elias": {
+      "name": "Elias Thorne",
+      "role": "Lampenanzünder",
+      "dialogue": "elias",
+      "palette": {
+        "coat": "#4a4a3a",
+        "hat": "#2a2a22",
+        "skin": "#d0b090",
+        "hair": "#9a9a90",
+        "legs": "#2a2a22"
+      }
+    },
+    "greta": {
+      "name": "Greta",
+      "role": "Blumenverkäuferin",
+      "dialogue": "greta",
+      "palette": {
+        "coat": "#6e4a5c",
+        "hat": "#3d2f3a",
+        "skin": "#d9b38c",
+        "hair": "#8a5a3a",
+        "legs": "#3a3040"
+      }
+    },
+    "halloway": {
+      "name": "Mr. Halloway",
+      "role": "Pfandleiher",
+      "dialogue": "halloway",
+      "palette": {
+        "coat": "#4a5040",
+        "hat": "#2a2a26",
+        "skin": "#c9a07a",
+        "hair": "#6b6b6b",
+        "legs": "#2e2e2a"
+      }
+    },
+    "price": {
+      "name": "Constable Price",
+      "role": "Streifenpolizist",
+      "dialogue": "price",
+      "palette": {
+        "coat": "#2c3550",
+        "hat": "#1f2538",
+        "skin": "#e0b894",
+        "hair": "#4a3426",
+        "legs": "#1f2538"
+      }
+    },
+    "kit": {
+      "name": "Kit",
+      "role": "Straßenjunge",
+      "dialogue": "kit",
+      "palette": {
+        "coat": "#6a5038",
+        "hat": "#3a2e22",
+        "skin": "#e0b894",
+        "hair": "#5a3a22",
+        "legs": "#3a3228"
+      }
+    },
+    "ivy": {
+      "name": "Ivy Marsh",
+      "role": "Hesters Schwester",
+      "dialogue": "ivy",
+      "palette": {
+        "coat": "#4a5a6a",
+        "hat": "#2e3640",
+        "skin": "#f0d0b4",
+        "hair": "#c87a4a",
+        "legs": "#2e3640"
+      }
+    },
+    "anselm": {
+      "name": "Küster Anselm",
+      "role": "Hüter der Ruine",
+      "dialogue": "anselm",
+      "palette": {
+        "coat": "#2a2a2e",
+        "hat": "#1e1e22",
+        "skin": "#d8b898",
+        "hair": "#e0e0e0",
+        "legs": "#1e1e22"
+      }
+    },
+    "moll": {
+      "name": "Moll",
+      "role": "Totengräber",
+      "dialogue": "moll",
+      "palette": {
+        "coat": "#4a4030",
+        "hat": "#2e2a20",
+        "skin": "#b88a64",
+        "hair": "#3a3a30",
+        "legs": "#2e2a20"
+      }
+    },
+    "hester": {
+      "name": "Hester Marsh",
+      "role": "verschwundenes Mädchen",
+      "dialogue": "hester",
+      "palette": {
+        "coat": "#d8d0c4",
+        "hat": "#c87a4a",
+        "skin": "#f0d8c0",
+        "hair": "#c87a4a",
+        "legs": "#bfb6a8"
+      }
+    },
+    "fenwick": {
+      "name": "Dr. Fenwick",
+      "role": "Polizeiarzt",
+      "dialogue": "fenwick",
+      "palette": {
+        "coat": "#3a3a3a",
+        "hat": "#222",
+        "skin": "#e0c0a0",
+        "hair": "#bbb",
+        "legs": "#222"
+      }
+    },
+    "agnes": {
+      "name": "Agnes Crane",
+      "role": "Witwe, einst im Chor",
+      "dialogue": "agnes",
+      "palette": {
+        "coat": "#2a2a30",
+        "hat": "#1a1a20",
+        "skin": "#e0c8b0",
+        "hair": "#888",
+        "legs": "#1a1a20"
+      }
+    },
+    "pip": {
+      "name": "Pip",
+      "role": "Zeitungsjunge",
+      "dialogue": "pip",
+      "palette": {
+        "coat": "#5a4a3a",
+        "hat": "#3a3028",
+        "skin": "#f0c8a0",
+        "hair": "#a06030",
+        "legs": "#3a3028"
+      }
+    },
+    "tobias": {
+      "name": "Tobias Lowe",
+      "role": "Hafenarbeiter",
+      "dialogue": "tobias",
+      "palette": {
+        "coat": "#3a4a5a",
+        "hat": "#2a3440",
+        "skin": "#c89a74",
+        "hair": "#3a2a1a",
+        "legs": "#2a3440"
+      }
+    },
+    "cultist": {
+      "name": "Chorfanatiker",
+      "role": "Veys Chor",
+      "dialogue": "cultist",
+      "palette": {
+        "coat": "#5a5a5a",
+        "hat": "#4a4a4a",
+        "skin": "#d8c0a8",
+        "hair": "#4a4a4a",
+        "legs": "#3a3a3a"
+      }
+    },
+    "miriam": {
+      "name": "Miriam Vey",
+      "role": "Chorleiterin",
+      "dialogue": "vey",
+      "palette": {
+        "coat": "#6a6a72",
+        "hat": "#3a3a40",
+        "skin": "#e8d0c0",
+        "hair": "#c8c8d0",
+        "legs": "#3a3a40"
+      }
+    },
+    "maud": {
+      "name": "Maud",
+      "role": "Wirtin im Ertrunkenen Mond",
+      "dialogue": "maud",
+      "palette": {
+        "coat": "#6a3a2a",
+        "hat": "#3a2a20",
+        "skin": "#e0b090",
+        "hair": "#a04a2a",
+        "legs": "#3a2a20"
+      }
+    },
+    "silas": {
+      "name": "Silas",
+      "role": "Spieler",
+      "dialogue": "silas",
+      "palette": {
+        "coat": "#3a2a3a",
+        "hat": "#1a1420",
+        "skin": "#e8c8a8",
+        "hair": "#1a1a1a",
+        "legs": "#1a1420"
+      }
+    },
+    "ned": {
+      "name": "Der blinde Ned",
+      "role": "Bettler am Brunnen",
+      "dialogue": "ned",
+      "palette": {
+        "coat": "#5a5040",
+        "hat": "#3a3428",
+        "skin": "#c8a080",
+        "hair": "#9a9a90",
+        "legs": "#3a3428"
+      }
+    },
+    "quill": {
+      "name": "Mr. Quill",
+      "role": "Antiquitätenhändler",
+      "dialogue": "quill",
+      "palette": {
+        "coat": "#4a3a2a",
+        "hat": "#2a2018",
+        "skin": "#e0c0a0",
+        "hair": "#d0d0d0",
+        "legs": "#2a2018"
+      }
+    },
+    "ambrose": {
+      "name": "Pater Ambrose",
+      "role": "Priester der Altmarkt-Kapelle",
+      "dialogue": "ambrose",
+      "palette": {
+        "coat": "#1e1e24",
+        "hat": "#141418",
+        "skin": "#d8b898",
+        "hair": "#6a5a4a",
+        "legs": "#141418"
+      }
+    },
+    "wick": {
+      "name": "Wick",
+      "role": "Lampenanzünder",
+      "dialogue": "wick",
+      "palette": {
+        "coat": "#4a4030",
+        "hat": "#2a2418",
+        "skin": "#c8a07a",
+        "hair": "#e0e0d8",
+        "legs": "#2a2418"
+      }
+    },
+    "grimes": {
+      "name": "Marktwart Grimes",
+      "role": "Constable am Altmarkt",
+      "dialogue": "grimes",
+      "palette": {
+        "coat": "#2c3550",
+        "hat": "#1f2538",
+        "skin": "#d89a7a",
+        "hair": "#5a4a3a",
+        "legs": "#1f2538"
+      }
+    },
+    "diva": {
+      "name": "Madame Odile Varenne",
+      "role": "Diva des Lumen-Theaters",
+      "dialogue": "diva",
+      "palette": {
+        "coat": "#6a2a3a",
+        "hat": "#3a1a24",
+        "skin": "#ecd0c0",
+        "hair": "#3a2a2a",
+        "legs": "#3a1a24"
+      }
+    },
+    "souffleur": {
+      "name": "Felix Dunmore",
+      "role": "Souffleur",
+      "dialogue": "souffleur",
+      "palette": {
+        "coat": "#4a4a52",
+        "hat": "#2a2a30",
+        "skin": "#e0c8b0",
+        "hair": "#8a6a4a",
+        "legs": "#2a2a30"
+      }
+    },
+    "maskenmacher": {
+      "name": "Jonas Pell",
+      "role": "Maskenmacher",
+      "dialogue": "pell",
+      "palette": {
+        "coat": "#5a4632",
+        "hat": "#e8e4dc",
+        "skin": "#d0b090",
+        "hair": "#3a3a3a",
+        "legs": "#3a3028"
+      }
+    },
+    "uhrmacherin": {
+      "name": "Meisterin Hettie Brass",
+      "role": "Uhrmacherin",
+      "dialogue": "hettie",
+      "palette": {
+        "coat": "#5a4a3a",
+        "hat": "#b08a3a",
+        "skin": "#e0c0a0",
+        "hair": "#c8c8c8",
+        "legs": "#3a3028"
+      }
+    },
+    "turmwaechter": {
+      "name": "Ezra",
+      "role": "Glöckner",
+      "dialogue": "ezra",
+      "palette": {
+        "coat": "#3a3a42",
+        "hat": "#2a2a30",
+        "skin": "#d8c0a8",
+        "hair": "#6a6a6a",
+        "legs": "#2a2a30"
+      }
+    },
+    "schlachtermeister": {
+      "name": "Bram Okes",
+      "role": "Schlachtermeister",
+      "dialogue": "bram",
+      "palette": {
+        "coat": "#6a5a4a",
+        "hat": "#3a3028",
+        "skin": "#c89a7a",
+        "hair": "#3a2a1a",
+        "legs": "#2a2a2a"
+      }
+    },
+    "lehrling": {
+      "name": "Finn",
+      "role": "Schlachterlehrling",
+      "dialogue": "finn",
+      "palette": {
+        "coat": "#8a7a6a",
+        "hat": "#4a3a2a",
+        "skin": "#f0c8a0",
+        "hair": "#a06030",
+        "legs": "#3a3028"
+      }
+    },
+    "gaswerker": {
+      "name": "Mott Gale",
+      "role": "Gaswerk-Ingenieur",
+      "dialogue": "mott",
+      "palette": {
+        "coat": "#4a5040",
+        "hat": "#6a6a5a",
+        "skin": "#c8a07a",
+        "hair": "#9a9a90",
+        "legs": "#3a3a30"
+      }
+    },
+    "astronom": {
+      "name": "Professor Lucius Starling",
+      "role": "Astronom",
+      "dialogue": "starling",
+      "palette": {
+        "coat": "#2a3a5a",
+        "hat": "#1a2440",
+        "skin": "#e8d0b8",
+        "hair": "#f0f0f0",
+        "legs": "#1a2440"
+      }
+    },
+    "brannock": {
+      "name": "Meister Hugh Brannock",
+      "role": "Glockengießer",
+      "dialogue": "brannock",
+      "palette": {
+        "coat": "#4a3a2a",
+        "hat": "#2a2420",
+        "skin": "#c8906a",
+        "hair": "#8a8a8a",
+        "legs": "#2a2420"
+      }
+    },
+    "oda_vey": {
+      "name": "Oda Vey",
+      "role": "Miriams Schwester",
+      "dialogue": "oda_vey",
+      "palette": {
+        "coat": "#3a3a4a",
+        "hat": "#2a2a34",
+        "skin": "#e0c0a8",
+        "hair": "#5a4a4a",
+        "legs": "#2a2a34"
+      }
+    },
+    "nachtwaechter": {
+      "name": "Tam Pruett",
+      "role": "Nachtwächter der Gießerei",
+      "dialogue": "nachtwaechter",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "waescherin": {
+      "name": "Martha Doyle",
+      "role": "Wäscherin",
+      "dialogue": "waescherin",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "kaminkehrer": {
+      "name": "Ben Sotheby",
+      "role": "Kaminkehrer",
+      "dialogue": "kaminkehrer",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "kind_streuner": {
+      "name": "Nan Kettle",
+      "role": "Anführerin der Straßenkinder",
+      "dialogue": "kind_streuner",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "kuenstler": {
+      "name": "Emil Szabo",
+      "role": "Maler",
+      "dialogue": "kuenstler",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "ashcombe": {
+      "name": "Lady Cordelia Ashcombe",
+      "role": "Gastgeberin",
+      "dialogue": "ashcombe",
+      "palette": {
+        "coat": "#5a2a3a",
+        "hat": "#3a1a2a",
+        "skin": "#ecd0c0",
+        "hair": "#d8c8a0",
+        "legs": "#3a1a2a"
+      }
+    },
+    "mews": {
+      "name": "Lucan Mews",
+      "role": "Assistent der Fotografin",
+      "dialogue": "mews",
+      "palette": {
+        "coat": "#2a2a2a",
+        "hat": "#1a1a1a",
+        "skin": "#d8d0c8",
+        "hair": "#1a1a1a",
+        "legs": "#1a1a1a"
+      }
+    },
+    "fotografin": {
+      "name": "Ada Whitlock",
+      "role": "Fotografin",
+      "dialogue": "fotografin",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "wahrsagerin": {
+      "name": "Madame Orsolya",
+      "role": "Wahrsagerin vom Kanal",
+      "dialogue": "wahrsagerin",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "student": {
+      "name": "Owen Pike",
+      "role": "Medizinstudent",
+      "dialogue": "student",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "kutscher": {
+      "name": "Abel Crouch",
+      "role": "Droschkenkutscher",
+      "dialogue": "kutscher",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "schwindler": {
+      "name": "Dr. Horatio Pratt",
+      "role": "Wunderheiler",
+      "dialogue": "schwindler",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "marktfrau": {
+      "name": "Bess Hagan",
+      "role": "Fischverkäuferin",
+      "dialogue": "marktfrau",
+      "palette": {
+        "coat": "#4a4450",
+        "hat": "#2a2630",
+        "skin": "#d8b898",
+        "hair": "#4a3a2a",
+        "legs": "#2a2630"
+      }
+    },
+    "lilian_echo": {
+      "name": "Lilian Vey",
+      "role": "Ein Echo",
+      "dialogue": "lilian_echo",
+      "palette": {
+        "coat": "#c8d8e8",
+        "hat": "#c8d8e8",
+        "skin": "#e8f0f8",
+        "hair": "#d8d8e0",
+        "legs": "#c8d8e8"
+      }
+    },
+    "finch": {
+      "name": "Mr. Ambrose Finch",
+      "role": "Kontorist bei Thorne",
+      "dialogue": "finch",
+      "palette": {
+        "coat": "#3a3a44",
+        "hat": "#22222a",
+        "skin": "#d8b090",
+        "hair": "#6a5a4a",
+        "legs": "#2a2a30"
+      }
+    },
+    "erbe": {
+      "name": "Edmund Thorne",
+      "role": "Neffe und Erbe",
+      "dialogue": "erbe",
+      "palette": {
+        "coat": "#5a3a5a",
+        "hat": "#2a1a2a",
+        "skin": "#e0b898",
+        "hair": "#c8a060",
+        "legs": "#2a2030"
+      }
+    },
+    "matrose": {
+      "name": "Tobias Hale",
+      "role": "Matrose",
+      "dialogue": "matrose",
+      "palette": {
+        "coat": "#2a3a5a",
+        "hat": "#1a2a4a",
+        "skin": "#c08a6a",
+        "hair": "#4a3a2a",
+        "legs": "#2a2a3a"
+      }
+    },
+    "sufragette": {
+      "name": "Clara Benning",
+      "role": "Frauenrechtlerin",
+      "dialogue": "sufragette",
+      "palette": {
+        "coat": "#6a6a7a",
+        "hat": "#3a2a4a",
+        "skin": "#e8c0a0",
+        "hair": "#5a3a2a",
+        "legs": "#3a3a4a"
+      }
+    },
+    "gouvernante": {
+      "name": "Miss Imogen Wren",
+      "role": "Leiterin von St. Brigid",
+      "dialogue": "gouvernante",
+      "palette": {
+        "coat": "#2a2a3a",
+        "hat": "#1a1a24",
+        "skin": "#e8d0c0",
+        "hair": "#3a3030",
+        "legs": "#1a1a24"
+      }
+    },
+    "molly": {
+      "name": "Molly",
+      "role": "Waisenkind",
+      "dialogue": "molly",
+      "palette": {
+        "coat": "#8a8a7a",
+        "hat": "#5a4a3a",
+        "skin": "#e8c8a8",
+        "hair": "#b07040",
+        "legs": "#6a6a5a"
+      }
+    },
+    "rattenfaenger": {
+      "name": "Jasper Reed",
+      "role": "Rattenfänger",
+      "dialogue": "rattenfaenger",
+      "palette": {
+        "coat": "#5a6a3a",
+        "hat": "#3a3a2a",
+        "skin": "#c89a7a",
+        "hair": "#2a2a2a",
+        "legs": "#3a3a2a"
+      }
+    }
+  }
+}

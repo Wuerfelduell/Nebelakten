@@ -1,0 +1,82 @@
+{
+  "pathway": "eisen",
+  "producerReviews": [
+    {
+      "source": "generation.json",
+      "field": "manualChecks",
+      "recordedAssessment": {
+        "standing": true,
+        "rightFacingBattle": true,
+        "trueBackView": true,
+        "specialHumanFrames": [
+          20,
+          21
+        ],
+        "kneelingLastFrame": true,
+        "grownCrown": true,
+        "references": [
+          "hg_battle_eisen_s3.png",
+          "hg_battle_eisen.png",
+          "hg_form_eisen_still.png"
+        ]
+      }
+    },
+    {
+      "source": "generation.json",
+      "field": "visualReview",
+      "recordedAssessment": {
+        "wholeBattleSheet": true,
+        "mapFourDirections": true,
+        "trueBackWithoutFace": true,
+        "faceCrownCoreIcon": true,
+        "specialHumanPhase": true,
+        "kneelingHumanWithLightFinal": true,
+        "noCellBleedAfterExport": true,
+        "coherentCellHeightDuringAttacks": true
+      }
+    },
+    {
+      "source": "generation.json",
+      "field": "specialClosingReview",
+      "recordedAssessment": {
+        "frames": [
+          18,
+          19
+        ],
+        "fullyMatchesRequestedClosing": false,
+        "observation": "Frame18 is still nearly open, with a subtle inward settling of the arms/shoulder plates. Frame19 folds the shoulder plates and hands inward around the upper torso, giving a clearly visible partial cocoon. The crown arch above the head remains open; closing is strongest around the chest and less explicit in the upper arch.",
+        "action": "Documented as partial closing rather than complete enclosure; no sprite pixels changed."
+      }
+    },
+    {
+      "source": "generation.json",
+      "field": "existingRawVariantReview",
+      "recordedAssessment": {
+        "reviewed": [
+          "battle.png special22/23",
+          "battle-large.png special22/23",
+          "special-end-source.png (crop of battle-large.png)",
+          "characters.png",
+          "icon.png"
+        ],
+        "suitableExistingFullLightRingFrames": false,
+        "observations": "Both generated battle variants only reopen the iron shoulder-arch; neither contains the requested separate large calm luminous ring. The cropped correction input is identical to corrected battle frames22/23. Character and icon assets do not contain an effect frame that could replace these battle poses coherently.",
+        "replacementPerformed": false,
+        "recommendation": "Keep as draft until the missing light-ring effect and the partial closing motion are resolved with suitable generated artwork."
+      }
+    }
+  ],
+  "rootBattleReviewed": true,
+  "rootAvailableCharactersReviewed": true,
+  "rootIconsReviewed": true,
+  "missingCharacterViewReviewed": null,
+  "rootReviewScope": "Root confirmed all 10 battle sheets, all 8 available map sheets in a 2x contact sheet, and all 10 icons in a 4x contact sheet. No review is claimed for a missing new map sheet.",
+  "rootReviewSource": "Explicit final review in this task, 2026-11-30.",
+  "notAFullAcceptance": true,
+  "openIssues": [
+    "Silhouetten-IoU 0.616188: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.166188).",
+    "generation.json (knownLimitations): Special frames22/23 unfold and brighten the grown iron arch; an additional full-body light ring is not present. The targeted image_gen correction was blocked by usage_limit_reached (HTTP429).",
+    "generation.json (knownLimitations): Special closing is partial: frame18 remains close to idle; frame19 visibly wraps the shoulder plates around the upper torso, while the upper crown arch remains open."
+  ],
+  "technicalEvidence": "verification.json; current PNG hashes checked by prepare_path.py."
+}

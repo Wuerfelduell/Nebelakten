@@ -1,0 +1,620 @@
+{
+  "tool": "built-in image_gen",
+  "sources": [
+    {
+      "file": "battle.png",
+      "sha256": "17d65012ede7ee13f4e49677056fa295f8e036ad70d553650e59a5edf8c23db0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "battle-large.png",
+      "sha256": "7967c734451ceaf784e0329d22673bece40fdeb0b13209690863a04fbc3ab3cc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "characters.png",
+      "sha256": "8d973135ca0a0d3ae36a393b18473780d2fbfaeb5384a26aafd835395bd8199d",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "icon.png",
+      "sha256": "37733e0fa3fa5908829360498a24642f6db936b92358236e181d975512cde5c2",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "selectedBattle": "battle-large.png",
+  "alphaThreshold": 128,
+  "palette": "31 shared visible colors, includes #1a1c2c",
+  "resampling": "nearest-neighbour",
+  "battleScaleXY": [
+    0.4930555555555556,
+    0.465
+  ],
+  "battleFrameCrops": [
+    {
+      "frame": 0,
+      "sourceBBox": [
+        20,
+        4,
+        164,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 1,
+      "sourceBBox": [
+        20,
+        4,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 2,
+      "sourceBBox": [
+        21,
+        4,
+        164,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 3,
+      "sourceBBox": [
+        21,
+        4,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 4,
+      "sourceBBox": [
+        21,
+        4,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 5,
+      "sourceBBox": [
+        21,
+        4,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 6,
+      "sourceBBox": [
+        20,
+        3,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 7,
+      "sourceBBox": [
+        20,
+        3,
+        176,
+        204
+      ],
+      "exportBBox": [
+        9,
+        2,
+        86,
+        95
+      ]
+    },
+    {
+      "frame": 8,
+      "sourceBBox": [
+        20,
+        3,
+        182,
+        204
+      ],
+      "exportBBox": [
+        8,
+        2,
+        88,
+        95
+      ]
+    },
+    {
+      "frame": 9,
+      "sourceBBox": [
+        20,
+        3,
+        180,
+        204
+      ],
+      "exportBBox": [
+        8,
+        2,
+        87,
+        95
+      ]
+    },
+    {
+      "frame": 10,
+      "sourceBBox": [
+        19,
+        2,
+        209,
+        204
+      ],
+      "exportBBox": [
+        1,
+        1,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 11,
+      "sourceBBox": [
+        20,
+        3,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 12,
+      "sourceBBox": [
+        20,
+        3,
+        175,
+        204
+      ],
+      "exportBBox": [
+        10,
+        2,
+        86,
+        95
+      ]
+    },
+    {
+      "frame": 13,
+      "sourceBBox": [
+        16,
+        3,
+        199,
+        203
+      ],
+      "exportBBox": [
+        3,
+        2,
+        93,
+        95
+      ]
+    },
+    {
+      "frame": 14,
+      "sourceBBox": [
+        18,
+        3,
+        200,
+        203
+      ],
+      "exportBBox": [
+        3,
+        2,
+        93,
+        95
+      ]
+    },
+    {
+      "frame": 15,
+      "sourceBBox": [
+        16,
+        3,
+        209,
+        203
+      ],
+      "exportBBox": [
+        1,
+        3,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 16,
+      "sourceBBox": [
+        18,
+        3,
+        209,
+        203
+      ],
+      "exportBBox": [
+        1,
+        2,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 17,
+      "sourceBBox": [
+        19,
+        3,
+        165,
+        203
+      ],
+      "exportBBox": [
+        12,
+        2,
+        84,
+        95
+      ]
+    },
+    {
+      "frame": 18,
+      "sourceBBox": [
+        18,
+        2,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        1,
+        84,
+        95
+      ]
+    },
+    {
+      "frame": 19,
+      "sourceBBox": [
+        15,
+        2,
+        174,
+        204
+      ],
+      "exportBBox": [
+        9,
+        1,
+        87,
+        95
+      ]
+    },
+    {
+      "frame": 20,
+      "sourceBBox": [
+        77,
+        64,
+        132,
+        204
+      ],
+      "exportBBox": [
+        34,
+        30,
+        61,
+        95
+      ]
+    },
+    {
+      "frame": 21,
+      "sourceBBox": [
+        77,
+        63,
+        132,
+        204
+      ],
+      "exportBBox": [
+        34,
+        29,
+        61,
+        95
+      ]
+    },
+    {
+      "frame": 22,
+      "sourceBBox": [
+        8,
+        3,
+        189,
+        204
+      ],
+      "exportBBox": [
+        3,
+        2,
+        92,
+        95
+      ]
+    },
+    {
+      "frame": 23,
+      "sourceBBox": [
+        7,
+        2,
+        199,
+        204
+      ],
+      "exportBBox": [
+        1,
+        2,
+        95,
+        95
+      ]
+    },
+    {
+      "frame": 24,
+      "sourceBBox": [
+        19,
+        2,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        1,
+        84,
+        95
+      ]
+    },
+    {
+      "frame": 25,
+      "sourceBBox": [
+        15,
+        2,
+        168,
+        204
+      ],
+      "exportBBox": [
+        10,
+        1,
+        85,
+        95
+      ]
+    },
+    {
+      "frame": 26,
+      "sourceBBox": [
+        18,
+        2,
+        183,
+        204
+      ],
+      "exportBBox": [
+        7,
+        1,
+        88,
+        95
+      ]
+    },
+    {
+      "frame": 27,
+      "sourceBBox": [
+        20,
+        3,
+        189,
+        204
+      ],
+      "exportBBox": [
+        6,
+        2,
+        89,
+        95
+      ]
+    },
+    {
+      "frame": 28,
+      "sourceBBox": [
+        21,
+        3,
+        175,
+        204
+      ],
+      "exportBBox": [
+        10,
+        2,
+        86,
+        95
+      ]
+    },
+    {
+      "frame": 29,
+      "sourceBBox": [
+        20,
+        3,
+        165,
+        204
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 30,
+      "sourceBBox": [
+        22,
+        3,
+        165,
+        203
+      ],
+      "exportBBox": [
+        12,
+        2,
+        83,
+        95
+      ]
+    },
+    {
+      "frame": 31,
+      "sourceBBox": [
+        20,
+        3,
+        170,
+        203
+      ],
+      "exportBBox": [
+        11,
+        2,
+        85,
+        95
+      ]
+    },
+    {
+      "frame": 32,
+      "sourceBBox": [
+        20,
+        9,
+        177,
+        203
+      ],
+      "exportBBox": [
+        9,
+        5,
+        86,
+        95
+      ]
+    },
+    {
+      "frame": 33,
+      "sourceBBox": [
+        34,
+        65,
+        182,
+        203
+      ],
+      "exportBBox": [
+        11,
+        31,
+        84,
+        95
+      ]
+    },
+    {
+      "frame": 34,
+      "sourceBBox": [
+        37,
+        86,
+        172,
+        203
+      ],
+      "exportBBox": [
+        14,
+        41,
+        81,
+        95
+      ]
+    },
+    {
+      "frame": 35,
+      "sourceBBox": [
+        33,
+        98,
+        176,
+        203
+      ],
+      "exportBBox": [
+        12,
+        46,
+        83,
+        95
+      ]
+    }
+  ],
+  "battleRowOrder": [
+    "idle",
+    "attack1",
+    "attack2",
+    "special",
+    "hurt",
+    "defeated"
+  ],
+  "characterSourceRowOrder": [
+    "down",
+    "right",
+    "left",
+    "up"
+  ],
+  "characterExportRowOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "manualChecks": {
+    "standing": true,
+    "rightFacingBattle": true,
+    "trueBackView": true,
+    "specialHumanFrames": [
+      20,
+      21
+    ],
+    "kneelingLastFrame": true,
+    "grownCrown": true,
+    "imagegenIdentityReference": "hg_battle_kessel_s3.png plus hg_form_kessel_still.png"
+  },
+  "technicalCorrection": "Removed disconnected one-source-pixel incoming neighbour tips at x=0 in battle frames11,16,17; preserved creature and droplets; stable character scale restored."
+}

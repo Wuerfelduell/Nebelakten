@@ -1,0 +1,45 @@
+{
+  "pathway": "echo",
+  "status": "incomplete-draft",
+  "generator": "built-in image_gen",
+  "delivered": [
+    "public/sprites/battle/hg_battle_echo_s1.png",
+    "public/sprites/ui/hg_zug_echo_s1.png"
+  ],
+  "missing": [
+    "public/sprites/characters/hg_form_echo_s1.png"
+  ],
+  "sourceFiles": {
+    "battle": "docs/art/EL/echo/raw/battle_source.png",
+    "icon": "docs/art/EL/echo/raw/ui_crop_source.png",
+    "battleSpecialReplacements": "docs/art/EL/echo/cell-replacements.json"
+  },
+  "manualChecks": {
+    "livingBody": true,
+    "closedMouth": true,
+    "handsBeforeChest": true,
+    "standingFeet": true,
+    "spiralCrownGrownFromNapeAndShoulders": true,
+    "rightFacingBattle": true,
+    "plainHumanSpecialFrames20and21": true,
+    "finalKneelingHumanHoldingLight": true,
+    "characterDirectionsVerified": false,
+    "largeCalmLightRingInSpecialFrames22and23": true,
+    "specialCrownWrapsTorsoInFrames18and19": true,
+    "specialClosingNote": "Source V1 cells18/19 show the large bodily spiral visibly folding around chest and torso. Final-source human phase and both unfolding rings are preserved.",
+    "defeatBrokenBellFragmentsVisibleInFrames31and32": true
+  },
+  "remainingArtIssues": [
+    "Missing true four-direction map sheet; the battle sheet has no rear view that could be honestly repurposed.",
+    "Silhouette IoU is above target; preserve the living anatomy and report the measured value rather than artificially deforming it."
+  ],
+  "technicalExport": "ImageMagick equal-cell crop, nearest-neighbour sampling, binary-alpha threshold, 1px #1a1c2c silhouette outline,31-color game palette. UI is a real crop from generated battle art, not a separately drawn approximation.",
+  "blocker": {
+    "tool": "image_gen.imagegen",
+    "error": "HTTP 429 usage_limit_reached",
+    "plan_type": "pro",
+    "resetUnix": 1796123154,
+    "resetUTC": "2026-12-01T11:05:54.000Z",
+    "detail": "Both character and icon requests rejected immediately. UI was then derived from the completed generated battle sheet; no true rear view exists for the missing character sheet. No CLI/API fallback was attempted."
+  }
+}

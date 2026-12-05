@@ -1,0 +1,210 @@
+{
+  "id": "crypt",
+  "name": "Krypta unter St. Ebba",
+  "ambient": {
+    "night": 0.93,
+    "fog": 0.15
+  },
+  "rows": [
+    "||||||||||||||||||||",
+    "||||||||||||||||||||",
+    "|ssKssssssssssssKss|",
+    "|ssssssssAAssssssss|",
+    "|ssssssssssssssssss|",
+    "|ssssssssssssssssss|",
+    "|sKssssssssssssssKs|",
+    "|ssssssssssssssssss|",
+    "|ssssssssssssssssss|",
+    "|sssssKssssssKsssss|",
+    "|ssssssssssssssssss|",
+    "||||||||||||||||||||"
+  ],
+  "spawns": {
+    "default": [
+      10,
+      9
+    ]
+  },
+  "interactables": [
+    {
+      "id": "stairs",
+      "kind": "door",
+      "to": "ebba",
+      "spawn": "altar",
+      "tile": [
+        9,
+        10
+      ],
+      "prompt": "Hinaufsteigen",
+      "sprite": "stairs",
+      "marker": false
+    },
+    {
+      "id": "box",
+      "kind": "dialogue",
+      "dialogue": "musicbox",
+      "title": "Spieldose",
+      "tile": [
+        9,
+        3
+      ],
+      "prompt": "Spieldose untersuchen",
+      "sprite": "musicbox",
+      "reach": 26,
+      "marker": true,
+      "done_flag": "box_seen"
+    },
+    {
+      "id": "warden",
+      "kind": "combat",
+      "encounter": "ash_warden",
+      "tile": [
+        9,
+        7
+      ],
+      "sprite": "warden",
+      "sprite_scale": 0.5,
+      "marker": false,
+      "auto": 34,
+      "reach": 30,
+      "prompt": "Dem Aschewächter entgegentreten",
+      "visible_if": {
+        "hide_if_flags": [
+          "warden_defeated"
+        ]
+      }
+    }
+  ],
+  "decor": [
+    {
+      "sprite": "circle",
+      "tile": [
+        9,
+        6
+      ],
+      "depth": 40,
+      "alpha": 0.7
+    },
+    {
+      "sprite": "b_sigil_auge",
+      "tile": [
+        5,
+        3
+      ],
+      "alpha": 0.9,
+      "depth": 2
+    },
+    {
+      "sprite": "b_sigil_zeichen",
+      "tile": [
+        11,
+        6
+      ],
+      "alpha": 0.9,
+      "depth": 2
+    },
+    {
+      "sprite": "b_archiv_saeulen",
+      "tile": [
+        4,
+        5
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_archiv_gitter",
+      "tile": [
+        2,
+        8
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true,
+      "solid": [
+        28,
+        8,
+        0,
+        -4
+      ]
+    },
+    {
+      "sprite": "b_grab_urne",
+      "tile": [
+        16,
+        9
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    },
+    {
+      "sprite": "b_archiv_spinnweben",
+      "tile": [
+        7,
+        3
+      ],
+      "offset": [
+        0,
+        8
+      ],
+      "origin": [
+        0.5,
+        1
+      ],
+      "alpha": 1,
+      "ysort": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "hester",
+      "tile": [
+        9,
+        6
+      ],
+      "facing": "down",
+      "static": true,
+      "lock": {
+        "requires_flags": [
+          "warden_defeated"
+        ],
+        "text": "Ein Wirbel aus Asche steht zwischen dir und dem Mädchen.",
+        "footer": ""
+      },
+      "visible_if": {
+        "hide_if_flags": [
+          "case_02_closed"
+        ]
+      }
+    }
+  ]
+}

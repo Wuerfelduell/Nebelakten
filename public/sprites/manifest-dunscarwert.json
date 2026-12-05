@@ -1,0 +1,1461 @@
+{
+  "version": 1,
+  "batch": "dunscarwert",
+  "type": "item-icons",
+  "status": "exported; runtime integration pending",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "columns": 1,
+  "rows": 1,
+  "animations": {},
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#6fe0d0",
+    "#592b3c",
+    "#b45b65",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "items": {
+    "ds_beute_messingmarke": {
+      "file": "items/ds_beute_messingmarke.png",
+      "file32": "items/32/ds_beute_messingmarke.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": "ratssiegel",
+      "replacesFile": "items/ratssiegel.png"
+    },
+    "ds_beute_signalsilber": {
+      "file": "items/ds_beute_signalsilber.png",
+      "file32": "items/32/ds_beute_signalsilber.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": "silberstaub",
+      "replacesFile": "items/silberstaub.png"
+    },
+    "ds_beute_schichtgold": {
+      "file": "items/ds_beute_schichtgold.png",
+      "file32": "items/32/ds_beute_schichtgold.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": "salzkristall",
+      "replacesFile": "items/salzkristall.png"
+    },
+    "dsz_kalkherz": {
+      "file": "items/dsz_kalkherz.png",
+      "file32": "items/32/dsz_kalkherz.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_kalkherz.png"
+    },
+    "dsz_weichenuhr": {
+      "file": "items/dsz_weichenuhr.png",
+      "file32": "items/32/dsz_weichenuhr.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_weichenuhr.png"
+    },
+    "dsz_signallinse": {
+      "file": "items/dsz_signallinse.png",
+      "file32": "items/32/dsz_signallinse.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_signallinse.png"
+    },
+    "dsz_lohnbuch": {
+      "file": "items/dsz_lohnbuch.png",
+      "file32": "items/32/dsz_lohnbuch.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_lohnbuch.png"
+    },
+    "dsz_rohrpost": {
+      "file": "items/dsz_rohrpost.png",
+      "file32": "items/32/dsz_rohrpost.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_rohrpost.png"
+    },
+    "dsz_glasschluessel": {
+      "file": "items/dsz_glasschluessel.png",
+      "file32": "items/32/dsz_glasschluessel.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_glasschluessel.png"
+    },
+    "dsz_augenamulett": {
+      "file": "items/dsz_augenamulett.png",
+      "file32": "items/32/dsz_augenamulett.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_augenamulett.png"
+    },
+    "dsz_sanduhr": {
+      "file": "items/dsz_sanduhr.png",
+      "file32": "items/32/dsz_sanduhr.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_sanduhr.png"
+    },
+    "dsz_spiegel": {
+      "file": "items/dsz_spiegel.png",
+      "file32": "items/32/dsz_spiegel.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_spiegel.png"
+    },
+    "dsz_herzwalze": {
+      "file": "items/dsz_herzwalze.png",
+      "file32": "items/32/dsz_herzwalze.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_herzwalze.png"
+    },
+    "dsz_tresorscheibe": {
+      "file": "items/dsz_tresorscheibe.png",
+      "file32": "items/32/dsz_tresorscheibe.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_tresorscheibe.png"
+    },
+    "dsz_schienennagel": {
+      "file": "items/dsz_schienennagel.png",
+      "file32": "items/32/dsz_schienennagel.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_schienennagel.png"
+    },
+    "dsz_ofenhammer": {
+      "file": "items/dsz_ofenhammer.png",
+      "file32": "items/32/dsz_ofenhammer.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_ofenhammer.png"
+    },
+    "dsz_geisterlaterne": {
+      "file": "items/dsz_geisterlaterne.png",
+      "file32": "items/32/dsz_geisterlaterne.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "frames": [
+        0
+      ],
+      "speed": 0,
+      "region": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "ersetztLeihbild": true,
+      "replacesAlias": null,
+      "replacesFile": "items/dsz_geisterlaterne.png"
+    }
+  },
+  "assets": [
+    {
+      "id": "ds_beute_messingmarke",
+      "itemId": "ds_beute_messingmarke",
+      "file": "items/ds_beute_messingmarke.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "ds_beute_messingmarke_32",
+      "itemId": "ds_beute_messingmarke",
+      "file": "items/32/ds_beute_messingmarke.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "ds_beute_signalsilber",
+      "itemId": "ds_beute_signalsilber",
+      "file": "items/ds_beute_signalsilber.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "ds_beute_signalsilber_32",
+      "itemId": "ds_beute_signalsilber",
+      "file": "items/32/ds_beute_signalsilber.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "ds_beute_schichtgold",
+      "itemId": "ds_beute_schichtgold",
+      "file": "items/ds_beute_schichtgold.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "ds_beute_schichtgold_32",
+      "itemId": "ds_beute_schichtgold",
+      "file": "items/32/ds_beute_schichtgold.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_kalkherz",
+      "itemId": "dsz_kalkherz",
+      "file": "items/dsz_kalkherz.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_kalkherz_32",
+      "itemId": "dsz_kalkherz",
+      "file": "items/32/dsz_kalkherz.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_weichenuhr",
+      "itemId": "dsz_weichenuhr",
+      "file": "items/dsz_weichenuhr.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_weichenuhr_32",
+      "itemId": "dsz_weichenuhr",
+      "file": "items/32/dsz_weichenuhr.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_signallinse",
+      "itemId": "dsz_signallinse",
+      "file": "items/dsz_signallinse.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_signallinse_32",
+      "itemId": "dsz_signallinse",
+      "file": "items/32/dsz_signallinse.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_lohnbuch",
+      "itemId": "dsz_lohnbuch",
+      "file": "items/dsz_lohnbuch.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_lohnbuch_32",
+      "itemId": "dsz_lohnbuch",
+      "file": "items/32/dsz_lohnbuch.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_rohrpost",
+      "itemId": "dsz_rohrpost",
+      "file": "items/dsz_rohrpost.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_rohrpost_32",
+      "itemId": "dsz_rohrpost",
+      "file": "items/32/dsz_rohrpost.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_glasschluessel",
+      "itemId": "dsz_glasschluessel",
+      "file": "items/dsz_glasschluessel.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_glasschluessel_32",
+      "itemId": "dsz_glasschluessel",
+      "file": "items/32/dsz_glasschluessel.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_augenamulett",
+      "itemId": "dsz_augenamulett",
+      "file": "items/dsz_augenamulett.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_augenamulett_32",
+      "itemId": "dsz_augenamulett",
+      "file": "items/32/dsz_augenamulett.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_sanduhr",
+      "itemId": "dsz_sanduhr",
+      "file": "items/dsz_sanduhr.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_sanduhr_32",
+      "itemId": "dsz_sanduhr",
+      "file": "items/32/dsz_sanduhr.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_spiegel",
+      "itemId": "dsz_spiegel",
+      "file": "items/dsz_spiegel.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_spiegel_32",
+      "itemId": "dsz_spiegel",
+      "file": "items/32/dsz_spiegel.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_herzwalze",
+      "itemId": "dsz_herzwalze",
+      "file": "items/dsz_herzwalze.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_herzwalze_32",
+      "itemId": "dsz_herzwalze",
+      "file": "items/32/dsz_herzwalze.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_tresorscheibe",
+      "itemId": "dsz_tresorscheibe",
+      "file": "items/dsz_tresorscheibe.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_tresorscheibe_32",
+      "itemId": "dsz_tresorscheibe",
+      "file": "items/32/dsz_tresorscheibe.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_schienennagel",
+      "itemId": "dsz_schienennagel",
+      "file": "items/dsz_schienennagel.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_schienennagel_32",
+      "itemId": "dsz_schienennagel",
+      "file": "items/32/dsz_schienennagel.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_ofenhammer",
+      "itemId": "dsz_ofenhammer",
+      "file": "items/dsz_ofenhammer.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_ofenhammer_32",
+      "itemId": "dsz_ofenhammer",
+      "file": "items/32/dsz_ofenhammer.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_geisterlaterne",
+      "itemId": "dsz_geisterlaterne",
+      "file": "items/dsz_geisterlaterne.png",
+      "width": 16,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "ersetztLeihbild": true
+    },
+    {
+      "id": "dsz_geisterlaterne_32",
+      "itemId": "dsz_geisterlaterne",
+      "file": "items/32/dsz_geisterlaterne.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 0,
+          "repeat": 0
+        }
+      },
+      "regions": {
+        "icon": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "ersetztLeihbild": true
+    }
+  ]
+}

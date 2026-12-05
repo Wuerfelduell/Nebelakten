@@ -1,0 +1,36 @@
+{
+  "pathway": "echo",
+  "producerReviews": [
+    {
+      "source": "qa.json",
+      "field": "manualChecks",
+      "recordedAssessment": {
+        "livingBody": true,
+        "closedMouth": true,
+        "handsBeforeChest": true,
+        "standingFeet": true,
+        "spiralCrownGrownFromNapeAndShoulders": true,
+        "rightFacingBattle": true,
+        "plainHumanSpecialFrames20and21": true,
+        "finalKneelingHumanHoldingLight": true,
+        "characterDirectionsVerified": false,
+        "largeCalmLightRingInSpecialFrames22and23": true,
+        "specialCrownWrapsTorsoInFrames18and19": true,
+        "specialClosingNote": "Source V1 cells18/19 show the large bodily spiral visibly folding around chest and torso. Final-source human phase and both unfolding rings are preserved.",
+        "defeatBrokenBellFragmentsVisibleInFrames31and32": true
+      }
+    }
+  ],
+  "rootBattleReviewed": true,
+  "rootAvailableCharactersReviewed": false,
+  "rootIconsReviewed": true,
+  "missingCharacterViewReviewed": false,
+  "rootReviewScope": "Root confirmed all 10 battle sheets, all 8 available map sheets in a 2x contact sheet, and all 10 icons in a 4x contact sheet. No review is claimed for a missing new map sheet.",
+  "rootReviewSource": "Explicit final review in this task, 2026-11-30.",
+  "notAFullAcceptance": true,
+  "openIssues": [
+    "Silhouetten-IoU 0.659055: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.209055).",
+    "Fehlende Neulieferung: public/sprites/characters/hg_form_echo_s1.png. Ein älteres Branch-Asset ist damit nicht als geprüft oder ersetzt bezeichnet."
+  ],
+  "technicalEvidence": "verification.json; current PNG hashes checked by prepare_path.py."
+}

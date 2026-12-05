@@ -1,0 +1,37 @@
+{
+  "pathway": "maske",
+  "producerReviews": [
+    {
+      "source": "qa.json",
+      "field": "manualChecks",
+      "recordedAssessment": {
+        "livingBody": true,
+        "ownFaceWithOpenEyes": true,
+        "closedShoulderMasks": true,
+        "closedMaskCrownGrownFromBody": true,
+        "standingFeet": true,
+        "rightFacingBattle": true,
+        "plainHumanSpecialFrames20and21": true,
+        "finalKneelingHumanHoldingLight": true,
+        "characterRowsDownLeftRightRear": true,
+        "ownFaceAbsentOnRear": true,
+        "amberInternalLight": true,
+        "specialClosingFrames1and2FullyWrapCrown": false,
+        "specialClosingNote": "The mask crown remains around/above the head in special frames1–2, with a modest lowering/narrowing and closing of the mantle; it does not fully wrap the body. Human frames20/21 and the final light-ring unfolding are present.",
+        "characterBaselineY": 46
+      }
+    }
+  ],
+  "rootBattleReviewed": true,
+  "rootAvailableCharactersReviewed": true,
+  "rootIconsReviewed": true,
+  "missingCharacterViewReviewed": null,
+  "rootReviewScope": "Root confirmed all 10 battle sheets, all 8 available map sheets in a 2x contact sheet, and all 10 icons in a 4x contact sheet. No review is claimed for a missing new map sheet.",
+  "rootReviewSource": "Explicit final review in this task, 2026-11-30.",
+  "notAFullAcceptance": true,
+  "openIssues": [
+    "Silhouetten-IoU 0.522242: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.072242).",
+    "qa.json (knownAnimationDeviation): The mask crown remains around/above the head in special frames1–2, with a modest lowering/narrowing and closing of the mantle; it does not fully wrap the body. Human frames20/21 and the final light-ring unfolding are present."
+  ],
+  "technicalEvidence": "verification.json; current PNG hashes checked by prepare_path.py."
+}

@@ -1,0 +1,707 @@
+{
+  "paket": "Nebelakten · Nebelatlas",
+  "breite": 480,
+  "hoehe": 270,
+  "bilder": [
+    {
+      "id": "nebelatlas_001",
+      "titel": "Hof der Laternenanzünder",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/001_hof_der_laternenanzuender.png"
+    },
+    {
+      "id": "nebelatlas_002",
+      "titel": "Gläserne Bahnsteighalle",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/002_glaeserne_bahnsteighalle.png"
+    },
+    {
+      "id": "nebelatlas_003",
+      "titel": "Glockengasse im Regen",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/003_glockengasse_im_regen.png"
+    },
+    {
+      "id": "nebelatlas_004",
+      "titel": "Saal der verschwundenen Akten",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/004_saal_der_verschwundenen_akten.png"
+    },
+    {
+      "id": "nebelatlas_005",
+      "titel": "Der letzte Setzkasten",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/005_der_letzte_setzkasten.png"
+    },
+    {
+      "id": "nebelatlas_006",
+      "titel": "Schwanenhalsbrücke",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/006_schwanenhalsbruecke.png"
+    },
+    {
+      "id": "nebelatlas_007",
+      "titel": "Unter der Hochbahn",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/007_unter_der_hochbahn.png"
+    },
+    {
+      "id": "nebelatlas_008",
+      "titel": "Das leere Anatomietheater",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/008_das_leere_anatomietheater.png"
+    },
+    {
+      "id": "nebelatlas_009",
+      "titel": "Hinterhof der Taschenuhrmacher",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/009_hinterhof_der_taschenuhrmacher.png"
+    },
+    {
+      "id": "nebelatlas_010",
+      "titel": "Der stillgelegte Gasometer",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/010_der_stillgelegte_gasometer.png"
+    },
+    {
+      "id": "nebelatlas_011",
+      "titel": "Kuppel der Sternwarte",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/011_kuppel_der_sternwarte.png"
+    },
+    {
+      "id": "nebelatlas_012",
+      "titel": "Sortiersaal der Rohrpost",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/012_sortiersaal_der_rohrpost.png"
+    },
+    {
+      "id": "nebelatlas_013",
+      "titel": "Die Loge hinter dem Samtvorhang",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/013_die_loge_hinter_dem_samtvorhang.png"
+    },
+    {
+      "id": "nebelatlas_014",
+      "titel": "Dachfirst über St. Ebba",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/014_dachfirst_ueber_st_ebba.png"
+    },
+    {
+      "id": "nebelatlas_015",
+      "titel": "Schalterhalle der Sparbank",
+      "gebiet": "Kettlegate",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/015_schalterhalle_der_sparbank.png"
+    },
+    {
+      "id": "nebelatlas_016",
+      "titel": "Der versiegelte Innenhof",
+      "gebiet": "Kettlegate",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/kettlegate/016_der_versiegelte_innenhof.png"
+    },
+    {
+      "id": "nebelatlas_017",
+      "titel": "Die Torfstecherfähre",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/017_die_torfstecherfaehre.png"
+    },
+    {
+      "id": "nebelatlas_018",
+      "titel": "Pegel am schwarzen Wasser",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/018_pegel_am_schwarzen_wasser.png"
+    },
+    {
+      "id": "nebelatlas_019",
+      "titel": "Kräuterboden unter dem Reetdach",
+      "gebiet": "Wexmoor",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/019_kraeuterboden_unter_dem_reetdach.png"
+    },
+    {
+      "id": "nebelatlas_020",
+      "titel": "Der schiefe Bohlenweg",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/020_der_schiefe_bohlenweg.png"
+    },
+    {
+      "id": "nebelatlas_021",
+      "titel": "Mühle im Seggenried",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/021_muehle_im_seggenried.png"
+    },
+    {
+      "id": "nebelatlas_022",
+      "titel": "Salzmarkt nach Ladenschluss",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/022_salzmarkt_nach_ladenschluss.png"
+    },
+    {
+      "id": "nebelatlas_023",
+      "titel": "Der geflutete Weinkeller",
+      "gebiet": "Wexmoor",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/023_der_geflutete_weinkeller.png"
+    },
+    {
+      "id": "nebelatlas_024",
+      "titel": "Wachstube der Moorgilde",
+      "gebiet": "Wexmoor",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/024_wachstube_der_moorgilde.png"
+    },
+    {
+      "id": "nebelatlas_025",
+      "titel": "Die Insel der Moorbirken",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/025_die_insel_der_moorbirken.png"
+    },
+    {
+      "id": "nebelatlas_026",
+      "titel": "Torfschuppen am Graben",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/026_torfschuppen_am_graben.png"
+    },
+    {
+      "id": "nebelatlas_027",
+      "titel": "Wäscheplatz bei Niedrigwasser",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/027_waescheplatz_bei_niedrigwasser.png"
+    },
+    {
+      "id": "nebelatlas_028",
+      "titel": "Sieltor im Nieselregen",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/028_sieltor_im_nieselregen.png"
+    },
+    {
+      "id": "nebelatlas_029",
+      "titel": "Die Einsiedlerkapelle",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/029_die_einsiedlerkapelle.png"
+    },
+    {
+      "id": "nebelatlas_030",
+      "titel": "Weidenkorbwerkstatt",
+      "gebiet": "Wexmoor",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/030_weidenkorbwerkstatt.png"
+    },
+    {
+      "id": "nebelatlas_031",
+      "titel": "Das Feld der Irrlichter",
+      "gebiet": "Wexmoor",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/031_das_feld_der_irrlichter.png"
+    },
+    {
+      "id": "nebelatlas_032",
+      "titel": "Wurzelkammer unter dem Deich",
+      "gebiet": "Wexmoor",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/wexmoor/032_wurzelkammer_unter_dem_deich.png"
+    },
+    {
+      "id": "nebelatlas_033",
+      "titel": "Die verlassene Drehscheibe",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/033_die_verlassene_drehscheibe.png"
+    },
+    {
+      "id": "nebelatlas_034",
+      "titel": "Schacht über der Wolkengrenze",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/034_schacht_ueber_der_wolkengrenze.png"
+    },
+    {
+      "id": "nebelatlas_035",
+      "titel": "Kesselhaus der Nachtschicht",
+      "gebiet": "Dunscar",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/035_kesselhaus_der_nachtschicht.png"
+    },
+    {
+      "id": "nebelatlas_036",
+      "titel": "Halt am Ende der Linie",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/036_halt_am_ende_der_linie.png"
+    },
+    {
+      "id": "nebelatlas_037",
+      "titel": "Die rote Erzwaschrinne",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/037_die_rote_erzwaschrinne.png"
+    },
+    {
+      "id": "nebelatlas_038",
+      "titel": "Lampenkammer am Förderturm",
+      "gebiet": "Dunscar",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/038_lampenkammer_am_foerderturm.png"
+    },
+    {
+      "id": "nebelatlas_039",
+      "titel": "Das Stellwerk am Viadukt",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/039_das_stellwerk_am_viadukt.png"
+    },
+    {
+      "id": "nebelatlas_040",
+      "titel": "Versteinerter Untertagesee",
+      "gebiet": "Dunscar",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/040_versteinerter_untertagesee.png"
+    },
+    {
+      "id": "nebelatlas_041",
+      "titel": "Die Schmiede der Radsätze",
+      "gebiet": "Dunscar",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/041_die_schmiede_der_radsaetze.png"
+    },
+    {
+      "id": "nebelatlas_042",
+      "titel": "Die Seilbahn über dem Bruch",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/042_die_seilbahn_ueber_dem_bruch.png"
+    },
+    {
+      "id": "nebelatlas_043",
+      "titel": "Speisewagen im Stillstand",
+      "gebiet": "Dunscar",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/043_speisewagen_im_stillstand.png"
+    },
+    {
+      "id": "nebelatlas_044",
+      "titel": "Scherbenhang der Kohlengrube",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/044_scherbenhang_der_kohlengrube.png"
+    },
+    {
+      "id": "nebelatlas_045",
+      "titel": "Wasserkran am Lokschuppen",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/045_wasserkran_am_lokschuppen.png"
+    },
+    {
+      "id": "nebelatlas_046",
+      "titel": "Verstürztes Blindgleis",
+      "gebiet": "Dunscar",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/046_verstuerztes_blindgleis.png"
+    },
+    {
+      "id": "nebelatlas_047",
+      "titel": "Das Tal der Kühltürme",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/047_das_tal_der_kuehltuerme.png"
+    },
+    {
+      "id": "nebelatlas_048",
+      "titel": "Ein Fenster im Berg",
+      "gebiet": "Dunscar",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/dunscar/048_ein_fenster_im_berg.png"
+    },
+    {
+      "id": "nebelatlas_049",
+      "titel": "Der zersprungene Triumphbogen",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/049_der_zersprungene_triumphbogen.png"
+    },
+    {
+      "id": "nebelatlas_050",
+      "titel": "Saal der verhängten Spiegel",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/050_saal_der_verhaengten_spiegel.png"
+    },
+    {
+      "id": "nebelatlas_051",
+      "titel": "Treppen zur gefallenen Bibliothek",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/051_treppen_zur_gefallenen_bibliothek.png"
+    },
+    {
+      "id": "nebelatlas_052",
+      "titel": "Die Bühne des Maskenviertels",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/052_die_buehne_des_maskenviertels.png"
+    },
+    {
+      "id": "nebelatlas_053",
+      "titel": "Balkon über dem Nebelmeer",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/053_balkon_ueber_dem_nebelmeer.png"
+    },
+    {
+      "id": "nebelatlas_054",
+      "titel": "Das Gericht der stummen Waagen",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/054_das_gericht_der_stummen_waagen.png"
+    },
+    {
+      "id": "nebelatlas_055",
+      "titel": "Spindelkammer der Fadenhalle",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/055_spindelkammer_der_fadenhalle.png"
+    },
+    {
+      "id": "nebelatlas_056",
+      "titel": "Platz der umgestürzten Säule",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/056_platz_der_umgestuerzten_saeule.png"
+    },
+    {
+      "id": "nebelatlas_057",
+      "titel": "Die dreizehnte Schlüsselpforte",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/057_die_dreizehnte_schluesselpforte.png"
+    },
+    {
+      "id": "nebelatlas_058",
+      "titel": "Zifferblatt über der Altstadt",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/058_zifferblatt_ueber_der_altstadt.png"
+    },
+    {
+      "id": "nebelatlas_059",
+      "titel": "Die Brücke der verlorenen Eide",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/059_die_bruecke_der_verlorenen_eide.png"
+    },
+    {
+      "id": "nebelatlas_060",
+      "titel": "Becken der erloschenen Flamme",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/060_becken_der_erloschenen_flamme.png"
+    },
+    {
+      "id": "nebelatlas_061",
+      "titel": "Musikzimmer ohne Dirigenten",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/061_musikzimmer_ohne_dirigenten.png"
+    },
+    {
+      "id": "nebelatlas_062",
+      "titel": "Das eingestürzte Badehaus",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/062_das_eingestuerzte_badehaus.png"
+    },
+    {
+      "id": "nebelatlas_063",
+      "titel": "Innenhof des Schlüsselgießers",
+      "gebiet": "Calderwick",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/063_innenhof_des_schluesselgiessers.png"
+    },
+    {
+      "id": "nebelatlas_064",
+      "titel": "Der leere Thronaufgang",
+      "gebiet": "Calderwick",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/calderwick/064_der_leere_thronaufgang.png"
+    },
+    {
+      "id": "nebelatlas_065",
+      "titel": "Wintergarten der Genesenden",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/065_wintergarten_der_genesenden.png"
+    },
+    {
+      "id": "nebelatlas_066",
+      "titel": "Die weiße Liegehalle",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/066_die_weisse_liegehalle.png"
+    },
+    {
+      "id": "nebelatlas_067",
+      "titel": "Der übermooste Quellpavillon",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/067_der_uebermooste_quellpavillon.png"
+    },
+    {
+      "id": "nebelatlas_068",
+      "titel": "Apotheke der grünen Flaschen",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/068_apotheke_der_gruenen_flaschen.png"
+    },
+    {
+      "id": "nebelatlas_069",
+      "titel": "Laubengang zum Sanatorium",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/069_laubengang_zum_sanatorium.png"
+    },
+    {
+      "id": "nebelatlas_070",
+      "titel": "Instrumentenkabinett",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/070_instrumentenkabinett.png"
+    },
+    {
+      "id": "nebelatlas_071",
+      "titel": "Die zerbrochene Sonnenuhr",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/071_die_zerbrochene_sonnenuhr.png"
+    },
+    {
+      "id": "nebelatlas_072",
+      "titel": "Wurzelsteg im Farnbruch",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/072_wurzelsteg_im_farnbruch.png"
+    },
+    {
+      "id": "nebelatlas_073",
+      "titel": "Die letzte Trinkkur",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/073_die_letzte_trinkkur.png"
+    },
+    {
+      "id": "nebelatlas_074",
+      "titel": "Kurhaus über den Kiefern",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/074_kurhaus_ueber_den_kiefern.png"
+    },
+    {
+      "id": "nebelatlas_075",
+      "titel": "Der Seerosenteich",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/075_der_seerosenteich.png"
+    },
+    {
+      "id": "nebelatlas_076",
+      "titel": "Heizkeller der Orangerie",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/076_heizkeller_der_orangerie.png"
+    },
+    {
+      "id": "nebelatlas_077",
+      "titel": "Spieluhr unter Glas",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/077_spieluhr_unter_glas.png"
+    },
+    {
+      "id": "nebelatlas_078",
+      "titel": "Die versperrte Waldschneise",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/078_die_versperrte_waldschneise.png"
+    },
+    {
+      "id": "nebelatlas_079",
+      "titel": "Pilzgarten im Felsenkeller",
+      "gebiet": "Briarholt",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/079_pilzgarten_im_felsenkeller.png"
+    },
+    {
+      "id": "nebelatlas_080",
+      "titel": "Das Observatorium im Baumhaus",
+      "gebiet": "Briarholt",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/briarholt/080_das_observatorium_im_baumhaus.png"
+    },
+    {
+      "id": "nebelatlas_081",
+      "titel": "Leuchtfeuer über dem Wrackfeld",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/081_leuchtfeuer_ueber_dem_wrackfeld.png"
+    },
+    {
+      "id": "nebelatlas_082",
+      "titel": "Der Bauch des Trockendocks",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/082_der_bauch_des_trockendocks.png"
+    },
+    {
+      "id": "nebelatlas_083",
+      "titel": "Zollhalle mit Gezeitenfenster",
+      "gebiet": "Varrowmouth",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/083_zollhalle_mit_gezeitenfenster.png"
+    },
+    {
+      "id": "nebelatlas_084",
+      "titel": "Die gestrandete Lotsenbark",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/084_die_gestrandete_lotsenbark.png"
+    },
+    {
+      "id": "nebelatlas_085",
+      "titel": "Flutgasse bei Hochwasser",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/085_flutgasse_bei_hochwasser.png"
+    },
+    {
+      "id": "nebelatlas_086",
+      "titel": "Kettenkammer des Sperrwerks",
+      "gebiet": "Varrowmouth",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/086_kettenkammer_des_sperrwerks.png"
+    },
+    {
+      "id": "nebelatlas_087",
+      "titel": "Die Glockenboje",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/087_die_glockenboje.png"
+    },
+    {
+      "id": "nebelatlas_088",
+      "titel": "Treppen im Salzarchiv",
+      "gebiet": "Varrowmouth",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/088_treppen_im_salzarchiv.png"
+    },
+    {
+      "id": "nebelatlas_089",
+      "titel": "Die Möwenstiege",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/089_die_moewenstiege.png"
+    },
+    {
+      "id": "nebelatlas_090",
+      "titel": "Korallentor bei Ebbe",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/090_korallentor_bei_ebbe.png"
+    },
+    {
+      "id": "nebelatlas_091",
+      "titel": "Segelmacherboden",
+      "gebiet": "Varrowmouth",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/091_segelmacherboden.png"
+    },
+    {
+      "id": "nebelatlas_092",
+      "titel": "Riff unter dem Pegelthron",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/092_riff_unter_dem_pegelthron.png"
+    },
+    {
+      "id": "nebelatlas_093",
+      "titel": "Der schwimmende Nachtmarkt",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/093_der_schwimmende_nachtmarkt.png"
+    },
+    {
+      "id": "nebelatlas_094",
+      "titel": "Das Fernrohr des Lotsen",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/094_das_fernrohr_des_lotsen.png"
+    },
+    {
+      "id": "nebelatlas_095",
+      "titel": "Die Halle der Nebelhörner",
+      "gebiet": "Varrowmouth",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/095_die_halle_der_nebelhoerner.png"
+    },
+    {
+      "id": "nebelatlas_096",
+      "titel": "Der letzte Zollbogen",
+      "gebiet": "Varrowmouth",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/varrowmouth/096_der_letzte_zollbogen.png"
+    },
+    {
+      "id": "nebelatlas_097",
+      "titel": "Wartezimmer zwischen zwei Städten",
+      "gebiet": "Zwischenorte",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/zwischenorte/097_wartezimmer_zwischen_zwei_staedten.png"
+    },
+    {
+      "id": "nebelatlas_098",
+      "titel": "Krypta der zehn Schwellen",
+      "gebiet": "Zwischenorte",
+      "typ": "Innenraum",
+      "datei": "public/sprites/kulissen/nebelatlas/zwischenorte/098_krypta_der_zehn_schwellen.png"
+    },
+    {
+      "id": "nebelatlas_099",
+      "titel": "Der Brunnen im Niemandsland",
+      "gebiet": "Zwischenorte",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/zwischenorte/099_der_brunnen_im_niemandsland.png"
+    },
+    {
+      "id": "nebelatlas_100",
+      "titel": "Die Fähre unter den Sternen",
+      "gebiet": "Zwischenorte",
+      "typ": "Außenkulisse",
+      "datei": "public/sprites/kulissen/nebelatlas/zwischenorte/100_die_faehre_unter_den_sternen.png"
+    }
+  ]
+}

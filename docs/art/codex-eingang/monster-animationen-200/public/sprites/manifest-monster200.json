@@ -1,0 +1,7520 @@
+{
+  "version": 1,
+  "batch": "monster200",
+  "title": "Nebelakten – Monster & Animationen",
+  "status": "exported; runtime integration pending",
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#303b49",
+    "#d0a050",
+    "#e8b860",
+    "#92745a",
+    "#58433c",
+    "#2d2629",
+    "#715648",
+    "#886332",
+    "#686850",
+    "#494b3a",
+    "#b3946e",
+    "#cfb18a",
+    "#f0ce80",
+    "#8b8870",
+    "#425360",
+    "#e0c9a1",
+    "#a8b4c0",
+    "#586c78",
+    "#71858b",
+    "#95a5a5",
+    "#eee2c5",
+    "#893e4e",
+    "#6fe0d0",
+    "#496b64",
+    "#334d47",
+    "#493d59",
+    "#665572",
+    "#877595",
+    "#835140",
+    "#a66c4d"
+  ],
+  "paletteMaxVisibleColors": 32,
+  "counts": {
+    "monsters": 22,
+    "pngFiles": 200,
+    "battleAtlases": 22,
+    "animationStrips": 110,
+    "portraits": 22,
+    "mapStills": 22,
+    "headIcons": 22,
+    "uiAtlases": 2,
+    "generatedPoses": 440
+  },
+  "monsters": [
+    {
+      "id": "nm200_russschlund",
+      "name": "Rußschlund",
+      "habitat": "Industrie",
+      "battle": "battle/nm200_russschlund.png",
+      "portrait": "portraits/monster200/nm200_russschlund.png",
+      "map": "characters/monster200/nm200_russschlund_stand.png",
+      "head": "ui/heads/monster200/nm200_russschlund.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_nietenschrecke",
+      "name": "Nietenschrecke",
+      "habitat": "Industrie",
+      "battle": "battle/nm200_nietenschrecke.png",
+      "portrait": "portraits/monster200/nm200_nietenschrecke.png",
+      "map": "characters/monster200/nm200_nietenschrecke_stand.png",
+      "head": "ui/heads/monster200/nm200_nietenschrecke.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_glasbauch",
+      "name": "Glasbauch",
+      "habitat": "Industrie",
+      "battle": "battle/nm200_glasbauch.png",
+      "portrait": "portraits/monster200/nm200_glasbauch.png",
+      "map": "characters/monster200/nm200_glasbauch_stand.png",
+      "head": "ui/heads/monster200/nm200_glasbauch.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_kettenschnapper",
+      "name": "Kettenschnapper",
+      "habitat": "Industrie",
+      "battle": "battle/nm200_kettenschnapper.png",
+      "portrait": "portraits/monster200/nm200_kettenschnapper.png",
+      "map": "characters/monster200/nm200_kettenschnapper_stand.png",
+      "head": "ui/heads/monster200/nm200_kettenschnapper.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_schlackenkoloss",
+      "name": "Schlackenkoloss",
+      "habitat": "Industrie",
+      "battle": "battle/nm200_schlackenkoloss.png",
+      "portrait": "portraits/monster200/nm200_schlackenkoloss.png",
+      "map": "characters/monster200/nm200_schlackenkoloss_stand.png",
+      "head": "ui/heads/monster200/nm200_schlackenkoloss.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_moorlauerer",
+      "name": "Moorlauerer",
+      "habitat": "Moor",
+      "battle": "battle/nm200_moorlauerer.png",
+      "portrait": "portraits/monster200/nm200_moorlauerer.png",
+      "map": "characters/monster200/nm200_moorlauerer_stand.png",
+      "head": "ui/heads/monster200/nm200_moorlauerer.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_torfkrabbe",
+      "name": "Torfkrabbe",
+      "habitat": "Moor",
+      "battle": "battle/nm200_torfkrabbe.png",
+      "portrait": "portraits/monster200/nm200_torfkrabbe.png",
+      "map": "characters/monster200/nm200_torfkrabbe_stand.png",
+      "head": "ui/heads/monster200/nm200_torfkrabbe.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_schilfhexe",
+      "name": "Schilfhexe",
+      "habitat": "Moor",
+      "battle": "battle/nm200_schilfhexe.png",
+      "portrait": "portraits/monster200/nm200_schilfhexe.png",
+      "map": "characters/monster200/nm200_schilfhexe_stand.png",
+      "head": "ui/heads/monster200/nm200_schilfhexe.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_pilztraeger",
+      "name": "Pilzträger",
+      "habitat": "Moor",
+      "battle": "battle/nm200_pilztraeger.png",
+      "portrait": "portraits/monster200/nm200_pilztraeger.png",
+      "map": "characters/monster200/nm200_pilztraeger_stand.png",
+      "head": "ui/heads/monster200/nm200_pilztraeger.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_wurzelmaul",
+      "name": "Wurzelmaul",
+      "habitat": "Moor",
+      "battle": "battle/nm200_wurzelmaul.png",
+      "portrait": "portraits/monster200/nm200_wurzelmaul.png",
+      "map": "characters/monster200/nm200_wurzelmaul_stand.png",
+      "head": "ui/heads/monster200/nm200_wurzelmaul.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_salzkriecher",
+      "name": "Salzkriecher",
+      "habitat": "Küste",
+      "battle": "battle/nm200_salzkriecher.png",
+      "portrait": "portraits/monster200/nm200_salzkriecher.png",
+      "map": "characters/monster200/nm200_salzkriecher_stand.png",
+      "head": "ui/heads/monster200/nm200_salzkriecher.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_tangwandler",
+      "name": "Tangwandler",
+      "habitat": "Küste",
+      "battle": "battle/nm200_tangwandler.png",
+      "portrait": "portraits/monster200/nm200_tangwandler.png",
+      "map": "characters/monster200/nm200_tangwandler_stand.png",
+      "head": "ui/heads/monster200/nm200_tangwandler.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_glockenqualle",
+      "name": "Glockenqualle",
+      "habitat": "Küste",
+      "battle": "battle/nm200_glockenqualle.png",
+      "portrait": "portraits/monster200/nm200_glockenqualle.png",
+      "map": "characters/monster200/nm200_glockenqualle_stand.png",
+      "head": "ui/heads/monster200/nm200_glockenqualle.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_ankeraal",
+      "name": "Ankeraal",
+      "habitat": "Küste",
+      "battle": "battle/nm200_ankeraal.png",
+      "portrait": "portraits/monster200/nm200_ankeraal.png",
+      "map": "characters/monster200/nm200_ankeraal_stand.png",
+      "head": "ui/heads/monster200/nm200_ankeraal.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_muschelbrueter",
+      "name": "Muschelbrüter",
+      "habitat": "Küste",
+      "battle": "battle/nm200_muschelbrueter.png",
+      "portrait": "portraits/monster200/nm200_muschelbrueter.png",
+      "map": "characters/monster200/nm200_muschelbrueter_stand.png",
+      "head": "ui/heads/monster200/nm200_muschelbrueter.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_fadenwolf",
+      "name": "Fadenwolf",
+      "habitat": "Okkult",
+      "battle": "battle/nm200_fadenwolf.png",
+      "portrait": "portraits/monster200/nm200_fadenwolf.png",
+      "map": "characters/monster200/nm200_fadenwolf_stand.png",
+      "head": "ui/heads/monster200/nm200_fadenwolf.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_porzellanschreier",
+      "name": "Porzellanschreier",
+      "habitat": "Okkult",
+      "battle": "battle/nm200_porzellanschreier.png",
+      "portrait": "portraits/monster200/nm200_porzellanschreier.png",
+      "map": "characters/monster200/nm200_porzellanschreier_stand.png",
+      "head": "ui/heads/monster200/nm200_porzellanschreier.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_siegelmotte",
+      "name": "Siegelmotte",
+      "habitat": "Okkult",
+      "battle": "battle/nm200_siegelmotte.png",
+      "portrait": "portraits/monster200/nm200_siegelmotte.png",
+      "map": "characters/monster200/nm200_siegelmotte_stand.png",
+      "head": "ui/heads/monster200/nm200_siegelmotte.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_schattenmarder",
+      "name": "Schattenmarder",
+      "habitat": "Okkult",
+      "battle": "battle/nm200_schattenmarder.png",
+      "portrait": "portraits/monster200/nm200_schattenmarder.png",
+      "map": "characters/monster200/nm200_schattenmarder_stand.png",
+      "head": "ui/heads/monster200/nm200_schattenmarder.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_pendelspinner",
+      "name": "Pendelspinner",
+      "habitat": "Okkult",
+      "battle": "battle/nm200_pendelspinner.png",
+      "portrait": "portraits/monster200/nm200_pendelspinner.png",
+      "map": "characters/monster200/nm200_pendelspinner_stand.png",
+      "head": "ui/heads/monster200/nm200_pendelspinner.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_gruftkauz",
+      "name": "Gruftkauz",
+      "habitat": "Gruft",
+      "battle": "battle/nm200_gruftkauz.png",
+      "portrait": "portraits/monster200/nm200_gruftkauz.png",
+      "map": "characters/monster200/nm200_gruftkauz_stand.png",
+      "head": "ui/heads/monster200/nm200_gruftkauz.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    },
+    {
+      "id": "nm200_aschenhirsch",
+      "name": "Aschenhirsch",
+      "habitat": "Gruft",
+      "battle": "battle/nm200_aschenhirsch.png",
+      "portrait": "portraits/monster200/nm200_aschenhirsch.png",
+      "map": "characters/monster200/nm200_aschenhirsch_stand.png",
+      "head": "ui/heads/monster200/nm200_aschenhirsch.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sourcePoseCount": 20,
+      "fileCount": 9
+    }
+  ],
+  "assets": [
+    {
+      "id": "nm200_russschlund_idle",
+      "monster": "nm200_russschlund",
+      "file": "animations/monster200/nm200_russschlund_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_russschlund_attack1",
+      "monster": "nm200_russschlund",
+      "file": "animations/monster200/nm200_russschlund_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_russschlund_attack2",
+      "monster": "nm200_russschlund",
+      "file": "animations/monster200/nm200_russschlund_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_russschlund_hurt",
+      "monster": "nm200_russschlund",
+      "file": "animations/monster200/nm200_russschlund_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_russschlund_defeated",
+      "monster": "nm200_russschlund",
+      "file": "animations/monster200/nm200_russschlund_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_russschlund",
+      "monster": "nm200_russschlund",
+      "file": "battle/nm200_russschlund.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_russschlund_portrait",
+      "monster": "nm200_russschlund",
+      "file": "portraits/monster200/nm200_russschlund.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_russschlund.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_russschlund_map_still",
+      "monster": "nm200_russschlund",
+      "file": "characters/monster200/nm200_russschlund_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_russschlund.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_russschlund_head",
+      "monster": "nm200_russschlund",
+      "file": "ui/heads/monster200/nm200_russschlund.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_russschlund.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_nietenschrecke_idle",
+      "monster": "nm200_nietenschrecke",
+      "file": "animations/monster200/nm200_nietenschrecke_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_nietenschrecke_attack1",
+      "monster": "nm200_nietenschrecke",
+      "file": "animations/monster200/nm200_nietenschrecke_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_nietenschrecke_attack2",
+      "monster": "nm200_nietenschrecke",
+      "file": "animations/monster200/nm200_nietenschrecke_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_nietenschrecke_hurt",
+      "monster": "nm200_nietenschrecke",
+      "file": "animations/monster200/nm200_nietenschrecke_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_nietenschrecke_defeated",
+      "monster": "nm200_nietenschrecke",
+      "file": "animations/monster200/nm200_nietenschrecke_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_nietenschrecke",
+      "monster": "nm200_nietenschrecke",
+      "file": "battle/nm200_nietenschrecke.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_nietenschrecke_portrait",
+      "monster": "nm200_nietenschrecke",
+      "file": "portraits/monster200/nm200_nietenschrecke.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_nietenschrecke.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_nietenschrecke_map_still",
+      "monster": "nm200_nietenschrecke",
+      "file": "characters/monster200/nm200_nietenschrecke_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_nietenschrecke.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_nietenschrecke_head",
+      "monster": "nm200_nietenschrecke",
+      "file": "ui/heads/monster200/nm200_nietenschrecke.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_nietenschrecke.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_glasbauch_idle",
+      "monster": "nm200_glasbauch",
+      "file": "animations/monster200/nm200_glasbauch_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_glasbauch_attack1",
+      "monster": "nm200_glasbauch",
+      "file": "animations/monster200/nm200_glasbauch_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glasbauch_attack2",
+      "monster": "nm200_glasbauch",
+      "file": "animations/monster200/nm200_glasbauch_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glasbauch_hurt",
+      "monster": "nm200_glasbauch",
+      "file": "animations/monster200/nm200_glasbauch_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glasbauch_defeated",
+      "monster": "nm200_glasbauch",
+      "file": "animations/monster200/nm200_glasbauch_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glasbauch",
+      "monster": "nm200_glasbauch",
+      "file": "battle/nm200_glasbauch.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glasbauch_portrait",
+      "monster": "nm200_glasbauch",
+      "file": "portraits/monster200/nm200_glasbauch.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_glasbauch.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_glasbauch_map_still",
+      "monster": "nm200_glasbauch",
+      "file": "characters/monster200/nm200_glasbauch_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_glasbauch.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_glasbauch_head",
+      "monster": "nm200_glasbauch",
+      "file": "ui/heads/monster200/nm200_glasbauch.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_glasbauch.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_kettenschnapper_idle",
+      "monster": "nm200_kettenschnapper",
+      "file": "animations/monster200/nm200_kettenschnapper_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_kettenschnapper_attack1",
+      "monster": "nm200_kettenschnapper",
+      "file": "animations/monster200/nm200_kettenschnapper_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_kettenschnapper_attack2",
+      "monster": "nm200_kettenschnapper",
+      "file": "animations/monster200/nm200_kettenschnapper_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_kettenschnapper_hurt",
+      "monster": "nm200_kettenschnapper",
+      "file": "animations/monster200/nm200_kettenschnapper_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_kettenschnapper_defeated",
+      "monster": "nm200_kettenschnapper",
+      "file": "animations/monster200/nm200_kettenschnapper_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_kettenschnapper",
+      "monster": "nm200_kettenschnapper",
+      "file": "battle/nm200_kettenschnapper.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_kettenschnapper_portrait",
+      "monster": "nm200_kettenschnapper",
+      "file": "portraits/monster200/nm200_kettenschnapper.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_kettenschnapper.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_kettenschnapper_map_still",
+      "monster": "nm200_kettenschnapper",
+      "file": "characters/monster200/nm200_kettenschnapper_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_kettenschnapper.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_kettenschnapper_head",
+      "monster": "nm200_kettenschnapper",
+      "file": "ui/heads/monster200/nm200_kettenschnapper.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_kettenschnapper.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_schlackenkoloss_idle",
+      "monster": "nm200_schlackenkoloss",
+      "file": "animations/monster200/nm200_schlackenkoloss_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_schlackenkoloss_attack1",
+      "monster": "nm200_schlackenkoloss",
+      "file": "animations/monster200/nm200_schlackenkoloss_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schlackenkoloss_attack2",
+      "monster": "nm200_schlackenkoloss",
+      "file": "animations/monster200/nm200_schlackenkoloss_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schlackenkoloss_hurt",
+      "monster": "nm200_schlackenkoloss",
+      "file": "animations/monster200/nm200_schlackenkoloss_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schlackenkoloss_defeated",
+      "monster": "nm200_schlackenkoloss",
+      "file": "animations/monster200/nm200_schlackenkoloss_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schlackenkoloss",
+      "monster": "nm200_schlackenkoloss",
+      "file": "battle/nm200_schlackenkoloss.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schlackenkoloss_portrait",
+      "monster": "nm200_schlackenkoloss",
+      "file": "portraits/monster200/nm200_schlackenkoloss.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schlackenkoloss.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_schlackenkoloss_map_still",
+      "monster": "nm200_schlackenkoloss",
+      "file": "characters/monster200/nm200_schlackenkoloss_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schlackenkoloss.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_schlackenkoloss_head",
+      "monster": "nm200_schlackenkoloss",
+      "file": "ui/heads/monster200/nm200_schlackenkoloss.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schlackenkoloss.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_moorlauerer_idle",
+      "monster": "nm200_moorlauerer",
+      "file": "animations/monster200/nm200_moorlauerer_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_moorlauerer_attack1",
+      "monster": "nm200_moorlauerer",
+      "file": "animations/monster200/nm200_moorlauerer_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_moorlauerer_attack2",
+      "monster": "nm200_moorlauerer",
+      "file": "animations/monster200/nm200_moorlauerer_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_moorlauerer_hurt",
+      "monster": "nm200_moorlauerer",
+      "file": "animations/monster200/nm200_moorlauerer_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_moorlauerer_defeated",
+      "monster": "nm200_moorlauerer",
+      "file": "animations/monster200/nm200_moorlauerer_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_moorlauerer",
+      "monster": "nm200_moorlauerer",
+      "file": "battle/nm200_moorlauerer.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_moorlauerer_portrait",
+      "monster": "nm200_moorlauerer",
+      "file": "portraits/monster200/nm200_moorlauerer.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_moorlauerer.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_moorlauerer_map_still",
+      "monster": "nm200_moorlauerer",
+      "file": "characters/monster200/nm200_moorlauerer_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_moorlauerer.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_moorlauerer_head",
+      "monster": "nm200_moorlauerer",
+      "file": "ui/heads/monster200/nm200_moorlauerer.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_moorlauerer.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_torfkrabbe_idle",
+      "monster": "nm200_torfkrabbe",
+      "file": "animations/monster200/nm200_torfkrabbe_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_torfkrabbe_attack1",
+      "monster": "nm200_torfkrabbe",
+      "file": "animations/monster200/nm200_torfkrabbe_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_torfkrabbe_attack2",
+      "monster": "nm200_torfkrabbe",
+      "file": "animations/monster200/nm200_torfkrabbe_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_torfkrabbe_hurt",
+      "monster": "nm200_torfkrabbe",
+      "file": "animations/monster200/nm200_torfkrabbe_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_torfkrabbe_defeated",
+      "monster": "nm200_torfkrabbe",
+      "file": "animations/monster200/nm200_torfkrabbe_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_torfkrabbe",
+      "monster": "nm200_torfkrabbe",
+      "file": "battle/nm200_torfkrabbe.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_torfkrabbe_portrait",
+      "monster": "nm200_torfkrabbe",
+      "file": "portraits/monster200/nm200_torfkrabbe.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_torfkrabbe.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_torfkrabbe_map_still",
+      "monster": "nm200_torfkrabbe",
+      "file": "characters/monster200/nm200_torfkrabbe_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_torfkrabbe.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_torfkrabbe_head",
+      "monster": "nm200_torfkrabbe",
+      "file": "ui/heads/monster200/nm200_torfkrabbe.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_torfkrabbe.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_schilfhexe_idle",
+      "monster": "nm200_schilfhexe",
+      "file": "animations/monster200/nm200_schilfhexe_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_schilfhexe_attack1",
+      "monster": "nm200_schilfhexe",
+      "file": "animations/monster200/nm200_schilfhexe_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schilfhexe_attack2",
+      "monster": "nm200_schilfhexe",
+      "file": "animations/monster200/nm200_schilfhexe_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schilfhexe_hurt",
+      "monster": "nm200_schilfhexe",
+      "file": "animations/monster200/nm200_schilfhexe_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schilfhexe_defeated",
+      "monster": "nm200_schilfhexe",
+      "file": "animations/monster200/nm200_schilfhexe_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schilfhexe",
+      "monster": "nm200_schilfhexe",
+      "file": "battle/nm200_schilfhexe.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schilfhexe_portrait",
+      "monster": "nm200_schilfhexe",
+      "file": "portraits/monster200/nm200_schilfhexe.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schilfhexe.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_schilfhexe_map_still",
+      "monster": "nm200_schilfhexe",
+      "file": "characters/monster200/nm200_schilfhexe_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schilfhexe.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_schilfhexe_head",
+      "monster": "nm200_schilfhexe",
+      "file": "ui/heads/monster200/nm200_schilfhexe.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schilfhexe.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_pilztraeger_idle",
+      "monster": "nm200_pilztraeger",
+      "file": "animations/monster200/nm200_pilztraeger_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_pilztraeger_attack1",
+      "monster": "nm200_pilztraeger",
+      "file": "animations/monster200/nm200_pilztraeger_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pilztraeger_attack2",
+      "monster": "nm200_pilztraeger",
+      "file": "animations/monster200/nm200_pilztraeger_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pilztraeger_hurt",
+      "monster": "nm200_pilztraeger",
+      "file": "animations/monster200/nm200_pilztraeger_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pilztraeger_defeated",
+      "monster": "nm200_pilztraeger",
+      "file": "animations/monster200/nm200_pilztraeger_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pilztraeger",
+      "monster": "nm200_pilztraeger",
+      "file": "battle/nm200_pilztraeger.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pilztraeger_portrait",
+      "monster": "nm200_pilztraeger",
+      "file": "portraits/monster200/nm200_pilztraeger.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_pilztraeger.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_pilztraeger_map_still",
+      "monster": "nm200_pilztraeger",
+      "file": "characters/monster200/nm200_pilztraeger_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_pilztraeger.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_pilztraeger_head",
+      "monster": "nm200_pilztraeger",
+      "file": "ui/heads/monster200/nm200_pilztraeger.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_pilztraeger.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_wurzelmaul_idle",
+      "monster": "nm200_wurzelmaul",
+      "file": "animations/monster200/nm200_wurzelmaul_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_wurzelmaul_attack1",
+      "monster": "nm200_wurzelmaul",
+      "file": "animations/monster200/nm200_wurzelmaul_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_wurzelmaul_attack2",
+      "monster": "nm200_wurzelmaul",
+      "file": "animations/monster200/nm200_wurzelmaul_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_wurzelmaul_hurt",
+      "monster": "nm200_wurzelmaul",
+      "file": "animations/monster200/nm200_wurzelmaul_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_wurzelmaul_defeated",
+      "monster": "nm200_wurzelmaul",
+      "file": "animations/monster200/nm200_wurzelmaul_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_wurzelmaul",
+      "monster": "nm200_wurzelmaul",
+      "file": "battle/nm200_wurzelmaul.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_wurzelmaul_portrait",
+      "monster": "nm200_wurzelmaul",
+      "file": "portraits/monster200/nm200_wurzelmaul.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_wurzelmaul.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_wurzelmaul_map_still",
+      "monster": "nm200_wurzelmaul",
+      "file": "characters/monster200/nm200_wurzelmaul_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_wurzelmaul.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_wurzelmaul_head",
+      "monster": "nm200_wurzelmaul",
+      "file": "ui/heads/monster200/nm200_wurzelmaul.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_wurzelmaul.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_salzkriecher_idle",
+      "monster": "nm200_salzkriecher",
+      "file": "animations/monster200/nm200_salzkriecher_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_salzkriecher_attack1",
+      "monster": "nm200_salzkriecher",
+      "file": "animations/monster200/nm200_salzkriecher_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_salzkriecher_attack2",
+      "monster": "nm200_salzkriecher",
+      "file": "animations/monster200/nm200_salzkriecher_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_salzkriecher_hurt",
+      "monster": "nm200_salzkriecher",
+      "file": "animations/monster200/nm200_salzkriecher_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_salzkriecher_defeated",
+      "monster": "nm200_salzkriecher",
+      "file": "animations/monster200/nm200_salzkriecher_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_salzkriecher",
+      "monster": "nm200_salzkriecher",
+      "file": "battle/nm200_salzkriecher.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_salzkriecher_portrait",
+      "monster": "nm200_salzkriecher",
+      "file": "portraits/monster200/nm200_salzkriecher.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_salzkriecher.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_salzkriecher_map_still",
+      "monster": "nm200_salzkriecher",
+      "file": "characters/monster200/nm200_salzkriecher_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_salzkriecher.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_salzkriecher_head",
+      "monster": "nm200_salzkriecher",
+      "file": "ui/heads/monster200/nm200_salzkriecher.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_salzkriecher.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_tangwandler_idle",
+      "monster": "nm200_tangwandler",
+      "file": "animations/monster200/nm200_tangwandler_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_tangwandler_attack1",
+      "monster": "nm200_tangwandler",
+      "file": "animations/monster200/nm200_tangwandler_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_tangwandler_attack2",
+      "monster": "nm200_tangwandler",
+      "file": "animations/monster200/nm200_tangwandler_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_tangwandler_hurt",
+      "monster": "nm200_tangwandler",
+      "file": "animations/monster200/nm200_tangwandler_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_tangwandler_defeated",
+      "monster": "nm200_tangwandler",
+      "file": "animations/monster200/nm200_tangwandler_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_tangwandler",
+      "monster": "nm200_tangwandler",
+      "file": "battle/nm200_tangwandler.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_tangwandler_portrait",
+      "monster": "nm200_tangwandler",
+      "file": "portraits/monster200/nm200_tangwandler.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_tangwandler.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_tangwandler_map_still",
+      "monster": "nm200_tangwandler",
+      "file": "characters/monster200/nm200_tangwandler_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_tangwandler.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_tangwandler_head",
+      "monster": "nm200_tangwandler",
+      "file": "ui/heads/monster200/nm200_tangwandler.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_tangwandler.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_glockenqualle_idle",
+      "monster": "nm200_glockenqualle",
+      "file": "animations/monster200/nm200_glockenqualle_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_glockenqualle_attack1",
+      "monster": "nm200_glockenqualle",
+      "file": "animations/monster200/nm200_glockenqualle_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glockenqualle_attack2",
+      "monster": "nm200_glockenqualle",
+      "file": "animations/monster200/nm200_glockenqualle_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glockenqualle_hurt",
+      "monster": "nm200_glockenqualle",
+      "file": "animations/monster200/nm200_glockenqualle_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glockenqualle_defeated",
+      "monster": "nm200_glockenqualle",
+      "file": "animations/monster200/nm200_glockenqualle_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glockenqualle",
+      "monster": "nm200_glockenqualle",
+      "file": "battle/nm200_glockenqualle.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_glockenqualle_portrait",
+      "monster": "nm200_glockenqualle",
+      "file": "portraits/monster200/nm200_glockenqualle.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_glockenqualle.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_glockenqualle_map_still",
+      "monster": "nm200_glockenqualle",
+      "file": "characters/monster200/nm200_glockenqualle_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_glockenqualle.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_glockenqualle_head",
+      "monster": "nm200_glockenqualle",
+      "file": "ui/heads/monster200/nm200_glockenqualle.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_glockenqualle.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_ankeraal_idle",
+      "monster": "nm200_ankeraal",
+      "file": "animations/monster200/nm200_ankeraal_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_ankeraal_attack1",
+      "monster": "nm200_ankeraal",
+      "file": "animations/monster200/nm200_ankeraal_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_ankeraal_attack2",
+      "monster": "nm200_ankeraal",
+      "file": "animations/monster200/nm200_ankeraal_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_ankeraal_hurt",
+      "monster": "nm200_ankeraal",
+      "file": "animations/monster200/nm200_ankeraal_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_ankeraal_defeated",
+      "monster": "nm200_ankeraal",
+      "file": "animations/monster200/nm200_ankeraal_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_ankeraal",
+      "monster": "nm200_ankeraal",
+      "file": "battle/nm200_ankeraal.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_ankeraal_portrait",
+      "monster": "nm200_ankeraal",
+      "file": "portraits/monster200/nm200_ankeraal.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_ankeraal.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_ankeraal_map_still",
+      "monster": "nm200_ankeraal",
+      "file": "characters/monster200/nm200_ankeraal_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_ankeraal.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_ankeraal_head",
+      "monster": "nm200_ankeraal",
+      "file": "ui/heads/monster200/nm200_ankeraal.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_ankeraal.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_muschelbrueter_idle",
+      "monster": "nm200_muschelbrueter",
+      "file": "animations/monster200/nm200_muschelbrueter_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_muschelbrueter_attack1",
+      "monster": "nm200_muschelbrueter",
+      "file": "animations/monster200/nm200_muschelbrueter_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_muschelbrueter_attack2",
+      "monster": "nm200_muschelbrueter",
+      "file": "animations/monster200/nm200_muschelbrueter_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_muschelbrueter_hurt",
+      "monster": "nm200_muschelbrueter",
+      "file": "animations/monster200/nm200_muschelbrueter_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_muschelbrueter_defeated",
+      "monster": "nm200_muschelbrueter",
+      "file": "animations/monster200/nm200_muschelbrueter_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_muschelbrueter",
+      "monster": "nm200_muschelbrueter",
+      "file": "battle/nm200_muschelbrueter.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_muschelbrueter_portrait",
+      "monster": "nm200_muschelbrueter",
+      "file": "portraits/monster200/nm200_muschelbrueter.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_muschelbrueter.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_muschelbrueter_map_still",
+      "monster": "nm200_muschelbrueter",
+      "file": "characters/monster200/nm200_muschelbrueter_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_muschelbrueter.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_muschelbrueter_head",
+      "monster": "nm200_muschelbrueter",
+      "file": "ui/heads/monster200/nm200_muschelbrueter.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_muschelbrueter.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_fadenwolf_idle",
+      "monster": "nm200_fadenwolf",
+      "file": "animations/monster200/nm200_fadenwolf_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_fadenwolf_attack1",
+      "monster": "nm200_fadenwolf",
+      "file": "animations/monster200/nm200_fadenwolf_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_fadenwolf_attack2",
+      "monster": "nm200_fadenwolf",
+      "file": "animations/monster200/nm200_fadenwolf_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_fadenwolf_hurt",
+      "monster": "nm200_fadenwolf",
+      "file": "animations/monster200/nm200_fadenwolf_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_fadenwolf_defeated",
+      "monster": "nm200_fadenwolf",
+      "file": "animations/monster200/nm200_fadenwolf_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_fadenwolf",
+      "monster": "nm200_fadenwolf",
+      "file": "battle/nm200_fadenwolf.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_fadenwolf_portrait",
+      "monster": "nm200_fadenwolf",
+      "file": "portraits/monster200/nm200_fadenwolf.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_fadenwolf.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_fadenwolf_map_still",
+      "monster": "nm200_fadenwolf",
+      "file": "characters/monster200/nm200_fadenwolf_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_fadenwolf.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_fadenwolf_head",
+      "monster": "nm200_fadenwolf",
+      "file": "ui/heads/monster200/nm200_fadenwolf.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_fadenwolf.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_porzellanschreier_idle",
+      "monster": "nm200_porzellanschreier",
+      "file": "animations/monster200/nm200_porzellanschreier_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_porzellanschreier_attack1",
+      "monster": "nm200_porzellanschreier",
+      "file": "animations/monster200/nm200_porzellanschreier_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_porzellanschreier_attack2",
+      "monster": "nm200_porzellanschreier",
+      "file": "animations/monster200/nm200_porzellanschreier_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_porzellanschreier_hurt",
+      "monster": "nm200_porzellanschreier",
+      "file": "animations/monster200/nm200_porzellanschreier_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_porzellanschreier_defeated",
+      "monster": "nm200_porzellanschreier",
+      "file": "animations/monster200/nm200_porzellanschreier_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_porzellanschreier",
+      "monster": "nm200_porzellanschreier",
+      "file": "battle/nm200_porzellanschreier.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_porzellanschreier_portrait",
+      "monster": "nm200_porzellanschreier",
+      "file": "portraits/monster200/nm200_porzellanschreier.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_porzellanschreier.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_porzellanschreier_map_still",
+      "monster": "nm200_porzellanschreier",
+      "file": "characters/monster200/nm200_porzellanschreier_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_porzellanschreier.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_porzellanschreier_head",
+      "monster": "nm200_porzellanschreier",
+      "file": "ui/heads/monster200/nm200_porzellanschreier.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_porzellanschreier.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_siegelmotte_idle",
+      "monster": "nm200_siegelmotte",
+      "file": "animations/monster200/nm200_siegelmotte_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_siegelmotte_attack1",
+      "monster": "nm200_siegelmotte",
+      "file": "animations/monster200/nm200_siegelmotte_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_siegelmotte_attack2",
+      "monster": "nm200_siegelmotte",
+      "file": "animations/monster200/nm200_siegelmotte_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_siegelmotte_hurt",
+      "monster": "nm200_siegelmotte",
+      "file": "animations/monster200/nm200_siegelmotte_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_siegelmotte_defeated",
+      "monster": "nm200_siegelmotte",
+      "file": "animations/monster200/nm200_siegelmotte_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_siegelmotte",
+      "monster": "nm200_siegelmotte",
+      "file": "battle/nm200_siegelmotte.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_siegelmotte_portrait",
+      "monster": "nm200_siegelmotte",
+      "file": "portraits/monster200/nm200_siegelmotte.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_siegelmotte.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_siegelmotte_map_still",
+      "monster": "nm200_siegelmotte",
+      "file": "characters/monster200/nm200_siegelmotte_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_siegelmotte.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_siegelmotte_head",
+      "monster": "nm200_siegelmotte",
+      "file": "ui/heads/monster200/nm200_siegelmotte.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_siegelmotte.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_schattenmarder_idle",
+      "monster": "nm200_schattenmarder",
+      "file": "animations/monster200/nm200_schattenmarder_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_schattenmarder_attack1",
+      "monster": "nm200_schattenmarder",
+      "file": "animations/monster200/nm200_schattenmarder_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schattenmarder_attack2",
+      "monster": "nm200_schattenmarder",
+      "file": "animations/monster200/nm200_schattenmarder_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schattenmarder_hurt",
+      "monster": "nm200_schattenmarder",
+      "file": "animations/monster200/nm200_schattenmarder_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schattenmarder_defeated",
+      "monster": "nm200_schattenmarder",
+      "file": "animations/monster200/nm200_schattenmarder_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schattenmarder",
+      "monster": "nm200_schattenmarder",
+      "file": "battle/nm200_schattenmarder.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_schattenmarder_portrait",
+      "monster": "nm200_schattenmarder",
+      "file": "portraits/monster200/nm200_schattenmarder.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schattenmarder.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_schattenmarder_map_still",
+      "monster": "nm200_schattenmarder",
+      "file": "characters/monster200/nm200_schattenmarder_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schattenmarder.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_schattenmarder_head",
+      "monster": "nm200_schattenmarder",
+      "file": "ui/heads/monster200/nm200_schattenmarder.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_schattenmarder.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_pendelspinner_idle",
+      "monster": "nm200_pendelspinner",
+      "file": "animations/monster200/nm200_pendelspinner_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_pendelspinner_attack1",
+      "monster": "nm200_pendelspinner",
+      "file": "animations/monster200/nm200_pendelspinner_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pendelspinner_attack2",
+      "monster": "nm200_pendelspinner",
+      "file": "animations/monster200/nm200_pendelspinner_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pendelspinner_hurt",
+      "monster": "nm200_pendelspinner",
+      "file": "animations/monster200/nm200_pendelspinner_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pendelspinner_defeated",
+      "monster": "nm200_pendelspinner",
+      "file": "animations/monster200/nm200_pendelspinner_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pendelspinner",
+      "monster": "nm200_pendelspinner",
+      "file": "battle/nm200_pendelspinner.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_pendelspinner_portrait",
+      "monster": "nm200_pendelspinner",
+      "file": "portraits/monster200/nm200_pendelspinner.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_pendelspinner.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_pendelspinner_map_still",
+      "monster": "nm200_pendelspinner",
+      "file": "characters/monster200/nm200_pendelspinner_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_pendelspinner.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_pendelspinner_head",
+      "monster": "nm200_pendelspinner",
+      "file": "ui/heads/monster200/nm200_pendelspinner.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_pendelspinner.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_gruftkauz_idle",
+      "monster": "nm200_gruftkauz",
+      "file": "animations/monster200/nm200_gruftkauz_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_gruftkauz_attack1",
+      "monster": "nm200_gruftkauz",
+      "file": "animations/monster200/nm200_gruftkauz_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_gruftkauz_attack2",
+      "monster": "nm200_gruftkauz",
+      "file": "animations/monster200/nm200_gruftkauz_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_gruftkauz_hurt",
+      "monster": "nm200_gruftkauz",
+      "file": "animations/monster200/nm200_gruftkauz_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_gruftkauz_defeated",
+      "monster": "nm200_gruftkauz",
+      "file": "animations/monster200/nm200_gruftkauz_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_gruftkauz",
+      "monster": "nm200_gruftkauz",
+      "file": "battle/nm200_gruftkauz.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_gruftkauz_portrait",
+      "monster": "nm200_gruftkauz",
+      "file": "portraits/monster200/nm200_gruftkauz.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_gruftkauz.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_gruftkauz_map_still",
+      "monster": "nm200_gruftkauz",
+      "file": "characters/monster200/nm200_gruftkauz_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_gruftkauz.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_gruftkauz_head",
+      "monster": "nm200_gruftkauz",
+      "file": "ui/heads/monster200/nm200_gruftkauz.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_gruftkauz.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_aschenhirsch_idle",
+      "monster": "nm200_aschenhirsch",
+      "file": "animations/monster200/nm200_aschenhirsch_idle.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        }
+      }
+    },
+    {
+      "id": "nm200_aschenhirsch_attack1",
+      "monster": "nm200_aschenhirsch",
+      "file": "animations/monster200/nm200_aschenhirsch_attack1.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack1": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_aschenhirsch_attack2",
+      "monster": "nm200_aschenhirsch",
+      "file": "animations/monster200/nm200_aschenhirsch_attack2.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "attack2": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_aschenhirsch_hurt",
+      "monster": "nm200_aschenhirsch",
+      "file": "animations/monster200/nm200_aschenhirsch_hurt.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "hurt": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_aschenhirsch_defeated",
+      "monster": "nm200_aschenhirsch",
+      "file": "animations/monster200/nm200_aschenhirsch_defeated.png",
+      "width": 384,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "defeated": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_aschenhirsch",
+      "monster": "nm200_aschenhirsch",
+      "file": "battle/nm200_aschenhirsch.png",
+      "width": 384,
+      "height": 320,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 5,
+      "transparent": true,
+      "originX": 0.5,
+      "originY": 0.95,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 5,
+          "repeat": -1
+        },
+        "attack1": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "attack2": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "nm200_aschenhirsch_portrait",
+      "monster": "nm200_aschenhirsch",
+      "file": "portraits/monster200/nm200_aschenhirsch.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_aschenhirsch.png",
+      "sourceFrame": 0,
+      "usage": "portrait"
+    },
+    {
+      "id": "nm200_aschenhirsch_map_still",
+      "monster": "nm200_aschenhirsch",
+      "file": "characters/monster200/nm200_aschenhirsch_stand.png",
+      "width": 32,
+      "height": 48,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_aschenhirsch.png",
+      "sourceFrame": 0,
+      "usage": "map_still"
+    },
+    {
+      "id": "nm200_aschenhirsch_head",
+      "monster": "nm200_aschenhirsch",
+      "file": "ui/heads/monster200/nm200_aschenhirsch.png",
+      "width": 24,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "derivedFrom": "battle/nm200_aschenhirsch.png",
+      "sourceFrame": 0,
+      "usage": "head_icon"
+    },
+    {
+      "id": "nm200_heads_atlas",
+      "file": "ui/monster200/nm200_heads_atlas.png",
+      "width": 528,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 22,
+      "rows": 1,
+      "transparent": true,
+      "usage": "heads_atlas",
+      "regions": {
+        "nm200_russschlund": {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 0
+        },
+        "nm200_nietenschrecke": {
+          "x": 24,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 1
+        },
+        "nm200_glasbauch": {
+          "x": 48,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 2
+        },
+        "nm200_kettenschnapper": {
+          "x": 72,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 3
+        },
+        "nm200_schlackenkoloss": {
+          "x": 96,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 4
+        },
+        "nm200_moorlauerer": {
+          "x": 120,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 5
+        },
+        "nm200_torfkrabbe": {
+          "x": 144,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 6
+        },
+        "nm200_schilfhexe": {
+          "x": 168,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 7
+        },
+        "nm200_pilztraeger": {
+          "x": 192,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 8
+        },
+        "nm200_wurzelmaul": {
+          "x": 216,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 9
+        },
+        "nm200_salzkriecher": {
+          "x": 240,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 10
+        },
+        "nm200_tangwandler": {
+          "x": 264,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 11
+        },
+        "nm200_glockenqualle": {
+          "x": 288,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 12
+        },
+        "nm200_ankeraal": {
+          "x": 312,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 13
+        },
+        "nm200_muschelbrueter": {
+          "x": 336,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 14
+        },
+        "nm200_fadenwolf": {
+          "x": 360,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 15
+        },
+        "nm200_porzellanschreier": {
+          "x": 384,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 16
+        },
+        "nm200_siegelmotte": {
+          "x": 408,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 17
+        },
+        "nm200_schattenmarder": {
+          "x": 432,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 18
+        },
+        "nm200_pendelspinner": {
+          "x": 456,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 19
+        },
+        "nm200_gruftkauz": {
+          "x": 480,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 20
+        },
+        "nm200_aschenhirsch": {
+          "x": 504,
+          "y": 0,
+          "width": 24,
+          "height": 24,
+          "frame": 21
+        }
+      }
+    },
+    {
+      "id": "nm200_portraits_atlas",
+      "file": "ui/monster200/nm200_portraits_atlas.png",
+      "width": 1408,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 22,
+      "rows": 1,
+      "transparent": true,
+      "usage": "portraits_atlas",
+      "regions": {
+        "nm200_russschlund": {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 0
+        },
+        "nm200_nietenschrecke": {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 1
+        },
+        "nm200_glasbauch": {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 2
+        },
+        "nm200_kettenschnapper": {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 3
+        },
+        "nm200_schlackenkoloss": {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 4
+        },
+        "nm200_moorlauerer": {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 5
+        },
+        "nm200_torfkrabbe": {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 6
+        },
+        "nm200_schilfhexe": {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 7
+        },
+        "nm200_pilztraeger": {
+          "x": 512,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 8
+        },
+        "nm200_wurzelmaul": {
+          "x": 576,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 9
+        },
+        "nm200_salzkriecher": {
+          "x": 640,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 10
+        },
+        "nm200_tangwandler": {
+          "x": 704,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 11
+        },
+        "nm200_glockenqualle": {
+          "x": 768,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 12
+        },
+        "nm200_ankeraal": {
+          "x": 832,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 13
+        },
+        "nm200_muschelbrueter": {
+          "x": 896,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 14
+        },
+        "nm200_fadenwolf": {
+          "x": 960,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 15
+        },
+        "nm200_porzellanschreier": {
+          "x": 1024,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 16
+        },
+        "nm200_siegelmotte": {
+          "x": 1088,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 17
+        },
+        "nm200_schattenmarder": {
+          "x": 1152,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 18
+        },
+        "nm200_pendelspinner": {
+          "x": 1216,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 19
+        },
+        "nm200_gruftkauz": {
+          "x": 1280,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 20
+        },
+        "nm200_aschenhirsch": {
+          "x": 1344,
+          "y": 0,
+          "width": 64,
+          "height": 64,
+          "frame": 21
+        }
+      }
+    }
+  ]
+}

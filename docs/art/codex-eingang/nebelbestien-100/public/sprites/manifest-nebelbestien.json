@@ -1,0 +1,3487 @@
+{
+  "version": 1,
+  "batch": "nebelbestien",
+  "palette": "manifest-halbgott.json",
+  "assets": [
+    {
+      "id": "enemy_nb_disteligel",
+      "file": "battle/enemy_nb_disteligel.png",
+      "figur": "Disteligel",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "9693921d0bd1932dd8827cc3d95b1c981b6d8d835769cc431feea3c3adf9648f"
+    },
+    {
+      "id": "enemy_nb_disteligel_charge",
+      "file": "battle/nebelbestien/enemy_nb_disteligel_charge.png",
+      "figur": "Disteligel",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "95318e9c8a78351d3fb2571b837a319835f487e04e4372649596f041176b7a1e"
+    },
+    {
+      "id": "enemy_nb_disteligel_emerge",
+      "file": "battle/nebelbestien/enemy_nb_disteligel_emerge.png",
+      "figur": "Disteligel",
+      "region": "Briarholt",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "dc5f1d19dfc9b82a1789ce0743341c089f69da6894ad5bbcedbd7a13b9c29ee0"
+    },
+    {
+      "id": "enemy_nb_disteligel_guard",
+      "file": "battle/nebelbestien/enemy_nb_disteligel_guard.png",
+      "figur": "Disteligel",
+      "region": "Briarholt",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "377ca652e88af78e01f600e4db1f391061525dba634a1aaa171c9c3cb2322aba"
+    },
+    {
+      "id": "enemy_nb_disteligel_threat",
+      "file": "battle/nebelbestien/enemy_nb_disteligel_threat.png",
+      "figur": "Disteligel",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "62de5ccdd970eaafee9d5ab4b5d516217b04b6cd59a90e5991d51e0521b7e3a6"
+    },
+    {
+      "id": "enemy_nb_dochtstelzer",
+      "file": "battle/enemy_nb_dochtstelzer.png",
+      "figur": "Dochtstelzer",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "187d633e74bf29f5b208d7544828d53c94198c291cd138f265a330b1fc5d99c9"
+    },
+    {
+      "id": "enemy_nb_dochtstelzer_charge",
+      "file": "battle/nebelbestien/enemy_nb_dochtstelzer_charge.png",
+      "figur": "Dochtstelzer",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "6e0e439e2cd742b9f4ac226c094ce7ec507d53129685744236ea411e86fe4d68"
+    },
+    {
+      "id": "enemy_nb_dochtstelzer_emerge",
+      "file": "battle/nebelbestien/enemy_nb_dochtstelzer_emerge.png",
+      "figur": "Dochtstelzer",
+      "region": "Kettlegate",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "eb027b213a5213fae02589e86d2948d9a1f3304ed36d9d2b6def3b389f8d9b8e"
+    },
+    {
+      "id": "enemy_nb_dochtstelzer_guard",
+      "file": "battle/nebelbestien/enemy_nb_dochtstelzer_guard.png",
+      "figur": "Dochtstelzer",
+      "region": "Kettlegate",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "64a0498fa0d93c977ddb1cf59b5c4ead9c3e5c639dcdfa5ce955fd8b103bd548"
+    },
+    {
+      "id": "enemy_nb_dochtstelzer_threat",
+      "file": "battle/nebelbestien/enemy_nb_dochtstelzer_threat.png",
+      "figur": "Dochtstelzer",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "dbf8759c9aef4c6c3e8c8ac4f4e0b3ad301898dda24dca308f704cf2c3d54489"
+    },
+    {
+      "id": "enemy_nb_druckspinne",
+      "file": "battle/enemy_nb_druckspinne.png",
+      "figur": "Druckspinne",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "8d3b1a7b735d51e185701921badb83b5624a8b527620b60c81df3835fe5e9e7f"
+    },
+    {
+      "id": "enemy_nb_druckspinne_charge",
+      "file": "battle/nebelbestien/enemy_nb_druckspinne_charge.png",
+      "figur": "Druckspinne",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "66b2a58930322ea637f3e16b0dbee842536eb0c20a18a72122e2cc27156d75fa"
+    },
+    {
+      "id": "enemy_nb_druckspinne_emerge",
+      "file": "battle/nebelbestien/enemy_nb_druckspinne_emerge.png",
+      "figur": "Druckspinne",
+      "region": "Dunscar",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "41616d35962a66d92b6130c011e953363f8dd06c51f15ef8e2b489df2a8fadb9"
+    },
+    {
+      "id": "enemy_nb_druckspinne_guard",
+      "file": "battle/nebelbestien/enemy_nb_druckspinne_guard.png",
+      "figur": "Druckspinne",
+      "region": "Dunscar",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "24cea5492fca2767475a3006e8dd898680774dc352527d59c6fe4cc24508f64d"
+    },
+    {
+      "id": "enemy_nb_druckspinne_threat",
+      "file": "battle/nebelbestien/enemy_nb_druckspinne_threat.png",
+      "figur": "Druckspinne",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "f32cbe2eb8805eab6a5d747196ad0ca97bb5f27357991a9881d4348ca3c99819"
+    },
+    {
+      "id": "enemy_nb_fahlhirsch",
+      "file": "battle/enemy_nb_fahlhirsch.png",
+      "figur": "Fahlhirsch",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "26601fa1449b3d36e790df6542144d7ec95448114558687927a1757cc11780ff"
+    },
+    {
+      "id": "enemy_nb_fahlhirsch_charge",
+      "file": "battle/nebelbestien/enemy_nb_fahlhirsch_charge.png",
+      "figur": "Fahlhirsch",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "520a865a45e620ba67f0da9bff72bc257d7033035143f661ca33eeaebdc57920"
+    },
+    {
+      "id": "enemy_nb_fahlhirsch_emerge",
+      "file": "battle/nebelbestien/enemy_nb_fahlhirsch_emerge.png",
+      "figur": "Fahlhirsch",
+      "region": "Briarholt",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5c4abd1b4589b60c4808c923c17720bc3bc35d057014252ee4f08512c30c3f67"
+    },
+    {
+      "id": "enemy_nb_fahlhirsch_guard",
+      "file": "battle/nebelbestien/enemy_nb_fahlhirsch_guard.png",
+      "figur": "Fahlhirsch",
+      "region": "Briarholt",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "102776ae15af66c914c1bb001ca70e177fb7dc408cb12e0dc78a948bfd431e63"
+    },
+    {
+      "id": "enemy_nb_fahlhirsch_threat",
+      "file": "battle/nebelbestien/enemy_nb_fahlhirsch_threat.png",
+      "figur": "Fahlhirsch",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "82676a46c55691349e846e44a087de4ed8dac39386cea65f2f0dbe77de5741b9"
+    },
+    {
+      "id": "enemy_nb_fluttintenqualle",
+      "file": "battle/enemy_nb_fluttintenqualle.png",
+      "figur": "Fluttintenqualle",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "184a53f4eca9659768470cb9c2d329c899bd9808ca97b5f0ac7eaeb3fae2ed90"
+    },
+    {
+      "id": "enemy_nb_fluttintenqualle_charge",
+      "file": "battle/nebelbestien/enemy_nb_fluttintenqualle_charge.png",
+      "figur": "Fluttintenqualle",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "1cc360523a8854e5cd9a3618608ab33f7b6cc76693672c2736271e8c2d8cb7f1"
+    },
+    {
+      "id": "enemy_nb_fluttintenqualle_emerge",
+      "file": "battle/nebelbestien/enemy_nb_fluttintenqualle_emerge.png",
+      "figur": "Fluttintenqualle",
+      "region": "Varrowmouth",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "0d5a5aef6ebd912bb4dc2b1c224943aa57750964764de9509ec13cb0da51c416"
+    },
+    {
+      "id": "enemy_nb_fluttintenqualle_guard",
+      "file": "battle/nebelbestien/enemy_nb_fluttintenqualle_guard.png",
+      "figur": "Fluttintenqualle",
+      "region": "Varrowmouth",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "12053f9fe97a0a5574a681df0cb08489562e1d943c281cda5d725b19ef71a4ba"
+    },
+    {
+      "id": "enemy_nb_fluttintenqualle_threat",
+      "file": "battle/nebelbestien/enemy_nb_fluttintenqualle_threat.png",
+      "figur": "Fluttintenqualle",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "60e21185b7904de5392c896c667e4f12b2314aa27260198220885dd4e9be8b1d"
+    },
+    {
+      "id": "enemy_nb_glasbluetler",
+      "file": "battle/enemy_nb_glasbluetler.png",
+      "figur": "Glasblütler",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "ef25fb303ba7ca0276aa3dd4df8ecaa087453b65db9e4eaec30d3895defbda06"
+    },
+    {
+      "id": "enemy_nb_glasbluetler_charge",
+      "file": "battle/nebelbestien/enemy_nb_glasbluetler_charge.png",
+      "figur": "Glasblütler",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "0be96676d0e9eaa207e3696161dd57af65ec3302829e48db8e1a160c7ebd0fe9"
+    },
+    {
+      "id": "enemy_nb_glasbluetler_emerge",
+      "file": "battle/nebelbestien/enemy_nb_glasbluetler_emerge.png",
+      "figur": "Glasblütler",
+      "region": "Dunscar",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "e9f0b5059d4ea15d0971370f775046b5e8e5c2713f121d120f2905048141da47"
+    },
+    {
+      "id": "enemy_nb_glasbluetler_guard",
+      "file": "battle/nebelbestien/enemy_nb_glasbluetler_guard.png",
+      "figur": "Glasblütler",
+      "region": "Dunscar",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d0cfc09625959e968cc316a2966647314cf4a9c4b02323bacec738d8c21d35ef"
+    },
+    {
+      "id": "enemy_nb_glasbluetler_threat",
+      "file": "battle/nebelbestien/enemy_nb_glasbluetler_threat.png",
+      "figur": "Glasblütler",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "0d5ef5dd9c1c4a336fb961455e99d791f5ac9a3379dc7fc451e8b08b8a631a73"
+    },
+    {
+      "id": "enemy_nb_glutwidder",
+      "file": "battle/enemy_nb_glutwidder.png",
+      "figur": "Glutwidder",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "7197ed1daaaadaeda836eaaf7c1a4f1974f3feaac7c7db264c1f09a7b0f34b95"
+    },
+    {
+      "id": "enemy_nb_glutwidder_charge",
+      "file": "battle/nebelbestien/enemy_nb_glutwidder_charge.png",
+      "figur": "Glutwidder",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "53563554d676370af9dbee6606f5bd71d0d73db96980d6864c8d9d3185360518"
+    },
+    {
+      "id": "enemy_nb_glutwidder_emerge",
+      "file": "battle/nebelbestien/enemy_nb_glutwidder_emerge.png",
+      "figur": "Glutwidder",
+      "region": "Calderwick",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "e6a2645f924a0fd4ead6f8cd20f0d64b2571edb0d76c8b1ba8cb9c08b640f5bf"
+    },
+    {
+      "id": "enemy_nb_glutwidder_guard",
+      "file": "battle/nebelbestien/enemy_nb_glutwidder_guard.png",
+      "figur": "Glutwidder",
+      "region": "Calderwick",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "fe7ce6be8faaffd4bb1e1b57d8a6c833a25c9026424b73156d65183ba2259268"
+    },
+    {
+      "id": "enemy_nb_glutwidder_threat",
+      "file": "battle/nebelbestien/enemy_nb_glutwidder_threat.png",
+      "figur": "Glutwidder",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "aaac727c089887eb1a6053df2a69eca324ab189e713c454464f1a9cddd5948c7"
+    },
+    {
+      "id": "enemy_nb_kammwicht",
+      "file": "battle/enemy_nb_kammwicht.png",
+      "figur": "Kammwicht",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "96d3c4229c9f7a131425ca53092c08cd5bc7f04ac92516e59aa9c08d8f7a796a"
+    },
+    {
+      "id": "enemy_nb_kammwicht_charge",
+      "file": "battle/nebelbestien/enemy_nb_kammwicht_charge.png",
+      "figur": "Kammwicht",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "78973937c86cbb2b12989d309cb0c18208b7144455cdf4f956351776227ce793"
+    },
+    {
+      "id": "enemy_nb_kammwicht_emerge",
+      "file": "battle/nebelbestien/enemy_nb_kammwicht_emerge.png",
+      "figur": "Kammwicht",
+      "region": "Calderwick",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "facb8ffef3f804b258c22a43e53fee50d93623174819424f34c306dee2709fa0"
+    },
+    {
+      "id": "enemy_nb_kammwicht_guard",
+      "file": "battle/nebelbestien/enemy_nb_kammwicht_guard.png",
+      "figur": "Kammwicht",
+      "region": "Calderwick",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "48d684f3a93e2aba44b8a395caf27b7ad03068684b1faf0a5d123aaad0ac0fce"
+    },
+    {
+      "id": "enemy_nb_kammwicht_threat",
+      "file": "battle/nebelbestien/enemy_nb_kammwicht_threat.png",
+      "figur": "Kammwicht",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "63b259629d193dea15d40a3212df249363fccb01436dfa248f2276b43bd14c72"
+    },
+    {
+      "id": "enemy_nb_kieferglocke",
+      "file": "battle/enemy_nb_kieferglocke.png",
+      "figur": "Kieferglocke",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "9b1fa6978671e3b1fbfc78f7a924a7358a525e352067857ada851817f3081473"
+    },
+    {
+      "id": "enemy_nb_kieferglocke_charge",
+      "file": "battle/nebelbestien/enemy_nb_kieferglocke_charge.png",
+      "figur": "Kieferglocke",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "e26094252b672b6bf41b22aec54edb3eeaae83b5d48e8475d89be7b590261971"
+    },
+    {
+      "id": "enemy_nb_kieferglocke_emerge",
+      "file": "battle/nebelbestien/enemy_nb_kieferglocke_emerge.png",
+      "figur": "Kieferglocke",
+      "region": "Wexmoor",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "87dc20c84bd7a5dc1b8b42446b7e3b02a6a23724ccc4eb9a2e72cfb1f49f1334"
+    },
+    {
+      "id": "enemy_nb_kieferglocke_guard",
+      "file": "battle/nebelbestien/enemy_nb_kieferglocke_guard.png",
+      "figur": "Kieferglocke",
+      "region": "Wexmoor",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d87d1fa2c9b2afe5c920b45fbcb0b9123120fbd0bab7c78f9d9d0c4d9de36513"
+    },
+    {
+      "id": "enemy_nb_kieferglocke_threat",
+      "file": "battle/nebelbestien/enemy_nb_kieferglocke_threat.png",
+      "figur": "Kieferglocke",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "964affe4f6fc8505a80ea0cd4403dd45063c1db02d7b91198dd121cb69da3e93"
+    },
+    {
+      "id": "enemy_nb_kupferunke",
+      "file": "battle/enemy_nb_kupferunke.png",
+      "figur": "Kupferunke",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "30e7bd773f11a450ba64cbe6c504835d5f21c768dec6f0e9ac1ed0c2743b0cbc"
+    },
+    {
+      "id": "enemy_nb_kupferunke_charge",
+      "file": "battle/nebelbestien/enemy_nb_kupferunke_charge.png",
+      "figur": "Kupferunke",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "7f0b72db8deb23be8c612bf4b9ead12101dc962222d85f9f520d1840df2b4b33"
+    },
+    {
+      "id": "enemy_nb_kupferunke_emerge",
+      "file": "battle/nebelbestien/enemy_nb_kupferunke_emerge.png",
+      "figur": "Kupferunke",
+      "region": "Calderwick",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d7329d55c3c88dd03e451668d2b0eb2e6b7b48da42a25ad9973fcdc70ae488a0"
+    },
+    {
+      "id": "enemy_nb_kupferunke_guard",
+      "file": "battle/nebelbestien/enemy_nb_kupferunke_guard.png",
+      "figur": "Kupferunke",
+      "region": "Calderwick",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "851b257d7d2cf03d8bbd38571cd5470cbd2abdf01100a61bc0ff25c772b71754"
+    },
+    {
+      "id": "enemy_nb_kupferunke_threat",
+      "file": "battle/nebelbestien/enemy_nb_kupferunke_threat.png",
+      "figur": "Kupferunke",
+      "region": "Calderwick",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "e9ccd25a01e00191e3c40eea23dbc7d1ae5f89e107a5823a2f57ea47bf7a8370"
+    },
+    {
+      "id": "enemy_nb_nachtklammer",
+      "file": "battle/enemy_nb_nachtklammer.png",
+      "figur": "Nachtklammer",
+      "region": "Nebelpfade",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "cfc5c521b2e289c12e0fbd22ded710398d1c948cb80dd7d5c92070274c73b173"
+    },
+    {
+      "id": "enemy_nb_nachtklammer_charge",
+      "file": "battle/nebelbestien/enemy_nb_nachtklammer_charge.png",
+      "figur": "Nachtklammer",
+      "region": "Nebelpfade",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "31fc140aa1f51f970a11e483d54cc2374242ecad3a34642b5f127279974466cf"
+    },
+    {
+      "id": "enemy_nb_nachtklammer_emerge",
+      "file": "battle/nebelbestien/enemy_nb_nachtklammer_emerge.png",
+      "figur": "Nachtklammer",
+      "region": "Nebelpfade",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "44d95c7dee318995d74fcd65a0868a9e7a932c6d98bddde6584aa79e8c595fbe"
+    },
+    {
+      "id": "enemy_nb_nachtklammer_guard",
+      "file": "battle/nebelbestien/enemy_nb_nachtklammer_guard.png",
+      "figur": "Nachtklammer",
+      "region": "Nebelpfade",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "a6a7e01e0b7f3e636ab8632be28e061a5a4c3d08e334188fe1d41869a1a4b284"
+    },
+    {
+      "id": "enemy_nb_nachtklammer_threat",
+      "file": "battle/nebelbestien/enemy_nb_nachtklammer_threat.png",
+      "figur": "Nachtklammer",
+      "region": "Nebelpfade",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "794cb5a57024fc691610da5667b8e48fcef652ab0b4852696f6595a07913295e"
+    },
+    {
+      "id": "enemy_nb_peilreiher",
+      "file": "battle/enemy_nb_peilreiher.png",
+      "figur": "Peilreiher",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "6b448a6b0ebee1d454153df87a5597a389a53b4668cb40e5268b7b9aba2e0da8"
+    },
+    {
+      "id": "enemy_nb_peilreiher_charge",
+      "file": "battle/nebelbestien/enemy_nb_peilreiher_charge.png",
+      "figur": "Peilreiher",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "52de8f6723f961784aeed948365e15f64fecde859c07b8928c459265777e9df7"
+    },
+    {
+      "id": "enemy_nb_peilreiher_emerge",
+      "file": "battle/nebelbestien/enemy_nb_peilreiher_emerge.png",
+      "figur": "Peilreiher",
+      "region": "Varrowmouth",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d93210fc47d7a4ba9657863bfb2723f40a467cf00d0baa11fbdd73ca7831df26"
+    },
+    {
+      "id": "enemy_nb_peilreiher_guard",
+      "file": "battle/nebelbestien/enemy_nb_peilreiher_guard.png",
+      "figur": "Peilreiher",
+      "region": "Varrowmouth",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "bd31b1986c3173a9eac13c70b5fbc34317a9ca3c56c3000df211caa02addcc66"
+    },
+    {
+      "id": "enemy_nb_peilreiher_threat",
+      "file": "battle/nebelbestien/enemy_nb_peilreiher_threat.png",
+      "figur": "Peilreiher",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "61d1bc013408260ced3352665e52cd3b0598ecfa017a2550948bf97fff8e8b84"
+    },
+    {
+      "id": "enemy_nb_russkiemenmolch",
+      "file": "battle/enemy_nb_russkiemenmolch.png",
+      "figur": "Rußkiemenmolch",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "2f8277cacac8798720fe826c7fe1fc6f30e873b521c7fc344f0b37d103892a0c"
+    },
+    {
+      "id": "enemy_nb_russkiemenmolch_charge",
+      "file": "battle/nebelbestien/enemy_nb_russkiemenmolch_charge.png",
+      "figur": "Rußkiemenmolch",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "1c4b2ce4d98f38f49333d491e42cc3b81312da02721e09635b5f58e4bd7de979"
+    },
+    {
+      "id": "enemy_nb_russkiemenmolch_emerge",
+      "file": "battle/nebelbestien/enemy_nb_russkiemenmolch_emerge.png",
+      "figur": "Rußkiemenmolch",
+      "region": "Kettlegate",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "0d836602d0ab10aeb7724481a336d548b366a798120b1b8ea0814f4b22f6ab94"
+    },
+    {
+      "id": "enemy_nb_russkiemenmolch_guard",
+      "file": "battle/nebelbestien/enemy_nb_russkiemenmolch_guard.png",
+      "figur": "Rußkiemenmolch",
+      "region": "Kettlegate",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "a545d541ea2edd1c9b954ba3785a4f57196a54c88ef8dee68cad8975679b0371"
+    },
+    {
+      "id": "enemy_nb_russkiemenmolch_threat",
+      "file": "battle/nebelbestien/enemy_nb_russkiemenmolch_threat.png",
+      "figur": "Rußkiemenmolch",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "85086bf2a5a04f0d39a5c170c71b3ff5f9cbc26c900cfbad1144b2091d2026a3"
+    },
+    {
+      "id": "enemy_nb_salzassel",
+      "file": "battle/enemy_nb_salzassel.png",
+      "figur": "Salzassel",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "d85177807f0c0e9e0e3668beea8e6c96bb1f95b692f626bec96f73b2d2e36c3d"
+    },
+    {
+      "id": "enemy_nb_salzassel_charge",
+      "file": "battle/nebelbestien/enemy_nb_salzassel_charge.png",
+      "figur": "Salzassel",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "dc6edc6790a79946fb61d8d033336b6d40510b3f9a482f00b95d861462434d9e"
+    },
+    {
+      "id": "enemy_nb_salzassel_emerge",
+      "file": "battle/nebelbestien/enemy_nb_salzassel_emerge.png",
+      "figur": "Salzassel",
+      "region": "Varrowmouth",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "0d3cb2d345887a6426c1b36129e54f8284816f54b08fceca5ec71755939b4bbe"
+    },
+    {
+      "id": "enemy_nb_salzassel_guard",
+      "file": "battle/nebelbestien/enemy_nb_salzassel_guard.png",
+      "figur": "Salzassel",
+      "region": "Varrowmouth",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "285f1c22991799b9d6749ea78f36845dc777d969dcda8c41eadeb0e02484f53f"
+    },
+    {
+      "id": "enemy_nb_salzassel_threat",
+      "file": "battle/nebelbestien/enemy_nb_salzassel_threat.png",
+      "figur": "Salzassel",
+      "region": "Varrowmouth",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "11bc12023663be122c0c45c8b52b8de88cbbf52ee849373a172b6b56e8c296f7"
+    },
+    {
+      "id": "enemy_nb_schieferrochen",
+      "file": "battle/enemy_nb_schieferrochen.png",
+      "figur": "Schieferrochen",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "db6f54b21625b931db5390cbc4dfa65886ec761908b87680920eaab76cd3dc55"
+    },
+    {
+      "id": "enemy_nb_schieferrochen_charge",
+      "file": "battle/nebelbestien/enemy_nb_schieferrochen_charge.png",
+      "figur": "Schieferrochen",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "93029653d0cdeb5e80b15fa29868238c725b49abc17b6fbd6439e302b81c5f0a"
+    },
+    {
+      "id": "enemy_nb_schieferrochen_emerge",
+      "file": "battle/nebelbestien/enemy_nb_schieferrochen_emerge.png",
+      "figur": "Schieferrochen",
+      "region": "Dunscar",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "824a20fe2ea0566b7daaca23d7775861982f8b8eb6303df1558697b986e192db"
+    },
+    {
+      "id": "enemy_nb_schieferrochen_guard",
+      "file": "battle/nebelbestien/enemy_nb_schieferrochen_guard.png",
+      "figur": "Schieferrochen",
+      "region": "Dunscar",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "b2c505ba2c69c1ad17ee298096a91b58f25e594d8a0403138e46ef00e17631b0"
+    },
+    {
+      "id": "enemy_nb_schieferrochen_threat",
+      "file": "battle/nebelbestien/enemy_nb_schieferrochen_threat.png",
+      "figur": "Schieferrochen",
+      "region": "Dunscar",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "40cb80a9c133c46b14ebab8fd74e6c1835c1c3d46d41ad282ee7b2684ac0f596"
+    },
+    {
+      "id": "enemy_nb_schrankenkeiler",
+      "file": "battle/enemy_nb_schrankenkeiler.png",
+      "figur": "Schrankenkeiler",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "6a948eda860ca900c96a95a37fc0ade4d10a710f50cecb243a778e3dbb539ba4"
+    },
+    {
+      "id": "enemy_nb_schrankenkeiler_charge",
+      "file": "battle/nebelbestien/enemy_nb_schrankenkeiler_charge.png",
+      "figur": "Schrankenkeiler",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "5ee099ab19ccc201604ba0e817d1c14c237e21919eb3d08b51ec7a9be14590f8"
+    },
+    {
+      "id": "enemy_nb_schrankenkeiler_emerge",
+      "file": "battle/nebelbestien/enemy_nb_schrankenkeiler_emerge.png",
+      "figur": "Schrankenkeiler",
+      "region": "Kettlegate",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "6b0510c0aa8ea09ffd6e2c3610570ac1a94333e15414666212cf3937f7957729"
+    },
+    {
+      "id": "enemy_nb_schrankenkeiler_guard",
+      "file": "battle/nebelbestien/enemy_nb_schrankenkeiler_guard.png",
+      "figur": "Schrankenkeiler",
+      "region": "Kettlegate",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "8a8fd69ea3a2224a290f2e60fa6041d02602f280e4fb7d550bceffe2544a543a"
+    },
+    {
+      "id": "enemy_nb_schrankenkeiler_threat",
+      "file": "battle/nebelbestien/enemy_nb_schrankenkeiler_threat.png",
+      "figur": "Schrankenkeiler",
+      "region": "Kettlegate",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "2edf8d7dfb8256faf19657c4d4d8591babbdd22e5c06c205365bae8179235141"
+    },
+    {
+      "id": "enemy_nb_siegelkrabbe",
+      "file": "battle/enemy_nb_siegelkrabbe.png",
+      "figur": "Siegelkrabbe",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "142e4c760d9b21c386f705ea3ac9b2414dc57e2bb0beeb100c8127eb599c5f66"
+    },
+    {
+      "id": "enemy_nb_siegelkrabbe_charge",
+      "file": "battle/nebelbestien/enemy_nb_siegelkrabbe_charge.png",
+      "figur": "Siegelkrabbe",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "ee15bbd217761e774eac0d1c584eace481dc7d18d7abab92a3f9c2421d1eef48"
+    },
+    {
+      "id": "enemy_nb_siegelkrabbe_emerge",
+      "file": "battle/nebelbestien/enemy_nb_siegelkrabbe_emerge.png",
+      "figur": "Siegelkrabbe",
+      "region": "Wexmoor",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d1b73bd0c7591f4de3131e4cf6439981f48e90859caaf0828e1aff48d01f1332"
+    },
+    {
+      "id": "enemy_nb_siegelkrabbe_guard",
+      "file": "battle/nebelbestien/enemy_nb_siegelkrabbe_guard.png",
+      "figur": "Siegelkrabbe",
+      "region": "Wexmoor",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "bd92191250745c34afc0780c62115a1a1d38e59f06be441c72074cb12385540a"
+    },
+    {
+      "id": "enemy_nb_siegelkrabbe_threat",
+      "file": "battle/nebelbestien/enemy_nb_siegelkrabbe_threat.png",
+      "figur": "Siegelkrabbe",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "415d1fe3d63dbb3ae794c14791fe41fa9ff60b62ac1b2b9e625df31c9e3254d6"
+    },
+    {
+      "id": "enemy_nb_spiegelnatter",
+      "file": "battle/enemy_nb_spiegelnatter.png",
+      "figur": "Spiegelnatter",
+      "region": "Nebelpfade",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "79aa3fd988d1535b397fa444a131efb3737632578a49fce3c2cfdfccaca14e1d"
+    },
+    {
+      "id": "enemy_nb_spiegelnatter_charge",
+      "file": "battle/nebelbestien/enemy_nb_spiegelnatter_charge.png",
+      "figur": "Spiegelnatter",
+      "region": "Nebelpfade",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "3c624ff76e2eb6a3dfbe0ef8d5ead58bfe51d377e3c78bff7d070edfa6e5f2dc"
+    },
+    {
+      "id": "enemy_nb_spiegelnatter_emerge",
+      "file": "battle/nebelbestien/enemy_nb_spiegelnatter_emerge.png",
+      "figur": "Spiegelnatter",
+      "region": "Nebelpfade",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "324d4857be1ac77f7a893f338a420f0165a7239ce8569eef565b9820e9fd0349"
+    },
+    {
+      "id": "enemy_nb_spiegelnatter_guard",
+      "file": "battle/nebelbestien/enemy_nb_spiegelnatter_guard.png",
+      "figur": "Spiegelnatter",
+      "region": "Nebelpfade",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "10bf5f71c3b2393d4961cb36b1496c4bfc014b8b58513fa3c849c5327ac75e97"
+    },
+    {
+      "id": "enemy_nb_spiegelnatter_threat",
+      "file": "battle/nebelbestien/enemy_nb_spiegelnatter_threat.png",
+      "figur": "Spiegelnatter",
+      "region": "Nebelpfade",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d0da9e20ad72242e40e5c93649ab04e9b50357f24db799c1a9871d29256f7f35"
+    },
+    {
+      "id": "enemy_nb_spulenmotte",
+      "file": "battle/enemy_nb_spulenmotte.png",
+      "figur": "Spulenmotte",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "a7acc034f157e552ca3dffe81372bad35bc73c2b8748dbf55197bb9ae6956d20"
+    },
+    {
+      "id": "enemy_nb_spulenmotte_charge",
+      "file": "battle/nebelbestien/enemy_nb_spulenmotte_charge.png",
+      "figur": "Spulenmotte",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "4e42c253b01f2bb5d7ce77aad9de05197b82ef38bdb8c8fd4ff11dddf88effdd"
+    },
+    {
+      "id": "enemy_nb_spulenmotte_emerge",
+      "file": "battle/nebelbestien/enemy_nb_spulenmotte_emerge.png",
+      "figur": "Spulenmotte",
+      "region": "Wexmoor",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "13a27784f15d7ab78976abbad33f8e55ebf64ae14f1cc7f496f676f603a1f5c3"
+    },
+    {
+      "id": "enemy_nb_spulenmotte_guard",
+      "file": "battle/nebelbestien/enemy_nb_spulenmotte_guard.png",
+      "figur": "Spulenmotte",
+      "region": "Wexmoor",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "0dade2b2d040abb19907fbf52f407ecb39519efba6faea0cb8a4542fe078f316"
+    },
+    {
+      "id": "enemy_nb_spulenmotte_threat",
+      "file": "battle/nebelbestien/enemy_nb_spulenmotte_threat.png",
+      "figur": "Spulenmotte",
+      "region": "Wexmoor",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "21ddbd507ad6dadf32ae089f448f35f357291e91d8e4aaa619cd628c5bc60e8a"
+    },
+    {
+      "id": "enemy_nb_torfmantel",
+      "file": "battle/enemy_nb_torfmantel.png",
+      "figur": "Torfmantel",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 480,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 5,
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "special": {
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            18,
+            19,
+            20
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "defeated": {
+          "frames": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "sha256": "ae34f02ab35a00fd49ae241d4adc32bca992f5140cc4d8c84f3c04b879c3663e"
+    },
+    {
+      "id": "enemy_nb_torfmantel_charge",
+      "file": "battle/nebelbestien/enemy_nb_torfmantel_charge.png",
+      "figur": "Torfmantel",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "b75bf0feba3644f2b5737f02c2bcb55df3c0ac025c1cc684cf185f3a5a52347d"
+    },
+    {
+      "id": "enemy_nb_torfmantel_emerge",
+      "file": "battle/nebelbestien/enemy_nb_torfmantel_emerge.png",
+      "figur": "Torfmantel",
+      "region": "Briarholt",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "emerge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "d58e09c8d913405af206049f06290abe08bfab7e99c3770e5756aa54d5b8f65b"
+    },
+    {
+      "id": "enemy_nb_torfmantel_guard",
+      "file": "battle/nebelbestien/enemy_nb_torfmantel_guard.png",
+      "figur": "Torfmantel",
+      "region": "Briarholt",
+      "width": 480,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 5,
+      "rows": 1,
+      "animations": {
+        "guard": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "2b75fad0b8b217138b9c3f37b241d5dfbb23b1e659a21bfcb199afe567cfd1e7"
+    },
+    {
+      "id": "enemy_nb_torfmantel_threat",
+      "file": "battle/nebelbestien/enemy_nb_torfmantel_threat.png",
+      "figur": "Torfmantel",
+      "region": "Briarholt",
+      "width": 576,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "animations": {
+        "threat": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        }
+      },
+      "sha256": "cbb99feb4e86997eab38ab4388d6979ee6e91cd9f25c574ec176d48bd12f1fd7"
+    }
+  ]
+}

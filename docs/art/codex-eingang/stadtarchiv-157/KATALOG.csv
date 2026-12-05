@@ -1,0 +1,158 @@
+﻿Nummer;ID;Name;Kategorie;Thema;Breite;Höhe;Dateipfad;Stichworte
+1;nb2_railway_ticket_punch;Fahrkartenlochzange;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_railway_ticket_punch.png;Bahn, Fahrkarte, Werkzeug
+2;nb2_perforated_travel_token;Gelochte Fahrmarke;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_perforated_travel_token.png;Bahn, Marke, Zutritt
+3;nb2_folded_line_map;Gefalteter Streckenplan;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_folded_line_map.png;Bahn, Karte, Papier
+4;nb2_signal_whistle;Signalpfeife;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_signal_whistle.png;Bahn, Signal, Metall
+5;nb2_point_lock_handle;Weichenschlossgriff;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_point_lock_handle.png;Bahn, Weiche, Werkzeug
+6;nb2_porcelain_insulator;Porzellanisolator;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_porcelain_insulator.png;Bahn, Isolator, Keramik
+7;nb2_railway_seal_pliers;Plombierzange;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_railway_seal_pliers.png;Bahn, Plombe, Werkzeug
+8;nb2_baggage_check_pair;Gepäckmarkenpaar;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_baggage_check_pair.png;Bahn, Gepaeck, Marke
+9;nb2_signal_lamp_lens;Signallampenglas;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_signal_lamp_lens.png;Bahn, Licht, Glas
+10;nb2_rail_chair_wedge;Schienenkeil;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_rail_chair_wedge.png;Bahn, Schiene, Metall
+11;nb2_conductor_cuff;Schaffnerstulpe;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_conductor_cuff.png;Bahn, Kleidung, Uniform
+12;nb2_route_scroll_case;Fahrplanhülse;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_route_scroll_case.png;Bahn, Fahrplan, Behaelter
+13;nb2_brake_handle;Bremskurbel;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_brake_handle.png;Bahn, Bremse, Werkzeug
+14;nb2_cable_car_grip;Seilbahnklemme;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_cable_car_grip.png;Seilbahn, Klemme, Mechanik
+15;nb2_platform_bell_clapper;Bahnsteigklöppel;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_platform_bell_clapper.png;Bahn, Glocke, Fundstueck
+16;nb2_track_gauge_key;Spurlehrenstück;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_track_gauge_key.png;Bahn, Messung, Werkzeug
+17;nb2_signal_flag_roll;Gerollte Signalflagge;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_signal_flag_roll.png;Bahn, Flagge, Signal
+18;nb2_lamp_wick_tin;Dochtbüchse;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_lamp_wick_tin.png;Bahn, Lampe, Vorrat
+19;nb2_tram_destination_plate;Straßenbahn-Zielschild;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_tram_destination_plate.png;Strassenbahn, Schild, Emaille
+20;nb2_switch_indicator_disk;Weichenanzeigescheibe;icons;Bahn und Untergrundverkehr;32;32;public/sprites/nb2/items/nb2_switch_indicator_disk.png;Bahn, Weiche, Signal
+21;nb2_barometer_capsule;Barometerdose;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_barometer_capsule.png;Wetter, Druck, Instrument
+22;nb2_rain_gauge_cup;Regenmessbecher;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_rain_gauge_cup.png;Wetter, Regen, Glas
+23;nb2_anemometer_head;Windmesskopf;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_anemometer_head.png;Wetter, Wind, Instrument
+24;nb2_storm_glass;Sturmglas;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_storm_glass.png;Wetter, Glas, Kristalle
+25;nb2_cloud_observation_card;Wolkenkarte;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_cloud_observation_card.png;Wetter, Papier, Beobachtung
+26;nb2_meteorite_slice;Meteoritenscheibe;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_meteorite_slice.png;Sternkunde, Meteorit, Fundstueck
+27;nb2_comet_lens;Kometenlinse;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_comet_lens.png;Sternkunde, Linse, Glas
+28;nb2_sidereal_dial;Sternzeit-Zifferblatt;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_sidereal_dial.png;Sternkunde, Zeit, Instrument
+29;nb2_sextant_arc;Sextantenbogen;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_sextant_arc.png;Sternkunde, Navigation, Instrument
+30;nb2_lunar_phase_wheel;Mondphasenscheibe;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_lunar_phase_wheel.png;Sternkunde, Mond, Instrument
+31;nb2_orrery_planet_arm;Planetariumarm;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_orrery_planet_arm.png;Sternkunde, Planetarium, Mechanik
+32;nb2_frost_sample_slide;Frostpräparat;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_frost_sample_slide.png;Wetter, Frost, Probe
+33;nb2_thermometer_sleeve;Thermometerhülse;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_thermometer_sleeve.png;Wetter, Temperatur, Instrument
+34;nb2_wind_ribbon_spool;Windbandspule;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_wind_ribbon_spool.png;Wetter, Wind, Stoff
+35;nb2_star_catalog_strip;Sternkatalogstreifen;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_star_catalog_strip.png;Sternkunde, Karte, Papier
+36;nb2_compass_declination_needle;Deklinationsnadel;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_compass_declination_needle.png;Sternkunde, Magnetismus, Instrument
+37;nb2_hail_sample_vial;Hagelprobenröhrchen;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_hail_sample_vial.png;Wetter, Hagel, Probe
+38;nb2_eclipse_smoked_glass;Finsternisglas;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_eclipse_smoked_glass.png;Sternkunde, Finsternis, Glas
+39;nb2_sunshine_recorder_ball;Sonnenkugel;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_sunshine_recorder_ball.png;Wetter, Sonne, Instrument
+40;nb2_meridian_plumb_bob;Meridianlot;icons;Wetter und Sternkunde;32;32;public/sprites/nb2/items/nb2_meridian_plumb_bob.png;Sternkunde, Messung, Werkzeug
+41;nb2_ceramic_inhaler;Keramikinhalator;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_ceramic_inhaler.png;Heilkunde, Keramik, Geraet
+42;nb2_stethoscope_monaural;Hölzernes Hörrohr;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_stethoscope_monaural.png;Heilkunde, Untersuchung, Holz
+43;nb2_quarantine_armband;Quarantäne-Armbinde;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_quarantine_armband.png;Quarantaene, Stoff, Abzeichen
+44;nb2_specimen_tweezers;Präparierpinzette;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_specimen_tweezers.png;Heilkunde, Probe, Werkzeug
+45;nb2_linen_bandage_roll;Leinenverbandrolle;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_linen_bandage_roll.png;Heilkunde, Verband, Stoff
+46;nb2_surgical_ligature_reel;Ligaturspule;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_surgical_ligature_reel.png;Heilkunde, Faden, Werkzeug
+47;nb2_glass_cupping_bell;Schröpfglas;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_glass_cupping_bell.png;Heilkunde, Glas, Geraet
+48;nb2_apothecary_measure_spoon;Dosierlöffel;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_apothecary_measure_spoon.png;Heilkunde, Dosierung, Werkzeug
+49;nb2_quarantine_door_seal;Quarantänesiegel;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_quarantine_door_seal.png;Quarantaene, Siegel, Zutritt
+50;nb2_ether_dropper_mask;Tropfmaske;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_ether_dropper_mask.png;Heilkunde, Maske, Geraet
+51;nb2_anatomical_ear_model;Ohrmodell;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_anatomical_ear_model.png;Heilkunde, Anatomie, Modell
+52;nb2_pulse_watch_clip;Pulsuhrhalter;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_pulse_watch_clip.png;Heilkunde, Zeit, Instrument
+53;nb2_fever_chart_board;Fieberkurvenbrett;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_fever_chart_board.png;Heilkunde, Papier, Aufzeichnung
+54;nb2_sterilizer_tongs;Sterilisierzange;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_sterilizer_tongs.png;Heilkunde, Hygiene, Werkzeug
+55;nb2_herbal_poultice_packet;Kräuterkompresse;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_herbal_poultice_packet.png;Heilkunde, Kraeuter, Stoff
+56;nb2_leech_jar;Blutegelglas;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_leech_jar.png;Heilkunde, Tier, Behaelter
+57;nb2_invalid_feeding_cup;Schnabeltasse;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_invalid_feeding_cup.png;Heilkunde, Keramik, Versorgung
+58;nb2_quarantine_ration_counter;Rationszähler;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_quarantine_ration_counter.png;Quarantaene, Vorrat, Zaehler
+59;nb2_microscope_coverslip_box;Deckglaskästchen;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_microscope_coverslip_box.png;Heilkunde, Mikroskop, Glas
+60;nb2_remedy_wafer_book;Oblatenheft;icons;Heilkunde und Quarantäne;32;32;public/sprites/nb2/items/nb2_remedy_wafer_book.png;Heilkunde, Arznei, Papier
+61;nb2_type_composing_stick;Winkelhaken;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_type_composing_stick.png;Druck, Satz, Werkzeug
+62;nb2_printer_type_block;Druckstock;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_printer_type_block.png;Druck, Emblem, Holz
+63;nb2_proof_roller;Andruckwalze;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_proof_roller.png;Druck, Tinte, Werkzeug
+64;nb2_paper_watermark_frame;Wasserzeichenrahmen;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_paper_watermark_frame.png;Druck, Papier, Werkzeug
+65;nb2_waxed_message_cylinder;Depeschenzylinder;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_waxed_message_cylinder.png;Nachricht, Behaelter, Metall
+66;nb2_pneumatic_capsule;Rohrpostkapsel;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_pneumatic_capsule.png;Nachricht, Rohrpost, Mechanik
+67;nb2_telegraph_sounder;Telegraphenklopfer;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_telegraph_sounder.png;Nachricht, Telegraph, Mechanik
+68;nb2_morse_tape_coil;Telegraphenstreifen;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_morse_tape_coil.png;Nachricht, Telegraph, Papier
+69;nb2_speaking_tube_mouthpiece;Sprachrohrmundstück;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_speaking_tube_mouthpiece.png;Nachricht, Stimme, Messing
+70;nb2_carrier_bird_ring;Botenvogelring;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_carrier_bird_ring.png;Nachricht, Vogel, Metall
+71;nb2_postal_sorting_tab;Postfachreiter;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_postal_sorting_tab.png;Nachricht, Post, Marke
+72;nb2_cipher_grille;Chiffrierschablone;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_cipher_grille.png;Nachricht, Chiffre, Papier
+73;nb2_sealing_sand_shaker;Streusandbüchse;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_sealing_sand_shaker.png;Schrift, Tinte, Behaelter
+74;nb2_ink_eraser_blade;Radiermesser;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_ink_eraser_blade.png;Schrift, Korrektur, Werkzeug
+75;nb2_letter_balance;Briefwaage;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_letter_balance.png;Nachricht, Waage, Instrument
+76;nb2_folding_letter_opener;Klappbriefmesser;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_folding_letter_opener.png;Nachricht, Brief, Werkzeug
+77;nb2_carbon_copy_booklet;Durchschreibheft;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_carbon_copy_booklet.png;Schrift, Kopie, Papier
+78;nb2_publisher_embossing_die;Prägestempelmatrize;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_publisher_embossing_die.png;Druck, Praegung, Metall
+79;nb2_rotary_address_stamp;Adressrollenstempel;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_rotary_address_stamp.png;Druck, Stempel, Werkzeug
+80;nb2_newspaper_clipping_bundle;Zeitungsausschnittbündel;icons;Druck und Nachrichten;32;32;public/sprites/nb2/items/nb2_newspaper_clipping_bundle.png;Ermittlung, Zeitung, Papier
+81;nb2_resonance_fork_pair;Stimmgabelpaar;icons;Akustik und Vermessung;32;32;public/sprites/nb2/items/nb2_resonance_fork_pair.png;Akustik, Klang, Instrument
+82;nb2_echo_wax_cylinder;Wachswalze;icons;Akustik und Vermessung;32;32;public/sprites/nb2/items/nb2_echo_wax_cylinder.png;Akustik, Aufnahme, Fundstueck
+83;nb2_phonograph_stylus;Phonographennadel;icons;Akustik und Vermessung;32;32;public/sprites/nb2/items/nb2_phonograph_stylus.png;Akustik, Aufnahme, Mechanik
+84;nb2_sound_measure_horn;Schallmesshorn;icons;Akustik und Vermessung;32;32;public/sprites/nb2/items/nb2_sound_measure_horn.png;Akustik, Messung, Instrument
+101;nb2_platform_ticket_gate;Bahnsteigsperre;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_platform_ticket_gate.png;Bahn, Schranke, Stadt
+102;nb2_street_speaking_post;Sprachrohrpfosten;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_street_speaking_post.png;Nachricht, Stadt, Infrastruktur
+103;nb2_storm_drain_grate;Sturmrinnengitter;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_storm_drain_grate.png;Kanal, Regen, Strasse
+104;nb2_tram_stop_marker;Haltestellenmast;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_tram_stop_marker.png;Strassenbahn, Schild, Stadt
+105;nb2_pneumatic_mail_terminal;Rohrpoststation;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_pneumatic_mail_terminal.png;Rohrpost, Nachricht, Mechanik
+106;nb2_railway_switch_stand;Weichenbock;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_railway_switch_stand.png;Bahn, Weiche, Infrastruktur
+107;nb2_maintenance_hatch;Wartungsluke;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_maintenance_hatch.png;Kanal, Luke, Zugang
+108;nb2_ventilation_cowl;Lüftungshaube;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_ventilation_cowl.png;Lueftung, Industrie, Stadt
+109;nb2_public_drinking_fountain;Trinkbrunnen;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_public_drinking_fountain.png;Wasser, Brunnen, Stadt
+110;nb2_street_litter_basket;Drahtpapierkorb;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_street_litter_basket.png;Stadt, Alltag, Metall
+111;nb2_cable_splice_cabinet;Kabelverteilkasten;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_cable_splice_cabinet.png;Kabel, Infrastruktur, Industrie
+112;nb2_flood_mark_post;Hochwassermarke;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_flood_mark_post.png;Wasser, Pegel, Stadt
+113;nb2_wooden_detour_barrier;Umleitungsbock;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_wooden_detour_barrier.png;Strasse, Sperre, Holz
+114;nb2_station_bench;Bahnsteigbank;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_station_bench.png;Bahn, Bank, Moebel
+115;nb2_tram_sand_bin;Straßenbahn-Sandkasten;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_tram_sand_bin.png;Strassenbahn, Sand, Behaelter
+116;nb2_street_clock_pedestal;Straßenuhrsockel;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_street_clock_pedestal.png;Stadt, Uhr, Infrastruktur
+117;nb2_sewer_ladder_top;Kanalleiterausstieg;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_sewer_ladder_top.png;Kanal, Leiter, Zugang
+118;nb2_railway_parcel_cart;Bahnpostkarren;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_railway_parcel_cart.png;Bahn, Post, Karren
+119;nb2_fog_warning_bell;Nebelwarnglocke;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_fog_warning_bell.png;Nebel, Glocke, Signal
+120;nb2_pressure_valve_post;Druckventilpfosten;props;Stadt und unterirdische Infrastruktur;64;64;public/sprites/nb2/props/nb2_pressure_valve_post.png;Wasser, Ventil, Industrie
+121;nb2_letterpress_table;Kleine Druckerpresse;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_letterpress_table.png;Druck, Werkstatt, Maschine
+122;nb2_map_drawer_cabinet;Kartenschrank;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_map_drawer_cabinet.png;Karten, Archiv, Moebel
+123;nb2_specimen_drawer_chest;Präparateschrank;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_specimen_drawer_chest.png;Forschung, Proben, Moebel
+124;nb2_phonograph_station;Phonographentisch;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_phonograph_station.png;Akustik, Aufnahme, Moebel
+125;nb2_observatory_stool;Sternwartenhocker;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_observatory_stool.png;Sternkunde, Hocker, Moebel
+126;nb2_specimen_washing_sink;Präparierspüle;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_specimen_washing_sink.png;Heilkunde, Wasser, Labor
+127;nb2_quarantine_screen;Quarantäneschirm;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_quarantine_screen.png;Quarantaene, Stoff, Moebel
+128;nb2_telegraph_desk;Telegraphenschreibtisch;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_telegraph_desk.png;Telegraph, Nachricht, Moebel
+129;nb2_surveyor_tripod;Vermesserstativ;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_surveyor_tripod.png;Vermessung, Instrument, Stativ
+130;nb2_orrery_pedestal;Planetariumtisch;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_orrery_pedestal.png;Sternkunde, Planetarium, Moebel
+131;nb2_ink_drying_rack;Drucktrockenständer;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_ink_drying_rack.png;Druck, Papier, Werkstatt
+132;nb2_clock_repair_bench;Uhrmacherbank;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_clock_repair_bench.png;Uhr, Werkstatt, Moebel
+133;nb2_wax_record_rack;Walzenregal;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_wax_record_rack.png;Akustik, Archiv, Regal
+134;nb2_sterilizer_cabinet;Dampfsterilisator;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_sterilizer_cabinet.png;Heilkunde, Hygiene, Geraet
+135;nb2_courier_sorting_cubby;Botenfachregal;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_courier_sorting_cubby.png;Post, Nachricht, Regal
+136;nb2_lens_grinding_wheel;Linsenschleifrad;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_lens_grinding_wheel.png;Optik, Werkstatt, Maschine
+137;nb2_weather_record_table;Wetterbeobachtungstisch;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_weather_record_table.png;Wetter, Forschung, Moebel
+138;nb2_bookbinding_press;Buchbinderpresse;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_bookbinding_press.png;Buch, Druck, Werkstatt
+139;nb2_acoustic_experiment_stand;Schwingungsprüfstand;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_acoustic_experiment_stand.png;Akustik, Forschung, Instrument
+140;nb2_anatomy_teaching_cabinet;Anatomielehrkasten;props;Werkstätten und Wissensräume;64;64;public/sprites/nb2/props/nb2_anatomy_teaching_cabinet.png;Heilkunde, Anatomie, Forschung
+141;nb2_collapsed_signal_box;Eingestürzter Signalkasten;props;Verlassene Orte und verborgene Forschung;64;64;public/sprites/nb2/props/nb2_collapsed_signal_box.png;Ruine, Bahn, Fundort
+142;nb2_submerged_archive_crate;Durchnässte Archivkiste;props;Verlassene Orte und verborgene Forschung;64;64;public/sprites/nb2/props/nb2_submerged_archive_crate.png;Archiv, Wasser, Ruine
+143;nb2_shrouded_telescope;Verhülltes Teleskop;props;Verlassene Orte und verborgene Forschung;64;64;public/sprites/nb2/props/nb2_shrouded_telescope.png;Sternkunde, Geheimnis, Geraet
+161;nb2_npc_tram_conductress;Straßenbahnschaffnerin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_tram_conductress.png;NPC, Bahn, Frau
+162;nb2_npc_ticket_clerk;Fahrkartenschalterbeamter;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_ticket_clerk.png;NPC, Bahn, Mann
+163;nb2_npc_type_setter;Schriftsetzerin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_type_setter.png;NPC, Druck, Frau
+164;nb2_npc_station_porter;Bahnhofsträger;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_station_porter.png;NPC, Bahn, Mann
+165;nb2_npc_bell_founder;Glockengießerin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_bell_founder.png;NPC, Handwerk, Frau
+166;nb2_npc_map_restorer;Kartenrestaurator;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_map_restorer.png;NPC, Karten, Mann
+167;nb2_npc_pneumatic_courier;Rohrpostbotin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_pneumatic_courier.png;NPC, Post, Frau
+168;nb2_npc_lens_grinder;Linsenschleifer;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_lens_grinder.png;NPC, Optik, Mann
+169;nb2_npc_watch_regulator;Uhrenreguliererin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_watch_regulator.png;NPC, Uhr, Frau
+170;nb2_npc_waterworks_keeper;Wasserwerkswärter;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_waterworks_keeper.png;NPC, Wasser, Mann
+171;nb2_npc_bookbinder;Buchbinderin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_bookbinder.png;NPC, Buch, Frau
+172;nb2_npc_telegraph_operator;Telegraphist;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_telegraph_operator.png;NPC, Telegraph, Mann
+173;nb2_npc_tram_mechanic;Straßenbahnmechanikerin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_tram_mechanic.png;NPC, Mechanik, Frau
+174;nb2_npc_night_postman;Nachtpostbote;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_night_postman.png;NPC, Post, Mann
+175;nb2_npc_porcelain_repairer;Porzellanrestauratorin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_porcelain_repairer.png;NPC, Keramik, Frau
+176;nb2_npc_chimney_inspector;Schornsteinprüfer;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_chimney_inspector.png;NPC, Inspektion, Mann
+177;nb2_npc_market_weigher;Markt-Eichmeisterin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_market_weigher.png;NPC, Markt, Frau
+178;nb2_npc_sewer_surveyor;Kanalvermesser;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_sewer_surveyor.png;NPC, Kanal, Mann
+179;nb2_npc_paper_maker;Papiermacherin;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_paper_maker.png;NPC, Papier, Frau
+180;nb2_npc_public_reader;Öffentlicher Vorleser;portraits;Stadtberufe und Handwerk;64;64;public/sprites/nb2/portraits/nb2_npc_public_reader.png;NPC, Stimme, Mann
+181;nb2_npc_cloud_observer;Wolkenbeobachterin;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_cloud_observer.png;NPC, Wetter, Frau
+182;nb2_npc_acoustic_researcher;Schallforscher;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_acoustic_researcher.png;NPC, Akustik, Mann
+183;nb2_npc_quarantine_nurse;Quarantänepflegerin;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_quarantine_nurse.png;NPC, Heilkunde, Frau
+184;nb2_npc_itinerant_surveyor;Wandernder Landvermesser;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_itinerant_surveyor.png;NPC, Vermessung, Mann
+185;nb2_npc_celestial_calculator;Sternrechnerin;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_celestial_calculator.png;NPC, Sternkunde, Frau
+186;nb2_npc_wax_record_collector;Wachswalzensammler;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_wax_record_collector.png;NPC, Akustik, Mann
+187;nb2_npc_moth_researcher;Nachtfalterforscherin;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_moth_researcher.png;NPC, Natur, Frau
+188;nb2_npc_quarantine_orderly;Quarantänewärter;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_quarantine_orderly.png;NPC, Quarantaene, Mann
+189;nb2_npc_underground_guide;Untergrundführerin;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_underground_guide.png;NPC, Untergrund, Frau
+190;nb2_npc_silent_witness;Schweigsamer Zeuge;portraits;Forschung und Randfiguren;64;64;public/sprites/nb2/portraits/nb2_npc_silent_witness.png;NPC, Zeuge, Mann

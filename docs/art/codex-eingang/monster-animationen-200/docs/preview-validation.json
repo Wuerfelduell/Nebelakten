@@ -1,0 +1,6 @@
+{
+  "javascriptSyntax": "passed",
+  "allMonsterImageLinks": "passed",
+  "gifFrameCount": 26,
+  "browserRendering": "not tested; browser binary unavailable in execution environment"
+}

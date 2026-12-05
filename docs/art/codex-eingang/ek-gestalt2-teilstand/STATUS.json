@@ -1,0 +1,345 @@
+{
+  "package": "EK: Mythische Gestalt Seq 2 Der Engel",
+  "checkpoint_date": "2026-11-30",
+  "repository": "https://github.com/Wuerfelduell/Nebelakten",
+  "base_branch": "main",
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "delivery_complete": false,
+  "requested_path_count": 10,
+  "user_authorization": "Alle zehn Pfade vollständig, keine Probe, keine zusätzliche OK-Rückfrage; ein PR je Pfad, Laterne zuerst, nicht selbst mergen.",
+  "blocker": {
+    "http_status": 429,
+    "type": "usage_limit_reached",
+    "service": "image_gen.imagegen",
+    "plan_type": "pro",
+    "limit_window_minutes": 1440,
+    "resets_at_earliest": 1796123153,
+    "resets_at_latest_observed": 1796123154,
+    "reset_europe_vienna": "2026-12-01T12:05:54+01:00",
+    "exact_payload_file": "quota-error-exact.json",
+    "resume_only_after_quota_reset": true,
+    "additional_generation_attempts_after_confirmed_limit": false,
+    "cli_or_other_account_fallback_authorized": false
+  },
+  "completed_asset_summary": [
+    {
+      "path": "laterne",
+      "status": "assets_complete_all_checks_passed",
+      "branch": "art/ek-gestalt2-laterne",
+      "pull_request_url": "https://github.com/Wuerfelduell/Nebelakten/pull/800",
+      "checks": 57,
+      "passed": 57,
+      "failed": [],
+      "assets": [
+        {
+          "file": "battle/hg_battle_laterne_s2.png",
+          "size": [
+            576,
+            576
+          ],
+          "visible_colors": 32,
+          "sha256": "2e18bba662e643a8e756ee89a428cb767904b0ccc1033dd5330e8cbfff4eca28"
+        },
+        {
+          "file": "characters/hg_form_laterne_s2.png",
+          "size": [
+            128,
+            192
+          ],
+          "visible_colors": 31,
+          "sha256": "1ab11e46aaf59c7a7fb770dc661be6aa9d77f1fe5cc4a9a1b0f2b63faec49408"
+        },
+        {
+          "file": "ui/hg_zug_laterne_s2.png",
+          "size": [
+            32,
+            32
+          ],
+          "visible_colors": 32,
+          "sha256": "607dce418327ff154014c504940a3dbb41f177faf4a16afe5c986c6bdae23de0"
+        }
+      ],
+      "source_batches_included": false,
+      "head_commit": "fd9c6baf4e670bb397c95d10d8e236203e5d549c",
+      "pr_state": "open",
+      "mergeable_verified": true,
+      "merged": false,
+      "changed_files_verified": 9
+    },
+    {
+      "path": "faden",
+      "status": "assets_complete_all_checks_passed",
+      "branch": "art/ek-gestalt2-faden",
+      "pull_request_url": "https://github.com/Wuerfelduell/Nebelakten/pull/805",
+      "checks": 57,
+      "passed": 57,
+      "failed": [],
+      "assets": [
+        {
+          "file": "battle/hg_battle_faden_s2.png",
+          "size": [
+            576,
+            576
+          ],
+          "visible_colors": 32,
+          "sha256": "0ae0c5b7c11ef6053f9a52d69fea98150e97ecb38fb81e06b74d6ad6f276afbf"
+        },
+        {
+          "file": "characters/hg_form_faden_s2.png",
+          "size": [
+            128,
+            192
+          ],
+          "visible_colors": 32,
+          "sha256": "9a6167f0b20438712b89c43e6fea2f4bb5ef8a19511962ca05c067b8ed3c5739"
+        },
+        {
+          "file": "ui/hg_zug_faden_s2.png",
+          "size": [
+            32,
+            32
+          ],
+          "visible_colors": 31,
+          "sha256": "ba6607f5d5651121e740e90d70b3e6a87d1ecf00bbb10e0610a9c2f7ecd23694"
+        }
+      ],
+      "source_batches_included": false,
+      "head_commit": "ddd0ee6be7892aaddad0bb87f46bae006635aa7c",
+      "pr_state": "open",
+      "mergeable_verified": true,
+      "merged": false,
+      "changed_files_verified": 9
+    },
+    {
+      "path": "kessel",
+      "status": "assets_complete_all_checks_passed",
+      "branch": "art/ek-gestalt2-kessel",
+      "pull_request_url": "https://github.com/Wuerfelduell/Nebelakten/pull/807",
+      "checks": 57,
+      "passed": 57,
+      "failed": [],
+      "assets": [
+        {
+          "file": "battle/hg_battle_kessel_s2.png",
+          "size": [
+            576,
+            576
+          ],
+          "visible_colors": 32,
+          "sha256": "e77ee980cfb7e8bf6f1dc9b889adf551aafaa4a4a3ca1c6bd92ad13daab85fd3"
+        },
+        {
+          "file": "characters/hg_form_kessel_s2.png",
+          "size": [
+            128,
+            192
+          ],
+          "visible_colors": 32,
+          "sha256": "08c37fc5ee882adf2eef835fbb52d3d78db2faa54ace383a4c76528240456d6c"
+        },
+        {
+          "file": "ui/hg_zug_kessel_s2.png",
+          "size": [
+            32,
+            32
+          ],
+          "visible_colors": 31,
+          "sha256": "cf1e409b5863e0285e8b0b9b2e546633fef24dbb82ef8800f5bc98348490685b"
+        }
+      ],
+      "source_batches_included": false,
+      "head_commit": "eb9e8e234144009f2e95da89fb5778a63bc1081e",
+      "pr_state": "open",
+      "mergeable_verified": true,
+      "merged": false,
+      "changed_files_verified": 9
+    },
+    {
+      "path": "sq_waage",
+      "status": "assets_complete_with_validation_deviations",
+      "branch": "art/ek-gestalt2-sq_waage",
+      "pull_request_url": "https://github.com/Wuerfelduell/Nebelakten/pull/810",
+      "checks": 57,
+      "passed": 55,
+      "failed": [
+        {
+          "check": "battle:s3_silhouette_iou",
+          "passed": false,
+          "actual": 0.5120638455827765,
+          "expected": "<0.45"
+        },
+        {
+          "check": "map:s3_silhouette_iou",
+          "passed": false,
+          "actual": 0.6051660516605166,
+          "expected": "<0.6"
+        }
+      ],
+      "assets": [
+        {
+          "file": "battle/hg_battle_sq_waage_s2.png",
+          "size": [
+            576,
+            576
+          ],
+          "visible_colors": 29,
+          "sha256": "fefcdb8345cb412ed5654ced394b30926a7e4b649cd4e0581dd752db625778a3"
+        },
+        {
+          "file": "characters/hg_form_sq_waage_s2.png",
+          "size": [
+            128,
+            192
+          ],
+          "visible_colors": 29,
+          "sha256": "d1995489bdc1be348fb73b166f9594ae43e81de3ac2443f44dcb61e45c670615"
+        },
+        {
+          "file": "ui/hg_zug_sq_waage_s2.png",
+          "size": [
+            32,
+            32
+          ],
+          "visible_colors": 28,
+          "sha256": "58131e8e80ada31ddf3f1d29a074aa824fac3fae4cbae5e91e339e4324c0a9f5"
+        }
+      ],
+      "source_batches_included": false,
+      "head_commit": "9f43d9e81012d177d9aa69edf3c01279a1d1dc5c",
+      "pr_state": "open",
+      "mergeable_verified": true,
+      "merged": false,
+      "changed_files_verified": 9
+    }
+  ],
+  "unfinished_paths": [
+    {
+      "path": "maske",
+      "status": "partial",
+      "source_directory": "partial/maske/checkpoint/sources",
+      "provenance": "partial/maske/checkpoint.json",
+      "generated": [
+        "battle/idle (6 frames)",
+        "battle/attack1 (6 frames)",
+        "map (16 frames)",
+        "icon"
+      ],
+      "missing": [
+        "battle/attack2",
+        "battle/special",
+        "battle/hurt",
+        "battle/defeated"
+      ],
+      "notes": [
+        "Final battle sheet intentionally absent.",
+        "Available normalized map row2 mirrored to correct generator wrong-facing row; real generated rear view preserved.",
+        "Complete palette, movement and silhouette validation remains required after final assembly."
+      ]
+    },
+    {
+      "path": "echo",
+      "status": "not_started",
+      "generated": [],
+      "missing": [
+        "battle/idle",
+        "battle/attack1",
+        "battle/attack2",
+        "battle/special",
+        "battle/hurt",
+        "battle/defeated",
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "path": "eisen",
+      "status": "partial_unaccepted_idle",
+      "source_directory": "partial/eisen/source",
+      "provenance": "partial/eisen/source/checkpoint.json",
+      "generated": [
+        "idle_v1",
+        "idle_v2",
+        "idle_v2_transparent"
+      ],
+      "missing": [
+        "accepted idle shape meeting area>=5434 and IoU<0.45",
+        "battle/attack1",
+        "battle/attack2",
+        "battle/special",
+        "battle/hurt",
+        "battle/defeated",
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "path": "schluessel",
+      "status": "not_started",
+      "generated": [],
+      "missing": [
+        "battle/idle",
+        "battle/attack1",
+        "battle/attack2",
+        "battle/special",
+        "battle/hurt",
+        "battle/defeated",
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "path": "sq_moor",
+      "status": "partial",
+      "source_directory": "partial/sq_moor/raw",
+      "provenance": "partial/sq_moor/docs/art/batch-ek-gestalt2-sq_moor-generation.json",
+      "generated": [
+        "battle/idle (6 frames)",
+        "battle/special (6 frames)",
+        "map (16 frames)"
+      ],
+      "missing": [
+        "battle/attack1",
+        "battle/attack2",
+        "battle/hurt",
+        "battle/defeated",
+        "icon"
+      ],
+      "notes": [
+        "Final battle sheet intentionally absent.",
+        "All successful source files and blocked prompts are retained."
+      ]
+    },
+    {
+      "path": "sq_uhr",
+      "status": "not_started",
+      "generated": [],
+      "missing": [
+        "battle/idle",
+        "battle/attack1",
+        "battle/attack2",
+        "battle/special",
+        "battle/hurt",
+        "battle/defeated",
+        "map",
+        "icon"
+      ]
+    }
+  ],
+  "required_delivery_per_path": [
+    "public/sprites/characters/hg_form_<p>_s2.png 128x192",
+    "public/sprites/battle/hg_battle_<p>_s2.png 576x576",
+    "public/sprites/ui/hg_zug_<p>_s2.png 32x32",
+    "public/sprites/manifest-ek-gestalt2-<p>.json",
+    "tools/art/ek-gestalt2-<p>/check.py",
+    "docs/art/batch-ek-gestalt2-<p>-validation.json",
+    "docs/art/batch-ek-gestalt2-<p>-preview.png",
+    "docs/art/batch-ek-gestalt2-<p>-silhouetten.png",
+    "docs/art/batch-ek-gestalt2-<p>-generation.json"
+  ],
+  "archive_excludes": [
+    ".git directories",
+    "completed image source batches",
+    "credentials",
+    "fabricated missing frames"
+  ]
+}

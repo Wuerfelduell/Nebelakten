@@ -1,0 +1,66 @@
+{
+  "batch": "el-gestalt1-sq_waage",
+  "title": "Die quittierte Last",
+  "sourceBrief": "docs/art/codex_EL_gestalt_seq1_neu.md",
+  "sourceBriefBlobSha": "fe7a9cb4e50b321ac35b78578e9329ab2fccd28a",
+  "referenceCommit": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "requestedDesignPrompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. An upright living judge with open eyes and the removed blindfold around the neck. Two hands hold equally sized weights at the same height. A balance beam grows from the temples as a diadem. Long dark robes, no wings.",
+  "finalAssetMethod": "Native-resolution articulated Pillow raster construction, individually composed poses; no reference pixels copied, no resizing of final cells.",
+  "modelPromptActuallyPassed": null,
+  "modelPromptAvailability": "The image tool inferred prompts; returned metadata had an empty prompt. No reconstructed text is claimed to be an actual model prompt.",
+  "imageModelAttemptsUsedInFinalAssets": false,
+  "modelAttemptsReturnedForLaterneAndFaden": [
+    "93c18b92-7323-4a52-b602-ce927b7312ac",
+    "98d2934d-480d-4bab-b751-a264869fd47f",
+    "2d1d2655-dd4f-4738-8fb5-dbc5c4d300e0",
+    "6883b529-71ea-4673-895e-0df52407ba9a",
+    "0ef0fb5e-04bd-4a59-b1f8-263316c85f57",
+    "64b7d1b3-7a60-4b96-b104-d3b590e06ba1"
+  ],
+  "referencePaths": [
+    "public/sprites/battle/hg_battle_sq_waage_s3.png",
+    "public/sprites/battle/hg_battle_sq_waage.png",
+    "public/sprites/battle/hg_form_sq_waage_still.png"
+  ],
+  "referencePixelsUsedByRenderer": false,
+  "referencePixelsAvailableToValidator": true,
+  "battleRows": [
+    "idle",
+    "attack1",
+    "attack2",
+    "special",
+    "hurt",
+    "defeated"
+  ],
+  "battleFrames": 36,
+  "mapFrames": 16,
+  "icons": 1,
+  "nativeCellSizes": [
+    [
+      96,
+      96
+    ],
+    [
+      32,
+      48
+    ],
+    [
+      32,
+      32
+    ]
+  ],
+  "poseNotes": {
+    "idle": "Planted feet, 1px upper-body breathing and crown pulse.",
+    "attack1": "Frames 3 and 4 identical wind-up; frame 5 extended quiet strike.",
+    "attack2": "Path-specific materialised motif reaches right.",
+    "special": "Closing grown light in frames 1/2; independently drawn human in 3/4; unfolded creature with light ring in 5/6.",
+    "hurt": "Body leans away while feet remain planted.",
+    "defeated": "Crown fragments descend; final frame is an independently drawn kneeling human holding a small light.",
+    "map": "Down, left, right, and genuine back with no face or chest core."
+  },
+  "reproduce": [
+    "python tools/art/el-gestalt1-sq_waage/render.py",
+    "python tools/art/el-gestalt1-sq_waage/check.py"
+  ],
+  "knownLimitations": "Style matching and human still-form resemblance are not claimed. The final frames are procedurally drawn, differing from the requested model-generated per-frame workflow. Comparative failures are reported rather than hidden."
+}

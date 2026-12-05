@@ -1,0 +1,1809 @@
+{
+  "batch": "rivalen_figur",
+  "ok": true,
+  "fileCount": 30,
+  "errors": [],
+  "files": [
+    {
+      "file": "characters/rv_laterne_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 22,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "0828702a7a185b9594ef656bc819692fc56c34bca50d8f5cba41023f6fd4aa45",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_laterne_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          5,
+          2,
+          19,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "cce3b35ec78bb588176d2fd390fb6818e4f6b7ad0f29569a85667e29433908cb",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_laterne_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 25,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          7,
+          2,
+          57,
+          62
+        ],
+        [
+          7,
+          2,
+          57,
+          62
+        ],
+        [
+          7,
+          2,
+          57,
+          62
+        ],
+        [
+          7,
+          2,
+          57,
+          62
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "5a55ee76993012a083e6d2a21e13e4ce1eb77df38c929a2981d5ea2cc2095f34",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_faden_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 17,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "d786e9a5f30048f1e3577ec5cc3792c7d76d30992757e4289f5ba775155964b1",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_faden_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 12,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          5,
+          2,
+          19,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "66499b12b828e76c83ec2859854319b62d1d926dbad2d70f4e996793a265d76a",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_faden_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          6,
+          2,
+          58,
+          62
+        ],
+        [
+          8,
+          2,
+          56,
+          62
+        ],
+        [
+          6,
+          2,
+          57,
+          62
+        ],
+        [
+          7,
+          3,
+          57,
+          61
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "354ee09426737ed00af8e444709aa9daf07d6f8d8c2215cda729f30186d38cdb",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_maske_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "b1600792f926a5e1967e28a740dd5321b3342a520a7038e2e0bd970c47eab00d",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_maske_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          6,
+          2,
+          18,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "877d2cb99933cf322e6964e3fd7d7d61eb67d2a9c5cee6bd733da143ef78f685",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_maske_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          7,
+          2,
+          57,
+          62
+        ],
+        [
+          6,
+          2,
+          57,
+          62
+        ],
+        [
+          7,
+          2,
+          57,
+          62
+        ],
+        [
+          7,
+          2,
+          57,
+          62
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "9f40dddb19488027f8e74befb8975cb8c18cf43bfd3c5fc667e74cc5e327b753",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_echo_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 21,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "a1ba99b7779698d2988581d631b082b63517e0ba3c614d7ea6de6fa02475ced9",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_echo_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          4,
+          2,
+          20,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "5dffc07892f25bb3925ba4085c2227312ecebad0bfae8dd171e6a690b5e9e6d4",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_echo_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 22,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          8,
+          3,
+          56,
+          61
+        ],
+        [
+          8,
+          3,
+          56,
+          61
+        ],
+        [
+          8,
+          3,
+          56,
+          61
+        ],
+        [
+          8,
+          3,
+          56,
+          61
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "05c6489e05cf9f23fbd557973153b7f37fbea0420d31eec5a403a2abfe890407",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_kessel_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 19,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          1,
+          4,
+          15,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          1,
+          4,
+          15,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          1,
+          4,
+          15,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          1,
+          5,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "fb5bb51865331a4ed5e5f1a6c7aef939fd7767034ee3585812aa479b804d4221",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_kessel_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          4,
+          2,
+          20,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "f50b8436924a0fa7becaecf3fbf0707ef8621598621d609ba07f204e36c59d00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_kessel_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 19,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          3,
+          3,
+          61,
+          61
+        ],
+        [
+          3,
+          3,
+          61,
+          61
+        ],
+        [
+          3,
+          3,
+          61,
+          61
+        ],
+        [
+          3,
+          3,
+          61,
+          61
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "a745717858ec06e763149c2ea22da017c897e99f7def03e6ec4ff18b50f21265",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_eisen_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 21,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          1,
+          5,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          3,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          7,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          2,
+          3,
+          14,
+          31
+        ],
+        [
+          1,
+          3,
+          15,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          15,
+          31
+        ],
+        [
+          1,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "be2d4374f4ef8d8fd0eb9c50c1ed44d60c4adfa25d14afabce29a2393e399923",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_eisen_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          5,
+          1,
+          19,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "abd42413807bb411dff92d12ab4a79e9cc1f185a3e1e7dbb4d2786d10f7d0bce",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_eisen_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 23,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          3,
+          3,
+          61,
+          61
+        ],
+        [
+          3,
+          2,
+          61,
+          62
+        ],
+        [
+          3,
+          2,
+          61,
+          62
+        ],
+        [
+          4,
+          3,
+          60,
+          61
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "b7d8267a70147a89bb7c60babf0d97dc7eef32f48526e9270e18ff5767ebe31d",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_schluessel_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "e37a1b25e736ff7b3fd5e471bb19a257b5fe276e0814b4b484d67704dd8d6bf8",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_schluessel_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          4,
+          2,
+          20,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "c668d62f8a0a9034025c43b0f7a2822adab81c6cea67897df6cd6862d55a7645",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_schluessel_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 21,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          8,
+          2,
+          56,
+          62
+        ],
+        [
+          8,
+          2,
+          56,
+          62
+        ],
+        [
+          9,
+          2,
+          55,
+          62
+        ],
+        [
+          8,
+          2,
+          56,
+          62
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "3f9adb4bf9514d90ef46dd15c1d8aba7dd60e8ece7ba97504828576c9b442996",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_sq_waage_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "be172d39f042beccb9b6d07b4a8f2f01f937606d9b457c47745ae9e6d901024d",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_sq_waage_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          6,
+          2,
+          18,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "bac50eb88fd2d56851538b197750277b992310d55fdaf18011144469a8df449a",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_sq_waage_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 21,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          7,
+          3,
+          57,
+          61
+        ],
+        [
+          7,
+          3,
+          57,
+          61
+        ],
+        [
+          7,
+          3,
+          57,
+          61
+        ],
+        [
+          7,
+          3,
+          57,
+          61
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "ab769862ed45a19b7bf22664cdeb808aebe5174bb079de49af463920777d0dd7",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_sq_moor_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 23,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          2,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "0bcc2746236efd95272b6ba716764a8a40c12b23ae988bac49698ae0e9fb50a2",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_sq_moor_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 16,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          4,
+          1,
+          20,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "ca4a49973c0c36d4ff4cf447752e864024c2c7731d3d5112b280fe6b9b607db8",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_sq_moor_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 24,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          5,
+          2,
+          59,
+          62
+        ],
+        [
+          5,
+          2,
+          59,
+          62
+        ],
+        [
+          5,
+          2,
+          59,
+          62
+        ],
+        [
+          5,
+          2,
+          59,
+          62
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "db366839dcf31347b4d7eb74becc004ccc8294b1422adaf2a5878f0dea87c6c2",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "characters/rv_sq_uhr_1_walk.png",
+      "size": [
+        64,
+        128
+      ],
+      "visibleColors": 24,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          4,
+          2,
+          12,
+          31
+        ],
+        [
+          2,
+          2,
+          14,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ],
+        [
+          3,
+          2,
+          13,
+          31
+        ]
+      ],
+      "uniqueFrames": 16,
+      "sha256": "2f2f6a5763c49afce3cf4410cc0a7f946178f9f60c015c3c31be4315c98edc96",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/heads/rv_sq_uhr_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "visibleColors": 16,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          5,
+          2,
+          19,
+          22
+        ]
+      ],
+      "uniqueFrames": 1,
+      "sha256": "53d58e46f6382b248cdce7e15de24e955f51a9b353bafd14f8727c7e07511b57",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "portraits/rv_sq_uhr_1_emotions.png",
+      "size": [
+        256,
+        64
+      ],
+      "visibleColors": 22,
+      "alpha": [
+        0,
+        255
+      ],
+      "cellBounds": [
+        [
+          9,
+          2,
+          55,
+          62
+        ],
+        [
+          9,
+          2,
+          55,
+          62
+        ],
+        [
+          9,
+          2,
+          55,
+          62
+        ],
+        [
+          9,
+          2,
+          55,
+          62
+        ]
+      ],
+      "uniqueFrames": 4,
+      "sha256": "6a88f51d59c48ab7301645037189be664378e6d625da0b8a6218fd741d003ee8",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "note": "Numerical checks do not replace visual review of likeness, direction, gait and expressions."
+}

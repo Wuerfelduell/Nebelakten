@@ -1,0 +1,1821 @@
+{
+  "style": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces. 1px dark outline in deep blue-grey (#1a1c2c, not pure black) on characters, creatures, props and icons.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white (#ebcd8d / #bbae95 instead of pure white); warm amber only for lamp light and holy light; turquoise #6fe0d0 or deep violet reserved for occult/supernatural effects, used sparingly.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites.\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: TRANSPARENT background (real alpha channel, no checkerboard, no white or black backdrop) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.",
+  "frames": [
+    {
+      "key": "battle_idle_0",
+      "type": "battle",
+      "row": 0,
+      "col": 0,
+      "cell": [
+        48,
+        48
+      ],
+      "box": [
+        30,
+        40
+      ],
+      "prompt": "STYLE GUIDE (apply to every asset):\nTop-down 3/4 perspective pixel art for a 2D mystery/investigation game, in the readable, cozy-clean style of classic farming/life-sim pixel games, but dark and atmospheric.\nSetting: an original foggy Victorian-era industrial world with occult undertones: cobblestone streets, gas lamps, soot-stained brick, wrought iron, canals, chapels, secret societies, alchemical potions.\nPixels: crisp hard-edged pixels, no anti-aliasing, no blur, no gradients; deliberate 2-tone checker dithering only on large surfaces. 1px dark outline in deep blue-grey (#1a1c2c, not pure black) on characters, creatures, props and icons.\nPalette: limited muted palette of max 32 colors, matching the existing game sprites. Desaturated slate blues, fog greys, soot browns, mossy greens, rust and brass, bone white (#ebcd8d / #bbae95 instead of pure white); warm amber only for lamp light and holy light; turquoise #6fe0d0 or deep violet reserved for occult/supernatural effects, used sparingly.\nLighting: flat base colors with 2-3 shade steps; light from top-left. Do not bake night darkness into sprites.\nMood: melancholic, mysterious, slightly unsettling, never gory.\nOutput: TRANSPARENT background (real alpha channel, no checkerboard, no white or black backdrop) unless stated otherwise, orthographic, no text, no letters, no numbers, no watermark, no signature.\nAvoid: 3D render look, painterly style, photorealism, chibi exaggeration, anime eyes, references to existing games, films or franchises.\nSingle battle animation idle frame ONLY, not a sheet. Maud Keel matches reference 1 exactly: elderly woman, grey hair knot at nape under dark knitted cap, dark worn high collar coat, small pale necklace and jeweller loupe on cord. Facing LEFT with body in 3/4 view, standing slightly stooped and weighing one coin on her open left palm. Reference 2 is ONLY for pixel scale and bodily proportions, NOT its clothing. Output square 768x768 representing an exact 48x48 logical pixel canvas enlarged 16x nearest neighbor; every logical pixel is a solid 16x16 square. Figure about 22x40 logical pixels, occupies x17..38 y5..44, feet baseline y44, spare canvas to left for attacks later. Actual transparent background. 20-28 muted palette colors with 2-3 shade steps. No ground shadow, no backdrop, no other poses.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_idle_0.png"
+    },
+    {
+      "key": "battle_idle_1",
+      "type": "battle",
+      "row": 0,
+      "col": 1,
+      "box": [
+        30,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Weigh a coin on open palm at waist, shoulders relaxed. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 22x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_idle_1.png"
+    },
+    {
+      "key": "battle_idle_2",
+      "type": "battle",
+      "row": 0,
+      "col": 2,
+      "box": [
+        30,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Raise coin-bearing palm toward chin, scrutinize it, other hand adjusts loupe. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 24x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_idle_2.png"
+    },
+    {
+      "key": "battle_idle_3",
+      "type": "battle",
+      "row": 0,
+      "col": 3,
+      "box": [
+        30,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Lower coin-bearing palm, tilt grey-haired head forward and turn open fingers. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 24x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_idle_3.png"
+    },
+    {
+      "key": "battle_attack1_0",
+      "type": "battle",
+      "row": 1,
+      "col": 0,
+      "box": [
+        25,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Start backhand strike: wide stance, bring right forearm across chest, loupe hanging. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 25x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_attack1_0.png"
+    },
+    {
+      "key": "battle_attack1_1",
+      "type": "battle",
+      "row": 1,
+      "col": 1,
+      "box": [
+        30,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Deep backswing: twist torso right, right elbow high behind shoulder, lean back preparing a powerful LEFTWARD backhand. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 30x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "revision": "Bare-handed backhand attack windup: elbow bent and EMPTY right hand pulled across chest toward right shoulder, torso twists right while face looks LEFT. Loupe hangs on cord at chest. NO cane, NO staff, NO weapon, NO held tool.",
+      "raw": "raw/battle_attack1_1.png"
+    },
+    {
+      "key": "battle_attack1_2",
+      "type": "battle",
+      "row": 1,
+      "col": 2,
+      "box": [
+        31,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Maximum backhand windup HOLD pose: twist torso right, bent striking arm raised far behind shoulder, wide planted legs. Loupe flashes small pale highlight. This is frames 3 and 4 identical held anticipation. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 31x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "revision": "Strong bare-handed backhand windup held at its peak, EMPTY open right hand pulled far back to screen-right, elbow raised shoulder height, body twisted, face LEFT. Loupe hangs freely from chest cord. NO weapon or cane, nothing held.",
+      "raw": "raw/battle_attack1_2.png"
+    },
+    {
+      "key": "battle_attack1_4",
+      "type": "battle",
+      "row": 1,
+      "col": 4,
+      "box": [
+        41,
+        38
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Release forceful backhand strike fully LEFT: torso lunges far left, straight forearm extended horizontally toward left border, coat tails swing right; feet remain planted. Tiny loupe glint at extended wrist. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 41x38 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_attack1_4.png"
+    },
+    {
+      "key": "battle_attack1_5",
+      "type": "battle",
+      "row": 1,
+      "col": 5,
+      "box": [
+        32,
+        39
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Backhand recovery: arm lowered to front left, torso still leaning forward and coat flaring behind right. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 32x39 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_attack1_5.png"
+    },
+    {
+      "key": "battle_attack2_0",
+      "type": "battle",
+      "row": 2,
+      "col": 0,
+      "box": [
+        27,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Begin occult balance attack, bent knees, left palm open low, right hand rising from chest. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 27x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "revision": "Beginning spell, EMPTY left palm starts rising to chest height while standing facing LEFT. No visible spell effect yet. No scales icon, no symbol, no staff.",
+      "raw": "raw/battle_attack2_0.png"
+    },
+    {
+      "key": "battle_attack2_1",
+      "type": "battle",
+      "row": 2,
+      "col": 1,
+      "box": [
+        29,
+        42
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Lift right palm high above head, torso straight, coins begin lifting close to hand, faint brass glow. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 29x42 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_attack2_1.png"
+    },
+    {
+      "key": "battle_attack2_2",
+      "type": "battle",
+      "row": 2,
+      "col": 2,
+      "box": [
+        42,
+        42
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Right palm raised above shoulder; TWO distinct large shaded brass scale counterweights materialize floating LEFT of her above target, one at upper left and one just beside it. Integrated restrained gold glimmer; weights each bell-shaped with ring handle, not blocks. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 42x42 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_attack2_2.png"
+    },
+    {
+      "key": "battle_attack2_3",
+      "type": "battle",
+      "row": 2,
+      "col": 3,
+      "box": [
+        42,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Throw raised palm forward down, torso bows left, TWO large brass counterweights descend halfway down the LEFT side, each casts small shaded glimmer. Strongly changed silhouette. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 42x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "revision": "Full body Maud facing LEFT, right hand raised, two squat brass cylindrical calibration weights with little knobs, unattached to anything, floating at her waist height to her LEFT, descending. EMPTY hands. No chains, no rods, no staff, no scale beam.",
+      "raw": "raw/battle_attack2_3.png"
+    },
+    {
+      "key": "battle_attack2_4",
+      "type": "battle",
+      "row": 2,
+      "col": 4,
+      "box": [
+        42,
+        36
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Deep forward lunge hand pointing down; TWO heavy brass counterweights land low LEFT near ground with tiny gold sparks, cape swings to the right. Distinct action silhouette. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 42x36 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "revision": "Full body Maud facing LEFT, crouching slightly with EMPTY right palm pressing down, two squat brass cylindrical calibration weights with small knobs at ankle height to her LEFT nearly hitting ground, no chains or rods or weapons.",
+      "raw": "raw/battle_attack2_4.png"
+    },
+    {
+      "key": "battle_attack2_5",
+      "type": "battle",
+      "row": 2,
+      "col": 5,
+      "box": [
+        41,
+        40
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Recover standing with left hand low; TWO brass counterweights rest on ground LEFT with fading sparse gold motes. Clear separated objects. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 41x40 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "revision": "Facing LEFT, finishing spell with EMPTY hand lowering, two small heavy brass counterweights resting on ground at left beside feet. No cane, no staff, no weapon, no scales icon.",
+      "raw": "raw/battle_attack2_5.png"
+    },
+    {
+      "key": "battle_hurt_0",
+      "type": "battle",
+      "row": 3,
+      "col": 0,
+      "box": [
+        29,
+        38
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Hit reaction: chest thrown backward to RIGHT, chin raised, arms spread forward, knitted cap tilted askew, bent knees. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 29x38 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_hurt_0.png"
+    },
+    {
+      "key": "battle_hurt_1",
+      "type": "battle",
+      "row": 3,
+      "col": 1,
+      "box": [
+        33,
+        34
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Strong recoil far to RIGHT, one arm protects face, cap slipped sideways exposing grey hair, torso bent diagonally back. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 33x34 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_hurt_1.png"
+    },
+    {
+      "key": "battle_hurt_2",
+      "type": "battle",
+      "row": 3,
+      "col": 2,
+      "box": [
+        27,
+        38
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Recover from hit, hunch forward left, hand fixing cap, other arm holding ribs, feet planted. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 27x38 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_hurt_2.png"
+    },
+    {
+      "key": "battle_defeated_0",
+      "type": "battle",
+      "row": 4,
+      "col": 0,
+      "box": [
+        30,
+        30
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Collapse begins: deep squat, knees buckling, hands reaching toward ground, coins falling out of coat. Lower silhouette. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 30x30 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_defeated_0.png"
+    },
+    {
+      "key": "battle_defeated_1",
+      "type": "battle",
+      "row": 4,
+      "col": 1,
+      "box": [
+        34,
+        25
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. On BOTH knees, bowed head, hands braced on floor to LEFT; a few coins roll out to left. Height only 25 logical pixels, not standing. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 34x25 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_defeated_1.png"
+    },
+    {
+      "key": "battle_defeated_2",
+      "type": "battle",
+      "row": 4,
+      "col": 2,
+      "box": [
+        39,
+        19
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Fallen onto left forearm and knees, torso almost horizontal, head low near ground on LEFT, coat stretched toward RIGHT, rolling coins. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 39x19 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_defeated_2.png"
+    },
+    {
+      "key": "battle_defeated_3",
+      "type": "battle",
+      "row": 4,
+      "col": 3,
+      "box": [
+        41,
+        15
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Left-facing. Final defeat lying entirely on ground, elderly woman on side curled slightly, head at LEFT, boots at RIGHT, one arm resting outstretched and scattered coins. Low horizontal silhouette height only 15 pixels. Single isolated 48x48 game battle sprite frame, NEVER a sprite sheet. Real transparent backdrop. Render at large integer pixel enlargement. Match reference 2 for scale and gritty restrained pixel detail, identity reference 1. Figure usually 22x40 logical pixels; occupied bounding box for this pose approximately 41x15 pixels within a 48x48 logical canvas. Ground baseline y46, 1 logical pixel minimum clear margins. Enemy faces LEFT. Maintain 20–28 colors, 2–3 shades per material, one logical pixel blue-grey outline. No floor, no cast ground shadow, no text.",
+      "refs": [
+        "reference:maud.png",
+        "reference:battle-scale.png"
+      ],
+      "raw": "raw/battle_defeated_3.png"
+    },
+    {
+      "key": "walk_0_0",
+      "type": "walk",
+      "row": 0,
+      "col": 0,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing DOWN toward viewer, neutral feet together, arms by coat. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_0_0.png"
+    },
+    {
+      "key": "walk_0_1",
+      "type": "walk",
+      "row": 0,
+      "col": 1,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing DOWN toward viewer, left foot a short step ahead, right arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_0_1.png"
+    },
+    {
+      "key": "walk_0_2",
+      "type": "walk",
+      "row": 0,
+      "col": 2,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing DOWN toward viewer, passing step feet together, hands at waist height. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_0_2.png"
+    },
+    {
+      "key": "walk_0_3",
+      "type": "walk",
+      "row": 0,
+      "col": 3,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing DOWN toward viewer, right foot a short step ahead, left arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_0_3.png"
+    },
+    {
+      "key": "walk_1_0",
+      "type": "walk",
+      "row": 1,
+      "col": 0,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing LEFT profile, neutral feet together, arms by coat. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_1_0.png"
+    },
+    {
+      "key": "walk_1_1",
+      "type": "walk",
+      "row": 1,
+      "col": 1,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing LEFT profile, left foot a short step ahead, right arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_1_1.png"
+    },
+    {
+      "key": "walk_1_2",
+      "type": "walk",
+      "row": 1,
+      "col": 2,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing LEFT profile, passing step feet together, hands at waist height. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_1_2.png"
+    },
+    {
+      "key": "walk_1_3",
+      "type": "walk",
+      "row": 1,
+      "col": 3,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing LEFT profile, right foot a short step ahead, left arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_1_3.png"
+    },
+    {
+      "key": "walk_2_0",
+      "type": "walk",
+      "row": 2,
+      "col": 0,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing RIGHT profile, neutral feet together, arms by coat. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_2_0.png"
+    },
+    {
+      "key": "walk_2_1",
+      "type": "walk",
+      "row": 2,
+      "col": 1,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing RIGHT profile, left foot a short step ahead, right arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_2_1.png"
+    },
+    {
+      "key": "walk_2_2",
+      "type": "walk",
+      "row": 2,
+      "col": 2,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing RIGHT profile, passing step feet together, hands at waist height. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_2_2.png"
+    },
+    {
+      "key": "walk_2_3",
+      "type": "walk",
+      "row": 2,
+      "col": 3,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing RIGHT profile, right foot a short step ahead, left arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_2_3.png"
+    },
+    {
+      "key": "walk_3_0",
+      "type": "walk",
+      "row": 3,
+      "col": 0,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing UP away from viewer, BACK VIEW face invisible, neutral feet together, arms by coat. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_3_0.png"
+    },
+    {
+      "key": "walk_3_1",
+      "type": "walk",
+      "row": 3,
+      "col": 1,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing UP away from viewer, BACK VIEW face invisible, left foot a short step ahead, right arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_3_1.png"
+    },
+    {
+      "key": "walk_3_2",
+      "type": "walk",
+      "row": 3,
+      "col": 2,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing UP away from viewer, BACK VIEW face invisible, passing step feet together, hands at waist height. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_3_2.png"
+    },
+    {
+      "key": "walk_3_3",
+      "type": "walk",
+      "row": 3,
+      "col": 3,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        28
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single isolated walking animation frame, not a sheet. Full body facing UP away from viewer, BACK VIEW face invisible, right foot a short step ahead, left arm forward. Slightly stooped quiet gait. Logical canvas EXACTLY 16x32 pixels, figure fits 14x28 pixels, baseline y30, narrow human proportions, not chibi, readable cap, grey hair, collar and pendant. Render as large integer pixel enlargement on real transparent background. Reference 1 for identity. Simple clear hard pixels and 20–28 restrained colors, no text or shadow.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/walk_3_3.png"
+    },
+    {
+      "key": "poses_0",
+      "type": "poses",
+      "row": 0,
+      "col": 0,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        23
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single 16x32 logical pixel game pose frame, NOT a sheet. Facing down toward viewer in 3/4 top-down perspective. Upper body only, lower coat ends at bottom baseline y30; hands at an invisible tabletop at y22. left elbow resting at invisible table height, right hand starts raising jeweller loupe toward eye. NO TABLE drawn. No feet below invisible table. Reference portrait identity exact. Restrained 20–28 palette, real alpha transparent background, large integer enlarged logical pixels.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/poses_0.png"
+    },
+    {
+      "key": "poses_1",
+      "type": "poses",
+      "row": 0,
+      "col": 1,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        23
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single 16x32 logical pixel game pose frame, NOT a sheet. Facing down toward viewer in 3/4 top-down perspective. Upper body only, lower coat ends at bottom baseline y30; hands at an invisible tabletop at y22. loupe held directly to eye, other hand presents tiny coin to inspect. NO TABLE drawn. No feet below invisible table. Reference portrait identity exact. Restrained 20–28 palette, real alpha transparent background, large integer enlarged logical pixels.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/poses_1.png"
+    },
+    {
+      "key": "poses_2",
+      "type": "poses",
+      "row": 0,
+      "col": 2,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        23
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single 16x32 logical pixel game pose frame, NOT a sheet. Facing down toward viewer in 3/4 top-down perspective. Upper body only, lower coat ends at bottom baseline y30; hands at an invisible tabletop at y22. both hands placing coins in two equal little piles at table height. NO TABLE drawn. No feet below invisible table. Reference portrait identity exact. Restrained 20–28 palette, real alpha transparent background, large integer enlarged logical pixels.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "revision": "Upper body Maud facing viewer from above, her two hands placing round golden COINS into two equally sized small coin heaps. Coins round, no paper, no banknotes, no books. Invisible table, do not draw table.",
+      "raw": "raw/poses_2.png"
+    },
+    {
+      "key": "poses_3",
+      "type": "poses",
+      "row": 0,
+      "col": 3,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        23
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single 16x32 logical pixel game pose frame, NOT a sheet. Facing down toward viewer in 3/4 top-down perspective. Upper body only, lower coat ends at bottom baseline y30; hands at an invisible tabletop at y22. left hand adjusts left pile and right hand adjusts right pile, clearly two equal piles. NO TABLE drawn. No feet below invisible table. Reference portrait identity exact. Restrained 20–28 palette, real alpha transparent background, large integer enlarged logical pixels.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/poses_3.png"
+    },
+    {
+      "key": "poses_4",
+      "type": "poses",
+      "row": 0,
+      "col": 4,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        23
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single 16x32 logical pixel game pose frame, NOT a sheet. Facing down toward viewer in 3/4 top-down perspective. Upper body only, lower coat ends at bottom baseline y30; hands at an invisible tabletop at y22. both open palms held out at unequal heights testing equal coin loads. NO TABLE drawn. No feet below invisible table. Reference portrait identity exact. Restrained 20–28 palette, real alpha transparent background, large integer enlarged logical pixels.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/poses_4.png"
+    },
+    {
+      "key": "poses_5",
+      "type": "poses",
+      "row": 0,
+      "col": 5,
+      "cell": [
+        16,
+        32
+      ],
+      "box": [
+        14,
+        23
+      ],
+      "prompt": "Maud Keel, elderly woman, grey nape hair knot under a dark knitted cap, worn dark high-collared long coat, small pale pendant and jeweller loupe on a cord. Same identity as the portrait reference, not a young woman. Single 16x32 logical pixel game pose frame, NOT a sheet. Facing down toward viewer in 3/4 top-down perspective. Upper body only, lower coat ends at bottom baseline y30; hands at an invisible tabletop at y22. both open palms brought level in balanced weighing gesture. NO TABLE drawn. No feet below invisible table. Reference portrait identity exact. Restrained 20–28 palette, real alpha transparent background, large integer enlarged logical pixels.",
+      "refs": [
+        "reference:maud.png"
+      ],
+      "raw": "raw/poses_5.png"
+    },
+    {
+      "key": "oda_0",
+      "type": "oda",
+      "row": 0,
+      "col": 0,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. lays small rough relic into open metal setting at center of bench, right hand placing piece, left hand steadying it. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_0.png"
+    },
+    {
+      "key": "oda_1",
+      "type": "oda",
+      "row": 0,
+      "col": 1,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. leans forward to inspect the setting through eye-mounted monocle loupe, both hands bracing the piece. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_1.png"
+    },
+    {
+      "key": "oda_2",
+      "type": "oda",
+      "row": 0,
+      "col": 2,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. tilts head further down and turns piece toward monocle, left hand rotates setting. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_2.png"
+    },
+    {
+      "key": "oda_3",
+      "type": "oda",
+      "row": 0,
+      "col": 3,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. grips metal setting with pliers in right hand, left hand holds piece firmly on cloth, elbows bent. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_3.png"
+    },
+    {
+      "key": "oda_4",
+      "type": "oda",
+      "row": 0,
+      "col": 4,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. pulls pliers forcefully inward bending setting closed, both hands close together, ONE tiny pale spark at plier jaw. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_4.png"
+    },
+    {
+      "key": "oda_5",
+      "type": "oda",
+      "row": 0,
+      "col": 5,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. releases pliers slightly while short TURQUOISE glimmer rises directly from the now encased object. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_5.png"
+    },
+    {
+      "key": "oda_6",
+      "type": "oda",
+      "row": 0,
+      "col": 6,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. raises finished encased relic to eye height in right hand, left hand puts pliers on bench. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_6.png"
+    },
+    {
+      "key": "oda_7",
+      "type": "oda",
+      "row": 0,
+      "col": 7,
+      "cell": [
+        32,
+        32
+      ],
+      "box": [
+        30,
+        30
+      ],
+      "prompt": "Single 32x32 logical pixel work animation frame, not a sheet. Oda Kessel, young craftswoman with light blonde hair under brown headscarf, eye-mounted monocle loupe, brown leather apron over dark shirt. Seated behind her wooden workbench, whole bench INCLUDED, model matching references. holds finished relic higher turning it to inspect through monocle, left hand open below it. Top-down 3/4 view, same camera and bench alignment throughout; front bench edge y23, bench feet y30. Reference 1 Oda sitting, reference 2 portrait identity, reference 3 workbench form. Body and arms belong naturally behind tabletop with correct overlaps. Real alpha transparent backdrop, 20–28 muted colors, one-pixel dark outlines, large integer pixel enlargement.",
+      "refs": [
+        "reference:oda-sit.png",
+        "reference:oda.png",
+        "reference:bench.png"
+      ],
+      "raw": "raw/oda_7.png"
+    },
+    {
+      "key": "scene_success",
+      "type": "scene",
+      "cell": [
+        240,
+        135
+      ],
+      "prompt": "Single OPAQUE 240x135 logical pixel game illustration enlarged by an integer factor, 16:9 wide composition, NO transparency. Close-up of Oda Kessel's wooden jeweller workbench from same diagonal overhead camera, dark cloth at center, oil lamp at upper left, small parts tray upper right, no face or body: only her light-skinned hands and dark-sleeved forearms with apron edge. Match references bench and muted game colors. A beautifully finished brass-set occult relic rests on central cloth, Oda's hands gently withdrawing outward. Warm amber lamp light, calm satisfaction, tiny restrained turquoise glimmer in relic. Hard-edged pixel art, max32 colors, 2–3 shade steps, no smooth gradients, no text, no watermark.",
+      "refs": [
+        "reference:bench.png",
+        "reference:oda.png",
+        "public/sprites/ui/hg_seq4_laterne.png"
+      ],
+      "raw": "raw/scene_success.png"
+    },
+    {
+      "key": "scene_failure",
+      "type": "scene",
+      "cell": [
+        240,
+        135
+      ],
+      "prompt": "Single OPAQUE 240x135 logical pixel game illustration enlarged by an integer factor, 16:9 wide composition, NO transparency. Close-up of Oda Kessel's wooden jeweller workbench from same diagonal overhead camera, dark cloth at center, oil lamp at upper left, small parts tray upper right, no face or body: only her light-skinned hands and dark-sleeved forearms with apron edge. Match references bench and muted game colors. Same central cloth and bench composition: relic cracked inside its brass setting, three small splinters, a thin grey smoke thread rising; Oda's right hand lays pliers down on right edge and left hand has withdrawn. Cooler slate lighting with dim lamp, quiet disappointment. NO fire or explosion. Hard-edged pixel art, max32 colors, 2–3 shade steps, no smooth gradients, no text, no watermark.",
+      "refs": [
+        "reference:bench.png",
+        "reference:oda.png",
+        "public/sprites/ui/hg_seq4_laterne.png"
+      ],
+      "raw": "raw/scene_failure.png"
+    }
+  ],
+  "revisions": {
+    "battle_attack1_1": "Bare-handed backhand attack windup: elbow bent and EMPTY right hand pulled across chest toward right shoulder, torso twists right while face looks LEFT. Loupe hangs on cord at chest. NO cane, NO staff, NO weapon, NO held tool.",
+    "battle_attack1_2": "Strong bare-handed backhand windup held at its peak, EMPTY open right hand pulled far back to screen-right, elbow raised shoulder height, body twisted, face LEFT. Loupe hangs freely from chest cord. NO weapon or cane, nothing held.",
+    "battle_attack2_0": "Beginning spell, EMPTY left palm starts rising to chest height while standing facing LEFT. No visible spell effect yet. No scales icon, no symbol, no staff.",
+    "battle_attack2_5": "Facing LEFT, finishing spell with EMPTY hand lowering, two small heavy brass counterweights resting on ground at left beside feet. No cane, no staff, no weapon, no scales icon."
+  },
+  "batch": "maud_oda",
+  "generator": "image_gen; one independent pose per source image",
+  "processing": {
+    "palette": [
+      "#252b38",
+      "#1a1c2c",
+      "#494b3a",
+      "#2d2629",
+      "#686850",
+      "#58433c",
+      "#413433",
+      "#715648",
+      "#425360",
+      "#303b49",
+      "#e0c9a1",
+      "#cfb18a",
+      "#92745a",
+      "#b4ac91",
+      "#b3946e",
+      "#8b8870",
+      "#dbd2b3",
+      "#ba8942",
+      "#95a5a5",
+      "#586c78",
+      "#886332",
+      "#5f4829",
+      "#eee2c5",
+      "#dbac5d",
+      "#71858b",
+      "#f0ce80",
+      "#6fe0d0",
+      "#3d414a",
+      "#8a8e96",
+      "#c9c2ad",
+      "#e8b860",
+      "#d0a050"
+    ],
+    "frames": [
+      {
+        "key": "battle_idle_0",
+        "factor": 27,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "0664941f566738377ca14b50b688bc187be1b12ce130e22d6602752c25641f36"
+      },
+      {
+        "key": "battle_idle_1",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "30284fc1cc54deff82c272cd6b1743d93db432d7e7d8ecb4c8690e7bd372be47"
+      },
+      {
+        "key": "battle_idle_2",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "09ed73bf33f12095d1dbbaf21a361d8f87056c3c901bec5df2c083758051c698"
+      },
+      {
+        "key": "battle_idle_3",
+        "factor": 28,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "9622c51694449aaa7a06c218daa23ef8c9b450fec05d9b26e278aead0330808f"
+      },
+      {
+        "key": "battle_attack1_0",
+        "factor": 30,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "1735c847813bc1eeb9bc37793b560286bef5aa885fdeac15725c4907d5b3105f"
+      },
+      {
+        "key": "battle_attack1_1",
+        "factor": 39,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "4b805b6107a496e1698143830ee260f524731d132172491fd5d0e4bb069f6309"
+      },
+      {
+        "key": "battle_attack1_2",
+        "factor": 32,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "ad2cf6d3349ce19b6fcb749f840620bdf9ea492f16b92d36b00b3966bbd2dfec"
+      },
+      {
+        "key": "battle_attack1_4",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "44e843ff9597aea4fdf51ccdcb6b994a5a14ce957050ff7696828825f0b3150c"
+      },
+      {
+        "key": "battle_attack1_5",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "d35e61d26df53fadf096dde64182b9ff89f3d5f122e0a25a8611c7504b8f6256"
+      },
+      {
+        "key": "battle_attack2_0",
+        "factor": 39,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "d9594a8e65797aa14421f2d002e8504826aed24bf429e391c33f333b38c96f87"
+      },
+      {
+        "key": "battle_attack2_1",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "f988d62970faa5a21b5f97358e42b98295a34ffe8892a0149497abf485a9bc29"
+      },
+      {
+        "key": "battle_attack2_2",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "2c16fe7545b4ecd96fd0ca67609d38a7cb8315f157cfe1cd447095ed17200b7d"
+      },
+      {
+        "key": "battle_attack2_3",
+        "factor": 27,
+        "sourceSize": [
+          1312,
+          1199
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "f6d1da87bf50eaf27cd81ba1a38e1ebaaccd7595305a09dab7d3c67d12276feb"
+      },
+      {
+        "key": "battle_attack2_4",
+        "factor": 28,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "01dcbe627de6bbe49dc9483cad76af1dbc170f088249f74c0efdee45edbd97c0"
+      },
+      {
+        "key": "battle_attack2_5",
+        "factor": 28,
+        "sourceSize": [
+          1247,
+          1261
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "0e1e0421c811f37259ee749a2d43fb5db17666b909fcc05fbdc74da689338bfb"
+      },
+      {
+        "key": "battle_hurt_0",
+        "factor": 31,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "6a0679a02137b5ac5b0159f6e41528008dbf35b1e2f9e5722dfb8a9c3f50be2c"
+      },
+      {
+        "key": "battle_hurt_1",
+        "factor": 31,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "43711c11257a1d5685571455242f19a832117d1b94a1c106739e6c8bddaedbcc"
+      },
+      {
+        "key": "battle_hurt_2",
+        "factor": 31,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "b09ece0ad577f146617051e8cac86a98c6654963eb6653b014b073a1ad47da10"
+      },
+      {
+        "key": "battle_defeated_0",
+        "factor": 33,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "ccf637b9582c89997941b1f7f721fa5dd1c810d74c704920172e30087c4cce23"
+      },
+      {
+        "key": "battle_defeated_1",
+        "factor": 34,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "cb987c7e41e985d86099cbcd8b5aa76a29323c45dec376208002c283c0b0b66b"
+      },
+      {
+        "key": "battle_defeated_2",
+        "factor": 31,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "97086676fbac78defb57b46a410c6809d399170f524f4c17d3e83759f46727ed"
+      },
+      {
+        "key": "battle_defeated_3",
+        "factor": 29,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          48,
+          48
+        ],
+        "rawSha256": "35f362a58c0858c6870daf76a61ba52b86492c9becc9d9455b5308d23137820e"
+      },
+      {
+        "key": "walk_0_0",
+        "factor": 57,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "64e15a6188d9038a0773d8836b115c13113c818908f5461744d9888667ccef28"
+      },
+      {
+        "key": "walk_0_1",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "7b70d79b7771cb0c614ec31a559aa2ebc53ab5970f13848cf9a8e2753c6a5c4f"
+      },
+      {
+        "key": "walk_0_2",
+        "factor": 57,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "1976c59b90c8ac77f1ba58b39e5213f161b2b3febefdf0cbc0abb9ca7c5e302c"
+      },
+      {
+        "key": "walk_0_3",
+        "factor": 57,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "9298cca10c35319de09c9d417729ce3b2cadce814a0888d277a0f0d8bac363a9"
+      },
+      {
+        "key": "walk_1_0",
+        "factor": 57,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "270e4ac208bde5ff4c5c9d92284bab1f9e461f9ae3436ed26d84cb1d36cc1c25"
+      },
+      {
+        "key": "walk_1_1",
+        "factor": 57,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "faed27816f3e4b42fb0d13af16a9c30221e3e5c8a3318f02b49a1f6a0458c9a0"
+      },
+      {
+        "key": "walk_1_2",
+        "factor": 55,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "f43b688c38055ea82819694e2511847dad64ac0a4316b61ba51cb95dbe54d389"
+      },
+      {
+        "key": "walk_1_3",
+        "factor": 60,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "9cb7b37d4a1c0790d3bd24a74f85f2395f150ed2e4218a2188dfe01d6032242d"
+      },
+      {
+        "key": "walk_2_0",
+        "factor": 58,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "6fdc132ae3ba064e24e54890961a255d5d5f864891220aaadadc68729b0f6e4f"
+      },
+      {
+        "key": "walk_2_1",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "223b113cc158e3ea45047a57dc16ae7c3ea6f24a6576e6a08041068e0d478a75"
+      },
+      {
+        "key": "walk_2_2",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "fe869b4bac6a8c3052ecd34a3d0870fb187785eda87f132cf59565a35d90dc6c"
+      },
+      {
+        "key": "walk_2_3",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "4e557b398b0e064304a4f6075d649c252a5aead623cb19126ff79a2e49d513b2"
+      },
+      {
+        "key": "walk_3_0",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "d3868d54b09b5ed4dbfa062dc655c760915fa4a26e676bbce1e80cfdd7186775"
+      },
+      {
+        "key": "walk_3_1",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "a85f90b6dbf09c1470478914f66d6e315a83a540fe7ec5c30df67202eead1e1a"
+      },
+      {
+        "key": "walk_3_2",
+        "factor": 59,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "31806b24c14f2c67ac9e81649f21876935bbc1e92dd47c02906919d9046f2afb"
+      },
+      {
+        "key": "walk_3_3",
+        "factor": 58,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "63a1df5492e5097aa84f222760e3f8cd477b099f931779303536204ac487dba2"
+      },
+      {
+        "key": "poses_0",
+        "factor": 58,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "3b33f124de2e21995a1d4e2d2998bb411c3e87e9a6fe96a3c0873a0272f75b04"
+      },
+      {
+        "key": "poses_1",
+        "factor": 60,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "f3de1bb98ced7cdfca60c3dcbc53adfd0d3b28b0aace6c425ce5a977fbafb34d"
+      },
+      {
+        "key": "poses_2",
+        "factor": 56,
+        "sourceSize": [
+          1199,
+          1312
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "b0b299518429f1fb07e4b3ff485bce442d2128f5a9217365842be5f125a741a9"
+      },
+      {
+        "key": "poses_3",
+        "factor": 62,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "73639ae01cb015570773c27a75d802667c20c712c9d61bda45de3b540af651be"
+      },
+      {
+        "key": "poses_4",
+        "factor": 62,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "70f5572006a3138725154ce0a4f5e07ab20567641de88fcd58b64eb653873b90"
+      },
+      {
+        "key": "poses_5",
+        "factor": 60,
+        "sourceSize": [
+          887,
+          1774
+        ],
+        "size": [
+          16,
+          32
+        ],
+        "rawSha256": "e5ebb52e2632e08fe31b156e0931bfbe201c5311c4e065dfbafac7d1a9fc24f6"
+      },
+      {
+        "key": "oda_0",
+        "factor": 41,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "dc98047a4aa9aea90f3e7d95e7840c34aa02ded97f3ffe9e16ea222521130e24"
+      },
+      {
+        "key": "oda_1",
+        "factor": 39,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "5d5f221110bbd72754fe26a2ed27609d4e06168c1908bb0a8127a99f17c8a29b"
+      },
+      {
+        "key": "oda_2",
+        "factor": 40,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "9a3d6c6847de2d7d9ffc17d80e7aac172073aacfef6388b21ad0a8b3184a51ee"
+      },
+      {
+        "key": "oda_3",
+        "factor": 41,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "a5a56ef46a7a584bf899838019639619a98bbf17415be85c457c09d5ae3a9fc9"
+      },
+      {
+        "key": "oda_4",
+        "factor": 39,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "35d5aa79d5d1c403f6921c280ca0e6898a4185c327e9c1802c1cba38b84ca01c"
+      },
+      {
+        "key": "oda_5",
+        "factor": 39,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "0320c51770a7ce7f63bf41abf480f0e1fedf7047b37851d4afdd03b1befd7d8b"
+      },
+      {
+        "key": "oda_6",
+        "factor": 41,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "79919acae11b057edd4863c7a37d9ca9d0989831009679afc67ed5540754bd3c"
+      },
+      {
+        "key": "oda_7",
+        "factor": 40,
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "size": [
+          32,
+          32
+        ],
+        "rawSha256": "5f93bec429bbcd83f07f704a6129828368260e64fde5c73ab3019d464ab6c043"
+      },
+      {
+        "key": "scene_success",
+        "factor": 6,
+        "sourceSize": [
+          1672,
+          941
+        ],
+        "size": [
+          240,
+          135
+        ],
+        "rawSha256": "785d28a04cbecf4d84d42f32b66306a44531a04e9e5ac2f191d5484b58ed8594"
+      },
+      {
+        "key": "scene_failure",
+        "factor": 6,
+        "sourceSize": [
+          1672,
+          941
+        ],
+        "size": [
+          240,
+          135
+        ],
+        "rawSha256": "2707c3aee578fbeeea28086c7be5ad2bf0afa570c98c14f34be1bdd22026122f"
+      }
+    ]
+  },
+  "heldFrame": {
+    "battle_attack1_3": "battle_attack1_2"
+  },
+  "method": "Binary alpha threshold 128; crop transparent margins; pad to integer divisor; NEAREST reduction; shared reference palette without dithering; inward 1px outline; fixed baseline. Scenes center-cropped to integer multiples of240x135 before NEAREST reduction. Oda workbench front and feet, rows23..31, reused from oda_0 to keep stationary furniture fixed; outlines restored at joins.",
+  "sceneFailureReference": "raw/scene_success.png"
+}

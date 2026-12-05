@@ -1,0 +1,92 @@
+{
+  "waage": {
+    "host": "tresswell",
+    "uebergabe_erfolg": [
+      "Oda hat deine Fassung hinterlegt. Sie hat gehalten, hier ist dein Artefakt.",
+      "Das fertige Stück gehört zu deinem Auftrag. Oda lässt dich an den genannten Nachteil erinnern.",
+      "Die Fasserin fehlt, aber dein Stück liegt hier. Die Übergabe kostet nichts zusätzlich."
+    ],
+    "uebergabe_misslungen": [
+      "Odas Fassung ist misslungen. Das Beutestück ist verloren, hier sind die Reste und die Hälfte deines Lohns.",
+      "Diese Scherben sind das Ergebnis deines Auftrags. Die Hälfte des Lohns liegt daneben, ein neues Beutestück ist daraus nicht zu machen."
+    ],
+    "nach_oda": [
+      "Oda sitzt heute nicht am Tisch. Dein Stück holst du bei mir ab."
+    ]
+  },
+  "kreide": {
+    "host": "vellacourt",
+    "uebergabe_erfolg": [
+      "Deine Fassung hat gehalten. Oda hat das Artefakt im Kreidezirkel für dich hinterlegt.",
+      "Der Auftrag ist fertig und gelungen. Nimm das Stück samt Odas Warnung mit.",
+      "Dies gehört dir. Ich zeichne die Übergabe ab, nicht das Risiko weg."
+    ],
+    "uebergabe_misslungen": [
+      "Die Fassung hat nicht gehalten. Das Stück ist verloren, die Reste und die Hälfte deines Lohns gebe ich dir zurück.",
+      "Oda hat den Bruch vermerkt. Hier liegen die Scherben und dein halber Lohn, keine neue Fassung."
+    ],
+    "nach_oda": [
+      "Oda ist heute abwesend; die hinterlegten Ergebnisse verwahre ich für diesen Zirkel."
+    ]
+  },
+  "russ": {
+    "host": "kohlenjem",
+    "uebergabe_erfolg": [
+      "Odas Paket hat sich nicht bewegt. Öffne es trotzdem vorsichtig, deine Fassung ist gelungen.",
+      "Das Artefakt ist fertig und für dich hinterlegt. Die Fasserin hat ihren Anteil erledigt.",
+      "Hier ist dein gelungenes Stück. Odas Abwesenheit kostet dich keinen weiteren Termin."
+    ],
+    "uebergabe_misslungen": [
+      "Mehr als diese Reste blieb nicht übrig. Das Beutestück ist hin, die Hälfte deines Lohns liegt hier.",
+      "Oda meldet einen Bruch. Nimm die Scherben und den halben Lohn, der Auftrag ist damit erledigt."
+    ],
+    "nach_oda": [
+      "Heute bleibt Odas Stuhl leer. Für dein hinterlegtes Ergebnis bin ich zuständig."
+    ]
+  },
+  "lichtlose": {
+    "host": "zirkel_lichtlose",
+    "uebergabe_erfolg": [
+      "Unter dem Tuch liegt deine gelungene Fassung. Oda hat sie vor dem Treffen hinterlegt.",
+      "Das Artefakt ist fertig. Halte die Abdeckung geschlossen, bis du den Nachteil gelesen hast.",
+      "Oda ist nicht hier, deine Fassung schon. Nimm das Stück, nicht mein Tuch."
+    ],
+    "uebergabe_misslungen": [
+      "Unter diesem Tuch liegen nur Reste. Das Beutestück ist verloren, daneben erhältst du die Hälfte des Lohns.",
+      "Die Fassung ist gebrochen; Oda schickt die Scherben und den halben Lohn zurück."
+    ],
+    "nach_oda": [
+      "Oda nimmt heute nicht teil; die Ergebnisse dieses Zirkels gibt es trotzdem bei mir."
+    ]
+  },
+  "salz": {
+    "host": "zirkel_salzbruder",
+    "uebergabe_erfolg": [
+      "Ich habe deine gelungene Fassung trocken verwahrt. Hier ist das Artefakt.",
+      "Oda lässt dir das fertige Stück übergeben. Weiterer Fasserlohn wird nicht fällig.",
+      "Der Auftrag ist gelungen. Pack ihn getrennt ein, bevor der Hafen mitreist."
+    ],
+    "uebergabe_misslungen": [
+      "Die Fassung ist misslungen und das Stück verloren. Hier sind die Reste und die Hälfte deines Lohns.",
+      "Oda hat die Bruchstücke eingewickelt. Den halben Lohn gebe ich dir mit diesem Ergebnis zurück."
+    ],
+    "nach_oda": [
+      "Oda fehlt heute bei den Salzbrüdern; ich verwahre und übergebe ihre Aufträge."
+    ]
+  },
+  "schichtbund": {
+    "host": "zirkel_schichtbund",
+    "uebergabe_erfolg": [
+      "Dein Auftrag liegt fertig bei den Kerbhölzern. Die Fassung hat gehalten.",
+      "Oda hat dein Artefakt hinterlegt. Mit der Übergabe streiche ich den offenen Auftrag ab.",
+      "Hier ist das gelungene Stück; es braucht keine zusätzliche Schicht, um es abzuholen."
+    ],
+    "uebergabe_misslungen": [
+      "Die Fassung ist misslungen. Das Stück ist verloren, diese Reste und die Hälfte des Lohns gehen an dich.",
+      "Oda hat den Bruch mitgegeben; hier liegen die Scherben und der halbe Lohn zur einmaligen Rückgabe."
+    ],
+    "nach_oda": [
+      "Oda ist heute nicht beim Schichtbund; die Abholung läuft über mich."
+    ]
+  }
+}

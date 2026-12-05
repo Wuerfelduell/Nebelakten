@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "batch": "titel",
+  "status": "exported; runtime integration pending",
+  "paletteMaxVisibleColors": 32,
+  "palette": [
+    "#1a1c2c",
+    "#252b38",
+    "#58433c",
+    "#715648",
+    "#886332",
+    "#92745a",
+    "#b3946e",
+    "#cfb18a",
+    "#e0c9a1",
+    "#ebcd8d",
+    "#f0ce80",
+    "#ba8942",
+    "#dbac5d",
+    "#8b5d49",
+    "#68473e",
+    "#425360",
+    "#586c78",
+    "#71858b",
+    "#95a5a5"
+  ],
+  "assets": [
+    {
+      "id": "titel_logo",
+      "file": "ui/titel/logo.png",
+      "width": 320,
+      "height": 64,
+      "frameWidth": 320,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1
+        }
+      }
+    },
+    {
+      "id": "titel_logo_2x",
+      "file": "ui/titel/logo_2x.png",
+      "width": 640,
+      "height": 128,
+      "frameWidth": 640,
+      "frameHeight": 128,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1
+        }
+      }
+    },
+    {
+      "id": "titel_logo_glimmen",
+      "file": "ui/titel/logo_glimmen.png",
+      "width": 1280,
+      "height": 64,
+      "frameWidth": 320,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "glimmen": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "titel_emblem",
+      "file": "ui/titel/emblem.png",
+      "width": 64,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1
+        }
+      }
+    },
+    {
+      "id": "titel_favicon",
+      "file": "ui/titel/favicon.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "frameRate": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "batch": "el-gestalt1-sq_moor",
+  "pathway": "sq_moor",
+  "scope": "Exported pixels and only the named repository image references at commit 3deb2a5e09a67980e0ebcc4230a2e91a928605cd.",
+  "technicalPassed": true,
+  "comparativeChecksPassed": false,
+  "overallPassed": false,
+  "assets": [
+    {
+      "file": "public/sprites/battle/hg_battle_sq_moor_s1.png",
+      "width": 576,
+      "height": 576,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 6,
+      "visibleColorCount": 23,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "fd315449f040b1bf1a346e3fe23bb1901e7c511cab09f55ae30893dd99f59bfb",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "movementVsIdle0": {
+        "attack1": {
+          "changedPixels": [
+            0,
+            3256,
+            4365,
+            4365,
+            4428,
+            2269
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "attack2": {
+          "changedPixels": [
+            0,
+            2891,
+            4032,
+            4032,
+            2623,
+            152
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "special": {
+          "changedPixels": [
+            969,
+            1929,
+            4173,
+            4173,
+            1272,
+            1272
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        },
+        "defeated": {
+          "changedPixels": [
+            527,
+            2667,
+            3236,
+            3489,
+            3525,
+            4236
+          ],
+          "minimumRequired": 800,
+          "passed": true
+        }
+      },
+      "attack1Frames3And4Identical": true,
+      "idleFootlines": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "idleFootlineStable": true,
+      "idleOpaqueArea": 4335,
+      "idleBoundingBox": [
+        5,
+        1,
+        92,
+        95
+      ]
+    },
+    {
+      "file": "public/sprites/characters/hg_form_sq_moor_s1.png",
+      "width": 128,
+      "height": 192,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 4,
+      "visibleColorCount": 19,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "12ea68a31d56c8a488d89bc2500a92c5ef29840b1b37582c29bca44ba6d22d9d",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true,
+      "footlines": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "feetAtY46": true,
+      "frontDifferentFromBack": true
+    },
+    {
+      "file": "public/sprites/ui/hg_zug_sq_moor_s1.png",
+      "width": 32,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "visibleColorCount": 16,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "sha256": "a4ad6b4b7ce21dfaed9f3e969963f2f626e571ed0408c48ec00ca4e50954545a",
+      "emptyCells": [],
+      "borderViolations": [],
+      "outlineMismatchedPixels": 0,
+      "checks": {
+        "dimensions": true,
+        "rgba_png": true,
+        "binary_alpha": true,
+        "palette_16_to_32": true,
+        "no_pure_white": true,
+        "clear_cell_border": true,
+        "all_cells_nonempty": true,
+        "one_pixel_outer_outline": true
+      },
+      "technicalPassed": true
+    }
+  ],
+  "references": [
+    {
+      "file": "public/sprites/battle/hg_battle_sq_moor_s3.png",
+      "kind": "seq3",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 3853,
+      "newIdleArea": 4335,
+      "bottomCenteredSilhouetteIoU": 0.5886689949553745,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 1.1250973267583702,
+      "silhouetteIoUBelow045": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.046814296814296816,
+        0.046696376671187756,
+        0.05224458204334365,
+        0.04717710750193349,
+        0.046177726038028714,
+        0.04850381380794054,
+        0.04809220985691574,
+        0.04631217838765009,
+        0.032490308288720696,
+        0.032490308288720696,
+        0.04316939890710383,
+        0.04367862151873372,
+        0.0462085308056872,
+        0.0510992275698158,
+        0.04567264972454239,
+        0.03893951946975974,
+        0.03116883116883117,
+        0.04739429695181908,
+        0.052348993288590606,
+        0.04297102858253937,
+        0.013870246085011185,
+        0.006888633754305396,
+        0.04869933454325469,
+        0.048797369787160406,
+        0.050078247261345854,
+        0.03938558487593541,
+        0.051413355182302334,
+        0.037783868441660144,
+        0.04549892599101738,
+        0.04510537719125468,
+        0.04462843295638126,
+        0.04461994076999013,
+        0.04433261442607237,
+        0.042326597487711635,
+        0.037037037037037035,
+        0.021760633036597428
+      ],
+      "maxSamePositionColorSimilarity": 0.052348993288590606,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_battle_sq_moor.png",
+      "kind": "seq4",
+      "status": "CHECKED",
+      "referenceFrameSize": [
+        96,
+        96
+      ],
+      "referenceIdleArea": 4220,
+      "newIdleArea": 4335,
+      "bottomCenteredSilhouetteIoU": 0.5975723622782446,
+      "newAreaAtLeastReference": true,
+      "newAreaRatio": 1.0272511848341233,
+      "newAreaAtLeast115Percent": false,
+      "samePositionColorSimilarityPerFrame": [
+        0.016372093023255815,
+        0.012919896640826873,
+        0.015334656323290638,
+        0.016870596959584722,
+        0.017303669899220383,
+        0.019980787704130643,
+        0.017311807041431627,
+        0.017597968069666185,
+        0.016587677725118485,
+        0.012085137085137086,
+        0.012313104661389622,
+        0.012873025160912814,
+        0.0182648401826484,
+        0.014539579967689823,
+        0.013734224201930215,
+        0.006574271499644634,
+        0.005160846378806124,
+        0.014693877551020407,
+        0.017601547388781433,
+        0.011717383700594613,
+        0.001671309192200557,
+        0.000476341695776437,
+        0.0038999462076385154,
+        0.01005656819610308,
+        0.01641907740422205,
+        0.01382852627419992,
+        0.016303280298566095,
+        0.01366877971473851,
+        0.017947166767493448,
+        0.019043760129659644,
+        0.015829587649013092,
+        0.010675425990556354,
+        0.022960725075528703,
+        0.026143790849673203,
+        0.03271028037383177,
+        0.012168622338113864
+      ],
+      "maxSamePositionColorSimilarity": 0.03271028037383177,
+      "atMost25PercentSamePixels": true
+    },
+    {
+      "file": "public/sprites/battle/hg_form_sq_moor_still.png",
+      "kind": "human_still",
+      "status": "REQUIRES_VISUAL_REVIEW",
+      "reason": "Human poses are independently drawn. Matching the supplied human still form is not asserted."
+    }
+  ],
+  "manualReviewRequired": [
+    "Material/style match to named repository templates",
+    "Crown and halo read as grown anatomy, not a separate frame",
+    "Calm perfected creature identity and four map directions",
+    "Special frames 3/4 human; defeated final frame kneeling human",
+    "Human still-form resemblance"
+  ],
+  "deviations": [
+    "Final assets were constructed frame by frame at native pixel resolution with Pillow, not rendered frame by frame by the image model.",
+    "The image-model attempts were not used as final sprites because their grids/designs did not meet the EL brief.",
+    "Reference geometry and pixel similarity are measured when the named files are present. Visual/material matching and human still-form resemblance are not approved.",
+    "Map IoU is not asserted: the EL brief names battle references, not a preceding map sheet."
+  ],
+  "notes": [
+    "No game source, integration, or docs/art/README.md changed.",
+    "No automatic merging.",
+    "32-color global palette; transparent pixels canonical RGBA (0,0,0,0).",
+    "Seq-4 clearly-larger area threshold is explicitly interpreted as 1.15x."
+  ]
+}

@@ -1,0 +1,74 @@
+# Grenzfälle im Browser und im Spielzustand
+
+**16 zusätzliche Fehler reproduziert und behoben.** Zwei davon sind Blocker. Ein gesperrter Browserspeicher verhinderte den Spielstart. Bei knappem Speicher konnte das Spiel einen vorhandenen Stand ohne die zugesagte Sicherung ersetzen. Basis für die Rotproben war `50e734e`. Die Abnahme enthält auch den neuen Spieleinstieg von `main` bei `b2c5ff3`. Zum Abgleich dienten die [37 Funde aus Auftrag 12](https://github.com/Wuerfelduell/Nebelakten/blob/030857ff3a2dac915e1d3dd8d3f1a31f25ecaf2a/docs/qa/ultra-fehlerjagd.md) und die [ältere Fehlerliste](../playtest/fehlerliste-absturz-spielstand.md).
+
+## Funde
+
+Die kurzen Bezeichnungen in der Belegspalte sind unten ausführbar. Browserproben starten jeweils mit leerem Profil. Bei den Speicherproben ist die Reihenfolge der Operationen vorgegeben und unabhängig vom Zufall.
+
+| Nr. | Schwere | Beschreibung | Beleg mit Schritten und Ergebnis vor der Reparatur | Stand | Reparatur |
+|---|---|---|---|---|---|
+| 1 | Blocker | Ein gesperrter Zugriff auf die Eigenschaft `window.localStorage` unterbrach den Spielstart. | `gesperrt` und Speichertest „Gesperrter localStorage-Getter“. Der Getter wirft `SecurityError`. Das Titelmenü blieb aus. Jetzt erreicht der Spieler das Revier und erhält beim Beenden die Speicherwarnung. | behoben | Den Gerätespeicher für Playtest-Schalter und Notizen innerhalb des Fehlerhandlers beziehen. |
+| 2 | Blocker | Beim Ersetzen eines belegten Platzes konnte der bisherige Hauptstand verschwinden, obwohl seine versprochene Sicherung fehlte. | Vier Speichertests „Zu wenig Platz“ für Import, Sicherungstausch, Autospeicher und Cloud. Hauptstand, alte Sicherung und Ring füllen das Kontingent. Vorher wurde Erfolg gemeldet, obwohl das Paar aus neuem Hauptstand und gesichertem Vorgänger nicht hineinpasste. | behoben | Beide Schreibvorgänge prüfen und bei Platzmangel zurückrollen. Ein kleinerer Ersatz darf zuerst Platz schaffen. Ein fünfter Test weist den erfolgreichen Tausch bei knappem Platz nach. |
+| 3 | Mittel | Ein zu großer Import zerstörte eine ältere Sicherung, obwohl der Import selbst scheiterte. | Speichertest „Zu großer Import“. In 1.300 Zeichen passen Hauptstand, Sicherung und Autospeicher. Beim Import eines Stands mit 1.400 zusätzlichen Zeichen blieb früher der Hauptstand, die vorherige Sicherung war überschrieben. Jetzt bleiben alle drei Rohtexte identisch. | behoben | Beim gescheiterten Ersetzen den ursprünglichen Inhalt wiederherstellen und den Ring erhalten. |
+| 4 | Mittel | Ein bereits laufender Cloud-Download überschrieb eine neuere lokale Speicherung. | Speichertest „Verspäteter Cloud-Download“. Download für Zeitstempel 5.000 starten, lokal `docks` mit 9.000 schreiben, Download freigeben. Vorher wurde der Hauptstand zu `ebba`, jetzt bleibt `docks`. | behoben | Vor dem Schreiben den lokalen Rohtext und die Gültigkeit des Abgleichs erneut prüfen. |
+| 5 | Mittel | Die Platzübersicht konnte veraltet sein, wenn der eigentliche Cloud-Spielstand eintraf. So wurde sogar eine neuere Spielversion lokal geschrieben. | Zwei Speichertests „Revision des tatsächlichen Downloads“ und „Cloud-Platzübersicht“. Übersicht meldet Revision 1, Nutzdaten enthalten Revision 2. Zweiter Fall mit Übersicht 9.000, lokal 5.000, Nutzdaten 1.000. Beide wurden vorher übernommen. | behoben | Revision und vorhandenen Zeitstempel am tatsächlich empfangenen Stand prüfen. |
+| 6 | Mittel | Bei identischer Millisekunde wählte der Autospeicherring den falschen Rückfallstand und überschrieb später das falsche Fach. | Speichertest „Vier Autospeicher“. Fünf Karten nacheinander bei Zeitstempel 9.000 speichern. Vorher blieb nach dem vierten Eintrag Ebba vor Docks einsortiert. Jetzt enthalten die letzten drei Plätze Taverne, Ashgrove und Docks in dieser Reihenfolge. | behoben | Nur bei gleichem Zeitstempel die Schreibreihenfolge im Ring ergänzen und beim Lesen und Ersetzen beachten. |
+| 7 | Mittel | Speichern kurz vor Jahresende zog das neue Jahr und die Freigabe einer verbrauchten Saisonwirkung vor. | Zeittest „Speichern direkt vor dem Jahreswechsel“. Bei 43.199,875 Sekunden speichern und laden. Vorher begann sofort der Herbst. Jetzt bleibt Sommer bis zum nächsten Tick von 0,125 Sekunden. | behoben | Die Spielzeit mit ihren Nachkommastellen speichern. |
+| 8 | Klein | Im Grenzframe widersprachen Wetterflag und Spieluhr einander. Während eines Kampfs konnte das alte Flag bis zur Rückkehr in die Welt bleiben. | Zwei Zeittests „Wetterflag folgt der Uhr“. In Kettlegate von 1.799,875 um 0,25 Sekunden weiterticken. Vorher fehlte `wetter_regen` bei bereits berechnetem Regen. | behoben | Die Wetterflags mit dem Zeitstand für Tag, Saison und Gezeiten aktualisieren. |
+| 9 | Mittel | Speichern nach dem Kartenwechsel, aber vor dem Aufbau der Figur, vergaß einen benannten Eingang. | Zeittest „Benannter Einstieg“. Der Übergang nach `ebba/altar` erwartet Kachel (20, 5). Laden ergab (20, 20). | behoben | Den benannten Einstieg optional mitspeichern, solange noch keine Figurposition vorliegt. |
+| 10 | Mittel | Während der Kapitelreise meldete der Spielstand die Zugfahrt als gesehen, lag aber noch am Ausgangsort und enthielt dort keine Position. | `kapitel`. K1-Abschlussmerker setzen, Kettlegate → Wexmoor starten, während der ersten Einstellung das echte Speicherereignis auslösen. Vorher `revier`, Position `null`, `zw_k1k2` gesetzt. Jetzt `revier`, (264, 111), Merker aus. Nach Überspringen und Ankunft liegt er mit `wx_kahn` vor. | behoben | Solange die Figur auf der gespeicherten Karte steht, ihre Position behalten. Den Reisemerker zusammen mit der Zielkarte setzen. |
+| 11 | Klein | Jeder Neuaufbau der Welt registrierte einen weiteren Kontextmenü-Listener am selben Canvas. | `wechsel`, 200 Reisen Revier ↔ Ebba. Chromium zählte zunächst 2, nach 20 Wechseln 22 und am Ende 202. Jetzt bleibt die Zahl bei 0. Der Rechtsklick wird weiterhin am Rahmen abgefangen. | behoben | Die wiederholte Registrierung im Eingabeaufbau entfernen. |
+| 12 | Mittel | Zwei Kampfauslöser im selben Frame starteten zwei Kampfszenen. Der zweite verdrängte den ersten Kampf. | `kampf`. Bei geladenen Bildern erst `archive_rats`, sofort danach `fog_hound` auslösen. Phaser meldete zwei `create`-Ereignisse. Jetzt startet genau `archive_rats`. | behoben | Den Kampf bereits beim Vormerken des Phaser-Starts sperren. |
+| 13 | Mittel | Ein später Bild-Download startete den ausstehenden Kampf in einer inzwischen neu aufgebauten Welt. | `spaet`. Das Wrackmutter-Bild zurückhalten. Rattenkampf im Revier anfordern, die pausierte Welt in Ebba neu starten, Bild freigeben. Vorher wurde in Ebba der alte Kampf aktiv. | behoben | Die Ladefortsetzung an die Lebensdauer des betreffenden Szenenaufbaus binden. |
+| 14 | Klein | Beim frühen Abbruch eines Bildpakets meldete Chromium einen unbehandelten Promise-Fehler, obwohl die Einzelbilder erfolgreich nachgeladen wurden. | `paket`. Erstes Startbildpaket abbrechen, Spielmodul 1,2 Sekunden verzögern. Vorher Seitenfehler „Failed to fetch“. Jetzt ein registrierter Paketfehler, erfolgreicher Einzelabruf und spielbares Revier ohne Seitenfehler. | behoben | Die Fehlerbehandlung beim Anstoßen der frühen Anfrage anschließen. Der bestehende Einzelbild-Rückfall verarbeitet das Ergebnis. |
+| 15 | Mittel | Nach dem Wiederanstecken desselben Gamepad-Modells am selben Index verlor P1 die Zuordnung im lokalen Koop. | `gamepad`. Zwei Pads, Index 0 abziehen und mit gleicher ID neu verbinden. Die echte Phaser-Achse reagierte schon, das Spiel lieferte für P1 aber weiter `null`. Jetzt sind Index 0 und 1 wieder P1 und P2 zugeordnet. | behoben | Die Phaser-Wrapper anhand der aktuell vom Browser gemeldeten Geräte zuordnen. |
+| 16 | Mittel | Beim gleichzeitigen Öffnen zweier Koop-Menüs überschrieb P1 noch im selben Welt-Update das gerade von P2 geöffnete Fenster. | `duo`. P2 hat „Inventar“, P1 „Notizbuch“ in der Eingabewarteschlange. Aufrufe vor der Reparatur in der Reihenfolge [2, 1], danach nur [2]. | behoben | Nach der zuerst verarbeiteten P2-Aktion prüfen, ob sie den weiteren Welteingang blockiert. |
+
+## Weitere Versuche und Messgrenzen
+
+| Bereich | Versuch | Ergebnis |
+|---|---|---|
+| Zustandsfolgen | 500 Seeds × 240 Aktionen, alle zehn Startpfade, abwechselnd Solo und lokaler Koop. Handel, Lager, Dialogknoten bei Holt, Aufträge, Ritualversuche, Uhr, Ruf, Verdauung und erneutes Laden mischen. Die Fehlermeldung enthält Seed, Schritt und Aktion. | 120.000 Aktionen, 10.912 JSON-Ladevorgänge. Bei 2.679 wiederholten Abschlüssen blieben Geld und Inventar unverändert. Kein Absturz und kein negatives Guthaben. |
+| Grenzen der Ressourcen | Negative und hohe Geldänderungen, Ruf unter 0 und über 100, Verdauung bis 100, Unruhe bis zum Kontrollverlust. Vor jeder Folge die Figur überladen und wiederholt mehr Verbände anfordern, als in Tasche oder Schrank liegen. | Bestand von Tasche und Schrank blieb beim Umlagern in Summe gleich. Geld wurde bis in den Millionenbereich geprüft. Das Spiel hat bei Geld keine ausgewiesene Obergrenze. |
+| Volles Inventar | Alle 1.305 Gegenstandsarten über den regulären Zugang geben, anschließend speichern und neu laden. | 977,5 Pfund bei 83 Pfund Tragkraft, überladen. Alle Bestände und das Gewicht blieben identisch. Das Inventar kennt eine Gewichtsgrenze und erlaubt weitere Beute. |
+| Rituale | 100 Seeds mischen vier Voraussetzungen für Echo Seq 4. Dazwischen Ritual und Trank je zweimal versuchen und nach jedem Schritt JSON laden. | 600 Ladepunkte. Je Folge genau ein Ritualerfolg, ein verbrauchter Trank und ein Aufstieg. Die abgeschlossene Wächterprüfung wird für diesen Reihenfolgetest als Voraussetzung gesetzt. |
+| Uhr und Wetter | 48 Spieltage jeweils bei 23:50, am Sprung auf 00:00 und unmittelbar danach prüfen. Je 48 Halbtaggrenzen mit Welt- und Kampftick überschreiten. | 144 Mitternachtsproben über zwei Jahre. Die tatsächlichen Abweichungen für Jahr und Wetter stehen unter Nr. 7 und 8. |
+| Eingaben | Im geöffneten Holt-Dialog zehnmal J drücken. Im Laden bei exakt drei Schilling 20 Klicks auf Nebeltau geben. Im Kampf J drücken. | Dialog und Kampf behielten ihr Fenster. Genau ein Kauf, ein Gegenstand und null Restgeld. Die gleichzeitigen Koop-Menüs und das Wiederanstecken stehen unter Nr. 15 und 16. |
+| Lange Sitzung | 200 echte Kartenwechsel, jeweils eine Türanimation anstoßen und während derselben Blende eine konkurrierende Reise nach Ashgrove anfordern. Am Canvas direkt mit dem Chrome DevTools Protocol zählen, zusätzlich Zustand, Szenenobjekte, Timer und Tweens messen. | Jedes Mal kam das erste Ziel an. An allen zehn Messpunkten im Revier blieben 123 Zustandslistener, 124 Szenenobjekte, zwei Phaser-Timer und 21 Tweens. Das dauerhafte Wachstum am Canvas steht unter Nr. 11. |
+| Kampfende und Aufstieg | Laternen-Trank Seq 9 trinken und unmittelbar speichern. 30 tatsächliche Kampfszenen mit abwechselnd vorgegebenem Sieg und Rückzug öffnen, mitten im Kampf speichern und am Ende zweimal `leave()` aufrufen. | Sequenz und Trankverbrauch stimmten. Der Hauptstand blieb im laufenden Kampf bytegleich. 30 Abschlussereignisse, 30 konsistente Speicherstände. Nach dem Shutdown jeweils 0 Kampfobjekte, Timer und Update-Listener an den sieben Messpunkten. Die Ausgänge sind für das Testen der Übergänge vorgegeben. |
+| Browser | Fenster zwischen 390 × 844, 844 × 390 und 960 × 540 umschalten. Im Pausenmenü DE → EN → DE wechseln. Tab-Verbergen auslösen, Chromium einfrieren, reaktivieren und die Wanduhr um sechs Stunden vorsetzen. Phasers Rendering auf fünf Bilder pro Sekunde begrenzen. | Der Spielrahmen blieb im sichtbaren Bereich. Spracheinstellung und sichtbare Zurück-Schaltfläche stimmten nach dem Wörterbuchladen. Keine sechs Stunden Nachlauf der Spieluhr. Auch bei niedriger Bildrate liefen Frames und Spielzeit weiter. |
+| Prüfumgebung | Beim ersten Startversuch fehlte das Ziel des systemweiten Chromium-Startskripts. Ein anfänglicher Browserhelfer wartete auf ein geschlossenes Fenster, während die Einführung noch offen war. Eine Sprachprobe las vor dem asynchronen Wörterbuch, ein Eingabeversuch noch während der kurzen Tastensperre. | Mit dem vorhandenen Chromium-Headless-Shell und Warten auf die tatsächlichen UI-Zustände wiederholt. Diese Beobachtungen zählen nicht als Spielfunde. Zwei bestehende Quelltextprüfungen für Vorschaubild und Zwischenszenen wurden an die neuen Aufrufstellen angepasst. Der Vorschaubildtest prüft zusätzlich das Verhalten am gespeicherten Platz. |
+
+Die Browserproben nutzen Playwright 1.63 und Chromium 153 im Canvas-Modus. Gamepad-Geräte und Wanduhrsprung sind nachgebildet. Die Cloud-Proben steuern Antwortreihenfolge und Speicherfehler lokal. Physische Controller, mobile Geräte und ein Live-Konto wurden nicht gemessen. Die Langzeitmessung erfasst benannte Ressourcen und belegt keine allgemeine Obergrenze für den JavaScript-Heap.
+
+## Abnahme
+
+`npm test` bestand mit 1.919 von 1.919 Tests. Der Produktionsbuild, die zehn Chromium-Modi, alle 500 Fuzz-Seeds und die separaten Inventar-, Kalender- und Ritualproben waren erfolgreich. Der zusätzliche Rauchtest bestand alle acht Stationen in 170 Sekunden, darunter Marlowes Fallübergabe, Holt im Einzelspiel und im lokalen Koop sowie Speichern und Laden.
+
+## Wiederholen
+
+Im Repository-Stamm mit den Abhängigkeiten aus dem Lockfile starten. Die langen Läufe haben eigene Einstiegspunkte.
+
+```sh
+npm ci
+npm test
+node --test tests/grenzfaelle_speicher.test.js tests/grenzfaelle_zeit.test.js
+node tools/qa/grenzfaelle/fuzz.mjs 500 1
+node tools/qa/grenzfaelle/grenzen.mjs
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+In einem zweiten Terminal gegen den Vorschau-Server ausführen. Für einen vorhandenen Browser kann `CHROMIUM` den Pfad zur ausführbaren Datei enthalten. Ohne diese Variable verwendet Playwright seine Chromium-Installation. Ein Prozess pro Modus ergibt einen eigenen Speicher und eine eigene Browsersitzung.
+
+```sh
+for modus in wechsel serie kapitel kampf spaet paket gesperrt gamepad duo umgebung; do
+  node tools/qa/grenzfaelle/browser.mjs http://127.0.0.1:4173/ "$modus" || exit 1
+done
+npm run rauchtest -- http://127.0.0.1:4173/
+```
+
+`wechsel` akzeptiert als letztes Argument eine gerade Wechselzahl (Standard 200). Beim Fuzzer ist das erste Argument die Anzahl Seeds, das zweite der Startseed. Beispielsweise wiederholt `node tools/qa/grenzfaelle/fuzz.mjs 1 173` ausschließlich Seed 173.
+
+**Rot-Grün-Nachweis.** Die beiden neuen Testdateien allein in einen zweiten Checkout von `50e734e` kopieren. Alle 15 Kurztests scheiterten dort reproduzierbar. Für Browser-Rotproben die neuen Werkzeuge gegen den Produktionsbuild desselben Ausgangsstands laufen lassen. Die acht Modi `gesperrt`, `kapitel`, `wechsel`, `kampf`, `spaet`, `paket`, `gamepad` und `duo` isolieren die browserseitigen Funde. `serie` und `umgebung` sind zusätzliche Belastungs- und Gegenproben.

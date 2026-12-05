@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "batch": "ek-gestalt2-faden",
+  "generator": "Built-in image_gen.imagegen",
+  "referenceRevision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "sourceArtwork": "Individually specified poses drawn by imagegen in row storyboards; frame extraction and integer nearest-neighbor assembly only.",
+  "postprocessing": [
+    {
+      "source": "idle",
+      "sourceCanvas": [
+        1536,
+        1024
+      ],
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "perCellCrop": [
+        16,
+        8,
+        496,
+        488
+      ],
+      "integerNearestNeighborFactor": 5,
+      "destinationRow": 0,
+      "heldLocalFrames": []
+    },
+    {
+      "source": "attack1",
+      "sourceCanvas": [
+        1536,
+        1024
+      ],
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "perCellCrop": [
+        16,
+        8,
+        496,
+        488
+      ],
+      "integerNearestNeighborFactor": 5,
+      "destinationRow": 1,
+      "heldLocalFrames": [
+        3,
+        4
+      ]
+    },
+    {
+      "source": "attack2",
+      "sourceCanvas": [
+        1536,
+        1024
+      ],
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "perCellCrop": [
+        16,
+        8,
+        496,
+        488
+      ],
+      "integerNearestNeighborFactor": 5,
+      "destinationRow": 2,
+      "heldLocalFrames": []
+    },
+    {
+      "source": "special",
+      "sourceCanvas": [
+        1536,
+        1024
+      ],
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "perCellCrop": [
+        16,
+        8,
+        496,
+        488
+      ],
+      "integerNearestNeighborFactor": 5,
+      "destinationRow": 3,
+      "heldLocalFrames": []
+    },
+    {
+      "source": "hurt",
+      "sourceCanvas": [
+        1536,
+        1024
+      ],
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "perCellCrop": [
+        16,
+        8,
+        496,
+        488
+      ],
+      "integerNearestNeighborFactor": 5,
+      "destinationRow": 4,
+      "heldLocalFrames": []
+    },
+    {
+      "source": "defeated",
+      "sourceCanvas": [
+        1536,
+        1024
+      ],
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "perCellCrop": [
+        16,
+        8,
+        496,
+        488
+      ],
+      "integerNearestNeighborFactor": 5,
+      "destinationRow": 5,
+      "heldLocalFrames": []
+    },
+    {
+      "source": "map",
+      "sourceCanvas": [
+        1024,
+        1536
+      ],
+      "sourceGrid": [
+        4,
+        4
+      ],
+      "integerNearestNeighborFactor": 8,
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "shadowRegistration": "Exact generated frame0 pixels y44..46 copied to same coordinates in each cell; body pixels not altered."
+    },
+    {
+      "source": "icon",
+      "sourceCanvas": [
+        1254,
+        1254
+      ],
+      "centerCrop": [
+        3,
+        3,
+        1251,
+        1251
+      ],
+      "integerNearestNeighborFactor": 39
+    },
+    {
+      "palette": "32-color median-cut, no dithering; darkest visible cluster mapped to #1a1c2c",
+      "alpha": "threshold128; fully transparent RGB canonicalized to zero",
+      "cellMargin": "1 pixel clear per requested grid"
+    }
+  ],
+  "prompts": [
+    {
+      "assetPart": "idle",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: precise-object-edit. TARGET the six idle sprites in reference. Keep the SAME veiled female, six spindle arms, thread harp wings, palette, head, materials and orientation. Change ONLY the mass distribution to stronger ANGEL silhouette: broaden the harp-wings into dense high triangle fans extending close to upper corners and far left/right at upper half. Make the LOWER COCOON MUCH NARROWER, only about18 logicalpixels wide rather than thirty; taper it sharply toward the bottom. Replace the broad solid cloth mass trailing left along the bottom with just three very narrow ragged woven ribbons, leaving large transparent negative spaces. Tiny lowest tassel still ends 2pixels above the small ground shadow. Keep total opaque area at least4000logicalpixels by making the high broad harp-wings dense. The broad wing fans above the waist carry most of the mass; below the waist, a narrow cocoon and only thin ribbons. No added legs, no face without cloth veil. True transparent background, no atmospheric glow. Six slight hovering frames, exactly3columns×2rows; each512×512cell, complete sprite within central460×460px (25pxmargins), hard 96px-style pixelart; no labels. Do not alter the previous character identity; targeted silhouette refinement only.",
+      "originalFilename": "exec-f9a3eb12-6a59-4cc7-8147-5433baf5209d.png",
+      "originalSha256": "f05c4fa171da39cdd624110314f96f8ac726901adbe917a88765d05f4a0be102"
+    },
+    {
+      "assetPart": "attack1",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Reference is exact character identity, not source animation to simply copy. Generate new carefully drawn sequential animation poses.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a narrow strongly tapered bandaged silk COCOON only18logicalpixels wide, with three thin ragged woven ribbons trailing, NOT a broad cloth mass. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nProduce six individual animation frames arranged exactly 3 columns and 2 rows, all equally spaced, same scale. Canvas 1536×1024; each cell512×512. Keep each complete sprite safely inside the CENTRAL 460×460 area of its cell, with at least26px full transparent margin on all sides. Designed as game art that will be reduced by an INTEGER factor5 to 96×96: draw thick crisp pixel clusters, avoiding microdetail. Width ~450px, total height~450px; first idle frame should cover at least100000 fully opaque pixels (>=4000 at final size). Broad wing planes and dense woven patches, but visible negative space between arms. Identical identity and anatomy between all frames. No text, no labels, no gridlines, no checkerboard, no painted background, NO atmospheric glow outside the silhouette. Pure transparent outside pixel outlines. A tiny detached dark horizontal shadow below the creature, 2–3 logical pixels clear gap, same position in every frame.\nANIMATION ATTACK1: frame1 alert; frame2 folds right harp-wing backward; frame3 powerful windup torso twisted left, six arms lift spindles and wings close behind; frame4 EXACTLY SAME as frame3; frame5 forceful wing beat lunges RIGHT, right wing and arms sweep forward, cocoon counterbalances left; frame6 recoil and spread wings into normal guard. This must visibly deform the anatomy and wing planes; do not merely add motion lines. Preserve six arms and same character.\nCritical identity invariant from reference: sharply NARROW cocoon/tapered abdomen and only three THIN trailing woven ribbons with empty transparent spaces between. Do not inflate the lower torso or restore a wide skirt. The broad high upper harp-wings carry most body mass. Face wears partial bandage veil.",
+      "originalFilename": "exec-7fae6222-95af-4f05-a978-ed378d30a07b.png",
+      "originalSha256": "13df3e23cf3d3ee61c92a768f363a9c35b318e1791cbb63ec5e4cb6025410f89"
+    },
+    {
+      "assetPart": "attack2",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Reference is exact character identity, not source animation to simply copy. Generate new carefully drawn sequential animation poses.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a narrow strongly tapered bandaged silk COCOON only18logicalpixels wide, with three thin ragged woven ribbons trailing, NOT a broad cloth mass. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nProduce six individual animation frames arranged exactly 3 columns and 2 rows, all equally spaced, same scale. Canvas 1536×1024; each cell512×512. Keep each complete sprite safely inside the CENTRAL 460×460 area of its cell, with at least26px full transparent margin on all sides. Designed as game art that will be reduced by an INTEGER factor5 to 96×96: draw thick crisp pixel clusters, avoiding microdetail. Width ~450px, total height~450px; first idle frame should cover at least100000 fully opaque pixels (>=4000 at final size). Broad wing planes and dense woven patches, but visible negative space between arms. Identical identity and anatomy between all frames. No text, no labels, no gridlines, no checkerboard, no painted background, NO atmospheric glow outside the silhouette. Pure transparent outside pixel outlines. A tiny detached dark horizontal shadow below the creature, 2–3 logical pixels clear gap, same position in every frame.\nANIMATION ATTACK2: frame1 calm preparing; frame2 all six spindle hands draw taut threads to the heart; frame3 a dense twisted fabric needle forms from the spindle threads; frame4 releases a visibly woven and shaded great THREAD LANCE to the RIGHT from her hands, body recoils left; frame5 the taut braided lance reaches near right edge with outlined ivory and violet fibers, originating visibly at her hand; frame6 threads slacken and she settles. Keep ray or lace fully in each cell. A drawn textured braided bolt, never a flat pasted triangle. Let character lean left to leave projectile room.\nCritical identity invariant from reference: sharply NARROW cocoon/tapered abdomen and only three THIN trailing woven ribbons with empty transparent spaces between. Do not inflate the lower torso or restore a wide skirt. The broad high upper harp-wings carry most body mass. Face wears partial bandage veil.",
+      "originalFilename": "exec-134404de-658d-4c91-ae1c-56e4ddcb2c20.png",
+      "originalSha256": "e410ab328b513ecdc7ceafaaf65b3dc84fa2430dd619a25bec9c473c9d4948bb"
+    },
+    {
+      "assetPart": "special",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Reference is exact character identity, not source animation to simply copy. Generate new carefully drawn sequential animation poses.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a narrow strongly tapered bandaged silk COCOON only18logicalpixels wide, with three thin ragged woven ribbons trailing, NOT a broad cloth mass. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nProduce six individual animation frames arranged exactly 3 columns and 2 rows, all equally spaced, same scale. Canvas 1536×1024; each cell512×512. Keep each complete sprite safely inside the CENTRAL 460×460 area of its cell, with at least26px full transparent margin on all sides. Designed as game art that will be reduced by an INTEGER factor5 to 96×96: draw thick crisp pixel clusters, avoiding microdetail. Width ~450px, total height~450px; first idle frame should cover at least100000 fully opaque pixels (>=4000 at final size). Broad wing planes and dense woven patches, but visible negative space between arms. Identical identity and anatomy between all frames. No text, no labels, no gridlines, no checkerboard, no painted background, NO atmospheric glow outside the silhouette. Pure transparent outside pixel outlines. A tiny detached dark horizontal shadow below the creature, 2–3 logical pixels clear gap, same position in every frame.\nANIMATION SPECIAL: frame1 gathers her six hands at heart; frame2 upper arms pull immense harp-wing threads upward; frame3 both wings expand fully wide, visible violet heartbeat under bandaged ribs; frame4 MAXIMUM unfolding as six arms fan, textile wings become huge and dense with thread arches, HEART a bright small violet focus; frame5 wing material ripples and starts folding; frame6 returns to dignified open guard. Full anatomy and silhouette change, not overlays. No glow outside figure; light is pixel color inside the outlined cloth.\nCritical identity invariant from reference: sharply NARROW cocoon/tapered abdomen and only three THIN trailing woven ribbons with empty transparent spaces between. Do not inflate the lower torso or restore a wide skirt. The broad high upper harp-wings carry most body mass. Face wears partial bandage veil.",
+      "originalFilename": "exec-2e2b26fa-1c09-4ede-a719-8b5f36f83da7.png",
+      "originalSha256": "027dc89f39cf3c184399ba1bf09d80122467a582e4e250a14696ac498f881491"
+    },
+    {
+      "assetPart": "hurt",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Reference is exact character identity, not source animation to simply copy. Generate new carefully drawn sequential animation poses.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a narrow strongly tapered bandaged silk COCOON only18logicalpixels wide, with three thin ragged woven ribbons trailing, NOT a broad cloth mass. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nProduce six individual animation frames arranged exactly 3 columns and 2 rows, all equally spaced, same scale. Canvas 1536×1024; each cell512×512. Keep each complete sprite safely inside the CENTRAL 460×460 area of its cell, with at least26px full transparent margin on all sides. Designed as game art that will be reduced by an INTEGER factor5 to 96×96: draw thick crisp pixel clusters, avoiding microdetail. Width ~450px, total height~450px; first idle frame should cover at least100000 fully opaque pixels (>=4000 at final size). Broad wing planes and dense woven patches, but visible negative space between arms. Identical identity and anatomy between all frames. No text, no labels, no gridlines, no checkerboard, no painted background, NO atmospheric glow outside the silhouette. Pure transparent outside pixel outlines. A tiny detached dark horizontal shadow below the creature, 2–3 logical pixels clear gap, same position in every frame.\nANIMATION HURT: frame1 normal hovering; frame2 takes blow from right and upper torso jolts LEFT; frame3 recoils steeply back and left, spindles misalign, wing tips droop asymmetrically; frame4 head bowed and cocoon twists; frame5 regains balance; frame6 returns to alert posture. Same identity, clear pose change. No blood or gore.\nCritical identity invariant from reference: sharply NARROW cocoon/tapered abdomen and only three THIN trailing woven ribbons with empty transparent spaces between. Do not inflate the lower torso or restore a wide skirt. The broad high upper harp-wings carry most body mass. Face wears partial bandage veil.",
+      "originalFilename": "exec-aae26235-b8e6-4caa-8750-b3b05adcaf7e.png",
+      "originalSha256": "c09931755bb0b642525299e6d12fe8d6b7f4ccfbef4f8a862499e0ddcbe4131d"
+    },
+    {
+      "assetPart": "defeated",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Reference is exact character identity, not source animation to simply copy. Generate new carefully drawn sequential animation poses.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a narrow strongly tapered bandaged silk COCOON only18logicalpixels wide, with three thin ragged woven ribbons trailing, NOT a broad cloth mass. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nProduce six individual animation frames arranged exactly 3 columns and 2 rows, all equally spaced, same scale. Canvas 1536×1024; each cell512×512. Keep each complete sprite safely inside the CENTRAL 460×460 area of its cell, with at least26px full transparent margin on all sides. Designed as game art that will be reduced by an INTEGER factor5 to 96×96: draw thick crisp pixel clusters, avoiding microdetail. Width ~450px, total height~450px; first idle frame should cover at least100000 fully opaque pixels (>=4000 at final size). Broad wing planes and dense woven patches, but visible negative space between arms. Identical identity and anatomy between all frames. No text, no labels, no gridlines, no checkerboard, no painted background, NO atmospheric glow outside the silhouette. Pure transparent outside pixel outlines. A tiny detached dark horizontal shadow below the creature, 2–3 logical pixels clear gap, same position in every frame.\nANIMATION DEFEATED: frame1 holding hover but upper hands weaken; frame2 harp-wing threads tear and upper wing fabric droops detached; frame3 left and right woven wings fall from shoulder area and arms fold helplessly; frame4 cocoon drops to ground with torn textile wings around; frame5 face and shoulders sag close to floor, fallen wings spread flat; frame6 LAST FRAME: the entire being lies horizontally on ground, veiled head sideways, cocoon collapsed, six limp arms and two discarded torn cloth wings flat around it. Frame6 must be low and horizontal, no upright pose. No blood.\nCritical identity invariant from reference: sharply NARROW cocoon/tapered abdomen and only three THIN trailing woven ribbons with empty transparent spaces between. Do not inflate the lower torso or restore a wide skirt. The broad high upper harp-wings carry most body mass. Face wears partial bandage veil.",
+      "originalFilename": "exec-214bdbcd-2524-4bd0-a051-4e01d2a9b7e0.png",
+      "originalSha256": "caf98babbb28686d0efc0a20f3136d9caf6ca4d552b5129a04c1b71087770b64"
+    },
+    {
+      "assetPart": "map",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset: exact game OVERWORLD SPRITE SHEET, same Kettweberin identity as reference.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a narrow strongly tapered bandaged silk COCOON only18logicalpixels wide, with three thin ragged woven ribbons trailing, NOT a broad cloth mass. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nMake an exact 4 columns by4 rows sprite sheet on a 1024×1536 transparent canvas. Every cell is256×384, corresponding to32×48 pixels at8× enlargement. Sixteen individual frames. Row1 faces DOWN toward viewer, row2 faces LEFT, row3 faces RIGHT, row4 faces UP AWAY: show actual back of cloth-veiled skull, back of shoulders/cocoon and woven wing structure, NO FACE on the back. Each row four subtle hover frames 0,-1,-2,-1 logicalpixels. Face stays veiled, six arms with spindle hands, harplike cloth wings, dangling cocoon train. At map scale simplify details into large hard pixel clusters. Wings fold upward to form tall silhouette but expand to maximum 30pxwidth. Fullbody about30×43px; all pieces within a1px free cellborder. Shadow is a SMALL flat dark oval at fixed logicaly44-46 in every cell, body ends atlogicaly41 with2px airgap. Keep shadow fixed when body rises. Wing anatomy must remain harp threads and bandaged cloth, NOT feathers or spider legs. No walking feet. New angel large and hovering, readily identifiable bandaged female face, spindlehands, cocoon. Use same dim soot-purple/charcoal contrast and bone-beige accents. GENUINELY TRANSPARENT background outside clean outlines, no gray background, no glow, no text or gridlines.\nCRITICAL: row2 must FACE LEFT (nose points LEFT, opposite row3); row3 pointsRIGHT. Do not draw row2 facingright. Exact new narrow tapered cocoon, thin ribbon train and very broad HIGH harp-wings from refined reference. Keep a recognisable face partly hidden in cloth veil. Back row actual back, without face.",
+      "originalFilename": "exec-7b3c5110-0e73-4245-98db-e4091ccea8f8.png",
+      "originalSha256": "07b14a24986ae64d42b07bc98cc9ddad551146c811b5c3d88e6d5b8c1cc38edd"
+    },
+    {
+      "assetPart": "icon",
+      "prompt": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.\nUse case: stylized-concept. Asset:32×32 pixel turn-order icon for same Kettweberin identity.\nA LIVING sequence-2 thread angel, the Kettweberin. Bandaged female torso, human face subtly visible under worn cloth veil, SIX long anatomical arms growing from torso, each hand holds a wooden spindle. Upper arms rise out to both top corners, middle arms spread wide, lower arms bend forward. Between the arms are huge broad HARPLIKE WINGS of taut ivory threads with dense translucent-looking but fully opaque woven patches, dark outlines and dark-violet warp threads; these are anatomical wings and not a free-floating ring. The wings occupy the entire upper left/right halves of the silhouette. Torso lower part becomes a voluminous bandaged silk COCOON, with a broad trailing train of HALF-FINISHED WOVEN FABRIC. Dark soot-plum/charcoal bandages and slate shadows form a strong dark foundation; bone-beige cloth highlights, very sparse violet at the heart. No spider legs, no walking feet. Face/torso/hands must clearly read as a dignified unsettling female being, not a loom with a face. Main comparison reference's MIDDLE figure gives prior-stage palette only: new angel must be much WIDER, large dense upper wings, more massive cocoon, and hovering. Face and gaze turn to the RIGHT in three-quarter view.\nA SQUARE tight close-up of the veiled female FACE and upper breastbone THREAD HEART, both clearly visible together. No whole body, no surrounding frame. Head is shrouded in dark beige bandages, face partly hidden behind diagonal gauze. Heart is a small wound bobbin of violet thread integrated beneath riblike bandages. A few spindlelike fingers appear beside shoulder at most. The portrait has strong dark slate-purple silhouette, bone beige cloth highlights, warm muted shadow, no bright white. A clean large face uses at least12px of logical32px canvas, the heart near lower center. Render exact coarse32×32pixel artwork as32× nearest-neighbor scale on1024×1024 transparent canvas. Keep32pxphysical(1logicalpixel)clear margin around all sides.16-32colors, no glow/background/text.",
+      "originalFilename": "exec-fe27c46c-87bc-41cd-bb27-d3defb6805e5.png",
+      "originalSha256": "0f718c1ceb2a9708c431d4ade399727fd57405a1eb35d7eafa3407ecaab85172"
+    }
+  ],
+  "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+  "reference_files": {
+    "battle/hg_battle_faden.png": {
+      "sha256": "72287f83ad547f6978b03a9dcb0460fd567b4ce3c28aaf50389d1996d0a7d3fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_faden_s3.png": {
+      "sha256": "f99ef71eb5ef8dd4ffca0b67ccacb0f1b884c63098be1de64c27ecbe09a1fc32",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "battle/hg_battle_faden_s2.png": {
+      "sha256": "3128b5418d0332945d026e38d6a798d92a2f4b3a1de99ea16373b114ef831222",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_faden_s3.png": {
+      "sha256": "a57ef8f30370bc497496f9fb8096f37d8b1d83d3fbd79c147c83db006ef1055f",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "characters/hg_form_faden_s2.png": {
+      "sha256": "686570c670af43ed70d4fece0294f490633608b1af28eb513dd1ebc343a4d27e",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_faden_s3.png": {
+      "sha256": "ac0322e80b65999929644279471df7e6b590730bd1db9bb7e210d2afbaab1274",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "ui/hg_zug_faden_s2.png": {
+      "sha256": "88294bb4da7ba69ba1b1dd369e04d55777d2148e721de0ae19ea1d4055ec52e1",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    },
+    "manifest-halbgott.json": {
+      "sha256": "b0d7885ef9f521eb0ef99a7063ef51e4c57c748d4c84a8b6ca941ca84e0e49fa",
+      "reference_revision": "3deb2a5e09a67980e0ebcc4230a2e91a928605cd",
+      "source": "baseline"
+    }
+  },
+  "validation_script": "tools/art/ek-gestalt2-faden/check.py"
+}

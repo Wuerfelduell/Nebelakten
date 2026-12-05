@@ -1,0 +1,29 @@
+{
+  "pathway": "sq_uhr",
+  "producerReviews": [
+    {
+      "source": "qa.json",
+      "field": "manualChecks",
+      "recordedAssessment": {
+        "standingBodyAndGrownGearCrown": true,
+        "clockFaceTwoEyesHandsBefore12": true,
+        "chestClockwork": true,
+        "specialFrames20and21PlainHuman": true,
+        "defeated35KneelingWithLight": true
+      }
+    }
+  ],
+  "rootBattleReviewed": true,
+  "rootAvailableCharactersReviewed": false,
+  "rootIconsReviewed": true,
+  "missingCharacterViewReviewed": false,
+  "rootReviewScope": "Root confirmed all 10 battle sheets, all 8 available map sheets in a 2x contact sheet, and all 10 icons in a 4x contact sheet. No review is claimed for a missing new map sheet.",
+  "rootReviewSource": "Explicit final review in this task, 2026-11-30.",
+  "notAFullAcceptance": true,
+  "openIssues": [
+    "Silhouetten-IoU 0.491532: Ziel < 0.45 nicht erreicht (Abstand zur Zielgrenze 0.041532).",
+    "Fehlende Neulieferung: public/sprites/characters/hg_form_sq_uhr_s1.png. Ein älteres Branch-Asset ist damit nicht als geprüft oder ersetzt bezeichnet.",
+    "qa.json (knownDeviations): Special frame22 has light ring around upper crown; frame23 has already returned to idle and lacks requested full large light ring. Early crown closure is only partly achieved."
+  ],
+  "technicalEvidence": "verification.json; current PNG hashes checked by prepare_path.py."
+}

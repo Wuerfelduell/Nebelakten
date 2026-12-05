@@ -1,0 +1,937 @@
+{
+  "currency": {
+    "name": "Schilling",
+    "short": "Sch."
+  },
+  "start_money": 25,
+  "quest_money": {
+    "main": 30,
+    "side": 12
+  },
+  "merchants": {
+    "nell": {
+      "name": "Nell Rauhfuß",
+      "title": "Kräuter und Zutaten",
+      "greeting": "Frisch vom Kanal, frisch vom Friedhof. Frag nicht, woher genau.",
+      "stock": [
+        {
+          "item": "laeutersalz",
+          "price": 40,
+          "requires_honor": 15
+        },
+        {
+          "item": "nebeltau",
+          "price": 3
+        },
+        {
+          "item": "silberstaub",
+          "price": 12
+        },
+        {
+          "item": "gluehwurmasche",
+          "price": 10
+        },
+        {
+          "item": "spinnenseide",
+          "price": 10
+        },
+        {
+          "item": "wachsbluete",
+          "price": 10
+        },
+        {
+          "item": "grabmoos",
+          "price": 10
+        },
+        {
+          "item": "bitterwurz",
+          "price": 10
+        },
+        {
+          "item": "eisenkraut",
+          "price": 10
+        },
+        {
+          "item": "kraehenfeder",
+          "price": 10
+        },
+        {
+          "item": "leuchtmoos",
+          "price": 24,
+          "requires_honor": 20
+        },
+        {
+          "item": "eulenfeder",
+          "price": 24,
+          "requires_honor": 20
+        },
+        {
+          "item": "mondmohn",
+          "price": 24,
+          "requires_honor": 20
+        },
+        {
+          "item": "glockenstaub",
+          "price": 24,
+          "requires_honor": 20
+        },
+        {
+          "item": "kroetenschleim",
+          "price": 24,
+          "requires_honor": 20
+        },
+        {
+          "item": "ochsenblut",
+          "price": 24,
+          "requires_honor": 20
+        },
+        {
+          "item": "schattenpilz",
+          "price": 24,
+          "requires_honor": 20
+        }
+      ]
+    },
+    "kittering": {
+      "name": "Cornelius Kittering",
+      "title": "Formeln",
+      "greeting": "Jede Formel nur einmal. Wer sie weitererzählt, bekommt nie wieder eine.",
+      "stock": [
+        {
+          "item": "formel_laterne_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_faden_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_maske_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_echo_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_kessel_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_eisen_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_schluessel_9",
+          "price": 30,
+          "once": true
+        },
+        {
+          "item": "formel_laterne_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "laterne",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads der Laterne"
+        },
+        {
+          "item": "formel_faden_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "faden",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads des Fadens"
+        },
+        {
+          "item": "formel_maske_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "maske",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads der Maske"
+        },
+        {
+          "item": "formel_echo_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "echo",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads des Echos"
+        },
+        {
+          "item": "formel_kessel_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "kessel",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads des Kessels"
+        },
+        {
+          "item": "formel_eisen_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "eisen",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads des Eisens"
+        },
+        {
+          "item": "formel_schluessel_8",
+          "price": 70,
+          "once": true,
+          "requires_pathway": [
+            "schluessel",
+            9
+          ],
+          "locked_text": "Erst für Anhänger des Pfads des Schlüssels"
+        },
+        {
+          "item": "formel_laterne_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "laterne",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_faden_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "faden",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_maske_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "maske",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_echo_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "echo",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_kessel_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "kessel",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_eisen_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "eisen",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_schluessel_7",
+          "price": 160,
+          "once": true,
+          "requires_pathway": [
+            "schluessel",
+            8
+          ],
+          "requires_honor": 35,
+          "locked_text": "Erst ab Sequenz 8 dieses Pfades und Rang Ermittler",
+          "rare": 0.15
+        },
+        {
+          "item": "formel_laterne_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "laterne",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_faden_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "faden",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_maske_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "maske",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_echo_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "echo",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_kessel_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "kessel",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_eisen_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "eisen",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_schluessel_6",
+          "price": 260,
+          "once": true,
+          "requires_pathway": [
+            "schluessel",
+            7
+          ],
+          "requires_honor": 50,
+          "locked_text": "Erst ab Sequenz 7 dieses Pfades und Rang Vertrauter des Reviers",
+          "rare": 0.08
+        },
+        {
+          "item": "formel_laterne_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "laterne",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "formel_faden_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "faden",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "formel_maske_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "maske",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "formel_echo_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "echo",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "formel_kessel_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "kessel",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "formel_eisen_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "eisen",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "formel_schluessel_5",
+          "price": 420,
+          "once": true,
+          "requires_pathway": [
+            "schluessel",
+            6
+          ],
+          "requires_honor": 70,
+          "locked_text": "Erst ab Sequenz 6 dieses Pfades und Rang Geachteter Ermittler",
+          "rare": 0.05
+        },
+        {
+          "item": "amulett_auge",
+          "price": 35,
+          "once": true
+        },
+        {
+          "item": "amulett_laterne",
+          "price": 45,
+          "once": true,
+          "requires_honor": 20
+        },
+        {
+          "item": "amulett_faden",
+          "price": 45,
+          "once": true,
+          "requires_honor": 20
+        },
+        {
+          "item": "amulett_maske",
+          "price": 45,
+          "once": true,
+          "requires_honor": 20
+        },
+        {
+          "item": "amulett_echo",
+          "price": 45,
+          "once": true,
+          "requires_honor": 20
+        },
+        {
+          "item": "amulett_kessel",
+          "price": 45,
+          "once": true,
+          "requires_honor": 20
+        },
+        {
+          "item": "amulett_eisen",
+          "price": 45,
+          "once": true,
+          "requires_honor": 20
+        },
+        {
+          "item": "amulett_schluessel",
+          "price": 45,
+          "once": true,
+          "requires_honor": 30
+        },
+        {
+          "item": "amulett_stimme",
+          "price": 60,
+          "once": true,
+          "requires_honor": 40
+        },
+        {
+          "item": "kette_rauchfass",
+          "price": 45,
+          "requires_honor": 25
+        },
+        {
+          "item": "stimmgabel_gross",
+          "price": 50,
+          "requires_honor": 30
+        },
+        {
+          "item": "taktstock_silber",
+          "price": 60,
+          "requires_honor": 40
+        },
+        {
+          "item": "hut_witwenschleier",
+          "price": 40,
+          "requires_honor": 25
+        },
+        {
+          "item": "mantel_chor",
+          "price": 35,
+          "requires_honor": 20
+        }
+      ]
+    },
+    "gorse": {
+      "name": "Pfandleiher Gorse",
+      "title": "Vorräte, An- und Verkauf",
+      "greeting": "Ich kaufe alles, was nicht festgenagelt ist. Und Nägel.",
+      "buys": true,
+      "stock": [
+        {
+          "item": "verband",
+          "price": 8
+        },
+        {
+          "item": "tonikum",
+          "price": 18
+        },
+        {
+          "item": "riechsalz",
+          "price": 12
+        },
+        {
+          "item": "bannsalz",
+          "price": 15
+        },
+        {
+          "item": "ruhetee",
+          "price": 10
+        },
+        {
+          "item": "mantel_wolle",
+          "price": 20
+        },
+        {
+          "item": "hut_schirmmuetze",
+          "price": 8
+        },
+        {
+          "item": "hut_melone",
+          "price": 14
+        },
+        {
+          "item": "mantel_flicken",
+          "price": 24
+        },
+        {
+          "item": "mantel_gewachst",
+          "price": 28
+        },
+        {
+          "item": "messingschlagring",
+          "price": 18
+        },
+        {
+          "item": "brecheisen",
+          "price": 22
+        },
+        {
+          "item": "blitzpulver",
+          "price": 15
+        },
+        {
+          "item": "hut_kapuze",
+          "price": 18
+        },
+        {
+          "item": "hut_schutzbrille",
+          "price": 26,
+          "requires_honor": 10
+        },
+        {
+          "item": "laterne_kampf",
+          "price": 34,
+          "requires_honor": 10
+        },
+        {
+          "item": "hut_zylinder",
+          "price": 30,
+          "requires_honor": 20
+        },
+        {
+          "item": "regenschirmdegen",
+          "price": 55,
+          "requires_honor": 30
+        },
+        {
+          "item": "mantel_samt",
+          "price": 45,
+          "requires_honor": 30
+        },
+        {
+          "item": "hut_helm",
+          "price": 35,
+          "requires_honor": 40
+        },
+        {
+          "item": "mantel_polizei",
+          "price": 40,
+          "requires_honor": 45
+        },
+        {
+          "item": "mantel_leder",
+          "price": 55,
+          "requires_honor": 45
+        },
+        {
+          "item": "revolver",
+          "price": 160,
+          "requires_honor": 70
+        }
+      ]
+    }
+  },
+  "sell_prices": {
+    "spazierstock": 6,
+    "schlagstock": 20,
+    "stockdegen": 60,
+    "verband": 8,
+    "tonikum": 18,
+    "riechsalz": 12,
+    "bannsalz": 15,
+    "ruhetee": 10
+  },
+  "npcs": {
+    "nell": {
+      "name": "Nell Rauhfuß",
+      "role": "Kräuterhändlerin",
+      "dialogue": "nell",
+      "palette": {
+        "coat": "#4a5a3a",
+        "hat": "#2a3020",
+        "skin": "#e0c0a0",
+        "hair": "#a05a30",
+        "legs": "#2a2a20"
+      }
+    },
+    "kittering": {
+      "name": "Cornelius Kittering",
+      "role": "Formelhändler",
+      "dialogue": "kittering",
+      "palette": {
+        "coat": "#3a2a40",
+        "hat": "#1a1420",
+        "skin": "#e8d0b8",
+        "hair": "#ccc",
+        "legs": "#1a1420"
+      }
+    },
+    "gorse": {
+      "name": "Gorse",
+      "role": "Pfandleiher",
+      "dialogue": "gorse",
+      "palette": {
+        "coat": "#5a4030",
+        "hat": "#2a2018",
+        "skin": "#d8b090",
+        "hair": "#3a2a20",
+        "legs": "#2a2018"
+      }
+    },
+    "sabeth": {
+      "name": "Sabeth Orr",
+      "role": "Wegkundige",
+      "dialogue": "sabeth",
+      "palette": {
+        "coat": "#20303a",
+        "hat": "#101820",
+        "skin": "#e0c8b0",
+        "hair": "#ddd",
+        "legs": "#101820"
+      }
+    },
+    "grubenwirt": {
+      "name": "Brock",
+      "role": "Wirt der Grube",
+      "dialogue": "brock",
+      "palette": {
+        "coat": "#6a3a2a",
+        "hat": "#2a1a10",
+        "skin": "#d0a080",
+        "hair": "#222",
+        "legs": "#2a1a10"
+      }
+    }
+  },
+  "travel": [
+    {
+      "map": "nachtmarkt",
+      "spawn": "default",
+      "name": "Nachtmarkt",
+      "desc": "Unter der Krähenbrücke. Händler, Formeln, Tränke."
+    }
+  ],
+  "encounters": {
+    "schattenpuppe": {
+      "name": "Sabeths Schattenpuppe",
+      "sprite": "npc:sabeth",
+      "practice": true,
+      "fleeable": true,
+      "hp": 40,
+      "intro": "Sabeth zeichnet mit Kreide einen Umriss auf den Boden. Er steht auf. „Probier deine Fähigkeiten aus. Die Puppe tut weh, aber sie bricht nichts.“",
+      "attacks": [
+        {
+          "name": "Schattenhieb",
+          "damage": 4,
+          "hits": [
+            900
+          ]
+        },
+        {
+          "name": "Doppelter Griff",
+          "damage": 3,
+          "hits": [
+            800,
+            1200
+          ]
+        },
+        {
+          "name": "Langer Arm",
+          "damage": 6,
+          "hits": [
+            1500
+          ]
+        }
+      ],
+      "on_win": {},
+      "win_text": "Die Puppe zerfällt zu Kreidestaub. Sabeth nickt. „Gut. Und jetzt stell dir vor, sie hätte Zähne.“"
+    },
+    "grubenkampf": {
+      "name": "Grubenkämpfer",
+      "sprite": "npc:grubenwirt",
+      "fleeable": true,
+      "hp": 36,
+      "intro": "Brock schiebt dich in die Grube. Gegenüber lockert ein Hafenarbeiter die Schultern. „Drei Schilling Einsatz, zwölf für den Sieger!“",
+      "attacks": [
+        {
+          "name": "Schwinger",
+          "damage": 5,
+          "hits": [
+            950
+          ]
+        },
+        {
+          "name": "Kombination",
+          "damage": 4,
+          "hits": [
+            700,
+            1050
+          ]
+        },
+        {
+          "name": "Kopfstoß",
+          "damage": 8,
+          "hits": [
+            1600
+          ]
+        }
+      ],
+      "on_win": {},
+      "win_text": "Dein Gegner bleibt im Sägemehl liegen. Die Menge johlt, Brock zählt dir die Schilling in die Hand.",
+      "lose_text": "Du wachst auf einer Kiste neben der Grube auf. Dein Einsatz ist weg, dein Stolz auch."
+    }
+  },
+  "loot": {
+    "fog_hound": {
+      "money": 15,
+      "items": {
+        "geisteressenz": 1,
+        "mantel_nebel": 1
+      }
+    },
+    "ash_warden": {
+      "money": 20,
+      "items": {
+        "geisteressenz": 1
+      }
+    },
+    "archive_rats": {
+      "money": 6
+    },
+    "choir_zealots": {
+      "money": 25
+    },
+    "rook_fight": {
+      "money": 30,
+      "items": {
+        "geisteressenz": 1,
+        "hut_maske": 1
+      }
+    },
+    "grubenkampf": {
+      "money": 12,
+      "repeat": true,
+      "fee": 3
+    },
+    "kanalkroete": {
+      "money": 10
+    },
+    "gasgeist": {
+      "money": 12,
+      "items": {
+        "geisteressenz": 1
+      }
+    },
+    "uhrwerkwaechter": {
+      "money": 14
+    },
+    "maskenspieler": {
+      "money": 18,
+      "items": {
+        "amulett_maske": 1
+      }
+    },
+    "schlachtergehilfe": {
+      "money": 16
+    },
+    "felix_fight": {
+      "money": 30,
+      "items": {
+        "geisteressenz": 1
+      }
+    },
+    "gesangbuchgeist": {
+      "money": 8,
+      "items": {
+        "geisteressenz": 1
+      }
+    },
+    "chorwaechter": {
+      "money": 10,
+      "items": {
+        "hut_chor": 1
+      }
+    },
+    "stimmenfresser": {
+      "money": 8,
+      "items": {
+        "geisteressenz": 1
+      }
+    },
+    "bronzeengel": {
+      "money": 14,
+      "items": {
+        "amulett_eisen": 1
+      }
+    },
+    "glockenecho": {
+      "money": 6,
+      "items": {
+        "geisteressenz": 1
+      }
+    },
+    "miriam": {
+      "money": 30,
+      "items": {
+        "taktstock_vey": 1,
+        "amulett_wiegenlied": 1,
+        "mantel_giesser": 1
+      }
+    },
+    "schattenabzug": {
+      "money": 8,
+      "items": {
+        "geisteressenz": 1,
+        "blitzpulver": 1
+      }
+    },
+    "negativ_geist": {
+      "money": 10,
+      "items": {
+        "blitzpulver": 1
+      }
+    },
+    "silberbad_schleim": {
+      "money": 8,
+      "items": {
+        "spiegelquecksilber": 1
+      }
+    },
+    "dreizehnter_gast": {
+      "money": 30,
+      "items": {
+        "amulett_schatten": 1,
+        "hut_maskenball": 1,
+        "mantel_frack": 1
+      }
+    },
+    "pratt_fight": {
+      "money": 18
+    },
+    "ertrunkener": {
+      "money": 8
+    },
+    "pfandeintreiber": {
+      "money": 12
+    },
+    "traumfaden": {
+      "money": 10
+    },
+    "miss_wren": {
+      "money": 30
+    }
+  }
+}

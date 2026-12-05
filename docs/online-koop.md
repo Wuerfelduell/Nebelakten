@@ -1,0 +1,107 @@
+# Online-Koop
+
+Zwei Rechner, ein Spielstand: Der **Host** spielt Spieler 1 auf seinem Spielstand, der **Gast** steuert Spieler 2 übers Internet.
+Im Spiel selbst gilt alles vom lokalen Koop (eigene Figur, eigenes Inventar, eigener Pfad, Kampf zu zweit, Splitscreen in Calderwick).
+
+## So geht's
+
+1. Host: im Spiel `Esc` → **Online zu zweit** → **Raum öffnen**. Ein Code aus fünf Zeichen erscheint (z. B. `K7QMR`).
+2. Gast: Hauptmenü → **Zu zweit spielen** → **Online beitreten** → Code eintippen → **Beitreten**.
+3. Sobald die Verbindung steht, wird Spieler 2 beim Host automatisch hinzugefügt. Der Gast sieht das Bild des Hosts.
+
+Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q` Geistsicht · `I` Inventar · `J` Notizbuch ·
+`P` Pfad · `1`–`9` Welt-Fähigkeiten · `0` Gestalt · `R` Ausrüstungs-Set · Kampf: `E` Takt, `Leertaste` ausweichen, `F` parieren,
+`1`–`4` Menü · Fenster: Maus oder Tasten · Gamepad wie im lokalen Koop.
+
+## Technik
+
+- `src/net/Signal.js`: Treffpunkt über **Supabase Realtime Broadcast** im Projekt *Diceduel* (Würfelduell). Kanal
+  `nebelakten-koop-<CODE>`, **keine Tabellen, keine Migrationen**, nur der öffentliche *publishable key* (`src/net/config.js`).
+  Über den Treffpunkt laufen nur die paar Nachrichten zum Verbindungsaufbau (join, offer, answer, ice). Netzwege (ICE) werden
+  alle 200 ms gebündelt, damit Supabase sie nicht drosselt.
+- `src/net/Online.js`: danach eine **direkte WebRTC-Verbindung**. Der Host schickt sein Spielbild (Canvas 480×270 als Video,
+  bis 2,5 Mbit/s) und den Inhalt seiner Oberfläche (`#ui` als HTML, gedrosselt auf ~14/s; der Gast gleicht seine Kopie Knoten für
+  Knoten an, `src/net/morph.js`). Der Gast schickt Tasten, Gamepad und Klicks.
+- `src/net/keys.js`: übersetzt die Tasten des Gastes beim Host in die Tasten von Spieler 2 (Pfeile, Enter, Ziffernblock), je
+  nachdem, ob gerade Welt, Kampf oder ein Fenster offen ist. Der Host entscheidet alles (host-authoritative), es gibt keinen
+  zweiten Spielstand.
+- Während der Gast verbunden ist, steuern die Pfeile/Enter/Ziffernblock des Hosts Spieler 2 nicht mehr, und im Kampf zu zweit
+  kann der Host nicht für Spieler 2 wählen (und umgekehrt).
+- Test ohne Internet: `?netlocal=1` an die Adresse hängen, dann läuft der Treffpunkt über einen BroadcastChannel (zwei Tabs im
+  selben Browser).
+
+## Grenzen dieser Fassung
+
+- **Ton kommt vom Host.** Effekte und Notenmusik des Hosts laufen als zwei Audiospuren mit (Lautstärke des Hosts). Die eigene
+  Musik des Gastes ist aus. Hat der Host den Tab im Hintergrund, pausiert seine Musik (und das Bild), also auch beim Gast.
+- **Host im Vordergrund lassen.** Im Hintergrund-Tab hält der Browser das Spiel an; der Gast sieht dann ein stehendes Bild.
+- **Direkte Verbindung oder Umleitung.** Über öffentliche STUN-Server klappt die direkte Verbindung in den meisten Heimnetzen.
+  Hinter strengen Firmen-, Schul- oder Mobilfunk-Netzen (symmetrisches NAT) braucht es eine Umleitung (TURN), siehe unten.
+  Ohne eingerichtete Umleitung erscheint nach spätestens 25 s ein Hinweis, was los ist und was hilft (anderes Netz, Hotspot).
+- **Abriss und Neuverbinden.** Beide Seiten schicken alle 2 s ein Lebenszeichen. Kommt 7 s lang nichts (WLAN-Wackler,
+  Handy gesperrt, Netzwechsel), lässt der Host die gehaltenen Tasten von Spieler 2 los, und der Gast zeigt „Verbindung
+  unterbrochen“ mit Frist („Ich versuche es noch 45 s“). Er klopft bis zu 60 s lang automatisch neu im Raum an; der Host hält den
+  Raum offen und baut die Verbindung neu auf. Ist der Gast-Tab versteckt (Handy gesperrt), läuft die Frist nicht ab; kommt er zurück,
+  prüft er die Leitung sofort und verbindet bei Bedarf neu.
+- **Host beendet.** Schließt der Host den Raum (oder sein Spiel), sieht der Gast den Grund und landet nach 10 s von selbst wieder in
+  seinem eigenen Hauptmenü (oder sofort per Knopf). Stürzt der Host-Tab ohne Abschied ab, versucht es der Gast eine Minute lang und
+  sagt dann „Der Host ist nicht mehr erreichbar“.
+- **Hintergrund.** Wechselt der Host den Tab, sieht der Gast oben „Der Host hat das Spiel im Hintergrund“. Wechselt der Gast den Tab,
+  steht im Online-Menü des Hosts „Spieler 2 hat das Spiel im Hintergrund“ (und kurz als Hinweis im Spiel).
+- **Verbindungsanzeige.** Beim Gast oben rechts: Ping, Weg (*direkt* oder *Umleitung*) und Bildverlust, grün/gelb/rot. Beim Host im
+  Online-Menü (Esc → Online zu zweit). Ist die Leitung länger schlecht, bekommt der Host einen Hinweis.
+- **Bild des Hosts.** Der Gast sieht genau den Bildschirm des Hosts (wie bei „Remote Play Together“), auch Fenster, die der Host
+  öffnet. Die Sprache der Oberfläche ist die des Hosts.
+- **Verzögerung.** Tasten des Gastes kommen mit Netz-Laufzeit an (meist 30–120 ms); bei Takt-Treffern im Kampf spürbar.
+- **Klicks ins Spielbild** (hintippen zum Laufen) und Textfelder (Suche im Notizbuch/Bestiarium) gehen beim Gast nicht. Tooltips
+  beim Überfahren mit der Maus zeigt nur der Host.
+- **Splitscreen-Fenster:** Im geteilten Bild gehen beim Gast Zahlen, Enter und Esc an seine Hälfte; andere Buchstaben in Fenstern
+  (z. B. `G`) landen in der Hälfte von Spieler 1.
+- Ein Raum nimmt genau einen Gast. Trennt sich der Gast, bleibt Spieler 2 im Spiel und der Raum offen.
+- Supabase Free: Realtime-Kontingent wird nur beim Verbindungsaufbau genutzt (ein paar Dutzend Nachrichten je Sitzung).
+
+## Umleitung (TURN) einrichten
+
+Eine Umleitung braucht es nur, wenn zwei Netze keinen direkten Weg finden (Mobilfunk, Firmen-/Schulnetz, manche Router). Das
+Spiel versucht immer zuerst den direkten Weg; die Umleitung ist nur der Rückfall. Empfohlen und kostenlos: **Metered Open Relay**
+(20 GB im Monat, Anmeldung nötig). **Eingerichtet seit 29.11.: App `wuerfelduell` (Seb), Adresse in `src/net/config.js`.**
+
+1. Auf https://www.metered.ca/tools/openrelay/ ein kostenloses Konto anlegen. Dabei einen App-Namen wählen (z. B. `nebelakten`).
+2. Im Dashboard den **API-Key** kopieren (nicht den *Secret Key*; der API-Key ist laut Metered für den Browser gedacht).
+3. In `src/net/config.js` eintragen:
+   `export const TURN_CREDENTIALS_URL = 'https://nebelakten.metered.live/api/v1/turn/credentials?apiKey=<API-Key>';`
+4. Fertig. Das Spiel holt sich bei jedem Verbindungsaufbau frische Zugänge (zwischengespeichert 10 min). Ist der Abruf kaputt
+   oder das Kontingent leer, geht es ohne Umleitung weiter (direkte Verbindungen klappen dann trotzdem).
+
+Zum Ausprobieren ohne Code-Änderung (in der Browser-Konsole, bei beiden Spielern):
+`localStorage.nebelakten_turn_url = 'https://…/api/v1/turn/credentials?apiKey=…'` oder ein fester Eintrag
+`localStorage.nebelakten_turn = '{"urls":"turn:…","username":"…","credential":"…"}'`. Mit `localStorage.nebelakten_relay = '1'`
+geht alles nur über die Umleitung (zum Prüfen, ob sie funktioniert).
+
+Verbrauch: Über die Umleitung schickt der Host sein Bild mit höchstens 1,2 Mbit/s statt 2,5 (rund 0,5 GB pro Stunde Spiel); 20 GB
+reichen also für etwa 35–40 Stunden, in denen die Umleitung wirklich gebraucht wird. Direkte Verbindungen kosten nichts.
+
+## Netztest (Verlust und Verzögerung)
+
+`tools/net/koop_netztest.mjs` spielt Host und Gast in zwei Tabs, erzwingt den Weg über einen lokalen TURN-Server und schickt alles
+durch `tools/net/verlust_proxy.mjs` (UDP mit Verzögerung, Schwankung, Verlust, Abriss). Geprüft wird: Aufbau über die Umleitung,
+Ping- und Weg-Anzeige, Bild, 20 Tastendrücke unter 3 % Verlust, schlechte Leitung (12 % Verlust, 90 ms), 15 s Abriss mit
+selbstständigem Neuverbinden, Tab-Wechsel/Handy-Sperre beim Gast, Host im Hintergrund, Host schließt den Raum (Gast zurück ins
+Hauptmenü), Host-Tab stürzt ab (Gast gibt nach einer Minute mit Grund auf).
+
+```
+apt-get install coturn
+turnserver -n --listening-ip=127.0.0.1 --relay-ip=127.0.0.1 --listening-port=3478 --lt-cred-mech --user=nebel:akten \
+  --realm=nebel --no-tls --no-dtls --allow-loopback-peers --no-cli --min-port=50000 --max-port=50100 &
+npx vite --port 5199 --strictPort &
+node tools/net/koop_netztest.mjs            # --shots <ordner> speichert Bildschirmfotos des Gastes
+```
+
+## Raum gehört dem ersten Gast (01.12.2026)
+
+Sobald ein Gast verbunden ist, gehört der Raum ihm. Der Host schickt ihm über den verschlüsselten Datenkanal einen
+Wiederverbindungsnachweis (`{ t: 'rj', s }`, bei jedem Verbinden neu). Nach einem Abriss klopft der Gast mit diesem
+Nachweis (`proof` in `join`) wieder an; jeder andere hört „voll“, auch mit dem richtigen Code.
+- Gast geht regulär: Der Raum bekommt sofort einen **neuen Code**, der alte Treffpunkt meldet „geschlossen“.
+- Gast kommt nach einem Abriss nicht zurück: nach Wiederverbindungsfrist + 15 s ebenfalls neuer Code.
+- Ältere Gäste ohne Nachweis treten normal bei, kommen nach einem Abriss aber nicht mehr in denselben Raum.
