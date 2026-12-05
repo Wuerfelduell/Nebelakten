@@ -3810,6 +3810,7 @@ BOSS_INTRO_IMAGES.starling_s1_x = ['X_08_boss_starling_s1', 'ui/X_08_boss_starli
 BOSS_INTRO_IMAGES.starling_s2_x = ['X_08_boss_starling_s2', 'ui/X_08_boss_starling_s2.png'];
 TURN_PORTRAITS.hs_starling = 0;
 TURN_PORTRAIT_URLS.hs_starling = [`${BASE}ui/zug_starling_s3.png`, 1];
+ENCOUNTER_BACKGROUNDS.hs_starling = 'bg_hs_thron';
 for (const id of ['hs2_starling', 'hs2_starling_gestalt']) {
   TURN_PORTRAITS[id] = 0;
   TURN_PORTRAIT_URLS[id] = [`${BASE}ui/zug_starling_s1.png`, 1];
