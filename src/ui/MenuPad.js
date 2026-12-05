@@ -121,6 +121,8 @@ export function menuPadStep(ui, now, fresh, dt, owner = 1, remote = false) {
       try { titleKey(ui, key); } finally { ui.padDriven = false; }
     }
     // Rechte Seite (Erfolge, Statistik, Tastenliste …) mit dem rechten Stick blättern
+    if (ui.titleView === 'bestiar' && (fresh.lb || fresh.rb)) titleKey(ui, fresh.rb ? '+' : '-'); // Bestiarium-Großansicht: Zoom
+    if (Math.abs(now.rx) > 0.25 && ui.titleView === 'bestiar') ui.bestiarDetail?.({ dx: now.rx * 900 * dt });
     if (Math.abs(now.ry) > 0.25) { const side = ui.layer.querySelector('.pm-side, .tm-card'); if (side) side.scrollTop += now.ry * 900 * dt; }
     return;
   }

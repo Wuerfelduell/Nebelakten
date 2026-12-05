@@ -8,6 +8,7 @@ import { EIGENE_FIGUREN, EIGENE_BLAETTER } from '../data/skriptSheets.js';
 import { bestiaryUrl, SPRITE_BASE, BATTLE_SHEETS, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, GEGNER_VARIANTEN, VM_PHASE_SHEETS, VM_PHASE_NEU,
   ENCOUNTER_PHASE_SHEETS, BOSS_FORMS, BOSS_INTROS, bossIntroImage, OVERWORLD_SHEETS, overworldIdFor } from '../world/assets.js';
 
+const ZOOM = [0, 1, 2, 3, 4, 6, 8];
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Lesender Stand aus den Spielständen [{ save }] (Bestiarium und won_-Flags aller Plätze). */
@@ -64,7 +65,8 @@ function detailHtml(content, id, pos = '') {
   const name = content.encounters[id]?.name ?? id;
   const teile = gegnerAssets(content, id).map(([t, u, h]) => `<figure><figcaption><b>${esc(t)}</b>${h ? ` <span class="muted">${esc(h)}</span>` : ''}</figcaption>${u ? `<img src="${esc(u)}" alt="">` : '<span class="bt-fehlt">Kein Bild</span>'}</figure>`);
   return `<div class="bt-kopf"><button type="button" class="bt-zurueck">← Zurück</button><strong>${esc(name)}</strong><span class="muted">${esc(id)}</span>
-    <span class="bt-blaettern"><button type="button" class="bt-vor" data-dir="-1">‹ Vorheriger</button><span class="muted">${esc(pos)}</span><button type="button" class="bt-vor" data-dir="1">Nächster ›</button></span></div>${teile.join('')}`;
+    <span class="bt-blaettern"><button type="button" class="bt-vor" data-dir="-1">‹ Vorheriger</button><span class="muted">${esc(pos)}</span><button type="button" class="bt-vor" data-dir="1">Nächster ›</button></span>
+    <span class="bt-zoom"><button type="button" class="bt-zoomknopf" data-z="-1" aria-label="Verkleinern">−</button><span class="bt-zoomwert"></span><button type="button" class="bt-zoomknopf" data-z="1" aria-label="Vergrößern">+</button></span></div>${teile.join('')}`;
 }
 
 /** Seite rechts: Bildergalerie der bekannten Gegner mit Namenssuche. */
@@ -126,8 +128,42 @@ export function bindBestiarTitel(ui, el) {
     detail.hidden = false; grid.hidden = true; side.querySelector('.beast-searchbar').hidden = true;
     detail.querySelector('.bt-zurueck').onclick = (e) => { e.stopPropagation(); zu(); };
     detail.querySelectorAll('.bt-vor').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); blaettern(Number(b.dataset.dir)); }; });
+    detail.querySelectorAll('.bt-zoomknopf').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); zoom(Number(b.dataset.z)); }; });
+    zoomZeigen();
     side.scrollTop = 0;
   };
+  // Seb 05.12.: Zoom zum Ansehen der Assets (pixelscharf). Stufe 0 = einpassen, sonst ganzzahlig 1×–8× der Originalgröße.
+  // Bleibt beim Blättern erhalten. +/−, Mausrad über einem Bild, Gamepad LB/RB; Ziehen verschiebt, rechter Stick auch.
+  const zoomZeigen = () => {
+    const z = ZOOM[ui.btZoom ?? 0];
+    const w = detail.querySelector('.bt-zoomwert');
+    if (w) w.textContent = z ? `${z}×` : 'Einpassen';
+    detail.classList.toggle('bt-gezoomt', !!z);
+    detail.querySelectorAll('figure img').forEach((img) => {
+      const set = () => { img.style.width = z && img.naturalWidth ? `${img.naturalWidth * z}px` : ''; };
+      if (img.complete) set(); else img.addEventListener('load', set, { once: true });
+    });
+  };
+  const zoom = (dir) => {
+    const n = Math.max(0, Math.min(ZOOM.length - 1, (ui.btZoom ?? 0) + dir));
+    if (n === (ui.btZoom ?? 0)) return;
+    ui.btZoom = n; ui.sfx?.('ui_hover'); zoomZeigen();
+  };
+  detail.addEventListener('wheel', (e) => { if (e.target.tagName !== 'IMG') return; e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  let zug = null;
+  detail.addEventListener('pointerdown', (e) => {
+    const fig = e.target.closest?.('figure');
+    if (e.target.tagName !== 'IMG' || !fig || !ui.btZoom) return;
+    e.preventDefault(); zug = { fig, x: e.clientX, y: e.clientY };
+    e.target.setPointerCapture?.(e.pointerId);
+  });
+  detail.addEventListener('pointermove', (e) => {
+    if (!zug) return;
+    zug.fig.scrollLeft -= e.clientX - zug.x; side.scrollTop -= e.clientY - zug.y;
+    zug.x = e.clientX; zug.y = e.clientY;
+  });
+  const los = () => { zug = null; };
+  detail.addEventListener('pointerup', los); detail.addEventListener('pointercancel', los);
   const blaettern = (dir) => {
     const r = reihe();
     if (!offen || r.length < 2) return;
@@ -137,7 +173,12 @@ export function bindBestiarTitel(ui, el) {
   // Für titleKey: ←/→ (auch Gamepad) blättert, Esc/B schließt die Großansicht. false = nicht offen.
   ui.bestiarDetail = (k) => {
     if (!offen || !detail.isConnected || detail.hidden) return false;
-    if (k === 'escape' || k === 'backspace') zu(); else blaettern(k);
+    if (k === 'escape' || k === 'backspace') zu();
+    else if (k === '+' || k === '=') zoom(1);
+    else if (k === '-') zoom(-1);
+    else if (typeof k === 'object') detail.querySelectorAll('figure').forEach((f) => { f.scrollLeft += k.dx; });
+    else if (typeof k === 'number') blaettern(k);
+    else return false;
     return true;
   };
   grid.onclick = (e) => { const li = e.target.closest?.('li[data-id]'); if (li) auf(li); };
