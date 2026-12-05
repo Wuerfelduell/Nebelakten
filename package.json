@@ -14,6 +14,7 @@
     "spielerbot": "node tools/spielerbot/spieler.mjs",
     "durchspiel:node": "node tools/durchspiel/gesamt.mjs",
     "speichertest": "node tools/durchspiel/speichertest.mjs",
+    "deckpruefung": "node tools/deck/pruefen.mjs",
     "handypruefung": "node tools/handy/pruefen.mjs"
   },
   "dependencies": {

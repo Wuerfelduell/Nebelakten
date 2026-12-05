@@ -53,6 +53,7 @@ if (info.spiegel) {
 
 contextBridge.exposeInMainWorld('nebelDesktop', {
   istDesktop: true,
+  istDeck: info.istDeck === true,
   version: info.version,
   beenden: () => aufruf('nebel:beenden'),
   vollbild: an => aufruf('nebel:vollbild', an),

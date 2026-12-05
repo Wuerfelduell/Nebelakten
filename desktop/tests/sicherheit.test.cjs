@@ -56,19 +56,21 @@ test('Dateien werden mit MIME, Range und HEAD ausgeliefert; fehlende Dateien und
 test('Steam-Ausfälle, fremde APIs und wiederholte Synchronisierung sind unschädlich', () => {
   const aus = verbinden(() => { throw Error('DLL fehlt'); }, 480, ['ACH_A'], () => {});
   assert.equal(aus.aktiv, false);
+  assert.equal(aus.istDeck, false);
   assert.equal(aus.unlock('ACH_A'), false);
   assert.equal(aus.sync(['ACH_A']), false);
   aus.overlay();
   const frei = new Set();
   const aktiviert = [];
   const steam = verbinden(() => ({
-    init: () => ({ achievement: {
+    init: () => ({ utils: { isSteamRunningOnSteamDeck: () => true }, achievement: {
       isActivated: api => frei.has(api),
       activate: api => { if (api === 'ACH_FEHLT') throw Error('Unbekannt in Steamworks'); aktiviert.push(api); frei.add(api); return true; },
     } }),
     electronEnableSteamOverlay: () => { throw Error('Overlay fehlt'); },
   }), 480, ['ACH_A', 'ACH_B', 'ACH_FEHLT'], () => {});
   assert.equal(steam.aktiv, true);
+  assert.equal(steam.istDeck, true);
   steam.sync(['ACH_A', 'ACH_A']);
   steam.sync(['ACH_A', 'ACH_B']);
   assert.equal(steam.unlock('ACH_FREMD'), false);

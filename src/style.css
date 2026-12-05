@@ -1,4 +1,4 @@
-/* 1em = 8 Spielpixel. --k ist der ganzzahlige Skalierungsfaktor (siehe main.js). */
+/* 1em = 8 Spielpixel. --k ist der Skalierungsfaktor (siehe main.js). */
 :root {
   --ink: #e6dcc8;
   --muted: #9a917f;
@@ -1508,6 +1508,7 @@ html.fx-aus .tm-glimmen { animation: none; opacity: 0; }
 .tm-foot { position: absolute; left: 2.6em; right: 1em; bottom: 0.7em; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 1em; font-size: 0.65em; color: var(--muted); pointer-events: none; }
 .tm-foot .key { font-size: 0.9em; }
 .tm-stamp { opacity: 0.55; font-size: 0.85em; }
+html:not(.touch) .tm-stamp { font-size: max(9px, 0.85em); }
 .panel.titlemenu .savecard { top: 1.2em; right: 1.2em; }
 
 /* Ein- und Ausblenden */
@@ -1982,12 +1983,12 @@ html.touch .foto-leiste button { padding: 0.3em 0.6em; color: var(--ink); }
 /* Splitscreen: ein Fenster über beiden Hälften (Kapitelrückblick, Pausenmenü) liegt auch über deren Hinweisen und Zahlen */
 #ui > .layer:not(:empty) { z-index: 2; }
 /* --- Gamepad (MenuPad.js, PadKeyboard.js): Hinweise nur mit angeschlossenem Gamepad, Bildschirmtastatur --- */
-html:not(.pad-on) .pad-only { display: none !important; }
+html:not(.pad-on):not(.padhilfe-an) .pad-only, html.padhilfe-aus .pad-only { display: none !important; }
 html.touch .pad-only { display: none !important; }
 .key.pad-only { margin-left: 0.25em; border-color: var(--occult); color: var(--occult); }
 .nb-padhint { margin-left: auto; font-size: 0.85em; white-space: nowrap; }
 .foto-hilfe.pad-only { top: 1.5em; }
-html.pad-on .foto-meldung { top: 3.2em; }
+html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .foto-meldung { top: 3.2em; }
 .panel.titlemenu input.sel { outline: 0.125em solid var(--gold); outline-offset: 0.125em; box-shadow: 0 0 0.6em rgba(240, 170, 70, 0.45); }
 .padkb {
   position: absolute; inset: 0; z-index: 9000; display: grid; place-items: end center; padding-bottom: 1.5em;
@@ -2427,7 +2428,7 @@ html.touch .kb-only { display: none !important; }
 .ch-loesung { margin-top: 0.6em; }
 .ch-lohn { list-style: none; padding: 0; margin: 0.5em 0 0; display: flex; flex-wrap: wrap; gap: 0.3em 1em; color: var(--good); }
 .ch-lohn li { display: flex; align-items: center; gap: 0.3em; }
-html.touch .ch-tasten, html.pad-on .ch-tasten.kb-hint { display: none; }
+html.touch .ch-tasten, html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .ch-tasten.kb-hint { display: none; }
 @media (max-width: 560px) {
   .ch-abc { letter-spacing: 0.02em; font-size: 0.85em; }
   .ch-ring-name { min-width: 0; }
@@ -2448,7 +2449,7 @@ html.touch .ch-tasten, html.pad-on .ch-tasten.kb-hint { display: none; }
 .einstieg-tipp .et-bed { color: #9fd0b0; font-size: 0.92em; margin-bottom: 0.3em; }
 .einstieg-tipp .et-knoepfe { display: flex; gap: 0.5em; justify-content: flex-end; }
 .einstieg-tipp .et-knoepfe button { font: inherit; font-size: 0.9em; padding: 0.15em 0.6em; }
-html.touch .kb-only, html.pad-on .kb-only { display: none !important; }
+html.touch .kb-only, html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .kb-only { display: none !important; }
 html.touch .einstieg-tipp { width: min(26em, 60%); bottom: 5.5em; }
 @keyframes et-rein { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
 html.fx-aus .einstieg-tipp { animation: none; transition: none; }
