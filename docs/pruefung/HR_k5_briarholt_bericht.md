@@ -1,6 +1,6 @@
 # HR_k5_briarholt – Kapitel 5
 
-**8/10.** Alle vier Klinikenden führen über den Sammler und den zweiten Zug bis zum Thron, solo wie im Koop. Im Journal widersprechen zwei Ziele dem jeweils erreichten Zustand. Bei Orlas Abschied und am Bahnsteig der Himmelsstadt passen einzelne Begegnungen nicht zum gespielten Verlauf. Bei einem Nebenauftrag führt das Journal zum falschen Ort. Der PR korrigiert Orlas Anwesenheit nach diesem Ausgang und die drei Journalziele.
+**8/10.** Alle vier Klinikenden führen über den Sammler und den zweiten Zug bis zum Thron, solo wie im Koop. Im Journal widersprechen zwei Ziele dem jeweils erreichten Zustand. Nach Orlas Abschied blieben drei Begegnungen verfügbar. Bei einem Nebenauftrag führt das Journal zum falschen Ort. Der PR korrigiert Orlas Anwesenheit nach diesem Ausgang und die drei Journalziele.
 
 Geprüfter Hauptstand: `c6432d9`. Der öffentliche Verlauf seit dem 3. Dezember beginnt mit dem Import `9109b6c` vom 5. Dezember. Für die Spiellogik wurden die zusammengebauten Inhalte und ihre Leser geprüft, für die jüngsten Grafikänderungen zusätzlich die tatsächlich registrierten Dateien.
 
@@ -33,12 +33,6 @@ Kein bestätigter Blocker. Der Kapitelbot erreichte mit Eisen aus jedem der vier
 **Fundstelle und Beleg.** Der Schritt „Bring die Klinik zu Fall“ prüft allein `kapitel5_done` (`src/data/briarholtStory.js:179`). Das Ende `bha_schmerzlos` setzt diese Marke, obwohl du Greavesend die Kapsel übergibst, die Aussaatleitung öffnest und die Klinik weiter Patienten aufnimmt (`src/data/packs/k5_akte/case.json:1154`, `:1176`).
 
 **Vorschlag.** Den gemeinsamen Schritt als Entscheidung über die Klinik benennen oder das erreichte Ergebnis je Ende anzeigen. **Im PR behoben: nein.**
-
-### Die Himmelsstadt erinnert an einen früheren Aufenthalt auf dem Bahnsteig
-
-**Fundstelle und Beleg.** Beim ersten Aufstieg siehst du die Stadt für einen Atemzug vom Zug und fällst nach Calderwick (`src/data/aufstieg.js:295`, `:297`). Nach K5 liest du „Derselbe weiße Bahnsteig“ und erfährst, die Wesen hätten bei der ersten Begegnung durch dich hindurchgesehen (`src/data/zweiterAufstieg.js:241`). Auch der Vorhofgegner erinnert sich an dich (`src/data/zweiterAufstieg.js:172`).
-
-**Vorschlag.** Für den heutigen Spielweg die kurze Sicht aus dem Zug vom ersten Aufenthalt auf dem Bahnsteig unterscheiden. Die ältere Ankunftsfassung kann für passende Altstände erhalten bleiben. **Im PR behoben: nein.**
 
 ## KLEIN
 
@@ -87,6 +81,8 @@ Die 1.850 LP sind der **Grundwert** des Grenzwächters. Im Eisenritual waren es 
 **Vorschlag.** Den Grenzwächter bei manuellen Vergleichen aus dem Ritual starten. Wer die Härte der zehn optionalen Engel bewertet, sollte auch die Sequenz-1-Partie und den nachfolgenden Grat testen. Aus diesen fünf Seeds folgt keine Änderung der Kampfwerte.
 
 ## Geprüft, kein Fehler
+
+- **Der frühere Aufenthalt am Thron.** Auf dem aktuellen Spielweg steigt Starling nach einem Sieg mit dir vor dem Thron aus. Bei einer Niederlage trägt er dich dorthin. In beiden Fällen fällst du nach Calderwick. Die Erinnerung beim zweiten Aufstieg hat damit eine erzählte Vorgeschichte (`src/data/starlingBogen.js:104`, `:144`, `:179`, `src/data/zweiterAufstieg.js:241`).
 
 - **Questkette und Verweise.** Sackgassenanalyse der aufgebauten Inhalte mit Code-Flags: für die 19 Aufträge mit Briarholt-Präfix kein unerreichter Start, Schritt oder Ausgang. Die allgemeine Verweisprüfung lieferte null Fehler. Zusätzlich wurden die festen Schrittziele gegen die Figuren und Interaktionen der jeweiligen Karte geprüft. Der allgemeine Prüfer allein erkennt Crowthers falsche Zuordnung nicht (`tools/sackgassen.mjs:104`, `tools/verweise.mjs:76`, `src/core/Guide.js:245`). Das im Kapitelbot offene Lieferziel für drei beschlagene Glasscherben hat reale Materialquellen (`src/data/nebenaufgaben.js:475`, `src/data/packs/vorrat_gegner/zonen_vorschlag.json:750`).
 - **Flags und Bosszugang.** Für deklarative Lese-Bedingungen mit den geprüften K5-/BH-Präfixen fand sich jeweils ein Setzer. Viele einmalige Lesemarken werden zusätzlich über `done_flag` vom allgemeinen Interaktionscode gelesen (`src/world/WorldSceneAktion.js:182`). Leitung lesen und Klinikende öffnen den Sammler. Der Sieg öffnet das Ventil auf beiden Verteilanlagen-Karten (`src/data/briarholtStory.js:144`–`156`).
