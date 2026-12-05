@@ -30,6 +30,8 @@ Der lokale Vite-Vorschauserver verwendet einen freien Port. Jede Szene beginnt m
 | aufstieg | Der erste Trank und der Aufstieg auf Sequenz 9 |
 | starling | Die ersten Schläge in der Sternwarte, vor der Entscheidung |
 
+Starling trifft auf einen Ermittler der für diesen Kampf vorgesehenen Sequenz 7. Für beide Kampfausschnitte laufen die Animationspausen mit Faktor 1,4. Die Takteingaben und die Abwehr verwenden die Kampfuhr des Spiels.
+
 ## Eine Szene ergänzen
 
 In `szenen.mjs` einen Eintrag mit `szene(id, titel, map, tile, dauer, extra)` anlegen. Die Koordinaten bezeichnen eine begehbare Kachel, die Dauer liegt zwischen drei und acht Sekunden. Karte und gegebenenfalls Kampf-ID gehören in die Datenfelder `map` und `encounter`, damit der Test sie nachschlägt. Der gemeinsame Aufbau stellt Ort, Zeit und Wetter ein. Eigene Aktionen erhalten mit `nebel.evaluate(...)` Zugriff auf den Spielstand und mit `page.keyboard` auf die Steuerung. `standzeit` wählt den Zeitpunkt des PNG in Millisekunden. Mit `node --test tests/trailer_szenen.test.js` das Drehbuch prüfen, dann den neuen Ausschnitt einzeln aufnehmen.
