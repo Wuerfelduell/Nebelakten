@@ -44,8 +44,10 @@ export class GearOverlay {
     const base = n === 1 ? s.playerKey : s.p2Key;
     const figure = figureOf(base);
     // Spieler 2 mit dem Ermittler-Sheet (getönt) trägt keine Overlays des Ermittlers
-    if (!figure || spr.texture.key !== base || (n === 2 && figure === 'player')) return { spr, figure: null };
-    return { spr, figure };
+    // Codex HI: in der Stand-Animation liegt das Overlay auf dem Stand-Frame der Richtung (Atmen bewegt nur 1–2 px)
+    const idle = spr.texture.key === `${base}_idle`;
+    if (!figure || (spr.texture.key !== base && !idle) || (n === 2 && figure === 'player')) return { spr, figure: null };
+    return { spr, figure, idle };
   }
 
   /** Einmal pro Frame: Ausrüstung prüfen, Overlays nachziehen. */
@@ -58,7 +60,8 @@ export class GearOverlay {
       if (sig !== this.sig[n]) this.rebuild(n, want, sig);
       for (const o of this.layers[n]) {
         o.setPosition(t.spr.x, t.spr.y).setDepth(t.spr.depth + o.gearOrder).setVisible(t.spr.visible).setAlpha(t.spr.alpha).setFlipX(t.spr.flipX);
-        if (o.frame.name !== t.spr.frame.name && o.texture.has(t.spr.frame.name)) o.setFrame(t.spr.frame.name);
+        const fr = t.idle ? Math.floor(Number(t.spr.frame.name) / 4) * 4 : t.spr.frame.name;
+        if (o.frame.name !== fr && o.texture.has(fr)) o.setFrame(fr);
       }
     }
   }
