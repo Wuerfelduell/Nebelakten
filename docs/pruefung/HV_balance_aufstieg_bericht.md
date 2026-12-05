@@ -2,7 +2,7 @@
 
 **Urteil: 7/10.** Der überzeugendste Übergang ist der vom Heiligen zum Engel. Mit derselben Eisen-Ausrüstung scheitert die reife Sequenz 3 in allen acht Proben am dritten Gratengel. Auf Sequenz 2 gewinnt sie alle acht, obwohl der Weltwandel den Gegner verstärkt. Das größte Tempoproblem liegt früher: In Dunscar brauchen im Koop beide Figuren Sequenz 4, und beim Kessel verlangt schon die Vorbereitung des Rituals volle Verdauung. Für einen Spieler, der dort nur die naheliegenden Aufträge erledigt, ist das ein anderer Aufwand als für jemanden, der gezielt Gebietsbosse und den geheimen Zirkel aufsucht. In Calderwick kann eine irreführende Gildenmeldung den geplanten Pfadwechsel zusätzlich verzögern. Belege: `src/core/GameState.js:595–598`, `src/core/Seq4.js:583–604`, `src/core/SeqHoch.js:360–370`, `src/data/aufstieg.js:449–452`, `tools/balance/hv-staerke.mjs:118–128`.
 
-**Prüfstand:** öffentlicher `main`, Commit `c6432d99939135c1314316a0c7b1727c72f81572` vom 5. Dezember 2026. Die übernommene Historie führt die zentralen Aufstiegsdateien auf den Import `9109b6c` zurück. Das Datum des Imports datiert keinen einzelnen Befund. Geprüft wurden zusammengesetzte Spielinhalte, der aktuelle Zustandswechsel und die tatsächliche Kampflogik. Kapitelzahlen in den Tabellen folgen den Abschlussmarken des Spielstands.
+**Prüfstand:** öffentlicher `main`, Commit `c6432d99939135c1314316a0c7b1727c72f81572` vom 5. Dezember 2026. Die übernommene Historie führt die zentralen Aufstiegsdateien auf den Import `9109b6c` zurück. Das Importdatum erlaubt keine Datierung einzelner Befunde. Die Quellenzeilen und Messungen beziehen sich auf diesen Prüfstand. Der Abgleich mit der PR-Basis `96b8892` ergab für die hier untersuchte Reiseprüfung dieselben Bedingungen. Geprüft wurden zusammengesetzte Spielinhalte, Zustandswechsel und Kampflogik. Kapitelzahlen folgen den Abschlussmarken des Spielstands.
 
 ## Befunde nach Schwere
 
@@ -187,6 +187,22 @@ Der gut ausgestattete Koop reproduziert die Größenordnung. Die drei zusätzlic
 Der Bot überschreibt beim Aufstieg Sequenz und Verdauung beider Figuren, ergänzt Waffen und Heilmittel und richtet sein Vorrücken nach eigenen Kapitelgrenzen aus. Die Kontrollroute eignet sich daher für Fragen wie „Was passiert nach dem Sieg?“ und „Welche Spielhandlungen erzeugt diese Route?“. Ein normaler Spieler muss die verbrauchten Zutaten und den Kaufpreis selbst aufbringen. Quellen: `tools/durchspiel/bot.mjs:114–124,386–402,505–515`.
 
 Die Routenprobe beobachtet Geldereignisse und für die aktuell simulierte Sequenz angebotene Verdauungspunkte vor dem 100-%-Deckel. Aufstiege des Bots selbst erzeugen keine solchen Punkte. Sie werden deshalb nicht mitgezählt. Erfasst wird ab der ersten vom Bot gesetzten Sequenz; die vorangegangenen Aktionen einer menschlichen Figur, die früher einen Pfad gewählt hätte, lassen sich hieraus nicht rekonstruieren. Jede Buchung gehört zur ersten noch offenen Kapitelmarke, am K5-Ende kann daher eine Zahlung aus Briarholt in der Spalte für K6 stehen. Reproduktion mit `node tools/balance/hv-routenprobe.mjs`, vier Kombinationen aus Startwert 1/2 und Eisen/Kessel als erstem Pfad. Quellen: `tools/balance/hv-routenprobe.mjs:5–34,46–47`, `src/core/Pathways.js:584–589,615–639`.
+
+| Erste offene Kapitelmarke | Empfangene Schilling, Spanne der vier Läufe | Abgegangene Schilling, Spanne der vier Läufe | Zahlenquelle |
+|---|---:|---:|---|
+| K1 | 973–1.021 | 73 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+| K2 | 8.854–10.836 | 7.091–8.876 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+| K3 | 36.170–41.930 | 67–9.067 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+| K4 | 146.830–310.539 | 2.574–156.138 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+| K5 | 0–60.495 | 0–152.556 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+| K6 | 40.882–111.706 | 0 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+| K7 | 166.086–200.436 | 0–67.763 | `tools/balance/hv-routenprobe.mjs:11–20,46–47` |
+
+Die Spannengrenzen stammen teilweise aus verschiedenen Läufen. Die beiden Kessel-Routen hatten kein einziges Geldereignis, während K5 die erste offene Kapitelmarke war. Die hohen Bruttobeträge späterer Kapitel enthalten die vielen Kämpfe und Nebenwege des Bots, während er seine Aufstiegsausrüstung gratis erhält. Für die Kaufentscheidung eines gewöhnlichen Spielers sind die viel kleineren, konkret benannten Auftragsbudgets oben aussagekräftiger.
+
+**Was vor dem Halbgott ankam:** Im K3-Abschnitt auf Seq 5 sammelte P1 auf Eisen in Seed 1/2 rechnerisch **29,75 / 24,57** Verdauungspunkte, auf Kessel **11,93 / 14,04**. Das sind die angebotenen Punkte der jeweiligen Aktionen im vom Bot durchlaufenen Abschnitt. Ein menschlicher Kessel kann weitere Inhalte vor seinem Aufstieg spielen. Der Messwert zeigt, wie weit die automatische Beförderung die K3-Lücke verdeckt. In K1 wählte der Bot in allen vier Proben erst nach der Abschlussmarke einen Pfad. Seine K1-Abschlüsse eignen sich daher besonders schlecht als Zeitmaß für einen Ermittler, der vor Starling Seq 7 anstrebt. Quellen: `tools/balance/hv-routenprobe.mjs:11–35,46–47`, `tools/durchspiel/bot.mjs:386–402`, `src/data/case_09.json:236–267`.
+
+Auch der separat aufgerufene unveränderte Durchspiel-Bot erreichte mit allen vier Kombinationen K7 (Exit 0). Er zählte 529 und 491 Kämpfe für Eisen sowie 565 und 574 für Kessel. Die Kampfzahl misst die Arbeit dieses Bots. Die Instrumentierung fixiert zusätzlich den globalen Zufall, sodass man ihre Budgetwerte getrennt vom Standardlauf reproduzieren kann. Quellen: `tools/durchspiel/gesamt.mjs:20–28,42–52`, `tools/durchspiel/bot.mjs:154–175,554–560`, `tools/balance/hv-routenprobe.mjs:5–9,39–47`.
 
 ## Geprüft, kein Fehler
 
