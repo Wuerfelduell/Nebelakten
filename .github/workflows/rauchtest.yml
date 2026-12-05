@@ -32,8 +32,8 @@ jobs:
       - run: npm run build
       - name: Rauchtest
         run: node tools/rauchtest/rauchtest.mjs
-      - name: Bildschirmfotos und Protokoll bei Fehlern
-        if: failure()
+      - name: Bildschirmfotos und Protokoll
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rauchtest-ergebnis
