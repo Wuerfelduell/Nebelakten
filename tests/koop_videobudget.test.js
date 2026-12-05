@@ -82,3 +82,28 @@ test('Ein ruhendes Bild behält bei langsamen Renderdurchläufen bis zur nächst
   assert.equal(anforderungen, imStand + 1);
   bild.stop();
 });
+
+test('Übermäßige Video-RTP-Bytes pausieren nur die Video-Kodierung bis neues Kontingent verfügbar ist', async t => {
+  let abfragen;
+  t.mock.method(globalThis, 'setInterval', fn => { abfragen = fn; return null; });
+  let bytes = 100000, zeit = 1000;
+  const zustaende = [];
+  const sender = {
+    getParameters: () => ({ encodings: [{}] }),
+    async setParameters(p) { zustaende.push(p.encodings[0].active); },
+    async getStats() { return [{ type: 'outbound-rtp', kind: 'video', bytesSent: bytes, timestamp: zeit }]; },
+  };
+  const budget = videoBudget(sender, true);
+  await abfragen();
+  bytes += 180000;
+  zeit += 400;
+  await abfragen();
+  assert.deepEqual(zustaende, [true, false]);
+  zeit += 400;
+  await abfragen();
+  assert.deepEqual(zustaende, [true, false]);
+  zeit += 1200;
+  await abfragen();
+  assert.deepEqual(zustaende, [true, false, true]);
+  budget.stop();
+});

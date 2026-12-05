@@ -77,7 +77,7 @@ Zum Ausprobieren ohne Code-Änderung (in der Browser-Konsole, bei beiden Spieler
 `localStorage.nebelakten_turn = '{"urls":"turn:…","username":"…","credential":"…"}'`. Mit `localStorage.nebelakten_relay = '1'`
 geht alles nur über die Umleitung (zum Prüfen, ob sie funktioniert).
 
-Das Videobudget über TURN beträgt einschließlich erneut gesendeter Videodaten im Mittel höchstens 1,2 Mbit/s (0,54 GB/h). Der Encoder erhält zunächst 0,4 Mbit/s. Der Host misst die tatsächlich gesendeten Video-RTP-Bytes und passt bei hoher Last den Bildtakt an. Zum Verbrauch des Anbieters können Ton, Datenkanäle und Paketköpfe hinzukommen. Direkte Verbindungen verbrauchen kein TURN-Kontingent. Die gemessenen Stundenwerte stehen in [der Koop-Messung](online-koop-messung.md).
+Das Videobudget über TURN beträgt einschließlich erneut gesendeter Videodaten im Mittel höchstens 1,2 Mbit/s (0,54 GB/h). Der Encoder erhält zunächst 0,4 Mbit/s. Der Host zählt die tatsächlich gesendeten Video-RTP-Bytes einschließlich Wiederholungen und passt den Bildtakt an. Bei ausgeschöpftem Kontingent pausiert nur der Video-Sender, bis wieder genügend Bytes zur Verfügung stehen. Eingaben und Ton laufen weiter. Zum Verbrauch des Anbieters können Ton, Datenkanäle und Paketköpfe hinzukommen. Direkte Verbindungen verbrauchen kein TURN-Kontingent. Die gemessenen Stundenwerte stehen in [der Koop-Messung](online-koop-messung.md).
 
 ## Netztest (Verlust und Verzögerung)
 

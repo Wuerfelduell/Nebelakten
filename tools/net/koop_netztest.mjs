@@ -94,6 +94,17 @@ try {
   //    Tab-Wechsel von selbst) nimmt keine Gast-Tasten an, also vorher schließen.
   await guest.bringToFront();
   await host.evaluate(() => { const ui = window.__nebel.ui; if (ui.modal === 'pause') ui.close(); });
+  // Der Netztest startet den Host direkt aus dem Titel. Hole den regulären Fallauftrag ab,
+  // damit das automatische Einstiegsgespräch keinen der 20 Tastendrücke in ein anderes Fenster schickt.
+  await host.evaluate(() => {
+    const { ui, state } = window.__nebel;
+    if (!state.flags.has('briefed_01')) {
+      ui.openDialogue({ ...state.content.npcs.marlowe, id: 'marlowe', dialogue: 'marlowe', start: 'brief_01' });
+      ui.choose(1); // „Ich mache mich auf den Weg.“
+    }
+    if (ui.modal === 'dialogue') ui.close();
+  });
+  await host.waitForFunction(() => window.__nebel.state.flags.has('briefed_01') && window.__nebel.ui.netHost.context().place === 'world');
   const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
   await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope);
   for (let i = 0; i < 20; i++) { await guest.keyboard.down('d'); await sleep(40); await guest.keyboard.up('d'); await sleep(40); }
@@ -163,7 +174,7 @@ try {
   const finTxt = await guest.evaluate(() => document.querySelector('.net-ended')?.innerText.replace(/\s+/g, ' '));
   check('Nach einer Minute: Gast sieht „nicht mehr erreichbar“', fin && /nicht mehr erreichbar/.test(finTxt ?? ''), finTxt);
 } catch (e) {
-  check('Testlauf', false, String(e?.message ?? e));
+  check('Testlauf', false, String(e?.stack ?? e));
 } finally {
   console.log(`Proxy: ${proxy.stats.sent} Pakete durch, ${proxy.stats.dropped} verworfen`);
   await browser.close();
