@@ -1,17 +1,22 @@
 // Gleiche Startlogik wie der Netztest. Alle Messhaken leben nur in diesen beiden lokalen Test-Tabs.
 import { chromium } from 'playwright';
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile, mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { hostname, cpus } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { startProxy } from './verlust_proxy.mjs';
 
+const kurz = process.argv.includes('--kurz');
+const proben = kurz ? 12 : 40;
+const dauer = kurz ? 8000 : 60000;
+const profil = JSON.parse(process.env.NET_BILDPROFIL ?? '{}');
 const relay = process.argv.includes('--relay');
 const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1');
 if (base.searchParams.get('netlocal') !== '1') throw Error('Die Messprobe braucht ?netlocal=1');
 const proxy = relay && startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, loss: 3 });
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'] });
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
 const quantil = (a, q) => [...a].sort((a, b) => a - b)[Math.ceil(a.length * q) - 1];
-const fmt = n => Number.isFinite(n) ? n.toFixed(2) : '∞';
+const fmt = n => Number.isFinite(n) ? n.toFixed(2) : n === Infinity ? '∞' : '–';
 
 async function vorbereiten(host, kampf) {
   // Neue Partie in einem frischen Profil. Beide Versuche beginnen im selben Kapitel.
@@ -40,21 +45,35 @@ async function vorbereiten(host, kampf) {
   await sleep(450);
 }
 
-async function standbild(host) {
-  // Das letzte fertig gezeichnete Spielbild als deckende Phaser-Szene halten. WebGL nur in postrender lesen.
-  return host.evaluate(() => new Promise(resolve => {
+async function standbild(host, kampf) {
+  // Derselbe Bildinhalt für mehrere Encoder oder Revisionen im selben Messlauf.
+  const ordner = process.env.NET_BILDORDNER;
+  const datei = ordner && join(ordner, kampf ? 'kampf.png' : 'welt.png');
+  let referenz;
+  if (datei) {
+    await mkdir(ordner, { recursive: true });
+    try { referenz = 'data:image/png;base64,' + (await readFile(datei)).toString('base64'); }
+    catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  const bild = await host.evaluate(async referenz => {
     const { game } = window.__nebel;
-    game.events.once('postrender', () => {
+    const vorlage = new Image();
+    if (referenz) { vorlage.src = referenz; await vorlage.decode(); }
+    return new Promise(resolve => game.events.once('postrender', () => {
       const c = document.createElement('canvas');
       c.width = game.canvas.width; c.height = game.canvas.height;
-      c.getContext('2d').drawImage(game.canvas, 0, 0);
+      c.getContext('2d').drawImage(referenz ? vorlage : game.canvas, 0, 0);
+      window.__pausiert = game.scene.getScenes(true).map(szene => szene.sys.settings.key);
+      for (const key of window.__pausiert) game.scene.pause(key);
       game.textures.addCanvas('messbild', c);
       game.scene.add('messbild', { create() {
         this.add.image(0, 0, 'messbild').setOrigin(0);
         resolve(c.toDataURL());
       } }, true);
-    });
-  }));
+    }));
+  }, referenz);
+  if (datei && !referenz) await writeFile(datei, Buffer.from(bild.split(',')[1], 'base64'));
+  return bild;
 }
 
 async function schaerfe(guest, bild) {
@@ -87,31 +106,39 @@ async function schaerfe(guest, bild) {
 
 async function eingabe(guest, kampf, i) {
   // Start und Ende auf derselben Gast-Uhr, Playwright-Laufzeiten gehen nicht in die Messung ein.
-  return guest.evaluate(({ kampf, i }) => new Promise((resolve, reject) => {
-    const v = document.querySelector('.net-video'), root = document.querySelector('#ui');
-    const sel = () => root.querySelector('.cb-menu .pad-sel')?.dataset.i;
-    const vorher = sel();
-    let callback, observer;
-    const timer = setTimeout(() => { ende(); reject(Error('Keine Antwort auf Gasttaste ' + i)); }, 5000);
-    function ende() { clearTimeout(timer); observer?.disconnect(); v.cancelVideoFrameCallback(callback ?? 0); }
-    const c = document.createElement('canvas');
-    c.width = c.height = 1;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    const gesehen = () => { const ms = performance.now() - start; ende(); resolve(ms); };
-    const frame = () => {
-      ctx.drawImage(v, 12 * v.videoWidth / 480, 12 * v.videoHeight / 270, 1, 1, 0, 0, 1, 1);
-      const r = ctx.getImageData(0, 0, 1, 1).data[0];
-      if (i % 2 === 0 ? r > 210 : r < 40) gesehen();
-      else callback = v.requestVideoFrameCallback(frame);
-    };
-    if (kampf) {
-      observer = new MutationObserver(() => { if (sel() != null && sel() !== vorher) gesehen(); });
-      observer.observe(root, { subtree: true, childList: true, attributes: true });
-    } else callback = v.requestVideoFrameCallback(frame);
-    const code = kampf ? 'PadDown' : 'KeyD';
-    const start = performance.now();
-    for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { bubbles: true, cancelable: true, code, key: kampf ? code : 'd' }));
-  }), { kampf, i });
+  await guest.evaluate(({ kampf, i }) => {
+    window.__startTaste = null;
+    window.__antwort = new Promise((resolve, reject) => {
+      const v = document.querySelector('.net-video'), root = document.querySelector('#ui');
+      const sel = () => root.querySelector('.cb-menu .pad-sel')?.dataset.i;
+      const vorher = sel();
+      let callback, observer;
+      const timer = setTimeout(() => { ende(); reject(Error('Keine Antwort auf Gasttaste ' + i)); }, 5000);
+      function ende() { clearTimeout(timer); observer?.disconnect(); v.cancelVideoFrameCallback(callback ?? 0); }
+      const c = document.createElement('canvas');
+      c.width = c.height = 1;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      const gesehen = () => { const ms = performance.now() - window.__startTaste; ende(); resolve(ms); };
+      const frame = () => {
+        ctx.drawImage(v, 12 * v.videoWidth / 480, 12 * v.videoHeight / 270, 1, 1, 0, 0, 1, 1);
+        const r = ctx.getImageData(0, 0, 1, 1).data[0];
+        if (window.__startTaste != null && (i % 2 === 0 ? r > 210 : r < 40)) gesehen();
+        else callback = v.requestVideoFrameCallback(frame);
+      };
+      if (kampf) {
+        observer = new MutationObserver(() => { if (window.__startTaste != null && sel() != null && sel() !== vorher) gesehen(); });
+        observer.observe(root, { subtree: true, childList: true, attributes: true });
+      } else callback = v.requestVideoFrameCallback(frame);
+    });
+    // Playwright sendet die physische Taste erst, wenn der Beobachter eingerichtet ist.
+    window.__antwort.catch(() => {});
+  }, { kampf, i });
+  if (kampf) {
+    await guest.evaluate(() => {
+      for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { bubbles: true, cancelable: true, code: 'PadDown', key: 'PadDown' }));
+    });
+  } else await guest.keyboard.press('d');
+  return guest.evaluate(() => window.__antwort);
 }
 
 async function zaehler(page, host) {
@@ -125,10 +152,48 @@ async function zaehler(page, host) {
   }, host);
 }
 
+// Zusatzprobe nach der Lastphase: beide Lebenszeichen hinter derselben UI-Fracht abschicken.
+async function pingprobe(host) {
+  const laufzeiten = await host.evaluate(async () => {
+    const h = window.__nebel.ui.netHost;
+    const original = h.onGuestMsg;
+    const offen = new Map(), werte = [[], []];
+    h.onGuestMsg = function(m) {
+      if (m.t === 'pong' && offen.has(m.ts)) {
+        const [weg, start] = offen.get(m.ts);
+        werte[weg].push(performance.now() - start);
+        offen.delete(m.ts);
+      }
+      original.call(this, m);
+    };
+    try {
+      for (let i = 0; i < 16; i++) {
+        const ui = { ...h.lastUi, t: 'ui' };
+        for (let n = 0; n < 8; n++) h.send(ui);
+        for (const weg of i % 2 ? [0, 1] : [1, 0]) {
+          const start = performance.now(), ts = start + (weg + 1) / 100;
+          offen.set(ts, [weg, start]);
+          const senden = weg ? h.pingSend : h.send;
+          senden?.({ t: 'ping', ts });
+        }
+        await new Promise(resolve => setTimeout(resolve, 400));
+      }
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      return werte;
+    } finally { h.onGuestMsg = original; }
+  });
+  for (const [weg, werte] of laufzeiten.entries()) {
+    console.log('Ping hinter acht Kampfständen', weg ? 'separat' : 'geordnet', werte.length + '/16', 'Median/p90', quantil(werte, .5), quantil(werte, .9));
+  }
+}
+
 async function versuch(kampf) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
   try {
     await ctx.addInitScript(relay => {
+      window.addEventListener('keydown', e => {
+        if (e.code === 'KeyD' || e.code === 'PadDown') window.__startTaste = performance.now();
+      }, true);
       localStorage.nebelakten_turn_url = 'data:application/json,[]';
       if (relay) {
         localStorage.nebelakten_turn = JSON.stringify({ urls: 'turn:127.0.0.1:3479?transport=udp', username: 'nebel', credential: 'akten' });
@@ -139,7 +204,9 @@ async function versuch(kampf) {
     for (const page of [host, guest]) {
       await page.bringToFront();
       page.on('pageerror', e => console.error(e.message));
-      await page.goto(base.href, { waitUntil: 'domcontentloaded', timeout: 120000 });
+      const url = page === guest && process.env.NET_GAST_BASE ? new URL(process.env.NET_GAST_BASE) : base;
+      if (url.origin !== base.origin || url.searchParams.get('netlocal') !== '1') throw Error('Gast braucht denselben lokalen Treffpunkt');
+      await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 120000 });
       console.log('Spielseite geladen', await page.title());
       await page.waitForFunction(() => window.__nebel?.ui?.net && window.__nebel.ui.modal === 'title' && !window.__nebel.ui.booting, null, { timeout: 180000, polling: 250 }).catch(async error => {
         console.error(await page.evaluate(() => ({ text: document.body.innerText.slice(0, 500), modal: window.__nebel?.ui?.modal, boot: window.__nebel?.ui?.booting, net: !!window.__nebel?.ui?.net, fps: window.__nebel?.game?.loop?.actualFps }))); throw error;
@@ -148,19 +215,61 @@ async function versuch(kampf) {
     console.log('Titel geladen', kampf ? 'Kampf' : 'Welt');
     await host.bringToFront();
     await vorbereiten(host, kampf);
-    const bild = await standbild(host);
-    const code = await host.evaluate(async () => {
+    const bild = await standbild(host, kampf);
+    const code = await host.evaluate(async profil => {
       const { ui, game } = window.__nebel;
       window.__frames = 0;
       game.events.on('postrender', () => window.__frames++);
       const h = ui.netHost = ui.net.makeHost(() => {});
+      // Vor dem Capture-Haken registrieren: Der Marker muss ins gerade fertig gezeichnete Bild.
+      const probe = window.__marker = { aktiv: false, hell: false, tasten: 0 };
+      const empfange = h.onGuestMsg.bind(h);
+      h.onGuestMsg = m => {
+        if (m.t === 'k') probe.letzteTaste = [m.code, m.d, m.scope, h.inputScope()];
+        empfange(m);
+      };
+      const fire = h.fire.bind(h);
+      h.fire = step => {
+        if (probe.aktiv && step.type === 'keydown' && step.code === 'ArrowRight') {
+          probe.hell = !probe.hell;
+          probe.tasten++;
+        }
+        fire(step);
+      };
+      game.events.on('postrender', () => {
+        if (!probe.aktiv) return;
+        const gl = game.renderer.gl;
+        if (gl) {
+          const scissor = gl.isEnabled(gl.SCISSOR_TEST);
+          const box = gl.getParameter(gl.SCISSOR_BOX), farbe = gl.getParameter(gl.COLOR_CLEAR_VALUE);
+          const v = Number(probe.hell);
+          gl.enable(gl.SCISSOR_TEST); gl.scissor(0, game.canvas.height - 24, 24, 24);
+          gl.clearColor(v, v, v, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.clearColor(...farbe); gl.scissor(...box);
+          if (!scissor) gl.disable(gl.SCISSOR_TEST);
+        } else {
+          const ctx = game.canvas.getContext('2d');
+          ctx.save(); ctx.resetTransform(); ctx.globalAlpha = 1;
+          ctx.fillStyle = probe.hell ? '#fff' : '#000'; ctx.fillRect(0, 0, 24, 24); ctx.restore();
+        }
+      });
+      h.bildprofil = profil;
       await h.open(); return h.code;
-    });
-    await guest.evaluate(code => {
+    }, profil);
+    await guest.evaluate(({ code, profil }) => {
       const { ui } = window.__nebel;
-      (ui.netGuestConn = ui.net.makeGuest(() => {})).join(code);
-    }, code);
-    await guest.waitForFunction(() => document.querySelector('.net-video')?.readyState >= 2);
+      const g = ui.netGuestConn = ui.net.makeGuest(() => {});
+      g.standardPuffer = profil.standardPuffer;
+      g.join(code);
+    }, { code, profil });
+    await guest.waitForFunction(() => document.querySelector('.net-video')?.readyState >= 2, null, { polling: 100, timeout: 60000 }).catch(async error => {
+      for (const page of [host, guest]) console.error(await page.evaluate(async () => {
+        const { ui } = window.__nebel;
+        const net = ui.netHost ?? ui.netGuestConn;
+        return [net.status, net.pc?.iceConnectionState, net.pc?.connectionState, net.pc && [...(await net.pc.getStats()).values()].filter(r => ['candidate-pair','local-candidate','remote-candidate'].includes(r.type)).map(r => [r.type, r.state, r.candidateType])];
+      }));
+      throw error;
+    });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));
@@ -169,6 +278,7 @@ async function versuch(kampf) {
     await host.evaluate(kampf => {
       const { game, ui } = window.__nebel;
       game.scene.remove('messbild');
+      for (const key of window.__pausiert) game.scene.resume(key);
       if (kampf) {
         window.__bytes = [];
         const h = ui.netHost, send = h.send;
@@ -178,31 +288,28 @@ async function versuch(kampf) {
           return ok;
         };
       } else {
-        game.scene.add('messmarker', { create() {
-          const r = this.add.rectangle(0, 0, 24, 24, 0).setOrigin(0);
-          let hell = false;
-          window.addEventListener('keydown', e => {
-            if (e.fromGuest && e.code === 'ArrowRight') { window.__marken = (window.__marken ?? 0) + 1; hell = !hell; r.setFillStyle(hell ? 0xffffff : 0); }
-          }, true);
-        } }, true);
+        window.__marker.aktiv = true;
       }
     }, kampf);
     await guest.bringToFront();
     await host.evaluate(() => { const ui = window.__nebel.ui; if (ui.modal === 'pause') ui.close(); });
+    const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
+    await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope, { polling: 50 });
     await sleep(600);
     const lat = [];
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < proben; i++) {
       try { lat.push(await eingabe(guest, kampf, i)); } catch (error) {
-        console.error('Host', await host.evaluate(() => { const h = window.__nebel.ui.netHost; return [h.status, h.context(), h.inputScope(), h.lastUi?.scope, window.__frames, h.rawDown.size, window.__marken, document.hidden]; }));
+        console.error('Host', await host.evaluate(() => { const h = window.__nebel.ui.netHost; return [h.status, h.context(), h.inputScope(), h.lastUi?.scope, window.__frames, h.rawDown.size, window.__marker, document.hidden]; }));
         console.error('Gast', await guest.evaluate(() => { const g = window.__nebel.ui.netGuestConn; return [g.status, g.inputScope, g.video?.currentTime, document.hidden]; })); throw error;
       }
       await sleep(67 + i * 7 % 53);
     }
     console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90', quantil(lat, .5), quantil(lat, .9));
+    await host.evaluate(() => { window.__marker.aktiv = false; });
     const [a, b] = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
     if (a.relay !== relay || b.relay !== relay) throw Error('Unerwarteter ICE-Weg');
     if (kampf) await host.evaluate(() => { window.__bytes = []; });
-    const ende = Date.now() + 60000;
+    const ende = Date.now() + dauer;
     let i = 0;
     while (Date.now() < ende) {
       if (kampf) await eingabe(guest, true, i);
@@ -215,15 +322,24 @@ async function versuch(kampf) {
     const sec = (x.timestamp - a.timestamp) / 1000, gs = (y.timestamp - b.timestamp) / 1000;
     const rate = (x.bytesSent - a.bytesSent) * 8 / sec / 1e6;
     const bytes = kampf ? await host.evaluate(() => window.__bytes) : [];
+    if (kampf && process.env.NET_PINGPROBE === '1') await pingprobe(host);
+    if (process.env.NET_DIAG === '1') {
+      await guest.evaluate(() => { localStorage.nebelakten_netdiag = '1'; });
+      await guest.waitForFunction(() => /fps.*Mbit\/s/.test(document.querySelector('.net-quality')?.textContent));
+      console.log('Gastdiagnose', await guest.locator('.net-quality').textContent());
+    }
     return [kampf ? 'Kampf' : 'Welt', x.codec, x.frameWidth + '×' + x.frameHeight, ...[quantil(lat,.5), quantil(lat,.9), y.rtt, ...qual.flat(), rate, rate * .45, (x.hostFrames-a.hostFrames)/sec, (y.framesDecoded-b.framesDecoded)/gs, 1000*(y.jitterBufferDelay-b.jitterBufferDelay)/(y.jitterBufferEmittedCount-b.jitterBufferEmittedCount)].map(fmt), ...(kampf ? [quantil(bytes,.5),Math.max(...bytes),fmt(bytes.length/sec)] : ['–','–','–'])].join(' | ');
   } finally { await ctx.close(); }
 }
 
 try {
   const rows = [];
-  for (const kampf of [false, true]) rows.push(await versuch(kampf));
+  for (const kampf of [false, true]) {
+    if (process.env.NET_SZENE && process.env.NET_SZENE !== (kampf ? 'Kampf' : 'Welt')) continue;
+    rows.push(await versuch(kampf));
+  }
   const table = '\n## ' + (process.env.NET_LABEL ?? 'Messprobe') + ' · ' + (relay ? 'TURN' : 'direkt') +
-    '\n\n' + hostname() + ' · ' + cpus()[0].model + ' · Chromium ' + browser.version() + '\n\n' +
+    '\n\n' + hostname() + ' · ' + cpus()[0].model + ' · Chromium ' + browser.version() + (process.env.NET_CANVAS === '1' ? ' · Phaser Canvas' : ' · Phaser AUTO') + ' · ' + proben + ' Eingaben, ' + dauer / 1000 + ' s Last' + '\n\n' +
     '| Szene | Codec | Video | Taste Median ms | p90 ms | RTT ms | >24 2 s % | PSNR dB | >24 10 s % | PSNR dB | Mbit/s | GB/h | Host fps | Gast fps | Puffer ms | UI Median B | Max B | Updates/s |\n' +
     '|' + '---|'.repeat(18) + '\n' + rows.map(row => '| ' + row + ' |').join('\n') + '\n';
   await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
