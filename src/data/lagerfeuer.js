@@ -27,7 +27,7 @@ export const BEGLEITER = {
   cw_crayford: { kurz: ['Klammer', 'Klammer'], getroffen: (s) => s.flags.has('k4_arrived') || s.flags.has('kapitel4_done') },
   cw_ida_bellcross: { kurz: ['Ida', 'Ida'], da: (s) => s.flags.has('k4s_ida') && !s.flags.has('cwa_ida_fort') },
   bh_bellweather: { kurz: ['Frost', 'Frost'], getroffen: (s) => s.flags.has('bha_akt1_done') || s.flags.has('kapitel5_done') },
-  bh_orla_fencrest: { kurz: ['Orla', 'Orla'], da: (s) => s.flags.has('bha_akt3_done') },
+  bh_orla_fencrest: { kurz: ['Orla', 'Orla'], da: (s) => s.flags.has('bha_akt3_done') && !s.flags.has('bha_end_schmerzlos') },
   vmn_tam_verrin: { kurz: ['Tam', 'Tam'], da: (s) => s.flags.has('k6_tam_weg') },
 };
 

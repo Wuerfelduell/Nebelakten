@@ -396,7 +396,7 @@
      ]
     },
     "target": {
-     "map": "bh_wurzelkranz",
+     "map": "bh_labor",
      "id": "bh_crowther",
      "label": "Der Preis einer leeren Kiste"
     }
@@ -435,7 +435,7 @@
      ]
     },
     "target": {
-     "map": "bh_wurzelkranz",
+     "map": "bh_labor",
      "id": "bh_crowther",
      "label": "Der Preis einer leeren Kiste"
     }
@@ -448,7 +448,7 @@
      ]
     },
     "target": {
-     "map": "bh_wurzelkranz",
+     "map": "bh_labor",
      "id": "bh_crowther",
      "label": "Der Preis einer leeren Kiste"
     }
