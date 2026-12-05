@@ -6,6 +6,7 @@
   "description": "2D-Pixel-Mystery im viktorianisch-okkulten Nebel. Läuft im Browser.",
   "scripts": {
     "dev": "vite",
+    "trailer": "node tools/trailer/aufnahme.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
