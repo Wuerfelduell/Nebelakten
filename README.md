@@ -53,7 +53,7 @@ Heimkehr ab Sequenz 3).
   je von Sequenz 9 bis 1. Formel kaufen oder finden, Zutaten sammeln, am Braukessel brauen, trinken und den Trank
   durch pfadgerechtes Handeln **verdauen**. Ab Sequenz 6 wird das Verdauen je Stufe deutlich langsamer.
   Sequenz 4 (Halbgott) und 2 (Engel) sind die großen Sprünge, mit Ritualen und einem Schwellenwächter als Boss.
-  Ab Sequenz 4 gibt es die **mythische Gestalt**. Zu viel **Unruhe** führt zum Kontrollverlust und korrumpiert
+  Ab Sequenz 4 gibt es die **Pfadgestalt**. Zu viel **Unruhe** führt zum Kontrollverlust und korrumpiert
   die Ausrüstung (nie Game Over).
 - **Kampf:** rundenbasiert mit Timing. Im goldenen Bereich zuschlagen, beim gegnerischen Ring ausweichen oder
   parieren, Aufladeschläge, Flächenangriffe, Gruppen von bis zu drei Gegnern. Konzentration bezahlt
@@ -78,12 +78,12 @@ Heimkehr ab Sequenz 3).
 |---|---|
 | `WASD` (allein auch Pfeiltasten) | laufen |
 | `E` | untersuchen, sprechen, weiter |
-| `Q` | Geistsicht (Aura um Beyonder, verborgene Spuren; kostet Nerven) |
+| `Q` | Geistsicht (Aura um Pfadgänger, verborgene Spuren; kostet Nerven) |
 | `J` / `Tab` | Notizbuch (`V` verknüpfen, `A` Auto-Verknüpfen) |
 | `I` | Inventar |
 | `P` | Pfad: Sequenz, Verdauung, Unruhe, Fähigkeiten, Formeln |
 | `1`–`9` | Welt-Fähigkeiten aus der Schnellleiste; im Dialog Antwort wählen |
-| `0` | mythische Gestalt (ab Sequenz 4) |
+| `0` | Pfadgestalt (ab Sequenz 4) |
 | `R` | Ausrüstungs-Set wechseln |
 | `G` / `V` | in Fenstern Spieler wechseln / verknüpfen bzw. verkaufen |
 | `M` | auf der Stadtkarte: eigene Markierung setzen |
@@ -101,7 +101,7 @@ Heimkehr ab Sequenz 3).
 | `I`, dann `G` / Gamepad `Y` | eigenes Inventar |
 | Ziffernblock `1`–`9` | Welt-Fähigkeiten |
 | Ziffernblock `0` / Gamepad `B` | Geistsicht |
-| Ziffernblock `,` | mythische Gestalt |
+| Ziffernblock `,` | Pfadgestalt |
 | Ziffernblock `+` | Ausrüstungs-Set |
 | Kampf: `Enter` | Takt |
 | Kampf: `←` / `→` (Gamepad `X` / `B`) | ausweichen / parieren |
@@ -258,7 +258,7 @@ Honest per-feature status (German): [docs/FEATURES.md](docs/FEATURES.md). Store 
   wrong, the police too. Link two facts into a conclusion in the notebook; good case endings need solid conclusions.
 - **Paths and Sequences:** ten paths (Lantern, Thread, Mask, Echo, Cauldron, Iron, Key, Scales, Moor, Clock). Find a
   formula, gather ingredients, brew, drink, and digest the potion by acting in line with your path. Rituals and a
-  threshold guardian guard the big steps; from Sequence 4 you gain a mythic form that changes with Sequences 3, 2
+  threshold guardian guard the big steps; from Sequence 4 you gain a Path Form that changes with Sequences 3, 2
   and 1. Too much unrest leads to loss of control, never to game over.
 - **Combat:** turn-based with timing: strike in the golden zone, dodge or parry the enemy ring, charged attacks,
   groups of up to three, elites and multi-phase bosses. Four difficulty levels.

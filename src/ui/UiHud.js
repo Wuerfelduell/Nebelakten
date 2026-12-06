@@ -325,7 +325,7 @@ export class UiHud {
   }
 
   /**
-   * Mythische Gestalt als letzter Platz der Leiste (Seb): Taste 0, Spieler 2 Ziffernblock-Komma oder am Gamepad per LB/RB wählen.
+   * Pfadgestalt als letzter Platz der Leiste (Seb): Taste 0, Spieler 2 Ziffernblock-Komma oder am Gamepad per LB/RB wählen.
    * Nur sobald die Gestalt freigeschaltet ist und solange sie im Pfad-Tab nicht aus der Leiste genommen wurde. Sonst null.
    */
   formSlot(n) {
@@ -334,7 +334,7 @@ export class UiHud {
       const s = this.state;
       if (!s.formUnlocked?.() || s.skillHiddenInCombat(FORM_BAR_ID)) return null;
       const active = s.formActive();
-      return { active, block: active ? null : s.formBlock(), name: s.formDef()?.name ?? 'Mythische Gestalt', pid: s.pathway?.id, seq: s.pathway?.seq };
+      return { active, block: active ? null : s.formBlock(), name: s.formDef()?.name ?? 'Pfadgestalt', pid: s.pathway?.id, seq: s.pathway?.seq };
     }, n);
   }
 
@@ -428,16 +428,16 @@ export class UiHud {
     return r;
   }
 
-  /** Mythische Gestalt über die Schnellleiste annehmen oder ablegen. */
+  /** Pfadgestalt über die Schnellleiste annehmen oder ablegen. */
   useFormSlot(n, who = n === 2 ? 'Spieler 2: ' : '') {
     if (!this.formSlot(n)) {
       if (n === 2 && !this.state.hasP2()) return null;
-      const why = this.asQuiet(() => (this.state.formUnlocked?.() ? 'Die mythische Gestalt ist aus der Schnellleiste genommen (Pfad-Tab).' : this.state.formBlock?.()), n);
+      const why = this.asQuiet(() => (this.state.formUnlocked?.() ? 'Die Pfadgestalt ist aus der Schnellleiste genommen (Pfad-Tab).' : this.state.formBlock?.()), n);
       if (why) this.toast(`${who}${why}`, 'warn');
       return null;
     }
     const r = this.as(() => this.state.toggleForm(), n);
-    this.toast(`${who}${r.ok ? (r.active ? 'Mythische Gestalt angenommen.' : 'Mythische Gestalt abgelegt.') : r.text}`, r.ok ? 'good' : 'warn');
+    this.toast(`${who}${r.ok ? (r.active ? 'Pfadgestalt angenommen.' : 'Pfadgestalt abgelegt.') : r.text}`, r.ok ? 'good' : 'warn');
     this.updateTalentBar();
     return r;
   }

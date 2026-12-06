@@ -1,4 +1,4 @@
-// Wexmoor: Gestellt von den Grauspähern darf man kämpfen, aber die Streife besteht aus Beyondern (min_seq 4).
+// Wexmoor: Gestellt von den Grauspähern darf man kämpfen, aber die Streife besteht aus Pfadgängern (min_seq 4).
 // Seb (2026-11-11): Wer kein Halbgott ist, verliert, auch zu zweit; sonst wären sie keine Gefahr.
 // Seb (2026-11-12): aber nicht erzwungen (kein Schadensdeckel, keine Schranke): voller Schaden kommt an, dafür haben
 // sie brutal viel Leben und schlagen Nicht-Halbgötter in zwei Treffern um. Verlieren heißt Zelle.

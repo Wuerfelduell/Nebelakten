@@ -207,8 +207,8 @@ export const formStageKeys = (pid, seq, kind = 'map') => {
   }).filter(Boolean);
 };
 /**
- * Mythische Gestalt (Seb, 2026-11-11): ab Sequenz 4 und 50 % Verdauung kann man die wahre Gestalt des Pfades
- * annehmen. Nicht-Beyonder (Menschen ohne Pfad) und Monster, die deutlich unter der eigenen Stufe liegen,
+ * Pfadgestalt (Seb, 2026-11-11): ab Sequenz 4 und 50 % Verdauung kann man die wahre Gestalt des Pfades
+ * annehmen. Nicht-Pfadgänger (Menschen ohne Pfad) und Monster, die deutlich unter der eigenen Stufe liegen,
  * brechen beim bloßen Anblick zusammen (kein Kampf, aber Sieg mit Beute und Verdauung). Die Gestalt zehrt an
  * Nerven und Unruhe und fällt ab, wenn die Nerven ausgehen. Bosse, höhere Wesen (min_seq) und Übungskämpfe bleiben.
  */
@@ -223,8 +223,8 @@ export const FORM_MAX_UNRUHE = 15;
 export const FORM_MIN_NERVES = 15;
 /** Im Kampf (Seb 2026-11-17: Gestalt soll stark spürbar sein): gegen alles, was nicht vor ihr umfällt, kämpft man in der Gestalt härter. */
 export const FORM_KAMPF = [
-  { key: 'dmg_mult', value: 1.3, text: 'Mythische Gestalt: +30 % Schaden.' },
-  { key: 'damage_taken', value: 0.8, text: 'Mythische Gestalt: 20 % weniger Schaden.' },
+  { key: 'dmg_mult', value: 1.3, text: 'Pfadgestalt: +30 % Schaden.' },
+  { key: 'damage_taken', value: 0.8, text: 'Pfadgestalt: 20 % weniger Schaden.' },
 ];
 /** Seb 2026-11-18: ab Seq 4 mit halb verdautem Trank (gleiche Schwelle wie die stärkere Aura) wirken die Fähigkeiten dauerhaft stärker, auch ohne Gestalt. */
 export const FORM_REIFE = [{ key: 'dmg_mult', value: 1.1, text: 'Halb verdaut: Fähigkeiten +10 %.' }];
@@ -252,13 +252,13 @@ export const ASCENSION_TEXT = {
     outro: 'Deine Schritte lassen den Nebel zur Seite weichen. Was dich trifft, trifft kaum noch. Und doch: Die Stimmen, die mit jedem Trank lauter wurden, sind jetzt ein Chor. Halte deinen Grundsatz fest. Er ist das Einzige, was zwischen dir und dem Kontrollverlust steht.',
   },
   1: {
-    title: 'König der Engel', // Seb 02.12.2026
+    title: 'Erzengel', // Seb 02.12.2026
     intro: 'Die Welt reißt. Nicht um dich herum, sondern an dir entlang, wie Stoff an einer Naht. Für einen langen Augenblick ist da kein Himmel, kein Boden, kein Nebel, nur dein Grundsatz, so groß, dass er die Stadt verdeckt. Irgendwo schreien Menschen, weil sie dich gesehen haben. Dann setzt der Herzschlag wieder ein, und er ist nicht mehr deiner allein.',
-    rank: 'Man nennt diese Stufe König der Engel. Engel beugen das Knie vor dir. Über dir gibt es nur noch das, was keinen Namen hat.',
+    rank: 'Man nennt diese Stufe Erzengel. Engel beugen das Knie vor dir. Über dir gibt es nur noch das, was keinen Namen hat.',
     outro: 'Wo du gehst, verändert sich die Welt ein kleines Stück und vergisst, dass sie je anders war. Nichts kann dich mehr brechen, außer der Stille zwischen zwei Gedanken. Dort wartet der Kontrollverlust. Er ist geduldig. Du musst es auch sein.',
   },
 };
-/** Aufstiegs-Szene: jede Stufe wird brutaler (Seb 2026-11-26). Stufe 1 = Halbgott … 4 = Engelskönig, Dauer der Szene in ms. */
+/** Aufstiegs-Szene: jede Stufe wird brutaler (Seb 2026-11-26). Stufe 1 = Halbgott … 4 = Erzengel, Dauer der Szene in ms. */
 export const ASCENSION_STUFE = { 4: 1, 3: 2, 2: 3, 1: 4 };
 export const ASCENSION_DAUER = { 1: 4300, 2: 5600, 3: 7000, 4: 9000 };
 export const UNRUHE_MAX = 100;
@@ -777,7 +777,7 @@ export const pathwayMethods = {
     const block = rit && this.seq5DrinkBlock?.(p.id, it.seq);
     if (block) return { ok: false, reason: block, ritual: true };
     const missing = (100 - p.digestion) / 100;
-    const risk = Math.min(0.95, 0.03 + missing * 0.85 + this.unruhe / 250 + (it.rest ? REST_RISIKO : 0)); // Beyonder-Rest: Trank aus einem Rest schlägt öfter fehl
+    const risk = Math.min(0.95, 0.03 + missing * 0.85 + this.unruhe / 250 + (it.rest ? REST_RISIKO : 0)); // Pfadgänger-Rest: Trank aus einem Rest schlägt öfter fehl
     return { ok: true, risk, ...(it.rest ? { rest: true } : {}) };
   },
 
@@ -818,13 +818,13 @@ export const pathwayMethods = {
     const asc = ASCENSION_TEXT[it.seq];
     const cp = asc ? this.hgDrinkText(it.pathway, it.seq) : null; // Paket CP: eigener Trinktext je Pfad und Stufe
     const wText = vorher && vorher.id !== it.pathway ? `Du verlässt den ${this.pathwayDef(vorher.id).name}. Was du bis Sequenz ${WECHSEL_SEQ} warst, bleibt in dir, deine alten Gaben auch. Von hier an wächst du auf dem ${pd.name} weiter.\n\n` : '';
-    const formHint = it.seq === FORM_SEQ ? `\n\nAb ${FORM_MIN_DIGEST} % Verdauung kannst du im Pfad-Tab deine mythische Gestalt annehmen. Menschen ohne Pfad und schwächere Wesen brechen vor ihr zusammen.` : '';
+    const formHint = it.seq === FORM_SEQ ? `\n\nAb ${FORM_MIN_DIGEST} % Verdauung kannst du im Pfad-Tab deine Pfadgestalt annehmen. Menschen ohne Pfad und schwächere Wesen brechen vor ihr zusammen.` : '';
     const text = wText + (cp
       ? `${cp.trinken}\n\nDu bist jetzt Sequenz ${it.seq}: ${sd.name}. ${asc.rank}\n\n${sd.desc}\n\n${asc.outro}\n\n${gains}${formHint}`
       : first
       ? `Du trinkst. Es schmeckt nach Nebel und Kupfer. Dann wird die Welt für einen Herzschlag zu laut, zu hell, zu nah.\n\nDu bist jetzt Sequenz 9 des ${pd.name.replace('Pfad', 'Pfads')}: ${sd.name}.\n\n${sd.desc}\n\n${gains}\n\nGrundsatz: „${pd.principle}“ Handle danach, um den Trank zu verdauen.`
       : asc
-        ? `${asc.intro}\n\nDu bist jetzt Sequenz ${it.seq}: ${sd.name}. ${asc.rank}\n\n${sd.desc}\n\n${asc.outro}\n\n${gains}${it.seq === FORM_SEQ ? `\n\nAb ${FORM_MIN_DIGEST} % Verdauung kannst du im Pfad-Tab deine mythische Gestalt annehmen. Menschen ohne Pfad und schwächere Wesen brechen vor ihr zusammen.` : ''}`
+        ? `${asc.intro}\n\nDu bist jetzt Sequenz ${it.seq}: ${sd.name}. ${asc.rank}\n\n${sd.desc}\n\n${asc.outro}\n\n${gains}${it.seq === FORM_SEQ ? `\n\nAb ${FORM_MIN_DIGEST} % Verdauung kannst du im Pfad-Tab deine Pfadgestalt annehmen. Menschen ohne Pfad und schwächere Wesen brechen vor ihr zusammen.` : ''}`
         : `Der Trank schlägt ein wie ein Blitz. Als er abklingt, bist du jemand anderes. Ein bisschen.\n\nDu bist jetzt Sequenz ${sd ? it.seq : ''}: ${sd.name}.\n\n${sd.desc}\n\n${gains}`);
     this.emit('unruhe', this.unruhe);
     this.emit('ascend', { pathway: it.pathway, seq: it.seq, player: this.acting ?? 1, ascension: asc ? { ...asc, seq: it.seq, color: pd.color, stufe: ASCENSION_STUFE[it.seq], dauer: ASCENSION_DAUER[ASCENSION_STUFE[it.seq]] } : null });
@@ -1017,7 +1017,7 @@ export const pathwayMethods = {
       const f = this.item(fid);
       const ingredients = Object.entries(f.ingredients).map(([id, need]) => ({ id, need, have: this.itemCount(id), name: this.item(id).name }));
       const ready = ingredients.every((i) => i.have >= i.need);
-      // Beyonder-Rest: ersetzt die Hauptzutat (erste Zutat), der Trank schlägt dann öfter fehl
+      // Pfadgänger-Rest: ersetzt die Hauptzutat (erste Zutat), der Trank schlägt dann öfter fehl
       const rid = restId(f.pathway, f.seq);
       const main = hauptzutat(f);
       const rest = this.item(rid) && this.itemCount(rid) > 0 ? { id: rid, have: this.itemCount(rid), name: this.item(rid).name, replaces: main } : null;
@@ -1026,7 +1026,7 @@ export const pathwayMethods = {
     }).sort((a, b) => b.seq - a.seq);
   },
 
-  /** Braut eine Formel. Fehlt die Hauptzutat, aber ein passender Beyonder-Rest ist da, nimmt der Kessel den Rest (oder auf Wunsch: useRest). */
+  /** Braut eine Formel. Fehlt die Hauptzutat, aber ein passender Pfadgänger-Rest ist da, nimmt der Kessel den Rest (oder auf Wunsch: useRest). */
   brew(formulaId, { useRest = false } = {}) {
     const r = this.recipes().find((x) => x.formula === formulaId);
     if (!r) return { ok: false, text: 'Dafür fehlt dir die Formel.' };
@@ -1181,7 +1181,7 @@ export const pathwayMethods = {
     return t;
   },
 
-  // --- Mythische Gestalt (ab Sequenz 4) --------------------------------------------------------
+  // --- Pfadgestalt (ab Sequenz 4) --------------------------------------------------------
   /** Hat man die Gestalt überhaupt schon (Sequenz 4 mit halb verdautem Trank, oder tiefer)? */
   formUnlocked() {
     const p = this.pathway;
@@ -1238,7 +1238,7 @@ export const pathwayMethods = {
     return null;
   },
 
-  /** Nimmt die mythische Gestalt an oder legt sie ab. Ergebnis: { ok, text, active } */
+  /** Nimmt die Pfadgestalt an oder legt sie ab. Ergebnis: { ok, text, active } */
   toggleForm() {
     const p = this.pathway;
     const form = this.formDef();
@@ -1320,7 +1320,7 @@ export const pathwayMethods = {
     // Seb 2026-11-27: Heimkehrer ab Seq 3 in Kettlegate, Wexmoor, Dunscar: gewöhnliche Gegner dort fallen ohne Kampf (core/Heimkehr.js)
     if (this.heimkehrHier?.()) return true;
     if (!p?.form) return false;
-    if (!enc.occult) return true; // Nicht-Beyonder: Menschen, die dir nichts entgegenzusetzen haben
+    if (!enc.occult) return true; // Nicht-Pfadgänger: Menschen, die dir nichts entgegenzusetzen haben
     return encounterSeq(enc, this.content) - p.seq >= FORM_MARGIN;
   },
 

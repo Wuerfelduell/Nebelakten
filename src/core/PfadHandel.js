@@ -1,4 +1,4 @@
-// Pfad-Beyonder in Wexmoor (Seb, 2026-11-12; Daten in data/pfadHandel.js): Die Einzelgänger helfen bei den
+// Pfadgänger in Wexmoor (Seb, 2026-11-12; Daten in data/pfadHandel.js): Die Einzelgänger helfen bei den
 // Kernzutaten für Sequenz 5 und 4 mit Wucher, Gefallen, Aufgaben oder Hinweisen. Hier steht, was die Daten nicht können:
 // Schritte mit Frist (Laternen in einer Nacht, Schleusenräder in drei Minuten), Kampfserien ohne Heilung, Kämpfe mit
 // Sonderregeln (keine Heilung, kein Ausweichen, Taubheit, Moorwasser), Hinweis-Beute und die Seq-4-Formel als seltene

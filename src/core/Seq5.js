@@ -7,9 +7,9 @@
 //               erscheint und muss mit einer Leuchtfähigkeit (holy) als Todesstoß fallen.
 // - faden:      zehn lila Spinnfäden sammeln (okkulte Wesen tragen sie, solange man sucht), sich einwickeln (Kokon:
 //               man läuft wie überladen), unter 20 % Leben und Nerven die Spinne aus dem Kokon locken und besiegen.
-// - maske:      einen Beyonder besiegen und sein Gesicht nehmen; dann zwei andere Beyonder im Gespräch überzeugen (je zwei
+// - maske:      einen Pfadgänger besiegen und sein Gesicht nehmen; dann zwei andere Pfadgänger im Gespräch überzeugen (je zwei
 //               Fragen zum Steckbrief). Eine falsche Antwort: −20 % und dauerhaftes Misstrauen bei allen Angesprochenen.
-// - echo:       einen Beyonder unter 10 % Leben bringen, verschonen und „Stimme rauben“ (Kampfmenü); die Zutaten gehen dabei drauf.
+// - echo:       einen Pfadgänger unter 10 % Leben bringen, verschonen und „Stimme rauben“ (Kampfmenü); die Zutaten gehen dabei drauf.
 // - kessel:     einen eigenen Sud erfinden (core/Sude.js), trinken, und das Ritual samt Trank vollziehen, solange die Wirkung hält.
 // - eisen:      fünf Gegner in höchstens zwölf Runden zusammen, nie über 40 % Leben, keinerlei Heilung.
 // - schluessel: mit Schillingbonus am Leib (Kleidung oder Artefakt) in einem einzigen Kampf 50 Schilling stehlen und gewinnen.
@@ -28,7 +28,7 @@ export const LATERNEN = 10;
 export const LAMPENOEL = 'lampenoel';
 export const KOKON_FAEDEN = 10;
 export const KOKON_PCT = 0.2;
-export const MASKE_PRUEFUNGEN = 2; // so viele Beyonder müssen überzeugt werden (Seb: zwei statt drei)
+export const MASKE_PRUEFUNGEN = 2; // so viele Pfadgänger müssen überzeugt werden (Seb: zwei statt drei)
 export const MASKE_FRAGEN = 2;
 export const MISSTRAUEN = -3;
 export const SUD_MIN_SEC = 10;
@@ -39,9 +39,9 @@ export const UHR = { rounds: 3, waitMs: 20000 };
 export const UHREN = ['taschenuhr', UHR_ITEM, 'sq_fristpendel'];
 export const TRIAL_NAMES = { laterne: 'Die Laternenbestie', faden: 'Der violette Kokon', maske: 'Die gestohlene Identität', echo: 'Die geraubte Stimme', kessel: 'Die eigene Schöpfung', eisen: 'Die Kampfprüfung', schluessel: 'Der große Diebstahl', waage: 'Das Gleichgewicht des Handels', moor: 'Der Namenlose', uhr: 'Der Rhythmus der Zeit' };
 
-/** Beyonder unter den Figuren: Zirkelmitglieder, Einzelgänger und ein paar Bekannte vom Nachtmarkt. */
+/** Pfadgänger unter den Figuren: Zirkelmitglieder, Einzelgänger und ein paar Bekannte vom Nachtmarkt. */
 export const BEYONDER_NPCS = new Set(['sabeth', 'kittering', 'nell', 'schleierbote']);
-/** Beyonder unter den Gegnern: okkulte Menschen (Sektenhände und -häupter, Einzelgänger, die Bosse der Fälle). */
+/** Pfadgänger unter den Gegnern: okkulte Menschen (Sektenhände und -häupter, Einzelgänger, die Bosse der Fälle). */
 export function isBeyonderFoe(id, enc) {
   if (!enc || enc.practice || enc.mirror) return false;
   if (enc.beyonder !== undefined) return !!enc.beyonder;
@@ -87,7 +87,7 @@ export const seq5Methods = {
     return TRIAL_NAMES[kind] ?? 'Die Prüfung';
   },
 
-  /** Wer unter den Figuren ein Beyonder ist (für Maske und Moor). */
+  /** Wer unter den Figuren ein Pfadgänger ist (für Maske und Moor). */
   isBeyonderNpc(id) {
     if (!id || !this.content.npcs?.[id]) return false;
     if (BEYONDER_NPCS.has(id) || this.loner?.(id)) return true;
@@ -95,7 +95,7 @@ export const seq5Methods = {
   },
 
   /**
-   * Pfad einer Beyonder-Figur (Seb 2026-11-27: erst im Gespräch zu erfahren). Einzelgänger haben ihn in den Daten,
+   * Pfad einer Pfadgänger-Figur (Seb 2026-11-27: erst im Gespräch zu erfahren). Einzelgänger haben ihn in den Daten,
    * Zirkelmitglieder, die nur Formeln eines Pfades führen, folgen diesem; sonst fest aus der Kennung gewürfelt.
    */
   npcPfad(id) {
@@ -162,8 +162,8 @@ export const seq5Methods = {
     const sec = (ms) => Math.ceil(ms / 1000);
     if (k === 'laterne') return [{ text: `Zehn Laternen in einem Monstergebiet entzündet (${Math.min(LATERNEN, st.lanterns ?? 0)}/${LATERNEN}, je ein Lampenöl)`, done: !!st.done || (st.lanterns ?? 0) >= LATERNEN }, { text: 'Die Laternenbestie mit einer Leuchtfähigkeit als Todesstoß besiegt', done: !!st.done }];
     if (k === 'faden') return [{ text: `In den Kokon aus zehn lila Spinnfäden gewickelt (${Math.min(KOKON_FAEDEN, this.itemCount(SPINNENFADEN))}/${KOKON_FAEDEN} dabei)`, done: !!st.kokon || !!st.done }, { text: 'Eingewickelt, unter 20 % Leben und Nerven, eine Spinne besiegt', done: !!st.done }];
-    if (k === 'maske') return [{ text: st.identity ? `Gesicht genommen: ${st.identity.name}` : 'Einen Beyonder besiegt und sein Gesicht genommen', done: !!st.identity || this.seq5IsDone(k) }, { text: `${MASKE_PRUEFUNGEN} andere Beyonder überzeugt, diese Person zu sein (${Math.min(MASKE_PRUEFUNGEN, st.convinced?.length ?? 0)}/${MASKE_PRUEFUNGEN})`, done: this.seq5IsDone(k) }];
-    if (k === 'echo') return [{ text: st.done ? `Stimme geraubt: ${st.voiceOf}` : 'Einen Beyonder unter 10 % Leben gebracht, verschont und seine Stimme geraubt (Kampfmenü)', done: !!st.done }];
+    if (k === 'maske') return [{ text: st.identity ? `Gesicht genommen: ${st.identity.name}` : 'Einen Pfadgänger besiegt und sein Gesicht genommen', done: !!st.identity || this.seq5IsDone(k) }, { text: `${MASKE_PRUEFUNGEN} andere Pfadgänger überzeugt, diese Person zu sein (${Math.min(MASKE_PRUEFUNGEN, st.convinced?.length ?? 0)}/${MASKE_PRUEFUNGEN})`, done: this.seq5IsDone(k) }];
+    if (k === 'echo') return [{ text: st.done ? `Stimme geraubt: ${st.voiceOf}` : 'Einen Pfadgänger unter 10 % Leben gebracht, verschont und seine Stimme geraubt (Kampfmenü)', done: !!st.done }];
     if (k === 'kessel') {
       const buff = this.activeSudBuff?.();
       return [{ text: 'Einen eigenen Sud erfunden (am Braukessel ohne Formel, bis zu drei Zutaten ins leere Gefäß)', done: (this.sudeBekannt?.length ?? 0) > 0 }, { text: buff ? `Die Wirkung deines Suds hält noch ${buff.remainingText}` : `Einen Sud mit Wirkung (mindestens ${SUD_MIN_SEC} s) getrunken, dessen Wirkung gerade anhält`, done: !!buff }];
@@ -189,13 +189,13 @@ export const seq5Methods = {
     return {
       laterne: 'Geh in ein Monstergebiet und entzünde dort zehn Laternen (Pfad-Tab, je ein Lampenöl). Die Bestie ist so stark wie du; ihr letzter Treffer muss eine Leuchtfähigkeit sein.',
       faden: 'Lila Spinnenfäden tragen okkulte Wesen in sich, solange du den Kokon suchst (und Fadenspinnen immer). Eingewickelt läufst du wie überladen. Lass dich unter 20 % Leben und Nerven fallen, dann lock die Spinne.',
-      maske: 'Beyonder unter den Gegnern: Sektenhände und -häupter, Einzelgänger, die Köpfe der Fälle. Beyonder unter den Figuren: Zirkelmitglieder, Einzelgänger, Sabeth, Kittering, Nell. Im Gespräch: „Als … auftreten“. Zwei Fragen je Gespräch, eine falsche Antwort und alle Angesprochenen misstrauen dir für immer.',
-      echo: 'Beyonder unter den Gegnern: Sektenhände und -häupter, Einzelgänger, die Köpfe der Fälle. Bring einen unter 10 % Leben, dann steht „Stimme rauben“ im Kampfmenü. Die Zutaten gehen in dem Moment drauf.',
+      maske: 'Pfadgänger unter den Gegnern: Sektenhände und -häupter, Einzelgänger, die Köpfe der Fälle. Pfadgänger unter den Figuren: Zirkelmitglieder, Einzelgänger, Sabeth, Kittering, Nell. Im Gespräch: „Als … auftreten“. Zwei Fragen je Gespräch, eine falsche Antwort und alle Angesprochenen misstrauen dir für immer.',
+      echo: 'Pfadgänger unter den Gegnern: Sektenhände und -häupter, Einzelgänger, die Köpfe der Fälle. Bring einen unter 10 % Leben, dann steht „Stimme rauben“ im Kampfmenü. Die Zutaten gehen in dem Moment drauf.',
       kessel: 'Am Braukessel (ohne Formel): bis zu drei Zutaten und ein leeres Gefäß. Trink deinen Sud und vollzieh Ritual und Trank, solange die Wirkung läuft. Läuft sie vorher ab, ist das Ritual verfallen.',
       eisen: 'Beginne die Prüfung erst unter 40 % Leben. Dann fünf Siege in zusammen zwölf Runden, ohne Verband, Tonikum, Heilfertigkeit oder Trank. Verlieren oder fliehen heißt scheitern.',
       schluessel: 'Trag etwas mit Schillingbonus (Maskenballhut, Knochenwürfel, Wachshand, Pfandmarke, Spiegelmünze …). Setz den Diebstahl an; im nächsten Kampf gegen Menschen mit Börsenschnitt oder Griff in die Tasche 50 Schilling nehmen und gewinnen.',
       waage: 'Beginne die Handelsprobe mit 3000 Schilling. Auf der nächsten Runde eines Treffens: genau drei Lose ersteigern, genau drei Dinge verkaufen (Gesuche erfüllen, eigene Lose), nichts kaufen, was du verkaufst. Ein viertes Geschäft oder die Runde ohne drei und drei: gescheitert.',
-      moor: 'Sprich einen Bürger (keinen Beyonder) mit leerem Gefäß in der Tasche an: „Eine Erinnerung nehmen …“. Er bietet drei an. Nimm nie die seiner Herkunft. Dazu Atemglas, Spindelknochen, zwei Geisteressenzen und Grabmoos.',
+      moor: 'Sprich einen Bürger (keinen Pfadgänger) mit leerem Gefäß in der Tasche an: „Eine Erinnerung nehmen …“. Er bietet drei an. Nimm nie die seiner Herkunft. Dazu Atemglas, Spindelknochen, zwei Geisteressenzen und Grabmoos.',
       uhr: 'Eine Uhr in der Tasche (die gravierte aus dem Fall, eine einfache von Crane, Maud Keel oder der Trödlerin, das Fristpendel). Prüfung beginnen, einen Gegner in höchstens drei Runden, 20 Sekunden warten, noch einen, 20 Sekunden warten, dann Ritual und Trank.',
     }[kind] ?? '';
   },
@@ -303,7 +303,7 @@ export const seq5Methods = {
     return this.pathway?.seq5?.identity ?? null;
   },
 
-  /** Nach einem Sieg über einen Beyonder (aus Combat.finish): das Gesicht nehmen. */
+  /** Nach einem Sieg über einen Pfadgänger (aus Combat.finish): das Gesicht nehmen. */
   seq5TakeIdentity(encId) {
     const enc = this.content.encounters[encId];
     const st = this.seq5();
@@ -316,7 +316,7 @@ export const seq5Methods = {
     st.asked = [];
     this.sfx('s5_gesicht_nehmen');
     this.emit('changed');
-    return `Du beugst dich über die besiegte Gestalt (${enc.name}) und nimmst, was die Maske nehmen kann: die Züge, den Gang, den Namen. Steckbrief im Pfad-Tab: ${this.content.pathways[pathway].name}, aus ${CITY_NAMES[city] ?? city}, ${st.identity.mark}. Überzeuge ${MASKE_PRUEFUNGEN} andere Beyonder, dass du diese Person bist.`;
+    return `Du beugst dich über die besiegte Gestalt (${enc.name}) und nimmst, was die Maske nehmen kann: die Züge, den Gang, den Namen. Steckbrief im Pfad-Tab: ${this.content.pathways[pathway].name}, aus ${CITY_NAMES[city] ?? city}, ${st.identity.mark}. Überzeuge ${MASKE_PRUEFUNGEN} andere Pfadgänger, dass du diese Person bist.`;
   },
 
   identityText() {
@@ -370,9 +370,9 @@ export const seq5Methods = {
     st.asked = [...new Set([...(st.asked ?? []), quiz.npc])];
     st.convinced = [...new Set([...(st.convinced ?? []), quiz.npc])];
     this.act('dialogue');
-    if (this.seq5IsDone('maske')) return this.seq5Pass('maske', `${npc} nickt. Du bist, wer du vorgibst zu sein, zumindest für ${MASKE_PRUEFUNGEN} Beyonder.`);
+    if (this.seq5IsDone('maske')) return this.seq5Pass('maske', `${npc} nickt. Du bist, wer du vorgibst zu sein, zumindest für ${MASKE_PRUEFUNGEN} Pfadgänger.`);
     this.emit('changed');
-    return { ok: true, passed: true, text: `${npc} nickt langsam. Noch ${MASKE_PRUEFUNGEN - st.convinced.length} ${MASKE_PRUEFUNGEN - st.convinced.length === 1 ? 'Beyonder' : 'Beyonder'} fehlt.` };
+    return { ok: true, passed: true, text: `${npc} nickt langsam. Noch ${MASKE_PRUEFUNGEN - st.convinced.length} ${MASKE_PRUEFUNGEN - st.convinced.length === 1 ? 'Pfadgänger' : 'Pfadgänger'} fehlt.` };
   },
 
   /** Gespräch abgebrochen: nach der ersten Antwort zählt das als Enttarnung. */
@@ -394,7 +394,7 @@ export const seq5Methods = {
     return this.seq5Kind() === 'echo' && !this.seq5().done;
   },
 
-  /** Aus Combat.stealVoice: Zutaten gehen drauf, der Beyonder behält sein Leben und verliert die Stimme. */
+  /** Aus Combat.stealVoice: Zutaten gehen drauf, der Pfadgänger behält sein Leben und verliert die Stimme. */
   seq5StealVoice(encId) {
     const r = this.seq5Ritual();
     if (!r || r.trial !== 'echo') return null;

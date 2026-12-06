@@ -138,7 +138,7 @@ test('Englisch: Wörterbuch vollständig und gleich der JSON-Datei', () => {
     for (const n of Object.values(dlg(a).nodes)) texte.push(n.text, ...(n.choices ?? []).map((c) => c.text));
     const npc = content.npcs[`nba_${a.id}_geber`];
     if (npc) texte.push(npc.name, npc.role);
-    for (const id of [`nba_${a.id}_ziel`, `nba_${a.id}_elite`]) { const e = content.encounters[id]; if (e) texte.push(e.name, e.intro.split('\n\n')[0], e.win_text); } // zweiter Absatz: Beyonder-Zeile (gegner_beyonder.json)
+    for (const id of [`nba_${a.id}_ziel`, `nba_${a.id}_elite`]) { const e = content.encounters[id]; if (e) texte.push(e.name, e.intro.split('\n\n')[0], e.win_text); } // zweiter Absatz: Pfadgänger-Zeile (gegner_beyonder.json)
     for (const m of new Set([a.karte, ...(a.seiten ?? []).map((x) => x.karte)])) {
       for (const o of content.maps[m].interactables.filter((x) => x.id.startsWith(`nba_${a.id}_`))) texte.push(o.prompt, o.title, ...(o.text ? [o.text] : []), ...(o.footer ? [o.footer] : []));
     }

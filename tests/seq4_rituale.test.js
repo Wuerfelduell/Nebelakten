@@ -169,7 +169,7 @@ test('Maske: ohne Artefakte, nur der einfache Angriff, verschonen; töten scheit
   assert.equal(c.canUse('attack'), true);
   c.fighters[1].ap = 6;
   assert.ok(c.skills().filter((k) => k.id !== 'attack').every((k) => !k.usable), 'keine Fähigkeit');
-  assert.ok(c.enemy.maxHp > new Combat(at('eisen'), target).enemy.maxHp, 'schwächere Beyonder kämpfen auf Stufe 5');
+  assert.ok(c.enemy.maxHp > new Combat(at('eisen'), target).enemy.maxHp, 'schwächere Pfadgänger kämpfen auf Stufe 5');
   beatDown(c);
   assert.equal(c.canSpare(), true);
   c.spare();

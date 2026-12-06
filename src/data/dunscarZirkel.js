@@ -401,7 +401,7 @@ export function applyDunscarZirkel(content) {
   const pids = Object.keys(content.pathways ?? {});
   const has = (id) => !!content.items[id];
   const seat = (cid, i) => circles[cid].members[i % circles[cid].members.length];
-  // Halbgott-Formel (Seq 4): nur auf Treffen oder als Elite-Fund, nie bei Pfad-Beyondern. Seq-5-Zutaten dazu.
+  // Halbgott-Formel (Seq 4): nur auf Treffen oder als Elite-Fund, nie bei Pfadgängern. Seq-5-Zutaten dazu.
   pids.filter((p) => has(`formel_${p}_4`)).forEach((p, i) => seat('kalkofen', i).offers.push(
     L(`formel_${p}_4`, DS_LOS.formel[4], DS_LOS.formel4Chance, { once: true, requires_pathway: [p, 5], locked_text: 'Erst ab Sequenz 5 dieses Pfades' })));
   // Kernzutat der Formel 5 (die erste Zutat, z. B. Lichtperle oder sq_zutat_waage_5)

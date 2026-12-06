@@ -229,7 +229,7 @@ export class WorldSceneAktion {
     // Seb 2026-11-26: ins Pfadviertel nur, wer auf diesem Pfad Seq 4 oder besser ist (je Spieler, data/aufstieg.js)
     const tor = this.state.content.travel.find((t) => t.map === mapId && t.requires_pathway && mapId.startsWith('o3_'));
     if (tor && !this.state.testmodus && !this.realState.withPlayer(wer, () => this.realState.meetsPathway(tor.requires_pathway), { quiet: true })) {
-      this.ui.toast?.('Dieses Pfadviertel lässt nur Beyonder seines eigenen Pfades ab Sequenz 4 ein.', 'warn');
+      this.ui.toast?.('Dieses Pfadviertel lässt nur Pfadgänger seines eigenen Pfades ab Sequenz 4 ein.', 'warn');
       return;
     }
     const hold = this.hg?.blocksTravel(); // Seq 4: Laternennacht und Schatten halten dich auf der Karte
@@ -401,13 +401,13 @@ export class WorldSceneAktion {
     this.combatHook = null;
     if (!this.state.pendingCombat) this.state.combatBy = this.state.acting;
     this.state.pendingCombat = null;
-    // Mythische Gestalt (ab Sequenz 4): Nicht-Beyonder und schwächere Wesen brechen beim Anblick zusammen, kein Kampf
+    // Pfadgestalt (ab Sequenz 4): Nicht-Pfadgänger und schwächere Wesen brechen beim Anblick zusammen, kein Kampf
     if (ehrfurcht()) {
       const c = new Combat(this.state, id);
       c.outcome = 'won';
       const result = c.finish({ deferLoot: !!roamer, noLoot });
       this.cameras.main.flash(250, 255, 240, 200);
-      // Paket CP/CO: Reaktion nach Klasse (Bürger, Polizei, Händler, Tiere, schwache Beyonder) mit Furcht-Zeichen und Umfallen
+      // Paket CP/CO: Reaktion nach Klasse (Bürger, Polizei, Händler, Tiere, schwache Pfadgänger) mit Furcht-Zeichen und Umfallen
       const fear = this.state.formFearReaction?.(id);
       const heim = !this.state.pathway?.form && this.state.heimkehrHier?.(); // Heimkehrer ab Seq 3 (core/Heimkehr.js)
       this.ui.toast?.(heim ? `${c.enc.name} erkennt, wer zurückgekehrt ist, und bricht zusammen.` : fear?.text ? `${c.enc.name}: ${fear.text}` : `${c.enc.name} bricht vor deiner Gestalt zusammen.`, 'good');

@@ -456,7 +456,7 @@ function atTheTop(opts) {
   return s;
 }
 
-/** Brandt ist Beyonderin (Seq 5, Laterne) und kämpft, bevor ein Ende greift (Seb 2026-11-30). */
+/** Brandt ist Pfadgängerin (Seq 5, Laterne) und kämpft, bevor ein Ende greift (Seb 2026-11-30). */
 function brandtKampf(s, enc) {
   assert.equal(s.pendingCombat, enc);
   s.pendingCombat = null;

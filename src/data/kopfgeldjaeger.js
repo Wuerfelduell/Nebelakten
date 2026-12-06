@@ -1,13 +1,13 @@
 /**
- * Kopfgeld auf den Spieler (Seb 2026-11-26): Wer viele Beyonder getötet hat, auf den ist ab Dunscar ein Preis ausgesetzt.
- * Dann jagen ihn Kopfgeldjäger: starke Beyonder mit den Fertigkeiten ihres Pfades (machBeyonder), Boss-Rang
+ * Kopfgeld auf den Spieler (Seb 2026-11-26): Wer viele Pfadgänger getötet hat, auf den ist ab Dunscar ein Preis ausgesetzt.
+ * Dann jagen ihn Kopfgeldjäger: starke Pfadgänger mit den Fertigkeiten ihres Pfades (machBeyonder), Boss-Rang
  * (Lebens-Untergrenze und Schaden wie Bosse), die ihren Rest deutlich öfter fallen lassen (REST_CHANCE_JAEGER).
  * Damit man Reste nicht farmen kann: je Stadt und Spieltag höchstens EIN Jäger in EINEM zufälligen Gefahrengebiet,
  * nach seinem Sieg erst am nächsten Spieltag wieder (core/Kopfgeldjaeger.js).
  */
 import { machBeyonder } from './gegnerBeyonder.js';
 
-/** Ab so vielen verschiedenen getöteten Beyondern (won_-Flags) ist ein Kopfgeld auf dich ausgesetzt. */
+/** Ab so vielen verschiedenen getöteten Pfadgängern (won_-Flags) ist ein Kopfgeld auf dich ausgesetzt. */
 export const KGJ_AB_BEYONDERN = 5;
 /** Rest-Chance der Jäger (sonst 3–12 %). */
 export const REST_CHANCE_JAEGER = 0.35;
@@ -21,7 +21,7 @@ export const KGJ_GRUPPEN = {
       ['kgj_ds_quill', 'k3k_signalbrecher', 'maske', 'Silas Quill', 'Er lächelt mit einem Gesicht, das gestern noch jemand anderem gehört hat.'],
       ['kgj_ds_brandt', 'k3k_kupferdieb', 'laterne', 'Ilka Barlow', 'Ihre Laterne leuchtet dir genau ins Gesicht, damit sie es mit dem Steckbrief vergleichen kann.'],
       ['kgj_ds_vos', 'k3k_walzenhehler', 'sq_uhr', 'Jonas Vos', 'Er zählt laut die Sekunden, die dir noch bleiben.'],
-      ['kgj_ds_marr', 'k3k_lohnfaelscher', 'kessel', 'Odile Marr', 'An ihrem Gürtel klirren Phiolen. In einer davon schwimmt etwas, das einmal ein Beyonder war.'],
+      ['kgj_ds_marr', 'k3k_lohnfaelscher', 'kessel', 'Odile Marr', 'An ihrem Gürtel klirren Phiolen. In einer davon schwimmt etwas, das einmal ein Pfadgänger war.'],
     ],
   },
   calderwick: {
@@ -75,7 +75,7 @@ function freeTile(m) {
   return best?.tile ?? null;
 }
 
-/** In buildContent vor applyBeyonderRest: Jäger anlegen, zu Beyondern machen, in jedes Gebiet ihrer Stadt stellen. */
+/** In buildContent vor applyBeyonderRest: Jäger anlegen, zu Pfadgängern machen, in jedes Gebiet ihrer Stadt stellen. */
 export function applyKopfgeldjaeger(content) {
   for (const [gruppe, g] of Object.entries(KGJ_GRUPPEN)) {
     const zonen = kgjZonen(content, gruppe);

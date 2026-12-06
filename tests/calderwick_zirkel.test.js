@@ -1,4 +1,4 @@
-// Calderwicker Zirkel und Beyonder-Reste als eigenes Los (Seb 2026-11-26).
+// Calderwicker Zirkel und Pfadgänger-Reste als eigenes Los (Seb 2026-11-26).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
@@ -38,7 +38,7 @@ test('Türsteherin: Aufnahme nur mit einem Calderwicker Bürgen', () => {
   assert.ok(tree.nodes.start.choices.some((c) => c.next === 'ok' && s.meets(c)));
 });
 
-test('Beyonder-Reste lassen sich in jedem Zirkel versteigern, Wert nach Sequenz', () => {
+test('Pfadgänger-Reste lassen sich in jedem Zirkel versteigern, Wert nach Sequenz', () => {
   const s = new GameState(content);
   s.addItem('rest_laterne_4');
   s.addItem('rest_eisen_6');

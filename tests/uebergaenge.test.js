@@ -121,7 +121,7 @@ test('K3 → K4: Starlings Gestalt verbrennt dich, es geht an der Aufschlagstell
   s.map = 'ds_endbahnhof';
   s.flags.add('auf_starling_gesehen');
   s.startQuest('k3_rache');
-  // Starlings Bogen (Seb 2026-11-30): Gegen die mythische Gestalt verliert man fast immer, er nimmt dich mit nach oben
+  // Starlings Bogen (Seb 2026-11-30): Gegen die Pfadgestalt verliert man fast immer, er nimmt dich mit nach oben
   const c = new Combat(s, DS_GESTALT);
   c.outcome = 'lost';
   const r = c.finish();

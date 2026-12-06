@@ -1,6 +1,8 @@
 # Copyright- und Marken-Check gegen „Lord of the Mysteries“
 
-Stand: 01.12.2026, Repo-Stand `main` @ 07e80227. Noch **nichts umbenannt**, Seb entscheidet nach diesem Bericht.
+Stand: 01.12.2026, Repo-Stand `main` @ 07e80227.
+
+**Umgesetzt am 06.12.2026 (Seb):** #2 Beyonder → Pfadgänger / Pathwalker, #4 Engelskönig und König/Königin der Engel → Erzengel / Archangel, #5 mythische Gestalt → Pfadgestalt / Path Form, #9 Pathway → Path. Nur sichtbare Texte; Code-Bezeichner, IDs und Speicherfelder (`beyonder`, `pathway` …) bleiben. Noch offen (Seb entscheidet): #3 Charakteristik, #6 Gesichtsloser Vorsitz, #7 Marionette, #8 Thread Seer, #12 digest.
 
 > Keine Rechtsberatung. Das ist eine handwerkliche Einschätzung, wie nah sichtbare Texte an LotM liegen.
 > Für den Steam-Start wäre bei Unsicherheit eine kurze Prüfung durch eine Fachperson sinnvoll.

@@ -252,7 +252,7 @@ export class WorldSceneAufbau {
   }
 
   /**
-   * Figuren mit `roam` (Einwohner mit Tagesplan, Pfad-Beyonder in Wexmoor) schlendern um ihre Stelle herum:
+   * Figuren mit `roam` (Einwohner mit Tagesplan, Pfadgänger in Wexmoor) schlendern um ihre Stelle herum:
    * Pause, dann ein paar Felder in eine Richtung, nie auf feste Kacheln, nie weiter als `radius` von zu Hause.
    */
   updateNpcRoam(delta, blocked) {

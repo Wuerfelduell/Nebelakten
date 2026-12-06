@@ -288,7 +288,7 @@ export class SkillFx {
 
   /**
    * Spielt die Signatur einer Fertigkeit. from: Spielermitte, targets: Mitten der Ziele (leer bei Selbstwirkung).
-   * opts: pid (Pfad), def (Fertigkeit), variant (0/1/2), form (mythische Gestalt), grund (Grundfertigkeit-Id).
+   * opts: pid (Pfad), def (Fertigkeit), variant (0/1/2), form (Pfadgestalt), grund (Grundfertigkeit-Id).
    */
   play({ pid, def, variant = 0, form = false, grund = null, from, targets = [] }) {
     const st = PFAD_STIL[pid] ?? PFAD_STIL.grund;
@@ -301,7 +301,7 @@ export class SkillFx {
     else targets.forEach((to, i) => this.scene.time.delayedCall(i * 70, () => this.hitSig(st.stil, from, to, st, col, variant, big, art)));
     if (def?.stun || def?.confuse) for (const to of targets) this.scene.time.delayedCall(260, () => this.stars(to.x, to.y));
     if (def?.burn) for (const to of targets) this.scene.time.delayedCall(260, () => this.flames(to.x, to.y, col));
-    if (form) { // mythische Gestalt: ein zusätzlicher Ring in Pfadfarbe
+    if (form) { // Pfadgestalt: ein zusätzlicher Ring in Pfadfarbe
       this.ring(from.x, from.y, st.col, { r0: 10, r1: 70, w: 2, dur: 600 });
       for (const to of targets) this.ring(to.x, to.y, st.alt, { r0: 8, r1: 56, w: 2, dur: 520, delay: 180 });
     }
@@ -367,7 +367,7 @@ export class SkillFx {
         if (v) this.sheet('kfx_stempel', to.x, to.y, { scale: 1.3 });
         this.clock(to.x, to.y, col, { back: !!v, r: 16 * big });
         break;
-      default: // neutral (Beyonder-Gegner): Geschoss und Aufprall ohne Pfadfarbe
+      default: // neutral (Pfadgänger-Gegner): Geschoss und Aufprall ohne Pfadfarbe
         this.bolt(from, to, col, { size: 3, onArrive: () => this.burst(to.x, to.y, col, { n: 10, r }) });
     }
     if (aoe && stil !== 'eisen') this.shock(to.x, to.y, col, { r1: 54, delay: 120 });

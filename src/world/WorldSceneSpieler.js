@@ -72,7 +72,7 @@ export class WorldSceneSpieler {
     this.input.keyboard.on('keydown', (e) => {
       if (e.code === 'NumpadAdd' && !e.repeat && (this.p2 || this.splitRole === 2)) { this.pending2 = 'gearset'; return; } // Spieler 2: Ausrüstungs-Set wechseln
       if (e.code === 'Numpad0' && !e.repeat && (this.p2 || this.splitRole === 2)) { this.pending2 = 'vision'; return; } // Seb: Ziffernblock 0 = Geistsicht von Spieler 2
-      if ((e.code === 'Digit0' || e.code === 'NumpadDecimal') && !e.repeat) { // Seb: mythische Gestalt (Taste 0, Spieler 2 Ziffernblock-Komma)
+      if ((e.code === 'Digit0' || e.code === 'NumpadDecimal') && !e.repeat) { // Seb: Pfadgestalt (Taste 0, Spieler 2 Ziffernblock-Komma)
         if (e.code === 'NumpadDecimal' && (this.p2 || this.splitRole === 2)) this.pending2 = 'talent:form'; else this.pending = 'talent:form';
         return;
       }

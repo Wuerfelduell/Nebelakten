@@ -717,7 +717,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
           <div>${gk('WASD')} laufen</div>
           <div>${gk('E')} untersuchen / sprechen</div>
           <div>${gk('Q')} Geistsicht · ${gk('J')} Notizbuch · ${gk('I')} Inventar · ${gk('P')} Pfad</div>
-          <div>${gk('1')}–${gk('9')} Welt-Fähigkeiten · ${gk('0')} mythische Gestalt · ${gk('R')} Ausrüstungs-Set</div>
+          <div>${gk('1')}–${gk('9')} Welt-Fähigkeiten · ${gk('0')} Pfadgestalt · ${gk('R')} Ausrüstungs-Set</div>
           <div>${gk('K')} Fotomodus (nur bei dir) · ${gk('Esc')} dieses Menü</div>
           <div>Kampf: ${gk('E')} Takt · ${gk('Leertaste')} ausweichen · ${gk('F')} parieren · ${gk('1')}–${gk('9')} Fertigkeit</div>
         </div>
@@ -820,7 +820,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
           <div>Oben rechts: Notizbuch · Inventar · Pfad · Geistsicht · Menü</div>
           <div>Kamera-Knopf oben rechts: Fotomodus</div>
           <div>Stift-Knopf oben rechts: Playtest-Notiz</div>
-          <div>Unten links: Welt-Fähigkeiten antippen, der letzte Platz ist die mythische Gestalt</div>
+          <div>Unten links: Welt-Fähigkeiten antippen, der letzte Platz ist die Pfadgestalt</div>
           <div>Lange drücken: zeigt, was ein Knopf oder Symbol bedeutet</div>
         </div>
         <div><h4>Kampf und Fenster</h4>

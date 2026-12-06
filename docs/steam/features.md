@@ -46,7 +46,7 @@ Spiel; die dokumentierten Einschränkungen gelten weiterhin.
 
 ## 2. Ermittlungen und Orientierung
 
-- Hinweise aus der Welt, Gesprächen und Akten; sichtbare Fundstellen und Geistsicht für verborgene Spuren und die Aura um Beyonder. Geistsicht kostet Nerven.
+- Hinweise aus der Welt, Gesprächen und Akten; sichtbare Fundstellen und Geistsicht für verborgene Spuren und die Aura um Pfadgänger. Geistsicht kostet Nerven.
 - Quellenprüfung: eine Quelle ergibt eine Vermutung, zwei unabhängige Quellen „sehr wahrscheinlich“. Informationen und Polizei können irren.
 - Notizbuch mit Verknüpfungen zu Schlussfolgerungen, Suche und automatischem Verknüpfen ab Kapitel 2.
 - Gesicherte Schlussfolgerungen als Grundlage einer guten Fallauflösung.
@@ -61,12 +61,12 @@ Spiel; die dokumentierten Einschränkungen gelten weiterhin.
 - Zehn Pfade: Laterne, Faden, Maske, Echo, Kessel, Eisen, Schlüssel, Waage, Moor und Uhr.
 - Sequenz 9 bis 1: Formeln finden oder kaufen, Zutaten sammeln, am Braukessel brauen und Tränke durch pfadgerechtes Handeln verdauen.
 - Rituale für Sequenz 6 und 5; ab Sequenz 6 langsamerer Verdauungsfortschritt je Stufe.
-- Sequenz 4 als Halbgott-Aufstieg mit Solo-Ritual, Schwellenwächter und mythischer Gestalt.
+- Sequenz 4 als Halbgott-Aufstieg mit Solo-Ritual, Schwellenwächter und Pfadgestalt.
 - Sequenz 3 bis 1 mit Formeln, Ritualketten und Wächtern; Weltwandel auf Sequenz 2, dem Engel-Aufstieg.
 - Eigene Karten- und Kampfblätter für die Gestalt auf Sequenz 3 und 2; Überarbeitung zur besseren Unterscheidbarkeit vorgesehen.
 - Nachbarpfade und Pfadwechsel ab Sequenz 4.
-- Unruhe, Kontrollverlust, Macken, Beyonder-Rest und korrumpierte Ausrüstung; Kontrollverlust beendet das Spiel nicht.
-- Welt-Fähigkeiten über eine einzeln ausblendbare Schnellleiste, mythische Gestalt separat erreichbar.
+- Unruhe, Kontrollverlust, Macken, Pfadgänger-Rest und korrumpierte Ausrüstung; Kontrollverlust beendet das Spiel nicht.
+- Welt-Fähigkeiten über eine einzeln ausblendbare Schnellleiste, Pfadgestalt separat erreichbar.
 - Rivale auf dem eigenen Pfad mit einem Bogen in drei Schritten.
 - Gebete, Gläubige und Heimkehr ab Sequenz 3.
 
@@ -82,7 +82,7 @@ Sequenz 4 fällt in Dunscar sehr selten, der Halbgott-Aufstieg ist dort also mit
 Pfadwechsel, Gebete und Heimkehr gehören zu den späteren Kapiteln.
 
 **Ausstehend:** Sequenz 0 ist bisher Gerücht und Kreideschrift, kein erreichbarer
-Aufstieg. Die Geschichte nennt die Hauptzutat (drei Reste von Königen der Engel),
+Aufstieg. Die Geschichte nennt die Hauptzutat (drei Reste von Erzengeln),
 das Ritual fehlt; das macht Sequenz 0 noch nicht spielbar. Der Ausbau folgt laut Auftrag nach dem
 Early-Access-Start, ohne hier belegten Termin.
 
@@ -91,7 +91,7 @@ Early-Access-Start, ohne hier belegten Termin.
 - Rundenbasierter Kampf mit Timing beim Angriff sowie Ausweichen und Parieren.
 - Angriffe, Fertigkeiten, Gegenstände und Flucht; Konzentration als Fertigkeitsressource und Nerven als Begrenzung.
 - Gruppen bis zu drei Gegnern, Flächenfertigkeiten und Aufladeschläge.
-- Gegner-Beyonder, lernende Gegner, Eliten und Bosse mit Phasen.
+- Gegner-Pfadgänger, lernende Gegner, Eliten und Bosse mit Phasen.
 - Zugfolge, Gegnerabsicht und Schadensvorschau als Orientierung.
 - Kampfeffekte und Kampfklänge je Pfad.
 - Vier Schwierigkeitsgrade: Leicht, Normal, Schwer und Albtraum.

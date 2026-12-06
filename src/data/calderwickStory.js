@@ -92,7 +92,7 @@ function kopfgeldKampf(k) {
   return {
     id: k.id, name: k.name, sprite: 'wild', sheet: `enemy_${k.id}`, pathway: k.pfad, occult: true, chapter: 5, boss: true, elite: false,
     hp: 5000, armor: 5, dmg_mult: 1, max_round_dmg: 0.16, fleeable: true, zone: k.zone, wild: true,
-    attacks: [schlag('Halbgöttlicher Schlag', 60, [900, 1500]), schlag('Wille des Pfades', 40, [600, 900, 1200, 1500]), schlag('Mythische Gestalt', 92, [2100], { unparryable: true })],
+    attacks: [schlag('Halbgöttlicher Schlag', 60, [900, 1500]), schlag('Wille des Pfades', 40, [600, 900, 1200, 1500]), schlag('Pfadgestalt', 92, [2100], { unparryable: true })],
     intro: `${k.name.split(',')[0]} dreht sich um. „Pritch schickt dich? Pritch hat selbst einmal geerntet. Frag ihn mal danach.“`,
     win_text: `${k.name.split(',')[0]} bleibt liegen. Pritch wird sich freuen. Oder zumindest zahlen.`,
     lose_to: { map: k.zone, spawn: 'default' }, lose_money: 0, lose_text: 'Du kommst am Rand des Gebiets zu dir. Dein Geldbeutel ist noch da. Dein Stolz nicht.',

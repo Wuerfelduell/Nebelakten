@@ -2,7 +2,7 @@
  * Die Engel an der Schwelle in Briarholt (Seb 2026-11-26, umgestellt 2026-12-02): Für jeden der zehn Pfade steht in
  * Briarholt ein Engel (Sequenz 2), der den letzten Schritt zur Krone nie getan hat.
  *
- * Seb 2026-12-02: Es gibt keine weiteren Beyonder der Sequenz 1. Könige der Engel sind nur Starling, Ismay und am Ende
+ * Seb 2026-12-02: Es gibt keine weiteren Pfadgänger der Sequenz 1. Erzengel sind nur Starling, Ismay und am Ende
  * der Spieler („drei Reste“, „Der Letzte von uns“). Darum sind diese zehn in Titel, Rolle, Text und Beute Engel.
  * Die Kampfdaten sind bewusst unverändert (tier_seq 1, min_seq 1, Pfad-Fertigkeiten der Stufe 1, Leben): Wer selbst
  * kein König ist, kratzt sie nur. Kennungen (`s1b_<pfad>`, `char_seq1_<pfad>`, SEQ1_*) bleiben für alte Spielstände.
@@ -43,11 +43,11 @@ export const SEQ1_BEYONDER = {
     gruss: 'In den Stillenhäusern ist es leise. Um diesen Mann herum ist es lauter als Stille: Man hört jedes Wort, das hier je gesagt wurde, gleichzeitig.\n\n„Ich bin die letzte Stelle, an der zugehört wird“, sagt er. „Was du jetzt sagst, höre ich noch, wenn du längst gefallen bist.“',
     gruss_en: 'It is quiet in the Silent Houses. Around this man it is louder than silence: you hear every word ever spoken here, all at once.\n\n"I am the last place where anyone listens," he says. "What you say now, I will still hear long after you have fallen."' },
   kessel: { name: 'Mutter Grisel', name_en: 'Mother Grisel', map: 'bh_kesselgrund', palette: { coat: '#5a6a30', hat: '#303818', skin: '#c8b090', hair: '#e0e0d0', legs: '#303818', scarf: '#c0d060' },
-    gruss: 'Eine alte Frau rührt in einem Kessel, der größer ist als sie. Was darin kocht, hat keine Farbe, nur Gewicht.\n\n„Nichts geht verloren“, sagt sie. „Kein Rest, kein Tropfen, kein Beyonder. Ich koche aus allem etwas. Auch aus dir, wenn du willst.“',
-    gruss_en: 'An old woman stirs a cauldron larger than herself. What boils inside has no colour, only weight.\n\n"Nothing is lost," she says. "No remainder, no drop, no Beyonder. I cook something out of everything. Out of you too, if you like."' },
+    gruss: 'Eine alte Frau rührt in einem Kessel, der größer ist als sie. Was darin kocht, hat keine Farbe, nur Gewicht.\n\n„Nichts geht verloren“, sagt sie. „Kein Rest, kein Tropfen, kein Pfadgänger. Ich koche aus allem etwas. Auch aus dir, wenn du willst.“',
+    gruss_en: 'An old woman stirs a cauldron larger than herself. What boils inside has no colour, only weight.\n\n"Nothing is lost," she says. "No remainder, no drop, no Pathwalker. I cook something out of everything. Out of you too, if you like."' },
   eisen: { name: 'Konrad Vass', map: 'bh_wurzelkranz', palette: { coat: '#5a5a60', hat: '#2a2a30', skin: '#c8a888', hair: '#3a3028', legs: '#2a2a30', scarf: '#a0a0a8' },
     gruss: 'Ein Mann lehnt an einer Mauer, die nur noch steht, weil er an ihr lehnt. Er wirkt nicht angestrengt.\n\n„Ich trage seit vierzig Jahren, was andere fallen lassen“, sagt er. „Eine Stadt. Einen Pfad. Ein paar Engel. Du wärst leicht.“',
-    gruss_en: 'A man leans against a wall that only still stands because he leans on it. He does not look strained.\n\n"For forty years I have carried what others drop," he says. "A city. A pathway. A few angels. You would be light."' },
+    gruss_en: 'A man leans against a wall that only still stands because he leans on it. He does not look strained.\n\n"For forty years I have carried what others drop," he says. "A city. A path. A few angels. You would be light."' },
   schluessel: { name: 'Niemand Thorne', name_en: 'Nobody Thorne', map: 'bh_kaltes_palmhaus', palette: { coat: '#2a3a30', hat: '#101810', skin: '#d0b898', hair: '#504030', legs: '#101810', scarf: '#80b090' },
     gruss: 'Zwischen den toten Palmen steht ein Mann, und keine Tür in Briarholt ist mehr verschlossen, seit er hier wartet.\n\n„Jede Tür öffnet sich für mich“, sagt er. „Auch die, hinter der die Krone liegt. Ich gehe nur nicht hindurch. Noch nicht.“',
     gruss_en: 'Among the dead palms stands a man, and no door in Briarholt has stayed locked since he began waiting here.\n\n"Every door opens for me," he says. "Even the one behind which the crown lies. I just do not walk through it. Not yet."' },
@@ -65,27 +65,27 @@ export const SEQ1_BEYONDER = {
 /** Gemeinsame Texte (DE → EN). */
 export const SEQ1_TEXTE = {
   frage: ['Was bist du?', 'What are you?'],
-  pfad: ['„Ein Engel. Sequenz 2. Über mir gibt es nur noch die Könige, und von denen ist kaum einer übrig. Den letzten Schritt habe ich nie getan. Was ich trage, wiegt trotzdem: die Charakteristik meines Pfades. Wer sie will, muss mich besiegen.“',
-    '"An angel. Sequence 2. Above me there are only the kings, and hardly any of them are left. I never took the last step. What I carry weighs all the same: the characteristic of my pathway. Whoever wants it has to defeat me."'],
+  pfad: ['„Ein Engel. Sequenz 2. Über mir gibt es nur noch die Erzengel, und von denen ist kaum einer übrig. Den letzten Schritt habe ich nie getan. Was ich trage, wiegt trotzdem: die Charakteristik meines Pfades. Wer sie will, muss mich besiegen.“',
+    '"An angel. Sequence 2. Above me there are only the archangels, and hardly any of them are left. I never took the last step. What I carry weighs all the same: the characteristic of my path. Whoever wants it has to defeat me."'],
   fordern: ['Ich fordere dich heraus.', 'I challenge you.'],
   kampf: ['„Gut. Andere Engel versuchen es oft. Sie fallen immer.“', '"Good. Other angels try it often. They always fall."'],
   gehen: ['Gehen.', 'Leave.'],
   zurueck: ['Zurück.', 'Back.'],
   kaempfen: ['Kämpfen.', 'Fight.'],
-  besiegt: ['Der Beyonder ist fort. Wo er stand, ist die Luft noch warm.', 'The Beyonder is gone. Where they stood, the air is still warm.'],
-  win: ['Der Beyonder sinkt in die Knie. Was von ihm übrig bleibt, ist kein Rest, sondern etwas Ganzes: die Charakteristik eines Engels an der Schwelle zur Krone. Sie wiegt mehr als du.',
-    'The Beyonder sinks to their knees. What remains is not a remnant but something whole: the characteristic of an angel on the threshold of the crown. It weighs more than you.'],
-  lose: ['Du wachst am Rand von Briarholt auf. Der Beyonder hat dich nicht getötet. Für ihn warst du keine Gefahr, nur Wetter.',
-    'You wake on the edge of Briarholt. The Beyonder did not kill you. To them you were no danger, only weather.'],
-  flee: ['Du ziehst dich zurück. Der Beyonder sieht dir nach, ohne sich zu rühren.', 'You withdraw. The Beyonder watches you go without moving.'],
-  intro: ['Seit Jahrzehnten steht dieser Engel an der Schwelle zur Krone. Wer selbst kein König ist, prallt an ihm ab. Zwei Engel reichen nicht.', 'For decades this angel has stood on the threshold of the crown. Whoever is no king glances off. Two angels are not enough.'],
+  besiegt: ['Der Pfadgänger ist fort. Wo er stand, ist die Luft noch warm.', 'The Pathwalker is gone. Where they stood, the air is still warm.'],
+  win: ['Der Pfadgänger sinkt in die Knie. Was von ihm übrig bleibt, ist kein Rest, sondern etwas Ganzes: die Charakteristik eines Engels an der Schwelle zur Krone. Sie wiegt mehr als du.',
+    'The Pathwalker sinks to their knees. What remains is not a remnant but something whole: the characteristic of an angel on the threshold of the crown. It weighs more than you.'],
+  lose: ['Du wachst am Rand von Briarholt auf. Der Pfadgänger hat dich nicht getötet. Für ihn warst du keine Gefahr, nur Wetter.',
+    'You wake on the edge of Briarholt. The Pathwalker did not kill you. To them you were no danger, only weather.'],
+  flee: ['Du ziehst dich zurück. Der Pfadgänger sieht dir nach, ohne sich zu rühren.', 'You withdraw. The Pathwalker watches you go without moving.'],
+  intro: ['Seit Jahrzehnten steht dieser Engel an der Schwelle zur Krone. Wer selbst kein Erzengel ist, prallt an ihm ab. Zwei Engel reichen nicht.', 'For decades this angel has stood on the threshold of the crown. Whoever is not an Archangel glances off. Two angels are not enough.'],
   item_desc: ['Die Charakteristik eines Engels, der vor der Krone stehen blieb. Sie verbraucht sich nicht und will nichts. Noch nicht.',
     'The characteristic of an angel who stopped short of the crown. It does not wear away and wants nothing. Not yet.'],
-  schlaege: [['Wille an der Schwelle', 'Will on the Threshold'], ['Gewicht des Pfades', 'Weight of the Pathway'], ['Nähe zur Krone', 'Nearness to the Crown'],
+  schlaege: [['Wille an der Schwelle', 'Will on the Threshold'], ['Gewicht des Pfades', 'Weight of the Path'], ['Nähe zur Krone', 'Nearness to the Crown'],
     ['Verweigerte Welt', 'Denied World'], ['Ungekrönt', 'Uncrowned']],
   guard: ['Die Welt rückt näher an ihn heran: +8 Abwehr.', 'The world moves closer to them: +8 defence.'],
-  phase2: ['Der Beyonder hört auf, sich zurückzuhalten. Für einen Augenblick sieht man die Gestalt dahinter, und sie ist größer als Briarholt.',
-    'The Beyonder stops holding back. For a moment you see the form behind them, and it is larger than Briarholt.'],
+  phase2: ['Der Pfadgänger hört auf, sich zurückzuhalten. Für einen Augenblick sieht man die Gestalt dahinter, und sie ist größer als Briarholt.',
+    'The Pathwalker stops holding back. For a moment you see the form behind them, and it is larger than Briarholt.'],
 };
 const T = (k) => SEQ1_TEXTE[k][0];
 const S = (i) => SEQ1_TEXTE.schlaege[i][0];

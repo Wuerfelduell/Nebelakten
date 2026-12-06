@@ -45,7 +45,7 @@ test('Das verschwundene Gesangbuch: Pimm, Quill, Einband lesen und ungeöffnet z
   const nerves = s.composure;
   talk(s, 'inspect_gesangbuch', ['Einband']);
   assert.ok(s.hasClue('hymnal_list'));
-  assert.ok(s.composure < nerves, 'kostet Nerven (kein Beyonder: statt Unruhe)');
+  assert.ok(s.composure < nerves, 'kostet Nerven (kein Pfadgänger: statt Unruhe)');
   talk(s, 'pimm', ['Hier ist das Gesangbuch']);
   assert.equal(s.quests.lost_hymnal, 'done');
   assert.equal(s.itemCount('verlorenes_gesangbuch'), 0);
@@ -77,7 +77,7 @@ test('Gesangbuch aufschlagen: mit ruhigen Nerven und Glück ein Bonus-Hinweis, s
   assert.deepEqual(talk(cursed, 'pimm', ['Hier ist das Gesangbuch']).at(-1), 'hymnal_back_read');
 });
 
-test('Unruhe trifft Beyonder, Schaden aus Effekten tötet nie', () => {
+test('Unruhe trifft Pfadgänger, Schaden aus Effekten tötet nie', () => {
   const s = afterCase3();
   s.pathway = { id: Object.keys(content.pathways ?? {})[0] ?? 'echo', seq: 9, digestion: 0 };
   s.random = unlucky;

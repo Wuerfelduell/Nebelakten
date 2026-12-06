@@ -24,7 +24,7 @@
     "name": "Ein sauberer Waschtisch",
     "flag": "k2n_kahn_waschtisch",
     "quelle": "k2n_kuestengift",
-    "wirkung": "Beim Ausruhen zusätzlich 5 Unruhe abbauen; bei Nicht-Beyondern kein zusätzlicher Effekt.",
+    "wirkung": "Beim Ausruhen zusätzlich 5 Unruhe abbauen; bei Nicht-Pfadgängern kein zusätzlicher Effekt.",
     "deko": "Ein Glasbecken und ein verschlossener Krug stehen auf einem schmalen Brett."
   },
   "k2n_kahn_ofen": {

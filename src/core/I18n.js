@@ -155,7 +155,7 @@ const FRAMES = [
   [/^(.+?): misslungen\. ([\s\S]+) \(−(\d+) % Verdauung, \+(\d+) Unruhe\. Du kannst es noch einmal versuchen\.\)$/,
     (a, m) => { const b = lookup(m[2]); return b == null ? null : `${a}: failed. ${b} (−${m[3]} % digestion, +${m[4]} unrest. You can try again.)`; }],
   [/^(.+?): bestanden\. ([\s\S]+) Das Ritual kann vollzogen werden \(Pfad-Tab\)\.$/,
-    (a, m) => { const b = lookup(m[2]); return b == null ? null : `${a}: passed. ${b} The ritual can be performed (Pathway tab).`; }],
+    (a, m) => { const b = lookup(m[2]); return b == null ? null : `${a}: passed. ${b} The ritual can be performed (Path tab).`; }],
   [/^(.+?): misslungen\. ([\s\S]+) \(−(\d+) Nerven, \+(\d+) Unruhe\.\) Du kannst es gleich noch einmal versuchen, die Probe fällt dann anders aus\.$/,
     (a, m) => { const b = lookup(m[2]); return b == null ? null : `${a}: failed. ${b} (−${m[3]} nerves, +${m[4]} unrest.) You can try again right away; the trial will be different next time.`; }],
   [/^„(.+)“ lesen$/, (a) => `Read “${a}”`],

@@ -33,9 +33,9 @@ test('Tipps nur zu freien Lexikon-Einträgen, keine Vorgriffe', () => {
   for (const t of LADE_TIPPS) if (t.lex) assert.ok(LEXIKON_BY_ID[t.lex], `Lexikon-Eintrag fehlt: ${t.lex}`);
   const neu = ladeTexte(ladeKontext(null));
   assert.ok(neu.tipps.length >= 3);
-  assert.ok(!neu.tipps.some((t) => /mythische Gestalt|Ritual|Einzelgänger/.test(t)));
+  assert.ok(!neu.tipps.some((t) => /Pfadgestalt|Ritual|Einzelgänger/.test(t)));
   const spaet = ladeTexte({ lex: new Set(['gestalt', 'rituale']), city: 'calderwick' });
-  assert.ok(spaet.tipps.some((t) => t.includes('mythische Gestalt')));
+  assert.ok(spaet.tipps.some((t) => t.includes('Pfadgestalt')));
 });
 
 test('Zitate: Zielstadt zuerst, keine späteren Städte', () => {

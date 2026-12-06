@@ -59,10 +59,10 @@ test('Paket AB: Fahndung senken, Zunders Vertrauen und die Wirkungen des Kahn-Au
   s.setComposure(50);
   s.useItem('salzbrot');
   assert.equal(inKahn - (s.composure - 50), 3);
-  // Waschtisch: nur für Beyonder, nur im Kahn
+  // Waschtisch: nur für Pfadgänger, nur im Kahn
   s.map = 'wx_kahn';
   s.flags.add('k2n_kahn_waschtisch');
-  assert.equal(s.kahnRestBonus(), 0, 'kein Beyonder');
+  assert.equal(s.kahnRestBonus(), 0, 'kein Pfadgänger');
   s.pathway = { id: 'laterne', seq: 9, digestion: 0 };
   s.setUnruhe(12);
   assert.equal(s.kahnRestBonus(), 5);

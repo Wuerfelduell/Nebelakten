@@ -79,7 +79,7 @@ export class UiRitual {
     const zone = !!s.content.zones?.[s.map];
     if (k === 'laterne' && !st.siege) acts.push(btn('laterne', `Sechs Laternen aufstellen (${s.itemCount('lampenoel')}/6 Lampenöl)`, zone && s.itemCount('lampenoel') >= 6));
     if (k === 'maske' && !st.masked) acts.push(btn('maske', 'Zivilistengestalt annehmen', !s.activeArtifacts().length));
-    if (k === 'maske' && st.masked) more += `<p class="muted">${itemIcon('s4ma_handschuh')} Als Niemand den Handschuh werfen: einen Beyonder der Sequenz 5 oder höher herausfordern.</p>`;
+    if (k === 'maske' && st.masked) more += `<p class="muted">${itemIcon('s4ma_handschuh')} Als Niemand den Handschuh werfen: einen Pfadgänger der Sequenz 5 oder höher herausfordern.</p>`;
     if (k === 'waage' && st.stash) more += `<p class="muted">${itemIcon('s4wa_plombe')} Dein Besitz liegt verplombt im Lager und kommt nach der Prüfung zurück.</p>`;
     if (k === 'echo' && !st.active) acts.push(btn('echo', 'Taub werden'));
     if (k === 'schluessel' && !st.shadow) acts.push(btn('schatten', 'Den Schatten lösen', zone));
@@ -237,9 +237,9 @@ export class UiRitual {
   }
 
   /**
-   * Aufstiegs-Szene Halbgott (4), Heiliger (3), Engel (2), Engelskönig (1): Lichtflut in der Pfadfarbe über dem ganzen Bild,
+   * Aufstiegs-Szene Halbgott (4), Heiliger (3), Engel (2), Erzengel (1): Lichtflut in der Pfadfarbe über dem ganzen Bild,
    * Ringe, dann das Wort in großen Lettern und der Name der Stufe. Jede Stufe ist brutaler (asc.stufe 1–4, Seb 2026-11-26):
-   * mehr Ringe, Risse, Bildschütteln, Blutrot und Schwarz ab dem Engel, beim Engelskönig ein Weltriss mit Umkehr der Farben.
+   * mehr Ringe, Risse, Bildschütteln, Blutrot und Schwarz ab dem Engel, beim Erzengel ein Weltriss mit Umkehr der Farben.
    * Die Welt spielt dazu ihre eigenen Effekte (WorldScene). Tasten sind so lange gesperrt; danach folgt das Trankfenster.
    */
   playAscension(asc, then) {

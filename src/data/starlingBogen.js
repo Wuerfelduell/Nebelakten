@@ -4,14 +4,14 @@
  * - Kettlegate (Fall 9): Phase 1 besiegbar, Phase 2 Starling als Sequenz 4. Keine Sperren: Jeder Treffer, der durchgeht,
  *   wirft dich um, aber jeder Schlag ist parierbar. Wer ewig perfekt pariert, gewinnt (Erntelinse + Seq-4-Rest + Erfolg).
  *   Die Werte stehen in data/encounters.json (starling_fight, starling_stern), die Texte in fall9.json und case_09.json.
- * - Dunscar (Endbahnhof): Phase 1 Starling in Menschenform (besiegbar), Phase 2 seine mythische Gestalt der Sequenz 3. Sieht
+ * - Dunscar (Endbahnhof): Phase 1 Starling in Menschenform (besiegbar), Phase 2 seine Pfadgestalt der Sequenz 3. Sieht
  *   machbar aus (sein Leben fällt erst schnell), wird aber mit jeder Runde stärker und erntet ab der Hälfte zurück, was du ihm
  *   genommen hast, wenn du die Ernte nicht parierst. Niederlage: Er nimmt dich mit nach oben, du verbrennst vor dem Thron.
  *   Sieg (fast nie): Starlings Fahrschein + Seq-3-Rest + Erfolg, er flieht in den Zug. Wer ihm nachfährt, sitzt mit ihm im Waggon
  *   und steht neben ihm vor dem Thron (DS_ZUG_TEXT, Seb 02.12.2026: Der Sieger bekommt mindestens so viel Geschichte wie der Verlierer).
  *   Beide Wege enden mit dem Sturz und, nach dem Aufprall, der Kapitelende-Karte (data/aufstieg.js, k3EndeKarte).
  * - Thron (zweiter Aufstieg): Mit dem Fahrschein rufst du seine Gestalt sofort und sparst dir Phase 1.
- * - Wexmoor: Brandt ist Beyonderin (Seq 5, Laterne) und Starling unterstellt. Siehe applyWexmoorBrandt.
+ * - Wexmoor: Brandt ist Pfadgängerin (Seq 5, Laterne) und Starling unterstellt. Siehe applyWexmoorBrandt.
  *
  * Grundsatz (Seb): keine harten Locks. Kein Schadensdeckel, keine Lebensuntergrenze, kein „du kratzt nur“.
  * Alles wird geduzt.
@@ -45,10 +45,10 @@ export const STARLING_ITEMS = {
     name: 'Starlings Fahrschein', kind: 'key', weight: 0,
     desc: 'Ein Fahrschein nach oben, einmal gelocht, auf Starlings Namen. Er hat ihn auf dem Bahnsteig verloren. An der Endstation trägt ein Fahrschein den wahren Namen, die wahre Gestalt und das Ziel seines Fahrgastes, und wer ihn vorzeigt, darf verlangen, dass der Fahrgast sich ausweist. Hältst du ihn Starling am Thron entgegen, muss er dir sofort zeigen, was er ist.',
   },
-  // Seb 2026-12-02: Starling stirbt am Thron und lässt den ersten Rest eines Königs der Engel zurück (Icon folgt mit Codex FJ–FO)
+  // Seb 2026-12-02: Starling stirbt am Thron und lässt den ersten Rest eines Erzengels zurück (Icon folgt mit Codex FJ–FO)
   rest_koenig_starling: {
     name: 'Starlings Rest', kind: 'key', weight: 1,
-    desc: 'Der Rest eines Königs der Engel, kalt und schwer wie ein Stein aus Licht. Was Starling oben war, ohne den Menschen. Eine der drei Hauptzutaten für Sequenz 0.',
+    desc: 'Der Rest eines Erzengels, kalt und schwer wie ein Stein aus Licht. Was Starling oben war, ohne den Menschen. Eine der drei Hauptzutaten für Sequenz 0.',
   },
   brandt_siegelring: {
     name: 'Brandts Siegelring', kind: 'artifact', weight: 0.2, rarity: 'okkult',
@@ -121,7 +121,7 @@ function dsStarling() {
   };
 }
 
-const DS_GESTALT_INTRO = (zeichen) => `Die mythische Gestalt füllt den Bahnsteig. ${zeichen}\n\n„Pariere alles“, sagt Starling mit zwölf Stimmen. „Dann hast du eine Chance. Rechnerisch.“`;
+const DS_GESTALT_INTRO = (zeichen) => `Die Pfadgestalt füllt den Bahnsteig. ${zeichen}\n\n„Pariere alles“, sagt Starling mit zwölf Stimmen. „Dann hast du eine Chance. Rechnerisch.“`;
 const DS_GESTALT_SIEG = (ausruf) => `Die Gestalt bricht. Nicht ganz, nur an den Rändern, aber Starling geht auf ein Knie, und zwölf Hände greifen ins Leere. Eine davon bricht ab und verlischt auf den Schwellen. Seinen Körper hast du nicht getroffen, nur das, was er aus fremdem Licht gebaut hat.\n\n${ausruf}, sagt er, und es klingt nicht wütend. „Du hältst dich nicht an den Fahrplan.“ Er rafft sich auf und springt in den Zug. Auf dem Bahnsteig bleibt etwas liegen, ein gelochter Fahrschein auf seinen Namen.\n\nDie Türen bleiben offen. Vor ihnen steht ein Schaffner ohne Gesicht.`;
 
 function dsGestalt() {
@@ -206,7 +206,7 @@ export const thronSieg = (vorbei, gesagt) => [
   'Starling fällt auf die Stufen. Der Stein unter ihm wird weich, und er sinkt hinein, wie in Wasser. Er sieht zu dir hoch. „Du hast mich eingeholt.“',
   ...(vorbei ? ['„Nein“, sagst du. „Ich bin an dir vorbei.“'] : []),
   `„Steig. Werd schwer“, sagt er, und es klingt fast erleichtert. ${THRON_GESAGT[gesagt]}`,
-  '„Einundvierzig Jahre. Ich hatte vergessen, wie es ist, zu fallen.“ Er sinkt, aber nicht ganz. Was er hier oben war, bleibt auf den Stufen liegen: kein Körper, ein Gewicht, kalt und schwer wie ein Stein aus Licht. Der Rest eines Königs der Engel. Der Mensch fällt allein.',
+  '„Einundvierzig Jahre. Ich hatte vergessen, wie es ist, zu fallen.“ Er sinkt, aber nicht ganz. Was er hier oben war, bleibt auf den Stufen liegen: kein Körper, ein Gewicht, kalt und schwer wie ein Stein aus Licht. Der Rest eines Erzengels. Der Mensch fällt allein.',
   'Irgendwo unter den Wolken wird Vera Darnell morgen früh einen Namen ins Fallbuch schreiben, den sie schon einmal abgeschrieben hat. Diesmal mit einer zweiten Zeile.',
 ].join('\n\n');
 
@@ -214,9 +214,9 @@ function applyThron(content) {
   const base = content.encounters[K6_STARLING];
   if (!base) return;
   // Duzen (Seb 2026-11-30)
-  // Duzen (Seb 2026-11-30). Seb 2026-12-02: Starling ist König der Engel (Sequenz 1), stirbt nach dem Fall und lässt seinen Rest zurück.
+  // Duzen (Seb 2026-11-30). Seb 2026-12-02: Starling ist Erzengel (Sequenz 1), stirbt nach dem Fall und lässt seinen Rest zurück.
   // Bist du selbst schon Sequenz 1, hast du ihn nicht nur eingeholt (win_texte).
-  base.intro = 'Starling sitzt auf der untersten Stufe des Thrones und friert. Er trägt zwei Mäntel übereinander. „Du hast die Leitung abgedreht“, sagt er. „Natürlich. Mein bester Ermittler.“\n\nEr steht auf, langsam, wie ein alter Mann. Dann nicht mehr langsam. „Hier oben ist man so schwer, wie man geerntet hat. Ich habe genug geerntet für die erste Sequenz. König der Engel.“ Er lächelt schief. „Nur nicht genug für ihn.“';
+  base.intro = 'Starling sitzt auf der untersten Stufe des Thrones und friert. Er trägt zwei Mäntel übereinander. „Du hast die Leitung abgedreht“, sagt er. „Natürlich. Mein bester Ermittler.“\n\nEr steht auf, langsam, wie ein alter Mann. Dann nicht mehr langsam. „Hier oben ist man so schwer, wie man geerntet hat. Ich habe genug geerntet für die erste Sequenz. Erzengel.“ Er lächelt schief. „Nur nicht genug für ihn.“';
   base.win_text = thronSieg(false, 'damals');
   // Erste passende Fassung zählt: selbst schon König („vorbei“) und/oder eine Kettlegater Nacht ohne Niederlage
   base.win_texte = [{ requires_seq: 1, ...K1_ANDERS, text: thronSieg(true, 'nie') }, { requires_seq: 1, text: thronSieg(true, 'damals') }, { ...K1_ANDERS, text: thronSieg(false, 'nie') }];
@@ -235,7 +235,7 @@ function applyThron(content) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Wexmoor: Ilse Brandt, Lichtmeisterin, Beyonderin der Laterne (Seq 5) und Starlings Dienerin
+// Wexmoor: Ilse Brandt, Lichtmeisterin, Pfadgängerin der Laterne (Seq 5) und Starlings Dienerin
 
 /** Wer genug in der Hand hat, kennt ihre Schwäche (mindestens zwei davon): Die Wache, Zunders Mutter, Sedges Wissen, das Ratsbuch, Lucent. */
 export const BRANDT_SCHWAECHE = { requires_n_flags: { n: 2, of: ['k2_hale_ally', 'k2_s_fenn_done', 'k2_s_sedge_done', 'k2_ratsbuch', 'k2_starling_witness'] } };

@@ -8,7 +8,7 @@
  * - Nachspiel nach dem Kapitelende: Der Sammler der Linie, ein Heiliger in Starlings Dienst, holt die letzte Lieferung an der
  *   Verteilanlage. Ziel Seq 3 (tools/sim/kapitel4.mjs k5s_sammler).
  * - Gegner Briarholt auf Sequenz 3: Leben-Untergrenze ×1,4, Schaden ×1,75 statt ×1,4 (Bosse ×1,1/×1,5), dichter besetzt (12 je Gebiet).
- *   tier_seq bleibt 4, damit die mythische Gestalt sie wie bisher erst ab Seq 2 umwirft.
+ *   tier_seq bleibt 4, damit die Pfadgestalt sie wie bisher erst ab Seq 2 umwirft.
  * - Die Linie fährt in beide Richtungen: In Calderwick liegen die Gildensitze (Formeln 2/1), darum bleibt es erreichbar.
  */
 import { freieKachel, schlag } from './calderwickStory.js';

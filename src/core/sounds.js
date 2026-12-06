@@ -359,7 +359,7 @@ export function warnKlang(atk = {}, { boss = false, elite = false } = {}) {
 /** Warnklänge, bei denen die Musik kurz zurückweicht (adaptive Musik), damit sie sicher zu hören sind. */
 export const WARN_DUCKEN = { kf_warn_wucht: 0.45, kf_warn_unparierbar: 0.35, kf_warn_boss: 0.35, kf_warn_flaeche: 0.3, kf_warn_aufladen: 0.3 };
 
-/** Kampfklang: Pfadfähigkeit eines Gegners (Beyonder) klingt nach seinem Pfad. */
+/** Kampfklang: Pfadfähigkeit eines Gegners (Pfadgänger) klingt nach seinem Pfad. */
 export function gegnerPfadKlang(action = {}, pid = null) {
   if (!action?.pfad || !PFAD_KLANG_PFADE.includes(pid)) return null;
   return action.action === 'taunt' || action.action === 'drain' ? `pf_${pid}_schlag` : `pf_${pid}_wirken`;

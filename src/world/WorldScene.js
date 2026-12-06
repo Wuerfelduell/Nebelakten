@@ -142,7 +142,7 @@ export class WorldScene extends Phaser.Scene {
     this.buildWindows();
     this.buildObjects();
     this.startAmbience();
-    this.beyAuras = new BeyonderAuras(this); // Geistsicht: Aura um alle Beyonder (Figuren und Gegner)
+    this.beyAuras = new BeyonderAuras(this); // Geistsicht: Aura um alle Pfadgänger (Figuren und Gegner)
     this.buildNpcs();
     this.buildPlayer();
     this.roamers = new Roamers(this);

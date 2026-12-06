@@ -86,9 +86,9 @@ export const ABSPANN_TAFELN = {
 export const ABSPANN_RIVALE = {
   titel: { 1: ['Dein Rivale', 'Your rival'], 2: ['Der Rivale von Spieler 2', 'Player 2\'s rival'] },
   text: {
-    erledigt: ['{name} hat dir nie wieder im Weg gestanden. Manchmal, wenn du auf deinem Pfad einen Schritt weiterkommst, hörst du das leise Lachen vom Ende eures letzten Kampfes.', '{name} never stood in your way again. Sometimes, when you take another step on your pathway, you hear the soft laugh from the end of your last fight.'],
+    erledigt: ['{name} hat dir nie wieder im Weg gestanden. Manchmal, wenn du auf deinem Pfad einen Schritt weiterkommst, hörst du das leise Lachen vom Ende eures letzten Kampfes.', '{name} never stood in your way again. Sometimes, when you take another step on your path, you hear the soft laugh from the end of your last fight.'],
     verbuendet: ['{name} ist geblieben. Ihr seid zu zweit weiter nach oben gegangen, habt euch Zutaten zugesteckt und füreinander Wache gehalten. Aus dem Rivalen ist etwas geworden, für das keiner von euch ein gutes Wort hat.', '{name} stayed. The two of you went on climbing together, slipping each other ingredients and keeping watch for one another. The rival became something neither of you has a good word for.'],
-    fort: ['{name} hat den Pfad verlassen. Was du dafür bezahlt hast, spürst du noch. Ab und zu kommt ein Brief ohne Absender, und du weißt, von wem.', '{name} left the pathway. You can still feel what you paid for it. Now and then a letter arrives without a sender, and you know who it is from.'],
+    fort: ['{name} hat den Pfad verlassen. Was du dafür bezahlt hast, spürst du noch. Ab und zu kommt ein Brief ohne Absender, und du weißt, von wem.', '{name} left the path. You can still feel what you paid for it. Now and then a letter arrives without a sender, and you know who it is from.'],
     rivale: ['{name} ist noch da draußen, einen Schritt hinter dir oder einen voraus. Euer Wettlauf ist nicht entschieden. Irgendwo kauft gerade jemand die Zutaten weg, die du morgen brauchst.', '{name} is still out there, a step behind you or a step ahead. Your race is not decided. Somewhere, someone is buying up the ingredients you will need tomorrow.'],
   },
 };
@@ -97,12 +97,12 @@ export const ABSPANN_RIVALE = {
 export const ABSPANN_DU = {
   titel: { 1: ['Was aus dir wurde', 'What became of you'], 2: ['Was aus Spieler 2 wurde', 'What became of player 2'] },
   seq: {
-    1: ['Du stehst auf Sequenz 1, dort, wo dein Pfad kaum noch einen Namen hat. Von hier aus ist der nächste Schritt keiner, den man allein entscheidet.', 'You stand at Sequence 1, where your pathway barely has a name any more. From here, the next step is not one you decide alone.'],
+    1: ['Du stehst auf Sequenz 1, dort, wo dein Pfad kaum noch einen Namen hat. Von hier aus ist der nächste Schritt keiner, den man allein entscheidet.', 'You stand at Sequence 1, where your path barely has a name any more. From here, the next step is not one you decide alone.'],
     2: ['Du bist ein Engel geworden. Wo du gehst, wird die Luft dünner, und die Menschen senken den Blick, ohne zu wissen, warum.', 'You have become an angel. Where you walk, the air grows thinner, and people lower their eyes without knowing why.'],
-    3: ['Du bist ein Heiliger deines Pfades. Man betet zu dir, auch wenn du es lieber nicht hättest, und manche Gebete hörst du nachts.', 'You are a saint of your pathway. People pray to you, even when you would rather they didn\'t, and some prayers you hear at night.'],
+    3: ['Du bist ein Heiliger deines Pfades. Man betet zu dir, auch wenn du es lieber nicht hättest, und manche Gebete hörst du nachts.', 'You are a saint of your path. People pray to you, even when you would rather they didn\'t, and some prayers you hear at night.'],
     4: ['Du bist ein Halbgott. Deine Gestalt gehört nicht mehr nur dir, und wenn du die Augen schließt, siehst du sie trotzdem.', 'You are a demigod. Your form no longer belongs only to you, and when you close your eyes you see it anyway.'],
-    tiefer: ['Du bist weit gekommen, weiter als die meisten, die je einen Trank getrunken haben. Höher hinauf wollte oder konnte dein Pfad diesmal nicht.', 'You have come far, further than most who ever drank a potion. This time your pathway would not, or could not, take you higher.'],
-    ohne: ['Du bist ohne Pfad bis ans Meer gekommen. Das hat vor dir noch niemand geschafft.', 'You reached the sea without a pathway. No one has managed that before you.'],
+    tiefer: ['Du bist weit gekommen, weiter als die meisten, die je einen Trank getrunken haben. Höher hinauf wollte oder konnte dein Pfad diesmal nicht.', 'You have come far, further than most who ever drank a potion. This time your path would not, or could not, take you higher.'],
+    ohne: ['Du bist ohne Pfad bis ans Meer gekommen. Das hat vor dir noch niemand geschafft.', 'You reached the sea without a path. No one has managed that before you.'],
   },
   verzicht: ['Auf Sequenz 1 hast du in Varrowmouth verzichtet. Der Weg ganz nach oben ist zu, und du hast ihn selbst verschlossen.', 'You gave up Sequence 1 in Varrowmouth. The way to the very top is closed, and you closed it yourself.'],
   offen: ['Sequenz 1 wartet noch auf dich.', 'Sequence 1 is still waiting for you.'],
@@ -110,7 +110,7 @@ export const ABSPANN_DU = {
 
 export const ABSPANN_KOOP = {
   titel: ['Zu zweit', 'Together'],
-  text: ['Ihr seid zu zweit losgegangen und zu zweit angekommen. Geld, Ansehen und Fälle habt ihr geteilt, die Pfade nicht. Was einer von euch nicht tragen konnte, hat der andere gehalten.', 'You set out as two and arrived as two. You shared money, reputation and cases, but not your pathways. What one of you could not carry, the other held.'],
+  text: ['Ihr seid zu zweit losgegangen und zu zweit angekommen. Geld, Ansehen und Fälle habt ihr geteilt, die Pfade nicht. Was einer von euch nicht tragen konnte, hat der andere gehalten.', 'You set out as two and arrived as two. You shared money, reputation and cases, but not your paths. What one of you could not carry, the other held.'],
 };
 
 /**
@@ -138,7 +138,7 @@ export const ABSPANN_UI = {
   ueberspringen: ['Überspringen', 'Skip'],
   mitwirkende: ['Mitwirkende', 'Credits'],
   ende_titel: ['Die Akte ist geschlossen', 'The file is closed'],
-  ende_text: ['Das Spiel geht weiter, wenn du willst: Varrowmouth, die Gezeiten und alles, was auf deinem Pfad noch offen ist, warten auf dich. Dein Spielstand bleibt erhalten.', 'The game goes on if you want it to: Varrowmouth, the tides and everything still open on your pathway are waiting for you. Your save is kept.'],
+  ende_text: ['Das Spiel geht weiter, wenn du willst: Varrowmouth, die Gezeiten und alles, was auf deinem Pfad noch offen ist, warten auf dich. Dein Spielstand bleibt erhalten.', 'The game goes on if you want it to: Varrowmouth, the tides and everything still open on your path are waiting for you. Your save is kept.'],
   weiterspielen: ['Weiterspielen', 'Keep playing'],
   hauptmenue: ['Zum Hauptmenü', 'Main Menu'],
   ansehen: ['Abspann ansehen', 'Watch the credits'],

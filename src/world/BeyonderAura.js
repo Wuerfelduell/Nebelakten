@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 
 /**
- * Geistsicht (Seb 2026-11-27): Wer die Geistsicht an hat, sieht um jeden Beyonder eine Aura, um Figuren wie um Gegner.
- * Kein Schild und kein Abzeichen verrät mehr, wer Beyonder ist. Die Aura ist blass, solange man den Pfad nicht kennt;
+ * Geistsicht (Seb 2026-11-27): Wer die Geistsicht an hat, sieht um jeden Pfadgänger eine Aura, um Figuren wie um Gegner.
+ * Kein Schild und kein Abzeichen verrät mehr, wer Pfadgänger ist. Die Aura ist blass, solange man den Pfad nicht kennt;
  * hat man ihn im Gespräch erfahren (state.npcPfadBekannt), leuchtet sie in der Pfadfarbe.
  */
 const NEUTRAL = 0xd8ccff;

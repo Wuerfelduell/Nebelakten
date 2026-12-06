@@ -479,7 +479,7 @@ const ORTSKUNDIGE = {
       gefahr: L('Wo wird es gefährlich?', 'Where does it get dangerous?'),
       gerede: L('Gibt’s was Neues an den Weichen?', 'Anything new at the switches?'),
       gott: L('Was weißt du über Starling und den Alten?', 'What do you know about Starling and the Old One?'),
-      wechsel: L('Kann man auf ein anderes Gleis wechseln? Auf einen anderen Pfad?', 'Can you switch to another track? To another pathway?'),
+      wechsel: L('Kann man auf ein anderes Gleis wechseln? Auf einen anderen Pfad?', 'Can you switch to another track? To another path?'),
     },
     weiter: L('Noch eine Weiche.', 'One more switch.'),
     abschied: L('Gute Schicht, Riegel.', 'Good shift, Riegel.'),

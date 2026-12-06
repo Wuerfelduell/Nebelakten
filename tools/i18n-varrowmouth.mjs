@@ -27,7 +27,7 @@ export function varrowmouthTexte(content = loadContent()) {
   for (const [id, e] of Object.entries(content.encounters)) {
     if (!/^(vme_|wrackmutter$|leuchtfeuerwaechter$|pegelherrin)/.test(id)) continue;
     for (const k of ['name', 'win_text', 'lose_text', 'flee_text', 'flut_text']) add(e[k]);
-    if (!e.elite) add(e.intro); // Eliten hängen die Beyonder-Zeile an (gegner_beyonder.json)
+    if (!e.elite) add(e.intro); // Eliten hängen die Pfadgänger-Zeile an (gegner_beyonder.json)
     for (const a of [...e.attacks, ...(e.phase2?.attacks ?? [])]) if (!a.pfad && !e.elite) { add(a.name); add(a.text); } // Pfad-Fertigkeiten übersetzt gegner_beyonder
     add(e.phase2?.meldung);
   }

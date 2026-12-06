@@ -176,7 +176,7 @@ export class UiNotizbuch {
     });
     el.querySelector('[data-form]')?.addEventListener('click', () => {
       const r = inv(() => this.state.toggleForm());
-      if (r.ok && r.active) { this.close(); this.showMessage('Mythische Gestalt', r.text); } else this.renderNotebook(esc(r.text));
+      if (r.ok && r.active) { this.close(); this.showMessage('Pfadgestalt', r.text); } else this.renderNotebook(esc(r.text));
     });
     el.querySelector('[data-probe]')?.addEventListener('click', () => this.openProbe());
     // Seq-4-Prüfungen (core/Seq4.js): Knöpfe im Ritualblock

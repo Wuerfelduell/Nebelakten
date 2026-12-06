@@ -30,7 +30,7 @@ export function fearsPlayer(playerSeq, def, mapDef = {}) {
 }
 
 /**
- * Stufe eines Gegners nach seinen Kampfdaten (für die mythische Gestalt, Pathways.js):
+ * Stufe eines Gegners nach seinen Kampfdaten (für die Pfadgestalt, Pathways.js):
  * ausdrückliches Feld `tier_seq`, sonst die Gefahrenstufe seines Gebiets (zones), sonst nach Kapitel
  * (Kettlegate 9/8, Wexmoor 7, Dunscar 6, Calderwick und Briarholt 5). Bosse eine Sequenz darüber.
  */

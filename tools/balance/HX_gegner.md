@@ -282,7 +282,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_echo_siegel4` | 157,7 | 273 | – | Querstrebe ×3 |
 | K4 | `o3_echo_siegel5` | 155,5 | 267 | – | Schnabelklopfen ×3 |
 | K4 | `o3_echo_tiefe` | 202,1 | 495 | 495 | Aufladeschlag: Antwortfächer ×3 |
-| K4 | `o3_echo_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_echo_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_eisen_herd1` | 160,6 | 276 | – | Bremsgriff: schließt beide hände um das rad ×3 |
 | K4 | `o3_eisen_herd2` | 162,0 | 267 | – | Rinnenzug: sammelt sich entlang der bordkante ×3 |
 | K4 | `o3_eisen_herd3` | 184,8 | 318 | – | Bremsgriff: schließt beide hände um das rad ×3 |
@@ -296,7 +296,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_eisen_siegel4` | 146,6 | 240 | – | Rinnenzug: sammelt sich entlang der bordkante ×3 |
 | K4 | `o3_eisen_siegel5` | 157,7 | 273 | – | Bremsgriff: schließt beide hände um das rad ×3 |
 | K4 | `o3_eisen_tiefe` | 200,0 | 495 | 495 | Aufladeschlag: Registergriff: klappt zwei schwere deckel auf ×3 |
-| K4 | `o3_eisen_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_eisen_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_faden_herd1` | 162,3 | 282 | – | Kapselstich: hält vor dem sprung die flügel still ×3 |
 | K4 | `o3_faden_herd2` | 171,4 | 294 | – | Kopierter Hieb: faltet den ellbogen nach innen ×3 |
 | K4 | `o3_faden_herd3` | 184,8 | 318 | – | Sackschlag: zieht die obere naht straff ×3 |
@@ -310,7 +310,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_faden_siegel4` | 157,7 | 273 | – | Kapselstich: hält vor dem sprung die flügel still ×3 |
 | K4 | `o3_faden_siegel5` | 157,7 | 273 | – | Kopierter Hieb: faltet den ellbogen nach innen ×3 |
 | K4 | `o3_faden_tiefe` | 203,2 | 495 | 495 | Aufladeschlag: Sortiergriff: tastet die fächer von links nach rechts ab ×3 |
-| K4 | `o3_faden_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_faden_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_kessel_herd1` | 159,4 | 273 | – | Rohrstoß: zieht die segmente ineinander ×3 |
 | K4 | `o3_kessel_herd2` | 164,2 | 273 | – | Lakenhieb: spannt eine einzelne ecke ×3 |
 | K4 | `o3_kessel_herd3` | 183,1 | 312 | – | Rohrstoß: zieht die segmente ineinander ×3 |
@@ -324,7 +324,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_kessel_siegel4` | 146,6 | 240 | – | Lakenhieb: spannt eine einzelne ecke ×3 |
 | K4 | `o3_kessel_siegel5` | 151,6 | 255 | – | Rohrstoß: zieht die segmente ineinander ×3 |
 | K4 | `o3_kessel_tiefe` | 203,2 | 495 | 495 | Aufladeschlag: Pressenatem: zieht die nassen tücher nach innen ×3 |
-| K4 | `o3_kessel_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_kessel_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_laterne_herd1` | 162,3 | 282 | – | Glasschnitt: legt die flügel übereinander ×3 |
 | K4 | `o3_laterne_herd2` | 164,2 | 273 | – | Blütenbiss: dreht das gesicht zum licht ×3 |
 | K4 | `o3_laterne_herd3` | 188,1 | 327 | – | Glasschnitt: legt die flügel übereinander ×3 |
@@ -338,7 +338,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_laterne_siegel4` | 146,6 | 240 | – | Blütenbiss: dreht das gesicht zum licht ×3 |
 | K4 | `o3_laterne_siegel5` | 157,7 | 273 | – | Glasschnitt: legt die flügel übereinander ×3 |
 | K4 | `o3_laterne_tiefe` | 203,2 | 495 | 495 | Aufladeschlag: Scherengriff: öffnet die schere auf schulterhöhe ×3 |
-| K4 | `o3_laterne_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_laterne_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_maske_herd1` | 151,1 | 249 | – | Letterntritt: zieht den linken fuß ein ×3 |
 | K4 | `o3_maske_herd2` | 171,4 | 294 | – | Ärmelgriff: rollt die manschette auf ×3 |
 | K4 | `o3_maske_herd3` | 172,5 | 282 | – | Aktenbiss: zieht die schnauze unter den streifen ×3 |
@@ -352,7 +352,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_maske_siegel4` | 146,6 | 240 | – | Letterntritt: zieht den linken fuß ein ×3 |
 | K4 | `o3_maske_siegel5` | 157,7 | 273 | – | Ärmelgriff: rollt die manschette auf ×3 |
 | K4 | `o3_maske_tiefe` | 203,2 | 495 | 495 | Aufladeschlag: Druckwalze: zieht die walze vor die brust ×3 |
-| K4 | `o3_maske_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_maske_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_schluessel_herd1` | 98,4 | 212 | – | Aus dem Boden ... ×2 |
 | K4 | `o3_schluessel_herd2` | 129,1 | 226 | – | Erlöschen ... ×2 |
 | K4 | `o3_schluessel_herd3` | 134,6 | 244 | – | Lawine ×2 |
@@ -366,7 +366,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_schluessel_siegel4` | 98,9 | 206 | – | Aus dem Boden ... ×2 |
 | K4 | `o3_schluessel_siegel5` | 113,4 | 206 | – | Erlöschen ... ×2 |
 | K4 | `o3_schluessel_tiefe` | 130,9 | 243 | 243 | Aufladeschlag: Totenglocke ×3 |
-| K4 | `o3_schluessel_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_schluessel_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_sq_moor_herd1` | 159,4 | 273 | – | Wurzelgriff: senkt die verwachsenen hände ×3 |
 | K4 | `o3_sq_moor_herd2` | 170,3 | 291 | – | Henkelhieb: zieht den henkel nach hinten ×3 |
 | K4 | `o3_sq_moor_herd3` | 183,1 | 312 | – | Wurzelgriff: senkt die verwachsenen hände ×3 |
@@ -380,7 +380,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_sq_moor_siegel4` | 151,6 | 255 | – | Henkelhieb: zieht den henkel nach hinten ×3 |
 | K4 | `o3_sq_moor_siegel5` | 151,6 | 255 | – | Wurzelgriff: senkt die verwachsenen hände ×3 |
 | K4 | `o3_sq_moor_tiefe` | 200,0 | 495 | 495 | Aufladeschlag: Wurzelbogen: hebt zwei wurzelarme aus dem trockenen boden ×3 |
-| K4 | `o3_sq_moor_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_sq_moor_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_sq_uhr_herd1` | 151,1 | 249 | – | Schichtgriff ×3 |
 | K4 | `o3_sq_uhr_herd2` | 162,0 | 267 | – | Schichtgriff ×3 |
 | K4 | `o3_sq_uhr_herd3` | 172,5 | 282 | – | Schichtgriff ×3 |
@@ -394,7 +394,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_sq_uhr_siegel4` | 151,6 | 255 | – | Schichtgriff ×3 |
 | K4 | `o3_sq_uhr_siegel5` | 151,6 | 255 | – | Schichtgriff ×3 |
 | K4 | `o3_sq_uhr_tiefe` | 203,2 | 495 | 495 | Aufladeschlag: Werkzeugspur ×3 |
-| K4 | `o3_sq_uhr_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_sq_uhr_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `o3_sq_waage_herd1` | 153,3 | 255 | – | Papierflug ×3 |
 | K4 | `o3_sq_waage_herd2` | 162,0 | 267 | – | Staubhusten ×3 |
 | K4 | `o3_sq_waage_herd3` | 183,1 | 312 | – | Wiederholung ×3 |
@@ -408,7 +408,7 @@ Dieser Gegenversuch verwendet Eisen auf Sequenz 3. Aschemantel und Fallhut stamm
 | K4 | `o3_sq_waage_siegel4` | 146,6 | 240 | – | Papierflug ×3 |
 | K4 | `o3_sq_waage_siegel5` | 151,6 | 255 | – | Staubhusten ×3 |
 | K4 | `o3_sq_waage_tiefe` | 196,4 | 495 | 495 | Aufladeschlag: Wiederholung ×3 |
-| K4 | `o3_sq_waage_vize` | 528,8 | 874 | 660 | Mythische Gestalt ×2 |
+| K4 | `o3_sq_waage_vize` | 528,8 | 874 | 660 | Pfadgestalt ×2 |
 | K4 | `vg_all_boss_landvermesser` | 174,6 | 495 | 495 | Aufladeschlag: Schrittmaß: setzt den zirkel auf zwei bodenpunkte ×3 |
 | K4 | `vg_all_boss_landvermesser_phase2` | 208,2 | 495 | 495 | Aufladeschlag: Zirkelschere: öffnet den zirkel weit vor dem körper ×3 |
 | K4 | `vg_all_boss_schlafkutsche` | 174,6 | 495 | 495 | Aufladeschlag: Deichselzug: senkt die deichsel auf den boden ×3 |
