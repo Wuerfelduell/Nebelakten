@@ -12,9 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Kalibrierung direkt mit Diagnose, probe: '--kalibrieren' }
-          - { name: Kalibrierung TURN mit Diagnose, probe: '--kalibrieren --relay' }
-          - { name: Alter Gast e5bb8d3c, probe: alt }
+          - { name: Kampfbot direkt mit Diagnose, probe: '--kampfbot' }
+          - { name: Kampfbot TURN mit Diagnose, probe: '--kampfbot --relay' }
     name: ${{ matrix.name }}
     env:
       NET_CANVAS: '1'
@@ -29,14 +28,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Alten Gast bauen
-        if: matrix.probe == 'alt'
-        run: |
-          alt="$RUNNER_TEMP/alter-gast"
-          git fetch --depth=1 origin e5bb8d3c65e531399e47bc0f5f248bc8525636c1
-          git worktree add --detach "$alt" e5bb8d3c65e531399e47bc0f5f248bc8525636c1
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$alt/node_modules"
-          (cd "$alt" && node_modules/.bin/vite build --base /alt/ --outDir "$GITHUB_WORKSPACE/public/alt")
       - name: Spiel und lokales TURN starten
         run: |
           sudo apt-get -qq update
@@ -50,7 +41,7 @@ jobs:
           PROBE: ${{ matrix.probe }}
         run: |
           case "$PROBE" in
-            alt) NET_GAST_BASE='http://localhost:5199/alt/?netlocal=1' NET_SZENE=Welt node tools/net/koop_latenz.mjs --kurz ;;
+            netz) node tools/net/koop_netztest.mjs ;;
             rauch) npm test && npm run build && npm run rauchtest ;;
             *) node tools/net/koop_latenz.mjs $PROBE ;;
           esac

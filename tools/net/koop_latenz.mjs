@@ -234,6 +234,13 @@ async function versuch(kampf, vorher = false) {
     await host.bringToFront();
     await vorbereiten(host, kampf);
     const bild = !bot && await standbild(host, kampf);
+    if (bot && !relay) {
+      // Vor dem Anlegen der ICE-Sockets aktivieren. Chromium verzögert beide Richtungen.
+      const cdp = await ctx.newCDPSession(guest);
+      await cdp.send('Network.emulateNetworkConditionsByRule', { offline: false, matchedNetworkConditions: [
+        { urlPattern: '', latency: 22.5, downloadThroughput: -1, uploadThroughput: -1 },
+      ] });
+    }
     const code = await host.evaluate(async ({ profil, vorher }) => {
       const { ui, game } = window.__nebel;
       window.__frames = 0;
@@ -289,7 +296,7 @@ async function versuch(kampf, vorher = false) {
       }));
       throw error;
     });
-    if (bot) return await kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz });
+    if (bot) return await kampfbot({ host, guest, relay, proxy, vorher, kurz });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));

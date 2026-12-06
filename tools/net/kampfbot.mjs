@@ -85,19 +85,13 @@ async function vorbereiten(host) {
   });
 }
 
-export async function kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz }) {
+export async function kampfbot({ host, guest, relay, proxy, vorher, kurz }) {
   const mitte = await vorbereiten(host);
   await guest.bringToFront();
   const proben = kurz ? 5 : 20;
   const profile = relay ? [0, 100, 250] : [45];
-  const cdp = !relay && await ctx.newCDPSession(guest);
   for (const rtt of profile) {
     if (relay) proxy.set({ delay: rtt / 2, jitter: 20, loss: 2 });
-    else {
-      await cdp.send('Network.emulateNetworkConditionsByRule', { offline: false, matchedNetworkConditions: [
-        { urlPattern: '', latency: rtt / 2, downloadThroughput: -1, uploadThroughput: -1 },
-      ] });
-    }
     console.log('Kampfbot', relay ? 'TURN' : 'direkt', rtt, vorher ? 'vorher' : 'nachher');
     await sleep(18000); // Mehrere Pings, Videoproben und ICE-Statistiken im neuen Profil.
     const timing = await host.evaluate(() => window.__nebel.ui.combatScene.gastFenster(2));
@@ -115,7 +109,10 @@ export async function kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz })
       const gedrueckt = await guest.evaluate(() => window.__botTaste);
       await host.waitForFunction(() => window.__botUrteil != null, null, { timeout: 5000 });
       const urteil = await host.evaluate(() => window.__botUrteil);
-      const q = await guest.evaluate(() => ({ ...window.__nebel.ui.netGuestConn.quality }));
+      const q = await guest.evaluate(() => {
+        const g = window.__nebel.ui.netGuestConn;
+        return { relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, timing: g.quality.timing };
+      });
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
       if (gedrueckt) gepresst[art]++;
