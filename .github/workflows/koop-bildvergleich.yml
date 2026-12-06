@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        weg: [TURN]
+        weg: [direkt, TURN]
     env:
       NET_CANVAS: '1'
       NET_BILDORDNER: /tmp/referenz
@@ -52,6 +52,11 @@ jobs:
           args=()
           [[ "$WEG" == "direkt" ]] || args+=(--relay)
           node tools/net/koop_latenz.mjs "${args[@]}"
+      - name: Netztest mit Verlust und Wiederverbindung
+        if: matrix.weg == 'TURN'
+        env:
+          NET_BASE: http://127.0.0.1:5199/neu/?netlocal=1
+        run: node tools/net/koop_netztest.mjs
       - name: Bisherige Bildübertragung aus dem Entwurf
         env:
           WEG: ${{ matrix.weg }}
