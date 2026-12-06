@@ -5,7 +5,10 @@ import { setTimeout as sleep } from 'node:timers/promises';
 function beobachteVideo({ art, mitte }) {
   const v = document.querySelector('.net-video');
   const c = document.createElement('canvas');
-  c.width = 480; c.height = 270;
+  // Nur die Leiste bzw. der Zielkreis muss vom Videoframe in den CPU-Speicher.
+  const region = art === 'Takt' ? { x: 138, y: 91, w: 205, h: 16 } :
+    { x: mitte.x - 39, y: mitte.y - 39, w: 79, h: 79 };
+  c.width = region.w; c.height = region.h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
   let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
@@ -14,9 +17,10 @@ function beobachteVideo({ art, mitte }) {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
     const frame = (_, { expectedDisplayTime, captureTime, receiveTime }) => {
-      ctx.drawImage(v, 0, 0, c.width, c.height);
+      const sx = v.videoWidth / 480, sy = v.videoHeight / 270;
+      ctx.drawImage(v, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
-      const farbe = (x, y) => (Math.round(y) * c.width + Math.round(x)) * 4;
+      const farbe = (x, y) => ((Math.round(y) - region.y) * c.width + Math.round(x) - region.x) * 4;
       const gold = p => pixel[p] > 170 && pixel[p + 1] > 140 && pixel[p + 1] - pixel[p + 2] > 28;
       let passt = false;
       if (art === 'Takt') {
@@ -51,7 +55,7 @@ function beobachteVideo({ art, mitte }) {
         };
         const rot = p => pixel[p] > 125 && pixel[p] - pixel[p + 1] > 55;
         if (!ringGesehen) {
-          for (let r = 17; r < 77 && !ringGesehen; r++) ringGesehen = anteil(r, rot) >= 11 || anteil(r, gold) >= 15;
+          for (let r = 17; r <= 38 && !ringGesehen; r++) ringGesehen = anteil(r, rot) >= 11 || anteil(r, gold) >= 15;
         }
         passt = ringGesehen && Math.max(anteil(16, gold), anteil(17, gold)) >= 15;
       }
@@ -60,6 +64,7 @@ function beobachteVideo({ art, mitte }) {
       // Chromium kann den Callback vor dem Präsentationszeitpunkt des erkannten Bildes liefern.
       const druecken = () => {
         const g = window.__nebel.ui.netGuestConn, jetzt = performance.now(), ursprung = performance.timeOrigin;
+        if (!g.messung || g.status !== 'connected') { ende(false); return; }
         window.__botBild = { taste: ursprung + jetzt, anzeige: ursprung + expectedDisplayTime,
           aufnahme: ursprung + captureTime, empfang: ursprung + receiveTime, zeiger: letztesX, goldmitte,
           letztesBild: g.messung.bilder.at(-1), tastenAlter: g.messung.tastenAlter?.(jetzt, g.quality.netRtt) };
@@ -143,6 +148,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         const sc = window.__nebel.ui.combatScene;
         if (sc.phase !== 'anim') throw Error('Unerwartete Kampfphase vor Probe: ' + sc.phase);
         window.__botUrteil = null;
+        window.__botLogStart = sc.combat.prot?.runde().gastTiming?.length ?? 0;
         if (art === 'Takt') sc.startQte('attack');
         else sc.enemyTurn();
         const b = sc.qte?.bar;
@@ -157,10 +163,11 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         erwarteteEingaben, { timeout: 6000 });
       const { urteil, diagnose, ankunft, soll, start, dauer } = await host.evaluate(() => ({
         urteil: window.__botUrteil, ankunft: window.__botAnkunft, soll: window.__botSoll, start: window.__botStart, dauer: window.__botDauer,
-        diagnose: window.__nebel.ui.combatScene.combat.prot?.runde().gastTiming?.at(-1),
+        diagnose: window.__nebel.ui.combatScene.combat.prot?.runde().gastTiming?.slice(window.__botLogStart).at(-1),
       }));
       const q = await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
+        if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
         return { bild: window.__botBild, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');

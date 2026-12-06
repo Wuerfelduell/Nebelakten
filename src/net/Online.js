@@ -8,7 +8,8 @@
 //   Koops unverändert: eigene Figur, eigenes Inventar, eigener Pfad, Kampf zu zweit, Splitscreen in Calderwick.
 import { esc } from '../ui/esc.js';
 import { wireChannel } from './Datenkanal.js';
-import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, netdiagAktiv } from './gastKampfTiming.js';
+import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, MAX_AUSGLEICH, netdiagAktiv } from './gastKampfTiming.js';
+import { sendeBildzeiten } from './sendeBildzeiten.js';
 import { openSignal } from './Signal.js';
 import { createPeer, iceServers } from './config.js';
 import { spielbild, bevorzugeCodec, videoBudget, RELAY_BITRATE } from './Spielbild.js';
@@ -286,6 +287,7 @@ export class OnlineHost {
         } catch { /* Ältere Browser handeln die Spur über addTrack aus. */ }
         bevorzugeCodec(transceiver, this.bildprofil?.codec ?? 'VP8');
         this.sender = transceiver?.sender ?? pc.addTrack(track, stream);
+        this.sendezeiten = sendeBildzeiten(this.sender, this.ctx.game);
       }
       // Ton: Effekte (Phaser) und Notenmusik laufen beim Host über eigene Audio-Ausgänge mit zum Gast
       for (const t of this.audioTracks()) pc.addTrack(t, stream);
@@ -499,7 +501,8 @@ export class OnlineHost {
     }
     if (m.t === 'teilbereit') { this.teilbereit = true; return; }
     if (m.t === 'timing') {
-      if (!this.quality.timing) this.send?.({ t: 'zeitbereit' });
+      if (!this.zeitbereit) this.zeitbereit = this.send?.({ t: 'zeitbereit' });
+      if (this.sendezeiten && !this.rtpbereit) this.rtpbereit = this.send?.({ t: 'rtpbereit' });
       this.quality.timing = { ausgleich: m.ausgleich, zuschlag: m.zuschlag };
       return;
     }
@@ -515,7 +518,8 @@ export class OnlineHost {
     const legacy = this.request === null;
     if (m.t === 'k' || m.t === 'c') {
       // Das Alter gehört nur zu diesem Ereignis. Auch Klicks/Pad-Aktionen gehen synchron zur Szene.
-      this.tastenAusgleich = m.bildalter;
+      const seitHostbild = m.bildRtp == null ? null : this.sendezeiten?.alter(m.bildRtp);
+      this.tastenAusgleich = seitHostbild == null ? m.bildalter : Math.min(MAX_AUSGLEICH, seitHostbild);
       try {
         if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope);
         else this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
@@ -678,6 +682,10 @@ export class OnlineHost {
     this.beat = null;
     this.budget?.stop();
     this.budget = null;
+    this.sendezeiten?.stop();
+    this.sendezeiten = null;
+    this.zeitbereit = false;
+    this.rtpbereit = false;
     this.pingSend = null;
     this.sender = null;
     this.teilbereit = false;
@@ -841,8 +849,10 @@ export class OnlineGuest {
             if (this.pc !== pc || this.cancelled) return false;
             if (['k', 'c', 'v'].includes(msg.t) && this.status !== 'connected') return false;
             if (this.zeitbereit && (msg.t === 'k' && msg.d || msg.t === 'c')) {
-              const bildalter = this.messung?.tastenAlter(now(), this.quality.netRtt);
+              const zeit = now(), bild = this.messung?.sichtbaresBild(zeit);
+              const bildalter = this.messung?.tastenAlter(zeit, this.quality.netRtt, bild);
               if (bildalter != null) msg = { ...msg, bildalter };
+              if (this.rtpbereit && Number.isInteger(bild?.rtpTimestamp)) msg = { ...msg, bildRtp: bild.rtpTimestamp };
             }
             return send({ ...msg, ...(['c', 'v'].includes(msg.t) ? { rev: this.uiRev } : {}), ...(msg.t === 'k' ? { scope: this.inputScope } : {}) });
           };
@@ -1051,6 +1061,7 @@ export class OnlineGuest {
       return;
     }
     if (m.t === 'zeitbereit') { this.zeitbereit = true; return; }
+    if (m.t === 'rtpbereit') { this.rtpbereit = true; return; }
     if (m.t === 'hidden') {
       this.hostHidden = !!m.v;
       this.showBanner(m.v ? tr('Der Host hat das Spiel im Hintergrund. Das Bild steht, bis er zurück ist.') : '');
@@ -1360,6 +1371,7 @@ export class OnlineGuest {
     this.bildCallback = null;
     this.messung = null;
     this.zeitbereit = false;
+    this.rtpbereit = false;
     this.schnellerPing = null;
     delete this.quality.timing;
     clearTimeout(this.connectTimer);
