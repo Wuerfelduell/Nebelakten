@@ -70,3 +70,31 @@ test('HX: Schilddeckel und Schildverdauung gehören dem richtigen Spieler, egal 
     assert.equal(c.fighters[ziel].shieldFrom, null, 'verbrauchter Schutz gehört keinem Wirker mehr');
   }
 });
+
+test('Seb 06.12.: Lebensraub heilt nur aus dem Leben, das der Gegner wirklich verliert', () => {
+  const s = new GameState(content);
+  s.pathway = { id: 'echo', seq: 7, digestion: 65 };
+  s.updateMaxHp();
+  s.composure = s.maxComposure();
+  s.hp = 1;
+  TAKT.seed = 1;
+  const c = new Combat(s, 'miss_wren');
+  c.enemy.hp = 1;
+  c.gainAp(6);
+  c.useSkill('seelenfaden', ['meister']);
+  assert.equal(c.enemy.hp, 0);
+  assert.equal(s.hp, 2, 'ein genommener Lebenspunkt heilt einen');
+});
+
+test('Seb 06.12.: Weltwandel macht auch die zweite Bossphase stärker', () => {
+  const ohne = new GameState(content);
+  const mit = new GameState(content);
+  const pid = Object.keys(mit.weltMult ? { eisen: 1 } : {})[0];
+  mit.flags.add(`weltwandel_${pid}`);
+  for (const id of ['hs2_starling', 'ismay_koenigin']) {
+    if (!content.encounters[id]?.phase2) continue;
+    const a = new Combat(ohne, id).phase2.attacks.find((x) => !x.action);
+    const b = new Combat(mit, id).phase2.attacks.find((x) => !x.action);
+    assert.ok(b.damage > a.damage, `${id}: ${a.damage} → ${b.damage}`);
+  }
+});
