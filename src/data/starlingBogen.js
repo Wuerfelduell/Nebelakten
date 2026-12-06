@@ -127,15 +127,21 @@ const DS_GESTALT_SIEG = (ausruf) => `Die Gestalt bricht. Nicht ganz, nur an den 
 function dsGestalt() {
   // Leben fällt anfangs fast so schnell wie in Phase 1 (Köder), aber jede Runde schlägt er härter (ramp) und ab der Hälfte
   // erntet er: Ein Ernte-Treffer, der durchgeht, heilt ihn um einen Teil seines Lebens. Alles ist parierbar.
-  const ernte = (name, damage, hits, anteil) => schlag(name, damage, hits, { ernte: anteil, nerves: 6 });
+  // Seb 06.12.2026 (Balancebericht HU: Laterne, Maske, Moor und Uhr schlugen ihn in 3 von 4 Proben, gewollt ist „fast nie“):
+  // - occult: false. Die Gestalt ist ein Heiliger aus geerntetem Licht, heiliger Schaden zählt gegen ihn nicht doppelt
+  //   (Laterne gewann über ihren doppelten heiligen Grundschaden, okkulte Waffen über ihren Bonus).
+  // - nur_parade: Die Lichtfäden der Ernte folgen dir. Ausweichen hilft nicht (auch kein „nächster Angriff geht ins Leere“),
+  //   nur die Parade. Uhr, Maske und Moor überlebten die Ernte sonst über Ausweichen. „Pariere alles“ gilt jetzt wörtlich.
+  // Messung: tools/sim/starling_bogen.mjs und tools/balance/hu-lauf.mjs; Geübte gewinnen mit keinem Pfad, wer perfekt pariert, schon.
+  const ernte = (name, damage, hits, anteil) => schlag(name, damage, hits, { ernte: anteil, nerves: 6, nur_parade: true });
   return {
-    id: DS_GESTALT, name: 'Lucius Starling, Sequenz 3', sprite: 'npc:cultist', sheet: 'enemy_starling_s3', tint: '#fff8e0', occult: true,
+    id: DS_GESTALT, name: 'Lucius Starling, Sequenz 3', sprite: 'npc:cultist', sheet: 'enemy_starling_s3', tint: '#fff8e0', occult: false,
     chapter: 3, boss: true, tier_seq: 3, hp: 9000, armor: 40, ramp: 0.12, fleeable: false, duo_hp_mult: 1.6,
     intro: DS_GESTALT_INTRO('Über ihr hängt das Zeichen, das du aus Kettlegate kennst, nur eine Stufe höher: Sequenz 3. Heiliger.'),
     intro_varianten: [DS_DAMALS.vey, DS_DAMALS.razzia].map((v) => ({ ...v.bed, text: DS_GESTALT_INTRO('Über ihr hängt ein Zeichen, das du nie gesehen hast und trotzdem lesen kannst: Sequenz 3. Heiliger.') })),
     attacks: [schlag('Zwölf Hände', 40, [600, 900, 1200, 1500]), schlag('Brennglas des Heiligen', 78, [900, 1500]), schlag('Sternregen', 32, [500, 750, 1000, 1250, 1500])],
     phase2: {
-      meldung: 'Starling öffnet die Hände. Aus deinen Wunden steigen dünne Lichtfäden zu ihm hinauf. Jetzt erntet er. Du erkennst die Hände. Eine löscht Licht, eine raubt Stimmen, eine löst Schatten, eine zieht Namen, eine greift nach Traumfäden, eine hält einen Fahrschein, eine trägt das Siegel des Lichtamts.',
+      meldung: 'Starling öffnet die Hände. Aus deinen Wunden steigen dünne Lichtfäden zu ihm hinauf. Jetzt erntet er. Du erkennst die Hände. Eine löscht Licht, eine raubt Stimmen, eine löst Schatten, eine zieht Namen, eine greift nach Traumfäden, eine hält einen Fahrschein, eine trägt das Siegel des Lichtamts. Die Fäden folgen dir, wohin du auch ausweichst. Nur eine Parade schneidet sie ab.',
       attacks: [ernte('Ernte', 100, [1100, 1700], 0.1), schlag('Zwölf Hände', 54, [500, 800, 1100, 1400]), ernte('Die große Ernte', 140, [2200], 0.16)],
     },
     on_win: { sets_flags: [K3_SIEG], honor: 20, honor_reason: 'Einen Heiligen geschlagen', starling_beute: 'k3' },

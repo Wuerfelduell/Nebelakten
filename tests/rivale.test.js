@@ -178,3 +178,14 @@ test('englisches Wörterbuch ist aktuell und deckt alle Texte ab', () => {
   assert.deepEqual(en, rivaleWoerterbuch());
   for (const pid of Object.keys(RIVALEN)) for (const nr of [1, 2]) for (const key of Object.keys(RIVALE_TEXTE)) assert.ok(en[rivaleText(key, pid, nr)], `${pid} ${key}`);
 });
+
+test('Bestehlen auf Seq 5: nie eine Kernzutat der Zielstufe, auch nicht die des Nachbarpfads (HV 06.12.2026, Uhr schon in Wexmoor Halbgott)', () => {
+  const s = spieler('sq_uhr', 5);
+  s.addItem('formel_sq_uhr_4');
+  // alle Nebenzutaten liegen bereit, nur die beiden Kerne fehlen: früher gab der Rivale die Lückenspule (Faden-Kern)
+  for (const [id, n] of Object.entries(content.items.formel_sq_uhr_4.ingredients)) if (!/_4$/.test(id)) s.addItem(id, n);
+  const id = s.rivaleZutatGeben(1);
+  assert.ok(!/^sq_zutat_\w+_4$/.test(id ?? ''), `gab ${id}`);
+  assert.equal(s.itemCount('sq_zutat_faden_4'), 0);
+  assert.equal(s.itemCount('sq_zutat_uhr_4'), 0);
+});

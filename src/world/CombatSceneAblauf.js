@@ -363,7 +363,7 @@ export class CombatSceneAblauf {
       by: Object.fromEntries(c.targets.map((n) => [n, { result: null, applied: false }])),
     }));
     const deaf = !!c.rules?.deaf; // Seq 4 (Echo): keine Ankündigung, kein Hinweis
-    const tags = deaf ? '' : [atk.charged ? '⚡ Aufladeschlag: volle Wucht!' : '', atk.chargeStart ? '⚡ holt dabei weit aus: nächste Runde kommt der Aufladeschlag!' : '', atk.sweep ? '⚠ Flächenangriff: trifft beide!' : '', atk.unparryable ? '⚠ nicht parierbar, ausweichen!' : '', atk.enraged ? 'in Rage' : '', atk.followup ? 'setzt nach!' : '', atk.bleed ? 'Treffer bluten nach' : '', atk.nerves ? `Treffer kosten ${atk.nerves} Nerven` : ''].filter(Boolean).join(' · ');
+    const tags = deaf ? '' : [atk.charged ? '⚡ Aufladeschlag: volle Wucht!' : '', atk.chargeStart ? '⚡ holt dabei weit aus: nächste Runde kommt der Aufladeschlag!' : '', atk.sweep ? '⚠ Flächenangriff: trifft beide!' : '', atk.unparryable ? '⚠ nicht parierbar, ausweichen!' : '', atk.nur_parade ? '⚠ nicht ausweichbar, parieren!' : '', atk.enraged ? 'in Rage' : '', atk.followup ? 'setzt nach!' : '', atk.bleed ? 'Treffer bluten nach' : '', atk.nerves ? `Treffer kosten ${atk.nerves} Nerven` : ''].filter(Boolean).join(' · ');
     const evading = c.targets.every((n) => c.fighters[n].evading);
     const dodge = (n) => c.on(n, () => c.dodgeCost());
     const help1 = `Spieler 1 · Leertaste: ausweichen (${dodge(1)} Nerven) · F: parieren`;
@@ -429,6 +429,7 @@ export class CombatSceneAblauf {
         this.float(r.damage ? `-${r.damage}` : 'Abgefangen', 'player', r.damage ? 'hurt' : 'good'); if (r.damage) this.cameras.main.shake(120, 0.01); });
       if (d.early) this.float('Zu früh', 'player', 'miss');
       else if (r.note === 'unparryable') this.float('Nicht parierbar!', 'player', 'miss');
+      else if (r.note === 'nur_parade') this.float('Nicht ausweichbar!', 'player', 'miss');
       else if (r.note === 'exhausted') this.float('Erschöpft', 'player', 'miss');
       else if (r.note === 'forbidden') this.float('Verboten!', 'player', 'miss');
       if (r.down && !this.combat.outcome) this.knockedOut(this.player);

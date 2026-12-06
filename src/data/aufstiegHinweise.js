@@ -61,7 +61,7 @@ export function woher(content, pid, itemId) {
     if (itemId === kernzutat(pid, n)) {
       return {
         4: 'Monster ab Dunscar (selten), Dunscarer Einzelgänger handeln sie',
-        3: `Oberhaupt der Gilde ${im} (fünf Rangprüfungen, dann Oberhaupt besiegen); selten bei den Monstern ${im}; Ersatz: Alte Setzerei (Setzergasse)`,
+        3: `Oberhaupt der Gilde ${im} (fünf Rangprüfungen, dann Oberhaupt besiegen); selten bei den Monstern ${im}`, // HV 06.12.: das Ersatzfach der Alten Setzerei gibt keinen Kern 3 aus (seqHoch.js, Gildenregel)
         2: `4. Herd der Verderbnis ${im} (Spuren folgen); selten bei den Monstern ${im}; Ersatz: Sortiergrube (Röhrenhof)`,
         1: 'Nullfundament unter dem Kronenarchiv (Gefahrengebiet, ganz hinten)',
       }[n];

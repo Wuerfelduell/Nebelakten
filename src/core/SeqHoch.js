@@ -366,8 +366,13 @@ export const seqHochMethods = {
         if (!ORTE[pid] || this.flags.has(gildeFlag(pid, 'bekannt'))) continue;
         this.flags.add(gildeFlag(pid, 'bekannt'));
         const o = ORTE[pid];
-        // Seb (2026-11-12): ein Gildenmitglied sagt dir, dass es die Kernzutat 3 nur bei der Gilde gibt
-        this.emit('notice', `Ein Mitglied ${o.gen} spricht dich an: „Du trägst unseren Pfad. Die Kernzutat für die dritte Sequenz bekommst du nirgends sonst, nur bei uns. Tritt bei, steig durch die fünf Ränge und stell dich ${o.chefF[1]}. Wer das Oberhaupt besiegt, ob er es tötet oder selbst Oberhaupt wird, hält den Kern in der Hand. Unser Sitz: ${o.name}, mitten ${CW_GEBIETE[pid] ? praep('in', CW_GEBIETE[pid].viertel) : 'in Calderwick'}.“ (steht auf der Stadtkarte von Calderwick)`);
+        // Seb (2026-11-12): ein Gildenmitglied sagt dir, dass es die Kernzutat 3 sicher nur bei der Gilde gibt (HV 06.12.: die Monster
+        // in Calderwick tragen sie sehr selten, kein Monopol mehr behaupten). Der Nachbarpfad bekommt eine eigene Ansprache: Sein Viertel
+        // steht erst auf der Stadtkarte, wenn du seinen Pfad trägst (aufstieg.js, requires_pathway), also verweist er auf andere Wege.
+        const sitz = `${o.name}, mitten ${CW_GEBIETE[pid] ? praep('in', CW_GEBIETE[pid].viertel) : 'in Calderwick'}`;
+        this.emit('notice', pid === p.id
+          ? `Ein Mitglied ${o.gen} spricht dich an: „Du trägst unseren Pfad. Die Kernzutat für die dritte Sequenz bekommst du sicher nur bei uns. Draußen schleppt sie höchstens mal ein Monster mit sich herum, darauf würde ich nicht warten. Tritt bei, steig durch die fünf Ränge und stell dich ${o.chefF[1]}. Wer das Oberhaupt besiegt, ob er es tötet oder selbst Oberhaupt wird, hält den Kern in der Hand. Unser Sitz: ${sitz}.“ (steht auf der Stadtkarte von Calderwick)`
+          : `Ein Mitglied ${o.gen} spricht dich an: „Unser Pfad liegt neben deinem. Wer auf Sequenz 3 zu uns wechseln will, braucht unseren Trank. Die Formel kommt manchmal auf die geheimen Zirkel, unsere Kernzutat schleppt ganz selten ein Calderwicker Monster mit sich herum. Unser Sitz: ${sitz}. Hinein kommst du erst, wenn du unseren Pfad trägst oder jemand von unserem Pfad dich mitnimmt.“ (erscheint erst auf deiner Stadtkarte, wenn du diesen Pfad trägst)`);
       }
     }
   },
