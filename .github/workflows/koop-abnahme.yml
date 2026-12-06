@@ -12,16 +12,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Native Kampfspur 30 fps, probe: '--kampfbot --relay', rtt: '250', fps: '30' }
-          - { name: Native Kampfspur 45 fps, probe: '--kampfbot --relay', rtt: '250', fps: '45' }
-          - { name: Native Kampfspur 60 fps, probe: '--kampfbot --relay', rtt: '250', fps: '60' }
+          - { name: Alter Gast e5bb8d3c, probe: alt }
     name: ${{ matrix.name }}
     env:
       NET_CANVAS: '1'
       NET_BASE: http://localhost:5199/?netlocal=1
       NET_BOT_RTT: ${{ matrix.rtt }}
       NET_DIAG: '1'
-      NET_BILDPROFIL: '{"testKampfFps":${{ matrix.fps }}}'
       NET_REPORT: messung.md
     steps:
       - uses: actions/checkout@v4
@@ -39,8 +36,36 @@ jobs:
           git worktree add --detach "$alt" e5bb8d3c65e531399e47bc0f5f248bc8525636c1
           ln -s "$GITHUB_WORKSPACE/node_modules" "$alt/node_modules"
           (cd "$alt" && node_modules/.bin/vite build --base /alt/ --outDir "$GITHUB_WORKSPACE/public/alt")
-      - name: Messpunkte im temporären Arbeitsbaum einfügen
-        run: node tools/net/bildfps_probe.mjs
+      - name: Nachweis für das tatsächlich geladene Altprogramm einfügen
+        if: matrix.probe == 'alt'
+        run: |
+          echo '<meta name="altgast-quelle" content="e5bb8d3c">' >> public/alt/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tools/net/koop_latenz.mjs')
+          s=p.read_text()
+          pos="console.log('Titel geladen', kampf ? 'Kampf' : 'Welt');"
+          assert s.count(pos)==1
+          s=s.replace(pos,"""if (process.env.NET_ALTGAST) {
+            const info=await guest.evaluate(() => ({
+              url:location.pathname, quelle:document.querySelector('meta[name=altgast-quelle]')?.content,
+              skripte:[...document.scripts].map(s=>s.src).filter(s=>s.includes('/alt/assets/'))
+            }));
+            console.log('Altgast Herkunft', JSON.stringify(info));
+            if(info.quelle!=='e5bb8d3c'||!info.skripte.length) throw Error('Das alte Spiel wurde nicht geladen');
+          }
+          """+pos)
+          pos="const breite = x.breite || y.breite, hoehe = x.hoehe || y.hoehe;"
+          assert s.count(pos)==1
+          s=s.replace(pos,"""if (process.env.NET_ALTGAST) {
+            const gast=await guest.evaluate(()=>{const g=window.__nebel.ui.netGuestConn;return {status:g.status,mitMessung:'messung' in g, video:g.video.currentTime}});
+            const hostwert=await host.evaluate(async()=>{const h=window.__nebel.ui.netHost; const {gastKampfTiming}=await import('/src/net/gastKampfTiming.js');return {status:h.status,ausgleich:gastKampfTiming().ausgleich,timing:h.quality.timing??null,tasten:window.__marker.tasten}});
+            console.log('Altgast Nachweis',JSON.stringify({gast,hostwert}));
+            if(gast.status!=='connected'||gast.mitMessung||gast.video<=0||hostwert.status!=='connected'||hostwert.ausgleich!==0||hostwert.timing!==null||hostwert.tasten<1)throw Error('Altgast konnte nicht ohne Ausgleich spielen');
+          }
+          """+pos)
+          p.write_text(s)
+          PY
       - name: Spiel und lokales TURN starten
         run: |
           sudo apt-get -qq update
@@ -55,7 +80,7 @@ jobs:
           NET_BOT_BILDER: ${{ runner.temp }}/botbilder
         run: |
           case "$PROBE" in
-            alt) NET_GAST_BASE='http://localhost:5199/alt/?netlocal=1' NET_SZENE=Welt node tools/net/koop_latenz.mjs --kurz ;;
+            alt) NET_DIAG=0 NET_ALTGAST=1 NET_GAST_BASE='http://localhost:5199/alt/index.html?netlocal=1' NET_SZENE=Welt node tools/net/koop_latenz.mjs --kurz ;;
             netz) node tools/net/koop_netztest.mjs ;;
             rauch) npm test && npm run build && npm run rauchtest ;;
             *) node tools/net/koop_latenz.mjs $PROBE ;;
@@ -64,7 +89,7 @@ jobs:
         if: always() && contains(matrix.probe, '--kampfbot')
         uses: actions/upload-artifact@v4
         with:
-          name: gastbilder-${{ matrix.fps }}fps
+          name: gastbilder-${{ matrix.rtt }}ms
           path: ${{ runner.temp }}/botbilder/
           if-no-files-found: warn
           retention-days: 3
