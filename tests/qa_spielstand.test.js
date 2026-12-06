@@ -116,7 +116,10 @@ test('Dunscar: das Journal eines aufgenommenen Mitglieds wird beim Laden ohne zw
   s.p2.unruhe = 30;
   use(s, s.map, 'k3a_ankunft');
   assert.ok(s.flags.has('k3h_aufnahme_done'));
-  talk(s, 'tm_ds_kerbholz', ['Was ist der Schichtbund?']);
+  // Seit 06.12. bietet Dora die Frage nach der Aufnahme nicht mehr an; Stände von vorher können den Auftrag aber offen haben.
+  assert.throws(() => talk(s, 'tm_ds_kerbholz', ['Was ist der Schichtbund?']), /keine verfügbare Option/);
+  s.startQuest('k3h_aufnahme');
+  s.flags.add('k3h_aufnahme_begonnen');
   s.track('k3h_aufnahme');
   assert.equal(s.tracked, 'k3h_aufnahme');
   const stand = json(s);

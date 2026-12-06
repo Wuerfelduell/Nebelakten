@@ -6,12 +6,14 @@
 //     --realm=nebel --no-tls --no-dtls --allow-loopback-peers --no-cli --min-port=50000 --max-port=50100
 //   npx vite --port 5199 --strictPort
 //   node tools/net/koop_netztest.mjs [--shots <ordner>]
+// Der Vite-Dev-Server liefert das Spiel unter der Wurzel (base './'). Unter /Nebelakten/ kämen die Bildlisten als HTML an,
+// der Fehlerdialog ginge auf und finge alle Tasten des Gastes ab.
 import { createRequire } from 'node:module';
 import { startProxy } from './verlust_proxy.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const BASE = process.env.NET_BASE ?? 'http://localhost:5199/Nebelakten/?netlocal=1';
+const BASE = process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1';
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
