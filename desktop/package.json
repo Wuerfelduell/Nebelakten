@@ -14,7 +14,8 @@
     "dist": "node scripts/bauen.mjs",
     "test": "node --test tests/*.test.cjs",
     "rauchtest": "node scripts/rauchtest.mjs",
-    "abnahme": "node scripts/abnahme.mjs"
+    "abnahme": "node scripts/abnahme.mjs",
+    "steam-id": "node scripts/steam-id.mjs"
   },
   "devDependencies": {
     "electron": "45.6.1",
