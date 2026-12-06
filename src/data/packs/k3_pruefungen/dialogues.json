@@ -1504,7 +1504,7 @@
         ]
       },
       "k3p_laterne_pfad": {
-        "text": "„Ich sah früher Fehler überall, nur nicht in meinen eigenen Gutachten. Deine Laterne soll auch hinter dich leuchten.“ „Die Probe heißt Das Licht unter dem Lack. Du findest sie am Ort kalkmarkt. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Ich sah früher Fehler überall, nur nicht in meinen eigenen Gutachten. Deine Laterne soll auch hinter dich leuchten.“ „Die Probe heißt Das Licht unter dem Lack. Du findest sie auf dem Kalkmarkt. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -1584,7 +1584,7 @@
         ]
       },
       "k3p_faden_pfad": {
-        "text": "„Ein Faden hält auch mit einer Lücke. Nur ein Strick muss alles zuziehen.“ „Die Probe heißt Die Naht zwischen zwei Zeiten. Du findest sie am Ort lohnbuero. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Ein Faden hält auch mit einer Lücke. Nur ein Strick muss alles zuziehen.“ „Die Probe heißt Die Naht zwischen zwei Zeiten. Du findest sie im Alten Lohnbüro. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -1664,7 +1664,7 @@
         ]
       },
       "k3p_maske_pfad": {
-        "text": "„Eine Rolle kann eine Tür öffnen. Wohnen solltest du trotzdem in deinem eigenen Gesicht.“ „Die Probe heißt Der Mantel des Widerspruchs. Du findest sie am Ort teesaal. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Eine Rolle kann eine Tür öffnen. Wohnen solltest du trotzdem in deinem eigenen Gesicht.“ „Die Probe heißt Der Mantel des Widerspruchs. Du findest sie im Teesaal. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -1744,7 +1744,7 @@
         ]
       },
       "k3p_echo_pfad": {
-        "text": "„Zuhören macht dich nicht zum Erben einer Kehle. Auch ein Toter darf einen Satz unvollendet lassen.“ „Die Probe heißt Der Satz, der fehlen darf. Du findest sie am Ort pruefhaus. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Zuhören macht dich nicht zum Erben einer Kehle. Auch ein Toter darf einen Satz unvollendet lassen.“ „Die Probe heißt Der Satz, der fehlen darf. Du findest sie im Klangprüfhaus. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -1824,7 +1824,7 @@
         ]
       },
       "k3p_kessel_pfad": {
-        "text": "„Wer alles rein nennt, hat meist nur den Abfluss vergessen. Mein Kessel hatte auch einmal einen.“ „Die Probe heißt Die saubere Rückstandsprobe. Du findest sie am Ort runddepot. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Wer alles rein nennt, hat meist nur den Abfluss vergessen. Mein Kessel hatte auch einmal einen.“ „Die Probe heißt Die saubere Rückstandsprobe. Du findest sie im Runddepot. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -1904,7 +1904,7 @@
         ]
       },
       "k3p_eisen_pfad": {
-        "text": "„Ich habe einmal eine ganze Schicht getragen. Danach konnte keiner mehr stehen, ohne mich zu fragen.“ „Die Probe heißt Die Last mit zwei Schultern. Du findest sie am Ort bruchstufen. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Ich habe einmal eine ganze Schicht getragen. Danach konnte keiner mehr stehen, ohne mich zu fragen.“ „Die Probe heißt Die Last mit zwei Schultern. Du findest sie an den Bruchstufen. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -1984,7 +1984,7 @@
         ]
       },
       "k3p_schluessel_pfad": {
-        "text": "„Ein Schlüssel ist kein Eigentumsnachweis. Das musste mir einmal ein sehr höflicher Einbrecher erklären.“ „Die Probe heißt Die Tür ohne Pfand. Du findest sie am Ort endbahnhof. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Ein Schlüssel ist kein Eigentumsnachweis. Das musste mir einmal ein sehr höflicher Einbrecher erklären.“ „Die Probe heißt Die Tür ohne Pfand. Du findest sie am Endbahnhof. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -2064,7 +2064,7 @@
         ]
       },
       "k3p_waage_pfad": {
-        "text": "„Ich war auf der Waage. Bei Sequenz vier merkte ich, dass ich jede Freundlichkeit schon als Vorschuss wog. Da hörte ich auf.“ „Die Probe heißt Die doppelte Forderung. Du findest sie am Ort lohnbuero. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Ich war auf der Waage. Bei Sequenz vier merkte ich, dass ich jede Freundlichkeit schon als Vorschuss wog. Da hörte ich auf.“ „Die Probe heißt Die doppelte Forderung. Du findest sie im Alten Lohnbüro. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -2144,7 +2144,7 @@
         ]
       },
       "k3p_moor_pfad": {
-        "text": "„Das Moor bewahrt keinen ordentlichen Index. Du musst deswegen keinen erfinden.“ „Die Probe heißt Der Name im falschen Torf. Du findest sie am Ort kalkmarkt. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Das Moor bewahrt keinen ordentlichen Index. Du musst deswegen keinen erfinden.“ „Die Probe heißt Der Name im falschen Torf. Du findest sie auf dem Kalkmarkt. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",
@@ -2224,7 +2224,7 @@
         ]
       },
       "k3p_uhr_pfad": {
-        "text": "„Zeit hält keine Versprechen. Du kannst aber aufhören, sie anderen als Schuld anzurechnen.“ „Die Probe heißt Die Pause im Gangrad. Du findest sie am Ort signalhang. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
+        "text": "„Zeit hält keine Versprechen. Du kannst aber aufhören, sie anderen als Schuld anzurechnen.“ „Die Probe heißt Die Pause im Gangrad. Du findest sie am Signalhang. Lies beide Spuren, bevor du dich dem Hüter stellst.“",
         "choices": [
           {
             "text": "Ich nehme meine Prüfung an.",

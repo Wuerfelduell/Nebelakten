@@ -235,7 +235,7 @@ export class UiHandel {
       <div><button class="small" data-vault="${i}" ${this.vault[i].disabled ? 'disabled' : ''}><span class="key">${i + 1}</span> ${e.borrowed ? 'Zurückgeben' : 'Ausleihen'}</button></div></li>`).join('');
     const el = this.open('vault', `
       <h3>Asservatenkammer <span class="muted">Sergeant Thale</span></h3>
-      <p class="lead">„Alles hier ist beschlagnahmt, weil es jemandem geschadet hat. Ich leihe es Ihnen trotzdem. Höchstens drei Dinge gleichzeitig am Leib, sonst holen wir Sie aus dem Kanal.“</p>
+      <p class="lead">„Alles hier ist beschlagnahmt, weil es jemandem geschadet hat. Ich leihe es dir trotzdem. Höchstens drei Dinge gleichzeitig am Leib, sonst holen wir dich aus dem Kanal.“</p>
       <div class="status">Ausgeliehen <strong>${s.borrowed.length}/${s.borrowLimit()}</strong> · Mit höherem Rang darfst du mehr mitnehmen.</div>
       <ul class="items shoplist">${rows}</ul>
       <div class="feedback">${feedback}</div>
