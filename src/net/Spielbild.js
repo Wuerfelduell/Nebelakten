@@ -30,7 +30,7 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false, gastZeita
     wechselt = true;
     try {
       if (nativ && !nativeSpur) {
-        nativeSpur = quelle.captureStream(60).getVideoTracks()[0];
+        nativeSpur = quelle.captureStream(profil.manuell ? 0 : 60).getVideoTracks()[0];
         nativeSpur.contentHint = spur.contentHint;
       }
       await sender.replaceTrack(nativ ? nativeSpur : spur);
@@ -51,7 +51,10 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false, gastZeita
     // Kampfende aktiv. Zwischen Balken und Runden muss kein Encoder neu anlaufen.
     const nativ = kampf ? kampfNativ : direkt && weltBewegt;
     if (sender && !wechselt && (sender.track === nativeSpur) !== nativ) spurWechseln(nativ);
-    if (nativ && nativeSpur && sender?.track === nativeSpur) return;
+    if (nativ && nativeSpur && sender?.track === nativeSpur) {
+      if (profil.manuell) nativeSpur.requestFrame?.();
+      return;
+    }
     frames++;
     if (jetzt - beginn >= 2000) {
       langsam = frames * 1000 / (jetzt - beginn) < 50 ? langsam + 1 : 0;
