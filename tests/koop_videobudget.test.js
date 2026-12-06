@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spielbild, videoBudget, RELAY_BITRATE } from '../src/net/Spielbild.js';
 import { teileNachricht, leseTeil } from '../src/net/UiTeile.js';
 import { wireChannel } from '../src/net/Datenkanal.js';
+import { neueTastenflanke } from '../src/net/SchnelleTasten.js';
 
 test('Ein Wegwechsel während der direkten Freigabe setzt das TURN-Limit zuletzt', async () => {
   const ice = new EventTarget();
@@ -40,6 +41,27 @@ test('Über den ungeordneten Kanal kommen nur gültige Ping- und Pong-Nachrichte
   nachricht({ t: 'ping', ts: '13', seq: 4 });
   nachricht({ t: 'pong', ts: 12, seq: 1 });
   assert.deepEqual(empfangen, ['ping', 'pong']);
+});
+
+test('Eine schnelle Tastenkopie überholt kein Loslassen und löst jede Flanke nur einmal aus', () => {
+  const stand = new Map(), ergebnis = [];
+  for (const [nr, schnell] of [[2, true], [1, true], [1, false], [3, true], [2, false], [3, false], [2, true], [4, true], [4, false]]) {
+    if (neueTastenflanke(stand, 'KeyD', nr, schnell)) ergebnis.push(nr);
+  }
+  assert.deepEqual(ergebnis, [1, 2, 3, 4]);
+  assert.equal(neueTastenflanke(stand, 'KeyA', 1, true), true);
+});
+
+test('Die schnelle Tastenspur lässt ausschließlich nummerierte Tasten mit gültigem Eingabekontext durch', () => {
+  const kanal = {}, empfangen = [];
+  wireChannel(kanal, m => empfangen.push(m.nr), { source: 'taste' });
+  const sende = m => kanal.onmessage({ data: JSON.stringify(m) });
+  sende({ t: 'bye', seq: 1 });
+  sende({ t: 'k', code: 'KeyD', d: 1, seq: 2, scope: 'welt' });
+  sende({ t: 'k', code: 'KeyD', d: 1, seq: 3, nr: -1, scope: 'welt' });
+  sende({ t: 'k', code: 'KeyD', d: 1, seq: 4, nr: 1 });
+  sende({ t: 'k', code: 'KeyD', d: 1, seq: 5, nr: 1, scope: 'welt' });
+  assert.deepEqual(empfangen, [1]);
 });
 
 test('Ein Ebenenwechsel rekonstruiert den vollständigen Stand und begrenzt Kopierverweise', () => {
@@ -136,5 +158,35 @@ test('32 Hostbilder pro Sekunde ergeben im TURN-Kampf einen durchgehenden 30-Hz-
   aufnahme.netztakt(true);
   for (let frame = 0; frame < 320; frame++) { jetzt = frame * 1000 / 32; zeichnen(); }
   assert.ok(bilder >= 299 && bilder <= 302, `${bilder} Bilder in zehn Sekunden`);
+  aufnahme.stop();
+});
+
+test('Nur die bewegte Direktwelt nutzt die native Spur, das erste Kampfbild geht über die geschärfte Kopie', async t => {
+  let zeichnen, kampf = false, gestoppt = false;
+  const kopie = { requestFrame() {} }, nativ = { stop() { gestoppt = true; } };
+  const ctx = { drawImage() {}, getImageData: () => ({ data: new Uint8ClampedArray(4) }) };
+  const vorher = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {
+    createElement: () => ({ getContext: () => ctx, captureStream: () => ({ getVideoTracks: () => [kopie] }) }),
+  } });
+  t.after(() => { if (vorher) Object.defineProperty(globalThis, 'document', vorher); else delete globalThis.document; });
+  const sender = { track: kopie, async replaceTrack(spur) { this.track = spur; } };
+  const aufnahme = spielbild({
+    canvas: { width: 480, height: 270, captureStream: () => ({ getVideoTracks: () => [nativ] }) },
+    events: { on(event, fn) { zeichnen = fn; }, off() {} },
+  }, {}, () => kampf);
+  aufnahme.verbinden(sender);
+  aufnahme.netztakt(false);
+  zeichnen();
+  assert.equal(sender.track, kopie);
+  aufnahme.eingabe();
+  zeichnen();
+  await Promise.resolve();
+  assert.equal(sender.track, nativ);
+  kampf = true;
+  zeichnen();
+  await Promise.resolve();
+  assert.equal(sender.track, kopie);
+  assert.equal(gestoppt, true);
   aufnahme.stop();
 });

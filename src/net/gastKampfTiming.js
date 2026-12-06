@@ -66,15 +66,20 @@ export class HostBildlaufzeit {
     if (this.proben.some(p => p.rtp === rtp)) return;
     this.proben.push({ rtp, zeit, ms: Math.min(MAX_HOSTBILD, Math.round(ms)) });
     if (this.proben.length > 32) this.proben.shift();
+    this.auswertung = null;
   }
 
   stand(zeit) {
+    // Auch während einer Mehrfachattacke bleiben dieselben Perzentile bis zur
+    // nächsten Probe oder zum Ausscheiden des ältesten Bilds gültig.
+    if (this.auswertung && zeit < this.proben[0].zeit + 8000) return this.auswertung;
     this.proben = this.proben.filter(p => zeit - p.zeit < 8000);
-    if (!this.proben.length) return null;
+    if (!this.proben.length) { this.auswertung = null; return null; }
     const werte = this.proben.map(p => p.ms).sort((a, b) => a - b);
     const median = quantil(werte, .5);
     const p90 = werte[Math.ceil(werte.length * .9) - 1];
-    return { median, p90, zuschlag: Math.min(MAX_ZUSCHLAG, Math.round((p90 - median) / 2)) };
+    this.auswertung = { median, p90, zuschlag: Math.min(MAX_ZUSCHLAG, Math.round((p90 - median) / 2)) };
+    return this.auswertung;
   }
 }
 
