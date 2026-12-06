@@ -1,0 +1,24 @@
+import {readFileSync, writeFileSync} from 'node:fs';
+function tauschen(datei, alt, neu) {
+ const text=readFileSync(datei,'utf8').replaceAll('\r\n','\n');
+ if (!text.includes(alt)) throw Error('Diagnose-Haken fehlt: '+datei+' '+alt);
+ writeFileSync(datei,text.replace(alt,neu));
+}
+const bild='src/net/Spielbild.js',zeiten='src/net/sendeBildzeiten.js',online='src/net/Online.js',bot='tools/net/kampfbot.mjs', runner='tools/net/koop_latenz.mjs';
+tauschen(bild,"const quelle = game.canvas;", "const quelle = game.canvas; const info = window.__stufen = {render:[], aus:[]};");
+tauschen(bild,"const nativ = kampf ? kampfNativ : direkt && weltBewegt;", "const nativ = kampf ? kampfNativ : direkt && weltBewegt; info.render.push(performance.timeOrigin+jetzt);");
+tauschen(bild,"meldeQuellfaktor?.(nativ ? faktor : 1);", "meldeQuellfaktor?.(nativ ? faktor : 1,nativ && kampfNativ);");
+tauschen(bild,"stufe = 0, quellfaktor = 1;", "stufe = 0, quellfaktor = 1, istKampf = false;");
+tauschen(bild,"const stand = rate + '/' + skala;", "const fps = direkt ? 60 : istKampf ? (profil.testKampfFps ?? 30) : 30; const stand = rate + '/' + skala + '/' + fps;");
+tauschen(bild,"p.encodings[0].maxFramerate = direkt ? 60 : 30;", "p.encodings[0].maxFramerate = fps;");
+tauschen(bild,"quellfaktor(faktor) { quellfaktor = faktor;", "quellfaktor(faktor,kampf) { quellfaktor = faktor; istKampf = kampf;");
+tauschen(zeiten,"puffer.gesendet(data.rtp, data.fertig - origin, data.aufnahme == null ? null : data.aufnahme - origin);",
+"puffer.gesendet(data.rtp, data.fertig - origin, data.aufnahme == null ? null : data.aufnahme - origin); const jetzt=performance.now();window.__stufen?.aus.push({id:data.rtp,bild:origin+jetzt-puffer.alter(data.rtp,jetzt)});");
+tauschen(online, "messung.bild(meta);", "messung.bild(meta); (window.__stufenGast ??= []).push(meta.rtpTimestamp);");
+tauschen(bot,"async function vorbereiten(host)", "async function senderwerte(host) {\n  return host.evaluate(async () => {\n    const h=window.__nebel.ui.netHost, rep=await h.pc.getStats();\n    const r=[...rep.values()].find(x=>x.type==='outbound-rtp' && x.kind==='video');\n    return {zeit:r.timestamp,bytes:r.bytesSent, kopf:r.headerBytesSent,qp:r.qpSum,frames:r.framesEncoded,codec:rep.get(r.codecId)?.mimeType,enc:r.encoderImplementation,skalierung:h.sender.getParameters().encodings[0].scaleResolutionDownBy,maxFps:h.sender.getParameters().encodings[0].maxFramerate};\n  });\n}\nasync function stufenMessen(host,guest,soll,art,nummer,urteil) {\n  const d=await host.evaluate(soll=>{\n    const s=window.__stufen;return {render:s.render.filter(t=>Math.abs(t-soll)<900),rtp:s.aus.filter(e=>Math.abs(e.bild-soll)<900)};\n  },soll);\n  const g=await guest.evaluate(()=>{\n    const spur=window.__botSpur, werte=k=>spur.map(f=>f[k]).filter(Number.isFinite);\n    return {anzeige:window.__stufenGast.slice(-420),kontrast:werte('kontrast'),goldfehler:werte('goldfehler')};\n  });\n  const a=new Set(g.anzeige); const angezeigt=d.rtp.filter(f=>a.has(f.id)).map(f=>f.bild);\n  const abschnitt=(werte)=>{\n    const w=werte.filter(v=>v>=soll-400 && v<=soll+100).sort((a,b)=>a-b);\n    const vor=w.filter(v=>v<=soll).at(-1), nach=w.find(v=>v>=soll);\n    return {fps:w.length*2,luecke:vor==null||nach==null?null:Math.round(nach-vor)};\n  };\n  const mittel=a=>a.length?Math.round(a.reduce((s,n)=>s+n,0)/a.length*10)/10:null;\n  console.log('STUFE',JSON.stringify({art,nummer,urteil,render:abschnitt(d.render),rtp:abschnitt(d.rtp.map(f=>f.bild)),gast:abschnitt(angezeigt),kontrast:mittel(g.kontrast),goldfehler:mittel(g.goldfehler)}));\n}\n\nasync function vorbereiten(host)");
+tauschen(bot, "goldmitten.push((ziel[0] + ziel.at(-1)) / 2);", "goldmitten.push((ziel[0] + ziel.at(-1)) / 2); const rgbFehler=x=>{const p=farbe(x,100);return Math.abs(pixel[p]-255)+Math.abs(pixel[p+1]-216)+Math.abs(pixel[p+2]-144)}; punkt.goldfehler=(rgbFehler(ziel[1])+rgbFehler(ziel.at(-2)))/6;");
+tauschen(bot, "if (Number.isFinite(goldmitte) && hell", "if (Number.isFinite(goldmitte)) punkt.kontrast=hell-neben; if (Number.isFinite(goldmitte) && hell");
+tauschen(bot, "const gepresst = {", "const budgetStart=await senderwerte(host);\n    const gepresst = {");
+tauschen(bot,"if (q.relay !== relay)", "await stufenMessen(host,guest,soll,art,i+1,urteil);\n      if (q.relay !== relay)");
+tauschen(bot,"console.log('Kampfbot-Ergebnis'", "const fpsEnde=await senderwerte(host), fpsDauer=fpsEnde.zeit-budgetStart.zeit; console.log('SENDEBUDGET',JSON.stringify({mbit:(fpsEnde.bytes-budgetStart.bytes)*8/fpsDauer/1000,mbitMitRtpKopf:(fpsEnde.bytes-budgetStart.bytes+fpsEnde.kopf-budgetStart.kopf)*8/fpsDauer/1000,qp:(fpsEnde.qp-budgetStart.qp)/(fpsEnde.frames-budgetStart.frames),fps:(fpsEnde.frames-budgetStart.frames)*1000/fpsDauer,ende:fpsEnde})); console.log('Kampfbot-Ergebnis'");
+tauschen(runner,"for (const vorher of [true, false])","for (const vorher of [false])");
