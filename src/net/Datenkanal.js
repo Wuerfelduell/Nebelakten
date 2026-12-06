@@ -10,10 +10,10 @@ const GAME_KEY = /^(?:Key[A-Z]|Digit[0-9]|Numpad(?:[0-9]|Enter|Add|Decimal|Subtr
 const NUMPAD_KEYS = new Set(['Enter', 'Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Insert', 'Delete', 'Clear']);
 
 const fields = Object.fromEntries(Object.entries({
-  k: ['code', 'd', 'key', 'scope'], c: ['path', 'rev', 'fx', 'fy'], v: ['path', 'rev', 'value', 'submit'],
+  k: ['code', 'd', 'key', 'scope', 'bildalter'], c: ['path', 'rev', 'fx', 'fy', 'bildalter'], v: ['path', 'rev', 'value', 'submit'],
   ut: ['i', 'base', 'rev', 'teile'], teilbereit: [], vollstand: [],
   ui: ['html', 'cls', 'rev', 'scope'], gast: ['a'], ping: ['ts'], pong: ['ts'], hidden: ['v'], bye: [], rj: ['s'],
-  timing: ['ausgleich', 'zuschlag'], part: ['id', 'n', 'i', 's'],
+  timing: ['ausgleich', 'zuschlag'], zeitbereit: [], part: ['id', 'n', 'i', 's'],
 }).map(([type, keys]) => [type, new Set(['t', ...(type === 'part' ? [] : ['seq']), ...keys])]));
 
 const fraction = v => v === undefined || (Number.isFinite(v) && v >= 0 && v <= 1);
@@ -32,11 +32,14 @@ function validMessage(m, source) {
   if (source === 'ping' && m.t !== 'ping' && m.t !== 'pong') return false;
   const fromHost = source === 'host';
   const legacy = source === 'altgast';
+  if (m.bildalter !== undefined && (source !== 'gast' || !Number.isInteger(m.bildalter) ||
+      m.bildalter < 0 || m.bildalter > MAX_AUSGLEICH)) return false;
   switch (m.t) {
     case 'ping':
     case 'pong': return Number.isFinite(m.ts) && m.ts >= 0 && m.ts <= Number.MAX_SAFE_INTEGER;
     case 'teilbereit':
     case 'vollstand': return source === 'gast';
+    case 'zeitbereit': return fromHost;
     case 'timing': return source === 'gast' && Number.isInteger(m.ausgleich) && m.ausgleich >= 0 &&
       m.ausgleich <= MAX_AUSGLEICH && Number.isInteger(m.zuschlag) && m.zuschlag >= 0 && m.zuschlag <= MAX_ZUSCHLAG;
     case 'ut': return fromHost && revision(m.base) && revision(m.rev) && m.rev > m.base &&

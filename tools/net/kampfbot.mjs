@@ -8,7 +8,7 @@ function beobachteVideo({ art, mitte }) {
   c.width = 480; c.height = 270;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
-  let callback, goldmitte, linkerZeiger = false, ringGesehen = false;
+  let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
   window.__botTaste = new Promise(resolve => {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
@@ -31,8 +31,12 @@ function beobachteVideo({ art, mitte }) {
         if (Number.isFinite(goldmitte) && zeiger.length && zeiger.length <= 6) {
           const x = (zeiger[0] + zeiger.at(-1)) / 2;
           if (x < goldmitte - 5) linkerZeiger = true;
-          // Höchstens 2 Pixel vor der Mitte entsprechen beim normalen Balken 9,5 ms.
-          passt = linkerZeiger && x >= goldmitte - 2;
+          // Nächstes dargestelltes Bild am Zentrum wählen. Bei 30 fps liegen zwischen
+          // zwei sichtbaren Zeigerpositionen rund sieben Pixel. Der Zeiger muss Gold erreicht haben.
+          if (letztesX != null && x > letztesX) schritt = x - letztesX;
+          letztesX = x;
+          const halberBildschritt = Math.min(5, (schritt ?? 4) / 2);
+          passt = linkerZeiger && x >= goldmitte - halberBildschritt;
         }
       } else {
         // Die farbige Kreislinie schließt sich am festen Zielkreis mit Radius 16.
@@ -70,6 +74,7 @@ function beobachteVideo({ art, mitte }) {
 async function vorbereiten(host) {
   return host.evaluate(() => {
     const sc = window.__nebel.ui.combatScene;
+    localStorage.nebelakten_netdiag = '1';
     if (!sc.combat.duo || sc.combat.actor !== 2) throw Error('Kampf braucht einen aktiven Spieler 2');
     // Nur die Folgeaktion wird durch den nächsten Versuch ersetzt. Fenster, Darstellung,
     // Tasteneingang, Fristablauf und das Ergebnis jedes Treffers bestimmt das Spiel selbst.
@@ -108,7 +113,10 @@ export async function kampfbot({ host, guest, relay, proxy, vorher, kurz }) {
       }, art);
       const gedrueckt = await guest.evaluate(() => window.__botTaste);
       await host.waitForFunction(() => window.__botUrteil != null, null, { timeout: 5000 });
-      const urteil = await host.evaluate(() => window.__botUrteil);
+      const { urteil, diagnose } = await host.evaluate(() => ({
+        urteil: window.__botUrteil,
+        diagnose: window.__nebel.ui.combatScene.combat.prot?.runde().gastTiming?.at(-1),
+      }));
       const q = await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
         return { relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, timing: g.quality.timing };
@@ -118,7 +126,7 @@ export async function kampfbot({ host, guest, relay, proxy, vorher, kurz }) {
       if (gedrueckt) gepresst[art]++;
       if (gedrueckt && ['meister', 'perfect', 'parry'].includes(urteil)) erfolge[art]++;
       if (!gedrueckt || !['meister', 'perfect', 'parry'].includes(urteil)) {
-        console.log('Probe', i + 1, art, gedrueckt ? urteil : 'kein sichtbares Signal', q.timing);
+        console.log('Probe', i + 1, art, gedrueckt ? urteil : 'kein sichtbares Signal', q.timing, diagnose);
       }
     }
     pings.sort((a, b) => a - b);

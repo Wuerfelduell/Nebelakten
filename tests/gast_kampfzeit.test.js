@@ -104,6 +104,49 @@ test('Lokale Eingaben erhalten selbst bei aktiver Gastverbindung keinen Abzug', 
   assert.equal(hit.by[1].result, null);
 });
 
+test('Das beim Tastendruck angezeigte Bild entscheidet über Takt und Abwehr', (t) => {
+  const { sc, host, einschlag, zeit } = kampf(t);
+  host.tastenAusgleich = 100; // Der laufende Median beträgt 250 ms.
+  sc.phase = 'qte';
+  sc.nextBar();
+  const b = sc.qte.bar;
+  zeit(b.start + b.zone.center * b.dur + 100);
+  sc.onKey('confirm', 2, true);
+  assert.deepEqual(sc.qte.grades, ['meister']);
+  const hit = einschlag();
+  zeit(hit.impact + 100);
+  sc.onKey('parry', 2, true);
+  assert.equal(hit.by[2].result, 'parry');
+});
+
+test('Zu frühe Gasttasten bleiben wirkungslos; nur die eingeschaltete Diagnose zeichnet ihren Abstand auf', (t) => {
+  const { sc, host, einschlag } = kampf(t);
+  const vorher = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const speicher = { nebelakten_netdiag: '0' };
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: speicher });
+  t.after(() => {
+    if (vorher) Object.defineProperty(globalThis, 'localStorage', vorher);
+    else delete globalThis.localStorage;
+  });
+  sc.combat.prot = Object.assign(Object.create(KampfRekorder.prototype), { c: sc.combat });
+  host.tastenAusgleich = 120;
+  sc.nextBar();
+  const b = sc.qte.bar;
+  const taste = b.start - 20 + 120;
+  sc.pressQte(taste, true);
+  assert.equal(sc.combat.prot.lauf, undefined);
+  speicher.nebelakten_netdiag = '1';
+  sc.pressQte(taste, true);
+  assert.equal(b.done, false);
+  const hit = einschlag();
+  sc.pressDefense('parry', hit.impact - 650 + 120, 2, true);
+  assert.equal(hit.by[2].result, null);
+  assert.deepEqual(sc.combat.prot.lauf.gastTiming, [
+    { art: 'takt', abstandNachAusgleichMs: Math.round(-20 - b.dur * b.zone.center), ausgleichMs: 120, wertung: 'zu_frueh' },
+    { art: 'parry', abstandNachAusgleichMs: -650, ausgleichMs: 120, wertung: 'zu_frueh' },
+  ]);
+});
+
 for (const duo of [true, false]) {
   test(`Ohne Online-Verbindung gilt im ${duo ? 'lokalen Koop' : 'Solo'} das ursprüngliche Ende`, (t) => {
     const { sc, einschlag } = kampf(t, { online: false, duo });

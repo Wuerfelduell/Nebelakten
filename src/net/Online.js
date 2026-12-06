@@ -66,12 +66,6 @@ async function readStats(pc, prev) {
     if (typeof pair.currentRoundTripTime === 'number') out.rtt = pair.currentRoundTripTime * 1000;
   }
   rep.forEach((r) => {
-    if (r.type === 'outbound-rtp' && r.kind === 'video') {
-      out.gesendet = r.bytesSent;
-      out.sendezeit = r.timestamp;
-      const ms = r.timestamp - prev.sendezeit;
-      if (ms > 0) out.videorate = (r.bytesSent - prev.gesendet) * 8000 / ms;
-    }
     if (r.type === 'inbound-rtp' && r.kind === 'video') {
       out.inboundVideo = r;
       out.empfangBisAnzeige = empfangBisAnzeige(r, prev.inboundVideo);
@@ -279,7 +273,7 @@ export class OnlineHost {
       this.building = false;
       const pc = createPeer(servers);
       this.pc = pc;
-      this.bild = spielbild(this.ctx.game, this.bildprofil);
+      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive());
       const stream = this.bild.stream;
       this.capture = stream;
       const track = stream.getVideoTracks()[0];
@@ -303,7 +297,7 @@ export class OnlineHost {
       });
       try {
         const ping = pc.createDataChannel('koop-ping', { ordered: false, maxRetransmits: 0 });
-        if (ping !== dc) this.pingSend = wireChannel(ping, m => { if (this.pc === pc) this.onGuestMsg(m); }, { source: 'ping' });
+        if (ping !== dc) this.pingSend = wireChannel(ping, m => { if (this.pc === pc) this.onGuestMsg(m, true); }, { source: 'ping' });
       } catch { /* Ältere Browser nutzen den Hauptkanal. */ }
       dc.onopen = () => this.onConnected(pc);
       dc.onclose = () => { if (this.pc === pc) this.dropGuest(); };
@@ -361,11 +355,11 @@ export class OnlineHost {
   async onConnected(pc = this.pc) {
     if (!pc || this.pc !== pc || this.status === 'closed' || this.status === 'connected') return;
     const { ui, state } = this.ctx;
-    // Spielbild scharf halten: Auflösung vor Bildrate, genug Bandbreite für Pixelgrafik
+    // Bis zur Auswahl des ICE-Wegs mit dem TURN-Budget und flüssigem Bild beginnen.
     try {
       const p = this.sender?.getParameters();
       if (p) {
-        p.degradationPreference = this.bildprofil?.anpassung ?? 'maintain-resolution';
+        p.degradationPreference = this.bildprofil?.anpassung ?? 'maintain-framerate';
         p.encodings = p.encodings?.length ? p.encodings : [{}];
         p.encodings[0].maxBitrate = RELAY_BITRATE;
         p.encodings[0].maxFramerate = 30;
@@ -386,9 +380,10 @@ export class OnlineHost {
       window.addEventListener('keydown', this.blocker, true);
       window.addEventListener('keyup', this.blocker, true);
     }
-    this.budget = videoBudget(this.sender, pc.getConfiguration?.().iceTransportPolicy === 'relay');
+    this.budget = videoBudget(this.sender, pc.getConfiguration?.().iceTransportPolicy === 'relay', this.bildprofil);
     this.bild?.auffrischen?.();
     this.connectedAt = now();
+    this.pingMessung = new GastLatenzmessung();
     this.lastSeen = this.connectedAt;
     this.quality = { rtt: null, netRtt: null, relay: false, loss: 0, guestHidden: false };
     clearInterval(this.beat);
@@ -405,7 +400,8 @@ export class OnlineHost {
   /** Lebenszeichen + Messung: Ping zum Gast, Weg (direkt/Umleitung), weniger Bandbreite über die Umleitung. */
   async tick() {
     if (this.status !== 'connected' || !this.pc) return;
-    sendePing(this, { t: 'ping', ts: now() });
+    const ts = now();
+    this.schnellerPing = sendePing(this, { t: 'ping', ts }) ? ts : null;
     // Vom Gast kommt nichts mehr (Handy gesperrt, Netz weg): gehaltene Tasten loslassen, damit Spieler 2 nicht weiterläuft
     if (now() - (this.lastSeen ?? 0) > QUIET / 2) this.releaseKeys();
     if (now() - (this.lastSeen ?? 0) > QUIET) { this.dropGuest(); return; }
@@ -414,13 +410,15 @@ export class OnlineHost {
     if (pc !== this.pc) return;
     this.statsPrev = st;
     this.quality.relay = st.relay;
-    // Netz-Laufzeit aus den Statistiken: Der Ping vom Host steht im Datenkanal hinter den Oberflächen-Updates und wirkt sonst länger
+    // Ein älterer Gast kennt nur den Hauptkanal. Dann dient die ICE-Statistik als Rückfall.
     if (st.rtt != null) {
       this.quality.rtt = smooth(this.quality.netRtt == null ? null : this.quality.rtt, st.rtt, 0.5);
       this.quality.netRtt = st.rtt;
     }
+    const schnell = this.pingMessung?.schnelleRtt(now());
+    if (schnell != null) this.quality.rtt = schnell;
     this.budget?.pruefen(st.relay);
-    this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay', st.videorate);
+    this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay');
     if (pc === this.pc) this.onStatus('quality', this.quality);
   }
 
@@ -483,12 +481,13 @@ export class OnlineHost {
     return ui.halves?.[2]?.combatScene ?? ui.combatScene ?? null;
   }
 
-  onGuestMsg(m) {
+  onGuestMsg(m, schnell = false) {
     if (!m || this.status !== 'connected') return;
     this.lastSeen = now();
     if (m.t === 'ping') { sendePing(this, { t: 'pong', ts: m.ts }); return; }
     if (m.t === 'pong') {
       const elapsed = typeof m.ts === 'number' ? now() - m.ts : -1;
+      if (schnell && m.ts === this.schnellerPing) this.pingMessung?.ping(elapsed, now());
       if (elapsed >= 0 && elapsed <= QUIET && this.quality.netRtt == null) this.quality.rtt = smooth(this.quality.rtt, elapsed);
       return;
     }
@@ -500,6 +499,7 @@ export class OnlineHost {
     }
     if (m.t === 'teilbereit') { this.teilbereit = true; return; }
     if (m.t === 'timing') {
+      if (!this.quality.timing) this.send?.({ t: 'zeitbereit' });
       this.quality.timing = { ausgleich: m.ausgleich, zuschlag: m.zuschlag };
       return;
     }
@@ -513,8 +513,14 @@ export class OnlineHost {
     // Alte Gäste können keine Ansichtsrevision zurückschicken. Der Host prüft auch
     // für sie seinen letzten Spiegel, den aktuellen Zug und die eigene Ebene von Spieler 2.
     const legacy = this.request === null;
-    if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope);
-    else if (m.t === 'c') this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
+    if (m.t === 'k' || m.t === 'c') {
+      // Das Alter gehört nur zu diesem Ereignis. Auch Klicks/Pad-Aktionen gehen synchron zur Szene.
+      this.tastenAusgleich = m.bildalter;
+      try {
+        if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope);
+        else this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
+      } finally { this.tastenAusgleich = null; }
+    }
     else if (m.t === 'v') this.guestInput(legacy ? { ...m, rev: this.lastUi?.rev } : m);
     else if (m.t === 'bye') this.dropGuest('leave');
   }
@@ -531,6 +537,7 @@ export class OnlineHost {
     }
     if (scope !== this.inputScope() || this.rawDown.has(code)) return;
     this.rawDown.add(code);
+    this.bild?.eingabe?.();
     const ctx = this.context();
     if (this.privateHostMenu()) return;
     const command = ctx.place === 'menu' && menuPadCommand(code);
@@ -833,6 +840,10 @@ export class OnlineGuest {
           this.send = (msg) => {
             if (this.pc !== pc || this.cancelled) return false;
             if (['k', 'c', 'v'].includes(msg.t) && this.status !== 'connected') return false;
+            if (this.zeitbereit && (msg.t === 'k' && msg.d || msg.t === 'c')) {
+              const bildalter = this.messung?.tastenAlter(now(), this.quality.netRtt);
+              if (bildalter != null) msg = { ...msg, bildalter };
+            }
             return send({ ...msg, ...(['c', 'v'].includes(msg.t) ? { rev: this.uiRev } : {}), ...(msg.t === 'k' ? { scope: this.inputScope } : {}) });
           };
           this.dc.onopen = () => { if (this.pc === pc) this.onConnected(); };
@@ -932,11 +943,13 @@ export class OnlineGuest {
     if (pc !== this.pc) return;
     this.statsPrev = st;
     this.quality.relay = st.relay;
-    // Netz-Laufzeit aus den Statistiken (der Ping-Rückweg steht im Datenkanal hinter den Oberflächen-Updates des Hosts)
+    // Der schnelle Kanal misst den tatsächlichen Eingabeweg auch dann, wenn der ICE-Zähler noch alt ist.
+    const schnell = this.messung?.schnelleRtt(now());
     if (st.rtt != null) {
       this.quality.rtt = smooth(this.quality.netRtt == null ? null : this.quality.rtt, st.rtt, 0.5);
       this.quality.netRtt = st.rtt;
     }
+    if (schnell != null) this.quality.rtt = schnell;
     if (st.loss != null) this.quality.loss = smooth(this.quality.loss, st.loss, 0.5);
     const timing = this.messung?.stand(now(), st.rtt, st.empfangBisAnzeige);
     if (timing && !hidden) {
@@ -1037,6 +1050,7 @@ export class OnlineGuest {
       }
       return;
     }
+    if (m.t === 'zeitbereit') { this.zeitbereit = true; return; }
     if (m.t === 'hidden') {
       this.hostHidden = !!m.v;
       this.showBanner(m.v ? tr('Der Host hat das Spiel im Hintergrund. Das Bild steht, bis er zurück ist.') : '');
@@ -1345,6 +1359,7 @@ export class OnlineGuest {
     if (this.bildCallback != null) this.video?.cancelVideoFrameCallback?.(this.bildCallback);
     this.bildCallback = null;
     this.messung = null;
+    this.zeitbereit = false;
     this.schnellerPing = null;
     delete this.quality.timing;
     clearTimeout(this.connectTimer);

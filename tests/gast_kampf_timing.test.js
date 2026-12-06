@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { wireChannel } from '../src/net/Datenkanal.js';
-import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming } from '../src/net/gastKampfTiming.js';
+import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming, gastTastenAusgleich } from '../src/net/gastKampfTiming.js';
 
 test('Aufnahme bis Anzeige plus schneller halber Ping, einzelne Ausreißer fallen heraus', () => {
   const m = new GastLatenzmessung();
@@ -19,6 +19,20 @@ test('Empfangszeit ohne Aufnahme und RTP-Rückfall zählen Hin- und Rückweg je 
   assert.deepEqual(m.stand(101, 46, null), { ausgleich: 76, zuschlag: 0 });
   assert.deepEqual(m.stand(7000, 60, 35), { ausgleich: 95, zuschlag: 0 });
   assert.equal(m.stand(8000, null, 35), null);
+});
+
+test('Gasttaste nimmt das zuletzt sichtbare Bild und berücksichtigt die Zeit bis zur Taste', () => {
+  const m = new GastLatenzmessung();
+  m.bild({ expectedDisplayTime: 500, captureTime: 430 });
+  m.bild({ expectedDisplayTime: 540, receiveTime: 511 });
+  m.ping(46, 505);
+  assert.equal(m.schnelleRtt(506), 46);
+  assert.equal(m.tastenAlter(499, 180), null);
+  assert.equal(m.tastenAlter(535, 180), 128); // späteres Bild ist erst angekündigt
+  assert.equal(m.tastenAlter(555, 180), 90); // Zeit seit Empfang und zwei halbe Wege
+  assert.equal(m.tastenAlter(850, 180), 350);
+  assert.equal(m.tastenAlter(3000, 180), null); // Standbild liefert keine aktuelle Probe
+  assert.equal(m.schnelleRtt(10000), null);
 });
 
 test('RTP-Intervall enthält Puffer und Decoder genau einmal sowie ein Bildintervall', () => {
@@ -47,8 +61,11 @@ test('Ohne aktiven Online-Gast mit gültiger Messung bleiben Solo und lokaler Ko
     assert.deepEqual(gastKampfTiming(), nullzeit); // älterer Gast
     host.quality.timing = { ausgleich: 110, zuschlag: 10 };
     assert.deepEqual(gastKampfTiming(), host.quality.timing);
+    host.tastenAusgleich = 123;
+    assert.equal(gastTastenAusgleich(), 123);
     host.ctx.ui.onlineP2 = false;
     assert.deepEqual(gastKampfTiming(), nullzeit);
+    assert.equal(gastTastenAusgleich(), null);
   } finally { beendeGastTiming(host); }
   assert.deepEqual(gastKampfTiming(), nullzeit);
 });
