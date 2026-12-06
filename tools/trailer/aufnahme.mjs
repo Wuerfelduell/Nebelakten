@@ -9,12 +9,15 @@ import { tonVorbereiten } from './ton.mjs';
 import { szenen } from './szenen.mjs';
 
 const befehl = promisify(execFile);
-const { values } = parseArgs({ options: { nur: { type: 'string' }, fps: { type: 'string', default: '60' } } });
+const { values } = parseArgs({ options: { nur: { type: 'string' }, fps: { type: 'string', default: '60' }, sprache: { type: 'string', default: 'de' } } });
 const fps = Number(values.fps);
 if (!Number.isInteger(fps) || fps < 1 || fps > 60) throw new Error('--fps erwartet eine ganze Zahl von 1 bis 60');
+const sprache = values.sprache;
+if (!['de', 'en'].includes(sprache)) throw new Error('--sprache erwartet de oder en');
 const auswahl = szenen.filter(s => values.nur === undefined || s.id === values.nur);
 if (!auswahl.length) throw new Error('Unbekannte Szene. Verfügbar: ' + szenen.map(s => s.id).join(', '));
-const ziel = resolve('trailer-aufnahmen');
+// Englische Takes liegen getrennt, damit sie die deutschen nicht überschreiben.
+const ziel = resolve('trailer-aufnahmen', sprache === 'en' ? 'en' : '');
 const viewport = { width: 960, height: 540 };
 
 function beobachte(page, origin, fehler) {
@@ -33,6 +36,8 @@ function beobachte(page, origin, fehler) {
 async function spielStarten(page, origin) {
   await page.addInitScript(tonVorbereiten);
   await page.addInitScript(() => localStorage.setItem('nebelakten-zugang', JSON.stringify({ tipps: 'aus', ruhe: 'voll' })));
+  // Ohne gespeicherte Wahl startet ein gesteuerter Browser deutsch (core/I18n.js startSprache).
+  await page.addInitScript(l => localStorage.setItem('nebelakten-lang', l), sprache);
   await page.goto(origin + '/?training=aus&einstieg=training', { waitUntil: 'commit', timeout: 120000 });
   await page.waitForFunction(() => window.__nebel?.ui.modal === 'title' && !window.__nebel.ui.booting, null, { timeout: 240000 });
   // Eine echte Eingabe schaltet Musik und Geräusche schon vor der ersten Einstellung frei.
