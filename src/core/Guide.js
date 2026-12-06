@@ -5,6 +5,7 @@ import { journalQuestVisible } from './journal.js';
 // `target: { map, id, label? }` auch selbst festlegen.
 
 import { knowledgeGaps, gapText, onlyKnowledgeMissing, nextDeduction, factGap } from './hints.js';
+import { verdauText } from '../data/aufstiegHinweise.js';
 
 const indexCache = new WeakMap();
 
@@ -386,7 +387,19 @@ export function advice(state, speaker = null) {
   for (const id of mains) {
     const quest = c.quests[id];
     const t = questTarget(state, id);
-    if (!t) continue;
+    if (!t) {
+      // Neue-Spieler-Prüfung 06.12.: „Werde stärker: Sequenz N“ hat keinen Ort (Kapitel 3 führt bewusst nicht). Marlowe sagt
+      // trotzdem, woran es hängt: am Verdauen des jetzigen Tranks. Kein Ort, keine Starling-Spur.
+      const step = (quest.steps ?? []).find((st) => !state.meets(st.done));
+      const p = state.pathway;
+      if (step?.done?.requires_seq && p) {
+        const satt = (p.digestion ?? 0) >= 100;
+        lines.push(`${quest.title.replace(/^Fall (\d+):/, 'Fall $1,')}, als Nächstes: ${q(step.text)}. ${satt
+          ? 'Dein Trank ist verdaut. Jetzt brauchst du den nächsten: Formel, Zutaten, Kessel, und wo eins verlangt ist, das Ritual.'
+          : `Erst muss dein jetziger Trank ganz verdaut sein, gerade bist du bei ${verdauText(p)} von 100 %.`} Was ihn verdaut und was du sonst brauchst, steht in deinem Notizbuch unter Pfad.`);
+      }
+      continue;
+    }
     let line = `${quest.title.replace(/^Fall (\d+):/, 'Fall $1,')}, als Nächstes: ${q(t.step)}.`;
     // Ein Paar, das sich schon verknüpfen lässt (beide Informationen bekannt, nichts widerlegt)
     const known = (f) => !['unknown', 'refuted'].includes(state.factStatus(f));

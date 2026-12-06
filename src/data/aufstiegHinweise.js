@@ -53,8 +53,8 @@ export function zielName(content, mapId, id, fallback) {
   return content.npcs[id]?.name ?? def?.title ?? def?.label ?? def?.prompt ?? fallback;
 }
 
-/** Woher ein Stück kommt (für den Pfad pid). Ein kurzer Satz. */
-export function woher(content, pid, itemId) {
+/** Woher ein Stück kommt (für den Pfad pid). Ein kurzer Satz. frueh: vor Calderwick (Kapitel 1–3), dort gibt es keine Pfadviertel. */
+export function woher(content, pid, itemId, { frueh = false } = {}) {
   const v = CW_GEBIETE[pid]?.viertel ?? 'deinem Pfadviertel';
   const im = `im ${v.replace(/^Das /, '')}`;
   for (const n of [4, 3, 2, 1]) {
@@ -76,8 +76,8 @@ export function woher(content, pid, itemId) {
     }
   }
   if (itemId === ritualformel(pid)) return `Gildenkrämer ${im} (30.000 Schilling); geheime Zirkeltreffen`;
-  if (itemId === 'nebeltau' || itemId === 'silberstaub') return `Gildenkrämer ${im}; Monster in den Pfadvierteln`;
-  if (itemId === 'geisteressenz') return 'Beute: alle Gegner ab Dunscar, Herde der Verderbnis immer';
+  if (!frueh && (itemId === 'nebeltau' || itemId === 'silberstaub')) return `Gildenkrämer ${im}; Monster in den Pfadvierteln`;
+  if (itemId === 'geisteressenz') return frueh ? 'Beute: Elitegegner und Bosse, ab Dunscar alle Gegner' : 'Beute: alle Gegner ab Dunscar, Herde der Verderbnis immer';
   // Sonst: Händler, die es führen, und Gegner, die es fallen lassen
   const laeden = Object.values(content.market?.merchants ?? {}).filter((mm) => (mm.stock ?? []).some((s) => s.item === itemId)).map((mm) => mm.name);
   const beute = Object.entries(content.loot ?? {}).filter(([, l]) => (l.drops ?? []).some((d) => d.item === itemId)).map(([enc]) => content.encounters[enc]?.name).filter(Boolean);
@@ -87,13 +87,32 @@ export function woher(content, pid, itemId) {
   return teile.join('; ') || 'Händler und Beute';
 }
 
+/** Verdauung wie im Pfad-Reiter: ab Sequenz 6 mit Nachkommastellen, nie gerundet auf 100. */
+export function verdauText(p) {
+  const d = Math.max(0, p.digestion ?? 0);
+  if (d >= 100) return '100';
+  if (p.seq > 6 || d >= 1) return String(Math.floor(d * (p.seq > 6 ? 1 : 10)) / (p.seq > 6 ? 1 : 10));
+  return d > 0 ? String(Number(d.toPrecision(2))) : '0';
+}
+
+/** Kessel vor Calderwick: nur der in der Stadt, in der man gerade ist (keine Rückreise, dnd-keine-rueckkehr). */
+function kesselFrueh(state) {
+  const f = state.flags;
+  if (f?.has?.('k3_arrived')) return 'Pfiffs Kessel im Speisewagen (Dunscar)';
+  if (f?.has?.('k2_arrived')) return 'Zunders Kessel in deinem Unterschlupf (Wexmoor)';
+  return 'Gemeinschaftskessel auf dem Nachtmarkt';
+}
+
 /**
  * Für den handelnden Spieler: [{ seq, titel, zeilen: [{ text, ok, wo? }] }] für die nächsten zwei Sequenzen.
+ * Neue-Spieler-Prüfung 06.12.: Gilt auch vor Calderwick (der Wegweiser zeigt bei „Werde stärker: Sequenz N“ hierher), erste
+ * Zeile ist die Verdauung (das eigentliche Tor in Kapitel 3), Titel ohne Namen künftiger Sequenzen (Seb 04.12.).
  */
 export function aufstiegHinweise(state) {
   const p = state.pathway;
   const c = state.content;
   if (!p?.id || !(p.seq > 1)) return [];
+  const frueh = !state.flags?.has?.('k4_arrived');
   const out = [];
   for (let seq = p.seq - 1; seq >= Math.max(1, p.seq - 2); seq--) {
     const sd = state.seqDef(p.id, seq);
@@ -102,14 +121,18 @@ export function aufstiegHinweise(state) {
     const item = (id, n, prefix = '') => {
       if (!c.items[id]) return;
       const have = state.itemCount(id);
-      zeilen.push({ text: `${prefix}${c.items[id].name}${n > 1 ? ` ×${n}` : ''} (${Math.min(have, n)}/${n})`, ok: have >= n, wo: have >= n ? '' : woher(c, p.id, id) });
+      zeilen.push({ text: `${prefix}${c.items[id].name}${n > 1 ? ` ×${n}` : ''} (${Math.min(have, n)}/${n})`, ok: have >= n, wo: have >= n ? '' : woher(c, p.id, id, { frueh }) });
     };
+    if (seq === p.seq - 1) {
+      const satt = (p.digestion ?? 0) >= 100;
+      zeilen.push({ text: `Jetzigen Trank ganz verdauen (${verdauText(p)} von 100 %)`, ok: satt, wo: satt ? '' : 'Notizbuch → Pfad: „Was deinen Trank verdaut“' });
+    }
     const gebraut = state.itemCount(`trank_${p.id}_${seq}`) > 0;
     if (gebraut) zeilen.push({ text: 'Trank gebraut: trinken, sobald du verdaut hast', ok: true });
     else {
       item(`formel_${p.id}_${seq}`, 1);
       for (const [id, n] of Object.entries(sd.ingredients ?? {})) item(id, n);
-      zeilen.push({ text: 'Brauen am Braukessel', ok: false, wo: 'Gemeinschaftsküche (Witwenterrasse), Speisewagen in Dunscar' });
+      zeilen.push({ text: 'Brauen am Braukessel', ok: false, wo: frueh ? kesselFrueh(state) : 'Gemeinschaftsküche (Witwenterrasse), Speisewagen in Dunscar' });
     }
     const r = sd.ritual;
     if (r) {
@@ -120,7 +143,7 @@ export function aufstiegHinweise(state) {
         zeilen.push({ text: `Ritual „${r.name}“ vollziehen`, ok: false, wo: 'überall, im Notizbuch unter Pfad (vor dem Trinken)' });
       }
     }
-    out.push({ seq, titel: `Sequenz ${seq}: ${sd.name ?? ''}`.trim(), zeilen });
+    out.push({ seq, titel: `Sequenz ${seq}`, zeilen });
   }
   return out;
 }
