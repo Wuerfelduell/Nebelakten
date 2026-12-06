@@ -35,3 +35,7 @@ Starling trifft auf einen Ermittler der für diesen Kampf vorgesehenen Sequenz 7
 ## Eine Szene ergänzen
 
 In `szenen.mjs` einen Eintrag mit `szene(id, titel, map, tile, dauer, extra)` anlegen. Die Koordinaten bezeichnen eine begehbare Kachel, die Dauer liegt zwischen drei und acht Sekunden. Karte und gegebenenfalls Kampf-ID gehören in die Datenfelder `map` und `encounter`, damit der Test sie nachschlägt. Der gemeinsame Aufbau stellt Ort, Zeit und Wetter ein. Eigene Aktionen erhalten mit `nebel.evaluate(...)` Zugriff auf den Spielstand und mit `page.keyboard` auf die Steuerung. `standzeit` wählt den Zeitpunkt des PNG in Millisekunden. Mit `node --test tests/trailer_szenen.test.js` das Drehbuch prüfen, dann den neuen Ausschnitt einzeln aufnehmen.
+
+## Musik für den Schnitt
+
+`npm run trailer:musik` spielt Stücke aus K1–K3 über die Galerie-Wahl des Hauptmenüs und legt sie als WAV (48 kHz) unter `trailer-aufnahmen/musik/` ab: titel 90 s, ermittlung 45 s, geistsicht 30 s, kampf_okkult 40 s, boss 45 s, wexmoor_nacht 30 s, ds_ankunft 30 s, fall_geloest 30 s. Ein einzelnes Stück: `npm run trailer:musik -- --nur titel --sekunden 120`. Das Skript prüft, dass wirklich das gewählte Stück läuft.
