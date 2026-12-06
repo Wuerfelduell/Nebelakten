@@ -1281,7 +1281,7 @@ export const BESTIARY_FILES = {}; // Seiten ohne Paket-Präfix im Dateinamen (Pa
 for (const [datei, ids] of Object.entries(BESTIAR_KARTEN)) for (const id of ids) BESTIARY_FILES[id] ??= datei;
 // Seb 05.12.: Gegner ohne eigene Seite, die dasselbe Kampfblatt wie ein Gegner mit Seite tragen, zeigen dessen Seite
 Object.assign(BESTIARY_FILES, { hs2_starling: 'X_starling_fight' }); // Codex HA (05.12.): die übrigen Leihseiten haben jetzt eigene Karten (bestiarKarten.js)
-export const bestiaryUrl = (id) => (/^(bn_|vme_)/.test(id) ? `${BASE}ui/bestiar/${id}.png` : BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : `${BASE}ui/bestiary/${BESTIARY_PACK[id] ?? (G_MONSTERS[id] ? 'G' : 'F')}_${id}.png`);
+export const bestiaryUrl = (id) => (BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : /^(bn_|vme_)/.test(id) ? `${BASE}ui/bestiar/${id}.png` : BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : `${BASE}ui/bestiary/${BESTIARY_PACK[id] ?? (G_MONSTERS[id] ? 'G' : 'F')}_${id}.png`);
 /** Ausrüstung aus Paket F: Items mit 16er- und 32er-Icon unter items/ (Werte kommen mit den Daten). */
 export const F_EQUIPMENT = ['mantel_wolle', 'mantel_gewachst', 'mantel_polizei', 'mantel_samt', 'mantel_flicken', 'mantel_leder', 'mantel_chor',
   'mantel_nebel', 'hut_schirmmuetze', 'hut_melone', 'hut_zylinder', 'hut_helm', 'hut_kapuze', 'hut_schutzbrille', 'hut_witwenschleier', 'hut_maske',
@@ -3754,8 +3754,8 @@ export const FD_BOSSE = ['wrackmutter', 'leuchtfeuerwaechter', 'pegelherrin', 'p
   ...['aschmann', 'vell', 'dorn', 'hollin'].map((n) => `k4s_kg_${n}`),
   'ph_namenlose_echo', 'ph_leuchtfeuer_elite', 'ph_buergermeister_echo', 'k6_schaffner2',
   ...['prellbock', 'kalklicht', 'bruchfaden', 'vielrufer', 'grundwasser'].map((n) => `ph_ds_${n}`),
-  // Codex GZ (05.12.): Gilden-Oberhäupter und Herzen der Pfadviertel. Laterne/Uhr-Oberhaupt fehlen bewusst (Gesicht weicht vom Kampfblatt ab, Seb entscheidet).
-  ...HG_PATHS.filter((p) => !['laterne', 'sq_uhr'].includes(p)).map((p) => `o3_${p}_tiefe`), ...HG_PATHS.map((p) => `o3_${p}_herz`)];
+  // Codex GZ (05.12.): Gilden-Oberhäupter und Herzen der Pfadviertel (Laterne/Uhr von Seb am 06.12. freigegeben)
+  ...HG_PATHS.map((p) => `o3_${p}_tiefe`), ...HG_PATHS.map((p) => `o3_${p}_herz`)];
 for (const id of FD_BOSSE) {
   const datei = `FD_boss_${id.replace(/^enemy_/, '').replace(/^hs2_/, 'hs_')}`; // zweiter Aufstieg: dieselben drei Engel
   BOSS_INTROS[id] = `${id}_fd`;
