@@ -15,18 +15,26 @@ export const BOSS_SZENEN = {
   'k1_starling/auftritt': { bg: 'bg_sternwarte', art: 'auftritt' },
   'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true, nah: true },
   'k2_brandt/auftritt': { bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
-  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage', nah: true },
+  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k3_starling/verwandlung': { bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
-  'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage', nah: true },
+  'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k6_starling/auftritt': { bg: 'bg_hs_thron', art: 'verwandlung' },
+  'k6_starling/niederlage': { bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
 };
 
 /**
- * AUS (Seb 05.12.2026): Die Codex-Bilder GJ/GK/GL sehen den Spielfiguren nicht ähnlich genug. Bis neue Bilder da sind,
- * spielt das Spiel keine Boss-Szene ab. Abspieler, Bilder und diese Zuordnung bleiben als Vorrat; zum Einschalten `true`.
+ * Schalter je Szenen-Ordner (Seb 05.12.2026: erste Codex-Bilder sahen den Spielfiguren nicht ähnlich, alles aus).
+ * Neu geliefert (Codex 2. Fassung, Kampfblatt als Pflichtvorlage) und geprüft 06.12.: ein Kapitel geht erst an, wenn alle seine Szenen passen.
  */
-export const BOSS_SZENEN_AKTIV = false;
+export const BOSS_SZENEN_AKTIV = {
+  k1_starling: false, // GJ 2. Fassung fehlt noch
+  k2_brandt: true, // GK 2. Fassung geprüft 06.12.
+  k3_starling: false, // GL 2. Fassung da, wartet auf Sebs Blick (Gesicht in den ersten Verwandlungsbildern)
+  k6_starling: true, // GO 2. Fassung geprüft 06.12.
+};
+const aktiv = (key) => key && BOSS_SZENEN_AKTIV[key.split('/')[0]] === true;
 
-/** Vorrat: Begegnung → Szenen davor/danach (wirkt nur mit BOSS_SZENEN_AKTIV). */
+/** Alle Zuordnungen Begegnung → Szenen davor/danach (wirkt je Ordner nur mit BOSS_SZENEN_AKTIV). */
 export const BOSS_SZENEN_ZUORDNUNG = {
   starling_fight: { vor: 'k1_starling/auftritt' },
   starling_stern: { vor: 'k1_starling/verwandlung' },
@@ -34,10 +42,14 @@ export const BOSS_SZENEN_ZUORDNUNG = {
   wx_brandt_moor: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
   wx_brandt_meister: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
   ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling/sieg' },
+  hs2_starling: { nach: 'k6_starling/niederlage' }, // Verwandlung passiert hier mitten im Kampf, darum keine Szene davor
+  hs2_starling_gestalt: { vor: 'k6_starling/auftritt', nach: 'k6_starling/niederlage' },
 };
 
-/** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (leer, solange BOSS_SZENEN_AKTIV aus ist). */
-export const BOSS_SZENEN_KAEMPFE = BOSS_SZENEN_AKTIV ? BOSS_SZENEN_ZUORDNUNG : {};
+/** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (nur eingeschaltete Ordner). */
+export const BOSS_SZENEN_KAEMPFE = Object.fromEntries(Object.entries(BOSS_SZENEN_ZUORDNUNG)
+  .map(([id, z]) => [id, Object.fromEntries(Object.entries(z).filter(([, key]) => aktiv(key)))])
+  .filter(([, z]) => Object.keys(z).length));
 
 export const bossSzeneFlag = (key) => `bs_${key.replace('/', '_')}`;
 
