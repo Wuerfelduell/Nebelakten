@@ -141,7 +141,19 @@ export class CombatScene extends Phaser.Scene {
     const t = now();
     const g = this.gfx;
     g.clear();
-    this.fog.tilePositionX += 0.15;
+    const nebel = this.registry.get('ui')?.netHost?.bildprofil?.nebel;
+    if (nebel) {
+      if (!this.nebelPeriode) {
+        this.nebelPeriode = this.textures.getFrame('fog_a').cutWidth;
+        this.nebelVersatz = this.fog.tilePositionX % this.nebelPeriode;
+        this.fog.tilePositionX = 0;
+        this.fog.setSize(this.fog.width + this.nebelPeriode, this.fog.height);
+      }
+      if (nebel !== 'ruhig' || (this.phase !== 'qte' && this.phase !== 'enemy')) {
+        this.nebelVersatz = (this.nebelVersatz + 0.15) % this.nebelPeriode;
+        this.fog.x = -this.nebelVersatz;
+      }
+    } else this.fog.tilePositionX += 0.15;
     const lead = this.enemies?.[0];
     for (const spr of Object.values(this.players ?? {})) this.updateFormGlow(spr, t);
     if (this.siegel && lead) this.siegel.setPosition(lead.x, lead.y + this.siegelOffset).setAlpha(lead.alpha).setVisible(lead.visible);
