@@ -17,6 +17,11 @@ export function gastKampfTiming() {
   return aktiverHost.quality.timing ?? NULLZEIT;
 }
 
+export function gastTastenAusgleich() {
+  if (gastKampfTiming() === NULLZEIT) return null;
+  return aktiverHost.tastenAusgleich ?? null;
+}
+
 function mittelwertSeit(aktuell, vorher, feld, zaehler) {
   const anzahl = aktuell[zaehler] - (vorher?.[zaehler] ?? 0);
   const sekunden = aktuell[feld] - (vorher?.[feld] ?? 0);
@@ -33,6 +38,9 @@ export function empfangBisAnzeige(r, vorher) {
     (puffer == null && dekodieren == null ? null : (puffer ?? 0) + (dekodieren ?? 0));
   if (verarbeitung == null) return null;
   const delta = r.timestamp - vorher?.timestamp;
+  // Das Capture schläft bei einem Standbild. Ein vereinzeltes Auffrischen verrät
+  // keine Bilddauer für die nächste Bewegung und darf die Schätzung nicht sprengen.
+  if (delta > 1000 && r.framesDecoded - vorher.framesDecoded < 3) return null;
   const fps = r.framesPerSecond || (delta > 0 && (r.framesDecoded - vorher.framesDecoded) * 1000 / delta) || 30;
   return verarbeitung + 1000 / Math.min(120, Math.max(1, fps));
 }
@@ -66,9 +74,31 @@ export class GastLatenzmessung {
     if (this.pings.length > 8) this.pings.shift();
   }
 
-  stand(zeit, iceRtt, empfang) {
+  pingzeiten(zeit) {
     this.pings = this.pings.filter(p => zeit - p.zeit < 8500);
-    const pings = this.pings.map(p => p.ms).sort((a, b) => a - b);
+    return this.pings.map(p => p.ms).sort((a, b) => a - b);
+  }
+
+  schnelleRtt(zeit) {
+    const pings = this.pingzeiten(zeit);
+    return pings.length ? quantil(pings, 0.5) : null;
+  }
+
+  /** Alter des zu dieser Taste sichtbaren Bildinhalts bis zur Ankunft beim Host. */
+  tastenAlter(zeit, iceRtt) {
+    const rtt = this.schnelleRtt(zeit) ?? iceRtt;
+    if (!plausibel(rtt)) return null;
+    for (let i = this.bilder.length - 1; i >= 0; i--) {
+      const b = this.bilder[i], seitAnzeige = zeit - b.zeit;
+      if (seitAnzeige < 0) continue; // Der Compositor kann den nächsten VSync schon angekündigt haben.
+      if (seitAnzeige > MAX_AUSGLEICH) return null;
+      return Math.min(MAX_AUSGLEICH, Math.round(seitAnzeige + b.ms + (b.mitAufnahme ? rtt / 2 : rtt)));
+    }
+    return null;
+  }
+
+  stand(zeit, iceRtt, empfang) {
+    const pings = this.pingzeiten(zeit);
     const rtt = pings.length ? quantil(pings, 0.5) : iceRtt;
     if (!plausibel(rtt)) return null;
     this.bilder = this.bilder.filter(b => zeit - b.zeit < 4000);

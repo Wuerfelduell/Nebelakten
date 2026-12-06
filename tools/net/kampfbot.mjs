@@ -8,11 +8,11 @@ function beobachteVideo({ art, mitte }) {
   c.width = 480; c.height = 270;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
-  let callback, goldmitte, linkerZeiger = false, ringGesehen = false;
+  let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
   window.__botTaste = new Promise(resolve => {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
-    const frame = () => {
+    const frame = (_, { expectedDisplayTime }) => {
       ctx.drawImage(v, 0, 0, c.width, c.height);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
       const farbe = (x, y) => (Math.round(y) * c.width + Math.round(x)) * 4;
@@ -31,8 +31,12 @@ function beobachteVideo({ art, mitte }) {
         if (Number.isFinite(goldmitte) && zeiger.length && zeiger.length <= 6) {
           const x = (zeiger[0] + zeiger.at(-1)) / 2;
           if (x < goldmitte - 5) linkerZeiger = true;
-          // Höchstens 2 Pixel vor der Mitte entsprechen beim normalen Balken 9,5 ms.
-          passt = linkerZeiger && x >= goldmitte - 2;
+          // Nächstes dargestelltes Bild am Zentrum wählen. Bei 30 fps liegen zwischen
+          // zwei sichtbaren Zeigerpositionen rund sieben Pixel. Der Zeiger muss Gold erreicht haben.
+          if (letztesX != null && x > letztesX) schritt = x - letztesX;
+          letztesX = x;
+          const halberBildschritt = Math.min(5, (schritt ?? 4) / 2);
+          passt = linkerZeiger && x >= goldmitte - halberBildschritt;
         }
       } else {
         // Die farbige Kreislinie schließt sich am festen Zielkreis mit Radius 16.
@@ -52,10 +56,16 @@ function beobachteVideo({ art, mitte }) {
       }
       if (!passt) { callback = v.requestVideoFrameCallback(frame); return; }
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
-      for (const type of ['keydown', 'keyup']) {
-        window.dispatchEvent(new KeyboardEvent(type, { code, key: code.slice(-1).toLowerCase(), bubbles: true, cancelable: true }));
-      }
-      ende(true);
+      // Chromium kann den Callback vor dem Präsentationszeitpunkt des erkannten Bildes liefern.
+      const druecken = () => {
+        for (const type of ['keydown', 'keyup']) {
+          window.dispatchEvent(new KeyboardEvent(type, { code, key: code.slice(-1).toLowerCase(), bubbles: true, cancelable: true }));
+        }
+        ende(true);
+      };
+      const bisAnzeige = expectedDisplayTime - performance.now();
+      if (bisAnzeige > 0) setTimeout(druecken, Math.ceil(bisAnzeige));
+      else druecken();
     };
     callback = v.requestVideoFrameCallback(frame);
   });
@@ -64,6 +74,7 @@ function beobachteVideo({ art, mitte }) {
 async function vorbereiten(host) {
   return host.evaluate(() => {
     const sc = window.__nebel.ui.combatScene;
+    localStorage.nebelakten_netdiag = '1';
     if (!sc.combat.duo || sc.combat.actor !== 2) throw Error('Kampf braucht einen aktiven Spieler 2');
     // Nur die Folgeaktion wird durch den nächsten Versuch ersetzt. Fenster, Darstellung,
     // Tasteneingang, Fristablauf und das Ergebnis jedes Treffers bestimmt das Spiel selbst.
@@ -79,21 +90,17 @@ async function vorbereiten(host) {
   });
 }
 
-export async function kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz }) {
+export async function kampfbot({ host, guest, relay, proxy, vorher, kurz }) {
   const mitte = await vorbereiten(host);
   await guest.bringToFront();
   const proben = kurz ? 5 : 20;
   const profile = relay ? [0, 100, 250] : [45];
-  const cdp = !relay && await ctx.newCDPSession(guest);
   for (const rtt of profile) {
     if (relay) proxy.set({ delay: rtt / 2, jitter: 20, loss: 2 });
-    else {
-      await cdp.send('Network.emulateNetworkConditionsByRule', { offline: false, matchedNetworkConditions: [
-        { urlPattern: '', latency: rtt / 2, downloadThroughput: -1, uploadThroughput: -1 },
-      ] });
-    }
     console.log('Kampfbot', relay ? 'TURN' : 'direkt', rtt, vorher ? 'vorher' : 'nachher');
     await sleep(18000); // Mehrere Pings, Videoproben und ICE-Statistiken im neuen Profil.
+    const timing = await host.evaluate(() => window.__nebel.ui.combatScene.gastFenster(2));
+    if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
       await guest.evaluate(beobachteVideo, { art, mitte });
@@ -106,14 +113,20 @@ export async function kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz })
       }, art);
       const gedrueckt = await guest.evaluate(() => window.__botTaste);
       await host.waitForFunction(() => window.__botUrteil != null, null, { timeout: 5000 });
-      const urteil = await host.evaluate(() => window.__botUrteil);
-      const q = await guest.evaluate(() => ({ ...window.__nebel.ui.netGuestConn.quality }));
+      const { urteil, diagnose } = await host.evaluate(() => ({
+        urteil: window.__botUrteil,
+        diagnose: window.__nebel.ui.combatScene.combat.prot?.runde().gastTiming?.at(-1),
+      }));
+      const q = await guest.evaluate(() => {
+        const g = window.__nebel.ui.netGuestConn;
+        return { relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, timing: g.quality.timing };
+      });
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
       if (gedrueckt) gepresst[art]++;
       if (gedrueckt && ['meister', 'perfect', 'parry'].includes(urteil)) erfolge[art]++;
       if (!gedrueckt || !['meister', 'perfect', 'parry'].includes(urteil)) {
-        console.log('Probe', i + 1, art, gedrueckt ? urteil : 'kein sichtbares Signal', q.timing);
+        console.log('Probe', i + 1, art, gedrueckt ? urteil : 'kein sichtbares Signal', q.timing, diagnose);
       }
     }
     pings.sort((a, b) => a - b);

@@ -2,7 +2,7 @@
 import { connectedScenePads, padOwner } from '../ui/PadInput.js';
 import { now, TELEGRAPH, RING_LEAD } from './kampfSzeneWerte.js';
 import { tempoFaktor } from '../core/Zugang.js';
-import { gastKampfTiming, netdiagAktiv } from '../net/gastKampfTiming.js';
+import { gastKampfTiming, gastTastenAusgleich, netdiagAktiv } from '../net/gastKampfTiming.js';
 import { kesselWurfSound, ritualSkillSound, pfadSkillKlaenge, gegnerPfadKlang, combatSound, trefferKlang, worldSound } from '../core/sounds.js';
 import { skillBars, isPrecise, QTE, MEISTER_WINDOW, PRECISE_WINDOW, judgeTiming, isPerfectGrade, EARLY_LIMIT, WINDOW, judgeDefense, isPerfectDodge } from '../core/Combat.js';
 import { SKILL_FX, VM_PHASE_SHEETS, VM_PHASE_NEU, ENCOUNTER_PHASE_SHEETS, BATTLE_SHEET_SCALE, BOSS_FORMS, BOSS_FORM_BACKGROUNDS, BOSS_FORM_INTROS, ENCOUNTER_FX, playBattleAnim } from './assets.js';
@@ -10,6 +10,13 @@ import { PFAD_STIL } from './SkillFx.js';
 import { VIEW_W } from './WorldScene.js';
 import { combatCue } from '../core/musicCues.js';
 import Phaser from 'phaser';
+
+/** Das beim Druck sichtbare Gastbild kann älter oder jünger sein als das mittlere Bild dieses Angriffs. */
+function druckFenster(gast) {
+  if (!gast) return null;
+  const ms = gastTastenAusgleich();
+  return ms == null ? gast : { ...gast, ausgleich: ms * gast.tempo };
+}
 
 /** Teil von CombatScene: die Methoden landen per mixin() auf CombatScene.prototype (siehe CombatScene.js). */
 export class CombatSceneAblauf {
@@ -187,12 +194,11 @@ export class CombatSceneAblauf {
   pressQte(empfang, fromGuest = false) {
     const b = this.qte?.bar;
     if (!b || b.done) return;
-    const gast = fromGuest ? b.gast : null;
+    const gast = fromGuest ? druckFenster(b.gast) : null;
     const t = empfang - (gast?.ausgleich ?? 0);
-    if (t < b.start) return;
     const grade = b.gast && t > b.start + b.dur ? 'miss' : judgeTiming(this.qtePos(t), b.zone, (gast?.zuschlag ?? 0) / b.dur);
-    if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe('takt', t - (b.start + b.zone.center * b.dur), gast, grade);
-    this.gradeBar(grade);
+    if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe('takt', t - (b.start + b.zone.center * b.dur), gast, t < b.start ? 'zu_frueh' : grade);
+    if (t >= b.start) this.gradeBar(grade);
   }
 
   gradeBar(grade) {
@@ -421,22 +427,24 @@ export class CombatSceneAblauf {
 
   /** Abwehrdruck von Spieler n (allein: der Angegriffene). */
   pressDefense(kind, empfang, n = this.combat.target, fromGuest = false) {
-    const hit = this.hits.find((h) => {
-      const d = h.by[n];
-      if (!d || d.result) return false;
-      const ausgleich = fromGuest ? d.gast?.ausgleich ?? 0 : 0;
-      return empfang - ausgleich >= h.impact - EARLY_LIMIT && (!d.gast || empfang <= d.ende);
-    });
-    if (!hit) return;
-    const d = hit.by[n];
-    const gast = fromGuest ? d.gast : null;
-    const abstand = empfang - (gast?.ausgleich ?? 0) - hit.impact;
-    const zuschlag = gast?.zuschlag ?? 0;
-    d.result = judgeDefense(kind, abstand, this.combat.on(n, () => this.state.passive('dodge_window')) * this.combat.gradFaktor('dodge'), this.combat.parryWindow(), zuschlag);
-    d.perfect = isPerfectDodge(kind, abstand, zuschlag); // Seq 4 (Uhr): perfektes Ausweichen
-    if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe(kind, abstand, gast, d.result);
-    if (d.result === 'miss') d.early = abstand < 0;
-    else this.applyHit(hit, n);
+    for (const hit of this.hits) {
+      const d = hit.by[n];
+      if (!d || d.result || (d.gast && empfang > d.ende)) continue;
+      const gast = fromGuest ? druckFenster(d.gast) : null;
+      const abstand = empfang - (gast?.ausgleich ?? 0) - hit.impact;
+      if (abstand < -EARLY_LIMIT) {
+        // Die Einschläge stehen zeitlich geordnet. Der nächste Ring bleibt für die spätere Abwehr offen.
+        if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe(kind, abstand, gast, 'zu_frueh');
+        return;
+      }
+      const zuschlag = gast?.zuschlag ?? 0;
+      d.result = judgeDefense(kind, abstand, this.combat.on(n, () => this.state.passive('dodge_window')) * this.combat.gradFaktor('dodge'), this.combat.parryWindow(), zuschlag);
+      d.perfect = isPerfectDodge(kind, abstand, zuschlag); // Seq 4 (Uhr): perfektes Ausweichen
+      if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe(kind, abstand, gast, d.result);
+      if (d.result === 'miss') d.early = abstand < 0;
+      else this.applyHit(hit, n);
+      return;
+    }
   }
 
   /** Wendet einen Schlag auf Spieler n an (Flächenangriff: einmal je Getroffenem). */
