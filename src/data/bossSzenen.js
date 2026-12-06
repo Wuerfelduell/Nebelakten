@@ -53,6 +53,15 @@ export const BOSS_SZENEN_KAEMPFE = Object.fromEntries(Object.entries(BOSS_SZENEN
 
 export const bossSzeneFlag = (key) => `bs_${key.replace('/', '_')}`;
 
+/**
+ * Figur-Frames einer Szene: 01…06, mit `zwischen: true` dazu je ein Zwischenbild 01b…05b (Seb 06.12.: flüssiger durch
+ * neue Zwischenbilder statt Hin-und-her-Schleife; Codex-Auftrag boss-zwischenszenen/zwischenbilder/).
+ */
+export function bossSzeneFrames(key) {
+  const def = BOSS_SZENEN[key];
+  return [1, 2, 3, 4, 5, 6].flatMap((n) => (def.zwischen && n < 6 ? [`0${n}`, `0${n}b`] : [`0${n}`]));
+}
+
 /** Bilder einer Szene (Pfade relativ zu sprites/). */
 export function bossSzeneBilder(key) {
   const [ordner, szene] = key.split('/');
@@ -60,7 +69,7 @@ export function bossSzeneBilder(key) {
   const def = BOSS_SZENEN[key];
   return {
     bg: `battle/${def.bg}.png`,
-    figur: [1, 2, 3, 4, 5, 6].map((n) => p(`0${n}`)),
+    figur: bossSzeneFrames(key).map((s) => p(s)),
     fx: [p('fx1'), p('fx2')],
     nah: def.nah ? p('nah') : null,
   };
@@ -75,12 +84,16 @@ export function bossSzeneAblauf(key) {
   const halten = { auftritt: [420, 420, 420, 480, 520, 900], verwandlung: [520, 480, 460, 460, 520, 700], niederlage: [520, 520, 520, 520, 600, 900] }[def.art];
   const frames = [];
   let t = 250; // kurz nur der Hintergrund, dann tritt die Figur ein
-  for (const h of halten) { frames.push({ t, h }); t += h; }
+  // Mit Zwischenbildern: Haltezeit eines Schlüsselbilds teilt sich 60/40 mit seinem Zwischenbild (Gesamtdauer bleibt gleich)
+  const halt = def.zwischen ? halten.flatMap((h, i) => (i < 5 ? [Math.round(h * 0.6), Math.round(h * 0.4)] : [h])) : halten;
+  for (const h of halt) { frames.push({ t, h }); t += h; }
+  const k = (s) => bossSzeneFrames(key).indexOf(s);
   // Zwei-Bild-Schleife (fertige Gestalt schwebt): 05/06 im Wechsel
-  const schleife = def.schleife ? [0, 1, 2].flatMap((i) => [{ n: 4, t: t + i * 360 }, { n: 5, t: t + i * 360 + 180 }]) : [];
+  const schleife = def.schleife ? [0, 1, 2].flatMap((i) => [{ n: k('05'), t: t + i * 360 }, { n: k('06'), t: t + i * 360 + 180 }]) : [];
   if (def.schleife) t += 3 * 360;
-  const fx = [{ i: 0, an: frames[1].t, aus: frames[4].t }, { i: 1, an: frames[3].t, aus: t }];
+  const f = (n) => frames[k(`0${n}`)];
+  const fx = [{ i: 0, an: f(2).t, aus: f(5).t }, { i: 1, an: f(4).t, aus: t }];
   const nah = def.nah ? { t, dauer: 1400 } : null;
   const ende = nah ? t + nah.dauer : t + 200;
-  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? frames[2].t : null, ueberblenden: 140 };
+  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? f(3).t : null, ueberblenden: 140 };
 }
