@@ -357,7 +357,7 @@
           ]
         },
         "k2g_esse_hilfe": {
-          "text": "„Der kalte Abdruck zuerst, dann Die Wartungskarte. Ohne beide Spuren entscheiden wir nichts.“ Wanda Esse legt dir einen leeren Bogen hin. „Die Abschriften bleiben bei dir, auch wenn du zwischendurch gehen musst.“",
+          "text": "„Der kalte Abdruck zuerst, dann die Wartungskarte. Ohne beide Spuren entscheiden wir nichts.“ Wanda Esse legt dir einen leeren Bogen hin. „Die Abschriften bleiben bei dir, auch wenn du zwischendurch gehen musst.“",
           "choices": [
             {
               "text": "Noch etwas.",
@@ -551,7 +551,7 @@
           ]
         },
         "k2g_kerbe_hilfe": {
-          "text": "„Das Musterbrett zuerst, dann Die Rechnung mit dem R. Ohne beide Spuren entscheiden wir nichts.“ Abel Kerbe legt dir einen leeren Bogen hin. „Die Abschriften bleiben bei dir, auch wenn du zwischendurch gehen musst.“",
+          "text": "„Das Musterbrett zuerst, dann die Rechnung mit dem R. Ohne beide Spuren entscheiden wir nichts.“ Abel Kerbe legt dir einen leeren Bogen hin. „Die Abschriften bleiben bei dir, auch wenn du zwischendurch gehen musst.“",
           "choices": [
             {
               "text": "Noch etwas.",
@@ -593,7 +593,7 @@
           ]
         },
         "k2g_kerbe_a": {
-          "text": "Abel schneidet „Marta und Abel Kerbe“ in das Schild und legt Korrekturzettel zu den Rechnungen. „Das längere Brett hätte ich früher kaufen sollen.“ Als Lohn gibt er dir seine Zeugenklammer. Sie stärkt die Parade, kostet getragen aber zehn maximales Leben.",
+          "text": "Abel schneidet „Marta und Abel Kerbe“ in das Schild und legt Korrekturzettel zu den Rechnungen. „Das längere Brett hätte ich früher kaufen sollen.“ Als Lohn gibt er dir seine Zeugenklammer. Sie stärkt die Parade, kostet getragen aber zehn Punkte maximales Leben.",
           "sets_flags": [
             "k2g_kerbe_hand_done",
             "k2g_kerbe_oeffentlich"
@@ -743,7 +743,7 @@
           ]
         },
         "k2g_mulde_hilfe": {
-          "text": "„Die Ruftafel der Werkstatt zuerst, dann Der Zusatz der Nachkommen. Ohne beide Spuren entscheiden wir nichts.“ Hanne Mulde legt dir einen leeren Bogen hin. „Die Abschriften bleiben bei dir, auch wenn du zwischendurch gehen musst.“",
+          "text": "„Die Ruftafel der Werkstatt zuerst, dann der Zusatz der Nachkommen. Ohne beide Spuren entscheiden wir nichts.“ Hanne Mulde legt dir einen leeren Bogen hin. „Die Abschriften bleiben bei dir, auch wenn du zwischendurch gehen musst.“",
           "choices": [
             {
               "text": "Noch etwas.",
