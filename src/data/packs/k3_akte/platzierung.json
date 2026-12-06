@@ -197,8 +197,8 @@
     "interactable": {
       "id": "k3a_anreise_moor_brief",
       "kind": "read",
-      "prompt": "Die Pfeife im Güterwagen",
-      "title": "Die Pfeife im Güterwagen",
+      "prompt": "Der Zettel im Güterwagen",
+      "title": "Der Zettel im Güterwagen",
       "text": "Ein Wexmoorer Bahnarbeiter hörte in einem leeren Wagen eine Schichtpfeife. Das Lieferschild führt zur alten Kalkbahn in Dunscar. Ob der Ruf schon vor dem Erlöschen des Turms bestand, bleibt offen; niemand hat eine Ursache bewiesen.",
       "done_flag": "k3a_anreise_moor_gelesen",
       "effects": {

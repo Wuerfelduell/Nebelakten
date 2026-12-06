@@ -875,7 +875,8 @@
       "facing": "left",
       "visible_if": {
         "hide_if_flags": [
-          "case_03_raid"
+          "case_03_raid",
+          "case_03_closed"
         ]
       }
     },
