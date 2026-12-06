@@ -4,9 +4,13 @@
 //  - Jagdgesuche: benannte Elite-Gegner in den Gefahrengebieten. Stufe 2 erst nach drei erledigten Jagden.
 //  - Liefergesuche: Beute aus den Gruben gegen Geld und Verdauung.
 //  - Die Spur des Alten: kurzer Strang zur Rache an Starling (Opfermarken, sein Bote, der Hüter der Opfergrube).
+//  - Die leeren Lohnlisten (Balancebericht HV, 06.12.2026): eigener Dunscar-Fall ohne Starling, ab der Ankunft. Die Spur des Alten
+//    hängt seit dem Story-Umbau an „Finde Starling“ (Seq 4) und gibt Seq-5-Spielern nichts mehr; dieser Fall gibt ihnen die
+//    12 Punkte zurück, die dafür gedacht waren (vor allem dem Kessel, dessen Seq-4-Vorbereitung volle Verdauung verlangt).
 // Auftraggeber ist der Anschlagschreiber Ezra Pell am Endbahnhof. Lohn holt man bei ihm ab.
 
 import { LATE_DMG_MULT } from '../core/Combat.js';
+import { freieKachel } from './calderwickStory.js';
 
 /**
  * Härte der benannten Ziele (Seb 2026-11-13: Schlüssel + Eisen auf Seq 5 machen zu zweit ~1600 Schaden je Runde).
@@ -67,6 +71,28 @@ export const SPUR = {
   markeDigest: 1,
 };
 
+/**
+ * Die leeren Lohnlisten: drei Spuren (je 1), die Namensmotte (3), der Zahlmeister der letzten Schicht (6). Unabhängig von Starling,
+ * also schon auf Seq 5 spielbar (`digest_pct` zählt dort voll). Gegner auf Grundlage der Unterschicht-Monster, mit eigenem Namen.
+ */
+export const LISTEN = {
+  quest: 'dan_leere_lohnlisten',
+  marken: [
+    { id: 'liste_lohnbuero', map: 'ds_lohnbuero', title: 'Das Lohnbuch der letzten Woche',
+      text: 'Im Lohnbuch der letzten Woche fehlen Zeilen. Nicht gestrichen, nicht radiert, einfach weiß. Am Rand sitzen winzige Fraßspuren, als hätte etwas die Tinte gegessen und das Papier liegen lassen.' },
+    { id: 'liste_arbeiterbogen', map: 'ds_arbeiterbogen', title: 'Ein Lohnzettel an der Tür',
+      text: 'An einer Haustür klebt ein Lohnzettel. Der Betrag ist noch zu lesen, der Name nicht mehr. Drinnen sagt jemand „Ich heiße …“ und bricht ab, als hätte er den Rest verlegt.' },
+    { id: 'liste_kalkmarkt', map: 'ds_kalkmarkt', title: 'Kreidestriche am Zahltisch',
+      text: 'Am Zahltisch des Marktes stehen Kreidestriche, einer für jeden, der seinen Lohn nicht abholen konnte, weil der Kassierer ihn nicht im Buch fand. Elf Striche. Vor einer Woche waren es zwei.' },
+  ],
+  fresserin: { base: 'lohnlistenmotte_elite', map: 'ds_unterschicht', name: 'Die Namensmotte', digest: 3, geld: 1500 },
+  zahlmeister: { base: 'nachhall_elite', map: 'ds_unterschicht', name: 'Der Zahlmeister der letzten Schicht', digest: 6, geld: 4000 },
+  markeDigest: 1,
+};
+const listeFlag = (m) => `dan_${m.id}_gelesen`;
+const FRESSERIN_ENC = 'dan_listenfresserin_elite';
+const ZAHLMEISTER_ENC = 'dan_zahlmeister_boss';
+
 const jq = (j) => `dan_jagd_${j.id}`;
 const jEnc = (j) => `dan_${j.id}_elite`; // Endung _elite: Balance-Test misst Eliten mit Seq 4
 const jWon = (j) => `won_dan_jagd_${j.id}`;
@@ -81,14 +107,14 @@ const itemName = (content, id) => content.items[id]?.name ?? id;
 const lieferText = (content, items) => Object.entries(items).map(([id, n]) => `${n}× ${itemName(content, id)}`).join(', ');
 
 /** Ein Ziel-Gegner auf Grundlage eines vorhandenen Gegners, sichtbar nur solange `visible_if` gilt. */
-function ziel(content, { encId, base, map, name, boss = false, haerte, intro, win_text, on_win, visible_if, roamerId }) {
+function ziel(content, { encId, base, map, name, boss = false, haerte, intro, win_text, on_win, visible_if, roamerId, sheet = null, tint }) {
   const b = content.encounters[base];
   const m = content.maps[map];
   if (!b || !m) return false;
   content.encounters[encId] = {
     ...b, name, elite: !boss, boss, mittelboss: undefined, chapter: 3, city: 'dunscar', fleeable: true, wild: undefined, zone: undefined,
     respawn: undefined, intro, win_text, on_win,
-    sheet: `enemy_dan_${encId.replace(/^dan_|_elite$|_boss$/g, '')}`, tint: undefined, // umgefärbtes Blatt (assets.js DAN_ZIELE)
+    sheet: sheet ?? `enemy_dan_${encId.replace(/^dan_|_elite$|_boss$/g, '')}`, tint, // umgefärbtes Blatt (assets.js DAN_ZIELE), sonst das Blatt der Vorlage
     anschlag: true, hp_floor_mult: haerte.hp, dmg_mult: (b.dmg_mult ?? LATE_DMG_MULT[3][boss ? 'boss' : 'elite']) * haerte.dmg,
   };
   content.loot[encId] = { ...(content.loot[base] ?? {}), repeat: false };
@@ -201,6 +227,58 @@ export function applyDunscarAnschlag(content) {
   choices.push(
     { text: 'Die Spur des Alten', next: 'spur', requires_flags: ['k3_arrived', 'k3r_gott_gehoert'], hide_if_quests: [sp.quest] },
     { text: 'Vom Hüter berichten.', next: 'spur_ende', requires_flags: ['dan_hueter_besiegt'], requires_quests_active: [sp.quest] });
+
+  // --- Die leeren Lohnlisten (HV 06.12.2026) ------------------------------------------------
+  const li = LISTEN;
+  const listenOk = li.marken.filter((m) => content.maps[m.map]);
+  for (const m of listenOk) {
+    const map = content.maps[m.map];
+    const tile = freieKachel(map, { seed: `dan_${m.id}`, minDist: 4 }) ?? freieKachel(map, { near: map.spawns?.default ?? [4, 4] });
+    if (!tile) continue;
+    map.interactables = [...(map.interactables ?? []), {
+      id: `dan_${m.id}`, kind: 'read', sprite: 'paper', prompt: m.title, title: m.title, text: m.text,
+      footer: 'Die leeren Lohnlisten', done_flag: listeFlag(m), effects: { digest_pct: li.markeDigest },
+      tile, visible_if: { requires_quests_active: [li.quest] },
+    }];
+  }
+  const alleListen = listenOk.map(listeFlag);
+  const fresserinOk = ziel(content, {
+    encId: FRESSERIN_ENC, base: li.fresserin.base, haerte: ZIEL_HAERTE.bote, map: li.fresserin.map, name: li.fresserin.name, roamerId: 'dan_listenfresserin_ziel',
+    sheet: content.encounters[li.fresserin.base]?.sheet, tint: '#e8e0c8',
+    intro: 'Eine Motte so groß wie ein Lohnbuch, die Flügel voller Namen in fremder Handschrift. Wo sie entlangfliegt, wird Papier weiß.',
+    win_text: 'Die Namensmotte zerfällt zu Papierstaub. Die Namen auf ihren Flügeln sind nicht ihre eigenen, sie hat sie nur getragen, für jemanden weiter unten. Auf einem Fetzen steht: „Abgabe Unterschicht, Lohnstube, zum Zahltag.“',
+    on_win: { sets_flags: ['dan_listenfresserin_besiegt'], digest_pct: li.fresserin.digest, gives_money: li.fresserin.geld },
+    visible_if: { requires_quests_active: [li.quest], requires_flags: alleListen, hide_if_flags: ['dan_listenfresserin_besiegt'] },
+  });
+  const zahlmeisterOk = ziel(content, {
+    encId: ZAHLMEISTER_ENC, base: li.zahlmeister.base, haerte: ZIEL_HAERTE.hueter, map: li.zahlmeister.map, name: li.zahlmeister.name, boss: true, roamerId: 'dan_zahlmeister_ziel',
+    sheet: content.encounters[li.zahlmeister.base]?.sheet, tint: '#d8c8a0',
+    intro: 'In der verschütteten Lohnstube ruft jemand Namen auf, einen nach dem anderen, wie am Zahltag. Wer gerufen wird, antwortet nicht mehr. Der Zahlmeister hat kein Gesicht, nur eine Stimme, und die hat deinen Namen schon auf der Zunge.',
+    win_text: 'Der Zahlmeister verstummt mitten in einem Namen. Die Lohnstube wird still. Oben im Arbeiterbogen sagt eine Frau laut ihren Namen, zweimal, als müsste sie ihn üben.',
+    on_win: { sets_flags: ['dan_zahlmeister_besiegt'], digest_pct: li.zahlmeister.digest, gives_money: li.zahlmeister.geld },
+    visible_if: { requires_quests_active: [li.quest], requires_flags: ['dan_listenfresserin_besiegt'], hide_if_flags: ['dan_zahlmeister_besiegt'] },
+  });
+  if (listenOk.length && fresserinOk && zahlmeisterOk) {
+    content.quests[li.quest] = {
+      title: 'Die leeren Lohnlisten', kind: 'side', case: 'kapitel3',
+      summary: 'In Dunscar verschwinden Namen aus den Lohnlisten. Nicht die der Toten, die stehen drin, sondern die der Lebenden. Ezra Pell will wissen, wer sie frisst.',
+      reward: { gives_money: 0 },
+      steps: [
+        ...listenOk.map((m) => ({ text: `Spur finden: ${m.title}.`, done: { requires_flags: [listeFlag(m)] }, target: { map: m.map, id: `dan_${m.id}`, label: m.title } })),
+        { text: 'Die Namensmotte in der Unterschicht stellen.', done: { requires_flags: ['dan_listenfresserin_besiegt'] }, target: { map: li.fresserin.map, id: 'dan_listenfresserin_ziel', label: li.fresserin.name } },
+        { text: 'Den Zahlmeister der letzten Schicht zum Schweigen bringen.', done: { requires_flags: ['dan_zahlmeister_besiegt'] }, target: { map: li.zahlmeister.map, id: 'dan_zahlmeister_ziel', label: li.zahlmeister.name } },
+        { text: 'Ezra Pell berichten.', done: { requires_flags: ['dan_listen_berichtet'] }, target: { map: 'ds_endbahnhof', id: ANSCHLAG_NPC, label: 'Ezra Pell' } },
+      ],
+    };
+    nodes.listen = { text: 'Ezra Pell hält dir drei Zettel hin. Auf allen ist der Betrag zu lesen, auf keinem der Name. „Die Leute haben sie mir selbst gebracht. Ihre eigenen Lohnzettel. Und sie wussten nicht mehr, wie sie heißen. Irgendwas frisst in Dunscar die Namen der Lebenden. Das zahle ich selbst.“',
+      choices: [{ text: 'Ich finde heraus, was die Namen frisst.', next: 'listen_an' }, { text: 'Noch nicht.', next: 'start' }] };
+    nodes.listen_an = { text: '„Im alten Lohnbüro fing es an. Dann der Arbeiterbogen, dann der Zahltisch am Kalkmarkt. Schau dir die Listen an, bevor sie ganz weiß sind.“', start_quests: [li.quest], choices: back };
+    nodes.listen_ende = { text: 'Ezra Pell schreibt elf Namen auf einen frischen Zettel, langsam, jeden Buchstaben nachgezogen, und heftet ihn ganz oben ans Brett. „Damit sie wenigstens hier stehen. Das Brett vergisst nichts.“',
+      sets_flags: ['dan_listen_berichtet'], complete_quests: [li.quest], gives_money: 2000, choices: back };
+    choices.push(
+      { text: 'Die leeren Lohnlisten', next: 'listen', requires_flags: ['k3_arrived'], hide_if_quests: [li.quest] },
+      { text: 'Vom Zahlmeister berichten.', next: 'listen_ende', requires_flags: ['dan_zahlmeister_besiegt'], requires_quests_active: [li.quest] });
+  }
 
   // --- Ezra Pell -----------------------------------------------------------------------------
   nodes.start = {

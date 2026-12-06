@@ -122,3 +122,26 @@ test('Wexmoor: Brandt ist Laterne Seq 5 mit Feuer und Ring, ihre Schwäche kennt
   s.flags.add('k2_hale_ally'); s.flags.add('k2_ratsbuch');
   assert.ok(s.meets(E.wx_brandt_rein.weak_if));
 });
+
+// Seb 06.12.2026 (Balancebericht HU): In Dunscar schlugen Laterne, Maske, Moor und Uhr die Gestalt in 3 von 4 Proben. Gewollt ist „fast nie“.
+// Fix: die Gestalt ist nicht okkult (heiliger Schaden nicht doppelt) und die Ernte lässt sich nur parieren. Gemessen mit derselben Kampfsim
+// wie der Bericht (tools/balance/hu-kampf.mjs, Seq 4 mit Gestalt, Kapitel-Ausrüstung): kein Pfad und kein Paar gewinnt mehr.
+test('Dunscar Gestalt: nicht okkult, Ernte nur parierbar, kein Pfad schlägt Starling im geübten Spiel, perfektes Parieren schon', async () => {
+  const g = E[DS_GESTALT];
+  assert.equal(g.occult, false);
+  assert.ok(g.phase2.attacks.filter((a) => a.ernte).every((a) => a.nur_parade && a.unparryable === false));
+  const s = new GameState(content);
+  s.pathway = { id: 'sq_uhr', seq: 4, digestion: 0 }; s.updateMaxHp(); s.hp = s.maxHp;
+  const c = new Combat(s, DS_GESTALT);
+  const ernte = g.phase2.attacks.find((a) => a.ernte);
+  c.evading = true;
+  assert.equal(c.resolveHit({ ...ernte, hitIndex: 0 }, 'dodge').result, 'miss', 'Ausweichen hilft nicht');
+  assert.equal(c.resolveHit({ ...ernte, hitIndex: 0 }, 'parry').result, 'parry', 'Parieren schon');
+  const { fight } = await import('../tools/balance/hu-kampf.mjs');
+  const { teams } = await import('../tools/balance/hu-szenarien.mjs');
+  for (const team of teams) {
+    const siege = [1, 2, 3, 4].filter((seed) => fight(team, 4, 3, DS_STARLING, seed).outcome === 'won').length;
+    assert.equal(siege, 0, team.join('+'));
+  }
+  assert.ok(lauf(DS_GESTALT, ['eisen'], PERFEKT, [1, 2, 3]).win > 0);
+});

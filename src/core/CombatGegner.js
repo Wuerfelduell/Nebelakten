@@ -308,6 +308,8 @@ export class CombatGegner {
     let note = null;
     if (this.rules?.noDodge && result === 'dodge') { result = 'miss'; note = 'forbidden'; this.state.sfx?.('s4ei_ausweichen_verboten'); }
     if (this.rules?.noParry && result === 'parry') { result = 'miss'; note = 'forbidden'; }
+    // Feld `nur_parade` (Starlings Ernte in Dunscar): Lichtfäden folgen dir, Ausweichen (auch per Fertigkeit) hilft nicht, nur Parieren
+    if (attack.nur_parade && result === 'dodge') { result = 'miss'; note = 'nur_parade'; }
     if (this.rules?.uhr) {
       const clean = result === 'dodge' && given === 'dodge' && perfect;
       this.state.sfx?.(clean ? 's4uh_perfekt' : 's4uh_fehler');

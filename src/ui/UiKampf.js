@@ -172,7 +172,7 @@ export class UiKampf {
       const f = c.foes[o.i];
       // Greift er gerade an, zeigt sein Feld diesen Angriff; sonst, was er als Nächstes vorhat
       const atk = o.now && this.combatScene?.phase === 'enemy' ? this.combatScene.attack : null;
-      const it = o.down || !hilfe ? null : atk ? intentText({ kind: atk.charged ? 'charge' : 'attack', name: atk.name.replace(/^Aufladeschlag: /, ''), hits: atk.hits.length, damage: atk.damage, unparryable: atk.unparryable, sweep: atk.sweep, all: atk.sweep }) : intentText(c.intentOf(o.i));
+      const it = o.down || !hilfe ? null : atk ? intentText({ kind: atk.charged ? 'charge' : 'attack', name: atk.name.replace(/^Aufladeschlag: /, ''), hits: atk.hits.length, damage: atk.damage, unparryable: atk.unparryable, nur_parade: atk.nur_parade, sweep: atk.sweep, all: atk.sweep }) : intentText(c.intentOf(o.i));
       const nr = c.group ? `<span class="ord-nr">${o.i + 1}</span>` : '';
       const tip = o.down ? 'Besiegt.' : it?.long ?? '';
       return `<span class="${cls} foe${c.group && o.i === c.aim ? ' aim' : ''}${it?.warn ? ' warn' : ''}" data-tip="${esc(tip)}">${nr}<span class="ord-name">${esc(f.enemy.name)}</span>${it ? `<span class="ord-int">${intentIcon(it)}<span>${esc(it.label)}</span>${it.meta ? `<span class="ord-num">${esc(it.meta)}</span>` : ''}</span>` : ''}</span>`;
