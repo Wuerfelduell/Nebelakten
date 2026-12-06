@@ -32,8 +32,18 @@ export class HalbgottRitual {
     this.intro = null;
     this.seen = { masked: false, drunk: 0, kokon: false, eisenLoad: false };
     const off = this.state.on?.('ritualFx', (e) => { this.fxQueue.push(e); if (/gescheitert/.test(e.fx)) this.lastFailAt = Date.now(); });
-    scene.events.once('shutdown', () => { off?.(); this.scene.registry.get('audio')?.stopLoop?.('s4la_nachfuellen_loop', 30); });
-    scene.events.once('destroy', () => off?.());
+    // Beim Ortswechsel bleibt die Szene bestehen; der jeweils andere Listener muss mit weg.
+    const beiZerstoerung = () => {
+      scene.events.off('shutdown', beiShutdown);
+      off?.();
+    };
+    const beiShutdown = () => {
+      scene.events.off('destroy', beiZerstoerung);
+      off?.();
+      scene.registry.get('audio')?.stopLoop?.('s4la_nachfuellen_loop', 30);
+    };
+    scene.events.once('shutdown', beiShutdown);
+    scene.events.once('destroy', beiZerstoerung);
     // Wer mitten in der Laternennacht die Karte verlässt oder neu lädt, hat den Kreis verlassen
     const who = this.players().find((n) => this.as(n, () => !!this.state.seq4?.()?.siege));
     if (who) { this.siegeWho = who; this.scene.time.delayedCall(300, () => this.finishSiege({ won: false, reason: 'Du hast den Kreis der Laternen verlassen.' })); }
