@@ -123,7 +123,7 @@ const k3Anreise = (k) => ({
     },
     [`k3a_anreise_${k}_fahrt`]: {
       scene: 'ds_nachtzug',
-      text: 'Der Zug lässt das Moor hinter sich. Erst wird das Wasser weniger, dann das Gras, und irgendwann ist alles weiß: Kalkberge, Fördertürme, Halden, die im Mondlicht leuchten wie Knochen.\n\nIm Wagen sitzen Bergleute auf dem Heimweg, Grubenlampen am Gürtel. Einer von ihnen hat dich schon zweimal angesehen und schnell wieder weg.',
+      text: 'Der Zug lässt das Moor hinter sich. Erst wird das Wasser weniger, dann das Gras, und irgendwann ist alles weiß: Kalkberge, Fördertürme, Halden, die im Mondlicht leuchten wie Knochen.\n\nIm Wagen sitzen Bergleute auf dem Heimweg, Grubenlampen am Gürtel. Einer von ihnen hat dich schon zweimal angesehen und schnell wieder weggesehen.',
       choices: [
         { text: 'Schlafen, solange es geht.', next: `k3a_anreise_${k}_schlaf` },
         { text: 'Den Bergmann fragen, was er weiß.', next: `k3a_anreise_${k}_bergmann` },

@@ -92,7 +92,7 @@ function speisewagen(content) {
   const byKind = (k) => m.interactables.find((i) => i.kind === k);
   const set = (k, tile, extra) => { const d = byKind(k); if (d) Object.assign(d, { tile, ...extra }); };
   set('casewall', [4, 9], { prompt: 'Fallwand ansehen', ...schild('Fallwand', 74) });
-  set('rest', [21, 9], { prompt: 'Im Bett schlafen', title: 'Dein Bett im Speisewagen', text: 'Das Stockbett knarrt bei jeder Rangierfahrt. Pfiff hat dir das untere gegeben. Oben schläft niemand, aber manchmal hörst du dort jemanden umdrehen.', ...schild('Bett', 74) });
+  set('rest', [21, 9], { prompt: 'Im Bett schlafen', title: 'Dein Bett im Speisewagen', text: 'Das Stockbett knarrt bei jeder Rangierfahrt. Pfiff hat dir das untere gegeben. Oben schläft niemand, aber manchmal hörst du dort jemanden, der sich umdreht.', ...schild('Bett', 74) });
   set('storage', [18, 9], { prompt: 'Spind öffnen (Lager)', store_title: 'Dein Spind', ...schild('Spind', 42) });
   set('brew', [15, 8], { ...schild('Braukessel', 20) });
   const pfiff = m.npcs.find((n) => n.id === 'k3_pfiff');
