@@ -55,7 +55,7 @@ We expect about a year. During that time, Chapters 4 to 7 will be added step by 
 
 ### How is the full version planned to differ from the Early Access version?
 
-The full version contains all seven chapters: after Kettlegate, Wexmoor and Dunscar come Calderwick, Briarholt, the second ascension and Varrowmouth, where the tides reshape the maps and the story has three endings. Your ascension continues up to Sequence 1, with demigod and angel stages, their own rituals and your mythic form.
+The full version contains all seven chapters: after Kettlegate, Wexmoor and Dunscar come Calderwick, Briarholt, the second ascension and Varrowmouth, where the tides reshape the maps and the story has three endings. Your ascension continues up to Sequence 1, with demigod and angel stages, their own rituals and your Path Form.
 
 We also want to use your feedback to improve balance, the opening hours and online co-op, and to fill the remaining art gaps. Sequence 0, the final step on the path, is planned for after Early Access.
 
