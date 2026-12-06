@@ -13,19 +13,67 @@ function beobachteVideo({ art, mitte, kopieren }) {
   c.width = region.w; c.height = region.h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
+  let sichtbar = 0, anim, intervall, gehoert = false, zuletzt, letzterZaehler;
+  let kandidatPts, erstmals, letzteAnzeige, letzterMedienzeitpunkt;
+  const allePts = new Set(), callbackPts = new Set();
+  const diagnose = window.__bildvergleich = { rvfc: 0, gelesen: 0, raf: 0, timer: 0, rVfcPtsGleich: 0, rVfcPtsAnders: 0, rVfcRtpGleich: 0, rVfcRtpAnders: 0, ohneRtp: 0, pixelUnterschied: 0, pixelGleich: 0, rueckwaerts: 0 };
+  const neben = document.createElement('canvas');
+  neben.width = c.width; neben.height = c.height;
+  const kontrolle = neben.getContext('2d',{willReadFrequently:true}); kontrolle.imageSmoothingEnabled=false;
+  const zaehler = () => { const q = v.getVideoPlaybackQuality(); return q.totalVideoFrames - q.droppedVideoFrames; };
+  const startZaehler = zaehler();
+  const stopp = () => { gehoert = true; clearInterval(intervall); cancelAnimationFrame(anim); v.cancelVideoFrameCallback(callback); diagnose.imElement = zaehler() - startZaehler; };
   let callback, goldmitte, letztesX, letzterRtp, linkerStart, linkerZeiger = false, ringGesehen = false;
   window.__botBild = null;
   window.__botGrund = null;
   const spur = window.__botSpur = [], goldmitten = [];
   const kreis = Array.from({ length: 32 }, (_, i) => [Math.cos(i * Math.PI / 16), Math.sin(i * Math.PI / 16)]);
   window.__botTaste = new Promise(resolve => {
-    const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
+    const ende = wert => { clearTimeout(timer); stopp(); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
-    const frame = (_, { expectedDisplayTime, captureTime, receiveTime, rtpTimestamp, presentedFrames }) => {
-      // Schon vor der Pixelrücklese wieder anmelden, damit der nächste Compositor-Takt erfasst wird.
-      callback = v.requestVideoFrameCallback(frame);
+    const lesen = (quelle, meta) => {
+      if (gehoert || v.readyState < 2) return;
+      const bild = new VideoFrame(v);
+      try {
+        const jetzt = performance.now(), pts = bild.timestamp, id = bild.metadata?.()?.rtpTimestamp;
+        if (quelle === 'rvfc') {
+          diagnose.rvfc++; callbackPts.add(Math.round(meta.mediaTime*1e6));
+          letzteAnzeige=meta.expectedDisplayTime; letzterMedienzeitpunkt=meta.mediaTime*1e6;
+          if (Math.abs(pts - meta.mediaTime*1e6) < 1000) diagnose.rVfcPtsGleich++; else diagnose.rVfcPtsAnders++;
+          if (Number.isInteger(id)) {
+            if (id===meta.rtpTimestamp) diagnose.rVfcRtpGleich++; else diagnose.rVfcRtpAnders++;
+          } else diagnose.ohneRtp++;
+          const x = v.videoWidth/480, y=v.videoHeight/270;
+          const daten = src => { kontrolle.drawImage(src,region.x*x,region.y*y,region.w*x,region.h*y,0,0,c.width,c.height); return kontrolle.getImageData(0,0,c.width,c.height).data; };
+          const a=daten(v), b=daten(bild); let gleich=true;
+          for(let i=0;i<a.length;i++) if(a[i]!==b[i]) {gleich=false;break;}
+          if(gleich) diagnose.pixelGleich++; else diagnose.pixelUnterschied++;
+        }
+        allePts.add(pts);
+        diagnose.unterschiedlicheAktuellePts = allePts.size;
+        diagnose.unterschiedlicheRvfcPts = callbackPts.size;
+        if (pts === zuletzt) return;
+        if (kandidatPts !== pts) { kandidatPts=pts; erstmals=jetzt; }
+        // Ein HTML-Medienbild kann einen VSync vor der tatsächlichen physischen Anzeige umspringen.
+        // Der Callback kennt die Präsentationsfrist. Für ungemeldete PTS anhaltende Sichtbarkeit
+        // und den tatsächlich beobachteten Präsentations-/Medienzeitfortschritt abwarten.
+        const sicher = meta && Math.abs(pts-meta.mediaTime*1e6)<1000 ||
+          Number.isFinite(letzteAnzeige) && jetzt-erstmals >= 17 && jetzt >= letzteAnzeige + (pts-letzterMedienzeitpunkt)/1000 - 1;
+        if (!sicher) return;
+        if (zuletzt != null && pts < zuletzt) diagnose.rueckwaerts++;
+        zuletzt = pts; sichtbar++;
+        const zaehlstand = zaehler();
+        letzterZaehler = zaehlstand;
+        diagnose.gelesen++;
+        if (quelle !== 'rvfc') diagnose[quelle]++;
+        const passtZurMeldung = meta && (id == null || id === meta.rtpTimestamp) && Math.abs(pts-meta.mediaTime*1e6)<1000;
+        const expectedDisplayTime = passtZurMeldung ? meta.expectedDisplayTime : jetzt;
+        const captureTime = passtZurMeldung ? meta.captureTime : NaN;
+        const receiveTime = passtZurMeldung ? meta.receiveTime : NaN;
+        const rtpTimestamp = Number.isInteger(id) ? id : passtZurMeldung ? meta.rtpTimestamp : null;
+        const presentedFrames = zaehlstand;
       const beginn = performance.now(), sx = v.videoWidth / 480, sy = v.videoHeight / 270;
-      ctx.drawImage(v, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
+      ctx.drawImage(bild, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
       const punkt = { aufnahme: performance.timeOrigin + captureTime, anzeige: performance.timeOrigin + expectedDisplayTime,
         rtpTimestamp, presentedFrames, lesen: performance.now() - beginn, callbackVersatz: beginn - expectedDisplayTime, pixel: kopieren ? pixel : undefined };
@@ -116,7 +164,7 @@ function beobachteVideo({ art, mitte, kopieren }) {
       }
       punkt.arbeit = performance.now() - beginn;
       if (!passt) return;
-      v.cancelVideoFrameCallback(callback);
+      stopp();
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
       // Chromium kann den Callback vor dem Präsentationszeitpunkt des erkannten Bildes liefern.
       const druecken = () => {
@@ -133,8 +181,13 @@ function beobachteVideo({ art, mitte, kopieren }) {
       const bisAnzeige = expectedDisplayTime - performance.now();
       if (bisAnzeige > 0) setTimeout(druecken, Math.ceil(bisAnzeige));
       else druecken();
+      } finally { bild.close(); }
     };
+    const frame = (_, meta) => { callback = v.requestVideoFrameCallback(frame); lesen('rvfc',meta); };
+    const raf = () => { anim = requestAnimationFrame(raf); lesen('raf'); };
     callback = v.requestVideoFrameCallback(frame);
+    anim = requestAnimationFrame(raf);
+    intervall = setInterval(() => lesen('timer'),6);
   });
 }
 
@@ -236,6 +289,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const zaehlerStart = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
     let beobachtet = 0, compositor = 0, arbeitMs = 0;
+    const bildsumme={};
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [], icePings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
       await guest.evaluate(beobachteVideo, { art, mitte, kopieren: !!bildordner });
@@ -265,9 +319,10 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
         const spur = window.__botSpur;
         const compositor = spur.length ? spur.at(-1).presentedFrames - spur[0].presentedFrames + 1 : 0;
-        return { beobachtet: spur.length, compositor, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
+        return { bildvergleich:window.__bildvergleich, beobachtet: spur.length, compositor, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
           bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
+      for(const [k,v] of Object.entries(q.bildvergleich)) bildsumme[k]=(bildsumme[k]||0)+v;
       beobachtet += q.beobachtet; compositor += q.compositor; arbeitMs += q.arbeitMs;
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
@@ -301,6 +356,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     const video = { hostFps: fps(0, 'hostFrames'), kodiertFps: fps(0, 'framesEncoded'), gastFps: fps(1, 'framesDecoded'),
       beobachtet, compositor, pixelarbeitMs: arbeitMs / beobachtet,
       pli: ende[1].pliCount - zaehlerStart[1].pliCount, nack: ende[1].nackCount - zaehlerStart[1].nackCount };
+    console.log('Videobildvergleich',JSON.stringify({rtt,vorher,...bildsumme}));
     console.log('Kampfbot-Ergebnis', JSON.stringify({ relay, rtt, vorher, proben, gepresst, erfolge, ping, iceRtt, pakete, video }));
     if ((!relay && !(ping >= 35 && ping <= 55)) || (!vorher && Object.values(erfolge).some(n => n / proben < .9))) process.exitCode = 1;
   }
