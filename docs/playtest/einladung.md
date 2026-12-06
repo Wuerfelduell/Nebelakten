@@ -12,9 +12,9 @@ Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus 
 >
 > **[LINK]**
 >
-> Am besten am Rechner mit Chrome, Edge oder Firefox, kein privates Fenster. Spiel einfach drauflos, bis der erste Fall gelöst ist (30–45 Minuten). Danach spielst du nur weiter, wenn du Lust hast. Wann du aufhörst, ist für mich genauso spannend.
+> Am besten am Rechner mit Chrome, Edge oder Firefox, kein privates Fenster. Spiel einfach drauflos, bis der erste Fall gelöst ist (30–45 Minuten). Danach spielst du nur weiter, wenn du Lust hast, gern auch über mehrere Abende bis zum Ende von Kapitel 3: Dort endet die Early-Access-Fassung. Wann du aufhörst, ist für mich genauso spannend.
 >
-> Wenn dir etwas auffällt, drück **N** und schreib einen Satz dazu, vor allem wenn du **nicht weiterkommst** (Blocker), **verwirrt** bist oder dir **etwas wünschst**. Am Ende bitte **Esc → Hilfe → Playtest-Paket exportieren** und mir die Datei über [KANAL] schicken, dazu den kurzen Fragebogen.
+> Wenn dir etwas auffällt, drück **N** und schreib einen Satz dazu, vor allem wenn du **nicht weiterkommst** (Blocker), **verwirrt** bist oder dir **etwas wünschst**. Nach jedem Kapitel bitte kurz den Fragebogen ausfüllen (2–3 Minuten). Am Ende **Esc → Hilfe → Playtest-Paket exportieren** und mir die Datei über [KANAL] schicken.
 >
 > Anleitung und Fragebogen: [Anleitung](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester.md) · [Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)
 >
@@ -30,10 +30,12 @@ Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus 
 >
 > **[LINK]**
 >
-> Best on a computer with Chrome, Edge or Firefox, not in a private window. Switch the language under Options → Language. Just play until the first case is solved (30–45 minutes). After that, only keep going if you feel like it. When you stop is just as interesting to me.
+> Best on a computer with Chrome, Edge or Firefox, not in a private window. Switch to English with the bottom item of the main menu (Sprache: Deutsch · English). Just play until the first case is solved (30–45 minutes). After that, only keep going if you feel like it, over several evenings if you like, up to the end of Chapter 3: that's where the Early Access version ends. When you stop is just as interesting to me.
 >
-> Whenever something stands out, press **N** and write a sentence, especially when you're **stuck** (blocker), **confused**, or **wish for something**. At the end, please use **Esc → Help → Export playtest package** and send me the file via [CHANNEL], plus the short questionnaire.
+> Whenever something stands out, press **N** and write a sentence, especially when you're **stuck** (blocker), **confused**, or **wish for something**. After each chapter, please fill out the short questionnaire (2–3 minutes). At the end, use **Esc → Help → Export playtest package** and send me the file via [CHANNEL].
+>
+> Instructions and questionnaire: [Instructions](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester-en.md) · [Questionnaire](https://wuerfelduell.github.io/Nebelakten/fragebogen.html?lang=en)
 >
 > Please don't look anything up beforehand, and feel free to be brutally honest. Thank you!
 
-Hinweis: Anleitung und Fragebogen gibt es nur auf Deutsch. Für englischsprachige Tester reicht die Einladung, die drei Fragen kannst du ihnen direkt stellen: *Where did you get stuck? What confused you? What did you wish for? Did you keep playing after the first case, and why (not)?*
+Hinweis: Für englischsprachige Tester gibt es die Anleitung als [anleitung-tester-en.md](anleitung-tester-en.md) und den Online-Fragebogen mit `?lang=en`. Nur die lange Druckfassung des Fragebogens ([fragebogen.md](fragebogen.md)) ist bloß deutsch; die wichtigsten Fragen kannst du direkt stellen: *Where did you get stuck? What confused you? What did you wish for? Did you keep playing after the first case, and why (not)? If you reached the end of Chapter 3: did it feel deliberate or cut off, and did the start of Chapter 4 make you want more?*

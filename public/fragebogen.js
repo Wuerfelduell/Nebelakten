@@ -20,7 +20,27 @@
     'Dein Name oder Kürzel': 'Your name or nickname',
     'Welchen Teil hast du gerade gespielt?': 'Which part did you just play?',
     'Einstieg (erste 30 Min)': 'Opening (first 30 min)',
-    'Kapitel 1': 'Chapter 1', 'Kapitel 2': 'Chapter 2', 'Kapitel 3': 'Chapter 3',
+    'Kapitel 1': 'Chapter 1', 'Kapitel 2': 'Chapter 2', 'Kapitel 3 bis zum Ende': 'Chapter 3 to the end',
+    'Das Kapitelende': 'The chapter ending',
+    'Hast du das Ende dieses Kapitels erreicht?': 'Did you reach the end of this chapter?',
+    'Ja': 'Yes', 'Nein': 'No', 'Nein, vorher aufgehört': 'No, I stopped before', 'Weiß nicht': 'Not sure',
+    'Wie hat sich das Ende angefühlt?': 'How did the ending feel?',
+    'abrupt': 'abrupt', 'rund': 'well rounded',
+    'Wusstest du danach, worum es als Nächstes geht?': 'Did you know afterwards what comes next?',
+    'keine Ahnung': 'no idea', 'ganz klar': 'completely clear',
+    'Ende der Early-Access-Fassung und Kapitel 4': 'End of the Early Access version and Chapter 4',
+    'Nur, wenn du den Kampf am Endbahnhof von Dunscar gespielt hast.': 'Only if you played the fight at the Dunscar end station.',
+    'Wie ging der Kampf gegen Starling am Endbahnhof aus?': 'How did the fight against Starling at the end station go?',
+    'Gewonnen': 'Won', 'Verloren': 'Lost', 'Nicht erreicht': "Didn't get there",
+    'Hast du verstanden, dass dort der Early-Access-Inhalt endet?': 'Did you understand that the Early Access content ends there?',
+    'Wirkte das Ende bewusst gesetzt oder abgeschnitten?': 'Did the ending feel deliberate or cut off?',
+    'abgeschnitten': 'cut off', 'bewusst': 'deliberate',
+    'Hast du danach in Kapitel 4 (Calderwick) weitergespielt?': 'Did you keep playing into Chapter 4 (Calderwick)?',
+    'Kurz (unter 15 Min)': 'Briefly (under 15 min)', 'Länger': 'Longer',
+    'Wie viel Lust auf mehr hat dir der Anfang von Kapitel 4 gemacht?': 'How much did the start of Chapter 4 make you want more?',
+    'keine': 'none', 'sehr viel': 'a lot',
+    'Was hat dir beim Übergang gefehlt, oder was erwartest du jetzt?': 'What was missing in the transition, or what do you expect now?',
+    'Wäre dir genau dieser Umfang (Kapitel 1 bis 3) einen Kauf im Early Access wert?': 'Would exactly this amount of content (Chapters 1 to 3) be worth buying in Early Access?',
     'Dein Pfad (falls schon gewählt)': 'Your path (if already chosen)',
     'Wie hast du gespielt?': 'How did you play?',
     'Allein': 'Solo', 'Zu zweit am selben Gerät': 'Two players, same device', 'Zu zweit online': 'Two players, online',
@@ -101,7 +121,40 @@
   var text = function (id) { var v = $(id).value.trim(); return v || null; };
   var zahl = function (name) { var v = wert(name); return v ? Number(v) : null; };
 
-  function einstiegZeigen() { $('nurEinstieg').hidden = wert('kapitel') !== 'einstieg'; }
+  // Kapitelende-Fragen ab Kapitel 1, Fragen zum Early-Access-Ende und zum Einstieg in Kapitel 4 nur bei Kapitel 3.
+  function einstiegZeigen() {
+    var k = wert('kapitel');
+    $('nurEinstieg').hidden = k !== 'einstieg';
+    $('nurEnde').hidden = !k || k === 'einstieg';
+    $('nurEA').hidden = k !== 'k3';
+  }
+
+  // Die Antworten zu Kapitelende, EA-Ende und Kapitel 4 haben keine eigenen Spalten in nebelakten_fragebogen
+  // (kein Umbau der Tabelle): Sie stehen als feste Zeilen vorn im Feld freitext, z. B.
+  // „[Kapitelende] erreicht: ja · rund: 4/5 · weiter klar: 3/5“ und „[EA-Ende] Starling: verloren · …“.
+  function zusatzZeilen(kapitel) {
+    var teile = function (kopf, paare) {
+      var p = paare.filter(function (x) { return x[1] != null; }).map(function (x) { return x[0] + ': ' + x[1]; });
+      return p.length ? kopf + ' ' + p.join(' · ') : null;
+    };
+    var skala = function (name) { var v = zahl(name); return v ? v + '/5' : null; };
+    var zeilen = [];
+    if (kapitel !== 'einstieg') {
+      zeilen.push(teile('[Kapitelende]', [['erreicht', wert('ende_erreicht')], ['rund', skala('ende_rund')], ['weiter klar', skala('ende_weiter')]]));
+    }
+    if (kapitel === 'k3') {
+      var ueb = text('ea_uebergang');
+      zeilen.push(teile('[EA-Ende]', [['Starling', wert('ea_starling')], ['EA-Ende verstanden', wert('ea_verstanden')],
+        ['bewusst', skala('ea_bewusst')], ['K4 gespielt', wert('ea_k4')], ['Lust K4', skala('ea_k4_lust')], ['EA-Kauf', skala('ea_kauf')]]));
+      if (ueb) zeilen.push('[Übergang K4] ' + ueb.replace(/\s+/g, ' '));
+    }
+    return zeilen.filter(Boolean).join('\n');
+  }
+  function freitextMitZusatz(kapitel) {
+    var zusatz = zusatzZeilen(kapitel), frei = text('freitext');
+    if (!zusatz) return frei;
+    return (zusatz + (frei ? '\n\n' + frei : '')).slice(0, 4000);
+  }
   $('kapitel').addEventListener('change', einstiegZeigen);
 
   // Vorbelegen: Name vom letzten Mal, Kapitel aus dem Link (?kapitel=k2)
@@ -147,7 +200,7 @@
       blocker: text('blocker'), verwirrung: text('verwirrung'), spannung: zahl('spannung'), gepackt: text('gepackt'),
       kaempfe: wert('kaempfe'), kampf_welcher: text('kampf_welcher'), genervt: text('genervt'),
       weiterspielen: zahl('weiterspielen'), freund: zahl('freund'), freund_warum: text('freund_warum'),
-      freitext: text('freitext'), screenshot: bild, geraet: ((EN ? 'EN | ' : '') + navigator.userAgent).slice(0, 200),
+      freitext: freitextMitZusatz(kapitel), screenshot: bild, geraet: ((EN ? 'EN | ' : '') + navigator.userAgent).slice(0, 200),
     };
     try { if (zeile.name) localStorage.setItem('nebelakten-fragebogen-name', zeile.name); } catch (e) { /* egal */ }
     var knopf = $('senden'); knopf.disabled = true; knopf.textContent = t('Wird gesendet …');

@@ -2,13 +2,21 @@
 
 Alles für einen Playtest der Nebelakten in einem Ordner.
 
-Stand 01.12.2026: Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit PR #869 nicht mehr). Schwerpunkt dieser Runde ist der **Einstieg**: Wer spielt nach Fall 1 freiwillig weiter, mit Einstieg A (Fall zuerst) oder B (Training zuerst)?
+Stand 06.12.2026 (EA-Plan Woche 2/3): Getestet wird der **Early-Access-Umfang, Kapitel 1 bis 3**, und der **Übergang in Kapitel 4**. Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit PR #869 nicht mehr). Pflicht ist nur Fall 1, alles danach ist freiwillig. Die zwei Fragen der Runde:
+
+1. **Kommen Fremde ohne Hilfe durch K1–K3?** (Notizen „Blocker:“ und „Verwirrt:“, Fragebogen je Kapitel)
+2. **Wirkt das Ende nach K3 bewusst, und macht der K4-Einstieg Lust auf mehr?** (Fragebogen „Kapitel 3 bis zum Ende“)
+
+Nebenbei läuft weiter der Vergleich der zwei Einstiege (A: Fall zuerst, B: Training zuerst), siehe unten.
+
+Feedback wird nach dem EA-Plan sortiert: **Blocker** (zuerst fixen), **Verwirrung** (fixen, wenn mehrere sie melden), **Nice-to-have** (sammeln, nicht sofort bauen).
 
 | Datei | Für wen | Wozu |
 | --- | --- | --- |
 | [einladung.md](einladung.md) | Seb | Einladungsnachricht DE und EN zum Kopieren |
-| [anleitung-tester.md](anleitung-tester.md) | Tester | Start, Steuerung, Notizen (Blocker / Verwirrt / Wäre schön), Paket schicken |
-| **[Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)** | Tester | Nach jedem Kapitel am Handy ausfüllen (2–3 Minuten, Kapitel als Auswahl, Bildschirmfoto möglich) |
+| [anleitung-tester.md](anleitung-tester.md) | Tester | Start, Steuerung, Notizen (Blocker / Verwirrt / Wäre schön), Ende von K3, Paket schicken |
+| [anleitung-tester-en.md](anleitung-tester-en.md) | Tester (EN) | Dieselbe Anleitung auf Englisch |
+| **[Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)** | Tester | Nach jedem Kapitel am Handy ausfüllen (2–3 Minuten, Kapitel als Auswahl, Bildschirmfoto möglich; Englisch mit `?lang=en`) |
 | [fragebogen.md](fragebogen.md) | Tester | Lange Fassung zum Ausdrucken (10–15 Minuten) |
 | [testszenarien.md](testszenarien.md) | Tester und Seb | Was je Kapitel ausprobiert werden soll, worauf achten |
 | [checkliste-seb.md](checkliste-seb.md) | Seb | A/B-Verteilung, Ablauf am Testtag, Auswertung (auch SQL für hochgeladene Notizen) |
@@ -16,10 +24,10 @@ Stand 01.12.2026: Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit P
 ## Kurz für Tester
 
 1. Den Link von Seb öffnen (`https://wuerfelduell.github.io/Nebelakten/?playtest=1&einstieg=…`; Chrome, Edge oder Firefox am Rechner; Handy geht auch).
-2. Neues Spiel, spielen bis Fall 1 gelöst ist, danach nur weiter, wenn du Lust hast.
+2. Neues Spiel, spielen bis Fall 1 gelöst ist, danach nur weiter, wenn du Lust hast (gern bis zum Ende von Kapitel 3 und kurz in Kapitel 4).
 3. Wenn dir etwas auffällt: **N** drücken (Handy: Stift oben rechts), zwei Sätze schreiben, Strg+Enter. Wer angemeldet ist, lädt die Notiz gleich hoch.
 4. Am Ende: **Esc → Hilfe → Playtest-Paket exportieren**. Die Datei `nebelakten-playtest-….json` an Seb schicken.
-5. Nach jedem Kapitel den [Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html) ausfüllen (Link mit Kapitel vorgewählt: `?kapitel=einstieg`, `k1`, `k2`, `k3`).
+5. Nach jedem Kapitel den [Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html) ausfüllen (Link mit Kapitel vorgewählt: `?kapitel=einstieg`, `k1`, `k2`, `k3`; Englisch: `&lang=en`).
 
 ## Der Playtest-Modus im Spiel
 
@@ -69,3 +77,22 @@ from public.nebelakten_fragebogen order by created_at desc;
 ```
 
 Höchstens 300 Bögen insgesamt und 20 je Stunde (Schutz gegen Fluten).
+
+**Kapitelende, EA-Ende und Kapitel 4 (seit 06.12.):** Bei K1–K3 fragt der Bogen nach dem Kapitelende (erreicht? abrupt oder rund? wusstest du, wie es weitergeht?), bei K3 zusätzlich nach dem Starling-Kampf, ob das EA-Ende verstanden wurde und bewusst wirkte, ob in K4 weitergespielt wurde, wie viel Lust der K4-Anfang macht und ob der Umfang K1–K3 einen EA-Kauf wert ist. Dafür gibt es **keine neuen Spalten** (Tabelle unverändert): Die Antworten stehen als feste Zeilen vorn im Feld `freitext`, danach folgt der eigene Text des Testers:
+
+```
+[Kapitelende] erreicht: ja · rund: 4/5 · weiter klar: 3/5
+[EA-Ende] Starling: verloren · EA-Ende verstanden: ja · bewusst: 4/5 · K4 gespielt: kurz · Lust K4: 4/5 · EA-Kauf: 3/5
+[Übergang K4] Was der Tester zum Übergang schreibt
+```
+
+Auswerten im SQL-Editor:
+
+```sql
+select created_at, name, kapitel,
+       substring(freitext from '\[Kapitelende\][^\n]*') as kapitelende,
+       substring(freitext from '\[EA-Ende\][^\n]*') as ea_ende,
+       substring(freitext from '\[Übergang K4\][^\n]*') as uebergang_k4
+from public.nebelakten_fragebogen
+where kapitel <> 'einstieg' order by created_at desc;
+```
