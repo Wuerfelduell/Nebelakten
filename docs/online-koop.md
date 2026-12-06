@@ -19,9 +19,8 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
   `nebelakten-koop-<CODE>`, **keine Tabellen, keine Migrationen**, nur der öffentliche *publishable key* (`src/net/config.js`).
   Über den Treffpunkt laufen nur die paar Nachrichten zum Verbindungsaufbau (join, offer, answer, ice). Netzwege (ICE) werden
   alle 200 ms gebündelt, damit Supabase sie nicht drosselt.
-- `src/net/Online.js`: danach eine **direkte WebRTC-Verbindung**. Der Host schickt sein Spielbild (Canvas 480×270 als Video,
-  bis 2,5 Mbit/s) und den Inhalt seiner Oberfläche (`#ui` als HTML, gedrosselt auf ~14/s; der Gast gleicht seine Kopie Knoten für
-  Knoten an, `src/net/morph.js`). Der Gast schickt Tasten, Gamepad und Klicks.
+- `src/net/Online.js`: danach eine **direkte WebRTC-Verbindung**. Der Host kopiert das 480×270 große Spielbild vor der Videocodierung normalerweise auf 960×540. Bei anhaltend niedriger Host-Bildrate wechselt das nächste veränderte Bild auf 480×270. Auf direktem Weg darf der Sender bis zu 4 Mbit/s nutzen.
+  Die erste Änderung der Oberfläche nach einer Pause geht sofort an den Gast. Weitere Änderungen werden im Abstand von mindestens 33 ms zusammengefasst. Neue Gäste können eine einzelne geänderte Ebene empfangen, ältere erhalten vollständige HTML-Stände. Der Gast gleicht die Knoten über `src/net/morph.js` an und überträgt Tasten, Gamepad und Klicks.
 - `src/net/keys.js`: übersetzt die Tasten des Gastes beim Host in die Tasten von Spieler 2 (Pfeile, Enter, Ziffernblock), je
   nachdem, ob gerade Welt, Kampf oder ein Fenster offen ist. Der Host entscheidet alles (host-authoritative), es gibt keinen
   zweiten Spielstand.
@@ -78,8 +77,7 @@ Zum Ausprobieren ohne Code-Änderung (in der Browser-Konsole, bei beiden Spieler
 `localStorage.nebelakten_turn = '{"urls":"turn:…","username":"…","credential":"…"}'`. Mit `localStorage.nebelakten_relay = '1'`
 geht alles nur über die Umleitung (zum Prüfen, ob sie funktioniert).
 
-Verbrauch: Über die Umleitung schickt der Host sein Bild mit höchstens 1,2 Mbit/s statt 2,5 (rund 0,5 GB pro Stunde Spiel); 20 GB
-reichen also für etwa 35–40 Stunden, in denen die Umleitung wirklich gebraucht wird. Direkte Verbindungen kosten nichts.
+Das Videobudget über TURN beträgt einschließlich erneut gesendeter Videodaten im Mittel höchstens 1,2 Mbit/s (0,54 GB/h). Der Encoder erhält zunächst 0,4 Mbit/s. Der Host zählt die tatsächlich gesendeten Video-RTP-Bytes einschließlich Wiederholungen und passt den Bildtakt an. Bei ausgeschöpftem Kontingent pausiert nur der Video-Sender, bis wieder genügend Bytes zur Verfügung stehen. Eingaben und Ton laufen weiter. Zum Verbrauch des Anbieters können Ton, Datenkanäle und Paketköpfe hinzukommen. Direkte Verbindungen verbrauchen kein TURN-Kontingent. Die gemessenen Stundenwerte stehen in [der Koop-Messung](online-koop-messung.md).
 
 ## Netztest (Verlust und Verzögerung)
 
@@ -105,3 +103,9 @@ Nachweis (`proof` in `join`) wieder an; jeder andere hört „voll“, auch mit 
 - Gast geht regulär: Der Raum bekommt sofort einen **neuen Code**, der alte Treffpunkt meldet „geschlossen“.
 - Gast kommt nach einem Abriss nicht zurück: nach Wiederverbindungsfrist + 15 s ebenfalls neuer Code.
 - Ältere Gäste ohne Nachweis treten normal bei, kommen nach einem Abriss aber nicht mehr in denselben Raum.
+
+### Video-Diagnose beim Gast
+
+Mit `localStorage.nebelakten_netdiag = '1'` in der Entwicklerkonsole ergänzt die Qualitätsanzeige Auflösung, decodierte Bilder pro Sekunde, den mittleren Jitterpuffer in Millisekunden, ankommende Video-Mbit/s und Codec. Die Werte beziehen sich auf das letzte Messintervall. Mit `localStorage.removeItem('nebelakten_netdiag')` verschwindet der Zusatz beim nächsten Update.
+
+Neue Gäste bestätigen den Empfang von UI-Teilständen. Ändert sich nur eine oberste Ebene, überträgt der Host die neuen Textstücke sowie Verweise auf die vorherige Revision. Der Gast prüft die Grenzen, filtert das HTML und passt diese Ebene an. Ein anderer Eingabekontext, mehrere geänderte Ebenen oder eine fehlende Basis lösen einen Vollstand aus. Ältere Gäste erhalten das bisherige Protokoll.

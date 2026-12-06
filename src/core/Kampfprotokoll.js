@@ -12,6 +12,7 @@
 // - Pro Gerät (localStorage), nicht im Spielstand und nicht in der Cloud. Ändert keine Spielwerte.
 
 import { KAPITEL_FLAGS } from './Statistik.js';
+import { tempoFaktor } from './Zugang.js';
 
 export const KPROT_VERSION = 1;
 export const KPROT_KEY = 'nebelakten-kampfprotokoll';
@@ -127,6 +128,15 @@ export class KampfRekorder {
   runde() {
     if (!this.lauf) this.lauf = { r: this.c.round, schaden: {}, dot: 0, gekappt: 0, kassiert: {} };
     return this.lauf;
+  }
+
+  /** Netzdiagnose: echte Millisekunden zum Einschlag bzw. Goldzentrum; negative Werte sind zu früh. */
+  gastEingabe(art, abstand, gast, wertung) {
+    const r = this.runde();
+    const tempo = gast?.tempo ?? tempoFaktor();
+    (r.gastTiming ??= []).push({
+      art, abstandNachAusgleichMs: Math.round(abstand / tempo), ausgleichMs: Math.round((gast?.ausgleich ?? 0) / tempo), wertung,
+    });
   }
 
   /** Schaden am Gegner (aus hurtEnemy). */

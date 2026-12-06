@@ -1173,7 +1173,7 @@ export class Ui {
         if (k === 'arrowleft') kind = 'dodge'; else if (k === 'arrowright') kind = 'parry';
       }
       if (kind && who === 2 && this.onlineP2 && !e.fromGuest) { kind = null; handled = true; } // Spieler 2 spielt online
-      if (kind) handled = sc.onKey(kind, who);
+      if (kind) handled = sc.onKey(kind, who, !!e.fromGuest);
     }
     if (handled || k === ' ' || k === 'tab') { e.preventDefault(); e.stopPropagation(); }
   }

@@ -444,14 +444,14 @@ export class CombatSceneBuehne {
    * Seq 4 (Echo): taub gibt es keinen Ring und keinen Klang. Stattdessen fliegt eine stumme Schallwelle vom Gegner zum Spieler
    * und trifft genau im Moment des Einschlags (gleiche Vorlaufzeit und Kurve wie der Ring). p: 0 beim Gegner, 1 am Spieler.
    */
-  drawSchallwelle(g, target, p, near) {
+  drawSchallwelle(g, target, p, near, gast = false) {
     const from = this.enemyCenter();
     const x = from.x + (target.x - from.x) * p;
     const y = from.y + (target.y - from.y) * p;
     const color = near ? 0xffffff : 0x9fd8ff;
     for (let i = 0; i < 3; i++) {
       const r = 10 + i * 7 + (1 - p) * 8;
-      g.lineStyle(near ? 3 : 2, color, (0.95 - i * 0.25) * (0.4 + 0.6 * p));
+      g.lineStyle(near || gast ? 3 : 2, color, (0.95 - i * 0.25) * (0.4 + 0.6 * p));
       g.beginPath();
       g.arc(x + i * 6, y, r, Math.PI * 0.7, Math.PI * 1.3); // nach links offen: die Welle läuft auf den Spieler zu
       g.strokePath();
@@ -572,9 +572,9 @@ export class CombatSceneBuehne {
    * Farbhilfe: Abwehrring mit Formen statt nur Farbe. Fern = einfacher dünner Ring, im Abwehrfenster = Doppelring
    * mit vier Kerben, nicht parierbar = gestrichelt (Ausweichen!).
    */
-  drawRingCvd(g, c, r, near, unparryable) {
+  drawRingCvd(g, c, r, near, unparryable, gast = false) {
     const col = near ? 0xffffff : 0xffd890;
-    const lw = near ? 3 : 2;
+    const lw = near || gast ? 3 : 2;
     if (unparryable) {
       const n = 16;
       g.lineStyle(lw, col, 0.95);

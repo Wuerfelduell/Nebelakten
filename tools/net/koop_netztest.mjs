@@ -24,9 +24,11 @@ async function until(fn, ms, step = 250) {
 }
 
 const proxy = startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, loss: 3 });
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
 const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: shots ? 2 : 1 });
 await ctx.addInitScript(() => {
+  // Jeder TURN-Kandidat muss durch den lokalen Verlustproxy laufen.
+  localStorage.setItem('nebelakten_turn_url', 'data:application/json,[]');
   localStorage.setItem('nebelakten_turn', JSON.stringify({ urls: 'turn:127.0.0.1:3479?transport=udp', username: 'nebel', credential: 'akten' }));
   localStorage.setItem('nebelakten_relay', '1');
 });
@@ -71,6 +73,9 @@ const hStatus = () => host.evaluate(() => window.__nebel.ui.netHost?.status);
 
 try {
   // 1) Aufbau über die Umleitung mit 3 % Verlust und ~25 ms je Strecke
+  // Zwei sichtbare Spielfenster. Die Hintergrundfälle setzt der Test anschließend gezielt.
+  await hidden(host, false);
+  await hidden(guest, false);
   const t0 = Date.now();
   await connect();
   const up = await until(async () => (await gStatus()) === 'connected' && (await hStatus()) === 'connected', 30000);
@@ -89,6 +94,19 @@ try {
   //    Tab-Wechsel von selbst) nimmt keine Gast-Tasten an, also vorher schließen.
   await guest.bringToFront();
   await host.evaluate(() => { const ui = window.__nebel.ui; if (ui.modal === 'pause') ui.close(); });
+  // Der Netztest startet den Host direkt aus dem Titel. Hole den regulären Fallauftrag ab,
+  // damit das automatische Einstiegsgespräch keinen der 20 Tastendrücke in ein anderes Fenster schickt.
+  await host.evaluate(() => {
+    const { ui, state } = window.__nebel;
+    if (!state.flags.has('briefed_01')) {
+      ui.openDialogue({ ...state.content.npcs.marlowe, id: 'marlowe', dialogue: 'marlowe', start: 'brief_01' });
+      ui.choose(1); // „Ich mache mich auf den Weg.“
+    }
+    if (ui.modal === 'dialogue') ui.close();
+  });
+  await host.waitForFunction(() => window.__nebel.state.flags.has('briefed_01') && window.__nebel.ui.netHost.context().place === 'world');
+  const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
+  await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope);
   for (let i = 0; i < 20; i++) { await guest.keyboard.down('d'); await sleep(40); await guest.keyboard.up('d'); await sleep(40); }
   await sleep(2500);
   const keys = await host.evaluate(() => window.__guestKeys);
@@ -156,7 +174,7 @@ try {
   const finTxt = await guest.evaluate(() => document.querySelector('.net-ended')?.innerText.replace(/\s+/g, ' '));
   check('Nach einer Minute: Gast sieht „nicht mehr erreichbar“', fin && /nicht mehr erreichbar/.test(finTxt ?? ''), finTxt);
 } catch (e) {
-  check('Testlauf', false, String(e?.message ?? e));
+  check('Testlauf', false, String(e?.stack ?? e));
 } finally {
   console.log(`Proxy: ${proxy.stats.sent} Pakete durch, ${proxy.stats.dropped} verworfen`);
   await browser.close();

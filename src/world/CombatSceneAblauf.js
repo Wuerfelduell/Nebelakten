@@ -1,13 +1,22 @@
 // Kampfszene: Eingabe, Menüwahl, Takt-Leisten, Gegnerzug, Treffer, Rundenende und Verlassen.
 import { connectedScenePads, padOwner } from '../ui/PadInput.js';
 import { now, TELEGRAPH, RING_LEAD } from './kampfSzeneWerte.js';
+import { tempoFaktor } from '../core/Zugang.js';
+import { gastKampfTiming, gastTastenAusgleich, gastTastenAktion, netdiagAktiv } from '../net/gastKampfTiming.js';
 import { kesselWurfSound, ritualSkillSound, pfadSkillKlaenge, gegnerPfadKlang, combatSound, trefferKlang, worldSound } from '../core/sounds.js';
-import { skillBars, isPrecise, QTE, MEISTER_WINDOW, PRECISE_WINDOW, judgeTiming, isPerfectGrade, EARLY_LIMIT, judgeDefense, isPerfectDodge } from '../core/Combat.js';
+import { skillBars, isPrecise, QTE, MEISTER_WINDOW, PRECISE_WINDOW, judgeTiming, isPerfectGrade, EARLY_LIMIT, WINDOW, judgeDefense, isPerfectDodge } from '../core/Combat.js';
 import { SKILL_FX, VM_PHASE_SHEETS, VM_PHASE_NEU, ENCOUNTER_PHASE_SHEETS, BATTLE_SHEET_SCALE, BOSS_FORMS, BOSS_FORM_BACKGROUNDS, BOSS_FORM_INTROS, ENCOUNTER_FX, playBattleAnim } from './assets.js';
 import { PFAD_STIL } from './SkillFx.js';
 import { VIEW_W } from './WorldScene.js';
 import { combatCue } from '../core/musicCues.js';
 import Phaser from 'phaser';
+
+/** Das beim Druck sichtbare Gastbild kann älter oder jünger sein als das mittlere Bild dieses Angriffs. */
+function druckFenster(gast) {
+  if (!gast) return null;
+  const ms = gastTastenAusgleich();
+  return ms == null ? gast : { ...gast, ausgleich: ms * gast.tempo };
+}
 
 /** Teil von CombatScene: die Methoden landen per mixin() auf CombatScene.prototype (siehe CombatScene.js). */
 export class CombatSceneAblauf {
@@ -51,7 +60,7 @@ export class CombatSceneAblauf {
    * Tastendruck aus der Oberfläche: 'confirm' | 'dodge' | 'parry'. who: welcher Spieler gedrückt hat.
    * Zu zweit zählt der Takt nur für den, der am Zug ist, und die Abwehr nur für den Angegriffenen.
    */
-  onKey(kind, who = 1) {
+  onKey(kind, who = 1, fromGuest = false) {
     const t = now();
     const c = this.combat;
     if (this.phase === 'intro' && kind !== 'parry') {
@@ -66,11 +75,12 @@ export class CombatSceneAblauf {
       this.toMenu(); return true;
     }
     if (this.phase === 'qte' && (kind === 'confirm' || kind === 'dodge')) {
-      if (!c.duo || who === c.actor) this.pressQte(t);
+      if ((!c.duo || who === c.actor) && (!fromGuest || this.istSpielerZwei(c.actor))) this.pressQte(t, fromGuest);
       return true;
     }
     if (this.phase === 'enemy' && (kind === 'dodge' || kind === 'parry')) {
-      if (!c.duo || c.targets.includes(who)) this.pressDefense(kind, t, c.duo ? who : c.target);
+      const n = c.duo ? who : c.target;
+      if ((!c.duo || c.targets.includes(who)) && (!fromGuest || this.istSpielerZwei(n))) this.pressDefense(kind, t, n, fromGuest);
       return true;
     }
     if (this.phase === 'over' && kind !== 'parry') { this.leave(); return true; }
@@ -159,6 +169,69 @@ export class CombatSceneAblauf {
     const i = this.qte.grades.length;
     const center = QTE.centerMin + Math.random() * QTE.centerSpan;
     this.qte.bar = { start: now() + 250, dur: QTE.dur[i === 0 ? 0 : 1], zone: { center, meister: QTE.perfect * MEISTER_WINDOW, perfect: QTE.perfect * (this.qte.precise ? PRECISE_WINDOW : 1) * this.qte.win, good: QTE.good * this.qte.win }, done: false };
+    const b = this.qte.bar;
+    b.gast = this.gastFenster(this.combat.actor);
+    b.ende = b.start + b.dur + (b.gast?.wartezeit ?? 0);
+  }
+
+  istSpielerZwei(n) {
+    // Beim Solo-Ritual und im Splitscreen steht Spieler 2 intern auf Platz 1.
+    return this.combat.duo ? n === 2 : n === 1 && this.combat.alsP2;
+  }
+
+  /** Rein hostseitige Identität der gezeichneten Zeitaufgabe von Spieler 2. */
+  gastZeitAktion(t = now()) {
+    if (this.phase === 'qte' && this.istSpielerZwei(this.combat.actor)) {
+      const b = this.qte?.bar;
+      return b && !b.done && t >= b.start && t <= b.start + b.dur ? b : null;
+    }
+    if (this.phase !== 'enemy') return null;
+    const n = this.combat.duo ? 2 : 1;
+    if (!this.istSpielerZwei(n) || !this.combat.targets.includes(n)) return null;
+    let aktion = null, abstand = Infinity;
+    // Bei zwei sichtbaren Ringen gehört der Einschlag zum nächstliegenden Ring.
+    for (const hit of this.hits) {
+      const d = hit.by[n];
+      if (!d || d.applied || d.result || t < hit.impact - hit.ring.lead) continue;
+      const dt = Math.abs(t - hit.impact);
+      if (dt < abstand) { abstand = dt; aktion = d; }
+    }
+    return aktion;
+  }
+
+  /** Die im Bild wiedererkannte Aktion muss beim Empfang immer noch für Spieler 2 offen sein. */
+  gastZeitAktionOffen(aktion) {
+    if (!aktion) return false;
+    if (this.phase === 'qte') {
+      return this.istSpielerZwei(this.combat.actor) && this.qte?.bar === aktion && !aktion.done && now() <= this.aktuelleFrist(aktion);
+    }
+    if (this.phase !== 'enemy') return false;
+    const n = this.combat.duo ? 2 : 1;
+    return this.istSpielerZwei(n) && this.combat.targets.includes(n)
+      && this.hits.some(hit => hit.by[n] === aktion) && !aktion.result && !aktion.applied && now() <= this.aktuelleFrist(aktion);
+  }
+
+  /** Grundausgleich und Fensterbreite bleiben für diesen Balken bzw. Schlag fest. */
+  gastFenster(n) {
+    if (!this.istSpielerZwei(n)) return null;
+    const { ausgleich, zuschlag, wartezeit = ausgleich } = gastKampfTiming();
+    if (!ausgleich && !zuschlag && !wartezeit) return null;
+    const tempo = tempoFaktor();
+    return { ausgleich: ausgleich * tempo, zuschlag: zuschlag * tempo, wartezeit: Math.max(ausgleich, wartezeit) * tempo, tempo };
+  }
+
+  /** Ein vom Host wiedererkanntes älteres Bild lässt das noch offene Gastfenster länger offen. */
+  aktuelleFrist(fenster) {
+    const gast = fenster.gast;
+    if (gast) {
+      const { wartezeit } = gastKampfTiming();
+      const neueWartezeit = (wartezeit ?? 0) * gast.tempo;
+      if (neueWartezeit > gast.wartezeit) {
+        fenster.ende += neueWartezeit - gast.wartezeit;
+        gast.wartezeit = neueWartezeit;
+      }
+    }
+    return fenster.ende;
   }
 
   qtePos(t) {
@@ -166,10 +239,14 @@ export class CombatSceneAblauf {
     return Math.max(0, Math.min(1, (t - b.start) / b.dur));
   }
 
-  pressQte(t) {
+  pressQte(empfang, fromGuest = false) {
     const b = this.qte?.bar;
-    if (!b || b.done || t < b.start) return;
-    this.gradeBar(judgeTiming(this.qtePos(t), b.zone));
+    if (!b || b.done) return;
+    const gast = fromGuest ? druckFenster(b.gast) : null;
+    const t = empfang - (gast?.ausgleich ?? 0);
+    const grade = b.gast && t > b.start + b.dur ? 'miss' : judgeTiming(this.qtePos(t), b.zone, (gast?.zuschlag ?? 0) / b.dur);
+    if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe('takt', t - (b.start + b.zone.center * b.dur), gast, t < b.start ? 'zu_frueh' : grade);
+    if (t >= b.start) this.gradeBar(grade);
   }
 
   gradeBar(grade) {
@@ -360,7 +437,7 @@ export class CombatSceneAblauf {
     // Jeder Schlag hat je Getroffenem ein eigenes Ergebnis (Flächenangriff: beide wehren denselben Ring ab)
     this.hits = atk.hits.map((h, i) => ({
       impact: t0 + h, ring: atk.rings?.[i] ?? { curve: 'linear', lead: RING_LEAD },
-      by: Object.fromEntries(c.targets.map((n) => [n, { result: null, applied: false }])),
+      by: Object.fromEntries(c.targets.map((n) => [n, this.abwehrStand(n, t0 + h)])),
     }));
     const deaf = !!c.rules?.deaf; // Seq 4 (Echo): keine Ankündigung, kein Hinweis
     const tags = deaf ? '' : [atk.charged ? '⚡ Aufladeschlag: volle Wucht!' : '', atk.chargeStart ? '⚡ holt dabei weit aus: nächste Runde kommt der Aufladeschlag!' : '', atk.sweep ? '⚠ Flächenangriff: trifft beide!' : '', atk.unparryable ? '⚠ nicht parierbar, ausweichen!' : '', atk.nur_parade ? '⚠ nicht ausweichbar, parieren!' : '', atk.enraged ? 'in Rage' : '', atk.followup ? 'setzt nach!' : '', atk.bleed ? 'Treffer bluten nach' : '', atk.nerves ? `Treffer kosten ${atk.nerves} Nerven` : ''].filter(Boolean).join(' · ');
@@ -387,15 +464,36 @@ export class CombatSceneAblauf {
     if (efx) this.caseFx(atk.hits.length > 2 ? efx.multi ?? efx.attack : atk.hits.length === 1 && atk.damage >= 10 ? efx.heavy ?? efx.attack : efx.attack, 'player');
   }
 
+  abwehrStand(n, impact) {
+    const c = this.combat;
+    const gast = this.gastFenster(n);
+    let fenster = WINDOW.dodge * c.gradFaktor('dodge');
+    if (gast) fenster = Math.max(c.parryWindow(), fenster * c.on(n, () => this.state.passive('dodge_window')));
+    const ende = impact + fenster + (gast?.wartezeit ?? 0) + (gast?.zuschlag ?? 0);
+    return { result: null, applied: false, gast, ende };
+  }
+
   /** Abwehrdruck von Spieler n (allein: der Angegriffene). */
-  pressDefense(kind, t, n = this.combat.target) {
-    const hit = this.hits.find((h) => h.by[n] && !h.by[n].result && t >= h.impact - EARLY_LIMIT);
-    if (!hit) return;
-    const d = hit.by[n];
-    d.result = judgeDefense(kind, t - hit.impact, this.combat.on(n, () => this.state.passive('dodge_window')) * this.combat.gradFaktor('dodge'), this.combat.parryWindow());
-    d.perfect = isPerfectDodge(kind, t - hit.impact); // Seq 4 (Uhr): perfektes Ausweichen
-    if (d.result === 'miss') d.early = t < hit.impact;
-    else this.applyHit(hit, n);
+  pressDefense(kind, empfang, n = this.combat.target, fromGuest = false) {
+    const bildAktion = fromGuest ? gastTastenAktion() : null;
+    for (const hit of this.hits) {
+      const d = hit.by[n];
+      if (!d || d.result || (bildAktion && bildAktion !== d) || (d.gast && empfang > this.aktuelleFrist(d))) continue;
+      const gast = fromGuest ? druckFenster(d.gast) : null;
+      const abstand = empfang - (gast?.ausgleich ?? 0) - hit.impact;
+      if (abstand < -EARLY_LIMIT) {
+        // Die Einschläge stehen zeitlich geordnet. Der nächste Ring bleibt für die spätere Abwehr offen.
+        if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe(kind, abstand, gast, 'zu_frueh');
+        return;
+      }
+      const zuschlag = gast?.zuschlag ?? 0;
+      d.result = judgeDefense(kind, abstand, this.combat.on(n, () => this.state.passive('dodge_window')) * this.combat.gradFaktor('dodge'), this.combat.parryWindow(), zuschlag);
+      d.perfect = isPerfectDodge(kind, abstand, zuschlag); // Seq 4 (Uhr): perfektes Ausweichen
+      if (fromGuest && netdiagAktiv()) this.combat.prot?.gastEingabe(kind, abstand, gast, d.result);
+      if (d.result === 'miss') d.early = abstand < 0;
+      else this.applyHit(hit, n);
+      return;
+    }
   }
 
   /** Wendet einen Schlag auf Spieler n an (Flächenangriff: einmal je Getroffenem). */

@@ -291,16 +291,16 @@ export function skillBars(sk) {
 }
 
 /** Bewertet einen Verteidigungsdruck. offset = Drückzeit - Einschlagzeit (ms). */
-export function judgeDefense(kind, offset, dodgeMult = 1, parryWindow = WINDOW.parry) {
+export function judgeDefense(kind, offset, dodgeMult = 1, parryWindow = WINDOW.parry, zuschlag = 0) {
   const a = Math.abs(offset);
-  if (kind === 'parry' && a <= parryWindow) return 'parry';
-  if (kind === 'dodge' && a <= WINDOW.dodge * dodgeMult) return 'dodge';
+  if (kind === 'parry' && a <= parryWindow + zuschlag) return 'parry';
+  if (kind === 'dodge' && a <= WINDOW.dodge * dodgeMult + zuschlag) return 'dodge';
   return 'miss';
 }
 
 /** Perfektes Ausweichen (Ritual der Uhr): Druck höchstens PERFECT_DODGE ms neben dem Einschlag. */
-export function isPerfectDodge(kind, offset) {
-  return kind === 'dodge' && Math.abs(offset) <= PERFECT_DODGE;
+export function isPerfectDodge(kind, offset, zuschlag = 0) {
+  return kind === 'dodge' && Math.abs(offset) <= PERFECT_DODGE + zuschlag / 2;
 }
 
 /** Offensive Fertigkeit (Ritual des Kessels verbietet sie): Schaden, Brand, Betäuben, Verwirren, Schwächen, Stehlen. */
@@ -309,12 +309,12 @@ export function isOffensive(sk) {
 }
 
 /** Bewertet einen Angriffs-Takt. pos und zone.center liegen zwischen 0 und 1. */
-export function judgeTiming(pos, zone) {
+export function judgeTiming(pos, zone, zuschlag = 0) {
   if (pos === null || pos === undefined) return 'miss';
   const d = Math.abs(pos - zone.center);
-  if (zone.meister && d <= zone.meister) return 'meister';
-  if (d <= zone.perfect) return 'perfect';
-  if (d <= zone.good) return 'good';
+  if (zone.meister && d <= zone.meister + zuschlag / 2) return 'meister';
+  if (d <= zone.perfect + zuschlag / 2) return 'perfect';
+  if (d <= zone.good + zuschlag) return 'good';
   return 'miss';
 }
 
