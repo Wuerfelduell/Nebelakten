@@ -34,6 +34,20 @@ const REJOIN_TIMEOUT = 60000; // so lange versucht der Gast nach einem Abriss, w
 const STALL = 8000; // so lange darf die Verbindung „disconnected“ hängen, dann gilt sie als abgerissen
 const CONNECT_TIMEOUT = 25000; // so lange darf der Aufbau dauern (ohne direkten Weg hängt er sonst ewig)
 const UI_BACKLOG = 512 * 1024; // Bytes im Datenkanal: darüber wartet das nächste Oberflächen-Update
+const RUECKKEHR_KEY = 'nebelakten_rueckkehr';
+const RUECKKEHR_MAX = 60 * 60 * 1000;
+function merkeRueckkehr(r) {
+  try { localStorage.setItem(RUECKKEHR_KEY, JSON.stringify({ ...r, ts: Date.now() })); } catch { /* egal */ }
+}
+function vergissRueckkehr() { try { localStorage.removeItem(RUECKKEHR_KEY); } catch { /* egal */ } }
+/** Gemerkter Platz in einem Raum ({ code, id, proof, ts, weg? }), höchstens eine Stunde alt. */
+export function leseRueckkehr() {
+  try {
+    const r = JSON.parse(localStorage.getItem(RUECKKEHR_KEY) ?? 'null');
+    if (!r || typeof r.code !== 'string' || typeof r.id !== 'string' || typeof r.proof !== 'string') return null;
+    return Date.now() - r.ts < RUECKKEHR_MAX ? r : null;
+  } catch { return null; }
+}
 const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 const ICE_BATCH = 200; // ms: Netzwege gesammelt schicken (Supabase drosselt viele Einzelnachrichten pro Sekunde)
 const BEAT = 2000; // ms: Lebenszeichen (Ping) in beide Richtungen, misst auch die Laufzeit
@@ -259,7 +273,7 @@ export class OnlineHost {
           if (pc.remoteDescription) await pc.addIceCandidate(c).catch(() => {});
           else if (this.pendingIce.length < 256) this.pendingIce.push(c);
         }
-      } else if (m.type === 'bye') this.dropGuest('leave');
+      } else if (m.type === 'bye') this.dropGuest(m.reload ? 'lost' : 'leave');
     }
   }
 
@@ -582,7 +596,7 @@ export class OnlineHost {
       } finally { this.tastenAusgleich = null; this.tastenAktion = null; }
     }
     else if (m.t === 'v') this.guestInput(legacy ? { ...m, rev: this.lastUi?.rev } : m);
-    else if (m.t === 'bye') this.dropGuest('leave');
+    else if (m.t === 'bye') this.dropGuest(m.reload ? 'lost' : 'leave');
   }
 
   /** Taste des Gastes beim Host auslösen (als Taste von Spieler 2). */
@@ -848,6 +862,11 @@ export class OnlineGuest {
     const token = (this.joinToken = rid());
     this.request = rid();
     this.code = code;
+    if (!rejoin) {
+      // Nach Neuladen/Absturz: Mit gleicher Kennung und Nachweis kommt der Gast in seinen Raum zurück (statt „voll“)
+      const r = leseRueckkehr();
+      if (r?.code === code) { this.id = r.id; this.rejoinProof = r.proof; }
+    }
     this.setStatus(rejoin ? 'rejoining' : 'joining');
     if (!rejoin && !hasRtc()) { this.setStatus('error', 'nortc'); return; }
     if (!rejoin && isOffline()) { this.setStatus('error', 'offline'); return; }
@@ -1216,7 +1235,7 @@ export class OnlineGuest {
       this.menuSelection = selection;
     } else if (m.t === 'bye') { this.hostLeft = true; this.leave(); this.finalEnd('host'); }
     else if (m.t === 'gast') this.gastAct(m.a);
-    else if (m.t === 'rj') this.rejoinProof = m.s;
+    else if (m.t === 'rj') { this.rejoinProof = m.s; merkeRueckkehr({ code: this.code, id: this.id, proof: m.s }); }
   }
 
   /** Aufträge aus dem Pausenmenü des Gastes (beim Host gebaut, hier ausgeführt, weil sie nur den Gast betreffen). */
@@ -1526,9 +1545,14 @@ export class OnlineGuest {
     this.pendingIce = [];
   }
 
-  leave() {
-    try { this.send?.({ t: 'bye' }); } catch { /* egal */ }
-    try { this.sig?.send({ type: 'bye', from: this.id, to: 'host', request: this.request, peer: this.peerToken }); } catch { /* egal */ }
+  /** reload: Seite wird nur neu geladen (F5/Absturz-Neustart): Der Host hält den Platz frei, der Gast darf zurück. */
+  leave({ reload = false } = {}) {
+    const wieder = reload && this.status === 'connected' && this.rejoinProof;
+    if (wieder) merkeRueckkehr({ code: this.code, id: this.id, proof: this.rejoinProof, weg: Date.now() });
+    else if (!reload) vergissRueckkehr();
+    const extra = wieder ? { reload: 1 } : {};
+    try { this.send?.({ t: 'bye', ...extra }); } catch { /* egal */ }
+    try { this.sig?.send({ type: 'bye', from: this.id, to: 'host', request: this.request, peer: this.peerToken, ...extra }); } catch { /* egal */ }
     this.cancelled = true;
     this.joinToken = null;
     clearInterval(this.boxTicker);

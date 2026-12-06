@@ -59,5 +59,8 @@
  "Gilt nur bei dir. Das Spiel bleibt beim Host angehalten, bis einer von euch weiterspielt.": "Applies only on your side. The game stays paused at the host until either of you resumes.",
  "↑ ↓ wählen · ← → ändern · Enter bestätigen · Esc zurück": "↑ ↓ choose · ← → change · Enter confirm · Esc back",
  "weiterspielen": "resume",
- "zurück": "back"
+ "zurück": "back",
+ "Kein offener Raum mit diesem Code gefunden. Prüfe den Code: Der Host muss im Spiel sein und den Raum offen haben. Wer den Raum verlassen hat, braucht den neuen Code vom Host.": "No open room found with this code. Check the code: the host has to be in the game with the room open. If you left the room, you need the new code from the host.",
+ "In diesem Raum spielt schon jemand mit. Bitte den Host, den Raum zu schließen und neu zu öffnen.": "Someone is already playing in this room. Ask the host to close the room and open it again.",
+ "Du warst eben noch in diesem Raum. Beitreten bringt dich zurück auf deinen Platz.": "You were just in this room. Join to get back to your spot."
 }
