@@ -4,7 +4,7 @@ import { _resetZugang, setZugang, tempoFaktor } from '../src/core/Zugang.js';
 import { PERFECT_DODGE } from '../src/core/Seq4.js';
 import { KampfRekorder } from '../src/core/Kampfprotokoll.js';
 import { isPerfectDodge, judgeDefense, judgeTiming, WINDOW } from '../src/core/kampfWerte.js';
-import { beginneGastTiming, beendeGastTiming } from '../src/net/gastKampfTiming.js';
+import { beginneGastTiming, beendeGastTiming, HostBildlaufzeit } from '../src/net/gastKampfTiming.js';
 import { taktAnzeige, taktAnzeigeZone } from '../src/world/taktAnzeige.js';
 import '../tools/art/bh_kulissen/stub/register.mjs';
 const { CombatScene } = await import('../src/world/CombatScene.js');
@@ -135,6 +135,25 @@ test('Ein beim Host erkanntes 525 ms altes Bild kommt nach Spieler 1 noch für d
   sc.update();
   assert.deepEqual(sc.abgewickelt, [[1, 'miss'], [2, 'parry']]);
   assert.equal(sc.phase, 'anim');
+});
+
+test('Die Zustellreserve lässt eine bestätigte Parade mit 810 ms Bildalter beim eigenen Einzelschlag ankommen', t => {
+  const { sc, host, einschlag, zeit } = kampf(t);
+  host.quality.netRtt = 250;
+  host.bildlaufzeit = new HostBildlaufzeit();
+  host.bildlaufzeit.bild(12, 584, performance.now());
+  const hit = einschlag();
+  assert.equal(hit.by[1].ende, hit.impact + WINDOW.dodge);
+  assert.equal(hit.by[2].ende, hit.impact + WINDOW.dodge + 20 + 709);
+  zeit(hit.impact + 810);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss']]);
+  assert.equal(sc.gastZeitAktionOffen(hit.by[2]), true);
+  host.tastenAktion = hit.by[2];
+  host.tastenAusgleich = 810;
+  sc.onKey('parry', 2, true);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss'], [2, 'parry']]);
 });
 
 test('Ein offener Gastbalken kann sich verlängern und zählt nach Ablauf der zugesagten Frist genau einmal als Daneben', (t) => {

@@ -2,7 +2,7 @@
 // RTCP-Senderberichte bereits auf diese Uhr um. Kein Vergleich zweier performance.now()-Uhren.
 const NULLZEIT = Object.freeze({ ausgleich: 0, zuschlag: 0 });
 export const MAX_AUSGLEICH = 350;
-export const MAX_HOSTBILD = 700;
+export const MAX_HOSTBILD = 850;
 export const MAX_ZUSCHLAG = 30;
 let aktiverHost = null;
 
@@ -17,9 +17,15 @@ export function gastKampfTiming() {
   if (aktiverHost?.status !== 'connected' || !aktiverHost.ctx.ui.onlineP2) return NULLZEIT;
   const basis = aktiverHost.quality.timing;
   if (!basis) return NULLZEIT;
-  const bild = aktiverHost.bildlaufzeit?.stand(performance.now());
+  const jetzt = performance.now();
+  const bild = aktiverHost.bildlaufzeit?.stand(jetzt);
   if (!bild) return basis;
-  return { ...basis, wartezeit: Math.max(basis.ausgleich, bild.p90), zuschlag: Math.max(basis.zuschlag, bild.zuschlag) };
+  // Auf einem nachweislich langsamen Weg kann die nächste Taste noch unterwegs sein.
+  // Die Reserve verschiebt nur das offene Ende, nie den bewerteten Zeitpunkt.
+  const rtt = bild.p90 > MAX_AUSGLEICH ? (aktiverHost.pingMessung?.schnelleRtt(jetzt) ?? aktiverHost.quality.netRtt) : 0;
+  const reserve = Number.isFinite(rtt) ? Math.min(125, Math.max(0, rtt / 2)) : 0;
+  const wartezeit = Math.max(basis.ausgleich, Math.min(MAX_HOSTBILD, bild.p90 + reserve));
+  return { ...basis, wartezeit, zuschlag: Math.max(basis.zuschlag, bild.zuschlag) };
 }
 
 export function gastTastenAusgleich() {
@@ -66,10 +72,10 @@ export class HostBildlaufzeit {
   constructor() { this.proben = []; }
 
   bild(rtp, ms, zeit) {
-    if (!Number.isFinite(ms) || ms < 0 || !Number.isInteger(rtp)) return;
+    if (!Number.isFinite(ms) || ms < 0 || ms > MAX_HOSTBILD || !Number.isInteger(rtp)) return;
     // Bei einem Standbild oder zwei Tasten auf demselben Bild zählt die erste Bestätigung.
     if (this.proben.some(p => p.rtp === rtp)) return;
-    this.proben.push({ rtp, zeit, ms: Math.min(MAX_HOSTBILD, Math.round(ms)) });
+    this.proben.push({ rtp, zeit, ms: Math.round(ms) });
     if (this.proben.length > 32) this.proben.shift();
     this.auswertung = null;
   }
