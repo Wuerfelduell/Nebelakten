@@ -3,6 +3,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { QTE } from '../../src/core/Combat.js';
+import { taktAnzeige } from '../../src/world/taktAnzeige.js';
 
 function beobachteVideo({ art, mitte, kopieren }) {
   const v = document.querySelector('.net-video');
@@ -13,69 +15,25 @@ function beobachteVideo({ art, mitte, kopieren }) {
   c.width = region.w; c.height = region.h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
-  let sichtbar = 0, anim, intervall, gehoert = false, zuletzt, letzterZaehler;
-  let kandidatPts, erstmals, letzteAnzeige, letzterMedienzeitpunkt;
-  const allePts = new Set(), callbackPts = new Set();
-  const diagnose = window.__bildvergleich = { rvfc: 0, gelesen: 0, raf: 0, timer: 0, rVfcPtsGleich: 0, rVfcPtsAnders: 0, rVfcRtpGleich: 0, rVfcRtpAnders: 0, ohneRtp: 0, pixelUnterschied: 0, pixelGleich: 0, rueckwaerts: 0 };
-  const neben = document.createElement('canvas');
-  neben.width = c.width; neben.height = c.height;
-  const kontrolle = neben.getContext('2d',{willReadFrequently:true}); kontrolle.imageSmoothingEnabled=false;
-  const zaehler = () => { const q = v.getVideoPlaybackQuality(); return q.totalVideoFrames - q.droppedVideoFrames; };
-  const startZaehler = zaehler(), startQualitaet=v.getVideoPlaybackQuality();
-  let erstesRvfc, letztesRvfc;
-  const stopp = () => { gehoert = true; clearInterval(intervall); cancelAnimationFrame(anim); v.cancelVideoFrameCallback(callback); const q=v.getVideoPlaybackQuality(); diagnose.imElement = zaehler() - startZaehler; diagnose.qualitaetGesamt = q.totalVideoFrames-startQualitaet.totalVideoFrames; diagnose.qualitaetVerworfen = q.droppedVideoFrames-startQualitaet.droppedVideoFrames; diagnose.vomCompositorAngenommen = letztesRvfc == null ? 0 : letztesRvfc-erstesRvfc+1; };
-  let callback, goldmitte, letztesX, letzterRtp, linkerStart, linkerZeiger = false, ringGesehen = false;
+  let callback, animation, intervall, letztePts, abgeschlossen = false, wartet = false;
+  let erstesCompositorBild, letztesCompositorBild, goldmitte, letztesX, letzterRtp, linkerStart;
+  let linkerZeiger = false, ringGesehen = false;
+  const zaehler = window.__botZaehler = { beobachtet: 0, compositor: 0, rvfc: 0 };
   window.__botBild = null;
   window.__botGrund = null;
   const spur = window.__botSpur = [], goldmitten = [];
   const kreis = Array.from({ length: 32 }, (_, i) => [Math.cos(i * Math.PI / 16), Math.sin(i * Math.PI / 16)]);
   window.__botTaste = new Promise(resolve => {
-    const ende = wert => { clearTimeout(timer); stopp(); resolve(wert); };
+    const ende = wert => {
+      abgeschlossen = true;
+      clearTimeout(timer); clearInterval(intervall);
+      cancelAnimationFrame(animation); v.cancelVideoFrameCallback(callback);
+      resolve(wert);
+    };
     const timer = setTimeout(() => ende(false), 3500);
-    const lesen = (quelle, meta) => {
-      if (gehoert || v.readyState < 2) return;
-      const bild = new VideoFrame(v);
-      try {
-        const jetzt = performance.now(), pts = bild.timestamp, id = bild.metadata?.()?.rtpTimestamp;
-        if (quelle === 'rvfc') {
-          erstesRvfc??=meta.presentedFrames; letztesRvfc=meta.presentedFrames;
-          diagnose.rvfc++; callbackPts.add(Math.round(meta.mediaTime*1e6));
-          letzteAnzeige=meta.expectedDisplayTime; letzterMedienzeitpunkt=meta.mediaTime*1e6;
-          if (Math.abs(pts - meta.mediaTime*1e6) < 1000) diagnose.rVfcPtsGleich++; else diagnose.rVfcPtsAnders++;
-          if (Number.isInteger(id)) {
-            if (id===meta.rtpTimestamp) diagnose.rVfcRtpGleich++; else diagnose.rVfcRtpAnders++;
-          } else diagnose.ohneRtp++;
-          const x = v.videoWidth/480, y=v.videoHeight/270;
-          const daten = src => { kontrolle.drawImage(src,region.x*x,region.y*y,region.w*x,region.h*y,0,0,c.width,c.height); return kontrolle.getImageData(0,0,c.width,c.height).data; };
-          const a=daten(v), b=daten(bild); let gleich=true;
-          for(let i=0;i<a.length;i++) if(a[i]!==b[i]) {gleich=false;break;}
-          if(gleich) diagnose.pixelGleich++; else diagnose.pixelUnterschied++;
-        }
-        allePts.add(pts);
-        diagnose.unterschiedlicheAktuellePts = allePts.size;
-        diagnose.unterschiedlicheRvfcPts = callbackPts.size;
-        if (pts === zuletzt) return;
-        if (kandidatPts !== pts) { kandidatPts=pts; erstmals=jetzt; }
-        // Ein HTML-Medienbild kann einen VSync vor der tatsächlichen physischen Anzeige umspringen.
-        // Der Callback kennt die Präsentationsfrist. Für ungemeldete PTS anhaltende Sichtbarkeit
-        // und den tatsächlich beobachteten Präsentations-/Medienzeitfortschritt abwarten.
-        const sicher = meta && Math.abs(pts-meta.mediaTime*1e6)<1000 ||
-          Number.isInteger(id) && window.__nebel.ui.netGuestConn.messung?.tastenBildRtp(jetzt, v) === id;
-        if (!sicher) return;
-        if (zuletzt != null && pts < zuletzt) diagnose.rueckwaerts++;
-        zuletzt = pts; sichtbar++;
-        const zaehlstand = zaehler();
-        letzterZaehler = zaehlstand;
-        diagnose.gelesen++;
-        if (quelle !== 'rvfc') diagnose[quelle]++;
-        const passtZurMeldung = meta && (id == null || id === meta.rtpTimestamp) && Math.abs(pts-meta.mediaTime*1e6)<1000;
-        const expectedDisplayTime = passtZurMeldung ? meta.expectedDisplayTime : jetzt;
-        const captureTime = passtZurMeldung ? meta.captureTime : NaN;
-        const receiveTime = passtZurMeldung ? meta.receiveTime : NaN;
-        const rtpTimestamp = Number.isInteger(id) ? id : passtZurMeldung ? meta.rtpTimestamp : null;
-        const presentedFrames = zaehlstand;
+    const auswerten = (quelle, { expectedDisplayTime, captureTime, receiveTime, rtpTimestamp, presentedFrames }) => {
       const beginn = performance.now(), sx = v.videoWidth / 480, sy = v.videoHeight / 270;
-      ctx.drawImage(bild, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
+      ctx.drawImage(quelle, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
       const punkt = { aufnahme: performance.timeOrigin + captureTime, anzeige: performance.timeOrigin + expectedDisplayTime,
         rtpTimestamp, presentedFrames, lesen: performance.now() - beginn, callbackVersatz: beginn - expectedDisplayTime, pixel: kopieren ? pixel : undefined };
@@ -129,9 +87,8 @@ function beobachteVideo({ art, mitte, kopieren }) {
           if (linkerZeiger && bewegung) {
             punkt.zeiger = x; punkt.goldmitte = goldmitte; letztesX = x; letzterRtp = rtpTimestamp;
           }
-          // Wenn sich der vier Pixel breite Zeiger und der knapp vier Pixel breite
-          // rote Goldkern überdecken, liegt der Zeiger im Zentrum. Das dekodierte
-          // Raster kann die Mitte um bis zu einen weiteren Spielpixel verschieben.
+          // Der sichtbare Zeiger muss bis auf seine eigene Breite an die Goldmitte
+          // reichen. Die Abtastung des dekodierten Rasters trägt höchstens einen Pixel bei.
           const toleranz = 4 + Math.min(1, .5 / sx);
           if (punkt.zeiger != null && x > goldmitte + toleranz) {
             punkt.arbeit = performance.now() - beginn;
@@ -166,13 +123,16 @@ function beobachteVideo({ art, mitte, kopieren }) {
       }
       punkt.arbeit = performance.now() - beginn;
       if (!passt) return;
-      stopp();
+      wartet = true;
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
       // Chromium kann den Callback vor dem Präsentationszeitpunkt des erkannten Bildes liefern.
       const druecken = () => {
+        if (abgeschlossen) return;
         const g = window.__nebel.ui.netGuestConn, jetzt = performance.now(), ursprung = performance.timeOrigin;
-        if (Number.isInteger(id) && g.messung?.tastenBildRtp(jetzt,v) !== id) { window.__botGrund='Videoelement hat bei Taste bereits das Bild gewechselt'; ende(false); return; }
         if (!g.messung || g.status !== 'connected') { ende(false); return; }
+        // Ein zwischen Erkennung und VSync gewechseltes Bild kann keinen Druck auf
+        // das alte Ziel rechtfertigen. Der Beobachter prüft dann das nächste Bild.
+        if (rtpTimestamp != null && g.messung.tastenBildRtp(jetzt, v) !== rtpTimestamp) { wartet = false; return; }
         window.__botBild = { taste: ursprung + jetzt, anzeige: ursprung + expectedDisplayTime,
           aufnahme: ursprung + captureTime, empfang: ursprung + receiveTime, zeiger: letztesX, goldmitte,
           letztesBild: g.messung.bilder.at(-1), tastenAlter: g.messung.tastenAlter?.(jetzt, g.quality.netRtt) };
@@ -184,26 +144,62 @@ function beobachteVideo({ art, mitte, kopieren }) {
       const bisAnzeige = expectedDisplayTime - performance.now();
       if (bisAnzeige > 0) setTimeout(druecken, Math.ceil(bisAnzeige));
       else druecken();
-      } finally { bild.close(); }
     };
-    const frame = (_, meta) => { callback = v.requestVideoFrameCallback(frame); lesen('rvfc',meta); };
-    const raf = () => { anim = requestAnimationFrame(raf); lesen('raf'); };
+    // rVFC darf Bilder überspringen und das nächste Bild schon vor dem VSync melden.
+    // Zusätzliche Abtastungen lesen ausschließlich den aktuellen Frame des Videoelements.
+    // Eine zwischen Callbacks gefundene RTP-ID muss auf dem bestätigten Präsentationsraster liegen.
+    const lesen = meta => {
+      if (abgeschlossen || wartet || v.readyState < 2) return;
+      let bild;
+      try {
+        if (typeof VideoFrame === 'function') bild = new VideoFrame(v);
+        const pts = bild?.timestamp, rtp = bild?.metadata?.().rtpTimestamp;
+        if (pts != null && pts === letztePts) return;
+        const gemeldet = meta && (!bild || Math.abs(pts - meta.mediaTime * 1e6) < 1000) &&
+          (rtp == null || rtp === meta.rtpTimestamp);
+        const jetzt = performance.now();
+        if (!gemeldet && (!Number.isInteger(rtp) || window.__nebel.ui.netGuestConn.messung?.tastenBildRtp(jetzt, v) !== rtp)) return;
+        letztePts = pts;
+        zaehler.beobachtet++;
+        auswerten(bild ?? v, gemeldet ? meta : { expectedDisplayTime: jetzt, rtpTimestamp: rtp });
+      } finally { bild?.close(); }
+    };
+    const frame = (_, meta) => {
+      callback = v.requestVideoFrameCallback(frame);
+      erstesCompositorBild ??= meta.presentedFrames;
+      letztesCompositorBild = meta.presentedFrames;
+      zaehler.compositor = letztesCompositorBild - erstesCompositorBild + 1;
+      zaehler.rvfc++;
+      lesen(meta);
+    };
     callback = v.requestVideoFrameCallback(frame);
-    anim = requestAnimationFrame(raf);
-    intervall = setInterval(() => lesen('timer'),6);
+    if (typeof globalThis.VideoFrame?.prototype.metadata === 'function') {
+      const animationLesen = () => { animation = requestAnimationFrame(animationLesen); lesen(); };
+      animation = requestAnimationFrame(animationLesen);
+      intervall = setInterval(() => lesen(), 6);
+    }
   });
 }
 
 // Erst NACH dem Urteil das Video mit der Sollzeit vergleichen. Die echten Bildausschnitte
 // zeigen bei Bedarf, ob ein Bild aus dem Zeitfenster fehlte oder die Pixelerkennung versagte.
-async function bildspur(guest, { art, start, dauer, soll, datei }) {
-  const { fenster, bild } = await guest.evaluate(({ art, start, dauer, soll, mitBild }) => {
+function taktZeitAmPixel(x, zone, start, dauer) {
+  const pos = Math.max(0, Math.min(1, (x - 140) / 200));
+  let links = 0, rechts = 1;
+  for (let i = 0; i < 24; i++) {
+    const mitte = (links + rechts) / 2;
+    if (taktAnzeige(mitte, zone) < pos) links = mitte;
+    else rechts = mitte;
+  }
+  return start + (links + rechts) / 2 * dauer;
+}
+
+async function bildspur(guest, { art, anker, soll, datei }) {
+  const { fenster, bild } = await guest.evaluate(({ art, anker, soll, mitBild }) => {
     const spur = window.__botSpur;
-    const anker = spur.find(f => Number.isFinite(f.zeiger) && Number.isInteger(f.rtpTimestamp));
     const abstand = f => {
       if (anker && Number.isInteger(f.rtpTimestamp)) {
-        const ankerZeit = start + (anker.zeiger - 140) * dauer / 200;
-        return ankerZeit - soll + ((f.rtpTimestamp - anker.rtpTimestamp) | 0) / 90;
+        return anker.zeit - soll + ((f.rtpTimestamp - anker.rtpTimestamp) | 0) / 90;
       }
       return f.aufnahme - soll;
     };
@@ -218,7 +214,7 @@ async function bildspur(guest, { art, start, dauer, soll, datei }) {
       bild = c.toDataURL().split(',')[1];
     }
     return { fenster, bild };
-  }, { art, start, dauer, soll, mitBild: !!datei });
+  }, { art, anker, soll, mitBild: !!datei });
   console.log('Bildspur', JSON.stringify(fenster));
   if (datei && bild) await writeFile(datei, Buffer.from(bild, 'base64'));
 }
@@ -291,12 +287,14 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     const timing = await host.evaluate(() => window.__nebel.ui.combatScene.gastFenster(2));
     if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const zaehlerStart = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
-    let beobachtet = 0, compositor = 0, arbeitMs = 0;
-    const bildsumme={};
+    let beobachtet = 0, compositor = 0, rvfc = 0, arbeitMs = 0;
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [], icePings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
       await guest.evaluate(beobachteVideo, { art, mitte, kopieren: !!bildordner });
-      await host.evaluate(art => {
+      // Dieselben 20 Mittelpunkte für alle Profile und beide Wertungen. Die Reihenfolge
+      // durchläuft die ganze normale Zielspanne unabhängig vom Bildtakt des Gastes.
+      const mitteGold = QTE.centerMin + QTE.centerSpan * (((i + 1) * 11) % 20 + .5) / 20;
+      await host.evaluate(({ art, mitteGold }) => {
         const sc = window.__nebel.ui.combatScene;
         if (sc.phase !== 'anim') throw Error('Unerwartete Kampfphase vor Probe: ' + sc.phase);
         window.__botUrteil = null;
@@ -304,29 +302,31 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         if (art === 'Takt') sc.startQte('attack');
         else sc.enemyTurn();
         const b = sc.qte?.bar;
+        if (art === 'Takt') b.zone.center = mitteGold;
+        window.__botZone = b?.zone;
         window.__botSoll = performance.timeOrigin + (art === 'Takt' ? b.start + b.dur * b.zone.center : sc.hits[0].impact);
         window.__botStart = performance.timeOrigin + (b?.start ?? 0);
         window.__botDauer = b?.dur;
-      }, art);
+      }, { art, mitteGold });
       const gedrueckt = await guest.evaluate(() => window.__botTaste);
       if (gedrueckt) erwarteteEingaben++;
       // Auch eine nach dem Verfehlen ankommende Taste muss vor der nächsten Probe beim Host sein.
       await host.waitForFunction(n => window.__botUrteil != null && window.__botEingaben >= n,
         erwarteteEingaben, { timeout: 6000 });
-      const { urteil, diagnose, eingang, ankunft, soll, start, dauer } = await host.evaluate(() => ({
-        urteil: window.__botUrteil, eingang: window.__botEingang, ankunft: window.__botAnkunft, soll: window.__botSoll, start: window.__botStart, dauer: window.__botDauer,
+      const { urteil, diagnose, eingang, ankunft, soll, start, dauer, zone } = await host.evaluate(() => ({
+        urteil: window.__botUrteil, eingang: window.__botEingang, ankunft: window.__botAnkunft, soll: window.__botSoll, start: window.__botStart, dauer: window.__botDauer, zone: window.__botZone,
         diagnose: window.__nebel.ui.combatScene.combat.prot?.runde().gastTiming?.slice(window.__botLogStart).at(-1),
       }));
       const q = await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
         if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
         const spur = window.__botSpur;
-        const compositor = spur.length ? spur.at(-1).presentedFrames - spur[0].presentedFrames + 1 : 0;
-        return { bildvergleich:window.__bildvergleich, beobachtet: spur.length, compositor, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
+        const anker = spur.find(f => Number.isFinite(f.zeiger) && Number.isInteger(f.rtpTimestamp));
+        return { ...window.__botZaehler, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
+          anker: anker && { zeiger: anker.zeiger, rtpTimestamp: anker.rtpTimestamp },
           bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
-      for(const [k,v] of Object.entries(q.bildvergleich)) bildsumme[k]=(bildsumme[k]||0)+v;
-      beobachtet += q.beobachtet; compositor += q.compositor; arbeitMs += q.arbeitMs;
+      beobachtet += q.beobachtet; compositor += q.compositor; rvfc += q.rvfc; arbeitMs += q.arbeitMs;
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
       if (Number.isFinite(q.ice)) icePings.push(q.ice);
@@ -336,12 +336,13 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         console.log('Probe', i + 1, art, gedrueckt ? urteil : q.grund ?? 'kein sichtbares Signal', q.timing, diagnose);
         if (!vorher || bildordner) {
           const datei = bildordner && join(bildordner, [rtt, vorher ? 'vorher' : 'nachher', i + 1, art].join('-') + '.png');
-          await bildspur(guest, { art, start, dauer, soll, datei });
+          const anker = q.anker && { rtpTimestamp: q.anker.rtpTimestamp, zeit: taktZeitAmPixel(q.anker.zeiger, zone, start, dauer) };
+          await bildspur(guest, { art, anker, soll, datei });
         }
         // Beide Test-Tabs laufen auf derselben Maschine. Die normalisierte Uhr dient nur
         // zur Ursachenanalyse nach dem Urteil, niemals zum Auslösen der Taste.
         if (q.bild && (process.env.NET_DIAG === '1' || !vorher)) {
-          const b = q.bild, gezeichnet = art === 'Takt' ? start + (b.zeiger - 140) / 200 * dauer : soll;
+          const b = q.bild, gezeichnet = art === 'Takt' ? taktZeitAmPixel(b.zeiger, zone, start, dauer) : soll;
           console.log('Zeitspur', JSON.stringify({ eingang, eingabe: ankunft - b.taste, pixelfehler: gezeichnet - soll,
             videoAbPixel: b.anzeige - gezeichnet, captureAbPixel: b.aufnahme - gezeichnet,
             abEmpfang: b.anzeige - b.empfang, druckAbAnzeige: b.taste - b.anzeige, bild: b }));
@@ -357,9 +358,8 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     const ende = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
     const fps = (seite, feld) => (ende[seite][feld] - zaehlerStart[seite][feld]) * 1000 / (ende[seite].timestamp - zaehlerStart[seite].timestamp);
     const video = { hostFps: fps(0, 'hostFrames'), kodiertFps: fps(0, 'framesEncoded'), gastFps: fps(1, 'framesDecoded'),
-      beobachtet, compositor, pixelarbeitMs: arbeitMs / beobachtet,
+      beobachteteBilder: beobachtet, compositorPraesentationen: compositor, regulaereRvfc: rvfc, pixelarbeitMs: arbeitMs / beobachtet,
       pli: ende[1].pliCount - zaehlerStart[1].pliCount, nack: ende[1].nackCount - zaehlerStart[1].nackCount };
-    console.log('Videobildvergleich',JSON.stringify({rtt,vorher,...bildsumme}));
     console.log('Kampfbot-Ergebnis', JSON.stringify({ relay, rtt, vorher, proben, gepresst, erfolge, ping, iceRtt, pakete, video }));
     if ((!relay && !(ping >= 35 && ping <= 55)) || (!vorher && Object.values(erfolge).some(n => n / proben < .9))) process.exitCode = 1;
   }

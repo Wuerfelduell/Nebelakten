@@ -8,7 +8,7 @@
 //   Koops unverändert: eigene Figur, eigenes Inventar, eigener Pfad, Kampf zu zweit, Splitscreen in Calderwick.
 import { esc } from '../ui/esc.js';
 import { wireChannel } from './Datenkanal.js';
-import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, HostBildlaufzeit, MAX_HOSTBILD, netdiagAktiv } from './gastKampfTiming.js';
+import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, HostBildlaufzeit, MAX_AUSGLEICH, MAX_HOSTBILD, netdiagAktiv } from './gastKampfTiming.js';
 import { sendeBildzeiten } from './sendeBildzeiten.js';
 import { neueTastenflanke, zeitkritischerCode } from './SchnelleTasten.js';
 import { openSignal } from './Signal.js';
@@ -573,11 +573,12 @@ export class OnlineHost {
       // Das Alter gehört nur zu diesem Ereignis. Auch Klicks/Pad-Aktionen gehen synchron zur Szene.
       const seitHostbild = m.bildRtp == null ? null : this.sendezeiten?.alter(m.bildRtp);
       const bildAktion = seitHostbild == null ? undefined : this.sendezeiten?.aktion?.(m.bildRtp);
-      if (seitHostbild != null) this.bildlaufzeit?.bild(m.bildRtp, seitHostbild, this.lastSeen);
-      this.tastenAusgleich = seitHostbild == null ? m.bildalter : Math.min(MAX_HOSTBILD, seitHostbild);
+      this.tastenAusgleich = seitHostbild == null ? m.bildalter : Math.min(MAX_AUSGLEICH, seitHostbild);
       try {
-        if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope, bildAktion, seitHostbild);
-        else this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
+        if (m.t === 'k') {
+          this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope, bildAktion, seitHostbild);
+          if (this.tastenAktion) this.bildlaufzeit?.bild(m.bildRtp, seitHostbild, this.lastSeen);
+        } else this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
       } finally { this.tastenAusgleich = null; this.tastenAktion = null; }
     }
     else if (m.t === 'v') this.guestInput(legacy ? { ...m, rev: this.lastUi?.rev } : m);
@@ -609,6 +610,7 @@ export class OnlineHost {
       const passend = sc.phase === 'qte' ? TAKTTASTEN.has(code) : sc.phase === 'enemy' && ABWEHRTASTEN.has(code);
       if (!passend) return;
       this.tastenAktion = bildAktion;
+      this.tastenAusgleich = seitHostbild;
     } else if (!gleicherScope) return;
     this.rawDown.add(code);
     this.bild?.eingabe?.();

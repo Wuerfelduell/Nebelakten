@@ -6,10 +6,12 @@ import { hostname, cpus } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { startProxy } from './verlust_proxy.mjs';
 import { kampfbot } from './kampfbot.mjs';
+import { CHANNEL_PREFIX } from '../../src/net/config.js';
 
 // --kampfbot prüft Sebs direkte Verbindung mit 45 ms RTT; --kampfbot --relay die drei Verlustprofile.
 // --kalibrieren vergleicht pro Taste den letzten Schätzwert mit dem ersten sichtbaren Antwortbild.
 const bot = process.argv.includes('--kampfbot');
+const getrennt = process.argv.includes('--zwei-browser');
 const kalibrieren = process.argv.includes('--kalibrieren');
 const kurz = process.argv.includes('--kurz');
 const proben = kurz ? 12 : 40;
@@ -20,7 +22,9 @@ const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1'
 if (base.searchParams.get('netlocal') !== '1') throw Error('Die Messprobe braucht ?netlocal=1');
 const proxyPort = Number(process.env.NET_PROXY_PORT) || (bot || kalibrieren ? 3489 : 3479);
 const proxy = relay && startProxy({ listen: proxyPort, target: 3478, delay: 25, jitter: 8, loss: 3 });
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
+const browserOptionen = { args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] };
+const browser = await chromium.launch(browserOptionen);
+let gastBrowser;
 const quantil = (a, q) => [...a].sort((a, b) => a - b)[Math.ceil(a.length * q) - 1];
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : n === Infinity ? '∞' : '–';
 
@@ -252,11 +256,36 @@ async function sichtbareTaste(host, guest) {
   return host.evaluate(() => window.__marker.antwort);
 }
 
+// Zwei unabhängige Browser teilen den lokalen BroadcastChannel nicht. Nur die
+// Raum-Signalisierung wird überbrückt. Video, Tasten und Ping laufen über WebRTC.
+async function treffpunktVerbinden(host, gast) {
+  for (const [seite, gegenueber] of [[host, gast], [gast, host]]) {
+    await seite.exposeFunction('__netSignalWeiter', (kanal, nachricht) =>
+      gegenueber.evaluate(([kanal, nachricht]) => window.__netSignalLokal?.(kanal, nachricht), [kanal, nachricht]));
+    await seite.addInitScript(praefix => {
+      const senden = BroadcastChannel.prototype.postMessage;
+      window.__netSignalLokal = (name, nachricht) => {
+        const kanal = new BroadcastChannel(name);
+        senden.call(kanal, nachricht);
+        kanal.close();
+      };
+      BroadcastChannel.prototype.postMessage = function(nachricht) {
+        if (this.name.startsWith(praefix) && ['join', 'ice', 'offer', 'answer', 'full', 'closed', 'bye'].includes(nachricht?.type)) {
+          window.__netSignalWeiter(this.name, nachricht).catch(() => {});
+        }
+        return senden.call(this, nachricht);
+      };
+    }, CHANNEL_PREFIX);
+  }
+}
+
 async function versuch(kampf, vorher = false) {
   if (bot && relay) proxy.set({ delay: 0, jitter: 0, loss: 0 }); // Jede Messgruppe startet eine frische Verbindung.
-  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
+  const optionen = { serviceWorkers: 'block', viewport: { width: 960, height: 540 } };
+  const ctx = await browser.newContext(optionen);
+  const gastCtx = gastBrowser ? await gastBrowser.newContext(optionen) : ctx;
   try {
-    await ctx.addInitScript(({ relay, proxyPort, kalibrieren }) => {
+    for (const kontext of new Set([ctx, gastCtx])) await kontext.addInitScript(({ relay, proxyPort, kalibrieren }) => {
       window.addEventListener('keydown', e => {
         if (e.code !== 'KeyD' && e.code !== 'PadDown') return;
         window.__startTaste = performance.now();
@@ -272,7 +301,8 @@ async function versuch(kampf, vorher = false) {
         localStorage.nebelakten_relay = '1';
       }
     }, { relay, proxyPort, kalibrieren });
-    const host = await ctx.newPage(), guest = await ctx.newPage();
+    const host = await ctx.newPage(), guest = await gastCtx.newPage();
+    if (getrennt) await treffpunktVerbinden(host, guest);
     if (bot && relay) {
       // Nur der Gast läuft durch den Proxy. So passiert jedes Medien-/Datenpaket ihn genau einmal.
       await host.addInitScript(() => {
@@ -300,7 +330,7 @@ async function versuch(kampf, vorher = false) {
     const bild = !bot && await standbild(host, kampf);
     if (bot && !relay) {
       // Vor dem Anlegen der ICE-Sockets aktivieren. Chromium verzögert beide Richtungen.
-      const cdp = await ctx.newCDPSession(guest);
+      const cdp = await gastCtx.newCDPSession(guest);
       await cdp.send('Network.emulateNetworkConditionsByRule', { offline: false, matchedNetworkConditions: [
         { urlPattern: '', latency: 22.5, downloadThroughput: -1, uploadThroughput: -1 },
       ] });
@@ -470,10 +500,14 @@ async function versuch(kampf, vorher = false) {
     }
     const breite = x.breite || y.breite, hoehe = x.hoehe || y.hoehe;
     return [kampf ? 'Kampf' : 'Welt', x.codec, breite && hoehe ? breite + '×' + hoehe : '–', ...[quantil(lat,.5), quantil(lat,.9), y.rtt, ...qual.flat(), rate, rate * .45, (x.hostFrames-a.hostFrames)/sec, (y.framesDecoded-b.framesDecoded)/gs, 1000*(y.jitterBufferDelay-b.jitterBufferDelay)/(y.jitterBufferEmittedCount-b.jitterBufferEmittedCount)].map(fmt), ...(kampf ? [quantil(bytes,.5),Math.max(...bytes),fmt(bytes.length/sec)] : ['–','–','–'])].join(' | ');
-  } finally { await ctx.close(); }
+  } finally {
+    if (gastCtx !== ctx) await gastCtx.close();
+    await ctx.close();
+  }
 }
 
 try {
+  if (getrennt) gastBrowser = await chromium.launch(browserOptionen);
   if (bot) {
     for (const vorher of [true, false]) await versuch(true, vorher);
   } else {
@@ -490,4 +524,4 @@ try {
     await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
     console.log(table);
   }
-} finally { await browser.close(); if (proxy) proxy.close(); }
+} finally { await gastBrowser?.close(); await browser.close(); if (proxy) proxy.close(); }

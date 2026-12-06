@@ -46,6 +46,35 @@ test('RTP-Kennung bleibt auch ohne Capture- und Empfangszeit dem sichtbaren Fram
   assert.deepEqual(m.stand(80, 46, 30), { ausgleich: 76, zuschlag: 0 });
 });
 
+test('Tastenschnappschuss erkennt eine rVFC-Lücke und wartet auf bereits angekündigte Bilder', () => {
+  const m = new GastLatenzmessung();
+  m.bild({ expectedDisplayTime: 500, mediaTime: 2, rtpTimestamp: 10 });
+  let geschlossen = 0;
+  const original = globalThis.VideoFrame;
+  globalThis.VideoFrame = class {
+    constructor(video) { this.video = video; this.timestamp = video.pts * 1000000; }
+    metadata() {
+      if (this.video.fehler) throw Error();
+      return { rtpTimestamp: this.video.rtp };
+    }
+    close() { geschlossen++; }
+  };
+  try {
+    assert.equal(m.tastenBildRtp(545, { pts: 2.035, rtp: 11 }), 11);
+    assert.equal(m.tastenBildRtp(545, { pts: 2.060, rtp: 12 }), 10);
+    m.bild({ expectedDisplayTime: 580, mediaTime: 2.060, rtpTimestamp: 12 });
+    assert.equal(m.tastenBildRtp(567, { pts: 2.060, rtp: 12 }), 10);
+    assert.equal(m.tastenBildRtp(567, { pts: 2.035, rtp: 11 }), 11);
+    assert.equal(m.tastenBildRtp(580, { pts: 2.035, rtp: 11 }), 12);
+    assert.equal(m.tastenBildRtp(580, { fehler: true }), 12);
+    assert.equal(geschlossen, 6);
+  } finally {
+    if (original) globalThis.VideoFrame = original;
+    else delete globalThis.VideoFrame;
+  }
+  assert.equal(m.tastenBildRtp(580, null), 12);
+});
+
 test('RTP-Intervall enthält Puffer und Decoder genau einmal sowie ein Bildintervall', () => {
   const vorher = { id: 'a', timestamp: 1000, framesDecoded: 25, totalProcessingDelay: 1.5,
     totalDecodeTime: 0.5, jitterBufferEmittedCount: 20, jitterBufferDelay: 0.5 };
@@ -145,7 +174,7 @@ test('Ein Kampfphasenwechsel rekonstruiert mehrere Ebenen und den Eingabekontext
   assert.equal(spiegelNachricht(null, html, '', 'qte', 1), null);
 });
 
-test('Host nimmt sein bekanntes RTP-Bild, begrenzt dessen Alter und fällt bei unbekanntem Bild zurück', async () => {
+test('Ohne bestätigte Kampfaktion bleiben auch erkannte Bildalter auf 350 ms begrenzt', async () => {
   const { OnlineHost } = await import('../src/net/Online.js');
   const host = new OnlineHost({ ui: { onlineP2: true } });
   host.status = 'connected';
@@ -160,8 +189,8 @@ test('Host nimmt sein bekanntes RTP-Bild, begrenzt dessen Alter und fällt bei u
       host.onGuestMsg({ t: 'k', code: 'KeyF', d: 1, scope: 'kampf', bildalter: 95, bildRtp });
       assert.equal(gastTastenAusgleich(), null);
     }
-    assert.deepEqual(empfangen, [170, 510, 95, 700]);
-    assert.deepEqual(gastKampfTiming(), { ausgleich: 105, zuschlag: 30, wartezeit: 700 });
+    assert.deepEqual(empfangen, [170, 350, 95, 350]);
+    assert.deepEqual(gastKampfTiming(), { ausgleich: 105, zuschlag: 10 });
   } finally { beendeGastTiming(host); }
 });
 
@@ -171,6 +200,28 @@ test('Eigene Bildproben zählen jede sichtbare Kennung einmal, alte Netzwege ver
   laufzeit.bild(9, 690, 4999);
   assert.deepEqual(laufzeit.stand(5000), { median: 500, p90: 540, zuschlag: 20 });
   assert.equal(laufzeit.stand(14000), null);
+});
+
+test('Nur eine bestätigte langsame Strecke erhält eine halbe Host-RTT als begrenzte Zustellreserve', () => {
+  const h = { ctx: { ui: { onlineP2: true } }, status: 'connected', quality: { timing: { ausgleich: 110, zuschlag: 8 }, netRtt: 250 } };
+  h.bildlaufzeit = new HostBildlaufzeit();
+  beginneGastTiming(h);
+  try {
+    const zeit = performance.now();
+    h.bildlaufzeit.bild(1, 350, zeit);
+    assert.equal(gastKampfTiming().wartezeit, 350);
+    h.bildlaufzeit.bild(2, 584, zeit);
+    assert.deepEqual(gastKampfTiming(), { ausgleich: 110, zuschlag: 30, wartezeit: 709 });
+    h.pingMessung = { schnelleRtt: () => 60 };
+    assert.equal(gastKampfTiming().wartezeit, 614);
+    h.bildlaufzeit.bild(3, 900, zeit);
+    assert.equal(gastKampfTiming().wartezeit, 614); // Überaltertes Bild bleibt unberücksichtigt.
+    h.pingMessung = { schnelleRtt: () => 400 };
+    h.bildlaufzeit.bild(4, 810, zeit);
+    assert.equal(gastKampfTiming().wartezeit, 850);
+    h.ctx.ui.onlineP2 = false;
+    assert.deepEqual(gastKampfTiming(), { ausgleich: 0, zuschlag: 0 });
+  } finally { beendeGastTiming(h); }
 });
 
 test('Nur die zum offenen Gastbalken gehörende Videotaste überbrückt einen verspäteten HTML-Spiegel', async () => {
@@ -183,9 +234,10 @@ test('Nur die zum offenen Gastbalken gehörende Videotaste überbrückt einen ve
     h.status = 'connected';
     h.request = 'gast';
     h.quality.timing = { ausgleich: 120, zuschlag: 10 };
-    h.sendezeiten = { alter: rtp => rtp === 44 ? 701 : 140, aktion: rtp => rtp === 42 || rtp === 44 ? balken : rtp === 43 ? vorher : undefined };
+    h.sendezeiten = { alter: rtp => ({ 42: 140, 43: 810, 44: 851, 46: 810, 47: 820 })[rtp] ?? null,
+      aktion: rtp => [42, 44, 46].includes(rtp) ? balken : rtp === 43 ? vorher : undefined };
     const gesehen = [], dc = {};
-    h.fire = e => { if (e.type === 'keydown') gesehen.push(gastTastenAktion()); };
+    h.fire = e => { if (e.type === 'keydown') gesehen.push([gastTastenAktion(), gastTastenAusgleich()]); };
     wireChannel(dc, m => h.onGuestMsg(m), { source });
     let seq = 0;
     const senden = (bildRtp, scope = 'veralteter Spiegel', code = 'KeyE', d = 1) => {
@@ -195,15 +247,19 @@ test('Nur die zum offenen Gastbalken gehörende Videotaste überbrückt einen ve
     beginneGastTiming(h);
     try {
       senden(42);
-      assert.deepEqual(gesehen, [balken], source);
+      assert.deepEqual(gesehen, [[balken, 140]], source);
       senden(42, undefined, 'KeyE', 0);
+      senden(46);
+      senden(46, undefined, 'KeyE', 0);
       senden(43, h.inputScope()); // Voriger Balken, obwohl die Oberfläche den aktuellen kennt
       senden(44); // Der Host kennt das Bild, aber es ist zu alt
       senden(45); // Unbekannte Kennung
+      senden(47, h.inputScope()); // Echtes Bild ohne Aktionszuordnung: nur Rückfallwert.
+      senden(47, undefined, 'KeyE', 0);
       senden(42, undefined, 'Digit1'); // Menüwahl darf keine Bildzuordnung verwenden
       sc.phase = 'menu';
       senden(42, h.inputScope());
-      assert.deepEqual(gesehen, [balken], source);
+      assert.deepEqual(gesehen, [[balken, 140], [balken, 810], [null, 350]], source);
       assert.equal(gastTastenAktion(), null);
     } finally { beendeGastTiming(h); }
   }

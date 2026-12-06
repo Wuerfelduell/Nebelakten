@@ -12,9 +12,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Optische Taktkurve TURN 0 ms, probe: '--kampfbot --relay', rtt: '0' }
-          - { name: Optische Taktkurve TURN 100 ms, probe: '--kampfbot --relay', rtt: '100' }
-          - { name: Optische Taktkurve TURN 250 ms, probe: '--kampfbot --relay', rtt: '250' }
+          - { name: Zwei Browser direkt 45 ms, probe: '--kampfbot --zwei-browser', rtt: '45', typ: zwei }
+          - { name: Zwei Browser TURN 0 ms, probe: '--kampfbot --zwei-browser --relay', rtt: '0', typ: zwei }
+          - { name: Zwei Browser TURN 100 ms, probe: '--kampfbot --zwei-browser --relay', rtt: '100', typ: zwei }
+          - { name: Zwei Browser TURN 250 ms, probe: '--kampfbot --zwei-browser --relay', rtt: '250', typ: zwei }
+          - { name: Zeitkontrolle ein Browser TURN 250 ms, probe: '--kampfbot --relay', rtt: '250', typ: kontrolle }
+          - { name: Kalibrierung direkt, probe: '--kalibrieren' }
+          - { name: Kalibrierung TURN, probe: '--kalibrieren --relay' }
+          - { name: Netztest, probe: netz }
+          - { name: Alter Gast e5bb8d3c, probe: alt }
+          - { name: Unit- und Rauchtest, probe: rauch }
     name: ${{ matrix.name }}
     env:
       NET_CANVAS: '1'
@@ -68,8 +75,6 @@ jobs:
           """+pos)
           p.write_text(s)
           PY
-      - name: Optische Taktkurve im temporären Arbeitsbaum prüfen
-        run: node tools/net/bildkurve_probe.mjs
       - name: Spiel und lokales TURN starten
         run: |
           sudo apt-get -qq update
@@ -93,7 +98,7 @@ jobs:
         if: always() && contains(matrix.probe, '--kampfbot')
         uses: actions/upload-artifact@v4
         with:
-          name: gastbilder-${{ matrix.rtt }}ms
+          name: gastbilder-${{ matrix.typ }}-${{ matrix.rtt }}ms
           path: ${{ runner.temp }}/botbilder/
           if-no-files-found: warn
           retention-days: 3
