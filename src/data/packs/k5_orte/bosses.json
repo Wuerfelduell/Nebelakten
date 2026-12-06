@@ -11,7 +11,7 @@
   "intro": "Die geöffneten Schoten treiben zwischen dich und die Sperrklappe. Greavesend bleibt am Bedienpult; sie ist kein Kampfboss.",
   "attacks": [
    {
-    "name": "Wurzelbogen: hebt zwei wurzelarme aus dem trockenen boden",
+    "name": "Wurzelbogen: hebt zwei Wurzelarme aus dem trockenen Boden",
     "damage": 15,
     "hits": [
      1400,
@@ -20,7 +20,7 @@
     "unparryable": false
    },
    {
-    "name": "Blütenverschluss: schließt den blütenmund bis auf einen spalt – ausweichen",
+    "name": "Blütenverschluss: schließt den Blütenmund bis auf einen Spalt – ausweichen",
     "damage": 18,
     "hits": [
      2600
@@ -28,7 +28,7 @@
     "unparryable": true
    },
    {
-    "name": "Kelchfolge: neigt drei kelche nacheinander zum weg",
+    "name": "Kelchfolge: neigt drei Kelche nacheinander zum Weg",
     "damage": 15,
     "hits": [
      1300,

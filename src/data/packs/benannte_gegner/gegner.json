@@ -1324,7 +1324,7 @@
     "hp": 422,
     "attacks": [
       {
-        "name": "Letterntritt: zieht den linken fuß ein",
+        "name": "Letterntritt: zieht den linken Fuß ein",
         "damage": 23,
         "hits": [
           950,
@@ -1334,7 +1334,7 @@
         "nerves": 7
       },
       {
-        "name": "Satzsturz: hält den setzkasten über den kopf – ausweichen",
+        "name": "Satzsturz: hält den Setzkasten über den Kopf – ausweichen",
         "damage": 29,
         "hits": [
           2400
@@ -1430,7 +1430,7 @@
     "hp": 676,
     "attacks": [
       {
-        "name": "Ärmelgriff: rollt die manschette auf",
+        "name": "Ärmelgriff: rollt die Manschette auf",
         "damage": 31,
         "hits": [
           1100,
@@ -1440,7 +1440,7 @@
         "nerves": 6
       },
       {
-        "name": "Dienstschlag: hebt den stempel senkrecht – ausweichen",
+        "name": "Dienstschlag: hebt den Stempel senkrecht – ausweichen",
         "damage": 36,
         "hits": [
           2400
@@ -1536,7 +1536,7 @@
     "hp": 630,
     "attacks": [
       {
-        "name": "Rinnenzug: sammelt sich entlang der bordkante",
+        "name": "Rinnenzug: sammelt sich entlang der Bordkante",
         "damage": 28,
         "hits": [
           1100,
@@ -1546,7 +1546,7 @@
         "nerves": 8
       },
       {
-        "name": "Schwärzeschwall: wölbt die oberfläche zur blase – ausweichen",
+        "name": "Schwärzeschwall: wölbt die Oberfläche zur Blase – ausweichen",
         "damage": 36,
         "hits": [
           2700
@@ -1643,7 +1643,7 @@
     "hp": 541,
     "attacks": [
       {
-        "name": "Bremsgriff: schließt beide hände um das rad",
+        "name": "Bremsgriff: schließt beide Hände um das Rad",
         "damage": 29,
         "hits": [
           1100,
@@ -1653,7 +1653,7 @@
         "nerves": 5
       },
       {
-        "name": "Gegengewicht: lehnt den gesichtslosen kopf zurück – ausweichen",
+        "name": "Gegengewicht: lehnt den gesichtslosen Kopf zurück – ausweichen",
         "damage": 34,
         "hits": [
           2400
@@ -1750,7 +1750,7 @@
     "hp": 515,
     "attacks": [
       {
-        "name": "Dampfgriff: faltet die haube nach vorn",
+        "name": "Dampfgriff: faltet die Haube nach vorn",
         "damage": 23,
         "hits": [
           1100,
@@ -1760,7 +1760,7 @@
         "nerves": 8
       },
       {
-        "name": "Heißer Atem: sammelt dampf unter der schürze – ausweichen",
+        "name": "Heißer Atem: sammelt Dampf unter der Schürze – ausweichen",
         "damage": 29,
         "hits": [
           2400
@@ -1857,7 +1857,7 @@
     "hp": 676,
     "attacks": [
       {
-        "name": "Wurzelgriff: senkt die verwachsenen hände",
+        "name": "Wurzelgriff: senkt die verwachsenen Hände",
         "damage": 31,
         "hits": [
           1100,
@@ -1867,7 +1867,7 @@
         "nerves": 7
       },
       {
-        "name": "Bodenriss: zieht beide arme aus dem boden – ausweichen",
+        "name": "Bodenriss: zieht beide arme aus dem Boden – ausweichen",
         "damage": 36,
         "hits": [
           2400
@@ -1964,7 +1964,7 @@
     "hp": 572,
     "attacks": [
       {
-        "name": "Glasschnitt: legt die flügel übereinander",
+        "name": "Glasschnitt: legt die Flügel übereinander",
         "damage": 32,
         "hits": [
           950,
@@ -1974,7 +1974,7 @@
         "nerves": 7
       },
       {
-        "name": "Beschlagfächer: hält beide flügel breit und still – ausweichen",
+        "name": "Beschlagfächer: hält beide Flügel breit und still – ausweichen",
         "damage": 36,
         "hits": [
           2400
@@ -2071,7 +2071,7 @@
     "hp": 375,
     "attacks": [
       {
-        "name": "Federgriff: dreht die handfläche nach oben",
+        "name": "Federgriff: dreht die Handfläche nach oben",
         "damage": 24,
         "hits": [
           1100,
@@ -2081,7 +2081,7 @@
         "nerves": 6
       },
       {
-        "name": "Gleicher Satz: hebt die karte vor das gesicht – ausweichen",
+        "name": "Gleicher Satz: hebt die Karte vor das Gesicht – ausweichen",
         "damage": 31,
         "hits": [
           2400

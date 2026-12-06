@@ -11,7 +11,7 @@
     "intro": "Ausgesonderte Lettern laufen unter den Pressen der Setzergasse zusammen. Zieht den linken Fuß ein.",
     "attacks": [
       {
-        "name": "Letterntritt: zieht den linken fuß ein",
+        "name": "Letterntritt: zieht den linken Fuß ein",
         "damage": 21,
         "hits": [
           950,
@@ -20,7 +20,7 @@
         "unparryable": false
       },
       {
-        "name": "Satzsturz: hält den setzkasten über den kopf – ausweichen",
+        "name": "Satzsturz: hält den Setzkasten über den Kopf – ausweichen",
         "damage": 27,
         "hits": [
           2400
@@ -73,7 +73,7 @@
     "intro": "Eine Messingkapsel kreist nach Dienstschluss über dem Röhrenhof. Hält vor dem Sprung die Flügel still.",
     "attacks": [
       {
-        "name": "Kapselstich: hält vor dem sprung die flügel still",
+        "name": "Kapselstich: hält vor dem Sprung die Flügel still",
         "damage": 24,
         "hits": [
           1100,
@@ -82,7 +82,7 @@
         "unparryable": false
       },
       {
-        "name": "Messingladung: richtet den offenen kapselmund aus – ausweichen",
+        "name": "Messingladung: richtet den offenen Kapselmund aus – ausweichen",
         "damage": 27,
         "hits": [
           2700
@@ -135,7 +135,7 @@
     "intro": "Ein leerer Amtsärmel stempelt weiter, obwohl sein Schreibtisch versetzt wurde. Rollt die Manschette auf.",
     "attacks": [
       {
-        "name": "Ärmelgriff: rollt die manschette auf",
+        "name": "Ärmelgriff: rollt die Manschette auf",
         "damage": 26,
         "hits": [
           1100,
@@ -144,7 +144,7 @@
         "unparryable": false
       },
       {
-        "name": "Dienstschlag: hebt den stempel senkrecht – ausweichen",
+        "name": "Dienstschlag: hebt den Stempel senkrecht – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -198,7 +198,7 @@
     "intro": "Kohlepapier aus abgeglichenen Registern nimmt eine fremde menschliche Kontur an. Faltet den Ellbogen nach innen.",
     "attacks": [
       {
-        "name": "Kopierter Hieb: faltet den ellbogen nach innen",
+        "name": "Kopierter Hieb: faltet den Ellbogen nach innen",
         "damage": 26,
         "hits": [
           1100,
@@ -207,7 +207,7 @@
         "unparryable": false
       },
       {
-        "name": "Blattsturm: öffnet den brustfalz – ausweichen",
+        "name": "Blattsturm: öffnet den Brustfalz – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -261,7 +261,7 @@
     "intro": "Ratten ziehen Registerreste aus den warmen Wänden des Kronenarchivs. Zieht die Schnauze unter den Streifen.",
     "attacks": [
       {
-        "name": "Aktenbiss: zieht die schnauze unter den streifen",
+        "name": "Aktenbiss: zieht die Schnauze unter den Streifen",
         "damage": 21,
         "hits": [
           950,
@@ -270,7 +270,7 @@
         "unparryable": false
       },
       {
-        "name": "Nestwurf: stellt die papierstreifen auf – ausweichen",
+        "name": "Nestwurf: stellt die Papierstreifen auf – ausweichen",
         "damage": 27,
         "hits": [
           2400
@@ -323,7 +323,7 @@
     "intro": "Ein gesichtsloser Bremser bewacht die abgestellte Frachtbahn am Gleisfuß. Schließt beide Hände um das Rad.",
     "attacks": [
       {
-        "name": "Bremsgriff: schließt beide hände um das rad",
+        "name": "Bremsgriff: schließt beide Hände um das Rad",
         "damage": 26,
         "hits": [
           1100,
@@ -332,7 +332,7 @@
         "unparryable": false
       },
       {
-        "name": "Gegengewicht: lehnt den gesichtslosen kopf zurück – ausweichen",
+        "name": "Gegengewicht: lehnt den gesichtslosen Kopf zurück – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -385,7 +385,7 @@
     "intro": "Druckerschwärze aus den Regenrinnen bleibt auch bei trockenem Wetter in Bewegung. Sammelt sich entlang der Bordkante.",
     "attacks": [
       {
-        "name": "Rinnenzug: sammelt sich entlang der bordkante",
+        "name": "Rinnenzug: sammelt sich entlang der Bordkante",
         "damage": 21,
         "hits": [
           1100,
@@ -394,7 +394,7 @@
         "unparryable": false
       },
       {
-        "name": "Schwärzeschwall: wölbt die oberfläche zur blase – ausweichen",
+        "name": "Schwärzeschwall: wölbt die Oberfläche zur Blase – ausweichen",
         "damage": 27,
         "hits": [
           2700
@@ -447,7 +447,7 @@
     "intro": "Ein ausgesonderter Postsack bewegt sich im Röhrenhof ohne sichtbaren Inhalt. Zieht die obere Naht straff.",
     "attacks": [
       {
-        "name": "Sackschlag: zieht die obere naht straff",
+        "name": "Sackschlag: zieht die obere Naht straff",
         "damage": 26,
         "hits": [
           1100,
@@ -456,7 +456,7 @@
         "unparryable": false
       },
       {
-        "name": "Frachtfall: stellt sich auf die sackkante – ausweichen",
+        "name": "Frachtfall: stellt sich auf die Sackkante – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -510,7 +510,7 @@
     "intro": "Am Rücklauf der Stillenhäuser formt sich Dampf zur Gestalt einer Pflegerin. Faltet die Haube nach vorn.",
     "attacks": [
       {
-        "name": "Dampfgriff: faltet die haube nach vorn",
+        "name": "Dampfgriff: faltet die Haube nach vorn",
         "damage": 27,
         "hits": [
           1100,
@@ -519,7 +519,7 @@
         "unparryable": false
       },
       {
-        "name": "Heißer Atem: sammelt dampf unter der schürze – ausweichen",
+        "name": "Heißer Atem: sammelt Dampf unter der Schürze – ausweichen",
         "damage": 34,
         "hits": [
           2400
@@ -573,7 +573,7 @@
     "intro": "Ein lebender Patient der Glasgärten trägt Wurzelstränge um beide Hände. Senkt die verwachsenen Hände.",
     "attacks": [
       {
-        "name": "Wurzelgriff: senkt die verwachsenen hände",
+        "name": "Wurzelgriff: senkt die verwachsenen Hände",
         "damage": 32,
         "hits": [
           1100,
@@ -582,7 +582,7 @@
         "unparryable": false
       },
       {
-        "name": "Bodenriss: zieht beide arme aus dem boden – ausweichen",
+        "name": "Bodenriss: zieht beide arme aus dem Boden – ausweichen",
         "damage": 38,
         "hits": [
           2400
@@ -635,7 +635,7 @@
     "intro": "Beschlagene Scheiben des kalten Palmhauses verlieren kleine geflügelte Stücke. Legt die Flügel übereinander.",
     "attacks": [
       {
-        "name": "Glasschnitt: legt die flügel übereinander",
+        "name": "Glasschnitt: legt die Flügel übereinander",
         "damage": 30,
         "hits": [
           950,
@@ -644,7 +644,7 @@
         "unparryable": false
       },
       {
-        "name": "Beschlagfächer: hält beide flügel breit und still – ausweichen",
+        "name": "Beschlagfächer: hält beide Flügel breit und still – ausweichen",
         "damage": 34,
         "hits": [
           2400
@@ -697,7 +697,7 @@
     "intro": "Eine Pfirsichblüte mit Gesicht bleibt an der Promenade still, bis jemand nahe kommt. Dreht das Gesicht zum Licht.",
     "attacks": [
       {
-        "name": "Blütenbiss: dreht das gesicht zum licht",
+        "name": "Blütenbiss: dreht das Gesicht zum Licht",
         "damage": 30,
         "hits": [
           1100,
@@ -706,7 +706,7 @@
         "unparryable": false
       },
       {
-        "name": "Pollenstoß: schließt alle blütenblätter zugleich – ausweichen",
+        "name": "Pollenstoß: schließt alle Blütenblätter zugleich – ausweichen",
         "damage": 38,
         "hits": [
           2400
@@ -760,7 +760,7 @@
     "intro": "Ein gelöstes Heizrohrsegment kriecht unter den Werkbänken des Kesselgrunds. Zieht die Segmente ineinander.",
     "attacks": [
       {
-        "name": "Rohrstoß: zieht die segmente ineinander",
+        "name": "Rohrstoß: zieht die Segmente ineinander",
         "damage": 32,
         "hits": [
           1100,
@@ -769,7 +769,7 @@
         "unparryable": false
       },
       {
-        "name": "Drucksprung: bläht die mittlere dichtung – ausweichen",
+        "name": "Drucksprung: bläht die mittlere Dichtung – ausweichen",
         "damage": 38,
         "hits": [
           2400
@@ -822,7 +822,7 @@
     "intro": "Ein lebender Kurgast murmelt an der Winterpromenade immer denselben Kartensatz. Dreht die Handfläche nach oben.",
     "attacks": [
       {
-        "name": "Federgriff: dreht die handfläche nach oben",
+        "name": "Federgriff: dreht die Handfläche nach oben",
         "damage": 27,
         "hits": [
           1100,
@@ -831,7 +831,7 @@
         "unparryable": false
       },
       {
-        "name": "Gleicher Satz: hebt die karte vor das gesicht – ausweichen",
+        "name": "Gleicher Satz: hebt die Karte vor das Gesicht – ausweichen",
         "damage": 34,
         "hits": [
           2400
@@ -885,7 +885,7 @@
     "intro": "Zurückgehaltener Atem bewegt in der verlassenen Wäscherei ein kaltes Laken. Spannt eine einzelne Ecke.",
     "attacks": [
       {
-        "name": "Lakenhieb: spannt eine einzelne ecke",
+        "name": "Lakenhieb: spannt eine einzelne Ecke",
         "damage": 27,
         "hits": [
           1100,
@@ -894,7 +894,7 @@
         "unparryable": false
       },
       {
-        "name": "Faltenschwall: rollt alle säume nach innen – ausweichen",
+        "name": "Faltenschwall: rollt alle Säume nach innen – ausweichen",
         "damage": 34,
         "hits": [
           2700
@@ -947,7 +947,7 @@
     "intro": "Ein ausrangierter Sudkessel läuft auf seinen eigenen Stützen durch den Heizgang. Zieht den Henkel nach hinten.",
     "attacks": [
       {
-        "name": "Henkelhieb: zieht den henkel nach hinten",
+        "name": "Henkelhieb: zieht den Henkel nach hinten",
         "damage": 32,
         "hits": [
           1100,
@@ -956,7 +956,7 @@
         "unparryable": false
       },
       {
-        "name": "Überkochen: hebt den deckel mit dampf an – ausweichen",
+        "name": "Überkochen: hebt den Deckel mit Dampf an – ausweichen",
         "damage": 38,
         "hits": [
           2400
@@ -1010,7 +1010,7 @@
     "intro": "Ein lebender Räuber nutzt die unbewachten Kehren der Landstraße. Verlagert das Gewicht aufs Vorderbein.",
     "attacks": [
       {
-        "name": "Knüppelhieb: verlagert das gewicht aufs vorderbein",
+        "name": "Knüppelhieb: verlagert das Gewicht aufs Vorderbein",
         "damage": 21,
         "hits": [
           950,
@@ -1019,7 +1019,7 @@
         "unparryable": false
       },
       {
-        "name": "Staubwurf: greift mit der freien hand zum boden – ausweichen",
+        "name": "Staubwurf: greift mit der freien Hand zum Boden – ausweichen",
         "damage": 27,
         "hits": [
           2400
@@ -1072,7 +1072,7 @@
     "intro": "An einer verlassenen Haltestelle wiederholt sich der Schatten einer abgefahrenen Kutsche. Schwingt eine unsichtbare Tür auf.",
     "attacks": [
       {
-        "name": "Türschlag: schwingt eine unsichtbare tür auf",
+        "name": "Türschlag: schwingt eine unsichtbare Tür auf",
         "damage": 26,
         "hits": [
           1100,
@@ -1081,7 +1081,7 @@
         "unparryable": false
       },
       {
-        "name": "Radschatten: lässt zwei lichtkreise übereinanderlaufen – ausweichen",
+        "name": "Radschatten: lässt zwei Lichtkreise übereinanderlaufen – ausweichen",
         "damage": 30,
         "hits": [
           2700
@@ -1134,7 +1134,7 @@
     "intro": "Ein abgerichteter Hund bewacht noch die Schranke einer aufgelösten Zollstelle. Spannt die Leine vor dem Sprung.",
     "attacks": [
       {
-        "name": "Leinenbiss: spannt die leine vor dem sprung",
+        "name": "Leinenbiss: spannt die Leine vor dem Sprung",
         "damage": 26,
         "hits": [
           1100,
@@ -1143,7 +1143,7 @@
         "unparryable": false
       },
       {
-        "name": "Sperrsprung: senkt den brustkorb bis zum boden – ausweichen",
+        "name": "Sperrsprung: senkt den Brustkorb bis zum Boden – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -1196,7 +1196,7 @@
     "intro": "Eine Krähe trägt Nebelfetzen zwischen die Grenzsteine der Hochstraße. Stellt die Nackenfedern auf.",
     "attacks": [
       {
-        "name": "Schnabelstoß: stellt die nackenfedern auf",
+        "name": "Schnabelstoß: stellt die Nackenfedern auf",
         "damage": 24,
         "hits": [
           950,
@@ -1205,7 +1205,7 @@
         "unparryable": false
       },
       {
-        "name": "Nebelsturz: verschwindet bis auf beide flügelränder – ausweichen",
+        "name": "Nebelsturz: verschwindet bis auf beide Flügelränder – ausweichen",
         "damage": 27,
         "hits": [
           2400
@@ -1258,7 +1258,7 @@
     "intro": "Ein lebender Betrüger verkauft an wechselnden Rastplätzen angeblich amtliche Wegegarantien. Nimmt den Vorführstock in beide Hände.",
     "attacks": [
       {
-        "name": "Stockfuchteln: nimmt den vorführstock in beide hände",
+        "name": "Stockfuchteln: nimmt den Vorführstock in beide Hände",
         "damage": 24,
         "hits": [
           1100,
@@ -1267,7 +1267,7 @@
         "unparryable": false
       },
       {
-        "name": "Preisruf: holt tief luft und hebt den beutel – ausweichen",
+        "name": "Preisruf: holt tief Luft und hebt den Beutel – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -1325,7 +1325,7 @@
     "intro": "Ein alter Grenzstein dreht sich, obwohl die Flurgrenze unverändert bleibt. Kippt auf die schmale Ecke.",
     "attacks": [
       {
-        "name": "Kantenschlag: kippt auf die schmale ecke",
+        "name": "Kantenschlag: kippt auf die schmale Ecke",
         "damage": 26,
         "hits": [
           1100,
@@ -1334,7 +1334,7 @@
         "unparryable": false
       },
       {
-        "name": "Richtungssturz: hebt das moos vom boden ab – ausweichen",
+        "name": "Richtungssturz: hebt das Moos vom Boden ab – ausweichen",
         "damage": 30,
         "hits": [
           2400
@@ -1387,7 +1387,7 @@
     "intro": "Der Schatten eines Fuhrmanns wartet an der Straße länger als sein Wagen. Spannt beide Hände auseinander.",
     "attacks": [
       {
-        "name": "Zügelzug: spannt beide hände auseinander",
+        "name": "Zügelzug: spannt beide Hände auseinander",
         "damage": 21,
         "hits": [
           1100,
@@ -1396,7 +1396,7 @@
         "unparryable": false
       },
       {
-        "name": "Schattenpeitsche: hebt den leeren arm über die schulter – ausweichen",
+        "name": "Schattenpeitsche: hebt den leeren Arm über die Schulter – ausweichen",
         "damage": 27,
         "hits": [
           2700
@@ -1449,7 +1449,7 @@
     "intro": "Ein Zöllner ohne erkennbare Person fordert Weggeld, wo keine Brücke mehr steht. Schiebt die leere Kasse vor die Brust.",
     "attacks": [
       {
-        "name": "Kassenstoß: schiebt die leere kasse vor die brust",
+        "name": "Kassenstoß: schiebt die leere Kasse vor die Brust",
         "damage": 26,
         "hits": [
           1100,
@@ -1458,7 +1458,7 @@
         "unparryable": false
       },
       {
-        "name": "Schrankenfall: zeichnet mit beiden armen einen bogen – ausweichen",
+        "name": "Schrankenfall: zeichnet mit beiden Armen einen Bogen – ausweichen",
         "damage": 30,
         "hits": [
           2400
