@@ -115,7 +115,8 @@ function gruppieren({ meta, knoten, namen }, ids) {
 
 // Breitensuche ab der GC-Wurzel. Eine schwache Kante allein hält kein Objekt.
 // Bei Ephemerons wäre der Wert zusätzlich vom Erreichen des Schlüssels abhängig.
-function haltepfade({ meta, knoten, kanten, namen }, typen, ziele, alteIds) {
+function haltepfade({ meta, knoten, kanten, namen }, typen, wachstum, alteIds) {
+  const ziele = new Set(wachstum.map((g) => g.typ));
   const n = felder(meta, 'node'), e = felder(meta, 'edge');
   const nb = meta.node_fields.length, eb = meta.edge_fields.length;
   const anzahl = knoten.length / nb, arten = meta.edge_types[e.type];
@@ -141,10 +142,10 @@ function haltepfade({ meta, knoten, kanten, namen }, typen, ziele, alteIds) {
       vorgaenger[j] = i; eingang[j] = k; schlange[ende++] = j;
     }
   }
-  const pfade = new Map();
-  for (const typ of ziele) {
-    let i = treffer.get(typ) ?? bestand.get(typ);
-    if (i == null) continue;
+  const mitPfad = [], ohnePfad = [];
+  for (const gruppe of wachstum) {
+    let i = treffer.get(gruppe.typ) ?? bestand.get(gruppe.typ);
+    if (i == null) { ohnePfad.push(gruppe); continue; }
     const teile = [];
     while (i !== 0) {
       const k = eingang[i], art = arten[kanten[k + e.type]], wert = kanten[k + e.name_or_index];
@@ -152,9 +153,10 @@ function haltepfade({ meta, knoten, kanten, namen }, typen, ziele, alteIds) {
       const name = namen[knoten[i * nb + n.name]];
       teile.push(`${eigenschaft} → ${name || '(anonym)'}`); i = vorgaenger[i];
     }
-    pfade.set(typ, { neu: treffer.has(typ), pfad: ['GC-Wurzel', ...teile.reverse()].join(' / ') });
+    mitPfad.push({ ...gruppe, neu: treffer.has(gruppe.typ), pfad: ['GC-Wurzel', ...teile.reverse()].join(' / ') });
+    if (mitPfad.length === 10) break;
   }
-  return pfade;
+  return { mitPfad, ohnePfad };
 }
 
 export async function heapVergleichen(frueh, spaet) {
@@ -165,7 +167,6 @@ export async function heapVergleichen(frueh, spaet) {
   const wachstum = [...gruppen.values()].map(({ typ, anzahl, bytes }) => ({
     typ, anzahl, bytes, mehr: anzahl - (vorher.get(typ)?.anzahl ?? 0), byteDelta: bytes - (vorher.get(typ)?.bytes ?? 0),
   })).filter((g) => g.mehr > 0 || g.byteDelta > 0)
-    .sort((a, b) => b.byteDelta - a.byteDelta || b.mehr - a.mehr || a.typ.localeCompare(b.typ)).slice(0, 10);
-  const pfade = haltepfade(nachher, typen, new Set(wachstum.map((g) => g.typ)), alteIds);
-  return wachstum.map((g) => ({ ...g, ...pfade.get(g.typ) }));
+    .sort((a, b) => b.byteDelta - a.byteDelta || b.mehr - a.mehr || a.typ.localeCompare(b.typ));
+  return haltepfade(nachher, typen, wachstum, alteIds);
 }

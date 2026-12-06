@@ -48,6 +48,9 @@ function leseSpiel(mitSzenen) {
   }
   return {
     ...bestand, mapId: state.map, uiFenster: ui.modal,
+    weltDestroyListener: game.scene.getScene('world').events.listenerCount('destroy'),
+    // Nach dem Löschen des Programms darf der Renderer dessen Uniform-Orte nicht mehr halten.
+    verwaisteGlUniforms: game.renderer.glUniformLocationWrappers?.filter(u => u.program?.webGLProgram === null).length ?? null,
     aktiveSzenen: aktive.length, szenennamen: aktive.join('|'),
     weltObjekte: objekte('world'), welt2Objekte: objekte('world2'), kampfObjekte: objekte('combat'),
     tweens, timer, stateListener, ...window.__dauerlaufBilder.lesen(),

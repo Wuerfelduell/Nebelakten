@@ -49,10 +49,39 @@ test('Heap-Differenz erreicht das neue Objekt über eine starke Kante', async (t
   });
   const pfade = [join(ordner, 'a.heapsnapshot'), join(ordner, 'b.heapsnapshot')];
   await Promise.all(pfade.map((p, i) => writeFile(p, JSON.stringify(snapshot(i === 1)))));
-  const [widget] = await heapVergleichen(...pfade);
+  const { mitPfad: [widget] } = await heapVergleichen(...pfade);
   assert.equal(widget.typ, 'object / Widget');
   assert.equal(widget.mehr, 2);
   assert.equal(widget.byteDelta, 100);
   assert.equal(widget.neu, true);
   assert.equal(widget.pfad, 'GC-Wurzel / welt → Szene / kind"\\name → Widget');
+});
+
+test('Zehn starke Pfade rücken hinter schwach oder bedingt erreichbaren Typen nach', async (t) => {
+  const ordner = await mkdtemp(join(tmpdir(), 'nebel-heap-rang-'));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  const namen = ['Schwach', 'Bedingt', ...Array.from({ length: 11 }, (_, i) => 'Typ' + i), 'KleinUndSchwach'];
+  const meta = {
+    node_fields: ['type', 'name', 'id', 'self_size', 'edge_count'],
+    node_types: [['synthetic', 'object'], 'string', 'number', 'number', 'number'],
+    edge_fields: ['type', 'name_or_index', 'to_node'], edge_types: [['weak', 'internal', 'property'], 'string_or_number', 'node'],
+  };
+  const anfertigen = (gruppen) => ({
+    snapshot: { meta, node_count: 1 + gruppen.length, edge_count: gruppen.length },
+    nodes: [0, 0, 1, 0, gruppen.length, ...gruppen.flatMap((_, i) => [1, 3 + i, 3 + 2 * i, 100 - i, 0])],
+    edges: gruppen.flatMap((name, i) => {
+      if (name === 'Bedingt') return [1, 1, 5 * (1 + i)];
+      const art = name.includes('Schwach') ? 0 : 2;
+      return [art, 2, 5 * (1 + i)];
+    }),
+    strings: ['Wurzel', 'part of key (K) -> value (V) pair in WeakMap', 'objekt', ...gruppen],
+  });
+  const a = join(ordner, 'a.heapsnapshot'), b = join(ordner, 'b.heapsnapshot');
+  await Promise.all([writeFile(a, JSON.stringify(anfertigen([]))), writeFile(b, JSON.stringify(anfertigen(namen)))]);
+  const { mitPfad, ohnePfad } = await heapVergleichen(a, b);
+  assert.deepEqual(mitPfad.map((r) => r.typ), namen.slice(2, 12).map((name) => 'object / ' + name));
+  assert.ok(mitPfad.every((r) => r.pfad.startsWith('GC-Wurzel / objekt → Typ')));
+  assert.deepEqual(ohnePfad.map(({ typ, mehr, byteDelta }) => [typ, mehr, byteDelta]), [
+    ['object / Schwach', 1, 100], ['object / Bedingt', 1, 99],
+  ]);
 });

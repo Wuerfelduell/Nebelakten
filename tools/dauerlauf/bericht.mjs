@@ -9,6 +9,7 @@ const kennzahlen = [
   ['texturBytes', 'Hochgeladene Texturen (MiB)', MiB], ['aktiveSzenen', 'Aktive Szenen'],
   ['weltObjekte', 'Spielobjekte Welt 1'], ['welt2Objekte', 'Spielobjekte Welt 2'], ['kampfObjekte', 'Spielobjekte Kampf'],
   ['tweens', 'Tweens'], ['timer', 'Timer'], ['stateListener', 'Listener am Spielstand'],
+  ['weltDestroyListener', 'Destroy-Listener der Hauptwelt'], ['verwaisteGlUniforms', 'GL-Uniforms gelöschter Programme'],
   ['frameMittelMs', 'Bildzeit Mittel (ms)'], ['frameP95Ms', 'Bildzeit P95 (ms)'],
   ['frameAnzahl', 'Bildintervalle im 10-s-Fenster'], ['frameP99Ms', 'Bildzeit P99 (ms)'], ['frameMaxMs', 'Längste Bildzeit (ms)'],
 ];
@@ -153,18 +154,21 @@ export async function berichten(ordner, daten) {
   } else {
     zeilen.push(warmMessungen >= 6 ? 'Keine Messgröße erfüllt die Verdachtskriterien.' : 'Die Laufzeit reicht für die Trendprüfung nach dem Aufwärmen nicht aus. Die Schwellwerte wurden nicht überschritten.', '');
   }
-  let heap;
+  let heap, heapOhnePfad;
   if (verdacht.length) {
     const paar = snapshotPaar(snapshots);
     if (paar) {
-      heap = await heapVergleichen(paar[0].pfad, paar[1].pfad);
-      zeilen.push(`Der Heap-Vergleich für die aufgeführten Auffälligkeiten umfasst Minute ${format(paar[0].sekunden / 60)} bis ${format(paar[1].sekunden / 60)} (Abstand ${format((paar[1].sekunden - paar[0].sekunden) / 60)} Minuten). Die Tabelle zeigt bis zu zehn wachsende Typen nach Zuwachs der eigenen Bytes. Der Haltepfad führt zu einem erreichbaren Beispiel des Typs. GL-Speicher selbst liegt außerhalb des JS-Heaps.`, '',
+      ({ mitPfad: heap, ohnePfad: heapOhnePfad } = await heapVergleichen(paar[0].pfad, paar[1].pfad));
+      zeilen.push(`Der Heap-Vergleich für die aufgeführten Auffälligkeiten umfasst Minute ${format(paar[0].sekunden / 60)} bis ${format(paar[1].sekunden / 60)} (Abstand ${format((paar[1].sekunden - paar[0].sekunden) / 60)} Minuten). Die Tabelle zeigt bis zu zehn wachsende Typen nach Zuwachs der eigenen Bytes. Jeder Pfad führt über starke Referenzen von der GC-Wurzel zu einem Beispiel des Typs. GL-Speicher selbst liegt außerhalb des JS-Heaps.`, '',
         '| Typ | Δ Anzahl | Δ eigene Bytes | Haltepfad im späteren Snapshot |', '|---|---:|---:|---|',
-        ...heap.map((g) => `| ${zelle(g.typ)} | ${format(g.mehr)} | ${format(g.byteDelta)} | ${g.pfad ? zelle(g.pfad) + (g.neu ? ' (neu)' : ' (Bestand)') : 'Kein starker Pfad gefunden'} |`), '');
+        ...heap.map((g) => `| ${zelle(g.typ)} | ${format(g.mehr)} | ${format(g.byteDelta)} | ${zelle(g.pfad)} (${g.neu ? 'neu' : 'Bestand'}) |`), '');
+      if (heapOhnePfad.length) zeilen.push('Bei der Rangbildung erreichten folgende Typen die Auswahlgrenze, für die der Snapshot keinen durchgehend starken Haltepfad belegt. Schwache Referenzen und bedingte WeakMap-Kanten wurden bei der Pfadsuche ausgelassen.', '',
+        '| Typ ohne nachgewiesenen starken Haltepfad | Δ Anzahl | Δ eigene Bytes |', '|---|---:|---:|',
+        ...heapOhnePfad.map((g) => `| ${zelle(g.typ)} | ${format(g.mehr)} | ${format(g.byteDelta)} |`), '');
     } else zeilen.push('Für den Heap-Vergleich fehlen zwei abgeschlossene Snapshots im vorgesehenen Abstand von 15 Minuten.', '');
   }
   if (fehler.length) zeilen.push('### Lauffehler', '', ...fehler.map((f) => '- ' + zelle(typeof f === 'string' ? f : JSON.stringify(f))), '');
-  await schreibenDaten(ordner, { ...daten, auswertung: { tabelle, verdacht, sprung, heap } });
+  await schreibenDaten(ordner, { ...daten, auswertung: { tabelle, verdacht, sprung, heap, heapOhnePfad } });
   const markdown = zeilen.join('\n');
   await speichern(ordner, 'bericht.md', markdown);
   return markdown;
