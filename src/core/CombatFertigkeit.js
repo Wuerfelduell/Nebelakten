@@ -246,6 +246,7 @@ export class CombatFertigkeit {
     let stunMissed = false;
     let anyLanded = false;
     let total = 0;
+    let entzogen = 0; // tatsächlich genommene Leben (Lebensraub)
     const acts = new Set(); // feste Pfadhandlungen dieser Fertigkeit (PATH_ACTION_DIGEST), je Fertigkeit höchstens einmal
     const lernKey = this.cur ?? this.actor;
     const zaehlt = zaehltFuerGewoehnung(skillId, sk) && !this.enc.practice && !this.rules?.shadow;
@@ -268,9 +269,11 @@ export class CombatFertigkeit {
       }
       const raw = hits.reduce((n, h) => n + h.damage, 0);
       this.curSkill = { id: skillId, holy: !!(sk.holy || skillId === 'ward') };
+      this.lebenGenommen = 0;
       const dealt = this.hurtEnemy(raw, { pierce: !!sk.pierce });
       this.curSkill = null;
       total += dealt;
+      entzogen += Math.min(dealt, this.lebenGenommen ?? dealt);
       per.push({ i, hits, total: dealt });
       if (this.capped) { effects.push(`mehr steckt ${this.enc.name} in dieser Runde nicht weg (${this.capped} prallen ab)`); this.capped = 0; }
       else if (raw > dealt) effects.push(`Panzer fängt ${raw - dealt} ab`);
@@ -349,7 +352,7 @@ export class CombatFertigkeit {
         if (sh) effects.push(`Torfschicht: Schutz +${sh}`);
       }
     }
-    if (sk.drain && total) { effects.push(`+${this.state.heal(Math.round(total * sk.drain))} Leben`); acts.add('echo_entzug'); }
+    if (sk.drain && total) { effects.push(`+${this.state.heal(Math.round(entzogen * sk.drain))} Leben`); acts.add('echo_entzug'); } // Seb 06.12.: kein Lebensraub aus Überschaden
     if (sk.shield) { const leer = this.shield <= 0; this.shield = this.addShield(this.shield, this.skillShield(sk.shield)); if (this.shieldDigests()) this.fighter().shieldFrom = this.actor; else if (leer) this.fighter().shieldFrom = null; effects.push(`Schutz ${this.shield}`); }
     if (sk.evade) { this.evading = true; effects.push('nächster Angriff geht ins Leere'); }
     // Zweite Pfadfertigkeiten: Tempo, Nerven, Deckung für alle
