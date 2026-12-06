@@ -7,6 +7,7 @@ import { VIEW_W, VIEW_H } from './WorldScene.js';
 import { WARN_DUCKEN } from '../core/sounds.js';
 import { p2View } from '../core/Split.js';
 import { farbhilfe } from '../core/Zugang.js';
+import { taktAnzeige, taktAnzeigeZone } from './taktAnzeige.js';
 import { now, BAR } from './kampfSzeneWerte.js';
 import { CombatSceneBuehne } from './CombatSceneBuehne.js';
 import { CombatSceneAblauf } from './CombatSceneAblauf.js';
@@ -153,7 +154,8 @@ export class CombatScene extends Phaser.Scene {
     if (this.phase === 'qte' && this.qte?.bar) {
       const b = this.qte.bar;
       const { x, y, w, h } = BAR;
-      const z = b.zone;
+      const gast = onlineP2 && this.istSpielerZwei(this.combat.actor);
+      const z = gast ? (b.anzeigeZone ??= taktAnzeigeZone(b.zone, w)) : b.zone;
       g.fillStyle(0x000000, 0.6).fillRect(x - 2, y - 2, w + 4, h + 4);
       g.fillStyle(0x3a3d48, 1).fillRect(x, y, w, h);
       g.fillStyle(0x8a6a2a, 1).fillRect(x + (z.center - z.good) * w, y, z.good * 2 * w, h);
@@ -163,8 +165,9 @@ export class CombatScene extends Phaser.Scene {
       const pos = b.done ? null : this.qtePos(t);
       if (pos !== null && t >= b.start) {
         // Bei kleinem Gastvideo muss der Zeiger mindestens einen Sendepixel belegen.
-        const breite = onlineP2 && this.istSpielerZwei(this.combat.actor) ? 4 : 2;
-        g.fillStyle(0xffffff, 1).fillRect(x + pos * w - breite / 2, y - 4, breite, h + 8);
+        const breite = gast ? 4 : 2;
+        const zeiger = gast ? taktAnzeige(pos, b.zone) : pos;
+        g.fillStyle(0xffffff, 1).fillRect(x + zeiger * w - breite / 2, y - 4, breite, h + 8);
         if (t >= this.aktuelleFrist(b)) this.gradeBar('miss');
       }
     }

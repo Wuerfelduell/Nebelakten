@@ -5,6 +5,7 @@ import { PERFECT_DODGE } from '../src/core/Seq4.js';
 import { KampfRekorder } from '../src/core/Kampfprotokoll.js';
 import { isPerfectDodge, judgeDefense, judgeTiming, WINDOW } from '../src/core/kampfWerte.js';
 import { beginneGastTiming, beendeGastTiming } from '../src/net/gastKampfTiming.js';
+import { taktAnzeige, taktAnzeigeZone } from '../src/world/taktAnzeige.js';
 import '../tools/art/bh_kulissen/stub/register.mjs';
 const { CombatScene } = await import('../src/world/CombatScene.js');
 
@@ -255,4 +256,49 @@ test('Schwankung weitet Parade und Silber voll, perfektes Ausweichen, Gold und M
   assert.equal(judgeTiming(0.051, zone, 0.02), 'good');
   assert.equal(judgeTiming(0.139, zone, 0.02), 'good');
   assert.equal(judgeTiming(0.141, zone, 0.02), 'miss');
+});
+
+test('Die Gastanzeige läuft stetig vorwärts und zeichnet beide Grenzen jeder Wertungszone symmetrisch', () => {
+  for (const center of [0.55, 0.7, 0.85]) for (const perfect of [0.018, 0.045, 0.062]) {
+    const zone = { center, perfect, good: 0.13, meister: 0.009 };
+    const anzeige = taktAnzeigeZone(zone, 200);
+    assert.equal(taktAnzeige(center, zone), center);
+    assert.ok(anzeige.meister * 400 >= 2 && anzeige.meister < anzeige.perfect);
+    for (const rand of ['perfect', 'good']) {
+      assert.ok(Math.abs(center - anzeige[rand] - taktAnzeige(center - zone[rand], zone)) < 1e-10);
+      assert.equal(center + anzeige[rand], taktAnzeige(center + zone[rand], zone));
+    }
+    let vorher = -1;
+    for (let i = 0; i <= 1000; i++) {
+      const zeitanteil = i / 1000, x = taktAnzeige(zeitanteil, zone);
+      assert.ok(x > vorher);
+      if (Math.abs(zeitanteil - center) >= Math.min(0.13, 3 * perfect)) assert.equal(x, zeitanteil);
+      vorher = x;
+    }
+  }
+});
+
+test('Nur der Online-Gast sieht den gebogenen Takt, die Farbhilfe folgt den gezeichneten Zonen und die Wertung der Uhr', t => {
+  const { sc, zeit } = kampf(t);
+  setZugang('farbe', 'an');
+  sc.phase = 'qte';
+  sc.nextBar();
+  const b = sc.qte.bar;
+  b.zone.center = 0.7;
+  const position = 0.755;
+  zeit(b.start + b.dur * position);
+  let farbhilfeZone, zeigerMitte;
+  sc.drawQteCvd = (_g, z) => { farbhilfeZone = z; };
+  sc.gfx.fillRect = (x, y, w) => { if (y === 92) zeigerMitte = x + w / 2; };
+  for (const [onlineP2, actor] of [[false, 2], [true, 1], [true, 2]]) {
+    sc.registry = { get: () => ({ onlineP2 }) };
+    sc.combat.actor = actor;
+    sc.update();
+    const gast = onlineP2 && actor === 2;
+    assert.deepEqual(farbhilfeZone, gast ? taktAnzeigeZone(b.zone, 200) : b.zone);
+    assert.ok(Math.abs(zeigerMitte - (140 + 200 * (gast ? taktAnzeige(position, b.zone) : position))) < 1e-8);
+  }
+  assert.equal(judgeTiming(taktAnzeige(position, b.zone), b.zone), 'perfect');
+  sc.pressQte(b.start + b.dur * position);
+  assert.equal(b.grade, 'good');
 });
