@@ -42,7 +42,9 @@ Der verifizierte Buildweg ist Windows. Ein Cross-Build unter Linux benötigt fü
 
 Beim ersten Start läuft das Spiel im Vollbild. F11, Alt+Enter und der vorhandene Vollbildknopf wechseln denselben Fensterzustand. Alt+F4 schließt das Spiel. Letzter Modus und Fenstergröße stehen in `%APPDATA%\Nebelakten\fenster.json`.
 
-Alle Spielstände, Optionen und Profile bleiben im bisherigen `localStorage`-Format. Sie liegen im Electron-Profil unter **`%APPDATA%\Nebelakten`**, innerhalb der Partition `persist:nebelakten`. Für eine manuelle vollständige Sicherung das Spiel schließen und diesen gesamten Ordner kopieren. Browser- und Desktop-Spielstände sind getrennte Profile; die vorhandene Export-/Importfunktion im Spiel kann für einen Wechsel genutzt werden.
+Alle Spielstände, Optionen und Profile bleiben im bisherigen `localStorage`-Format. Sie liegen im Electron-Profil unter **`%APPDATA%\Nebelakten`**, innerhalb der Partition `persist:nebelakten`. Für eine manuelle vollständige Sicherung das Spiel schließen und diesen gesamten Ordner kopieren. Browser- und Desktop-Spielstände sind getrennte Profile. Einen Datei-Export oder -Import gibt es seit #869 nicht mehr.
+
+**Umstieg vom Browser auf die Steam-Fassung:** Der einzige Weg im Spiel ist **Hauptmenü → Konto & Cloud** (Supabase). Im Browser anmelden und „Jetzt abgleichen“ wählen, danach in der Exe mit demselben Konto anmelden; die Stände werden in die drei Plätze geholt. Technisch ist das in der Exe nicht gesperrt (die Seite erlaubt Verbindungen zu Supabase), mit der Exe aber **noch nicht ausprobiert**. Ohne Konto gibt es keinen Umzug: Wer vom Browser kommt, beginnt in der Steam-Fassung neu. Erfolge aus dem Browser werden nicht übertragen (Konto & Cloud gleicht nur die drei Spielplätze ab).
 
 **Niemals Origin `app://nebelakten`, Partition `persist:nebelakten` oder userData-Pfad ändern.** Installationsordner, Exe-Dateiname und Updates beeinflussen diesen Speicherort nicht. Nur eine Instanz darf gleichzeitig laufen.
 
