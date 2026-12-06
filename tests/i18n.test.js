@@ -1,7 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
-import { lookup, setDict, setLang, tr } from '../src/core/I18n.js';
+import { lookup, patchPhaser, setDict, setLang, tr } from '../src/core/I18n.js';
+
+test('Sprachwechsel besucht nur noch lebende Phaser-Texte', (t) => {
+  class Text extends EventEmitter {
+    scene = {};
+    aufrufe = 0;
+    setText(wert) { this.aufrufe++; this.text = wert; return this; }
+  }
+  patchPhaser({ GameObjects: { Text } });
+  const vorher = globalThis.document;
+  globalThis.document = { documentElement: {} };
+  t.after(() => { if (vorher === undefined) delete globalThis.document; else globalThis.document = vorher; });
+
+  const lebend = new Text().setText('Unterwegs');
+  const beendet = new Text().setText('Ziel').setText('Ankunft');
+  beendet.emit('destroy', beendet);
+  let zugriffe = 0;
+  Object.defineProperty(beendet, 'scene', { get() { zugriffe++; return undefined; } });
+  setLang('de');
+  assert.equal(zugriffe, 0);
+  assert.equal(lebend.aufrufe, 2);
+  lebend.emit('destroy', lebend);
+});
 
 test('Wörterbuch: exakt und mit Zahlen-Platzhaltern', () => {
   setDict({ 'Neues Spiel': 'New Game', '{0} Schilling': '{0} shillings', 'Runde {0} von {1}': 'Round {0} of {1}' });

@@ -584,7 +584,10 @@ export function patchPhaser(Phaser) {
   proto.setText = function setText(value) {
     const de = Array.isArray(value) ? value.join('\n') : value == null ? '' : String(value);
     this.__de = de;
-    phaserTexts.add(this);
+    if (!phaserTexts.has(this)) {
+      phaserTexts.add(this);
+      this.once('destroy', () => phaserTexts.delete(this));
+    }
     const out = tr(de, (t) => { if (this.__de === de && this.scene) orig.call(this, t); });
     return orig.call(this, out);
   };
