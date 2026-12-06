@@ -379,7 +379,7 @@ async function versuch(kampf, vorher = false) {
       }));
       throw error;
     });
-    if (bot) return await kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz });
+    if (bot) return await kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz, zaehler });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));

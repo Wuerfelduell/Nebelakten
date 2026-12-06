@@ -13,7 +13,7 @@ function beobachteVideo({ art, mitte, kopieren }) {
   c.width = region.w; c.height = region.h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
-  let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
+  let callback, goldmitte, letztesX, letzterRtp, linkerStart, linkerZeiger = false, ringGesehen = false;
   window.__botBild = null;
   window.__botGrund = null;
   const spur = window.__botSpur = [], goldmitten = [];
@@ -22,17 +22,26 @@ function beobachteVideo({ art, mitte, kopieren }) {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
     const frame = (_, { expectedDisplayTime, captureTime, receiveTime, rtpTimestamp, presentedFrames }) => {
-      const sx = v.videoWidth / 480, sy = v.videoHeight / 270;
+      // Schon vor der Pixelrücklese wieder anmelden, damit der nächste Compositor-Takt erfasst wird.
+      callback = v.requestVideoFrameCallback(frame);
+      const beginn = performance.now(), sx = v.videoWidth / 480, sy = v.videoHeight / 270;
       ctx.drawImage(v, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
       const punkt = { aufnahme: performance.timeOrigin + captureTime, anzeige: performance.timeOrigin + expectedDisplayTime,
-        rtpTimestamp, presentedFrames, pixel: kopieren ? pixel : undefined };
+        rtpTimestamp, presentedFrames, lesen: performance.now() - beginn, callbackVersatz: beginn - expectedDisplayTime, pixel: kopieren ? pixel : undefined };
       spur.push(punkt);
       const farbe = (x, y) => ((Math.round(y) - region.y) * c.width + Math.round(x) - region.x) * 4;
       const gold = p => pixel[p] > 170 && pixel[p + 1] > 140 && pixel[p + 1] - pixel[p + 2] > 28;
       let passt = false;
       if (art === 'Takt') {
-        // Der zwei Pixel breite Zeiger bleibt nach VP8 oft als bläulich-weißer Strich.
+        // Zwischen Aktionen ist an derselben Stelle nur die Kulisse zu sehen.
+        // Links vom frühesten Goldkern ist die gezeichnete Leiste einfarbig grau.
+        const leiste = [150, 166, 182, 198, 214].filter(x => {
+          const p = farbe(x, 100);
+          return pixel[p] < 105 && pixel[p + 1] < 105 && pixel[p + 2] < 115;
+        });
+        if (leiste.length < 3) { punkt.arbeit = performance.now() - beginn; return; }
+        // Der weiße Zeiger bleibt nach VP8 oft als bläulich-weißer Strich.
         // Er ragt oben UND unten aus der Leiste; Gold, Rot und Kulisse allein tun das nicht.
         const ziel = [], staerke = [];
         for (let x = 138; x <= 342; x++) {
@@ -56,18 +65,30 @@ function beobachteVideo({ art, mitte, kopieren }) {
         const neben = Math.max(staerke[Math.max(0, links - 3)], staerke[Math.min(staerke.length - 1, rechts + 3)]);
         if (Number.isFinite(goldmitte) && hell >= 105 && hell - neben > 30 && rechts - links < 7) {
           const x = 138 + (links + rechts) / 2;
-          punkt.zeiger = x; punkt.goldmitte = goldmitte;
-          if (x < goldmitte - 5) linkerZeiger = true;
-          // Nächstes dargestelltes Bild am Zentrum wählen. Bei 30 fps liegen zwischen
-          // zwei sichtbaren Zeigerpositionen rund sieben Pixel. Der Zeiger muss Gold erreicht haben.
-          if (letztesX != null && x > letztesX) schritt = x - letztesX;
-          letztesX = x;
-          const toleranz = Math.max(2, Math.min(5, (schritt ?? 4) / 2));
-          if (linkerZeiger && x > goldmitte + toleranz) {
+          // Während des Vorlaufs kann der vergraute Goldkern selbst wie eine weiße
+          // Linie aussehen. Der echte Zeiger durchquert zuerst den linken Leistenabschnitt.
+          if (x <= 225) {
+            if (linkerStart != null && x >= linkerStart + 4) linkerZeiger = true;
+            linkerStart = Math.min(linkerStart ?? x, x);
+          }
+          const fortschritt = ((rtpTimestamp - letzterRtp) | 0) / 90;
+          // Ein Zeiger kann selbst im kürzesten Takt (750 ms auf 200 px) nicht
+          // von links ins Gold springen. Die Toleranz deckt die Rasterung zweier Bilder ab.
+          const bewegung = letzterRtp == null || !Number.isInteger(rtpTimestamp) ||
+            x >= letztesX - 4 && x <= letztesX + Math.max(0, fortschritt) * 200 / 750 + 6;
+          if (linkerZeiger && bewegung) {
+            punkt.zeiger = x; punkt.goldmitte = goldmitte; letztesX = x; letzterRtp = rtpTimestamp;
+          }
+          // Wenn sich der vier Pixel breite Zeiger und der knapp vier Pixel breite
+          // rote Goldkern überdecken, liegt der Zeiger im Zentrum. Das dekodierte
+          // Raster kann die Mitte um bis zu einen weiteren Spielpixel verschieben.
+          const toleranz = 4 + Math.min(1, .5 / sx);
+          if (punkt.zeiger != null && x > goldmitte + toleranz) {
+            punkt.arbeit = performance.now() - beginn;
             window.__botGrund = 'Goldzentrum im Video übersprungen (' + (x - goldmitte).toFixed(1) + ' px)';
             ende(false); return;
           }
-          passt = linkerZeiger && Math.abs(x - goldmitte) <= toleranz;
+          passt = punkt.zeiger != null && Math.abs(x - goldmitte) <= toleranz;
         }
       } else {
         // Die farbige Kreislinie schließt sich am festen Zielkreis mit Radius 16.
@@ -93,7 +114,9 @@ function beobachteVideo({ art, mitte, kopieren }) {
         const aussen = Math.max(...[18, 19, 20, 21, 22, 23].map(r => punkte(r, true)));
         passt = ringGesehen && punkt.goldpunkte >= 10 && punkt.goldpunkte >= aussen - 3;
       }
-      if (!passt) { callback = v.requestVideoFrameCallback(frame); return; }
+      punkt.arbeit = performance.now() - beginn;
+      if (!passt) return;
+      v.cancelVideoFrameCallback(callback);
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
       // Chromium kann den Callback vor dem Präsentationszeitpunkt des erkannten Bildes liefern.
       const druecken = () => {
@@ -129,7 +152,7 @@ async function bildspur(guest, { art, start, dauer, soll, datei }) {
       return f.aufnahme - soll;
     };
     const fenster = spur.map(f => ({ ms: Math.round(abstand(f)), zeiger: f.zeiger, ziel: f.goldmitte,
-      ring: f.goldpunkte, bild: f.presentedFrames })).filter(f => Math.abs(f.ms) <= 140);
+      ring: f.goldpunkte, bild: f.presentedFrames, lesen: f.lesen, arbeit: f.arbeit, callbackVersatz: f.callbackVersatz })).filter(f => Math.abs(f.ms) <= 140);
     let bild;
     const nah = spur.filter(f => Number.isFinite(abstand(f))).sort((a, b) => Math.abs(abstand(a)) - Math.abs(abstand(b)))[0];
     if (mitBild && nah?.pixel) {
@@ -182,7 +205,7 @@ async function vorbereiten(host) {
   });
 }
 
-export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz }) {
+export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz, zaehler }) {
   if (relay) for (const [page, port] of [[host, 3478], [guest, proxyPort]]) {
     const urls = await page.evaluate(() => {
       const ui = window.__nebel.ui, net = ui.netHost ?? ui.netGuestConn;
@@ -211,6 +234,8 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     await sleep(18000); // Mehrere Pings, Videoproben und ICE-Statistiken im neuen Profil.
     const timing = await host.evaluate(() => window.__nebel.ui.combatScene.gastFenster(2));
     if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
+    const zaehlerStart = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
+    let beobachtet = 0, compositor = 0, arbeitMs = 0;
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [], icePings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
       await guest.evaluate(beobachteVideo, { art, mitte, kopieren: !!bildordner });
@@ -238,8 +263,12 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
       const q = await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
         if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
-        return { bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
+        const spur = window.__botSpur;
+        const compositor = spur.length ? spur.at(-1).presentedFrames - spur[0].presentedFrames + 1 : 0;
+        return { beobachtet: spur.length, compositor, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
+          bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
+      beobachtet += q.beobachtet; compositor += q.compositor; arbeitMs += q.arbeitMs;
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
       if (Number.isFinite(q.ice)) icePings.push(q.ice);
@@ -267,7 +296,12 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     const pakete = relay ? { zugestellt: proxy.stats.sent - startPakete.sent, verloren: proxy.stats.dropped - startPakete.dropped } : undefined;
     if (!Number.isFinite(ping)) throw Error('Keine Antwortprobe vom schnellen Pingkanal');
     if (relay && !pakete.zugestellt) throw Error('TURN-Test hat den Verlustproxy umgangen');
-    console.log('Kampfbot-Ergebnis', JSON.stringify({ relay, rtt, vorher, proben, gepresst, erfolge, ping, iceRtt, pakete }));
+    const ende = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
+    const fps = (seite, feld) => (ende[seite][feld] - zaehlerStart[seite][feld]) * 1000 / (ende[seite].timestamp - zaehlerStart[seite].timestamp);
+    const video = { hostFps: fps(0, 'hostFrames'), kodiertFps: fps(0, 'framesEncoded'), gastFps: fps(1, 'framesDecoded'),
+      beobachtet, compositor, pixelarbeitMs: arbeitMs / beobachtet,
+      pli: ende[1].pliCount - zaehlerStart[1].pliCount, nack: ende[1].nackCount - zaehlerStart[1].nackCount };
+    console.log('Kampfbot-Ergebnis', JSON.stringify({ relay, rtt, vorher, proben, gepresst, erfolge, ping, iceRtt, pakete, video }));
     if ((!relay && !(ping >= 35 && ping <= 55)) || (!vorher && Object.values(erfolge).some(n => n / proben < .9))) process.exitCode = 1;
   }
 }
