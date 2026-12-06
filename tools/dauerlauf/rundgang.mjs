@@ -39,6 +39,12 @@ export async function vorbereiten(page, koop) {
     // Teststand ohne Einweisungsdialoge und einmalige Kapitel-Reiseszenen.
     for (const f of ['training_done', 'training_nach', 'briefed_01', 'zw_k1k2', 'zw_k2k3']) state.flags.add(f);
     if (zuZweit) state.addP2();
+    // Reguläre Waffe aus dem Dunscar-Handel. Der Rauchbot kann damit auch innerhalb
+    // des 20-s-Fensters siegen und die Beute-/Abschlussoberfläche erreicht den Rundgang.
+    for (const n of zuZweit ? [1, 2] : [1]) state.withPlayer(n, () => {
+      state.addItem('k3h_faeustel');
+      if (!state.equip('k3h_faeustel')) throw new Error('Der Steinmetzfäustel ließ sich nicht ausrüsten.');
+    }, { quiet: true });
     const staedte = ['kettlegate', 'wexmoor', 'dunscar', 'nachtzug'];
     const gruppen = staedte.map((stadt) => Object.entries(content.maps)
       .filter(([id, m]) => (m.city ?? 'kettlegate') === stadt && !/^(?:cw_|bh_|vm_|hs|o3_)/.test(id))
@@ -53,7 +59,9 @@ export async function vorbereiten(page, koop) {
     // würde z. B. der Aschewächter bereits beim Vorbeilaufen die Welt pausieren.
     for (const id of route) {
       for (const punkt of content.maps[id].interactables ?? []) {
-        if (punkt.auto) for (const f of punkt.visible_if?.hide_if_flags ?? []) state.flags.add(f);
+        if (punkt.auto) for (const f of punkt.visible_if?.hide_if_flags ?? []) {
+          if (f !== 'k2_arrived' && f !== 'k3_arrived') state.flags.add(f);
+        }
       }
     }
     return route;
@@ -67,7 +75,12 @@ async function reisen(page, mapId) {
   await page.evaluate((ziel) => {
     const { state, scene, ui } = window.__nebel;
     if (ui.modal) ui.close();
-    const spawn = state.content.maps[ziel].spawns;
+    const karte = state.content.maps[ziel], stadt = karte.city ?? 'kettlegate';
+    // Die Route wechselt zwischen Kapiteln. Ein Kettlegate-Stand stammt aus der Zeit vor
+    // Wexmoor; sonst repariert GameState.load ihn absichtlich nach wx_kahn.
+    if (stadt === 'kettlegate') state.flags.delete('k2_arrived'); else state.flags.add('k2_arrived');
+    if (stadt === 'dunscar' || stadt === 'nachtzug') state.flags.add('k3_arrived'); else state.flags.delete('k3_arrived');
+    const spawn = karte.spawns;
     scene().travelTo(ziel, spawn.default ? 'default' : Object.keys(spawn)[0]);
   }, mapId);
   await weltAbwarten(page, mapId);
@@ -178,6 +191,7 @@ async function speichernUndLaden(page, mapId) {
     state.money = stand.money + 1;
     ui.onContinue(n);
     if (state.money !== stand.money) throw new Error('Laden hat das gespeicherte Geld nicht wiederhergestellt.');
+    if (state.map !== stand.map) throw new Error(`Laden hat den Ort von ${stand.map} nach ${state.map} verlegt.`);
   });
   await weltAbwarten(page, mapId);
 }

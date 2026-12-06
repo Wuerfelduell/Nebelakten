@@ -135,6 +135,14 @@ try {
   }
 } catch (e) {
   melden(e.stack || e.message);
+  if (page && !page.isClosed()) {
+    const zustand = await page.evaluate(() => {
+      const spiel = window.__nebel;
+      return spiel && { mapId: spiel.state.map, fenster: spiel.ui.modal,
+        szenen: spiel.game?.scene.getScenes(true).map(s => s.sys.settings.key) };
+    }).catch(() => null);
+    if (zustand) daten.ereignisse.push({ sekunden: sekunden(), art: 'abbruch', ...zustand });
+  }
 } finally {
   await browser?.close();
   await server?.close();
