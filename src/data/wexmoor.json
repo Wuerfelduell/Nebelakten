@@ -757,7 +757,7 @@
           }
         },
         {
-          "text": "Werde den Kopfgeldjäger aus Kettlegate los",
+          "text": "Werde Constable Price aus Kettlegate los",
           "done": {
             "requires_flags": [
               "k2_price_done"
@@ -1267,10 +1267,10 @@
       "title": "Bonusakte: Weiter nach Dunscar",
       "kind": "main",
       "case": "kapitel2",
-      "summary": "Brandt ist gestellt, Kapitel 2 ist vorbei. Im Torfkahn wartet eine Nachricht, die dich weiterführt: Die Pfeife im Güterwagen. Lies sie, dann kannst du nach Dunscar reisen.",
+      "summary": "Brandt ist gestellt, Kapitel 2 ist vorbei. Im Torfkahn wartet eine Nachricht, die dich weiterführt: Der Zettel im Güterwagen. Lies sie, dann kannst du nach Dunscar reisen.",
       "steps": [
         {
-          "text": "Lies „Die Pfeife im Güterwagen“ im Torfkahn",
+          "text": "Lies „Der Zettel im Güterwagen“ im Torfkahn",
           "done": {
             "requires_flags": [
               "k3a_anreise_moor_bereit"
@@ -1279,7 +1279,7 @@
           "target": {
             "map": "wx_kahn",
             "id": "k3a_anreise_moor_brief",
-            "label": "Die Pfeife im Güterwagen"
+            "label": "Der Zettel im Güterwagen"
           }
         },
         {
@@ -1335,7 +1335,7 @@
       "title": "Bonusakte: Weiter nach Dunscar",
       "kind": "main",
       "case": "kapitel2",
-      "summary": "Brandt ist gestellt, Kapitel 2 ist vorbei. Im Torfkahn wartet eine Nachricht, die dich weiterführt: Kits Kohlenkiste. Lies sie, dann kannst du nach Dunscar reisen.",
+      "summary": "Du bist Brandt entkommen, Kapitel 2 ist vorbei. Im Torfkahn wartet eine Nachricht, die dich weiterführt: Kits Kohlenkiste. Lies sie, dann kannst du nach Dunscar reisen.",
       "steps": [
         {
           "text": "Lies „Kits Kohlenkiste“ im Torfkahn",

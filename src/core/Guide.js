@@ -256,6 +256,38 @@ export function leadTarget(state, lead) {
 }
 
 /**
+ * Türen, die erst mit Wissen erscheinen (requires_facts / requires_clues / requires_any_clues): Ist keine Tür zur Karte sichtbar,
+ * gibt es { text, srcs } mit den Quellen des fehlenden Wissens, sonst null. Andere Türsperren (Flags, Ansehen) bleiben wie bisher.
+ */
+function doorGate(state, mapId) {
+  const c = state.content;
+  const doors = Object.values(c.maps).flatMap((m) => (m.interactables ?? []).filter((x) => x.kind === 'door' && x.to === mapId));
+  if (!doors.length || doors.some((d) => state.meets(d.visible_if))) return null;
+  const v = doors[0].visible_if ?? {};
+  const known = (f) => !['unknown', 'refuted'].includes(state.factStatus(f));
+  const facts = (v.requires_facts ?? []).filter((f) => !known(f));
+  const clues = [...(v.requires_clues ?? []).filter((x) => !state.hasClue(x)),
+    ...(v.requires_any_clues && !v.requires_any_clues.some((x) => state.hasClue(x)) ? v.requires_any_clues : [])];
+  if (!facts.length && !clues.length) return null;
+  const idx = guideIndex(c);
+  const factClues = facts.flatMap((f) => Object.entries(c.clues).filter(([, cl]) => cl.fact === f).map(([id]) => id));
+  const srcs = [...factClues, ...clues].flatMap((id) => idx.clue[id] ?? []);
+  const text = facts.map((f) => c.facts?.[f]?.text ?? f).concat(clues.map((x) => c.clues[x]?.name ?? x)).join(' ');
+  return { text, srcs };
+}
+
+/** Kann der Spieler für diesen (optionalen) Schritt gerade irgendwo weiterkommen? Notizbuch zählt, gesperrte Quellen nicht. */
+function optionalUsable(state, done) {
+  const c = state.content;
+  const n = needs(state, done);
+  if (n.notebook) return true;
+  const idx = guideIndex(c);
+  const srcs = [...n.clues.flatMap((id) => idx.clue[id] ?? []), ...n.flags.flatMap((id) => idx.flag[id] ?? []), ...n.items.flatMap((id) => idx.item[id] ?? [])];
+  return srcs.some((s) => state.meets(s.def?.visible_if) && (!s.def?.lock || state.meetsLock(s.def.lock))
+    && (!s.dialogue || !s.node || dialogueGate(state, s.dialogue, s.node).length === 0));
+}
+
+/**
  * Ziel für den nächsten offenen Schritt eines Auftrags.
  * Ergebnis: { quest, step, map, id, name, mapName, district, notebook? } oder null.
  */
@@ -264,7 +296,11 @@ export function questTarget(state, questId) {
   const q = c.quests[questId];
   if (!q || state.quests[questId] !== 'active' || !journalQuestVisible(state, questId)) return null;
   // `skip_if`: ein Schritt (meist optional), der nicht mehr wichtig ist, sobald die Bedingung gilt (z. B. Fall 9 nach Starlings Sturz)
-  const step = (q.steps ?? []).find((s) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)));
+  const open = (q.steps ?? []).filter((s) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)));
+  // Ein optionaler Schritt, dessen Quellen gerade alle gesperrt sind (Rang, unsichtbar, Gesprächsbedingung), soll den
+  // Wegweiser nicht festhalten: dann zeigt er auf den nächsten Schritt (z. B. „Berichte Marlowe“). Spielerbot 06.12.:
+  // Fall 2 zeigte nach dem Kampf in der Krypta auf den verschlossenen Aktenschrank (Ansehen 35) statt auf Marlowe.
+  const step = open.find((s, i) => i === open.length - 1 || !/^Optional/i.test(s.text ?? '') || s.target || optionalUsable(state, s.done));
   if (!step) return null;
   const base = { quest: questId, step: step.text };
   const finish = (src) => finishTarget(state, base, src);
@@ -301,6 +337,18 @@ export function questTarget(state, questId) {
       }
       if (blockers.some((b) => b.notebook)) return { ...base, notebook: 'Im Notizbuch zwei Informationen verknüpfen', because };
       return { ...finish(best), because };
+    }
+    // Liegt das Ziel hinter einer Tür, die erst mit Wissen erscheint (Krypta unter St. Ebba: Information „crypt“)?
+    // Dann zeigt der Wegweiser erst auf die Quelle dieses Wissens, sonst sucht man eine Tür, die es noch nicht gibt (Spielerbot 06.12.).
+    const gate = best.map !== state.map ? doorGate(state, best.map) : null;
+    if (gate) {
+      const usable = (x) => (!x.def?.lock || state.meetsLock(x.def.lock)) && (!x.dialogue || !x.node || dialogueGate(state, x.dialogue, x.node).length === 0) ? 0 : 5;
+      const via = [...gate.srcs].sort((a, b) => rank(a) + usable(a) - rank(b) - usable(b))[0];
+      if (via) {
+        const t = finish(via);
+        return { ...t, because: `Der Zugang zu „${c.maps[best.map]?.name ?? best.map}“ fehlt noch. Erst herausfinden: ${gate.text}`, via: best.name,
+          exact: { name: t.name, npc: !!c.npcs[via.id], hidden: !!via.def?.hidden } };
+      }
     }
     return finish(best);
   }

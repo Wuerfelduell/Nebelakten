@@ -181,6 +181,13 @@ function applyDunscar(content) {
     const x = it(id);
     if (x) x.visible_if = { ...x.visible_if, requires_flags: [...(x.visible_if?.requires_flags ?? []).filter((f) => f !== 'auf_starling_gesehen'), K3_SIEG] };
   }
+  // Rückweg (Koop: Spieler 2 kam erst nach „Finde Starling“ dazu, ist unter Seq 4 und ihr seid gestürzt): Der Lastenzug bringt euch
+  // nach Dunscar, „der Schaffner am Endbahnhof lässt dich dann durch“. Ohne Sieg über Starling gäbe es sonst keinen Schaffner und keinen Zug zurück.
+  const schaffner = it('auf_schaffner_tuer');
+  if (schaffner) {
+    const { requires_flags: rf = [], ...rest } = schaffner.visible_if;
+    schaffner.visible_if = { ...rest, requires_flags: rf.filter((f) => f !== K3_SIEG), requires_n_flags: { n: 1, of: [K3_SIEG, 'auf_rueckweg'] } };
+  }
   const zug = it('auf_zug_nach_oben');
   if (zug) zug.text = DS_ZUG_TEXT;
   const q = content.quests.k3_starling;

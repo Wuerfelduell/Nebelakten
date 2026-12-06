@@ -1921,7 +1921,7 @@
         ]
       },
       "hymnal": {
-        "text": "Sie senkt die Stimme. „Das Gesangbuch des Hospitalchors. Beschlagnahmt in St. Ebba, Asservat Nummer 112. Letzte Woche war das Fach leer, und das Siegel lag auf dem Boden.\n\nRook hat es nicht genommen, der sitzt. Aber eine Marktfrau sagt, Mr. Quill hat so ein Buch in der Vitrine. Hol es zurück, bitte. Und schlag es nicht auf. Ich meine das ernst.“",
+        "text": "Sie senkt die Stimme. „Das Gesangbuch des Hospitalchors. Beschlagnahmt in St. Ebba, Asservat Nummer 112. Letzte Woche war das Fach leer, und das Siegel lag auf dem Boden.\n\nRook kann es nicht genommen haben, der ist fort. Aber eine Marktfrau sagt, Mr. Quill hat so ein Buch in der Vitrine. Hol es zurück, bitte. Und schlag es nicht auf. Ich meine das ernst.“",
         "start_quests": [
           "lost_hymnal"
         ],
@@ -1997,6 +1997,9 @@
             "next": "rook",
             "requires_clues": [
               "cell_sigil"
+            ],
+            "hide_if_flags": [
+              "case_03_closed"
             ]
           },
           {
