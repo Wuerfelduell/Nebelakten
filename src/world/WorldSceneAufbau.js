@@ -310,7 +310,7 @@ export class WorldSceneAufbau {
       const v = this.cameras.main.worldView;
       if (!v.contains(it.sprite.x, it.sprite.y - 8)) continue;
       const anim = `${e.key}-action`;
-      if (!this.anims.exists(anim)) this.anims.create({ key: anim, frames: this.anims.generateFrameNumbers(e.key, { start: 0, end: 3 }), frameRate: 5, repeat: 0 });
+      if (!this.anims.exists(anim)) this.anims.create({ key: anim, frames: this.anims.generateFrameNumbers(e.key, { start: 0, end: Math.max(0, this.textures.get(e.key).frameTotal - 2) }), frameRate: 5, repeat: 0 });
       const back = it.sprite.texture.key;
       e.busy = true;
       it.sprite.play(anim);
