@@ -1,0 +1,22 @@
+{
+ "{0} Schaden. +{1} Nerven.": "{0} damage. +{1} nerves.",
+ "{0} Schläge": "{0} blows",
+ "Nächster Rang: {name} ab {0}.": "Next rank: {name} from {0}.",
+ "{0} Ansehen": "{0} reputation",
+ "Misstrauen": "Distrust",
+ "+{0} von ±{1}": "+{0} of ±{1}",
+ "-{0} von ±{1}": "-{0} of ±{1}",
+ "{0} von ±{1}": "{0} of ±{1}",
+ "{name} ist jetzt dein Feind.": "{name} is now your enemy.",
+ "{name} ist jetzt dein Freund.": "{name} is now your friend.",
+ "{name} vertraut dir mehr.": "{name} trusts you more.",
+ "{name} vertraut dir weniger.": "{name} trusts you less.",
+ "Heute feiert Kettlegate.": "Kettlegate is celebrating today.",
+ "Heute feiert Wexmoor.": "Wexmoor is celebrating today.",
+ "Heute feiert Dunscar.": "Dunscar is celebrating today.",
+ "ohne Pfad → ohne Pfad": "no path → no path",
+ "Revier-Merkblatt": "Precinct notice",
+ "Akademie-Abschrift": "Academy transcript",
+ "Eine Motte so groß wie ein Lohnbuch, die Flügel voller Namen in fremder Handschrift. Wo sie entlangfliegt, wird Papier weiß.": "A moth as big as a pay book, its wings full of names in other people's handwriting. Wherever it flies, paper turns white.",
+ "Kurarchiv-Abschrift": "Spa archive transcript"
+}
