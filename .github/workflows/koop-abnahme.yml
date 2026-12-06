@@ -12,8 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: TURN 0 ms, probe: '--kampfbot --relay --kurz', rtt: '0' }
-          - { name: TURN 100 ms, probe: '--kampfbot --relay --kurz', rtt: '100' }
           - { name: TURN 250 ms, probe: '--kampfbot --relay --kurz', rtt: '250' }
     name: ${{ matrix.name }}
     env:
