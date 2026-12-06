@@ -16,7 +16,7 @@ const t = (de, en) => ({ de, en });
 export const ERFOLG_GRUPPEN = [
   { id: 'story', name: t('Geschichte', 'Story') },
   { id: 'sequenzen', name: t('Sequenzen', 'Sequences') },
-  { id: 'pfade', name: t('Pfade', 'Pathways') },
+  { id: 'pfade', name: t('Pfade', 'Paths') },
   { id: 'welt', name: t('Nebenaufgaben und Welt', 'Side tasks and world') },
   { id: 'koop', name: t('Koop', 'Co-op') },
   { id: 'geheim', name: t('Geheim', 'Secret') },
@@ -24,7 +24,7 @@ export const ERFOLG_GRUPPEN = [
 
 const SEQ_NAMEN = {
   8: t('Erster Schluck', 'First Sip'), 7: t('Zweite Stufe', 'Second Step'), 6: t('Dritte Stufe', 'Third Step'), 5: t('Halbe Leiter', 'Halfway Up'),
-  4: t('Halbgott', 'Demigod'), 3: t('Heiliger', 'Saint'), 2: t('Engel', 'Angel'), 1: t('König der Engel', 'King of Angels'),
+  4: t('Halbgott', 'Demigod'), 3: t('Heiliger', 'Saint'), 2: t('Engel', 'Angel'), 1: t('Erzengel', 'Archangel'),
 };
 
 export const ERFOLGE = [
@@ -46,15 +46,15 @@ export const ERFOLGE = [
     id: `erf_sequenz_${n}`, gruppe: 'sequenzen', ...(n <= 4 ? { versteckt: true } : {}), name: SEQ_NAMEN[n],
     text: t(`Erreiche Sequenz ${n}.`, `Reach Sequence ${n}.`), zaehler: { id: `sequenz_${n}`, min: 1 },
   })),
-  { id: 'erf_kreaturform', gruppe: 'sequenzen', versteckt: true, name: t('Abweichende Gestalt', 'Deviant form'), text: t('Nimm zum ersten Mal deine mythische Gestalt an.', 'Take on your mythic form for the first time.'), zaehler: { id: 'kreaturform', min: 1 } },
+  { id: 'erf_kreaturform', gruppe: 'sequenzen', versteckt: true, name: t('Abweichende Gestalt', 'Deviant form'), text: t('Nimm zum ersten Mal deine Pfadgestalt an.', 'Take on your Path Form for the first time.'), zaehler: { id: 'kreaturform', min: 1 } },
 
   // --- Pfade --------------------------------------------------------------------------------------------------
-  { id: 'erf_pfadwechsel', gruppe: 'pfade', versteckt: true, name: t('Über den Zaun', 'Over the Fence'), text: t('Wechsle auf Sequenz 4 zum Nachbarpfad.', 'Switch to the neighbouring pathway at Sequence 4.'), zaehler: { id: 'pfadwechsel', min: 1 } },
-  { id: 'erf_pruefstein', gruppe: 'pfade', versteckt: true, name: t('Gegen den eigenen Stein', 'Against Your Own Stone'), text: t('Besiege den Prüfstein deines Pfads dreimal.', 'Beat your pathway\'s touchstone three times.'), zaehler: { id: 'pruefstein', min: 3 } },
+  { id: 'erf_pfadwechsel', gruppe: 'pfade', versteckt: true, name: t('Über den Zaun', 'Over the Fence'), text: t('Wechsle auf Sequenz 4 zum Nachbarpfad.', 'Switch to the neighbouring path at Sequence 4.'), zaehler: { id: 'pfadwechsel', min: 1 } },
+  { id: 'erf_pruefstein', gruppe: 'pfade', versteckt: true, name: t('Gegen den eigenen Stein', 'Against Your Own Stone'), text: t('Besiege den Prüfstein deines Pfads dreimal.', 'Beat your path\'s touchstone three times.'), zaehler: { id: 'pruefstein', min: 3 } },
   { id: 'erf_glaeubige', gruppe: 'pfade', versteckt: true, name: t('Erste Gemeinde', 'First Congregation'), text: t('Hilf drei Betenden, bis sie an dich glauben.', 'Help three people who pray to you until they believe in you.'), zaehler: { id: 'glaeubige', min: 3 } },
   { id: 'erf_heimkehr', gruppe: 'pfade', versteckt: true, name: t('Mit anderem Gesicht zurück', 'Back With Another Face'), text: t('Kehre als Heiliger nach Kettlegate zurück.', 'Return to Kettlegate as a Saint.'), zaehler: { id: 'heimkehr', min: 1 } },
-  { id: 'erf_drei_pfade', gruppe: 'pfade', name: t('Drei Handschriften', 'Three handwritings'), text: t('Spiele drei verschiedene Pfade, über alle Spielstände hinweg.', 'Play three different pathways, across all save slots.'), zaehler: { id: 'pfade_profil', min: 3 } },
-  { id: 'erf_zehn_pfade', gruppe: 'pfade', versteckt: true, name: t('Zehn Handschriften', 'Ten handwritings'), text: t('Spiele alle zehn Pfade, über alle Spielstände hinweg.', 'Play all ten pathways, across all save slots.'), zaehler: { id: 'pfade_profil', min: 10 } },
+  { id: 'erf_drei_pfade', gruppe: 'pfade', name: t('Drei Handschriften', 'Three handwritings'), text: t('Spiele drei verschiedene Pfade, über alle Spielstände hinweg.', 'Play three different paths, across all save slots.'), zaehler: { id: 'pfade_profil', min: 3 } },
+  { id: 'erf_zehn_pfade', gruppe: 'pfade', versteckt: true, name: t('Zehn Handschriften', 'Ten handwritings'), text: t('Spiele alle zehn Pfade, über alle Spielstände hinweg.', 'Play all ten paths, across all save slots.'), zaehler: { id: 'pfade_profil', min: 10 } },
 
   // --- Nebenaufgaben und Welt ---------------------------------------------------------------------------------
   { id: 'erf_nba_kettlegate', gruppe: 'welt', name: t('Kettlegater Kleinkram', 'Kettlegate Odd Jobs'), text: t('Erledige alle vier Nebenaufgaben in Kettlegate.', 'Finish all four side tasks in Kettlegate.'), zaehler: { id: 'nba_kg', min: 4 } },
@@ -68,7 +68,7 @@ export const ERFOLGE = [
   { id: 'erf_benannte_gegner', gruppe: 'welt', name: t('Zehn bekannte Namen', 'Ten known names'), text: t('Besiege zehn benannte Gegner.', 'Defeat ten named enemies.'), zaehler: { id: 'benannte', min: 10 } },
 
   // --- Zu zweit -----------------------------------------------------------------------------------------------
-  { id: 'erf_koop_pfade', gruppe: 'koop', koop: true, name: t('Zwei Wege mit Begleitung', 'Two paths with company'), text: t('Spielt zu zweit auf zwei verschiedenen Pfaden.', 'Play together on two different pathways.'), zaehler: { id: 'koop_pfade', min: 1 } },
+  { id: 'erf_koop_pfade', gruppe: 'koop', koop: true, name: t('Zwei Wege mit Begleitung', 'Two paths with company'), text: t('Spielt zu zweit auf zwei verschiedenen Pfaden.', 'Play together on two different paths.'), zaehler: { id: 'koop_pfade', min: 1 } },
   { id: 'erf_koop_kapitel_1', gruppe: 'koop', koop: true, name: t('Gemeinsame Akte', 'A Shared File'), text: t('Schließt zu zweit den letzten Fall in Kettlegate.', 'Close the last Kettlegate case together.'), zaehler: { id: 'koop_kapitel_1', min: 1 } },
   { id: 'erf_koop_kapitel_5', gruppe: 'koop', versteckt: true, koop: true, name: t('Gemeinsam bis Briarholt', 'Together to Briarholt'), text: t('Beendet zu zweit das Kapitel in Briarholt.', 'Finish the Briarholt chapter together.'), zaehler: { id: 'koop_kapitel_5', min: 1 } },
   { id: 'erf_koop_varrowmouth', gruppe: 'koop', versteckt: true, koop: true, name: t('Gemeinsam an der Mündung', 'Together at the Mouth'), text: t('Beendet zu zweit das Kapitel in Varrowmouth.', 'Finish the Varrowmouth chapter together.'), zaehler: { id: 'koop_kapitel_7', min: 1 } },
@@ -81,7 +81,7 @@ export const ERFOLGE = [
   { id: 'erf_nebelnacht', gruppe: 'geheim', versteckt: true, name: t('Im dicksten Nebel', 'In the Thickest Fog'), text: t('Gewinne fünf Kämpfe in Nebelnächten.', 'Win five fights during fog nights.'), zaehler: { id: 'nebelkaempfe', min: 5 } },
   // Starlings Bogen (Seb 2026-11-30): die fast unmöglichen Siege gegen Starling, eine Stufe über dir
   { id: 'erf_starling_k1', gruppe: 'geheim', versteckt: true, name: t('Eine Stufe zu hoch', 'One Step Too High'), text: t('Besiege Starling in der Sternwarte, obwohl er schon Halbgott ist.', 'Defeat Starling in the observatory, although he is already a demigod.'), flags: ['starling_k1_sieg'] },
-  { id: 'erf_starling_k3', gruppe: 'geheim', versteckt: true, name: t('Der Fahrschein', 'The Ticket'), text: t('Besiege Starlings mythische Gestalt am Endbahnhof.', 'Defeat Starling\'s mythic form at the end station.'), flags: ['starling_k3_sieg'] },
+  { id: 'erf_starling_k3', gruppe: 'geheim', versteckt: true, name: t('Der Fahrschein', 'The Ticket'), text: t('Besiege Starlings Pfadgestalt am Endbahnhof.', 'Defeat Starling\'s Path Form at the end station.'), flags: ['starling_k3_sieg'] },
 
   // --- Runde 2 (Seb 04.12.2026): 20 weitere Erfolge + „Würdig“. Viele für die EA-Strecke Kapitel 1–3; Story-Enden versteckt.
   { id: 'erf_lueckenlos', gruppe: 'story', name: t('Lückenlose Akte', 'Flawless File'), text: t('Schließe alle neun Fälle in Kettlegate mit dem besten Ende ab.', 'Close all nine Kettlegate cases with the best ending.'), zaehler: { id: 'kg_beste', min: 9 } },

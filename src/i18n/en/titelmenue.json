@@ -1,4 +1,14 @@
 {
+ "Anzeige": "Display",
+ "Bildgröße": "Image size",
+ "Bildgröße:": "Image size:",
+ "Automatisch": "Automatic",
+ "Füllend": "Fill",
+ "Scharf": "Sharp",
+ "Gamepad-Hinweise": "Gamepad prompts",
+ "Gamepad-Hinweise:": "Gamepad prompts:",
+ "Automatisch füllt das Fenster, wenn bei scharfen Pixeln zu viel Fläche frei bleibt.": "Automatic fills the window when sharp scaling leaves too much unused space.",
+ "Automatisch zeigt die Knopfhilfen, sobald ein Gamepad verbunden ist.": "Automatic shows button prompts when a gamepad is connected.",
  "Ein Mystery in Wexmoor": "A Mystery in Wexmoor",
  "Ein Mystery in Dunscar": "A Mystery in Dunscar",
  "Ein Mystery in Calderwick": "A Mystery in Calderwick",
@@ -9,7 +19,7 @@
  "Optionen": "Options",
  "Mitwirkende": "Credits",
  "Alle drei Plätze sind belegt. Wähle einen Platz zum Überschreiben.": "All three slots are taken. Choose a slot to overwrite.",
- "Zwei Ermittler an einem Rechner: Spieler 2 läuft mit, hat eigenes Leben, eigenes Inventar und einen eigenen Pfad. Geld, Ansehen und Fälle teilt ihr.": "Two investigators at one computer: Player 2 walks alongside with their own health, inventory and pathway. You share money, reputation and cases.",
+ "Zwei Ermittler an einem Rechner: Spieler 2 läuft mit, hat eigenes Leben, eigenes Inventar und einen eigenen Pfad. Geld, Ansehen und Fälle teilt ihr.": "Two investigators at one computer: Player 2 walks alongside with their own health, inventory and path. You share money, reputation and cases.",
  "Fortsetzen zu zweit": "Continue Together",
  "Neues Spiel zu zweit": "New Game Together",
  "Spieler 2:": "Player 2:",
@@ -98,7 +108,7 @@
  "Steuerung, Lexikon und Playtest-Notiz": "Controls, lexicon and playtest note",
  "Einstiegstipps": "Starter tips",
  "Einstiegstipps:": "Starter tips:",
- "Kurze Karten, wenn in Kettlegate etwas zum ersten Mal wichtig wird: Hinweise, Verknüpfen, Pfad, Unruhe.": "Short cards when something matters for the first time in Kettlegate: clues, linking, pathway, unrest.",
+ "Kurze Karten, wenn in Kettlegate etwas zum ersten Mal wichtig wird: Hinweise, Verknüpfen, Pfad, Unruhe.": "Short cards when something matters for the first time in Kettlegate: clues, linking, path, unrest.",
  "Licht:": "Lighting:",
  "Laternen, Fenster, Feuer und Zauber leuchten in Dämmerung und Nacht. Sparsam ohne Flackern, Aus schont schwache Handys am meisten.": "Lamps, windows, fires and spells glow at dusk and night. Light skips the flicker, Off is easiest on weak phones."
 }

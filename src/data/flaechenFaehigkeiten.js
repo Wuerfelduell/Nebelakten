@@ -5,7 +5,7 @@
  * - Schaden und Brand jeder Flächenfertigkeit wirken nur zu AOE_DMG_MULT (core/Combat.js), auch gegen einen einzelnen Gegner;
  * - reine Kniffe ohne Schaden (Betäuben, Schwächen, Verlangsamen aller Gegner) kosten 1 Konzentration mehr (`aoe_cost`).
  *
- * Die Liste ist bewusst reine Daten (Fertigkeits-Id → Zusatzwerte), damit auch Gegner (Beyonder mit Pfadfähigkeiten)
+ * Die Liste ist bewusst reine Daten (Fertigkeits-Id → Zusatzwerte), damit auch Gegner (Pfadgänger mit Pfadfähigkeiten)
  * dieselben Fertigkeiten mit derselben Fläche nutzen können: `isAoe(sk)` / `AOE_SKILLS`.
  */
 

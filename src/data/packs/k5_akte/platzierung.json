@@ -805,6 +805,9 @@
   "visible_if": {
    "requires_flags": [
     "bha_akt4_done"
+   ],
+   "hide_if_flags": [
+    "bha_end_schmerzlos"
    ]
   }
  },
@@ -1091,6 +1094,9 @@
   "visible_if": {
    "requires_flags": [
     "bha_orla_gerettet"
+   ],
+   "hide_if_flags": [
+    "bha_end_schmerzlos"
    ]
   }
  },

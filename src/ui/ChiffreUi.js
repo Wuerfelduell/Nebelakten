@@ -52,7 +52,7 @@ export function chiffreHtml(def, c, feedback = '', wer = 1) {
       <button data-act="leave">${esc(T('leave'))} <span class="key">Esc</span></button>
     </div>
     <p class="muted ch-tasten kb-hint">${esc(T('tasten'))}</p>
-    <p class="muted ch-tasten pad-only">${esc(T('pad'))}</p>`;
+    <p class="muted ch-tasten pad-only" data-pad-text data-pp="0">${esc(T('pad'))}</p>`;
 }
 
 /** Zettel öffnen. Schon gelöst: nur noch lesen. wer: Spieler, der ihn aufgehoben hat (Fund landet in seiner Tasche). */

@@ -1,12 +1,13 @@
 /**
- * Kapitel 7, Finale (Seb 2026-12-02, Story-Umbau): Ismay Harrow ist ein verteilter König der Engel (Sequenz 1).
+ * Kapitel 7, Finale (Seb 2026-12-02, Story-Umbau): Ismay Harrow ist ein verteilter Erzengel (Sequenz 1).
  *
  * - Akt V: Wer die Schlusszeile vollständig vorliest, schließt das Register und setzt Ismay wieder zusammen. Die Bezeichnung
- *   wächst Zeile für Zeile bis „Königin der Engel, Sequenz 1“. Sie dankt dir, erkennt Starlings Rest und die Formel in dir
+ *   wächst Zeile für Zeile bis „Erzengel, Sequenz 1“. Sie dankt dir, erkennt Starlings Rest und die Formel in dir
  *   („Du brauchst meine Überreste. Ich brauche deine.“) und gibt dir drei Tage.
  * - Die drei Tage (Tams Lotsenkammer): je Tag zwei Vorbereitungen, man schafft bewusst nicht alles. Stadt schützen
  *   (STADT) oder das Duell vorbereiten (KAMPF, ab zwei davon die Schwachstelle im Duell). Jeder Abend verändert die Stadt.
- * - Das Duell am alten Leuchtfeuer: König gegen König, im Koop gemeinsam. Ebbe und Flut stehen still (keine Gezeitenregel).
+ * - Das Duell gegen Ismay am alten Leuchtfeuer, im Koop gemeinsam. Dort stehen Ebbe und Flut still (keine Gezeitenregel); in der Stadt
+ *   wechselt die Gezeit weiter, damit offene Aufträge erreichbar bleiben (Prüfbericht HT).
  *   Sieg: Ismays Rest und das Ende „Der Letzte von uns“ mit dem Schluss-Twist (der Alte hat kein Ritual gegeben).
  *   Niederlage: echtes Ende „Ismay siegt“, sie nimmt Starlings Rest (keine Wiederholung).
  * - Romanze (Seb 2026-12-02): an jedem der drei Tage ein Treffen mit Ismay, es kostet einen Platz. Sie greift trotzdem an,
@@ -17,7 +18,7 @@
  *   die Epiloge greifen sie auf. Die Stadt-Texte hängen an der einzelnen Handlung (geräumte Schlickgassen bleiben leer),
  *   Tams Vorbereitung aus der Akte zählt als halbe Handlung. Jedes Treffen hat eine Frage mit zwei Antworten (ANTWORT),
  *   im zweiten erzählt Ismay, wie sie die Krone schon einmal abgelegt hat (Hintergrund fürs geheime Ende; es hängt an ROMANZE und der Abwehr-Regel).
- * Grafik: Ismays Gestalt aus Codex FJ (enemy_ismay_koenigin); Schlussbilder (FM) noch mit den alten Varrowmouth-Bildern.
+ * Grafik: Ismays Gestalt aus Codex FJ (enemy_ismay_koenigin); die drei Schlussbilder sind in ENDING_IMAGES ihren Enden zugeordnet.
  * Interne Flags behalten wie das ganze Kapitel die Codex-Namen `k6_*`. Englisch: src/i18n/en/vm_finale.json (VM_FINALE_EN).
  */
 import { freieKachel } from './calderwickStory.js';
@@ -124,8 +125,8 @@ const LESEBEREIT = ['k6_akt5_done', 'k6_pegelherrin_geloest'];
 const GELESEN = [ENTHUELLT, 'k6_done'];
 const lesen = (k, text) => ({ text, sets_flags: [LESEN[k]], clears_flags: Object.values(LESEN).filter((f) => f !== LESEN[k]),
   choices: [{ text: L('Lesen.', 'Read.'), next: 'k6_vorlesen_1' }, { text: L('Das Blatt wieder zudecken.', 'Cover the sheet again.') }] });
-const V4_DANK = L('„Ich schulde dir Dank, also bekommst du ihn: drei Tage. Ich greife dich nicht an, und ich stehle dir nichts. In drei Tagen steht die Flut still. Dann treffen wir uns am alten Leuchtfeuer.“',
-  '“I owe you thanks, so you shall have it: three days. I will not attack you, and I will not steal from you. In three days the tide will stand still. Then we meet at the old lighthouse.”');
+const V4_DANK = L('„Ich schulde dir Dank, also bekommst du ihn: drei Tage. Ich greife dich nicht an, und ich stehle dir nichts. In drei Tagen steht am alten Leuchtfeuer das Wasser still. Dort treffen wir uns.“',
+  '“I owe you thanks, so you shall have it: three days. I will not attack you, and I will not steal from you. In three days the water will stand still at the old lighthouse. That is where we meet.”');
 const V4_TREPPE = L('Sie geht die Treppe hinauf, und das Wasser weicht vor ihr zurück wie vor jemandem, den es kennt.', 'She climbs the stairs, and the water draws back before her like before someone it knows.');
 const V4_TAM = L('Tam wartet oben mit einem Licht. „Drei Tage“, sagt sie. „Komm in meine Kammer. Wir sollten sie nicht verschlafen.“', 'Tam waits above with a light. “Three days,” she says. “Come to my chamber. We should not sleep through them.”');
 /** Ismay spricht Nells Antwort an, bevor sie geht. */
@@ -167,8 +168,8 @@ const VORLESEN_1_JA = L('Du liest. Vor jedem Namen siehst du zu Nell, und sie ni
   'You read. Before each name you look at Nell, and she nods before you say it. The line that stood open for forty years fills with every piece you lay beside it.\n\nIsmay Harrow.\n\nFirst of the Tides.');
 const VORLESEN_3_A = L('Harrow steht auf. Sie ist nicht größer geworden, aber der Keller ist kleiner. „Vierzig Jahre war ich weniger als ein Name“, sagt sie. „Du hast mir meine Krone zurückgegeben.“',
   'Harrow stands up. She has not grown taller, but the cellar has grown smaller. “For forty years I was less than a name,” she says. “You gave me back my crown.”');
-const VORLESEN_3_B = L('Sie sieht dich an, und diesmal sieht sie hinein. Starlings Rest. Die Formel, die der Alte dir gegeben hat. Drei Reste von Königen der Engel. Sie versteht, warum du ihr geholfen hast.\n\n„Du brauchst meine Überreste.“\n\nEine Pause, so lang wie eine Ebbe.\n\n„Ich brauche deine.“',
-  'She looks at you, and this time she looks inside. Starling\'s remnant. The formula the Old One gave you. Three remnants of Kings of Angels. She understands why you helped her.\n\n“You need my remains.”\n\nA pause, as long as an ebb.\n\n“I need yours.”');
+const VORLESEN_3_B = L('Sie sieht dich an, und diesmal sieht sie hinein. Starlings Rest. Die Formel, die der Alte dir gegeben hat. Drei Reste von Erzengeln. Sie versteht, warum du ihr geholfen hast.\n\n„Du brauchst meine Überreste.“\n\nEine Pause, so lang wie eine Ebbe.\n\n„Ich brauche deine.“',
+  'She looks at you, and this time she looks inside. Starling\'s remnant. The formula the Old One gave you. Three remnants of Archangels. She understands why you helped her.\n\n“You need my remains.”\n\nA pause, as long as an ebb.\n\n“I need yours.”');
 
 const VORLESEN = {
   start: 'k6_ende_start',
@@ -196,8 +197,8 @@ const VORLESEN = {
       choices: [{ text: L('Weiterlesen.', 'Read on.'), next: 'k6_vorlesen_2' }],
     },
     k6_vorlesen_2: {
-      text: L('Trägerin des versunkenen Hafens.\n\nKönigin der Engel.\n\nSequenz 1.\n\nDas Register schließt sich mit einem Laut wie eine Tür unter Wasser. In den Fugen bleibt das Wasser stehen.',
-        'Bearer of the Sunken Harbour.\n\nQueen of Angels.\n\nSequence 1.\n\nThe register closes with a sound like a door under water. In the joints the water stands still.'),
+      text: L('Trägerin des versunkenen Hafens.\n\nErzengel.\n\nSequenz 1.\n\nDas Register schließt sich mit einem Laut wie eine Tür unter Wasser. In den Fugen bleibt das Wasser stehen.',
+        'Bearer of the Sunken Harbour.\n\nArchangel.\n\nSequence 1.\n\nThe register closes with a sound like a door under water. In the joints the water stands still.'),
       choices: [{ text: L('Zu Harrow sehen.', 'Look at Harrow.'), next: 'k6_vorlesen_3' }],
     },
     k6_vorlesen_3: {
@@ -229,7 +230,7 @@ const TAG_START = [
   L('Der erste von drei Tagen. Bis zum Abend schaffst du zwei Dinge, nicht mehr. Bereitest du dich auf das Duell vor, oder schützt du die Stadt?',
     'The first of three days. By evening you can manage two things, no more. Do you prepare for the duel, or do you protect the town?'),
   L('Der zweite Tag. Varrowmouth ist nicht mehr ganz Varrowmouth. Zwei Dinge schaffst du heute.', 'The second day. Varrowmouth is no longer quite Varrowmouth. You can manage two things today.'),
-  L('Der letzte Tag. Morgen steht die Flut still. Zwei Dinge noch.', 'The last day. Tomorrow the tide stands still. Two more things.'),
+  L('Der letzte Tag. Morgen steht am alten Leuchtfeuer das Wasser still. Zwei Dinge noch.', 'The last day. Tomorrow the water stands still at the old lighthouse. Two more things.'),
 ];
 /** Storybericht 02.12.: Dass Zeit mit Ismay die Stadt kostet, sagt Tam am ersten Abend einmal. */
 const TAM_ABEND = L('Tam sitzt noch auf dem Steg, als du zurückkommst. „Du warst bei ihr“, sagt sie. „Ich sage nicht, dass du es lassen sollst. Ich sage nur, was es kostet. Jede Stunde am Kai ist eine Gasse, in der keiner geläutet hat. Für beides reichen drei Tage nicht.“',
@@ -261,10 +262,12 @@ function tageDialog() {
   // Treffen: Ismay stellt eine Frage, du antwortest. Die Antwort schaltet nichts frei; die dritte zitiert das Duell, die ersten beiden der Epilog (TREFFEN_NACHKLANG).
   TREFFEN.forEach(([, text, antworten], i) => {
     const id = `treffen${i + 1}`;
-    nodes[`k6_v_${id}`] = { text, texte: [{ requires_flags: ['koop_aktiv'], text: LJ(TREFFEN_KOOP, text) }], sets_flags: [vflag(id), ...(i === 2 ? [ROMANZE] : [])],
+    // Prüfbericht HT: Treffen und Romanze zählen erst mit der Antwort. Die Effekte eines Knotens gelten schon beim Anzeigen;
+    // wer vor der Antwort speichert und lädt, bekommt die Frage so noch einmal statt eines verlorenen Treffens.
+    nodes[`k6_v_${id}`] = { text, texte: [{ requires_flags: ['koop_aktiv'], text: LJ(TREFFEN_KOOP, text) }],
       choices: antworten.map(([wahlText], k) => ({ text: wahlText, next: `k6_v_${id}_${'ab'[k]}` })) };
     antworten.forEach(([, antwort], k) => {
-      nodes[`k6_v_${id}_${'ab'[k]}`] = { text: antwort, sets_flags: [ANTWORT(i + 1, 'ab'[k])], clears_flags: [ANTWORT(i + 1, 'ba'[k])], choices: weiter };
+      nodes[`k6_v_${id}_${'ab'[k]}`] = { text: antwort, sets_flags: [vflag(id), ...(i === 2 ? [ROMANZE] : []), ANTWORT(i + 1, 'ab'[k])], clears_flags: [ANTWORT(i + 1, 'ba'[k])], choices: weiter };
     });
   });
   TAGE.forEach((f, i) => { nodes[`k6_tag${i + 1}_ende`] = { text: TAG_ENDE[i], sets_flags: [f], choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }] }; });
@@ -348,7 +351,7 @@ const schlag = (name, damage, hits, extra = {}) => ({ name, damage, hits, ...ext
 function ismayKampf(base) {
   const { gezeit: _g, flut_text: _f, begleiter: _b, ...rest } = base;
   return {
-    ...rest, id: ISMAY, name: L('Ismay Harrow, Königin der Engel', 'Ismay Harrow, Queen of Angels'), sheet: 'enemy_ismay_koenigin', // Codex FJ
+    ...rest, id: ISMAY, name: L('Ismay Harrow, Erzengel', 'Ismay Harrow, Archangel'), sheet: 'enemy_ismay_koenigin', // Codex FJ
     fleeable: false, tier_seq: 1, min_seq: 2,
     intro: L('Dann ist sie keine kleine Frau mehr. Sie ist die Flut, die vierzig Jahre gewartet hat, mit einer Krone aus Wrackholz. Hinter ihr steht das Meer auf.',
       'Then she is no longer a small woman. She is the tide that waited forty years, with a crown of wreck timber. Behind her the sea stands up.'),
@@ -453,7 +456,7 @@ function epiloge() {
     ep('koenig_reste', S, [S], L('Zwei Reste', 'Two remnants'), L('Starlings Rest und Ismays Rest liegen nebeneinander in deinem Gepäck. Sie berühren sich nicht. Der dritte fehlt, und das Ritual auch. Unter dem Fels, hat sie gesagt.', 'Starling\'s remnant and Ismay\'s remnant lie side by side in your pack. They do not touch. The third is missing, and so is the ritual. Beneath the rock, she said.')),
     ep('koenig_behaelter', S, [S, vflag('behaelter')], L('Das Gefäß', 'The vessel'), L('Ismays Rest liegt im Gefäß aus Bleiglas, und nichts davon ist ins Meer zurückgelaufen. Es ist voll bis zum Rand.', 'Ismay\'s remnant lies in the vessel of lead glass, and none of it has run back into the sea. It is full to the brim.')),
     ep('koenig_ohne_behaelter', S, [S], L('Was ins Meer lief', 'What ran into the sea'), L('Ohne Gefäß ist ein Teil von Ismays Rest zurück ins Meer gelaufen, bevor du ihn halten konntest. Was bleibt, reicht. Aber es ist weniger, als sie war.', 'Without a vessel, part of Ismay\'s remnant ran back into the sea before you could hold it. What remains is enough. But it is less than she was.'), [vflag('behaelter')]),
-    ep('koenig_riss', S, [S, vflag('starling')], L('Der Riss', 'The crack'), L('Starlings Rest hat einen Riss, seit du ihn geöffnet hast. Manchmal leuchtet es darin, kalt, wie in seiner Sternwarte. Je ferner ein Rest deinem eigenen Pfad ist, desto eher bricht das Ritual. Ein Riss macht es nicht leichter.', 'Starling\'s remnant has had a crack since you opened it. Sometimes something glows inside it, cold, as in his observatory. The farther a remnant lies from your own pathway, the likelier the ritual breaks. A crack does not make it easier.')),
+    ep('koenig_riss', S, [S, vflag('starling')], L('Der Riss', 'The crack'), L('Starlings Rest hat einen Riss, seit du ihn geöffnet hast. Manchmal leuchtet es darin, kalt, wie in seiner Sternwarte. Je ferner ein Rest deinem eigenen Pfad ist, desto eher bricht das Ritual. Ein Riss macht es nicht leichter.', 'Starling\'s remnant has had a crack since you opened it. Sometimes something glows inside it, cold, as in his observatory. The farther a remnant lies from your own path, the likelier the ritual breaks. A crack does not make it easier.')),
     ep('koenig_wracks', S, [S, vflag('wracks')], L('Namen am Bug', 'Names on the bow'), L('Die Wracks tragen ihre Namen wieder. Dessa Orren schenkt im Kielraum jedem einen aus, der einen davon vorlesen kann.', 'The wrecks bear their names again. In the keel room Dessa Orren pours a drink for anyone who can read one of them aloud.')),
     ep('koenig_koop', S, [S, 'koop_aktiv'], L('Zwei Hände', 'Two hands'), L('Ihr habt sie zu zweit gestellt, wie sie euch allein gegenüberstand. Ein Rest, zwei, die ihn tragen wollen. Darüber werdet ihr noch reden müssen.', 'The two of you faced her together, as she faced you alone. One remnant, two who want to carry it. You will have to talk about that.')),
   );
@@ -484,8 +487,8 @@ function epiloge() {
 
 export const REST_ISMAY = {
   rest_koenig_ismay: { name: L('Ismays Rest', 'Ismay\'s Remnant'), kind: 'key', weight: 1,
-    desc: L('Der Rest einer Königin der Engel, kalt und schwer wie eine Flut, die stillsteht. Eine der drei Hauptzutaten für Sequenz 0. Reste fremder Pfade tragen auch, aber je ferner ihr Pfad deinem ist, desto eher bricht das Ritual.',
-      'The remnant of a Queen of Angels, cold and heavy like a tide standing still. One of the three main ingredients for Sequence 0. Remnants of other pathways will bear it too, but the farther their pathway from yours, the likelier the ritual breaks.') },
+    desc: L('Der Rest eines Erzengels, kalt und schwer wie eine Flut, die stillsteht. Eine der drei Hauptzutaten für Sequenz 0. Reste fremder Pfade tragen auch, aber je ferner ihr Pfad deinem ist, desto eher bricht das Ritual.',
+      'The remnant of an Archangel, cold and heavy like a tide standing still. One of the three main ingredients for Sequence 0. Remnants of other paths will bear it too, but the farther their path from yours, the likelier the ritual breaks.') },
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -505,7 +508,7 @@ const TAM_GRUSS = [
     'Tam is mending a net and does not look up. “I pulled you out of the water. I only do that once per person. Remember that.”')],
   [[ENDE_WUERDIG], L('Tam stellt einen zweiten Becher auf den Pfahl. „Du bist zurückgekommen ohne eine einzige Abwehrwunde. Ich frag nicht. Ich koch nur Tee.“',
     'Tam sets a second mug on the post. “You came back without a single defensive wound. I am not asking. I am just making tea.”')],
-  [[ENTHUELLT, TAGE[2]], L('Tam sieht zum alten Leuchtfeuer hinüber. „Die Flut steht still. Sie wartet auf dich.“', 'Tam looks across at the old lighthouse. “The tide stands still. She is waiting for you.”')],
+  [[ENTHUELLT, TAGE[2]], L('Tam sieht zum alten Leuchtfeuer hinüber. „Draußen am Leuchtfeuer steht das Wasser still. Hier unten kommt und geht es weiter, als wüsste es nichts davon. Sie wartet auf dich.“', 'Tam looks across at the old lighthouse. “Out at the lighthouse the water stands still. Down here it keeps coming and going as if it knew nothing. She is waiting for you.”')],
   [[ENTHUELLT], L('Tam sieht zum alten Leuchtfeuer hinüber. „Drei Tage. Die Kammer ist offen. Verschlaf sie nicht.“', 'Tam looks across at the old lighthouse. “Three days. The chamber is open. Do not sleep through them.”')],
 ];
 const TAM_KOJE = [L('Was wird aus der Koje?', 'What about the berth?'),

@@ -9,7 +9,7 @@
  * - Aufnahme wie in Wexmoor über Bürgen: Die Türsteherin am Quittungsmarkt lässt ein, wer einen der Calderwicker
  *   Bürgen (data/zweiterAufstieg.js BUERGEN) auf seiner Seite hat (dieselben Bedingungen wie für die Unterschrift).
  * - Treffen im üblichen 5-Minuten-Takt (rules.interval_min), die beiden Runden wechseln sich ab.
- * - Beyonder-Reste lassen sich hier wie überall im Zirkel als eigenes Los versteigern (core/Auction.js ownOfferables).
+ * - Pfadgänger-Reste lassen sich hier wie überall im Zirkel als eigenes Los versteigern (core/Auction.js ownOfferables).
  */
 import { BUERGEN, BUERGEN_FLAGS } from './zweiterAufstieg.js';
 
@@ -120,7 +120,7 @@ export const CW_ZIRKEL = {
       cwz_waffenwart: 'Hedda Kling prüft eine Schneide mit dem Daumen. „Was in den Läden hängt, ist für Leute, die nicht fallen. Hier liegt, was oben getragen wurde.“',
       cwz_schneiderin: 'Vera Saum zieht einen Faden aus einem verkohlten Ärmel. „Jeder Mantel hier hat schon einmal gebrannt. Darum hält er.“',
       cwz_kesselflicker: 'Bruno Ruß klopft auf einen Helm, bis er klingt. „Oben war das Rüstung. Hier unten ist es Lebensversicherung.“',
-      cwz_letternfrau: 'Ilse Zeile lässt eine Kette durch die Finger laufen. „Bring mir, was die Beyonder fallen lassen, wenn sie fallen. Ich kenne Leute, die dafür zahlen.“',
+      cwz_letternfrau: 'Ilse Zeile lässt eine Kette durch die Finger laufen. „Bring mir, was die Pfadgänger fallen lassen, wenn sie fallen. Ich kenne Leute, die dafür zahlen.“',
     },
     members: [
       { id: 'cwz_bleisetzer', offers: [L('cwz_setzerbeil', 36000, 0.45), L('cwz_verbranntes_zepter', 75000, 0.08, EINMAL)] },
@@ -146,7 +146,7 @@ export const CW_ZIRKEL = {
       cwz_pfandmeister: 'Ambros Kerb legt einen Pfandschein nach dem anderen auf den Tisch. „Alles hier hat jemand verpfändet, der nicht wiederkam. Ausgelöst wird gegen Gebot.“',
       cwz_schaetzerin: 'Liesl Lupe hält ein Artefakt gegen das Licht. „Stark. Und es nimmt sich, was es gibt. Das ist bei allem so, was von oben fällt.“',
       cwz_kassenwart: 'Emil Groschen blättert im Pfandbuch. „Wer einen Rest mitbringt, bekommt hier einen fairen Preis. Fairer als draußen jedenfalls.“',
-      cwz_sammlerin: 'Margit Asch streicht über eine angesengte Feder. „Ich sammle, was den Sturz überstanden hat. Und ich kaufe, was Beyonder zurücklassen.“',
+      cwz_sammlerin: 'Margit Asch streicht über eine angesengte Feder. „Ich sammle, was den Sturz überstanden hat. Und ich kaufe, was Pfadgänger zurücklassen.“',
       cwz_aschehaendler: 'Ferdinand Glut riecht an einem Siegel. „Riecht nach oben. Das zahlt sich aus.“',
     },
     members: [
@@ -184,7 +184,7 @@ function tuerDialog(content) {
         { text: 'Wer könnte denn für mich bürgen?', next: 'wer', hide_if_flags: [CWZ_FLAG] },
         { text: 'Wann trefft ihr euch?', next: 'regel' },
         { text: 'Auf Wiedersehen.' }] },
-    ok: { text: 'Lene nickt langsam. „Wenn das so ist. Der Bleisatz handelt Waffen und Rüstungen, die Pfandrunde Artefakte. Und beide kaufen, was gefallene Beyonder zurücklassen. Die Treffpunkte stehen ab jetzt auf deiner Stadtkarte.“',
+    ok: { text: 'Lene nickt langsam. „Wenn das so ist. Der Bleisatz handelt Waffen und Rüstungen, die Pfandrunde Artefakte. Und beide kaufen, was gefallene Pfadgänger zurücklassen. Die Treffpunkte stehen ab jetzt auf deiner Stadtkarte.“',
       sets_flags: [CWZ_FLAG], choices: [{ text: 'Danke.' }] },
     wer: { text: '„Die Leute, die hier schon länger fallen: der Aufzugswärter, der Rohrpostbote, der Laternenwart und die anderen. Hilf ihnen, dann helfen sie dir. Ein Wort von einem genügt.“', choices: [{ text: 'Verstanden.', next: 'start' }] },
     regel: { text: REGEL, choices: [{ text: 'Gut.', next: 'start' }] },

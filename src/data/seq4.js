@@ -21,7 +21,7 @@ export const HG_NAMES = {
 const HG_DESC = {
   laterne: 'Sechs Laternen in einem Monstergebiet, eine Nacht lang gegen fünfzehn Wesen gehalten, die nur das Licht töten kann. Am Ende steht der Wächter zwischen drei brennenden Flammen, und du rufst den Sonnenaufgang.',
   faden: 'Fünf Fäden an fünf Wesen aus fünf Gebieten. Im Schlaf ziehst du sie zusammen und stehst ihnen allen zugleich gegenüber, dann dem Wächter. Im Traum heilt nichts.',
-  maske: 'Ohne Pfad, ohne Gabe, im Gesicht eines gewöhnlichen Menschen: einen Beyonder der Sequenz 5 oder höher besiegen und verschonen, danach den Wächter, noch immer als niemand.',
+  maske: 'Ohne Pfad, ohne Gabe, im Gesicht eines gewöhnlichen Menschen: einen Pfadgänger der Sequenz 5 oder höher besiegen und verschonen, danach den Wächter, noch immer als niemand.',
   echo: 'Taub. Drei Kämpfe und der Wächter, ohne Ringe, ohne Warnklang. Nur das Auge sagt dir, wann der Schlag kommt.',
   kessel: 'Fünf neue Essenzen, im Ritual gebraut und nacheinander getrunken. Dann der Wächter, und Schaden richtet nur an, was aus einer Flasche kommt.',
   eisen: 'Fünf Artefakte und doppelte Last auf einem Körper ohne Rüstung. Der Wächter kommt zu dir. Fünf Runden lang darfst du ihn nicht fällen und nie ausweichen.',

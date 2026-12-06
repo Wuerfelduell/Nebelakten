@@ -57,6 +57,19 @@ function textPruefen(ctx, wo, text, { leerOk = false } = {}) {
 
 /** Kampf mit echter Kampflogik (wie tools/vm/durchspiel.mjs): beste Fertigkeit, Heilung unter 50 %, geübte Abwehr. */
 export function kaempfe(s, enc, seed = 1) {
+  // Balancebericht HU (06.12.2026): Wer im Spiel Seq 4+ ist, nimmt vor Bossen und Schwellengegnern die Gestalt an. Ohne sie
+  // unterschätzte der Bot die Spieler (Laterne am Register 0/4 → mit Gestalt 4/4) und stieg unnötig per Notaufstieg auf.
+  const e = s.content.encounters[enc];
+  const gestalt = [];
+  if (e?.boss || e?.min_seq) {
+    for (const p of s.hasP2?.() ? [1, 2] : [1]) s.withPlayer(p, () => { if (s.formUnlocked?.() && !s.pathway.form && s.toggleForm().active) gestalt.push(p); }, { quiet: true });
+  }
+  try { return kaempfeNow(s, enc, seed); } finally {
+    for (const p of gestalt) s.withPlayer(p, () => { if (s.pathway?.form) s.endForm(); }, { quiet: true });
+  }
+}
+
+function kaempfeNow(s, enc, seed) {
   const c = new Combat(s, enc);
   c.rng = seeded(seed);
   let n = 0, k = 0;
@@ -101,11 +114,19 @@ export function kaempfe(s, enc, seed = 1) {
 }
 
 /** Bester Waffengegenstand, den es im Spiel gibt, gemessen am Angriff – der Bot hat sonst kein Geld- und Einkaufsverhalten. */
+// Balancebericht HU (06.12.2026): Zirkelwaffen haben keinen Listenpreis und zählten als gratis (Salzharpune: 560 im Zirkel).
+// Jetzt gilt der günstigste Angebotspreis auf einem Treffen; Waffen ganz ohne bekannte Quelle zählen nicht als Kauf.
+function zirkelPreis(s, id) {
+  let min = Infinity;
+  const such = (o) => { if (Array.isArray(o)) o.forEach(such); else if (o && typeof o === 'object') { if (o.item === id && o.price > 0) min = Math.min(min, o.price); Object.values(o).forEach(such); } };
+  such(s.content.gatherings);
+  return min;
+}
 function besteWaffe(s, maxPreis) {
   let best = null;
   for (const [id, it] of Object.entries(s.content.items)) {
     if ((it.kind ?? it.type) !== 'weapon' || !(it.atk > 0)) continue;
-    const preis = it.price ?? it.value ?? 0;
+    const preis = it.price ?? it.value ?? zirkelPreis(s, id);
     if (preis > maxPreis) continue;
     if (!best || it.atk > s.content.items[best].atk) best = id;
   }
@@ -127,7 +148,7 @@ function ruesten(s, ctx) {
 
 /**
  * Bot-Zustand für einen Lauf. Optionen:
- *  seed: Startwert für Entscheidungen und Kampfzufall; pfad/pfad2: Pfad, den der Bot wählt, sobald er Beyonder wird;
+ *  seed: Startwert für Entscheidungen und Kampfzufall; pfad/pfad2: Pfad, den der Bot wählt, sobald er Pfadgänger wird;
  *  bis: Ziel-Flag; log: Funktion für Fortschrittszeilen; onSchritt(ctx): Haken nach jeder Runde (Browser: Karte zeigen, Fehler sammeln).
  */
 export function neuerBot(s, { seed = 1, pfad = 'eisen', pfad2 = null, bis = 'kapitel7_done', log = null, onKarte = null, onDialog = null, maxRunden = 4000 } = {}) {
@@ -387,7 +408,7 @@ function schluesse(ctx) {
 const SEQ_GRENZE = [7, 5, 4, 3, 3, 2, 2];
 const seqGrenze = (s) => SEQ_GRENZE[Math.max(0, KAPITEL.findIndex((k) => !s.flags.has(k.flag)))] ?? 2;
 
-/** Beyonder werden (erster Trank) oder eine Sequenz höher, beide Spieler. */
+/** Pfadgänger werden (erster Trank) oder eine Sequenz höher, beide Spieler. */
 function aufsteigen(ctx) {
   const s = ctx.s;
   const ziel = s.pathway ? s.pathway.seq - 1 : 9;

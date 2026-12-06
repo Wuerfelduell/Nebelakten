@@ -9,6 +9,9 @@ import { formStageKeys } from '../core/Pathways.js';
 import { worldSound } from '../core/sounds.js';
 import { TILE } from './textures.js';
 
+/** Codex HI: so lange (ms) steht die Figur auf dem Stand-Frame, bevor die Stand-Animation beginnt. */
+export const IDLE_DELAY = 1200;
+
 /** Teil von WorldScene: die Methoden landen per mixin() auf WorldScene.prototype (siehe WorldScene.js). */
 export class WorldSceneSpieler {
   /** Alle Spielerfiguren auf der Karte. */
@@ -69,7 +72,7 @@ export class WorldSceneSpieler {
     this.input.keyboard.on('keydown', (e) => {
       if (e.code === 'NumpadAdd' && !e.repeat && (this.p2 || this.splitRole === 2)) { this.pending2 = 'gearset'; return; } // Spieler 2: Ausrüstungs-Set wechseln
       if (e.code === 'Numpad0' && !e.repeat && (this.p2 || this.splitRole === 2)) { this.pending2 = 'vision'; return; } // Seb: Ziffernblock 0 = Geistsicht von Spieler 2
-      if ((e.code === 'Digit0' || e.code === 'NumpadDecimal') && !e.repeat) { // Seb: mythische Gestalt (Taste 0, Spieler 2 Ziffernblock-Komma)
+      if ((e.code === 'Digit0' || e.code === 'NumpadDecimal') && !e.repeat) { // Seb: Pfadgestalt (Taste 0, Spieler 2 Ziffernblock-Komma)
         if (e.code === 'NumpadDecimal' && (this.p2 || this.splitRole === 2)) this.pending2 = 'talent:form'; else this.pending = 'talent:form';
         return;
       }
@@ -100,6 +103,23 @@ export class WorldSceneSpieler {
       else if (idx === 4 || idx === 5) this.ui.moveTalentSel(who, idx === 4 ? -1 : 1); // LB/RB
       else if (idx === 8) this[slot] = 'gearset'; // Select/Back: Ausrüstungs-Set wechseln
     });
+  }
+
+  /**
+   * Figur steht: erst das Stand-Frame des Laufblatts, nach IDLE_DELAY ms die Stand-Animation (Codex HI), falls es für das Blatt eine gibt.
+   * Ohne Idle-Blatt (Gestalt, Schatten, Zivilist) bleibt es wie bisher beim Stand-Frame.
+   */
+  standStill(spr, key, facing, n) {
+    const slot = `standSince${n}`;
+    const idle = `${key}-idle-${facing}`;
+    if (this[slot] == null) this[slot] = this.time.now;
+    if (this.time.now - this[slot] >= IDLE_DELAY && this.anims.exists(idle)) {
+      if (spr.anims.currentAnim?.key !== idle || !spr.anims.isPlaying) spr.anims.play(idle);
+      return;
+    }
+    spr.anims.stop();
+    const frame = DIRS.indexOf(facing) * 4;
+    if (spr.texture.key !== key) spr.setTexture(key, frame); else spr.setFrame(frame);
   }
 
   /** Sheet der Spielerfigur: getragene Verkleidung (falls ihr Sheet geladen ist), sonst der Mantel. */
@@ -167,10 +187,8 @@ export class WorldSceneSpieler {
       this.facing = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up';
       this.player.anims.play(`${this.playerKey}-walk-${this.facing}`, true);
       this.stepSound(this.game.loop.delta);
-    } else {
-      this.player.anims.stop();
-      this.player.setFrame(DIRS.indexOf(this.facing) * 4);
-    }
+      this.standSince1 = null;
+    } else this.standStill(this.player, this.playerKey, this.facing, 1);
     this.player.setDepth(100 + this.player.y);
     if (this.formAura?.follow) this.formAura.setPosition(this.formAura.follow.x, this.formAura.follow.y + 1).setDepth(this.formAura.follow.depth - 1);
     this.gearOverlay?.sync();

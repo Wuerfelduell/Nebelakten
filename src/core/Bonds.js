@@ -1,4 +1,4 @@
-// Einzelgänger (Kapitel 2, Daten in wexmoor.json → loners): Beyonder ohne Zirkel, jeder mit eigenem Pfad und eigener Sequenz.
+// Einzelgänger (Kapitel 2, Daten in wexmoor.json → loners): Pfadgänger ohne Zirkel, jeder mit eigenem Pfad und eigener Sequenz.
 // Man kann sich mit ihnen anfreunden oder sie sich zum Feind machen. Die Beziehung ist eine Zahl (bond):
 // - Effekt `bond: { ez_x: +1 }` in Dialogen, Bedingungen `requires_bond: { ez_x: 2 }` (mindestens) und `requires_bond_max` (höchstens).
 // - Ab `friend_at` ist man befreundet (Flag <id>_freund), ab `foe_at` verfeindet (Flag <id>_feind). Danach ändert sich nichts mehr.

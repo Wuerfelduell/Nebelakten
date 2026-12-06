@@ -13,7 +13,7 @@ function endeVon(state, fall) {
 function stadtTafel(state, key, fall) {
   const t = ABSPANN_TAFELN[key];
   const id = fall ? endeVon(state, fall) : null;
-  const zumEnde = t.text[id] ?? (t.grund ? null : t.text._);
+  const zumEnde = (id && state.hasP2?.() ? t.text[`${id}__koop`] : null) ?? t.text[id] ?? (t.grund ? null : t.text._); // Koop-Lesart, falls vorhanden
   const grund = (t.grund_wenn ?? []).find(([f]) => state.flags?.has(f))?.[1] ?? t.grund; // je Ausgang (z. B. Dunscar: getragen oder nachgestiegen)
   const teile = [grund, zumEnde, t.schluss].filter(Boolean).map(de);
   if (!teile.length) return null;

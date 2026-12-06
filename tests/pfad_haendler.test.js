@@ -1,4 +1,4 @@
-// Pfad-Beyonder in Wexmoor (Seb, 2026-11-12): Zu jedem Pfad ein Einzelgänger, der bei den Kernzutaten für Sequenz 5
+// Pfadgänger in Wexmoor (Seb, 2026-11-12): Zu jedem Pfad ein Einzelgänger, der bei den Kernzutaten für Sequenz 5
 // und 4 hilft (Wucher, Gefallen, Aufgabe oder Hinweis). Formeln geben sie nie her; die Halbgott-Formel gibt es nur auf
 // geheimen Treffen oder mit 0,5 % bei Elite-Gegnern. Die Einzelgänger laufen je Tageszeit durch zwei bis drei Viertel.
 import { test } from 'node:test';
@@ -39,7 +39,7 @@ function finish(s, id, outcome = 'won') {
   return { c, r: c.finish() };
 }
 
-test('Jeder der zehn Pfade hat in Wexmoor einen Beyonder mit Figur, Laufplan, Dialog, Kampf und zwei Angeboten (5 und 4)', () => {
+test('Jeder der zehn Pfade hat in Wexmoor einen Pfadgänger mit Figur, Laufplan, Dialog, Kampf und zwei Angeboten (5 und 4)', () => {
   const byPath = {};
   for (const [id, l] of Object.entries(content.loners.list)) if (l.map.startsWith('wx_')) byPath[l.pathway] = id;
   assert.deepEqual(Object.keys(byPath).sort(), [...PATHS].sort());

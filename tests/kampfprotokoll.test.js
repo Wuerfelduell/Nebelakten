@@ -37,7 +37,7 @@ test('Kampfprotokoll: Übungskämpfe und Sofortsiege ohne Kampf landen nicht im 
   const { s, out } = mitProtokoll();
   fight(s, 'sparring');
   assert.equal(out.length, 0);
-  const c = new Combat(s, 'ash_warden'); // wie der Zusammenbruch vor der mythischen Gestalt
+  const c = new Combat(s, 'ash_warden'); // wie der Zusammenbruch vor der Pfadgestalt
   c.outcome = 'won';
   c.finish();
   assert.equal(out.length, 0);

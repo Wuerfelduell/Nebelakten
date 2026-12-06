@@ -1,6 +1,6 @@
 import { RIVALEN2_EIGEN } from './rivalenBlaetter.js';
 /**
- * Rivale auf dem eigenen Pfad (Seb 2026-11-26, Brainstorming): ab Wexmoor geht ein zweiter Beyonder denselben Pfad.
+ * Rivale auf dem eigenen Pfad (Seb 2026-11-26, Brainstorming): ab Wexmoor geht ein zweiter Pfadgänger denselben Pfad.
  *
  * - Je Pfad ein fester Rivale (RIVALEN). Im Koop hat jeder Spieler den Rivalen seines Pfades (gleicher Pfad: derselbe).
  * - Er steigt parallel auf (core/Rivale.js): holt jeden Spieltag eine Sequenz auf, ist er gleichauf, zieht er manchmal
@@ -8,7 +8,7 @@ import { RIVALEN2_EIGEN } from './rivalenBlaetter.js';
  * - Er kauft Zutaten deines nächsten Tranks weg: auf dem Markt (je Spieltag) und auf geheimen Treffen (je Treffen).
  * - Er taucht in den Straßen und auf den Treffen auf: Kämpfen, Bestehlen, Bündnis anbieten (ab zwei Siegen) oder gehen.
  * - Manchmal steht er schon in deinem Ritualkreis: wer heute trinken will, muss ihn hinauswerfen.
- * - Seine Kämpfe: Gegner `rivale_<pfad>_<seq>` (machBeyonder, Pfad-Fertigkeiten), Beute mit Beyonder-Rest (RIVALE_REGELN.rest).
+ * - Seine Kämpfe: Gegner `rivale_<pfad>_<seq>` (machBeyonder, Pfad-Fertigkeiten), Beute mit Pfadgänger-Rest (RIVALE_REGELN.rest).
  */
 import { machBeyonder } from './gegnerBeyonder.js';
 import { restId } from './beyonderRest.js';
@@ -38,14 +38,14 @@ export const RIVALE_REGELN = {
   begegnung_treffen: 0.5, // auf dem Ort eines geheimen Treffens
   ruhe_tage: 1, // nach einer Niederlage hält er sich so viele Spieltage (dazu der laufende) zurück
   buendnis_siege: 2, // so oft muss man ihn geschlagen haben, bevor er ein Bündnis annimmt
-  rest: 0.3, // Chance auf seinen Beyonder-Rest
+  rest: 0.3, // Chance auf seinen Pfadgänger-Rest
   wache: 0.5, // Bündnis: Kosten des Rituals (Nerven, Unruhe) mit dem Rivalen als Wache am Kreis
   verrat: 0.15, // Bündnis: je Spieltag, an dem er dir eine Sequenz voraus ist, verrät er dich (Siege zählen wieder von vorn)
-  jagd_hp: 1.2, // Gemeinsame Jagd (1× je Tag als Verbündeter): fremder Beyonder, so stark wie ein Rivale × das
+  jagd_hp: 1.2, // Gemeinsame Jagd (1× je Tag als Verbündeter): fremder Pfadgänger, so stark wie ein Rivale × das
   jagd_geld: 3, // Beute der Jagd: Geld × das (gegenüber einem Rivalen)
   jagd_essenz: 0.6, // Chance auf Geisteressenz
   gefolge: { 4: 1, 3: 2, 2: 2, 1: 2 }, // Etappe 3: ab Sequenz 4 kommt der Rivale mit Gefolge (Begleiter im Kampf)
-  gestalt: 1.35, // ab Sequenz 4: mythische Gestalt bei halben Leben, Angriffe × das
+  gestalt: 1.35, // ab Sequenz 4: Pfadgestalt bei halben Leben, Angriffe × das
   hass_kaempfe: 3, // so viele Kämpfe (Siege + Niederlagen) als Feind ab Sequenz 4: Er will deinen Aufstieg verhindern
   ritual_hass: 0.6, // dann steht er so oft im Ritualkreis, egal wie weit er ist
   hass_unruhe: 15, // verlorener Kampf im Kreis: verdorbenes Ritual, Unruhe +
@@ -87,15 +87,15 @@ export const rivaleName = (pid, nr = 1) => (nr === 2 ? RIVALEN[pid]?.name2 : RIV
  */
 export const RIVALE_TEXTE = {
   erste: ['Ein fremdes Gesicht, das du trotzdem kennst: {name} geht denselben Pfad wie du. Seit Wexmoor kauft jemand die Zutaten weg, bevor du kommst. Jetzt weißt du, wer.',
-    'A stranger\'s face you somehow know: {name} walks the same pathway as you. Since Wexmoor someone has been buying up the ingredients before you arrive. Now you know who.'],
+    'A stranger\'s face you somehow know: {name} walks the same path as you. Since Wexmoor someone has been buying up the ingredients before you arrive. Now you know who.'],
   voraus: ['{name} steht dir im Weg, eine Sequenz weiter als du. Das Lächeln sagt: Ich war zuerst da.',
     '{name} stands in your way, one Sequence ahead of you. The smile says: I got here first.'],
   gleich: ['{name} lehnt an einer Hauswand und hat dich längst gesehen. Derselbe Pfad, dieselbe Sequenz. Einer von euch wird zuerst trinken.',
-    '{name} leans against a wall and spotted you long ago. Same pathway, same Sequence. One of you will drink first.'],
+    '{name} leans against a wall and spotted you long ago. Same path, same Sequence. One of you will drink first.'],
   hinter: ['{name} folgt dir seit Tagen, einen Schritt hinter dir auf deinem Pfad, und mit jedem Tag näher.',
-    '{name} has been following you for days, one step behind you on your pathway, and closer every day.'],
+    '{name} has been following you for days, one step behind you on your path, and closer every day.'],
   treffen: ['Auf dem Treffen sitzt {name} schon in der ersten Reihe und bietet auf alles, was nach deinem Pfad riecht.',
-    'At the gathering {name} already sits in the front row, bidding on everything that smells of your pathway.'],
+    'At the gathering {name} already sits in the front row, bidding on everything that smells of your path.'],
   verbuendet: ['{name} nickt dir zu. Seit eurem Bündnis legt {name} zurück, was dir fehlt, statt es dir wegzukaufen.',
     '{name} nods to you. Since your alliance, {name} sets aside what you need instead of buying it out from under you.'],
   geschlagen: ['{name} sieht dich und wechselt die Straßenseite. Die letzte Niederlage sitzt noch.',
@@ -125,7 +125,7 @@ export const RIVALE_TEXTE = {
   flucht: ['Du lässt {name} stehen. Das Lachen hörst du noch zwei Straßen weiter.',
     'You leave {name} standing. You can still hear the laughter two streets away.'],
   ritual: ['Als du den Kreis ziehst, steht schon jemand darin: {name}, auf deinem Pfad und schneller als du. „Such dir einen anderen Abend.“ Wer heute trinken will, muss {name} aus dem Kreis werfen.',
-    'As you draw the circle, someone is already standing in it: {name}, on your pathway and faster than you. "Find yourself another evening." If you want to drink today, you have to throw {name} out of the circle.'],
+    'As you draw the circle, someone is already standing in it: {name}, on your path and faster than you. "Find yourself another evening." If you want to drink today, you have to throw {name} out of the circle.'],
   ritual_besetzt: ['{name} hält deinen Ritualkreis heute besetzt. Versuch es morgen wieder.',
     '{name} is occupying your ritual circle today. Try again tomorrow.'],
   ritual_frei: ['{name} hinkt aus dem Kreis. Der Platz gehört dir.',
@@ -134,7 +134,7 @@ export const RIVALE_TEXTE = {
     '{name} was here before you and bought up what you need for your next potion.'],
   // Pfadviertel-Geschichte (pfadviertelGeschichte.js): am letzten Hof hält der Rivale das letzte Stück
   viertel: ['{name} steht schon da, das letzte Stück dieser Geschichte in der Hand. „Ein ganzes Viertel voller Geheimnisse, und du dachtest, du bist die einzige Person auf unserem Pfad, die hier sucht?“ Wer es haben will, muss es {name} abnehmen.',
-    '{name} is already standing there, the last piece of this story in hand. "A whole quarter full of secrets, and you thought you were the only one on our pathway searching here?" Whoever wants it has to take it from {name}.'],
+    '{name} is already standing there, the last piece of this story in hand. "A whole quarter full of secrets, and you thought you were the only one on our path searching here?" Whoever wants it has to take it from {name}.'],
   viertel_verbuendet: ['{name} wartet schon und hält dir das letzte Stück hin. „Ich hab es vor den anderen gefunden. Für dich. Bündnis ist Bündnis.“',
     '{name} is already waiting and holds out the last piece to you. "I found it before the others did. For you. An alliance is an alliance."'],
   // Rivale erledigt oder fort (Bogen-Finale): Er taucht im Pfadviertel nicht mehr auf (tools/schicksale.mjs)
@@ -143,10 +143,10 @@ export const RIVALE_TEXTE = {
   viertel_sieg: ['{name} lässt fallen, was hier gefunden wurde, und verschwindet in den Gassen. Das letzte Stück gehört dir.',
     '{name} drops what was found here and vanishes into the alleys. The last piece is yours.'],
   // Etappe 3: Eskalation ab Sequenz 4
-  gestalt: ['{name} reißt sich die menschliche Haut vom Leib: die mythische Gestalt eures gemeinsamen Pfades, größer, fremder, hungriger. „Jetzt siehst du, was du werden könntest.“',
-    '{name} tears off their human skin: the mythic form of your shared pathway, larger, stranger, hungrier. "Now you see what you could become."'],
+  gestalt: ['{name} reißt sich die menschliche Haut vom Leib: die Pfadgestalt eures gemeinsamen Pfades, größer, fremder, hungriger. „Jetzt siehst du, was du werden könntest.“',
+    '{name} tears off their human skin: the Path Form of your shared path, larger, stranger, hungrier. "Now you see what you could become."'],
   gefolge: ['{name} kommt nicht mehr allein. Hinter {name} treten Gestalten aus dem Nebel, Gefolge, das {name} auf dem Pfad gesammelt hat.',
-    '{name} no longer comes alone. Figures step out of the fog behind {name}, followers {name} has gathered along the pathway.'],
+    '{name} no longer comes alone. Figures step out of the fog behind {name}, followers {name} has gathered along the path.'],
   hass: ['{name} lächelt nicht mehr. „Du bist mir zu oft in die Quere gekommen. Ab jetzt sorge ich dafür, dass du nie wieder eine Sequenz trinkst.“',
     '{name} no longer smiles. "You have crossed me too often. From now on I will make sure you never drink another Sequence."'],
   ritual_verdorben: ['{name} hat Asche in deinen Kreis gestreut, bevor du gefallen bist. Das Ritual ist verdorben, die Stimmen in deinem Kopf werden lauter.',
@@ -156,17 +156,17 @@ export const RIVALE_TEXTE = {
     '{name} leans towards you: "I hear more than you do. Here is what you are missing for your next potion and where it is:"'],
   tratsch_nichts: ['{name} grinst: „Dir fehlt nichts mehr? Dann trink endlich, ich warte nicht ewig.“',
     '{name} grins: "You are not missing anything? Then drink already, I won\'t wait forever."'],
-  wache: ['{name} steht am Rand des Kreises und hält Wache. Kein fremder Beyonder kommt heute an euch vorbei, und das Ritual zehrt nur halb so sehr an dir.',
-    '{name} stands at the edge of the circle and keeps watch. No stranger Beyonder gets past the two of you today, and the ritual takes only half as much out of you.'],
+  wache: ['{name} steht am Rand des Kreises und hält Wache. Kein fremder Pfadgänger kommt heute an euch vorbei, und das Ritual zehrt nur halb so sehr an dir.',
+    '{name} stands at the edge of the circle and keeps watch. No stranger Pathwalker gets past the two of you today, and the ritual takes only half as much out of you.'],
   verrat: ['{name} sieht dich an wie einen Fremden. „Du bist zu langsam. Ein Bündnis mit jemandem, der hinterherläuft, kostet mich nur.“ Das Bündnis ist vorbei.',
     '{name} looks at you like a stranger. "You are too slow. An alliance with someone who lags behind only costs me." The alliance is over.'],
-  jagd_intro: ['{name} zeigt in eine Seitengasse. „Da drin wartet ein wilder Beyonder, fremder Pfad, fette Beute. Allein schafft das keiner von uns. Zusammen schon.“ {name} kämpft an deiner Seite und hält dir den Rücken frei.',
-    '{name} points into a side alley. "A wild Beyonder waits in there, foreign pathway, rich pickings. Neither of us can take it alone. Together we can." {name} fights at your side and covers your back.'],
-  jagd_sieg: ['Der fremde Beyonder fällt. {name} teilt die Beute ehrlich, fast zu ehrlich. „Das machen wir wieder.“',
-    'The foreign Beyonder falls. {name} splits the loot fairly, almost too fairly. "Let\'s do this again."'],
-  gegner: ['{name}, Rivale auf deinem Pfad', '{name}, rival on your pathway'],
+  jagd_intro: ['{name} zeigt in eine Seitengasse. „Da drin wartet ein wilder Pfadgänger, fremder Pfad, fette Beute. Allein schafft das keiner von uns. Zusammen schon.“ {name} kämpft an deiner Seite und hält dir den Rücken frei.',
+    '{name} points into a side alley. "A wild Pathwalker waits in there, foreign path, rich pickings. Neither of us can take it alone. Together we can." {name} fights at your side and covers your back.'],
+  jagd_sieg: ['Der fremde Pfadgänger fällt. {name} teilt die Beute ehrlich, fast zu ehrlich. „Das machen wir wieder.“',
+    'The foreign Pathwalker falls. {name} splits the loot fairly, almost too fairly. "Let\'s do this again."'],
+  gegner: ['{name}, Rivale auf deinem Pfad', '{name}, rival on your path'],
   intro: ['{name} stellt sich dir in den Weg. Derselbe Pfad, nur einer kann zuerst ankommen.',
-    '{name} blocks your way. The same pathway, and only one can arrive first.'],
+    '{name} blocks your way. The same path, and only one can arrive first.'],
 };
 
 /**
@@ -178,7 +178,7 @@ export const RIVALE_ART = {
     wesen: ['Eitel und laut. Will gesehen werden und dich im Dunkeln lassen.', 'Vain and loud. Wants to be seen and to keep you in the dark.'],
     ziel: ['Dich bloßstellen, bis dich die Streife kennt.', 'Expose you until the patrols know your face.'],
     spruch: ['„Lächeln, bitte. Gleich sehen dich alle.“', '"Smile, please. Everyone is about to see you."'],
-    aktion: ['{name} zeigt laut auf dich: „Da! Der da hat mit Beyondern zu tun!“ Leute drehen sich um, irgendwo pfeift eine Streife.', '{name} points at you loudly: "There! That one deals with Beyonders!" People turn, somewhere a patrol whistles.'] },
+    aktion: ['{name} zeigt laut auf dich: „Da! Der da hat mit Pfadgängern zu tun!“ Leute drehen sich um, irgendwo pfeift eine Streife.', '{name} points at you loudly: "There! That one deals with Pathwalkers!" People turn, somewhere a patrol whistles.'] },
   faden: { art: 'spur',
     wesen: ['Geduldig und verschlagen. Webt Lügen in die Wahrheit.', 'Patient and devious. Weaves lies into the truth.'],
     ziel: ['Dich mit falschen Spuren verwirren.', 'Confuse you with false leads.'],
@@ -211,8 +211,8 @@ export const RIVALE_ART = {
     aktion: ['{name} klimpert mit einem Schlüssel, der dir bekannt vorkommt. „Dein Ritualplatz ist heute abgeschlossen. Versuch es morgen.“', '{name} jingles a key that looks familiar. "Your ritual spot is locked today. Try tomorrow."'] },
   sq_waage: { art: 'gebuehr',
     wesen: ['Kühl und genau. Führt über alles Buch, auch über dich.', 'Cool and precise. Keeps a ledger on everything, including you.'],
-    ziel: ['Dich für jeden Schritt auf dem gemeinsamen Pfad bezahlen lassen.', 'Make you pay for every step on the shared pathway.'],
-    spruch: ['„Der Pfad gehört mir. Wer ihn benutzt, zahlt.“', '"The pathway is mine. Whoever uses it pays."'],
+    ziel: ['Dich für jeden Schritt auf dem gemeinsamen Pfad bezahlen lassen.', 'Make you pay for every step on the shared path.'],
+    spruch: ['„Der Pfad gehört mir. Wer ihn benutzt, zahlt.“', '"The path is mine. Whoever uses it pays."'],
     aktion: ['{name} legt dir eine Rechnung in die Hand, und dein Geldbeutel wird leichter, ehe du protestieren kannst. „Wegegeld. Steht alles im Buch.“', '{name} presses a bill into your hand, and your purse grows lighter before you can protest. "Toll. It\'s all in the ledger."'] },
   sq_moor: { art: 'versinken',
     wesen: ['Langsam und unerbittlich. Hält fest, was einmal gegriffen ist.', 'Slow and relentless. Holds on to whatever it has grasped.'],
@@ -223,7 +223,7 @@ export const RIVALE_ART = {
     wesen: ['Ungeduldig und berechnend. Stiehlt Zeit wie andere Geld.', 'Impatient and calculating. Steals time the way others steal money.'],
     ziel: ['Dir die Zeit stehlen und damit vorauslaufen.', 'Steal your time and run ahead with it.'],
     spruch: ['„Du bist spät dran. Schon wieder.“', '"You\'re late. Again."'],
-    aktion: ['Für einen Herzschlag bleibt alles stehen, nur {name} bewegt sich. Danach fehlt dir ein ganzer Tag, und {name} ist auf dem Pfad ein Stück weiter.', 'For one heartbeat everything stops, only {name} moves. Afterwards a whole day is missing for you, and {name} is a little further along the pathway.'] },
+    aktion: ['Für einen Herzschlag bleibt alles stehen, nur {name} bewegt sich. Danach fehlt dir ein ganzer Tag, und {name} ist auf dem Pfad ein Stück weiter.', 'For one heartbeat everything stops, only {name} moves. Afterwards a whole day is missing for you, and {name} is a little further along the path.'] },
 };
 
 /** Text aus RIVALE_ART (wesen, ziel, spruch, aktion) für einen Rivalen. */
@@ -233,7 +233,7 @@ export function rivaleArtText(feld, pid, nr = 1) {
 
 /** Feste Texte ohne Namen. */
 export const RIVALE_UI = {
-  'Rivale auf deinem Pfad': 'Rival on your pathway',
+  'Rivale auf deinem Pfad': 'Rival on your path',
   Kämpfen: 'Fight',
   Bestehlen: 'Steal',
   'Bündnis anbieten': 'Offer an alliance',
@@ -243,7 +243,7 @@ export const RIVALE_UI = {
   'Hält sich zurück': 'Keeping their distance',
   Weggekauft: 'Bought up',
   'Rivale war schneller': 'Rival was faster',
-  'Noch nicht begegnet. Ab Wexmoor geht jemand denselben Pfad wie du.': 'Not met yet. From Wexmoor on, someone walks the same pathway as you.',
+  'Noch nicht begegnet. Ab Wexmoor geht jemand denselben Pfad wie du.': 'Not met yet. From Wexmoor on, someone walks the same path as you.',
   'Diebesgut': 'Loot',
   'Ein Kampf steht bevor.': 'A fight is coming.',
   Später: 'Later',
@@ -251,10 +251,10 @@ export const RIVALE_UI = {
   'Bogen: {0}/3': 'Story: {0}/3',
   'Bündnis für immer': 'Alliance for good',
   Erledigt: 'Finished',
-  'Hat den Pfad verlassen': 'Has left the pathway',
+  'Hat den Pfad verlassen': 'Has left the path',
   'Gefolge des Rivalen': 'Rival\'s follower',
   'Will deinen Aufstieg verhindern': 'Wants to stop your ascent',
-  'Wilder Beyonder (gemeinsame Jagd)': 'Wild Beyonder (joint hunt)',
+  'Wilder Pfadgänger (gemeinsame Jagd)': 'Wild Pathwalker (joint hunt)',
   Wesen: 'Nature',
   Ziel: 'Agenda',
   Feindlich: 'Hostile',
@@ -304,12 +304,13 @@ export function applyRivale(content) {
         ...rest,
         name: rivaleText('gegner', pid, nr),
         // Sequenz 9-5: eigenes Kampfblatt je Pfad (tools/art/rivalen/rivalen.py), ab 4 die Halbgott-Gestalt
-        sheet: seq <= 4 && content.pathways[pid] ? `hg_battle_${pid}` : nr === 2 && RIVALEN2_EIGEN.includes(pid) ? `enemy_rv2_${pid}` : `enemy_rv_${pid}`,
-        ...(seq <= 4 ? {} : { eigenes_blatt: true }), // Codex EY/EZ: eigene Figuren, keine Elite-Rötung
+        sheet: seq <= 4 && content.pathways[pid] ? `hg_battle_${pid}__${nr === 2 ? 'rv2' : 'rv'}` : // Codex HG: eigene Halbgott-Gestalt je Rivale
+           nr === 2 && RIVALEN2_EIGEN.includes(pid) ? `enemy_rv2_${pid}` : `enemy_rv_${pid}`,
+        eigenes_blatt: true, // Codex EY/EZ/HG: eigene Figuren, keine Elite-Rötung
         hp: Math.round(base.hp * f),
         attacks: scale(base.attacks),
         ...(phase2 ? { phase2: { ...phase2, attacks: scale(phase2.attacks) } } : {}),
-        // Etappe 3: ab Sequenz 4 mythische Gestalt bei halben Leben und Gefolge
+        // Etappe 3: ab Sequenz 4 Pfadgestalt bei halben Leben und Gefolge
         ...(seq <= 4 ? { phase2: { attacks: scale(base.attacks)?.map((a) => (a.damage ? { ...a, damage: Math.round(a.damage * RIVALE_REGELN.gestalt) } : a)), meldung: rivaleText('gestalt', pid, nr) },
           begleiter: Array.from({ length: RIVALE_REGELN.gefolge[seq] ?? 0 }, () => `rivale_gefolge_${seq}`) } : {}),
         elite: true,
@@ -340,7 +341,7 @@ export function applyRivale(content) {
     content.encounters[id] = { ...rest, name: 'Gefolge des Rivalen', hp: Math.round(base.hp * f), attacks: base.attacks?.map((a) => (a.damage ? { ...a, damage: Math.round(a.damage * dm) } : { ...a })), elite: false, boss: false };
     content.loot[id] = { repeat: true, money: content.loot[vorlage]?.money ?? [20, 40], drops: [] };
   }
-  // Gemeinsame Jagd (Etappe 2): je Sequenz ein wilder Beyonder, gegen den der verbündete Rivale mitkämpft
+  // Gemeinsame Jagd (Etappe 2): je Sequenz ein wilder Pfadgänger, gegen den der verbündete Rivale mitkämpft
   for (const [k, [vorlage, f]] of Object.entries(BASIS)) {
     const base = content.encounters[vorlage];
     if (!base) continue;
@@ -349,7 +350,7 @@ export function applyRivale(content) {
     for (const key of WEG) delete rest[key];
     delete rest.phase2;
     const dm = Math.sqrt(f);
-    content.encounters[id] = { ...rest, name: 'Wilder Beyonder (gemeinsame Jagd)', hp: Math.round(base.hp * f * RIVALE_REGELN.jagd_hp),
+    content.encounters[id] = { ...rest, name: 'Wilder Pfadgänger (gemeinsame Jagd)', hp: Math.round(base.hp * f * RIVALE_REGELN.jagd_hp),
       attacks: base.attacks?.map((a) => (a.damage ? { ...a, damage: Math.round(a.damage * dm) } : { ...a })), elite: true, fleeable: true, rivale_jagd: true };
     const m = content.loot[vorlage]?.money ?? [20, 40];
     content.loot[id] = { repeat: true, money: m.map((x) => Math.round(x * RIVALE_REGELN.jagd_geld)), drops: content.items.geisteressenz ? [{ item: 'geisteressenz', chance: RIVALE_REGELN.jagd_essenz }] : [] };

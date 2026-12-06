@@ -5,7 +5,7 @@ import { loadContent } from '../tests/helpers.js';
 import { setDict, lookup } from '../src/core/I18n.js';
 import { CW_GEBIETE } from '../src/data/aufstieg.js';
 import { HERDE, FORMEL3_PREIS } from '../src/data/pfadviertel.js';
-import { ORTE } from '../src/data/seqHoch.js';
+import { ORTE, KERN3_LEER } from '../src/data/seqHoch.js';
 import { praep, mitArtikel, gross } from '../src/core/Grammatik.js';
 
 const c = loadContent();
@@ -34,7 +34,7 @@ for (const [pid, cw] of Object.entries(CW_GEBIETE)) {
     const h = c.encounters[`o3_${pid}_herd${i}`];
     put(h.name, e.herde[i - 1]);
     put(h.intro, `${h.zwischenboss ? 'Mid-boss. ' : ''}Hotbed of corruption no. ${i} in the ${kurz}: ${e.herde[i - 1]}. ${verdEn.split('. ')[0].replace(/\.$/, '')}.`);
-    put(h.win_text, `${e.herde[i - 1]} crumbles. For one breath the quarter is a perfectly ordinary quarter. Then it is not.` + (i === 4 ? ` In the ash lies ${tr(c.items[`sq_zutat_${pid.replace(/^sq_/, '')}_2`].name)}: the core ingredient of this pathway's second sequence.` : ''));
+    put(h.win_text, `${e.herde[i - 1]} crumbles. For one breath the quarter is a perfectly ordinary quarter. Then it is not.` + (i === 4 ? ` In the ash lies ${tr(c.items[`sq_zutat_${pid.replace(/^sq_/, '')}_2`].name)}: the core ingredient of this path's second sequence.` : ''));
     const sp = c.maps[`o3_${pid}`].interactables.find((x) => x.id === `o3_${pid}_spur${i}`);
     put(sp.title, `${vEn}: trace ${i}`);
     put(sp.text, `${e.spur}\n\nThe trace leads deeper into the quarter, to a hotbed of corruption: ${e.herde[i - 1]}.`);
@@ -47,33 +47,38 @@ for (const [pid, cw] of Object.entries(CW_GEBIETE)) {
     const [chN, chD, chA] = o.chefF;
     const it = (id) => c.maps[`o3_${pid}`].interactables.find((x) => x.id === id);
     put(`Ein Mitglied ${o.gen}`, `A member of ${gE.replace(/^The /, 'the ')}`); put(`Mitglied ${o.gen}`, `Member of ${gE.replace(/^The /, 'the ')}`);
-    put(`„Die Kernzutat für die dritte Sequenz gibt es nirgends sonst, nicht auf den Treffen, nicht bei den Händlern. Nur hier, beim Oberhaupt. Tritt bei, besteh die fünf Ränge und stell dich ${chD}. Töte das Oberhaupt oder werde selbst eins, für den Kern ist es fast dasselbe. Die Formel musst du dir woanders suchen: selten auf den Zirkeln, noch seltener bei Monstern.“`,
-      `“The core ingredient for the third sequence is found nowhere else, not at the meetings, not at the traders. Only here, with the head. Join, pass the five ranks and face the ${chE}. Kill the head or become one yourself; for the core it is almost the same. You will have to look for the formula elsewhere: rarely at the circles, even more rarely from monsters.”`);
+    put(`„Die Kernzutat für die dritte Sequenz gibt es sicher nur hier, beim Oberhaupt. Nicht auf den Treffen, nicht bei den Händlern. Draußen schleppt sie höchstens mal ein Monster mit sich herum, darauf würde ich nicht warten. Tritt bei, besteh die fünf Ränge und stell dich ${chD}. Töte das Oberhaupt oder werde selbst eins, für den Kern ist es fast dasselbe. Die Formel musst du dir woanders suchen: selten auf den Zirkeln, noch seltener bei Monstern.“`,
+      `“The only sure place to get the core ingredient for the third sequence is here, with the head. Not at the meetings, not at the traders. Out there a monster might carry one around now and then, but I wouldn't wait for it. Join, pass the five ranks and face the ${chE}. Kill the head or become one yourself; for the core it is almost the same. You will have to look for the formula elsewhere: rarely at the circles, even more rarely from monsters.”`);
     put(`${gross(mitArtikel(g, 'dat'))} beitreten`, `Join ${gE.replace(/^The /, 'the ')}`);
     const join = `You lay your hand on the guild's sign. From now on you belong to ${gE.replace(/^The /, 'the ')}. The five ranks are open to you, and at the end the ${chE} awaits.`;
     put(`Du legst die Hand auf das Zeichen der Gilde. Ab jetzt gehörst du ${praep('zu', g)}. Die fünf Ränge stehen dir offen, und am Ende wartet ${chN}.`, join);
-    put(`Du legst die Hand auf das Zeichen der Gilde. Ab jetzt gehörst du ${praep('zu', g)}. Die fünf Ränge stehen dir offen, und am Ende wartet ${chN}. Dein Nachbarpfad öffnet dir diese Tür.`, `${join} Your neighbouring pathway opens this door for you.`);
+    put(`Du legst die Hand auf das Zeichen der Gilde. Ab jetzt gehörst du ${praep('zu', g)}. Die fünf Ränge stehen dir offen, und am Ende wartet ${chN}. Dein Nachbarpfad öffnet dir diese Tür.`, `${join} Your neighbouring path opens this door for you.`);
     put(`${gross(chA)} herausfordern`, `Challenge the ${chE}`); put(`${gross(chA)} töten`, `Kill the ${chE}`); put(`Selbst ${ch} werden`, `Become the ${chE} yourself`);
     put(`Du tötest ${chA}. Aus dem Gewand fällt das Kernstück der Gilde: die Kernzutat der dritten Sequenz. Die Gilde schweigt, und keiner wird dir das je verzeihen.`, `You kill the ${chE}. The guild's centrepiece falls from the robe: the core ingredient of the third sequence. The guild falls silent, and no one will ever forgive you for it.`);
     put(`Du lässt ${chA} leben und nimmst den Platz ein. Mit dem Amt geht dir die Kernzutat der dritten Sequenz zu, die das Oberhaupt verwahrt. Fast dasselbe wie ein Mord, nur dass dich jetzt alle grüßen.`, `You let the ${chE} live and take the seat. With the office comes the core ingredient of the third sequence that the head keeps. Almost the same as a murder, except that now everyone greets you.`);
     put(`${g}: das Archiv`, `${gE}: the archive`); put(`${nm}: der letzte Schrein`, `${nmE}: the last shrine`);
     for (let i = 1; i <= 6; i++) put(`${nm}: Inschrift ${i}`, `${nmE}: inscription ${i}`);
     // Ansprache beim Eintreffen in Calderwick (core/SeqHoch.js, Ereignis 'notice')
-    put(`Ein Mitglied ${o.gen} spricht dich an: „Du trägst unseren Pfad. Die Kernzutat für die dritte Sequenz bekommst du nirgends sonst, nur bei uns. Tritt bei, steig durch die fünf Ränge und stell dich ${chD}. Wer das Oberhaupt besiegt, ob er es tötet oder selbst Oberhaupt wird, hält den Kern in der Hand. Unser Sitz: ${nm}, mitten ${praep('in', cw.viertel)}.“ (steht auf der Stadtkarte von Calderwick)`,
-      `A member of ${gE.replace(/^The /, 'the ')} speaks to you: “You carry our pathway. The core ingredient for the third sequence is found nowhere else, only with us. Join, climb the five ranks and face the ${chE}. Whoever defeats the head, whether they kill them or become head themselves, holds the core in their hand. Our seat: ${nmE}, in the middle of ${vEn.replace(/^The /, 'the ')}.” (marked on the Calderwick city map)`);
+    const sitzEn = `${nmE}, in the middle of ${vEn.replace(/^The /, 'the ')}`;
+    const gEk = gE.replace(/^The /, 'the ');
+    put(`Ein Mitglied ${o.gen} spricht dich an: „Du trägst unseren Pfad. Die Kernzutat für die dritte Sequenz bekommst du sicher nur bei uns. Draußen schleppt sie höchstens mal ein Monster mit sich herum, darauf würde ich nicht warten. Tritt bei, steig durch die fünf Ränge und stell dich ${chD}. Wer das Oberhaupt besiegt, ob er es tötet oder selbst Oberhaupt wird, hält den Kern in der Hand. Unser Sitz: ${nm}, mitten ${praep('in', cw.viertel)}.“ (steht auf der Stadtkarte von Calderwick)`,
+      `A member of ${gEk} speaks to you: “You carry our path. The only sure place to get the core ingredient for the third sequence is with us. Out there a monster might carry one around now and then, but I wouldn't wait for it. Join, climb the five ranks and face the ${chE}. Whoever defeats the head, whether they kill them or become head themselves, holds the core in their hand. Our seat: ${sitzEn}.” (marked on the Calderwick city map)`);
+    // Ansprache für den Nachbarpfad (ab Seq 4): sein Viertel erscheint erst, wenn man diesen Pfad trägt
+    put(`Ein Mitglied ${o.gen} spricht dich an: „Unser Pfad liegt neben deinem. Wer auf Sequenz 3 zu uns wechseln will, braucht unseren Trank. Die Formel kommt manchmal auf die geheimen Zirkel, unsere Kernzutat schleppt ganz selten ein Calderwicker Monster mit sich herum. Unser Sitz: ${nm}, mitten ${praep('in', cw.viertel)}. Hinein kommst du erst, wenn du unseren Pfad trägst oder jemand von unserem Pfad dich mitnimmt.“ (erscheint erst auf deiner Stadtkarte, wenn du diesen Pfad trägst)`,
+      `A member of ${gEk} speaks to you: “Our path lies next to yours. Whoever wants to switch to us at Sequence 3 needs our potion. The formula sometimes turns up at the secret circles, and once in a long while a Calderwick monster carries our core ingredient around. Our seat: ${sitzEn}. You can only get in once you carry our path or someone of our path takes you along.” (only appears on your city map once you carry this path)`);
     const t = c.encounters[`o3_${pid}_tiefe`];
     if (t) { put(t.name, `${cw.oberhaupt}, ${chE} of ${gE.replace(/^The /, 'the ')}`);
       put(t.intro, `The ${chE} of the guild rises. Whoever defeats the head holds the core ingredient of the third sequence, as murderer or as successor.`);
       put(t.win_text, `The ${chE} lies on the ground. Now you decide: kill, or become the head yourself.`); }
-    const kopf = c.maps[`o3_${pid}`].interactables.find((x) => /Beyonder in Menschengestalt/.test(x.text ?? ''));
+    const kopf = c.maps[`o3_${pid}`].interactables.find((x) => /Pfadgänger in Menschengestalt/.test(x.text ?? ''));
     if (kopf) { const pp = kopf.text.split('\n\n'); const m2 = pp[pp.length - 1].match(/^Hier sitzt (.+?)\. Oberhaupt: (.+)\. Stellvertretung: (.+)\. Beide/);
-      if (m2) put(pp[pp.length - 1], `${m2[1] === 'eine Gilde' ? 'A guild has its seat here' : `${gE} has its seat here`}. Head: ${dict[m2[2]] ?? m2[2]}. Deputy: ${dict[m2[3]] ?? m2[3]}. Both are Beyonders in human form; everything else here is monsters.`);
+      if (m2) put(pp[pp.length - 1], `${m2[1] === 'eine Gilde' ? 'A guild has its seat here' : `${gE} has its seat here`}. Head: ${dict[m2[2]] ?? m2[2]}. Deputy: ${dict[m2[3]] ?? m2[3]}. Both are Pathwalkers in human form; everything else here is monsters.`);
       put(kopf.title, kopf.title && (dict[kopf.title] ?? lookup(kopf.title) ?? kopf.title)); }
   }
   const hz = c.encounters[`o3_${pid}_herz`];
   put(hz.name, e.herz);
   put(hz.intro, `Something beats beneath the ${kurz}. ${e.herz}. Everything corrupted here comes from here: ${verdEn}`);
-  put(hz.win_text, `${e.herz} stops beating. The quarter stays corrupted, but it no longer grows. In the ash lies something only one pathway has ever needed. ${tr(c.items[`formel_${pid}_1`].name)}: the formula of the first sequence.`);
+  put(hz.win_text, `${e.herz} stops beating. The quarter stays corrupted, but it no longer grows. In the ash lies something only one path has ever needed. ${tr(c.items[`formel_${pid}_1`].name)}: the formula of the first sequence.`);
   const m = c.market.merchants[`o3_${pid}_kraemer`];
   put(m.name, `Trader in the ${kurz}`); put(m.title, `Guild trader: ${vEn}`);
   const q = c.quests[`o3_${pid}_herzkette`];
@@ -82,8 +87,9 @@ for (const [pid, cw] of Object.entries(CW_GEBIETE)) {
   q.steps.forEach((st, k) => put(st.text, k < HERDE.length ? `Hotbed ${k + 1}: ${e.herde[k]}` : `The heart: ${e.herz}`));
 }
 const any = Object.keys(c.dialogues).find((k) => /^o3_\w+_kraemer$/.test(k));
-put(c.dialogues[any].nodes.start.text, `Between two corrupted houses someone has set up a stall as if nothing were wrong. "Mist dew and silver dust. Spirit essence you will have to cut out of the monsters yourself. And the formulas of the third sequence for this pathway, potion and ritual, ${n(FORMEL3_PREIS)} shillings each. You won't get them cheaper anywhere, because you won't get them anywhere else."`);
+put(c.dialogues[any].nodes.start.text, `Between two corrupted houses someone has set up a stall as if nothing were wrong. "Mist dew and silver dust. Spirit essence you will have to cut out of the monsters yourself. And the formulas of the third sequence for this path, potion and ritual, ${n(FORMEL3_PREIS)} shillings each. You won't get them cheaper anywhere, because you won't get them anywhere else."`);
 Object.assign(out, {
+  [KERN3_LEER]: 'The compartment is empty. A fresh guild seal is stuck to the bottom: the guilds of Calderwick take back the core ingredient of the third sequence. The only sure place to get it is the head of your path\'s guild. Calderwick\'s monsters carry one around only very rarely.',
   'Was die Gilde nicht braucht, verkaufe ich. Was sie braucht, auch, nur teurer.': 'What the guild does not need, I sell. What it does need, too, only dearer.',
   'Waren und Preise ansehen.': dict['Waren und Preise ansehen.'] ?? 'View goods and prices.', 'Für heute genug.': dict['Für heute genug.'] ?? 'Enough for today.',
   'Der Krämer der Gilde': 'The guild trader',
@@ -94,7 +100,7 @@ Object.assign(out, {
   'Hinter dem letzten Hof schlägt das Herz des Viertels. Es zeigt sich erst, wenn alle sechs Herde ausgebrannt sind.': 'Behind the last yard beats the heart of the quarter. It only shows itself once all six hotbeds are burnt out.',
   'Der Saal des Oberhaupts. Nur Mitglieder, die alle fünf Rangprüfungen bestanden haben, werden vorgelassen.': 'The hall of the head. Only members who have passed all five rank trials are admitted.',
   'Wegweiser lesen': 'Read the signpost', Zwischenboss: 'Mid-boss', Stellvertretung: 'Deputy', Oberhaupt: 'Head', 'Herz des Viertels': 'Heart of the quarter',
-  'Ersatzzutat für den eigenen Pfad': 'Substitute ingredient for your own pathway', 'Eine Spur der Verderbnis': 'A trace of corruption',
+  'Ersatzzutat für den eigenen Pfad': 'Substitute ingredient for your own path', 'Eine Spur der Verderbnis': 'A trace of corruption',
   'Du kommst am Rand des Viertels zu dir. Der Herd brennt weiter.': 'You come to at the edge of the quarter. The hotbed keeps burning.',
   'Du weichst zurück. Der Herd folgt dir nicht, er muss nicht.': 'You fall back. The hotbed does not follow you. It does not need to.',
   'Das Viertel legt sich um sein Herz: +10 Abwehr.': 'The quarter wraps itself around its heart: +10 defense.', Verderbnis: 'Corruption',

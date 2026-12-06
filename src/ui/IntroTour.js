@@ -92,8 +92,8 @@ export function endeIntroTour(ui) {
 
 function knoepfe(letzter) {
   return `<div class="it-knoepfe">
-    ${letzter ? '' : '<button class="it-skip" data-act="it-skip">Überspringen <span class="key">Esc</span><span class="key pad-only">B</span></button>'}
-    <button class="next primary" data-act="it-next">${letzter ? 'Los geht’s' : 'Weiter'} <span class="key">E</span><span class="key pad-only">A</span></button>
+    ${letzter ? '' : '<button class="it-skip" data-act="it-skip">Überspringen <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>'}
+    <button class="next primary" data-act="it-next">${letzter ? 'Los geht’s' : 'Weiter'} <span class="key">E</span><span class="key pad-only" data-pad="A" data-pad-fest>A</span></button>
   </div>`;
 }
 

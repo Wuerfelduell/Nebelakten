@@ -1,4 +1,4 @@
-// Spätes Spiel: jeder Pfad, Seq 4 bis 1, solo und zu zweit, gegen Calderwick, Briarholt, Varrowmouth, Pfadviertel und Seq-1-Beyonder.
+// Spätes Spiel: jeder Pfad, Seq 4 bis 1, solo und zu zweit, gegen Calderwick, Briarholt, Varrowmouth, Pfadviertel und Seq-1-Pfadgänger.
 // node tools/sim/spaet.mjs [--seeds 4] [--only enc1,enc2] [--stage cw4,bh3] [--def skilled|expert] [--json out.json]
 import { GameState } from '../../src/core/GameState.js';
 import { Combat, isPrecise } from '../../src/core/Combat.js';

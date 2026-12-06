@@ -13,7 +13,11 @@ export class CombatGruppe {
     this.id = encounterId;
     // Seq 2 (core/SeqHoch.js): jeder Weltwandel macht alle Gegner der Welt dauerhaft stärker
     const welt = enc.practice ? null : state.weltMult?.();
-    if (welt && welt.dmg > 1) enc = { ...enc, attacks: enc.attacks.map((a) => (a.action ? a : { ...a, damage: Math.max(1, Math.round(a.damage * welt.dmg)) })) };
+    if (welt && welt.dmg > 1) {
+      const staerker = (list) => list.map((a) => (a.action ? a : { ...a, damage: Math.max(1, Math.round(a.damage * welt.dmg)) }));
+      // Seb 06.12. (Prüfbericht HX): auch die zweite Phase eines Bosses trägt den Aufschlag
+      enc = { ...enc, attacks: staerker(enc.attacks), ...(enc.phase2?.attacks ? { phase2: { ...enc.phase2, attacks: staerker(enc.phase2.attacks) } } : {}) };
+    }
     this.enc = enc;
     this.share = share;
     const zone = state.content.zones?.[enc.zone];

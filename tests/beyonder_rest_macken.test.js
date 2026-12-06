@@ -1,4 +1,4 @@
-// Beyonder-Rest (Ersatz-Hauptzutat, Trank schlägt öfter fehl) und bleibende Macken (Seb 2026-11-26).
+// Pfadgänger-Rest (Ersatz-Hauptzutat, Trank schlägt öfter fehl) und bleibende Macken (Seb 2026-11-26).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
@@ -9,7 +9,7 @@ import { loadContent } from './helpers.js';
 
 const content = loadContent();
 
-test('jeder Kopfgeld-Beyonder trägt selten den Rest seines Pfades und seiner Sequenz, Ritualwächter nicht', () => {
+test('jeder Kopfgeld-Pfadgänger trägt selten den Rest seines Pfades und seiner Sequenz, Ritualwächter nicht', () => {
   for (const [id, [pid, seq]] of Object.entries(KOPFGELD_BEYONDER)) {
     const d = content.loot[id].drops.find((x) => x.item === restId(pid, seq));
     assert.equal(d?.chance, REST_CHANCE[seq], id);

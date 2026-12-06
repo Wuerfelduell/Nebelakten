@@ -67,7 +67,9 @@ export class CombatGegner {
     if (this.rules?.minKillRound && this.round < this.rules.minKillRound && dmg >= this.enemy.hp) { dmg = Math.max(0, this.enemy.hp - 1); this.state.sfx?.('s4r_waechter_immun', { throttle: 800 }); }
     if (this.lehre && !this.lehre.done) dmg = Math.min(dmg, Math.max(0, this.enemy.hp - 1)); // Training: Holt fällt erst nach allen Übungen
     if (this.enc.unbesiegbar) dmg = Math.min(dmg, Math.max(0, this.enemy.hp - Math.ceil(this.enemy.maxHp * 0.5))); // Himmelsstadt: oben fällt niemand (Kapitel 4)
+    const hpVorher = this.enemy.hp;
     this.enemy.hp = Math.max(0, this.enemy.hp - dmg);
+    this.lebenGenommen = hpVorher - this.enemy.hp; // Seb 06.12.: Lebensraub nur aus dem, was der Gegner wirklich verliert
     if (!this.enc.practice && !this.dotTick && dmg > 0) this.state.statTreffer?.(dmg, this.enemy.name); // Statistik: stärkster Schlag je Spieler
     this.prot?.treffer(dmg, gekappt, !!this.dotTick);
     if (this.enemy.hp === 0) { this.burn = null; this.stunned = false; this.confused = false; }
@@ -308,6 +310,8 @@ export class CombatGegner {
     let note = null;
     if (this.rules?.noDodge && result === 'dodge') { result = 'miss'; note = 'forbidden'; this.state.sfx?.('s4ei_ausweichen_verboten'); }
     if (this.rules?.noParry && result === 'parry') { result = 'miss'; note = 'forbidden'; }
+    // Feld `nur_parade` (Starlings Ernte in Dunscar): Lichtfäden folgen dir, Ausweichen (auch per Fertigkeit) hilft nicht, nur Parieren
+    if (attack.nur_parade && result === 'dodge') { result = 'miss'; note = 'nur_parade'; }
     if (this.rules?.uhr) {
       const clean = result === 'dodge' && given === 'dodge' && perfect;
       this.state.sfx?.(clean ? 's4uh_perfekt' : 's4uh_fehler');
@@ -347,6 +351,7 @@ export class CombatGegner {
     incoming -= absorbed;
     // Moor ab Seq 5: abgefangener Schaden verdaut den Trank dessen, der den Schutz gewirkt hat
     if (absorbed > 0 && this.fighters[n].shieldFrom) { this.pathAct('moor_shield', this.fighters[n].shieldFrom); this.pathAct('waage_schutz', this.fighters[n].shieldFrom); }
+    if (this.shield <= 0) this.fighters[n].shieldFrom = null; // Prüfbericht HX: verbrauchter Schutz gehört keinem Wirker mehr
     if (this.tierSchutz === n && incoming > 0) { incoming = Math.max(1, Math.floor(incoming * 0.5)); this.tierSchutz = null; } // Codex DF: Hund
     if (this.lehre) incoming = Math.min(incoming, Math.max(0, this.state.hp - 1)); // Training: niemand geht zu Boden
     const damage = this.state.damage(incoming);

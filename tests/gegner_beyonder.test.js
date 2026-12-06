@@ -1,4 +1,4 @@
-// Gegner-Beyonder (Seb 2026-11-26): Kopfgeld-Ziele nutzen die Kampffertigkeiten ihres Pfades und tragen selten ihre Formel.
+// Gegner-Pfadgänger (Seb 2026-11-26): Kopfgeld-Ziele nutzen die Kampffertigkeiten ihres Pfades und tragen selten ihre Formel.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
@@ -9,14 +9,14 @@ import { loadContent } from './helpers.js';
 
 const content = loadContent();
 
-test('alle zehn Pfade kommen unter den Kopfgeld-Beyondern vor, jedes Ziel existiert', () => {
+test('alle zehn Pfade kommen unter den Kopfgeld-Pfadgängern vor, jedes Ziel existiert', () => {
   const pfade = new Set(Object.values(KOPFGELD_BEYONDER).map(([p]) => p));
   assert.equal(pfade.size, 10);
   for (const p of pfade) assert.ok(content.pathways[p], p);
   for (const id of Object.keys(KOPFGELD_BEYONDER)) assert.ok(content.encounters[id], id);
 });
 
-test('jedes Ziel ist Beyonder mit Pfad-Fertigkeiten, Satz im Intro und Formel in der Beute', () => {
+test('jedes Ziel ist Pfadgänger mit Pfad-Fertigkeiten, Satz im Intro und Formel in der Beute', () => {
   for (const [id, [pid, seq]] of Object.entries(KOPFGELD_BEYONDER)) {
     const enc = content.encounters[id];
     assert.ok(isBeyonderFoe(id, enc), id);
@@ -43,7 +43,7 @@ test('Umwandlung: Schaden, Kniffe und Flächenwirkung', () => {
   assert.equal(gegnerFaehigkeit({ name: 'G', hits: 3, flat: 9, aoe: true }).sweep, true);
 });
 
-test('jeder Kopfgeld-Beyonder kann seine ganze Rotation im Kampf ausführen', () => {
+test('jeder Kopfgeld-Pfadgänger kann seine ganze Rotation im Kampf ausführen', () => {
   for (const id of Object.keys(KOPFGELD_BEYONDER)) {
     const s = new GameState(content);
     s.pathway = { id: 'eisen', seq: 5, digestion: 10 };

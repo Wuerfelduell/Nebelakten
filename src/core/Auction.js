@@ -29,7 +29,7 @@ export const ZIRKEL_FORMEL3_PREIS = 20000;
 export const SEQ3_MIN_ERLOES = 10000;
 
 /**
- * Beyonder-Reste als eigenes Los (Seb 2026-11-26: „Beyonderreste sollen verkaufbar sein in Zirkeln“).
+ * Pfadgänger-Reste als eigenes Los (Seb 2026-11-26: „Pfadgängerreste sollen verkaufbar sein in Zirkeln“).
  * Ausrufwert nach Sequenz des Rests, am Calderwick-Geld gemessen (normaler Kampf ~500, Boss ~2900, PR #578):
  * ein Seq-4-Rest bringt etwa 800–2250. Reste kann man nirgends kaufen, also kein Kauf-und-Verkauf-Kreislauf;
  * der Erlös-Deckel sellMult (TRADE_SELL_MAX, PR #552) gilt wie bei jedem eigenen Los.
@@ -388,7 +388,7 @@ export const auctionMethods = {
     this.say(`Alle waren dran. Jetzt darfst du selbst etwas anbieten.${a.artisan ? ` ${this.artisanName()} wartet auf Beute zum Fassen.` : ''}`);
   },
 
-  /** Was man selbst versteigern darf: eigene (nicht geliehene) Artefakte und Formeln, dazu Beyonder-Reste. */
+  /** Was man selbst versteigern darf: eigene (nicht geliehene) Artefakte und Formeln, dazu Pfadgänger-Reste. */
   ownOfferables() {
     const ok = (it) => ['artifact', 'formula'].includes(it?.kind) || (it?.rest && it.kind === 'ingredient');
     return Object.keys(this.inventory)

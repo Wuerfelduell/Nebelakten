@@ -61,14 +61,14 @@ export function woher(content, pid, itemId) {
     if (itemId === kernzutat(pid, n)) {
       return {
         4: 'Monster ab Dunscar (selten), Dunscarer Einzelgänger handeln sie',
-        3: `Oberhaupt der Gilde ${im} (fünf Rangprüfungen, dann Oberhaupt besiegen); selten bei den Monstern ${im}; Ersatz: Alte Setzerei (Setzergasse)`,
+        3: `Oberhaupt der Gilde ${im} (fünf Rangprüfungen, dann Oberhaupt besiegen); selten bei den Monstern ${im}`, // HV 06.12.: das Ersatzfach der Alten Setzerei gibt keinen Kern 3 aus (seqHoch.js, Gildenregel)
         2: `4. Herd der Verderbnis ${im} (Spuren folgen); selten bei den Monstern ${im}; Ersatz: Sortiergrube (Röhrenhof)`,
         1: 'Nullfundament unter dem Kronenarchiv (Gefahrengebiet, ganz hinten)',
       }[n];
     }
     if (itemId === `formel_${pid}_${n}`) {
       return {
-        4: 'Monster ab Dunscar (selten), Kopfgeld-Beyonder deines Pfades und geheime Zirkel, nie von Pfad-Beyondern. Keiner dieser Wege ist vertrauenswürdig',
+        4: 'Monster ab Dunscar (selten), Kopfgeld-Pfadgänger deines Pfades und geheime Zirkel, nie von Pfadgängern. Keiner dieser Wege ist vertrauenswürdig',
         3: `Gildenkrämer ${im} (30.000 Schilling); jedes geheime Zirkeltreffen bietet eine zufällige Seq-3-Formel an`,
         2: `Archiv des Oberhaupts ${im} (nach dem Oberhaupt); selten bei den Monstern ${im}`,
         1: `Herz der Verderbnis ${im} (nach den sechs Herden, sicher beim ersten Sieg)`,

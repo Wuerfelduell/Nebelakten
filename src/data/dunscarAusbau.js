@@ -241,7 +241,7 @@ function apotheke() {
     ],
     interactables: [
       { id: 'dsa_nach_kalkmarkt', kind: 'door', tile: [4, 12], to: 'ds_kalkmarkt', spawn: `von_${id}`, prompt: 'Nach Kalkmarkt', marker: true, label: 'Kalkmarkt' },
-      lesen('dsa_lesen_rezept', [3, 7], 'Rezeptbuch', 'Mengenangaben in drei Spalten: „Mensch“, „Beyonder“, „über Fünf“. In der letzten Spalte steht oft nur ein Fragezeichen und das Wort „mehr“.'),
+      lesen('dsa_lesen_rezept', [3, 7], 'Rezeptbuch', 'Mengenangaben in drei Spalten: „Mensch“, „Pfadgänger“, „über Fünf“. In der letzten Spalte steht oft nur ein Fragezeichen und das Wort „mehr“.'),
       lesen('dsa_lesen_schild', [21, 10], 'Schild an der Vitrine', '„Geisterblume: nur gegen Vorkasse. Wer sie im Laden öffnet, zahlt die Fenster.“'),
     ],
     npcs: [

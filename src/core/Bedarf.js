@@ -31,7 +31,7 @@ export const bedarfMethods = {
       const brewed = this.itemCount(`trank_${p.id}_${seq}`) || this.itemCount(restTrankId(p.id, seq));
       if (!brewed) Object.entries(sd.ingredients ?? {}).forEach(([id, n], i) => add(id, n, seq, 'trank', i === 0 || /zutat/.test(id)));
       if (!brewed && seq === 3) add(`formel_${p.id}_3`, 1, seq, 'trank'); // Seb 2026-11-26: Trankformel 3 auf Zirkeln markieren
-      // Beyonder-Rest des eigenen Pfads taugt als Hauptzutat: markieren und vor dem Verkauf warnen, solange die echte fehlt
+      // Pfadgänger-Rest des eigenen Pfads taugt als Hauptzutat: markieren und vor dem Verkauf warnen, solange die echte fehlt
       const haupt = Object.entries(sd.ingredients ?? {})[0];
       if (!brewed && haupt && this.itemCount(haupt[0]) < haupt[1]) add(restId(p.id, seq), 1, seq, 'trank', true);
       const r = sd.ritual;

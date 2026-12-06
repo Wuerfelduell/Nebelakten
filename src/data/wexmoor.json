@@ -876,7 +876,7 @@
       "title": "Das Leuchtfeuer",
       "kind": "main",
       "case": "kapitel2",
-      "summary": "L. ist Ilse Brandt, eine Beyonderin der Laterne, Sequenz 5, und das Feuer gehorcht ihr. Der Turm brennt mit Fremden, und du bist der nächste. Wer mit Zeugen, Haftbefehl und der Wache kommt, kann Brandt vor Gericht bringen.",
+      "summary": "L. ist Ilse Brandt, eine Pfadgängerin der Laterne, Sequenz 5, und das Feuer gehorcht ihr. Der Turm brennt mit Fremden, und du bist der nächste. Wer mit Zeugen, Haftbefehl und der Wache kommt, kann Brandt vor Gericht bringen.",
       "steps": [
         {
           "text": "Fahr zum Leuchtturm",
@@ -11664,7 +11664,7 @@
               ]
             },
             {
-              "text": "Gibt es hier Leute wie mich? Beyonder ohne Zirkel?",
+              "text": "Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?",
               "next": "einzel",
               "requires_flags": [
                 "k2_hideout"
@@ -16019,7 +16019,7 @@
       ],
       "nodes": {
         "start": {
-          "text": "„Stehen bleiben! Im Namen des Lichtamts!“\n\nZwei Grauspäher treten aus dem Nebel, die Sturmlaternen auf dein Gesicht gerichtet. Unter den grauen Wachshandschuhen glimmt etwas, das kein Laternenlicht ist, und die Luft um sie herum schmeckt nach heißem Wachs.\n\nDu spürst es bis in die Zähne: Das sind keine Wachleute. Das sind Beyonder, und sie stehen weit über dir.",
+          "text": "„Stehen bleiben! Im Namen des Lichtamts!“\n\nZwei Grauspäher treten aus dem Nebel, die Sturmlaternen auf dein Gesicht gerichtet. Unter den grauen Wachshandschuhen glimmt etwas, das kein Laternenlicht ist, und die Luft um sie herum schmeckt nach heißem Wachs.\n\nDu spürst es bis in die Zähne: Das sind keine Wachleute. Das sind Pfadgänger, und sie stehen weit über dir.",
           "choices": [
             {
               "text": "Widerstand leisten. (Sie sind dir weit überlegen.)",

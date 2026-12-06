@@ -191,7 +191,7 @@ function himmelsEncounters(content) {
     const pn = content.pathways[pid].name;
     out[`hs_halbgott_${pid}`] = himmelsGegner(`hs_halbgott_${pid}`, `${seqName(pid, 4)} des Vorhofs`, {
       sheet: `hg_battle_${pid}__vh`, pathway: pid, hp: 60000, armor: 30,
-      attacks: [schlag('Halbgöttlicher Schlag', 420, [900, 1500]), schlag('Mythische Gestalt', 780, [2100], { unparryable: true }), schlag('Wille des Pfades', 260, [600, 900, 1200, 1500])],
+      attacks: [schlag('Halbgöttlicher Schlag', 420, [900, 1500]), schlag('Pfadgestalt', 780, [2100], { unparryable: true }), schlag('Wille des Pfades', 260, [600, 900, 1200, 1500])],
       intro: `Ein Halbgott des Pfades ${pn}, so alt wie eine Stadt. Er sieht dich an wie einen Gast, der den falschen Eingang genommen hat. „Noch einer von unten. Zeig, was du mitgebracht hast.“`,
     });
     out[`hs_heiliger_${pid}`] = himmelsGegner(`hs_heiliger_${pid}`, `${seqName(pid, 3)} der Höfe`, {
@@ -249,11 +249,12 @@ function himmelsKarte(enc) {
   const interactables = [
     { id: 'hs_ankunft', kind: 'read', tile: [26, 36], prompt: 'Der Bahnsteig über den Wolken', title: 'Die Himmelsstadt', marker: true, done_flag: 'hs_angekommen',
       text: 'Der Zug hält an einem Bahnsteig aus weißem Stein. Unter dir liegen Wolken, und unter den Wolken irgendwo Dunscar, klein wie ein Kiesel.\n\nHier oben gibt es keine Monster. Hier gibt es nur die, die über dir stehen: Halbgötter im Vorhof, Heilige in den Höfen, Engel auf dem Grat. Ganz oben ein Thron, und auf seinen Stufen Starling.\n\nJeder hier ist so stark wie du oder stärker. Viel stärker.' },
-    { id: 'hs_tafel_vorhof', kind: 'read', tile: [30, 36], prompt: 'Tafel: Der Vorhof', title: 'Der Vorhof', marker: false,
+    // Prüfbericht HS: die drei Tafeln glitzern wie andere Lesestellen, sonst findet man sie erst im Vorbeigehen
+    { id: 'hs_tafel_vorhof', kind: 'read', tile: [30, 36], prompt: 'Tafel: Der Vorhof', title: 'Der Vorhof', marker: true,
       text: 'Hier warten die Halbgötter, bis man sie hinauflässt. Manche warten seit Jahrhunderten. Keiner von ihnen hat vor, dir den Platz in der Schlange zu überlassen.' },
-    { id: 'hs_tafel_hoefe', kind: 'read', tile: [24, 25], prompt: 'Tafel: Die Höfe der Heiligen', title: 'Die Höfe der Heiligen', marker: false,
+    { id: 'hs_tafel_hoefe', kind: 'read', tile: [24, 25], prompt: 'Tafel: Die Höfe der Heiligen', title: 'Die Höfe der Heiligen', marker: true,
       text: 'Wer die dritte Sequenz trinkt, wird ein Heiliger und darf hier beten. Die Gebete sind keine Bitten. Es sind Befehle an die Welt unter den Wolken.' },
-    { id: 'hs_tafel_grat', kind: 'read', tile: [24, 12], prompt: 'Tafel: Der Engelsgrat', title: 'Der Engelsgrat', marker: false,
+    { id: 'hs_tafel_grat', kind: 'read', tile: [24, 12], prompt: 'Tafel: Der Engelsgrat', title: 'Der Engelsgrat', marker: true,
       text: 'Die Engel stehen hier nicht, um etwas zu bewachen. Sie stehen hier, weil es der einzige Ort ist, der ihr Gewicht aushält.' },
     { id: 'hs_starling', kind: 'combat', encounter: 'hs_starling', tile: [28, 6], prompt: 'Starling stellen', marker: true },
     { id: 'hs_thron', kind: 'read', tile: [28, 3], prompt: 'Vor den Thron des Alten treten', title: 'Der Thron des Alten', marker: true, scene: 'kapitel_ende',
@@ -352,7 +353,7 @@ export function applyPendelzugPlatz(content) {
 // - Die Detektivgeschichte um Wetherby und Bellcross ist keine Hauptstory mehr, alle Terrassen offen ab dem Sturz.
 //   Seb 2026-11-27: Sie kommt als Nebenakte zurück (calderwickAkte.js).
 // - 10 verdorbene Pfadgebiete, je eins pro Pfad. Sie sind die bisherigen Gildensitze der Sequenz 3 (o3_<pfad>, PR #416), die von Dunscar
-//   nach Calderwick ziehen. Je Gebiet 2 benannte Beyonder: das Gildenoberhaupt (Seq 3, Heiliger) und der Stellvertreter (Seq 4, Halbgott).
+//   nach Calderwick ziehen. Je Gebiet 2 benannte Pfadgänger: das Gildenoberhaupt (Seq 3, Heiliger) und der Stellvertreter (Seq 4, Halbgott).
 //   Alles andere sind Monster mit Halbgott-Stärke.
 // - Sequenz 0 als Gerede und Kreideschrift; irgendwo fährt der nächste Zug nach oben (zweiter Aufstieg, noch nicht gebaut).
 
@@ -423,7 +424,7 @@ function calderwickGebiete(content) {
     content.encounters[vizeId] = {
       id: vizeId, name: `${cw.vize}, Stellvertretung`, sprite: 'wild', sheet: `hg_battle_${pid}__vz`, pathway: pid, occult: true, chapter: 5, boss: true, elite: false,
       hp: 12000, armor: 8, max_round_dmg: 0.12, fleeable: true, zone: o3, wild: true,
-      attacks: [{ name: 'Halbgöttlicher Schlag', damage: 140, hits: [900, 1500] }, { name: 'Mythische Gestalt', damage: 260, hits: [2200], unparryable: true }, { name: 'Wille des Pfades', damage: 90, hits: [600, 900, 1200, 1500] }],
+      attacks: [{ name: 'Halbgöttlicher Schlag', damage: 140, hits: [900, 1500] }, { name: 'Pfadgestalt', damage: 260, hits: [2200], unparryable: true }, { name: 'Wille des Pfades', damage: 90, hits: [600, 900, 1200, 1500] }],
       intro: `${cw.vize}, Halbgott und Stellvertretung des Oberhaupts, tritt dir in den Weg. „Ein Neuer von oben. Alle fallen hierher, und alle glauben, sie wären die Ausnahme.“`,
       win_text: `${cw.vize} geht in die Knie. „Dann versuch es eben bei ${cw.oberhaupt}“, keucht der Halbgott. „Oben warst du Asche. Hier bist du wenigstens Glut.“`,
       lose_to: { map: o3, spawn: 'default' }, lose_money: 0, lose_text: 'Du kommst am Rand des Viertels zu dir. Die Stellvertretung hat dich nicht einmal getötet. Das ist schlimmer.',
@@ -442,7 +443,7 @@ function calderwickGebiete(content) {
     const pick = () => free.splice(Math.floor(rng() * free.length), 1)[0];
     map.interactables = [...map.interactables.filter((i) => !['cw_tafel', 'vize'].some((k) => i.id === `${o3}_${k}`)),
       { id: `${o3}_cw_tafel`, kind: 'read', tile: [2, 13], prompt: cw.viertel, title: `Calderwick: ${cw.viertel}`, marker: false,
-        text: `${cw.verderbnis}\n\nHier sitzt ${content.encounters[`${o3}_tiefe`] && ORTE[pid] ? mitArtikel(ORTE[pid].gilde) : 'eine Gilde'}. Oberhaupt: ${cw.oberhaupt}. Stellvertretung: ${cw.vize}. Beide sind Beyonder in Menschengestalt, alles andere hier sind Monster.` },
+        text: `${cw.verderbnis}\n\nHier sitzt ${content.encounters[`${o3}_tiefe`] && ORTE[pid] ? mitArtikel(ORTE[pid].gilde) : 'eine Gilde'}. Oberhaupt: ${cw.oberhaupt}. Stellvertretung: ${cw.vize}. Beide sind Pfadgänger in Menschengestalt, alles andere hier sind Monster.` },
       { id: `${o3}_vize`, kind: 'combat', encounter: vizeId, tile: pick(), prompt: `${cw.vize} herausfordern`, marker: true, visible_if: { hide_if_flags: [`won_${vizeId}`] } }];
     const more = Math.max(0, CW_STREIFEN - (map.roamers ?? []).length);
     map.roamers = [...(map.roamers ?? []), ...Array.from({ length: more }, (_, i) => ({ id: `${o3}_cw${i + 1}`, encounter: normal[i % normal.length], tile: pick(), elite_chance: 0 })).filter((r) => r.tile)];

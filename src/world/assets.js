@@ -5,6 +5,7 @@
 import { BESTIAR_KARTEN } from './bestiarKarten.js';
 import { VM_GEGNER_NEU, VM_BOSSE_NEU } from '../data/vmBlaetter.js';
 import { SKRIPT_SHEETS, OBERHAUPT_PFADE } from '../data/skriptSheets.js';
+import { DSP_IDS } from '../data/dspIds.js';
 import { PATHWAY_STANDIN } from '../data/sequenzen.js';
 import { KFX_SHEETS } from './SkillFx.js';
 import { BH_DACH_TEXTUREN } from '../data/briarholtKulisse.js';
@@ -1279,14 +1280,8 @@ const BESTIARY_PACK = {};
 export const BESTIARY_FILES = {}; // Seiten ohne Paket-Präfix im Dateinamen (Paket AJ)
 for (const [datei, ids] of Object.entries(BESTIAR_KARTEN)) for (const id of ids) BESTIARY_FILES[id] ??= datei;
 // Seb 05.12.: Gegner ohne eigene Seite, die dasselbe Kampfblatt wie ein Gegner mit Seite tragen, zeigen dessen Seite
-Object.assign(BESTIARY_FILES, {
-  rost_streife: 'X_rost_schlaeger', hs2_starling: 'X_starling_fight', ds_starling: 'X_starling_fight', rivale_jagd_5: 'F_k3k_staubschmuggler',
-  nba_mangelfrau_ziel: 'F_vg_bh_waeschegeist', nba_kurkoffer_ziel: 'F_vg_bh_wurzelgaenger', cwx_cw_gleisfuss_waechter: 'F_vg_cw_registerratte',
-  cwx_cw_setzergasse_waechter: 'F_vg_cw_letternlaeufer', cwx_cw_quittungsmarkt_waechter: 'F_vg_cw_stempelhand',
-  cwx_cw_witwenterrasse_waechter: 'F_vg_cw_durchschlag', cwx_cw_kronenarchiv_waechter: 'F_vg_cw_tintenschatten',
-  nba_namenszeile_ziel: 'F_vg_cw_letternlaeufer', nba_kabinenkasse_ziel: 'F_vg_cw_seilbahnwaechter',
-});
-export const bestiaryUrl = (id) => (/^(bn_|vme_)/.test(id) ? `${BASE}ui/bestiar/${id}.png` : BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : `${BASE}ui/bestiary/${BESTIARY_PACK[id] ?? (G_MONSTERS[id] ? 'G' : 'F')}_${id}.png`);
+Object.assign(BESTIARY_FILES, { hs2_starling: 'X_starling_fight' }); // Codex HA (05.12.): die übrigen Leihseiten haben jetzt eigene Karten (bestiarKarten.js)
+export const bestiaryUrl = (id) => (BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : /^(bn_|vme_)/.test(id) ? `${BASE}ui/bestiar/${id}.png` : BESTIARY_FILES[id] ? `${BASE}ui/bestiary/${BESTIARY_FILES[id]}.png` : `${BASE}ui/bestiary/${BESTIARY_PACK[id] ?? (G_MONSTERS[id] ? 'G' : 'F')}_${id}.png`);
 /** Ausrüstung aus Paket F: Items mit 16er- und 32er-Icon unter items/ (Werte kommen mit den Daten). */
 export const F_EQUIPMENT = ['mantel_wolle', 'mantel_gewachst', 'mantel_polizei', 'mantel_samt', 'mantel_flicken', 'mantel_leder', 'mantel_chor',
   'mantel_nebel', 'hut_schirmmuetze', 'hut_melone', 'hut_zylinder', 'hut_helm', 'hut_kapuze', 'hut_schutzbrille', 'hut_witwenschleier', 'hut_maske',
@@ -1325,8 +1320,8 @@ const AG_ICONS = (id) => AF_ARTIFACTS.includes(id) || /^sq_zutat_\w+_\d$/.test(i
 /** Bild-Id eines Items (früher Leihbild für Tränke/Formeln der neuen Pfade, inzwischen alle eigen). */
 const standinIcon = (id) => {
   if (AG_ICONS(id)) return id; // Paket AG: eigene Bilder für Zutaten und Artefakte
-  if (/^trank_.+_\d_rest$/.test(id)) return id.replace(/_rest$/, ''); // Beyonder-Rest: Trank aus einem Rest sieht aus wie der normale
-  if (/^rest_.+_\d$/.test(id)) { // Beyonder-Rest: je Pfad drei Stufen (Seq 9–7 klein, 6–4 mittel, 3–1 groß; tools/art/claude_code/icons_rest.py)
+  if (/^trank_.+_\d_rest$/.test(id)) return id.replace(/_rest$/, ''); // Pfadgänger-Rest: Trank aus einem Rest sieht aus wie der normale
+  if (/^rest_.+_\d$/.test(id)) { // Pfadgänger-Rest: je Pfad drei Stufen (Seq 9–7 klein, 6–4 mittel, 3–1 groß; tools/art/claude_code/icons_rest.py)
     const seq = Number(id.slice(-1));
     return `${id.slice(0, -2)}${seq >= 7 ? '_k' : seq <= 3 ? '_g' : ''}`;
   }
@@ -1380,7 +1375,7 @@ export function preloadSprites(scene) {
     else scene.load.image(key, BASE + path);
   };
   for (const [key, [path, w, h = w]] of Object.entries(BATTLE_SHEETS)) kampfBild(key, path, { frameWidth: w, frameHeight: h });
-  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(ENCOUNTER_BACKGROUNDS)])) kampfBild(key, `battle/${key}.png`, null);
+  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(BATTLE_BACKGROUNDS_FLUT), ...Object.values(ENCOUNTER_BACKGROUNDS)])) kampfBild(key, `battle/${key}.png`, null);
   for (const [key, [path, w, h]] of Object.entries(ANIM_SHEETS)) {
     if (!scene.textures.exists(key)) scene.load.spritesheet(key, BASE + path, { frameWidth: w, frameHeight: h });
   }
@@ -2459,6 +2454,14 @@ for (const look of Object.keys(P2_LOOKS)) {
 }
 /** Lauf-Sheet einer Figur in Verkleidung (Texturschlüssel), sonst ihr Mantel. */
 export const skinKeyOf = (base, worn) => (worn && DISGUISE_SHEETS[worn] ? `${base}_${worn}` : base);
+/** Codex HI: Stand-Animation (Atmen, Blinzeln) je Spielfigur und Verkleidung. Textur <skin>_idle, 16x32, Reihen wie das Laufblatt,
+ *  Spalte 1 pixelgleich zum Stand-Frame (kein Sprung beim Wechsel). Ritual-/Gestalt-Blätter haben keins. */
+export const IDLE_SKINS = ['player', ...Object.keys(P2_LOOKS)].flatMap((b) => [b, ...Object.keys(DISGUISE_SHEETS).map((w) => skinKeyOf(b, w))]);
+export const idleKeyOf = (skin) => `${skin}_idle`;
+for (const skin of IDLE_SKINS) {
+  const [base, worn] = skin.split('_');
+  ANIM_SHEETS[idleKeyOf(skin)] = [`characters/${base}_idle${worn ? `_${worn}` : ''}.png`, 16, 32];
+}
 /** Kampf-Sheets einer Figur: Grund, Zauberposen, Waffen. */
 export const battleSheetsOf = (look) => (look ? { base: `${look}_battle`, skills: `${look}_skills`, weapons: `${look}_weapons` }
   : { base: 'battle_player', skills: 'battle_player_skills', weapons: 'battle_player_weapons' });
@@ -2909,7 +2912,7 @@ export const BATTLE_BACKGROUNDS_NIGHT = {
   wx_salzmarkt: 'bg_wx_salzmarkt_nacht_night', wx_leuchtturm: 'bg_wx_leuchtturm_sturm_night',
 };
 /** Kulisse einer Karte zur Tageszeit. */
-export const battleBackgroundFor = (mapId, night = false) => (night && BATTLE_BACKGROUNDS_NIGHT[mapId]) || BATTLE_BACKGROUNDS[mapId];
+export const battleBackgroundFor = (mapId, night = false, flut = false) => (flut && BATTLE_BACKGROUNDS_FLUT[mapId]) || (night && BATTLE_BACKGROUNDS_NIGHT[mapId]) || BATTLE_BACKGROUNDS[mapId];
 
 /** Koop-Oberfläche: Rahmen (9-Slice) je Spieler, 24 Zustandssymbole, Gesichter von Spieler 2 für Dialoge, Trennungsbild. */
 UI_SHEETS.koop2 = ['ui/koop2_symbole.png', 192, 32];
@@ -3153,6 +3156,9 @@ Object.assign(SHEETS, { vmf: 'facades/vm_fassaden.png', vmp: 'props/vm_props.png
 /** CW: Kampfkulissen (Ebbe). */
 Object.assign(BATTLE_BACKGROUNDS, { vm_zollhafen: 'bg_vm_zollhafen_ebbe', vm_stegviertel: 'bg_vm_stege_flut', vm_schlickgassen: 'bg_vm_schlick_ebbe', vm_oberstrasse: 'bg_vm_oberstrasse', vm_wrackfeld: 'bg_vm_wrackfeld_ebbe',
   vm_leuchtbank: 'bg_vm_leuchtbank_ebbe', vm_registerkeller: 'bg_vm_registerkeller_ebbe', vm_grenzzaun: 'bg_vm_grenzzaun' });
+/** Prüfbericht HT: bei Flut die Flutkulisse (Bilder aus manifest-varrowmouth2), Ismays Duell mit der stehenden Welle. */
+export const BATTLE_BACKGROUNDS_FLUT = { vm_zollhafen: 'bg_vm_zollhafen_flut', vm_leuchtbank: 'bg_vm_leuchtbank_flut' };
+ENCOUNTER_BACKGROUNDS.ismay_koenigin = 'bg_vm_duell';
 /** DA: Gegner der Ebbe (Kampf 48er/64er 6x5, Lauf 16x32, Krähen 32x32, Köpfe, Bestiarium ui/bestiar) und die Wrackmutter (128x96, 6x6). */
 export const VM_GEGNER_IDS = ['vme_zollgeist', 'vme_gezeitenlaeufer', 'vme_salzkruste', 'vme_salzkruste_rest', 'vme_tauwerk', 'vme_hafenkraehe', 'vme_pegelknecht'];
 const VM_GEGNER_ZELLE = { vme_zollgeist: 48, vme_salzkruste: 48, vme_salzkruste_rest: 48 };
@@ -3231,7 +3237,7 @@ for (const id of CS_FIGURES) {
   CHARACTER_SHEETS[`npc_${id}`] = `cs_${id}`;
   if (id !== 'cwo_marktstand') { HEADS.push(id); HEAD_FILES[id] = `portraits/heads/${id}.png`; } // Mina hat laut Auftrag keinen Kopf
 }
-/** Seq-1-Beyonder in Briarholt (data/seq1Beyonder.js): Lauf-Sheets per Skript aus Codex-Figuren umgefärbt (tools/art/claude_code/s1b_figuren.py). */
+/** Seq-1-Pfadgänger in Briarholt (data/seq1Beyonder.js): Lauf-Sheets per Skript aus Codex-Figuren umgefärbt (tools/art/claude_code/s1b_figuren.py). */
 export const S1B_FIGURES = ['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'];
 for (const pid of S1B_FIGURES) {
   SHEETS[`s1b_${pid}`] = `characters/s1b_${pid}_walk.png`;
@@ -3402,7 +3408,7 @@ ANIM_ALIASES.enemy_laternenbestie = { attack: 'attack1', heavy: 'attack2', doubl
 /** Ritual-Kampfblätter des Spielers: Zivilist (Maske) oder Schatten (Schlüssel) statt des Ermittlers. */
 export const ritualBattleSheet = (kind, look = 'player') => (kind ? `${kind === 'shadow' ? 'schatten' : 's4ma_zivil'}_${look}_battle` : null);
 
-// --- Pfad-Beyonder in Wexmoor (data/pfadHandel.js) ----------------------------------------------------------------
+// --- Pfadgänger in Wexmoor (data/pfadHandel.js) ----------------------------------------------------------------
 /** Torfmutter (Moor) und Schleusenuhrmacher (Uhr): eigene Laufblätter von Grok (GA Teil 2); Maud Keel (Waage) kämpft mit ihrer Skript-Variante. */
 for (const id of ['ez_torfmutter', 'ez_schleusenuhr']) {
   SHEETS[`ph_${id}`] = `characters/ph_${id}_walk.png`;
@@ -3416,7 +3422,7 @@ for (const [id, base] of [['ez_torfmutter', 'ez_ds_kalkbrennerin'], ['ez_schleus
   HEAD_FILES[id] = `portraits/heads/${id}.png`;
 }
 Object.assign(ENCOUNTER_SHEETS, { ez_torfmutter: 'enemy_ez_torfmutter', ez_schleusenuhr: 'enemy_ez_schleusenuhr', wx_pfandleiherin: 'enemy_wx_pfandleiherin' });
-/** Aufgaben-Gegenstände der Pfad-Beyonder: Leihbilder, bis eigene Icons kommen. */
+/** Aufgaben-Gegenstände der Pfadgänger: Leihbilder, bis eigene Icons kommen. */
 Object.assign(ITEM_ICON_ALIASES, { ph_torfprobe: 'torfbernstein', ph_hales_siegel: 'siegelring' });
 
 // --- Codex DJ: benannte Gegner (manifest-benannte.json) ---------------------------------------------------------
@@ -3533,6 +3539,11 @@ export const GY_PASSANTEN = [
   ...['fischer', 'netzfrau', 'zollknecht', 'muschelverkaeuferin', 'schauerfrau', 'salzsiederin', 'oberstadt_kaufmann', 'kielwirtin_gast', 'wattlaeufer', 'botenjunge'].map((n) => `vmp_${n}`),
   ...['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'].map((p) => `pvp_glaeubig_${p}`),
 ];
+/** Codex HC (05.12.): eigene Dunscarer Passanten statt eingefärbter Leihblätter. */
+for (const id of DSP_IDS) {
+  SHEETS[`dsp_${id}`] = `characters/dsp_${id}_walk.png`;
+  CHARACTER_SHEETS[`npc_dsp_${id}`] = `dsp_${id}`;
+}
 for (const id of GY_PASSANTEN) {
   SHEETS[id] = `characters/${id}.png`;
   CHARACTER_SHEETS[`npc_${id}`] = id;
@@ -3597,21 +3608,27 @@ Object.assign(GEGNER_VARIANTEN, O3_VARIANTEN);
 export const WAECHTER_VARIANTEN = Object.fromEntries(['hg_schwellenwaechter', 'hg_grenzwaechter'].flatMap((b) =>
   HG_PATHS.flatMap((p) => [[`${b}__w_${p}`, b], [`${b}__wt_${p}`, b]])));
 Object.assign(GEGNER_VARIANTEN, WAECHTER_VARIANTEN);
-/** Gestalt-Kampfblätter je Pfad (tools/art/claude_code/hgb_varianten.py): __vh Halbgott des Vorhofs, __vz Stellvertretung, __s1 Seq-1-Beyonder. */
+/** Gestalt-Kampfblätter je Pfad (tools/art/claude_code/hgb_varianten.py): __vh Halbgott des Vorhofs, __vz Stellvertretung, __s1 Seq-1-Pfadgänger. */
 export const HGB_VARIANTEN = Object.fromEntries(HG_PATHS.flatMap((p) => ['vh', 'vz', 's1'].map((a) => [`hg_battle_${p}__${a}`, `hg_battle_${p}`])));
 Object.assign(GEGNER_VARIANTEN, HGB_VARIANTEN);
+/** Codex HG (05.12.): Rivalen in Halbgott-Gestalt (Seq 4–1), Raster und Animationen wie hg_battle_<pfad>. */
+for (const p of HG_PATHS) for (const r of ['rv', 'rv2']) GEGNER_VARIANTEN[`hg_battle_${p}__${r}`] = `hg_battle_${p}`;
 /** Gestalt Seq 3/2 (Codex DZ2/EA2): manifest-gestalt3/-2b sind nicht im Ladeformat; das Raster gleicht hg_battle_<pfad>, also dessen Animationen. Ohne das standen die Formen im Kampf starr auf Bild 0. */
 for (const p of HG_PATHS) for (const st of ['s3', 's2']) GEGNER_VARIANTEN[`hg_battle_${p}_${st}`] = `hg_battle_${p}`;
 for (const p of GESTALT_S1) GEGNER_VARIANTEN[`hg_battle_${p}_s1`] = `hg_battle_${p}`;
 /** Letzte Leihgruppen (tools/art/claude_code/themen_varianten.py): enemy_<basis>__<begegnung>, gesetzt in data/skriptSheets.js. */
 export const THEMEN_VARIANTEN = Object.fromEntries(Object.values(SKRIPT_SHEETS).map((s) => [s, s.split('__')[0]]));
 Object.assign(GEGNER_VARIANTEN, THEMEN_VARIANTEN);
+// Codex HA (05.12.): Variante einer Variante (z. B. enemy_wxk_moorhehler__rivale_jagd_6) nimmt Raster und Animationen des Ursprungsblatts
+for (const [neu, base] of Object.entries(THEMEN_VARIANTEN)) { let b = base; while (GEGNER_VARIANTEN[b] && GEGNER_VARIANTEN[b] !== b) b = GEGNER_VARIANTEN[b]; GEGNER_VARIANTEN[neu] = b; }
 // Kartenfiguren derselben Gegner: characters/<basis>__o3_<pfad>.png neben dem Basisbild
 for (const [neu, base] of Object.entries(O3_VARIANTEN)) {
   const ow = OVERWORLD_SHEETS[base.replace(/^enemy_/, '')];
   if (ow) OVERWORLD_SHEETS[neu.replace(/^enemy_/, '')] = [ow[0].replace(/\.png$/, `__${neu.split('__')[1]}.png`), ow[1], ow[2]];
 }
+const SPAETE_VARIANTEN = []; // Basisblatt wird erst weiter unten angelegt (z. B. enemy_k4s_kg_*, Codex HA)
 for (const [neu, base] of Object.entries(GEGNER_VARIANTEN)) {
+  if (!BATTLE_SHEETS[base]) { SPAETE_VARIANTEN.push([neu, base]); continue; }
   BATTLE_SHEETS[neu] = [`battle/${neu}.png`, ...BATTLE_SHEETS[base].slice(1)];
   if (ANIM_ALIASES[base]) ANIM_ALIASES[neu] = ANIM_ALIASES[base];
   if (BATTLE_SHEET_SCALE[base]) BATTLE_SHEET_SCALE[neu] = BATTLE_SHEET_SCALE[base];
@@ -3740,8 +3757,8 @@ export const FD_BOSSE = ['wrackmutter', 'leuchtfeuerwaechter', 'pegelherrin', 'p
   ...['aschmann', 'vell', 'dorn', 'hollin'].map((n) => `k4s_kg_${n}`),
   'ph_namenlose_echo', 'ph_leuchtfeuer_elite', 'ph_buergermeister_echo', 'k6_schaffner2',
   ...['prellbock', 'kalklicht', 'bruchfaden', 'vielrufer', 'grundwasser'].map((n) => `ph_ds_${n}`),
-  // Codex GZ (05.12.): Gilden-Oberhäupter und Herzen der Pfadviertel. Laterne/Uhr-Oberhaupt fehlen bewusst (Gesicht weicht vom Kampfblatt ab, Seb entscheidet).
-  ...HG_PATHS.filter((p) => !['laterne', 'sq_uhr'].includes(p)).map((p) => `o3_${p}_tiefe`), ...HG_PATHS.map((p) => `o3_${p}_herz`)];
+  // Codex GZ (05.12.): Gilden-Oberhäupter und Herzen der Pfadviertel (Laterne/Uhr von Seb am 06.12. freigegeben)
+  ...HG_PATHS.map((p) => `o3_${p}_tiefe`), ...HG_PATHS.map((p) => `o3_${p}_herz`)];
 for (const id of FD_BOSSE) {
   const datei = `FD_boss_${id.replace(/^enemy_/, '').replace(/^hs2_/, 'hs_')}`; // zweiter Aufstieg: dieselben drei Engel
   BOSS_INTROS[id] = `${id}_fd`;
@@ -3781,7 +3798,7 @@ for (const [base, p2] of Object.entries(VM_PHASE_SHEETS)) {
 BATTLE_MANIFESTS.push('manifestVmKampf');
 /** Codex EM (manifest-starling3.json): Starlings Gestalt Seq 3 („Sternernter“, Himmelsstadt) und Seq 2 („Hand des Alten“, Thron in Kapitel 6), 128er-Zellen 8x7.
  * Am Thron kämpft er zuerst als Mensch und wechselt bei halben Leben aufs Seq-2-Blatt (ENCOUNTER_PHASE_SHEETS, Übergang = Reihe phase_in). */
-export const ENCOUNTER_PHASE_SHEETS = { hs2_starling: 'enemy_starling_s1' }; // Codex FK: am Thron in K6 ist er König der Engel (Seq 1)
+export const ENCOUNTER_PHASE_SHEETS = { hs2_starling: 'enemy_starling_s1' }; // Codex FK: am Thron in K6 ist er Erzengel (Seq 1)
 for (const k of ['s3', 's2', 's1']) {
   BATTLE_SHEETS[`enemy_starling_${k}`] = [`battle/starling_${k}.png`, 128, 128];
   ANIM_ALIASES[`enemy_starling_${k}`] = { hurt: 'hit', defeated: 'defeat', phase2: 'phase_in' };
@@ -3796,6 +3813,7 @@ BOSS_INTRO_IMAGES.starling_s1_x = ['X_08_boss_starling_s1', 'ui/X_08_boss_starli
 BOSS_INTRO_IMAGES.starling_s2_x = ['X_08_boss_starling_s2', 'ui/X_08_boss_starling_s2.png'];
 TURN_PORTRAITS.hs_starling = 0;
 TURN_PORTRAIT_URLS.hs_starling = [`${BASE}ui/zug_starling_s3.png`, 1];
+ENCOUNTER_BACKGROUNDS.hs_starling = 'bg_hs_thron';
 for (const id of ['hs2_starling', 'hs2_starling_gestalt']) {
   TURN_PORTRAITS[id] = 0;
   TURN_PORTRAIT_URLS[id] = [`${BASE}ui/zug_starling_s1.png`, 1];
@@ -3870,7 +3888,7 @@ export const KULISSENATLAS_A_BATTLE = {
 };
 Object.assign(BATTLE_BACKGROUNDS, KULISSENATLAS_A_BATTLE);
 
-// --- Kapitel 7, Finale (data/varrowmouthFinale.js, Codex FJ): Ismay Harrow als Königin der Engel ---------------------------------
+// --- Kapitel 7, Finale (data/varrowmouthFinale.js, Codex FJ): Ismay Harrow als Erzengel ---------------------------------
 // Wie das neue lebende Register: 160er-Zellen 6x7, Reihe phase2 spielt den Übergang, danach steht das __p2-Blatt.
 for (const k of ['enemy_ismay_koenigin', 'enemy_ismay_koenigin__p2']) {
   BATTLE_SHEETS[k] = [`battle/${k}.png`, 160];
@@ -3901,4 +3919,17 @@ for (const p of OBERHAUPT_PFADE) {
     GEGNER_VARIANTEN[h] = `hg_battle_${p}`;
     ANIM_ALIASES[h] = ANIM_ALIASES[`hg_battle_${p}`];
   }
+}
+// Codex HA (05.12.): Varianten, deren Basisblatt erst spät registriert wird
+for (const [neu, base] of SPAETE_VARIANTEN) {
+  if (!BATTLE_SHEETS[base]) continue;
+  BATTLE_SHEETS[neu] = [`battle/${neu}.png`, ...BATTLE_SHEETS[base].slice(1)];
+  if (ANIM_ALIASES[base]) ANIM_ALIASES[neu] = ANIM_ALIASES[base];
+  if (BATTLE_SHEET_SCALE[base]) BATTLE_SHEET_SCALE[neu] = BATTLE_SHEET_SCALE[base];
+}
+// Codex HD/HE (05.12.): eigene Dialogporträts statt Vorrats-Bildern aus nachtarchiv/nb2/future200 (Id → Porträtdatei der Person)
+export const HD_PORTRAETS = {'kgl_e_laternenanzuender': 'kgl_e_laternenanzuender', 'kgl_e_leichenwaescherin': 'kgl_e_leichenwaescherin', 'kgl_e_kutscher': 'kgl_e_kutscher', 'kgl_e_nachtwaechter': 'kgl_e_nachtwaechter', 'nba_rattenschwaenze_geber': 'nba_rattenschwaenze_geber', 'kgl_e_uhrlehrling': 'kgl_e_uhrlehrling', 'nba_ratsakte_geber': 'nba_ratsakte_geber', 'nba_schreiber_geber': 'nba_schreiber_geber', 'dsz_flickerin': 'dsz_flickerin', 'dsz_brenner': 'dsz_brenner', 'dsz_aschenleserin': 'dsz_aschenleserin', 'dsz_glasblaeserin': 'dsz_glasblaeserin', 'dsz_stellwerker': 'dsz_stellwerker', 'dsz_telegrafistin': 'dsz_telegrafistin', 'dsz_rangierer': 'dsz_rangierer', 'dsz_apotheker': 'dsz_apotheker', 'ds_ok_endbahnhof': 'ds_ok_endbahnhof', 'ds_ok_schwellenring': 'ds_ok_schwellenring', 'ds_ok_arbeiterbogen': 'ds_ok_arbeiterbogen', 'ds_ok_kalkmarkt': 'ds_ok_kalkmarkt', 'nba_prediger_geber': 'nba_prediger_geber', 'dsg_heizer': 'dsg_heizer', 'dsg_naeherin': 'dsg_naeherin', 'dsa_apothekerin': 'dsa_apothekerin', 'dsa_lehrling': 'dsa_lehrling', 'cwn_aufzugswaerter': 'cwn_aufzugswaerter', 'cwn_e_bote': 'cwn_e_bote', 'cwn_e_laternenwart': 'cwn_e_laternenwart', 'cwn_e_griffmacherin': 'cwn_e_griffmacherin', 'cwn_e_nachtsetzer': 'cwn_e_nachtsetzer', 'nba_namenszeile_geber': 'nba_namenszeile_geber', 'cwo_marktstand': 'cwo_marktstand', 'cwn_e_marktfrau': 'cwn_e_marktfrau', 'cwz_tuersteherin': 'cwz_tuersteherin', 'cwn_e_fensterputzerin': 'cwn_e_fensterputzerin', 'nba_kapseln_geber': 'nba_kapseln_geber', 'cwn_e_waescherin': 'cwn_e_waescherin', 'cwn_e_archivdienerin': 'cwn_e_archivdienerin', 'nba_witwentinte_geber': 'nba_witwentinte_geber', 'cwz_bleisetzer': 'cwz_bleisetzer', 'cwz_waffenwart': 'cwz_waffenwart', 'cwz_schneiderin': 'cwz_schneiderin', 'cwz_kesselflicker': 'cwz_kesselflicker', 'cwz_letternfrau': 'cwz_letternfrau', 'cwz_pfandmeister': 'cwz_pfandmeister', 'cwz_schaetzerin': 'cwz_schaetzerin', 'cwz_kassenwart': 'cwz_kassenwart', 'cwz_sammlerin': 'cwz_sammlerin', 'cwz_aschehaendler': 'cwz_aschehaendler', 'bhn_e_bote': 'bhn_e_bote', 'bhn_e_naeherin': 'bhn_e_naeherin', 'nba_postkarten_geber': 'nba_postkarten_geber', 'bhn_e_koechin': 'bhn_e_koechin', 'vme_schauermann': 'vme_schauermann', 'nba_ladung_geber': 'vme_schauermann', 'vme_fischer': 'vme_fischer', 'nba_lampenoel_geber': 'vme_fischer', 'vme_netzflickerin': 'vme_netzflickerin', 'nba_netz_geber': 'vme_netzflickerin', 'vme_schlicklaeuferin': 'vme_schlicklaeuferin', 'nba_botschaften_geber': 'vme_schlicklaeuferin', 'vme_wrackgaenger': 'vme_wrackgaenger', 'nba_galion_geber': 'vme_wrackgaenger', 'vme_muschelsammlerin': 'vme_muschelsammlerin', 'nba_muschel_geber': 'vme_muschelsammlerin', 'vme_pegelwaerter': 'vme_pegelwaerter', 'vme_registerschreiber': 'vme_registerschreiber'};
+for (const [id, person] of Object.entries(HD_PORTRAETS)) {
+  PORTRAITS[id] = `${person}_emotions.png`;
+  delete NB2_PORTRAETS[id]; delete NA_PORTRAETS[id]; delete CW_VORRAT_PORTRAETS[id]; // Vorrats-Bild ist ersetzt
 }

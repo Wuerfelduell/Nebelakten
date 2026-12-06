@@ -18,6 +18,7 @@ import { trainingVorKampf, trainingAmAusgang, TRAINING_NEIN_FLAG } from '../core
 import { einstiegDialog, einstiegMessen } from '../core/Einstieg.js';
 import { komplett as kampfbilderDa, alles as alleKampfbilder } from './Nachladen.js';
 import { Combat } from '../core/Combat.js';
+import { rueckSetzen, rueckVon } from '../core/Split.js';
 
 /** Teil von WorldScene: die Methoden landen per mixin() auf WorldScene.prototype (siehe WorldScene.js). */
 export class WorldSceneAktion {
@@ -108,7 +109,7 @@ export class WorldSceneAktion {
         break;
       case 'ort3_exit': { // Ort der Sequenz 3: zurück, woher man kam
         this.playPlayerAction('door');
-        const back = [...this.state.flags].find((f) => f.startsWith('o3_rueck:'))?.slice(9);
+        const back = rueckVon(this.state.flags, this.state.isP2View ? 2 : 1); // je Spieler (Prüfbericht HQ)
         this.travelTo(back && this.state.content.maps[back] ? back : 'ds_speisewagen', 'default');
         break;
       }
@@ -228,7 +229,7 @@ export class WorldSceneAktion {
     // Seb 2026-11-26: ins Pfadviertel nur, wer auf diesem Pfad Seq 4 oder besser ist (je Spieler, data/aufstieg.js)
     const tor = this.state.content.travel.find((t) => t.map === mapId && t.requires_pathway && mapId.startsWith('o3_'));
     if (tor && !this.state.testmodus && !this.realState.withPlayer(wer, () => this.realState.meetsPathway(tor.requires_pathway), { quiet: true })) {
-      this.ui.toast?.('Dieses Pfadviertel lässt nur Beyonder seines eigenen Pfades ab Sequenz 4 ein.', 'warn');
+      this.ui.toast?.('Dieses Pfadviertel lässt nur Pfadgänger seines eigenen Pfades ab Sequenz 4 ein.', 'warn');
       return;
     }
     const hold = this.hg?.blocksTravel(); // Seq 4: Laternennacht und Schatten halten dich auf der Karte
@@ -263,8 +264,7 @@ export class WorldSceneAktion {
       const by = wer;
       const pos2 = this.p2 ? [Math.round(this.p2.x), Math.round(this.p2.y)] : null;
       if (this.state.splitBetreten?.(by, mapId, spawn, pos2)) {
-        for (const f of [...this.state.flags]) if (f.startsWith('o3_rueck:')) this.state.flags.delete(f);
-        this.state.flags.add(`o3_rueck:${this.state.map}`);
+        rueckSetzen(this.state.flags, by === 2 ? 2 : 1, this.state.map); // nur wer hineingeht, merkt sich seinen Rückweg
         this.state.position = this.player ? this.playerPosition() : null;
         return; // splitTick schaltet gleich um und baut die Szene neu
       }
@@ -279,8 +279,9 @@ export class WorldSceneAktion {
     this.cameras.main.fadeOut(300, 0, 0, 0);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       if (mapId.startsWith('o3_') && !this.state.map.startsWith('o3_')) { // Ort der Sequenz 3: Rückweg merken
-        for (const f of [...this.state.flags]) if (f.startsWith('o3_rueck:')) this.state.flags.delete(f);
-        this.state.flags.add(`o3_rueck:${this.state.map}`);
+        // Im Splitscreen geht nur der Spieler dieser Hälfte, im gemeinsamen Bild gehen beide
+        const wer3 = this.realState.splitOn ? [this.state.isP2View ? 2 : 1] : [1, 2];
+        for (const n of wer3) rueckSetzen(this.state.flags, n, this.state.map);
       }
       this.state.map = mapId;
       if (reiseszene) zwState.flags.add(ZW_FLAG(reiseszene));
@@ -371,12 +372,14 @@ export class WorldSceneAktion {
     this.ui.openDialogue({ ...npc, id: d.npc, name, dialogue: d.dialogue, start: d.node });
   }
 
-  startCombat(id, after = null, { roamer = null, noLoot = false, pack = [] } = {}) {
+  startCombat(id, after = null, { roamer = null, noLoot = false, pack = [], durch = 1 } = {}) {
+    // Prüfbericht HW: Sofortsieg durch die Gestalt prüft den Spieler, der den Gegner berührt hat (durch, gemeinsame Karte zu zweit)
+    const ehrfurcht = () => (durch === 2 && this.state.withPlayer ? this.state.withPlayer(2, () => this.state.awes?.(id), { quiet: true }) : this.state.awes?.(id));
     if (this.leaving || this.kampfStartet || this.scene.isActive(this.combatKey)) return;
     // Story-Einstieg: Kommt es zum ersten echten Kampf, bevor Holt da war, kommt erst Holt (core/Lehrstunde.js)
     if (!roamer && trainingVorKampf(this.state, id)) { this.state.pendingCombat = null; this.checkTraining({ kampf: true }); return; }
     // Kampfbilder kommen nach dem Start im Hintergrund (world/Nachladen.js); fehlt noch etwas, kurz warten statt Platzhalter
-    if (!kampfbilderDa() && !this.state.awes?.(id)) { this.kampfbilderAbwarten(() => this.startCombat(id, after, { roamer, noLoot, pack })); return; }
+    if (!kampfbilderDa() && !ehrfurcht()) { this.kampfbilderAbwarten(() => this.startCombat(id, after, { roamer, noLoot, pack, durch })); return; }
     // Boss-Zwischenszene vor dem Kampf (data/bossSzenen.js): einmal je Spielstand, danach startet der Kampf wie gewohnt
     const bsVor = BOSS_SZENEN_KAEMPFE[id]?.vor;
     if (bsVor && this.ui?.bossSzene && !this.split && !this.state.flags.has(bossSzeneFlag(bsVor))) {
@@ -398,13 +401,13 @@ export class WorldSceneAktion {
     this.combatHook = null;
     if (!this.state.pendingCombat) this.state.combatBy = this.state.acting;
     this.state.pendingCombat = null;
-    // Mythische Gestalt (ab Sequenz 4): Nicht-Beyonder und schwächere Wesen brechen beim Anblick zusammen, kein Kampf
-    if (this.state.awes?.(id)) {
+    // Pfadgestalt (ab Sequenz 4): Nicht-Pfadgänger und schwächere Wesen brechen beim Anblick zusammen, kein Kampf
+    if (ehrfurcht()) {
       const c = new Combat(this.state, id);
       c.outcome = 'won';
       const result = c.finish({ deferLoot: !!roamer, noLoot });
       this.cameras.main.flash(250, 255, 240, 200);
-      // Paket CP/CO: Reaktion nach Klasse (Bürger, Polizei, Händler, Tiere, schwache Beyonder) mit Furcht-Zeichen und Umfallen
+      // Paket CP/CO: Reaktion nach Klasse (Bürger, Polizei, Händler, Tiere, schwache Pfadgänger) mit Furcht-Zeichen und Umfallen
       const fear = this.state.formFearReaction?.(id);
       const heim = !this.state.pathway?.form && this.state.heimkehrHier?.(); // Heimkehrer ab Seq 3 (core/Heimkehr.js)
       this.ui.toast?.(heim ? `${c.enc.name} erkennt, wer zurückgekehrt ist, und bricht zusammen.` : fear?.text ? `${c.enc.name}: ${fear.text}` : `${c.enc.name} bricht vor deiner Gestalt zusammen.`, 'good');

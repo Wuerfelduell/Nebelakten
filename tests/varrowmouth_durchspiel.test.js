@@ -47,6 +47,13 @@ test('Koop: am Pult wählt ihr, wer die Schlusszeile schreibt, der Epilog folgt 
   talk(s, 'k6_traeger', ['Spieler 2']);
   assert.ok(s.flags.has('k6_schliessender_p2') && !s.flags.has('k6_schliessender_p1'));
   s.flags.add('k6_pegelherrin_geloest');
+  const gelesen = new GameState(content);
+  gelesen.load(s.serialize());
+  assert.ok(gelesen.meets(station.visible_if));
+  gelesen.applyEffects(content.dialogues.k6_ende.nodes.k6_vorlesen_4);
+  assert.ok(!gelesen.meets(station.visible_if), 'nach dem Vorlesen ist die Leserwahl abgeschlossen');
+  assert.ok(!content.dialogues.k6_traeger.nodes.k6_traeger_start.choices.some((ch) => ch.next && gelesen.meets(ch)));
+
   s.setEnding('k6_ende_schliessen');
   assert.deepEqual(s.epilogue('k6_ende_schliessen').filter((e) => e.id.startsWith('k6_epilog_koop')).map((e) => e.id), ['k6_epilog_koop_p2']);
 });

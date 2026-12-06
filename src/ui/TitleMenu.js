@@ -12,10 +12,11 @@ import { ZUGANG, zugang, stepZugang } from '../core/Zugang.js';
 import { GRADE, GRAD_NAMEN, GRAD_TEXTE, GRAD_STANDARD } from '../core/Schwierigkeit.js';
 import { kontoBody, kontoSub, kontoAct, bindKonto } from './KontoUi.js';
 import { freundeBody, freundeSub, freundeAct, bindFreunde, inviteBanner, pauseInviteHtml } from './FreundeUi.js';
-import { keysListHtml, keysMenuHtml, keysNoticeHtml, keysAct, isCapturing, cancelCapture, isPadCapturing } from './Tastenbelegung.js';
+import { symbolItem, keysListHtml, keysMenuHtml, keysNoticeHtml, keysAct, isCapturing, cancelCapture, isPadCapturing } from './Tastenbelegung.js';
 import { abortPadCapture } from '../core/PadMap.js';
 import { TITLE_LAYERS, CANAL_TITLE_LAYERS, dmTitleLayers, spielstandUrl, DM_CITIES, P2_LOOKS } from '../world/assets.js';
 import { fotoStart } from './Fotomodus.js';
+import { berichtAktion } from './FehlerberichtUi.js';
 import { notizStart, ptmUmschalten, paketExport } from './PlaytestUi.js';
 import { ptmAn } from '../core/PlaytestModus.js';
 import { esc } from './esc.js';
@@ -97,9 +98,12 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
       ${item('slots', 'Spielstände')}
       ${item('koop', 'Zu zweit spielen')}
       ${item('options', 'Optionen')}
+      ${item('hilfe', 'Hilfe')}
       ${item('extras', 'Extras', { sub: extrasSub(ui) })}
       ${lang()}
     </nav>`;
+  } else if (view === 'hilfe') {
+    body = `<h3 class="tm-head">Hilfe</h3><nav class="tm-menu">${berichtEintraege(item)}${back()}</nav>`;
   } else if (view === 'extras') {
     body = `<h3 class="tm-head">Extras</h3>
       <nav class="tm-menu">
@@ -155,6 +159,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
         ${slider('musik', 'Musik', l.musik)}
         ${slider('schichten', 'Dynamische Musik', l.schichten ?? 1)}
         ${slider('effekte', 'Geräusche', l.effekte)}
+        ${ui.touch ? '' : item('anzeige', 'Anzeige')}
         ${fxItem()}
         ${lichtItem()}
         ${zugangItem(item)}
@@ -168,6 +173,8 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
       <nav class="tm-menu">${GRADE.map((g) => item(`grad_${g}`, GRAD_NAMEN[g], { sub: GRAD_TEXTE[g], cls: g === GRAD_STANDARD ? 'tm-primary' : '' })).join('')}
         ${item('back', 'Zurück', { cls: 'tm-back', attrs: `data-back="${ui.gradWahl?.opts?.koop ? 'koop' : 'main'}"` })}</nav>
       <div class="tm-text muted tm-small">Lässt sich später jederzeit im Pausenmenü unter Optionen ändern. Zu zweit gilt der Grad dieses Spielstands, online also der des Gastgebers.</div>`;
+  } else if (view === 'anzeige') {
+    body = `<h3 class="tm-head">Anzeige</h3><nav class="tm-menu">${anzeigeMenuHtml(item)}</nav>`;
   } else if (view === 'zugang') {
     body = `<h3 class="tm-head">Barrierefreiheit</h3>
       <nav class="tm-menu">${zugangMenuHtml()}${item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' })}</nav>`;
@@ -207,7 +214,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
     </div>
     ${card}${credits}${erfolge}
     <footer class="tm-foot">
-      <span class="no-touch"><span class="key">↑</span><span class="key">↓</span> wählen · <span class="key">Enter</span> bestätigen · <span class="key">Esc</span> zurück · Gamepad: <span class="key" data-k="-">A</span> / <span class="key" data-k="-">B</span></span>${/cloud-input|net-code-input/.test(body) ? ' <span class="pad-only">· <span>Textfeld:</span> <span class="key" data-k="-">A</span> <span>Bildschirmtastatur</span></span>' : ''}
+      <span class="no-touch"><span class="key">↑</span><span class="key">↓</span> wählen · <span class="key">Enter</span> bestätigen · <span class="key">Esc</span> zurück · Gamepad: <span class="key" data-pad="A" data-pad-fest>A</span> / <span class="key" data-pad="B" data-pad-fest>B</span></span>${/cloud-input|net-code-input/.test(body) ? ' <span class="pad-only">· <span>Textfeld:</span> <span class="key" data-pad="A" data-pad-fest>A</span> <span>Bildschirmtastatur</span></span>' : ''}
       <span class="touch-only">Tippen zum Wählen</span>
       <span class="tm-stamp">Stand <span data-no-tr>${esc(typeof __BUILD__ !== 'undefined' ? __BUILD__ : 'dev')}</span></span>
     </footer>`, 'title titlemenu');
@@ -239,13 +246,19 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
 }
 
 /** Übergeordnete Ansicht für „Zurück“ (Hauptmenü bzw. Pausenmenü). */
-const TITLE_PARENT = { konto: 'extras', erfolge: 'extras', credits: 'extras', galerie: 'extras', bestiar: 'extras' };
-const PAUSE_PARENT = { erfolge: 'fortschritt', statistik: 'fortschritt', controls: 'hilfe' };
+const TITLE_PARENT = { anzeige: 'options', konto: 'extras', erfolge: 'extras', credits: 'extras', galerie: 'extras', bestiar: 'extras' };
+const PAUSE_PARENT = { anzeige: 'options', erfolge: 'fortschritt', statistik: 'fortschritt', controls: 'hilfe' };
 
 /** Unterzeilen der Sammelpunkte: was darin steckt. */
 function fortschrittSub(ui) {
   const s = ui.state;
   return [s.erfolgeDefs().length ? 'Erfolge' : '', 'Statistik', CHRONIK_UI.menue[0], abspannVerfuegbar(s) ? 'Abspann' : ''].filter(Boolean).join(' · ');
+}
+
+function berichtEintraege(item) {
+  return `${item('fehlerbericht', 'Fehlerbericht erstellen', { sub: 'Datei für Fehlermeldungen (Steam-Diskussionen oder an den Entwickler)' })}
+    ${item('berichtstand', '<span aria-hidden="true">☑</span> <span>Spielstand mitschicken (hilft beim Nachstellen)</span>', { attrs: 'role="checkbox" aria-checked="true"' })}
+    <div class="tm-notice" data-berichtmeldung role="status" data-no-tr></div>`;
 }
 
 function extrasSub(ui) {
@@ -436,6 +449,8 @@ function zugangItem(item) {
 }
 
 const ZUGANG_TEXTE = {
+  bild: ['Bildgröße', 'Automatisch füllt das Fenster, wenn bei scharfen Pixeln zu viel Fläche frei bleibt.'],
+  pad: ['Gamepad-Hinweise', 'Automatisch zeigt die Knopfhilfen, sobald ein Gamepad verbunden ist.'],
   text: ['Textgröße', 'Dialoge, Meldungen und Menüs größer. Grafiken bleiben gleich.'],
   farbe: ['Farbhilfe', 'Leisten mit Mustern, Kampfringe und Marker mit Formen, Status mit Zeichen.'],
   ruhe: ['Wackeln und Blitze', 'Bildschirmwackeln, Blitze und Flackern dämpfen oder abschalten.'],
@@ -446,9 +461,12 @@ const ZUGANG_TEXTE = {
   tipps: ['Einstiegstipps', 'Kurze Karten, wenn in Kettlegate etwas zum ersten Mal wichtig wird: Hinweise, Verknüpfen, Pfad, Unruhe.'],
 };
 
-/** Barrierefreiheit: je Einstellung ein Eintrag, ← → oder Klick schaltet weiter (core/Zugang.js). */
+function anzeigeMenuHtml(item) {
+  return zugangStufeHtml('bild') + zugangStufeHtml('pad') + item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' });
+}
+
 function zugangMenuHtml() {
-  return Object.keys(ZUGANG).filter((k) => k !== 'tipps').map(zugangStufeHtml).join('');
+  return Object.keys(ZUGANG).filter((k) => !['tipps', 'bild', 'pad'].includes(k)).map(zugangStufeHtml).join('');
 }
 
 /** Ein Eintrag einer Zugang-Einstellung (← → oder Klick schaltet weiter). */
@@ -488,6 +506,17 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     const n = Number(btn.dataset.slot);
     const has = !!slots.find((x) => x.n === n)?.save;
     if (dir && a !== 'vol' && a !== 'lang' && a !== 'wetterfx' && a !== 'lichtstufe' && a !== 'zgstufe' && a !== 'gradstufe' && a !== 'galblaettern') return false;
+    if (a === 'berichtstand') {
+      const an = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', String(an));
+      btn.querySelector('[aria-hidden]').textContent = an ? '☑' : '☐';
+      return true;
+    }
+    if (a === 'fehlerbericht') {
+      const mitStand = el.querySelector('[data-act="berichtstand"]').getAttribute('aria-checked') === 'true';
+      void berichtAktion(btn, el.querySelector('[data-berichtmeldung]'), ui.berichtErstellen, mitStand);
+      return true;
+    }
     if (extra?.(a, btn)) return true;
     if (ui.modal === 'title' && galerieAct(ui, a, btn, dir, re)) return true;
     if (view === 'keys' && keysAct(ui, a, btn, (o) => re('keys', o))) return true;
@@ -500,11 +529,11 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     else if (a === 'slots') re('slots', { sel: 0 });
     else if (a === 'koop') re('koop');
     else if (a === 'konto') { re('konto', { focus: ui.cloud?.user() ? 'ksync' : 'kanmelden' }); ui.cloud?.open(); }
-    else if (a === 'options') re('options');
+    else if (a === 'options' || a === 'anzeige') re(a);
     else if (a === 'credits') re('credits');
     else if (a === 'erfolge') re('erfolge');
     else if (a === 'bestiar') re('bestiar');
-    else if (a === 'extras') re('extras');
+    else if (a === 'extras' || a === 'hilfe') re(a);
     else if (a === 'galerie') re('galerie');
     else if (a === 'back') re(btn.dataset.back ?? TITLE_PARENT[view] ?? 'main', { focus: view });
     else if (a === 'join') re('join', { focus: 'netjoin' });
@@ -689,14 +718,14 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
           <div>${gk('WASD')} laufen</div>
           <div>${gk('E')} untersuchen / sprechen</div>
           <div>${gk('Q')} Geistsicht · ${gk('J')} Notizbuch · ${gk('I')} Inventar · ${gk('P')} Pfad</div>
-          <div>${gk('1')}–${gk('9')} Welt-Fähigkeiten · ${gk('0')} mythische Gestalt · ${gk('R')} Ausrüstungs-Set</div>
+          <div>${gk('1')}–${gk('9')} Welt-Fähigkeiten · ${gk('0')} Pfadgestalt · ${gk('R')} Ausrüstungs-Set</div>
           <div>${gk('K')} Fotomodus (nur bei dir) · ${gk('Esc')} dieses Menü</div>
           <div>Kampf: ${gk('E')} Takt · ${gk('Leertaste')} ausweichen · ${gk('F')} parieren · ${gk('1')}–${gk('9')} Fertigkeit</div>
         </div>
         <div><h4>Gamepad und Handy</h4>
-          <div>Stick laufen · A Aktion/Takt · B Geistsicht · Y Inventar</div>
-          <div>LB/RB Fähigkeit wählen, X einsetzen · Start Menü</div>
-          <div>Kampf: A Takt · X ausweichen · B parieren</div>
+          <div data-pad-text data-pp="0">Stick laufen · A Aktion/Takt · B Geistsicht · Y Inventar</div>
+          <div data-pad-text data-pp="0">LB/RB Fähigkeit wählen, X einsetzen · Start Menü</div>
+          <div data-pad-text data-pp="0">Kampf: A Takt · X ausweichen · B parieren</div>
           <div class="muted">Am Handy: Stick links, Aktionsknöpfe rechts, oben Menü, Foto und Verlassen.</div>
         </div>
       </div>
@@ -722,7 +751,8 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
       ${abspannVerfuegbar(s) ? item('abspann', ABSPANN_UI.ansehen[0], { sub: ABSPANN_UI.ansehen_sub[0] }) : ''}
       ${item('back', 'Zurück', { cls: 'tm-back' })}`;
   } else if (view === 'hilfe') {
-    menu = `${item('controls', 'Steuerung')}
+    menu = `${berichtEintraege(item)}
+      ${item('controls', 'Steuerung')}
       ${item('lexikon', 'Lexikon', { sub: 'Spielsysteme nachschlagen (im Notizbuch)' })}
       ${item('notiz', 'Playtest-Notiz', { sub: 'Notiz mit Ort, Kapitel und Pfad festhalten, Liste und Export' })}
       ${item('ptmodus', ptmAn() ? 'Playtest-Modus: an' : 'Playtest-Modus: aus', { sub: 'Notiz-Knopf im Bild und Erinnerung nach schweren Kämpfen' })}
@@ -732,7 +762,9 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
     const l = ui.audio?.levels ?? { master: 0.8, musik: 0.65, effekte: 0.8 };
     menu = `${ui.canFullscreen?.() !== false ? item('fullscreen', ui.fullscreenLabel()) : ''}
       ${slider('master', 'Lautstärke', l.master)}${slider('musik', 'Musik', l.musik)}${slider('schichten', 'Dynamische Musik', l.schichten ?? 1)}${slider('effekte', 'Geräusche', l.effekte)}
-      ${gradItem(s)}${fxItem()}${lichtItem()}${zugangItem(item)}${zugangStufeHtml('tipps')}${keysItem(item)}${lang()}${item('back', 'Zurück', { cls: 'tm-back' })}`;
+      ${gradItem(s)}${ui.touch ? '' : item('anzeige', 'Anzeige')}${fxItem()}${lichtItem()}${zugangItem(item)}${zugangStufeHtml('tipps')}${keysItem(item)}${lang()}${item('back', 'Zurück', { cls: 'tm-back' })}`;
+  } else if (view === 'anzeige') {
+    menu = anzeigeMenuHtml(item);
   } else if (view === 'zugang') {
     menu = `${zugangMenuHtml()}${item('back', 'Zurück', { cls: 'tm-back', attrs: 'data-back="options"' })}`;
   } else if (view === 'keys') {
@@ -757,7 +789,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
     menu = item('back', 'Zurück', { cls: 'tm-back' });
     side = ui.statistikHtml?.() ?? '';
   } else if (view === 'controls') {
-    menu = item('back', 'Zurück', { cls: 'tm-back' });
+    menu = symbolItem(item) + item('back', 'Zurück', { cls: 'tm-back' });
     side = `<div class="controls2 pm-controls">
         <div><h4>Spieler 1 · Ermittler</h4>
           <div><span class="key">WASD</span> laufen${on ? '' : ' (allein auch <span class="key">Pfeile</span>)'}</div>
@@ -789,7 +821,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
           <div>Oben rechts: Notizbuch · Inventar · Pfad · Geistsicht · Menü</div>
           <div>Kamera-Knopf oben rechts: Fotomodus</div>
           <div>Stift-Knopf oben rechts: Playtest-Notiz</div>
-          <div>Unten links: Welt-Fähigkeiten antippen, der letzte Platz ist die mythische Gestalt</div>
+          <div>Unten links: Welt-Fähigkeiten antippen, der letzte Platz ist die Pfadgestalt</div>
           <div>Lange drücken: zeigt, was ein Knopf oder Symbol bedeutet</div>
         </div>
         <div><h4>Kampf und Fenster</h4>
@@ -854,7 +886,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
       else if (a === 'netclose') { ui.netHost?.close(); ui.netHost = null; ui.friends?.roomClosed(); showPauseMenu(ui, '', { view: 'online' }); }
       else if (a === 'options') showPauseMenu(ui, '', { view: 'options' });
       else if (a === 'keys') showPauseMenu(ui, '', { view: 'keys', focus: 'bind' });
-      else if (view === 'keys' && keysAct(ui, a, btn, (o) => showPauseMenu(ui, '', { view: 'keys', ...o }))) return true;
+      else if ((view === 'keys' || view === 'controls') && keysAct(ui, a, btn, (o) => showPauseMenu(ui, '', { view, ...o }))) return true;
       else if (a === 'fortschritt') showPauseMenu(ui, '', { view: 'fortschritt' });
       else if (a === 'hilfe') showPauseMenu(ui, '', { view: 'hilfe' });
       else if (a === 'back') { const ziel = btn.dataset.back ?? (gast ? null : PAUSE_PARENT[view]); showPauseMenu(ui, '', ziel ? { view: ziel, focus: view } : { focus: view }); }

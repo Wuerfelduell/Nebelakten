@@ -12,12 +12,12 @@ Damit alle Übersetzungen (src/i18n/en/*.json) dieselben Begriffe nutzen.
 | Unruhe | unrest |
 | Konzentration | focus |
 | Geistsicht | Spirit Sight |
-| Pfad | pathway |
+| Pfad | path |
 | Sequenz | sequence |
 | Verdauung / verdaut | digestion / digested |
 | Welt-Fähigkeit | world ability |
-| Beyonder | Beyonder |
-| Halbgott / Engel | demigod / angel |
+| Pfadgänger (früher „Beyonder“) | Pathwalker |
+| Halbgott / Engel / Erzengel | demigod / angel / Archangel |
 | Zirkel / geheimes Treffen | circle / secret meeting |
 | Schilling | shilling(s), kurz sh. |
 | Pfund (Gewicht) | lb |
@@ -44,9 +44,9 @@ Eigennamen von Personen bleiben unverändert; Titel werden übersetzt (Pater →
 
 | Deutsch | Englisch |
 |---|---|
-| Pfad der Laterne / des Fadens / der Maske / des Echos / des Kessels / des Eisens / des Schlüssels | Pathway of the Lantern / Thread / Mask / Echo / Cauldron / Iron / Key |
+| Pfad der Laterne / des Fadens / der Maske / des Echos / des Kessels / des Eisens / des Schlüssels | Path of the Lantern / Thread / Mask / Echo / Cauldron / Iron / Key |
 | Laterne, Faden, Maske, Echo, Kessel, Eisen, Schlüssel | Lantern, Thread, Mask, Echo, Cauldron, Iron, Key |
-| Beyonder | Beyonder |
+| Pfadgänger (früher „Beyonder“) | Pathwalker |
 | Grauspäher | Grey Scouts |
 | Fahndung | manhunt (Anzeige: Wanted) |
 | Verdauung / verdauen | digestion / digest |
@@ -91,15 +91,15 @@ Mit `node tools/i18n-glaetten.mjs` werden die Wörterbücher danach vereinheitli
 | Deutsch | Englisch | Hinweis |
 |---|---|---|
 | Geistsicht | Spirit Sight | immer groß, nie „Spirit Vision“ |
-| mythische Gestalt | mythic form | nicht „mythical form“ |
+| Pfadgestalt (früher „mythische Gestalt“) | Path Form | groß geschrieben, nie „mythic form“ oder „true form“ |
 | Artefakt | artefact | britisch wie harbour, colour, favourite |
 | Nerven (Vorrat) | nerves | „+40 nerves“, „costs nerves“; nur zusammengesetzt „nerve recovery“, „nerve cost“ |
-| Pfadhandlung | Pathway action | |
-| Pfad (Spielbegriff) | pathway | „path“ nur für einen echten Weg |
+| Pfadhandlung | Path action | |
+| Pfad (Spielbegriff) | path | nie „pathway“ (Seb 06.12.2026) |
 | Unruhe | unrest | nie „restlessness“ |
 | Schilling, Sch. | shillings, sh. | |
 | Konzentration, K | focus, F | |
-| Rest (eines Beyonders) | remnant | |
+| Rest (eines Pfadgängers) | remnant | |
 | Kernzutat | core ingredient | |
 | Schwellen-/Grenzwächter | Threshold Warden / Boundary Warden | |
 | Mutter / Schwester / Meister / Küster / Pförtnerin | Mother / Sister / Master / Sexton / Gatekeeper | Titel vor Namen werden übersetzt |

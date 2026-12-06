@@ -59,7 +59,7 @@ const SPEICHER_ICON = `<svg class="sm-icon" viewBox="0 0 12 12" shape-rendering=
 </svg>`;
 
 export class Ui {
-  constructor(root, state, { onNewGame, onContinue, slots, activeSlot, onDeleteSlot, onQuitToTitle, backups, onRestoreBackup, autos, onRestoreAuto, onExportSlot, onImportSlot, kampfprotokoll = null, onExportKampfprotokoll = null }) {
+  constructor(root, state, { onNewGame, onContinue, slots, activeSlot, berichtErstellen, onDeleteSlot, onQuitToTitle, backups, onRestoreBackup, autos, onRestoreAuto, onExportSlot, onImportSlot, kampfprotokoll = null, onExportKampfprotokoll = null }) {
     this.root = root;
     root.style.setProperty('--artui', `url(${new URL(ARTIFACT_UI_URL, document.baseURI).href})`);
     for (const [v, path] of Object.entries(UI_SKINS)) root.style.setProperty(`--${v}`, `url(${new URL(SPRITE_BASE + path, document.baseURI).href})`);
@@ -70,6 +70,7 @@ export class Ui {
     this.onContinue = onContinue;
     this.onQuitToTitle = onQuitToTitle; // Pausemenü: speichern und zurück ins Hauptmenü
     this.slots = slots;
+    this.berichtErstellen = berichtErstellen;
     this.activeSlot = activeSlot;
     this.onDeleteSlot = onDeleteSlot;
     this.backups = backups ?? (() => []);
@@ -282,6 +283,7 @@ export class Ui {
 
   /** Touch-Modus: Tastenhinweise ausblenden, Kampfknöpfe zeigen. Schaltet sich beim ersten Fingertipp ein. */
   setTouch(on) {
+    if (globalThis.nebelDesktop?.istDeck) on = false; // Deck-Touchscreen behält das Gamepad-Layout.
     if (this.touch === on) return;
     this.touch = on;
     document.documentElement.classList.toggle('touch', on);

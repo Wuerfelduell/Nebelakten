@@ -57,7 +57,7 @@ export const PVL_UI = {
 export const PVL_ALLGEMEIN = [
   ['Weiter als bis zum Boulevard trau ich mich nicht.', 'I don\'t dare go further than the boulevard.'],
   ['Die Gilde da oben hat uns vergessen. Die Verderbnis nicht.', 'The guild up there has forgotten us. The corruption hasn\'t.'],
-  ['Du bist vom Pfad, oder? Man sieht es an den Augen.', 'You\'re of the pathway, aren\'t you? It shows in the eyes.'],
+  ['Du bist vom Pfad, oder? Man sieht es an den Augen.', 'You\'re of the path, aren\'t you? It shows in the eyes.'],
   ['Hier im Gildenhof ist man sicher. Sagt man.', 'Here in the guild yard you\'re safe. So they say.'],
   ['Wir beten noch. Was sollen wir sonst tun?', 'We still pray. What else are we supposed to do?'],
 ];

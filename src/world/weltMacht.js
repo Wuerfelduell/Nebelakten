@@ -2,7 +2,7 @@
 /**
  * Ständige Aura und Gestalt je Sequenz (Seb 2026-11-26): mit jeder Stufe ab Seq 4 brutaler, damit sich ein Aufstieg anfühlt.
  * scale/alpha der Aura, puls (Atmen), funken je Sekunde, rot = Anteil blutroter Funken, licht = Radius, welle = ms zwischen
- * Bodenwellen, gestalt = Größe der mythischen Gestalt.
+ * Bodenwellen, gestalt = Größe der Pfadgestalt.
  */
 export const MACHT = {
   4: { scale: 1, alpha: 1, puls: 0.06, funken: 0.6, rot: 0, licht: 0, welle: 0, gestalt: 1 },

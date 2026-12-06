@@ -13,13 +13,14 @@
  * - Die Himmelsstadt, zweiter Besuch (eigene Karte HIMMEL2, gleicher Grundriss): Diesmal fällt dort jeder, auch du. Vorhof
  *   (Halbgötter, für Heilige schaffbar), Höfe (Heilige, ebenbürtig), Grat (Engel, min_seq 2) und Starling (min_seq 2).
  *   Eine Niederlage verbrennt nicht mehr das Kapitel, man fällt nur wieder nach Calderwick und darf erneut hinauf.
- * - Starling (Seb 2026-12-02: König der Engel, Sequenz 1) besiegt: Er fällt, wie er vor 41 Jahren fiel, stirbt nach der Ankunft
+ * - Starling (Seb 2026-12-02: Erzengel, Sequenz 1) besiegt: Er fällt, wie er vor 41 Jahren fiel, stirbt nach der Ankunft
  *   (Veras Fallbuch) und lässt oben seinen Rest zurück (rest_koenig_starling, erste von drei Hauptzutaten für Sequenz 0).
  *   Der Alte sucht keinen Diener, sondern ein Gegenüber; er gibt dir nur die Trankformel (drei Reste), kein Ritual.
  * - Narbe (Regel): zwingt jedes Wesen, für einen Atemzug sein eigenes Gewicht zu tragen. Wer von fremdem Gewicht oben bleibt, fällt.
  */
 import { freieKachel } from './calderwickStory.js';
 import { HIMMEL, STURZ_ZIEL } from './aufstieg.js';
+import { AKTE_FERTIG } from './nebenakteCw.js';
 import { NARBE_FLAG } from '../core/Narbe.js';
 
 export const HIMMEL2 = 'hs_himmelsstadt2';
@@ -144,7 +145,7 @@ function buergenEinbauen(content) {
     if (m.city !== 'calderwick') continue;
     for (const n of m.npcs ?? []) {
       if (!BUERGEN[n.id] || !n.visible_if?.hide_if_flags) continue;
-      n.visible_if = { ...n.visible_if, hide_if_flags: n.visible_if.hide_if_flags.filter((f) => f !== 'kapitel4_done') };
+      n.visible_if = { ...n.visible_if, hide_if_flags: n.visible_if.hide_if_flags.filter((f) => f !== 'kapitel4_done' && f !== AKTE_FERTIG) };
     }
   }
 }
@@ -168,7 +169,7 @@ function zweiterAufstiegGegner(content) {
     // Vorhof: Halbgötter (Seq 4). Für einen Heiligen ein harter, fairer Kampf
     out[`hs2_halbgott_${pid}`] = himmel2(`hs2_halbgott_${pid}`, `${seqName(pid, 4)} des Vorhofs`, {
       sheet: `hg_battle_${pid}__vh`, pathway: pid, elite: true, tier_seq: 4, hp: 6500, armor: 8, max_round_dmg: 0.2,
-      attacks: [schlag('Halbgöttlicher Schlag', 70, [900, 1500]), schlag('Wille des Pfades', 46, [600, 900, 1200, 1500]), schlag('Mythische Gestalt', 108, [2100], { unparryable: true })],
+      attacks: [schlag('Halbgöttlicher Schlag', 70, [900, 1500]), schlag('Wille des Pfades', 46, [600, 900, 1200, 1500]), schlag('Pfadgestalt', 108, [2100], { unparryable: true })],
       intro: 'Ein Halbgott steht wieder in der Schlange vor den Höfen, so alt wie eine Stadt. Er erkennt deine Narbe. „Du warst schon einmal hier. Damals warst du Asche. Mal sehen, was du jetzt bist.“',
       win_text: 'Der Halbgott fällt auf die Knie. Unter ihm gibt der weiße Stein nach, und er rutscht hinab, durch die Wolken, nach Calderwick. Hier oben fällt man nicht. Man wird nur zu leicht.',
     });
@@ -247,7 +248,7 @@ function himmelsKarte2(content) {
     { id: K6_STARLING, kind: 'combat', encounter: K6_STARLING, tile: [28, 6], prompt: 'Starling stellen', marker: true, visible_if: { hide_if_flags: [`won_${K6_STARLING}`] } },
     { id: 'hs2_thron', kind: 'read', tile: [28, 3], prompt: 'Vor den Thron des Alten treten', title: 'Der Thron des Alten', marker: true, scene: 'hs_szene_rezept',
       visible_if: { requires_flags: [`won_${K6_STARLING}`], hide_if_flags: [K6_ENDE_FLAG] },
-      text: 'Auf dem Thron sitzt niemand, und doch ist er voll. Diesmal brennst du nicht. Der Alte sieht dich an, lange, so wie man ein Werkstück ansieht, das noch nicht fertig ist.\n\nDann spricht er, ohne Mund, ohne Laut. Es ist nur ein Gewicht, das sich auf dich legt, und du verstehst es trotzdem: Eine Hand hat er verloren. Er braucht keine neue. Er braucht keinen Diener und keinen Nachfolger. Er braucht jemanden, der ihm gegenübersitzt. Starling sollte es werden, aber Starling wurde nur von fremdem Gewicht schwer.\n\nMit dir geht es schneller.\n\nDann kennst du eine Formel, als hätte sie immer in dir gelegen. Sequenz 0. Die Hauptzutat: drei Reste von Königen der Engel. Einen trägst du schon. Wo die anderen liegen, sagt er nicht. Wie das Ritual geht, auch nicht.\n\nDer Boden lässt dich los, sanft diesmal. Du fällst nicht. Du wirst hinuntergeschickt.',
+      text: 'Auf dem Thron sitzt niemand, und doch ist er voll. Diesmal brennst du nicht. Der Alte sieht dich an, lange, so wie man ein Werkstück ansieht, das noch nicht fertig ist.\n\nDann spricht er, ohne Mund, ohne Laut. Es ist nur ein Gewicht, das sich auf dich legt, und du verstehst es trotzdem: Eine Hand hat er verloren. Er braucht keine neue. Er braucht keinen Diener und keinen Nachfolger. Er braucht jemanden, der ihm gegenübersitzt. Starling sollte es werden, aber Starling wurde nur von fremdem Gewicht schwer.\n\nMit dir geht es schneller.\n\nDann kennst du eine Formel, als hätte sie immer in dir gelegen. Sequenz 0. Die Hauptzutat: drei Reste von Erzengeln. Einen trägst du schon. Wo die anderen liegen, sagt er nicht. Wie das Ritual geht, auch nicht.\n\nDer Boden lässt dich los, sanft diesmal. Du fällst nicht. Du wirst hinuntergeschickt.',
       effects: { sets_flags: [K6_ENDE_FLAG, 'k6_thron'], complete_quests: [K6_QUEST], travel: STURZ_ZIEL } },
   ];
   return { ...alt, id: HIMMEL2, name: 'Die Himmelsstadt', roamers, interactables };
@@ -261,6 +262,13 @@ const ZUG2_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Ein Schaf
 export const LEITUNG_KALT = 'k5s_leitung_kalt';
 export const ZUG2_WARM_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Der Schaffner ohne Gesicht steht daneben und hat die Hand an einem Rohr, das neben dem Gleis in die Wolken steigt. Es ist warm wie ein Körper.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Aber nicht heute. Solange unten noch geliefert wird, hält oben keiner die Tür auf.“\n\nEr hält dir trotzdem einen leeren Bürgschein hin. „Fünf Gefallene müssen für dich unterschreiben. Und dieses Rohr muss kalt sein. Dann prüfe ich dein Gewicht.“';
 const TUER_TEXT = 'Der Schaffner ohne Gesicht nimmt den Bürgschein entgegen. Fünf Namen, fünf Handschriften. Er nickt und tritt vor die Tür des Waggons.\n\n„Die Bürgen sind gut. Jetzt dein Gewicht.“';
+// Prüfbericht HR: je Briarholt-Ende eine Zeile vor dem gemeinsamen Aufstiegstext
+const HOCH_ABSCHIED = [
+  ['bha_end_winter', 'Irgendwo unter den Wolken liegt Briarholt in seinem ersten ehrlichen Winter.'],
+  ['bha_end_verwahrt', 'Irgendwo unter den Wolken stehen Briarholts versiegelte Bestände. Du trägst nur die Abschrift mit hinauf.'],
+  ['bha_end_schmerzlos', 'Irgendwo unter den Wolken nimmt die Klinik in Briarholt weiter Gäste auf, und keiner von ihnen spürt etwas.'],
+  ['bha_end_wahl', 'Irgendwo unter den Wolken entscheidet in Briarholt jeder selbst über seine fehlenden Tage.'],
+];
 const HOCH_TEXT = 'Du steigst ein. Diesmal kippt der Boden nicht weg, er hebt sich. Der Zug fährt durch Rauch, durch Wolken, durch das Licht, das dich beim ersten Mal verbrannt hat. Es brennt noch immer. Aber du bleibst.\n\nDeine Narbe glüht die ganze Fahrt lang.';
 
 function zugAmArchiv(content) {
@@ -275,7 +283,7 @@ function zugAmArchiv(content) {
     text: TUER_TEXT, effects: { start_quests: [K6_QUEST], combat: SCHAFFNER2 } });
   const t2 = freieKachel(archiv, { near: t1, seed: 'k6_zug' });
   archiv.interactables.push({ id: 'k6_zug_hoch', kind: 'read', tile: t2, prompt: 'Mit dem zweiten Zug hinauf', title: 'Der zweite Zug', marker: true,
-    visible_if: { requires_flags: ['k4_arrived'], requires_alle_flag: SCHAFFNER2 }, text: HOCH_TEXT, effects: { start_quests: [K6_QUEST], travel: { map: HIMMEL2, spawn: 'default' } } });
+    visible_if: { requires_flags: ['k4_arrived'], requires_alle_flag: SCHAFFNER2 }, text: HOCH_TEXT, texte: HOCH_ABSCHIED.map(([f, zeile]) => ({ requires_flags: [f], text: `${zeile}\n\n${HOCH_TEXT}` })), effects: { start_quests: [K6_QUEST], sets_flags: ['k6_oben'], travel: { map: HIMMEL2, spawn: 'default' } } });
 }
 
 /** Starling im Fallbuch: Vera trägt ihn ein zweites Mal ein. */
@@ -312,7 +320,7 @@ export function applyZweiterAufstieg(content) {
   content.cases = [...(content.cases ?? []).filter((c) => c.id !== 'kapitel6_aufstieg2'), { id: 'kapitel6_aufstieg2', title: 'Kapitel 6: Der zweite Aufstieg' }];
   content.quests[K6_QUEST] = {
     title: 'Kapitel 6: Der zweite Aufstieg', kind: 'main', case: 'kapitel6_aufstieg2',
-    summary: 'Starling sitzt oben vor dem Thron und friert, seit die Leitung aus Briarholt kalt ist. Er kommt nicht mehr herunter. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Gefallene bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
+    summary: 'Starling sitzt oben vor dem Thron und kommt nicht mehr herunter. Was ihn dort oben warm hält, kommt durch die Leitung aus Briarholt. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Gefallene bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
     steps: [
       { text: 'Finde den zweiten Zug über dem Kronenarchiv', done: { requires_flags: ['auf_zug2_gesehen'] }, target: { map: 'cw_kronenarchiv', id: 'auf_cw_zug2', label: 'Kronenarchiv' } },
       { text: `Sammle ${K6_BUERGEN_NOETIG} Bürgschaften von Gefallenen in Calderwick`, done: { requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS } } },

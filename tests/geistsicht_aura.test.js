@@ -1,4 +1,4 @@
-// Geistsicht (Seb 2026-11-27): Beyonder tragen kein Schild mehr; die Geistsicht zeigt ihre Aura, den Pfad verrät erst ein Gespräch.
+// Geistsicht (Seb 2026-11-27): Pfadgänger tragen kein Schild mehr; die Geistsicht zeigt ihre Aura, den Pfad verrät erst ein Gespräch.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
@@ -6,7 +6,7 @@ import { loadContent } from './helpers.js';
 
 const content = loadContent();
 
-test('Jede Beyonder-Figur hat einen Pfad; Einzelgänger ihren eigenen', () => {
+test('Jede Pfadgänger-Figur hat einen Pfad; Einzelgänger ihren eigenen', () => {
   const s = new GameState(content);
   for (const [id, l] of Object.entries(content.loners?.list ?? {})) if (content.npcs[id]) assert.equal(s.npcPfad(id), l.pathway, id);
   assert.ok(content.pathways[s.npcPfad('sabeth')]);

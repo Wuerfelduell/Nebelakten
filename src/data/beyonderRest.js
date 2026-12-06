@@ -1,11 +1,11 @@
 /**
- * Beyonder-Rest (Seb 2026-11-26): Ein Beyonder, der fällt, lässt manchmal zurück, was der Trank aus ihm gemacht hat.
+ * Pfadgänger-Rest (Seb 2026-11-26): Ein Pfadgänger, der fällt, lässt manchmal zurück, was der Trank aus ihm gemacht hat.
  *
  * - Für jeden Pfad und jede Sequenz gibt es einen Rest (`rest_<pfad>_<seq>`, Art 'ingredient', Felder `rest`, `pathway`, `seq`).
  * - Am Braukessel ersetzt der Rest die HAUPTZUTAT (die erste Zutat der Formel) im Trank seines Pfades und seiner Sequenz.
  *   Die Formel braucht man weiterhin, die Nebenzutaten auch.
  * - Ein Trank aus einem Rest (`trank_<pfad>_<seq>_rest`) wirkt genauso, schlägt beim Trinken aber öfter fehl (REST_RISIKO).
- * - Wer ihn trägt: alle Gegner mit `beyonder_pfad`/`beyonder_seq` (Kopfgeld-Beyonder, PR #546), ausgenommen die
+ * - Wer ihn trägt: alle Gegner mit `beyonder_pfad`/`beyonder_seq` (Kopfgeld-Pfadgänger, PR #546), ausgenommen die
  *   Wächter der Rituale (hg_*): Die stehen nur einmal im Weg, und ihr Rest wäre genau die Hauptzutat, für die das Ritual da ist.
  * - `applyBeyonderRest(content)` ergänzt die Beutelisten mit `restVonGegner(enc)` und `restDrop(pid, seq)`.
  */
@@ -20,7 +20,7 @@ const OHNE_REST = /^hg_/;
 export const restId = (pid, seq) => `rest_${pid}_${seq}`;
 export const restTrankId = (pid, seq) => `trank_${pid}_${seq}_rest`;
 
-/** Beute-Eintrag für den Rest eines Beyonders (für weitere Gegner, z. B. den Rivalen). */
+/** Beute-Eintrag für den Rest eines Pfadgängers (für weitere Gegner, z. B. den Rivalen). */
 export function restDrop(pid, seq, chance) {
   chance ??= REST_CHANCE[seq] ?? 0.01;
   return { item: restId(pid, seq), chance };
@@ -50,7 +50,7 @@ export function restItems(content) {
       out[restId(pid, seq)] = {
         name: `Rest: ${sd.name}`, kind: 'ingredient', rest: true, pathway: pid, seq,
         price: Math.max(5, Math.round((haupt.price ?? 20) * 0.8)),
-        desc: `Was von einem Beyonder des ${p.name.replace('Pfad', 'Pfads')} (Sequenz ${seq}) übrig blieb, als er fiel. Ersetzt am Braukessel ${haupt.name} im Trank der Sequenz ${seq}. Ein Trank aus einem Rest schlägt öfter fehl.`,
+        desc: `Was von einem Pfadgänger des ${p.name.replace('Pfad', 'Pfads')} (Sequenz ${seq}) übrig blieb, als er fiel. Ersetzt am Braukessel ${haupt.name} im Trank der Sequenz ${seq}. Ein Trank aus einem Rest schlägt öfter fehl.`,
       };
       out[restTrankId(pid, seq)] = {
         ...trank, name: `${trank.name} (aus Rest)`, rest: true,
@@ -61,7 +61,7 @@ export function restItems(content) {
   return out;
 }
 
-/** In buildContent nach applyGegnerBeyonder: Items anlegen, Beyonder-Gegnern ihren Rest in die Beute legen. */
+/** In buildContent nach applyGegnerBeyonder: Items anlegen, Pfadgänger-Gegnern ihren Rest in die Beute legen. */
 export function applyBeyonderRest(content) {
   Object.assign(content.items, restItems(content));
   for (const [id, enc] of Object.entries(content.encounters)) {

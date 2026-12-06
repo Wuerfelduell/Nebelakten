@@ -1,5 +1,5 @@
 // Sequenz 4 = Halbgott, Sequenz 2 = Engel (Seb, 2026-11-11): brutale Durchbrüche, schwere Rituale mit Schwellenwächter,
-// Aufstiegs-Szene beim Trinken und die mythische Gestalt, vor der Nicht-Beyonder und schwächere Wesen zusammenbrechen.
+// Aufstiegs-Szene beim Trinken und die Pfadgestalt, vor der Nicht-Pfadgänger und schwächere Wesen zusammenbrechen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
@@ -142,7 +142,7 @@ test('Trinken auf Sequenz 4 und 2: Halbgott- und Engel-Text samt Aufstiegs-Szene
   assert.match(engel.text, /Engel/);
   assert.equal(engel.ascension.stufe, 3);
   const koenig = drinkTo(1);
-  assert.equal(koenig.ascension?.title, 'König der Engel'); // Seb 02.12.2026
+  assert.equal(koenig.ascension?.title, 'Erzengel'); // Seb 02.12.2026
   assert.equal(koenig.ascension.stufe, 4);
   assert.ok(koenig.ascension.dauer > engel.ascension.dauer && engel.ascension.dauer > heilig.ascension.dauer);
   assert.deepEqual(Object.keys(ASCENSION_TEXT).map(Number), [1, 2, 3, 4]);
@@ -157,7 +157,7 @@ test('Trinken auf Sequenz 4 und 2: Halbgott- und Engel-Text samt Aufstiegs-Szene
   assert.equal(got?.ascension?.seq, 4);
 });
 
-test('Mythische Gestalt: ab Sequenz 4 und halber Verdauung; Nicht-Beyonder und schwächere Wesen brechen zusammen, Bosse und höhere Wesen nicht', () => {
+test('Pfadgestalt: ab Sequenz 4 und halber Verdauung; Nicht-Pfadgänger und schwächere Wesen brechen zusammen, Bosse und höhere Wesen nicht', () => {
   const s = hero(5, 'maske');
   assert.match(s.formBlock(), /Sequenz 4/);
   s.pathway = { id: 'maske', seq: 4, digestion: 10 };

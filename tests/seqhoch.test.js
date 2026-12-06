@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
-import { HOCH, HOCH_WAECHTER, ORTE, ortMap, gildeFlag, kernzutat } from '../src/data/seqHoch.js';
+import { HOCH, HOCH_WAECHTER, ORTE, ortMap, gildeFlag, kernzutat, KERN3_LEER } from '../src/data/seqHoch.js';
+import { woher } from '../src/data/aufstiegHinweise.js';
 import { NACHBARPFADE } from '../src/data/nachbarpfade.js';
 import { loadContent } from './helpers.js';
 
@@ -56,7 +57,7 @@ test('Alle zehn Pfade: Rituale 3/2/1 werden je Stufe größer, enden mit Wächte
     assert.equal(kern.length, 2, `${pid}: töten oder Oberhaupt werden`);
     const join = m.interactables.filter((i) => i.effects?.sets_flags?.includes(gildeFlag(pid, 'mitglied')));
     assert.deepEqual(join.map((i) => i.visible_if.requires_pathway), [[pid, 9], [NACHBARPFADE[pid], 4]], `${pid}: Beitritt eigener Pfad oder Nachbar ab 4`);
-    assert.ok(m.interactables.some((i) => /nirgends sonst/.test(i.text ?? '')), `${pid}: ein Mitglied erklärt den Kern`);
+    assert.ok(m.interactables.some((i) => /sicher nur hier/.test(i.text ?? '') && /selten|höchstens/.test(i.text ?? '')), `${pid}: ein Mitglied erklärt den Kern (sicherer Weg, kein Monopol, HV 06.12.)`);
     assert.ok(content.items[`ritualformel_${pid}_3`], `${pid}: Ritualformel`);
     assert.equal(m.city, 'calderwick');
     assert.deepEqual(content.travel.filter((t) => t.map === m.id).map((t) => t.city), ['calderwick']);
@@ -189,4 +190,23 @@ test('Spieler 2: Prüfungsstand bleibt beim Speichern erhalten', () => {
   const t = new GameState(content);
   t.load(JSON.parse(JSON.stringify(s.serialize())));
   assert.equal(t.pathway.hoch.n, 2);
+});
+
+test('HV 06.12.: Nachbargilde verweist nicht auf eine Karte, die du nicht siehst; leere Ersatzfächer sagen es; Hinweis ohne Setzerei', () => {
+  const s = new GameState(content);
+  s.flags.add('k4_arrived');
+  s.pathway = { id: 'eisen', seq: 4, digestion: 0 };
+  const meldungen = [];
+  s.on('notice', (t) => meldungen.push(t));
+  s.gildeTick();
+  const eigen = meldungen.find((t) => t.includes(ORTE.eisen.name));
+  const nachbar = meldungen.find((t) => t.includes(ORTE.sq_waage.name));
+  assert.ok(eigen && /steht auf der Stadtkarte/.test(eigen) && !/nirgends sonst/.test(eigen));
+  assert.ok(nachbar && !/steht auf der Stadtkarte/.test(nachbar) && /geheimen Zirkel/.test(nachbar), nachbar);
+  for (const did of ['cwo_kern_3', 'k3o_vorhauer_beute', 'bho_glasgaertner_ersatz']) {
+    const d = content.dialogues[did];
+    assert.ok(d, did);
+    assert.equal(d.nodes[d.start].text, KERN3_LEER, did);
+  }
+  assert.ok(!/Setzerei/.test(woher(content, 'eisen', kernzutat('eisen', 3))));
 });

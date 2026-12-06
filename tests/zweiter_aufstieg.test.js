@@ -31,8 +31,12 @@ test('Bürgen: neun Calderwick-Leute mit neuen Rollen, ohne alte Akte-Zweige, au
     }
   }
   const s = gestuerzt();
+  s.applyEffects(content.endings.cwa_widerspruch);
   s.flags.add('kapitel4_done');
-  for (const m of Object.values(content.maps)) for (const n of m.npcs ?? []) if (BUERGEN[n.id]) assert.ok(!(n.visible_if?.hide_if_flags ?? []).includes('kapitel4_done'), `${m.id}/${n.id}`);
+  const plaetze = Object.values(content.maps).flatMap((m) => m.npcs ?? []);
+  for (const id of Object.keys(BUERGEN)) {
+    assert.ok(plaetze.some((n) => n.id === id && s.meets(n.visible_if)), `${id}: nach Abschluss der Nebenakte erreichbar`);
+  }
 });
 
 test('Bürgschaft: erst nach dem Bürgschein, Unterschrift hängt an dem, was sie gesehen haben', () => {
@@ -142,4 +146,19 @@ test('EN: alle Texte des zweiten Aufstiegs stehen im Wörterbuch', () => {
   setDict(Object.assign({}, ...readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')))));
   const fehlt = zweiterAufstiegTexte(content).filter((t) => !lookup(t));
   assert.deepEqual(fehlt, []);
+});
+
+test('Zweiter Zug: der Aufstiegstext nennt das Briarholt-Ende; Tafeln der Himmelsstadt glitzern (Prüfberichte HR/HS)', () => {
+  const hoch = inter('cw_kronenarchiv', 'k6_zug_hoch');
+  for (const f of ['bha_end_winter', 'bha_end_verwahrt', 'bha_end_schmerzlos', 'bha_end_wahl']) {
+    const s = new GameState(content);
+    s.flags.add(f);
+    const v = hoch.texte.find((x) => s.meets(x));
+    assert.ok(v && v.text.endsWith(hoch.text) && v.text !== hoch.text, f);
+  }
+  for (const map of ['hs_himmelsstadt', HIMMEL2]) {
+    const tafeln = content.maps[map].interactables.filter((i) => /^hs2?_tafel_/.test(i.id));
+    assert.equal(tafeln.length, 3, map);
+    assert.ok(tafeln.every((t) => t.marker === true), map);
+  }
 });

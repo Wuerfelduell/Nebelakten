@@ -2,6 +2,7 @@
 import { installKeymap, watchKeyHints } from './core/Keymap.js';
 import Phaser from 'phaser';
 import './style.css';
+import { bildFaktor } from './core/Bildgroesse.js';
 import { content } from './data/index.js';
 import { GameState, SAVE_REV } from './core/GameState.js';
 import { WorldScene, WorldScene2, VIEW_W, VIEW_H } from './world/WorldScene.js';
@@ -33,10 +34,11 @@ import { grabThumb } from './core/Vorschaubild.js';
 import { kampfprotokollAblage } from './core/Kampfprotokoll.js';
 import { ptmAusUrl } from './core/PlaytestModus.js';
 import { kontextJetzt, ptmAnwenden } from './ui/PlaytestUi.js';
+import { berichtSpeichern } from './ui/FehlerberichtUi.js';
 import { fehlerMelder } from './ui/Spielfehler.js';
 import { galerieMerke, galerieNachtragen, setGalerieTest } from './core/Galerie.js';
 import { endeBildId } from './ui/GalerieUi.js';
-import { anwenden as zugangAnwenden, kameraDaempfen, klangHinweiseAn } from './core/Zugang.js';
+import { zugang, onZugang, anwenden as zugangAnwenden, kameraDaempfen, klangHinweiseAn } from './core/Zugang.js';
 import { klangHinweiseVerdrahten } from './core/KlangHinweise.js';
 import * as Cloud from './net/Cloud.js';
 import * as Freunde from './net/Freunde.js';
@@ -44,6 +46,7 @@ import { PING_MS, activityOf, liveInvites, addFriendText } from './core/Freunde.
 import { runSync, slotStatus } from './core/CloudSync.js';
 import { createSlotKonto } from './core/SlotKonto.js';
 import { setErfolgBackend } from './core/Erfolge.js';
+import { onlineGruppenId, presenceAus, presenceStart } from './core/SteamPresence.js';
 import { ERFOLGE } from './data/erfolge.js';
 
 // Nur Desktop: vorhandenes Profil mit Steam abgleichen. Erfolge.js sperrt Testmodus-Stände bereits vor jeder Meldung.
@@ -70,7 +73,12 @@ function setSlot(n) {
   try { localStorage.setItem(SLOT_KEY, String(n)); } catch { /* egal */ }
 }
 const fehlerDialog = document.getElementById('spielfehler');
+const berichtErstellen = mitSpielstand => berichtSpeichern({
+  win: window, mitSpielstand, leseUi: () => ui, leseRenderer: () => game?.renderer,
+  leseKontext: () => started ? kontextJetzt(ui) : null,
+});
 const meldeFehler = fehlerMelder({
+  berichtSpeichern: berichtErstellen,
   win: window, dialog: fehlerDialog, kontextJetzt: () => kontextJetzt(ui),
   letzterStand: () => ui.netGuest ? null : saves.readSafe(slot)?.stand.savedAt,
 });
@@ -104,7 +112,7 @@ watchDom(uiRoot, document.getElementById('rotate'), document.getElementById('boo
 installKeymap(window);
 zugangAnwenden(); // Barrierefreiheit: Textgröße, Farbhilfe, Ruhe als Klassen am <html>
 kameraDaempfen(Phaser.Cameras.Scene2D.Camera); // Wackeln/Blitze je nach Einstellung gedämpft
-watchKeyHints(uiRoot);
+watchKeyHints(document.getElementById('frame') ?? uiRoot);
 
 // --- Spielstand (localStorage, Fehler werden still ignoriert) ---------------------
 const validSave = (n) => saves.valid(n);
@@ -236,6 +244,7 @@ const ui = new Ui(uiRoot, state, {
   // Beschädigter Hauptstand: die Karte zeigt, was beim Laden genommen würde (neuester Autospeicher oder Sicherung)
   slots: () => SLOTS.map((n) => ({ n, save: validSave(n) ?? (saves.damaged(n) ? saves.readSafe(n)?.stand ?? null : null), thumb: saves.thumb(n) })),
   activeSlot: () => slot,
+  berichtErstellen,
   onDeleteSlot: (n) => { clearSave(n); if (Cloud.currentUser()) Cloud.deleteSave(n).then(() => cloud.refresh(), () => {}); },
   // Sicherungskopien (Hauptmenü → Spielstände). Datei-Export/-Import entfernt (Seb 01.12.2026: Stände ließen sich umschreiben).
   backups: () => SLOTS.map((n) => ({ n, save: validSave(n), backup: saves.backup(n) })),
@@ -290,6 +299,23 @@ const ui = new Ui(uiRoot, state, {
     restartWorld();
   },
 });
+
+if (globalThis.nebelDesktop?.steam?.aktiv) {
+  let lokaleGruppe;
+  state.on('party', ({ active }) => { if (!active) lokaleGruppe = null; });
+  presenceStart(async () => {
+    const gast = ui.netGuestConn?.status === 'connected' && ui.netGuestConn;
+    const host = ui.netHost?.status === 'connected' && ui.netHost;
+    const online = gast || host;
+    const lokal = started && state.hasP2() && !online;
+    if (lokal) lokaleGruppe ??= crypto.randomUUID();
+    else lokaleGruppe = null;
+    // Der Gast sieht die Welt des Hosts. Dessen übertragener Eingabekontext beginnt mit Welt, Menü oder Kampf.
+    const kampf = gast ? gast.inputScope?.startsWith('["combat",') : started && (game?.scene.isActive('combat') || game?.scene.isActive('combat2'));
+    const koop = online ? await onlineGruppenId(gast ? gast.peerToken : host.token) : lokaleGruppe;
+    return presenceAus(started ? state : null, { koop, online: !!online, kampf });
+  }, globalThis.nebelDesktop.steamPresence);
+}
 
 ui.audio = audio;
 klangHinweiseVerdrahten(audio, (t) => ui.klangHinweis(t), klangHinweiseAn); // Barrierefreiheit: Klang-Hinweise als Untertitel
@@ -380,20 +406,16 @@ const starteSpiel = () => { game = new Phaser.Game({
 const wbBereit = woerterbuchBereit().then(() => document.getElementById('boot')?.classList.remove('wb-wartet'));
 Promise.all([swBereit(), wbBereit]).then(starteSpiel);
 
-// Ganzzahlige Skalierung: Pixel bleiben scharf (480x270 -> 960x540, 1440x810, ...).
-// Auf kleinen Bildschirmen (Handy) wird stattdessen stufenlos auf die volle Fläche skaliert.
 function fit() {
   const w = window.visualViewport?.width ?? window.innerWidth;
   const h = window.visualViewport?.height ?? window.innerHeight;
-  const raw = Math.min(w / VIEW_W, h / VIEW_H);
-  const k = raw < 2 || document.documentElement.classList.contains('touch') && raw < 3
-    ? Math.max(0.5, Math.floor(raw * 20) / 20)
-    : Math.floor(raw);
+  const k = bildFaktor(w, h, zugang().bild, document.documentElement.classList.contains('touch'));
   frame.style.width = `${VIEW_W * k}px`;
   frame.style.height = `${VIEW_H * k}px`;
   frame.style.setProperty('--k', k);
   game?.scale?.refresh(); // Eingabe-Koordinaten an die neue Größe anpassen
 }
+onZugang(k => { if (k === 'bild') fit(); });
 window.addEventListener('resize', fit);
 window.visualViewport?.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));

@@ -6,14 +6,17 @@
   "description": "2D-Pixel-Mystery im viktorianisch-okkulten Nebel. Läuft im Browser.",
   "scripts": {
     "dev": "vite",
+    "trailer": "node tools/trailer/aufnahme.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
     "rauchtest": "node tools/rauchtest/rauchtest.mjs",
     "durchspiel": "node tools/durchspiel/browser.mjs",
+    "dauerlauf": "node tools/dauerlauf/dauerlauf.mjs",
     "spielerbot": "node tools/spielerbot/spieler.mjs",
     "durchspiel:node": "node tools/durchspiel/gesamt.mjs",
     "speichertest": "node tools/durchspiel/speichertest.mjs",
+    "deckpruefung": "node tools/deck/pruefen.mjs",
     "handypruefung": "node tools/handy/pruefen.mjs"
   },
   "dependencies": {

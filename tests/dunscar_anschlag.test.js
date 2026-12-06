@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
-import { ANSCHLAG_NPC, JAGDEN, JAGD_STUFE2_AB, LIEFERUNGEN, SPUR } from '../src/data/dunscarAnschlag.js';
+import { ANSCHLAG_NPC, JAGDEN, JAGD_STUFE2_AB, LIEFERUNGEN, SPUR, LISTEN } from '../src/data/dunscarAnschlag.js';
 import { loadContent } from './helpers.js';
 
 const content = loadContent();
@@ -107,4 +107,43 @@ test('Ziele sind Seq-5-würdig: ein Duo mit ~1600 Schaden je Runde (Seb) braucht
   for (const j of JAGDEN) assert.ok(runden(`dan_${j.id}_elite`) >= (j.stufe === 1 ? 5 : 7), j.id);
   assert.ok(runden('dan_bote_elite') >= 6);
   assert.ok(runden('dan_hueter_boss') >= 12);
+});
+
+// Balancebericht HV (06.12.2026): Die Spur des Alten hängt an „Finde Starling“ (Seq 4). Die leeren Lohnlisten geben Seq-5-Spielern
+// (vor allem dem Kessel vor seinem Vollverdauungsritual) die 12 festen Punkte zurück, ohne Starling-Hinweis.
+test('Die leeren Lohnlisten: ab der Ankunft ohne Starling-Gerücht, Spuren → Namensmotte → Zahlmeister → Bericht, 12 Punkte auf Seq 5', () => {
+  const s = neu();
+  assert.ok(!s.flags.has('k3r_gott_gehoert'));
+  assert.ok(sichtbar(s).includes('listen'), 'schon vor „Finde Starling“');
+  s.applyEffects(tree.nodes.listen_an);
+  const motte = content.maps[LISTEN.fresserin.map].roamers.find((r) => r.encounter === 'dan_listenfresserin_elite');
+  assert.ok(!s.meets(motte.visible_if));
+  for (const m of LISTEN.marken) {
+    const it = content.maps[m.map].interactables.find((i) => i.id === `dan_${m.id}`);
+    assert.ok(it && s.meets(it.visible_if), m.id);
+    s.applyEffects({ ...it.effects, sets_flags: [it.done_flag] });
+  }
+  assert.ok(s.meets(motte.visible_if));
+  s.applyEffects(content.encounters.dan_listenfresserin_elite.on_win);
+  const zahl = content.maps[LISTEN.zahlmeister.map].roamers.find((r) => r.encounter === 'dan_zahlmeister_boss');
+  assert.ok(s.meets(zahl.visible_if) && content.encounters.dan_zahlmeister_boss.boss);
+  s.applyEffects(content.encounters.dan_zahlmeister_boss.on_win);
+  assert.ok(sichtbar(s).includes('listen_ende'));
+  s.applyEffects(tree.nodes.listen_ende);
+  assert.equal(s.quests[LISTEN.quest], 'done');
+  const erwartet = 10 + LISTEN.marken.length * LISTEN.markeDigest + LISTEN.fresserin.digest + LISTEN.zahlmeister.digest;
+  assert.equal(erwartet, 22);
+  assert.ok(Math.abs(s.pathway.digestion - erwartet) < 0.2, `${s.pathway.digestion} ≈ ${erwartet}`);
+  // Keine Starling-Spur: der Bahnsteig zählt diese Flags nicht
+  for (const f of ['dan_listenfresserin_besiegt', 'dan_zahlmeister_besiegt', ...LISTEN.marken.map((m) => `dan_${m.id}_gelesen`)]) assert.ok(!content.starlingSpuren.includes(f), f);
+});
+
+test('Lohnlisten-Gegner sind so hart wie Bote und Hüter (Duo mit ~1600 Schaden je Runde: Motte ≥6, Zahlmeister ≥12 Runden)', () => {
+  const s = new GameState(content);
+  s.pathway = { id: 'schluessel', seq: 5, digestion: 50 };
+  s.addP2();
+  s.withPlayer(2, () => { s.pathway = { id: 'eisen', seq: 5, digestion: 50 }; });
+  const runden = (id) => new Combat(s, id).enemy.maxHp / 1600;
+  assert.ok(runden('dan_listenfresserin_elite') >= 6);
+  assert.ok(runden('dan_zahlmeister_boss') >= 12);
 });

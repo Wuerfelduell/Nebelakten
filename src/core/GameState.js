@@ -136,7 +136,7 @@ export class GameState {
     this.spiritVision = false;
     this.endings = {}; // caseId -> endingId
     this.position = null;
-    this.pfadHandel = {}; // Pfad-Beyonder: laufende Aufgaben (core/PfadHandel.js)
+    this.pfadHandel = {}; // Pfadgänger: laufende Aufgaben (core/PfadHandel.js)
     this.resetSude();
     this.maxHp = s.hp ?? DEFAULT_HP;
     this.hp = this.maxHp;
@@ -416,7 +416,7 @@ export class GameState {
       this.meetsClaims(o) && // Paket BG: requires_claim, requires_claim_missing, requires_p2, requires_replacement
       this.meetsSignalRoutes(o) && // Paket BN: requires_route, requires_pattern, requires_binding
       this.meetsDaily(o) && // DR: requires_daily / hide_if_daily (einmal je Spieltag)
-      this.meetsPfad(o) && // Pfad-Beyonder: requires_item_counts, requires_artifacts, requires_ph_step
+      this.meetsPfad(o) && // Pfadgänger: requires_item_counts, requires_artifacts, requires_ph_step
       this.meetsAufstieg(o) && // Zug nach oben: requires_alle_flag, hide_if_alle_flag, requires_einer_unter_seq
       (o.requires_heimkehr === undefined || this.heimkehr() === o.requires_heimkehr) && // Rückreise ab Seq 3 (data/heimkehr.js)
       (o.requires_einer_seq === undefined || this.besteSeq() <= o.requires_einer_seq) && // ein Spieler mindestens Sequenz N (Gebete aus Dunscar ab Seq 2)
@@ -535,7 +535,7 @@ export class GameState {
     if (e.daily) this.markDaily(e.daily); // DR: tägliche Arbeit oder Fundstelle erledigt
     if (e.damage) this.damage(Math.min(e.damage, this.hp - 1)); // außerhalb des Kampfes nie tödlich
     if (e.nerves) this.setComposure(this.composure + e.nerves);
-    // Unruhe trifft nur Beyonder; wer keinen Trank hat, verliert stattdessen Nerven.
+    // Unruhe trifft nur Pfadgänger; wer keinen Trank hat, verliert stattdessen Nerven.
     if (e.unruhe) { if (this.isBeyonder()) this.setUnruhe(this.unruhe + e.unruhe); else this.setComposure(this.composure - e.unruhe); }
     if (e.combat) this.startCombat(e.combat);
     if (e.digest_pct) this.digestFixed(e.digest_pct); // feste Verdauung aus großen Taten (Dunscar-Anschläge)
@@ -543,7 +543,7 @@ export class GameState {
     if (e.nachhall) this.nachhall(e.nachhall); // Nachhall in den alten Städten (data/heimkehr.js)
     if (e.glaeubiger) this.glaeubigerWerden(e.glaeubiger); // Gebete: wem du hilfst, der glaubt an dich
     if (e.starling_beute) this.starlingBeute(e.starling_beute); // Starlings Bogen: Belohnung für den fast unmöglichen Sieg
-    if (e.pfad) this.pfadEffect(e.pfad); // Pfad-Beyonder (Wexmoor): Aufgaben, Schritte, Pfand
+    if (e.pfad) this.pfadEffect(e.pfad); // Pfadgänger (Wexmoor): Aufgaben, Schritte, Pfand
     // Fahndung: Zahl ≥ 0 = Mindeststufe (Ausbruch, Flucht), negative Zahl = um so viele Stufen senken (Paket AB)
     if (Number.isFinite(e.wanted) && this.policeRules()) this.setWanted(e.wanted < 0 ? Math.max(0, this.wanted + e.wanted) : Math.max(this.wanted, e.wanted), e.wanted_reason ?? '');
     for (const [id, n] of Object.entries(e.bond ?? {})) this.changeBond(id, n); // Einzelgänger: Freund oder Feind; Gefährten (Zunder): nur Vertrauen
@@ -552,8 +552,24 @@ export class GameState {
     // Festnahme aus einem Gespräch oder nach verlorenem Kampf gegen die Streife: Zelle nach dem Fenster
     if (e.arrest && this.policeRules()) { const r = this.arrest(e.arrest === true ? {} : e.arrest); this.pendingTravel = { map: r.map, spawn: r.spawn }; }
     if (e.sets_flags || e.ending) this.checkPapers(); // Paket AD: neue Zeitungsausgabe?
+    this.questsAusSchritten();
     if (gained.length || e.sets_flags || e.start_quests || e.complete_quests || e.honor || e.gives_items || e.takes_items || e.gives_money || e.takes_money || e.daily) this.emit('changed');
     return gained;
+  }
+
+  /**
+   * Aufträge mit `ende_bei_schritten: true` schließen sich selbst, sobald alle Schritte erfüllt sind
+   * (Prüfbericht HQ 05.12.: Kasse der Gefallenen, Heimkehr und Alte Feinde blieben mit allen Häkchen offen). Lohn nur einmal.
+   */
+  questsAusSchritten() {
+    if (this.schrittPruefung) return;
+    this.schrittPruefung = true;
+    try {
+      for (const [id, st] of Object.entries(this.quests)) {
+        const q = st === 'active' ? this.quest(id) : null;
+        if (q?.ende_bei_schritten && q.steps?.length && q.steps.every((x) => this.meets(x.done))) this.finishQuest(id, 'done');
+      }
+    } finally { this.schrittPruefung = false; }
   }
 
   // --- Aufträge ---------------------------------------------------------------------
@@ -1011,7 +1027,7 @@ export class GameState {
         this.emit('notice', 'Ein stechender Kopfschmerz reißt dich aus der Geistsicht.');
         if (this.pathway) this.setUnruhe(this.unruhe + 15);
       }
-    } else if (!this.formActive?.()) { // in der mythischen Gestalt erholen sich die Nerven nicht (Pathways.tickForm zehrt)
+    } else if (!this.formActive?.()) { // in der Pfadgestalt erholen sich die Nerven nicht (Pathways.tickForm zehrt)
       const calmMind = this.unruhe >= 60 ? 0.5 : 1;
       this.composure = Math.min(this.maxComposure(), this.composure + VISION_REGEN_PER_SEC * this.passive('composure_regen') * calmMind * dtSeconds);
     }
@@ -1201,6 +1217,7 @@ export class GameState {
       && !this.itemCount('rest_koenig_starling') && !this.p2?.inventory?.rest_koenig_starling) this.inventory.rest_koenig_starling = 1;
     this.startBonusakteK2(); // alte Stände: Kapitel 2 fertig, aber noch kein Wegweiser nach Dunscar
     this.dunscarOffen(); // Seb 2026-11-12: Hör-Fährte gestrichen, Schichtbund offen
+    this.questsAusSchritten(); // Altstände: schon erfüllte Aufträge (Kasse, Heimkehr, Alte Feinde) schließen
     this.calderwickOffen(); // Kapitel 4: Calderwick ohne Akte, alle Viertel offen
     this.splitReparieren(); // Seb 2026-11-26: nie in zwei Städten
     this.map = this.variantOf(this.map); // CH: Briarholt kalt oder warm, je nach Ventilkreis

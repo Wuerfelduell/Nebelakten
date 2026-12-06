@@ -162,7 +162,7 @@ export const ZWISCHENSZENEN = [
       { welt: 'himmel', fahrzeug: 'sinken', bild: BILD.cwStube, ort: 'Vor dem Thron des Alten', fx: ['licht'],
         zeilen: [du('Diesmal brenne ich nicht. Ich werde hinuntergeschickt.'), ...(l.koop ? [p2('„Er hat uns angesehen wie ein Werkstück, das noch nicht fertig ist.“')] : [])] },
       { bild: BILD.cwStube, ort: 'Calderwick', zeit: 'Nacht', fx: ['staub'],
-        zeilen: [du('Drei Reste von Königen der Engel. Einen trage ich schon. Ein zweiter König fiel vor vierzig Jahren und schlug nirgends auf. Die Spur endet an der Küste.')] },
+        zeilen: [du('Drei Reste von Erzengeln. Einen trage ich schon. Ein zweiter Erzengel fiel vor vierzig Jahren und schlug nirgends auf. Die Spur endet an der Küste.')] },
     ],
   },
   {
@@ -180,7 +180,7 @@ export const ZWISCHENSZENEN = [
           ...(l.koop ? [p2('„Zwei Plätze in der Bahn, eine Bank auf der Fähre. Rück ein Stück.“')] : []),
         ] },
       { bild: BILD.vmHafen, ort: 'Varrowmouth, Zollhafen', zeit: 'Abend', fx: ['nebel'],
-        zeilen: [du('Die Pegeluhr zeigt keine Uhrzeit. Sie zeigt Flut.')] },
+        zeilen: [du('Die Pegeluhr zeigt keine Uhrzeit. Nur, wie hoch das Wasser steht.')] },
     ],
   },
 ];

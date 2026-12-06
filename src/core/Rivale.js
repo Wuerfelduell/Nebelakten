@@ -307,7 +307,7 @@ export const rivaleMethods = {
     return r?.status === 'verbuendet' ? this.rivaleText('wache', n) : null;
   },
 
-  /** Bündnis: gemeinsame Jagd auf einen wilden Beyonder (1× je Tag). Gibt die Kampf-Id zurück. */
+  /** Bündnis: gemeinsame Jagd auf einen wilden Pfadgänger (1× je Tag). Gibt die Kampf-Id zurück. */
   rivaleJagd(n = 1) {
     const r = this.rivaleDaten(n);
     if (!r || r.status !== 'verbuendet') return null;
@@ -378,7 +378,10 @@ export const rivaleMethods = {
     return this.rivaleAls(n, () => {
       const pw = this.pathway;
       const f = pw ? this.item(`formel_${pw.id}_${pw.seq - 1}`) : null;
-      const ids = Object.keys(f?.ingredients ?? {}).slice(1).filter((id) => this.item(id));
+      // HV 06.12.2026: Ab Seq 4 steht an zweiter Stelle die Kernzutat des Nachbarpfads. Auch die ist eine Hauptzutat, sonst stahl
+      // die Uhr ihre Lückenspule beim Rivalen und wurde schon in Wexmoor Halbgott. Kernzutaten der Zielstufe gibt der Rivale nie.
+      const kern = new RegExp(`^sq_zutat_\\w+_${(pw?.seq ?? 0) - 1}$`);
+      const ids = Object.keys(f?.ingredients ?? {}).slice(1).filter((id) => this.item(id) && !kern.test(id));
       if (!ids.length) return null;
       const id = [...ids].sort((a, b) => (f.ingredients[b] - this.itemCount(b)) - (f.ingredients[a] - this.itemCount(a)))[0];
       this.addItem(id);

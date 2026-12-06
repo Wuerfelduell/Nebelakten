@@ -65,7 +65,7 @@ export const LEXIKON = [
   },
   {
     id: 'geistsicht', gruppe: 'ermittlung', name: 'Geistsicht',
-    text: 'Mit der Geistsicht (Taste Q) siehst du, was dem bloßen Auge verborgen bleibt: versteckte Spuren und eine Aura um jeden Beyonder. Welchem Pfad jemand folgt, verrät erst ein Gespräch. Die Geistsicht kostet 6 Nerven pro Sekunde (mit jeder Sequenz etwas weniger, höchstens bis zur Hälfte) und treibt die Unruhe hoch. Unter 10 Nerven geht sie nicht an. Reißen die Nerven ganz ab, wirft dich ein Kopfschmerz heraus und die Unruhe springt um 15.',
+    text: 'Mit der Geistsicht (Taste Q) siehst du, was dem bloßen Auge verborgen bleibt: versteckte Spuren und eine Aura um jeden Pfadgänger. Welchem Pfad jemand folgt, verrät erst ein Gespräch. Die Geistsicht kostet 6 Nerven pro Sekunde (mit jeder Sequenz etwas weniger, höchstens bis zur Hälfte) und treibt die Unruhe hoch. Unter 10 Nerven geht sie nicht an. Reißen die Nerven ganz ab, wirft dich ein Kopfschmerz heraus und die Unruhe springt um 15.',
     siehe: ['nerven', 'unruhe'],
     frei: (s) => !!s.spiritVision || !!s.pathway,
   },
@@ -107,8 +107,8 @@ export const LEXIKON = [
     frei: (s) => !!s.freeBrewUnlocked?.(),
   },
   {
-    id: 'beyonder_rest', gruppe: 'pfad', name: 'Beyonder-Rest',
-    text: 'Ein Beyonder, der fällt, lässt manchmal einen Rest zurück: was der Trank aus ihm gemacht hat (je nach Sequenz 1 bis 12 %, bei Kopfgeldjägern 35 %). Am Braukessel ersetzt der Rest die Hauptzutat im Trank seines Pfades und seiner Sequenz. Formel und Nebenzutaten brauchst du weiterhin. Ein Trank aus einem Rest wirkt genauso, schlägt beim Trinken aber um 20 Prozentpunkte öfter fehl.',
+    id: 'beyonder_rest', gruppe: 'pfad', name: 'Pfadgänger-Rest',
+    text: 'Ein Pfadgänger, der fällt, lässt manchmal einen Rest zurück: was der Trank aus ihm gemacht hat (je nach Sequenz 1 bis 12 %, bei Kopfgeldjägern 35 %). Am Braukessel ersetzt der Rest die Hauptzutat im Trank seines Pfades und seiner Sequenz. Formel und Nebenzutaten brauchst du weiterhin. Ein Trank aus einem Rest wirkt genauso, schlägt beim Trinken aber um 20 Prozentpunkte öfter fehl.',
     siehe: ['trank', 'kopfgeld'],
     frei: (s) => beyonderGegner(s) || Object.keys(s.inventory ?? {}).some((id) => /^rest_/.test(id)),
   },
@@ -118,8 +118,8 @@ export const LEXIKON = [
     frei: seqBis(5),
   },
   {
-    id: 'gestalt', gruppe: 'pfad', name: 'Mythische Gestalt',
-    text: 'Ab Sequenz 4 mit mindestens 50 % Verdauung kannst du im Pfad-Reiter (oder mit Taste 0) deine mythische Gestalt annehmen. Menschen ohne Pfad und Wesen, die zwei Sequenzen unter dir liegen, brechen vor ihr zusammen; gegen alles andere kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt zehrt an den Nerven und treibt die Unruhe hoch (Sequenz 4: 1,5 pro Sekunde, Sequenz 3: 0,7), und diese Unruhe senkt nur das natürliche Abklingen. Annehmen geht nur unter 15 Unruhe und mit mindestens 15 Nerven. Ab 50 % Verdauung wirken deine Fähigkeiten auch ohne Gestalt 10 % stärker.',
+    id: 'gestalt', gruppe: 'pfad', name: 'Pfadgestalt',
+    text: 'Ab Sequenz 4 mit mindestens 50 % Verdauung kannst du im Pfad-Reiter (oder mit Taste 0) deine Pfadgestalt annehmen. Menschen ohne Pfad und Wesen, die zwei Sequenzen unter dir liegen, brechen vor ihr zusammen; gegen alles andere kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt zehrt an den Nerven und treibt die Unruhe hoch (Sequenz 4: 1,5 pro Sekunde, Sequenz 3: 0,7), und diese Unruhe senkt nur das natürliche Abklingen. Annehmen geht nur unter 15 Unruhe und mit mindestens 30 Nerven; sinken die Nerven unter 15, fällt sie wieder ab. Ab 50 % Verdauung wirken deine Fähigkeiten auch ohne Gestalt 10 % stärker.',
     siehe: ['unruhe'],
     frei: seqBis(4),
   },
@@ -261,13 +261,13 @@ export const LEXIKON = [
   },
   {
     id: 'einzelgaenger', gruppe: 'menschen', name: 'Einzelgänger',
-    text: 'Einzelgänger sind Beyonder ohne Zirkel, jeder mit eigenem Pfad und eigener Sequenz. Du kannst dich mit ihnen anfreunden oder sie dir zum Feind machen; ist das einmal entschieden, bleibt es so. Freunde bürgen für neue Zirkel, Feinde greifen an und lassen ihre Zutat fallen.',
+    text: 'Einzelgänger sind Pfadgänger ohne Zirkel, jeder mit eigenem Pfad und eigener Sequenz. Du kannst dich mit ihnen anfreunden oder sie dir zum Feind machen; ist das einmal entschieden, bleibt es so. Freunde bürgen für neue Zirkel, Feinde greifen an und lassen ihre Zutat fallen.',
     siehe: ['zirkel'],
     frei: (s) => (s.knownLoners?.().length ?? 0) > 0,
   },
   {
     id: 'rivale', gruppe: 'menschen', name: 'Rivale',
-    text: 'Ab Wexmoor geht ein zweiter Beyonder deinen Pfad. Er steigt parallel zu dir auf, kauft Zutaten deines nächsten Tranks weg und taucht in den Straßen und auf Treffen auf. Du kannst ihn bekämpfen, bestehlen, gehen lassen oder ihm nach zwei Siegen ein Bündnis anbieten. Manchmal steht er schon in deinem Ritualkreis. Zu zweit hat jeder Spieler seinen eigenen Rivalen.',
+    text: 'Ab Wexmoor geht ein zweiter Pfadgänger deinen Pfad. Er steigt parallel zu dir auf, kauft Zutaten deines nächsten Tranks weg und taucht in den Straßen und auf Treffen auf. Du kannst ihn bekämpfen, bestehlen, gehen lassen oder ihm nach zwei Siegen ein Bündnis anbieten. Manchmal steht er schon in deinem Ritualkreis. Zu zweit hat jeder Spieler seinen eigenen Rivalen.',
     frei: (s) => !!s.rivaleDaten?.(s.acting ?? 1),
   },
   {
@@ -277,7 +277,7 @@ export const LEXIKON = [
   },
   {
     id: 'kopfgeld', gruppe: 'menschen', name: 'Kopfgeld auf dich',
-    text: 'Hast du fünf verschiedene Beyonder getötet, ist ein Preis auf dich ausgesetzt. Dann jagt dich je Stadt und Spieltag ein Kopfgeldjäger in einem zufälligen Gefahrengebiet: ein starker Beyonder mit den Fertigkeiten seines Pfades, so zäh wie ein Boss. Nach seinem Fall kommt erst am nächsten Spieltag wieder einer. Jäger lassen ihren Rest deutlich öfter fallen.',
+    text: 'Hast du fünf verschiedene Pfadgänger getötet, ist ein Preis auf dich ausgesetzt. Dann jagt dich je Stadt und Spieltag ein Kopfgeldjäger in einem zufälligen Gefahrengebiet: ein starker Pfadgänger mit den Fertigkeiten seines Pfades, so zäh wie ein Boss. Nach seinem Fall kommt erst am nächsten Spieltag wieder einer. Jäger lassen ihren Rest deutlich öfter fallen.',
     siehe: ['beyonder_rest'],
     frei: (s) => !!s.kgjKopfgeld?.(),
   },

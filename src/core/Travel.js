@@ -19,6 +19,8 @@ export function travelData(state) {
   return state.content.travelRules;
 }
 
+export const STADT_NAMEN = { kettlegate: 'Kettlegate', wexmoor: 'Wexmoor', dunscar: 'Dunscar', calderwick: 'Calderwick', briarholt: 'Briarholt', varrowmouth: 'Varrowmouth', himmel: 'Himmel' };
+
 /** Stadt einer Karte (Kapitel 2: Wexmoor). Alles ohne Feld `city` gehört zu Kettlegate. */
 export function cityOf(state, mapId) {
   return state.content.maps[mapId]?.city ?? 'kettlegate';

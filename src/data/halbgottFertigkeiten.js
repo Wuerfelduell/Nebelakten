@@ -83,7 +83,7 @@ export function halbgottHinweis(sk, lang = 'de') {
   const parts = [];
   if (w.flat) parts.push(de ? `${w.flat} Grundschaden je Treffer` : `${w.flat} base damage per hit`);
   if (w.burn) parts.push(de ? `${w.burn[0]} Folgeschaden je Runde` : `${w.burn[0]} follow-up damage per round`);
-  return de ? ` In mythischer Gestalt waffenunabhängig: ${parts.join(', ')}.` : ` In mythic form, weapon-independent: ${parts.join(', ')}.`;
+  return de ? ` In Pfadgestalt waffenunabhängig: ${parts.join(', ')}.` : ` In Path Form, weapon-independent: ${parts.join(', ')}.`;
 }
 
 function convert(sk) {

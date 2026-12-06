@@ -39,10 +39,10 @@ for (const stadt of ['wexmoor', 'dunscar']) {
     assert.ok(da.has('lampenoel'), 'Laterne: Lampenöl');
     // Faden: ein Bett in der Stadt
     assert.ok(RUHE[stadt].some((m) => JSON.stringify(content.maps[m]?.interactables ?? []).includes('"rest"')), 'Faden: Schlafplatz');
-    // Maske: ein Beyonder, der zählt
+    // Maske: ein Pfadgänger, der zählt
     const s = new GameState(content);
     s.pathway = { id: 'maske', seq: 5, digestion: 100 };
-    assert.ok(MASKE[stadt].filter((id) => s.maskeTarget(id)).length >= 3, `Maske: Beyonder in ${stadt}`);
+    assert.ok(MASKE[stadt].filter((id) => s.maskeTarget(id)).length >= 3, `Maske: Pfadgänger in ${stadt}`);
     // Kessel: alle Essenz-Zutaten, Gefäß und Wurfflaschen
     for (const id of [...kesselZutaten(content), 'wurf_saeure', 'wurf_gift', 'wurf_spreng']) assert.ok(da.has(id), `Kessel: ${id} in ${stadt}`);
     // Waage: ein Zirkel der Stadt

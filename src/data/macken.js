@@ -2,7 +2,7 @@
  * Bleibende Macken (Seb 2026-11-26): Wer knapp an einem Kontrollverlust vorbeischrammt, behält manchmal etwas zurück.
  * Je Pfad zwei Eigenheiten mit kleinem Nachteil (Werte wie bei passiven Fähigkeiten, `key`/`value`, siehe Pathways.passive).
  * Sie gehören dem Spieler, der sie bekommen hat (Spieler 1 und 2 getrennt), und bleiben für immer.
- * Hat nichts mit dem Beyonder-Rest zu tun.
+ * Hat nichts mit dem Pfadgänger-Rest zu tun.
  */
 
 /** Ab dieser Unruhe gilt man als „knapp dran“. */

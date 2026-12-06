@@ -8,7 +8,7 @@
  * - Nachspiel nach dem Kapitelende: Der Sammler der Linie, ein Heiliger in Starlings Dienst, holt die letzte Lieferung an der
  *   Verteilanlage. Ziel Seq 3 (tools/sim/kapitel4.mjs k5s_sammler).
  * - Gegner Briarholt auf Sequenz 3: Leben-Untergrenze ×1,4, Schaden ×1,75 statt ×1,4 (Bosse ×1,1/×1,5), dichter besetzt (12 je Gebiet).
- *   tier_seq bleibt 4, damit die mythische Gestalt sie wie bisher erst ab Seq 2 umwirft.
+ *   tier_seq bleibt 4, damit die Pfadgestalt sie wie bisher erst ab Seq 2 umwirft.
  * - Die Linie fährt in beide Richtungen: In Calderwick liegen die Gildensitze (Formeln 2/1), darum bleibt es erreichbar.
  */
 import { freieKachel, schlag } from './calderwickStory.js';
@@ -176,7 +176,7 @@ export function applyBriarholtStory(content) {
     steps: [
       { text: 'Folge dem Heizer Frost am Kutschenhof', done: { requires_flags: ['k5_arrived'] }, target: { map: 'bh_kutschenhof', id: 'bha_ankunft_station', label: 'Kutschenhof' } },
       { text: 'Finde heraus, wohin die Kur das Entnommene schickt', done: { requires_flags: ['k5s_leitung'] }, target: { map: 'bh_verteilanlage', id: 'k5s_leitung', label: 'Verteilanlage' } },
-      { text: 'Bring die Klinik zu Fall (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] } },
+      { text: 'Entscheide, was aus der Klinik wird (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] } },
       { text: 'Halte den Sammler der Linie auf', done: { requires_flags: [`won_${K5S_SAMMLER}`] }, target: { map: 'bh_verteilanlage', id: 'k5s_sammler', label: 'Verteilanlage' } },
       { text: 'Dreh die Leitung nach oben ab', done: { requires_flags: ['k5s_leitung_kalt'] }, target: { map: 'bh_verteilanlage', id: 'k5s_zug2', label: 'Verteilanlage' } },
     ],

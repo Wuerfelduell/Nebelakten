@@ -13,20 +13,28 @@
 /** Szenen: Schlüssel `<ordner>/<szene>` → Ablauf. */
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { bg: 'bg_sternwarte', art: 'auftritt' },
-  'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true, nah: true },
+  'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k2_brandt/auftritt': { bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
-  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage', nah: true },
+  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k3_starling/verwandlung': { bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
-  'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage', nah: true },
+  'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k6_starling/auftritt': { bg: 'bg_hs_thron', art: 'verwandlung' },
+  'k6_starling/niederlage': { bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
 };
 
 /**
- * AUS (Seb 05.12.2026): Die Codex-Bilder GJ/GK/GL sehen den Spielfiguren nicht ähnlich genug. Bis neue Bilder da sind,
- * spielt das Spiel keine Boss-Szene ab. Abspieler, Bilder und diese Zuordnung bleiben als Vorrat; zum Einschalten `true`.
+ * Schalter je Szenen-Ordner (Seb 05.12.2026: erste Codex-Bilder sahen den Spielfiguren nicht ähnlich, alles aus).
+ * Neu geliefert (Codex 2. Fassung, Kampfblatt als Pflichtvorlage) und geprüft 06.12.: ein Kapitel geht erst an, wenn alle seine Szenen passen.
  */
-export const BOSS_SZENEN_AKTIV = false;
+export const BOSS_SZENEN_AKTIV = {
+  k1_starling: true, // GJ 2. Fassung (PR #58), Seb-OK 06.12.
+  k2_brandt: true, // GK 2. Fassung geprüft 06.12.
+  k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
+  k6_starling: true, // GO 2. Fassung geprüft 06.12.
+};
+const aktiv = (key) => key && BOSS_SZENEN_AKTIV[key.split('/')[0]] === true;
 
-/** Vorrat: Begegnung → Szenen davor/danach (wirkt nur mit BOSS_SZENEN_AKTIV). */
+/** Alle Zuordnungen Begegnung → Szenen davor/danach (wirkt je Ordner nur mit BOSS_SZENEN_AKTIV). */
 export const BOSS_SZENEN_ZUORDNUNG = {
   starling_fight: { vor: 'k1_starling/auftritt' },
   starling_stern: { vor: 'k1_starling/verwandlung' },
@@ -34,12 +42,25 @@ export const BOSS_SZENEN_ZUORDNUNG = {
   wx_brandt_moor: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
   wx_brandt_meister: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
   ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling/sieg' },
+  hs2_starling: { nach: 'k6_starling/niederlage' }, // Verwandlung passiert hier mitten im Kampf, darum keine Szene davor
+  hs2_starling_gestalt: { vor: 'k6_starling/auftritt', nach: 'k6_starling/niederlage' },
 };
 
-/** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (leer, solange BOSS_SZENEN_AKTIV aus ist). */
-export const BOSS_SZENEN_KAEMPFE = BOSS_SZENEN_AKTIV ? BOSS_SZENEN_ZUORDNUNG : {};
+/** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (nur eingeschaltete Ordner). */
+export const BOSS_SZENEN_KAEMPFE = Object.fromEntries(Object.entries(BOSS_SZENEN_ZUORDNUNG)
+  .map(([id, z]) => [id, Object.fromEntries(Object.entries(z).filter(([, key]) => aktiv(key)))])
+  .filter(([, z]) => Object.keys(z).length));
 
 export const bossSzeneFlag = (key) => `bs_${key.replace('/', '_')}`;
+
+/**
+ * Figur-Frames einer Szene: 01…06, mit `zwischen: true` dazu je ein Zwischenbild 01b…05b (Seb 06.12.: flüssiger durch
+ * neue Zwischenbilder statt Hin-und-her-Schleife; Codex-Auftrag boss-zwischenszenen/zwischenbilder/).
+ */
+export function bossSzeneFrames(key) {
+  const def = BOSS_SZENEN[key];
+  return [1, 2, 3, 4, 5, 6].flatMap((n) => (def.zwischen && n < 6 ? [`0${n}`, `0${n}b`] : [`0${n}`]));
+}
 
 /** Bilder einer Szene (Pfade relativ zu sprites/). */
 export function bossSzeneBilder(key) {
@@ -48,7 +69,7 @@ export function bossSzeneBilder(key) {
   const def = BOSS_SZENEN[key];
   return {
     bg: `battle/${def.bg}.png`,
-    figur: [1, 2, 3, 4, 5, 6].map((n) => p(`0${n}`)),
+    figur: bossSzeneFrames(key).map((s) => p(s)),
     fx: [p('fx1'), p('fx2')],
     nah: def.nah ? p('nah') : null,
   };
@@ -63,12 +84,16 @@ export function bossSzeneAblauf(key) {
   const halten = { auftritt: [420, 420, 420, 480, 520, 900], verwandlung: [520, 480, 460, 460, 520, 700], niederlage: [520, 520, 520, 520, 600, 900] }[def.art];
   const frames = [];
   let t = 250; // kurz nur der Hintergrund, dann tritt die Figur ein
-  for (const h of halten) { frames.push({ t, h }); t += h; }
+  // Mit Zwischenbildern: Haltezeit eines Schlüsselbilds teilt sich 60/40 mit seinem Zwischenbild (Gesamtdauer bleibt gleich)
+  const halt = def.zwischen ? halten.flatMap((h, i) => (i < 5 ? [Math.round(h * 0.6), Math.round(h * 0.4)] : [h])) : halten;
+  for (const h of halt) { frames.push({ t, h }); t += h; }
+  const k = (s) => bossSzeneFrames(key).indexOf(s);
   // Zwei-Bild-Schleife (fertige Gestalt schwebt): 05/06 im Wechsel
-  const schleife = def.schleife ? [0, 1, 2].flatMap((i) => [{ n: 4, t: t + i * 360 }, { n: 5, t: t + i * 360 + 180 }]) : [];
+  const schleife = def.schleife ? [0, 1, 2].flatMap((i) => [{ n: k('05'), t: t + i * 360 }, { n: k('06'), t: t + i * 360 + 180 }]) : [];
   if (def.schleife) t += 3 * 360;
-  const fx = [{ i: 0, an: frames[1].t, aus: frames[4].t }, { i: 1, an: frames[3].t, aus: t }];
+  const f = (n) => frames[k(`0${n}`)];
+  const fx = [{ i: 0, an: f(2).t, aus: f(5).t }, { i: 1, an: f(4).t, aus: t }];
   const nah = def.nah ? { t, dauer: 1400 } : null;
   const ende = nah ? t + nah.dauer : t + 200;
-  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? frames[2].t : null, ueberblenden: 140 };
+  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? f(3).t : null, ueberblenden: 140 };
 }

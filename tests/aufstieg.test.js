@@ -142,7 +142,7 @@ test('Der Thron verbrennt immer; danach Calderwick, nicht nach oben, nach Dunsca
   assert.ok(visible(s, 'cw_gleisfuss', 'auf_cw_aufschlag'));
 });
 
-test('Calderwick: zehn verdorbene Pfadgebiete mit Gildensitz, je zwei benannte Beyonder, Monster in Halbgott-Stärke, keine Akte mehr', async () => {
+test('Calderwick: zehn verdorbene Pfadgebiete mit Gildensitz, je zwei benannte Pfadgänger, Monster in Halbgott-Stärke, keine Akte mehr', async () => {
   const { CW_GEBIETE } = await import('../src/data/aufstieg.js');
   assert.equal(Object.keys(CW_GEBIETE).length, 10);
   const names = new Set();

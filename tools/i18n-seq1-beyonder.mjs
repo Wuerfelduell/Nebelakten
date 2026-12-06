@@ -1,4 +1,4 @@
-// Seq-1-Beyonder (data/seq1Beyonder.js): schreibt src/i18n/en/seq1_beyonder.json aus den DE/EN-Paaren der Daten.
+// Seq-1-Pfadgänger (data/seq1Beyonder.js): schreibt src/i18n/en/seq1_beyonder.json aus den DE/EN-Paaren der Daten.
 // node tools/i18n-seq1-beyonder.mjs
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadContent } from '../tests/helpers.js';

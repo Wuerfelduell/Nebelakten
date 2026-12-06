@@ -202,7 +202,11 @@ test('Treffen: jede Begegnung hat eine Frage mit zwei Antworten, der letzte Aben
     assert.equal(knoten.choices.length, 2, `Treffen ${n}`);
     for (const [k, c] of knoten.choices.entries()) {
       const antwort = d.nodes[c.next];
-      assert.deepEqual(antwort.sets_flags, [ANTWORT(n, 'ab'[k])]);
+      assert.deepEqual(antwort.sets_flags, [`k6_v_treffen${n}`, ...(n === 3 ? [ROMANZE] : []), ANTWORT(n, 'ab'[k])], 'Treffen zählt erst mit der Antwort');
+    }
+    assert.ok(!knoten.sets_flags?.length, `Treffen ${n}: Frage allein setzt nichts (Neuladen vor der Antwort, Prüfbericht HT)`);
+    for (const [k, c] of knoten.choices.entries()) {
+      const antwort = d.nodes[c.next];
       assert.ok(antwort.choices.some((w) => w.next === 'k6_tage_halb') && antwort.choices.some((w) => w.next === 'k6_tage_abend'));
     }
   }

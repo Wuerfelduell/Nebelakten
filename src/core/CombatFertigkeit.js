@@ -141,7 +141,7 @@ export class CombatFertigkeit {
 
   /** Schutz aufstocken, gedeckelt auf SHIELD_CAP_PCT des Höchstlebens des Geschützten (n; ohne n der Handelnde). */
   addShield(current, amount, n = null) {
-    const maxHp = n == null ? this.state.maxHp : this.state.withPlayer(n, () => this.state.maxHp, { quiet: true });
+    const maxHp = n == null ? this.state.maxHp : this.asPlayer(n, () => this.state.maxHp); // Prüfbericht HX: auch aus dem Zug von Spieler 2 heraus der Geschützte
     const cap = Math.max(amount, Math.round(maxHp * SHIELD_CAP_PCT));
     return Math.max(current, Math.min(cap, current + amount));
   }
@@ -155,7 +155,7 @@ export class CombatFertigkeit {
   /** Moor ab Seq 5: Spieler `n` hat gerade als Moor-Wirker gehandelt? */
   moorHigh(n = this.actor) {
     if (this.enc.practice) return false;
-    const p = this.state.withPlayer(n, () => this.state.pathway, { quiet: true });
+    const p = this.asPlayer(n, () => this.state.pathway);
     return p?.id === MOOR_DIGEST.path && p.seq <= MOOR_DIGEST.fromSeq;
   }
 
@@ -167,7 +167,7 @@ export class CombatFertigkeit {
   /** Feste Pfadhandlungen von Spieler n ab Seq 4 (PATH_ACTION_DIGEST), oder null. */
   pathActs(n = this.actor) {
     if (this.enc.practice || !n) return null;
-    return pathActions(this.state.withPlayer(n, () => this.state.pathway, { quiet: true }));
+    return pathActions(this.asPlayer(n, () => this.state.pathway)); // Prüfbericht HX: withPlayer(1) tauscht im Kontext von 2 nicht zurück
   }
 
   /** Feste Pfadhandlung `kind` für Spieler n verdauen, je Kampf gedeckelt. Gibt den Zuwachs zurück (0, wenn nicht sein Pfad). */
@@ -178,7 +178,7 @@ export class CombatFertigkeit {
     const key = `${n}:${kind}`;
     if ((this.pathDigestCount[key] ?? 0) >= a.cap) return 0;
     this.pathDigestCount[key] = (this.pathDigestCount[key] ?? 0) + 1;
-    return this.state.withPlayer(n, () => this.state.addDigestion(a.pct, kind)) ?? 0;
+    return this.asPlayer(n, () => this.state.addDigestion(a.pct, kind)) ?? 0;
   }
 
   /** Verdaut der Schutz von Spieler n beim Abfangen (Moor, Waage)? */
@@ -246,6 +246,7 @@ export class CombatFertigkeit {
     let stunMissed = false;
     let anyLanded = false;
     let total = 0;
+    let entzogen = 0; // tatsächlich genommene Leben (Lebensraub)
     const acts = new Set(); // feste Pfadhandlungen dieser Fertigkeit (PATH_ACTION_DIGEST), je Fertigkeit höchstens einmal
     const lernKey = this.cur ?? this.actor;
     const zaehlt = zaehltFuerGewoehnung(skillId, sk) && !this.enc.practice && !this.rules?.shadow;
@@ -268,9 +269,11 @@ export class CombatFertigkeit {
       }
       const raw = hits.reduce((n, h) => n + h.damage, 0);
       this.curSkill = { id: skillId, holy: !!(sk.holy || skillId === 'ward') };
+      this.lebenGenommen = 0;
       const dealt = this.hurtEnemy(raw, { pierce: !!sk.pierce });
       this.curSkill = null;
       total += dealt;
+      entzogen += Math.min(dealt, this.lebenGenommen ?? dealt);
       per.push({ i, hits, total: dealt });
       if (this.capped) { effects.push(`mehr steckt ${this.enc.name} in dieser Runde nicht weg (${this.capped} prallen ab)`); this.capped = 0; }
       else if (raw > dealt) effects.push(`Panzer fängt ${raw - dealt} ab`);
@@ -349,8 +352,8 @@ export class CombatFertigkeit {
         if (sh) effects.push(`Torfschicht: Schutz +${sh}`);
       }
     }
-    if (sk.drain && total) { effects.push(`+${this.state.heal(Math.round(total * sk.drain))} Leben`); acts.add('echo_entzug'); }
-    if (sk.shield) { this.shield = this.addShield(this.shield, this.skillShield(sk.shield)); if (this.shieldDigests()) this.fighter().shieldFrom = this.actor; effects.push(`Schutz ${this.shield}`); }
+    if (sk.drain && total) { effects.push(`+${this.state.heal(Math.round(entzogen * sk.drain))} Leben`); acts.add('echo_entzug'); } // Seb 06.12.: kein Lebensraub aus Überschaden
+    if (sk.shield) { const leer = this.shield <= 0; this.shield = this.addShield(this.shield, this.skillShield(sk.shield)); if (this.shieldDigests()) this.fighter().shieldFrom = this.actor; else if (leer) this.fighter().shieldFrom = null; effects.push(`Schutz ${this.shield}`); }
     if (sk.evade) { this.evading = true; effects.push('nächster Angriff geht ins Leere'); }
     // Zweite Pfadfertigkeiten: Tempo, Nerven, Deckung für alle
     if (sk.ap_gain) { this.gainAp(sk.ap_gain); effects.push(`+${sk.ap_gain} Konzentration`); }
@@ -360,7 +363,7 @@ export class CombatFertigkeit {
     if (sk.shield_all) {
       const amount = this.skillShield(sk.shield_all);
       const moor = this.shieldDigests();
-      for (const n of this.standing()) { this.fighters[n].shield = this.addShield(this.fighters[n].shield, amount, n); if (moor) this.fighters[n].shieldFrom = this.actor; }
+      for (const n of this.standing()) { const leer = this.fighters[n].shield <= 0; this.fighters[n].shield = this.addShield(this.fighters[n].shield, amount, n); if (moor) this.fighters[n].shieldFrom = this.actor; else if (leer) this.fighters[n].shieldFrom = null; }
       effects.push(`Schutz ${amount} für ${this.standing().length > 1 ? 'alle' : 'dich'}`);
     }
     if (sk.heal_all) {
@@ -430,7 +433,7 @@ export class CombatFertigkeit {
     return { text };
   }
 
-  /** Seq-5-Ritual des Echos: der Beyonder liegt unter 10 % Leben, die Zutaten sind da, man kann ihm die Stimme nehmen statt ihn zu töten. */
+  /** Seq-5-Ritual des Echos: der Pfadgänger liegt unter 10 % Leben, die Zutaten sind da, man kann ihm die Stimme nehmen statt ihn zu töten. */
   canStealVoice() {
     return this.on(this.actor, () => this.canStealVoiceNow());
   }
@@ -441,7 +444,7 @@ export class CombatFertigkeit {
     return this.state.ritualConsumesReady();
   }
 
-  /** Verschont den Beyonder und raubt seine Stimme (Kampf endet mit 'spared': keine Beute, keine Siegesflaggen). */
+  /** Verschont den Pfadgänger und raubt seine Stimme (Kampf endet mit 'spared': keine Beute, keine Siegesflaggen). */
   stealVoice() {
     if (!this.canStealVoice()) return null;
     const text = this.on(this.actor, () => this.state.seq5StealVoice(this.id));
@@ -450,7 +453,7 @@ export class CombatFertigkeit {
     return { text };
   }
 
-  /** Seq-4-Ritual der Maske: den Beyonder unter 15 % Leben verschonen. */
+  /** Seq-4-Ritual der Maske: den Pfadgänger unter 15 % Leben verschonen. */
   canSpare() {
     return !!this.rules?.spare && !this.outcome && this.enemy.hp > 0 && this.enemy.hp <= this.enemy.maxHp * 0.15;
   }

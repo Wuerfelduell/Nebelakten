@@ -27,7 +27,7 @@ export const BEGLEITER = {
   cw_crayford: { kurz: ['Klammer', 'Klammer'], getroffen: (s) => s.flags.has('k4_arrived') || s.flags.has('kapitel4_done') },
   cw_ida_bellcross: { kurz: ['Ida', 'Ida'], da: (s) => s.flags.has('k4s_ida') && !s.flags.has('cwa_ida_fort') },
   bh_bellweather: { kurz: ['Frost', 'Frost'], getroffen: (s) => s.flags.has('bha_akt1_done') || s.flags.has('kapitel5_done') },
-  bh_orla_fencrest: { kurz: ['Orla', 'Orla'], da: (s) => s.flags.has('bha_akt3_done') },
+  bh_orla_fencrest: { kurz: ['Orla', 'Orla'], da: (s) => s.flags.has('bha_akt3_done') && !s.flags.has('bha_end_schmerzlos') },
   vmn_tam_verrin: { kurz: ['Tam', 'Tam'], da: (s) => s.flags.has('k6_tam_weg') },
 };
 
@@ -483,7 +483,7 @@ export const PFAD_REAKTION = {
     faden: ['Du verbindest Leute miteinander. Mich auch, wenn ich nicht aufpasse. Ich passe auf.', 'You connect people to each other. Me as well, if I am not careful. I am careful.'],
     sq_uhr: ['Du weißt, wie viel ein Tag wert ist. Das macht dich hier gefährlich. Für die da oben.', 'You know what a day is worth. That makes you dangerous here. To the people upstairs.'],
     sq_waage: ['Du wägst ab. Gut. Die Klinik oben wiegt nur, was sich verkaufen lässt.', 'You weigh things up. Good. The clinic upstairs only weighs what can be sold.'],
-    eisen: ['Eisen hält Wärme. Fass trotzdem nicht mit bloßen Händen hin. Ein Pfad ersetzt keine Vorsicht.', 'Iron holds warmth. Even so, do not touch it with bare hands. A pathway is no substitute for caution.'],
+    eisen: ['Eisen hält Wärme. Fass trotzdem nicht mit bloßen Händen hin. Ein Pfad ersetzt keine Vorsicht.', 'Iron holds warmth. Even so, do not touch it with bare hands. A path is no substitute for caution.'],
     kessel: ['Kessel kenne ich. Deiner brodelt ohne Feuer. Das gefällt mir nicht, aber er ist dicht.', 'I know about boilers. Yours bubbles without a fire. I do not like that, but it is sealed.'],
     sq_moor: ['Du heilst wie Erde nach dem Frost. Langsam und dann auf einmal.', 'You heal like soil after a frost. Slowly, and then all at once.'],
   },

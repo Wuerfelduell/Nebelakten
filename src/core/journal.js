@@ -1,5 +1,11 @@
 // Notizbuch-Helfer: gelöste Fälle fürs Archiv und die Liste der Personen, die man getroffen hat.
 
+/** Eine Fallakte ist ab der ersten bekannten Spur oder einem zugehörigen Auftrag im Notizbuch sichtbar. */
+export function fallSichtbar(state, id) {
+  return state.knownFacts(id).length > 0
+    || (id !== 'side' && Object.keys(state.quests).some(q => state.quest(q).case === id));
+}
+
 /** Ab der Ankunft bleiben alte Kettlegate-Einträge ausgeblendet, auch nach dem Laden. */
 export function leftKettlegate(state) {
   return state.flags?.has('k2_arrived') || (state.content.maps?.[state.map]?.city ?? 'kettlegate') !== 'kettlegate';
@@ -96,7 +102,7 @@ export function knownPeople(state) {
   for (const [id, npc] of Object.entries(content.npcs ?? {})) {
     if (leftKettlegate(state) && !Object.values(content.maps ?? {}).some((m) => (m.city ?? 'kettlegate') !== 'kettlegate' && (m.npcs ?? []).some((n) => n.id === id))) continue;
     const dlg = npc.dialogue;
-    // Wegweiser-Figuren (Dunscarer Pfad-Beyonder) stehen schon drin, sobald sie irgendwo zu sehen sind
+    // Wegweiser-Figuren (Dunscarer Pfadgänger) stehen schon drin, sobald sie irgendwo zu sehen sind
     const sichtbar = () => npc.wegweiser && Object.values(content.maps ?? {}).some((m) => (m.npcs ?? []).some((n) => n.id === id && state.meets(n.visible_if)));
     if (!dlg || !(seen.some((k) => k.startsWith(`${dlg}.`)) || sichtbar())) continue;
     const tree = content.dialogues?.[dlg];

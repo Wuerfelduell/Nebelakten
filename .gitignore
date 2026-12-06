@@ -6,10 +6,14 @@ test-results/
 __pycache__/
 rauchtest-ergebnis/
 durchspiel-ergebnis/
+dauerlauf-bericht/
 handy-ergebnis/
+deck-pruefung/
 desktop/app/
 desktop/release/
 desktop/pruefergebnis/
 desktop/steam-erfolge.json
 desktop/steampipe/output/
+desktop/steam-icons/
 steam_appid.txt
+trailer-aufnahmen/

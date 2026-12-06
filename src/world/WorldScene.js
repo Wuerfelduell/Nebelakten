@@ -142,7 +142,7 @@ export class WorldScene extends Phaser.Scene {
     this.buildWindows();
     this.buildObjects();
     this.startAmbience();
-    this.beyAuras = new BeyonderAuras(this); // Geistsicht: Aura um alle Beyonder (Figuren und Gegner)
+    this.beyAuras = new BeyonderAuras(this); // Geistsicht: Aura um alle Pfadgänger (Figuren und Gegner)
     this.buildNpcs();
     this.buildPlayer();
     this.roamers = new Roamers(this);
@@ -453,10 +453,8 @@ export class WorldScene extends Phaser.Scene {
     } else if (vx || vy) {
       this.p2Facing = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up';
       p.anims.play(`${this.p2Key}-walk-${this.p2Facing}`, true);
-    } else {
-      p.anims.stop();
-      p.setFrame(DIRS.indexOf(this.p2Facing) * 4);
-    }
+      this.standSince2 = null;
+    } else this.standStill(p, this.p2Key, this.p2Facing, 2);
     p.setDepth(100 + p.y);
     this.p2Tag?.setPosition(p.x, p.y - 33).setDepth(p.depth + 1);
     // Abgehängt (z. B. hinter einer Tür hängen geblieben)? Zurück zum Ermittler

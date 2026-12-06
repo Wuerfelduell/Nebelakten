@@ -54,7 +54,7 @@ export class Combat {
     // Seq-4-Rituale (core/Seq4.js): Regeln der laufenden Prüfung, gelesen beim Prüfling. Solo: Spieler 2 schaut zu;
     // ist der Prüfling Spieler 2, tauschen die Werte für die Dauer des Kampfes (swapped), damit er Kämpfer 1 ist.
     let prover = state.combatBy ?? state.acting ?? 1;
-    const rulesOf = (n) => (enc.practice ? null : state.withPlayer(n, () => state.verdauCombatRules?.(encounterId, enc) ?? state.pfadTaskRules?.(encounterId, enc) ?? state.seq4CombatRules?.(encounterId, enc) ?? state.hochCombatRules?.(encounterId, enc) ?? state.pfadCombatRules?.(encounterId, enc) ?? null, { quiet: true })); // Pfad-Beyonder: Aufgaben mit Sonderregeln
+    const rulesOf = (n) => (enc.practice ? null : state.withPlayer(n, () => state.verdauCombatRules?.(encounterId, enc) ?? state.pfadTaskRules?.(encounterId, enc) ?? state.seq4CombatRules?.(encounterId, enc) ?? state.hochCombatRules?.(encounterId, enc) ?? state.pfadCombatRules?.(encounterId, enc) ?? null, { quiet: true })); // Pfadgänger: Aufgaben mit Sonderregeln
     this.rules = rulesOf(prover);
     // Kartengegner startet die Welt als Spieler 1: steckt nur Spieler 2 in einer Prüfung (Echo taub, Uhr, Maske, Faden), gelten seine Regeln
     if (!this.rules && prover === 1 && state.acting === 1 && state.hasP2?.() && !state.splitOn) { // im Splitscreen kämpft jeder für sich
@@ -140,7 +140,7 @@ export class Combat {
     this.stolen = 0; // Schilling, die ihm im Kampf abgenommen wurden
     this.curSkill = null; // { id, holy } während einer Fertigkeit, damit hurtEnemy den Todesstoß zuordnen kann
     this.killedBy = null; // womit der Gegner fiel (Seq-5-Ritual der Laterne verlangt ein Leuchten)
-    this.voiceWindow = false; // Seq-5-Ritual des Echos: der Beyonder lag schon unter 10 % Leben
+    this.voiceWindow = false; // Seq-5-Ritual des Echos: der Pfadgänger lag schon unter 10 % Leben
     state.seq5CombatStart?.(this);
     if (this.duo && !this.swapped) this.on(2, () => state.seq5CombatStart?.(this)); // Koop: Zeitprüfung der Uhr von Spieler 2
     this.tierSchutz = null; // Codex DF: Hund halbiert den ersten Treffer
@@ -233,7 +233,7 @@ export class Combat {
       if (atk.action) return { kind: 'act', action: atk.action, name: atk.name, value: atk.value ?? 0, pfad: !!atk.pfad };
       return {
         kind: 'attack', name: atk.name, hits: atk.hits?.length ?? 1, damage: Math.max(1, Math.round(atk.damage * this.enemyDmgFactor(false))),
-        unparryable: this.unparryable.has(atk.name) && !this.readNext, slowed: !!this.slowed, enraged: this.enraged(), bleed: atk.bleed ?? null, nerves: atk.nerves ?? 0, pfad: !!atk.pfad,
+        unparryable: this.unparryable.has(atk.name) && !this.readNext, nur_parade: !!atk.nur_parade, slowed: !!this.slowed, enraged: this.enraged(), bleed: atk.bleed ?? null, nerves: atk.nerves ?? 0, pfad: !!atk.pfad,
         sweep: atk.sweep === true && this.duo && this.standing().length > 1,
       };
     });

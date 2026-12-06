@@ -433,8 +433,8 @@ export function zeigeZwischenszene(ui, szene, onDone) {
       <div class="zw-zeile"><span class="zw-wer"></span><span class="zw-text"></span></div>
       <div class="zw-punkte" aria-hidden="true">${szene.shots.map(() => '<i></i>').join('')}</div>
       <div class="zw-knoepfe">
-        <button class="zw-skip" data-act="skip">${esc(ZW_TEXTE.ueberspringen)} <span class="key">Esc</span><span class="key pad-only" data-k="-">B</span></button>
-        <button class="zw-weiter" data-act="weiter">${esc(ZW_TEXTE.weiter)} <span class="key">E</span><span class="key pad-only" data-k="-">A</span></button>
+        <button class="zw-skip" data-act="skip">${esc(ZW_TEXTE.ueberspringen)} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>
+        <button class="zw-weiter" data-act="weiter">${esc(ZW_TEXTE.weiter)} <span class="key">E</span><span class="key pad-only" data-pad="A" data-pad-fest>A</span></button>
       </div>
     </div>`, 'zw');
   zw.el = el;

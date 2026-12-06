@@ -71,7 +71,7 @@ export class Roamers {
         roam: enc.roam ?? {}, phase: Math.random() * 6, lastPos: { x, y }, stuck: 0,
       };
       this.makeSprite(r, def.encounter);
-      if (enc.beyonder_pfad || s.state.isBeyonderFoe?.(id)) s.beyAuras?.add(r.sprite); // Geistsicht: Beyonder unter den Gegnern
+      if (enc.beyonder_pfad || s.state.isBeyonderFoe?.(id)) s.beyAuras?.add(r.sprite); // Geistsicht: Pfadgänger unter den Gegnern
       r.shadow = s.add.ellipse(x, y + 1, r.boss ? 26 : 14, r.boss ? 8 : 5, 0x000000, 0.35);
       r.alert = this.makeAlert(x, y - 30, enc.occult);
       // Paket G: Elite und Bosse tragen eine flackernde Aura
@@ -158,6 +158,8 @@ export class Roamers {
       if (blocked) { b.setVelocity(0, 0); this.sync(r, time); continue; }
       const p = this.visiblePlayer(r.body.x, r.body.y); // zu zweit: wer näher ist; die Schattengestalt sieht keiner
       const pn = p ? this.playerNo(p) : 1;
+      // Prüfbericht HW: Gestalt, Furcht und Sofortsieg gelten für den Spieler, den der Gegner sieht (gemeinsame Karte zu zweit)
+      const alsSpieler = (fn) => (pn === 2 && s.state.withPlayer ? s.state.withPlayer(2, fn, { quiet: true }) : fn());
       const dx = p ? p.x - r.body.x : 0;
       const dy = p ? (p.y - 3) - r.body.y : 0;
       const d = p ? Math.hypot(dx, dy) : Infinity;
@@ -166,7 +168,7 @@ export class Roamers {
       const home = Math.hypot(r.body.x - r.home.x, r.body.y - r.home.y);
       const graced = time < this.graceUntil;
       const shielded = !!p && !r.boss && !!s.state.buffOf?.('lichtschranke', pn); // Laterne: Lichtschranke hält gewöhnliche Gegner fern
-      const afraid = s.state.testmodus || s.state.heimkehrHier?.() || fearsPlayer(s.state.pathway?.seq, r.def, s.mapDef) || (s.state.scaresEnemies?.() && !r.boss) || shielded; // Welt-Fähigkeiten: gewöhnliche Gegner weichen
+      const afraid = s.state.testmodus || alsSpieler(() => s.state.heimkehrHier?.() || fearsPlayer(s.state.pathway?.seq, r.def, s.mapDef) || (s.state.scaresEnemies?.() && !r.boss)) || shielded; // Welt-Fähigkeiten: gewöhnliche Gegner weichen
       if (time < r.stunUntil) {
         b.setVelocity(0, 0);
         r.mode = 'wander';
@@ -182,10 +184,10 @@ export class Roamers {
         // Waage: Schutzgeld bezahlt, er lässt dich in Ruhe
         if (r.mode === 'chase' || r.mode === 'flee') { r.mode = 'return'; r.target = { ...r.home }; }
         this.wander(r, delta);
-      } else if (!graced && d < aggro * 1.1 && s.state.awes?.(r.id)) {
-        // Mythische Gestalt: wer dich sieht und dir nichts entgegenzusetzen hat, bricht zusammen (WorldScene.startCombat)
+      } else if (!graced && d < aggro * 1.1 && alsSpieler(() => s.state.awes?.(r.id))) {
+        // Pfadgestalt: wer dich sieht und dir nichts entgegenzusetzen hat, bricht zusammen (WorldScene.startCombat)
         b.setVelocity(0, 0);
-        this.engage(r);
+        this.engage(r, pn);
         return;
       } else if (afraid && d < aggro * FLEE_RANGE) {
         // Ab Sequenz 7: hält Abstand statt anzugreifen. Wer ihn einholt, kämpft trotzdem.
@@ -243,7 +245,7 @@ export class Roamers {
    */
   touch(r, n, time) {
     const skin = !r.boss && !r.elite ? this.scene.state.buffOf?.('ironskin', n) : null;
-    if (!skin) { this.engage(r); return true; }
+    if (!skin) { this.engage(r, n); return true; }
     if (skin >= 2 && this.scene.weltInstantWin?.(r, 'zerbricht an deinem Widerlager')) return true;
     r.stunUntil = time + 3000;
     r.mode = 'wander';
@@ -355,9 +357,9 @@ export class Roamers {
     }
   }
 
-  engage(r) {
+  engage(r, durch = 1) {
     r.body.body.setVelocity(0, 0);
-    this.scene.startCombat(r.id, null, { roamer: r, pack: this.packFor(r) });
+    this.scene.startCombat(r.id, null, { roamer: r, pack: this.packFor(r), durch });
   }
 
   /** Begleiter für einen Kampf: nahe Gegner auf der Karte, sonst manchmal Verstärkung. Liste aus { id, roamer? }. */

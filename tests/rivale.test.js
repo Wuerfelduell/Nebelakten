@@ -18,7 +18,7 @@ function spieler(pid = 'laterne', seq = 7) {
   return s;
 }
 
-test('je Pfad und Sequenz ein Rivalen-Gegner: Beyonder seines Pfades, mit Rest als Beute', () => {
+test('je Pfad und Sequenz ein Rivalen-Gegner: Pfadgänger seines Pfades, mit Rest als Beute', () => {
   for (const pid of Object.keys(RIVALEN)) {
     assert.ok(content.pathways[pid], pid);
     for (let seq = 9; seq >= 1; seq--) for (const nr of [1, 2]) {
@@ -177,4 +177,15 @@ test('englisches Wörterbuch ist aktuell und deckt alle Texte ab', () => {
   const en = JSON.parse(readFileSync(new URL('../src/i18n/en/rivale.json', import.meta.url), 'utf8'));
   assert.deepEqual(en, rivaleWoerterbuch());
   for (const pid of Object.keys(RIVALEN)) for (const nr of [1, 2]) for (const key of Object.keys(RIVALE_TEXTE)) assert.ok(en[rivaleText(key, pid, nr)], `${pid} ${key}`);
+});
+
+test('Bestehlen auf Seq 5: nie eine Kernzutat der Zielstufe, auch nicht die des Nachbarpfads (HV 06.12.2026, Uhr schon in Wexmoor Halbgott)', () => {
+  const s = spieler('sq_uhr', 5);
+  s.addItem('formel_sq_uhr_4');
+  // alle Nebenzutaten liegen bereit, nur die beiden Kerne fehlen: früher gab der Rivale die Lückenspule (Faden-Kern)
+  for (const [id, n] of Object.entries(content.items.formel_sq_uhr_4.ingredients)) if (!/_4$/.test(id)) s.addItem(id, n);
+  const id = s.rivaleZutatGeben(1);
+  assert.ok(!/^sq_zutat_\w+_4$/.test(id ?? ''), `gab ${id}`);
+  assert.equal(s.itemCount('sq_zutat_faden_4'), 0);
+  assert.equal(s.itemCount('sq_zutat_uhr_4'), 0);
 });

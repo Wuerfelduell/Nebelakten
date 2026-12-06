@@ -42,12 +42,13 @@ function intentTextRaw(it) {
   const notes = [
     it.sweep ? 'Trifft beide.' : '',
     it.unparryable ? 'Nicht parierbar: ausweichen!' : '',
+    it.nur_parade ? 'Nicht ausweichbar: parieren!' : '',
     it.slowed ? 'Kommt langsamer.' : '',
     it.enraged ? 'In Rage.' : '',
     it.bleed ? 'Treffer bluten nach.' : '',
     it.nerves ? `Treffer kosten ${it.nerves} Nerven.` : '',
   ].filter(Boolean);
-  return { icon: INTENT_ICON.attack, label: it.name, meta, long: `Nächster Angriff: ${what}${notes.length ? ` ${notes.join(' ')}` : ''}`, warn: !!it.unparryable };
+  return { icon: INTENT_ICON.attack, label: it.name, meta, long: `Nächster Angriff: ${what}${notes.length ? ` ${notes.join(' ')}` : ''}`, warn: !!(it.unparryable || it.nur_parade) };
 }
 
 /** Kurzer Schadens- bzw. Wirkungswert für Menüeintrag und Kachel (auch am Handy sichtbar, wo es kein Darüberfahren gibt). */

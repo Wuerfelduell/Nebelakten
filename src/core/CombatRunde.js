@@ -249,7 +249,7 @@ export class CombatRunde {
     if (hoch2) text += `\n\nSpieler 2: ${hoch2}`;
     const vp = s.verdauCombatEnd?.(this); // Prüfstein im Pfadviertel (core/VerdauProbe.js)
     if (vp) text += `\n\n${vp}`;
-    const ph = s.pfadCombatEnd?.(this); // Pfad-Beyonder (core/PfadHandel.js)
+    const ph = s.pfadCombatEnd?.(this); // Pfadgänger (core/PfadHandel.js)
     if (ph) text += `\n\n${ph}`;
     if (this.swapped) { s.swapPersonal(); this.swapped = false; }
     s.emit('hp', { value: s.hp, delta: 0 });
@@ -301,10 +301,10 @@ export class CombatRunde {
       const ge = this.duo && table.drops?.find((d) => d.item === 'geisteressenz');
       if (ge && this.rng() < Math.min(1, (ge.chance ?? 1) * (nn ? NEBELNACHT.luck : 1) * grp * zutat)) loot.items.geisteressenz = (loot.items.geisteressenz ?? 0) + 1;
     }
-    this.state.pfadExtraLoot?.(this, loot); // Pfad-Beyonder: Hinweis-Beute, Torfproben, Seq-4-Formel bei Eliten
+    this.state.pfadExtraLoot?.(this, loot); // Pfadgänger: Hinweis-Beute, Torfproben, Seq-4-Formel bei Eliten
     this.state.seq5ExtraLoot?.(this, loot); // violette Spinnenfäden, solange der Kokon gesucht wird
     if (this.duo && !this.swapped) this.on(2, () => this.state.seq5ExtraLoot?.(this, loot)); // Koop: auch für Spieler 2
-    // Halbgott-Formel aus dem Kampf: vom Beyonder, der oben nicht ankam, oder vom Toten (core/FormelHerkunft.js)
+    // Halbgott-Formel aus dem Kampf: vom Pfadgänger, der oben nicht ankam, oder vom Toten (core/FormelHerkunft.js)
     for (const id of Object.keys(loot.items)) if (/^formel_.+_4$/.test(id)) (loot.herkunft ??= {})[id] = this.enc.beyonder ? 'beyonder' : 'toter';
     return loot;
   }
