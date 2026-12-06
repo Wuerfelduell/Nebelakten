@@ -17,7 +17,7 @@ Der lokale Vite-Vorschauserver verwendet einen freien Port. Jede Szene beginnt m
 
 | ID | Ausschnitt |
 | --- | --- |
-| nebelgasse | Kameraschwenk über den nächtlichen Kanal von Ashgrove |
+| nebelgasse | Kameraschwenk über den Kanal von Ashgrove im Nebel |
 | altmarkt | Ermittler und Passanten zwischen den Marktständen |
 | geistsicht | Geistsicht enthüllt das Siegel an der Brücke |
 | fallwand | Zwei Beobachtungen ergeben den Schluss „Kein Unfall“ |
@@ -25,7 +25,7 @@ Der lokale Vite-Vorschauserver verwendet einen freien Port. Jede Szene beginnt m
 | wexmoor | Regen über der Oberstadt mit Uhrturm |
 | chorfanatiker | Angriff, Abwehr und Fertigkeit im Lagerhaus |
 | koop | Zwei Ermittler laufen am Kanal entlang |
-| nachtzug | Ein Gang durch den Speisewagen |
+| bahnhof | Bahnsteig von Wexmoor mit Lok und Güterwagen |
 | kalkmarkt | Der offene Markt von Dunscar |
 | aufstieg | Der erste Trank und der Aufstieg auf Sequenz 9 |
 | starling | Die ersten Schläge in der Sternwarte, vor der Entscheidung |

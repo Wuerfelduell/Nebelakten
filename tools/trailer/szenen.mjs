@@ -128,8 +128,9 @@ function kampf(encounter) {
 }
 
 export const szenen = [
-  szene('nebelgasse', 'Laternenlicht in Ashgrove', 'ashgrove', [18, 5], 5, {
-    nacht: true, wetter: 'nebel', pfad: 'laterne',
+  // Prüfung 06.12.: Nachts ging der Ermittler im Nebel unter, am Tag bleiben Nebel und Laternen und er ist zu sehen.
+  szene('nebelgasse', 'Nebel über Ashgrove', 'ashgrove', [18, 5], 5, {
+    wetter: 'nebel', pfad: 'laterne',
     async ablauf(nebel, page) {
       await nebel.evaluate(({ scene }) => {
         const { player, cameras } = scene();
@@ -181,7 +182,10 @@ export const szenen = [
   szene('koop', 'Zwei Ermittler am Kanal', 'ashgrove', [16, 15], 5, {
     koop: true, ablauf: (_, page) => laufen(page, 2600, ['d', 'ArrowRight']),
   }),
-  szene('nachtzug', 'Im Speisewagen des Nachtzugs', 'ds_speisewagen', [5, 11], 4, { kapitel: 3, nacht: true }),
+  // Der Speisewagen wirkte wie ein Zimmer. Am Bahnsteig von Wexmoor stehen Gleise, Lok mit Dampf und Güterwagen im Bild.
+  szene('bahnhof', 'Abfahrt am Bahnhof von Wexmoor', 'wx_bahnhof', [12, 8], 4, {
+    kapitel: 2, ablauf: (_, page) => laufen(page, 2800, ['a']),
+  }),
   szene('kalkmarkt', 'Dunscars Kalkmarkt', 'ds_kalkmarkt', [13, 11], 5, { kapitel: 3 }),
   szene('aufstieg', 'Der erste Trank des Laternenpfads', 'revier', [10, 7], 4, {
     standzeit: 1400,
