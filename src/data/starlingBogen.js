@@ -109,7 +109,7 @@ export const DS_ZUG_TEXT = [
 
 function dsStarling() {
   return {
-    id: DS_STARLING, name: 'Lucius Starling', sprite: 'npc:cultist', sheet: 'enemy_starling', tint: '#f4f8ff', occult: true,
+    id: DS_STARLING, name: 'Lucius Starling', sprite: 'npc:cultist', sheet: 'enemy_starling', tint: '#f4f8ff', occult: false,
     chapter: 3, boss: true, tier_seq: 3, hp: 3400, armor: 40, fleeable: false, duo_hp_mult: 1.6,
     intro: dsKampfIntro('niederlage'), intro_varianten: dsVarianten(dsKampfIntro),
     attacks: [schlag('Brennglas', 34, [900, 1300]), schlag('Sternregen', 15, [500, 750, 1000, 1250, 1500]),

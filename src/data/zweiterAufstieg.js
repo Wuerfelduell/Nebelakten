@@ -197,7 +197,7 @@ function zweiterAufstiegGegner(content) {
   });
   // Codex EM: Phase 1 der frierende Mensch (enemy_starling), Phase 2 die Seq-2-Gestalt (ENCOUNTER_PHASE_SHEETS in world/assets.js)
   out[K6_STARLING] = himmel2(K6_STARLING, 'Lucius Starling, Hand des Alten', {
-    sprite: 'npc:cultist', sheet: 'enemy_starling', boss: true, tier_seq: 2, min_seq: 2, hp: 16000, armor: 12, max_round_dmg: 0.1, fleeable: false,
+    sprite: 'npc:cultist', sheet: 'enemy_starling', occult: false, boss: true, tier_seq: 2, min_seq: 2, hp: 16000, armor: 12, max_round_dmg: 0.1, fleeable: false,
     attacks: [schlag('Brennglas des Alten', 130, [900, 1300]), schlag('Sternregen', 64, [500, 750, 1000, 1250, 1500]),
       { name: 'Kaltes Licht', action: 'guard', value: 12, text: 'Starling zieht den Mantel enger. Das Licht um ihn wird kalt und hart: +12 Abwehr.' }, schlag('Ernte', 210, [2400], { unparryable: true, nerves: 20 })],
     phase2: { meldung: 'Starling steht auf. Ohne die Leitung aus Briarholt ist er leichter geworden, und er weiß es. Er greift nach dem Thron hinter sich, und der Thron lässt ihn.', attacks: [schlag('Zwölf Namen', 72, [400, 650, 900, 1150, 1400, 1650], { nerves: 12 }),
