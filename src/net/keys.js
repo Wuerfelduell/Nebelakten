@@ -60,6 +60,7 @@ const MOVE = {
   KeyA: 'ArrowLeft', ArrowLeft: 'ArrowLeft', PadLeft: 'ArrowLeft',
   KeyD: 'ArrowRight', ArrowRight: 'ArrowRight', PadRight: 'ArrowRight',
 };
+export const bewegtGastfigur = code => Object.hasOwn(MOVE, code);
 
 /**
  * Was soll beim Host passieren, wenn der Gast eine Taste drückt (down = true) oder loslässt?

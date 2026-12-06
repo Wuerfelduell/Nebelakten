@@ -9,7 +9,7 @@ const GAME_KEY = /^(?:Key[A-Z]|Digit[0-9]|Numpad(?:[0-9]|Enter|Add|Decimal|Subtr
 const NUMPAD_KEYS = new Set(['Enter', 'Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Insert', 'Delete', 'Clear']);
 
 const fields = Object.fromEntries(Object.entries({
-  k: ['code', 'd', 'key', 'scope'], c: ['path', 'rev', 'fx', 'fy'], v: ['path', 'rev', 'value', 'submit'],
+  k: ['code', 'd', 'key', 'scope', 'nr'], c: ['path', 'rev', 'fx', 'fy'], v: ['path', 'rev', 'value', 'submit'],
   ut: ['i', 'base', 'rev', 'teile'], teilbereit: [], vollstand: [],
   ui: ['html', 'cls', 'rev', 'scope'], gast: ['a'], ping: ['ts'], pong: ['ts'], hidden: ['v'], bye: [], rj: ['s'],
   part: ['id', 'n', 'i', 's'],
@@ -29,6 +29,7 @@ function hasKnownFields(m) {
 function validMessage(m, source) {
   if (!hasKnownFields(m)) return false;
   if (source === 'ping' && m.t !== 'ping' && m.t !== 'pong') return false;
+  if (source === 'taste' && (m.t !== 'k' || !revision(m.nr))) return false;
   const fromHost = source === 'host';
   const legacy = source === 'altgast';
   switch (m.t) {
@@ -45,6 +46,7 @@ function validMessage(m, source) {
     case 'gast': return fromHost && (m.a === 'optionen' || m.a === 'leave');
     case 'rj': return fromHost && typeof m.s === 'string' && /^[0-9a-f]{32}$/.test(m.s);
     case 'k': return !fromHost && typeof m.code === 'string' && GAME_KEY.test(m.code) &&
+      (m.nr === undefined || !legacy && revision(m.nr)) &&
       (typeof m.d === 'boolean' || m.d === 0 || m.d === 1) &&
       ((legacy || !m.d) && m.scope === undefined || scope(m.scope)) &&
       (m.key == null || typeof m.key === 'string' && (m.key.length === 1 || m.key === m.code ||
