@@ -78,7 +78,7 @@ Zum Testen auf einem zweiten PC: Spiel auf PC 1 speichern und beenden, auf PC 2 
 ## Lokal mit Steam testen
 
 1. Starte Steam und melde dich mit deinem Testkonto an.
-2. `steam.config.json` enthält zunächst `{ "appId": 480 }`, Valves Spacewar-Testanwendung. Für Nebelakten später die eigene App-ID eintragen und neu bauen. Keine Zugangsdaten eintragen.
+2. `steam.config.json` enthält zunächst `{ "appId": 480 }`, Valves Spacewar-Testanwendung. Die eigene ID trägst du mit einem Befehl ein: `npm --prefix desktop run steam-id -- <AppID> <DepotID>` (Anleitung: [docs/steam/app-id.md](../docs/steam/app-id.md)). Keine Zugangsdaten eintragen.
 3. Erzeuge für einen lokalen Test ausdrücklich die Testdatei neben der Exe:
 
    ```powershell
@@ -121,12 +121,12 @@ Beim Start werden bereits global erreichte Erfolge abgeglichen. Danach werden ne
 
 ## Mit SteamPipe hochladen
 
-1. Kopiere die beiden VDF-Vorlagen in `desktop/steampipe/` für deinen Upload und ersetze `APPID` sowie `DEPOTID` in Dateinamen und Inhalt. Die relativen Pfade beziehen sich auf diesen Ordner; `ContentRoot` zeigt auf `../release/win-unpacked/`.
+1. Einmalig App- und Depot-ID eintragen (`npm --prefix desktop run steam-id -- <AppID> <DepotID>`). Jeder Build schreibt dann `desktop/steampipe/app_build.vdf` und `depot_build.vdf` aus den Vorlagen neu. Die relativen Pfade beziehen sich auf diesen Ordner; `ContentRoot` zeigt auf `../release/win-unpacked/`.
 2. Baue regulär ohne `--steam-test`. Kontrolliere, dass der gesamte `win-unpacked`-Ordner bereitliegt.
 3. Starte SteamCMD mit deinem Kontonamen. Passwort und Steam-Guard-Code interaktiv eingeben, nicht in Skripte oder Git schreiben:
 
    ```powershell
-   steamcmd +login <name> +run_app_build "C:\Pfad\zum\Repo\desktop\steampipe\app_build_APPID.vdf" +quit
+   steamcmd +login <name> +run_app_build "C:\Pfad\zum\Repo\desktop\steampipe\app_build.vdf" +quit
    ```
 
 4. Prüfe den Upload in Steamworks unter SteamPipe → Builds und setze ihn zunächst auf einen Testbranch. Die Vorlagen aktivieren keinen Branch automatisch. Installiere diesen Branch über Steam und teste ihn.
