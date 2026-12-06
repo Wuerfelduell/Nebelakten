@@ -152,6 +152,8 @@ function ruesten(s, ctx) {
  *  bis: Ziel-Flag; log: Funktion für Fortschrittszeilen; onSchritt(ctx): Haken nach jeder Runde (Browser: Karte zeigen, Fehler sammeln).
  */
 export function neuerBot(s, { seed = 1, pfad = 'eisen', pfad2 = null, bis = 'kapitel7_done', log = null, onKarte = null, onDialog = null, maxRunden = 4000 } = {}) {
+  // Unbekannter Pfad (z. B. „moor“ statt „sq_moor“): sofort abbrechen, sonst dreht der Bot ohne Trank endlos Runden
+  if (s.content?.pathways && !s.content.pathways[pfad]) throw new Error(`Unbekannter Pfad „${pfad}“. Gültig: ${Object.keys(s.content.pathways).join(', ')}`);
   const rng = seeded(seed * 7919 + 13);
   const ctx = {
     s, seed, pfad, pfad2: pfad2 ?? PFAD2[pfad] ?? 'eisen', bis, rng, maxRunden, onKarte, onDialog,
