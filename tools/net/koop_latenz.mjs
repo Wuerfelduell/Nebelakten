@@ -235,7 +235,7 @@ async function sichtbareTaste(host, guest) {
             window.dispatchEvent(new KeyboardEvent(type, { code: 'KeyF', key: 'f', bubbles: true, cancelable: true }));
           }
           resolve();
-        }, Math.max(0, meta.expectedDisplayTime - performance.now()));
+        }, Math.max(0, Math.ceil(meta.expectedDisplayTime - performance.now())));
       }
       callback = video.requestVideoFrameCallback(bild);
     });
@@ -370,7 +370,7 @@ async function versuch(kampf, vorher = false) {
       }));
       throw error;
     });
-    if (bot) return await kampfbot({ host, guest, relay, proxy, vorher, kurz });
+    if (bot) return await kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));
