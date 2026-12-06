@@ -2993,6 +2993,11 @@ for (const id of BK_FIGURES) {
 }
 /** Vorrat BK: Handlungs-Streifen je Figur (characters/<id>_extra.png, 4 Bilder 16x32), in der Welt ab und zu gespielt (Hesk hebt ein Paket …). */
 for (const id of BK_FIGURES) ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32];
+/** Handlungs-Streifen der Wexmoor- (AO) und Dunscar-Figuren (DS): lagen als PNG bereit, waren aber nie angemeldet. Bilderzahl = Breite / 16. */
+export const EXTRA_FIGUREN_K2K3 = ['wxn_apothekerin', 'wxn_bestatterin', 'wxn_hafenmeisterin', 'wxn_krabbe', 'wxn_lichtschreiber', 'wxn_maler', 'wxn_telegrafist',
+  'wxn_torfgraeber', 'tm_kerbe', 'k3_adaine', 'k3_esther', 'k3_gallowmere', 'k3_huxford', 'k3_mabel', 'k3_nellie', 'k3_oren', 'k3_pelham', 'k3_pfiff',
+  'k3_weichenstellerin', 'k3_willa'];
+for (const id of EXTRA_FIGUREN_K2K3) ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32];
 /** BM: Kleidung, Waffen, Artefakte und Schlüsselstücke des Vorrats auch in 32px. */
 ICON32.push(...['vi_hut_setzerkappe', 'vi_hut_kurhaube', 'vi_hut_zylinder_vermesser', 'vi_hut_fuhrmannshut', 'vi_mantel_druckerschurz', 'vi_mantel_dampfmantel', 'vi_mantel_reisepelerine',
   'vi_mantel_archivrobe', 'vi_amulett_bleiletter', 'vi_amulett_pfirsichkern', 'vi_amulett_grenzsteinsplitter', 'vi_amulett_rohrpostkapsel', 'vi_waffe_setzhaken', 'vi_waffe_bleihammer',
