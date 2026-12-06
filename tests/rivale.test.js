@@ -18,7 +18,7 @@ function spieler(pid = 'laterne', seq = 7) {
   return s;
 }
 
-test('je Pfad und Sequenz ein Rivalen-Gegner: Beyonder seines Pfades, mit Rest als Beute', () => {
+test('je Pfad und Sequenz ein Rivalen-Gegner: Pfadgänger seines Pfades, mit Rest als Beute', () => {
   for (const pid of Object.keys(RIVALEN)) {
     assert.ok(content.pathways[pid], pid);
     for (let seq = 9; seq >= 1; seq--) for (const nr of [1, 2]) {

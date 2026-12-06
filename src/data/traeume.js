@@ -117,12 +117,12 @@ export const TRAUM_RUECKBLICK = {
 /** Rückblick auf den eigenen Rivalen je Stand ({name}); nur wenn man ihm begegnet ist. */
 export const TRAUM_RIVALE = {
   rivale: [
-    ['Du träumst von {name}. Ihr lauft auf demselben Pfad, Schulter an Schulter, und keiner will als Erster langsamer werden.', 'You dream of {name}. The two of you run along the same pathway, shoulder to shoulder, and neither wants to be the first to slow down.'],
+    ['Du träumst von {name}. Ihr lauft auf demselben Pfad, Schulter an Schulter, und keiner will als Erster langsamer werden.', 'You dream of {name}. The two of you run along the same path, shoulder to shoulder, and neither wants to be the first to slow down.'],
     ['Im Traum kauft {name} auf dem Markt genau die Zutat, die du brauchst, und hält sie dir lächelnd unter die Nase.', 'In the dream {name} buys exactly the ingredient you need at the market and holds it under your nose with a smile.'],
   ],
   verbuendet: [['Du träumst von einer Nachtwache mit {name}. Ihr redet kaum, aber jeder schläft ein bisschen ruhiger, weil der andere wach ist.', 'You dream of a night watch with {name}. You barely talk, but each of you sleeps a little more easily because the other is awake.']],
-  erledigt: [['Im Traum hörst du wieder das leise Lachen vom Ende eures letzten Kampfes. {name} ist fort, und der Pfad vor dir ist sehr leer.', 'In the dream you hear the quiet laugh from the end of your last fight again. {name} is gone, and the pathway ahead of you is very empty.']],
-  fort: [['Du träumst davon, wie {name} den Pfad verlässt, ohne sich umzudrehen. Was du dafür bezahlt hast, ziehst du im Traum noch einmal aus der Tasche.', 'You dream of {name} leaving the pathway without turning around. In the dream you take what you paid for it out of your pocket once more.']],
+  erledigt: [['Im Traum hörst du wieder das leise Lachen vom Ende eures letzten Kampfes. {name} ist fort, und der Pfad vor dir ist sehr leer.', 'In the dream you hear the quiet laugh from the end of your last fight again. {name} is gone, and the path ahead of you is very empty.']],
+  fort: [['Du träumst davon, wie {name} den Pfad verlässt, ohne sich umzudrehen. Was du dafür bezahlt hast, ziehst du im Traum noch einmal aus der Tasche.', 'You dream of {name} leaving the path without turning around. In the dream you take what you paid for it out of your pocket once more.']],
 };
 
 /** Weitere Wesen je Pfad (zum alten Satz in core/Wetter.js TRAUM_PFAD). */

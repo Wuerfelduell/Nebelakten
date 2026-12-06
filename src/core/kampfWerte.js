@@ -357,7 +357,7 @@ export const SHIELD_HP_REF = 80;
 
 export const SHIELD_CAP_PCT = 0.75;
 
-/** Beyonder-Gegner (gegnerBeyonder.js): Pfad, Sequenz, Farbe für Kennzeichnung und Ankündigung. */
+/** Pfadgänger-Gegner (gegnerBeyonder.js): Pfad, Sequenz, Farbe für Kennzeichnung und Ankündigung. */
 export function beyonderInfo(content, enc) {
   if (!enc?.beyonder_pfad) return null;
   const p = content?.pathways?.[enc.beyonder_pfad];

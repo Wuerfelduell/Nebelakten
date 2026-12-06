@@ -20,7 +20,7 @@ test('Beschreibung der Formel 4 warnt, andere Formeln nicht', () => {
   }
 });
 
-test('Beute vom Toten und vom Beyonder meldet ihre Herkunft', () => {
+test('Beute vom Toten und vom Pfadgänger meldet ihre Herkunft', () => {
   const s = new GameState(content);
   const notes = [];
   s.on('notice', (t) => notes.push(t));

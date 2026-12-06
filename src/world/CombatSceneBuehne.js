@@ -506,7 +506,7 @@ export class CombatSceneBuehne {
   }
 
   /**
-   * Pfad-Fähigkeit eines Beyonder-Gegners sichtbar machen: Name in Pfadfarbe über dem Gegner,
+   * Pfad-Fähigkeit eines Pfadgänger-Gegners sichtbar machen: Name in Pfadfarbe über dem Gegner,
    * kurzes Aufglühen der Figur und ein Ring, der sich ausbreitet.
    */
   pfadFx(name, onPlayer = false) {
@@ -534,7 +534,7 @@ export class CombatSceneBuehne {
   }
 
   /**
-   * Beyonder-Gegner: neutrale Signatur seiner Fertigkeit (Geschoss bzw. Schutz), ohne Pfadfarbe und ohne
+   * Pfadgänger-Gegner: neutrale Signatur seiner Fertigkeit (Geschoss bzw. Schutz), ohne Pfadfarbe und ohne
    * den Pfad-Streifen, damit man den Pfad weiterhin nur im Gespräch erfährt.
    */
   foeSkillFx(b, name, onPlayer) {

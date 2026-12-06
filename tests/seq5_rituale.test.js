@@ -153,7 +153,7 @@ test('Faden: Niederlage gegen die Spinne zerreißt den Kokon und kostet Verdauun
 });
 
 // --- Maske ----------------------------------------------------------------------------------------
-test('Maske: Gesicht eines besiegten Beyonders, zwei überzeugte Beyonder; eine falsche Antwort kostet alles', () => {
+test('Maske: Gesicht eines besiegten Pfadgängers, zwei überzeugte Pfadgänger; eine falsche Antwort kostet alles', () => {
   const s = at('maske');
   assert.ok(isBeyonderFoe('enemy_sk_asche_hand', content.encounters.enemy_sk_asche_hand));
   assert.ok(!isBeyonderFoe('moorleiche', content.encounters.moorleiche));
@@ -167,7 +167,7 @@ test('Maske: Gesicht eines besiegten Beyonders, zwei überzeugte Beyonder; eine 
   assert.ok(s.isBeyonderNpc('tresswell') && s.isBeyonderNpc('sabeth') && !s.isBeyonderNpc('marlowe'));
   assert.ok(s.canImpersonate('tresswell') && !s.canImpersonate('marlowe'));
   const right = (quiz) => quiz.rounds[quiz.step].options.indexOf(quiz.rounds[quiz.step].answer);
-  // Erster Beyonder: zwei richtige Antworten
+  // Erster Pfadgänger: zwei richtige Antworten
   let q = s.startImpersonation('tresswell').quiz;
   assert.equal(q.rounds.length, 2);
   assert.ok(s.answerImpersonation(right(q)).next);
@@ -222,7 +222,7 @@ test('Echo: unter 10 % verschonen und die Stimme rauben, die Zutaten gehen drauf
   assert.equal(s.drinkCheck('trank_echo_5').ok, true);
 });
 
-test('Echo: wer den Beyonder unter 10 % doch tötet, scheitert; ohne Zutaten gibt es kein Rauben', () => {
+test('Echo: wer den Pfadgänger unter 10 % doch tötet, scheitert; ohne Zutaten gibt es kein Rauben', () => {
   const s = at('echo', { consumes: false });
   const c = new Combat(s, 'enemy_sk_asche_hand');
   c.rng = () => 0.5;
@@ -411,7 +411,7 @@ test('Moor: Erinnerung eines Bürgers im Gespräch ins leere Gefäß, nie die se
   const s = at('sq_moor', { consumes: false });
   for (const [id, n] of Object.entries(s.ritualDef('sq_moor', 5).consumes)) if (id !== GEFAESS_ERINNERUNG) s.addItem(id, n);
   assert.ok(s.canTakeMemory('marlowe'));
-  assert.ok(!s.canTakeMemory('tresswell'), 'kein Beyonder');
+  assert.ok(!s.canTakeMemory('tresswell'), 'kein Pfadgänger');
   const mems = s.moorMemories('marlowe');
   assert.equal(mems.length, 3);
   assert.equal(mems.filter((m) => m.herkunft).length, 1);

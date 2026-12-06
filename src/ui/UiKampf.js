@@ -88,7 +88,7 @@ export class UiKampf {
     const c = sc.combat;
     const s = this.state;
     const q = (sel) => this.layer.querySelector(sel);
-    q('.cb-enemy .cb-name').innerHTML = `${c.enemy.occult ? uiSprite('hud', 'occult', 1 / 8, 'occult', 'okkult') : ''}${esc(c.enemy.name)} · ${c.enemy.hp}/${c.enemy.maxHp}`; // Seb 2026-11-27: kein Beyonder-Abzeichen mehr, Beyonder zeigt die Geistsicht
+    q('.cb-enemy .cb-name').innerHTML = `${c.enemy.occult ? uiSprite('hud', 'occult', 1 / 8, 'occult', 'okkult') : ''}${esc(c.enemy.name)} · ${c.enemy.hp}/${c.enemy.maxHp}`; // Seb 2026-11-27: kein Pfadgänger-Abzeichen mehr, Pfadgänger zeigt die Geistsicht
     // Paket B: Leisten aus battle_hud.png (sechs Füllstände)
     q('.hudbar.enemy').innerHTML = hudMeter('enemy', c.enemy.hp / c.enemy.maxHp, 1 / 4);
     q('.efill').style.width = `${(c.enemy.hp / c.enemy.maxHp) * 100}%`;
@@ -282,7 +282,7 @@ export class UiKampf {
     const ids = [...new Set([...(t?.drops ?? []).map((d) => d.item), ...Object.keys(t?.items ?? {})])].filter((id) => !hiddenLoot(id, items));
     if (!ids.length) return '';
     ids.sort((a, b) => ['gewoehnlich', 'ungewoehnlich', 'selten', 'okkult'].indexOf(itemRarity(items[b])) - ['gewoehnlich', 'ungewoehnlich', 'selten', 'okkult'].indexOf(itemRarity(items[a])));
-    // Höchstens LOOT_ICONS Symbole (Beyonder-Eliten haben bis zu 24 mögliche Funde), der Rest als „+N“; eigene Zeile, damit nichts über den Rand läuft
+    // Höchstens LOOT_ICONS Symbole (Pfadgänger-Eliten haben bis zu 24 mögliche Funde), der Rest als „+N“; eigene Zeile, damit nichts über den Rand läuft
     const shown = ids.slice(0, LOOT_ICONS);
     const more = ids.length - shown.length;
     return `<span class="cb-loot">Beute: ${shown.map((id) => `<span class="loot-ico rar-${itemRarity(items[id])}" title="${esc(items[id]?.name ?? id)}">${itemIcon(id)}</span>`).join('')}${more > 0 ? `<span class="loot-more" title="${esc(ids.slice(LOOT_ICONS).map((id) => items[id]?.name ?? id).join(', '))}">+${more}</span>` : ''}</span>`;
@@ -476,7 +476,7 @@ export class UiKampf {
     this.floatSlots.push({ x: xPct, y: yPct, t: now, box });
     const side = tag && this.combatScene?.combat?.duo ? (el.dataset.p === '2' ? -70 : -30) : -50;
     if (stack || side !== -50) el.style.transform = `translate(${side}%, ${-stack * 1.5}em)`;
-    if (color) el.style.color = color; // Pfad-Fähigkeit eines Beyonder-Gegners: Pfadfarbe
+    if (color) el.style.color = color; // Pfad-Fähigkeit eines Pfadgänger-Gegners: Pfadfarbe
     box.appendChild(el);
     setTimeout(() => el.remove(), 1100);
   }

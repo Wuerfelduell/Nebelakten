@@ -217,7 +217,7 @@ export const skillIcon = (id) => { const ic = skillIconOf(id); return ic ? atlas
 /** Icon einer Welt-Fähigkeit (BZ: ui/talent_icons.png), sonst das Sonnenzeichen. */
 export const talentIcon = (id) => { const ic = talentIconOf(id); return ic ? atlasIcon(ic[0], ic[1], ic[2]) : '☉ '; };
 /** Welt-Fähigkeit in der Schnellleiste: 16er-Zelle auf 1.75em, sonst das Sonnenzeichen. */
-/** Merker in skillHidden (je Spieler, im Spielstand): mythische Gestalt nicht in der Schnellleiste. */
+/** Merker in skillHidden (je Spieler, im Spielstand): Pfadgestalt nicht in der Schnellleiste. */
 export const FORM_BAR_ID = 'hg_form_bar';
 /** Merker in skillHidden: Welt-Fähigkeit nicht in der Schnellleiste (Seb 2026-11-27), Tasten rücken nach. */
 export const barHideId = (id) => `bar:${id}`;

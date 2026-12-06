@@ -1,4 +1,4 @@
-// Seb 2026-11-26: Ab Seq 4 (Halbgott) sind die Kampffertigkeiten in der mythischen Gestalt waffenunabhängig und teilen
+// Seb 2026-11-26: Ab Seq 4 (Halbgott) sind die Kampffertigkeiten in der Pfadgestalt waffenunabhängig und teilen
 // richtig aus (halbgottFertigkeiten.js); in normaler Form gehen sie über die Waffe. Die Gestalt treibt die Unruhe hoch
 // (Seq 4 1,5/s, Seq 3 0,7/s, ab Seq 2 nicht), diese Unruhe senkt kein Tee, und annehmen geht nur unter 15 % Unruhe.
 import { test } from 'node:test';
@@ -21,7 +21,7 @@ test('Seq 4–1: jede Schadensfertigkeit hat eine waffenunabhängige Gestalt-Fas
     assert.ok(sk.hg, `${pid} ${n} ${k} ohne Gestalt-Fassung`);
     if (sk.hits) assert.ok(sk.hg.flat > 0, `${pid} ${n} ${k} ohne Grundschaden`);
     assert.ok(!/Waffenschaden/.test(sk.hg.desc), `${pid} ${n} ${k}: Gestalt-Text nennt Waffenschaden`);
-    assert.match(sk.desc, /In mythischer Gestalt/);
+    assert.match(sk.desc, /In Pfadgestalt/);
     assert.ok(en[sk.desc], `${pid} ${n} ${k}: EN fehlt für „${sk.desc}“`);
     assert.ok(en[sk.hg.desc], `${pid} ${n} ${k}: EN fehlt für „${sk.hg.desc}“`);
   }

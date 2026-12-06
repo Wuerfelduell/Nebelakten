@@ -27,7 +27,7 @@ export const verdauProbeMethods = {
   /** Kann dieser Spieler heute die Prüfung des Viertels `pid` ablegen? Gibt null oder den Grund. */
   verdauProbeBlock(pid) {
     const p = this.pathway;
-    if (!p || p.id !== pid || p.seq > 4) return 'Der Prüfstein schweigt. Er antwortet nur Beyondern dieses Pfades ab der vierten Sequenz.';
+    if (!p || p.id !== pid || p.seq > 4) return 'Der Prüfstein schweigt. Er antwortet nur Pfadgängern dieses Pfades ab der vierten Sequenz.';
     if (p.seq < 4) return 'Der Prüfstein schweigt. Ab der dritten Sequenz hat er dir nichts mehr zu geben.'; // Seb 2026-11-27: nur Seq 4
     if (p.digestion >= 100) return 'Dein Trank ist schon vollständig verdaut. Der Prüfstein hat dir nichts mehr zu geben.';
     if (this.dailyDone(tagId(this.acting === 2, pid))) return 'Der Prüfstein ist noch kalt von deinem letzten Versuch. Morgen wieder.';

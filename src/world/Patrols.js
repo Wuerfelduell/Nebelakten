@@ -8,7 +8,7 @@ import { worldSound } from '../core/sounds.js';
 // Wer im Lichtkegel steht und nicht hinter Kisten, Fässern oder Mauern verdeckt ist, wird gesehen.
 // Bleibst du zu lange drin, folgt die Festnahme; kommst du rechtzeitig raus, steigt nur die Fahndungsstufe.
 // Wexmoor (police.resist): Gestellt heißt nicht gefangen. Man darf sich der Streife stellen, aber die Grauspäher sind
-// Beyonder höherer Sequenz (min_seq 4): Wer kein Halbgott ist, verliert, auch zu zweit, und zahlt doppelt.
+// Pfadgänger höherer Sequenz (min_seq 4): Wer kein Halbgott ist, verliert, auch zu zweit, und zahlt doppelt.
 // Kartenfeld: patrols: [{ id, route: [[x, y], ...], speed?, wait?, visible_if? }] (Kacheln; die Route läuft im Kreis).
 // Kapitel 3 (BD): `kind: 'aufsicht'` sind zivile Bahnaufseher in Dunscar ohne Polizei: fester Sichtkegel, wer ohne
 // Bahnkarte oder Aufsichtsmarke gesehen wird, verliert einmal 5 Nerven und wird in den Speisewagen geschickt.

@@ -13,7 +13,7 @@
  * - Die Himmelsstadt, zweiter Besuch (eigene Karte HIMMEL2, gleicher Grundriss): Diesmal fällt dort jeder, auch du. Vorhof
  *   (Halbgötter, für Heilige schaffbar), Höfe (Heilige, ebenbürtig), Grat (Engel, min_seq 2) und Starling (min_seq 2).
  *   Eine Niederlage verbrennt nicht mehr das Kapitel, man fällt nur wieder nach Calderwick und darf erneut hinauf.
- * - Starling (Seb 2026-12-02: König der Engel, Sequenz 1) besiegt: Er fällt, wie er vor 41 Jahren fiel, stirbt nach der Ankunft
+ * - Starling (Seb 2026-12-02: Erzengel, Sequenz 1) besiegt: Er fällt, wie er vor 41 Jahren fiel, stirbt nach der Ankunft
  *   (Veras Fallbuch) und lässt oben seinen Rest zurück (rest_koenig_starling, erste von drei Hauptzutaten für Sequenz 0).
  *   Der Alte sucht keinen Diener, sondern ein Gegenüber; er gibt dir nur die Trankformel (drei Reste), kein Ritual.
  * - Narbe (Regel): zwingt jedes Wesen, für einen Atemzug sein eigenes Gewicht zu tragen. Wer von fremdem Gewicht oben bleibt, fällt.
@@ -169,7 +169,7 @@ function zweiterAufstiegGegner(content) {
     // Vorhof: Halbgötter (Seq 4). Für einen Heiligen ein harter, fairer Kampf
     out[`hs2_halbgott_${pid}`] = himmel2(`hs2_halbgott_${pid}`, `${seqName(pid, 4)} des Vorhofs`, {
       sheet: `hg_battle_${pid}__vh`, pathway: pid, elite: true, tier_seq: 4, hp: 6500, armor: 8, max_round_dmg: 0.2,
-      attacks: [schlag('Halbgöttlicher Schlag', 70, [900, 1500]), schlag('Wille des Pfades', 46, [600, 900, 1200, 1500]), schlag('Mythische Gestalt', 108, [2100], { unparryable: true })],
+      attacks: [schlag('Halbgöttlicher Schlag', 70, [900, 1500]), schlag('Wille des Pfades', 46, [600, 900, 1200, 1500]), schlag('Pfadgestalt', 108, [2100], { unparryable: true })],
       intro: 'Ein Halbgott steht wieder in der Schlange vor den Höfen, so alt wie eine Stadt. Er erkennt deine Narbe. „Du warst schon einmal hier. Damals warst du Asche. Mal sehen, was du jetzt bist.“',
       win_text: 'Der Halbgott fällt auf die Knie. Unter ihm gibt der weiße Stein nach, und er rutscht hinab, durch die Wolken, nach Calderwick. Hier oben fällt man nicht. Man wird nur zu leicht.',
     });
@@ -248,7 +248,7 @@ function himmelsKarte2(content) {
     { id: K6_STARLING, kind: 'combat', encounter: K6_STARLING, tile: [28, 6], prompt: 'Starling stellen', marker: true, visible_if: { hide_if_flags: [`won_${K6_STARLING}`] } },
     { id: 'hs2_thron', kind: 'read', tile: [28, 3], prompt: 'Vor den Thron des Alten treten', title: 'Der Thron des Alten', marker: true, scene: 'hs_szene_rezept',
       visible_if: { requires_flags: [`won_${K6_STARLING}`], hide_if_flags: [K6_ENDE_FLAG] },
-      text: 'Auf dem Thron sitzt niemand, und doch ist er voll. Diesmal brennst du nicht. Der Alte sieht dich an, lange, so wie man ein Werkstück ansieht, das noch nicht fertig ist.\n\nDann spricht er, ohne Mund, ohne Laut. Es ist nur ein Gewicht, das sich auf dich legt, und du verstehst es trotzdem: Eine Hand hat er verloren. Er braucht keine neue. Er braucht keinen Diener und keinen Nachfolger. Er braucht jemanden, der ihm gegenübersitzt. Starling sollte es werden, aber Starling wurde nur von fremdem Gewicht schwer.\n\nMit dir geht es schneller.\n\nDann kennst du eine Formel, als hätte sie immer in dir gelegen. Sequenz 0. Die Hauptzutat: drei Reste von Königen der Engel. Einen trägst du schon. Wo die anderen liegen, sagt er nicht. Wie das Ritual geht, auch nicht.\n\nDer Boden lässt dich los, sanft diesmal. Du fällst nicht. Du wirst hinuntergeschickt.',
+      text: 'Auf dem Thron sitzt niemand, und doch ist er voll. Diesmal brennst du nicht. Der Alte sieht dich an, lange, so wie man ein Werkstück ansieht, das noch nicht fertig ist.\n\nDann spricht er, ohne Mund, ohne Laut. Es ist nur ein Gewicht, das sich auf dich legt, und du verstehst es trotzdem: Eine Hand hat er verloren. Er braucht keine neue. Er braucht keinen Diener und keinen Nachfolger. Er braucht jemanden, der ihm gegenübersitzt. Starling sollte es werden, aber Starling wurde nur von fremdem Gewicht schwer.\n\nMit dir geht es schneller.\n\nDann kennst du eine Formel, als hätte sie immer in dir gelegen. Sequenz 0. Die Hauptzutat: drei Reste von Erzengeln. Einen trägst du schon. Wo die anderen liegen, sagt er nicht. Wie das Ritual geht, auch nicht.\n\nDer Boden lässt dich los, sanft diesmal. Du fällst nicht. Du wirst hinuntergeschickt.',
       effects: { sets_flags: [K6_ENDE_FLAG, 'k6_thron'], complete_quests: [K6_QUEST], travel: STURZ_ZIEL } },
   ];
   return { ...alt, id: HIMMEL2, name: 'Die Himmelsstadt', roamers, interactables };

@@ -58,7 +58,7 @@ test('Koop: Starling ist erst besiegt, wenn er fällt; zu zweit bekommt jeder Be
   s.withPlayer(2, () => assert.equal(s.itemCount('starling_erntelinse'), 1));
 });
 
-test('Dunscar: Menschenform führt ohne Pause in die mythische Gestalt, Sieg gibt Fahrschein, Niederlage verbrennt dich', () => {
+test('Dunscar: Menschenform führt ohne Pause in die Pfadgestalt, Sieg gibt Fahrschein, Niederlage verbrennt dich', () => {
   assert.equal(E[DS_STARLING].on_win.combat, DS_GESTALT);
   const s = new GameState(content);
   s.pathway = { id: 'schluessel', seq: 4, digestion: 0 };

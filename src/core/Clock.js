@@ -3,7 +3,7 @@
 // weder gespeichert noch aus einem Spielstand übernommen; es folgt immer der Spielzeit.
 export const DAY_NIGHT_SECONDS = 15 * 60;
 export const NIGHT_FLAG = 'k3h_nacht';
-/** Pfad-Beyonder (Wexmoor): an geraden Tagen der Jahreszeit stehen die Einzelgänger tagsüber an ihrer zweiten Stelle. */
+/** Pfadgänger (Wexmoor): an geraden Tagen der Jahreszeit stehen die Einzelgänger tagsüber an ihrer zweiten Stelle. */
 export const DAY_B_FLAG = 'uhr_tag_b';
 
 export const isNightAt = (playTime) => Math.floor((playTime ?? 0) / DAY_NIGHT_SECONDS) % 2 === 1;

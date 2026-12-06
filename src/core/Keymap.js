@@ -34,7 +34,7 @@ export const KEY_ACTIONS = [
   { id: 'p1_inv', p: 1, code: 'KeyI', label: 'Inventar' },
   { id: 'p1_path', p: 1, code: 'KeyP', label: 'Pfad' },
   { id: 'p1_set', p: 1, code: 'KeyR', label: 'Ausrüstungs-Set wechseln', sub: 'im Ritual: Laterne nachfüllen' },
-  { id: 'p1_form', p: 1, code: 'Digit0', label: 'Mythische Gestalt' },
+  { id: 'p1_form', p: 1, code: 'Digit0', label: 'Pfadgestalt' },
   { id: 'p1_swap', p: 1, code: 'KeyG', label: 'Spieler wechseln in Fenstern', sub: 'Inventar, Laden, Lager' },
   { id: 'p1_combine', p: 1, code: 'KeyV', label: 'Verknüpfen / Verkaufen', sub: 'Notizbuch, Laden' },
   { id: 'p1_photo', p: 1, code: 'KeyK', label: 'Fotomodus', sub: 'Bild anhalten, Kamera frei, Foto speichern' },
@@ -46,7 +46,7 @@ export const KEY_ACTIONS = [
   { id: 'p2_use', p: 2, code: 'Enter', label: 'Untersuchen / sprechen', sub: 'bestätigen, Takt im Kampf' },
   { id: 'p2_vision', p: 2, code: 'Numpad0', label: 'Geistsicht' },
   { id: 'p2_set', p: 2, code: 'NumpadAdd', label: 'Ausrüstungs-Set wechseln' },
-  { id: 'p2_form', p: 2, code: 'NumpadDecimal', label: 'Mythische Gestalt' },
+  { id: 'p2_form', p: 2, code: 'NumpadDecimal', label: 'Pfadgestalt' },
 ];
 
 /** Fest belegte Tasten: Menü/Pause, Notizbuch-Reiter, Auswahl 1–9 und Welt-Fähigkeiten. */

@@ -126,7 +126,7 @@ function alive(S) {
 
 const dist = (r, q) => Math.hypot(r.body.x - q.x, r.body.y - (q.y - 3));
 
-/** Gegner bricht ohne Kampf zusammen, wie vor der mythischen Gestalt: gilt als besiegt, Beute fällt. */
+/** Gegner bricht ohne Kampf zusammen, wie vor der Pfadgestalt: gilt als besiegt, Beute fällt. */
 function instantWin(S, r, verb = 'bricht zusammen') {
   if (!r?.alive || r.boss) return false;
   const st = S.state;

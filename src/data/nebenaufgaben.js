@@ -1,5 +1,5 @@
 // Nebenaufgaben in Kettlegate, Wexmoor, Dunscar, Calderwick, Briarholt und Varrowmouth (Seb 2026-11-29: Verdauung bleibt langsam, dafür mehr Inhalt).
-// Je vier kleine, freiwillige Aufgaben pro Stadt: Begegnungen mit Beyondern, Funde in den Gefahrengebieten,
+// Je vier kleine, freiwillige Aufgaben pro Stadt: Begegnungen mit Pfadgängern, Funde in den Gefahrengebieten,
 // Liefergesuche. Alles offen ab Ankunft (keine Freischaltung über Quests): Ziel-Gegner stehen von Anfang an im
 // Gebiet, Funde liegen offen herum, und wer schon erledigt hat, worum man ihn bittet, bekommt den Lohn sofort.
 // Lohn: Geld, Zutaten und feste Verdauung (`digest_pct`, gilt für beide Spieler). Wer die Aufgabe nach seinem Pfad
@@ -59,11 +59,11 @@ export const AUFGABEN = [
   // --- Wexmoor -----------------------------------------------------------------------------------------------
   {
     id: 'schreiber', stadt: 'wx', karte: 'wx_vergessmoor',
-    geber: { art: 'npc', sheet: 'fest_salzsegen_gast_2_walk', name: t('Fadenschreiber Ivo Brenn', 'Thread-Scribe Ivo Brenn'), rolle: t('Verwundeter Beyonder im Vergessmoor', 'Wounded Beyonder in the Forgetting Moor'),
+    geber: { art: 'npc', sheet: 'fest_salzsegen_gast_2_walk', name: t('Fadenschreiber Ivo Brenn', 'Thread-Scribe Ivo Brenn'), rolle: t('Verwundeter Pfadgänger im Vergessmoor', 'Wounded Pathwalker in the Forgetting Moor'),
       palette: P('#4a5a4a', '#2a3028', '#b0a070') },
     titel: t('Der Schreiber im Schilf', 'The Scribe in the Reeds'),
-    kurz: t('Ein verwundeter Beyonder liegt im Schilf des Vergessmoors. Ein Weißlicht, größer als die anderen, frisst ihm jede Nacht ein Stück Erinnerung.',
-      'A wounded Beyonder lies in the reeds of the Forgetting Moor. A white light, bigger than the others, eats a piece of his memory every night.'),
+    kurz: t('Ein verwundeter Pfadgänger liegt im Schilf des Vergessmoors. Ein Weißlicht, größer als die anderen, frisst ihm jede Nacht ein Stück Erinnerung.',
+      'A wounded Pathwalker lies in the reeds of the Forgetting Moor. A white light, bigger than the others, eats a piece of his memory every night.'),
     anfang: t('Ein Mann sitzt im nassen Schilf, ein Notizbuch auf den Knien, und schreibt seinen eigenen Namen immer wieder auf. „Brenn. Ivo Brenn. Ich muss es aufschreiben, sonst nimmt es mir das Licht. Da draußen schwebt eins, größer als die anderen. Jede Nacht kommt es näher und frisst eine Seite.“',
       'A man sits in the wet reeds, a notebook on his knees, writing his own name over and over. "Brenn. Ivo Brenn. I have to write it down or the light takes it. There\'s one out there, bigger than the others. Every night it comes closer and eats a page."'),
     annehmen: t('Ich kümmere mich um das Licht.', 'I\'ll deal with the light.'),
@@ -76,10 +76,10 @@ export const AUFGABEN = [
       text: t('Ivo Brenn blättert durch sein Notizbuch, und die Seiten bleiben voll. „Ich weiß noch, wer ich bin. Das ist mehr, als ich zahlen kann, aber nimm das hier.“',
         'Ivo Brenn leafs through his notebook, and the pages stay full. "I still know who I am. That\'s more than I can pay for, but take this."') },
     pfade: [
-      { paar: 'faden', wahl: t('Pfadhandlung: Seine losen Erinnerungen wieder festknoten.', 'Pathway action: Knot his loose memories back in place.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Seine losen Erinnerungen wieder festknoten.', 'Path action: Knot his loose memories back in place.'),
         text: t('Du nimmst die losen Enden seines Gedächtnisses und knotest sie fest, eine Frist nach der anderen. Brenn starrt dich an. „So hat das noch keiner gemacht.“ Dein Trank in dir wird ruhiger.',
           'You take the loose ends of his memory and tie them down, one deadline after another. Brenn stares at you. "Nobody\'s ever done it like that." The potion inside you settles.') },
-      { paar: 'sud', wahl: t('Pfadhandlung: Seine Wunde mit Moor und Sud schließen.', 'Pathway action: Close his wound with bog and brew.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Seine Wunde mit Moor und Sud schließen.', 'Path action: Close his wound with bog and brew.'),
         text: t('Du kochst aus Schilf und Moorwasser einen Umschlag und legst ihn auf die Wunde. Sie schließt sich, als hätte das Moor sich entschuldigt. Dein Trank in dir wird ruhiger.',
           'You brew a poultice from reeds and bog water and lay it on the wound. It closes as if the moor were apologising. The potion inside you settles.') },
     ],
@@ -102,10 +102,10 @@ export const AUFGABEN = [
       text: t('Das Salz bricht in Platten ab. In der Kiste liegen ein Beutel Münzen, sorgfältig gewickelte Zutaten und ein Brief an eine Frau, die schon lange nicht mehr wartet.',
         'The salt breaks off in slabs. Inside lie a purse of coins, carefully wrapped ingredients and a letter to a woman who stopped waiting long ago.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen, ohne die Kiste zu zerstören.', 'Pathway action: Open the lock with your pathway without breaking the chest.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen, ohne die Kiste zu zerstören.', 'Path action: Open the lock with your path without breaking the chest.'),
         text: t('Du legst die Hand auf die Kruste. Licht oder Schlüssel, das Schloss erkennt dich und gibt nach. Die Kiste bleibt heil, und im Deckel findest du ein zweites Fach. Dein Trank in dir wird ruhiger.',
           'You lay your hand on the crust. Light or key, the lock recognises you and gives way. The chest stays whole, and in the lid you find a second compartment. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Die Schuld des Toten begleichen und den Brief zustellen lassen.', 'Pathway action: Settle the dead man\'s debt and have the letter delivered.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Die Schuld des Toten begleichen und den Brief zustellen lassen.', 'Path action: Settle the dead man\'s debt and have the letter delivered.'),
         text: t('Du wiegst ab, was der Tote schuldig blieb, und legst es auf die Kiste zurück, damit der Brief seinen Weg findet. Das Watt nimmt den Handel an. Dein Trank in dir wird ruhiger.',
           'You weigh what the dead man still owed and lay it back on the chest so the letter finds its way. The flats accept the bargain. The potion inside you settles.') },
     ],
@@ -127,10 +127,10 @@ export const AUFGABEN = [
       text: t('Wenna streicht die Asche mit dem Spaten in die Stollenmünder. Von unten klopft es, dann nicht mehr. „Heute Nacht schlafe ich“, sagt sie und drückt dir ihren Lohn in die Hand.',
         'Wenna spreads the ash into the tunnel mouths with her spade. Something knocks from below, then stops. "Tonight I sleep," she says, pressing her wages into your hand.') },
     pfade: [
-      { paar: 'stimme', wahl: t('Pfadhandlung: Die Stimmen in den Stollen zum Schweigen bringen.', 'Pathway action: Silence the voices in the tunnels.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Die Stimmen in den Stollen zum Schweigen bringen.', 'Path action: Silence the voices in the tunnels.'),
         text: t('Du lauschst in die Stollen, nimmst das Rufen der Toten auf dich und gibst ihnen ein anderes Gesicht, eins, das schlafen will. Unten wird es still. Dein Trank in dir wird ruhiger.',
           'You listen into the tunnels, take the calling of the dead upon yourself and give them another face, one that wants to sleep. Below, it goes quiet. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Das Stützjoch über dem Hauptstollen halten, bis sie fertig ist.', 'Pathway action: Hold the support yoke over the main tunnel until she\'s done.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Das Stützjoch über dem Hauptstollen halten, bis sie fertig ist.', 'Path action: Hold the support yoke over the main tunnel until she\'s done.'),
         text: t('Das alte Stützjoch knarrt. Du stemmst dich darunter und trägst die Last, Schaufel um Schaufel, bis Wenna den Stollen versiegelt hat. Dein Trank in dir wird ruhiger.',
           'The old support yoke creaks. You brace yourself beneath it and carry the weight, shovel after shovel, until Wenna has sealed the tunnel. The potion inside you settles.') },
     ],
@@ -162,10 +162,10 @@ export const AUFGABEN = [
       text: t('Lusk legt die Seiten in die Mappe und streicht jede glatt. „Jetzt ist es wieder eine Akte. Jemand wird sie lesen müssen, wenn ich nicht mehr bin.“ Er gibt dir, was er für diesen Tag aufgehoben hat.',
         'Lusk lays the pages in the folder and smooths each one. "Now it\'s a record again. Someone will have to read it when I\'m gone." He gives you what he set aside for this day.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Die ausgekratzte zehnte Unterschrift sichtbar machen.', 'Pathway action: Make the scratched-out tenth signature visible.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Die ausgekratzte zehnte Unterschrift sichtbar machen.', 'Path action: Make the scratched-out tenth signature visible.'),
         text: t('Du hältst die Seite gegen dein Licht, oder du schließt die Stelle auf, an der die Tinte war. Der zehnte Name tritt hervor: Lusk. Der alte Mann setzt sich schwer. Dein Trank in dir wird ruhiger.',
           'You hold the page against your light, or unlock the place where the ink once was. The tenth name emerges: Lusk. The old man sits down heavily. The potion inside you settles.') },
-      { paar: 'sud', wahl: t('Pfadhandlung: Das Moorwasser aus den Seiten ziehen.', 'Pathway action: Draw the bog water out of the pages.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Das Moorwasser aus den Seiten ziehen.', 'Path action: Draw the bog water out of the pages.'),
         text: t('Du kochst die Nässe aus dem Papier, ohne die Tinte mitzunehmen. Die Seiten werden trocken und lesbar, als wären sie nie untergegangen. Dein Trank in dir wird ruhiger.',
           'You boil the damp out of the paper without taking the ink with it. The pages dry and become readable, as if they had never gone under. The potion inside you settles.') },
     ],
@@ -175,7 +175,7 @@ export const AUFGABEN = [
   // --- Dunscar -----------------------------------------------------------------------------------------------
   {
     id: 'hauer', stadt: 'ds', karte: 'ds_klopfbruch',
-    geber: { art: 'npc', sheet: 'ds_schichtgaenger_1', name: t('Hauer Bertil Grund', 'Hewer Bertil Grund'), rolle: t('Verschütteter Beyonder im Klopfbruch', 'Buried Beyonder in the Knock Quarry'),
+    geber: { art: 'npc', sheet: 'ds_schichtgaenger_1', name: t('Hauer Bertil Grund', 'Hewer Bertil Grund'), rolle: t('Verschütteter Pfadgänger im Klopfbruch', 'Buried Pathwalker in the Knock Quarry'),
       palette: P('#5a5a4a', '#2a2a22', '#a0a090') },
     titel: t('Der verschüttete Hauer', 'The Buried Hewer'),
     kurz: t('Im Klopfbruch steckt ein Hauer unter einem eingestürzten Gerüst fest. Ein Gerüstklang hat sich darauf eingenistet und singt die Balken immer weiter zusammen.',
@@ -191,10 +191,10 @@ export const AUFGABEN = [
       text: t('Bertil stemmt die Balken hoch, als wären sie Brennholz, und klopft sich den Kalk vom Helm. „Das hier hab ich für meine Witwe gespart. Ich bin aber noch nicht tot. Nimm es.“',
         'Bertil heaves the beams up as if they were firewood and knocks the lime off his helmet. "I saved this for my widow. But I\'m not dead yet. Take it."') },
     pfade: [
-      { paar: 'last', wahl: t('Pfadhandlung: Die Balken selbst tragen, damit er ohne Verletzung rauskommt.', 'Pathway action: Carry the beams yourself so he gets out unhurt.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Die Balken selbst tragen, damit er ohne Verletzung rauskommt.', 'Path action: Carry the beams yourself so he gets out unhurt.'),
         text: t('Du nimmst das Gewicht des ganzen Gerüsts auf dich. Es drückt, es zählt, und du hältst. Bertil kriecht heraus, ohne einen Kratzer. Dein Trank in dir wird ruhiger.',
           'You take the weight of the whole scaffold upon yourself. It presses, it counts, and you hold. Bertil crawls out without a scratch. The potion inside you settles.') },
-      { paar: 'sud', wahl: t('Pfadhandlung: Sein zerquetschtes Bein mit einem Sud richten.', 'Pathway action: Set his crushed leg with a brew.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Sein zerquetschtes Bein mit einem Sud richten.', 'Path action: Set his crushed leg with a brew.'),
         text: t('Aus Kalkwasser und dem, was du bei dir trägst, braust du einen Umschlag. Der Knochen knirscht zurück an seinen Platz. Bertil steht auf und staunt. Dein Trank in dir wird ruhiger.',
           'From lime water and what you carry, you brew a poultice. The bone grinds back into place. Bertil stands up in amazement. The potion inside you settles.') },
     ],
@@ -225,10 +225,10 @@ export const AUFGABEN = [
       text: t('Ilse Kerb legt die Tüten nebeneinander und schreibt mit zitternder Hand Namen darauf. Einen weiß sie nicht. Den legt sie zurück in deine Hand. „Für dich. Und das aus der Kasse dazu.“',
         'Ilse Kerb lays the packets side by side and writes names on them with a trembling hand. One she doesn\'t know. That one she puts back in your hand. "For you. And this from the fund as well."') },
     pfade: [
-      { paar: 'stimme', wahl: t('Pfadhandlung: Den fehlenden Namen aus dem Nachhall der Tüte hören.', 'Pathway action: Hear the missing name in the packet\'s echo.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Den fehlenden Namen aus dem Nachhall der Tüte hören.', 'Path action: Hear the missing name in the packet\'s echo.'),
         text: t('Du hältst die vierte Tüte ans Ohr. Darin hallt noch die Stimme dessen, der sie zuletzt gehalten hat. Du sprichst den Namen aus, und Ilse schreibt ihn auf. Dein Trank in dir wird ruhiger.',
           'You hold the fourth packet to your ear. The voice of whoever held it last still echoes inside. You speak the name aloud and Ilse writes it down. The potion inside you settles.') },
-      { paar: 'faden', wahl: t('Pfadhandlung: Den Faden von der Tüte zur Familie verfolgen.', 'Pathway action: Follow the thread from the packet to the family.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Den Faden von der Tüte zur Familie verfolgen.', 'Path action: Follow the thread from the packet to the family.'),
         text: t('Von der Tüte geht ein dünner Faden aus, der nur dir auffällt, und er führt drei Häuser weiter. Dort wartet eine Familie seit acht Wochen. Dein Trank in dir wird ruhiger.',
           'A thin thread runs from the packet that only you can see, and it leads three houses down. A family has been waiting there for eight weeks. The potion inside you settles.') },
     ],
@@ -236,11 +236,11 @@ export const AUFGABEN = [
   },
   {
     id: 'prediger', stadt: 'ds', karte: 'ds_kalkmarkt',
-    geber: { art: 'npc', sheet: 'ds_schichtgaenger_3', name: t('Kalkprediger Orm', 'Lime Preacher Orm'), rolle: t('Wilder Beyonder am Kalkmarkt', 'Wild Beyonder at the Lime Market'),
+    geber: { art: 'npc', sheet: 'ds_schichtgaenger_3', name: t('Kalkprediger Orm', 'Lime Preacher Orm'), rolle: t('Wilder Pfadgänger am Kalkmarkt', 'Wild Pathwalker at the Lime Market'),
       palette: P('#c8c0a8', '#8a8070', '#e0d8c0', '#e8e0d0', '#e0e0e0') },
     titel: t('Der Kalkprediger', 'The Lime Preacher'),
-    kurz: t('Am Kalkmarkt predigt ein wilder Beyonder ohne Zirkel für den Alten unter dem Fels. Die Leute hören ihm zu, und einige gehen nach der Predigt in die Gruben und kommen nicht wieder.',
-      'At the Lime Market a wild Beyonder without a circle preaches for the Old One beneath the rock. People listen to him, and some go down into the pits after the sermon and never come back.'),
+    kurz: t('Am Kalkmarkt predigt ein wilder Pfadgänger ohne Zirkel für den Alten unter dem Fels. Die Leute hören ihm zu, und einige gehen nach der Predigt in die Gruben und kommen nicht wieder.',
+      'At the Lime Market a wild Pathwalker without a circle preaches for the Old One beneath the rock. People listen to him, and some go down into the pits after the sermon and never come back.'),
     anfang: t('Ein Mann, weiß von Kalk bis in die Wimpern, steht auf einem leeren Grabsteinsockel und spricht ruhig, als würde er Lohn verteilen. „Der Alte unter dem Fels gibt jedem, der hinabsteigt, eine Schicht, die nie endet. Keine Listen mehr, keine Motten, kein Hunger.“ Als er dich sieht, lächelt er. „Du riechst nach Trank. Du verstehst mich.“',
       'A man white with lime down to his eyelashes stands on an empty gravestone plinth, speaking calmly, as if handing out wages. "The Old One beneath the rock gives everyone who descends a shift that never ends. No more lists, no moths, no hunger." When he sees you, he smiles. "You smell of potion. You understand me."'),
     annehmen: t('Ich höre mir das genauer an.', 'I\'ll hear this out.'),
@@ -251,10 +251,10 @@ export const AUFGABEN = [
       sieg: t('Orm sinkt auf die Knie. „Er hat mir eine Schicht versprochen“, flüstert er. Die Zuhörer gehen nach Hause, einer nach dem anderen. Unter Orms Sockel liegt, was er von ihnen genommen hat.',
         'Orm sinks to his knees. "He promised me a shift," he whispers. The listeners go home, one after another. Under Orm\'s plinth lies what he took from them.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Ihm zeigen, was unten im Fels wirklich wartet.', 'Pathway action: Show him what really waits down in the rock.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Ihm zeigen, was unten im Fels wirklich wartet.', 'Path action: Show him what really waits down in the rock.'),
         text: t('Du leuchtest in die Spalte unter dem Markt, oder du schließt sie einen Atemzug lang auf. Orm sieht hinein, und sein Lächeln zerbricht. Er steigt vom Sockel und lässt seine Kollekte liegen. Dein Trank in dir wird ruhiger.',
           'You shine a light into the crack beneath the market, or unlock it for the space of a breath. Orm looks inside and his smile breaks. He steps off the plinth and leaves his collection behind. The potion inside you settles.') },
-      { paar: 'faden', wahl: t('Pfadhandlung: Die Fäden zeigen, die vom Alten zu seinen Zuhörern laufen.', 'Pathway action: Reveal the threads running from the Old One to his listeners.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Die Fäden zeigen, die vom Alten zu seinen Zuhörern laufen.', 'Path action: Reveal the threads running from the Old One to his listeners.'),
         text: t('Du ziehst an den Fäden, die von Orms Mund zu jedem Zuhörer laufen, und rechnest ihnen vor, wie viel Zeit ihnen der Alte schon genommen hat. Einer nach dem anderen geht. Orm bleibt allein zurück und gibt auf. Dein Trank in dir wird ruhiger.',
           'You pull the threads running from Orm\'s mouth to every listener and count out for them how much time the Old One has already taken. One by one they leave. Orm is left alone and gives up. The potion inside you settles.') },
     ],
@@ -277,10 +277,10 @@ export const AUFGABEN = [
       text: t('Mit umwickelten Händen holst du die Perlen aus dem Kessel. Die meisten zerfallen an der Luft. Ein paar bleiben ganz und brennen dir durch den Handschuh, nicht schmerzhaft, sondern wie ein Versprechen.',
         'With wrapped hands you take the pearls from the kettle. Most crumble in the air. A few stay whole and burn through your glove, not painfully, but like a promise.') },
     pfade: [
-      { paar: 'sud', wahl: t('Pfadhandlung: Die Glut im Kessel einkochen, bevor die Perlen zerfallen.', 'Pathway action: Boil down the embers in the kettle before the pearls crumble.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Die Glut im Kessel einkochen, bevor die Perlen zerfallen.', 'Path action: Boil down the embers in the kettle before the pearls crumble.'),
         text: t('Du nutzt die letzte Hitze des Kessels und kochst die Glut ein, bis sich die Perlen setzen. Diesmal zerfällt keine. Dein Trank in dir wird ruhiger.',
           'You use the kettle\'s last heat and boil the embers down until the pearls settle. This time none crumble. The potion inside you settles.') },
-      { paar: 'licht', wahl: t('Pfadhandlung: Das Licht der Perlen bannen, damit es nicht verlischt.', 'Pathway action: Bind the pearls\' light so it doesn\'t go out.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Das Licht der Perlen bannen, damit es nicht verlischt.', 'Path action: Bind the pearls\' light so it doesn\'t go out.'),
         text: t('Du nimmst das Glühen der Perlen in dein eigenes Licht, oder du schließt es in ihnen ein. Sie bleiben ganz und hell. Dein Trank in dir wird ruhiger.',
           'You take the pearls\' glow into your own light, or lock it inside them. They stay whole and bright. The potion inside you settles.') },
     ],
@@ -306,10 +306,10 @@ export const AUFGABEN = [
       text: t('Jory dreht die Mütze lange in den Händen. „Dann ruft er wenigstens nicht mehr.“ Er drückt dir ein Säckchen Münzen und ein Fläschchen in die Hand, das er für schlechte Nächte aufgehoben hat.',
         'Jory turns the cap over in his hands for a long time. "At least he won\'t call any more." He presses a pouch of coins and a little bottle into your hand, one he had saved for bad nights.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Tams letzten Weg durch das Moor sichtbar machen.', 'Pathway action: Make Tam\'s last path through the marsh visible.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Tams letzten Weg durch das Moor sichtbar machen.', 'Path action: Make Tam\'s last path through the marsh visible.'),
         text: t('Du leuchtest über den Schlick, oder du schließt die Spur auf, die das Lockfeuer verwischt hat. Fußstapfen treten hervor und enden an einer Stelle, an der Jory jetzt Blumen ins Wasser werfen kann. Dein Trank in dir wird ruhiger.',
           'You shine a light across the silt, or unlock the trail the Lure Fire wiped away. Footprints emerge and end at a spot where Jory can now throw flowers into the water. The potion inside you settles.') },
-      { paar: 'stimme', wahl: t('Pfadhandlung: Tams Stimme ein letztes Mal für Jory sprechen lassen.', 'Pathway action: Let Tam\'s voice speak one last time for Jory.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Tams Stimme ein letztes Mal für Jory sprechen lassen.', 'Path action: Let Tam\'s voice speak one last time for Jory.'),
         text: t('Das Lockfeuer hat die Stimme zurückgelassen, und du fängst den letzten Nachhall auf. Mit Tams Stimme sagst du, was er seinem Bruder noch sagen wollte. Jory weint und lacht zugleich. Dein Trank in dir wird ruhiger.',
           'The Lure Fire left the voice behind, and you catch the last echo. In Tam\'s voice you say what he still wanted to tell his brother. Jory weeps and laughs at once. The potion inside you settles.') },
     ],
@@ -338,10 +338,10 @@ export const AUFGABEN = [
       text: t('Lene reibt jedes Schild mit dem Ärmel ab und liest die Namen leise vor. „Jetzt kriegen sie ihre Steine.“ Sie zahlt dich aus der Kasse der Sargträger, ohne zu feilschen.',
         'Lene rubs each plate with her sleeve and reads the names quietly. "Now they get their stones." She pays you from the pallbearers\' fund without haggling.') },
     pfade: [
-      { paar: 'faden', wahl: t('Pfadhandlung: Den Faden des unbekannten Toten bis zu seiner Familie verfolgen.', 'Pathway action: Follow the unknown dead man\'s thread to his family.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Den Faden des unbekannten Toten bis zu seiner Familie verfolgen.', 'Path action: Follow the unknown dead man\'s thread to his family.'),
         text: t('Vom Schild ohne Namen läuft ein dünner Faden durch die Stadt, und am Ende wartet eine Schwester, die seit Monaten nach Willem fragt. Dein Trank in dir wird ruhiger.',
           'A thin thread runs from the nameless plate through the city, and at its end waits a sister who has been asking after Willem for months. The potion inside you settles.') },
-      { paar: 'sud', wahl: t('Pfadhandlung: Das Messing mit einem Sud reinigen, damit die Namen nie wieder verblassen.', 'Pathway action: Clean the brass with a brew so the names never fade again.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Das Messing mit einem Sud reinigen, damit die Namen nie wieder verblassen.', 'Path action: Clean the brass with a brew so the names never fade again.'),
         text: t('Du kochst aus Essig, Asche und etwas aus deiner Tasche einen Sud. Das Messing wird klar wie am ersten Tag, und die Namen stehen tiefer als zuvor. Dein Trank in dir wird ruhiger.',
           'You brew vinegar, ash and something from your pocket into a wash. The brass comes up clear as the first day, and the names stand deeper than before. The potion inside you settles.') },
     ],
@@ -363,10 +363,10 @@ export const AUFGABEN = [
       text: t('Hask schneidet, zerstößt und kocht, ohne dich anzusehen. Am Ende füllt er zwölf Fläschchen ab. „Die gehen morgen in die Gassen. Das hier ist für dich.“',
         'Hask cuts, grinds and boils without looking at you. In the end he fills twelve little bottles. "These go into the lanes tomorrow. This is for you."') },
     pfade: [
-      { paar: 'stimme', wahl: t('Pfadhandlung: In den Gassen ausrufen, wo das Mittel zu holen ist, mit einer Stimme, der man glaubt.', 'Pathway action: Announce in the lanes where to get the remedy, in a voice people trust.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: In den Gassen ausrufen, wo das Mittel zu holen ist, mit einer Stimme, der man glaubt.', 'Path action: Announce in the lanes where to get the remedy, in a voice people trust.'),
         text: t('Du leihst dir die Stimme des alten Stadtarztes, oder du hallst so, dass jede Tür es hört. Am nächsten Morgen steht eine Schlange vor Hasks Fass. Dein Trank in dir wird ruhiger.',
           'You borrow the voice of the old city physician, or you echo so that every door hears it. Next morning there is a queue in front of Hask\'s barrel. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Das Mittel gerecht verteilen, Fläschchen für Fläschchen.', 'Pathway action: Share out the remedy fairly, bottle by bottle.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Das Mittel gerecht verteilen, Fläschchen für Fläschchen.', 'Path action: Share out the remedy fairly, bottle by bottle.'),
         text: t('Du wiegst ab, wer es am nötigsten hat, und trägst die Kiste selbst durch die Sperre. Keiner geht leer aus, und keiner bekommt zwei. Dein Trank in dir wird ruhiger.',
           'You weigh who needs it most and carry the crate through the barrier yourself. Nobody leaves empty-handed, and nobody gets two. The potion inside you settles.') },
     ],
@@ -389,10 +389,10 @@ export const AUFGABEN = [
       text: t('Du wühlst dich durch Ringe und Löffel. Das meiste ist wertloser Tand, aber ein paar Stücke lassen sich verkaufen, und ganz unten liegen Glasfedern, so fein wie Spinnweben.',
         'You dig through rings and spoons. Most of it is worthless trinkets, but a few pieces will sell, and right at the bottom lie glass feathers as fine as cobwebs.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Das Diebesgut den Besitzern zuordnen, die du darin siehst.', 'Pathway action: Match the stolen goods to the owners you can see in them.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Das Diebesgut den Besitzern zuordnen, die du darin siehst.', 'Path action: Match the stolen goods to the owners you can see in them.'),
         text: t('Im Licht zeigt jedes Stück das Gesicht, dem es gehörte, oder es öffnet sich wie ein Schloss und verrät seinen Namen. Du schreibst eine Liste für das Revier. Dein Trank in dir wird ruhiger.',
           'In the light every piece shows the face it belonged to, or it opens like a lock and gives up its name. You write a list for the station. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Das ganze Nest tragen und im Revier abgeben.', 'Pathway action: Carry the whole nest and hand it in at the station.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Das ganze Nest tragen und im Revier abgeben.', 'Path action: Carry the whole nest and hand it in at the station.'),
         text: t('Du stemmst das Nest auf den Rücken und trägst es den ganzen Weg zurück. Im Revier staunen sie, und am Abend holen die ersten Leute ihre Eheringe ab. Dein Trank in dir wird ruhiger.',
           'You heave the nest onto your back and carry it all the way back. At the station they stare, and by evening the first people come for their wedding rings. The potion inside you settles.') },
     ],
@@ -425,10 +425,10 @@ export const AUFGABEN = [
       text: t('Henni legt die Karten nebeneinander auf den Rand des Dampfrohrs, und sie werden kalt, eine nach der anderen. „Sie schreiben von oben“, sagt sie leise. „Die, die gegangen sind.“ Sie zahlt dich aus der Portokasse und noch ein bisschen mehr.',
         'Henni lays the cards side by side on the rim of the steam pipe, and one by one they go cold. "They write from above," she says quietly. "The ones who left." She pays you from the postage box and a little more besides.') },
     pfade: [
-      { paar: 'stimme', wahl: t('Pfadhandlung: Den Nachhall der Schreiber aus den Karten hören.', 'Pathway action: Hear the writers\' echo in the cards.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Den Nachhall der Schreiber aus den Karten hören.', 'Path action: Hear the writers\' echo in the cards.'),
         text: t('Du hältst die Karten ans Ohr. Aus jeder spricht eine andere Stimme, und alle sagen am Ende dasselbe: Wir sind nicht leicht, wir sind leer. Henni schreibt die Namen auf. Dein Trank in dir wird ruhiger.',
           'You hold the cards to your ear. A different voice speaks from each one, and in the end they all say the same: we are not light, we are empty. Henni writes down the names. The potion inside you settles.') },
-      { paar: 'faden', wahl: t('Pfadhandlung: Den Faden der Karten bis zur Leitung verfolgen.', 'Pathway action: Follow the cards\' thread to the pipe.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Den Faden der Karten bis zur Leitung verfolgen.', 'Path action: Follow the cards\' thread to the pipe.'),
         text: t('Von jeder Karte geht ein warmer Faden aus, und alle vier laufen in dasselbe Rohr hinter der Verteilanlage. Du knotest sie dort fest, damit keine Karte mehr herunterkommt. Dein Trank in dir wird ruhiger.',
           'A warm thread runs from every card, and all four lead into the same pipe behind the distribution plant. You knot them fast there so no more cards come down. The potion inside you settles.') },
     ],
@@ -452,10 +452,10 @@ export const AUFGABEN = [
       text: t('Edwina drückt den Mantel an sich und riecht daran. „Er riecht nach ihm, nicht nach Dampf.“ Sie gibt dir eine Börse und eine Flasche, die ihr Mann für den Heimweg gekauft hatte.',
         'Edwina hugs the coat and breathes it in. "It smells of him, not of steam." She gives you a purse and a bottle her husband had bought for the journey home.') },
     pfade: [
-      { paar: 'sud', wahl: t('Pfadhandlung: Den Dampf der Wäscherei aus dem Mantel kochen.', 'Pathway action: Boil the laundry\'s steam out of the coat.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Den Dampf der Wäscherei aus dem Mantel kochen.', 'Path action: Boil the laundry\'s steam out of the coat.'),
         text: t('Du kochst den fremden Dampf aus dem Stoff, bis nur noch der Mann darin bleibt: Pfeifentabak, Regen, ein bisschen Lampenöl. Edwina schließt die Augen. Dein Trank in dir wird ruhiger.',
           'You boil the foreign steam out of the cloth until only the man remains: pipe tobacco, rain, a little lamp oil. Edwina closes her eyes. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Das Gewicht in den Taschen wiegen und ihr sagen, was er zurückließ.', 'Pathway action: Weigh what is in the pockets and tell her what he left behind.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Das Gewicht in den Taschen wiegen und ihr sagen, was er zurückließ.', 'Path action: Weigh what is in the pockets and tell her what he left behind.'),
         text: t('In den Taschen liegt etwas Schweres, das nicht dort sein dürfte: ein Kurschein mit seinem Gewicht, vor und nach der Behandlung. Die Zahlen sagen alles. Edwina nickt nur. Dein Trank in dir wird ruhiger.',
           'Something heavy lies in the pockets that should not be there: a spa slip with his weight before and after treatment. The numbers say it all. Edwina only nods. The potion inside you settles.') },
     ],
@@ -477,10 +477,10 @@ export const AUFGABEN = [
       text: t('Ysolde setzt die Scherben ein, kittet und haucht dagegen. Das Glas beschlägt von innen, und draußen bleibt der Nebel stehen, als wäre er gegen eine Wand gelaufen. „Das Südhaus lebt“, sagt sie und zahlt.',
         'Ysolde sets the shards, putties them and breathes on them. The glass fogs from the inside, and outside the fog stops as if it had walked into a wall. "The south house lives," she says, and pays.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Licht in das neue Glas legen, damit die Pflanzen den Winter überstehen.', 'Pathway action: Lay light into the new glass so the plants survive the winter.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Licht in das neue Glas legen, damit die Pflanzen den Winter überstehen.', 'Path action: Lay light into the new glass so the plants survive the winter.'),
         text: t('Du legst ein wenig von deinem Licht in die Scheiben, oder du schließt die Wärme darin ein. Das Südhaus glimmt von innen, und die Palmen richten sich auf. Dein Trank in dir wird ruhiger.',
           'You lay a little of your light into the panes, or you lock the warmth inside them. The south house glows from within, and the palms straighten up. The potion inside you settles.') },
-      { paar: 'faden', wahl: t('Pfadhandlung: Die Risse mit Fäden nähen, bevor sie weiterlaufen.', 'Pathway action: Stitch the cracks with threads before they spread.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Die Risse mit Fäden nähen, bevor sie weiterlaufen.', 'Path action: Stitch the cracks with threads before they spread.'),
         text: t('Du siehst, wie die Risse in den anderen Scheiben weiterlaufen wollen, und nähst sie fest, eine Frist nach der anderen. Kein Glas springt mehr, auch nicht im nächsten Winter. Dein Trank in dir wird ruhiger.',
           'You see how the cracks in the other panes want to spread and stitch them fast, one deadline after another. No more glass will crack, not even next winter. The potion inside you settles.') },
     ],
@@ -503,10 +503,10 @@ export const AUFGABEN = [
       text: t('Im Koffer liegen säuberlich gefaltete Kleider, ein Sparbuch und ein Brief an die Kurverwaltung: „Ich fühle mich schon viel leichter.“ Das Sparbuch ist auf den Überbringer ausgestellt.',
         'Inside lie neatly folded clothes, a savings book and a letter to the spa administration: "I already feel so much lighter." The savings book is payable to the bearer.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen und den Namen auf dem Schild zurückholen.', 'Pathway action: Open the lock with your pathway and bring back the name on the tag.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen und den Namen auf dem Schild zurückholen.', 'Path action: Open the lock with your path and bring back the name on the tag.'),
         text: t('Licht oder Schlüssel, das Schild gibt seinen Namen preis: Harriet Gale, Zimmer 12. Im Futter des Koffers steckt ein zweites Fach. Dein Trank in dir wird ruhiger.',
           'Light or key, the tag gives up its name: Harriet Gale, Room 12. In the lining of the trunk there is a second compartment. The potion inside you settles.') },
-      { paar: 'stimme', wahl: t('Pfadhandlung: Die Stimme der Besitzerin aus dem Koffer sprechen lassen.', 'Pathway action: Let the owner\'s voice speak from the trunk.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Die Stimme der Besitzerin aus dem Koffer sprechen lassen.', 'Path action: Let the owner\'s voice speak from the trunk.'),
         text: t('Du nimmst ihr Gesicht an, oder den Nachhall, der noch im Leder steckt, und sie spricht durch dich: wo sie hingegangen ist und wer sie geschickt hat. Du merkst dir jedes Wort. Dein Trank in dir wird ruhiger.',
           'You take on her face, or the echo still caught in the leather, and she speaks through you: where she went and who sent her. You remember every word. The potion inside you settles.') },
     ],
@@ -534,10 +534,10 @@ export const AUFGABEN = [
       text: t('Greta streicht mit dem Daumen über die Buchstaben, spiegelverkehrt, wie Setzer lesen. „Tobias Holm.“ Sie legt die Zeile in den Winkelhaken und bindet sie doppelt. Dann zahlt sie dich aus der Kasse der Setzergasse.',
         'Greta runs her thumb over the letters, back to front, the way typesetters read. "Tobias Holm." She lays the line in the composing stick and ties it twice. Then she pays you from the Setter Lane fund.') },
     pfade: [
-      { paar: 'stimme', wahl: t('Pfadhandlung: Den Namen aus dem Blei sprechen lassen, damit er wieder jemandem gehört.', 'Pathway action: Let the name speak from the lead so it belongs to someone again.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Den Namen aus dem Blei sprechen lassen, damit er wieder jemandem gehört.', 'Path action: Let the name speak from the lead so it belongs to someone again.'),
         text: t('Du hörst den Nachhall in den Lettern, oder du nimmst für einen Atemzug sein Gesicht an, und Tobias Holm sagt seinen eigenen Namen, laut, in der Gasse. Greta weint und lacht zugleich. Dein Trank in dir wird ruhiger.',
           'You hear the echo in the letters, or wear his face for the space of a breath, and Tobias Holm says his own name, out loud, in the lane. Greta cries and laughs at once. The potion inside you settles.') },
-      { paar: 'licht', wahl: t('Pfadhandlung: Die Zeile so einschließen, dass sie keiner mehr herausnehmen kann.', 'Pathway action: Lock the line away so nobody can take it out again.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Die Zeile so einschließen, dass sie keiner mehr herausnehmen kann.', 'Path action: Lock the line away so nobody can take it out again.'),
         text: t('Du legst Licht in das Blei, bis die Buchstaben von innen glimmen, oder du schließt den Winkelhaken mit einem Schloss, das nur Greta öffnen kann. Kein Läufer wird diese Zeile mehr tragen. Dein Trank in dir wird ruhiger.',
           'You lay light into the lead until the letters glow from within, or you lock the composing stick with a lock only Greta can open. No runner will ever carry this line again. The potion inside you settles.') },
     ],
@@ -572,10 +572,10 @@ export const AUFGABEN = [
       text: t('Wanda schraubt jede Kapsel auf, nickt und schraubt sie wieder zu. Drei schiebt sie ins Rohr nach oben, die vierte steckt sie in ihre Jackentasche. „Die stelle ich persönlich zu“, sagt sie. Sie zahlt dich aus dem Portofonds und legt einen Satz Freimarken dazu.',
         'Wanda unscrews each capsule, nods and screws it shut again. Three she pushes into the pipe going up, the fourth she tucks into her jacket pocket. "That one I\'ll deliver in person," she says. She pays you from the postage fund and adds a sheet of free stamps.') },
     pfade: [
-      { paar: 'faden', wahl: t('Pfadhandlung: Jeder Kapsel ihren Faden nach oben anknoten, damit sie ankommt.', 'Pathway action: Knot each capsule its thread upwards so it arrives.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Jeder Kapsel ihren Faden nach oben anknoten, damit sie ankommt.', 'Path action: Knot each capsule its thread upwards so it arrives.'),
         text: t('Von jeder Kapsel geht ein dünner Faden zu dem Menschen, an den sie gerichtet ist. Drei führen nach oben, einer ist schon abgerissen. Du knotest die drei an die Rohre, damit nichts mehr herunterfällt. Dein Trank in dir wird ruhiger.',
           'A thin thread runs from each capsule to the person it is meant for. Three lead upwards, one has already snapped. You knot the three to the pipes so nothing falls down again. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Die Kapseln selbst hinauftragen, bis zur obersten Station.', 'Pathway action: Carry the capsules up yourself, to the topmost station.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Die Kapseln selbst hinauftragen, bis zur obersten Station.', 'Path action: Carry the capsules up yourself, to the topmost station.'),
         text: t('Du wiegst ab, was jede Kapsel trägt, und schleppst sie die Leitern hinauf bis zur obersten Rohrpoststation, wo der Schacht nach oben anfängt. Wanda sieht dir nach und salutiert. Dein Trank in dir wird ruhiger.',
           'You weigh what each capsule carries and haul them up the ladders to the topmost tube post station, where the shaft upwards begins. Wanda watches you go and salutes. The potion inside you settles.') },
     ],
@@ -597,10 +597,10 @@ export const AUFGABEN = [
       text: t('Agathe reibt die Tinte an, taucht die Feder ein und zieht den ersten Namen nach. Er wird schwarz und bleibt es. Die anderen Witwen kommen aus den Türen, eine nach der anderen, und stellen sich hinter sie. Agathe zahlt dich aus der Kasse der Terrasse.',
         'Agathe grinds the ink, dips the pen and traces the first name. It turns black and stays that way. The other widows come out of their doors, one after another, and stand behind her. Agathe pays you from the terrace fund.') },
     pfade: [
-      { paar: 'sud', wahl: t('Pfadhandlung: Die Tinte einkochen, bis sie in das Holz zieht.', 'Pathway action: Boil the ink down until it soaks into the wood.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Die Tinte einkochen, bis sie in das Holz zieht.', 'Path action: Boil the ink down until it soaks into the wood.'),
         text: t('Du kochst die Tinte mit Ruß und einem Rest Moorwasser ein, bis sie dick wird wie Teer, und streichst sie in die Maserung. Die Namen sitzen jetzt im Holz, nicht mehr darauf. Dein Trank in dir wird ruhiger.',
           'You boil the ink down with soot and a dash of bog water until it is thick as tar, and brush it into the grain. The names now sit inside the wood, no longer on top of it. The potion inside you settles.') },
-      { paar: 'faden', wahl: t('Pfadhandlung: Jeden Namen an den Menschen knüpfen, der ihn trug.', 'Pathway action: Tie every name to the person who bore it.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Jeden Namen an den Menschen knüpfen, der ihn trug.', 'Path action: Tie every name to the person who bore it.'),
         text: t('Hinter jedem blassen Strich hängt ein Faden ins Leere. Du knüpfst ihn an den Namen auf der Tafel, einen nach dem anderen, bis die Tafel voller feiner Linien ist, die nur du siehst. Dein Trank in dir wird ruhiger.',
           'Behind every faded stroke a thread hangs into nothing. You tie it to the name on the board, one after another, until the board is full of fine lines only you can see. The potion inside you settles.') },
     ],
@@ -625,10 +625,10 @@ export const AUFGABEN = [
       text: t('In der Kasse liegen zwölf Fahrkarten, alle gelocht, und ein Beutel mit dem Fahrgeld. Unter den Karten ein Zettel des Kontrolleurs: „Fahrt 7 nicht aufwärts freigegeben. Trotzdem abgefahren.“ Das Geld gehört niemandem mehr.',
         'Inside the box lie twelve tickets, all punched, and a bag of fares. Beneath the tickets a note from the inspector: "Run 7 not cleared for ascent. Departed anyway." The money belongs to no one any more.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen und die zwölf Namen lesen.', 'Pathway action: Open the lock with your pathway and read the twelve names.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen und die zwölf Namen lesen.', 'Path action: Open the lock with your path and read the twelve names.'),
         text: t('Licht oder Schlüssel, die Kasse gibt nach, und auf der Rückseite jeder Fahrkarte erscheint ein Name, den die Tinte bis eben verborgen hielt. Du bringst sie den Witwen auf der Terrasse. Dein Trank in dir wird ruhiger.',
           'Light or key, the box gives way, and on the back of each ticket a name appears that the ink kept hidden until now. You take them to the widows on the terrace. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Die Kabinentür aus dem Schutt stemmen und darunter nachsehen.', 'Pathway action: Heave the cabin door out of the rubble and look beneath it.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Die Kabinentür aus dem Schutt stemmen und darunter nachsehen.', 'Path action: Heave the cabin door out of the rubble and look beneath it.'),
         text: t('Du stemmst die Kabinentür hoch, die keiner allein heben sollte. Darunter liegt der Kontrolleur, oder was das Fundament von ihm übrig ließ, und in seiner Hand ein Fahrtenbuch mit allen Abfahrten des Tages. Dein Trank in dir wird ruhiger.',
           'You heave up the cabin door that no one should lift alone. Beneath it lies the inspector, or what the foundation left of him, and in his hand a logbook with every departure of the day. The potion inside you settles.') },
     ],
@@ -655,10 +655,10 @@ export const AUFGABEN = [
       text: t('Ama breitet das Netz über die Rahmen und fährt mit dem Daumen über die Knoten, einen nach dem anderen. Bei manchen lächelt sie, bei einem hält sie inne. „Alle noch da.“ Sie zahlt dich aus ihrer Flickkasse und legt Trockenfisch für den Weg dazu.',
         'Ama spreads the net over the frames and runs her thumb over the knots, one after another. At some she smiles, at one she pauses. "All still there." She pays you from her mending box and adds dried fish for the road.') },
     pfade: [
-      { paar: 'faden', wahl: t('Pfadhandlung: Die Knoten, die das Tau gelockert hat, wieder festziehen.', 'Pathway action: Tighten the knots the rope has loosened.'),
+      { paar: 'faden', wahl: t('Pfadhandlung: Die Knoten, die das Tau gelockert hat, wieder festziehen.', 'Path action: Tighten the knots the rope has loosened.'),
         text: t('Du siehst, welche Knoten nachgeben werden und wann, und ziehst sie fest, bevor die Frist abläuft. Ama sieht dir zu und sagt kein Wort, bis du fertig bist. Dein Trank in dir wird ruhiger.',
           'You see which knots will give and when, and pull them tight before their time runs out. Ama watches you and says nothing until you are done. The potion inside you settles.') },
-      { paar: 'stimme', wahl: t('Pfadhandlung: Die Namen in den Knoten laut aussprechen.', 'Pathway action: Speak the names in the knots aloud.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Die Namen in den Knoten laut aussprechen.', 'Path action: Speak the names in the knots aloud.'),
         text: t('Jeder Knoten hat einen Nachhall, und du gibst ihm eine Stimme. Name um Name sprichst du in die Halle, bis Ama mitspricht. Die Netzrahmen summen. Dein Trank in dir wird ruhiger.',
           'Every knot has an echo, and you give it a voice. Name after name you speak into the hall until Ama speaks along. The net frames hum. The potion inside you settles.') },
     ],
@@ -680,10 +680,10 @@ export const AUFGABEN = [
       text: t('Joss füllt die Laternen, hängt sie an den Bug und zündet sie an. Unter dem Steg sammeln sich die ersten Fische im Licht. „Heute Nacht wird gegessen“, sagt er und drückt dir sein Erspartes in die Hand.',
         'Joss fills the lanterns, hangs them at the bow and lights them. Under the pier the first fish gather in the light. "Tonight we eat," he says, pressing his savings into your hand.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Ein Licht in seine Laternen legen, das kein Läufer trinken kann.', 'Pathway action: Put a light in his lanterns that no runner can drink.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Ein Licht in seine Laternen legen, das kein Läufer trinken kann.', 'Path action: Put a light in his lanterns that no runner can drink.'),
         text: t('Du legst ein Stück deines Lichts in die Laternen, oder du schließt die Flamme darin ein, sodass nur Joss sie öffnen kann. Sie brennen ohne Öl weiter. Dein Trank in dir wird ruhiger.',
           'You lay a piece of your light into the lanterns, or lock the flame inside so only Joss can open them. They burn on without oil. The potion inside you settles.') },
-      { paar: 'sud', wahl: t('Pfadhandlung: Aus Fischtran ein Öl kochen, das die Läufer meiden.', 'Pathway action: Boil an oil from fish tran that the runners avoid.'),
+      { paar: 'sud', wahl: t('Pfadhandlung: Aus Fischtran ein Öl kochen, das die Läufer meiden.', 'Path action: Boil an oil from fish tran that the runners avoid.'),
         text: t('Aus Tran, Salz und Schlick kochst du ein Öl, das brennt wie gewöhnliches, aber nach Moor riecht. Joss schnuppert und verzieht das Gesicht. „Die Biester auch“, sagst du. Dein Trank in dir wird ruhiger.',
           'From tran, salt and mud you brew an oil that burns like any other but smells of bog. Joss sniffs and pulls a face. "So will the beasts," you say. The potion inside you settles.') },
     ],
@@ -717,10 +717,10 @@ export const AUFGABEN = [
       text: t('Nim streicht den Schlick von den Umschlägen und steckt sie in eine neue Tasche, die sie diesmal zuknotet. „Jetzt laufe ich sie zu Ende. Ohne stehen zu bleiben.“ Sie gibt dir ihren Botenlohn für eine ganze Woche.',
         'Nim wipes the mud off the envelopes and puts them in a new bag, which she knots shut this time. "Now I\'ll finish the run. Without stopping." She gives you a whole week of runner\'s wages.') },
     pfade: [
-      { paar: 'stimme', wahl: t('Pfadhandlung: Die Stimmen der Schreiber hören und Nim sagen, wer auf Antwort wartet.', 'Pathway action: Hear the writers\' voices and tell Nim who is waiting for an answer.'),
+      { paar: 'stimme', wahl: t('Pfadhandlung: Die Stimmen der Schreiber hören und Nim sagen, wer auf Antwort wartet.', 'Path action: Hear the writers\' voices and tell Nim who is waiting for an answer.'),
         text: t('Du hältst jeden Brief ans Ohr oder nimmst für einen Atemzug das Gesicht des Schreibers an. Zwei warten noch, zwei nicht mehr. Nim läuft die beiden zuerst. Dein Trank in dir wird ruhiger.',
           'You hold each letter to your ear, or wear the writer\'s face for the space of a breath. Two are still waiting, two no longer. Nim runs those two first. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Den Lauf selbst übernehmen und jeden Brief bis vor die Tür tragen.', 'Pathway action: Take over the run yourself and carry every letter to the door.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Den Lauf selbst übernehmen und jeden Brief bis vor die Tür tragen.', 'Path action: Take over the run yourself and carry every letter to the door.'),
         text: t('Du wiegst ab, was jeder Brief wert ist, und trägst die Last bis vor die richtige Tür, auch die schwerste, die an den Zoll. Nim läuft neben dir her und lacht zum ersten Mal. Dein Trank in dir wird ruhiger.',
           'You weigh what each letter is worth and carry the burden to the right door, even the heaviest, the one to Customs. Nim runs beside you and laughs for the first time. The potion inside you settles.') },
     ],
@@ -746,10 +746,10 @@ export const AUFGABEN = [
       text: t('Im Sarg liegt kein Toter. Er ist bis oben gefüllt mit Zollware, die nie verzollt wurde: Münzen, Salzsäcke, Flaschen mit Reedersiegel. Jemand hat einen Sarg gewählt, weil ihn keiner öffnet. Du nimmst, was du tragen kannst.',
         'There is no corpse in the coffin. It is filled to the brim with goods that never paid duty: coins, salt sacks, bottles with the shipping company\'s seal. Someone chose a coffin because nobody opens one. You take what you can carry.') },
     pfade: [
-      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen und den wahren Absender finden.', 'Pathway action: Open the lock with your pathway and find the true sender.'),
+      { paar: 'licht', wahl: t('Pfadhandlung: Das Schloss mit deinem Pfad öffnen und den wahren Absender finden.', 'Path action: Open the lock with your path and find the true sender.'),
         text: t('Licht oder Schlüssel, das Schloss gibt nach, und unter dem Frachtschein liegt ein zweiter: Absender die Reederei, Prüfer der Pegelrat. Du steckst ihn ein. Dein Trank in dir wird ruhiger.',
           'Light or key, the lock gives way, and beneath the freight slip lies a second one: sender the shipping company, inspector the Gauge Council. You pocket it. The potion inside you settles.') },
-      { paar: 'last', wahl: t('Pfadhandlung: Den Sarg zum Zollhafen tragen und ihn Kolt Ebber übergeben.', 'Pathway action: Carry the coffin to the Customs Harbour and hand it to Kolt Ebber.'),
+      { paar: 'last', wahl: t('Pfadhandlung: Den Sarg zum Zollhafen tragen und ihn Kolt Ebber übergeben.', 'Path action: Carry the coffin to the Customs Harbour and hand it to Kolt Ebber.'),
         text: t('Du stemmst den Sarg auf die Schultern und trägst ihn die Leiter hinauf, über die Stege, bis an Platz drei. Kolt Ebber sieht dich kommen und nimmt die Mütze ab. „Gestern war es umgekehrt“, sagt er. Dein Trank in dir wird ruhiger.',
           'You heave the coffin onto your shoulders and carry it up the ladder, over the piers, to berth three. Kolt Ebber sees you coming and takes off his cap. "Yesterday it was the other way round," he says. The potion inside you settles.') },
     ],
@@ -800,7 +800,7 @@ export const AUFGABEN = [
         satz: t(`„Alles nach Vorschrift. Die Schwester hat wieder geschrieben. Ich habe wieder gestempelt.“`, `"All by the rules. The sister wrote again. I stamped again."`),
         gerede: { karte: 'vm_zollhafen', text: t(`Wieder eine Kiste an die Reederei. Was keinen Namen hat, hat bald einen Besitzer.`, `Another crate to the company. Whatever has no name soon has an owner.`) } },
       { key: 'stimme', paar: 'stimme', folge: ['nba_zollbuch_nachgetragen'],
-        wahl: t(`Pfadhandlung: Teo Wales Stimme aus der Kiste holen und ihn selbst sagen lassen, wem sie gehört.`, `Pathway action: Draw Teo Wale's voice from the crate and let him say whose it is.`),
+        wahl: t(`Pfadhandlung: Teo Wales Stimme aus der Kiste holen und ihn selbst sagen lassen, wem sie gehört.`, `Path action: Draw Teo Wale's voice from the crate and let him say whose it is.`),
         text: t(`Du legst die Hand auf das Holz und hörst den Nachhall, den ein Mensch in seinen Sachen lässt, oder du trägst für einen Atemzug sein Gesicht. „Für Lin“, sagst du mit einer Stimme, die nicht deine ist. Hesk schreibt es ins Buch, Wort für Wort, und darunter seinen Namen. Dein Trank in dir wird ruhiger.`,
           `You lay your hand on the wood and hear the echo a person leaves in their things, or you wear his face for the space of a breath. "For Lin," you say in a voice that isn't yours. Hesk writes it into the book, word for word, and his name beneath. The potion inside you settles.`),
         lohn: { geld: 5000, items: { bannsalz: 2, geisteressenz: 2 }, digest: 2 },
@@ -851,7 +851,7 @@ export const AUFGABEN = [
         satz: t(`„Ich halte keine Muscheln mehr ans Ohr. Die Apothekerin, hört man, hält ihre jede Nacht.“`, `"I don't hold shells to my ear any more. The apothecary, they say, holds hers every night."`),
         gerede: { karte: 'vm_oberstrasse', text: t(`Aus dem Fenster der Reederei-Apotheke ruft nachts ein Kind. Die Apothekerin sagt, das sei der Wind.`, `At night a child calls from the window of the company apothecary. The apothecary says it's the wind.`) } },
       { key: 'faden', paar: 'faden',
-        wahl: t(`Pfadhandlung: Dem Ruf zurück folgen, bis zu dem Tag, an dem er gerufen wurde.`, `Pathway action: Follow the call back to the day it was called.`),
+        wahl: t(`Pfadhandlung: Dem Ruf zurück folgen, bis zu dem Tag, an dem er gerufen wurde.`, `Path action: Follow the call back to the day it was called.`),
         text: t(`Du nimmst den Faden des Rufs auf und gehst ihn zurück, Flut um Flut, bis zu einem Steg vor vierzig Jahren. Ein kleines Mädchen steht dort und ruft nach seiner Mutter, die mit dem letzten Boot ohne Namen fortgefahren ist. Das Mädchen ist Wren. Du sagst es ihr, und sie hält die Muschel lange an die Brust. Dein Trank in dir wird ruhiger.`,
           `You pick up the thread of the call and walk it back, tide after tide, to a pier forty years ago. A little girl stands there calling for her mother, who left on the last boat without a name. The girl is Wren. You tell her, and she holds the shell against her chest for a long time. The potion inside you settles.`),
         lohn: { geld: 5500, items: { geisteressenz: 2, nebeltau: 1 }, digest: 2 },
@@ -902,7 +902,7 @@ export const AUFGABEN = [
         satz: t(`„Die Marr hat meine Kiste ins Buch geschrieben. Jetzt flüstert sie nicht mehr, sie steht nur noch da.“`, `"Marr wrote my crate into the book. Now it doesn't whisper any more, it just stands there."`),
         gerede: { karte: 'vm_zollhafen', text: t(`Im Zollbuch steht jetzt eine Kiste Pegelsteine. Der Pegelrat hat schon zweimal nachgefragt.`, `There's a crate of gauge stones in the customs book now. The Gauge Council has asked twice already.`) } },
       { key: 'last', paar: 'last',
-        wahl: t(`Pfadhandlung: Die Steine auf die Kontorwaage legen und vorrechnen, was jeder bezeugt.`, `Pathway action: Put the stones on the counting-house scale and reckon out what each one testifies.`),
+        wahl: t(`Pfadhandlung: Die Steine auf die Kontorwaage legen und vorrechnen, was jeder bezeugt.`, `Path action: Put the stones on the counting-house scale and reckon out what each one testifies.`),
         text: t(`Du legst die Steine auf die Kontorwaage, einen nach dem anderen, und rechnest dem Schreiber vor, was jeder bezeugt. Er wird blass und rechnet mit. Am Ende behält Kolt seinen Lohn, die Steine bleiben im Zollhaus, und der Schreiber hat plötzlich sehr viel zu tun. Dein Trank in dir wird ruhiger.`,
           `You put the stones on the counting-house scale one after another and reckon out to the clerk what each one testifies. He turns pale and reckons along. In the end Kolt keeps his wages, the stones stay in the customs house, and the clerk suddenly has a great deal to do. The potion inside you settles.`),
         lohn: { geld: 6000, items: { geisteressenz: 2, bannsalz: 1 }, digest: 2 },
@@ -948,14 +948,14 @@ export const AUFGABEN = [
         satz: t(`„Im Flur der Apotheke steht jetzt eine hölzerne Frau. Ich gehe da nicht mehr vorbei.“`, `"There's a wooden woman in the apothecary's hallway now. I don't walk past there any more."`),
         gerede: { karte: 'vm_oberstrasse', text: t(`Die Reederei hat eine neue Galionsfigur im Flur. Die Lotsin war da und hat nichts gesagt. Gar nichts.`, `The company has a new figurehead in its hallway. The pilot came by and said nothing. Nothing at all.`) } },
       { key: 'licht', paar: 'licht',
-        wahl: t(`Pfadhandlung: Die Figur als Leuchtfeuer für die Namenlosen an die Kante stellen.`, `Pathway action: Set the figure at the edge as a beacon for the nameless.`),
+        wahl: t(`Pfadhandlung: Die Figur als Leuchtfeuer für die Namenlosen an die Kante stellen.`, `Path action: Set the figure at the edge as a beacon for the nameless.`),
         text: t(`Ihr stellt die Figur an die Kante des Wrackfelds, das Gesicht zum Meer. Du legst ein Licht in ihre ausgestreckten Hände, oder du schließt den Namen in ihr ein, sodass ihn keine Flut mehr nehmen kann. Bei der nächsten Flut steht sie bis zur Brust im Wasser und leuchtet. Tam fährt jede Nacht an ihr vorbei. Dein Trank in dir wird ruhiger.`,
           `You set the figure at the edge of the Wreck Field, face to the sea. You lay a light into her outstretched hands, or lock the name inside her so that no tide can take it again. At the next high tide she stands chest-deep in the water, shining. Tam sails past her every night. The potion inside you settles.`),
         lohn: { geld: 5000, items: { nebeltau: 2, geisteressenz: 2 }, digest: 2 },
         satz: t(`„Draußen an der Kante leuchtet sie jetzt, auch bei Flut. Die Boote ohne Namen halten auf sie zu.“`, `"Out at the edge she shines now, even at high tide. The boats without names steer towards her."`),
         gerede: { karte: 'vm_stegviertel', text: t(`Draußen vor dem Wrackfeld leuchtet nachts eine Frau im Wasser. Die Alten nehmen die Mütze ab.`, `At night a woman shines in the water beyond the Wreck Field. The old folk take their caps off.`) } },
       { key: 'sud', paar: 'sud',
-        wahl: t(`Pfadhandlung: Das Holz mit Moor und Salz tränken, damit es den Namen nie mehr verliert.`, `Pathway action: Steep the wood in bog and salt so it never loses the name again.`),
+        wahl: t(`Pfadhandlung: Das Holz mit Moor und Salz tränken, damit es den Namen nie mehr verliert.`, `Path action: Steep the wood in bog and salt so it never loses the name again.`),
         text: t(`Du kochst aus Schlick, Salz und Torf einen Sud und streichst die Figur damit ein, Schicht um Schicht, bis der Name im Holz sitzt statt auf ihm. Pell schnuppert und rümpft die Nase, dann hilft er dir, sie zu Tam zu bringen. Dein Trank in dir wird ruhiger.`,
           `You boil a brew of mud, salt and peat and paint the figure with it, layer upon layer, until the name sits inside the wood instead of on it. Pell sniffs and wrinkles his nose, then helps you take her to Tam. The potion inside you settles.`),
         lohn: { geld: 5000, items: { nebeltau: 2, geisteressenz: 2 }, digest: 2 },
@@ -1026,14 +1026,14 @@ function zielGegner(content, a, spec, encId, on_win) {
     const boss = false;
     content.encounters[encId] = { ...b, ...common, elite: true, boss, mittelboss: undefined, chapter: 3, city: 'dunscar', wild: undefined, zone: undefined,
       anschlag: true, hp_floor_mult: h.hp, dmg_mult: (b.dmg_mult ?? LATE_DMG_MULT[3][boss ? 'boss' : 'elite']) * h.dmg };
-    // ab Dunscar ist jede Elite ein wilder Beyonder (gegnerBeyonder.js): Pfad-Fertigkeiten, keine Formel
+    // ab Dunscar ist jede Elite ein wilder Pfadgänger (gegnerBeyonder.js): Pfad-Fertigkeiten, keine Formel
     machBeyonder(content, encId, spec.pfad ?? wilderPfad(spec.base), WILDE_SEQ[3], { formel: false, rest_chance: WILDE_REST_CHANCE[WILDE_SEQ[3]] });
   } else if (a.stadt === 'bh') {
-    // Briarholt: Gebietsgegner als Elite, wilder Beyonder auf Seq 3; Leben und Schaden setzt danach applyGegnerlebenSpaet (Zone bleibt)
+    // Briarholt: Gebietsgegner als Elite, wilder Pfadgänger auf Seq 3; Leben und Schaden setzt danach applyGegnerlebenSpaet (Zone bleibt)
     content.encounters[encId] = { ...b, ...common, elite: true, boss: false, mittelboss: undefined };
     machBeyonder(content, encId, spec.pfad ?? wilderPfad(spec.base), WILDE_SEQ[5], { formel: false, rest_chance: WILDE_REST_CHANCE[WILDE_SEQ[5]] });
   } else if (a.stadt === 'vm' || a.stadt === 'cw') {
-    // Varrowmouth/Calderwick: die Elite-Spielart des Gebietsgegners mit ihren Werten (Leben, Schaden, Gezeit, Beyonder-Pfad, Beute) unverändert, nur benannt
+    // Varrowmouth/Calderwick: die Elite-Spielart des Gebietsgegners mit ihren Werten (Leben, Schaden, Gezeit, Pfadgänger-Pfad, Beute) unverändert, nur benannt
     const e = content.encounters[`${spec.base}_elite`] ?? b;
     const beyonderSatz = e.beyonder ? e.intro.split('\n\n').slice(1).join('\n\n') : '';
     content.encounters[encId] = { ...structuredClone(e), ...common, id: encId, elite: true, boss: false, intro: beyonderSatz ? `${spec.intro}\n\n${beyonderSatz}` : spec.intro };
@@ -1146,7 +1146,7 @@ function baue(content, a) {
     }
 
     if (a.kampfDirekt) {
-      // Begegnung mit einem wilden Beyonder: Kampf direkt aus dem Gespräch, Lohn im Sieg
+      // Begegnung mit einem wilden Pfadgänger: Kampf direkt aus dem Gespräch, Lohn im Sieg
       const k = a.kampfDirekt;
       const encId = zielEnc(a);
       zielGegner(content, a, k, encId, { ...lohn, sets_flags: [wonFlag(a), doneFlag(a)], start_quests: [qid(a)], complete_quests: [qid(a)] });

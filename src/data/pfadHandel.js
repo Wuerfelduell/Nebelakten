@@ -1,12 +1,12 @@
 /**
- * Pfad-Beyonder in Wexmoor (Seb, 2026-11-12): Zu jedem der zehn Pfade gibt es in Wexmoor einen Einzelgänger, der bei
+ * Pfadgänger in Wexmoor (Seb, 2026-11-12): Zu jedem der zehn Pfade gibt es in Wexmoor einen Einzelgänger, der bei
  * den Kernzutaten für Sequenz 5 und 4 hilft. Die Art wechselt je nach Pfad: Wucher (sehr teuer), Gefallen bzw. schwere
  * Aufgabe oder ein Hinweis, bei welchen Gegnern die Zutat fällt. Seq 5 ist schwer, aber machbar. Seq 4 ist entweder sehr
  * teuer oder eine sehr schwere Aufgabe. Formeln geben die Einzelgänger NIE her (die gibt es nur auf geheimen Treffen
  * oder mit 0,5 % bei Elite-Gegnern, siehe core/PfadHandel.js).
  *
  * Dazu laufen die Einzelgänger je nach Tageszeit durch zwei bis drei Viertel (Tag A, Tag B an geraden Tagen, Nacht).
- * Neu sind drei Beyonder für Waage, Moor und Uhr: Maud Keel (die Pfandleiherin) und zwei neue Figuren.
+ * Neu sind drei Pfadgänger für Waage, Moor und Uhr: Maud Keel (die Pfandleiherin) und zwei neue Figuren.
  * Läuft in buildContent nach applySeq4 (die Kampfregeln stehen in core/PfadHandel.js).
  */
 import { NIGHT_FLAG, DAY_B_FLAG } from '../core/Clock.js';
@@ -32,7 +32,7 @@ export const WX_ZONES = ['wx_vergessmoor', 'wx_salzwatt', 'wx_altstadt', 'wx_leu
 
 const SEEN = ['k2_met_zunder'];
 
-/** Die drei neuen Beyonder (Waage über Maud Keel, die es schon gibt). */
+/** Die drei neuen Pfadgänger (Waage über Maud Keel, die es schon gibt). */
 const NEW_LONERS = {
   wx_pfandleiherin: { name: 'Maud Keel', title: 'die Pfandleiherin', pathway: 'sq_waage', seq: 6, map: 'wx_salzmarkt', circle: null },
   ez_torfmutter: { name: 'Wenna Kolk', title: 'die Torfmutter', pathway: 'sq_moor', seq: 6, map: 'wx_pfahldorf', circle: null },
@@ -148,7 +148,7 @@ export const PH_OFFERS = [
 ];
 
 /**
- * Pfad-Beyonder in Dunscar (Seb, 2026-11-26): Die fünf Dunscarer Einzelgänger (k3_handel) handeln ab Beziehung +2 mit
+ * Pfadgänger in Dunscar (Seb, 2026-11-26): Die fünf Dunscarer Einzelgänger (k3_handel) handeln ab Beziehung +2 mit
  * Seq-4-Kernzutaten, je zwei Nachbarpfade (Formel 4 braucht die eigene und die des Nachbarn). Jeder Pfad dieses Paars
  * darf kaufen, auch Spieler 2 (requires_pfad_einer). Wucher auf Dunscar-Niveau oder ein verstärkter Dunscar-Boss mit
  * Regel, den der Einzelgänger selbst ruft (direct). Formeln nie.
@@ -319,7 +319,7 @@ const NEW_DIALOGUES = {
   }),
 };
 
-/** Maud Keel (Pfandleiherin) wird zur Beyonderin der Waage: Kennenlernen, kleiner Gefallen, Verrat, Pfad. */
+/** Maud Keel (Pfandleiherin) wird zur Pfadgängerin der Waage: Kennenlernen, kleiner Gefallen, Verrat, Pfad. */
 function withMaud(d) {
   const id = 'wx_pfandleiherin';
   const hideOpen = [`${id}_freund`, `${id}_feind`];
@@ -554,7 +554,7 @@ function scheduleNpcs(content) {
     for (const [when, spot] of Object.entries(plan)) {
       if (!spot) continue;
       const [mid, tile] = spot;
-      if (!maps[mid]) throw new Error(`Pfad-Beyonder: unbekannte Karte ${mid}`);
+      if (!maps[mid]) throw new Error(`Pfadgänger: unbekannte Karte ${mid}`);
       own(mid).npcs.push({ id: npc, tile, facing: 'down', ...(keepDay ? {} : { roam: ROAM }), visible_if: { ...v0, ...slot[when] } });
     }
   }
@@ -592,7 +592,7 @@ export function applyPfadHandel(content) {
   for (const [id, cp] of Object.entries(PH_COPIES)) {
     const src = content.encounters[cp.from];
     if (!src && id.startsWith('ph_ds_')) continue; // ohne Dunscar
-    if (!src) throw new Error(`Pfad-Beyonder: Vorlage ${cp.from} fehlt`);
+    if (!src) throw new Error(`Pfadgänger: Vorlage ${cp.from} fehlt`);
     enc[id] = {
       ...src, name: cp.name, intro: cp.intro, hp: Math.round(src.hp * cp.hp), elite: true, fleeable: true,
       attacks: src.attacks.map((a) => (a.damage ? { ...a, damage: Math.round(a.damage * cp.dmg) } : a)),
@@ -619,12 +619,12 @@ export function applyPfadHandel(content) {
   if (content.maps.ds_endbahnhof) markDsLoners(content);
   for (const o of offers) (byNpc[o.npc] ??= []).push(o);
   for (const [npc, offers] of Object.entries(byNpc)) {
-    if (!dialogues[npc]) throw new Error(`Pfad-Beyonder: Dialog ${npc} fehlt`);
+    if (!dialogues[npc]) throw new Error(`Pfadgänger: Dialog ${npc} fehlt`);
     dialogues[npc] = withMenu(content, dialogues[npc], npc, offers);
   }
   // Orte der Aufgaben
   for (const [mid, def, did, dlg] of taskSpots()) {
-    if (!content.maps[mid]) throw new Error(`Pfad-Beyonder: unbekannte Karte ${mid}`);
+    if (!content.maps[mid]) throw new Error(`Pfadgänger: unbekannte Karte ${mid}`);
     content.maps[mid] = { ...content.maps[mid], interactables: [...(content.maps[mid].interactables ?? []), def] };
     dialogues[did] = dlg;
   }

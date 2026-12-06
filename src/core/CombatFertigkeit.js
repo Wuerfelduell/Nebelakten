@@ -430,7 +430,7 @@ export class CombatFertigkeit {
     return { text };
   }
 
-  /** Seq-5-Ritual des Echos: der Beyonder liegt unter 10 % Leben, die Zutaten sind da, man kann ihm die Stimme nehmen statt ihn zu töten. */
+  /** Seq-5-Ritual des Echos: der Pfadgänger liegt unter 10 % Leben, die Zutaten sind da, man kann ihm die Stimme nehmen statt ihn zu töten. */
   canStealVoice() {
     return this.on(this.actor, () => this.canStealVoiceNow());
   }
@@ -441,7 +441,7 @@ export class CombatFertigkeit {
     return this.state.ritualConsumesReady();
   }
 
-  /** Verschont den Beyonder und raubt seine Stimme (Kampf endet mit 'spared': keine Beute, keine Siegesflaggen). */
+  /** Verschont den Pfadgänger und raubt seine Stimme (Kampf endet mit 'spared': keine Beute, keine Siegesflaggen). */
   stealVoice() {
     if (!this.canStealVoice()) return null;
     const text = this.on(this.actor, () => this.state.seq5StealVoice(this.id));
@@ -450,7 +450,7 @@ export class CombatFertigkeit {
     return { text };
   }
 
-  /** Seq-4-Ritual der Maske: den Beyonder unter 15 % Leben verschonen. */
+  /** Seq-4-Ritual der Maske: den Pfadgänger unter 15 % Leben verschonen. */
   canSpare() {
     return !!this.rules?.spare && !this.outcome && this.enemy.hp > 0 && this.enemy.hp <= this.enemy.maxHp * 0.15;
   }

@@ -62,7 +62,7 @@ export const TIPPS = [
   {
     id: 'nachtmarkt',
     titel: 'Der Nachtmarkt',
-    text: 'Hier greift dich niemand an. Pfandleiher Gorse hat Verbände und Bannsalz. Wer stärker werden will, als ein Spazierstock erlaubt, fragt nach Sabeth Orr: Sie weiß, wie man Beyonder wird.',
+    text: 'Hier greift dich niemand an. Pfandleiher Gorse hat Verbände und Bannsalz. Wer stärker werden will, als ein Spazierstock erlaubt, fragt nach Sabeth Orr: Sie weiß, wie man Pfadgänger wird.',
     wann: (s) => s.map === 'nachtmarkt' && !s.pathway,
   },
   {
@@ -76,7 +76,7 @@ export const TIPPS = [
   },
   {
     id: 'pfad',
-    titel: 'Du bist jetzt Beyonder: Sequenz 9',
+    titel: 'Du bist jetzt Pfadgänger: Sequenz 9',
     text: 'Sequenzen zählen rückwärts, von 9 bis 1, und je kleiner die Zahl, desto stärker. Den nächsten Trank darfst du erst trinken, wenn dieser verdaut ist. Verdaut wird, indem du so handelst, wie es dein Pfad verlangt. Was wie viel bringt und welche Fähigkeiten du hast, steht im Pfad-Reiter.',
     tasten: 'P öffnet den Pfad, 1 bis 9 setzen Fähigkeiten in der Welt ein.',
     pad: 'Y öffnet das Notizbuch beim Inventar, RB blättert zum Pfad. X setzt die gewählte Fähigkeit ein.',

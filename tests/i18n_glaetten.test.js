@@ -18,7 +18,7 @@ test('Typografie: Prozent ohne Leerzeichen, typografische Anführungszeichen, ge
 });
 
 test('Glossar: keine abweichenden Begriffe in den englischen Wörterbüchern', () => {
-  const verboten = [/\b[Ss]pirit [Vv]ision\b/, /\bspirit sight\b/, /\b[Mm]ythical form\b/, /\bPath action:/, /\b[Aa]rtifacts?\b/, /\bRestlessness\b/];
+  const verboten = [/\b[Ss]pirit [Vv]ision\b/, /\bspirit sight\b/, /\b[Mm]ythic(?:al)? form\b/, /\bBeyonders?\b/, /\b[Pp]athways?\b/, /\bKings? of Angels\b/, /\b[Aa]rtifacts?\b/, /\bRestlessness\b/];
   const treffer = werte.filter(([, v]) => verboten.some((re) => re.test(v))).map(([f, v]) => `${f}: ${v.slice(0, 80)}`);
   assert.deepEqual(treffer, []);
 });

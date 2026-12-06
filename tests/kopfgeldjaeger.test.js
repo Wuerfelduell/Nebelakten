@@ -11,7 +11,7 @@ import { loadContent } from './helpers.js';
 const content = loadContent();
 const alle = Object.values(KGJ_GRUPPEN).flatMap((g) => g.jaeger.map((j) => [j[0], j[2], g.seq]));
 
-test('jeder Jäger ist ein Beyonder im Boss-Rang mit Pfad-Fertigkeiten und gutem Rest', () => {
+test('jeder Jäger ist ein Pfadgänger im Boss-Rang mit Pfad-Fertigkeiten und gutem Rest', () => {
   for (const [id, pid, seq] of alle) {
     const e = content.encounters[id];
     assert.ok(e?.kopfgeldjaeger && e.boss, id);

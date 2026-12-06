@@ -29,7 +29,7 @@
  "Es will mehr. Mehr Münzen, mehr Dinge, mehr offene Türen.": "It wants more. More coins, more things, more open doors.",
  "Die Bindung wächst. Es ist dir jetzt vertraut, seine Vorteile wirken stärker.": "The bond grows. It is familiar to you now, and its benefits grow stronger.",
  "Es ist jetzt an dich gebunden und noch stärker. Ab jetzt will es jeden Spieltag etwas von dir.": "It is now bound to you and stronger still. From now on it wants something from you every game day.",
- "Es ist mit dir verwachsen. Seine Vorteile wirken doppelt, seine Flüche schwerer, und es will auch, dass du nach deinem Pfad lebst.": "It has grown into you. Its benefits work twice as strongly, its curses weigh heavier, and it also wants you to live by your pathway.",
+ "Es ist mit dir verwachsen. Seine Vorteile wirken doppelt, seine Flüche schwerer, und es will auch, dass du nach deinem Pfad lebst.": "It has grown into you. Its benefits work twice as strongly, its curses weigh heavier, and it also wants you to live by your path.",
  "Es hat heute nicht bekommen, was es wollte, und ist verstimmt. Seine Vorteile wirken nur noch halb.": "It didn't get what it wanted today and is sullen. Its benefits now only work at half strength.",
  "Es ist zornig. Seine Vorteile ruhen, seine Flüche beißen stärker.": "It is wrathful. Its benefits lie dormant, its curses bite harder.",
  "Es hat sich gegen dich gewandt. Nur noch seine Flüche wirken, doppelt so stark. Gib ihm, was es will, oder trenn dich davon.": "It has turned against you. Only its curses still work, twice as strong. Give it what it wants, or part with it.",
@@ -43,7 +43,7 @@
  "Wesen": "Nature",
  "Groll": "Grudge",
  "Heute": "Today",
- "Pfad": "Pathway",
+ "Pfad": "Path",
  "Vorteile ruhen": "Benefits dormant",
  "Vorteile ×{0}": "Benefits ×{0}",
  "Flüche ×{0}": "Curses ×{0}",
@@ -79,7 +79,7 @@
  "Heute: {0}/{1} Beute, Handel oder Schlösser": "Today: {0}/{1} loot, trades or locks",
  "Heute: {0}/{1} Beute, Handel oder Schlösser ✓": "Today: {0}/{1} loot, trades or locks ✓",
  "{0}/{1} Beute, Handel oder Schlösser": "{0}/{1} loot, trades or locks",
- "Pfad: {0}/{1} Tat nach deinem Grundsatz": "Pathway: {0}/{1} deed by your principle",
- "Pfad: {0}/{1} Tat nach deinem Grundsatz ✓": "Pathway: {0}/{1} deed by your principle ✓",
+ "Pfad: {0}/{1} Tat nach deinem Grundsatz": "Path: {0}/{1} deed by your principle",
+ "Pfad: {0}/{1} Tat nach deinem Grundsatz ✓": "Path: {0}/{1} deed by your principle ✓",
  "{0}/{1} Tat nach deinem Grundsatz": "{0}/{1} deed by your principle"
 }

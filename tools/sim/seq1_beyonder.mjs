@@ -1,4 +1,4 @@
-// Seq-1-Beyonder in Briarholt (Seb 2026-11-26): zwei Engel (Seq 2) im Koop dürfen NICHT gewinnen, zwei Seq-1 sollen es können.
+// Seq-1-Pfadgänger in Briarholt (Seb 2026-11-26): zwei Engel (Seq 2) im Koop dürfen NICHT gewinnen, zwei Seq-1 sollen es können.
 // WAFFE=… node tools/sim/seq1_beyonder.mjs [pfad|alle] [seeds]  → je Gegner: beste Seq-2-Paarung und Quote zweier Seq-1
 const { duo, play } = await import('./zugwaechter.mjs');
 const { loadContent, EXPERT } = await import('../../tests/helpers.js');

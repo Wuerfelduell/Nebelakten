@@ -20,8 +20,11 @@ const RULES = [
   // Geistsicht = Spirit Sight (Eigenname der Fähigkeit)
   [/\b[Ss]pirit[ -][Vv]ision\b/g, 'Spirit Sight'],
   [/\b[Ss]pirit sight\b/g, 'Spirit Sight'],
-  // mythische Gestalt = mythic form
-  [/\b([Mm])ythical form\b/g, '$1ythic form'],
+  // Pfadgestalt = Path Form, Pfadgänger = Pathwalker, Pfad = path (Seb 06.12.2026, Abstand zu LotM)
+  [/\b[Mm]ythic(?:al)? [Ff]orm(s?)\b/g, "Path Form$1"],
+  [/\bBeyonder(s?)\b/g, "Pathwalker$1"],
+  [/\bPathway(s?)\b/g, "Path$1"],
+  [/\bpathway(s?)\b/g, "path$1"],
   // Artefakt = artefact (britische Schreibung wie harbour, colour)
   [/\b([Aa])rtifact(s?)\b/g, '$1rtefact$2'],
   // Nerven als Vorrat = nerves
@@ -29,26 +32,23 @@ const RULES = [
   [/\bcosts nerve\b/g, 'costs nerves'],
   [/\bhealth and nerve\b/g, 'health and nerves'],
   [/^Nerve pays for\b/g, 'Nerves pay for'],
-  // Pfadhandlung = pathway action
-  [/\bPath action:/g, 'Pathway action:'],
-  [/\bPath Beyonder\b/g, 'Pathway Beyonder'],
   [/\s{2,}(?=\S)/g, (m) => (m.includes('\n') ? m : ' ')],
 ];
 
-// Einzelfälle: Pfad = pathway, wo der Spielbegriff gemeint ist; deutsche Titel in Namen
+// Einzelfälle: Pfad = path, wo der Spielbegriff gemeint ist; deutsche Titel in Namen
 const BY_KEY = {
-  'Erst ab Sequenz 6 dieses Pfades.': 'Only from Sequence 6 of this pathway.',
-  'Erst ab Sequenz 7 dieses Pfades.': 'Only from Sequence 7 of this pathway.',
-  'Wir folgen demselben Pfad.': 'We follow the same pathway.',
-  'Und die Zutaten für den zweiten Pfad?': 'And the ingredients for the second pathway?',
-  '„Dein Pfad, dein nächster Schritt.“': '“Your pathway, your next step.”',
-  '„Die Zutat meines Pfads muss ich selbst erwerben.“': '“I have to obtain my pathway\'s ingredient myself.”',
-  '„Zwei Pfade, zwei Prüfungen. Ich nehme euch einzeln ab. Wer wartet, bleibt außerhalb der Anordnung.“': '“Two pathways, two trials. I\'ll examine you separately. Whoever waits stays outside the arrangement.”',
-  'Du birgst die zu deinem Pfad gehörende Kernzutat. Ob du gekämpft oder die stille Passage genutzt hast, ändert ihren Wert nicht.': 'You recover the core ingredient belonging to your pathway. Whether you fought or used the silent passage doesn\'t change its value.',
-  'Im Fach liegt nur die Kernzutat für deinen eigenen Pfad bereit. Sie wird einmal pro bewältigtem Hüter ausgegeben.': 'The compartment holds only the core ingredient for your own pathway. It is handed out once per guardian overcome.',
-  'Kernzutat für deinen Pfad bergen.': 'Recover the core ingredient for your pathway.',
-  'Pfadbeute bergen': 'Recover pathway loot',
-  'Im Notizbuch unter „Pfad“ kannst du sie wieder einblenden.': 'You can show them again in the notebook under “Pathway”.',
+  'Erst ab Sequenz 6 dieses Pfades.': 'Only from Sequence 6 of this path.',
+  'Erst ab Sequenz 7 dieses Pfades.': 'Only from Sequence 7 of this path.',
+  'Wir folgen demselben Pfad.': 'We follow the same path.',
+  'Und die Zutaten für den zweiten Pfad?': 'And the ingredients for the second path?',
+  '„Dein Pfad, dein nächster Schritt.“': '“Your path, your next step.”',
+  '„Die Zutat meines Pfads muss ich selbst erwerben.“': '“I have to obtain my path\'s ingredient myself.”',
+  '„Zwei Pfade, zwei Prüfungen. Ich nehme euch einzeln ab. Wer wartet, bleibt außerhalb der Anordnung.“': '“Two paths, two trials. I\'ll examine you separately. Whoever waits stays outside the arrangement.”',
+  'Du birgst die zu deinem Pfad gehörende Kernzutat. Ob du gekämpft oder die stille Passage genutzt hast, ändert ihren Wert nicht.': 'You recover the core ingredient belonging to your path. Whether you fought or used the silent passage doesn\'t change its value.',
+  'Im Fach liegt nur die Kernzutat für deinen eigenen Pfad bereit. Sie wird einmal pro bewältigtem Hüter ausgegeben.': 'The compartment holds only the core ingredient for your own path. It is handed out once per guardian overcome.',
+  'Kernzutat für deinen Pfad bergen.': 'Recover the core ingredient for your path.',
+  'Pfadbeute bergen': 'Recover path loot',
+  'Im Notizbuch unter „Pfad“ kannst du sie wieder einblenden.': 'You can show them again in the notebook under “Path”.',
   'Zurück zu Schwester Odila Wachs': 'Back to Sister Odila Wachs',
   'Zurück zu Meister Arvid Knoll': 'Back to Master Arvid Knoll',
   'Zurück zu Mutter Ysabeau Gips': 'Back to Mother Ysabeau Gips',
@@ -59,8 +59,8 @@ const BY_KEY = {
   'Zurück zu Zählmeisterin Hedwig Pfund': 'Back to Tallymistress Hedwig Pfund',
   'Zurück zu Ahnin Wibke Reet': 'Back to Elder Wibke Reet',
   'Zurück zu Küster Benedikt Takt': 'Back to Sexton Benedikt Takt',
-  'Die Geistsicht (Q) zeigt versteckte Spuren und die Aura der Beyonder. Sie kostet aber Nerven.': 'Spirit Sight (Q) reveals hidden clues and the aura of Beyonders. It costs nerves, though.',
-  'Die mythische Gestalt (Taste 0) zehrt an den Nerven. Nimm sie an, wenn es darauf ankommt.': 'The mythic form (key 0) drains your nerves. Take it on when it matters.',
+  'Die Geistsicht (Q) zeigt versteckte Spuren und die Aura der Pfadgänger. Sie kostet aber Nerven.': 'Spirit Sight (Q) reveals hidden clues and the aura of Pathwalkers. It costs nerves, though.',
+  'Die Pfadgestalt (Taste 0) zehrt an den Nerven. Nimm sie an, wenn es darauf ankommt.': 'The Path Form (key 0) drains your nerves. Take it on when it matters.',
   'Unruhe pro Sekunde': 'Unrest per second',
   'Unruhe-Zuwachs': 'Unrest gain',
   'Unruhe klingt ab': 'Unrest fades',

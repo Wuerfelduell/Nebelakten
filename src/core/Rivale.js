@@ -307,7 +307,7 @@ export const rivaleMethods = {
     return r?.status === 'verbuendet' ? this.rivaleText('wache', n) : null;
   },
 
-  /** Bündnis: gemeinsame Jagd auf einen wilden Beyonder (1× je Tag). Gibt die Kampf-Id zurück. */
+  /** Bündnis: gemeinsame Jagd auf einen wilden Pfadgänger (1× je Tag). Gibt die Kampf-Id zurück. */
   rivaleJagd(n = 1) {
     const r = this.rivaleDaten(n);
     if (!r || r.status !== 'verbuendet') return null;

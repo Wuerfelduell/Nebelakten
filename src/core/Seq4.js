@@ -7,7 +7,7 @@
 //               fünfzehn Wesen, die nur das Licht tötet; am Ende der Wächter, der nur im „Sonnenaufgang“ zwischen drei Flammen fällt.
 // - faden:      fünf verschiedene Wesen aus fünf verschiedenen Gebieten im Kampf mit Schicksalsfäden markieren (bleibt über Kapitel),
 //               schlafen: Traumkampf gegen alle fünf zugleich (verstärkt), als letzter Gegner der Wächter; im Traum keine Heilung.
-// - maske:      Zivilistengestalt annehmen (keine Artefakte), einen Beyonder der Sequenz 5 oder höher nur mit dem einfachen Angriff
+// - maske:      Zivilistengestalt annehmen (keine Artefakte), einen Pfadgänger der Sequenz 5 oder höher nur mit dem einfachen Angriff
 //               besiegen und verschonen (er zweifelt danach dauerhaft); gleich danach der Wächter, ebenfalls ohne Fähigkeiten.
 // - echo:       taub: drei Kämpfe und der Wächter ohne Ringe und ohne Warnklang; Heilung und Fähigkeiten erlaubt.
 // - kessel:     fünf Ritual-Essenzen brauen (erst ab voll verdauter 5 mit der Formel der 4) und nacheinander trinken; dann der Wächter,
@@ -41,7 +41,7 @@ export const HG_LATERNEN = 6;
 export const HG_FAEDEN = 5;
 export const TRAUM_ID = 'hg_traumgeflecht';
 export const TRAUM_BOOST = { hp: 0.55, dmg: 1.35 }; // Traumgeflecht: Summe der Leben × hp, Schlag × dmg
-export const MASKE_MIN_SEQ = 6; // Beyonder dieser geschätzten Stufe oder stärker; schwächere als 5 kämpfen in der Prüfung auf Stufe 5
+export const MASKE_MIN_SEQ = 6; // Pfadgänger dieser geschätzten Stufe oder stärker; schwächere als 5 kämpfen in der Prüfung auf Stufe 5
 export const ECHO_FIGHTS = 3;
 export const EISEN = { artifacts: 5, load: 2, slots: ['hut', 'mantel', 'amulett'], killRound: 6 };
 export const SCHATTEN = { hp: 0.4, fights: 2, mult: 0.8 };
@@ -60,8 +60,8 @@ export const ESSENZ_BONUS = 0.1; // je getrunkener Essenz +10 % Flaschenschaden 
 
 const HINTS = {
   laterne: 'In einem Monstergebiet sechs Laternen aufstellen (je ein Lampenöl). Fünfzehn Wesen greifen die schwächste Laterne an, nur Licht verletzt sie. R halten (1,5 s) füllt eine Laterne nach und kostet Nerven; dein eigenes Leuchten versengt Wesen in der Nähe und zehrt ebenfalls an den Nerven. Treffer unterbrechen das Nachfüllen. Der Wächter fällt nur durch den Sonnenaufgang (F), wenn er zwischen drei brennenden Laternen steht. Alle Laternen aus, oder du fällst: gescheitert.',
-  faden: 'Im Kampf „Schicksalsfaden“ wählen: fünf verschiedene Wesen (Monster oder Beyonder) aus fünf verschiedenen Gebieten. Die Fäden halten, auch wenn du weiterreist. Dann in einem Bett oder einer Koje schlafen: Im Traum stehen alle fünf zugleich vor dir, verstärkt, danach der Wächter. Im Traum heilt nichts.',
-  maske: 'Lege alle Artefakte ab und nimm die Gestalt eines Zivilisten an. Dann einen Beyonder der Sequenz 5 oder höher stellen (Sektenhände und -häupter, Einzelgänger von Dunscar; in Wexmoor Maud Keel, Wenna Kolk oder Corvin Hake): nur der einfache Angriff, Tränke sind erlaubt. Unter 15 % Leben „Verschonen“. Töten, verlieren oder eine Fähigkeit benutzen heißt scheitern. Gleich danach kommt der Wächter, auch er nur mit dem einfachen Angriff.',
+  faden: 'Im Kampf „Schicksalsfaden“ wählen: fünf verschiedene Wesen (Monster oder Pfadgänger) aus fünf verschiedenen Gebieten. Die Fäden halten, auch wenn du weiterreist. Dann in einem Bett oder einer Koje schlafen: Im Traum stehen alle fünf zugleich vor dir, verstärkt, danach der Wächter. Im Traum heilt nichts.',
+  maske: 'Lege alle Artefakte ab und nimm die Gestalt eines Zivilisten an. Dann einen Pfadgänger der Sequenz 5 oder höher stellen (Sektenhände und -häupter, Einzelgänger von Dunscar; in Wexmoor Maud Keel, Wenna Kolk oder Corvin Hake): nur der einfache Angriff, Tränke sind erlaubt. Unter 15 % Leben „Verschonen“. Töten, verlieren oder eine Fähigkeit benutzen heißt scheitern. Gleich danach kommt der Wächter, auch er nur mit dem einfachen Angriff.',
   echo: 'Taub werden. Drei Kämpfe in Folge gewinnen und danach den Wächter, alles ohne Angriffskreise und ohne Warnklang. Stattdessen fliegt eine stumme Schallwelle vom Gegner zu dir: Wenn sie dich erreicht, schlägt er ein. Ausweichen und Parieren gehen. Verlieren oder fliehen heißt scheitern.',
   kessel: 'Die fünf Essenzen erscheinen erst, wenn Sequenz 5 voll verdaut ist und die Formel der Sequenz 4 in deinem Gepäck liegt. Brau sie (je ein leeres Gefäß), trink sie nacheinander. Nach der fünften kommt der Wächter: Schaden nur aus Flaschen (Wurfflaschen, Gifte, Krötenbitter; vorbereitete Tränke sind erlaubt), kein Angriff, keine offensive Fähigkeit. Heilen und Schützen darfst du.',
   eisen: 'Fünf Artefakte im Gepäck, mindestens doppelte Last und kein Hut, kein Mantel, kein Amulett angelegt. Sobald alles zugleich stimmt, tritt der Wächter an, wo du stehst. Nie ausweichen; parieren und heilen geht. Die ersten fünf Runden fällt er nicht, erst ab Runde 6. Bricht eine Bedingung vor Kampfende, ist es gescheitert.',
@@ -71,7 +71,7 @@ const HINTS = {
   uhr: 'Drei Monster besiegen, jedes muss mindestens einmal angreifen. Jeden Schlag perfekt ausweichen (der Moment, in dem der Ring einrastet); ein gewöhnliches Ausweichen, eine Parade oder ein Treffer ist ein Fehler, und bei den Monstern ist kein Fehler erlaubt. Danach der Wächter: höchstens drei Fehler, der vierte heißt scheitern, Parieren verboten.',
 };
 
-/** Kreaturen für den Schicksalsfaden: Monster der Gebiete, okkulte Wesen und Beyonder. */
+/** Kreaturen für den Schicksalsfaden: Monster der Gebiete, okkulte Wesen und Pfadgänger. */
 function markable(id, enc) {
   if (!enc || enc.practice || enc.mirror || id === TRAUM_ID || /^hg_\w+waechter_/.test(id)) return false;
   return !!(enc.zone || enc.occult || isBeyonderFoe(id, enc));
@@ -202,7 +202,7 @@ export const seq4Methods = {
       const marks = st.marks ?? [];
       return [s(`Schicksalsfäden an fünf Wesen aus fünf Gebieten (${Math.min(HG_FAEDEN, marks.length)}/${HG_FAEDEN}${marks.length ? `: ${marks.map((m) => m.name).join(', ')}` : ''})`, marks.length >= HG_FAEDEN), s('Geschlafen und den Traum gegen alle fünf überstanden', st.dreamWon), g];
     }
-    if (k === 'maske') return [s('Zivilistengestalt angenommen, keine Artefakte dabei', st.masked), s(st.spared ? `${st.spared} verschont` : 'Einen Beyonder der Sequenz 5 oder höher nur mit dem einfachen Angriff besiegt und verschont', st.spared), g];
+    if (k === 'maske') return [s('Zivilistengestalt angenommen, keine Artefakte dabei', st.masked), s(st.spared ? `${st.spared} verschont` : 'Einen Pfadgänger der Sequenz 5 oder höher nur mit dem einfachen Angriff besiegt und verschont', st.spared), g];
     if (k === 'echo') return [s(st.active ? `Taub: ${st.wins ?? 0}/${ECHO_FIGHTS} Kämpfe ohne Ringe und Warnklang gewonnen` : `Taub ${ECHO_FIGHTS} Kämpfe ohne Ringe und Warnklang gewonnen`, (st.wins ?? 0) >= ECHO_FIGHTS), g];
     if (k === 'kessel') {
       const open = this.hgRecipesUnlocked();
@@ -346,7 +346,7 @@ export const seq4Methods = {
   seq4CombatEnd(combat) {
     const k = this.seq4Kind();
     const rules = combat.rules;
-    if (rules?.pfad) return null; // Aufgabe eines Pfad-Beyonders, keine Prüfung
+    if (rules?.pfad) return null; // Aufgabe eines Pfadgängers, keine Prüfung
     if (!k || combat.enc.practice) return null;
     const st = this.seq4();
     const won = combat.outcome === 'won';
@@ -375,7 +375,7 @@ export const seq4Methods = {
           return this.seq4Summon(this.seq4Join(this.seq4Msg('maske', 'verschont'), `${combat.enc.name} starrt auf die eigenen Hände. Ein Mensch ohne Pfad hat das getan.`, line, 'Dieser Zweifel bleibt.'));
         }
         if (won) return this.seq4Fail('maske', this.seq4Msg('maske', 'gegner_tot'), 'gegner_tot').text;
-        if (combat.outcome === 'lost') return this.seq4Fail('maske', 'Ein gewöhnlicher Mensch verliert gegen einen Beyonder. Diesmal du.', 'niederlage').text;
+        if (combat.outcome === 'lost') return this.seq4Fail('maske', 'Ein gewöhnlicher Mensch verliert gegen einen Pfadgänger. Diesmal du.', 'niederlage').text;
         return null; // geflohen: kein Schaden, keine Wertung
       }
       return won ? this.seq4Pass('maske', 'Ohne eine einzige Gabe.').text : this.seq4Fail('maske', 'Der Wächter sieht durch das Gesicht hindurch.', 'niederlage').text;
@@ -532,7 +532,7 @@ export const seq4Methods = {
   },
 
   // --- Maske -----------------------------------------------------------------------------------------
-  /** Gegner, gegen den die Maske zählt: ein Beyonder, geschätzt Sequenz 6 oder stärker (in der Prüfung auf Stufe 5 gehoben). */
+  /** Gegner, gegen den die Maske zählt: ein Pfadgänger, geschätzt Sequenz 6 oder stärker (in der Prüfung auf Stufe 5 gehoben). */
   maskeTarget(id) {
     const enc = this.content.encounters[id];
     return isBeyonderFoe(id, enc) && encounterSeq(enc, this.content) <= MASKE_MIN_SEQ;
@@ -550,11 +550,11 @@ export const seq4Methods = {
     if (st.masked) return { ok: false, text: 'Du trägst die Zivilistengestalt schon.' };
     const arts = this.activeArtifacts().length;
     if (arts) return { ok: false, text: `Ein Zivilist trägt keine Artefakte. Lagere sie ein (${arts} dabei).` };
-    if (this.formActive?.()) return { ok: false, text: 'Leg erst die mythische Gestalt ab.' };
+    if (this.formActive?.()) return { ok: false, text: 'Leg erst die Pfadgestalt ab.' };
     st.masked = true;
     this.sfx('s4ma_verwandeln');
     this.emit('changed');
-    return { ok: true, text: this.seq4Join(this.seq4Card('maske')?.beginn, this.seq4Msg('maske', 'verwandlung')) + ' Du nimmst das Gesicht eines Menschen an, den niemand ansieht: Mantel vom Trödler, krumme Schultern, leere Hände. Jetzt such dir einen Beyonder der Sequenz 5 oder höher. Nur der einfache Angriff, Tränke sind erlaubt. Verschone ihn.' };
+    return { ok: true, text: this.seq4Join(this.seq4Card('maske')?.beginn, this.seq4Msg('maske', 'verwandlung')) + ' Du nimmst das Gesicht eines Menschen an, den niemand ansieht: Mantel vom Trödler, krumme Schultern, leere Hände. Jetzt such dir einen Pfadgänger der Sequenz 5 oder höher. Nur der einfache Angriff, Tränke sind erlaubt. Verschone ihn.' };
   },
 
   /** Trägt der Spieler gerade die Zivilistengestalt der Maske? (Codex DN: eigene Karten- und Kampfblätter) */

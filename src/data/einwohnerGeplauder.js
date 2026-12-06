@@ -153,7 +153,7 @@ const SAETZE = {
     { text: T('Alle Briefe sind an die Bürgerschaft. Meiner auch. Ich mach ihn nicht auf.', 'All letters go to the citizenry. Mine too. I won’t open it.'), ende: ['cwa_ordnung'] },
     { text: T('Du bist vom Himmel gefallen wie wir. Aber du stehst wieder auf. Das ist neu.', 'You fell from the sky like us. But you get back up. That’s new.'), if: { requires_flags: ['auf_verbrannt'] } },
     { text: T('Man sagt, du warst ein zweites Mal oben. Und bist zurückgekommen.', 'They say you went up a second time. And came back.'), if: { requires_flags: ['k6_thron'] } },
-    { text: T('In den Pfadvierteln beten sie lauter, seit du da bist.', 'In the pathway quarters they pray louder since you came.'), if: { requires_seq: 4 } },
+    { text: T('In den Pfadvierteln beten sie lauter, seit du da bist.', 'In the path quarters they pray louder since you came.'), if: { requires_seq: 4 } },
   ],
   briarholt: [
     { text: T('Zur Kur? Natürlich. Hier sind alle zur Kur.', 'Here for the cure? Of course. Everyone here is.') },

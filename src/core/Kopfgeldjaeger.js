@@ -1,5 +1,5 @@
 // Kopfgeld auf den Spieler (Aufbau in data/kopfgeldjaeger.js).
-// Ab KGJ_AB_BEYONDERN getöteten Beyondern jagt einen je Stadt und Spieltag genau ein Kopfgeldjäger in einem zufälligen
+// Ab KGJ_AB_BEYONDERN getöteten Pfadgängern jagt einen je Stadt und Spieltag genau ein Kopfgeldjäger in einem zufälligen
 // Gefahrengebiet. Gebiet und Jäger sind je Tag fest (Neuladen würfelt nicht neu). Nach seinem Sieg kommt erst am
 // nächsten Spieltag wieder einer (Flag kgj_tag_<gruppe>_<tag>), damit sich Reste nicht farmen lassen.
 import { seeded } from './Gatherings.js';
@@ -12,7 +12,7 @@ export const kopfgeldjaegerMethods = {
     return Math.floor((this.playTime ?? 0) / DAY_SECONDS);
   },
 
-  /** Wie viele verschiedene Beyonder hat man getötet (Jäger zählen nicht)? */
+  /** Wie viele verschiedene Pfadgänger hat man getötet (Jäger zählen nicht)? */
   kgjBeyonderSiege() {
     let n = 0;
     for (const [id, e] of Object.entries(this.content.encounters)) if (!e.kopfgeldjaeger && this.flags.has(`won_${id}`) && isBeyonderFoe(id, e)) n++;
@@ -45,7 +45,7 @@ export const kopfgeldjaegerMethods = {
     if (!h || h.id !== id || h.zone !== kgjGebiet(zone)) return false;
     if (!this.flags.has('kgj_bekannt')) {
       this.flags.add('kgj_bekannt');
-      this.emit('notice', 'Auf deinen Kopf ist ein Preis ausgesetzt. Du hast zu viele Beyonder getötet. Ab jetzt jagen dich Kopfgeldjäger, höchstens einer am Tag.');
+      this.emit('notice', 'Auf deinen Kopf ist ein Preis ausgesetzt. Du hast zu viele Pfadgänger getötet. Ab jetzt jagen dich Kopfgeldjäger, höchstens einer am Tag.');
     }
     return true;
   },

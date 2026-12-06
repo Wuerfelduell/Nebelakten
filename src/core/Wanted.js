@@ -9,7 +9,7 @@
 //   Zwei Fehlschläge am Schloss wecken den Wächter (Flag k2_zelle_alarm): dann hilft nur Abwarten (eine Schicht) oder ein Halbgott.
 //   Wer draußen erwischt wird, landet mit höherer Beschlagnahme wieder drin; wer entkommt, trägt die volle Fahndungsstufe.
 // - Widerstand (Regel `resist`, Wexmoor): Wer gestellt wird, darf kämpfen (Gespräch `resist_dialogue`). Die Grauspäher sind
-//   Beyonder mit min_seq 4: unter Sequenz 4 verliert man den Kampf auch zu zweit und landet mit doppelter Beschlagnahme in der Zelle.
+//   Pfadgänger mit min_seq 4: unter Sequenz 4 verliert man den Kampf auch zu zweit und landet mit doppelter Beschlagnahme in der Zelle.
 
 /** Erkennungszeit der Grauspäher mal 1/honor_loss, begrenzt auf [min, max]. */
 export const RECOGNIZE_MULT = [0.75, 2.5];

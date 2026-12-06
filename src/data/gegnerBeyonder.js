@@ -1,5 +1,5 @@
 /**
- * Gegner-Beyonder (Seb 2026-11-26): Gegner nutzen die Kampffertigkeiten der zehn Pfade.
+ * Gegner-Pfadgänger (Seb 2026-11-26): Gegner nutzen die Kampffertigkeiten der zehn Pfade.
  *
  * - `gegnerFaehigkeit(skill, …)` macht aus einer Spieler-Fertigkeit (pathways → seqs[n].skill / skill2) einen Eintrag
  *   für `enc.attacks`: Schaden wird zum Angriff mit Ringen (sicher/durchdringend → nicht parierbar, Brand → Blutung,
@@ -7,10 +7,10 @@
  *   Heilen/Schutz/Ausweichen werden die Kniffe `heal`, `guard`, `veil` (Combat.enemyAct), reine Kontrolle ein Schlag auf die Nerven. Der Schaden richtet sich nach dem
  *   Durchschnitt der eigenen Angriffe des Gegners, damit die Härte des Ortes bleibt.
  * - `pfadAngriffe(content, pid, seq, enc)`: Hauptfertigkeit und zweite Fertigkeit dieser Sequenz als Gegner-Einträge.
- * - `machBeyonder(content, id, pid, seq)`: macht einen Gegner zum Beyonder ohne Zirkel (`beyonder`, `tier_seq`), mischt
+ * - `machBeyonder(content, id, pid, seq)`: macht einen Gegner zum Pfadgänger ohne Zirkel (`beyonder`, `tier_seq`), mischt
  *   die Pfad-Fertigkeiten in seine Angriffe (auch Phase 2) und legt mit seltener Chance die Formel seiner Sequenz
  *   in die Beute (Seq 4 nur 0,5 %, Seb: die Formel der 4 gibt es sonst nur auf geheimen Treffen).
- * - KOPFGELD_BEYONDER: alle menschlichen Kopfgeld-Ziele von Kettlegate bis Calderwick sind jetzt solche Beyonder,
+ * - KOPFGELD_BEYONDER: alle menschlichen Kopfgeld-Ziele von Kettlegate bis Calderwick sind jetzt solche Pfadgänger,
  *   jeder der zehn Pfade kommt vor. Pfadlose Kopfgelder gibt es damit nicht mehr.
  */
 
@@ -105,8 +105,8 @@ export function pfadAngriffe(content, pid, seq, enc) {
  * Pfad-Einträge in eine Angriffsliste mischen. Eine Schadens-Fertigkeit ERSETZT einen eigenen Angriff des Gegners
  * (die erste den ersten, die zweite den letzten) und übernimmt dessen Schaden und Takt, bringt aber Namen und
  * Wirkung des Pfades mit (nicht parierbar, Blutung, Nerven, trifft alle).
- * Ein Kniff (Heilen, Panzer, Schleier, Nerven, Raub) kommt als eigener Zug dazu, höchstens einer je Beyonder.
- * So ändern die Fertigkeiten, WIE ein Beyonder kämpft, kaum, wie hart der Ort ist.
+ * Ein Kniff (Heilen, Panzer, Schleier, Nerven, Raub) kommt als eigener Zug dazu, höchstens einer je Pfadgänger.
+ * So ändern die Fertigkeiten, WIE ein Pfadgänger kämpft, kaum, wie hart der Ort ist.
  */
 export function einmischen(list, extra) {
   const out = (list ?? []).filter((a) => !a.pfad);
@@ -125,10 +125,10 @@ export function einmischen(list, extra) {
 /** Ein Satz für den Kampfbeginn: welcher Pfad, welche Sequenz. */
 export function beyonderSatz(content, pid, seq) {
   const p = content.pathways?.[pid];
-  return `Ein Beyonder ohne Zirkel: ${p?.seqs?.[seq]?.name ?? '?'}, Sequenz ${seq}, ${p?.name ?? pid}.`;
+  return `Ein Pfadgänger ohne Zirkel: ${p?.seqs?.[seq]?.name ?? '?'}, Sequenz ${seq}, ${p?.name ?? pid}.`;
 }
 
-/** Macht aus einem Gegner einen Beyonder ohne Zirkel mit den Fertigkeiten seines Pfades. */
+/** Macht aus einem Gegner einen Pfadgänger ohne Zirkel mit den Fertigkeiten seines Pfades. */
 export function machBeyonder(content, id, pid, seq, { formel: mitFormel = true, rest_chance = undefined } = {}) {
   const enc = content.encounters?.[id];
   if (!enc || !content.pathways?.[pid]?.seqs?.[seq]) return false;
@@ -152,17 +152,17 @@ export function machBeyonder(content, id, pid, seq, { formel: mitFormel = true, 
   return true;
 }
 
-/** In buildContent (nach allen Kopfgeld-Bausteinen): Kopfgeld-Ziele werden Beyonder ihres Pfades. */
+/** In buildContent (nach allen Kopfgeld-Bausteinen): Kopfgeld-Ziele werden Pfadgänger ihres Pfades. */
 export function applyGegnerBeyonder(content) {
   for (const [id, [pid, seq]] of Object.entries(KOPFGELD_BEYONDER)) machBeyonder(content, id, pid, seq);
 }
 
 /**
- * Wilde Beyonder (Seb 2026-11-26: „von den Beyonder-Fähigkeiten der Gegner nix mitbekommen“): Bis dahin trugen nur
+ * Wilde Pfadgänger (Seb 2026-11-26: „von den Pfadgänger-Fähigkeiten der Gegner nix mitbekommen“): Bis dahin trugen nur
  * Kopfgeld-Ziele, Kopfgeldjäger, der Rivale und die Ritualwächter Pfad-Fertigkeiten, also fast nur Kämpfe, die man
  * gezielt sucht. Ab Dunscar ist jetzt jede ELITE-Spielart der Gebietsgegner (die 12 % stärkeren Laufgegner) ein
- * Beyonder ohne Zirkel: fester Pfad je Gegnerart, Sequenz nach Kapitel. Keine Formel als Beute (Seb: Formeln nur
- * über Zirkel/Kopfgeld), der Beyonder-Rest nur selten.
+ * Pfadgänger ohne Zirkel: fester Pfad je Gegnerart, Sequenz nach Kapitel. Keine Formel als Beute (Seb: Formeln nur
+ * über Zirkel/Kopfgeld), der Pfadgänger-Rest nur selten.
  */
 export const WILDE_SEQ = { 3: 5, 4: 4, 5: 3, 6: 3 };
 export const WILDE_REST_CHANCE = { 5: 0.02, 4: 0.01, 3: 0.01 };

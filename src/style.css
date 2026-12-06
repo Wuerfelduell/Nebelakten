@@ -1145,7 +1145,7 @@ img.scene.koop2trennung { display: block; width: 15em; height: auto; margin: 0 a
 .festbanner span { position: absolute; left: 3.6em; top: 0.5em; width: 6em; height: 1em; line-height: 1em; font-size: 1em; text-align: center; color: #f4e6c2; text-shadow: 0 0 0.15em #1a1c2c; white-space: nowrap; overflow: hidden; }
 .festbanner.out { opacity: 0; }
 
-/* Halbgott (Sequenz 4) und Engel (Sequenz 2): Durchbrüche, mythische Gestalt, Aufstiegs-Szene */
+/* Halbgott (Sequenz 4) und Engel (Sequenz 2): Durchbrüche, Pfadgestalt, Aufstiegs-Szene */
 .badge.halbgott { color: #ffd98a; text-shadow: 0 0 0.4em rgba(255, 200, 90, 0.7); }
 .seq.durchbruch > strong { color: #ffd98a; }
 .gestalt { margin: 0.6em 0; padding: 0.5em 0.7em; border: 1px solid rgba(255, 217, 138, 0.35); background: rgba(255, 200, 90, 0.06); }
@@ -1174,7 +1174,7 @@ img.scene.koop2trennung { display: block; width: 15em; height: auto; margin: 0 a
 .ascension .words .name { display: block; font-size: 1.3em; font-style: italic; }
 @keyframes ascFlood { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 1; } }
 @keyframes ascRing { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(90); opacity: 0; } }
-/* Aufstiegs-Stufen (Seb 2026-11-26): Heiliger > Halbgott, Engel > Heiliger, Engelskönig das Extremste */
+/* Aufstiegs-Stufen (Seb 2026-11-26): Heiliger > Halbgott, Engel > Heiliger, Erzengel das Extremste */
 .ascension { animation-duration: var(--dauer, 4.3s); }
 .ascension .words { animation-duration: var(--dauer, 4.3s); }
 .ascension .risse { position: absolute; left: 50%; top: 55%; width: 0; height: 0; }
@@ -1193,7 +1193,7 @@ img.scene.koop2trennung { display: block; width: 15em; height: auto; margin: 0 a
 @keyframes ascFlood3 { 0% { opacity: 0; } 5% { opacity: 1; filter: brightness(4); } 10% { filter: brightness(0.2); } 16% { filter: brightness(3); } 24% { filter: brightness(1) hue-rotate(0deg); }
   50% { filter: brightness(1.6) saturate(2); } 56% { filter: brightness(0.3); } 62% { filter: brightness(1.4); } 100% { opacity: 1; filter: none; } }
 @keyframes ascZitter { 0% { transform: translate(1px, -1px); } 50% { transform: translate(-2px, 1px); } 100% { transform: translate(1px, 2px); } }
-/* Engelskönig: Schwarz, Weltriss, Farbumkehr, Lettern in Rot und Cyan versetzt */
+/* Erzengel: Schwarz, Weltriss, Farbumkehr, Lettern in Rot und Cyan versetzt */
 .asc-s4 { background: radial-gradient(circle at 50% 55%, white 0%, var(--c) 12%, #7a0010 30%, #000 62%); animation-name: ascFlood4; }
 .asc-s4 .words strong { font-size: 6.4em; letter-spacing: 0.26em; text-shadow: -4px 0 #ff1840, 4px 0 #18e8ff, 0 0 1em white, 0 0 3em var(--c);
   animation: ascZitter 0.06s steps(2) infinite, ascRiesig 9s ease-out forwards; }

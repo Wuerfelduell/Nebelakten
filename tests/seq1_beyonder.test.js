@@ -1,5 +1,5 @@
 // Engel an der Schwelle in Briarholt (Seb 2026-11-26, umgestellt 2026-12-02): je Pfad einer. Erzählt Sequenz 2 (es gibt keine
-// weiteren Seq-1-Beyonder), Kampfdaten wie zuvor: Zwei Engel (Seq 2) im Koop gewinnen nicht.
+// weiteren Seq-1-Pfadgänger), Kampfdaten wie zuvor: Zwei Engel (Seq 2) im Koop gewinnen nicht.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -55,7 +55,7 @@ test('zwei Engel (Seq 2) im Koop schaffen ihn nicht, zwei Seq-1 schon', () => {
   assert.ok(play(duo('laterne', 1, 'laterne', 1, 100), 's1b_eisen', 1, EXPERT).left <= 0, 'Seq 1 laterne+laterne');
 });
 
-test('Seb 2026-12-02: keine weiteren Seq-1-Beyonder, die zehn sind erzählt Engel (Sequenz 2)', () => {
+test('Seb 2026-12-02: keine weiteren Seq-1-Pfadgänger, die zehn sind erzählt Engel (Sequenz 2)', () => {
   assert.equal(SEQ1_STUFE, 2);
   const texte = [...Object.values(SEQ1_TEXTE).flat(2), ...Object.values(SEQ1_BEYONDER).flatMap((b) => [b.gruss, b.gruss_en])];
   for (const pid of PIDS) {

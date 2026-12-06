@@ -148,7 +148,7 @@ function ruesten(s, ctx) {
 
 /**
  * Bot-Zustand für einen Lauf. Optionen:
- *  seed: Startwert für Entscheidungen und Kampfzufall; pfad/pfad2: Pfad, den der Bot wählt, sobald er Beyonder wird;
+ *  seed: Startwert für Entscheidungen und Kampfzufall; pfad/pfad2: Pfad, den der Bot wählt, sobald er Pfadgänger wird;
  *  bis: Ziel-Flag; log: Funktion für Fortschrittszeilen; onSchritt(ctx): Haken nach jeder Runde (Browser: Karte zeigen, Fehler sammeln).
  */
 export function neuerBot(s, { seed = 1, pfad = 'eisen', pfad2 = null, bis = 'kapitel7_done', log = null, onKarte = null, onDialog = null, maxRunden = 4000 } = {}) {
@@ -408,7 +408,7 @@ function schluesse(ctx) {
 const SEQ_GRENZE = [7, 5, 4, 3, 3, 2, 2];
 const seqGrenze = (s) => SEQ_GRENZE[Math.max(0, KAPITEL.findIndex((k) => !s.flags.has(k.flag)))] ?? 2;
 
-/** Beyonder werden (erster Trank) oder eine Sequenz höher, beide Spieler. */
+/** Pfadgänger werden (erster Trank) oder eine Sequenz höher, beide Spieler. */
 function aufsteigen(ctx) {
   const s = ctx.s;
   const ziel = s.pathway ? s.pathway.seq - 1 : 9;

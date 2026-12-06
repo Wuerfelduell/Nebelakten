@@ -1,4 +1,4 @@
-// Pfad-Beyonder in Dunscar (Seb, 2026-11-26): Die fünf Dunscarer Einzelgänger handeln ab Beziehung +2 mit den
+// Pfadgänger in Dunscar (Seb, 2026-11-26): Die fünf Dunscarer Einzelgänger handeln ab Beziehung +2 mit den
 // Seq-4-Kernzutaten, je zwei Pfade. Kaufen darf, wer (auch als Spieler 2) diesen Pfad oder den Nachbarpfad auf Seq 5 geht.
 // Wucher auf Dunscar-Niveau oder ein verstärkter Dunscarer Boss mit Regel, den der Einzelgänger selbst ruft. Nie Formeln.
 import { test } from 'node:test';

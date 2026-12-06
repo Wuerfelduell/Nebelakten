@@ -88,7 +88,7 @@ import { applyChiffren } from './chiffren.js';
 import { zeitungEcho } from './zeitungEcho.js';
 
 // Seb 02.12.2026: keine Halbgott-Formel kommt sauber zu dir (core/FormelHerkunft.js)
-const HALBGOTT_FORMEL_DESC = 'Keine Abschrift einer Halbgott-Formel ist sauber: Sie kommt von Toten, von Beyondern, die oben nie ankamen, oder aus Händen, die keinen Namen nennen.';
+const HALBGOTT_FORMEL_DESC = 'Keine Abschrift einer Halbgott-Formel ist sauber: Sie kommt von Toten, von Pfadgängern, die oben nie ankamen, oder aus Händen, die keinen Namen nennen.';
 // Fügt alle Inhaltsdateien zu einem Objekt zusammen (ohne JSON-Imports, damit Node-Tests es nutzen können).
 // Hinweise, Informationen, Schlussfolgerungen und Dialoge teilen sich jeweils einen Namensraum über alle Fälle.
 // factions.json (Sekten) bringt eigene Figuren, Reiseziele, Gegner, Beute, Aufträge und Hinweise mit.
@@ -172,7 +172,7 @@ export function buildContent({ campaign, quests, cases, maps, dialogues, items =
   applyCalderwickAkte(content); // Seb 2026-11-27: Nebenakte „Die Stadt ohne Unterschrift“ (alte Kapitel-4-Akte), angeschlossen an die Hauptstory
   applyPfadviertel(content); // Calderwick-Pfadviertel: Herzkette je Pfad, Kernzutaten 2/1, Krämer mit Formel 3 (30.000) und Grundzutaten
   applyVerdauProbe(content); // Prüfstein je Pfadviertel: Verdauungs-Herausforderung 1× je Spieltag (core/VerdauProbe.js)
-  applyPfadHandel(content); // Pfad-Beyonder in Wexmoor: Zutaten für Seq 5/4, drei neue Einzelgänger, Laufplan
+  applyPfadHandel(content); // Pfadgänger in Wexmoor: Zutaten für Seq 5/4, drei neue Einzelgänger, Laufplan
   applySchmuggel(content); // Kein Zurück nach Kettlegate: Zirkelware von dort in Zunders Schmuggelkiste
   applyMoods(content); // Paket AK: Stimmungen für Schlüsselstellen
   applyRelations(content, beziehungen, packs); // Beziehungen: Regeln, Vorlieben, Knoten-Wirkungen
@@ -194,10 +194,10 @@ export function buildContent({ campaign, quests, cases, maps, dialogues, items =
   applyHaendlerAbgleich(content); // Händler aller Gebiete: Stärke und Preise je Gebiet, alte Stücke auch später
   applyZirkelAuftraege(content); // Dunscar: Zirkelmitglieder vergeben Aufträge (Monster, Polizisten)
   applyDunscarAnschlag(content); // Dunscar: Anschlagbrett (Jagden, Lieferungen, Spur des Alten) mit fester Verdauung für Seq 5→4
-  applyGegnerBeyonder(content); // Kopfgeld-Ziele sind Beyonder ohne Zirkel: Pfad-Fertigkeiten ihrer Sequenz, seltene Formel als Beute
-  applyWildeBeyonder(content); // Ab Dunscar: Elite-Spielarten der Gebietsgegner sind Beyonder ohne Zirkel (Pfad je Art, keine Formel)
-  applyKopfgeldjaeger(content); // Kopfgeld auf den Spieler: Kopfgeldjäger (Beyonder, Boss-Rang) ab Dunscar, je Stadt höchstens einer pro Spieltag
-  applyBeyonderRest(content); // Beyonder-Rest: gefallene Beyonder lassen selten ihren Rest fallen (Ersatz-Hauptzutat, Trank schlägt öfter fehl)
+  applyGegnerBeyonder(content); // Kopfgeld-Ziele sind Pfadgänger ohne Zirkel: Pfad-Fertigkeiten ihrer Sequenz, seltene Formel als Beute
+  applyWildeBeyonder(content); // Ab Dunscar: Elite-Spielarten der Gebietsgegner sind Pfadgänger ohne Zirkel (Pfad je Art, keine Formel)
+  applyKopfgeldjaeger(content); // Kopfgeld auf den Spieler: Kopfgeldjäger (Pfadgänger, Boss-Rang) ab Dunscar, je Stadt höchstens einer pro Spieltag
+  applyBeyonderRest(content); // Pfadgänger-Rest: gefallene Pfadgänger lassen selten ihren Rest fallen (Ersatz-Hauptzutat, Trank schlägt öfter fehl)
   applyRivale(content); // Rivale auf dem eigenen Pfad (ab Wexmoor): Gegner je Pfad und Sequenz, Rest als Beute
   applyUebergaenge(content); // Kapitelübergänge: Abschied, Reise und Ankunft Kettlegate→Wexmoor→Dunscar
   applyDunscarAusbau(content); // Dunscar: Gasthaus, Kalkapotheke, starke Heil-/Nerven-/Ruhemittel, möblierte Innenräume
@@ -250,7 +250,7 @@ export function buildContent({ campaign, quests, cases, maps, dialogues, items =
   applyStadtLeben(content); // Tagesabläufe: Passanten in Kettlegate, Wexmoor, Briarholt, Varrowmouth, Unterstand bei Regen, Gäste in den Schenken (nach allen Kulissen)
   applyChiffren(content); // Minispiel Geheimschrift: ein bis zwei verschlüsselte Zettel je Stadt nahe dem Ankunftsort (nach allen Kulissen und Einwohnern)
   applyEinwohnerGeplauder(content); // mehr Geplauder: Gerede je Tageszeit, Wetter, Taten, Kapitel und Ruf auf den öffentlichen Karten aller Städte
-  applyVmFinale(content); // Seb 2026-12-02: Kapitel-7-Finale (Ismay als verteilte Königin der Engel, drei Tage, Duell, neue Enden)
+  applyVmFinale(content); // Seb 2026-12-02: Kapitel-7-Finale (Ismay als verteilter Erzengel, drei Tage, Duell, neue Enden)
   applyIsmayHinweise(content); // Story-Umbau K7 Teil 2: Spuren auf Ismay in Akt I–IV, Harrow kämpft nicht selbst
   applyStarlingBogen(content); // Seb 2026-11-30: Starling immer eine Stufe voraus (Dunscar-Kampf, Fahrschein am Thron, Beute)
   gateStarlingHinweise(content); // Seb 2026-11-18: Starling-Gerüchte erst im Fall „Finde Starling“ (ganz zuletzt)

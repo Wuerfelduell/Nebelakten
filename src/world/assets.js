@@ -1320,8 +1320,8 @@ const AG_ICONS = (id) => AF_ARTIFACTS.includes(id) || /^sq_zutat_\w+_\d$/.test(i
 /** Bild-Id eines Items (früher Leihbild für Tränke/Formeln der neuen Pfade, inzwischen alle eigen). */
 const standinIcon = (id) => {
   if (AG_ICONS(id)) return id; // Paket AG: eigene Bilder für Zutaten und Artefakte
-  if (/^trank_.+_\d_rest$/.test(id)) return id.replace(/_rest$/, ''); // Beyonder-Rest: Trank aus einem Rest sieht aus wie der normale
-  if (/^rest_.+_\d$/.test(id)) { // Beyonder-Rest: je Pfad drei Stufen (Seq 9–7 klein, 6–4 mittel, 3–1 groß; tools/art/claude_code/icons_rest.py)
+  if (/^trank_.+_\d_rest$/.test(id)) return id.replace(/_rest$/, ''); // Pfadgänger-Rest: Trank aus einem Rest sieht aus wie der normale
+  if (/^rest_.+_\d$/.test(id)) { // Pfadgänger-Rest: je Pfad drei Stufen (Seq 9–7 klein, 6–4 mittel, 3–1 groß; tools/art/claude_code/icons_rest.py)
     const seq = Number(id.slice(-1));
     return `${id.slice(0, -2)}${seq >= 7 ? '_k' : seq <= 3 ? '_g' : ''}`;
   }
@@ -3237,7 +3237,7 @@ for (const id of CS_FIGURES) {
   CHARACTER_SHEETS[`npc_${id}`] = `cs_${id}`;
   if (id !== 'cwo_marktstand') { HEADS.push(id); HEAD_FILES[id] = `portraits/heads/${id}.png`; } // Mina hat laut Auftrag keinen Kopf
 }
-/** Seq-1-Beyonder in Briarholt (data/seq1Beyonder.js): Lauf-Sheets per Skript aus Codex-Figuren umgefärbt (tools/art/claude_code/s1b_figuren.py). */
+/** Seq-1-Pfadgänger in Briarholt (data/seq1Beyonder.js): Lauf-Sheets per Skript aus Codex-Figuren umgefärbt (tools/art/claude_code/s1b_figuren.py). */
 export const S1B_FIGURES = ['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'];
 for (const pid of S1B_FIGURES) {
   SHEETS[`s1b_${pid}`] = `characters/s1b_${pid}_walk.png`;
@@ -3408,7 +3408,7 @@ ANIM_ALIASES.enemy_laternenbestie = { attack: 'attack1', heavy: 'attack2', doubl
 /** Ritual-Kampfblätter des Spielers: Zivilist (Maske) oder Schatten (Schlüssel) statt des Ermittlers. */
 export const ritualBattleSheet = (kind, look = 'player') => (kind ? `${kind === 'shadow' ? 'schatten' : 's4ma_zivil'}_${look}_battle` : null);
 
-// --- Pfad-Beyonder in Wexmoor (data/pfadHandel.js) ----------------------------------------------------------------
+// --- Pfadgänger in Wexmoor (data/pfadHandel.js) ----------------------------------------------------------------
 /** Torfmutter (Moor) und Schleusenuhrmacher (Uhr): eigene Laufblätter von Grok (GA Teil 2); Maud Keel (Waage) kämpft mit ihrer Skript-Variante. */
 for (const id of ['ez_torfmutter', 'ez_schleusenuhr']) {
   SHEETS[`ph_${id}`] = `characters/ph_${id}_walk.png`;
@@ -3422,7 +3422,7 @@ for (const [id, base] of [['ez_torfmutter', 'ez_ds_kalkbrennerin'], ['ez_schleus
   HEAD_FILES[id] = `portraits/heads/${id}.png`;
 }
 Object.assign(ENCOUNTER_SHEETS, { ez_torfmutter: 'enemy_ez_torfmutter', ez_schleusenuhr: 'enemy_ez_schleusenuhr', wx_pfandleiherin: 'enemy_wx_pfandleiherin' });
-/** Aufgaben-Gegenstände der Pfad-Beyonder: Leihbilder, bis eigene Icons kommen. */
+/** Aufgaben-Gegenstände der Pfadgänger: Leihbilder, bis eigene Icons kommen. */
 Object.assign(ITEM_ICON_ALIASES, { ph_torfprobe: 'torfbernstein', ph_hales_siegel: 'siegelring' });
 
 // --- Codex DJ: benannte Gegner (manifest-benannte.json) ---------------------------------------------------------
@@ -3608,7 +3608,7 @@ Object.assign(GEGNER_VARIANTEN, O3_VARIANTEN);
 export const WAECHTER_VARIANTEN = Object.fromEntries(['hg_schwellenwaechter', 'hg_grenzwaechter'].flatMap((b) =>
   HG_PATHS.flatMap((p) => [[`${b}__w_${p}`, b], [`${b}__wt_${p}`, b]])));
 Object.assign(GEGNER_VARIANTEN, WAECHTER_VARIANTEN);
-/** Gestalt-Kampfblätter je Pfad (tools/art/claude_code/hgb_varianten.py): __vh Halbgott des Vorhofs, __vz Stellvertretung, __s1 Seq-1-Beyonder. */
+/** Gestalt-Kampfblätter je Pfad (tools/art/claude_code/hgb_varianten.py): __vh Halbgott des Vorhofs, __vz Stellvertretung, __s1 Seq-1-Pfadgänger. */
 export const HGB_VARIANTEN = Object.fromEntries(HG_PATHS.flatMap((p) => ['vh', 'vz', 's1'].map((a) => [`hg_battle_${p}__${a}`, `hg_battle_${p}`])));
 Object.assign(GEGNER_VARIANTEN, HGB_VARIANTEN);
 /** Codex HG (05.12.): Rivalen in Halbgott-Gestalt (Seq 4–1), Raster und Animationen wie hg_battle_<pfad>. */
@@ -3798,7 +3798,7 @@ for (const [base, p2] of Object.entries(VM_PHASE_SHEETS)) {
 BATTLE_MANIFESTS.push('manifestVmKampf');
 /** Codex EM (manifest-starling3.json): Starlings Gestalt Seq 3 („Sternernter“, Himmelsstadt) und Seq 2 („Hand des Alten“, Thron in Kapitel 6), 128er-Zellen 8x7.
  * Am Thron kämpft er zuerst als Mensch und wechselt bei halben Leben aufs Seq-2-Blatt (ENCOUNTER_PHASE_SHEETS, Übergang = Reihe phase_in). */
-export const ENCOUNTER_PHASE_SHEETS = { hs2_starling: 'enemy_starling_s1' }; // Codex FK: am Thron in K6 ist er König der Engel (Seq 1)
+export const ENCOUNTER_PHASE_SHEETS = { hs2_starling: 'enemy_starling_s1' }; // Codex FK: am Thron in K6 ist er Erzengel (Seq 1)
 for (const k of ['s3', 's2', 's1']) {
   BATTLE_SHEETS[`enemy_starling_${k}`] = [`battle/starling_${k}.png`, 128, 128];
   ANIM_ALIASES[`enemy_starling_${k}`] = { hurt: 'hit', defeated: 'defeat', phase2: 'phase_in' };
@@ -3888,7 +3888,7 @@ export const KULISSENATLAS_A_BATTLE = {
 };
 Object.assign(BATTLE_BACKGROUNDS, KULISSENATLAS_A_BATTLE);
 
-// --- Kapitel 7, Finale (data/varrowmouthFinale.js, Codex FJ): Ismay Harrow als Königin der Engel ---------------------------------
+// --- Kapitel 7, Finale (data/varrowmouthFinale.js, Codex FJ): Ismay Harrow als Erzengel ---------------------------------
 // Wie das neue lebende Register: 160er-Zellen 6x7, Reihe phase2 spielt den Übergang, danach steht das __p2-Blatt.
 for (const k of ['enemy_ismay_koenigin', 'enemy_ismay_koenigin__p2']) {
   BATTLE_SHEETS[k] = [`battle/${k}.png`, 160];

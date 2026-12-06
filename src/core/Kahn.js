@@ -24,7 +24,7 @@ export const kahnMethods = {
     return [`+${n} Nerven (${id === 'salzbrot' ? 'trocken bei den Reetmatten' : 'am neuen Ofen'})`];
   },
 
-  /** Beim Ausruhen im Kahn: Waschtisch senkt die Unruhe von Beyondern um 5. Gibt die Menge zurück. */
+  /** Beim Ausruhen im Kahn: Waschtisch senkt die Unruhe von Pfadgängern um 5. Gibt die Menge zurück. */
   kahnRestBonus() {
     if (!this.inKahn() || !this.flags.has('k2n_kahn_waschtisch') || !this.isBeyonder() || this.unruhe <= 0) return 0;
     const n = Math.min(5, this.unruhe);

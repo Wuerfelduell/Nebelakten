@@ -15,7 +15,7 @@ test('Seq-5-Meldungen: Fehlschlag, Erfolg und Namen werden ganz übersetzt', () 
   assert.equal(lookup('Die Laternenbestie: misslungen. Die Bestie steht noch. (−10 % Verdauung, +10 Unruhe. Du kannst es noch einmal versuchen.)'),
     'The Lantern Beast: failed. The beast is still standing. (−10 % digestion, +10 unrest. You can try again.)');
   assert.equal(lookup('Die Kampfprüfung: bestanden. 5 Siege in 7 Runden, verwundet und ungeheilt. Das Ritual kann vollzogen werden (Pfad-Tab).'),
-    'The Combat Trial: passed. 5 victories in 7 rounds, wounded and unhealed. The ritual can be performed (Pathway tab).');
+    'The Combat Trial: passed. 5 victories in 7 rounds, wounded and unhealed. The ritual can be performed (Path tab).');
   assert.equal(lookup('Gesicht genommen: Unbekannte Person'), 'Face taken: Unbekannte Person');
   assert.match(lookup('Die Fadenprobe: misslungen. Der Knoten hält nicht. Das Netz reißt. Richtig wäre gewesen: Der Brief ist gefälscht. (−10 Nerven, +5 Unruhe.) Du kannst es gleich noch einmal versuchen, die Probe fällt dann anders aus.'), /^The Thread Trial: failed\. .*The letter is forged\./);
   assert.equal(lookup('Du hast nichts davon dabei. Rusk zuckt die Schultern.'), "You don't have any of it with you. Rusk shrugs.");

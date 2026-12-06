@@ -1,4 +1,4 @@
-// Weltszene: Trank-, Aufstiegs-, Ritual- und Unruhe-Effekte, mythische Gestalt, Aura und Macht-Größe.
+// Weltszene: Trank-, Aufstiegs-, Ritual- und Unruhe-Effekte, Pfadgestalt, Aura und Macht-Größe.
 import { DIRS, VIEW_W, VIEW_H, P2_TINT } from './weltKonstanten.js';
 import { playSheetAnim, pathwayArt } from './assets.js';
 import Phaser from 'phaser';
@@ -34,9 +34,9 @@ export class WorldSceneMacht {
   }
 
   /**
-   * Aufstiegs-Szene in der Welt, jede Stufe brutaler (asc.stufe: 1 Halbgott, 2 Heiliger, 3 Engel, 4 Engelskönig; Seb 2026-11-26).
+   * Aufstiegs-Szene in der Welt, jede Stufe brutaler (asc.stufe: 1 Halbgott, 2 Heiliger, 3 Engel, 4 Erzengel; Seb 2026-11-26).
    * Halbgott: weißer Blitz, Zoom, drei Lichtringe, Lichtkegel. Heiliger: mehr Ringe, zweiter Blitz, Lichtsplitter, Lichtsäule.
-   * Engel: dazu Blitzschläge vom Himmel, Blutrot über der Karte, Kamera kippt, Schockwellen schleudern Funken. Engelskönig:
+   * Engel: dazu Blitzschläge vom Himmel, Blutrot über der Karte, Kamera kippt, Schockwellen schleudern Funken. Erzengel:
    * Schwarz, dann Weltriss: Dauerbeben, Blitzgewitter, Farbumkehr-Stöße, gewaltige Lichtsäule, zwölf Wellen, Kamera dreht sich.
    * Die Oberfläche legt dazu ihre Lichtflut mit dem Wort darüber (Ui.playAscension).
    */
@@ -122,7 +122,7 @@ export class WorldSceneMacht {
       this.tweens.add({ targets: cam, rotation: st === 4 ? 0.09 : 0.04, duration: st === 4 ? 140 : 220, yoyo: true, repeat: st === 4 ? 24 : 6, delay: 900, ease: 'Sine.easeInOut', onComplete: () => cam.setRotation(0) });
     }
     if (st === 4) {
-      // Engelskönig: erst Schwarz, dann reißt die Welt auf, Farbumkehr-Stöße, Boden bricht in Rissen
+      // Erzengel: erst Schwarz, dann reißt die Welt auf, Farbumkehr-Stöße, Boden bricht in Rissen
       const schwarz = this.add.rectangle(VIEW_W / 2, VIEW_H / 2, VIEW_W, VIEW_H, 0x000000).setScrollFactor(0).setDepth(DEPTH.vision + 4);
       fx.push(schwarz);
       this.tweens.add({ targets: schwarz, alpha: 0, delay: 650, duration: 120, onComplete: () => schwarz.destroy() });
@@ -154,7 +154,7 @@ export class WorldSceneMacht {
     });
   }
 
-  /** Mythische Gestalt: die Figur wächst, leuchtet in der Pfadfarbe und trägt ihre Aura auch ohne Geistsicht. */
+  /** Pfadgestalt: die Figur wächst, leuchtet in der Pfadfarbe und trägt ihre Aura auch ohne Geistsicht. */
   updateForm() {
     const active = !!this.state.formActive?.();
     const who = this.state.acting === 2 && this.p2 ? this.p2 : this.player;
@@ -272,7 +272,7 @@ export class WorldSceneMacht {
   }
 
   /**
-   * Mythische Gestalt wächst mit jeder Sequenz (Seb 2026-11-26): Seq 4 Grundgröße, Seq 3/2/1 deutlich größer.
+   * Pfadgestalt wächst mit jeder Sequenz (Seb 2026-11-26): Seq 4 Grundgröße, Seq 3/2/1 deutlich größer.
    * Ohne eigenes Formen-Sheet bleibt der alte Zuschlag ×1.3 obendrauf.
    */
   updateMachtGroesse(n, who, info) {
@@ -311,7 +311,7 @@ export class WorldSceneMacht {
 
   /**
    * Jede Frame: Aura pulsiert, ab Seq 3 steigen Funken auf (ab Engel blutrot), ab Engel bebt der Boden in Wellen,
-   * der Engelskönig zieht Blitzzacken und Risse um sich. Stärke aus MACHT, Stand aus updateAura (jede Sekunde).
+   * der Erzengel zieht Blitzzacken und Risse um sich. Stärke aus MACHT, Stand aus updateAura (jede Sekunde).
    */
   tickMacht(delta) {
     const t = this.time.now;
@@ -349,7 +349,7 @@ export class WorldSceneMacht {
           .setDepth(DEPTH.dark + 1).setBlendMode(Phaser.BlendModes.ADD);
         this.tweens.add({ targets: f, y: f.y - 20 - Math.random() * 30 * m.scale, x: f.x + (Math.random() - 0.5) * 12, alpha: 0, duration: 700 + Math.random() * 700, onComplete: () => f.destroy() });
       }
-      // Bodenwellen (Engel, Engelskönig) und Blitzzacken (Engelskönig)
+      // Bodenwellen (Engel, Erzengel) und Blitzzacken (Erzengel)
       if (m.welle && t > (who.machtWelle ?? 0)) {
         who.machtWelle = t + m.welle * (0.7 + Math.random() * 0.6) / (st.form ? 1.5 : 1);
         const g = this.add.graphics().setDepth(who.depth - 2).setBlendMode(Phaser.BlendModes.ADD);

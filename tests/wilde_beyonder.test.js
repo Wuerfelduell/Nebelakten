@@ -8,7 +8,7 @@ import { WILDE_SEQ } from '../src/data/gegnerBeyonder.js';
 const c = loadContent();
 const en = JSON.parse(readFileSync(new URL('../src/i18n/en/gegner_beyonder.json', import.meta.url), 'utf8'));
 
-test('Wilde Beyonder: ab Dunscar ist jede Elite-Spielart ein Beyonder mit Pfad-Fertigkeiten, ohne Formel', () => {
+test('Wilde Pfadgänger: ab Dunscar ist jede Elite-Spielart ein Pfadgänger mit Pfad-Fertigkeiten, ohne Formel', () => {
   const elites = Object.entries(c.encounters).filter(([id, e]) => id.endsWith('_elite') && !e.boss && WILDE_SEQ[e.chapter]);
   assert.ok(elites.length >= 30);
   for (const [id, e] of elites) {
@@ -18,7 +18,7 @@ test('Wilde Beyonder: ab Dunscar ist jede Elite-Spielart ein Beyonder mit Pfad-F
   }
 });
 
-test('Beyonder-Daten: Pfad, Sequenz, Farbe; Protokollzeile verrät den Pfad nicht', () => {
+test('Pfadgänger-Daten: Pfad, Sequenz, Farbe; Protokollzeile verrät den Pfad nicht', () => {
   const e = c.encounters.schichtgaenger_elite;
   const b = beyonderInfo(c, e);
   assert.equal(b.pid, e.beyonder_pfad);

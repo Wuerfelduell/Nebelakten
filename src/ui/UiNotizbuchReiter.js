@@ -576,7 +576,7 @@ export class UiNotizbuchReiter {
     return `<div class="gestalt"><h4>Narbe aus Licht</h4><p class="desc">Oben wurdest du verbrannt. Die Narbe bleibt. Die Wesen der Himmelsstadt erkennen sie: Du triffst sie um ${Math.round((NARBE.schaden - 1) * 100)} % härter, sie dich um ${Math.round((NARBE.erlitten - 1) * 100)} %.</p></div>`;
   }
 
-  /** Mythische Gestalt (ab Sequenz 4 und halb verdautem Trank): Knopf zum Annehmen und Ablegen. */
+  /** Pfadgestalt (ab Sequenz 4 und halb verdautem Trank): Knopf zum Annehmen und Ablegen. */
   formHtml(s) {
     if (!s.pathway || s.pathway.seq > FORM_SEQ) return '';
     const active = s.formActive();
@@ -585,10 +585,10 @@ export class UiNotizbuchReiter {
     const stufe = s.pathway.seq === 3 || s.pathway.seq <= 1 ? uiSprite('hghudseq31', s.pathway.seq === 3 ? 'seq3' : 'seq1', 1 / 10, 'hgicon') : ''; // GB1
     const hud = formFaceIcon(s.pathway.id, 1 / 10, `hgicon formface${active ? ' on' : ''}`, s.pathway.seq) || uiSprite('hghud32', active ? 'form_an' : block ? 'verdauung_gesperrt' : 'form_aus', 1 / 10, 'hgicon');
     const cp = form?.beschreibung ? `<p class="desc"><strong>${esc(form.name)}.</strong> ${esc(form.beschreibung)}${form.karte ? ` <span class="muted">${esc(form.karte)}</span>` : ''}</p>` : '';
-    return `<div class="gestalt ${active ? 'active' : ''}"><h4>${stufe}${hud}Mythische Gestalt ${active ? '<span class="badge halbgott">angenommen</span>' : ''}</h4>${cp}
+    return `<div class="gestalt ${active ? 'active' : ''}"><h4>${stufe}${hud}Pfadgestalt ${active ? '<span class="badge halbgott">angenommen</span>' : ''}</h4>${cp}
       <p class="muted">${active
         ? `Menschen ohne Pfad und Wesen, die deutlich unter dir stehen, brechen beim Anblick zusammen (Sieg samt Beute, ohne Kampf). Pfadfertigkeiten mit eigener Gestaltfassung treffen jetzt mit festem Grundschaden statt über die Waffe; Grundangriff und ältere Fertigkeiten nutzen weiter die Waffe. ${s.formUnruheRate() ? `Kostet ${FORM_NERVES_PER_SEC} Nerven und ${String(s.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde; diese Unruhe senkt kein Tee und kein Mittel.` : `Kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde; Unruhe kostet sie nur noch einmal beim Annehmen.`} Fällt ab, wenn die Nerven unter ${FORM_MIN_NERVES} sinken. Bosse und höhere Wesen bleiben.`
-        : `Ab ${FORM_MIN_DIGEST} % Verdauung auf Sequenz ${FORM_SEQ}: die wahre Gestalt des Pfades. Nicht-Beyonder und schwächere Monster fallen vor ihr um, in ihr treffen Pfadfertigkeiten mit eigener Gestaltfassung mit festem Grundschaden statt über die Waffe. Annehmen nur unter ${FORM_MAX_UNRUHE} % Unruhe. Auf Sequenz 4 und 3 treibt sie die Unruhe hoch, und kein Tee senkt diese; ab Sequenz 2 beherrschst du sie.`}</p>
+        : `Ab ${FORM_MIN_DIGEST} % Verdauung auf Sequenz ${FORM_SEQ}: die wahre Gestalt des Pfades. Nicht-Pfadgänger und schwächere Monster fallen vor ihr um, in ihr treffen Pfadfertigkeiten mit eigener Gestaltfassung mit festem Grundschaden statt über die Waffe. Annehmen nur unter ${FORM_MAX_UNRUHE} % Unruhe. Auf Sequenz 4 und 3 treibt sie die Unruhe hoch, und kein Tee senkt diese; ab Sequenz 2 beherrschst du sie.`}</p>
       <p class="muted">${formReif(s.pathway) ? 'Halb verdaut: Deine Fähigkeiten wirken dauerhaft 10 % stärker, auch ohne Gestalt.' : 'Ab 50 % Verdauung wirken deine Fähigkeiten dauerhaft 10 % stärker, auch ohne Gestalt.'}</p>
       <button class="small ${block ? '' : 'primary'}" data-form="1" ${block ? 'disabled' : ''}>${active ? 'Gestalt ablegen' : 'Gestalt annehmen'}</button> ${block ? `<span class="muted">${esc(block)}</span>` : ''}
       ${s.formUnlocked() ? this.formBarBtn(s) : ''}</div>`;
