@@ -46,6 +46,35 @@ test('RTP-Kennung bleibt auch ohne Capture- und Empfangszeit dem sichtbaren Fram
   assert.deepEqual(m.stand(80, 46, 30), { ausgleich: 76, zuschlag: 0 });
 });
 
+test('Tastenschnappschuss erkennt eine rVFC-Lücke und wartet auf bereits angekündigte Bilder', () => {
+  const m = new GastLatenzmessung();
+  m.bild({ expectedDisplayTime: 500, mediaTime: 2, rtpTimestamp: 10 });
+  let geschlossen = 0;
+  const original = globalThis.VideoFrame;
+  globalThis.VideoFrame = class {
+    constructor(video) { this.video = video; this.timestamp = video.pts * 1000000; }
+    metadata() {
+      if (this.video.fehler) throw Error();
+      return { rtpTimestamp: this.video.rtp };
+    }
+    close() { geschlossen++; }
+  };
+  try {
+    assert.equal(m.tastenBildRtp(545, { pts: 2.035, rtp: 11 }), 11);
+    assert.equal(m.tastenBildRtp(545, { pts: 2.060, rtp: 12 }), 10);
+    m.bild({ expectedDisplayTime: 580, mediaTime: 2.060, rtpTimestamp: 12 });
+    assert.equal(m.tastenBildRtp(567, { pts: 2.060, rtp: 12 }), 10);
+    assert.equal(m.tastenBildRtp(567, { pts: 2.035, rtp: 11 }), 11);
+    assert.equal(m.tastenBildRtp(580, { pts: 2.035, rtp: 11 }), 12);
+    assert.equal(m.tastenBildRtp(580, { fehler: true }), 12);
+    assert.equal(geschlossen, 6);
+  } finally {
+    if (original) globalThis.VideoFrame = original;
+    else delete globalThis.VideoFrame;
+  }
+  assert.equal(m.tastenBildRtp(580, null), 12);
+});
+
 test('RTP-Intervall enthält Puffer und Decoder genau einmal sowie ein Bildintervall', () => {
   const vorher = { id: 'a', timestamp: 1000, framesDecoded: 25, totalProcessingDelay: 1.5,
     totalDecodeTime: 0.5, jitterBufferEmittedCount: 20, jitterBufferDelay: 0.5 };
