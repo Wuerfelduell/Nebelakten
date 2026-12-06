@@ -25,6 +25,8 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
   let beginn = performance.now();
   let frames = 0, langsam = 0, verkleinern = false;
   let bildrate = 60;
+  let goldbild = false;
+  const goldbildAnfordern = () => { goldbild = true; };
   let sender, weltspur, weltBewegt = false, direkt = false, wechselt = false;
   async function spurWechseln(welt) {
     wechselt = true;
@@ -51,9 +53,11 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
       if (faktor > 1 && langsam >= 2 && !profil.fest) verkleinern = true;
       frames = 0; beginn = jetzt;
     }
-    if (jetzt + 1 < naechsteKopie) return;
+    const sofort = goldbild && profil.goldPrioritaet !== false;
+    goldbild = false;
+    if (!sofort && jetzt + 1 < naechsteKopie) return;
     const schritt = 1000 / bildrate;
-    naechsteKopie = Math.max(naechsteKopie + schritt, jetzt + 1);
+    naechsteKopie = sofort ? jetzt + schritt : Math.max(naechsteKopie + schritt, jetzt + 1);
     // Jede Kampfuhr und die unmittelbare Antwort auf eine Taste direkt nach postrender kopieren.
     // Das synchrone Zurücklesen aller Pixel ist nur zur Erkennung von Standbildern nötig.
     const bewegt = kampf || jetzt <= eingabeBis;
@@ -84,6 +88,7 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
     if (profil.takt !== 30) spur.requestFrame();
   }
   game.events.on('postrender', zeichnen);
+  game.events.on('gast-goldbild', goldbildAnfordern);
   return {
     stream,
     verbinden(rtpSender) { if (rtpSender?.replaceTrack && !profil.fest) sender = rtpSender; },
@@ -96,7 +101,7 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
       naechsteKopie = -Infinity;
     },
     auffrischen() { vorher = null; anlaufBis = performance.now() + 1800; },
-    stop() { game.events.off('postrender', zeichnen); weltspur?.stop(); },
+    stop() { game.events.off('postrender', zeichnen); game.events.off('gast-goldbild', goldbildAnfordern); weltspur?.stop(); },
   };
 }
 
