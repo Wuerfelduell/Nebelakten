@@ -1,64 +1,69 @@
-# Nebelakten – English store draft
+# Nebelakten – English store text
 
-<!-- Editorial: Based on README.md, docs/FEATURES.md (30 November 2026)
-and docs/playtest/. Release scope supplied in the brief: Varrowmouth (Chapter 7)
-concludes the Early Access content; Sequence 0 follows after the EA launch.
-Check against the actual Steam build before publication. The feature inventory
-states that the Steam version has not yet been built. -->
-
-<!-- Caution, outdated scope (as of 2 December 2026): the Early Access scope has changed. It now covers Chapters 1 to 3 and ends with the fight against Starling at the Dunscar end station (roughly 20 hours). Chapters 4 to 7 are not part of the launch scope; Varrowmouth now has three endings instead of four. The text below still describes the old scope (Varrowmouth concluding Early Access, seven chapters) and must be rewritten before publication. README.md and docs/FEATURES.md are authoritative. -->
+<!-- Editorial (as of 6 December 2026): Early Access launch scope = Chapters 1 to 3 (Kettlegate, Wexmoor,
+Dunscar). The Early Access content ends with the fight against Starling at the Dunscar end station; after that
+the player sees the start of Chapter 4, which is marked as work in progress. Playtime from playtests roughly
+12 to 20 hours depending on play style. Sources: README.md, docs/FEATURES.md, src/data/aufstieg.js.
+Check against the uploaded Steam build before publishing. Keep lines marked [AFTER TEST] only once they have
+been verified with the real app ID (achievements, cloud, Remote Play Together). Do not advertise Steam Deck
+until the hardware test and Valve's review are done. -->
 
 ## Short description
 
-Among gas lamps and fog, gather clues, weigh sources and follow one of ten occult paths. Nebelakten blends a dark pixel mystery with turn-based combat and rituals. Play alone or with a partner in local or online co-op. Available in German and English.
+Among gas lamps and fog, gather clues, weigh sources and follow one of ten occult paths. Nebelakten blends a dark pixel mystery with turn-based combat and rituals. Play alone or with a partner, in German or English.
 
 ## Long description
 
 ### Beneath the gas lamps
 
-A lamplighter disappears. Voices are stolen. In Kettlegate, your work begins with cases around the police station – and draws you deeper into a Victorian occult world of fog, case files and hidden traces.
+A lamplighter disappears. Voices are stolen. In Kettlegate, your work begins with cases around the police station, and it draws you deeper into a Victorian occult world of fog, case files and hidden traces.
 
-Nebelakten is a top-down 2D pixel mystery. Your journey spans seven chapters: from Kettlegate through the marsh town of Wexmoor and the mining and railway town of Dunscar, on to Calderwick, Briarholt and finally Varrowmouth. There, the sea reshapes the maps with the ebb and flow of the tide.
+Nebelakten is a top-down 2D pixel mystery. In Early Access you play the first three chapters: the gas-lit city of Kettlegate, the marsh town of Wexmoor and the mining and railway town of Dunscar at the end of the line. There you face Professor Starling on his own platform. Depending on how you play, expect roughly 12 to 20 hours.
 
 ### A statement is not yet proof
 
-You find clues in conversations, records and the world around you. A single source supports a suspicion; independent sources make an account more likely. Even the police can be wrong. In your notebook, you connect information into deductions and establish the evidence behind your solution to a case.
+You find clues in conversations, case files and the world itself. A single source supports a suspicion; independent sources make a statement more likely. Even the police can be wrong. In your notebook, you connect information into conclusions and secure the foundations of your case.
 
-Your standing opens records and dialogue options. Relationships change through conversations, quests and gifts. Between cases, you can pursue side quests, decipher secret writing and attend hidden gatherings.
+Your reputation opens files and conversation options. Relationships change through conversations, jobs and gifts. Between cases, side quests, bounties, ciphers and secret circle meetings are waiting.
 
 ### Ten paths into the unknown
 
-Choose one of ten occult paths, find formulas and ingredients, and brew potions. Before you can ascend further, you must digest their power through actions that reflect your path.
+Lantern, Thread, Mask, Echo, Cauldron, Iron, Key, Scale, Moor or Clock: choose your path, seek out formulas and ingredients, and brew potions. You must digest their power by acting in keeping with your path before you can ascend further.
 
-The journey runs from Sequence 9 to Sequence 1. Rituals and threshold guardians stand between the stages; from Sequence 4, you can assume your mythical form. Too much unrest brings a loss of control and can corrupt your equipment. The higher sequences are playable, though their pacing and impact are still being evaluated.
+Across the three chapters you rise from Sequence 9 to Sequence 5. Rituals and trials stand between the stages. With luck and persistence, you can already reach for the demigod ascension to Sequence 4 in Dunscar. Too much unrest leads to a loss of control and can corrupt your equipment.
 
-### Combat with a sense of timing
+### Combat with timing
 
-Each turn, you choose attacks, abilities and items. Striking, dodging or parrying at the right moment matters too. Enemies fight in groups, elites and bosses call for different responses, and some enemies learn your habits. Four difficulty settings give you room to find your own approach.
+Each turn, you choose attacks, skills and items. Striking, dodging or parrying at the right moment is part of the fight. Enemies appear in groups, elites and bosses demand different answers, and some enemies learn how you fight. Four difficulty levels let you find your own approach.
 
 ### A world between cases
 
-Residents follow daily routines, weather and seasons change the atmosphere, and newspapers respond to your deeds. Trade at the night market, visit auctions, make use of your own house and storage, and meet animal companions. There are conversations by the fire; sleep brings dreams, memories and premonitions.
+Residents go about their days, while weather, time of day and seasons change the mood, and newspapers report on your deeds. Trade with merchants, pawnbrokers and the night market, bid at auctions and meet people with stories of their own in the dining car of the night train. In sleep come dreams, memories and premonitions.
 
 ### Alone or together
 
-Play alone or investigate with a partner, locally on one device or online through a room code. Player 2 has a separate character, path and inventory; money, standing and cases remain with Player 1. In combat, you take turns. Online co-op is implemented, but testing across different networks has been limited. The host must keep the game in the foreground, and the guest uses the host's language.
+Play solo or investigate as a pair: locally on one device or online with a room code. Player 2 has their own character, path and inventory; money, reputation and cases stay with Player 1. In combat, you act one after the other. In online co-op the guest sees the host's picture and controls their character from there; the host must keep the game in the foreground.
+<!-- [AFTER TEST] keep only once Remote Play Together has been verified with the real app: -->
+With Steam Remote Play Together you can also invite a friend who doesn't own the game.
 
-Switch between German and English in the menu. Remappable keyboard and gamepad controls, along with options for text size, contrast, colour assistance, reading time and reduced flashes or camera shake, help you play comfortably.
+Switch between German and English in the menu. Rebindable keys and gamepad controls, plus options for text size, contrast, colour assistance, reading time and reduced flashes or camera movement, help you play your way.
 
-### Early Access through Varrowmouth
+### What Early Access means here
 
-Varrowmouth, Chapter 7, concludes the Early Access content with five acts, changing tides and four endings. The main story is playable from beginning to end; work remains on the later ascension, the finale, missing artwork and online testing. Sequence 0 is intended for after the Early Access launch and is not currently playable.
+At launch, Chapters 1 to 3 are complete and polished. The Early Access content ends with the fight against Starling at the Dunscar end station, and the game tells you clearly that this is where it stops. After that you already get a glimpse of the start of Chapter 4 in Calderwick, which is explicitly still a work in progress.
+
+Chapters 4 to 7 will be added during Early Access, continuing the ascension up to Sequence 1. Sequence 0, the final step on the path, comes after that.
 
 ## Features at a glance
 
-- Seven chapters in a Victorian occult pixel world, with Varrowmouth concluding the Early Access content.
-- Investigations built on checking sources, connecting clues and establishing deductions.
-- Ten occult paths with potions, digestion and ascension from Sequence 9 to 1.
-- Rituals, threshold guardians and mythical forms from Sequence 4.
-- Turn-based combat with timed actions, dodging, parrying and four difficulty settings.
-- Day and night, weather, seasons and maps that change with the tides.
-- Relationships, side quests, secret circles, auctions, a house and animal companions.
-- Local co-op for two and online co-op via room codes, with testing across different networks still outstanding.
-- German and English, with remappable keyboard and gamepad controls.
-- Options for readability, contrast, colour assistance, sound cues and reduced motion or flashes.
+- Three chapters at launch: Kettlegate, Wexmoor and Dunscar, roughly 12 to 20 hours of play.
+- Investigations with source checks, connected clues and secured conclusions.
+- Ten occult paths with potions, digestion, rituals and ascension from Sequence 9 to 5, and with luck to 4 in Dunscar.
+- Turn-based combat with timing, dodging, parrying and four difficulty levels.
+- Day and night, weather and seasons that affect both mood and combat.
+- Relationships, side quests, bounties, secret circles and auctions.
+- Local co-op for two, plus online co-op via room code.
+- German and English, keyboard and gamepad with rebindable controls.
+- Options for readability, contrast, colour assistance, audio cues and reduced motion or flashes.
+<!-- [AFTER TEST] only after verification with the real app ID: -->
+- Steam Achievements and Steam Cloud for your saves.
