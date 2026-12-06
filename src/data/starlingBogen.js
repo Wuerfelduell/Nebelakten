@@ -72,7 +72,7 @@ export const DS_DAMALS = {
   vey: { bed: { requires_flags: ['c9_wrong'], hide_if_flags: ['starling_k1_niederlage'] }, text: 'als ganz Kettlegate eine Frau mit geliehenem Gesicht gesucht hat und keiner nach oben sah. Wie geht es Miriam Vey? Sie bezahlt immer noch für meine Ernte.' },
   razzia: { bed: { requires_flags: ['star_fallen'], hide_if_flags: ['starling_k1_niederlage'] }, text: 'als ihr am hellen Mittag eine leere Kuppel gestürmt habt. Begegnet sind wir uns dort nie. Das holen wir heute nach.' },
 };
-const dsIntro = (nacht) => `Starling steht am Ende des Bahnsteigs, wo die Gleise nicht weiterführen, sondern nach oben. Er sieht älter aus als in Kettlegate und zugleich leichter.\n\n„Du bist gewachsen“, sagt er, ohne sich umzudrehen. „Halbgott. Genau da, wo ich damals stand, ${DS_DAMALS[nacht].text}“ Er dreht sich um. „Einundvierzig Jahre ging alles, was ich geerntet habe, nach oben. Seit Kettlegate darf ich behalten. Seitdem hatte ich genauso viel Zeit wie du, mein Bester.“ „Als in Dunscar die Signale auf Grün sprangen, wusste ich, dass sich die Reise lohnt.“`;
+const dsIntro = (nacht) => `Starling steht am Ende des Bahnsteigs, wo die Gleise nicht weiterführen, sondern nach oben. Er sieht älter aus als in Kettlegate und zugleich leichter.\n\n„Du bist gewachsen“, sagt er, ohne sich umzudrehen. „Halbgott. Genau da, wo ich damals stand, ${DS_DAMALS[nacht].text}“ Er dreht sich um. „Einundvierzig Jahre ging alles, was ich geerntet habe, nach oben. Seit Kettlegate darf ich behalten. Seitdem hatte ich genauso viel Zeit wie du, mein Bester. Als in Dunscar die Signale auf Grün sprangen, wusste ich, dass sich die Reise lohnt.“`;
 /** Varianten [{ text, ...Bedingungen }] eines Textes, der die Begrüßung enthält (Lesestelle `texte`, Kampf `intro_varianten`). */
 const dsVarianten = (bau) => Object.entries(DS_DAMALS).filter(([, v]) => v.bed).map(([nacht, v]) => ({ ...v.bed, text: bau(nacht) }));
 const DS_FELS = '„Unten suchen sie ihn unter dem Fels, mit Opfermarken und Grubenlicht“, sagt er. „Dort hat er nur angefangen. Sitzen tut er oben.“';
@@ -180,6 +180,13 @@ function applyDunscar(content) {
   for (const id of ['auf_schaffner_tuer', 'auf_zug_nach_oben']) {
     const x = it(id);
     if (x) x.visible_if = { ...x.visible_if, requires_flags: [...(x.visible_if?.requires_flags ?? []).filter((f) => f !== 'auf_starling_gesehen'), K3_SIEG] };
+  }
+  // Rückweg (Koop: Spieler 2 kam erst nach „Finde Starling“ dazu, ist unter Seq 4 und ihr seid gestürzt): Der Lastenzug bringt euch
+  // nach Dunscar, „der Schaffner am Endbahnhof lässt dich dann durch“. Ohne Sieg über Starling gäbe es sonst keinen Schaffner und keinen Zug zurück.
+  const schaffner = it('auf_schaffner_tuer');
+  if (schaffner) {
+    const { requires_flags: rf = [], ...rest } = schaffner.visible_if;
+    schaffner.visible_if = { ...rest, requires_flags: rf.filter((f) => f !== K3_SIEG), requires_n_flags: { n: 1, of: [K3_SIEG, 'auf_rueckweg'] } };
   }
   const zug = it('auf_zug_nach_oben');
   if (zug) zug.text = DS_ZUG_TEXT;

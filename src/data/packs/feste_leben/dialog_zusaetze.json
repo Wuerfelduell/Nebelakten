@@ -11,7 +11,7 @@
   ],
   "nodes_add": {
    "fs_laternennacht_holt_start": {
-    "text": "„Das Boot fährt gegen den Strom. Ich kenne das Gefühl, aber bei Papier steckt meistens eine Schnur dahinter.“ Die Figur wartet auf deine Antwort.",
+    "text": "„Das Boot fährt gegen den Strom. Ich kenne das Gefühl, aber bei Papier steckt meistens eine Schnur dahinter.“",
     "choices": [
      {
       "text": "Was bedeutet das heute?",
@@ -73,7 +73,7 @@
   ],
   "nodes_add": {
    "fs_laternennacht_marlowe_start": {
-    "text": "„Sichere Wege, offene Ausgänge. Mein Festprogramm ist übersichtlich.“ Die Figur wartet auf deine Antwort.",
+    "text": "„Sichere Wege, offene Ausgänge. Mein Festprogramm ist übersichtlich.“",
     "choices": [
      {
       "text": "Was bedeutet das heute?",
@@ -135,7 +135,7 @@
   ],
   "nodes_add": {
    "fs_salzsegen_sedge_start": {
-    "text": "„Die Salzkönigin braucht keine Krone, um müde zu sein.“ Die Figur wartet auf deine Antwort.",
+    "text": "„Die Salzkönigin braucht keine Krone, um müde zu sein.“",
     "choices": [
      {
       "text": "Was bedeutet das heute?",
@@ -197,7 +197,7 @@
   ],
   "nodes_add": {
    "fs_salzsegen_brack_start": {
-    "text": "„Ich brauche ihre Unterschrift für die Rationen. Ihren Kopf brauche ich nicht als Dekoration.“ Die Figur wartet auf deine Antwort.",
+    "text": "„Ich brauche ihre Unterschrift für die Rationen. Ihren Kopf brauche ich nicht als Dekoration.“",
     "choices": [
      {
       "text": "Was bedeutet das heute?",
@@ -259,7 +259,7 @@
   ],
   "nodes_add": {
    "fs_schichtwechsel_k3_esther_start": {
-    "text": "„Die Summe stimmt. Die Anzahl nicht, weil jemand einen alten Namen zwischen die neuen gefaltet hat.“ Die Figur wartet auf deine Antwort.",
+    "text": "„Die Summe stimmt. Die Anzahl nicht, weil jemand einen alten Namen zwischen die neuen gefaltet hat.“",
     "choices": [
      {
       "text": "Seit dem Ende der Schicht …",
@@ -358,7 +358,7 @@
   ],
   "nodes_add": {
    "fs_schichtwechsel_k3_pfiff_start": {
-    "text": "„Ich habe heute kein Signal gegeben. Falls du eines gehört hast, war es die Kapelle.“ Die Figur wartet auf deine Antwort.",
+    "text": "„Ich habe heute kein Signal gegeben. Falls du eines gehört hast, war es die Kapelle.“",
     "choices": [
      {
       "text": "Seit dem Ende der Schicht …",

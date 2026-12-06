@@ -491,10 +491,10 @@
     "title": "Die Schlagzeile",
     "kind": "side",
     "case": "side",
-    "summary": "Benji, der Zeitungsjunge, braucht eine Geschichte für die Morgenausgabe. Sonst bekommt er keinen Lohn.",
+    "summary": "Pip, der Zeitungsjunge, braucht eine Geschichte für die Morgenausgabe. Sonst bekommt er keinen Lohn.",
     "steps": [
       {
-        "text": "Gib Benji eine Geschichte (überleg dir, welche)",
+        "text": "Gib Pip eine Geschichte (überleg dir, welche)",
         "done": {
           "requires_flags": [
             "pip_story"

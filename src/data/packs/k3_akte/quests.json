@@ -368,16 +368,33 @@
         }
       },
       {
-        "text": "Mit Pfiff Bilanz ziehen und am letzten Bahnsteig das Urteil wählen.",
+        "text": "Mit Pfiff Bilanz ziehen.",
+        "done": {
+          "requires_n_flags": {
+            "n": 1,
+            "of": [
+              "k3a_bilanz5",
+              "k3a_akt5_done"
+            ]
+          }
+        },
+        "target": {
+          "map": "ds_speisewagen",
+          "id": "k3_pfiff",
+          "label": "Pfiff"
+        }
+      },
+      {
+        "text": "Am letzten Bahnsteig das Urteil wählen.",
         "done": {
           "requires_flags": [
             "k3a_akt5_done"
           ]
         },
         "target": {
-          "map": "ds_speisewagen",
-          "id": "k3_pfiff",
-          "label": "Pfiff"
+          "map": "ds_letzter_bahnsteig",
+          "id": "k3a_urteil_station",
+          "label": "Das Urteil über die offene Schicht"
         }
       }
     ]

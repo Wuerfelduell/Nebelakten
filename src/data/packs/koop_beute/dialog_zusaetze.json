@@ -2053,7 +2053,7 @@
     ],
     "nodes_add": {
       "k3b_formeln": {
-        "text": "Eine fehlende Formel verkaufe ich dir zum alten Preis, wenn auch der Zieltrank fehlt. Dein Partner hat eigene Ansprüche.",
+        "text": "Eine fehlende Formel verkaufe ich dir zum alten Preis, wenn auch der Zieltrank fehlt.",
         "choices": [
           {
             "text": "Pfad der Laterne, Sequenz 9: 30 Schilling.",

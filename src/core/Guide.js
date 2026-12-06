@@ -255,6 +255,17 @@ export function leadTarget(state, lead) {
   return finishTarget(state, { quest: lead.quest, step: lead.text, lead: true }, namedTarget(state.content, lead.target));
 }
 
+/** Kann der Spieler für diesen (optionalen) Schritt gerade irgendwo weiterkommen? Notizbuch zählt, gesperrte Quellen nicht. */
+function optionalUsable(state, done) {
+  const c = state.content;
+  const n = needs(state, done);
+  if (n.notebook) return true;
+  const idx = guideIndex(c);
+  const srcs = [...n.clues.flatMap((id) => idx.clue[id] ?? []), ...n.flags.flatMap((id) => idx.flag[id] ?? []), ...n.items.flatMap((id) => idx.item[id] ?? [])];
+  return srcs.some((s) => state.meets(s.def?.visible_if) && (!s.def?.lock || state.meetsLock(s.def.lock))
+    && (!s.dialogue || !s.node || dialogueGate(state, s.dialogue, s.node).length === 0));
+}
+
 /**
  * Ziel für den nächsten offenen Schritt eines Auftrags.
  * Ergebnis: { quest, step, map, id, name, mapName, district, notebook? } oder null.
@@ -264,7 +275,11 @@ export function questTarget(state, questId) {
   const q = c.quests[questId];
   if (!q || state.quests[questId] !== 'active' || !journalQuestVisible(state, questId)) return null;
   // `skip_if`: ein Schritt (meist optional), der nicht mehr wichtig ist, sobald die Bedingung gilt (z. B. Fall 9 nach Starlings Sturz)
-  const step = (q.steps ?? []).find((s) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)));
+  const open = (q.steps ?? []).filter((s) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)));
+  // Ein optionaler Schritt, dessen Quellen gerade alle gesperrt sind (Rang, unsichtbar, Gesprächsbedingung), soll den
+  // Wegweiser nicht festhalten: dann zeigt er auf den nächsten Schritt (z. B. „Berichte Marlowe“). Spielerbot 06.12.:
+  // Fall 2 zeigte nach dem Kampf in der Krypta auf den verschlossenen Aktenschrank (Ansehen 35) statt auf Marlowe.
+  const step = open.find((s, i) => i === open.length - 1 || !/^Optional/i.test(s.text ?? '') || s.target || optionalUsable(state, s.done));
   if (!step) return null;
   const base = { quest: questId, step: step.text };
   const finish = (src) => finishTarget(state, base, src);
