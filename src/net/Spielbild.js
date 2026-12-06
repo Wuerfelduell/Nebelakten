@@ -1,5 +1,5 @@
 // Das Spiel und seine Kameras bleiben in Spielpixeln. Nur die Kopie für den Encoder wird vergrößert.
-export function spielbild(game, profil = {}) {
+export function spielbild(game, profil = {}, kampfAktiv = () => false) {
   const quelle = game.canvas;
   const normal = () => ({ stream: quelle.captureStream(30), stop() {} });
   if (!game.events?.on || !globalThis.document?.createElement) return normal();
@@ -21,24 +21,49 @@ export function spielbild(game, profil = {}) {
   // Nach dem Verbinden dürfen die ersten Referenzbilder verfeinert werden. Danach schläft ein Standbild.
   let anlaufBis = performance.now() + 1800, letzteAusgabe = -Infinity;
   let vorher;
-  let letzteKopie = -Infinity;
+  let naechsteKopie = -Infinity, eingabeBis = -Infinity;
   let beginn = performance.now();
   let frames = 0, langsam = 0, verkleinern = false;
   let bildrate = 60;
+  let sender, weltspur, weltBewegt = false, direkt = false, wechselt = false;
+  async function spurWechseln(welt) {
+    wechselt = true;
+    try {
+      if (welt && !weltspur) {
+        weltspur = quelle.captureStream(60).getVideoTracks()[0];
+        weltspur.contentHint = spur.contentHint;
+      }
+      await sender.replaceTrack(welt ? weltspur : spur);
+      if (!welt) { weltspur?.stop(); weltspur = null; }
+    } catch { sender = null; /* Die bisherige Aufnahmespur läuft weiter. */ }
+    finally { wechselt = false; }
+  }
   function zeichnen() {
     const jetzt = performance.now();
+    const kampf = kampfAktiv();
+    if (kampf) weltBewegt = false;
+    const nativ = direkt && weltBewegt && !kampf;
+    if (sender && !wechselt && (sender.track === weltspur) !== nativ) spurWechseln(nativ);
+    if (nativ && weltspur && sender?.track === weltspur) return;
     frames++;
     if (jetzt - beginn >= 2000) {
       langsam = frames * 1000 / (jetzt - beginn) < 50 ? langsam + 1 : 0;
       if (faktor > 1 && langsam >= 2 && !profil.fest) verkleinern = true;
       frames = 0; beginn = jetzt;
     }
-    if (jetzt - letzteKopie < 1000 / bildrate - 1) return;
-    letzteKopie = jetzt;
-    lesen.drawImage(quelle, 0, 0);
-    const bild = new Uint32Array(lesen.getImageData(0, 0, stufe.width, stufe.height).data.buffer);
+    if (jetzt + 1 < naechsteKopie) return;
+    const schritt = 1000 / bildrate;
+    naechsteKopie = Math.max(naechsteKopie + schritt, jetzt + 1);
+    // Jede Kampfuhr und die unmittelbare Antwort auf eine Taste direkt nach postrender kopieren.
+    // Das synchrone Zurücklesen aller Pixel ist nur zur Erkennung von Standbildern nötig.
+    const bewegt = kampf || jetzt <= eingabeBis;
+    let bild;
+    if (!bewegt) {
+      lesen.drawImage(quelle, 0, 0);
+      bild = new Uint32Array(lesen.getImageData(0, 0, stufe.width, stufe.height).data.buffer);
+    }
     let neu = true;
-    if (vorher) {
+    if (bild && vorher) {
       let i = 0;
       while (i < bild.length && bild[i] === vorher[i]) i++;
       neu = i !== bild.length;
@@ -55,20 +80,23 @@ export function spielbild(game, profil = {}) {
     vorher = bild;
     letzteAusgabe = jetzt;
     malen.imageSmoothingEnabled = false;
-    malen.drawImage(stufe, 0, 0, ziel.width, ziel.height);
+    malen.drawImage(bewegt ? quelle : stufe, 0, 0, ziel.width, ziel.height);
     if (profil.takt !== 30) spur.requestFrame();
   }
   game.events.on('postrender', zeichnen);
   return {
     stream,
-    netztakt(relay, bitProSekunde) {
-      if (!relay) { bildrate = 60; return; }
-      bildrate = Math.min(30, bildrate);
-      if (bitProSekunde > 950000) bildrate = Math.max(8, Math.floor(bildrate * 800000 / bitProSekunde));
-      else if (bitProSekunde < 650000) bildrate = Math.min(30, bildrate + 2);
+    verbinden(rtpSender) { if (rtpSender?.replaceTrack && !profil.fest) sender = rtpSender; },
+    netztakt(relay) { direkt = !relay; bildrate = relay ? 30 : 60; },
+    eingabe() {
+      // In der bewegten Welt übernimmt Chromium das Spiel-Canvas unmittelbar. Am
+      // Szenenwechsel bekommt der Kampf wieder seine geschärfte, synchronisierte Spur.
+      if (!kampfAktiv()) weltBewegt = true;
+      eingabeBis = performance.now() + 180;
+      naechsteKopie = -Infinity;
     },
     auffrischen() { vorher = null; anlaufBis = performance.now() + 1800; },
-    stop() { game.events.off('postrender', zeichnen); },
+    stop() { game.events.off('postrender', zeichnen); weltspur?.stop(); },
   };
 }
 
@@ -87,25 +115,31 @@ export function bevorzugeCodec(transceiver, name) {
 export const RELAY_BITRATE = 400000;
 
 /** Auf Wegwechsel sofort reagieren. Ohne beobachtbaren ICE-Transport gilt dauerhaft das TURN-Budget. */
-export function videoBudget(sender, nurRelay = false) {
+export function videoBudget(sender, nurRelay = false, profil = {}) {
   const ice = sender?.transport?.iceTransport;
   let aktiv = true, schreibt = false, liest = false;
-  let angewandt = '', ziel = RELAY_BITRATE, pausiert = false;
-  let statsRelay = false, zuletzt = null, guthaben = 60000;
+  let angewandt = '', direkt = false, stufe = 0;
+  let statsRelay = false, zuletzt = null, sparsamSeit = 0, mittel = 0;
+  const raten = [RELAY_BITRATE, 260000, 160000, 100000];
+  const skalen = [2, 2.5, 3, 4];
 
   async function anwenden() {
     if (schreibt || !aktiv || !sender) return;
     schreibt = true;
     try {
       while (aktiv) {
-        const rate = ziel, senden = !pausiert;
-        const stand = rate + '/' + senden;
+        const rate = direkt ? 4000000 : raten[stufe];
+        const stand = String(rate);
         if (angewandt === stand) break;
         const p = sender.getParameters();
         if (!p.encodings?.[0]) break;
         p.encodings[0].maxBitrate = rate;
-        p.encodings[0].maxFramerate = rate === RELAY_BITRATE ? 30 : 60;
-        p.encodings[0].active = senden;
+        p.encodings[0].maxFramerate = direkt ? 60 : 30;
+        p.encodings[0].scaleResolutionDownBy = direkt ? 1 : skalen[stufe];
+        p.degradationPreference = profil.anpassung ?? (direkt ? 'balanced' : 'maintain-framerate');
+        try {
+          if (sender.track) sender.track.contentHint = profil.hinweis ?? (direkt ? 'detail' : 'motion');
+        } catch { /* Auch ohne Bildhinweis gilt das Bitratenlimit. */ }
         await sender.setParameters(p);
         angewandt = stand;
       }
@@ -116,19 +150,18 @@ export function videoBudget(sender, nurRelay = false) {
   function pruefen(relay) {
     if (typeof relay === 'boolean') statsRelay = relay;
     const paar = ice?.getSelectedCandidatePair?.();
-    const direkt = !nurRelay && !statsRelay && ice?.addEventListener && paar?.local?.type && paar?.remote?.type &&
+    direkt = !nurRelay && !statsRelay && ice?.addEventListener && paar?.local?.type && paar?.remote?.type &&
       paar.local.type !== 'relay' && paar.remote.type !== 'relay';
-    ziel = direkt ? 4000000 : RELAY_BITRATE;
-    if (direkt) { pausiert = false; zuletzt = null; guthaben = 60000; }
+    if (direkt) { stufe = 0; zuletzt = null; sparsamSeit = 0; mittel = 0; }
     return anwenden();
   }
 
   async function verbrauchPruefen() {
-    if (!aktiv || liest || ziel !== RELAY_BITRATE || !sender?.getStats) return;
+    if (!aktiv || liest || direkt || !sender?.getStats) return;
     liest = true;
     try {
       const rep = await sender.getStats();
-      if (!aktiv || ziel !== RELAY_BITRATE) return;
+      if (!aktiv || direkt) return;
       let bytes = 0, zeit = 0;
       rep.forEach(r => {
         if (r.type !== 'outbound-rtp' || r.kind !== 'video') return;
@@ -137,10 +170,14 @@ export function videoBudget(sender, nurRelay = false) {
       });
       if (!zeit) return;
       if (zuletzt && zeit > zuletzt.zeit && bytes >= zuletzt.bytes) {
-        // 0,88 Mbit/s Nutzdaten lassen Spielraum für Wiederholungen zwischen zwei Abfragen.
-        guthaben = Math.min(60000, guthaben + (zeit - zuletzt.zeit) * 110 - (bytes - zuletzt.bytes));
-        if (guthaben < 0) pausiert = true;
-        else if (guthaben >= 50000) pausiert = false;
+        // RTP-Bytes enthalten Wiederholungen. Bei Spitzen weniger Pixel codieren und
+        // erst nach mehreren ruhigen Sekunden wieder mehr Bandbreite freigeben.
+        const dauer = zeit - zuletzt.zeit;
+        const verbrauch = (bytes - zuletzt.bytes) * 8000 / dauer;
+        mittel += (verbrauch - mittel) * (1 - Math.exp(-dauer / 1800));
+        sparsamSeit = mittel < 600000 ? sparsamSeit + dauer : 0;
+        if (mittel > 950000) stufe = Math.min(raten.length - 1, stufe + 1);
+        else if (sparsamSeit >= 16000 && stufe > 0) { stufe--; sparsamSeit = 0; }
         await anwenden();
       }
       zuletzt = { bytes, zeit };
