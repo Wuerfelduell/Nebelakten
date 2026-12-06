@@ -42,3 +42,9 @@ test('Trank-Erklärung nur einmal und nur in neuen Spielen', () => {
   t.flags.add(HUD_TOUR_FLAG);
   assert.equal(trankTourFaellig(t), false, 'ohne Trank');
 });
+
+test('Allein am Gamepad: Geistsicht und Tippleiste nennen den Knopf (Neue-Spieler-Prüfung 06.12.)', async () => {
+  const { TOUR_SCHRITTE: S } = await import('../src/ui/IntroTour.js');
+  assert.deepEqual(S.find((s) => s.id === 'geistsicht').pad, ['Am Gamepad:', 'B']);
+  assert.deepEqual(S.find((s) => s.id === 'tipps').pad, ['Notizbuch am Gamepad:', 'Y']);
+});

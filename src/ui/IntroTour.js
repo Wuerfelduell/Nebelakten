@@ -16,9 +16,9 @@ export const TOUR_SCHRITTE = [
   { id: 'leben', sel: ['.p1hp'], p2: ['.p2hp'], titel: 'Leben', text: 'Deine Lebensleiste. Fällt sie im Kampf auf null, ist der Kampf verloren. Verbände und Ruhe füllen sie wieder auf.' },
   { id: 'ansehen', sel: ['.p1hon'], titel: 'Ansehen bei der Polizei', text: 'Dein Ansehen bei der Polizei. Gelöste Fälle füllen die Leiste, und jeder neue Rang öffnet dir mehr Akten und Türen.' },
   { id: 'nerven', sel: ['.p1nv'], p2: ['.p2nv'], titel: 'Nerven', text: 'Deine Nerven. Geistsicht und Fertigkeiten zehren daran, ein einfacher Angriff im Kampf und Ruhe geben sie zurück.' },
-  { id: 'geistsicht', sel: ['[data-hud="vision"]'], titel: 'Geistsicht', text: 'Mit Q oder diesem Knopf schaltest du die Geistsicht an und aus. Sie zeigt Spuren und Siegel, die sonst niemand sieht, kostet aber Nerven.', koop: 'Spieler 2: Ziffernblock 0 oder Gamepad B.' },
+  { id: 'geistsicht', sel: ['[data-hud="vision"]'], titel: 'Geistsicht', text: 'Mit Q oder diesem Knopf schaltest du die Geistsicht an und aus. Sie zeigt Spuren und Siegel, die sonst niemand sieht, kostet aber Nerven.', koop: 'Spieler 2: Ziffernblock 0 oder Gamepad B.', pad: ['Am Gamepad:', 'B'] },
   { id: 'geld', sel: ['.money'], titel: 'Geld', text: 'Dein Geld in Schilling. Damit kaufst du Heilmittel und Ausrüstung, zum Beispiel auf dem Nachtmarkt.' },
-  { id: 'tipps', sel: ['.goal'], titel: 'Tippleiste', text: 'Hier steht immer dein nächster Schritt. Ein Klick darauf oder J öffnet das Notizbuch mit allen Aufträgen.' },
+  { id: 'tipps', sel: ['.goal'], titel: 'Tippleiste', text: 'Hier steht immer dein nächster Schritt. Ein Klick darauf oder J öffnet das Notizbuch mit allen Aufträgen.', pad: ['Notizbuch am Gamepad:', 'Y'] },
 ];
 
 /** Nach dem ersten Trank (Seb 2026-12-04): Verdauung, Unruhe und die Fähigkeiten-Leiste, einmal je Spielstand. */
@@ -124,7 +124,9 @@ function zeigeSchritt(ui) {
   const ziele = s.marlowe ? marloweRect(ui) : hudRects(ui, s);
   const koop = ui.state?.hasP2?.();
   const kopf = esc(s.titel ?? '');
-  const zusatz = koop && s.koop ? `<p class="it-koop">${esc(s.koop)}</p>` : '';
+  // Neue-Spieler-Prüfung 06.12.: Allein am Gamepad stand nur „Q“ bzw. „J“ da
+  const zusatz = koop && s.koop ? `<p class="it-koop">${esc(s.koop)}</p>`
+    : s.pad ? `<p class="it-koop pad-only"><span>${esc(s.pad[0])}</span> <span class="key" data-pad="${s.pad[1]}">${s.pad[1]}</span></p>` : '';
   const ende = letzter && t.extra ? t.extra : '';
   const nr = s.marlowe ? '' : `<small class="it-nr">${t.i - t.nText + 1}/${t.nSpot}</small>`;
   const el = ui.open('introtour', `<h3>${kopf}${nr}</h3><div class="text">${paragraphs(s.text)}</div>${zusatz}${ende}${knoepfe(letzter)}`, `message intro-karte${s.marlowe ? ' it-marlowe' : ''}`);
