@@ -27,7 +27,7 @@ import { nachladenAn, startHintergrund, nachladeInfo } from './world/Nachladen.j
 import { registerServiceWorker, swBereit } from './core/ServiceWorker.js';
 import { skipTraining } from './core/Lehrstunde.js';
 import { einstiegAusUrl, einstiegWahl, einstiegVariante, einstiegSetzen } from './core/Einstieg.js';
-import { OnlineHost, OnlineGuest } from './net/Online.js';
+import { OnlineHost, OnlineGuest, leseRueckkehr } from './net/Online.js';
 import { cleanRoomCode, validRoomCode } from './net/keys.js';
 import { createSaves, speichereWeltstand } from './core/Spielstaende.js';
 import { grabThumb } from './core/Vorschaubild.js';
@@ -547,7 +547,7 @@ if (typeof RTCPeerConnection !== 'undefined' && typeof HTMLCanvasElement !== 'un
     makeHost: (onStatus) => new OnlineHost({ game, ui, state, music }, onStatus),
     makeGuest: (onStatus) => new OnlineGuest({ game, ui, music, frame }, onStatus),
   };
-  window.addEventListener('beforeunload', () => { ui.netHost?.close(); ui.netGuestConn?.leave(); });
+  window.addEventListener('beforeunload', () => { ui.netHost?.close(); ui.netGuestConn?.leave({ reload: true }); });
 }
 // --- Freunde & Koop-Einladungen (src/net/Freunde.js, Logik src/core/Freunde.js, Ansicht src/ui/FreundeUi.js) -----
 // Nur mit Konto. Angemeldet meldet das Spiel alle 30 s ein Lebenszeichen (online + was man gerade tut) und holt dabei
@@ -658,7 +658,12 @@ fit();
 
 ui.cloud = cloud;
 const switchFriendAccount = Freunde.bindFriendAccount(ui, makeFriends);
-ui.showTitle();
+// Gast hat die Seite eben neu geladen (F5, Absturz-Neustart): Code steht schon drin, ein Klick bringt ihn zurück in den Raum
+const rueckkehr = ui.net ? leseRueckkehr() : null;
+if (rueckkehr?.weg && Date.now() - rueckkehr.weg < 70000) {
+  ui.netCode = rueckkehr.code;
+  ui.showTitle('join', { focus: 'netjoin', notice: 'Du warst eben noch in diesem Raum. Beitreten bringt dich zurück auf deinen Platz.' });
+} else ui.showTitle();
 // Gespeicherte Anmeldung wiederherstellen und gleich abgleichen (läuft, während der Ladebildschirm noch Bilder lädt)
 Cloud.initCloud().then((u) => {
   if (Cloud.inRecovery()) ui.titleView = 'konto'; // über „Passwort vergessen“-Link zurück: gleich das Feld fürs neue Passwort

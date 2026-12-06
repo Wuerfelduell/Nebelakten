@@ -983,8 +983,8 @@ async function inviteFriend(ui, btn) {
 const GUEST_LABEL = {
   joining: 'Suche den Raum …',
   connecting: 'Verbinde …',
-  notfound: 'Kein offener Raum mit diesem Code gefunden.',
-  full: 'In diesem Raum spielt schon jemand mit.',
+  notfound: 'Kein offener Raum mit diesem Code gefunden. Prüfe den Code: Der Host muss im Spiel sein und den Raum offen haben. Wer den Raum verlassen hat, braucht den neuen Code vom Host.',
+  full: 'In diesem Raum spielt schon jemand mit. Bitte den Host, den Raum zu schließen und neu zu öffnen.',
   ended: 'Die Verbindung wurde beendet.',
 };
 
