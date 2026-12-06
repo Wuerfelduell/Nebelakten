@@ -175,7 +175,7 @@ function schaffnerKampf() {
       { name: 'Nachzahlung', action: 'heal', value: 300, text: 'Er bucht nach: +300 Leben.' }, schlag('Letzter Pfiff', 35, [1800], { nerves: 10 })] },
     on_win: {}, lose_money: 0,
     win_text: 'Der Schaffner sinkt auf die Knie und locht die Fahrkarten. „Wer noch steht, hat Gewicht genug. Wer am Boden liegt, ist zu leicht für die Fahrt.“',
-    lose_text: 'Der Schaffner tippt dir mit der Zange gegen die Brust, fast freundlich. „Zu leicht. Komm wieder, wenn du ein Halbgott bist.“ Du wachst auf dem Bahnsteig auf, der Zug wartet immer noch.',
+    lose_text: 'Der Schaffner tippt dir mit der Zange gegen die Brust, fast freundlich. „Zu leicht. Komm wieder, wenn du mehr wiegst.“ Du wachst auf dem Bahnsteig auf, der Zug wartet immer noch.',
   };
 }
 

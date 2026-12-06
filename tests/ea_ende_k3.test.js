@@ -222,6 +222,13 @@ test('Englisch: Karte, Szene des Siegers und alle Begrüßungen sind übersetzt'
       assert.ok(en && en !== absatz, `ohne Übersetzung: ${absatz.slice(0, 70)}`);
     }
     assert.match(lookup(absaetze(bahnsteig.texte[0].text)[1]), /smashed my likeness/);
+    // Prüfung K4-Einstieg 06.12.: Die Kampfende-Zeile (UiKampf.combatOver) stand halb deutsch da („Sieg! Lucius Starling ist defeated.“)
+    assert.equal(lookup(`Sieg! ${g.name} ist besiegt.`), 'Victory! Lucius Starling, Sequence 3 is defeated.');
+    assert.equal(lookup(`Sieg! ${E.auf_schaffner.name} ist besiegt.`), "Victory! The Old One's Conductor is defeated.");
+    assert.equal(lookup('Ohnmacht! Deine Beine geben nach.'), 'Fainted! Your legs give way.');
+    assert.equal(lookup(`Entkommen! ${E.auf_schaffner.name} entzieht sich.`), "Escaped! The Old One's Conductor slips away.");
+    assert.equal(lookup(`Verschont! ${E[DS_STARLING].name} lebt und schweigt.`), 'Spared! Lucius Starling lives and keeps silent.');
+    assert.equal(lookup('Sieg! Die ganze Gruppe ist besiegt.'), 'Victory! The whole group is defeated.');
   } finally {
     setLang('de');
   }
