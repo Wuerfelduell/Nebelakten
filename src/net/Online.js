@@ -268,7 +268,7 @@ export class OnlineHost {
       this.building = false;
       const pc = createPeer(servers);
       this.pc = pc;
-      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive());
+      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive?.());
       const stream = this.bild.stream;
       this.capture = stream;
       const track = stream.getVideoTracks()[0];
@@ -283,7 +283,9 @@ export class OnlineHost {
         this.sender = transceiver?.sender ?? pc.addTrack(track, stream);
       }
       // Ton: Effekte (Phaser) und Notenmusik laufen beim Host über eigene Audio-Ausgänge mit zum Gast
-      for (const t of this.audioTracks()) pc.addTrack(t, stream);
+      // Musik und Effekte laufen beim Gast in eigenen Audioelementen. Das interaktive
+      // Video kann sein nächstes Bild unabhängig von deren Wiedergabepuffer zeigen.
+      for (const t of this.audioTracks()) pc.addTrack(t, new MediaStream([t]));
       const dc = pc.createDataChannel('koop', { ordered: true });
       this.dc = dc;
       this.send = wireChannel(dc, (msg) => { if (this.pc === pc) this.onGuestMsg(msg); }, {
