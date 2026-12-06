@@ -5,7 +5,7 @@ Ehrliche Bestandsaufnahme als Grundlage für den Early-Access-Text
 („Was ist drin / was kommt noch“). Quelle sind Code, Daten und Merge-Historie, nicht Wunschdenken.
 
 **Rahmen für Early Access (Seb, 02.12., ersetzt „Varrowmouth ist das EA-Ende“ vom 30.11.):** Der Early-Access-Inhalt
-umfasst K1 bis K3 und endet mit dem Starling-Kampf am Endbahnhof von Dunscar (Ende K3, rund 20 Spielstunden). K4 bis K7
+umfasst K1 bis K3 und endet mit dem Starling-Kampf am Endbahnhof von Dunscar (Ende K3, je nach Spielweise rund 12 bis 20 Spielstunden). K4 bis K7
 sind gebaut und durchspielbar, gehören aber nicht zum Umfang beim Start und sind kein Launch-Blocker. Sequenz 0 kommt
 nach dem Launch auf die Roadmap. Geplanter EA-Start Mitte Januar 2027.
 
@@ -119,7 +119,7 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 |---|---|---|
 | Drei Plätze, Autospeichern sichtbar, geprüftes Schreiben, Warnung beim Schließen | ✅ | |
 | Sicherungen, alte Stände aus 4 Versionen ladbar (Datei-Export/-Import am 01.12. entfernt, #869) | ✅ | Vor dem Playtest abgesichert (#766), Laden unvollständiger Stände gehärtet (#835/#856/#865). Speichertest-Bot jede Nacht. |
-| Konto und Cloud-Speicher (Supabase) | 🟡 | Gebaut; Mailversand im Gratis-Tarif begrenzt. Für Steam ohnehin anders gedacht (Steam Cloud). |
+| Konto und Cloud-Speicher (Supabase) | 🟡 | Gebaut; Mailversand im Gratis-Tarif begrenzt. Auf Steam laufen Spielstände über Steam Cloud. Einziger Weg, Browser-Stände in die Steam-Fassung mitzunehmen (im Browser abgleichen, in der Exe mit demselben Konto anmelden), in der Exe noch nicht ausprobiert; Erfolge wandern nicht mit (`desktop/README.md`). |
 
 ## 9. Sprache, Klang, Grafik
 
@@ -158,15 +158,16 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 
 ## Kandidaten für „Was kommt noch“ (EA-Roadmap)
 
+- **Kapitel 4 bis 7** (Calderwick bis Varrowmouth) und damit Sequenz 4 bis 1, während des Early Access.
 - **Seq 0:** der Weg zum Thron über drei Reste von Königen der Engel und das Ritual unter dem Fels (fest nach dem Launch).
 - Feinschliff des späten Spiels nach Tester-Zahlen (Kampfprotokoll).
 - Eigene Grafik für Waage, Moor und Uhr auf der Karte.
-- Steam-Koop über Remote Play Together.
 
 ## Für Store-Texte: was man sagen darf
 
-**Darf man versprechen:** drei Kapitel Hauptgeschichte zum Start (Kettlegate, Wexmoor, Dunscar, rund 20 Stunden, Ende mit dem
-Starling-Kampf), durchgehend spielbar (vom Bot jede Nacht durchgespielt); zehn Pfade von Sequenz 9 bis 1 mit Ritualen und einer Gestalt, die mit jeder hohen Stufe wächst;
+**Darf man versprechen:** drei Kapitel Hauptgeschichte zum Start (Kettlegate, Wexmoor, Dunscar, Ende mit dem
+Starling-Kampf), durchgehend spielbar (vom Bot jede Nacht durchgespielt); zehn Pfade, im Startumfang von Sequenz 9 bis 5
+mit Ritualen (Sequenz 4 in Dunscar mit Glück über eine seltene Formel);
 Ermitteln mit Quellen und Schlussfolgerungen; Rundenkampf mit Timing und vier Schwierigkeitsgraden; lokaler Koop;
 Deutsch und Englisch komplett; Barrierefreiheit-Optionen; 67 Erfolge im Spiel.
 
@@ -177,8 +178,9 @@ auf Steam über die gespiegelten Spielstandsdateien in Steam Cloud, noch nicht m
 **Nicht versprechen:** Sequenz 0 (kommt nach dem Launch, ohne Termin); Steam-Erfolge, Steam Cloud und Remote Play
 Together erst, wenn sie mit der echten App getestet sind (gebaut, aber ungetestet); Steam Deck erst nach dem Hardwaretest
 (Bild und Schrift angepasst, nicht auf dem Gerät geprüft); andere Betriebssysteme als Windows (nur Windows gebaut);
-eine Spielzeit (nicht gemessen).
+eine genaue Spielzeit (nur Schätzung aus Playtests: rund 12 bis 20 Stunden, so auch in den Shoptexten);
+die Gestalt und Sequenz 3 bis 1 als Teil des Startumfangs (kommen mit K4 bis K7).
 
-Die Entwürfe in [docs/steam/](steam/) beruhen noch auf dem Stand vom 30.11. Einige Lücken, die dort genannt werden
-(Endbilder, Rivalen-Gesicht, Logo, Seq-1-Gestalt, Datei-Export), sind inzwischen erledigt bzw. entfernt. Vor dem
-Einstellen in Steam mit dieser Liste abgleichen.
+Die Shoptexte in [docs/steam/](steam/) (DE, EN, Early-Access-Fragen, Feature-Bestand) sind am 06.12. auf den
+Startumfang K1–K3 umgeschrieben. Stellen mit [NACH TEST] bzw. [SEB] (Erfolge, Cloud, Remote Play, Dauer, Preis) vor
+dem Einstellen klären.
