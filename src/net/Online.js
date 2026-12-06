@@ -65,12 +65,6 @@ async function readStats(pc, prev) {
     if (typeof pair.currentRoundTripTime === 'number') out.rtt = pair.currentRoundTripTime * 1000;
   }
   rep.forEach((r) => {
-    if (r.type === 'outbound-rtp' && r.kind === 'video') {
-      out.gesendet = r.bytesSent;
-      out.sendezeit = r.timestamp;
-      const ms = r.timestamp - prev.sendezeit;
-      if (ms > 0) out.videorate = (r.bytesSent - prev.gesendet) * 8000 / ms;
-    }
     if (r.type === 'inbound-rtp' && r.kind === 'video') {
       const lost = r.packetsLost ?? 0;
       const recv = r.packetsReceived ?? 0;
@@ -274,7 +268,7 @@ export class OnlineHost {
       this.building = false;
       const pc = createPeer(servers);
       this.pc = pc;
-      this.bild = spielbild(this.ctx.game, this.bildprofil);
+      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive());
       const stream = this.bild.stream;
       this.capture = stream;
       const track = stream.getVideoTracks()[0];
@@ -356,11 +350,11 @@ export class OnlineHost {
   async onConnected(pc = this.pc) {
     if (!pc || this.pc !== pc || this.status === 'closed' || this.status === 'connected') return;
     const { ui, state } = this.ctx;
-    // Spielbild scharf halten: Auflösung vor Bildrate, genug Bandbreite für Pixelgrafik
+    // Bis zur Auswahl des ICE-Wegs mit dem TURN-Budget und flüssigem Bild beginnen.
     try {
       const p = this.sender?.getParameters();
       if (p) {
-        p.degradationPreference = this.bildprofil?.anpassung ?? 'maintain-resolution';
+        p.degradationPreference = this.bildprofil?.anpassung ?? 'maintain-framerate';
         p.encodings = p.encodings?.length ? p.encodings : [{}];
         p.encodings[0].maxBitrate = RELAY_BITRATE;
         p.encodings[0].maxFramerate = 30;
@@ -380,7 +374,7 @@ export class OnlineHost {
       window.addEventListener('keydown', this.blocker, true);
       window.addEventListener('keyup', this.blocker, true);
     }
-    this.budget = videoBudget(this.sender, pc.getConfiguration?.().iceTransportPolicy === 'relay');
+    this.budget = videoBudget(this.sender, pc.getConfiguration?.().iceTransportPolicy === 'relay', this.bildprofil);
     this.bild?.auffrischen?.();
     this.connectedAt = now();
     this.lastSeen = this.connectedAt;
@@ -414,7 +408,7 @@ export class OnlineHost {
       this.quality.netRtt = st.rtt;
     }
     this.budget?.pruefen(st.relay);
-    this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay', st.videorate);
+    this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay');
     if (pc === this.pc) this.onStatus('quality', this.quality);
   }
 
@@ -521,6 +515,7 @@ export class OnlineHost {
     }
     if (scope !== this.inputScope() || this.rawDown.has(code)) return;
     this.rawDown.add(code);
+    this.bild?.eingabe?.();
     const ctx = this.context();
     if (this.privateHostMenu()) return;
     const command = ctx.place === 'menu' && menuPadCommand(code);

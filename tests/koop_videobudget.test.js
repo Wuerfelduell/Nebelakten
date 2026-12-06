@@ -83,14 +83,20 @@ test('Ein ruhendes Bild behält bei langsamen Renderdurchläufen bis zur nächst
   bild.stop();
 });
 
-test('Übermäßige Video-RTP-Bytes pausieren nur die Video-Kodierung bis neues Kontingent verfügbar ist', async t => {
+test('Übermäßige Video-RTP-Bytes senken Bitrate und Auflösung bei laufendem Kampfvideo', async t => {
   let abfragen;
   t.mock.method(globalThis, 'setInterval', fn => { abfragen = fn; return null; });
   let bytes = 100000, zeit = 1000;
   const zustaende = [];
   const sender = {
     getParameters: () => ({ encodings: [{}] }),
-    async setParameters(p) { zustaende.push(p.encodings[0].active); },
+    async setParameters(p) {
+      const e = p.encodings[0];
+      assert.notEqual(e.active, false);
+      assert.equal(e.maxFramerate, 30);
+      assert.equal(p.degradationPreference, 'maintain-framerate');
+      zustaende.push([e.maxBitrate, e.scaleResolutionDownBy]);
+    },
     async getStats() { return [{ type: 'outbound-rtp', kind: 'video', bytesSent: bytes, timestamp: zeit }]; },
   };
   const budget = videoBudget(sender, true);
@@ -98,12 +104,12 @@ test('Übermäßige Video-RTP-Bytes pausieren nur die Video-Kodierung bis neues 
   bytes += 180000;
   zeit += 400;
   await abfragen();
-  assert.deepEqual(zustaende, [true, false]);
+  assert.deepEqual(zustaende, [[RELAY_BITRATE, 1], [260000, 1.5]]);
   zeit += 400;
   await abfragen();
-  assert.deepEqual(zustaende, [true, false]);
-  zeit += 1200;
+  assert.equal(zustaende.length, 2);
+  zeit += 8000;
   await abfragen();
-  assert.deepEqual(zustaende, [true, false, true]);
+  assert.deepEqual(zustaende.at(-1), [RELAY_BITRATE, 1]);
   budget.stop();
 });
