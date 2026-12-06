@@ -308,7 +308,7 @@ function compose(s) {
   m = s.match(/^([\s\S]*?\S) ([(\[])([^()[\]]+)([)\]])([.:]?)$/); // Klammer hinten
   if (m) { const a = part(m[1]); const b = a == null ? null : part(m[3]); if (b != null) return `${a} ${m[2]}${b}${m[4]}${m[5]}`; }
   // Sätze: „<bekannter Satz>. <bekannter Satz>.“ (z. B. Hinweistext + feste Schlusszeile)
-  const cuts = [...s.matchAll(/[.!?…“](\s+)(?=[A-ZÄÖÜ„])/g)].slice(0, 12);
+  const cuts = [...s.matchAll(/[.!?…“](\s+)(?=[A-ZÄÖÜ„+−\-\d]|[a-zäöü])/g)].slice(0, 24);
   for (const c of cuts) {
     const i = c.index + 1;
     const a = part(s.slice(0, i));
@@ -332,7 +332,7 @@ function missingPart(s, d = 0) {
   if (d > 8) return s;
   const m = s.match(/^[^\p{L}\p{N}„“"(\[]+([\p{L}\p{N}„“"(\[][\s\S]*)$/u);
   if (m) return missingPart(m[1], d + 1);
-  for (const c of [...s.matchAll(/[.!?…“](\s+)(?=[A-ZÄÖÜ„])/g)].slice(0, 12)) {
+  for (const c of [...s.matchAll(/[.!?…“](\s+)(?=[A-ZÄÖÜ„+−\-\d]|[a-zäöü])/g)].slice(0, 24)) {
     const a = s.slice(0, c.index + 1);
     const b = s.slice(c.index + 1 + c[1].length);
     if (part(a) != null && part(b) == null) return missingPart(b, d + 1);
