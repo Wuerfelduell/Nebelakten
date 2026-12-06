@@ -236,6 +236,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const zaehlerStart = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
     let beobachtet = 0, compositor = 0, arbeitMs = 0;
+    const quellAlter = [], akutAlter = [], gesamtAlter = [];
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [], icePings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
       await guest.evaluate(beobachteVideo, { art, mitte, kopieren: !!bildordner });
@@ -264,10 +265,17 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         const g = window.__nebel.ui.netGuestConn;
         if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
         const spur = window.__botSpur;
+        const quellAlter = spur.filter(f => Number.isFinite(f.aufnahme)).map(f => f.anzeige - f.aufnahme);
+        const empfaenger = g.pc.getReceivers().find(r => r.track?.kind === 'video');
+        const pufferWunsch = empfaenger?.jitterBufferTarget ?? 1000 * empfaenger?.playoutDelayHint;
         const compositor = spur.length ? spur.at(-1).presentedFrames - spur[0].presentedFrames + 1 : 0;
-        return { beobachtet: spur.length, compositor, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
+        return { quellAlter, pufferWunsch, beobachtet: spur.length, compositor, arbeitMs: spur.reduce((n, f) => n + (f.arbeit ?? 0), 0),
           bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
+      if (q.pufferWunsch !== Number(process.env.NET_TEST_PUFFER)) throw Error('Empfängerpuffer unerwartet: ' + q.pufferWunsch);
+      quellAlter.push(...q.quellAlter);
+      if (gedrueckt && Number.isFinite(eingang?.rtpAlter)) gesamtAlter.push(eingang.rtpAlter);
+      if (gedrueckt && Number.isFinite(q.bild?.tastenAlter)) akutAlter.push(q.bild.tastenAlter);
       beobachtet += q.beobachtet; compositor += q.compositor; arbeitMs += q.arbeitMs;
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
@@ -301,6 +309,9 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     const video = { hostFps: fps(0, 'hostFrames'), kodiertFps: fps(0, 'framesEncoded'), gastFps: fps(1, 'framesDecoded'),
       beobachtet, compositor, pixelarbeitMs: arbeitMs / beobachtet,
       pli: ende[1].pliCount - zaehlerStart[1].pliCount, nack: ende[1].nackCount - zaehlerStart[1].nackCount };
+    const ms = (feld) => 1000 * (ende[1][feld] - zaehlerStart[1][feld]) / (ende[1].jitterBufferEmittedCount - zaehlerStart[1].jitterBufferEmittedCount);
+    const median = v => v.sort((a,b) => a-b)[Math.floor(v.length/2)];
+    console.log('Puffer-Ergebnis', JSON.stringify({vorher, ziel: Number(process.env.NET_TEST_PUFFER), real: ms('jitterBufferDelay'), internZiel: ms('jitterBufferTargetDelay'), min: ms('jitterBufferMinimumDelay'), bildAnzeigeMedian: median(quellAlter), gesamtHostMedian: median(gesamtAlter), gesamtGastMedian: median(akutAlter)}));
     console.log('Kampfbot-Ergebnis', JSON.stringify({ relay, rtt, vorher, proben, gepresst, erfolge, ping, iceRtt, pakete, video }));
     if ((!relay && !(ping >= 35 && ping <= 55)) || (!vorher && Object.values(erfolge).some(n => n / proben < .9))) process.exitCode = 1;
   }
