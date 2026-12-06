@@ -98,6 +98,12 @@ export async function openSignal(code, onMsg) {
 }
 
 function openLocal(code, onMsg) {
+  if (typeof window.__lokalesSignal === 'function') {
+    let auf = true;
+    const empfangen = e => { if (auf && e.detail.code === code) return onMsg(e.detail.m); };
+    window.addEventListener('pruef-lokalsignal', empfangen);
+    return { send: m => { if (auf) window.__lokalesSignal(code,m).catch(()=>{}); }, alive:()=>auf, close:()=>{auf=false;window.removeEventListener('pruef-lokalsignal',empfangen);} };
+  }
   const bc = new BroadcastChannel(`${CHANNEL_PREFIX}${code}`);
   let open = true;
   bc.onmessage = (e) => { if (open) Promise.resolve().then(() => { if (open) return onMsg(e.data); }).catch(() => {}); };

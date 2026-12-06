@@ -20,7 +20,16 @@ const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1'
 if (base.searchParams.get('netlocal') !== '1') throw Error('Die Messprobe braucht ?netlocal=1');
 const proxyPort = Number(process.env.NET_PROXY_PORT) || (bot || kalibrieren ? 3489 : 3479);
 const proxy = relay && startProxy({ listen: proxyPort, target: 3478, delay: 25, jitter: 8, loss: 3 });
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
+const startBrowser = () => chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
+const browser = await startBrowser();
+const zwei = process.env.NET_ZWEI_BROWSER === '1';
+const gastBrowser = zwei ? await startBrowser() : browser;
+const pid = async b => {
+  const dbg = await b.newBrowserCDPSession();
+  try { return (await dbg.send('SystemInfo.getProcessInfo')).processInfo.find(p => p.type === 'browser')?.id; }
+  finally { await dbg.detach(); }
+};
+console.log('Browserprozesse', JSON.stringify({ host: await pid(browser), gast: await pid(gastBrowser), zwei }));
 const quantil = (a, q) => [...a].sort((a, b) => a - b)[Math.ceil(a.length * q) - 1];
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : n === Infinity ? '∞' : '–';
 
@@ -254,9 +263,11 @@ async function sichtbareTaste(host, guest) {
 
 async function versuch(kampf, vorher = false) {
   if (bot && relay) proxy.set({ delay: 0, jitter: 0, loss: 0 }); // Jede Messgruppe startet eine frische Verbindung.
-  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
+  const optionen = { serviceWorkers: 'block', viewport: { width: 960, height: 540 } };
+  const ctx = await browser.newContext(optionen);
+  const gastCtx = zwei ? await gastBrowser.newContext(optionen) : ctx;
   try {
-    await ctx.addInitScript(({ relay, proxyPort, kalibrieren }) => {
+    for (const kontext of new Set([ctx,gastCtx])) await kontext.addInitScript(({ relay, proxyPort, kalibrieren }) => {
       window.addEventListener('keydown', e => {
         if (e.code !== 'KeyD' && e.code !== 'PadDown') return;
         window.__startTaste = performance.now();
@@ -272,7 +283,13 @@ async function versuch(kampf, vorher = false) {
         localStorage.nebelakten_relay = '1';
       }
     }, { relay, proxyPort, kalibrieren });
-    const host = await ctx.newPage(), guest = await ctx.newPage();
+    const host = await ctx.newPage(), guest = await gastCtx.newPage();
+    if (zwei) for (const [von,nach] of [[host,guest],[guest,host]]) {
+      await von.exposeFunction('__lokalesSignal', async (code,m) => {
+        if (!['join','ice','answer','offer','full','closed','bye'].includes(m?.type)) throw new Error('Unbekannte Nachricht im Prüftreffpunkt');
+        await nach.evaluate(({code,m})=>window.dispatchEvent(new CustomEvent('pruef-lokalsignal',{detail:{code,m}})),{code,m});
+      });
+    }
     if (bot && relay) {
       // Nur der Gast läuft durch den Proxy. So passiert jedes Medien-/Datenpaket ihn genau einmal.
       await host.addInitScript(() => {
@@ -300,7 +317,7 @@ async function versuch(kampf, vorher = false) {
     const bild = !bot && await standbild(host, kampf);
     if (bot && !relay) {
       // Vor dem Anlegen der ICE-Sockets aktivieren. Chromium verzögert beide Richtungen.
-      const cdp = await ctx.newCDPSession(guest);
+      const cdp = await gastCtx.newCDPSession(guest);
       await cdp.send('Network.emulateNetworkConditionsByRule', { offline: false, matchedNetworkConditions: [
         { urlPattern: '', latency: 22.5, downloadThroughput: -1, uploadThroughput: -1 },
       ] });
@@ -379,6 +396,7 @@ async function versuch(kampf, vorher = false) {
       }));
       throw error;
     });
+    console.log('Sichtbarkeit', await host.evaluate(()=>document.visibilityState), await guest.evaluate(()=>document.visibilityState));
     if (bot) return await kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz, zaehler });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
@@ -470,7 +488,7 @@ async function versuch(kampf, vorher = false) {
     }
     const breite = x.breite || y.breite, hoehe = x.hoehe || y.hoehe;
     return [kampf ? 'Kampf' : 'Welt', x.codec, breite && hoehe ? breite + '×' + hoehe : '–', ...[quantil(lat,.5), quantil(lat,.9), y.rtt, ...qual.flat(), rate, rate * .45, (x.hostFrames-a.hostFrames)/sec, (y.framesDecoded-b.framesDecoded)/gs, 1000*(y.jitterBufferDelay-b.jitterBufferDelay)/(y.jitterBufferEmittedCount-b.jitterBufferEmittedCount)].map(fmt), ...(kampf ? [quantil(bytes,.5),Math.max(...bytes),fmt(bytes.length/sec)] : ['–','–','–'])].join(' | ');
-  } finally { await ctx.close(); }
+  } finally { await ctx.close(); if (zwei) await gastCtx.close(); }
 }
 
 try {
@@ -490,4 +508,4 @@ try {
     await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
     console.log(table);
   }
-} finally { await browser.close(); if (proxy) proxy.close(); }
+} finally { await browser.close(); if (zwei) await gastBrowser.close(); if (proxy) proxy.close(); }

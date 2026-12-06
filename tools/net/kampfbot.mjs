@@ -247,6 +247,11 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
         if (art === 'Takt') sc.startQte('attack');
         else sc.enemyTurn();
         const b = sc.qte?.bar;
+        // Beide Browseranordnungen sehen in der Probe dieselbe Folge von 20 Goldpositionen.
+        if (art === 'Takt') {
+          window.__pruefTakt = (window.__pruefTakt ?? 0) + 1;
+          b.zone.center = .55 + .3 * ((window.__pruefTakt * 11) % 20 + .5) / 20;
+        }
         window.__botSoll = performance.timeOrigin + (art === 'Takt' ? b.start + b.dur * b.zone.center : sc.hits[0].impact);
         window.__botStart = performance.timeOrigin + (b?.start ?? 0);
         window.__botDauer = b?.dur;
