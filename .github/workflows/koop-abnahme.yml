@@ -12,8 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Browservergleich direkt 45 ms, probe: '--kampfbot', rtt: '45' }
-          - { name: Browservergleich TURN 250 ms, probe: '--kampfbot --relay', rtt: '250' }
+          - { name: Optische Taktkurve TURN 0 ms, probe: '--kampfbot --relay', rtt: '0' }
+          - { name: Optische Taktkurve TURN 100 ms, probe: '--kampfbot --relay', rtt: '100' }
+          - { name: Optische Taktkurve TURN 250 ms, probe: '--kampfbot --relay', rtt: '250' }
     name: ${{ matrix.name }}
     env:
       NET_CANVAS: '1'
@@ -67,8 +68,8 @@ jobs:
           """+pos)
           p.write_text(s)
           PY
-      - name: Echt gesendete und präsentierte RTP-Frames messen
-        run: node tools/net/bildfps_probe.mjs
+      - name: Optische Taktkurve im temporären Arbeitsbaum prüfen
+        run: node tools/net/bildkurve_probe.mjs
       - name: Spiel und lokales TURN starten
         run: |
           sudo apt-get -qq update
@@ -86,13 +87,7 @@ jobs:
             alt) NET_DIAG=0 NET_ALTGAST=1 NET_GAST_BASE='http://localhost:5199/alt/index.html?netlocal=1' NET_SZENE=Welt node tools/net/koop_latenz.mjs --kurz ;;
             netz) node tools/net/koop_netztest.mjs ;;
             rauch) npm test && npm run build && npm run rauchtest ;;
-            *)
-              ergebnis=0
-              echo 'Vergleich ein Prozess'
-              NET_ZWEI_BROWSER=0 node tools/net/koop_latenz.mjs $PROBE || ergebnis=1
-              echo 'Vergleich zwei Prozesse'
-              NET_ZWEI_BROWSER=1 node tools/net/koop_latenz.mjs $PROBE || ergebnis=1
-              exit "$ergebnis" ;;
+            *) node tools/net/koop_latenz.mjs $PROBE ;;
           esac
       - name: Gastbilder fehlgeschlagener Versuche sichern
         if: always() && contains(matrix.probe, '--kampfbot')
