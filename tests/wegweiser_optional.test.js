@@ -30,3 +30,18 @@ test('Fall 2: mit Rang Ermittler bleibt der optionale Schritt (Archivakte) das Z
   assert.match(t.step, /^Optional/);
   assert.equal(t.id, 'archive_a');
 });
+
+test('Fall 2: Krypta-Tür noch unsichtbar → Wegweiser zeigt auf eine Quelle zur Krypta, nicht auf den Aschewächter', () => {
+  const s = new GameState(content);
+  s.quests.arrival = 'done';
+  s.startQuest('case_02');
+  for (const c of ['open_grave', 'moll_shovel', 'ivy_saw_moll', 'vey_payment', 'anselm_silver', 'hester_diary', 'medallion', 'hymn_sheet', 'music_box']) s.addClue(c);
+  for (const d of ['grave_for_vey', 'lured_by_vey']) s.addConclusion(d);
+  const t = questTarget(s, 'case_02');
+  assert.match(t.step, /Krypta/);
+  assert.equal(t.map, 'ebba');
+  assert.notEqual(t.id, 'warden');
+  assert.match(t.because, /Zugang/);
+  s.addClue('cold_draft');
+  assert.equal(questTarget(s, 'case_02').map, 'crypt', 'mit dem Wissen zeigt er wieder in die Krypta');
+});

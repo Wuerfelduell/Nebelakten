@@ -147,6 +147,7 @@
  "Set „{name}“ angelegt. Fehlt: {text}.": "“{name}” set put on. Missing: {text}.",
  "Im Notizbuch zwei Informationen verknüpfen": "Combine two pieces of information in the notebook",
  "{name} braucht erst: {text}": "{name} first needs: {text}",
+ "Der Zugang zu „{name}“ fehlt noch. Erst herausfinden: {text}": "The way into “{name}” is still missing. First find out: {text}",
  "{name} braucht für den besten Ausgang erst: {text}": "For the best outcome, {name} first needs: {text}",
  "Ich brauche erst: {text}": "I first need: {text}",
  "Ich brauche für den besten Ausgang erst: {text}": "For the best outcome, I first need: {text}",
