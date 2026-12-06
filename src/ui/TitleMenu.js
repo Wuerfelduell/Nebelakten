@@ -3,7 +3,7 @@ import { reglerStil, ziehRegler } from './regler.js';
 import { CREDITS as ABSPANN_CREDITS, ABSPANN_UI } from '../data/abspann.js';
 import { abspannVerfuegbar, standNachEnde } from '../core/Abspann.js';
 import { CHRONIK_UI } from '../data/chronik.js';
-import { getLang, setLang, tr } from '../core/I18n.js';
+import { getLang, setLang } from '../core/I18n.js';
 import { IMPORT_MAX, IMPORT_ZU_GROSS } from '../core/Spielstaende.js';
 import { SAVE_REV } from '../core/GameState.js';
 import { erfolgeSeite } from './ErfolgeUi.js';
@@ -26,7 +26,6 @@ import { openPadKeyboard } from './PadKeyboard.js';
 import { titelStimmung } from '../core/TitelStimmung.js';
 import { titelFxHtml, startTitelFx } from './TitelFx.js';
 import { netErrorText, qualityLevel, qualityText } from '../net/meldungen.js';
-import { netdiagAktiv } from '../net/gastKampfTiming.js';
 import { istFallEinstieg } from '../core/Einstieg.js';
 
 /** Wählbare Menüpunkte: Knöpfe und Textfelder (Gamepad: A öffnet bei Textfeldern die Bildschirmtastatur, MenuPad.js). */
@@ -878,8 +877,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
 function netQualityHtml(q = {}) {
   const t = qualityText(q);
   const lvl = qualityLevel(q);
-  const timing = q.timing && netdiagAktiv() ? ' · ' + esc(tr('Ausgleich {n} ms').replace('{n}', q.hostAusgleich ?? q.timing.ausgleich)) : '';
-  return `<span class="net-dot q-${lvl}" data-no-tr>●</span> <span>Ping</span> <span data-no-tr>${esc(t.ms)}</span> · <span>${esc(t.way)}</span>${t.loss ? ` · <span data-no-tr>${esc(t.loss)}</span> <span>Verlust</span>` : ''}${q.guestHidden ? ' · <span>Spieler 2 hat das Spiel im Hintergrund</span>' : ''}${timing}`;
+  return `<span class="net-dot q-${lvl}" data-no-tr>●</span> <span>Ping</span> <span data-no-tr>${esc(t.ms)}</span> · <span>${esc(t.way)}</span>${t.loss ? ` · <span data-no-tr>${esc(t.loss)}</span> <span>Verlust</span>` : ''}${q.guestHidden ? ' · <span>Spieler 2 hat das Spiel im Hintergrund</span>' : ''}`;
 }
 
 /** Messung kam an: Zeile im offenen Online-Menü auffrischen; bei schwacher Leitung oder Hintergrund einmal Bescheid geben. */

@@ -1,5 +1,5 @@
 // Das Spiel und seine Kameras bleiben in Spielpixeln. Nur die Kopie für den Encoder wird vergrößert.
-export function spielbild(game, profil = {}, kampfAktiv = () => false, gastZeitaufgabe = () => false) {
+export function spielbild(game, profil = {}, kampfAktiv = () => false) {
   const quelle = game.canvas;
   const normal = () => ({ stream: quelle.captureStream(30), stop() {} });
   if (!game.events?.on || !globalThis.document?.createElement) return normal();
@@ -25,33 +25,26 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false, gastZeita
   let beginn = performance.now();
   let frames = 0, langsam = 0, verkleinern = false;
   let bildrate = 60;
-  let sender, nativeSpur, meldeQuellfaktor, weltBewegt = false, kampfNativ = false, direkt = false, wechselt = false;
-  async function spurWechseln(nativ) {
+  let sender, weltspur, weltBewegt = false, direkt = false, wechselt = false;
+  async function spurWechseln(welt) {
     wechselt = true;
     try {
-      if (nativ && !nativeSpur) {
-        nativeSpur = quelle.captureStream(60).getVideoTracks()[0];
-        nativeSpur.contentHint = spur.contentHint;
+      if (welt && !weltspur) {
+        weltspur = quelle.captureStream(60).getVideoTracks()[0];
+        weltspur.contentHint = spur.contentHint;
       }
-      await sender.replaceTrack(nativ ? nativeSpur : spur);
-      if (!nativ) { nativeSpur?.stop(); nativeSpur = null; }
-      meldeQuellfaktor?.(nativ ? faktor : 1);
-    } catch {
-      if (sender.track !== nativeSpur) { nativeSpur?.stop(); nativeSpur = null; }
-      sender = null; // Die bisherige Aufnahmespur läuft weiter.
-    }
+      await sender.replaceTrack(welt ? weltspur : spur);
+      if (!welt) { weltspur?.stop(); weltspur = null; }
+    } catch { sender = null; /* Die bisherige Aufnahmespur läuft weiter. */ }
     finally { wechselt = false; }
   }
   function zeichnen() {
     const jetzt = performance.now();
     const kampf = kampfAktiv();
-    if (kampf) { weltBewegt = false; kampfNativ ||= gastZeitaufgabe(); }
-    else kampfNativ = false;
-    // Ab dem ersten Takt oder Ring von Spieler 2 bleibt dieselbe Spur bis zum
-    // Kampfende aktiv. Zwischen Balken und Runden muss kein Encoder neu anlaufen.
-    const nativ = kampf ? kampfNativ : direkt && weltBewegt;
-    if (sender && !wechselt && (sender.track === nativeSpur) !== nativ) spurWechseln(nativ);
-    if (nativ && nativeSpur && sender?.track === nativeSpur) return;
+    if (kampf) weltBewegt = false;
+    const nativ = direkt && weltBewegt && !kampf;
+    if (sender && !wechselt && (sender.track === weltspur) !== nativ) spurWechseln(nativ);
+    if (nativ && weltspur && sender?.track === weltspur) return;
     frames++;
     if (jetzt - beginn >= 2000) {
       langsam = frames * 1000 / (jetzt - beginn) < 50 ? langsam + 1 : 0;
@@ -93,9 +86,7 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false, gastZeita
   game.events.on('postrender', zeichnen);
   return {
     stream,
-    verbinden(rtpSender, quellfaktor) {
-      if (rtpSender?.replaceTrack && !profil.fest) { sender = rtpSender; meldeQuellfaktor = quellfaktor; }
-    },
+    verbinden(rtpSender) { if (rtpSender?.replaceTrack && !profil.fest) sender = rtpSender; },
     netztakt(relay) { direkt = !relay; bildrate = relay ? 30 : 60; },
     eingabe() {
       // In der bewegten Welt übernimmt Chromium das Spiel-Canvas unmittelbar. Am
@@ -105,7 +96,7 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false, gastZeita
       naechsteKopie = -Infinity;
     },
     auffrischen() { vorher = null; anlaufBis = performance.now() + 1800; },
-    stop() { game.events.off('postrender', zeichnen); nativeSpur?.stop(); },
+    stop() { game.events.off('postrender', zeichnen); weltspur?.stop(); },
   };
 }
 
@@ -127,7 +118,7 @@ export const RELAY_BITRATE = 400000;
 export function videoBudget(sender, nurRelay = false, profil = {}) {
   const ice = sender?.transport?.iceTransport;
   let aktiv = true, schreibt = false, liest = false;
-  let angewandt = '', direkt = false, stufe = 0, quellfaktor = 1;
+  let angewandt = '', direkt = false, stufe = 0;
   let statsRelay = false, zuletzt = null, sparsamSeit = 0, mittel = 0;
   const raten = [RELAY_BITRATE, 260000, 160000, 100000];
   const skalen = [2, 2.5, 3, 4];
@@ -138,16 +129,13 @@ export function videoBudget(sender, nurRelay = false, profil = {}) {
     try {
       while (aktiv) {
         const rate = direkt ? 4000000 : raten[stufe];
-        // Die native Quelle ist um den Kopierfaktor kleiner. Gleiche Auflösung
-        // und gleiche Bytegrenze für beide Aufnahmespuren, auch beim Wegwechsel.
-        const skala = direkt ? 1 : Math.max(1, skalen[stufe] / quellfaktor);
-        const stand = rate + '/' + skala;
+        const stand = String(rate);
         if (angewandt === stand) break;
         const p = sender.getParameters();
         if (!p.encodings?.[0]) break;
         p.encodings[0].maxBitrate = rate;
         p.encodings[0].maxFramerate = direkt ? 60 : 30;
-        p.encodings[0].scaleResolutionDownBy = skala;
+        p.encodings[0].scaleResolutionDownBy = direkt ? 1 : skalen[stufe];
         p.degradationPreference = profil.anpassung ?? (direkt ? 'balanced' : 'maintain-framerate');
         try {
           if (sender.track) sender.track.contentHint = profil.hinweis ?? (direkt ? 'detail' : 'motion');
@@ -203,7 +191,6 @@ export function videoBudget(sender, nurRelay = false, profil = {}) {
   timer?.unref?.();
   return {
     pruefen,
-    quellfaktor(faktor) { quellfaktor = faktor; return anwenden(); },
     stop() {
       aktiv = false;
       clearInterval(timer);

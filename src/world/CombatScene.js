@@ -1,13 +1,12 @@
 import Phaser from 'phaser';
 import { padTranslate } from '../core/PadMap.js';
-import { Combat, RING_CURVES } from '../core/Combat.js';
+import { Combat, WINDOW, RING_CURVES } from '../core/Combat.js';
 import { createTextures } from './textures.js';
 import { BOSS_INTROS, BOSS_FORM_INTROS, bossIntroImage, SPRITE_BASE } from './assets.js';
 import { VIEW_W, VIEW_H } from './WorldScene.js';
 import { WARN_DUCKEN } from '../core/sounds.js';
 import { p2View } from '../core/Split.js';
 import { farbhilfe } from '../core/Zugang.js';
-import { taktAnzeige, taktAnzeigeZone } from './taktAnzeige.js';
 import { now, BAR } from './kampfSzeneWerte.js';
 import { CombatSceneBuehne } from './CombatSceneBuehne.js';
 import { CombatSceneAblauf } from './CombatSceneAblauf.js';
@@ -95,7 +94,7 @@ export class CombatScene extends Phaser.Scene {
         return;
       }
       const kind = { 0: 'confirm', 2: 'dodge', 1: 'parry' }[idx];
-      if (kind) this.onKey(kind, who, pad === null);
+      if (kind) this.onKey(kind, who);
     };
     this.input.gamepad?.on('down', this.padHandler);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.gamepad?.off('down', this.padHandler));
@@ -150,12 +149,10 @@ export class CombatScene extends Phaser.Scene {
     if (this.combat.group) this.drawFoeMarks(g);
     this.kampfFx?.update(this.time.now); // Zustände am Ziel, Heilung, schwere Treffer (Szenenzeit, nicht die gedehnte Kampfuhr)
 
-    const onlineP2 = this.registry?.get('ui')?.onlineP2;
     if (this.phase === 'qte' && this.qte?.bar) {
       const b = this.qte.bar;
       const { x, y, w, h } = BAR;
-      const gast = onlineP2 && this.istSpielerZwei(this.combat.actor);
-      const z = gast ? (b.anzeigeZone ??= taktAnzeigeZone(b.zone, w)) : b.zone;
+      const z = b.zone;
       g.fillStyle(0x000000, 0.6).fillRect(x - 2, y - 2, w + 4, h + 4);
       g.fillStyle(0x3a3d48, 1).fillRect(x, y, w, h);
       g.fillStyle(0x8a6a2a, 1).fillRect(x + (z.center - z.good) * w, y, z.good * 2 * w, h);
@@ -164,11 +161,8 @@ export class CombatScene extends Phaser.Scene {
       if (farbhilfe()) this.drawQteCvd(g, z);
       const pos = b.done ? null : this.qtePos(t);
       if (pos !== null && t >= b.start) {
-        // Bei kleinem Gastvideo muss der Zeiger mindestens einen Sendepixel belegen.
-        const breite = gast ? 4 : 2;
-        const zeiger = gast ? taktAnzeige(pos, b.zone) : pos;
-        g.fillStyle(0xffffff, 1).fillRect(x + zeiger * w - breite / 2, y - 4, breite, h + 8);
-        if (t >= this.aktuelleFrist(b)) this.gradeBar('miss');
+        g.fillStyle(0xffffff, 1).fillRect(x + pos * w - 1, y - 4, 2, h + 8);
+        if (pos >= 1) this.gradeBar('miss');
       }
     }
 
@@ -177,24 +171,23 @@ export class CombatScene extends Phaser.Scene {
       const deaf = !!this.combat.rules?.deaf; // Seq 4 (Echo): keine Angriffskreise
       for (const n of this.combat.targets) {
         const c = this.playerCenter(n);
-        const gast = onlineP2 && this.istSpielerZwei(n);
         if (!deaf) g.lineStyle(1, 0xffffff, 0.35).strokeCircle(c.x, c.y, 16);
         for (const hit of this.hits) {
           const d = hit.by[n];
           if (!d || d.applied) continue;
           const left = hit.impact - t;
           if (d.result === 'miss' && left <= 0) { this.applyHit(hit, n); continue; }
-          if (!d.result && t > this.aktuelleFrist(d)) { d.result = 'miss'; this.applyHit(hit, n); continue; }
+          if (!d.result && left < -WINDOW.dodge * this.combat.gradFaktor('dodge')) { d.result = 'miss'; this.applyHit(hit, n); continue; }
           const lead = hit.ring.lead;
           if (left > lead || d.result) continue;
           const u = Math.min(1, Math.max(0, 1 - left / lead));
           const closed = (RING_CURVES[hit.ring.curve] ?? RING_CURVES.linear)(u);
           const near = Math.abs(left) <= this.combat.parryWindow();
-          if (deaf) { this.drawSchallwelle(g, c, closed, near, gast); continue; } // Seq 4 (Echo, Seb 2026-11-18): Schallwelle statt Ring
+          if (deaf) { this.drawSchallwelle(g, c, closed, near); continue; } // Seq 4 (Echo, Seb 2026-11-18): Schallwelle statt Ring
           const r = 16 + Math.max(0, 1 - closed) * 60;
           const color = this.attack?.unparryable ? (near ? 0xff70ff : 0xa040e0) : near ? 0xffd890 : 0xe05050;
-          if (farbhilfe()) { this.drawRingCvd(g, c, r, near, !!this.attack?.unparryable, gast); continue; }
-          g.lineStyle(gast || this.attack?.unparryable ? 3 : 2, color, 0.95).strokeCircle(c.x, c.y, r);
+          if (farbhilfe()) { this.drawRingCvd(g, c, r, near, !!this.attack?.unparryable); continue; }
+          g.lineStyle(this.attack?.unparryable ? 3 : 2, color, 0.95).strokeCircle(c.x, c.y, r);
         }
       }
       if (this.hits.every((h) => Object.values(h.by).every((d) => d.applied))) this.finishEnemyTurn();

@@ -5,14 +5,7 @@ import { join } from 'node:path';
 import { hostname, cpus } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { startProxy } from './verlust_proxy.mjs';
-import { kampfbot } from './kampfbot.mjs';
-import { CHANNEL_PREFIX } from '../../src/net/config.js';
 
-// --kampfbot prüft Sebs direkte Verbindung mit 45 ms RTT; --kampfbot --relay die drei Verlustprofile.
-// --kalibrieren vergleicht pro Taste den letzten Schätzwert mit dem ersten sichtbaren Antwortbild.
-const bot = process.argv.includes('--kampfbot');
-const getrennt = process.argv.includes('--zwei-browser');
-const kalibrieren = process.argv.includes('--kalibrieren');
 const kurz = process.argv.includes('--kurz');
 const proben = kurz ? 12 : 40;
 const dauer = kurz ? 8000 : 60000;
@@ -20,11 +13,8 @@ const profil = JSON.parse(process.env.NET_BILDPROFIL ?? '{}');
 const relay = process.argv.includes('--relay');
 const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1');
 if (base.searchParams.get('netlocal') !== '1') throw Error('Die Messprobe braucht ?netlocal=1');
-const proxyPort = Number(process.env.NET_PROXY_PORT) || (bot || kalibrieren ? 3489 : 3479);
-const proxy = relay && startProxy({ listen: proxyPort, target: 3478, delay: 25, jitter: 8, loss: 3 });
-const browserOptionen = { args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] };
-const browser = await chromium.launch(browserOptionen);
-let gastBrowser;
+const proxy = relay && startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, loss: 3 });
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
 const quantil = (a, q) => [...a].sort((a, b) => a - b)[Math.ceil(a.length * q) - 1];
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : n === Infinity ? '∞' : '–';
 
@@ -116,7 +106,7 @@ async function schaerfe(guest, bild) {
 
 async function eingabe(guest, kampf, i) {
   // Start und Ende auf derselben Gast-Uhr, Playwright-Laufzeiten gehen nicht in die Messung ein.
-  await guest.evaluate(({ kampf, i, kalibrieren }) => {
+  await guest.evaluate(({ kampf, i }) => {
     window.__startTaste = null;
     window.__antwort = new Promise((resolve, reject) => {
       const v = document.querySelector('.net-video'), root = document.querySelector('#ui');
@@ -128,28 +118,21 @@ async function eingabe(guest, kampf, i) {
       const c = document.createElement('canvas');
       c.width = c.height = 1;
       const ctx = c.getContext('2d', { willReadFrequently: true });
-      const gesehen = zeit => {
-        const ms = zeit - window.__startTaste;
-        ende();
-        if (!kalibrieren) { resolve(ms); return; }
-        const g = window.__nebel.ui.netGuestConn;
-        resolve({ ms, beiTaste: window.__beiTaste, gleitend: window.__gleitend,
-          amAntwortbild: g.messung.tastenAlter(zeit, g.quality.netRtt) });
-      };
-      const frame = (_, { expectedDisplayTime }) => {
+      const gesehen = () => { const ms = performance.now() - window.__startTaste; ende(); resolve(ms); };
+      const frame = () => {
         ctx.drawImage(v, 12 * v.videoWidth / 480, 12 * v.videoHeight / 270, 1, 1, 0, 0, 1, 1);
         const r = ctx.getImageData(0, 0, 1, 1).data[0];
-        if (window.__startTaste != null && (i % 2 === 0 ? r > 210 : r < 40)) gesehen(kalibrieren ? expectedDisplayTime : performance.now());
+        if (window.__startTaste != null && (i % 2 === 0 ? r > 210 : r < 40)) gesehen();
         else callback = v.requestVideoFrameCallback(frame);
       };
       if (kampf) {
-        observer = new MutationObserver(() => { if (window.__startTaste != null && sel() != null && sel() !== vorher) gesehen(performance.now()); });
+        observer = new MutationObserver(() => { if (window.__startTaste != null && sel() != null && sel() !== vorher) gesehen(); });
         observer.observe(root, { subtree: true, childList: true, attributes: true });
       } else callback = v.requestVideoFrameCallback(frame);
     });
     // Playwright sendet die physische Taste erst, wenn der Beobachter eingerichtet ist.
     window.__antwort.catch(() => {});
-  }, { kampf, i, kalibrieren });
+  }, { kampf, i });
   if (kampf) {
     await guest.evaluate(() => {
       for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { bubbles: true, cancelable: true, code: 'PadDown', key: 'PadDown' }));
@@ -176,13 +159,13 @@ async function pingprobe(host) {
     const h = window.__nebel.ui.netHost;
     const original = h.onGuestMsg;
     const offen = new Map(), werte = [[], []];
-    h.onGuestMsg = function(m, schnell) {
+    h.onGuestMsg = function(m) {
       if (m.t === 'pong' && offen.has(m.ts)) {
         const [weg, start] = offen.get(m.ts);
         werte[weg].push(performance.now() - start);
         offen.delete(m.ts);
       }
-      original.call(this, m, schnell);
+      original.call(this, m);
     };
     try {
       for (let i = 0; i < 16; i++) {
@@ -206,113 +189,20 @@ async function pingprobe(host) {
   }
 }
 
-function abweichung(wahrheit, schaetzung) {
-  const fehler = wahrheit.map((ms, i) => ms - schaetzung[i]).filter((_, i) => Number.isFinite(schaetzung[i]));
-  const differenz = quantil(fehler, .5);
-  return { proben: fehler.length, schaetzung: quantil(schaetzung.filter(Number.isFinite), .5), differenz,
-    medianAbsolut: quantil(fehler.map(Math.abs), .5), mad: quantil(fehler.map(ms => Math.abs(ms - differenz)), .5) };
-}
-
-// In der Richtung einer echten Parade: Der Host zeichnet, der Gast sieht das Bild
-// und drückt. Nur der Host führt seine Zeichenuhr und die Empfangsuhr zusammen.
-async function sichtbareTaste(host, guest) {
-  await guest.evaluate(() => {
-    const video = document.querySelector('.net-video'), canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const hell = () => {
-      ctx.drawImage(video, 12 * video.videoWidth / 480, 12 * video.videoHeight / 270, 1, 1, 0, 0, 1, 1);
-      return ctx.getImageData(0, 0, 1, 1).data[0] > 128;
-    };
-    const vorher = hell();
-    window.__sichtTaste = new Promise((resolve, reject) => {
-      let callback;
-      const ende = setTimeout(() => {
-        video.cancelVideoFrameCallback(callback);
-        reject(Error('Kein Bildwechsel für die Gasttaste'));
-      }, 5000);
-      function bild(_zeit, meta) {
-        if (hell() === vorher) { callback = video.requestVideoFrameCallback(bild); return; }
-        clearTimeout(ende);
-        setTimeout(() => {
-          for (const type of ['keydown', 'keyup']) {
-            window.dispatchEvent(new KeyboardEvent(type, { code: 'KeyF', key: 'f', bubbles: true, cancelable: true }));
-          }
-          resolve();
-        }, Math.max(0, Math.ceil(meta.expectedDisplayTime - performance.now())));
-      }
-      callback = video.requestVideoFrameCallback(bild);
-    });
-    window.__sichtTaste.catch(() => {});
-  });
-  await host.evaluate(() => {
-    const p = window.__marker;
-    p.antwort = null;
-    p.start = null;
-    p.zeichneWechsel = true;
-  });
-  await guest.evaluate(() => window.__sichtTaste);
-  await host.waitForFunction(() => window.__marker.antwort, null, { polling: 20, timeout: 5000 });
-  return host.evaluate(() => window.__marker.antwort);
-}
-
-// Zwei unabhängige Browser teilen den lokalen BroadcastChannel nicht. Nur die
-// Raum-Signalisierung wird überbrückt. Video, Tasten und Ping laufen über WebRTC.
-async function treffpunktVerbinden(host, gast) {
-  for (const [seite, gegenueber] of [[host, gast], [gast, host]]) {
-    await seite.exposeFunction('__netSignalWeiter', (kanal, nachricht) =>
-      gegenueber.evaluate(([kanal, nachricht]) => window.__netSignalLokal?.(kanal, nachricht), [kanal, nachricht]));
-    await seite.addInitScript(praefix => {
-      const senden = BroadcastChannel.prototype.postMessage;
-      window.__netSignalLokal = (name, nachricht) => {
-        const kanal = new BroadcastChannel(name);
-        senden.call(kanal, nachricht);
-        kanal.close();
-      };
-      BroadcastChannel.prototype.postMessage = function(nachricht) {
-        if (this.name.startsWith(praefix) && ['join', 'ice', 'offer', 'answer', 'full', 'closed', 'bye'].includes(nachricht?.type)) {
-          window.__netSignalWeiter(this.name, nachricht).catch(() => {});
-        }
-        return senden.call(this, nachricht);
-      };
-    }, CHANNEL_PREFIX);
-  }
-}
-
-async function versuch(kampf, vorher = false) {
-  if (bot && relay) proxy.set({ delay: 0, jitter: 0, loss: 0 }); // Jede Messgruppe startet eine frische Verbindung.
-  const optionen = { serviceWorkers: 'block', viewport: { width: 960, height: 540 } };
-  const ctx = await browser.newContext(optionen);
-  const gastCtx = gastBrowser ? await gastBrowser.newContext(optionen) : ctx;
+async function versuch(kampf) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
   try {
-    for (const kontext of new Set([ctx, gastCtx])) await kontext.addInitScript(({ relay, proxyPort, kalibrieren }) => {
+    await ctx.addInitScript(relay => {
       window.addEventListener('keydown', e => {
-        if (e.code !== 'KeyD' && e.code !== 'PadDown') return;
-        window.__startTaste = performance.now();
-        if (kalibrieren) {
-          const g = window.__nebel.ui.netGuestConn;
-          window.__gleitend = g.quality.timing?.ausgleich;
-          window.__beiTaste = g.messung.tastenAlter(window.__startTaste, g.quality.netRtt) ?? window.__gleitend;
-        }
+        if (e.code === 'KeyD' || e.code === 'PadDown') window.__startTaste = performance.now();
       }, true);
       localStorage.nebelakten_turn_url = 'data:application/json,[]';
       if (relay) {
-        localStorage.nebelakten_turn = JSON.stringify({ urls: 'turn:127.0.0.1:' + proxyPort + '?transport=udp', username: 'nebel', credential: 'akten' });
+        localStorage.nebelakten_turn = JSON.stringify({ urls: 'turn:127.0.0.1:3479?transport=udp', username: 'nebel', credential: 'akten' });
         localStorage.nebelakten_relay = '1';
       }
-    }, { relay, proxyPort, kalibrieren });
-    const host = await ctx.newPage(), guest = await gastCtx.newPage();
-    if (getrennt) await treffpunktVerbinden(host, guest);
-    if (bot && relay) {
-      // Nur der Gast läuft durch den Proxy. So passiert jedes Medien-/Datenpaket ihn genau einmal.
-      await host.addInitScript(() => {
-        const lesen = Storage.prototype.getItem;
-        Storage.prototype.getItem = function(key) {
-          if (key === 'nebelakten_turn') return JSON.stringify({ urls: 'turn:127.0.0.1:3478?transport=udp', username: 'nebel', credential: 'akten' });
-          return lesen.call(this, key);
-        };
-      });
-    }
+    }, relay);
+    const host = await ctx.newPage(), guest = await ctx.newPage();
     for (const page of [host, guest]) {
       await page.bringToFront();
       page.on('pageerror', e => console.error(e.message));
@@ -327,15 +217,8 @@ async function versuch(kampf, vorher = false) {
     console.log('Titel geladen', kampf ? 'Kampf' : 'Welt');
     await host.bringToFront();
     await vorbereiten(host, kampf);
-    const bild = !bot && await standbild(host, kampf);
-    if (bot && !relay) {
-      // Vor dem Anlegen der ICE-Sockets aktivieren. Chromium verzögert beide Richtungen.
-      const cdp = await gastCtx.newCDPSession(guest);
-      await cdp.send('Network.emulateNetworkConditionsByRule', { offline: false, matchedNetworkConditions: [
-        { urlPattern: '', latency: 22.5, downloadThroughput: -1, uploadThroughput: -1 },
-      ] });
-    }
-    const code = await host.evaluate(async ({ profil, vorher }) => {
+    const bild = await standbild(host, kampf);
+    const code = await host.evaluate(async profil => {
       const { ui, game } = window.__nebel;
       window.__frames = 0;
       game.events.on('postrender', () => window.__frames++);
@@ -343,26 +226,11 @@ async function versuch(kampf, vorher = false) {
       // Vor dem Capture-Haken registrieren: Der Marker muss ins gerade fertig gezeichnete Bild.
       const probe = window.__marker = { aktiv: false, hell: false, tasten: 0 };
       const empfange = h.onGuestMsg.bind(h);
-      h.onGuestMsg = (m, schnell) => {
-        if (vorher && m.t === 'timing') return; // Altes Gastprotokoll, ganzer Durchlauf ohne Ausgleich.
-        if (vorher && m.t === 'k') {
-          delete m.bildalter;
-          delete m.bildRtp;
-        }
+      h.onGuestMsg = m => {
         if (m.t === 'k') probe.letzteTaste = [m.code, m.d, m.scope, h.inputScope()];
-        empfange(m, schnell);
+        empfange(m);
       };
       const fire = h.fire.bind(h);
-      const taste = h.guestKey.bind(h);
-      h.guestKey = (code, down, ...rest) => {
-        if (down && code === 'KeyD') probe.beiTasteneingang = h.tastenAusgleich ?? h.quality.timing?.ausgleich;
-        if (down && code === 'KeyF' && probe.start != null) {
-          probe.antwort = { wirklich: performance.now() - probe.start, schaetzung: h.tastenAusgleich ?? h.quality.timing?.ausgleich,
-            einzelbild: h.tastenAusgleich != null };
-          probe.start = null;
-        }
-        taste(code, down, ...rest);
-      };
       h.fire = step => {
         if (probe.aktiv && step.type === 'keydown' && step.code === 'ArrowRight') {
           probe.hell = !probe.hell;
@@ -372,11 +240,6 @@ async function versuch(kampf, vorher = false) {
       };
       game.events.on('postrender', () => {
         if (!probe.aktiv) return;
-        if (probe.zeichneWechsel) {
-          probe.hell = !probe.hell;
-          probe.start = performance.now();
-          probe.zeichneWechsel = false;
-        }
         const gl = game.renderer.gl;
         if (gl) {
           const scissor = gl.isEnabled(gl.SCISSOR_TEST);
@@ -394,7 +257,7 @@ async function versuch(kampf, vorher = false) {
       });
       h.bildprofil = profil;
       await h.open(); return h.code;
-    }, { profil, vorher });
+    }, profil);
     await guest.evaluate(({ code, profil }) => {
       const { ui } = window.__nebel;
       const g = ui.netGuestConn = ui.net.makeGuest(() => {});
@@ -409,7 +272,6 @@ async function versuch(kampf, vorher = false) {
       }));
       throw error;
     });
-    if (bot) return await kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz, zaehler });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));
@@ -436,45 +298,15 @@ async function versuch(kampf, vorher = false) {
     const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
     await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope, { polling: 50 });
     await sleep(600);
-    const lat = [], beiTaste = [], amHost = [], gleitend = [], amAntwortbild = [];
-    if (kalibrieren) await guest.waitForFunction(() => window.__nebel.ui.netGuestConn.quality.timing?.ausgleich > 0);
-
+    const lat = [];
     for (let i = 0; i < proben; i++) {
-      try {
-        const probe = await eingabe(guest, kampf, i);
-        if (kalibrieren) {
-          // Der Host hat diesen Wert bei Tasteneingang festgehalten, vor dem Antwortbild.
-          amHost.push(await host.evaluate(() => window.__marker.beiTasteneingang));
-          beiTaste.push(probe.beiTaste); gleitend.push(probe.gleitend); amAntwortbild.push(probe.amAntwortbild);
-          lat.push(probe.ms);
-        } else lat.push(probe);
-      } catch (error) {
+      try { lat.push(await eingabe(guest, kampf, i)); } catch (error) {
         console.error('Host', await host.evaluate(() => { const h = window.__nebel.ui.netHost; return [h.status, h.context(), h.inputScope(), h.lastUi?.scope, window.__frames, h.rawDown.size, window.__marker, document.hidden]; }));
         console.error('Gast', await guest.evaluate(() => { const g = window.__nebel.ui.netGuestConn; return [g.status, g.inputScope, g.video?.currentTime, document.hidden]; })); throw error;
       }
       await sleep(67 + i * 7 % 53);
     }
     console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90', quantil(lat, .5), quantil(lat, .9));
-    if (kalibrieren) {
-      const produkt = abweichung(lat, amHost);
-      const quelle = process.env.NET_DIAG === '1' ? await guest.evaluate(() => {
-        const g = window.__nebel.ui.netGuestConn;
-        return { bild: g.messung.bilder.at(-1), ping: g.messung.pings.at(-1), empfangBisAnzeige: g.statsPrev?.empfangBisAnzeige };
-      }) : undefined;
-      console.log('Kalibrierung Taste → Bild', JSON.stringify({ tasteBild: quantil(lat, .5), produkt, gastBeiTaste: abweichung(lat, beiTaste),
-        gleitend: abweichung(lat, gleitend), rueckblickAntwortbild: abweichung(lat, amAntwortbild), quelle }));
-      if (produkt.proben !== lat.length || produkt.medianAbsolut > 20) process.exitCode = 1;
-      const sichtbar = [];
-      for (let i = 0; i < proben; i++) {
-        sichtbar.push(await sichtbareTaste(host, guest));
-        await sleep(67 + i * 7 % 53);
-      }
-      const wirklich = sichtbar.map(s => s.wirklich);
-      const amTastendruck = abweichung(wirklich, sichtbar.map(s => s.schaetzung));
-      console.log('Kalibrierung Hostbild → Gasttaste → Host', JSON.stringify({
-        hostzeit: quantil(wirklich, .5), einzelbilder: sichtbar.filter(s => s.einzelbild).length, amTastendruck }));
-      if (amTastendruck.proben !== proben || amTastendruck.medianAbsolut > 20) process.exitCode = 1;
-    }
     await host.evaluate(() => { window.__marker.aktiv = false; });
     const [a, b] = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
     if (a.relay !== relay || b.relay !== relay) throw Error('Unerwarteter ICE-Weg');
@@ -500,28 +332,19 @@ async function versuch(kampf, vorher = false) {
     }
     const breite = x.breite || y.breite, hoehe = x.hoehe || y.hoehe;
     return [kampf ? 'Kampf' : 'Welt', x.codec, breite && hoehe ? breite + '×' + hoehe : '–', ...[quantil(lat,.5), quantil(lat,.9), y.rtt, ...qual.flat(), rate, rate * .45, (x.hostFrames-a.hostFrames)/sec, (y.framesDecoded-b.framesDecoded)/gs, 1000*(y.jitterBufferDelay-b.jitterBufferDelay)/(y.jitterBufferEmittedCount-b.jitterBufferEmittedCount)].map(fmt), ...(kampf ? [quantil(bytes,.5),Math.max(...bytes),fmt(bytes.length/sec)] : ['–','–','–'])].join(' | ');
-  } finally {
-    if (gastCtx !== ctx) await gastCtx.close();
-    await ctx.close();
-  }
+  } finally { await ctx.close(); }
 }
 
 try {
-  if (getrennt) gastBrowser = await chromium.launch(browserOptionen);
-  if (bot) {
-    for (const vorher of [true, false]) await versuch(true, vorher);
-  } else {
-    const rows = [];
-    for (const kampf of [false, true]) {
-      if (kalibrieren && kampf) continue; // Das Kampfmenü misst DOM-Updates; nur das Videobild ist eine Referenz.
-      if (process.env.NET_SZENE && process.env.NET_SZENE !== (kampf ? 'Kampf' : 'Welt')) continue;
-      rows.push(await versuch(kampf));
-    }
-    const table = '\n## ' + (process.env.NET_LABEL ?? 'Messprobe') + ' · ' + (relay ? 'TURN' : 'direkt') +
-      '\n\n' + hostname() + ' · ' + cpus()[0].model + ' · Chromium ' + browser.version() + (process.env.NET_CANVAS === '1' ? ' · Phaser Canvas' : ' · Phaser AUTO') + ' · ' + proben + ' Eingaben, ' + dauer / 1000 + ' s Last' + '\n\n' +
-      '| Szene | Codec | Video | Taste Median ms | p90 ms | RTT ms | >24 2 s % | PSNR dB | >24 10 s % | PSNR dB | Mbit/s | GB/h | Host fps | Gast fps | Puffer ms | UI Median B | Max B | Updates/s |\n' +
-      '|' + '---|'.repeat(18) + '\n' + rows.map(row => '| ' + row + ' |').join('\n') + '\n';
-    await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
-    console.log(table);
+  const rows = [];
+  for (const kampf of [false, true]) {
+    if (process.env.NET_SZENE && process.env.NET_SZENE !== (kampf ? 'Kampf' : 'Welt')) continue;
+    rows.push(await versuch(kampf));
   }
-} finally { await gastBrowser?.close(); await browser.close(); if (proxy) proxy.close(); }
+  const table = '\n## ' + (process.env.NET_LABEL ?? 'Messprobe') + ' · ' + (relay ? 'TURN' : 'direkt') +
+    '\n\n' + hostname() + ' · ' + cpus()[0].model + ' · Chromium ' + browser.version() + (process.env.NET_CANVAS === '1' ? ' · Phaser Canvas' : ' · Phaser AUTO') + ' · ' + proben + ' Eingaben, ' + dauer / 1000 + ' s Last' + '\n\n' +
+    '| Szene | Codec | Video | Taste Median ms | p90 ms | RTT ms | >24 2 s % | PSNR dB | >24 10 s % | PSNR dB | Mbit/s | GB/h | Host fps | Gast fps | Puffer ms | UI Median B | Max B | Updates/s |\n' +
+    '|' + '---|'.repeat(18) + '\n' + rows.map(row => '| ' + row + ' |').join('\n') + '\n';
+  await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
+  console.log(table);
+} finally { await browser.close(); if (proxy) proxy.close(); }

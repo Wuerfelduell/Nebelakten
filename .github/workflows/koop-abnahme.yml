@@ -12,16 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Zwei Browser direkt 45 ms, probe: '--kampfbot --zwei-browser', rtt: '45', typ: zwei }
-          - { name: Zwei Browser TURN 0 ms, probe: '--kampfbot --zwei-browser --relay', rtt: '0', typ: zwei }
-          - { name: Zwei Browser TURN 100 ms, probe: '--kampfbot --zwei-browser --relay', rtt: '100', typ: zwei }
-          - { name: Zwei Browser TURN 250 ms, probe: '--kampfbot --zwei-browser --relay', rtt: '250', typ: zwei }
-          - { name: Zeitkontrolle ein Browser TURN 250 ms, probe: '--kampfbot --relay', rtt: '250', typ: kontrolle }
-          - { name: Kalibrierung direkt, probe: '--kalibrieren' }
-          - { name: Kalibrierung TURN, probe: '--kalibrieren --relay' }
-          - { name: Netztest, probe: netz }
-          - { name: Alter Gast e5bb8d3c, probe: alt }
-          - { name: Unit- und Rauchtest, probe: rauch }
+          - { name: Gastbild und alter Gast e5bb8d3c, probe: alt }
+          - { name: Gastbild Netztest, probe: netz }
     name: ${{ matrix.name }}
     env:
       NET_CANVAS: '1'
@@ -68,7 +60,7 @@ jobs:
           assert s.count(pos)==1
           s=s.replace(pos,"""if (process.env.NET_ALTGAST) {
             const gast=await guest.evaluate(()=>{const g=window.__nebel.ui.netGuestConn;return {status:g.status,mitMessung:'messung' in g, video:g.video.currentTime}});
-            const hostwert=await host.evaluate(async()=>{const h=window.__nebel.ui.netHost; const {gastKampfTiming}=await import('/src/net/gastKampfTiming.js');return {status:h.status,ausgleich:gastKampfTiming().ausgleich,timing:h.quality.timing??null,tasten:window.__marker.tasten}});
+            const hostwert=await host.evaluate(async()=>{const h=window.__nebel.ui.netHost; return {status:h.status,ausgleich:h.quality.timing?.ausgleich??0,timing:h.quality.timing??null,tasten:window.__marker.tasten}});
             console.log('Altgast Nachweis',JSON.stringify({gast,hostwert}));
             if(gast.status!=='connected'||gast.mitMessung||gast.video<=0||hostwert.status!=='connected'||hostwert.ausgleich!==0||hostwert.timing!==null||hostwert.tasten<1)throw Error('Altgast konnte nicht ohne Ausgleich spielen');
           }
@@ -98,7 +90,7 @@ jobs:
         if: always() && contains(matrix.probe, '--kampfbot')
         uses: actions/upload-artifact@v4
         with:
-          name: gastbilder-${{ matrix.typ }}-${{ matrix.rtt }}ms
+          name: gastbilder-${{ matrix.rtt }}ms
           path: ${{ runner.temp }}/botbilder/
           if-no-files-found: warn
           retention-days: 3

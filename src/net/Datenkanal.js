@@ -1,5 +1,4 @@
 import { gueltigeTeile } from './UiTeile.js';
-import { MAX_AUSGLEICH, MAX_HOSTBILD, MAX_ZUSCHLAG } from './gastKampfTiming.js';
 
 // Geordneter Koop-Kanal: Gastbefehle passen in ein Paket, nur das Host-Bild braucht Fragmente.
 const CHUNK = 16000;
@@ -10,11 +9,9 @@ const GAME_KEY = /^(?:Key[A-Z]|Digit[0-9]|Numpad(?:[0-9]|Enter|Add|Decimal|Subtr
 const NUMPAD_KEYS = new Set(['Enter', 'Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Insert', 'Delete', 'Clear']);
 
 const fields = Object.fromEntries(Object.entries({
-  k: ['code', 'd', 'key', 'scope', 'nr', 'bildalter', 'bildRtp'], c: ['path', 'rev', 'fx', 'fy', 'bildalter', 'bildRtp'], v: ['path', 'rev', 'value', 'submit'],
+  k: ['code', 'd', 'key', 'scope', 'nr'], c: ['path', 'rev', 'fx', 'fy'], v: ['path', 'rev', 'value', 'submit'],
   ut: ['i', 'base', 'rev', 'teile'], teilbereit: [], vollstand: [],
-  us: ['base', 'rev', 'cls', 'scope', 'teile'], spiegelbereit: [],
   ui: ['html', 'cls', 'rev', 'scope'], gast: ['a'], ping: ['ts'], pong: ['ts'], hidden: ['v'], bye: [], rj: ['s'],
-  timing: ['ausgleich', 'zuschlag'], zeitbereit: [], rtpbereit: [], sichtbild: ['bildRtp'], hostzeit: ['ms'],
   part: ['id', 'n', 'i', 's'],
 }).map(([type, keys]) => [type, new Set(['t', ...(type === 'part' ? [] : ['seq']), ...keys])]));
 
@@ -33,29 +30,15 @@ function validMessage(m, source) {
   if (!hasKnownFields(m)) return false;
   if (source === 'ping' && m.t !== 'ping' && m.t !== 'pong') return false;
   if (source === 'taste' && (m.t !== 'k' || !revision(m.nr))) return false;
-  if (source === 'raumende') return m.t === 'bye';
   const fromHost = source === 'host';
   const legacy = source === 'altgast';
-  if (m.bildalter !== undefined && ((source !== 'gast' && source !== 'taste') || !Number.isInteger(m.bildalter) ||
-      m.bildalter < 0 || m.bildalter > MAX_AUSGLEICH)) return false;
-  if (m.bildRtp !== undefined && ((source !== 'gast' && source !== 'taste') || !Number.isInteger(m.bildRtp) ||
-      m.bildRtp < 0 || m.bildRtp > 0xffffffff)) return false;
   switch (m.t) {
     case 'ping':
     case 'pong': return Number.isFinite(m.ts) && m.ts >= 0 && m.ts <= Number.MAX_SAFE_INTEGER;
     case 'teilbereit':
-    case 'spiegelbereit':
     case 'vollstand': return source === 'gast';
-    case 'zeitbereit':
-    case 'rtpbereit': return fromHost;
-    case 'sichtbild': return source === 'gast' && m.bildRtp !== undefined;
-    case 'hostzeit': return fromHost && Number.isInteger(m.ms) && m.ms >= 0 && m.ms <= MAX_HOSTBILD;
-    case 'timing': return source === 'gast' && Number.isInteger(m.ausgleich) && m.ausgleich >= 0 &&
-      m.ausgleich <= MAX_AUSGLEICH && Number.isInteger(m.zuschlag) && m.zuschlag >= 0 && m.zuschlag <= MAX_ZUSCHLAG;
     case 'ut': return fromHost && revision(m.base) && revision(m.rev) && m.rev > m.base &&
       Number.isInteger(m.i) && m.i >= 0 && m.i < 65536 && gueltigeTeile(m.teile);
-    case 'us': return fromHost && revision(m.base) && revision(m.rev) && m.rev > m.base &&
-      typeof m.cls === 'string' && m.cls.length <= 1024 && scope(m.scope) && gueltigeTeile(m.teile);
     case 'bye': return true;
     case 'hidden': return typeof m.v === 'boolean';
     case 'ui': return fromHost && typeof m.html === 'string' && typeof m.cls === 'string' && m.cls.length <= 1024 &&
