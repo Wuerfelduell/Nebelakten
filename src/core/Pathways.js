@@ -832,11 +832,14 @@ export const pathwayMethods = {
     return { ok: true, text, ascension: asc ? { ...asc, seq: it.seq, color: pd.color, name: sd.name, stufe: ASCENSION_STUFE[it.seq], dauer: ASCENSION_DAUER[ASCENSION_STUFE[it.seq]] } : null };
   },
 
-  /** Rechnet Leben und Nerven neu (nach Aufstieg oder Artefaktwechsel). Mehr Höchstwert heilt um die Differenz. */
-  updateMaxHp() {
+  /**
+   * Rechnet Leben und Nerven neu (nach Aufstieg oder Artefaktwechsel). Mehr Höchstwert heilt um die Differenz, außer mit
+   * heilt: false (Prüfbericht HX: Artefakt ablegen und wieder aufnehmen heilte beliebig oft, zu zweit über „Weitergeben“).
+   */
+  updateMaxHp({ heilt = true } = {}) {
     const before = this.maxHp;
     this.maxHp = this.calcMaxHp();
-    if (this.maxHp > before) this.hp += this.maxHp - before;
+    if (heilt && this.maxHp > before) this.hp += this.maxHp - before;
     this.hp = Math.max(1, Math.min(this.hp, this.maxHp));
     this.emit('hp', { value: this.hp, delta: 0 });
     const maxC = this.maxComposure();
@@ -1256,7 +1259,7 @@ export const pathwayMethods = {
     this.emit('form', { active: true, player: this.acting ?? 1, form: form.id });
     this.emit('form_annehmen', { player: this.acting ?? 1, form: form.id });
     this.emit('changed');
-    const rules = `Menschen ohne Pfad und schwächere Wesen brechen zusammen, wenn sie dich sehen. Gegen alle anderen kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde${this.formUnruheRate() ? ` und ${String(this.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde, die kein Tee und kein Mittel senkt` : ''}. Deine Pfadfertigkeiten treffen in ihr waffenunabhängig und weit stärker.`;
+    const rules = `Menschen ohne Pfad und schwächere Wesen brechen zusammen, wenn sie dich sehen. Gegen alle anderen kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde${this.formUnruheRate() ? ` und ${String(this.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde, die kein Tee und kein Mittel senkt` : ''}. Pfadfertigkeiten mit eigener Gestaltfassung treffen in ihr mit festem Grundschaden statt über die Waffe.`;
     return { ok: true, active: true, text: form.annehmen ? `${form.annehmen} ${form.name}${form.beschreibung ? `: ${form.beschreibung}` : '.'}\n\n${rules}` : `Du lässt los. Was unter deiner Haut gewartet hat, richtet sich auf: ${form.name}, die wahre Gestalt des ${pd.name.replace('Pfad', 'Pfads')}. ${rules}` };
   },
 

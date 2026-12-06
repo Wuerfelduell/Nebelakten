@@ -1,6 +1,6 @@
 # Feature-Liste (intern)
 
-Stand: 01.12.2026, nach PR #989; Early-Access-Rahmen und Story-Stand der Kapitel am 02.12.2026 nachgezogen (nach PR #1026).
+Stand: 01.12.2026, nach PR #989; Early-Access-Rahmen und Story-Stand der Kapitel am 02.12.2026 nachgezogen (nach PR #1026); Steam-Fassung am 06.12.2026 nachgezogen.
 Ehrliche Bestandsaufnahme als Grundlage für den Early-Access-Text
 („Was ist drin / was kommt noch“). Quelle sind Code, Daten und Merge-Historie, nicht Wunschdenken.
 
@@ -89,7 +89,7 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 | Geheime Zirkeltreffen mit Auktionen (alle Städte) | ✅ | |
 | Eigenes Haus und Lager, Tragkraft, Tiergefährten, Nebelseite, Sekten, Feste | ✅ | |
 | Nebenaufgaben in allen sieben Städten | ✅ | |
-| Bestiarium als Wegweiser, 67 Erfolge in 6 Gruppen | ✅ | Erfolge nur im Spiel, noch nicht an Steam angebunden. |
+| Bestiarium als Wegweiser, 67 Erfolge in 6 Gruppen | ✅ | In der Desktop-Fassung an Steam angebunden (Liste `desktop/steam-erfolge.json` wird aus `ERFOLGE` erzeugt). Symbole und Einträge müssen in Steamworks noch angelegt werden. |
 | Launische Artefakte, Ausrüstungs-Sets, Vergleich grün/rot | ✅ | |
 | Narbe aus Licht (K6) | 🟡 | Nur als Code-Effekt, keine eigene Grafik. |
 
@@ -140,7 +140,7 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 | Playtest-Paket (`docs/playtest/`, Link `?playtest=1`, Notizen mit N, Export) | ✅ | Notiz-Upload braucht `docs/supabase/nebelakten_playtest.sql`, sonst nur Datei-Export. |
 | Kampfprotokoll und Abgleich mit der Simulation | ✅ | |
 | Testmodus, Startparameter je Kapitel | ✅ | Bleibt laut Seb (01.12.) auch in der veröffentlichten Fassung erreichbar (kennwortgeschützt). |
-| Steam-Fassung (Electron, Steamworks, Erfolge, Steam Cloud) | 🔲 | Nur Konzept, nichts gebaut. Steamworks-Konto wird angelegt (01.12.). Begriffe: Copyright-Check (#876, `docs/qa/copyright_check.md`) fand keine fremden Figuren/Orte; Sequenz-System, Halbgott und Engel bleiben (Seb). Die README nennt das Vorbild nicht mehr (Seb, 02.12.). Ob „Beyonder“ vor Steam umbenannt wird, entscheidet Seb. |
+| Steam-Fassung (Electron, Steamworks, Erfolge, Steam Cloud) | 🟡 | Gebaut, noch nicht auf echter Steam-Seite getestet. Windows-Exe über Electron (`desktop/`, Anleitung `desktop/README.md`), Steamworks über steamworks.js: Erfolge, Overlay, Spiegel der Spielstände als Dateien für Steam Cloud, Rich Presence (`docs/steam/rich_presence.vdf`, HO #46), Steam-Deck-Erkennung mit Bildgröße Auto/Scharf/Füllend und großer Schrift (HJ #42, `docs/steam/steam_deck.md`), Knopfsymbole für Xbox, PlayStation, Switch und Deck (HN #47), Knopf „Fehlerbericht speichern“ (HM #48), Trailer-Aufnahme `npm run trailer` (HH #45), Dauerlauf-Messung `npm run dauerlauf` (HL #67). Offen: Steam-Seite und App-ID, Upload über SteamPipe, Hardwaretest auf dem Deck, Rich Presence und Erfolge in Steamworks eintragen. Online-Koop läuft auch in der Exe über Supabase, Remote Play Together zusätzlich empfohlen (Seb, 05.12.). Begriffe: Copyright-Check (#876, `docs/qa/copyright_check.md`) fand keine fremden Figuren/Orte; Sequenz-System, Halbgott und Engel bleiben (Seb). Die README nennt das Vorbild nicht mehr (Seb, 02.12.). Ob „Beyonder“ vor Steam umbenannt wird, entscheidet Seb. |
 
 ---
 
@@ -153,7 +153,7 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 5. Restliche Grafiklücken: Waage, Moor und Uhr leihen auf der Karte die Grundgrafik von Eisen, Kessel und Schlüssel
    (`PATHWAY_STANDIN` in `src/data/sequenzen.js`); Narbe aus Licht ohne eigene Grafik; zweiter Rivale für Echo
    und Waage ohne eigenes Blatt.
-6. Steam-Fassung bauen (Hülle, Speichern als Dateien für Steam Cloud, Steam-Erfolge), Screenshots und Trailer.
+6. Steam-Fassung auf der echten Steam-Seite testen (App-ID, Upload, Erfolge und Rich Presence in Steamworks, Deck-Hardware), Screenshots und Trailer.
 7. Begriffsfrage vor Steam entscheiden (siehe Technik-Tabelle).
 
 ## Kandidaten für „Was kommt noch“ (EA-Roadmap)
@@ -172,10 +172,12 @@ Deutsch und Englisch komplett; Barrierefreiheit-Optionen; 67 Erfolge im Spiel.
 
 **Nur mit Einschränkung:** die Kapitel 4 bis 7 (gebaut und durchspielbar, aber in Arbeit und nicht Teil des Umfangs beim Start); Online-Koop (eingebaut, über echte Netze kaum getestet, Gast sieht Videostrom); hohe
 Sequenzen und spätes Balancing (spielbar, wird nach Feedback geschliffen); Cloud-Speicher (heute Supabase-Konto,
-auf Steam erst mit Steam Cloud).
+auf Steam über die gespiegelten Spielstandsdateien in Steam Cloud, noch nicht mit echter App getestet).
 
-**Nicht versprechen:** Sequenz 0 (kommt nach dem Launch, ohne Termin); Steam-Erfolge, Steam Cloud, Remote Play
-Together (nicht gebaut); Steam Deck oder bestimmte Betriebssysteme (nicht geprüft); eine Spielzeit (nicht gemessen).
+**Nicht versprechen:** Sequenz 0 (kommt nach dem Launch, ohne Termin); Steam-Erfolge, Steam Cloud und Remote Play
+Together erst, wenn sie mit der echten App getestet sind (gebaut, aber ungetestet); Steam Deck erst nach dem Hardwaretest
+(Bild und Schrift angepasst, nicht auf dem Gerät geprüft); andere Betriebssysteme als Windows (nur Windows gebaut);
+eine Spielzeit (nicht gemessen).
 
 Die Entwürfe in [docs/steam/](steam/) beruhen noch auf dem Stand vom 30.11. Einige Lücken, die dort genannt werden
 (Endbilder, Rivalen-Gesicht, Logo, Seq-1-Gestalt, Datei-Export), sind inzwischen erledigt bzw. entfernt. Vor dem

@@ -120,7 +120,7 @@ export const HOCH = {
     2: { name: 'Die Welt ohne Gesicht', welt: { titel: 'Welt ohne Gesicht', farbe: 0x5a4a5a, alpha: 0.12, wanted: 2, text: 'Niemand erkennt mehr ganz sicher den anderen. Die Wachen misstrauen jedem Gesicht und greifen härter durch.', gerede: 'Meine eigene Schwester stand vor der Tür, und ich war mir nicht sicher, ob sie es ist. Die Wache kontrolliert jetzt jeden.' },
       steps: [W('Allen Gesichtern die Sicherheit nehmen'),
         K(16, 'wild', { spare: true, noDodge: true }, 'Sechzehn Gegner unter 15 % Leben verschonen statt töten, ohne Ausweichen'),
-        Z(90, ['form'], [], '90 Sekunden am Stück in deiner mythischen Gestalt'),
+        Z(90, ['form'], [], 'Insgesamt 90 Sekunden in deiner mythischen Gestalt'),
         G('grenz', { noParry: true }, 'Den Grenzwächter besiegen, ohne Parade')] },
     1: { name: 'Niemand', steps: [
       Z(1200, ['danger', 'noArtifacts'], ['combat'], '1200 Sekunden in Monstergebieten ohne Artefakt und ohne Kampf'),
