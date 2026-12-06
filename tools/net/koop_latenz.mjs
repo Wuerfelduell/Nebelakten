@@ -253,6 +253,7 @@ async function sichtbareTaste(host, guest) {
 }
 
 async function versuch(kampf, vorher = false) {
+  if (bot && relay) proxy.set({ delay: 0, jitter: 0, loss: 0 }); // Jede Messgruppe startet eine frische Verbindung.
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
   try {
     await ctx.addInitScript(({ relay, proxyPort, kalibrieren }) => {
@@ -313,17 +314,24 @@ async function versuch(kampf, vorher = false) {
       const probe = window.__marker = { aktiv: false, hell: false, tasten: 0 };
       const empfange = h.onGuestMsg.bind(h);
       h.onGuestMsg = (m, schnell) => {
-        if (m.t === 'k' && m.d && m.code === 'KeyF' && probe.start != null) {
-          probe.antwort = { wirklich: performance.now() - probe.start, schaetzung: m.bildalter ?? h.quality.timing?.ausgleich,
-            einzelbild: m.bildalter != null };
-          probe.start = null;
-        }
         if (vorher && m.t === 'timing') return; // Altes Gastprotokoll, ganzer Durchlauf ohne Ausgleich.
-        if (vorher && m.t === 'k') delete m.bildalter;
+        if (vorher && m.t === 'k') {
+          delete m.bildalter;
+          delete m.bildRtp;
+        }
         if (m.t === 'k') probe.letzteTaste = [m.code, m.d, m.scope, h.inputScope()];
         empfange(m, schnell);
       };
       const fire = h.fire.bind(h);
+      const taste = h.guestKey.bind(h);
+      h.guestKey = (code, down, ...rest) => {
+        if (down && code === 'KeyF' && probe.start != null) {
+          probe.antwort = { wirklich: performance.now() - probe.start, schaetzung: h.tastenAusgleich ?? h.quality.timing?.ausgleich,
+            einzelbild: h.tastenAusgleich != null };
+          probe.start = null;
+        }
+        taste(code, down, ...rest);
+      };
       h.fire = step => {
         if (probe.aktiv && step.type === 'keydown' && step.code === 'ArrowRight') {
           probe.hell = !probe.hell;
@@ -370,7 +378,7 @@ async function versuch(kampf, vorher = false) {
       }));
       throw error;
     });
-    if (bot) return await kampfbot({ host, guest, relay, proxy, vorher, kurz });
+    if (bot) return await kampfbot({ host, guest, relay, proxy, proxyPort, vorher, kurz });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));

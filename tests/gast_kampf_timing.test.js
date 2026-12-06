@@ -35,6 +35,16 @@ test('Gasttaste nimmt das zuletzt sichtbare Bild und berücksichtigt die Zeit bi
   assert.equal(m.schnelleRtt(10000), null);
 });
 
+test('RTP-Kennung bleibt auch ohne Capture- und Empfangszeit dem sichtbaren Frame zugeordnet', () => {
+  const m = new GastLatenzmessung();
+  m.bild({ expectedDisplayTime: 50, rtpTimestamp: 0xffffffff });
+  m.bild({ expectedDisplayTime: 80, rtpTimestamp: 90 });
+  assert.equal(m.sichtbaresBild(60).rtpTimestamp, 0xffffffff);
+  assert.equal(m.sichtbaresBild(80).rtpTimestamp, 90);
+  assert.equal(m.tastenAlter(80, 46), null);
+  assert.deepEqual(m.stand(80, 46, 30), { ausgleich: 76, zuschlag: 0 });
+});
+
 test('RTP-Intervall enthält Puffer und Decoder genau einmal sowie ein Bildintervall', () => {
   const vorher = { id: 'a', timestamp: 1000, framesDecoded: 25, totalProcessingDelay: 1.5,
     totalDecodeTime: 0.5, jitterBufferEmittedCount: 20, jitterBufferDelay: 0.5 };
@@ -93,4 +103,22 @@ test('Einzelalter ist freiwillig, begrenzt und nur für Gasttasten und Klicks be
   dc.onmessage({ data: JSON.stringify({ ...taste, seq: 2, bildalter: 0 }) });
   dc.onmessage({ data: JSON.stringify({ t: 'c', path: [1], rev: 9, seq: 3, bildalter: 350 }) });
   assert.deepEqual(erhalten.map(m => m.bildalter), [undefined, 0, 350]);
+});
+
+test('Host nimmt sein bekanntes RTP-Bild, begrenzt dessen Alter und fällt bei unbekanntem Bild zurück', async () => {
+  const { OnlineHost } = await import('../src/net/Online.js');
+  const host = new OnlineHost({ ui: { onlineP2: true } });
+  host.status = 'connected';
+  host.sendezeiten = { alter: id => new Map([[42, 170], [43, 510]]).get(id) ?? null };
+  host.quality.timing = { ausgleich: 105, zuschlag: 10 };
+  const empfangen = [];
+  host.guestKey = () => empfangen.push(gastTastenAusgleich());
+  beginneGastTiming(host);
+  try {
+    for (const bildRtp of [42, 43, 44]) {
+      host.onGuestMsg({ t: 'k', code: 'KeyF', d: 1, scope: 'kampf', bildalter: 95, bildRtp });
+      assert.equal(gastTastenAusgleich(), null);
+    }
+    assert.deepEqual(empfangen, [170, 350, 95]);
+  } finally { beendeGastTiming(host); }
 });

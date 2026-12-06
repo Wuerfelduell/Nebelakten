@@ -58,13 +58,15 @@ export class GastLatenzmessung {
     this.empfang = [];
   }
 
-  bild({ expectedDisplayTime, captureTime, receiveTime }) {
+  bild({ expectedDisplayTime, captureTime, receiveTime, rtpTimestamp }) {
+    if (!Number.isFinite(expectedDisplayTime)) return;
     const abAufnahme = expectedDisplayTime - captureTime;
     const abEmpfang = expectedDisplayTime - receiveTime;
     const mitAufnahme = Number.isFinite(captureTime) && plausibel(abAufnahme) &&
       (!Number.isFinite(receiveTime) || captureTime <= receiveTime + 2);
-    if (!mitAufnahme && !(Number.isFinite(receiveTime) && plausibel(abEmpfang))) return;
-    this.bilder.push({ zeit: expectedDisplayTime, ms: mitAufnahme ? abAufnahme : abEmpfang, mitAufnahme });
+    const mitEmpfang = Number.isFinite(receiveTime) && plausibel(abEmpfang);
+    const ms = mitAufnahme ? abAufnahme : mitEmpfang ? abEmpfang : null;
+    this.bilder.push({ zeit: expectedDisplayTime, ms, mitAufnahme, rtpTimestamp });
     if (this.bilder.length > 180) this.bilder.shift();
   }
 
@@ -84,17 +86,20 @@ export class GastLatenzmessung {
     return pings.length ? quantil(pings, 0.5) : null;
   }
 
-  /** Alter des zu dieser Taste sichtbaren Bildinhalts bis zur Ankunft beim Host. */
-  tastenAlter(zeit, iceRtt) {
-    const rtt = this.schnelleRtt(zeit) ?? iceRtt;
-    if (!plausibel(rtt)) return null;
+  sichtbaresBild(zeit) {
     for (let i = this.bilder.length - 1; i >= 0; i--) {
       const b = this.bilder[i], seitAnzeige = zeit - b.zeit;
       if (seitAnzeige < 0) continue; // Der Compositor kann den nächsten VSync schon angekündigt haben.
-      if (seitAnzeige > MAX_AUSGLEICH) return null;
-      return Math.min(MAX_AUSGLEICH, Math.round(seitAnzeige + b.ms + (b.mitAufnahme ? rtt / 2 : rtt)));
+      return seitAnzeige <= MAX_AUSGLEICH ? b : null;
     }
     return null;
+  }
+
+  /** Alter des zu dieser Taste sichtbaren Bildinhalts bis zur Ankunft beim Host. */
+  tastenAlter(zeit, iceRtt, bild = this.sichtbaresBild(zeit)) {
+    const rtt = this.schnelleRtt(zeit) ?? iceRtt;
+    if (!plausibel(rtt) || bild?.ms == null) return null;
+    return Math.min(MAX_AUSGLEICH, Math.round(zeit - bild.zeit + bild.ms + (bild.mitAufnahme ? rtt / 2 : rtt)));
   }
 
   stand(zeit, iceRtt, empfang) {
@@ -105,7 +110,8 @@ export class GastLatenzmessung {
     if (plausibel(empfang)) this.empfang.push({ zeit, ms: empfang });
     this.empfang = this.empfang.filter(p => zeit - p.zeit < 8500);
     // Bei receiveTime und RTP-Statistik fehlt der Weg vom Sender zum Empfänger.
-    const video = this.bilder.length ? this.bilder.map(b => b.ms + (b.mitAufnahme ? 0 : rtt / 2)) :
+    const gemessen = this.bilder.filter(b => b.ms != null);
+    const video = gemessen.length ? gemessen.map(b => b.ms + (b.mitAufnahme ? 0 : rtt / 2)) :
       this.empfang.map(p => p.ms + rtt / 2);
     if (!video.length) return null;
     video.sort((a, b) => a - b);
