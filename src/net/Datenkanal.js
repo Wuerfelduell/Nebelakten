@@ -1,5 +1,5 @@
 import { gueltigeTeile } from './UiTeile.js';
-import { MAX_AUSGLEICH, MAX_ZUSCHLAG } from './gastKampfTiming.js';
+import { MAX_AUSGLEICH, MAX_HOSTBILD, MAX_ZUSCHLAG } from './gastKampfTiming.js';
 
 // Geordneter Koop-Kanal: Gastbefehle passen in ein Paket, nur das Host-Bild braucht Fragmente.
 const CHUNK = 16000;
@@ -13,7 +13,8 @@ const fields = Object.fromEntries(Object.entries({
   k: ['code', 'd', 'key', 'scope', 'bildalter', 'bildRtp'], c: ['path', 'rev', 'fx', 'fy', 'bildalter', 'bildRtp'], v: ['path', 'rev', 'value', 'submit'],
   ut: ['i', 'base', 'rev', 'teile'], teilbereit: [], vollstand: [],
   ui: ['html', 'cls', 'rev', 'scope'], gast: ['a'], ping: ['ts'], pong: ['ts'], hidden: ['v'], bye: [], rj: ['s'],
-  timing: ['ausgleich', 'zuschlag'], zeitbereit: [], rtpbereit: [], part: ['id', 'n', 'i', 's'],
+  timing: ['ausgleich', 'zuschlag'], zeitbereit: [], rtpbereit: [], sichtbild: ['bildRtp'], hostzeit: ['ms'],
+  part: ['id', 'n', 'i', 's'],
 }).map(([type, keys]) => [type, new Set(['t', ...(type === 'part' ? [] : ['seq']), ...keys])]));
 
 const fraction = v => v === undefined || (Number.isFinite(v) && v >= 0 && v <= 1);
@@ -43,6 +44,8 @@ function validMessage(m, source) {
     case 'vollstand': return source === 'gast';
     case 'zeitbereit':
     case 'rtpbereit': return fromHost;
+    case 'sichtbild': return source === 'gast' && m.bildRtp !== undefined;
+    case 'hostzeit': return fromHost && Number.isInteger(m.ms) && m.ms >= 0 && m.ms <= MAX_HOSTBILD;
     case 'timing': return source === 'gast' && Number.isInteger(m.ausgleich) && m.ausgleich >= 0 &&
       m.ausgleich <= MAX_AUSGLEICH && Number.isInteger(m.zuschlag) && m.zuschlag >= 0 && m.zuschlag <= MAX_ZUSCHLAG;
     case 'ut': return fromHost && revision(m.base) && revision(m.rev) && m.rev > m.base &&

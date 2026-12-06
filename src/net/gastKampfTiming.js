@@ -2,6 +2,7 @@
 // RTCP-Senderberichte bereits auf diese Uhr um. Kein Vergleich zweier performance.now()-Uhren.
 const NULLZEIT = Object.freeze({ ausgleich: 0, zuschlag: 0 });
 export const MAX_AUSGLEICH = 350;
+export const MAX_HOSTBILD = 700;
 export const MAX_ZUSCHLAG = 30;
 let aktiverHost = null;
 
@@ -14,7 +15,11 @@ export function beginneGastTiming(host) { aktiverHost = host; }
 export function beendeGastTiming(host) { if (aktiverHost === host) aktiverHost = null; }
 export function gastKampfTiming() {
   if (aktiverHost?.status !== 'connected' || !aktiverHost.ctx.ui.onlineP2) return NULLZEIT;
-  return aktiverHost.quality.timing ?? NULLZEIT;
+  const basis = aktiverHost.quality.timing;
+  if (!basis) return NULLZEIT;
+  const bild = aktiverHost.bildlaufzeit?.stand(performance.now());
+  if (!bild) return basis;
+  return { ...basis, wartezeit: Math.max(basis.ausgleich, bild.p90), zuschlag: Math.max(basis.zuschlag, bild.zuschlag) };
 }
 
 export function gastTastenAusgleich() {
@@ -50,6 +55,33 @@ function quantil(sortiert, anteil) {
 }
 
 const plausibel = ms => Number.isFinite(ms) && ms >= 0 && ms < 2000;
+
+/** Nur Bilder aus dem eigenen Sendepuffer dürfen die Antwortfrist über 350 ms verlängern. */
+export class HostBildlaufzeit {
+  constructor() { this.proben = []; }
+
+  bild(rtp, ms, zeit) {
+    if (!Number.isFinite(ms) || ms < 0 || !Number.isInteger(rtp)) return;
+    // Bei einem Standbild oder zwei Tasten auf demselben Bild zählt die erste Bestätigung.
+    if (this.proben.some(p => p.rtp === rtp)) return;
+    this.proben.push({ rtp, zeit, ms: Math.min(MAX_HOSTBILD, Math.round(ms)) });
+    if (this.proben.length > 32) this.proben.shift();
+    this.auswertung = null;
+  }
+
+  stand(zeit) {
+    // Auch während einer Mehrfachattacke bleiben dieselben Perzentile bis zur
+    // nächsten Probe oder zum Ausscheiden des ältesten Bilds gültig.
+    if (this.auswertung && zeit < this.proben[0].zeit + 8000) return this.auswertung;
+    this.proben = this.proben.filter(p => zeit - p.zeit < 8000);
+    if (!this.proben.length) { this.auswertung = null; return null; }
+    const werte = this.proben.map(p => p.ms).sort((a, b) => a - b);
+    const median = quantil(werte, .5);
+    const p90 = werte[Math.ceil(werte.length * .9) - 1];
+    this.auswertung = { median, p90, zuschlag: Math.min(MAX_ZUSCHLAG, Math.round((p90 - median) / 2)) };
+    return this.auswertung;
+  }
+}
 
 export class GastLatenzmessung {
   constructor() {

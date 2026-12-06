@@ -169,7 +169,9 @@ export class CombatSceneAblauf {
     const i = this.qte.grades.length;
     const center = QTE.centerMin + Math.random() * QTE.centerSpan;
     this.qte.bar = { start: now() + 250, dur: QTE.dur[i === 0 ? 0 : 1], zone: { center, meister: QTE.perfect * MEISTER_WINDOW, perfect: QTE.perfect * (this.qte.precise ? PRECISE_WINDOW : 1) * this.qte.win, good: QTE.good * this.qte.win }, done: false };
-    this.qte.bar.gast = this.gastFenster(this.combat.actor);
+    const b = this.qte.bar;
+    b.gast = this.gastFenster(this.combat.actor);
+    b.ende = b.start + b.dur + (b.gast?.wartezeit ?? 0);
   }
 
   istSpielerZwei(n) {
@@ -177,13 +179,27 @@ export class CombatSceneAblauf {
     return this.combat.duo ? n === 2 : n === 1 && this.combat.alsP2;
   }
 
-  /** Für jeden Balken bzw. Angriff einmal festhalten, damit Frist und Bewertung dieselbe Messung nutzen. */
+  /** Grundausgleich und Fensterbreite bleiben für diesen Balken bzw. Schlag fest. */
   gastFenster(n) {
     if (!this.istSpielerZwei(n)) return null;
-    const { ausgleich, zuschlag } = gastKampfTiming();
-    if (!ausgleich && !zuschlag) return null;
+    const { ausgleich, zuschlag, wartezeit = ausgleich } = gastKampfTiming();
+    if (!ausgleich && !zuschlag && !wartezeit) return null;
     const tempo = tempoFaktor();
-    return { ausgleich: ausgleich * tempo, zuschlag: zuschlag * tempo, tempo };
+    return { ausgleich: ausgleich * tempo, zuschlag: zuschlag * tempo, wartezeit: Math.max(ausgleich, wartezeit) * tempo, tempo };
+  }
+
+  /** Ein vom Host wiedererkanntes älteres Bild lässt das noch offene Gastfenster länger offen. */
+  aktuelleFrist(fenster) {
+    const gast = fenster.gast;
+    if (gast) {
+      const { wartezeit } = gastKampfTiming();
+      const neueWartezeit = (wartezeit ?? 0) * gast.tempo;
+      if (neueWartezeit > gast.wartezeit) {
+        fenster.ende += neueWartezeit - gast.wartezeit;
+        gast.wartezeit = neueWartezeit;
+      }
+    }
+    return fenster.ende;
   }
 
   qtePos(t) {
@@ -421,7 +437,7 @@ export class CombatSceneAblauf {
     const gast = this.gastFenster(n);
     let fenster = WINDOW.dodge * c.gradFaktor('dodge');
     if (gast) fenster = Math.max(c.parryWindow(), fenster * c.on(n, () => this.state.passive('dodge_window')));
-    const ende = impact + fenster + (gast?.ausgleich ?? 0) + (gast?.zuschlag ?? 0);
+    const ende = impact + fenster + (gast?.wartezeit ?? 0) + (gast?.zuschlag ?? 0);
     return { result: null, applied: false, gast, ende };
   }
 
@@ -429,7 +445,7 @@ export class CombatSceneAblauf {
   pressDefense(kind, empfang, n = this.combat.target, fromGuest = false) {
     for (const hit of this.hits) {
       const d = hit.by[n];
-      if (!d || d.result || (d.gast && empfang > d.ende)) continue;
+      if (!d || d.result || (d.gast && empfang > this.aktuelleFrist(d))) continue;
       const gast = fromGuest ? druckFenster(d.gast) : null;
       const abstand = empfang - (gast?.ausgleich ?? 0) - hit.impact;
       if (abstand < -EARLY_LIMIT) {

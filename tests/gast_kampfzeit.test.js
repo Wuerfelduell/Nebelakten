@@ -119,6 +119,43 @@ test('Das beim Tastendruck angezeigte Bild entscheidet über Takt und Abwehr', (
   assert.equal(hit.by[2].result, 'parry');
 });
 
+test('Ein beim Host erkanntes 525 ms altes Bild kommt nach Spieler 1 noch für die Parade von Spieler 2 an', (t) => {
+  const { sc, host, einschlag, zeit } = kampf(t);
+  host.quality.timing.wartezeit = 465;
+  const hit = einschlag();
+  assert.equal(hit.by[2].ende, hit.impact + WINDOW.dodge + 20 + 465);
+  host.quality.timing.wartezeit = 560; // Bericht während der Gegner ausholt
+  host.tastenAusgleich = 525;
+  zeit(hit.impact + 525);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss']]);
+  assert.equal(hit.by[2].ende, hit.impact + WINDOW.dodge + 20 + 560);
+  sc.onKey('parry', 2, true);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss'], [2, 'parry']]);
+  assert.equal(sc.phase, 'anim');
+});
+
+test('Ein offener Gastbalken kann sich verlängern und zählt nach Ablauf der zugesagten Frist genau einmal als Daneben', (t) => {
+  const { sc, host, zeit } = kampf(t);
+  sc.phase = 'qte';
+  sc.nextBar();
+  const b = sc.qte.bar;
+  const ende = b.start + b.dur;
+  host.quality.timing.wartezeit = 650;
+  zeit(ende + 251); // Die ursprüngliche Frist von 250 ms ist schon vorbei.
+  sc.update();
+  assert.equal(b.ende, ende + 650);
+  host.quality.timing.wartezeit = 350;
+  zeit(ende + 649);
+  sc.update();
+  assert.equal(b.done, false);
+  zeit(ende + 650);
+  sc.update();
+  sc.update();
+  assert.deepEqual(sc.qte.grades, ['miss']);
+});
+
 test('Zu frühe Gasttasten bleiben wirkungslos; nur die eingeschaltete Diagnose zeichnet ihren Abstand auf', (t) => {
   const { sc, host, einschlag } = kampf(t);
   const vorher = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');

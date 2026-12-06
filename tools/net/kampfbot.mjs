@@ -1,8 +1,10 @@
 // Das Spiel zeichnet Leiste und Ring in seine normale Phaser-Szene. Der Bot erkennt nur die
 // Pixel des decodierten Gastvideos; Sollzeitpunkte und Hostuhr erreichen den Gast nie.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-function beobachteVideo({ art, mitte }) {
+function beobachteVideo({ art, mitte, kopieren }) {
   const v = document.querySelector('.net-video');
   const c = document.createElement('canvas');
   // Nur die Leiste bzw. der Zielkreis muss vom Videoframe in den CPU-Speicher.
@@ -13,51 +15,83 @@ function beobachteVideo({ art, mitte }) {
   ctx.imageSmoothingEnabled = false;
   let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
   window.__botBild = null;
+  window.__botGrund = null;
+  const spur = window.__botSpur = [], goldmitten = [];
+  const kreis = Array.from({ length: 32 }, (_, i) => [Math.cos(i * Math.PI / 16), Math.sin(i * Math.PI / 16)]);
   window.__botTaste = new Promise(resolve => {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
-    const frame = (_, { expectedDisplayTime, captureTime, receiveTime }) => {
+    const frame = (_, { expectedDisplayTime, captureTime, receiveTime, rtpTimestamp, presentedFrames }) => {
       const sx = v.videoWidth / 480, sy = v.videoHeight / 270;
       ctx.drawImage(v, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
+      const punkt = { aufnahme: performance.timeOrigin + captureTime, anzeige: performance.timeOrigin + expectedDisplayTime,
+        rtpTimestamp, presentedFrames, pixel: kopieren ? pixel : undefined };
+      spur.push(punkt);
       const farbe = (x, y) => ((Math.round(y) - region.y) * c.width + Math.round(x) - region.x) * 4;
       const gold = p => pixel[p] > 170 && pixel[p + 1] > 140 && pixel[p + 1] - pixel[p + 2] > 28;
       let passt = false;
       if (art === 'Takt') {
-        // Gold liegt bei y=100, der weiße Zeiger ragt oben über die ganze Leiste.
-        const ziel = [], zeiger = [];
-        for (let x = 140; x <= 340; x++) {
-          const p = farbe(x, 100), z = farbe(x, 94);
-          if (gold(p)) ziel.push(x);
-          if (pixel[z] > 185 && pixel[z + 1] > 185 && pixel[z + 2] > 185 &&
-              Math.abs(pixel[z] - pixel[z + 2]) < 30 && pixel[p] > 185 && pixel[p + 2] > 185) zeiger.push(x);
+        // Der zwei Pixel breite Zeiger bleibt nach VP8 oft als bläulich-weißer Strich.
+        // Er ragt oben UND unten aus der Leiste; Gold, Rot und Kulisse allein tun das nicht.
+        const ziel = [], staerke = [];
+        for (let x = 138; x <= 342; x++) {
+          const blau = y => pixel[farbe(x, y) + 2];
+          const rand = (blau(93) + blau(94) + blau(105) + blau(106)) / 4;
+          const innen = (blau(98) + blau(99) + blau(100) + blau(101) + blau(102)) / 5;
+          staerke.push(Math.min(rand, innen));
+          if (gold(farbe(x, 100))) ziel.push(x);
         }
-        if (ziel.length >= 5 && ziel.at(-1) - ziel[0] < 28) goldmitte = (ziel[0] + ziel.at(-1)) / 2;
-        if (Number.isFinite(goldmitte) && zeiger.length && zeiger.length <= 6) {
-          const x = (zeiger[0] + zeiger.at(-1)) / 2;
+        if (ziel.length >= 5 && ziel.at(-1) - ziel[0] < 28) {
+          goldmitten.push((ziel[0] + ziel.at(-1)) / 2);
+          if (goldmitten.length > 9) goldmitten.shift();
+          goldmitte = [...goldmitten].sort((a, b) => a - b)[Math.floor(goldmitten.length / 2)];
+        }
+        const hell = Math.max(...staerke), i = staerke.indexOf(hell);
+        let links = i, rechts = i;
+        while (links && staerke[links - 1] >= .92 * hell) links--;
+        while (rechts + 1 < staerke.length && staerke[rechts + 1] >= .92 * hell) rechts++;
+        // Das heruntergerechnete Video enthält bis zu vier Pixel breite Wiederholungen.
+        // Nur eine beidseitig freistehende Linie ist eine sichtbare Gelegenheit.
+        const neben = Math.max(staerke[Math.max(0, links - 3)], staerke[Math.min(staerke.length - 1, rechts + 3)]);
+        if (Number.isFinite(goldmitte) && hell >= 105 && hell - neben > 30 && rechts - links < 7) {
+          const x = 138 + (links + rechts) / 2;
+          punkt.zeiger = x; punkt.goldmitte = goldmitte;
           if (x < goldmitte - 5) linkerZeiger = true;
           // Nächstes dargestelltes Bild am Zentrum wählen. Bei 30 fps liegen zwischen
           // zwei sichtbaren Zeigerpositionen rund sieben Pixel. Der Zeiger muss Gold erreicht haben.
           if (letztesX != null && x > letztesX) schritt = x - letztesX;
           letztesX = x;
-          const halberBildschritt = Math.min(5, (schritt ?? 4) / 2);
-          passt = linkerZeiger && x >= goldmitte - halberBildschritt;
+          const toleranz = Math.max(2, Math.min(5, (schritt ?? 4) / 2));
+          if (linkerZeiger && x > goldmitte + toleranz) {
+            window.__botGrund = 'Goldzentrum im Video übersprungen (' + (x - goldmitte).toFixed(1) + ' px)';
+            ende(false); return;
+          }
+          passt = linkerZeiger && Math.abs(x - goldmitte) <= toleranz;
         }
       } else {
         // Die farbige Kreislinie schließt sich am festen Zielkreis mit Radius 16.
-        const anteil = (radius, farbtest) => {
-          let treffer = 0;
-          for (let i = 0; i < 32; i++) {
-            const winkel = i * Math.PI / 16;
-            if (farbtest(farbe(mitte.x + Math.cos(winkel) * radius, mitte.y + Math.sin(winkel) * radius))) treffer++;
+        // Bei schmaler TURN-Auflösung mischt der Encoder die Kreisfarbe mit dem
+        // Hintergrund. Verglichen wird die Kreislinie mit ihren radialen Nachbarpixeln.
+        const punkte = (radius, nurGold) => {
+          let treffer = 0, sektoren = 0;
+          for (let i = 0; i < kreis.length; i++) {
+            const [dx, dy] = kreis[i];
+            const ort = r => farbe(mitte.x + dx * r, mitte.y + dy * r);
+            const p = ort(radius), a = ort(radius - 3), b = ort(radius + 3);
+            const r = pixel[p], g = pixel[p + 1], blau = pixel[p + 2];
+            if (r <= 90 || !(r > g + 5 && g > blau + 8 || !nurGold && r > g + 35)) continue;
+            const summe = j => pixel[j] + pixel[j + 1] + pixel[j + 2];
+            if (r + g + blau - (summe(a) + summe(b)) / 2 <= 54) continue;
+            treffer++; sektoren |= 1 << (i >> 3);
           }
-          return treffer;
+          // Helle Stellen auf der Spielfigur bilden höchstens einen kurzen Kreisbogen.
+          return [7, 11, 13, 14, 15].includes(sektoren) ? treffer : 0;
         };
-        const rot = p => pixel[p] > 125 && pixel[p] - pixel[p + 1] > 55;
-        if (!ringGesehen) {
-          for (let r = 17; r <= 38 && !ringGesehen; r++) ringGesehen = anteil(r, rot) >= 11 || anteil(r, gold) >= 15;
-        }
-        passt = ringGesehen && Math.max(anteil(16, gold), anteil(17, gold)) >= 15;
+        if (!ringGesehen) for (let r = 17; r <= 35 && !ringGesehen; r++) ringGesehen = punkte(r, false) >= 10;
+        punkt.goldpunkte = Math.max(punkte(15, true), punkte(16, true), punkte(17, true));
+        const aussen = Math.max(...[18, 19, 20, 21, 22, 23].map(r => punkte(r, true)));
+        passt = ringGesehen && punkt.goldpunkte >= 10 && punkt.goldpunkte >= aussen - 3;
       }
       if (!passt) { callback = v.requestVideoFrameCallback(frame); return; }
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
@@ -81,6 +115,35 @@ function beobachteVideo({ art, mitte }) {
   });
 }
 
+// Erst NACH dem Urteil das Video mit der Sollzeit vergleichen. Die echten Bildausschnitte
+// zeigen bei Bedarf, ob ein Bild aus dem Zeitfenster fehlte oder die Pixelerkennung versagte.
+async function bildspur(guest, { art, start, dauer, soll, datei }) {
+  const { fenster, bild } = await guest.evaluate(({ art, start, dauer, soll, mitBild }) => {
+    const spur = window.__botSpur;
+    const anker = spur.find(f => Number.isFinite(f.zeiger) && Number.isInteger(f.rtpTimestamp));
+    const abstand = f => {
+      if (anker && Number.isInteger(f.rtpTimestamp)) {
+        const ankerZeit = start + (anker.zeiger - 140) * dauer / 200;
+        return ankerZeit - soll + ((f.rtpTimestamp - anker.rtpTimestamp) | 0) / 90;
+      }
+      return f.aufnahme - soll;
+    };
+    const fenster = spur.map(f => ({ ms: Math.round(abstand(f)), zeiger: f.zeiger, ziel: f.goldmitte,
+      ring: f.goldpunkte, bild: f.presentedFrames })).filter(f => Math.abs(f.ms) <= 140);
+    let bild;
+    const nah = spur.filter(f => Number.isFinite(abstand(f))).sort((a, b) => Math.abs(abstand(a)) - Math.abs(abstand(b)))[0];
+    if (mitBild && nah?.pixel) {
+      const c = document.createElement('canvas');
+      c.width = art === 'Takt' ? 205 : 79; c.height = art === 'Takt' ? 16 : 79;
+      c.getContext('2d').putImageData(new ImageData(nah.pixel, c.width, c.height), 0, 0);
+      bild = c.toDataURL().split(',')[1];
+    }
+    return { fenster, bild };
+  }, { art, start, dauer, soll, mitBild: !!datei });
+  console.log('Bildspur', JSON.stringify(fenster));
+  if (datei && bild) await writeFile(datei, Buffer.from(bild, 'base64'));
+}
+
 async function vorbereiten(host) {
   return host.evaluate(() => {
     const sc = window.__nebel.ui.combatScene;
@@ -100,7 +163,11 @@ async function vorbereiten(host) {
     h.onGuestMsg = (m, schnell) => {
       if (m.t === 'k' && m.d && ['KeyE', 'KeyF'].includes(m.code)) {
         window.__botEingaben++;
+        const sc = window.__nebel.ui.combatScene, b = sc.qte?.bar, d = sc.hits?.[0]?.by[2];
         window.__botAnkunft = performance.timeOrigin + performance.now();
+        window.__botEingang = { phase: sc.phase, gastScope: m.scope, hostScope: h.inputScope(),
+          rtpAlter: m.bildRtp == null ? null : h.sendezeiten?.alter(m.bildRtp), fenster: sc.phase === 'qte' ? b?.gast : d?.gast,
+          nachBalkenende: b ? performance.now() - b.start - b.dur : null };
       }
       eingang(m, schnell);
     };
@@ -127,6 +194,8 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
   const mitte = await vorbereiten(host);
   await guest.bringToFront();
   const proben = kurz ? 5 : 20;
+  const bildordner = process.env.NET_BOT_BILDER;
+  if (bildordner) await mkdir(bildordner, { recursive: true });
   let erwarteteEingaben = 0;
   let profile = relay ? [0, 100, 250] : [45];
   const auswahl = process.env.NET_BOT_RTT;
@@ -143,7 +212,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [], icePings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
-      await guest.evaluate(beobachteVideo, { art, mitte });
+      await guest.evaluate(beobachteVideo, { art, mitte, kopieren: !!bildordner });
       await host.evaluate(art => {
         const sc = window.__nebel.ui.combatScene;
         if (sc.phase !== 'anim') throw Error('Unerwartete Kampfphase vor Probe: ' + sc.phase);
@@ -161,14 +230,14 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
       // Auch eine nach dem Verfehlen ankommende Taste muss vor der nächsten Probe beim Host sein.
       await host.waitForFunction(n => window.__botUrteil != null && window.__botEingaben >= n,
         erwarteteEingaben, { timeout: 6000 });
-      const { urteil, diagnose, ankunft, soll, start, dauer } = await host.evaluate(() => ({
-        urteil: window.__botUrteil, ankunft: window.__botAnkunft, soll: window.__botSoll, start: window.__botStart, dauer: window.__botDauer,
+      const { urteil, diagnose, eingang, ankunft, soll, start, dauer } = await host.evaluate(() => ({
+        urteil: window.__botUrteil, eingang: window.__botEingang, ankunft: window.__botAnkunft, soll: window.__botSoll, start: window.__botStart, dauer: window.__botDauer,
         diagnose: window.__nebel.ui.combatScene.combat.prot?.runde().gastTiming?.slice(window.__botLogStart).at(-1),
       }));
       const q = await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
         if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
-        return { bild: window.__botBild, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
+        return { bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
@@ -176,12 +245,16 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
       if (gedrueckt) gepresst[art]++;
       if (gedrueckt && ['meister', 'perfect', 'parry'].includes(urteil)) erfolge[art]++;
       if (!gedrueckt || !['meister', 'perfect', 'parry'].includes(urteil)) {
-        console.log('Probe', i + 1, art, gedrueckt ? urteil : 'kein sichtbares Signal', q.timing, diagnose);
+        console.log('Probe', i + 1, art, gedrueckt ? urteil : q.grund ?? 'kein sichtbares Signal', q.timing, diagnose);
+        if (!vorher || bildordner) {
+          const datei = bildordner && join(bildordner, [rtt, vorher ? 'vorher' : 'nachher', i + 1, art].join('-') + '.png');
+          await bildspur(guest, { art, start, dauer, soll, datei });
+        }
         // Beide Test-Tabs laufen auf derselben Maschine. Die normalisierte Uhr dient nur
         // zur Ursachenanalyse nach dem Urteil, niemals zum Auslösen der Taste.
         if (q.bild && (process.env.NET_DIAG === '1' || !vorher)) {
           const b = q.bild, gezeichnet = art === 'Takt' ? start + (b.zeiger - 140) / 200 * dauer : soll;
-          console.log('Zeitspur', JSON.stringify({ eingabe: ankunft - b.taste, pixelfehler: gezeichnet - soll,
+          console.log('Zeitspur', JSON.stringify({ eingang, eingabe: ankunft - b.taste, pixelfehler: gezeichnet - soll,
             videoAbPixel: b.anzeige - gezeichnet, captureAbPixel: b.aufnahme - gezeichnet,
             abEmpfang: b.anzeige - b.empfang, druckAbAnzeige: b.taste - b.anzeige, bild: b }));
         }
@@ -191,6 +264,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     icePings.sort((a, b) => a - b);
     const ping = pings[Math.floor(pings.length / 2)], iceRtt = icePings[Math.floor(icePings.length / 2)];
     const pakete = relay ? { zugestellt: proxy.stats.sent - startPakete.sent, verloren: proxy.stats.dropped - startPakete.dropped } : undefined;
+    if (!Number.isFinite(ping)) throw Error('Keine Antwortprobe vom schnellen Pingkanal');
     if (relay && !pakete.zugestellt) throw Error('TURN-Test hat den Verlustproxy umgangen');
     console.log('Kampfbot-Ergebnis', JSON.stringify({ relay, rtt, vorher, proben, gepresst, erfolge, ping, iceRtt, pakete }));
     if ((!relay && !(ping >= 35 && ping <= 55)) || (!vorher && Object.values(erfolge).some(n => n / proben < .9))) process.exitCode = 1;

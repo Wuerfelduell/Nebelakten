@@ -8,7 +8,7 @@
 //   Koops unverändert: eigene Figur, eigenes Inventar, eigener Pfad, Kampf zu zweit, Splitscreen in Calderwick.
 import { esc } from '../ui/esc.js';
 import { wireChannel } from './Datenkanal.js';
-import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, MAX_AUSGLEICH, netdiagAktiv } from './gastKampfTiming.js';
+import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, HostBildlaufzeit, MAX_HOSTBILD, netdiagAktiv } from './gastKampfTiming.js';
 import { sendeBildzeiten } from './sendeBildzeiten.js';
 import { openSignal } from './Signal.js';
 import { createPeer, iceServers } from './config.js';
@@ -294,6 +294,7 @@ export class OnlineHost {
         bevorzugeCodec(transceiver, this.bildprofil?.codec ?? 'VP8');
         this.sender = transceiver?.sender ?? pc.addTrack(track, stream);
         this.sendezeiten = sendeBildzeiten(this.sender, this.ctx.game);
+        if (this.sendezeiten) this.bildlaufzeit = new HostBildlaufzeit();
       }
       // Ton: Effekte (Phaser) und Notenmusik laufen beim Host über eigene Audio-Ausgänge mit zum Gast
       for (const t of this.audioTracks()) pc.addTrack(t, stream);
@@ -425,6 +426,7 @@ export class OnlineHost {
     }
     const schnell = this.pingMessung?.schnelleRtt(now());
     if (schnell != null) this.quality.rtt = schnell;
+    if (this.quality.hostAusgleich != null && !this.bildlaufzeit?.stand(now())) delete this.quality.hostAusgleich;
     this.budget?.pruefen(st.relay);
     this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay', st.videorate);
     if (pc === this.pc) this.onStatus('quality', this.quality);
@@ -506,6 +508,19 @@ export class OnlineHost {
       return;
     }
     if (m.t === 'teilbereit') { this.teilbereit = true; return; }
+    if (m.t === 'sichtbild') {
+      const seitHostbild = this.sendezeiten?.alter(m.bildRtp);
+      if (seitHostbild != null && this.bildlaufzeit) {
+        this.bildlaufzeit.bild(m.bildRtp, seitHostbild, this.lastSeen);
+        const probe = this.bildlaufzeit.stand(this.lastSeen);
+        if (probe && this.lastSeen >= (this.naechsteBestaetigung ?? 0)) {
+          this.quality.hostAusgleich = probe.median;
+          this.send?.({ t: 'hostzeit', ms: probe.median });
+          this.naechsteBestaetigung = this.lastSeen + 900;
+        }
+      }
+      return;
+    }
     if (m.t === 'timing') {
       if (!this.zeitbereit) this.zeitbereit = this.send?.({ t: 'zeitbereit' });
       if (this.sendezeiten && !this.rtpbereit) this.rtpbereit = this.send?.({ t: 'rtpbereit' });
@@ -525,7 +540,8 @@ export class OnlineHost {
     if (m.t === 'k' || m.t === 'c') {
       // Das Alter gehört nur zu diesem Ereignis. Auch Klicks/Pad-Aktionen gehen synchron zur Szene.
       const seitHostbild = m.bildRtp == null ? null : this.sendezeiten?.alter(m.bildRtp);
-      this.tastenAusgleich = seitHostbild == null ? m.bildalter : Math.min(MAX_AUSGLEICH, seitHostbild);
+      if (seitHostbild != null) this.bildlaufzeit?.bild(m.bildRtp, seitHostbild, this.lastSeen);
+      this.tastenAusgleich = seitHostbild == null ? m.bildalter : Math.min(MAX_HOSTBILD, seitHostbild);
       try {
         if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope);
         else this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
@@ -689,6 +705,8 @@ export class OnlineHost {
     this.budget = null;
     this.sendezeiten?.stop();
     this.sendezeiten = null;
+    this.bildlaufzeit = null;
+    this.naechsteBestaetigung = null;
     this.zeitbereit = false;
     this.rtpbereit = false;
     this.pingSend = null;
@@ -931,6 +949,15 @@ export class OnlineGuest {
     const bild = (_zeit, meta) => {
       if (this.messung !== messung) return;
       messung.bild(meta);
+      // Neues Bild im Spiel, auch nach einem langen Standbild. Die Bestätigung läuft
+      // wie eine echte Taste zurück und kann beim Host dessen eigene Zeichnung benennen.
+      if (this.rtpbereit && _zeit >= (this.naechsterBildbericht ?? 0)) {
+        const rtp = messung.sichtbaresBild(_zeit)?.rtpTimestamp;
+        if (Number.isInteger(rtp)) {
+          this.send?.({ t: 'sichtbild', bildRtp: rtp });
+          this.naechsterBildbericht = _zeit + 1000;
+        }
+      }
       this.bildCallback = this.video.requestVideoFrameCallback(bild);
     };
     this.bildCallback = this.video?.requestVideoFrameCallback?.(bild);
@@ -966,6 +993,7 @@ export class OnlineGuest {
     }
     if (schnell != null) this.quality.rtt = schnell;
     if (st.loss != null) this.quality.loss = smooth(this.quality.loss, st.loss, 0.5);
+    if (this.quality.hostAusgleich != null && now() - this.hostZeitAm > 8000) delete this.quality.hostAusgleich;
     const timing = this.messung?.stand(now(), st.rtt, st.empfangBisAnzeige);
     if (timing && !hidden) {
       this.quality.timing = timing;
@@ -991,7 +1019,7 @@ export class OnlineGuest {
     this.qBox.textContent = this.status === 'connected' ? `● ${t.ms} · ${tr(t.way)}${t.loss ? ` · ${t.loss} ${tr('Verlust')}` : ''}` : `● ${tr('getrennt')}`;
     if (this.status === 'connected' && netdiagAktiv()) {
       if (this.statsPrev?.video) this.qBox.textContent += ' · ' + this.statsPrev.video;
-      if (q.timing) this.qBox.textContent += ' · ' + tr('Ausgleich {n} ms').replace('{n}', q.timing.ausgleich);
+      if (q.timing) this.qBox.textContent += ' · ' + tr('Ausgleich {n} ms').replace('{n}', q.hostAusgleich ?? q.timing.ausgleich);
     }
     this.qBox.title = lvl === 'schlecht' ? tr('Schwache Verbindung: Tasten und Bild kommen verzögert an.') : tr('Verbindung zum Host');
   }
@@ -1067,6 +1095,7 @@ export class OnlineGuest {
     }
     if (m.t === 'zeitbereit') { this.zeitbereit = true; return; }
     if (m.t === 'rtpbereit') { this.rtpbereit = true; return; }
+    if (m.t === 'hostzeit') { this.quality.hostAusgleich = m.ms; this.hostZeitAm = now(); return; }
     if (m.t === 'hidden') {
       this.hostHidden = !!m.v;
       this.showBanner(m.v ? tr('Der Host hat das Spiel im Hintergrund. Das Bild steht, bis er zurück ist.') : '');
@@ -1377,6 +1406,8 @@ export class OnlineGuest {
     this.messung = null;
     this.zeitbereit = false;
     this.rtpbereit = false;
+    this.naechsterBildbericht = null;
+    delete this.quality.hostAusgleich;
     this.schnellerPing = null;
     delete this.quality.timing;
     clearTimeout(this.connectTimer);

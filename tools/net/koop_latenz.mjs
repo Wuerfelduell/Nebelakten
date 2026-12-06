@@ -325,6 +325,7 @@ async function versuch(kampf, vorher = false) {
       const fire = h.fire.bind(h);
       const taste = h.guestKey.bind(h);
       h.guestKey = (code, down, ...rest) => {
+        if (down && code === 'KeyD') probe.beiTasteneingang = h.tastenAusgleich ?? h.quality.timing?.ausgleich;
         if (down && code === 'KeyF' && probe.start != null) {
           probe.antwort = { wirklich: performance.now() - probe.start, schaetzung: h.tastenAusgleich ?? h.quality.timing?.ausgleich,
             einzelbild: h.tastenAusgleich != null };
@@ -405,13 +406,15 @@ async function versuch(kampf, vorher = false) {
     const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
     await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope, { polling: 50 });
     await sleep(600);
-    const lat = [], beiTaste = [], gleitend = [], amAntwortbild = [];
+    const lat = [], beiTaste = [], amHost = [], gleitend = [], amAntwortbild = [];
     if (kalibrieren) await guest.waitForFunction(() => window.__nebel.ui.netGuestConn.quality.timing?.ausgleich > 0);
 
     for (let i = 0; i < proben; i++) {
       try {
         const probe = await eingabe(guest, kampf, i);
         if (kalibrieren) {
+          // Der Host hat diesen Wert bei Tasteneingang festgehalten, vor dem Antwortbild.
+          amHost.push(await host.evaluate(() => window.__marker.beiTasteneingang));
           beiTaste.push(probe.beiTaste); gleitend.push(probe.gleitend); amAntwortbild.push(probe.amAntwortbild);
           lat.push(probe.ms);
         } else lat.push(probe);
@@ -423,12 +426,12 @@ async function versuch(kampf, vorher = false) {
     }
     console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90', quantil(lat, .5), quantil(lat, .9));
     if (kalibrieren) {
-      const produkt = abweichung(lat, beiTaste);
+      const produkt = abweichung(lat, amHost);
       const quelle = process.env.NET_DIAG === '1' ? await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
         return { bild: g.messung.bilder.at(-1), ping: g.messung.pings.at(-1), empfangBisAnzeige: g.statsPrev?.empfangBisAnzeige };
       }) : undefined;
-      console.log('Kalibrierung Taste → Bild', JSON.stringify({ tasteBild: quantil(lat, .5), produkt,
+      console.log('Kalibrierung Taste → Bild', JSON.stringify({ tasteBild: quantil(lat, .5), produkt, gastBeiTaste: abweichung(lat, beiTaste),
         gleitend: abweichung(lat, gleitend), rueckblickAntwortbild: abweichung(lat, amAntwortbild), quelle }));
       if (produkt.proben !== lat.length || produkt.medianAbsolut > 20) process.exitCode = 1;
       const sichtbar = [];

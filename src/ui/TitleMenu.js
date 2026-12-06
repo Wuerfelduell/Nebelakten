@@ -878,7 +878,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
 function netQualityHtml(q = {}) {
   const t = qualityText(q);
   const lvl = qualityLevel(q);
-  const timing = q.timing && netdiagAktiv() ? ' · ' + esc(tr('Ausgleich {n} ms').replace('{n}', q.timing.ausgleich)) : '';
+  const timing = q.timing && netdiagAktiv() ? ' · ' + esc(tr('Ausgleich {n} ms').replace('{n}', q.hostAusgleich ?? q.timing.ausgleich)) : '';
   return `<span class="net-dot q-${lvl}" data-no-tr>●</span> <span>Ping</span> <span data-no-tr>${esc(t.ms)}</span> · <span>${esc(t.way)}</span>${t.loss ? ` · <span data-no-tr>${esc(t.loss)}</span> <span>Verlust</span>` : ''}${q.guestHidden ? ' · <span>Spieler 2 hat das Spiel im Hintergrund</span>' : ''}${timing}`;
 }
 
