@@ -13,6 +13,7 @@ function beobachteVideo({ art, mitte }) {
   ctx.imageSmoothingEnabled = false;
   let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
   window.__botBild = null;
+  window.__botGrund = null;
   window.__botTaste = new Promise(resolve => {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
@@ -40,8 +41,12 @@ function beobachteVideo({ art, mitte }) {
           // zwei sichtbaren Zeigerpositionen rund sieben Pixel. Der Zeiger muss Gold erreicht haben.
           if (letztesX != null && x > letztesX) schritt = x - letztesX;
           letztesX = x;
-          const halberBildschritt = Math.min(5, (schritt ?? 4) / 2);
-          passt = linkerZeiger && x >= goldmitte - halberBildschritt;
+          const toleranz = Math.max(2, Math.min(5, (schritt ?? 4) / 2));
+          if (linkerZeiger && x > goldmitte + toleranz) {
+            window.__botGrund = 'Goldzentrum im Video übersprungen (' + (x - goldmitte).toFixed(1) + ' px)';
+            ende(false); return;
+          }
+          passt = linkerZeiger && Math.abs(x - goldmitte) <= toleranz;
         }
       } else {
         // Die farbige Kreislinie schließt sich am festen Zielkreis mit Radius 16.
@@ -168,7 +173,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
       const q = await guest.evaluate(() => {
         const g = window.__nebel.ui.netGuestConn;
         if (!g.messung || g.status !== 'connected') throw Error('Gastverbindung im Kampfprofil unterbrochen: ' + g.status);
-        return { bild: window.__botBild, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
+        return { bild: window.__botBild, grund: window.__botGrund, relay: g.quality.relay, rtt: g.messung.pings.at(-1)?.ms, ice: g.quality.netRtt, timing: g.quality.timing };
       });
       if (q.relay !== relay) throw Error('Falscher ICE-Weg im Kampfbot');
       if (Number.isFinite(q.rtt)) pings.push(q.rtt);
@@ -176,7 +181,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
       if (gedrueckt) gepresst[art]++;
       if (gedrueckt && ['meister', 'perfect', 'parry'].includes(urteil)) erfolge[art]++;
       if (!gedrueckt || !['meister', 'perfect', 'parry'].includes(urteil)) {
-        console.log('Probe', i + 1, art, gedrueckt ? urteil : 'kein sichtbares Signal', q.timing, diagnose);
+        console.log('Probe', i + 1, art, gedrueckt ? urteil : q.grund ?? 'kein sichtbares Signal', q.timing, diagnose);
         // Beide Test-Tabs laufen auf derselben Maschine. Die normalisierte Uhr dient nur
         // zur Ursachenanalyse nach dem Urteil, niemals zum Auslösen der Taste.
         if (q.bild && (process.env.NET_DIAG === '1' || !vorher)) {

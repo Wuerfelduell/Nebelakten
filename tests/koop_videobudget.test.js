@@ -104,12 +104,37 @@ test('Übermäßige Video-RTP-Bytes senken Bitrate und Auflösung bei laufendem 
   bytes += 180000;
   zeit += 400;
   await abfragen();
-  assert.deepEqual(zustaende, [[RELAY_BITRATE, 1], [260000, 1.5]]);
+  assert.deepEqual(zustaende, [[RELAY_BITRATE, 2]]);
+  bytes += 180000;
   zeit += 400;
   await abfragen();
-  assert.equal(zustaende.length, 2);
-  zeit += 8000;
+  assert.deepEqual(zustaende.at(-1), [260000, 2.5]);
+  zeit += 400;
   await abfragen();
-  assert.deepEqual(zustaende.at(-1), [RELAY_BITRATE, 1]);
+  assert.ok(zustaende.at(-1)[0] < RELAY_BITRATE);
+  for (let i = 0; i < 4; i++) { zeit += 16000; await abfragen(); }
+  await abfragen();
+  assert.deepEqual(zustaende.at(-1), [RELAY_BITRATE, 2]);
   budget.stop();
+});
+
+test('32 Hostbilder pro Sekunde ergeben im TURN-Kampf einen durchgehenden 30-Hz-Takt', t => {
+  let jetzt = 0, zeichnen, bilder = 0;
+  t.mock.method(performance, 'now', () => jetzt);
+  const spur = { requestFrame() { bilder++; } };
+  const canvas = {
+    getContext: () => ({ drawImage() {} }),
+    captureStream: () => ({ getVideoTracks: () => [spur] }),
+  };
+  const vorher = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ ...canvas }) } });
+  t.after(() => { if (vorher) Object.defineProperty(globalThis, 'document', vorher); else delete globalThis.document; });
+  const aufnahme = spielbild({
+    canvas: { width: 480, height: 270 },
+    events: { on(event, fn) { zeichnen = fn; }, off() {} },
+  }, {}, () => true);
+  aufnahme.netztakt(true);
+  for (let frame = 0; frame < 320; frame++) { jetzt = frame * 1000 / 32; zeichnen(); }
+  assert.ok(bilder >= 299 && bilder <= 302, `${bilder} Bilder in zehn Sekunden`);
+  aufnahme.stop();
 });

@@ -94,9 +94,9 @@ export function videoBudget(sender, nurRelay = false, profil = {}) {
   const ice = sender?.transport?.iceTransport;
   let aktiv = true, schreibt = false, liest = false;
   let angewandt = '', direkt = false, stufe = 0;
-  let statsRelay = false, zuletzt = null, sparsamSeit = 0;
+  let statsRelay = false, zuletzt = null, sparsamSeit = 0, mittel = 0;
   const raten = [RELAY_BITRATE, 260000, 160000, 100000];
-  const skalen = [1, 1.5, 2, 3];
+  const skalen = [2, 2.5, 3, 4];
 
   async function anwenden() {
     if (schreibt || !aktiv || !sender) return;
@@ -112,7 +112,9 @@ export function videoBudget(sender, nurRelay = false, profil = {}) {
         p.encodings[0].maxFramerate = direkt ? 60 : 30;
         p.encodings[0].scaleResolutionDownBy = direkt ? 1 : skalen[stufe];
         p.degradationPreference = profil.anpassung ?? (direkt ? 'balanced' : 'maintain-framerate');
-        if (sender.track) sender.track.contentHint = profil.hinweis ?? (direkt ? 'detail' : 'motion');
+        try {
+          if (sender.track) sender.track.contentHint = profil.hinweis ?? (direkt ? 'detail' : 'motion');
+        } catch { /* Auch ohne Bildhinweis gilt das Bitratenlimit. */ }
         await sender.setParameters(p);
         angewandt = stand;
       }
@@ -125,7 +127,7 @@ export function videoBudget(sender, nurRelay = false, profil = {}) {
     const paar = ice?.getSelectedCandidatePair?.();
     direkt = !nurRelay && !statsRelay && ice?.addEventListener && paar?.local?.type && paar?.remote?.type &&
       paar.local.type !== 'relay' && paar.remote.type !== 'relay';
-    if (direkt) { stufe = 0; zuletzt = null; sparsamSeit = 0; }
+    if (direkt) { stufe = 0; zuletzt = null; sparsamSeit = 0; mittel = 0; }
     return anwenden();
   }
 
@@ -147,9 +149,10 @@ export function videoBudget(sender, nurRelay = false, profil = {}) {
         // erst nach mehreren ruhigen Sekunden wieder mehr Bandbreite freigeben.
         const dauer = zeit - zuletzt.zeit;
         const verbrauch = (bytes - zuletzt.bytes) * 8000 / dauer;
-        sparsamSeit = verbrauch < 600000 ? sparsamSeit + dauer : 0;
-        if (verbrauch > 1000000) stufe = Math.min(raten.length - 1, stufe + 1);
-        else if (sparsamSeit >= 8000 && stufe > 0) { stufe--; sparsamSeit = 0; }
+        mittel += (verbrauch - mittel) * (1 - Math.exp(-dauer / 1800));
+        sparsamSeit = mittel < 600000 ? sparsamSeit + dauer : 0;
+        if (mittel > 950000) stufe = Math.min(raten.length - 1, stufe + 1);
+        else if (sparsamSeit >= 16000 && stufe > 0) { stufe--; sparsamSeit = 0; }
         await anwenden();
       }
       zuletzt = { bytes, zeit };

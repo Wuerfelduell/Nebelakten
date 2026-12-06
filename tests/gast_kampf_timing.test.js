@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { wireChannel } from '../src/net/Datenkanal.js';
-import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming, gastTastenAusgleich } from '../src/net/gastKampfTiming.js';
+import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming, gastTastenAusgleich, HostBildlaufzeit } from '../src/net/gastKampfTiming.js';
 
 test('Aufnahme bis Anzeige plus schneller halber Ping, einzelne Ausreißer fallen heraus', () => {
   const m = new GastLatenzmessung();
@@ -109,16 +109,26 @@ test('Host nimmt sein bekanntes RTP-Bild, begrenzt dessen Alter und fällt bei u
   const { OnlineHost } = await import('../src/net/Online.js');
   const host = new OnlineHost({ ui: { onlineP2: true } });
   host.status = 'connected';
-  host.sendezeiten = { alter: id => new Map([[42, 170], [43, 510]]).get(id) ?? null };
+  host.sendezeiten = { alter: id => new Map([[42, 170], [43, 510], [45, 870]]).get(id) ?? null };
+  host.bildlaufzeit = new HostBildlaufzeit();
   host.quality.timing = { ausgleich: 105, zuschlag: 10 };
   const empfangen = [];
   host.guestKey = () => empfangen.push(gastTastenAusgleich());
   beginneGastTiming(host);
   try {
-    for (const bildRtp of [42, 43, 44]) {
+    for (const bildRtp of [42, 43, 44, 45]) {
       host.onGuestMsg({ t: 'k', code: 'KeyF', d: 1, scope: 'kampf', bildalter: 95, bildRtp });
       assert.equal(gastTastenAusgleich(), null);
     }
-    assert.deepEqual(empfangen, [170, 350, 95]);
+    assert.deepEqual(empfangen, [170, 510, 95, 700]);
+    assert.deepEqual(gastKampfTiming(), { ausgleich: 105, zuschlag: 30, wartezeit: 700 });
   } finally { beendeGastTiming(host); }
+});
+
+test('Eigene Bildproben zählen jede sichtbare Kennung einmal, alte Netzwege verfallen', () => {
+  const laufzeit = new HostBildlaufzeit();
+  for (let i = 0; i < 10; i++) laufzeit.bild(i, 460 + i * 10, i * 500);
+  laufzeit.bild(9, 690, 4999);
+  assert.deepEqual(laufzeit.stand(5000), { median: 500, p90: 540, zuschlag: 20 });
+  assert.equal(laufzeit.stand(14000), null);
 });

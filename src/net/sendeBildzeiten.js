@@ -42,7 +42,7 @@ export class SendeBildpuffer {
 
 /** Gast und Host erkennen dasselbe Bild an der RTP-Kennung. Beide Enden der Messung liegen auf der Hostuhr. */
 export function sendeBildzeiten(sender, game) {
-  if (!sender || !game?.events || typeof RTCRtpScriptTransform !== 'function' || typeof Worker !== 'function') return null;
+  if (!sender || !game?.events?.on || !game.events.off || typeof RTCRtpScriptTransform !== 'function' || typeof Worker !== 'function') return null;
   const puffer = new SendeBildpuffer();
   const gezeichnet = () => puffer.gezeichnet(performance.now());
   let worker, transform;

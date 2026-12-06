@@ -162,7 +162,7 @@ export class CombatScene extends Phaser.Scene {
       const pos = b.done ? null : this.qtePos(t);
       if (pos !== null && t >= b.start) {
         g.fillStyle(0xffffff, 1).fillRect(x + pos * w - 1, y - 4, 2, h + 8);
-        if (t >= b.start + b.dur + (b.gast?.ausgleich ?? 0)) this.gradeBar('miss');
+        if (t >= this.aktuelleFrist(b)) this.gradeBar('miss');
       }
     }
 
@@ -177,7 +177,7 @@ export class CombatScene extends Phaser.Scene {
           if (!d || d.applied) continue;
           const left = hit.impact - t;
           if (d.result === 'miss' && left <= 0) { this.applyHit(hit, n); continue; }
-          if (!d.result && t > d.ende) { d.result = 'miss'; this.applyHit(hit, n); continue; }
+          if (!d.result && t > this.aktuelleFrist(d)) { d.result = 'miss'; this.applyHit(hit, n); continue; }
           const lead = hit.ring.lead;
           if (left > lead || d.result) continue;
           const u = Math.min(1, Math.max(0, 1 - left / lead));
