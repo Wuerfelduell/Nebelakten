@@ -12,7 +12,7 @@
     "intro": "Ein Leib ausgesonderter Lettern hält die Alte Setzerei besetzt.",
     "attacks": [
       {
-        "name": "Druckwalze: zieht die walze vor die brust",
+        "name": "Druckwalze: zieht die Walze vor die Brust",
         "damage": 30,
         "hits": [
           1400,
@@ -21,7 +21,7 @@
         "unparryable": false
       },
       {
-        "name": "Letternregen: öffnet den setzkasten über sich – ausweichen",
+        "name": "Letternregen: öffnet den Setzkasten über sich – ausweichen",
         "damage": 33,
         "hits": [
           2600
@@ -70,7 +70,7 @@
     "intro": "Der blinde Dienstkörper in der Sortiergrube trägt jede Sendung an die falsche Tür.",
     "attacks": [
       {
-        "name": "Sortiergriff: tastet die fächer von links nach rechts ab",
+        "name": "Sortiergriff: tastet die Fächer von links nach rechts ab",
         "damage": 30,
         "hits": [
           1400,
@@ -79,7 +79,7 @@
         "unparryable": false
       },
       {
-        "name": "Fehlzustellung: spannt den postsack über den rücken – ausweichen",
+        "name": "Fehlzustellung: spannt den Postsack über den Rücken – ausweichen",
         "damage": 33,
         "hits": [
           2600
@@ -128,7 +128,7 @@
     "intro": "Unter dem Kronenarchiv bündelt ein Registerleib die örtliche Verbindung zum Hunger.",
     "attacks": [
       {
-        "name": "Registergriff: klappt zwei schwere deckel auf",
+        "name": "Registergriff: klappt zwei schwere Deckel auf",
         "damage": 33,
         "hits": [
           1400,
@@ -137,7 +137,7 @@
         "unparryable": false
       },
       {
-        "name": "Sammeldruck: presst alle rücken zusammen – ausweichen",
+        "name": "Sammeldruck: presst alle Rücken zusammen – ausweichen",
         "damage": 38,
         "hits": [
           2600
@@ -187,7 +187,7 @@
     "intro": "Im kalten Palmhaus trägt eine Pflanzengestalt die zurückgelassene Veredelungsschere.",
     "attacks": [
       {
-        "name": "Scherengriff: öffnet die schere auf schulterhöhe",
+        "name": "Scherengriff: öffnet die Schere auf Schulterhöhe",
         "damage": 34,
         "hits": [
           1400,
@@ -196,7 +196,7 @@
         "unparryable": false
       },
       {
-        "name": "Glasschnitt: spiegelt einen lichtstreifen auf den boden – ausweichen",
+        "name": "Glasschnitt: spiegelt einen Lichtstreifen auf den Boden – ausweichen",
         "damage": 38,
         "hits": [
           2600
@@ -245,7 +245,7 @@
     "intro": "Im abgeschirmten Keller der Wäscherei verdichten sich zurückgehaltene Seufzer zu einem Atemkessel.",
     "attacks": [
       {
-        "name": "Pressenatem: zieht die nassen tücher nach innen",
+        "name": "Pressenatem: zieht die nassen Tücher nach innen",
         "damage": 34,
         "hits": [
           1400,
@@ -254,7 +254,7 @@
         "unparryable": false
       },
       {
-        "name": "Dampfglocke: bläht den dampf über dem deckel – ausweichen",
+        "name": "Dampfglocke: bläht den Dampf über dem Deckel – ausweichen",
         "damage": 38,
         "hits": [
           2600
@@ -303,7 +303,7 @@
     "intro": "Die warme Wurzelkammer ist eine örtliche Kontaktstelle zum Hunger, keine Quelle allen Lebens darunter.",
     "attacks": [
       {
-        "name": "Wurzelbogen: hebt zwei wurzelarme aus dem trockenen boden",
+        "name": "Wurzelbogen: hebt zwei Wurzelarme aus dem trockenen Boden",
         "damage": 38,
         "hits": [
           1400,
@@ -312,7 +312,7 @@
         "unparryable": false
       },
       {
-        "name": "Blütenverschluss: schließt den blütenmund bis auf einen spalt – ausweichen",
+        "name": "Blütenverschluss: schließt den Blütenmund bis auf einen Spalt – ausweichen",
         "damage": 43,
         "hits": [
           2600
@@ -362,7 +362,7 @@
     "intro": "Ein namenloser Vermesser zählt auf der Landstraße Schritte, die niemand mehr gegangen sein muss.",
     "attacks": [
       {
-        "name": "Schrittmaß: setzt den zirkel auf zwei bodenpunkte",
+        "name": "Schrittmaß: setzt den Zirkel auf zwei Bodenpunkte",
         "damage": 30,
         "hits": [
           1400,
@@ -371,7 +371,7 @@
         "unparryable": false
       },
       {
-        "name": "Grenzschlag: zieht das messband bis zum anschlag – ausweichen",
+        "name": "Grenzschlag: zieht das Messband bis zum Anschlag – ausweichen",
         "damage": 33,
         "hits": [
           2600
@@ -420,7 +420,7 @@
     "intro": "Eine Kutsche voller schlafender Reisender fährt ohne Pferde zwischen aufgegebenen Rastplätzen.",
     "attacks": [
       {
-        "name": "Deichselzug: senkt die deichsel auf den boden",
+        "name": "Deichselzug: senkt die Deichsel auf den Boden",
         "damage": 30,
         "hits": [
           1400,
@@ -429,7 +429,7 @@
         "unparryable": false
       },
       {
-        "name": "Radbogen: dreht beide vorderräder nach außen – ausweichen",
+        "name": "Radbogen: dreht beide Vorderräder nach außen – ausweichen",
         "damage": 33,
         "hits": [
           2600

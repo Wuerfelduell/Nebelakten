@@ -12,7 +12,7 @@
   "intro": "Ein Rest des Registers stellt sich zwischen die getrennten Spalten. Wetherby selbst ist kein Angriffsziel.",
   "attacks": [
    {
-    "name": "Registergriff: klappt zwei schwere deckel auf",
+    "name": "Registergriff: klappt zwei schwere Deckel auf",
     "damage": 15,
     "hits": [
      1400,
@@ -21,7 +21,7 @@
     "unparryable": false
    },
    {
-    "name": "Sammeldruck: presst alle rücken zusammen – ausweichen",
+    "name": "Sammeldruck: presst alle Rücken zusammen – ausweichen",
     "damage": 18,
     "hits": [
      2600
@@ -29,7 +29,7 @@
     "unparryable": true
    },
    {
-    "name": "Spaltenhieb: lässt drei spalten nacheinander ausschlagen",
+    "name": "Spaltenhieb: lässt drei Spalten nacheinander ausschlagen",
     "damage": 15,
     "hits": [
      1300,
