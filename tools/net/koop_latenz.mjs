@@ -5,7 +5,6 @@ import { join } from 'node:path';
 import { hostname, cpus } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { startProxy } from './verlust_proxy.mjs';
-
 import { kampfbot } from './kampfbot.mjs';
 
 // --kampfbot prüft Sebs direkte Verbindung mit 45 ms RTT; --kampfbot --relay die drei Verlustprofile.
@@ -113,7 +112,7 @@ async function schaerfe(guest, bild) {
 
 async function eingabe(guest, kampf, i) {
   // Start und Ende auf derselben Gast-Uhr, Playwright-Laufzeiten gehen nicht in die Messung ein.
-  await guest.evaluate(({ kampf, i }) => {
+  await guest.evaluate(({ kampf, i, kalibrieren }) => {
     window.__startTaste = null;
     window.__antwort = new Promise((resolve, reject) => {
       const v = document.querySelector('.net-video'), root = document.querySelector('#ui');
@@ -125,21 +124,21 @@ async function eingabe(guest, kampf, i) {
       const c = document.createElement('canvas');
       c.width = c.height = 1;
       const ctx = c.getContext('2d', { willReadFrequently: true });
-      const gesehen = () => { const ms = performance.now() - window.__startTaste; ende(); resolve(ms); };
-      const frame = () => {
+      const gesehen = zeit => { const ms = zeit - window.__startTaste; ende(); resolve(ms); };
+      const frame = (_, { expectedDisplayTime }) => {
         ctx.drawImage(v, 12 * v.videoWidth / 480, 12 * v.videoHeight / 270, 1, 1, 0, 0, 1, 1);
         const r = ctx.getImageData(0, 0, 1, 1).data[0];
-        if (window.__startTaste != null && (i % 2 === 0 ? r > 210 : r < 40)) gesehen();
+        if (window.__startTaste != null && (i % 2 === 0 ? r > 210 : r < 40)) gesehen(kalibrieren ? expectedDisplayTime : performance.now());
         else callback = v.requestVideoFrameCallback(frame);
       };
       if (kampf) {
-        observer = new MutationObserver(() => { if (window.__startTaste != null && sel() != null && sel() !== vorher) gesehen(); });
+        observer = new MutationObserver(() => { if (window.__startTaste != null && sel() != null && sel() !== vorher) gesehen(performance.now()); });
         observer.observe(root, { subtree: true, childList: true, attributes: true });
       } else callback = v.requestVideoFrameCallback(frame);
     });
     // Playwright sendet die physische Taste erst, wenn der Beobachter eingerichtet ist.
     window.__antwort.catch(() => {});
-  }, { kampf, i });
+  }, { kampf, i, kalibrieren });
   if (kampf) {
     await guest.evaluate(() => {
       for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { bubbles: true, cancelable: true, code: 'PadDown', key: 'PadDown' }));
@@ -330,8 +329,14 @@ async function versuch(kampf, vorher = false) {
     }
     console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90', quantil(lat, .5), quantil(lat, .9));
     if (kalibrieren) {
-      const differenz = quantil(lat.map((ms, i) => ms - schaetzungen[i]), .5);
-      console.log('Kalibrierung', JSON.stringify({ proben: lat.length, tasteBild: quantil(lat, .5), schaetzung: quantil(schaetzungen, .5), differenz }));
+      const fehler = lat.map((ms, i) => ms - schaetzungen[i]);
+      const differenz = quantil(fehler, .5);
+      const quelle = process.env.NET_DIAG === '1' ? await guest.evaluate(() => {
+        const g = window.__nebel.ui.netGuestConn;
+        return { bild: g.messung.bilder.at(-1), ping: g.messung.pings.at(-1), empfangBisAnzeige: g.statsPrev?.empfangBisAnzeige };
+      }) : undefined;
+      console.log('Kalibrierung', JSON.stringify({ proben: lat.length, tasteBild: quantil(lat, .5), schaetzung: quantil(schaetzungen, .5),
+        differenz, medianAbsolut: quantil(fehler.map(Math.abs), .5), mad: quantil(fehler.map(ms => Math.abs(ms - differenz)), .5), quelle }));
       if (Math.abs(differenz) > 20) process.exitCode = 1;
     }
     await host.evaluate(() => { window.__marker.aktiv = false; });

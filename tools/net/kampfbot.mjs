@@ -12,7 +12,7 @@ function beobachteVideo({ art, mitte }) {
   window.__botTaste = new Promise(resolve => {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
-    const frame = () => {
+    const frame = (_, { expectedDisplayTime }) => {
       ctx.drawImage(v, 0, 0, c.width, c.height);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
       const farbe = (x, y) => (Math.round(y) * c.width + Math.round(x)) * 4;
@@ -52,10 +52,16 @@ function beobachteVideo({ art, mitte }) {
       }
       if (!passt) { callback = v.requestVideoFrameCallback(frame); return; }
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
-      for (const type of ['keydown', 'keyup']) {
-        window.dispatchEvent(new KeyboardEvent(type, { code, key: code.slice(-1).toLowerCase(), bubbles: true, cancelable: true }));
-      }
-      ende(true);
+      // Chromium kann den Callback vor dem Präsentationszeitpunkt des erkannten Bildes liefern.
+      const druecken = () => {
+        for (const type of ['keydown', 'keyup']) {
+          window.dispatchEvent(new KeyboardEvent(type, { code, key: code.slice(-1).toLowerCase(), bubbles: true, cancelable: true }));
+        }
+        ende(true);
+      };
+      const bisAnzeige = expectedDisplayTime - performance.now();
+      if (bisAnzeige > 0) setTimeout(druecken, bisAnzeige);
+      else druecken();
     };
     callback = v.requestVideoFrameCallback(frame);
   });
@@ -94,6 +100,8 @@ export async function kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz })
     }
     console.log('Kampfbot', relay ? 'TURN' : 'direkt', rtt, vorher ? 'vorher' : 'nachher');
     await sleep(18000); // Mehrere Pings, Videoproben und ICE-Statistiken im neuen Profil.
+    const timing = await host.evaluate(() => window.__nebel.ui.combatScene.gastFenster(2));
+    if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
       await guest.evaluate(beobachteVideo, { art, mitte });
