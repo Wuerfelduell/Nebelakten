@@ -1,0 +1,68 @@
+name: Weltbild und Lieferzeit der einzelnen Videobilder
+on:
+  push:
+    branches: [codex/koop-bildprofile-20261206]
+permissions:
+  contents: read
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        weg: [direkt, TURN]
+    env:
+      NET_CANVAS: '1'
+      NET_SZENE: Welt
+      NET_REPORT: /tmp/ergebnisse.md
+      NET_BASE: http://127.0.0.1:5199/?netlocal=1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.weg == 'TURN'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y coturn
+          turnserver -n --listening-ip=127.0.0.1 --relay-ip=127.0.0.1 --listening-port=3478 --lt-cred-mech --user=nebel:akten --realm=nebel --no-tls --no-dtls --allow-loopback-peers --no-cli --min-port=50000 --max-port=50100 >/tmp/turn.log 2>&1 &
+      - name: Aufnahmepfade und getrennte Audiogruppe vorbereiten
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/net/Online.js')
+          s=p.read_text().replace('const stream = this.bild.stream;', '''let stream = this.bild.stream;
+                  if (this.bildprofil?.nativ) {
+                    this.bild.stop();
+                    stream.getTracks().forEach(t => t.stop());
+                    stream = this.ctx.game.canvas.captureStream(this.bildprofil.nativ);
+                  }''').replace('pc.addTrack(t, stream)', 'pc.addTrack(t, this.bildprofil?.getrennt ? new MediaStream([t]) : stream)')
+          p.write_text(s)
+          p=Path('tools/net/koop_latenz.mjs')
+          s=p.read_text().replace('kurz ? 12 : 40','40').replace('kurz ? 8000 : 60000','8000')
+          s=s.replace('window.__startTaste = performance.now();','{ window.__startTaste = performance.now(); window.__T = performance.timeOrigin + window.__startTaste; }')
+          s=s.replace('const frame = () => {','const frame = (now, meta) => { window.__meta = [performance.timeOrigin+now, performance.timeOrigin+meta.expectedDisplayTime, performance.timeOrigin+meta.captureTime, performance.timeOrigin+meta.receiveTime];')
+          s=s.replace('probe.hell = !probe.hell;', 'probe.zeit = [performance.timeOrigin + performance.now()]; probe.hell = !probe.hell;')
+          s=s.replace('if (!probe.aktiv) return;', 'if (!probe.aktiv) return; if (probe.zeit?.length === 1) probe.zeit.push(performance.timeOrigin+performance.now());')
+          s=s.replace('const lat = [];','const lat = [], wege = [];')
+          s=s.replace('await sleep(67 + i * 7 % 53);','''const [start, meta] = await guest.evaluate(() => [window.__T, window.__meta]);
+                const [an, bild] = await host.evaluate(() => window.__marker.zeit);
+                wege.push([an-start, bild-an, meta[0]-bild, meta[1]-meta[0], meta[3]-bild, meta[2]-bild]);
+                await sleep(67 + i * 7 % 53);''')
+          s=s.replace("console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90'", "console.log('Abschnitte Median: Taste → Host → Zeichnung → Callback, Anzeige−Callback, Empfang−Zeichnung, captureTime−Zeichnung', wege[0].map((_,k)=>quantil(wege.map(w=>w[k]),.5))); console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90'")
+          p.write_text(s)
+          PY
+          npm run build >/tmp/bau.log 2>&1
+          python3 -m http.server 5199 --bind 127.0.0.1 --directory dist >/tmp/http.log 2>&1 &
+      - name: Weltprofile vergleichen
+        env:
+          WEG: ${{ matrix.weg }}
+        run: |
+          args=()
+          [[ "$WEG" == "direkt" ]] || args+=(--relay)
+          for profil in '{}' '{"getrennt":true}' '{"nativ":60,"getrennt":true}' '{"nativ":30}' '{"getrennt":true,"codec":"H264"}' '{"getrennt":true,"codec":"H264","nativ":60}'; do
+            NET_LABEL="$profil" NET_BILDPROFIL="$profil" node tools/net/koop_latenz.mjs "${args[@]}"
+          done
