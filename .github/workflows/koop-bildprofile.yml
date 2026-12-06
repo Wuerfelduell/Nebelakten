@@ -42,6 +42,11 @@ jobs:
                     stream = this.ctx.game.canvas.captureStream(this.bildprofil.nativ);
                   }''').replace('pc.addTrack(t, stream)', 'pc.addTrack(t, this.bildprofil?.getrennt ? new MediaStream([t]) : stream)')
           p.write_text(s)
+          p=Path('src/net/Spielbild.js')
+          s=p.read_text().replace('const bewegt = kampfAktiv()', 'const bewegt = profil.dauerhaft || kampfAktiv()')
+          s=s.replace('p.encodings[0].maxBitrate = rate;', "p.encodings[0].maxBitrate = !direkt && profil.schmal ? 160000 : rate; if (profil.temporal) p.encodings[0].scalabilityMode = 'L1T2';")
+          s=s.replace('direkt ? 1 : skalen[stufe]', 'direkt ? 1 : (profil.schmal ? 3 : skalen[stufe])')
+          p.write_text(s)
           p=Path('tools/net/koop_latenz.mjs')
           s=p.read_text().replace('kurz ? 12 : 40','40').replace('kurz ? 8000 : 60000','8000')
           s=s.replace('window.__startTaste = performance.now();','{ window.__startTaste = performance.now(); window.__T = performance.timeOrigin + window.__startTaste; }')
@@ -54,6 +59,7 @@ jobs:
                 wege.push([an-start, bild-an, meta[0]-bild, meta[1]-meta[0], meta[3]-bild, meta[2]-bild]);
                 await sleep(67 + i * 7 % 53);''')
           s=s.replace("console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90'", "console.log('Abschnitte Median: Taste → Host → Zeichnung → Callback, Anzeige−Callback, Empfang−Zeichnung, captureTime−Zeichnung', wege[0].map((_,k)=>quantil(wege.map(w=>w[k]),.5))); console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90'")
+          s=s.replace("console.log('Abschnitte Median:","console.log('Langsamste vier [Eingabe, Zeichnung, Video, Anzeige, Netz, Aufnahmedifferenz]', JSON.stringify(wege.map((w,i)=>[lat[i],...w]).sort((a,b)=>b[0]-a[0]).slice(0,4))); console.log('Abschnitte Median:")
           p.write_text(s)
           PY
           npm run build >/tmp/bau.log 2>&1
@@ -64,6 +70,6 @@ jobs:
         run: |
           args=()
           [[ "$WEG" == "direkt" ]] || args+=(--relay)
-          for profil in '{}' '{"getrennt":true}' '{"nativ":60,"getrennt":true}' '{"nativ":30}' '{"getrennt":true,"codec":"H264"}' '{"getrennt":true,"codec":"H264","nativ":60}'; do
+          for profil in '{}' '{"dauerhaft":true}' '{"dauerhaft":true,"schmal":true}' '{"dauerhaft":true,"schmal":true,"temporal":true}'; do
             NET_LABEL="$profil" NET_BILDPROFIL="$profil" node tools/net/koop_latenz.mjs "${args[@]}"
           done
