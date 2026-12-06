@@ -12,8 +12,25 @@ export function teileNachricht(vorher, nachher, rev, basis) {
     index = i;
   }
   if (index < 0 || !nachher[index].startsWith('<')) return null;
-  const alt = vorher[index], neu = nachher[index];
+  const teile = textTeile(vorher[index], nachher[index]);
+  return teile && begrenzteNachricht({ t: 'ut', i: index, base: basis, rev, teile });
+}
+
+// Bei einem Phasenwechsel können sich mehrere Ebenen ändern. Der letzte vollständige
+// Stand bleibt auf beiden Seiten als Basis erhalten, auch nach einzelnen Ebenenupdates.
+export function spiegelNachricht(basis, html, cls, scope, rev) {
+  if (!basis) return null;
+  const teile = textTeile(basis.html, html);
+  return teile && begrenzteNachricht({ t: 'us', base: basis.rev, rev, cls, scope, teile });
+}
+
+function begrenzteNachricht(msg) {
+  return JSON.stringify(msg).length < 8000 ? msg : null;
+}
+
+function textTeile(alt, neu) {
   if (Math.max(alt.length, neu.length) > GRENZE) return null;
+  if (alt === neu) return alt.length ? [[0, alt.length]] : [];
   const anker = new Map(), teile = [];
   for (let i = 0; i + BLOCK <= alt.length; i += BLOCK) anker.set(alt.slice(i, i + BLOCK), i);
   let start = 0, endeAlt = 0;
@@ -30,8 +47,7 @@ export function teileNachricht(vorher, nachher, rev, basis) {
     if (teile.length > 64) return null;
   }
   if (start < neu.length) teile.push(neu.slice(start));
-  const msg = { t: 'ut', i: index, base: basis, rev, teile };
-  return JSON.stringify(msg).length < 8000 ? msg : null;
+  return teile;
 }
 
 export function gueltigeTeile(teile) {

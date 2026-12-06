@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { wireChannel } from '../src/net/Datenkanal.js';
+import { leseTeil, spiegelNachricht } from '../src/net/UiTeile.js';
 import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming, gastTastenAktion, gastTastenAusgleich, HostBildlaufzeit } from '../src/net/gastKampfTiming.js';
 
 test('Aufnahme bis Anzeige plus schneller halber Ping, einzelne Ausreißer fallen heraus', () => {
@@ -115,6 +116,33 @@ test('Eine schnelle Abwehrtaste überträgt Bildkennung und Bildalter auf beiden
     }
     assert.deepEqual(erhalten, source === 'taste' || source === 'gast' ? [taste] : []);
   }
+});
+
+test('Auf dem Rückweg der schnellen Tasten darf nur der Host das Raumende ankündigen', () => {
+  for (const source of ['raumende', 'taste', 'ping']) {
+    const dc = {}, erhalten = [];
+    wireChannel(dc, m => erhalten.push(m.t), { source });
+    for (const m of [{ t: 'ping', ts: 1 }, { t: 'hostzeit', ms: 10 }, { t: 'bye', unexpected: true }, { t: 'bye' }]) {
+      dc.onmessage({ data: JSON.stringify({ ...m, seq: 1 }) });
+    }
+    assert.deepEqual(erhalten, source === 'raumende' ? ['bye'] : source === 'ping' ? ['ping'] : []);
+  }
+});
+
+test('Ein Kampfphasenwechsel rekonstruiert mehrere Ebenen und den Eingabekontext aus demselben Stand', () => {
+  const inventar = Array.from({ length: 240 }, (_, n) => '<li>Gegenstand ' + n + '</li>').join('');
+  const basis = { rev: 7, html: '<b>Auswahl</b>' + inventar + '<p>Warte</p>' };
+  const html = '<b>Abwehr</b>' + inventar + '<p>Ring</p>';
+  const msg = spiegelNachricht(basis, html, 'kampf', 'enemy', 11);
+  assert.equal(leseTeil(basis.html, msg.teile), html);
+  assert.ok(JSON.stringify(msg).length < html.length / 4);
+  const dc = {}, erhalten = [];
+  wireChannel(dc, m => erhalten.push(m.scope));
+  for (const paket of [{ ...msg, base: 11 }, { ...msg, scope: 4 }, msg]) {
+    dc.onmessage({ data: JSON.stringify({ ...paket, seq: 1 }) });
+  }
+  assert.deepEqual(erhalten, ['enemy']);
+  assert.equal(spiegelNachricht(null, html, '', 'qte', 1), null);
 });
 
 test('Host nimmt sein bekanntes RTP-Bild, begrenzt dessen Alter und fällt bei unbekanntem Bild zurück', async () => {

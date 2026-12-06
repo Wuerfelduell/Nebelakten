@@ -16,7 +16,7 @@ import { createPeer, iceServers } from './config.js';
 import { spielbild, bevorzugeCodec, videoBudget, RELAY_BITRATE } from './Spielbild.js';
 import { netEndText, qualityLevel, qualityText } from './meldungen.js';
 import { makeRoomCode, translateGuestKey, padCodes, GUEST_CAPTURE, menuPadCommand, bewegtGastfigur } from './keys.js';
-import { teileNachricht, leseTeil } from './UiTeile.js';
+import { teileNachricht, spiegelNachricht, leseTeil } from './UiTeile.js';
 import { morphChildren, morphTeil, uiTeile, elementPath, resolvePath } from './morph.js';
 import { tr } from '../core/I18n.js';
 import { mountGuestPad } from './GuestPad.js';
@@ -277,7 +277,11 @@ export class OnlineHost {
       this.building = false;
       const pc = createPeer(servers);
       this.pc = pc;
-      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive?.());
+      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive?.(), () => {
+        const sc = this.combatScene();
+        return sc.phase === 'qte' ? sc.istSpielerZwei(sc.combat.actor) :
+          sc.phase === 'enemy' && sc.combat.targets.some(n => sc.istSpielerZwei(n));
+      });
       const stream = this.bild.stream;
       this.capture = stream;
       const track = stream.getVideoTracks()[0];
@@ -295,7 +299,6 @@ export class OnlineHost {
           return this.combatScene()?.gastZeitAktion?.() ?? null;
         });
         if (this.sendezeiten) this.bildlaufzeit = new HostBildlaufzeit();
-        this.bild.verbinden?.(this.sender);
       }
       // Ton: Effekte (Phaser) und Notenmusik laufen beim Host über eigene Audio-Ausgänge mit zum Gast
       // Musik und Effekte laufen beim Gast in eigenen Audioelementen. Das interaktive
@@ -328,7 +331,7 @@ export class OnlineHost {
       if (request !== null) {
         try {
           const kanal = pc.createDataChannel('koop-taste', { ordered: false, maxRetransmits: 0 });
-          if (kanal !== dc && kanal.label === 'koop-taste') wireChannel(kanal, m => empfangen(m, true), { source: 'taste' });
+          if (kanal !== dc && kanal.label === 'koop-taste') this.schnellesRaumende = wireChannel(kanal, m => empfangen(m, true), { source: 'taste' });
         } catch { /* Die zuverlässige Tastenspur bleibt verfügbar. */ }
       }
       dc.onopen = () => this.onConnected(pc);
@@ -413,6 +416,7 @@ export class OnlineHost {
       window.addEventListener('keyup', this.blocker, true);
     }
     this.budget = videoBudget(this.sender, pc.getConfiguration?.().iceTransportPolicy === 'relay', this.bildprofil);
+    this.bild?.verbinden?.(this.sender, this.budget.quellfaktor);
     this.bild?.auffrischen?.();
     this.connectedAt = now();
     this.pingMessung = new GastLatenzmessung();
@@ -461,6 +465,7 @@ export class OnlineHost {
     this.uiTimer = null;
     const root = this.ctx.ui.root;
     this.lastUi = null;
+    this.spiegelBasis = null;
     const pc = this.pc;
     let gesendet = -Infinity;
     const push = () => {
@@ -476,7 +481,10 @@ export class OnlineHost {
       const alt = this.lastUi;
       const teile = this.teilbereit && html && root.childNodes ? uiTeile(root) : null;
       const delta = alt && alt.cls === cls && alt.scope === scope && teileNachricht(alt.teile, teile, rev, alt.rev);
-      if (this.send?.(delta || { t: 'ui', html, cls, rev, scope })) {
+      const stand = delta || (this.spiegelbereit && spiegelNachricht(this.spiegelBasis, html, cls, scope, rev))
+        || { t: 'ui', html, cls, rev, scope };
+      if (this.send?.(stand)) {
+        if (stand.t !== 'ut') this.spiegelBasis = { html, rev };
         this.lastUi = { html, cls, rev, scope, teile };
         gesendet = now();
       }
@@ -531,6 +539,7 @@ export class OnlineHost {
       return;
     }
     if (m.t === 'teilbereit') { this.teilbereit = true; return; }
+    if (m.t === 'spiegelbereit') { this.spiegelbereit = true; return; }
     if (m.t === 'sichtbild') {
       const seitHostbild = this.sendezeiten?.alter(m.bildRtp);
       if (seitHostbild != null && this.bildlaufzeit) {
@@ -747,8 +756,11 @@ export class OnlineHost {
     this.zeitbereit = false;
     this.rtpbereit = false;
     this.pingSend = null;
+    this.schnellesRaumende = null;
     this.sender = null;
     this.teilbereit = false;
+    this.spiegelbereit = false;
+    this.spiegelBasis = null;
     this.vollstandZeit = -Infinity;
     this.bild?.stop();
     this.bild = null;
@@ -786,13 +798,20 @@ export class OnlineHost {
     this.bound = null;
     clearInterval(this.signalWatch);
     try { this.send?.({ t: 'bye' }); } catch { /* egal */ }
+    // Ein verlorener UI-Stand kann das geordnete Raumende über Sekunden aufhalten.
+    // Der Rückweg der schnellen Tastenspur ist frei. Wiederholungen gehören nur zu diesem Peer.
+    const schnell = this.schnellesRaumende;
+    if (schnell) {
+      schnell({ t: 'bye' });
+      for (const ms of [140, 400]) setTimeout(() => schnell({ t: 'bye' }), ms);
+    }
     // Auch über den Treffpunkt: Ein Gast, der gerade nach einem Abriss neu anklopft, erfährt so sofort, dass der Raum zu ist
     try { this.sig?.send({ type: 'closed', to: '*', code: this.code }); } catch { /* egal */ }
     // Leitung einen Moment offen lassen, damit das „bye“ ankommt (beim Schließen des Tabs geht das nicht, dann merkt es der Gast am Abriss)
     const { pc, dc } = this;
     this.pc = null;
     this.dc = null;
-    setTimeout(() => { try { dc?.close(); } catch { /* egal */ } try { pc?.close(); } catch { /* egal */ } }, 400);
+    setTimeout(() => { try { dc?.close(); } catch { /* egal */ } try { pc?.close(); } catch { /* egal */ } }, 3500);
     this.dropPeer();
     this.guest = null;
     this.ctx.ui.onlineP2 = false;
@@ -895,7 +914,7 @@ export class OnlineGuest {
           if (this.pc !== pc) return;
           const dc = e.channel;
           if (dc.label === 'koop-taste' && !dc.ordered && dc.maxRetransmits === 0 && dc.maxPacketLifeTime == null && !this.tasteSend) {
-            this.tasteSend = wireChannel(dc, () => {}, { source: 'taste' });
+            this.tasteSend = wireChannel(dc, m => { if (this.pc === pc) this.onHostMsg(m); }, { source: 'raumende' });
             return;
           }
           if (dc.label === 'koop-ping' && !dc.ordered && dc.maxRetransmits === 0 && dc.maxPacketLifeTime == null && !this.pingSend) {
@@ -1154,6 +1173,17 @@ export class OnlineGuest {
       this.showBanner(m.v ? tr('Der Host hat das Spiel im Hintergrund. Das Bild steht, bis er zurück ist.') : '');
       return;
     }
+    if (m.t === 'us') {
+      const html = m.base === this.spiegelBasis?.rev && this.uiRev != null && m.rev > this.uiRev
+        ? leseTeil(this.spiegelBasis.html, m.teile) : null;
+      if (html == null) {
+        this.inputScope = null;
+        this.uiRev = null;
+        this.send?.({ t: 'vollstand' });
+        return;
+      }
+      m = { t: 'ui', html, cls: m.cls, scope: m.scope, rev: m.rev };
+    }
     if (m.t === 'ui' || m.t === 'ut') {
       const root = this.ctx.ui.root;
       if (m.t === 'ui') {
@@ -1161,7 +1191,9 @@ export class OnlineGuest {
         this.teile = morphChildren(root, m.html, true);
         if (root.className !== m.cls) root.className = m.cls;
         this.inputScope = m.scope;
+        this.spiegelBasis = { html: m.html, rev: m.rev };
         if (!this.teilbereit) this.teilbereit = this.send?.({ t: 'teilbereit' });
+        if (!this.spiegelbereit) this.spiegelbereit = this.send?.({ t: 'spiegelbereit' });
       } else {
         const html = m.base === this.uiRev ? leseTeil(this.teile?.[m.i], m.teile) : null;
         if (html == null || !morphTeil(root, m.i, html)) {
@@ -1474,6 +1506,8 @@ export class OnlineGuest {
     this.uiRev = null;
     this.teile = null;
     this.teilbereit = false;
+    this.spiegelbereit = false;
+    this.spiegelBasis = null;
     this.tasteSend = null;
     this.pingSend = null;
     const pc = this.pc;

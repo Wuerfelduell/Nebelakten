@@ -161,8 +161,8 @@ test('32 Hostbilder pro Sekunde ergeben im TURN-Kampf einen durchgehenden 30-Hz-
   aufnahme.stop();
 });
 
-test('Nur die bewegte Direktwelt nutzt die native Spur, das erste Kampfbild geht über die geschärfte Kopie', async t => {
-  let zeichnen, kampf = false, gestoppt = false;
+test('Bewegte Direktwelt und erster Gast-Takt schalten nativ, zwischen Balken bleibt dieselbe Spur', async t => {
+  let zeichnen, kampf = false, zeitaufgabe = false, gestoppt = false;
   const kopie = { requestFrame() {} }, nativ = { stop() { gestoppt = true; } };
   const ctx = { drawImage() {}, getImageData: () => ({ data: new Uint8ClampedArray(4) }) };
   const vorher = Object.getOwnPropertyDescriptor(globalThis, 'document');
@@ -170,12 +170,14 @@ test('Nur die bewegte Direktwelt nutzt die native Spur, das erste Kampfbild geht
     createElement: () => ({ getContext: () => ctx, captureStream: () => ({ getVideoTracks: () => [kopie] }) }),
   } });
   t.after(() => { if (vorher) Object.defineProperty(globalThis, 'document', vorher); else delete globalThis.document; });
-  const sender = { track: kopie, async replaceTrack(spur) { this.track = spur; } };
+  const wechsel = [];
+  const sender = { track: kopie, async replaceTrack(spur) { this.track = spur; wechsel.push(spur); } };
   const aufnahme = spielbild({
     canvas: { width: 480, height: 270, captureStream: () => ({ getVideoTracks: () => [nativ] }) },
     events: { on(event, fn) { zeichnen = fn; }, off() {} },
-  }, {}, () => kampf);
-  aufnahme.verbinden(sender);
+  }, {}, () => kampf, () => zeitaufgabe);
+  const faktoren = [];
+  aufnahme.verbinden(sender, faktor => faktoren.push(faktor));
   aufnahme.netztakt(false);
   zeichnen();
   assert.equal(sender.track, kopie);
@@ -188,5 +190,34 @@ test('Nur die bewegte Direktwelt nutzt die native Spur, das erste Kampfbild geht
   await Promise.resolve();
   assert.equal(sender.track, kopie);
   assert.equal(gestoppt, true);
+  aufnahme.netztakt(true);
+  zeitaufgabe = true;
+  zeichnen();
+  await Promise.resolve();
+  assert.equal(sender.track, nativ);
+  zeitaufgabe = false;
+  zeichnen();
+  await Promise.resolve();
+  assert.deepEqual(wechsel, [nativ, kopie, nativ]);
+  kampf = false;
+  zeichnen();
+  await Promise.resolve();
+  assert.equal(sender.track, kopie);
+  assert.deepEqual(faktoren, [2, 1, 2, 1]);
   aufnahme.stop();
+});
+
+test('TURN hält beim Wechsel der Quellgröße dasselbe Ausgabeformat und Bitbudget', async () => {
+  const parameter = [];
+  const sender = {
+    getParameters: () => ({ encodings: [{}] }),
+    async setParameters(p) { parameter.push(p.encodings[0]); },
+  };
+  const budget = videoBudget(sender, true);
+  await Promise.resolve();
+  await budget.quellfaktor(2); // 480×270 nativ statt zweifacher Kopie
+  await budget.quellfaktor(1);
+  assert.deepEqual(parameter.map(p => p.scaleResolutionDownBy), [2, 1, 2]);
+  assert.ok(parameter.every(p => p.maxBitrate === RELAY_BITRATE && p.maxFramerate === 30));
+  budget.stop();
 });
