@@ -4,6 +4,17 @@ import { fxStufe } from '../core/Grafik.js';
 import { zugang } from '../core/Zugang.js';
 import { cityOf } from '../core/Travel.js';
 
+function entferneGeistsichtFx(kamera) {
+  kamera.off('cameradestroy', entferneGeistsichtFx);
+  for (const pipeline of kamera.postPipelines) {
+    for (const shader of pipeline.shaders) {
+      // Phaser 3.90 legt Uniforms nach Namen ab. WebGLShader.destroy() erwartet beim Freigeben eine Liste.
+      shader.uniforms = Object.values(shader.uniforms);
+    }
+  }
+  kamera.postFX.clear();
+}
+
 /** Teil von WorldScene: die Methoden landen per mixin() auf WorldScene.prototype (siehe WorldScene.js). */
 export class WorldSceneSicht {
   /**
@@ -75,12 +86,15 @@ export class WorldSceneSicht {
 
   /** Teil-Entsättigung + Vignette per WebGL-Post-FX (fällt bei Canvas-Renderer einfach weg). */
   setVisionFx(on) {
-    const fx = this.cameras.main.postFX;
-    if (!fx) return;
+    const kamera = this.cameras.main;
+    const fx = kamera.postFX;
+    if (!fx || !this.game.renderer.gl) return;
     try {
-      fx.clear();
+      entferneGeistsichtFx(kamera);
       if (on) {
         const cm = fx.addColorMatrix();
+        if (!cm) return;
+        kamera.once('cameradestroy', entferneGeistsichtFx);
         cm.saturate(-0.55);
         cm.brightness(1.08, true);
         fx.addVignette(0.5, 0.5, 0.75, 0.45);
