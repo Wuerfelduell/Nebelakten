@@ -78,3 +78,22 @@ test('Englisch: neue Zeilen sind übersetzt', () => {
     }
   } finally { setDict({}); }
 });
+
+test('HUD: auch beim ungefähren „Genauer umsehen“ steht dabei, dass nur die Geistsicht die Spur zeigt (Fall 3, Zellengitter)', async () => {
+  const { UiHud } = await import('../src/ui/UiHud.js');
+  const s = new GameState(content);
+  s.map = 'revier';
+  for (const f of ['briefed_01', 'case_01_closed', 'case_02_closed']) s.flags.add(f);
+  s.quests.case_01 = 'done';
+  s.quests.case_02 = 'done';
+  delete s.quests.arrival;
+  s.startQuest('case_03');
+  s.tracked = 'case_03';
+  s.addClue('fenwick_fibres');
+  const t = aktuellesZiel(s);
+  assert.equal(t.vague, true);
+  assert.equal(t.exact?.hidden, true);
+  const text = UiHud.prototype.goalText.call({ state: s }, t);
+  assert.equal(text, 'Genauer umsehen (Geistsicht, Q) · hier');
+  assert.doesNotMatch(text, /Gitter/, 'der Fleck bleibt geheim');
+});
