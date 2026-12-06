@@ -27,9 +27,9 @@ export const BOSS_SZENEN = {
  * Neu geliefert (Codex 2. Fassung, Kampfblatt als Pflichtvorlage) und geprüft 06.12.: ein Kapitel geht erst an, wenn alle seine Szenen passen.
  */
 export const BOSS_SZENEN_AKTIV = {
-  k1_starling: false, // GJ 2. Fassung (PR #58) eingebaut 06.12., wartet auf Sebs OK
+  k1_starling: true, // GJ 2. Fassung (PR #58), Seb-OK 06.12.
   k2_brandt: true, // GK 2. Fassung geprüft 06.12.
-  k3_starling: false, // GL 2. Fassung da, wartet auf Sebs Blick (Gesicht in den ersten Verwandlungsbildern)
+  k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
 };
 const aktiv = (key) => key && BOSS_SZENEN_AKTIV[key.split('/')[0]] === true;

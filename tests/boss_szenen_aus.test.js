@@ -6,7 +6,7 @@ import { BOSS_SZENEN, BOSS_SZENEN_AKTIV, BOSS_SZENEN_KAEMPFE, BOSS_SZENEN_ZUORDN
 // Seb 05./06.12.2026: Boss-Zwischenszenen je Kapitel-Ordner schaltbar; nur geprüfte Ordner laufen im Spiel.
 test('nur eingeschaltete Ordner landen in BOSS_SZENEN_KAEMPFE', () => {
   for (const z of Object.values(BOSS_SZENEN_KAEMPFE)) for (const key of Object.values(z)) assert.equal(BOSS_SZENEN_AKTIV[key.split('/')[0]], true, key);
-  assert.equal(BOSS_SZENEN_AKTIV.k1_starling, false);
+  assert.equal(BOSS_SZENEN_AKTIV.k1_starling, true);
   assert.ok(Object.keys(BOSS_SZENEN_ZUORDNUNG).length >= 8);
 });
 
