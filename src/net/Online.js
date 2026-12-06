@@ -8,11 +8,14 @@
 //   Koops unverändert: eigene Figur, eigenes Inventar, eigener Pfad, Kampf zu zweit, Splitscreen in Calderwick.
 import { esc } from '../ui/esc.js';
 import { wireChannel } from './Datenkanal.js';
+import { neueTastenflanke, zeitkritischerCode } from './SchnelleTasten.js';
 import { openSignal } from './Signal.js';
 import { createPeer, iceServers } from './config.js';
+import { spielbild, bevorzugeCodec, videoBudget, RELAY_BITRATE } from './Spielbild.js';
 import { netEndText, qualityLevel, qualityText } from './meldungen.js';
-import { makeRoomCode, translateGuestKey, padCodes, GUEST_CAPTURE, menuPadCommand } from './keys.js';
-import { morphChildren, elementPath, resolvePath } from './morph.js';
+import { makeRoomCode, translateGuestKey, padCodes, GUEST_CAPTURE, menuPadCommand, bewegtGastfigur } from './keys.js';
+import { teileNachricht, leseTeil } from './UiTeile.js';
+import { morphChildren, morphTeil, uiTeile, elementPath, resolvePath } from './morph.js';
 import { tr } from '../core/I18n.js';
 import { mountGuestPad } from './GuestPad.js';
 import { openGastOptionen, gastLautstaerke } from './GastOptionen.js';
@@ -22,7 +25,7 @@ import { menuPadStep } from '../ui/MenuPad.js';
 import { menuOwner, guestMenuLayer, guestMenuField, menuScroller, scrollMenu } from '../ui/MenuFocus.js';
 import { readPads, padEdges } from '../ui/PadInput.js';
 
-const UI_EVERY = 70; // ms: so oft höchstens ein Oberflächen-Update
+const UI_EVERY = 33; // ms: so oft höchstens ein Oberflächen-Update
 const JOIN_EVERY = 1500;
 const JOIN_TIMEOUT = 15000;
 const REJOIN_TIMEOUT = 60000; // so lange versucht der Gast nach einem Abriss, wieder in den Raum zu kommen
@@ -35,7 +38,6 @@ const BEAT = 2000; // ms: Lebenszeichen (Ping) in beide Richtungen, misst auch d
 const QUIET = 7000; // ms ohne jede Nachricht der anderen Seite: Verbindung hängt (Handy gesperrt, Netz weg)
 const WAKE_CHECK = 2500; // ms nach dem Zurückkommen in den Tab: kommt bis dahin nichts, neu verbinden
 const END_RETURN = 10; // s: so lange zeigt der Gast den Grund, dann geht es von selbst zurück ins Hauptmenü
-const RELAY_BITRATE = 1200000; // über die Umleitung (TURN) weniger Bandbreite: schont das Gratis-Kontingent
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 const hasRtc = () => typeof RTCPeerConnection !== 'undefined';
 const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
@@ -70,6 +72,22 @@ async function readStats(pc, prev) {
       const dl = lost - (prev.lost ?? 0);
       const dr = recv - (prev.recv ?? 0);
       if (dl + dr > 0) out.loss = Math.max(0, (dl / (dl + dr)) * 100);
+      out.bytes = r.bytesReceived;
+      out.zeit = r.timestamp;
+      out.puffer = r.jitterBufferDelay;
+      out.ausgaben = r.jitterBufferEmittedCount;
+      out.frames = r.framesDecoded;
+      const sek = (r.timestamp - prev.zeit) / 1000;
+      if (sek > 0) {
+        const anzahl = out.ausgaben - prev.ausgaben;
+        out.video = [
+          r.frameWidth && r.frameHeight ? r.frameWidth + '×' + r.frameHeight : null,
+          Number.isFinite(out.frames - prev.frames) ? Math.round((out.frames - prev.frames) / sek) + ' fps' : null,
+          anzahl > 0 ? Math.round(1000 * (out.puffer - prev.puffer) / anzahl) + ' ms' : '– ms',
+          Number.isFinite(out.bytes - prev.bytes) ? ((out.bytes - prev.bytes) * 8 / sek / 1e6).toFixed(2) + ' Mbit/s' : null,
+          byId.get(r.codecId)?.mimeType?.split('/')[1],
+        ].filter(Boolean).join(' · ');
+      }
       out.lost = lost;
       out.recv = recv;
     }
@@ -79,6 +97,10 @@ async function readStats(pc, prev) {
 
 /** Gleitender Mittelwert, damit die Anzeige nicht springt. */
 const smooth = (old, v, k = 0.35) => (v == null ? old : old == null ? v : old + (v - old) * k);
+
+function sendePing(peer, msg) {
+  if (!peer.pingSend?.(msg)) peer.send?.(msg);
+}
 
 /** Netzwege (ICE-Kandidaten) sammeln und gebündelt über den Treffpunkt schicken. */
 function iceBatcher(sendBatch) {
@@ -247,22 +269,55 @@ export class OnlineHost {
       this.building = false;
       const pc = createPeer(servers);
       this.pc = pc;
-      const canvas = this.ctx.game.canvas;
-      const stream = canvas.captureStream(30);
+      this.bild = spielbild(this.ctx.game, this.bildprofil, () => !!this.combatScene()?.sys?.isActive?.());
+      const stream = this.bild.stream;
       this.capture = stream;
       const track = stream.getVideoTracks()[0];
       if (track) {
-        try { track.contentHint = 'detail'; } catch { /* alt */ }
-        this.sender = pc.addTrack(track, stream);
+        try { track.contentHint = this.bildprofil?.hinweis ?? 'detail'; } catch { /* alt */ }
+        // Bis zur bestätigten Direktverbindung gilt schon beim Aushandeln das TURN-Limit.
+        let transceiver;
+        try {
+          transceiver = pc.addTransceiver?.(track, { direction: 'sendonly', streams: [stream], sendEncodings: [{ maxBitrate: RELAY_BITRATE, maxFramerate: 30 }] });
+        } catch { /* Ältere Browser handeln die Spur über addTrack aus. */ }
+        bevorzugeCodec(transceiver, this.bildprofil?.codec ?? 'VP8');
+        this.sender = transceiver?.sender ?? pc.addTrack(track, stream);
+        this.bild.verbinden?.(this.sender);
       }
       // Ton: Effekte (Phaser) und Notenmusik laufen beim Host über eigene Audio-Ausgänge mit zum Gast
-      for (const t of this.audioTracks()) pc.addTrack(t, stream);
+      // Musik und Effekte laufen beim Gast in eigenen Audioelementen. Das interaktive
+      // Video kann sein nächstes Bild unabhängig von deren Wiedergabepuffer zeigen.
+      for (const t of this.audioTracks()) pc.addTrack(t, new MediaStream([t]));
       const dc = pc.createDataChannel('koop', { ordered: true });
       this.dc = dc;
-      this.send = wireChannel(dc, (msg) => { if (this.pc === pc) this.onGuestMsg(msg); }, {
+      const flanken = new Map();
+      const empfangen = (msg, ungeordnet = false) => {
+        if (this.pc !== pc || this.status !== 'connected') return;
+        if (msg.t === 'k' && msg.nr !== undefined) {
+          if (!zeitkritischerCode(msg.code)) return;
+          if (ungeordnet && msg.d) {
+            const ort = this.context().place, phase = this.combatScene()?.phase;
+            if (!(ort === 'world' && bewegtGastfigur(msg.code)) &&
+                !(ort === 'combat' && (phase === 'qte' || phase === 'enemy'))) return;
+          }
+          if (!neueTastenflanke(flanken, msg.code, msg.nr, ungeordnet)) return;
+        }
+        this.onGuestMsg(msg);
+      };
+      this.send = wireChannel(dc, msg => empfangen(msg), {
         source: request === null ? 'altgast' : 'gast',
         releaseKeys: () => { if (this.pc === pc) this.releaseKeys(); },
       });
+      try {
+        const ping = pc.createDataChannel('koop-ping', { ordered: false, maxRetransmits: 0 });
+        if (ping !== dc) this.pingSend = wireChannel(ping, m => { if (this.pc === pc) this.onGuestMsg(m); }, { source: 'ping' });
+      } catch { /* Ältere Browser nutzen den Hauptkanal. */ }
+      if (request !== null) {
+        try {
+          const kanal = pc.createDataChannel('koop-taste', { ordered: false, maxRetransmits: 0 });
+          if (kanal !== dc && kanal.label === 'koop-taste') wireChannel(kanal, m => empfangen(m, true), { source: 'taste' });
+        } catch { /* Die zuverlässige Tastenspur bleibt verfügbar. */ }
+      }
       dc.onopen = () => this.onConnected(pc);
       dc.onclose = () => { if (this.pc === pc) this.dropGuest(); };
       const ice = iceBatcher((cands) => { if (this.pc === pc) this.sig?.send({ type: 'ice', to: guestId, request, peer: token, cands }); });
@@ -319,13 +374,14 @@ export class OnlineHost {
   async onConnected(pc = this.pc) {
     if (!pc || this.pc !== pc || this.status === 'closed' || this.status === 'connected') return;
     const { ui, state } = this.ctx;
-    // Spielbild scharf halten: Auflösung vor Bildrate, genug Bandbreite für Pixelgrafik
+    // Bis zur Auswahl des ICE-Wegs mit dem TURN-Budget und flüssigem Bild beginnen.
     try {
       const p = this.sender?.getParameters();
       if (p) {
-        p.degradationPreference = 'maintain-resolution';
+        p.degradationPreference = this.bildprofil?.anpassung ?? 'maintain-framerate';
         p.encodings = p.encodings?.length ? p.encodings : [{}];
-        p.encodings[0].maxBitrate = 2500000;
+        p.encodings[0].maxBitrate = RELAY_BITRATE;
+        p.encodings[0].maxFramerate = 30;
         await this.sender.setParameters(p);
       }
     } catch { /* nicht jeder Browser kann das */ }
@@ -342,6 +398,8 @@ export class OnlineHost {
       window.addEventListener('keydown', this.blocker, true);
       window.addEventListener('keyup', this.blocker, true);
     }
+    this.budget = videoBudget(this.sender, pc.getConfiguration?.().iceTransportPolicy === 'relay', this.bildprofil);
+    this.bild?.auffrischen?.();
     this.connectedAt = now();
     this.lastSeen = this.connectedAt;
     this.quality = { rtt: null, netRtt: null, relay: false, loss: 0, guestHidden: false };
@@ -359,7 +417,7 @@ export class OnlineHost {
   /** Lebenszeichen + Messung: Ping zum Gast, Weg (direkt/Umleitung), weniger Bandbreite über die Umleitung. */
   async tick() {
     if (this.status !== 'connected' || !this.pc) return;
-    this.send?.({ t: 'ping', ts: now() });
+    sendePing(this, { t: 'ping', ts: now() });
     // Vom Gast kommt nichts mehr (Handy gesperrt, Netz weg): gehaltene Tasten loslassen, damit Spieler 2 nicht weiterläuft
     if (now() - (this.lastSeen ?? 0) > QUIET / 2) this.releaseKeys();
     if (now() - (this.lastSeen ?? 0) > QUIET) { this.dropGuest(); return; }
@@ -373,35 +431,44 @@ export class OnlineHost {
       this.quality.rtt = smooth(this.quality.netRtt == null ? null : this.quality.rtt, st.rtt, 0.5);
       this.quality.netRtt = st.rtt;
     }
-    if (st.relay && !this.relayCapped) {
-      this.relayCapped = true;
-      try {
-        const p = this.sender?.getParameters();
-        if (p?.encodings?.[0]) { p.encodings[0].maxBitrate = RELAY_BITRATE; await this.sender.setParameters(p); }
-      } catch { /* egal */ }
-    }
+    this.budget?.pruefen(st.relay);
+    this.bild?.netztakt?.(st.relay || pc.getConfiguration?.().iceTransportPolicy === 'relay');
     if (pc === this.pc) this.onStatus('quality', this.quality);
   }
 
   /** Oberfläche beobachten und gedrosselt an den Gast schicken. */
   mirror() {
+    clearTimeout(this.uiTimer);
+    this.uiTimer = null;
     const root = this.ctx.ui.root;
     this.lastUi = null;
     const pc = this.pc;
+    let gesendet = -Infinity;
     const push = () => {
       this.uiTimer = null;
       if (this.pc !== pc || this.status !== 'connected') return;
       // Datenkanal noch voll (langsame Leitung): später schicken, statt alte Stände aufzustauen
-      if ((this.dc?.bufferedAmount ?? 0) > UI_BACKLOG) { this.uiTimer = setTimeout(push, UI_EVERY * 2); return; }
+      if ((this.dc?.bufferedAmount ?? 0) > UI_BACKLOG) { this.uiTimer = setTimeout(push, UI_EVERY); return; }
       const html = this.privateHostMenu() ? '' : root.innerHTML;
       const cls = root.className;
       const scope = this.inputScope();
       if (html === this.lastUi?.html && cls === this.lastUi?.cls && scope === this.lastUi?.scope) return;
       const rev = (this.uiRev = (this.uiRev ?? 0) + 1);
-      if (this.send?.({ t: 'ui', html, cls, rev, scope })) this.lastUi = { html, cls, rev, scope };
+      const alt = this.lastUi;
+      const teile = this.teilbereit && html && root.childNodes ? uiTeile(root) : null;
+      const delta = alt && alt.cls === cls && alt.scope === scope && teileNachricht(alt.teile, teile, rev, alt.rev);
+      if (this.send?.(delta || { t: 'ui', html, cls, rev, scope })) {
+        this.lastUi = { html, cls, rev, scope, teile };
+        gesendet = now();
+      }
     };
     this.observer?.disconnect();
-    this.observer = new MutationObserver(() => { if (!this.uiTimer) this.uiTimer = setTimeout(push, UI_EVERY); });
+    this.observer = new MutationObserver(() => {
+      if (this.uiTimer != null) return;
+      const rest = UI_EVERY - (now() - gesendet);
+      if (rest <= 0) push();
+      else this.uiTimer = setTimeout(push, rest);
+    });
     this.observer.observe(root, { subtree: true, childList: true, attributes: true, characterData: true });
     push();
   }
@@ -431,7 +498,7 @@ export class OnlineHost {
   onGuestMsg(m) {
     if (!m || this.status !== 'connected') return;
     this.lastSeen = now();
-    if (m.t === 'ping') { this.send?.({ t: 'pong', ts: m.ts }); return; }
+    if (m.t === 'ping') { sendePing(this, { t: 'pong', ts: m.ts }); return; }
     if (m.t === 'pong') {
       const elapsed = typeof m.ts === 'number' ? now() - m.ts : -1;
       if (elapsed >= 0 && elapsed <= QUIET && this.quality.netRtt == null) this.quality.rtt = smooth(this.quality.rtt, elapsed);
@@ -441,6 +508,14 @@ export class OnlineHost {
       this.quality.guestHidden = !!m.v;
       if (m.v) this.releaseKeys();
       this.onStatus('quality', this.quality);
+      return;
+    }
+    if (m.t === 'teilbereit') { this.teilbereit = true; return; }
+    if (m.t === 'vollstand') {
+      if (this.teilbereit && now() - this.vollstandZeit >= 1000) {
+        this.vollstandZeit = now();
+        this.mirror();
+      }
       return;
     }
     // Alte Gäste können keine Ansichtsrevision zurückschicken. Der Host prüft auch
@@ -464,6 +539,7 @@ export class OnlineHost {
     }
     if (scope !== this.inputScope() || this.rawDown.has(code)) return;
     this.rawDown.add(code);
+    this.bild?.eingabe?.();
     const ctx = this.context();
     if (this.privateHostMenu()) return;
     const command = ctx.place === 'menu' && menuPadCommand(code);
@@ -601,7 +677,14 @@ export class OnlineHost {
     clearTimeout(this.stallTimer);
     clearInterval(this.beat);
     this.beat = null;
-    this.relayCapped = false;
+    this.budget?.stop();
+    this.budget = null;
+    this.pingSend = null;
+    this.sender = null;
+    this.teilbereit = false;
+    this.vollstandZeit = -Infinity;
+    this.bild?.stop();
+    this.bild = null;
     this.statsPrev = null;
     this.building = false;
     this.token = null;
@@ -732,12 +815,26 @@ export class OnlineGuest {
         pc.ontrack = (e) => {
           if (this.pc !== pc) return;
           if (e.track.kind === 'audio') { this.playAudio(e.track); return; }
+          if (!this.standardPuffer && e.receiver) {
+            try {
+              if ('jitterBufferTarget' in e.receiver) e.receiver.jitterBufferTarget = 0;
+              else if ('playoutDelayHint' in e.receiver) e.receiver.playoutDelayHint = 0;
+            } catch { /* Der Empfänger verwendet seinen adaptiven Puffer. */ }
+          }
           this.stream = new MediaStream([e.track]);
           if (this.video) this.video.srcObject = this.stream;
         };
         pc.ondatachannel = (e) => {
           if (this.pc !== pc) return;
           const dc = e.channel;
+          if (dc.label === 'koop-taste' && !dc.ordered && dc.maxRetransmits === 0 && dc.maxPacketLifeTime == null && !this.tasteSend) {
+            this.tasteSend = wireChannel(dc, () => {}, { source: 'taste' });
+            return;
+          }
+          if (dc.label === 'koop-ping' && !dc.ordered && dc.maxRetransmits === 0 && dc.maxPacketLifeTime == null && !this.pingSend) {
+            this.pingSend = wireChannel(dc, m => { if (this.pc === pc) this.onHostMsg(m); }, { source: 'ping' });
+            return;
+          }
           if (this.dc === dc) return;
           if (this.dc || dc.label !== 'koop' || !dc.ordered || dc.maxPacketLifeTime != null || dc.maxRetransmits != null) {
             dc.close();
@@ -745,10 +842,22 @@ export class OnlineGuest {
           }
           this.dc = dc;
           const send = wireChannel(dc, (msg) => { if (this.pc === pc) this.onHostMsg(msg); });
+          const flanken = new Map();
           this.send = (msg) => {
             if (this.pc !== pc || this.cancelled) return false;
             if (['k', 'c', 'v'].includes(msg.t) && this.status !== 'connected') return false;
-            return send({ ...msg, ...(['c', 'v'].includes(msg.t) ? { rev: this.uiRev } : {}), ...(msg.t === 'k' ? { scope: this.inputScope } : {}) });
+            const paket = { ...msg, ...(['c', 'v'].includes(msg.t) ? { rev: this.uiRev } : {}), ...(msg.t === 'k' ? { scope: this.inputScope } : {}) };
+            if (msg.t === 'k' && this.tasteSend && zeitkritischerCode(msg.code)) {
+              paket.nr = (flanken.get(msg.code) ?? 0) + 1;
+              flanken.set(msg.code, paket.nr);
+              this.tasteSend(paket);
+              // Eine zweite Kopie im nächsten Netzpaket überbrückt auch den Verlust
+              // eines ganzen Datagramms, das die beiden ersten Kopien gebündelt hat.
+              if (this.quality.relay || this.quality.loss > 0) {
+                setTimeout(() => { if (this.pc === pc && this.status === 'connected') this.tasteSend?.(paket); }, 16);
+              }
+            }
+            return send(paket);
           };
           this.dc.onopen = () => { if (this.pc === pc) this.onConnected(); };
           this.dc.onclose = () => { if (this.pc === pc) this.lost(); };
@@ -831,7 +940,7 @@ export class OnlineGuest {
   /** Lebenszeichen + Messung: Ping zum Host, Weg und Bildverlust; hängt die Leitung zu lange, neu verbinden. */
   async tick() {
     if (this.status !== 'connected' || !this.pc) return;
-    this.send?.({ t: 'ping', ts: now() });
+    sendePing(this, { t: 'ping', ts: now() });
     const hidden = typeof document !== 'undefined' && document.hidden;
     if (!hidden && now() - (this.lastSeen ?? 0) > (this.hostHidden ? REJOIN_TIMEOUT : QUIET)) { this.lost('quiet'); return; }
     const pc = this.pc;
@@ -863,6 +972,9 @@ export class OnlineGuest {
     const lvl = this.status === 'connected' ? qualityLevel(q) : 'schlecht';
     this.qBox.className = `net-quality q-${lvl}`;
     this.qBox.textContent = this.status === 'connected' ? `● ${t.ms} · ${tr(t.way)}${t.loss ? ` · ${t.loss} ${tr('Verlust')}` : ''}` : `● ${tr('getrennt')}`;
+    if (this.status === 'connected' && this.statsPrev?.video) {
+      try { if (localStorage.nebelakten_netdiag === '1') this.qBox.textContent += ' · ' + this.statsPrev.video; } catch { /* Speicher gesperrt */ }
+    }
     this.qBox.title = lvl === 'schlecht' ? tr('Schwache Verbindung: Tasten und Bild kommen verzögert an.') : tr('Verbindung zum Host');
   }
 
@@ -888,7 +1000,7 @@ export class OnlineGuest {
       if (bad) { this.lost('wake'); return; }
       // Nach einer Handy-Sperre meldet der Browser oft noch „verbunden“, obwohl nichts mehr ankommt: kurz auf ein Lebenszeichen warten
       const since = now();
-      this.send?.({ t: 'ping', ts: since });
+      sendePing(this, { t: 'ping', ts: since });
       clearTimeout(this.wakeTimer);
       this.wakeTimer = setTimeout(() => { if (this.status === 'connected' && this.pc === pc && (this.lastSeen ?? 0) < since) this.lost('wake'); }, WAKE_CHECK);
     } else if (this.status === 'rejoining') {
@@ -925,20 +1037,32 @@ export class OnlineGuest {
   onHostMsg(m) {
     if (!m || this.cancelled || this.status !== 'connected') return;
     this.lastSeen = now();
-    if (m.t === 'ping') { this.send?.({ t: 'pong', ts: m.ts }); return; }
+    if (m.t === 'ping') { sendePing(this, { t: 'pong', ts: m.ts }); return; }
     if (m.t === 'pong') { if (typeof m.ts === 'number' && this.quality.netRtt == null) { this.quality.rtt = smooth(this.quality.rtt, now() - m.ts); this.showQuality(); } return; }
     if (m.t === 'hidden') {
       this.hostHidden = !!m.v;
       this.showBanner(m.v ? tr('Der Host hat das Spiel im Hintergrund. Das Bild steht, bis er zurück ist.') : '');
       return;
     }
-    if (m.t === 'ui') {
-      if (typeof m.html !== 'string' || typeof m.cls !== 'string' || !Number.isSafeInteger(m.rev)) return;
-      this.uiRev = m.rev;
-      this.inputScope = m.scope;
+    if (m.t === 'ui' || m.t === 'ut') {
       const root = this.ctx.ui.root;
-      morphChildren(root, m.html);
-      if (root.className !== m.cls) root.className = m.cls;
+      if (m.t === 'ui') {
+        if (typeof m.html !== 'string' || typeof m.cls !== 'string' || !Number.isSafeInteger(m.rev)) return;
+        this.teile = morphChildren(root, m.html, true);
+        if (root.className !== m.cls) root.className = m.cls;
+        this.inputScope = m.scope;
+        if (!this.teilbereit) this.teilbereit = this.send?.({ t: 'teilbereit' });
+      } else {
+        const html = m.base === this.uiRev ? leseTeil(this.teile?.[m.i], m.teile) : null;
+        if (html == null || !morphTeil(root, m.i, html)) {
+          this.uiRev = null;
+          this.inputScope = null;
+          this.send?.({ t: 'vollstand' });
+          return;
+        }
+        this.teile[m.i] = html;
+      }
+      this.uiRev = m.rev;
       const selected = guestMenuLayer(root)?.querySelector('.pad-sel, .tm-item.sel');
       const selection = selected ? `${elementPath(root, selected)}:${selected.textContent}` : null;
       if (selection !== this.menuSelection) selected?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
@@ -1229,6 +1353,10 @@ export class OnlineGuest {
     this.building = false;
     this.peerToken = null;
     this.uiRev = null;
+    this.teile = null;
+    this.teilbereit = false;
+    this.tasteSend = null;
+    this.pingSend = null;
     const pc = this.pc;
     this.pc = null;
     this.send = null;

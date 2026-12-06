@@ -77,12 +77,32 @@ function cleanMirror(parent, base) {
 }
 
 /** Ziel-Element an das HTML angleichen (nur die Kinder; Klasse/Stil des Elements selbst setzt der Aufrufer). */
-export function morphChildren(target, html) {
+export function morphChildren(target, html, merken = false) {
   if (typeof html !== 'string') return;
   const tpl = document.createElement('template');
   tpl.innerHTML = html;
+  const teile = merken ? uiTeile(tpl.content) : null;
   cleanMirror(tpl.content, document.baseURI);
   patchChildren(target, tpl.content);
+  return teile;
+}
+
+// Text- und Kommentarknoten zählen für den Index mit. Ändert sich einer, folgt ein Vollstand.
+export function uiTeile(root) {
+  return Array.from(root.childNodes, n => n.outerHTML ?? (n.nodeType + ':' + n.nodeValue));
+}
+
+export function morphTeil(root, index, html) {
+  const alt = root.childNodes[index];
+  if (alt?.nodeType !== 1) return false;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  if (tpl.content.childNodes.length !== 1 || !tpl.content.firstElementChild) return false;
+  cleanMirror(tpl.content, document.baseURI);
+  const neu = tpl.content.firstElementChild;
+  if (!sameKind(alt, neu)) root.replaceChild(neu.cloneNode(true), alt);
+  else { patchAttrs(alt, neu); patchChildren(alt, neu); }
+  return true;
 }
 
 function patchChildren(to, from) {
