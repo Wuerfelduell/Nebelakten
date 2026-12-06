@@ -1,8 +1,10 @@
 // Das Spiel zeichnet Leiste und Ring in seine normale Phaser-Szene. Der Bot erkennt nur die
 // Pixel des decodierten Gastvideos; Sollzeitpunkte und Hostuhr erreichen den Gast nie.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-function beobachteVideo({ art, mitte }) {
+function beobachteVideo({ art, mitte, kopieren }) {
   const v = document.querySelector('.net-video');
   const c = document.createElement('canvas');
   // Nur die Leiste bzw. der Zielkreis muss vom Videoframe in den CPU-Speicher.
@@ -14,13 +16,17 @@ function beobachteVideo({ art, mitte }) {
   let callback, goldmitte, letztesX, schritt, linkerZeiger = false, ringGesehen = false;
   window.__botBild = null;
   window.__botGrund = null;
+  const spur = window.__botSpur = [];
   window.__botTaste = new Promise(resolve => {
     const ende = wert => { clearTimeout(timer); v.cancelVideoFrameCallback(callback); resolve(wert); };
     const timer = setTimeout(() => ende(false), 3500);
-    const frame = (_, { expectedDisplayTime, captureTime, receiveTime }) => {
+    const frame = (_, { expectedDisplayTime, captureTime, receiveTime, rtpTimestamp, presentedFrames }) => {
       const sx = v.videoWidth / 480, sy = v.videoHeight / 270;
       ctx.drawImage(v, region.x * sx, region.y * sy, region.w * sx, region.h * sy, 0, 0, region.w, region.h);
       const pixel = ctx.getImageData(0, 0, c.width, c.height).data;
+      const punkt = { aufnahme: performance.timeOrigin + captureTime, anzeige: performance.timeOrigin + expectedDisplayTime,
+        rtpTimestamp, presentedFrames, pixel: kopieren ? pixel : undefined };
+      spur.push(punkt);
       const farbe = (x, y) => ((Math.round(y) - region.y) * c.width + Math.round(x) - region.x) * 4;
       const gold = p => pixel[p] > 170 && pixel[p + 1] > 140 && pixel[p + 1] - pixel[p + 2] > 28;
       let passt = false;
@@ -36,6 +42,7 @@ function beobachteVideo({ art, mitte }) {
         if (ziel.length >= 5 && ziel.at(-1) - ziel[0] < 28) goldmitte = (ziel[0] + ziel.at(-1)) / 2;
         if (Number.isFinite(goldmitte) && zeiger.length && zeiger.length <= 6) {
           const x = (zeiger[0] + zeiger.at(-1)) / 2;
+          punkt.zeiger = x; punkt.goldmitte = goldmitte;
           if (x < goldmitte - 5) linkerZeiger = true;
           // Nächstes dargestelltes Bild am Zentrum wählen. Bei 30 fps liegen zwischen
           // zwei sichtbaren Zeigerpositionen rund sieben Pixel. Der Zeiger muss Gold erreicht haben.
@@ -62,7 +69,8 @@ function beobachteVideo({ art, mitte }) {
         if (!ringGesehen) {
           for (let r = 17; r <= 38 && !ringGesehen; r++) ringGesehen = anteil(r, rot) >= 11 || anteil(r, gold) >= 15;
         }
-        passt = ringGesehen && Math.max(anteil(16, gold), anteil(17, gold)) >= 15;
+        punkt.goldpunkte = Math.max(anteil(16, gold), anteil(17, gold));
+        passt = ringGesehen && punkt.goldpunkte >= 15;
       }
       if (!passt) { callback = v.requestVideoFrameCallback(frame); return; }
       const code = art === 'Takt' ? 'KeyE' : 'KeyF';
@@ -84,6 +92,35 @@ function beobachteVideo({ art, mitte }) {
     };
     callback = v.requestVideoFrameCallback(frame);
   });
+}
+
+// Erst NACH dem Urteil das Video mit der Sollzeit vergleichen. Die echten Bildausschnitte
+// zeigen bei Bedarf, ob ein Bild aus dem Zeitfenster fehlte oder die Pixelerkennung versagte.
+async function bildspur(guest, { art, start, dauer, soll, datei }) {
+  const { fenster, bild } = await guest.evaluate(({ art, start, dauer, soll, mitBild }) => {
+    const spur = window.__botSpur;
+    const anker = spur.find(f => Number.isFinite(f.zeiger) && Number.isInteger(f.rtpTimestamp));
+    const abstand = f => {
+      if (anker && Number.isInteger(f.rtpTimestamp)) {
+        const ankerZeit = start + (anker.zeiger - 140) * dauer / 200;
+        return ankerZeit - soll + ((f.rtpTimestamp - anker.rtpTimestamp) | 0) / 90;
+      }
+      return f.aufnahme - soll;
+    };
+    const fenster = spur.map(f => ({ ms: Math.round(abstand(f)), zeiger: f.zeiger, ziel: f.goldmitte,
+      ring: f.goldpunkte, bild: f.presentedFrames })).filter(f => Math.abs(f.ms) <= 140);
+    let bild;
+    const nah = [...spur].sort((a, b) => Math.abs(abstand(a)) - Math.abs(abstand(b)))[0];
+    if (mitBild && nah?.pixel) {
+      const c = document.createElement('canvas');
+      c.width = art === 'Takt' ? 205 : 79; c.height = art === 'Takt' ? 16 : 79;
+      c.getContext('2d').putImageData(new ImageData(nah.pixel, c.width, c.height), 0, 0);
+      bild = c.toDataURL().split(',')[1];
+    }
+    return { fenster, bild };
+  }, { art, start, dauer, soll, mitBild: !!datei });
+  console.log('Bildspur', JSON.stringify(fenster));
+  if (datei && bild) await writeFile(datei, Buffer.from(bild, 'base64'));
 }
 
 async function vorbereiten(host) {
@@ -132,6 +169,8 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
   const mitte = await vorbereiten(host);
   await guest.bringToFront();
   const proben = kurz ? 5 : 20;
+  const bildordner = process.env.NET_BOT_BILDER;
+  if (bildordner) await mkdir(bildordner, { recursive: true });
   let erwarteteEingaben = 0;
   let profile = relay ? [0, 100, 250] : [45];
   const auswahl = process.env.NET_BOT_RTT;
@@ -148,7 +187,7 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
     if (!!timing === vorher) throw Error('Ausgleich am Host im falschen Zustand: ' + JSON.stringify(timing));
     const gepresst = { Takt: 0, Parade: 0 }, erfolge = { Takt: 0, Parade: 0 }, pings = [], icePings = [];
     for (let i = 0; i < proben; i++) for (const art of ['Takt', 'Parade']) {
-      await guest.evaluate(beobachteVideo, { art, mitte });
+      await guest.evaluate(beobachteVideo, { art, mitte, kopieren: !!bildordner });
       await host.evaluate(art => {
         const sc = window.__nebel.ui.combatScene;
         if (sc.phase !== 'anim') throw Error('Unerwartete Kampfphase vor Probe: ' + sc.phase);
@@ -182,6 +221,10 @@ export async function kampfbot({ host, guest, relay, proxy, proxyPort, vorher, k
       if (gedrueckt && ['meister', 'perfect', 'parry'].includes(urteil)) erfolge[art]++;
       if (!gedrueckt || !['meister', 'perfect', 'parry'].includes(urteil)) {
         console.log('Probe', i + 1, art, gedrueckt ? urteil : q.grund ?? 'kein sichtbares Signal', q.timing, diagnose);
+        if (!vorher || bildordner) {
+          const datei = bildordner && join(bildordner, [rtt, vorher ? 'vorher' : 'nachher', i + 1, art].join('-') + '.png');
+          await bildspur(guest, { art, start, dauer, soll, datei });
+        }
         // Beide Test-Tabs laufen auf derselben Maschine. Die normalisierte Uhr dient nur
         // zur Ursachenanalyse nach dem Urteil, niemals zum Auslösen der Taste.
         if (q.bild && (process.env.NET_DIAG === '1' || !vorher)) {
