@@ -156,6 +156,39 @@ test('Ein offener Gastbalken kann sich verlängern und zählt nach Ablauf der zu
   assert.deepEqual(sc.qte.grades, ['miss']);
 });
 
+test('Ein Bild kann nur den eigenen noch offenen Balken oder Einzelschlag von Spieler 2 bestätigen', (t) => {
+  const { sc, host, einschlag, zeit } = kampf(t);
+  sc.phase = 'qte';
+  sc.nextBar();
+  const b = sc.qte.bar;
+  assert.equal(sc.gastZeitAktion(b.start - 1), null);
+  assert.equal(sc.gastZeitAktion(b.start + 10), b);
+  sc.nextBar();
+  assert.equal(sc.gastZeitAktionOffen(b), false);
+  sc.combat.actor = 1;
+  assert.equal(sc.gastZeitAktion(sc.qte.bar.start + 10), null);
+  assert.equal(sc.gastZeitAktionOffen(sc.qte.bar), false);
+  const erster = einschlag();
+  const zeit2 = erster.impact + 240;
+  const zweiter = { impact: zeit2, ring: erster.ring, by: { 2: sc.abwehrStand(2, zeit2) } };
+  sc.hits.push(zweiter);
+  // Beide Ringe sind sichtbar, die gemessene Eingabe gehört zum zweiten.
+  assert.equal(sc.gastZeitAktion(zeit2), zweiter.by[2]);
+  assert.equal(sc.gastZeitAktion(erster.impact), erster.by[2]);
+  assert.equal(sc.gastZeitAktionOffen(erster.by[1]), false);
+  assert.equal(sc.gastZeitAktionOffen(b), false);
+  host.tastenAktion = zweiter.by[2];
+  host.tastenAusgleich = 100;
+  zeit(zeit2 + 100);
+  sc.onKey('parry', 2, true);
+  assert.equal(erster.by[2].result, null);
+  assert.equal(zweiter.by[2].result, 'parry');
+  assert.equal(sc.gastZeitAktionOffen(zweiter.by[2]), false);
+  sc.phase = 'menu';
+  assert.equal(sc.gastZeitAktion(zeit2), null);
+  assert.equal(sc.gastZeitAktionOffen(erster.by[2]), false);
+});
+
 test('Zu frühe Gasttasten bleiben wirkungslos; nur die eingeschaltete Diagnose zeichnet ihren Abstand auf', (t) => {
   const { sc, host, einschlag } = kampf(t);
   const vorher = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');

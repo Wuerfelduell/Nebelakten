@@ -43,6 +43,8 @@ const END_RETURN = 10; // s: so lange zeigt der Gast den Grund, dann geht es von
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 const hasRtc = () => typeof RTCPeerConnection !== 'undefined';
 const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+const TAKTTASTEN = new Set(['KeyE', 'Enter', 'NumpadEnter', 'Space', 'PadA', 'PadX']);
+const ABWEHRTASTEN = new Set(['KeyF', 'Space', 'PadB', 'PadX']);
 
 /**
  * Laufzeit, Weg und Verlust aus den WebRTC-Statistiken: relay = über die Umleitung (TURN), loss = verlorene Bildpakete in %
@@ -288,7 +290,10 @@ export class OnlineHost {
         } catch { /* Ältere Browser handeln die Spur über addTrack aus. */ }
         bevorzugeCodec(transceiver, this.bildprofil?.codec ?? 'VP8');
         this.sender = transceiver?.sender ?? pc.addTrack(track, stream);
-        this.sendezeiten = sendeBildzeiten(this.sender, this.ctx.game);
+        this.sendezeiten = sendeBildzeiten(this.sender, this.ctx.game, () => {
+          if (this.context().place !== 'combat') return null;
+          return this.combatScene()?.gastZeitAktion?.() ?? null;
+        });
         if (this.sendezeiten) this.bildlaufzeit = new HostBildlaufzeit();
         this.bild.verbinden?.(this.sender);
       }
@@ -558,19 +563,20 @@ export class OnlineHost {
     if (m.t === 'k' || m.t === 'c') {
       // Das Alter gehört nur zu diesem Ereignis. Auch Klicks/Pad-Aktionen gehen synchron zur Szene.
       const seitHostbild = m.bildRtp == null ? null : this.sendezeiten?.alter(m.bildRtp);
+      const bildAktion = seitHostbild == null ? undefined : this.sendezeiten?.aktion?.(m.bildRtp);
       if (seitHostbild != null) this.bildlaufzeit?.bild(m.bildRtp, seitHostbild, this.lastSeen);
       this.tastenAusgleich = seitHostbild == null ? m.bildalter : Math.min(MAX_HOSTBILD, seitHostbild);
       try {
-        if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope);
+        if (m.t === 'k') this.guestKey(m.code, !!m.d, m.key, legacy ? this.lastUi?.scope : m.scope, bildAktion, seitHostbild);
         else this.guestClick(legacy ? { ...m, rev: this.lastUi?.rev } : m);
-      } finally { this.tastenAusgleich = null; }
+      } finally { this.tastenAusgleich = null; this.tastenAktion = null; }
     }
     else if (m.t === 'v') this.guestInput(legacy ? { ...m, rev: this.lastUi?.rev } : m);
     else if (m.t === 'bye') this.dropGuest('leave');
   }
 
   /** Taste des Gastes beim Host auslösen (als Taste von Spieler 2). */
-  guestKey(code, down, key, scope) {
+  guestKey(code, down, key, scope, bildAktion, seitHostbild) {
     // Loslassen muss auch nach einem Menü-/Kampfwechsel und während einer Pause funktionieren.
     if (!down) {
       this.rawDown.delete(code);
@@ -579,17 +585,29 @@ export class OnlineHost {
       }
       return;
     }
-    if (scope !== this.inputScope() || this.rawDown.has(code)) return;
+    if (this.rawDown.has(code) || this.privateHostMenu()) return;
+    const ctx = this.context();
+    const sc = this.combatScene();
+    const gleicherScope = scope === this.inputScope();
+    const zeittaste = TAKTTASTEN.has(code) || ABWEHRTASTEN.has(code);
+    const kampfhilfe = sc?.ui?.foto || sc?.ui?.layer?.querySelector?.('.cb-legend:not(.hidden)');
+    const zeitphase = ctx.place === 'combat' && (sc?.phase === 'qte' || sc?.phase === 'enemy');
+    if (zeittaste && zeitphase && !kampfhilfe && seitHostbild > MAX_HOSTBILD) return;
+    if (zeittaste && !kampfhilfe && bildAktion !== undefined && (bildAktion || zeitphase)) {
+      // Das Video und der HTML-Spiegel kommen auf eigenen Wegen. Nur ein echtes
+      // Bild der noch offenen Abwehr oder des aktuellen Balkens darf den Tastendruck zuordnen.
+      if (!bildAktion || !zeitphase || !sc.gastZeitAktionOffen?.(bildAktion)) return;
+      const passend = sc.phase === 'qte' ? TAKTTASTEN.has(code) : sc.phase === 'enemy' && ABWEHRTASTEN.has(code);
+      if (!passend) return;
+      this.tastenAktion = bildAktion;
+    } else if (!gleicherScope) return;
     this.rawDown.add(code);
     this.bild?.eingabe?.();
-    const ctx = this.context();
-    if (this.privateHostMenu()) return;
     const command = ctx.place === 'menu' && menuPadCommand(code);
     if (command) {
       if (down) menuPadStep(this.ctx.ui, { lx: 0, ly: 0, rx: 0, ry: 0 }, { [command]: true }, 0, 2, true);
       return;
     }
-    const sc = this.combatScene();
     // Kampf zu zweit: im Auswahlmenü wählt der Gast nur, wenn Spieler 2 dran ist
     if (ctx.place === 'combat' && this.hostCombatTurn(sc)) return;
     for (const step of translateGuestKey(ctx, code, down, key)) {

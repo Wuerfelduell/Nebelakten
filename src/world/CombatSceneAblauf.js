@@ -2,7 +2,7 @@
 import { connectedScenePads, padOwner } from '../ui/PadInput.js';
 import { now, TELEGRAPH, RING_LEAD } from './kampfSzeneWerte.js';
 import { tempoFaktor } from '../core/Zugang.js';
-import { gastKampfTiming, gastTastenAusgleich, netdiagAktiv } from '../net/gastKampfTiming.js';
+import { gastKampfTiming, gastTastenAusgleich, gastTastenAktion, netdiagAktiv } from '../net/gastKampfTiming.js';
 import { kesselWurfSound, ritualSkillSound, pfadSkillKlaenge, gegnerPfadKlang, combatSound, trefferKlang, worldSound } from '../core/sounds.js';
 import { skillBars, isPrecise, QTE, MEISTER_WINDOW, PRECISE_WINDOW, judgeTiming, isPerfectGrade, EARLY_LIMIT, WINDOW, judgeDefense, isPerfectDodge } from '../core/Combat.js';
 import { SKILL_FX, VM_PHASE_SHEETS, VM_PHASE_NEU, ENCOUNTER_PHASE_SHEETS, BATTLE_SHEET_SCALE, BOSS_FORMS, BOSS_FORM_BACKGROUNDS, BOSS_FORM_INTROS, ENCOUNTER_FX, playBattleAnim } from './assets.js';
@@ -177,6 +177,38 @@ export class CombatSceneAblauf {
   istSpielerZwei(n) {
     // Beim Solo-Ritual und im Splitscreen steht Spieler 2 intern auf Platz 1.
     return this.combat.duo ? n === 2 : n === 1 && this.combat.alsP2;
+  }
+
+  /** Rein hostseitige Identität der gezeichneten Zeitaufgabe von Spieler 2. */
+  gastZeitAktion(t = now()) {
+    if (this.phase === 'qte' && this.istSpielerZwei(this.combat.actor)) {
+      const b = this.qte?.bar;
+      return b && !b.done && t >= b.start && t <= b.start + b.dur ? b : null;
+    }
+    if (this.phase !== 'enemy') return null;
+    const n = this.combat.duo ? 2 : 1;
+    if (!this.istSpielerZwei(n) || !this.combat.targets.includes(n)) return null;
+    let aktion = null, abstand = Infinity;
+    // Bei zwei sichtbaren Ringen gehört der Einschlag zum nächstliegenden Ring.
+    for (const hit of this.hits) {
+      const d = hit.by[n];
+      if (!d || d.applied || d.result || t < hit.impact - hit.ring.lead) continue;
+      const dt = Math.abs(t - hit.impact);
+      if (dt < abstand) { abstand = dt; aktion = d; }
+    }
+    return aktion;
+  }
+
+  /** Die im Bild wiedererkannte Aktion muss beim Empfang immer noch für Spieler 2 offen sein. */
+  gastZeitAktionOffen(aktion) {
+    if (!aktion) return false;
+    if (this.phase === 'qte') {
+      return this.istSpielerZwei(this.combat.actor) && this.qte?.bar === aktion && !aktion.done && now() <= this.aktuelleFrist(aktion);
+    }
+    if (this.phase !== 'enemy') return false;
+    const n = this.combat.duo ? 2 : 1;
+    return this.istSpielerZwei(n) && this.combat.targets.includes(n)
+      && this.hits.some(hit => hit.by[n] === aktion) && !aktion.result && !aktion.applied && now() <= this.aktuelleFrist(aktion);
   }
 
   /** Grundausgleich und Fensterbreite bleiben für diesen Balken bzw. Schlag fest. */
@@ -443,9 +475,10 @@ export class CombatSceneAblauf {
 
   /** Abwehrdruck von Spieler n (allein: der Angegriffene). */
   pressDefense(kind, empfang, n = this.combat.target, fromGuest = false) {
+    const bildAktion = fromGuest ? gastTastenAktion() : null;
     for (const hit of this.hits) {
       const d = hit.by[n];
-      if (!d || d.result || (d.gast && empfang > this.aktuelleFrist(d))) continue;
+      if (!d || d.result || (bildAktion && bildAktion !== d) || (d.gast && empfang > this.aktuelleFrist(d))) continue;
       const gast = fromGuest ? druckFenster(d.gast) : null;
       const abstand = empfang - (gast?.ausgleich ?? 0) - hit.impact;
       if (abstand < -EARLY_LIMIT) {

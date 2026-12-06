@@ -149,6 +149,7 @@ export class CombatScene extends Phaser.Scene {
     if (this.combat.group) this.drawFoeMarks(g);
     this.kampfFx?.update(this.time.now); // Zustände am Ziel, Heilung, schwere Treffer (Szenenzeit, nicht die gedehnte Kampfuhr)
 
+    const onlineP2 = this.registry?.get('ui')?.onlineP2;
     if (this.phase === 'qte' && this.qte?.bar) {
       const b = this.qte.bar;
       const { x, y, w, h } = BAR;
@@ -161,7 +162,9 @@ export class CombatScene extends Phaser.Scene {
       if (farbhilfe()) this.drawQteCvd(g, z);
       const pos = b.done ? null : this.qtePos(t);
       if (pos !== null && t >= b.start) {
-        g.fillStyle(0xffffff, 1).fillRect(x + pos * w - 1, y - 4, 2, h + 8);
+        // Bei kleinem Gastvideo muss der Zeiger mindestens einen Sendepixel belegen.
+        const breite = onlineP2 && this.istSpielerZwei(this.combat.actor) ? 4 : 2;
+        g.fillStyle(0xffffff, 1).fillRect(x + pos * w - breite / 2, y - 4, breite, h + 8);
         if (t >= this.aktuelleFrist(b)) this.gradeBar('miss');
       }
     }
@@ -171,6 +174,7 @@ export class CombatScene extends Phaser.Scene {
       const deaf = !!this.combat.rules?.deaf; // Seq 4 (Echo): keine Angriffskreise
       for (const n of this.combat.targets) {
         const c = this.playerCenter(n);
+        const gast = onlineP2 && this.istSpielerZwei(n);
         if (!deaf) g.lineStyle(1, 0xffffff, 0.35).strokeCircle(c.x, c.y, 16);
         for (const hit of this.hits) {
           const d = hit.by[n];
@@ -183,11 +187,11 @@ export class CombatScene extends Phaser.Scene {
           const u = Math.min(1, Math.max(0, 1 - left / lead));
           const closed = (RING_CURVES[hit.ring.curve] ?? RING_CURVES.linear)(u);
           const near = Math.abs(left) <= this.combat.parryWindow();
-          if (deaf) { this.drawSchallwelle(g, c, closed, near); continue; } // Seq 4 (Echo, Seb 2026-11-18): Schallwelle statt Ring
+          if (deaf) { this.drawSchallwelle(g, c, closed, near, gast); continue; } // Seq 4 (Echo, Seb 2026-11-18): Schallwelle statt Ring
           const r = 16 + Math.max(0, 1 - closed) * 60;
           const color = this.attack?.unparryable ? (near ? 0xff70ff : 0xa040e0) : near ? 0xffd890 : 0xe05050;
-          if (farbhilfe()) { this.drawRingCvd(g, c, r, near, !!this.attack?.unparryable); continue; }
-          g.lineStyle(this.attack?.unparryable ? 3 : 2, color, 0.95).strokeCircle(c.x, c.y, r);
+          if (farbhilfe()) { this.drawRingCvd(g, c, r, near, !!this.attack?.unparryable, gast); continue; }
+          g.lineStyle(gast || this.attack?.unparryable ? 3 : 2, color, 0.95).strokeCircle(c.x, c.y, r);
         }
       }
       if (this.hits.every((h) => Object.values(h.by).every((d) => d.applied))) this.finishEnemyTurn();

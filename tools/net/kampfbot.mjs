@@ -164,10 +164,11 @@ async function vorbereiten(host) {
       if (m.t === 'k' && m.d && ['KeyE', 'KeyF'].includes(m.code)) {
         window.__botEingaben++;
         const sc = window.__nebel.ui.combatScene, b = sc.qte?.bar, d = sc.hits?.[0]?.by[2];
-        window.__botAnkunft = performance.timeOrigin + performance.now();
+        const fenster = m.code === 'KeyE' ? b : d, empfang = performance.now();
+        window.__botAnkunft = performance.timeOrigin + empfang;
         window.__botEingang = { phase: sc.phase, gastScope: m.scope, hostScope: h.inputScope(),
-          rtpAlter: m.bildRtp == null ? null : h.sendezeiten?.alter(m.bildRtp), fenster: sc.phase === 'qte' ? b?.gast : d?.gast,
-          nachBalkenende: b ? performance.now() - b.start - b.dur : null };
+          rtpAlter: m.bildRtp == null ? null : h.sendezeiten?.alter(m.bildRtp), fenster: fenster?.gast,
+          nachFrist: Number.isFinite(fenster?.ende) ? empfang - fenster.ende : null };
       }
       eingang(m, schnell);
     };
