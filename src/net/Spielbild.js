@@ -25,8 +25,26 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
   let beginn = performance.now();
   let frames = 0, langsam = 0, verkleinern = false;
   let bildrate = 60;
+  let sender, weltspur, weltBewegt = false, direkt = false, wechselt = false;
+  async function spurWechseln(welt) {
+    wechselt = true;
+    try {
+      if (welt && !weltspur) {
+        weltspur = quelle.captureStream(60).getVideoTracks()[0];
+        weltspur.contentHint = spur.contentHint;
+      }
+      await sender.replaceTrack(welt ? weltspur : spur);
+      if (!welt) { weltspur?.stop(); weltspur = null; }
+    } catch { sender = null; /* Die bisherige Aufnahmespur läuft weiter. */ }
+    finally { wechselt = false; }
+  }
   function zeichnen() {
     const jetzt = performance.now();
+    const kampf = kampfAktiv();
+    if (kampf) weltBewegt = false;
+    const nativ = direkt && weltBewegt && !kampf;
+    if (sender && !wechselt && (sender.track === weltspur) !== nativ) spurWechseln(nativ);
+    if (nativ && weltspur && sender?.track === weltspur) return;
     frames++;
     if (jetzt - beginn >= 2000) {
       langsam = frames * 1000 / (jetzt - beginn) < 50 ? langsam + 1 : 0;
@@ -38,7 +56,7 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
     naechsteKopie = Math.max(naechsteKopie + schritt, jetzt + 1);
     // Jede Kampfuhr und die unmittelbare Antwort auf eine Taste direkt nach postrender kopieren.
     // Das synchrone Zurücklesen aller Pixel ist nur zur Erkennung von Standbildern nötig.
-    const bewegt = kampfAktiv() || jetzt <= eingabeBis;
+    const bewegt = kampf || jetzt <= eingabeBis;
     let bild;
     if (!bewegt) {
       lesen.drawImage(quelle, 0, 0);
@@ -68,10 +86,17 @@ export function spielbild(game, profil = {}, kampfAktiv = () => false) {
   game.events.on('postrender', zeichnen);
   return {
     stream,
-    netztakt(relay) { bildrate = relay ? 30 : 60; },
-    eingabe() { eingabeBis = performance.now() + 180; naechsteKopie = -Infinity; },
+    verbinden(rtpSender) { if (rtpSender?.replaceTrack && !profil.fest) sender = rtpSender; },
+    netztakt(relay) { direkt = !relay; bildrate = relay ? 30 : 60; },
+    eingabe() {
+      // In der bewegten Welt übernimmt Chromium das Spiel-Canvas unmittelbar. Am
+      // Szenenwechsel bekommt der Kampf wieder seine geschärfte, synchronisierte Spur.
+      if (!kampfAktiv()) weltBewegt = true;
+      eingabeBis = performance.now() + 180;
+      naechsteKopie = -Infinity;
+    },
     auffrischen() { vorher = null; anlaufBis = performance.now() + 1800; },
-    stop() { game.events.off('postrender', zeichnen); },
+    stop() { game.events.off('postrender', zeichnen); weltspur?.stop(); },
   };
 }
 
