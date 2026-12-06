@@ -2,7 +2,7 @@
 
 Kein Drehbuch, sondern Schwerpunkte: Spiel so, wie du magst, und achte nebenbei auf die Punkte unten. Zu jedem Punkt, der nicht passt, eine **Notiz (N)**. Seb teilt die Tester möglichst so auf, dass jedes Kapitel mindestens zwei Leute sieht (siehe [checkliste-seb.md](checkliste-seb.md)).
 
-Gespielt wird von vorne. Spielstand-Dateien gibt es nicht mehr (Datei-Import am 01.12.2026 entfernt), darum steht **Kapitel 1** im Mittelpunkt. Die späteren Kapitel sieht nur, wer freiwillig so weit spielt (oder Seb und Mitspieler, die das Spiel schon länger auf demselben Gerät spielen).
+Gespielt wird von vorne. Spielstand-Dateien gibt es nicht mehr (Datei-Import am 01.12.2026 entfernt). Getestet wird der **Early-Access-Umfang: Kapitel 1 bis 3 und der Übergang in Kapitel 4**. Kapitel 1 sieht jeder, Kapitel 2 und 3 nur, wer freiwillig weiterspielt (über mehrere Abende ist ausdrücklich erwünscht). Ab Kapitel 4 nur den Einstieg ansehen; der Rest ist nicht Teil dieses Tests.
 
 ## Für alle, immer
 
@@ -44,27 +44,20 @@ Ziel: der Sprung in eine deutlich härtere Stadt.
 | 3.1 | Die offene Stadt ohne Quest-Sperren erkunden | Weißt du trotz Offenheit, was du tun könntest? |
 | 3.2 | Geld verdienen, Händler, Zirkel | Reicht das Geld? Fühlen sich Preise sinnvoll an? |
 | 3.3 | Rache an Starling, Hauptgeschichte (drei Spuren bis zum Bahnsteig: Stimmen aus Dunscar oder die Opferstellen des Alten) | Spannend? Roter Faden erkennbar? Ist klar, wo die Spuren zu finden sind? |
-| 3.4 | Optional: die Nachtzug-Nebengeschichte | Lohnt sie sich? |
-| 3.5 | Aufstieg zu Seq 5 und Leuchtfeuer | Ist klar, warum man unter Seq 5 kaum Schaden macht? |
+| 3.4 | Optional: die Nachtzug-Nebengeschichte und Nebenaufgaben (z. B. Witwe Kerbs „Lohntüten ohne Namen“ am Arbeiterbogen) | Lohnen sie sich? Ist klar, wo die vier Fundstellen liegen? |
+| 3.5 | Aufstieg zu Seq 5, Verdauung vor dem Starling-Weg | Ist klar, warum es erst nach genug Verdauung weitergeht? Sagt Marlowe dir, was fehlt? |
+| 3.6 | **Kampf gegen Starling am Endbahnhof** | Fair? Wenn du verlierst: Ist klar, dass die Geschichte trotzdem weitergeht? |
+| 3.7 | **Ende von Kapitel 3:** Sturz, Zettel aus Dunscar, Kapitelende-Karte „Hier endet der Early-Access-Inhalt“ | Wirkt das Ende bewusst gesetzt oder abgeschnitten? Verstehst du, was passiert ist? Gleich danach eine Notiz. |
 
-## Kapitel 4 · Calderwick (Halbgott)
+## Einstieg in Kapitel 4 · Calderwick (nach dem EA-Ende)
 
-| # | Szenario | Worauf achten |
-| --- | --- | --- |
-| 4.1 | Stadtplan, Pfadviertel, Rivale | Orientierung in der großen Stadt? Wirkt der Rivale lebendig? |
-| 4.2 | Seq-4-Formel beschaffen und Ritual mit Schwellenwächter | Weg zur Formel verständlich? Wächter fair? |
-| 4.3 | Aufstiegs-Szene und mythische Gestalt (Taste 0) | Fühlt sich der Halbgott-Sprung groß an? Gestalt verständlich? |
-| 4.4 | Pfadviertel-Bosse | Schwer, aber mit Gestalt und Artefakten schaffbar? (Bitte Ausrüstung in der Notiz nennen.) |
-
-## Kapitel 5–7 · Briarholt, Der zweite Aufstieg, Varrowmouth
-
-Nur für Seb und Tester, die so weit gespielt haben (kein vorbereiteter Spielstand mehr möglich).
+Kapitel 4 ist noch in Arbeit und nicht Teil der Early-Access-Fassung. Bitte nur den Anfang ansehen (10–15 Minuten).
 
 | # | Szenario | Worauf achten |
 | --- | --- | --- |
-| 5.1 | Briarholt: Stadt, Gegner, Beute | Steigen Belohnungen und Gegnerstärke zusammen? |
-| 6.1 | Seq 3 und Seq 2: Rituale, Gestalt-Stufen | Sind die Rituale verständlich? Wie lange dauert die Verdauung gefühlt? |
-| 7.1 | Varrowmouth: Akte und Enden | Spannend bis zum Schluss? Welches Ende, und war die Entscheidung klar? |
+| 4.0 | Weiterspielen nach der Kapitelende-Karte: Start an der Aufschlagstelle in Calderwick | Weißt du, wo du bist und was du als Nächstes tun sollst? Macht der Anfang Lust auf mehr? |
+
+Kapitel 4 bis 7 (Halbgott, Pfadgestalt, Briarholt, Varrowmouth) prüfen Seb und die automatischen Prüfungen, nicht diese Runde.
 
 ## Querschnitt (eigene Sitzungen, kapitelunabhängig)
 
@@ -77,4 +70,4 @@ Nur für Seb und Tester, die so weit gespielt haben (kein vorbereiteter Spielsta
 | Q5 | **Gamepad allein** | Alle Menüs bedienbar? Kampf mit Pad? |
 | Q6 | **Speichern und Laden:** Spiel mitten in der Stadt schließen, wieder öffnen | Alles noch da? Autospeicher vor Bossen? |
 | Q7 | **Barrierefreiheit:** Esc → Optionen → Barrierefreiheit (Textgröße, Farbhilfe, Kampftempo) | Hilft es? Bricht dabei etwas? |
-| Q8 | **Englisch:** Optionen → Sprache | Deutsche Reste, abgeschnittene Texte |
+| Q8 | **Englisch:** Hauptmenü → unterster Punkt „Sprache: Deutsch · English“ | Deutsche Reste, abgeschnittene Texte |

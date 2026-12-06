@@ -65,7 +65,7 @@ button:disabled{opacity:.6;cursor:wait}
       <label><input type="radio" name="kapitel" value="einstieg"><span>Einstieg (erste 30 Min)</span></label>
       <label><input type="radio" name="kapitel" value="k1"><span>Kapitel 1</span></label>
       <label><input type="radio" name="kapitel" value="k2"><span>Kapitel 2</span></label>
-      <label><input type="radio" name="kapitel" value="k3"><span>Kapitel 3</span></label>
+      <label><input type="radio" name="kapitel" value="k3"><span>Kapitel 3 bis zum Ende</span></label>
     </div>
     <label class="feld" for="pfad">Dein Pfad (falls schon gewählt)</label>
     <input type="text" id="pfad" maxlength="60">
@@ -86,6 +86,55 @@ button:disabled{opacity:.6;cursor:wait}
     <div class="enden"><span>gar nicht</span><span>sofort</span></div>
     <label class="feld" for="einstieg_30min">Wie waren die ersten 30 Minuten?</label>
     <textarea id="einstieg_30min" maxlength="2000"></textarea>
+  </fieldset>
+
+  <fieldset id="nurEnde" hidden>
+    <legend>Das Kapitelende</legend>
+    <div class="frage">Hast du das Ende dieses Kapitels erreicht?</div>
+    <div class="wahl">
+      <label><input type="radio" name="ende_erreicht" value="ja"><span>Ja</span></label>
+      <label><input type="radio" name="ende_erreicht" value="nein"><span>Nein, vorher aufgehört</span></label>
+      <label><input type="radio" name="ende_erreicht" value="unklar"><span>Weiß nicht</span></label>
+    </div>
+    <div class="frage" style="margin-top:14px">Wie hat sich das Ende angefühlt?</div>
+    <div class="wahl skala" data-name="ende_rund"></div>
+    <div class="enden"><span>abrupt</span><span>rund</span></div>
+    <div class="frage" style="margin-top:14px">Wusstest du danach, worum es als Nächstes geht?</div>
+    <div class="wahl skala" data-name="ende_weiter"></div>
+    <div class="enden"><span>keine Ahnung</span><span>ganz klar</span></div>
+  </fieldset>
+
+  <fieldset id="nurEA" hidden>
+    <legend>Ende der Early-Access-Fassung und Kapitel 4</legend>
+    <p class="hilfe">Nur, wenn du den Kampf am Endbahnhof von Dunscar gespielt hast.</p>
+    <div class="frage">Wie ging der Kampf gegen Starling am Endbahnhof aus?</div>
+    <div class="wahl">
+      <label><input type="radio" name="ea_starling" value="gewonnen"><span>Gewonnen</span></label>
+      <label><input type="radio" name="ea_starling" value="verloren"><span>Verloren</span></label>
+      <label><input type="radio" name="ea_starling" value="nicht_erreicht"><span>Nicht erreicht</span></label>
+    </div>
+    <div class="frage" style="margin-top:14px">Hast du verstanden, dass dort der Early-Access-Inhalt endet?</div>
+    <div class="wahl">
+      <label><input type="radio" name="ea_verstanden" value="ja"><span>Ja</span></label>
+      <label><input type="radio" name="ea_verstanden" value="nein"><span>Nein</span></label>
+    </div>
+    <div class="frage" style="margin-top:14px">Wirkte das Ende bewusst gesetzt oder abgeschnitten?</div>
+    <div class="wahl skala" data-name="ea_bewusst"></div>
+    <div class="enden"><span>abgeschnitten</span><span>bewusst</span></div>
+    <div class="frage" style="margin-top:14px">Hast du danach in Kapitel 4 (Calderwick) weitergespielt?</div>
+    <div class="wahl">
+      <label><input type="radio" name="ea_k4" value="nein"><span>Nein</span></label>
+      <label><input type="radio" name="ea_k4" value="kurz"><span>Kurz (unter 15 Min)</span></label>
+      <label><input type="radio" name="ea_k4" value="laenger"><span>Länger</span></label>
+    </div>
+    <div class="frage" style="margin-top:14px">Wie viel Lust auf mehr hat dir der Anfang von Kapitel 4 gemacht?</div>
+    <div class="wahl skala" data-name="ea_k4_lust"></div>
+    <div class="enden"><span>keine</span><span>sehr viel</span></div>
+    <label class="feld" for="ea_uebergang">Was hat dir beim Übergang gefehlt, oder was erwartest du jetzt?</label>
+    <textarea id="ea_uebergang" maxlength="1000"></textarea>
+    <div class="frage" style="margin-top:14px">Wäre dir genau dieser Umfang (Kapitel 1 bis 3) einen Kauf im Early Access wert?</div>
+    <div class="wahl skala" data-name="ea_kauf"></div>
+    <div class="enden"><span>auf keinen Fall</span><span>auf jeden Fall</span></div>
   </fieldset>
 
   <fieldset>

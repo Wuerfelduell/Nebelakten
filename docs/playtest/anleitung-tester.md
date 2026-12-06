@@ -4,11 +4,13 @@ Danke, dass du mitspielst! Die Nebelakten sind ein 2D-Pixel-Mystery im viktorian
 
 ## Worum es in diesem Test geht
 
-Uns interessiert vor allem **der Anfang**: Verstehst du, was du tun sollst, und hast du Lust weiterzuspielen?
+Getestet wird genau das, was zum Start im Early Access auf Steam erscheint: **Kapitel 1 bis 3** (Kettlegate, Wexmoor, Dunscar), zusammen rund 12 Stunden oder mehr. Uns interessieren zwei Fragen: **Kommst du ohne fremde Hilfe durch?** Und: **Wirkt das Ende nach Kapitel 3 bewusst, und macht es Lust auf mehr?**
 
-1. Starte ein **neues Spiel** und spiel, bis der **erste Fall gelöst** ist (etwa 30–45 Minuten).
-2. Danach entscheidest du selbst: **Spiel weiter, solange du Lust hast**, und hör auf, wenn nicht. Niemand erwartet, dass du weit kommst. Wann und warum du aufhörst, ist für uns eines der wichtigsten Ergebnisse, also bitte nicht aus Höflichkeit weiterspielen.
-3. Zwischendurch Notizen schreiben (Taste **N**, siehe unten), am Ende das Playtest-Paket schicken und den Fragebogen ausfüllen.
+1. Starte ein **neues Spiel** und spiel, bis der **erste Fall gelöst** ist (etwa 30–45 Minuten). Das ist der Pflichtteil.
+2. Danach entscheidest du selbst: **Spiel weiter, solange du Lust hast**, gern über mehrere Abende bis zum Ende von Kapitel 3. Wann und warum du aufhörst, ist für uns eines der wichtigsten Ergebnisse, also bitte nicht aus Höflichkeit weiterspielen.
+3. Zwischendurch Notizen schreiben (Taste **N**, siehe unten). Nach jedem Kapitel den Online-Fragebogen ausfüllen, am Ende das Playtest-Paket schicken.
+
+Wer bis zum Kampf am Endbahnhof von Dunscar kommt, liest bitte Abschnitt 4 (Ende von Kapitel 3).
 
 Bitte nichts nachlesen, keine Videos ansehen und niemanden fragen. Wenn du festhängst, ist genau das ein Befund: schreib eine Notiz und versuch es selbst weiter.
 
@@ -32,14 +34,14 @@ Gespeichert wird automatisch im Browser. Bitte **nicht** im privaten Fenster spi
 | J | Notizbuch (Fälle, Hinweise, Lexikon) |
 | I | Inventar |
 | P | Pfad |
-| 1–9, 0 | Welt-Fähigkeiten, mythische Gestalt |
+| 1–9, 0 | Welt-Fähigkeiten, Pfadgestalt (ab Halbgott) |
 | K | Fotomodus |
 | **N** | **Playtest-Notiz** |
 | Esc | Menü (Pause) |
 
-**Im Kampf:** E im richtigen Moment = Takt, Leertaste = ausweichen, F = parieren, 1–9 = Fertigkeit. Das Spiel bringt dir das in einem kurzen Kampftraining bei.
+**Im Kampf:** E im richtigen Moment = Takt, Leertaste = ausweichen, F = parieren, 1–9 = Fertigkeit. Das Spiel bringt dir das in einem kurzen Kampftraining bei. Mitten im Kampf wird nicht gespeichert: Wer den Browser im Kampf schließt, steht danach vor dem Kampf.
 
-**Handy:** auf den Boden tippen zum Laufen, Personen antippen zum Sprechen, Knöpfe oben rechts (Stift = Notiz). **Gamepad:** Stick laufen, A Aktion, B Geistsicht, Start Menü.
+**Handy:** auf den Boden tippen zum Laufen, Personen antippen zum Sprechen, Knöpfe oben rechts (Stift = Notiz). **Gamepad:** Stick laufen, A Aktion, B Geistsicht, Y Notizbuch, Start Menü.
 
 Alle Tasten: Esc → Hilfe → Steuerung. Eigene Tasten: Esc → Optionen → Tastenbelegung.
 
@@ -63,7 +65,15 @@ Auch Gutes notieren („Diese Szene war super“), das hilft genauso.
 
 **Wenn du aufhörst** (auch mittendrin): schreib eine letzte Notiz, zum Beispiel „Ende: Ich höre hier auf, weil …“. Ein Satz reicht, gern ehrlich („keine Lust mehr“, „keine Zeit“, „wusste nicht weiter“).
 
-## 4. Am Ende: Paket schicken
+## 4. Ende von Kapitel 3 (Ende der Early-Access-Fassung)
+
+Kapitel 3 endet mit dem Kampf gegen Starling am Endbahnhof von Dunscar. Ob du gewinnst oder verlierst, die Geschichte geht in beiden Fällen weiter: Es folgen ein Sturz, ein Zettel aus Dunscar und eine Kapitelende-Karte mit dem Satz **„Hier endet der Early-Access-Inhalt“**.
+
+- Schreib direkt danach eine Notiz (N): Wirkte das Ende **bewusst** oder **abgeschnitten**? Wusstest du, was passiert ist?
+- Danach darfst du weiterspielen. **Kapitel 4** beginnt an der Aufschlagstelle in Calderwick und ist noch in Arbeit. Spiel dort gern 10–15 Minuten und sag uns, ob der Anfang Lust auf mehr macht. Fehler ab Kapitel 4 sind willkommen, aber kein Schwerpunkt.
+- Dann den Fragebogen mit **Kapitel 3 bis zum Ende** ausfüllen. Dort gibt es eigene Fragen zum Ende und zu Kapitel 4.
+
+## 5. Am Ende: Paket schicken
 
 1. **Esc → Hilfe → Playtest-Paket exportieren**
 2. Der Browser lädt **eine** Datei herunter: `nebelakten-playtest-JJJJMMTT-hhmm.json` (meist im Ordner *Downloads*).
@@ -74,7 +84,7 @@ Auch Gutes notieren („Diese Szene war super“), das hilft genauso.
 
 Falls der Paket-Export nicht klappt: N → **Alle Notizen** → *Export Markdown* und die Datei schicken.
 
-## 5. Wenn etwas kaputt geht
+## 6. Wenn etwas kaputt geht
 
 - Spiel hängt oder Bild bleibt schwarz: Seite neu laden (F5). Der Spielstand bleibt.
 - Etwas ging verloren: Hauptmenü → Spielstände → **Sicherungen** (Autospeicher vor Bossen, Ritualen und nach schweren Kämpfen).

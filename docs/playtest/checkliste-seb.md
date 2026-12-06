@@ -1,6 +1,15 @@
 # Checkliste für Seb
 
-Stand 01.12.2026 (EA-Plan Woche 2). Gespielt wird **von vorne**: Spielstand-Dateien lassen sich nicht mehr ein- oder ausspielen (PR #869). Darum testet diese Runde vor allem den **Einstieg und Kapitel 1**, und die wichtigste Frage ist: **Wer spielt nach Fall 1 freiwillig weiter?**
+Stand 06.12.2026 (EA-Plan Woche 2/3). Getestet wird der **Early-Access-Umfang K1–K3 und der Übergang nach K4**. Gespielt wird **von vorne**: Spielstand-Dateien lassen sich nicht mehr ein- oder ausspielen (PR #869). Pflicht ist Fall 1, alles danach freiwillig. Erfolg heißt: **Fremde kommen ohne Hilfe durch K1–K3, und das Ende wirkt bewusst.** Weiter gemessen wird auch: **Wer spielt nach Fall 1 freiwillig weiter?**
+
+## Neu seit der letzten Runde (worauf du beim Probedurchlauf achtest)
+
+- Begriffe: **Pfadgänger** / EN *Pathwalker* (statt Beyonder), **Pfadgestalt** / EN *Path Form*, **Erzengel** / EN *Archangel* (PR #77).
+- Starling ist in Dunscar auch in Menschenform **kein Okkulter** mehr.
+- Dunscar: neue Nebenaufgabe **„Lohntüten ohne Namen“** (Witwe Ilse Kerb am Arbeiterbogen), ehrlichere Gilden-Hinweise, Starling dort fast unschlagbar (PR #71).
+- **EA-Ende:** Nach dem Kampf am Endbahnhof (Sieg oder Niederlage) folgen Sturz, Pfiffs Zettel und die Kapitelende-Karte „Hier endet der Early-Access-Inhalt“. Kapitel 4 startet danach an der Aufschlagstelle in Calderwick.
+- Aufstiegs-Wegweiser vor K4 und Marlowe am Verdauungstor in K3 (PR #88), Wegweiser-Sackgassen in Fall 2 behoben (PR #79).
+- Fragebogen: eigene Fragen zum Kapitelende (K1–K3) und zum EA-Ende/K4-Einstieg (bei K3).
 
 ## Eine Woche vorher
 
@@ -24,7 +33,9 @@ Stand 01.12.2026 (EA-Plan Woche 2). Gespielt wird **von vorne**: Spielstand-Date
   | 8 | B | | |
 
 - [ ] Einladung verschicken: Vorlage in [einladung.md](einladung.md) (DE und EN), mit dem passenden Link je Tester. Anhang oder Link: [anleitung-tester.md](anleitung-tester.md) und [fragebogen.md](fragebogen.md).
-- [ ] Termin und Dauer absprechen (rund 60 Minuten reichen, der erste Fall dauert 30–45). Kanal für die Paket-Dateien festlegen (Mail, Messenger, geteilter Ordner).
+- [ ] Termin und Dauer absprechen: rund 60 Minuten für den Pflichtteil (der erste Fall dauert 30–45), K1–K3 komplett dauert rund 12 Stunden und mehr, also über mehrere Abende. Kanal für die Paket-Dateien festlegen (Mail, Messenger, geteilter Ordner).
+- [ ] Mindestens **zwei Tester bitten, bis zum EA-Ende** zu spielen (am besten jemand, der K1–K3 ohnehin durchspielen will). Sonst sieht das Ende nach K3 niemand Fremdes.
+- [ ] Englischsprachigen Testern die [englische Anleitung](anleitung-tester-en.md) und den Fragebogen mit `?lang=en` geben.
 - [x] Supabase-Tabelle für Notizen samt Grenze 500 je Konto ist angelegt (geprüft 01.12.: Tabelle, 3 Regeln, Grenz-Trigger; Probe-Eintrag als angemeldeter Nutzer klappt).
 
 ## Am Tag davor
@@ -41,6 +52,7 @@ Stand 01.12.2026 (EA-Plan Woche 2). Gespielt wird **von vorne**: Spielstand-Date
 - [ ] Laut-Denken bitten: „Sag, was du gerade denkst und suchst.“
 - [ ] Nach Fall 1 **nicht** zum Weiterspielen auffordern. Ob jemand von selbst weitermacht, ist die Messung.
 - [ ] Am Ende: Tester exportiert das Playtest-Paket und füllt den Fragebogen aus, solange alles frisch ist.
+- [ ] Wer bis zum Endbahnhof kommt: Nach der Kapitelende-Karte nicht erklären, was das Ende bedeutet. Ob es ohne Erklärung als bewusstes Ende ankommt, ist die Messung.
 
 ## Danach: einsammeln
 
@@ -51,6 +63,7 @@ Stand 01.12.2026 (EA-Plan Woche 2). Gespielt wird **von vorne**: Spielstand-Date
 
 - [ ] **A/B: Wer hat nach Fall 1 weitergespielt?** Im Paket unter `zusammenfassung.einstieg`: `variante` (fall/training), `marken` (Spielzeit in Sekunden bis Marlowe, Laterne, Training, Fall 1, Bericht, Fall 2) und `fall2Begonnen`. Fehlt `fall2`, obwohl `fall1` da ist, hat der Tester nach Fall 1 aufgehört. Je Variante zählen. Bei 5–8 Testern ist das ein Hinweis, kein Beweis: die Fragebögen („Hast du nach dem ersten Fall weitergespielt? Warum?“) gehören dazu.
 - [ ] **Notizen nach Blocker / Verwirrung / Nice-to-have sortieren.** Tester schreiben „Blocker:“, „Verwirrt:“, „Wäre schön:“ an den Anfang. Blocker zuerst (Woche 3: nur Blocker fixen), Verwirrung zählen (was mehrere unabhängig melden, zuerst), Nice-to-have sammeln, nicht sofort bauen.
+- [ ] **EA-Ende und K4-Einstieg:** Fragebögen mit `kapitel = 'k3'` lesen (SQL unten). Wichtig sind „EA-Ende verstanden“, „bewusst“ (1–5) und „Lust K4“ (1–5). Wirkt das Ende bei mehreren abgeschnitten, ist das ein Blocker für W3 (Übergang nach K3 prüfen), keine Nice-to-have-Frage.
 - [ ] **Kampfprotokoll gegen die Simulation:** `node tools/sim/protokoll_vergleich.mjs nebelakten-playtest-….json --md bericht.md` (liest das Paket direkt, Einzelheiten in `docs/balance/kampfprotokoll.md`).
 - [ ] **Balance vorsichtig:** Ein Kampf, den ein Tester „unschaffbar“ fand, ist allein noch kein Grund zum Abschwächen. Erst prüfen, mit welcher Ausrüstung, Gestalt und Schwierigkeit er gespielt hat (steht in jeder Notiz und im Protokoll), und immer die folgenden Gegner mitbetrachten.
 - [ ] Ergebnisse in Aufgaben aufteilen: Blocker, Orientierung/Text, Balance, Ideen. Danke an die Tester schicken.
@@ -80,3 +93,17 @@ order by user_id, created_at desc;
 ```
 
 Datum `2026-12-07` auf den echten Testbeginn setzen.
+
+### Fragebögen: Kapitelende, EA-Ende und K4-Einstieg
+
+Diese Antworten haben keine eigenen Spalten, sie stehen als Zeilen vorn im Feld `freitext` (siehe [README](README.md#online-fragebogen)).
+
+```sql
+select created_at, name, kapitel,
+       substring(freitext from '\[Kapitelende\][^\n]*') as kapitelende,
+       substring(freitext from '\[EA-Ende\][^\n]*') as ea_ende,
+       substring(freitext from '\[Übergang K4\][^\n]*') as uebergang_k4
+from public.nebelakten_fragebogen
+where kapitel <> 'einstieg' and created_at >= '2026-12-07'
+order by kapitel, created_at desc;
+```

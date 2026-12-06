@@ -85,6 +85,22 @@ Wenn du nur wenig Zeit hast, beantworte bitte nur diese drei. Stichworte reichen
 - Welchen Pfad hast du gewählt, und warum?
 - Hat sich das Warten auf die Verdauung zu lang angefühlt? Wo?
 
+## Ende von Kapitel 3 und Kapitel 4
+
+Nur, wenn du bis zum Kampf gegen Starling am Endbahnhof von Dunscar gekommen bist.
+
+| Frage | 1–5 |
+| --- | --- |
+| Das Ende von Kapitel 3 wirkte bewusst gesetzt, nicht abgeschnitten. | |
+| Ich habe verstanden, was beim Sturz passiert ist. | |
+| Ich habe verstanden, dass hier der Early-Access-Inhalt endet. | |
+| Der Anfang von Kapitel 4 hat mir Lust auf mehr gemacht. | |
+| Für genau diesen Umfang (Kapitel 1 bis 3) würde ich das Spiel im Early Access kaufen. | |
+
+- Hast du den Kampf am Endbahnhof gewonnen oder verloren? War danach klar, dass die Geschichte so oder so weitergeht?
+- Hast du in Kapitel 4 weitergespielt? Nein / kurz / länger. Warum (nicht)?
+- Was hat dir beim Übergang gefehlt, und was erwartest du von Kapitel 4?
+
 ## Technik
 
 - Gab es Ruckler, lange Ladezeiten, Abstürze oder schwarze Bildschirme? Wo?
