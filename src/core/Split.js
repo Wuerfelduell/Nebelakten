@@ -18,6 +18,21 @@ const seqOf = (p) => p?.seq ?? 9;
 /** Pfadviertel (Gildensitz o3_<pfad>) in Calderwick: nur dort teilt sich der Bildschirm (Seb 2026-11-26). */
 export const imPfadviertel = (s, map) => !!map && map.startsWith('o3_') && !!s.content.maps[map] && cityOf(s, map) === SPLIT_STADT;
 
+/**
+ * Rückweg aus einem Ort der Sequenz 3 je Spieler (Prüfbericht HQ): Spieler 1 merkt sich seine Herkunft unter o3_rueck:<karte>,
+ * Spieler 2 unter o3_rueck2:<karte>. Fehlt die eigene Marke (alter Spielstand), gilt die von Spieler 1.
+ */
+export const RUECK_PREFIX = (n) => (n === 2 ? 'o3_rueck2:' : 'o3_rueck:');
+export function rueckSetzen(flags, n, map) {
+  const pre = RUECK_PREFIX(n);
+  for (const f of [...flags]) if (f.startsWith(pre)) flags.delete(f);
+  flags.add(`${pre}${map}`);
+}
+export function rueckVon(flags, n) {
+  const finde = (pre) => [...flags].find((f) => f.startsWith(pre))?.slice(pre.length);
+  return (n === 2 ? finde(RUECK_PREFIX(2)) : null) ?? finde(RUECK_PREFIX(1)) ?? null;
+}
+
 export const splitMethods = {
   /** Darf der Bildschirm sich überhaupt teilen? Zu zweit, nach der Ankunft in Calderwick, bis beide Seq 3 erreicht haben. */
   splitMoeglich() {
@@ -80,7 +95,7 @@ export const splitMethods = {
     if (soll === !!this.splitOn) return false;
     if (soll) {
       // Spieler 2 bleibt draußen (splitBetreten hat seine Stelle gemerkt); sonst vor dem Eingang, durch den Spieler 1 kam
-      const rueck = [...this.flags].find((f) => f.startsWith('o3_rueck:'))?.slice(9);
+      const rueck = rueckVon(this.flags, 2);
       const draussen = rueck && this.content.maps[rueck] ? rueck : 'cw_gleisfuss';
       if (!this.p2.map || !this.content.maps[this.p2.map]) Object.assign(this.p2, { map: draussen, spawn: 'default', position: null });
       this.splitOn = true;

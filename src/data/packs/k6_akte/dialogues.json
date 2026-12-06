@@ -2034,7 +2034,7 @@
         ]
       },
       "k6_tam_boot": {
-        "text": "„Für die Ermittlung bringe ich dich bei Flut zur Leuchtbank. Bei Ebbe nimm den markierten Weg. Ein privates Boot für jede Gelegenheit ist eine andere Abmachung.“",
+        "text": "„Für die Ermittlung bringe ich dich zur Leuchtbank, bei Ebbe wie bei Flut, vom Bootssteg am Zollhafen. Ein privates Boot für jede Gelegenheit ist eine andere Abmachung.“",
         "choices": [
           {
             "text": "Für jetzt genug."
@@ -2921,7 +2921,7 @@
     "start": "k6_szene_ankunft",
     "nodes": {
       "k6_szene_ankunft": {
-        "text": "Die Pegeluhr zeigt auf Flut.\nUnter dem Zifferblatt steht kein Name.\nTam zieht das Gepäck über die obere Stufe.\nDer Schreiber drückt den Stempel auf ein bereits beschriebenes Blatt.\nDu erkennst deinen Namen vor deiner Handschrift.\nEine Welle hebt das leere Fährseil.",
+        "text": "Die Pegeluhr zeigt keine Stunde, nur den Wasserstand.\nUnter dem Zifferblatt steht kein Name.\nTam zieht das Gepäck über die obere Stufe.\nDer Schreiber drückt den Stempel auf ein bereits beschriebenes Blatt.\nDu erkennst deinen Namen vor deiner Handschrift.\nEine Welle hebt das leere Fährseil.",
         "choices": [
           {
             "text": "Für jetzt genug."

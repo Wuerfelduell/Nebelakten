@@ -67,6 +67,7 @@ test('Kapitel 4: Fallbuch, Hesk, Ida, Seiten, Akte, Wetherby, Linie nach Briarho
 
 test('Kasse der Gefallenen: vier Kopfgelder in den Gefahrengebieten, Lohn bei Pritch', () => {
   const s = gestuerzt();
+  s.quests.k4s_kasse = 'active';
   for (const k of K4S_KOPFGELDER) {
     assert.ok(content.encounters[k.id]?.boss && content.maps[k.zone].interactables.some((i) => i.encounter === k.id));
     s.flags.add(`won_${k.id}`);
@@ -76,6 +77,7 @@ test('Kasse der Gefallenen: vier Kopfgelder in den Gefahrengebieten, Lohn bei Pr
     assert.ok(s.money > before);
   }
   assert.ok(content.quests.k4s_kasse.steps.every((st) => s.meets(st.done)));
+  assert.equal(s.quests.k4s_kasse, 'done', 'Kasse schließt mit dem letzten Lohn ab');
 });
 
 test('Briarholt: Gegner auf Sequenz 3, dichter besetzt; Sammler der Linie erst nach dem Kapitelende', () => {

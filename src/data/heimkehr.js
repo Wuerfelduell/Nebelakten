@@ -420,7 +420,7 @@ export function applyHeimkehr(content) {
         visible_if: { ...HK, requires_flags: vor, hide_if_flags: [`won_${enc.id}`] } });
     }
   }
-  content.quests.hkr_rache = { title: RACHE_TITEL, kind: 'side', case: 'kapitel4_aufstieg', summary: RACHE_TEXT,
+  content.quests.hkr_rache = { title: RACHE_TITEL, kind: 'side', case: 'kapitel4_aufstieg', summary: RACHE_TEXT, ende_bei_schritten: true,
     steps: Object.entries(RACHE).filter(([, r]) => content.maps[r.map]).map(([city, r]) => ({ text: RACHE_SCHRITT[city], done: { requires_flags: [`won_hkr_${city}_boss`] }, target: { map: r.map, id: `hkr_${city}_trupp`, label: SCHRITT_STADT[city] } })) };
   content.heimkehr.gebete = gebete;
   // Auftrag im Notizbuch: Fahrplan am Gleisfuß
@@ -432,7 +432,7 @@ export function applyHeimkehr(content) {
   });
   content.quests[HK_QUEST] = {
     title: QUEST_TITEL, kind: 'side', case: 'kapitel4_aufstieg', summary: QUEST_TEXT,
-    steps,
+    steps, ende_bei_schritten: true, // Prüfbericht HQ: schloss nie
   };
   const fuss = content.maps.cw_gleisfuss;
   if (fuss) {

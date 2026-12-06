@@ -177,7 +177,7 @@ const STORY_NODES = {
     choices: [{ text: 'Binde mir eine Akte: Starling.', next: 'k4s_akte', requires_flags: ['k4s_fallbuch', 'k4s_seite', 'k4s_ida'], hide_if_flags: ['k4s_akte'] },
       { text: 'Was fehlt noch für die Akte?', next: 'k4s_akte_fehlt', hide_if_flags: ['k4s_akte'] }],
     nodes: {
-      k4s_akte: { text: 'Klammer legt alles nebeneinander: Veras Fallbuch mit den gestrichenen Namen, Ruths wiederhergestellte Seite, Idas Aussage über die Kisten und das Gleis. Sie bindet es mit rotem Faden in einen grauen Deckel.\n\n„Eine Akte ist kein Urteil“, sagt sie. „Aber wenn du damit zu Wetherby gehst, wird er nicht mehr so tun können, als hätte er nichts abgelegt.“ Sie klopft auf den Deckel. „Er sitzt in der Druckkammer hinter dem Archivsaal. Und er ist kein Archivar. Er ist ein Engel, auch wenn er gefallen ist. Geh nicht hin, solange du ein Halbgott bist.“',
+      k4s_akte: { text: 'Klammer legt alles nebeneinander: Veras Fallbuch mit den gestrichenen Namen, Ruths wiederhergestellte Seite, den abgelösten Deckel von Idas Kiste mit dem Archivstempel. Sie bindet es mit rotem Faden in einen grauen Deckel.\n\n„Eine Akte ist kein Urteil“, sagt sie. „Aber wenn du damit zu Wetherby gehst, wird er nicht mehr so tun können, als hätte er nichts abgelegt.“ Sie klopft auf den Deckel. „Er sitzt in der Druckkammer hinter dem Archivsaal. Und er ist kein Archivar. Er ist ein Engel, auch wenn er gefallen ist. Geh nicht hin, solange du ein Halbgott bist.“',
         sets_flags: ['k4s_akte'], gives_items: { k4s_akte_starling: 1 }, choices: [{ text: 'Danke, Klammer.', next: 'hub' }] },
       k4s_akte_fehlt: { text: '„Für eine Akte brauche ich drei Dinge, die sich gegenseitig stützen: das Fallbuch, eine Seite, die beweist, wer gestrichen hat, und eine Zeugin, die die Kisten gesehen hat. Von innen, am besten.“', choices: [{ text: 'Zurück.', next: 'hub' }] },
     },
@@ -246,7 +246,7 @@ export function applyCalderwickStory(content) {
   content.loot[K4S_ERNTEHELFER] = { money: [1500, 1500], drops: [] };
   for (const k of K4S_KOPFGELDER) { enc[k.id] = kopfgeldKampf(k); content.loot[k.id] = { money: [800, 1200], drops: [] }; }
 
-  content.items.k4s_akte_starling = { name: 'Akte Starling', kind: 'key', weight: 0, desc: 'Grauer Deckel, roter Faden. Das Fallbuch, Starlings wiederhergestellter Eintrag und Idas Aussage. Gebunden von Klammer.' };
+  content.items.k4s_akte_starling = { name: 'Akte Starling', kind: 'key', weight: 0, desc: 'Grauer Deckel, roter Faden. Das Fallbuch, Starlings wiederhergestellter Eintrag und der Deckel von Idas Kiste. Gebunden von Klammer.' };
 
   // Figuren umbauen: neue Rolle, neuer Gruß, neue Themen, Story-Zweige; Akte-Reste und Allerwelts-Themen raus
   for (const [id, f] of Object.entries(FIGUREN)) {
@@ -313,6 +313,7 @@ export function applyCalderwickStory(content) {
     summary: 'Ewan Pritch zahlt aus der Kasse der Gefallenen für jeden Abtrünnigen, der andere erntet, um leichter zu werden.',
     steps: K4S_KOPFGELDER.map((k) => ({ text: `${k.name}`, done: { requires_flags: [`${k.id}_bezahlt`] }, target: { map: k.zone, id: `${k.id}_ort`, label: content.maps[k.zone]?.name ?? k.zone } })),
     reward: { honor: 10, honor_reason: 'Kasse der Gefallenen' },
+    ende_bei_schritten: true, // schließt beim letzten ausgezahlten Zettel, nicht mehr bei der Abfahrt (Prüfbericht HQ)
   };
 
   // Der zweite Zug: der Schaffner ohne Gesicht spricht jetzt von der Linie nach unten
@@ -323,8 +324,8 @@ export function applyCalderwickStory(content) {
     const t = freieKachel(archiv, { near: zug2 ? [zug2.tile[0] - 2, zug2.tile[1] + 2] : null, seed: 'k4s_linie' });
     archiv.interactables.push({ id: 'k4s_linie', kind: 'read', tile: t, prompt: 'Die Linie nach unten', title: 'Die Linie nach Briarholt', marker: true,
       visible_if: { requires_flags: [`won_${K4S_WETHERBY}`], hide_if_flags: ['k4s_linie'] }, scene: 'kapitel_ende',
-      text: 'Hinter dem Archivsaal steht ein Frachtzug, beladen mit leeren Kisten. Wetherbys Frachtbrief passt auf jede einzelne: BRIARHOLT, KUR. GEWICHTSKLASSE: GOTTESGUT.\n\nDu steigst nicht in eine Kiste. Du setzt dich auf eine. Der Zug rollt an, nicht nach oben, sondern hinunter, durch Nebel und Frost, bis die Luft nach Kräutersud riecht.\n\nCalderwick bleibt hinter dir. Ida und Noel winken nicht, sie kochen. Irgendwo vor dir liegt ein Kurort, in dem Gefallene „geheilt“ werden, und was dort mit den Kisten geschieht, weiß nicht einmal Wetherby. Nur, wer am Ende der Linie darauf wartet.',
-      effects: { sets_flags: K4_ENDE_FLAGS, complete_quests: ['k4_aufstieg', 'k4s_kasse'], start_quests: ['k5_kur'], travel: K5_ANKUNFT } });
+      text: 'Hinter dem Archivsaal steht ein Frachtzug, beladen mit leeren Kisten. Wetherbys Frachtbrief passt auf jede einzelne: BRIARHOLT, KUR. GEWICHTSKLASSE: GOTTESGUT.\n\nDu steigst nicht in eine Kiste. Du setzt dich auf eine. Der Zug rollt an, nicht nach oben, sondern hinunter, durch Nebel und Frost, bis die Luft nach Kräutersud riecht.\n\nCalderwick bleibt hinter dir. Niemand winkt. In der Küche am Gleis brennt noch Licht. Irgendwo vor dir liegt ein Kurort, in dem Gefallene „geheilt“ werden, und was dort mit den Kisten geschieht, weiß nicht einmal Wetherby. Nur, wer am Ende der Linie darauf wartet.',
+      effects: { sets_flags: K4_ENDE_FLAGS, complete_quests: ['k4_aufstieg'], start_quests: ['k5_kur'], travel: K5_ANKUNFT } });
   }
 
   // Kapitelziel: die Ernte der Gefallenen, offen in beliebiger Reihenfolge

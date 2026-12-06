@@ -6,7 +6,8 @@
  *   („Du brauchst meine Überreste. Ich brauche deine.“) und gibt dir drei Tage.
  * - Die drei Tage (Tams Lotsenkammer): je Tag zwei Vorbereitungen, man schafft bewusst nicht alles. Stadt schützen
  *   (STADT) oder das Duell vorbereiten (KAMPF, ab zwei davon die Schwachstelle im Duell). Jeder Abend verändert die Stadt.
- * - Das Duell gegen Ismay am alten Leuchtfeuer, im Koop gemeinsam. Ebbe und Flut stehen still (keine Gezeitenregel).
+ * - Das Duell gegen Ismay am alten Leuchtfeuer, im Koop gemeinsam. Dort stehen Ebbe und Flut still (keine Gezeitenregel); in der Stadt
+ *   wechselt die Gezeit weiter, damit offene Aufträge erreichbar bleiben (Prüfbericht HT).
  *   Sieg: Ismays Rest und das Ende „Der Letzte von uns“ mit dem Schluss-Twist (der Alte hat kein Ritual gegeben).
  *   Niederlage: echtes Ende „Ismay siegt“, sie nimmt Starlings Rest (keine Wiederholung).
  * - Romanze (Seb 2026-12-02): an jedem der drei Tage ein Treffen mit Ismay, es kostet einen Platz. Sie greift trotzdem an,
@@ -124,8 +125,8 @@ const LESEBEREIT = ['k6_akt5_done', 'k6_pegelherrin_geloest'];
 const GELESEN = [ENTHUELLT, 'k6_done'];
 const lesen = (k, text) => ({ text, sets_flags: [LESEN[k]], clears_flags: Object.values(LESEN).filter((f) => f !== LESEN[k]),
   choices: [{ text: L('Lesen.', 'Read.'), next: 'k6_vorlesen_1' }, { text: L('Das Blatt wieder zudecken.', 'Cover the sheet again.') }] });
-const V4_DANK = L('„Ich schulde dir Dank, also bekommst du ihn: drei Tage. Ich greife dich nicht an, und ich stehle dir nichts. In drei Tagen steht die Flut still. Dann treffen wir uns am alten Leuchtfeuer.“',
-  '“I owe you thanks, so you shall have it: three days. I will not attack you, and I will not steal from you. In three days the tide will stand still. Then we meet at the old lighthouse.”');
+const V4_DANK = L('„Ich schulde dir Dank, also bekommst du ihn: drei Tage. Ich greife dich nicht an, und ich stehle dir nichts. In drei Tagen steht am alten Leuchtfeuer das Wasser still. Dort treffen wir uns.“',
+  '“I owe you thanks, so you shall have it: three days. I will not attack you, and I will not steal from you. In three days the water will stand still at the old lighthouse. That is where we meet.”');
 const V4_TREPPE = L('Sie geht die Treppe hinauf, und das Wasser weicht vor ihr zurück wie vor jemandem, den es kennt.', 'She climbs the stairs, and the water draws back before her like before someone it knows.');
 const V4_TAM = L('Tam wartet oben mit einem Licht. „Drei Tage“, sagt sie. „Komm in meine Kammer. Wir sollten sie nicht verschlafen.“', 'Tam waits above with a light. “Three days,” she says. “Come to my chamber. We should not sleep through them.”');
 /** Ismay spricht Nells Antwort an, bevor sie geht. */
@@ -229,7 +230,7 @@ const TAG_START = [
   L('Der erste von drei Tagen. Bis zum Abend schaffst du zwei Dinge, nicht mehr. Bereitest du dich auf das Duell vor, oder schützt du die Stadt?',
     'The first of three days. By evening you can manage two things, no more. Do you prepare for the duel, or do you protect the town?'),
   L('Der zweite Tag. Varrowmouth ist nicht mehr ganz Varrowmouth. Zwei Dinge schaffst du heute.', 'The second day. Varrowmouth is no longer quite Varrowmouth. You can manage two things today.'),
-  L('Der letzte Tag. Morgen steht die Flut still. Zwei Dinge noch.', 'The last day. Tomorrow the tide stands still. Two more things.'),
+  L('Der letzte Tag. Morgen steht am alten Leuchtfeuer das Wasser still. Zwei Dinge noch.', 'The last day. Tomorrow the water stands still at the old lighthouse. Two more things.'),
 ];
 /** Storybericht 02.12.: Dass Zeit mit Ismay die Stadt kostet, sagt Tam am ersten Abend einmal. */
 const TAM_ABEND = L('Tam sitzt noch auf dem Steg, als du zurückkommst. „Du warst bei ihr“, sagt sie. „Ich sage nicht, dass du es lassen sollst. Ich sage nur, was es kostet. Jede Stunde am Kai ist eine Gasse, in der keiner geläutet hat. Für beides reichen drei Tage nicht.“',
@@ -261,10 +262,12 @@ function tageDialog() {
   // Treffen: Ismay stellt eine Frage, du antwortest. Die Antwort schaltet nichts frei; die dritte zitiert das Duell, die ersten beiden der Epilog (TREFFEN_NACHKLANG).
   TREFFEN.forEach(([, text, antworten], i) => {
     const id = `treffen${i + 1}`;
-    nodes[`k6_v_${id}`] = { text, texte: [{ requires_flags: ['koop_aktiv'], text: LJ(TREFFEN_KOOP, text) }], sets_flags: [vflag(id), ...(i === 2 ? [ROMANZE] : [])],
+    // Prüfbericht HT: Treffen und Romanze zählen erst mit der Antwort. Die Effekte eines Knotens gelten schon beim Anzeigen;
+    // wer vor der Antwort speichert und lädt, bekommt die Frage so noch einmal statt eines verlorenen Treffens.
+    nodes[`k6_v_${id}`] = { text, texte: [{ requires_flags: ['koop_aktiv'], text: LJ(TREFFEN_KOOP, text) }],
       choices: antworten.map(([wahlText], k) => ({ text: wahlText, next: `k6_v_${id}_${'ab'[k]}` })) };
     antworten.forEach(([, antwort], k) => {
-      nodes[`k6_v_${id}_${'ab'[k]}`] = { text: antwort, sets_flags: [ANTWORT(i + 1, 'ab'[k])], clears_flags: [ANTWORT(i + 1, 'ba'[k])], choices: weiter };
+      nodes[`k6_v_${id}_${'ab'[k]}`] = { text: antwort, sets_flags: [vflag(id), ...(i === 2 ? [ROMANZE] : []), ANTWORT(i + 1, 'ab'[k])], clears_flags: [ANTWORT(i + 1, 'ba'[k])], choices: weiter };
     });
   });
   TAGE.forEach((f, i) => { nodes[`k6_tag${i + 1}_ende`] = { text: TAG_ENDE[i], sets_flags: [f], choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }] }; });
@@ -505,7 +508,7 @@ const TAM_GRUSS = [
     'Tam is mending a net and does not look up. “I pulled you out of the water. I only do that once per person. Remember that.”')],
   [[ENDE_WUERDIG], L('Tam stellt einen zweiten Becher auf den Pfahl. „Du bist zurückgekommen ohne eine einzige Abwehrwunde. Ich frag nicht. Ich koch nur Tee.“',
     'Tam sets a second mug on the post. “You came back without a single defensive wound. I am not asking. I am just making tea.”')],
-  [[ENTHUELLT, TAGE[2]], L('Tam sieht zum alten Leuchtfeuer hinüber. „Die Flut steht still. Sie wartet auf dich.“', 'Tam looks across at the old lighthouse. “The tide stands still. She is waiting for you.”')],
+  [[ENTHUELLT, TAGE[2]], L('Tam sieht zum alten Leuchtfeuer hinüber. „Draußen am Leuchtfeuer steht das Wasser still. Hier unten kommt und geht es weiter, als wüsste es nichts davon. Sie wartet auf dich.“', 'Tam looks across at the old lighthouse. “Out at the lighthouse the water stands still. Down here it keeps coming and going as if it knew nothing. She is waiting for you.”')],
   [[ENTHUELLT], L('Tam sieht zum alten Leuchtfeuer hinüber. „Drei Tage. Die Kammer ist offen. Verschlaf sie nicht.“', 'Tam looks across at the old lighthouse. “Three days. The chamber is open. Do not sleep through them.”')],
 ];
 const TAM_KOJE = [L('Was wird aus der Koje?', 'What about the berth?'),

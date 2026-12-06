@@ -48,10 +48,10 @@ export const KOPFGELD_BEYONDER = {
   k3k_signalbrecher: ['faden', 5],
   k3k_signalbrecher_phase2: ['faden', 5],
   // Calderwick: Kasse der Gefallenen (Seq 4)
-  k4s_kg_aschmann: ['eisen', 4],
+  k4s_kg_aschmann: ['kessel', 4], // wie sein Steckbrief (Prüfbericht HQ: kämpfte vorher als Eisen)
   k4s_kg_vell: ['echo', 4],
   k4s_kg_dorn: ['maske', 4],
-  k4s_kg_hollin: ['sq_waage', 4],
+  k4s_kg_hollin: ['eisen', 4], // wie ihr Steckbrief (vorher Waage)
 };
 
 const TEXT = {

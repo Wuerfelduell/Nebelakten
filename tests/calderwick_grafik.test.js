@@ -131,3 +131,13 @@ test('CE2: Kapitel-4-Karte, Aufzug/Teller/Sortierkabine an den Gesprächen, Schl
     assert.deepEqual([r.x, r.y, r.frameWidth, r.frameHeight, r.columns], [x, y, w, h, n], name);
   }
 });
+
+test('Varrowmouth: Kampfkulisse folgt dem Wasserstand, Ismays Duell hat die stehende Welle (Prüfbericht HT)', async () => {
+  const { ENCOUNTER_BACKGROUNDS, BATTLE_BACKGROUNDS_FLUT } = await import('../src/world/assets.js');
+  assert.equal(battleBackgroundFor('vm_leuchtbank', false, false), 'bg_vm_leuchtbank_ebbe');
+  assert.equal(battleBackgroundFor('vm_leuchtbank', false, true), 'bg_vm_leuchtbank_flut');
+  assert.equal(battleBackgroundFor('vm_zollhafen', true, true), 'bg_vm_zollhafen_flut');
+  assert.equal(battleBackgroundFor('vm_schlickgassen', false, true), 'bg_vm_schlick_ebbe', 'ohne Flutbild bleibt die bisherige Kulisse');
+  assert.equal(ENCOUNTER_BACKGROUNDS.ismay_koenigin, 'bg_vm_duell');
+  for (const key of [...Object.values(BATTLE_BACKGROUNDS_FLUT), 'bg_vm_duell']) assert.ok(existsSync(new URL(`../public/sprites/battle/${key}.png`, import.meta.url)), key);
+});

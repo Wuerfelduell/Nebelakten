@@ -180,7 +180,7 @@ export const ZWISCHENSZENEN = [
           ...(l.koop ? [p2('„Zwei Plätze in der Bahn, eine Bank auf der Fähre. Rück ein Stück.“')] : []),
         ] },
       { bild: BILD.vmHafen, ort: 'Varrowmouth, Zollhafen', zeit: 'Abend', fx: ['nebel'],
-        zeilen: [du('Die Pegeluhr zeigt keine Uhrzeit. Sie zeigt Flut.')] },
+        zeilen: [du('Die Pegeluhr zeigt keine Uhrzeit. Nur, wie hoch das Wasser steht.')] },
     ],
   },
 ];

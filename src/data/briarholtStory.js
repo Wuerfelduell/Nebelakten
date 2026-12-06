@@ -176,7 +176,7 @@ export function applyBriarholtStory(content) {
     steps: [
       { text: 'Folge dem Heizer Frost am Kutschenhof', done: { requires_flags: ['k5_arrived'] }, target: { map: 'bh_kutschenhof', id: 'bha_ankunft_station', label: 'Kutschenhof' } },
       { text: 'Finde heraus, wohin die Kur das Entnommene schickt', done: { requires_flags: ['k5s_leitung'] }, target: { map: 'bh_verteilanlage', id: 'k5s_leitung', label: 'Verteilanlage' } },
-      { text: 'Bring die Klinik zu Fall (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] } },
+      { text: 'Entscheide, was aus der Klinik wird (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] } },
       { text: 'Halte den Sammler der Linie auf', done: { requires_flags: [`won_${K5S_SAMMLER}`] }, target: { map: 'bh_verteilanlage', id: 'k5s_sammler', label: 'Verteilanlage' } },
       { text: 'Dreh die Leitung nach oben ab', done: { requires_flags: ['k5s_leitung_kalt'] }, target: { map: 'bh_verteilanlage', id: 'k5s_zug2', label: 'Verteilanlage' } },
     ],

@@ -18,6 +18,7 @@ import { trainingVorKampf, trainingAmAusgang, TRAINING_NEIN_FLAG } from '../core
 import { einstiegDialog, einstiegMessen } from '../core/Einstieg.js';
 import { komplett as kampfbilderDa, alles as alleKampfbilder } from './Nachladen.js';
 import { Combat } from '../core/Combat.js';
+import { rueckSetzen, rueckVon } from '../core/Split.js';
 
 /** Teil von WorldScene: die Methoden landen per mixin() auf WorldScene.prototype (siehe WorldScene.js). */
 export class WorldSceneAktion {
@@ -108,7 +109,7 @@ export class WorldSceneAktion {
         break;
       case 'ort3_exit': { // Ort der Sequenz 3: zurück, woher man kam
         this.playPlayerAction('door');
-        const back = [...this.state.flags].find((f) => f.startsWith('o3_rueck:'))?.slice(9);
+        const back = rueckVon(this.state.flags, this.state.isP2View ? 2 : 1); // je Spieler (Prüfbericht HQ)
         this.travelTo(back && this.state.content.maps[back] ? back : 'ds_speisewagen', 'default');
         break;
       }
@@ -263,8 +264,7 @@ export class WorldSceneAktion {
       const by = wer;
       const pos2 = this.p2 ? [Math.round(this.p2.x), Math.round(this.p2.y)] : null;
       if (this.state.splitBetreten?.(by, mapId, spawn, pos2)) {
-        for (const f of [...this.state.flags]) if (f.startsWith('o3_rueck:')) this.state.flags.delete(f);
-        this.state.flags.add(`o3_rueck:${this.state.map}`);
+        rueckSetzen(this.state.flags, by === 2 ? 2 : 1, this.state.map); // nur wer hineingeht, merkt sich seinen Rückweg
         this.state.position = this.player ? this.playerPosition() : null;
         return; // splitTick schaltet gleich um und baut die Szene neu
       }
@@ -279,8 +279,9 @@ export class WorldSceneAktion {
     this.cameras.main.fadeOut(300, 0, 0, 0);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       if (mapId.startsWith('o3_') && !this.state.map.startsWith('o3_')) { // Ort der Sequenz 3: Rückweg merken
-        for (const f of [...this.state.flags]) if (f.startsWith('o3_rueck:')) this.state.flags.delete(f);
-        this.state.flags.add(`o3_rueck:${this.state.map}`);
+        // Im Splitscreen geht nur der Spieler dieser Hälfte, im gemeinsamen Bild gehen beide
+        const wer3 = this.realState.splitOn ? [this.state.isP2View ? 2 : 1] : [1, 2];
+        for (const n of wer3) rueckSetzen(this.state.flags, n, this.state.map);
       }
       this.state.map = mapId;
       if (reiseszene) zwState.flags.add(ZW_FLAG(reiseszene));
