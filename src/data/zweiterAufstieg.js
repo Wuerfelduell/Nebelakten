@@ -313,7 +313,7 @@ export function applyZweiterAufstieg(content) {
   content.cases = [...(content.cases ?? []).filter((c) => c.id !== 'kapitel6_aufstieg2'), { id: 'kapitel6_aufstieg2', title: 'Kapitel 6: Der zweite Aufstieg' }];
   content.quests[K6_QUEST] = {
     title: 'Kapitel 6: Der zweite Aufstieg', kind: 'main', case: 'kapitel6_aufstieg2',
-    summary: 'Starling sitzt oben vor dem Thron und friert, seit die Leitung aus Briarholt kalt ist. Er kommt nicht mehr herunter. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Gefallene bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
+    summary: 'Starling sitzt oben vor dem Thron und kommt nicht mehr herunter. Was ihn dort oben warm hält, kommt durch die Leitung aus Briarholt. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Gefallene bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
     steps: [
       { text: 'Finde den zweiten Zug über dem Kronenarchiv', done: { requires_flags: ['auf_zug2_gesehen'] }, target: { map: 'cw_kronenarchiv', id: 'auf_cw_zug2', label: 'Kronenarchiv' } },
       { text: `Sammle ${K6_BUERGEN_NOETIG} Bürgschaften von Gefallenen in Calderwick`, done: { requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS } } },

@@ -552,8 +552,24 @@ export class GameState {
     // Festnahme aus einem Gespräch oder nach verlorenem Kampf gegen die Streife: Zelle nach dem Fenster
     if (e.arrest && this.policeRules()) { const r = this.arrest(e.arrest === true ? {} : e.arrest); this.pendingTravel = { map: r.map, spawn: r.spawn }; }
     if (e.sets_flags || e.ending) this.checkPapers(); // Paket AD: neue Zeitungsausgabe?
+    this.questsAusSchritten();
     if (gained.length || e.sets_flags || e.start_quests || e.complete_quests || e.honor || e.gives_items || e.takes_items || e.gives_money || e.takes_money || e.daily) this.emit('changed');
     return gained;
+  }
+
+  /**
+   * Aufträge mit `ende_bei_schritten: true` schließen sich selbst, sobald alle Schritte erfüllt sind
+   * (Prüfbericht HQ 05.12.: Kasse der Gefallenen, Heimkehr und Alte Feinde blieben mit allen Häkchen offen). Lohn nur einmal.
+   */
+  questsAusSchritten() {
+    if (this.schrittPruefung) return;
+    this.schrittPruefung = true;
+    try {
+      for (const [id, st] of Object.entries(this.quests)) {
+        const q = st === 'active' ? this.quest(id) : null;
+        if (q?.ende_bei_schritten && q.steps?.length && q.steps.every((x) => this.meets(x.done))) this.finishQuest(id, 'done');
+      }
+    } finally { this.schrittPruefung = false; }
   }
 
   // --- Aufträge ---------------------------------------------------------------------
@@ -1201,6 +1217,7 @@ export class GameState {
       && !this.itemCount('rest_koenig_starling') && !this.p2?.inventory?.rest_koenig_starling) this.inventory.rest_koenig_starling = 1;
     this.startBonusakteK2(); // alte Stände: Kapitel 2 fertig, aber noch kein Wegweiser nach Dunscar
     this.dunscarOffen(); // Seb 2026-11-12: Hör-Fährte gestrichen, Schichtbund offen
+    this.questsAusSchritten(); // Altstände: schon erfüllte Aufträge (Kasse, Heimkehr, Alte Feinde) schließen
     this.calderwickOffen(); // Kapitel 4: Calderwick ohne Akte, alle Viertel offen
     this.splitReparieren(); // Seb 2026-11-26: nie in zwei Städten
     this.map = this.variantOf(this.map); // CH: Briarholt kalt oder warm, je nach Ventilkreis

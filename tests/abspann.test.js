@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { GameState } from '../src/core/GameState.js';
 import { loadContent } from './helpers.js';
 import { abspannTafeln, abspannOffen, abspannVerfuegbar, abspannGesehen, standNachEnde } from '../src/core/Abspann.js';
-import { abspannWoerterbuch, ABSPANN_TAFELN, ABSPANN_OFFEN, ABSPANN_GESEHEN, CREDITS } from '../src/data/abspann.js';
+import { abspannWoerterbuch, ABSPANN_FAELLE, ABSPANN_TAFELN, ABSPANN_OFFEN, ABSPANN_GESEHEN, CREDITS } from '../src/data/abspann.js';
 import { RIVALEN, rivaleName } from '../src/data/rivale.js';
 import { modeFor } from '../src/core/musicCues.js';
 
@@ -79,6 +79,9 @@ test('Abspann: Koop zeigt Rivale und Weg von Spieler 2 und eine gemeinsame Tafel
   assert.ok(t.rivale2.text.includes(rivaleName('schluessel', 2)));
   assert.ok(t.koop);
   assert.deepEqual(ids(s).slice(-5), ['rivale1', 'rivale2', 'du1', 'du2', 'koop']);
+  s.endings = { ...(s.endings ?? {}), [ABSPANN_FAELLE.varrowmouth]: 'k6_ende_koenig' };
+  const reise = abspannTafeln(s).find((x) => x.id === 'reise');
+  assert.ok(reise.text.includes('zu zweit') && !reise.text.includes('allein'), 'Koop-Sieg endet nicht „allein“');
 });
 
 test('Abspann: Hauptmenü erkennt durchgespielte Stände, Musik im Abspann', () => {

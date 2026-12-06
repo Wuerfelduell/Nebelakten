@@ -3752,7 +3752,7 @@
   "start": "bha_ankunft",
   "nodes": {
    "bha_ankunft": {
-    "text": "Die Kutsche hält unter einem niedrigen Dach. Aus einer Fuge schießt Dampf; ein Heizer zieht dich am Mantel auf trockenen Stein.",
+    "text": "Der Frachtzug hält unter einem niedrigen Dach. Aus einer Fuge schießt Dampf; ein Heizer zieht dich am Mantel auf trockenen Stein.",
     "choices": [
      {
       "text": "Dem Heizer folgen.",
