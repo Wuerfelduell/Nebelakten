@@ -24,3 +24,18 @@ test('RTP-Überlauf und verfügbare Aufnahmezeit bleiben auf der Hostuhr', () =>
   assert.equal(puffer.alter(5400, 100), 60);
   assert.equal(sendeBildzeiten(null, null), null);
 });
+
+test('RTP identifiziert den konkreten Zeitbalken oder Schlag und lässt einen Wechsel unbestätigt', () => {
+  const puffer = new SendeBildpuffer();
+  const balken = {}, schlag = {};
+  for (const [t, aktion] of [[0, null], [16, balken], [32, balken], [48, schlag], [64, schlag]]) {
+    puffer.gezeichnet(t, aktion);
+  }
+  for (const t of [16, 32, 48, 64]) puffer.gesendet(t * 90, t + 6, t);
+  assert.equal(puffer.aktion(16 * 90, 400), undefined);
+  assert.equal(puffer.aktion(32 * 90, 400), balken);
+  assert.equal(puffer.aktion(48 * 90, 400), undefined);
+  assert.equal(puffer.aktion(64 * 90, 400), schlag);
+  assert.equal(puffer.aktion(33 * 90, 400), undefined);
+  assert.equal(puffer.aktion(32 * 90, 2000), undefined);
+});

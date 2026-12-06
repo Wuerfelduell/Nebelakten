@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { wireChannel } from '../src/net/Datenkanal.js';
-import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming, gastTastenAusgleich, HostBildlaufzeit } from '../src/net/gastKampfTiming.js';
+import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming, gastTastenAktion, gastTastenAusgleich, HostBildlaufzeit } from '../src/net/gastKampfTiming.js';
 
 test('Aufnahme bis Anzeige plus schneller halber Ping, einzelne Ausreißer fallen heraus', () => {
   const m = new GastLatenzmessung();
@@ -105,6 +105,18 @@ test('Einzelalter ist freiwillig, begrenzt und nur für Gasttasten und Klicks be
   assert.deepEqual(erhalten.map(m => m.bildalter), [undefined, 0, 350]);
 });
 
+test('Eine schnelle Abwehrtaste überträgt Bildkennung und Bildalter auf beiden Eingabekanälen', () => {
+  const taste = { t: 'k', code: 'KeyF', d: true, scope: 'kampf', seq: 1, nr: 1, bildalter: 260, bildRtp: 0xffffffff };
+  for (const source of ['taste', 'gast', 'ping', 'altgast']) {
+    const dc = {}, erhalten = [];
+    wireChannel(dc, m => erhalten.push(m), { source });
+    for (const paket of [{ ...taste, bildRtp: -1 }, { ...taste, bildalter: 351 }, taste]) {
+      dc.onmessage({ data: JSON.stringify(paket) });
+    }
+    assert.deepEqual(erhalten, source === 'taste' || source === 'gast' ? [taste] : []);
+  }
+});
+
 test('Host nimmt sein bekanntes RTP-Bild, begrenzt dessen Alter und fällt bei unbekanntem Bild zurück', async () => {
   const { OnlineHost } = await import('../src/net/Online.js');
   const host = new OnlineHost({ ui: { onlineP2: true } });
@@ -131,4 +143,40 @@ test('Eigene Bildproben zählen jede sichtbare Kennung einmal, alte Netzwege ver
   laufzeit.bild(9, 690, 4999);
   assert.deepEqual(laufzeit.stand(5000), { median: 500, p90: 540, zuschlag: 20 });
   assert.equal(laufzeit.stand(14000), null);
+});
+
+test('Nur die zum offenen Gastbalken gehörende Videotaste überbrückt einen verspäteten HTML-Spiegel', async () => {
+  const { OnlineHost } = await import('../src/net/Online.js');
+  for (const source of ['gast', 'taste']) {
+    const balken = {}, vorher = {};
+    const sc = { phase: 'qte', combat: { duo: true, actor: 2, round: 1 }, gastZeitAktion: () => balken,
+      gastZeitAktionOffen: b => b === balken };
+    const h = new OnlineHost({ ui: { onlineP2: true, modal: 'combat', combatScene: sc } });
+    h.status = 'connected';
+    h.request = 'gast';
+    h.quality.timing = { ausgleich: 120, zuschlag: 10 };
+    h.sendezeiten = { alter: rtp => rtp === 44 ? 701 : 140, aktion: rtp => rtp === 42 || rtp === 44 ? balken : rtp === 43 ? vorher : undefined };
+    const gesehen = [], dc = {};
+    h.fire = e => { if (e.type === 'keydown') gesehen.push(gastTastenAktion()); };
+    wireChannel(dc, m => h.onGuestMsg(m), { source });
+    let seq = 0;
+    const senden = (bildRtp, scope = 'veralteter Spiegel', code = 'KeyE', d = 1) => {
+      seq++;
+      dc.onmessage({ data: JSON.stringify({ t: 'k', seq, nr: seq, code, d, scope, bildRtp }) });
+    };
+    beginneGastTiming(h);
+    try {
+      senden(42);
+      assert.deepEqual(gesehen, [balken], source);
+      senden(42, undefined, 'KeyE', 0);
+      senden(43, h.inputScope()); // Voriger Balken, obwohl die Oberfläche den aktuellen kennt
+      senden(44); // Der Host kennt das Bild, aber es ist zu alt
+      senden(45); // Unbekannte Kennung
+      senden(42, undefined, 'Digit1'); // Menüwahl darf keine Bildzuordnung verwenden
+      sc.phase = 'menu';
+      senden(42, h.inputScope());
+      assert.deepEqual(gesehen, [balken], source);
+      assert.equal(gastTastenAktion(), null);
+    } finally { beendeGastTiming(h); }
+  }
 });

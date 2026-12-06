@@ -55,6 +55,7 @@ jobs:
       - name: Abnahme
         env:
           PROBE: ${{ matrix.probe }}
+          NET_BOT_BILDER: ${{ runner.temp }}/botbilder
         run: |
           case "$PROBE" in
             alt) NET_GAST_BASE='http://localhost:5199/alt/?netlocal=1' NET_SZENE=Welt node tools/net/koop_latenz.mjs --kurz ;;
@@ -62,6 +63,14 @@ jobs:
             rauch) npm test && npm run build && npm run rauchtest ;;
             *) node tools/net/koop_latenz.mjs $PROBE ;;
           esac
+      - name: Gastbilder fehlgeschlagener Versuche sichern
+        if: always() && contains(matrix.probe, '--kampfbot')
+        uses: actions/upload-artifact@v4
+        with:
+          name: gastbilder-${{ matrix.rtt }}ms
+          path: ${{ runner.temp }}/botbilder/
+          if-no-files-found: warn
+          retention-days: 3
       - name: Serverprotokolle bei Abbruch
         if: failure()
         run: |

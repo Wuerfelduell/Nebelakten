@@ -27,6 +27,11 @@ export function gastTastenAusgleich() {
   return aktiverHost.tastenAusgleich ?? null;
 }
 
+export function gastTastenAktion() {
+  if (gastKampfTiming() === NULLZEIT) return null;
+  return aktiverHost.tastenAktion ?? null;
+}
+
 function mittelwertSeit(aktuell, vorher, feld, zaehler) {
   const anzahl = aktuell[zaehler] - (vorher?.[zaehler] ?? 0);
   const sekunden = aktuell[feld] - (vorher?.[feld] ?? 0);
