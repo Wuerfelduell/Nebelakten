@@ -1,0 +1,67 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { wireChannel } from '../src/net/Datenkanal.js';
+import { beendeGastTiming, beginneGastTiming, empfangBisAnzeige, GastLatenzmessung, gastKampfTiming } from '../src/net/gastKampfTiming.js';
+
+test('Aufnahme bis Anzeige plus schneller halber Ping, einzelne Ausreißer fallen heraus', () => {
+  const m = new GastLatenzmessung();
+  for (const ms of [74, 84, 84, 84, 84, 84, 84, 94, 104, 1700]) {
+    m.bild({ expectedDisplayTime: 3000, captureTime: 3000 - ms });
+  }
+  m.ping(46, 2900);
+  assert.deepEqual(m.stand(3001, 200, 300), { ausgleich: 107, zuschlag: 10 });
+  assert.equal(m.stand(15000, 50, null), null);
+});
+
+test('Empfangszeit ohne Aufnahme und RTP-Rückfall zählen Hin- und Rückweg je einmal', () => {
+  const m = new GastLatenzmessung();
+  m.bild({ expectedDisplayTime: 100, receiveTime: 70, captureTime: 140 });
+  assert.deepEqual(m.stand(101, 46, null), { ausgleich: 76, zuschlag: 0 });
+  assert.deepEqual(m.stand(7000, 60, 35), { ausgleich: 95, zuschlag: 0 });
+  assert.equal(m.stand(8000, null, 35), null);
+});
+
+test('RTP-Intervall enthält Puffer und Decoder genau einmal sowie ein Bildintervall', () => {
+  const vorher = { id: 'a', timestamp: 1000, framesDecoded: 25, totalProcessingDelay: 1.5,
+    totalDecodeTime: 0.5, jitterBufferEmittedCount: 20, jitterBufferDelay: 0.5 };
+  const nachher = { id: 'a', timestamp: 2000, framesDecoded: 50, totalProcessingDelay: 2,
+    totalDecodeTime: 0.625, jitterBufferEmittedCount: 40, jitterBufferDelay: 0.75 };
+  assert.equal(empfangBisAnzeige(nachher, vorher), 60);
+  assert.equal(empfangBisAnzeige({ ...nachher, totalProcessingDelay: undefined }, vorher), 57.5);
+  assert.equal(empfangBisAnzeige(nachher, nachher), null);
+  assert.equal(empfangBisAnzeige({ ...nachher, id: 'b', framesPerSecond: 50 }, vorher), 60);
+});
+
+test('Ausgleich und Fensterzuschlag sind auch bei großen Schwankungen begrenzt', () => {
+  const m = new GastLatenzmessung();
+  for (const ms of [350, 360, 370, 380, 550, 590]) m.bild({ expectedDisplayTime: 1500, captureTime: 1500 - ms });
+  assert.deepEqual(m.stand(1510, 250, null), { ausgleich: 350, zuschlag: 30 });
+});
+
+test('Ohne aktiven Online-Gast mit gültiger Messung bleiben Solo und lokaler Koop bei null', () => {
+  const nullzeit = { ausgleich: 0, zuschlag: 0 };
+  const host = { ctx: { ui: { onlineP2: true } }, status: 'connected', quality: {} };
+  assert.deepEqual(gastKampfTiming(), nullzeit);
+  beginneGastTiming(host);
+  try {
+    assert.deepEqual(gastKampfTiming(), nullzeit); // älterer Gast
+    host.quality.timing = { ausgleich: 110, zuschlag: 10 };
+    assert.deepEqual(gastKampfTiming(), host.quality.timing);
+    host.ctx.ui.onlineP2 = false;
+    assert.deepEqual(gastKampfTiming(), nullzeit);
+  } finally { beendeGastTiming(host); }
+  assert.deepEqual(gastKampfTiming(), nullzeit);
+});
+
+test('Datenkanal akzeptiert Messungen nur vom aktuellen Gast und im vereinbarten Wertebereich', () => {
+  for (const source of ['host', 'ping', 'altgast', 'gast']) {
+    const dc = {}, erhalten = [];
+    wireChannel(dc, m => erhalten.push(m), { source });
+    const probe = (ausgleich, zuschlag) => dc.onmessage({ data: JSON.stringify({ t: 'timing', ausgleich, zuschlag,
+      ...(source !== 'altgast' ? { seq: 1 } : {}) }) });
+    probe(351, 12); probe(350, -1); probe(99, 31); probe('1', 0);
+    assert.equal(erhalten.length, 0);
+    probe(350, 30);
+    assert.equal(erhalten.length, source === 'gast' ? 1 : 0);
+  }
+});

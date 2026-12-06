@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { padTranslate } from '../core/PadMap.js';
-import { Combat, WINDOW, RING_CURVES } from '../core/Combat.js';
+import { Combat, RING_CURVES } from '../core/Combat.js';
 import { createTextures } from './textures.js';
 import { BOSS_INTROS, BOSS_FORM_INTROS, bossIntroImage, SPRITE_BASE } from './assets.js';
 import { VIEW_W, VIEW_H } from './WorldScene.js';
@@ -94,7 +94,7 @@ export class CombatScene extends Phaser.Scene {
         return;
       }
       const kind = { 0: 'confirm', 2: 'dodge', 1: 'parry' }[idx];
-      if (kind) this.onKey(kind, who);
+      if (kind) this.onKey(kind, who, pad === null);
     };
     this.input.gamepad?.on('down', this.padHandler);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.gamepad?.off('down', this.padHandler));
@@ -162,7 +162,7 @@ export class CombatScene extends Phaser.Scene {
       const pos = b.done ? null : this.qtePos(t);
       if (pos !== null && t >= b.start) {
         g.fillStyle(0xffffff, 1).fillRect(x + pos * w - 1, y - 4, 2, h + 8);
-        if (pos >= 1) this.gradeBar('miss');
+        if (t >= b.start + b.dur + (b.gast?.ausgleich ?? 0)) this.gradeBar('miss');
       }
     }
 
@@ -177,7 +177,7 @@ export class CombatScene extends Phaser.Scene {
           if (!d || d.applied) continue;
           const left = hit.impact - t;
           if (d.result === 'miss' && left <= 0) { this.applyHit(hit, n); continue; }
-          if (!d.result && left < -WINDOW.dodge * this.combat.gradFaktor('dodge')) { d.result = 'miss'; this.applyHit(hit, n); continue; }
+          if (!d.result && t > d.ende) { d.result = 'miss'; this.applyHit(hit, n); continue; }
           const lead = hit.ring.lead;
           if (left > lead || d.result) continue;
           const u = Math.min(1, Math.max(0, 1 - left / lead));

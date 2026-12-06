@@ -6,6 +6,12 @@ import { hostname, cpus } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { startProxy } from './verlust_proxy.mjs';
 
+import { kampfbot } from './kampfbot.mjs';
+
+// --kampfbot prüft Sebs direkte Verbindung mit 45 ms RTT; --kampfbot --relay die drei Verlustprofile.
+// --kalibrieren vergleicht pro Taste den letzten Schätzwert mit dem ersten sichtbaren Antwortbild.
+const bot = process.argv.includes('--kampfbot');
+const kalibrieren = process.argv.includes('--kalibrieren');
 const kurz = process.argv.includes('--kurz');
 const proben = kurz ? 12 : 40;
 const dauer = kurz ? 8000 : 60000;
@@ -13,7 +19,8 @@ const profil = JSON.parse(process.env.NET_BILDPROFIL ?? '{}');
 const relay = process.argv.includes('--relay');
 const base = new URL(process.env.NET_BASE ?? 'http://localhost:5199/?netlocal=1');
 if (base.searchParams.get('netlocal') !== '1') throw Error('Die Messprobe braucht ?netlocal=1');
-const proxy = relay && startProxy({ listen: 3479, target: 3478, delay: 25, jitter: 8, loss: 3 });
+const proxyPort = Number(process.env.NET_PROXY_PORT) || (bot || kalibrieren ? 3489 : 3479);
+const proxy = relay && startProxy({ listen: proxyPort, target: 3478, delay: 25, jitter: 8, loss: 3 });
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', ...(process.env.NET_CANVAS === '1' ? ['--disable-webgl'] : [])] });
 const quantil = (a, q) => [...a].sort((a, b) => a - b)[Math.ceil(a.length * q) - 1];
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : n === Infinity ? '∞' : '–';
@@ -189,20 +196,30 @@ async function pingprobe(host) {
   }
 }
 
-async function versuch(kampf) {
+async function versuch(kampf, vorher = false) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 } });
   try {
-    await ctx.addInitScript(relay => {
+    await ctx.addInitScript(({ relay, proxyPort }) => {
       window.addEventListener('keydown', e => {
         if (e.code === 'KeyD' || e.code === 'PadDown') window.__startTaste = performance.now();
       }, true);
       localStorage.nebelakten_turn_url = 'data:application/json,[]';
       if (relay) {
-        localStorage.nebelakten_turn = JSON.stringify({ urls: 'turn:127.0.0.1:3479?transport=udp', username: 'nebel', credential: 'akten' });
+        localStorage.nebelakten_turn = JSON.stringify({ urls: 'turn:127.0.0.1:' + proxyPort + '?transport=udp', username: 'nebel', credential: 'akten' });
         localStorage.nebelakten_relay = '1';
       }
-    }, relay);
+    }, { relay, proxyPort });
     const host = await ctx.newPage(), guest = await ctx.newPage();
+    if (bot && relay) {
+      // Nur der Gast läuft durch den Proxy. So passiert jedes Medien-/Datenpaket ihn genau einmal.
+      await host.addInitScript(() => {
+        const lesen = Storage.prototype.getItem;
+        Storage.prototype.getItem = function(key) {
+          if (key === 'nebelakten_turn') return JSON.stringify({ urls: 'turn:127.0.0.1:3478?transport=udp', username: 'nebel', credential: 'akten' });
+          return lesen.call(this, key);
+        };
+      });
+    }
     for (const page of [host, guest]) {
       await page.bringToFront();
       page.on('pageerror', e => console.error(e.message));
@@ -217,8 +234,8 @@ async function versuch(kampf) {
     console.log('Titel geladen', kampf ? 'Kampf' : 'Welt');
     await host.bringToFront();
     await vorbereiten(host, kampf);
-    const bild = await standbild(host, kampf);
-    const code = await host.evaluate(async profil => {
+    const bild = !bot && await standbild(host, kampf);
+    const code = await host.evaluate(async ({ profil, vorher }) => {
       const { ui, game } = window.__nebel;
       window.__frames = 0;
       game.events.on('postrender', () => window.__frames++);
@@ -227,6 +244,7 @@ async function versuch(kampf) {
       const probe = window.__marker = { aktiv: false, hell: false, tasten: 0 };
       const empfange = h.onGuestMsg.bind(h);
       h.onGuestMsg = m => {
+        if (vorher && m.t === 'timing') return; // Altes Gastprotokoll, ganzer Durchlauf ohne Ausgleich.
         if (m.t === 'k') probe.letzteTaste = [m.code, m.d, m.scope, h.inputScope()];
         empfange(m);
       };
@@ -257,7 +275,7 @@ async function versuch(kampf) {
       });
       h.bildprofil = profil;
       await h.open(); return h.code;
-    }, profil);
+    }, { profil, vorher });
     await guest.evaluate(({ code, profil }) => {
       const { ui } = window.__nebel;
       const g = ui.netGuestConn = ui.net.makeGuest(() => {});
@@ -272,6 +290,7 @@ async function versuch(kampf) {
       }));
       throw error;
     });
+    if (bot) return await kampfbot({ ctx, host, guest, relay, proxy, vorher, kurz });
     const t0 = Date.now(), qual = [];
     for (const s of [2, 10]) {
       await sleep(Math.max(0, t0 + s * 1000 - Date.now()));
@@ -298,8 +317,11 @@ async function versuch(kampf) {
     const scope = await host.evaluate(() => window.__nebel.ui.netHost.inputScope());
     await guest.waitForFunction(scope => window.__nebel.ui.netGuestConn.inputScope === scope, scope, { polling: 50 });
     await sleep(600);
-    const lat = [];
+    const lat = [], schaetzungen = [];
+    if (kalibrieren) await guest.waitForFunction(() => window.__nebel.ui.netGuestConn.quality.timing?.ausgleich > 0);
+
     for (let i = 0; i < proben; i++) {
+      if (kalibrieren) schaetzungen.push(await guest.evaluate(() => window.__nebel.ui.netGuestConn.quality.timing.ausgleich));
       try { lat.push(await eingabe(guest, kampf, i)); } catch (error) {
         console.error('Host', await host.evaluate(() => { const h = window.__nebel.ui.netHost; return [h.status, h.context(), h.inputScope(), h.lastUi?.scope, window.__frames, h.rawDown.size, window.__marker, document.hidden]; }));
         console.error('Gast', await guest.evaluate(() => { const g = window.__nebel.ui.netGuestConn; return [g.status, g.inputScope, g.video?.currentTime, document.hidden]; })); throw error;
@@ -307,6 +329,11 @@ async function versuch(kampf) {
       await sleep(67 + i * 7 % 53);
     }
     console.log(kampf ? 'Kampf' : 'Welt', 'Median/p90', quantil(lat, .5), quantil(lat, .9));
+    if (kalibrieren) {
+      const differenz = quantil(lat.map((ms, i) => ms - schaetzungen[i]), .5);
+      console.log('Kalibrierung', JSON.stringify({ proben: lat.length, tasteBild: quantil(lat, .5), schaetzung: quantil(schaetzungen, .5), differenz }));
+      if (Math.abs(differenz) > 20) process.exitCode = 1;
+    }
     await host.evaluate(() => { window.__marker.aktiv = false; });
     const [a, b] = await Promise.all([zaehler(host, true), zaehler(guest, false)]);
     if (a.relay !== relay || b.relay !== relay) throw Error('Unerwarteter ICE-Weg');
@@ -336,15 +363,20 @@ async function versuch(kampf) {
 }
 
 try {
-  const rows = [];
-  for (const kampf of [false, true]) {
-    if (process.env.NET_SZENE && process.env.NET_SZENE !== (kampf ? 'Kampf' : 'Welt')) continue;
-    rows.push(await versuch(kampf));
+  if (bot) {
+    for (const vorher of [true, false]) await versuch(true, vorher);
+  } else {
+    const rows = [];
+    for (const kampf of [false, true]) {
+      if (kalibrieren && kampf) continue; // Das Kampfmenü misst DOM-Updates; nur das Videobild ist eine Referenz.
+      if (process.env.NET_SZENE && process.env.NET_SZENE !== (kampf ? 'Kampf' : 'Welt')) continue;
+      rows.push(await versuch(kampf));
+    }
+    const table = '\n## ' + (process.env.NET_LABEL ?? 'Messprobe') + ' · ' + (relay ? 'TURN' : 'direkt') +
+      '\n\n' + hostname() + ' · ' + cpus()[0].model + ' · Chromium ' + browser.version() + (process.env.NET_CANVAS === '1' ? ' · Phaser Canvas' : ' · Phaser AUTO') + ' · ' + proben + ' Eingaben, ' + dauer / 1000 + ' s Last' + '\n\n' +
+      '| Szene | Codec | Video | Taste Median ms | p90 ms | RTT ms | >24 2 s % | PSNR dB | >24 10 s % | PSNR dB | Mbit/s | GB/h | Host fps | Gast fps | Puffer ms | UI Median B | Max B | Updates/s |\n' +
+      '|' + '---|'.repeat(18) + '\n' + rows.map(row => '| ' + row + ' |').join('\n') + '\n';
+    await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
+    console.log(table);
   }
-  const table = '\n## ' + (process.env.NET_LABEL ?? 'Messprobe') + ' · ' + (relay ? 'TURN' : 'direkt') +
-    '\n\n' + hostname() + ' · ' + cpus()[0].model + ' · Chromium ' + browser.version() + (process.env.NET_CANVAS === '1' ? ' · Phaser Canvas' : ' · Phaser AUTO') + ' · ' + proben + ' Eingaben, ' + dauer / 1000 + ' s Last' + '\n\n' +
-    '| Szene | Codec | Video | Taste Median ms | p90 ms | RTT ms | >24 2 s % | PSNR dB | >24 10 s % | PSNR dB | Mbit/s | GB/h | Host fps | Gast fps | Puffer ms | UI Median B | Max B | Updates/s |\n' +
-    '|' + '---|'.repeat(18) + '\n' + rows.map(row => '| ' + row + ' |').join('\n') + '\n';
-  await appendFile(process.env.NET_REPORT ?? 'docs/online-koop-messung.md', table);
-  console.log(table);
 } finally { await browser.close(); if (proxy) proxy.close(); }

@@ -8,6 +8,7 @@
 //   Koops unverändert: eigene Figur, eigenes Inventar, eigener Pfad, Kampf zu zweit, Splitscreen in Calderwick.
 import { esc } from '../ui/esc.js';
 import { wireChannel } from './Datenkanal.js';
+import { beginneGastTiming, beendeGastTiming, empfangBisAnzeige, GastLatenzmessung, netdiagAktiv } from './gastKampfTiming.js';
 import { openSignal } from './Signal.js';
 import { createPeer, iceServers } from './config.js';
 import { spielbild, bevorzugeCodec, videoBudget, RELAY_BITRATE } from './Spielbild.js';
@@ -72,6 +73,8 @@ async function readStats(pc, prev) {
       if (ms > 0) out.videorate = (r.bytesSent - prev.gesendet) * 8000 / ms;
     }
     if (r.type === 'inbound-rtp' && r.kind === 'video') {
+      out.inboundVideo = r;
+      out.empfangBisAnzeige = empfangBisAnzeige(r, prev.inboundVideo);
       const lost = r.packetsLost ?? 0;
       const recv = r.packetsReceived ?? 0;
       const dl = lost - (prev.lost ?? 0);
@@ -104,7 +107,9 @@ async function readStats(pc, prev) {
 const smooth = (old, v, k = 0.35) => (v == null ? old : old == null ? v : old + (v - old) * k);
 
 function sendePing(peer, msg) {
-  if (!peer.pingSend?.(msg)) peer.send?.(msg);
+  if (peer.pingSend?.(msg)) return true;
+  peer.send?.(msg);
+  return false;
 }
 
 /** Netzwege (ICE-Kandidaten) sammeln und gebündelt über den Treffpunkt schicken. */
@@ -371,6 +376,7 @@ export class OnlineHost {
     clearTimeout(this.connectTimer);
     if (!state.hasP2()) ui.togglePlayer2();
     ui.onlineP2 = true;
+    beginneGastTiming(this);
     // Eigene Pfeile/Enter/Ziffernblock des Hosts steuern in der Welt nicht mehr Spieler 2 (der sitzt am anderen Rechner)
     if (!this.blocker) {
       this.blocker = (e) => {
@@ -493,6 +499,10 @@ export class OnlineHost {
       return;
     }
     if (m.t === 'teilbereit') { this.teilbereit = true; return; }
+    if (m.t === 'timing') {
+      this.quality.timing = { ausgleich: m.ausgleich, zuschlag: m.zuschlag };
+      return;
+    }
     if (m.t === 'vollstand') {
       if (this.teilbereit && now() - this.vollstandZeit >= 1000) {
         this.vollstandZeit = now();
@@ -584,7 +594,7 @@ export class OnlineHost {
   guestAct(step) {
     if (step.act === 'pause') { this.guestPause(); return; }
     const scene = this.p2Scene();
-    if (step.act === 'combatPad') { this.combatScene()?.padHandler?.(null, { index: step.button }); return; }
+    if (step.act === 'combatPad') { this.combatScene()?.padHandler?.(null, { index: step.button, fromGuest: true }); return; }
     if (step.act === 'talentMove') { scene?.ui?.moveTalentSel2?.(step.dir); return; }
     if (scene) scene.pending2 = step.act; // inventory, notebook, pathway, talent:sel (WorldScene.handleKeys)
   }
@@ -639,6 +649,7 @@ export class OnlineHost {
   }
 
   dropPeer() {
+    beendeGastTiming(this);
     const { pc, dc, capture } = this;
     if (this.guest && this.request) {
       this.retiredRequests.add(`${this.guest}:${this.request}`);
@@ -809,7 +820,7 @@ export class OnlineGuest {
           if (this.pc !== pc) return;
           const dc = e.channel;
           if (dc.label === 'koop-ping' && !dc.ordered && dc.maxRetransmits === 0 && dc.maxPacketLifeTime == null && !this.pingSend) {
-            this.pingSend = wireChannel(dc, m => { if (this.pc === pc) this.onHostMsg(m); }, { source: 'ping' });
+            this.pingSend = wireChannel(dc, m => { if (this.pc === pc) this.onHostMsg(m, true); }, { source: 'ping' });
             return;
           }
           if (this.dc === dc) return;
@@ -890,6 +901,13 @@ export class OnlineGuest {
     this.sig?.close(); // Treffpunkt wird nicht mehr gebraucht (bei einem Abriss klopft der Gast neu an)
     this.sig = null;
     this.enterView();
+    const messung = this.messung = new GastLatenzmessung();
+    const bild = (_zeit, meta) => {
+      if (this.messung !== messung) return;
+      messung.bild(meta);
+      this.bildCallback = this.video.requestVideoFrameCallback(bild);
+    };
+    this.bildCallback = this.video?.requestVideoFrameCallback?.(bild);
     this.endBox?.remove();
     this.endBox = null;
     clearInterval(this.boxTicker);
@@ -905,7 +923,8 @@ export class OnlineGuest {
   /** Lebenszeichen + Messung: Ping zum Host, Weg und Bildverlust; hängt die Leitung zu lange, neu verbinden. */
   async tick() {
     if (this.status !== 'connected' || !this.pc) return;
-    sendePing(this, { t: 'ping', ts: now() });
+    const ts = now();
+    this.schnellerPing = sendePing(this, { t: 'ping', ts }) ? ts : null;
     const hidden = typeof document !== 'undefined' && document.hidden;
     if (!hidden && now() - (this.lastSeen ?? 0) > (this.hostHidden ? REJOIN_TIMEOUT : QUIET)) { this.lost('quiet'); return; }
     const pc = this.pc;
@@ -919,6 +938,11 @@ export class OnlineGuest {
       this.quality.netRtt = st.rtt;
     }
     if (st.loss != null) this.quality.loss = smooth(this.quality.loss, st.loss, 0.5);
+    const timing = this.messung?.stand(now(), st.rtt, st.empfangBisAnzeige);
+    if (timing && !hidden) {
+      this.quality.timing = timing;
+      this.send?.({ t: 'timing', ...timing });
+    }
     this.showQuality();
   }
 
@@ -937,8 +961,9 @@ export class OnlineGuest {
     const lvl = this.status === 'connected' ? qualityLevel(q) : 'schlecht';
     this.qBox.className = `net-quality q-${lvl}`;
     this.qBox.textContent = this.status === 'connected' ? `● ${t.ms} · ${tr(t.way)}${t.loss ? ` · ${t.loss} ${tr('Verlust')}` : ''}` : `● ${tr('getrennt')}`;
-    if (this.status === 'connected' && this.statsPrev?.video) {
-      try { if (localStorage.nebelakten_netdiag === '1') this.qBox.textContent += ' · ' + this.statsPrev.video; } catch { /* Speicher gesperrt */ }
+    if (this.status === 'connected' && netdiagAktiv()) {
+      if (this.statsPrev?.video) this.qBox.textContent += ' · ' + this.statsPrev.video;
+      if (q.timing) this.qBox.textContent += ' · ' + tr('Ausgleich {n} ms').replace('{n}', q.timing.ausgleich);
     }
     this.qBox.title = lvl === 'schlecht' ? tr('Schwache Verbindung: Tasten und Bild kommen verzögert an.') : tr('Verbindung zum Host');
   }
@@ -999,11 +1024,19 @@ export class OnlineGuest {
     this.bindInput();
   }
 
-  onHostMsg(m) {
+  onHostMsg(m, schnell = false) {
     if (!m || this.cancelled || this.status !== 'connected') return;
     this.lastSeen = now();
     if (m.t === 'ping') { sendePing(this, { t: 'pong', ts: m.ts }); return; }
-    if (m.t === 'pong') { if (typeof m.ts === 'number' && this.quality.netRtt == null) { this.quality.rtt = smooth(this.quality.rtt, now() - m.ts); this.showQuality(); } return; }
+    if (m.t === 'pong') {
+      const zeit = now(), rtt = zeit - m.ts;
+      if (schnell && m.ts === this.schnellerPing) this.messung?.ping(rtt, zeit);
+      if (typeof m.ts === 'number' && this.quality.netRtt == null) {
+        this.quality.rtt = smooth(this.quality.rtt, rtt);
+        this.showQuality();
+      }
+      return;
+    }
     if (m.t === 'hidden') {
       this.hostHidden = !!m.v;
       this.showBanner(m.v ? tr('Der Host hat das Spiel im Hintergrund. Das Bild steht, bis er zurück ist.') : '');
@@ -1309,6 +1342,11 @@ export class OnlineGuest {
   ended() { this.leave(); this.finalEnd(); }
 
   closePeer() {
+    if (this.bildCallback != null) this.video?.cancelVideoFrameCallback?.(this.bildCallback);
+    this.bildCallback = null;
+    this.messung = null;
+    this.schnellerPing = null;
+    delete this.quality.timing;
     clearTimeout(this.connectTimer);
     clearTimeout(this.stallTimer);
     clearInterval(this.beat);

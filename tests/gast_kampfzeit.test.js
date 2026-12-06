@@ -1,0 +1,145 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { _resetZugang, setZugang, tempoFaktor } from '../src/core/Zugang.js';
+import { PERFECT_DODGE } from '../src/core/Seq4.js';
+import { KampfRekorder } from '../src/core/Kampfprotokoll.js';
+import { isPerfectDodge, judgeDefense, judgeTiming, WINDOW } from '../src/core/kampfWerte.js';
+import { beginneGastTiming, beendeGastTiming } from '../src/net/gastKampfTiming.js';
+import '../tools/art/bh_kulissen/stub/register.mjs';
+const { CombatScene } = await import('../src/world/CombatScene.js');
+
+function kampf(t, { online = true, duo = true, alsP2 = false } = {}) {
+  let jetzt = 1000;
+  t.mock.method(performance, 'now', () => jetzt);
+  _resetZugang();
+  const host = { status: 'connected', ctx: { ui: { onlineP2: online } }, quality: { timing: { ausgleich: 250, zuschlag: 20 } } };
+  if (online) beginneGastTiming(host);
+  t.after(() => { beendeGastTiming(host); _resetZugang(); });
+
+  const sc = Object.create(CombatScene.prototype);
+  sc.combat = {
+    duo, alsP2, actor: duo ? 2 : 1, target: 1, targets: duo ? [1, 2] : [1], round: 1,
+    gradFaktor: () => 1, parryWindow: () => 65, on: (_n, fn) => fn(),
+  };
+  sc.state = { passive: () => 1 };
+  sc.ui = {};
+  sc.gfx = { clear() {}, fillStyle() { return this; }, fillRect() {}, lineStyle() { return this; }, strokeCircle() {} };
+  sc.fog = { tilePositionX: 0 };
+  sc.qte = { grades: [], total: 1, win: 1 };
+  sc.float = () => {};
+  sc.time = { delayedCall() {} };
+  sc.playerCenter = () => ({ x: 0, y: 0 });
+  sc.abgewickelt = [];
+  sc.applyHit = (hit, n) => { sc.abgewickelt.push([n, hit.by[n].result]); hit.by[n].applied = true; };
+  sc.finishEnemyTurn = () => { sc.phase = 'anim'; };
+  function einschlag() {
+    sc.phase = 'enemy';
+    const impact = 2000;
+    const by = Object.fromEntries(sc.combat.targets.map((n) => [n, sc.abwehrStand(n, impact)]));
+    sc.hits = [{ impact, by, ring: { lead: 750, curve: 'linear' } }];
+    return sc.hits[0];
+  }
+  return { sc, host, einschlag, zeit(ms) { jetzt = ms; } };
+}
+
+test('Flächenschlag trifft Spieler 1 rechtzeitig und nimmt die späte Online-Parade von Spieler 2 genau einmal an', (t) => {
+  const { sc, host, einschlag, zeit } = kampf(t);
+  const hit = einschlag();
+  assert.equal(hit.by[1].ende, hit.impact + WINDOW.dodge);
+  assert.equal(hit.by[2].ende, hit.impact + WINDOW.dodge + 250 + 20);
+  host.quality.timing = { ausgleich: 15, zuschlag: 0 }; // Neuer Bericht während desselben Schlags
+  zeit(hit.impact + 250);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss']]);
+  assert.equal(sc.phase, 'enemy');
+  sc.onKey('parry', 2, true);
+  sc.onKey('parry', 2, true);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss'], [2, 'parry']]);
+  assert.equal(sc.phase, 'anim');
+});
+
+test('Ohne Abwehr bleibt Spieler 2 bis zum inklusiven Fensterende offen, danach geht der Zug weiter', (t) => {
+  const { sc, einschlag, zeit } = kampf(t);
+  const hit = einschlag();
+  zeit(hit.by[2].ende);
+  sc.update();
+  assert.equal(hit.by[2].applied, false);
+  zeit(hit.by[2].ende + 1);
+  sc.update();
+  assert.deepEqual(sc.abgewickelt, [[1, 'miss'], [2, 'miss']]);
+  assert.equal(sc.phase, 'anim');
+});
+
+test('Der Gast trifft nach dem sichtbaren Balkenende Gold; ein unbestätigter Folgebalken läuft genau einmal ab', (t) => {
+  const { sc, zeit } = kampf(t);
+  sc.phase = 'qte';
+  sc.nextBar();
+  const b = sc.qte.bar;
+  b.zone.center = 0.8;
+  zeit(b.start + b.dur * b.zone.center + 250);
+  sc.update();
+  assert.equal(b.done, false);
+  sc.onKey('confirm', 2, true);
+  sc.onKey('confirm', 2, true);
+  assert.deepEqual(sc.qte.grades, ['meister']);
+  sc.nextBar();
+  const ende = sc.qte.bar.start + sc.qte.bar.dur + 250;
+  zeit(ende - 1);
+  sc.update();
+  assert.equal(sc.qte.bar.done, false);
+  zeit(ende);
+  sc.update();
+  sc.update();
+  assert.deepEqual(sc.qte.grades, ['meister', 'miss']);
+});
+
+test('Lokale Eingaben erhalten selbst bei aktiver Gastverbindung keinen Abzug', (t) => {
+  const { sc, einschlag, zeit } = kampf(t);
+  const hit = einschlag();
+  zeit(hit.impact + 250);
+  sc.onKey('parry', 2, false);
+  assert.equal(hit.by[2].result, 'miss');
+  sc.onKey('parry', 1, true);
+  assert.equal(hit.by[1].result, null);
+});
+
+for (const duo of [true, false]) {
+  test(`Ohne Online-Verbindung gilt im ${duo ? 'lokalen Koop' : 'Solo'} das ursprüngliche Ende`, (t) => {
+    const { sc, einschlag } = kampf(t, { online: false, duo });
+    const hit = einschlag();
+    for (const n of sc.combat.targets) {
+      assert.equal(hit.by[n].gast, null);
+      assert.equal(hit.by[n].ende - hit.impact, WINDOW.dodge);
+    }
+    sc.nextBar();
+    assert.equal(sc.qte.bar.gast, null);
+  });
+}
+
+test('Spieler 2 bekommt im Solo-Ritual den Ausgleich in der gedehnten Kampfuhr; die Diagnose nutzt echte ms', (t) => {
+  const { sc, einschlag } = kampf(t, { duo: false, alsP2: true });
+  setZugang('tempo', 'langsam');
+  const tempo = tempoFaktor();
+  const hit = einschlag();
+  const gast = hit.by[1].gast;
+  assert.equal(gast.ausgleich, 250 * tempo);
+  sc.pressDefense('dodge', hit.impact + gast.ausgleich + 10 * tempo, 1, true);
+  assert.equal(hit.by[1].perfect, true);
+  const prot = Object.assign(Object.create(KampfRekorder.prototype), { c: sc.combat });
+  prot.gastEingabe('dodge', 10 * tempo, gast, 'dodge');
+  assert.deepEqual(prot.lauf.gastTiming, [{ art: 'dodge', abstandNachAusgleichMs: 10, ausgleichMs: 250, wertung: 'dodge' }]);
+});
+
+test('Schwankung weitet Parade und Silber voll, perfektes Ausweichen, Gold und Meister nur halb', () => {
+  assert.equal(judgeDefense('parry', 85, 1, 65, 20), 'parry');
+  assert.equal(judgeDefense('parry', 86, 1, 65, 20), 'miss');
+  assert.equal(isPerfectDodge('dodge', PERFECT_DODGE + 10, 20), true);
+  assert.equal(isPerfectDodge('dodge', PERFECT_DODGE + 11, 20), false);
+  const zone = { center: 0, meister: 0.01, perfect: 0.04, good: 0.12 };
+  assert.equal(judgeTiming(0.019, zone, 0.02), 'meister');
+  assert.equal(judgeTiming(0.021, zone, 0.02), 'perfect');
+  assert.equal(judgeTiming(0.051, zone, 0.02), 'good');
+  assert.equal(judgeTiming(0.139, zone, 0.02), 'good');
+  assert.equal(judgeTiming(0.141, zone, 0.02), 'miss');
+});
