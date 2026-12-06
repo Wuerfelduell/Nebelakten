@@ -119,7 +119,7 @@ export const LEXIKON = [
   },
   {
     id: 'gestalt', gruppe: 'pfad', name: 'Mythische Gestalt',
-    text: 'Ab Sequenz 4 mit mindestens 50 % Verdauung kannst du im Pfad-Reiter (oder mit Taste 0) deine mythische Gestalt annehmen. Menschen ohne Pfad und Wesen, die zwei Sequenzen unter dir liegen, brechen vor ihr zusammen; gegen alles andere kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt zehrt an den Nerven und treibt die Unruhe hoch (Sequenz 4: 1,5 pro Sekunde, Sequenz 3: 0,7), und diese Unruhe senkt nur das natürliche Abklingen. Annehmen geht nur unter 15 Unruhe und mit mindestens 15 Nerven. Ab 50 % Verdauung wirken deine Fähigkeiten auch ohne Gestalt 10 % stärker.',
+    text: 'Ab Sequenz 4 mit mindestens 50 % Verdauung kannst du im Pfad-Reiter (oder mit Taste 0) deine mythische Gestalt annehmen. Menschen ohne Pfad und Wesen, die zwei Sequenzen unter dir liegen, brechen vor ihr zusammen; gegen alles andere kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt zehrt an den Nerven und treibt die Unruhe hoch (Sequenz 4: 1,5 pro Sekunde, Sequenz 3: 0,7), und diese Unruhe senkt nur das natürliche Abklingen. Annehmen geht nur unter 15 Unruhe und mit mindestens 30 Nerven; sinken die Nerven unter 15, fällt sie wieder ab. Ab 50 % Verdauung wirken deine Fähigkeiten auch ohne Gestalt 10 % stärker.',
     siehe: ['unruhe'],
     frei: seqBis(4),
   },

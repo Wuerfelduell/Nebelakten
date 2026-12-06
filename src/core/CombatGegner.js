@@ -347,6 +347,7 @@ export class CombatGegner {
     incoming -= absorbed;
     // Moor ab Seq 5: abgefangener Schaden verdaut den Trank dessen, der den Schutz gewirkt hat
     if (absorbed > 0 && this.fighters[n].shieldFrom) { this.pathAct('moor_shield', this.fighters[n].shieldFrom); this.pathAct('waage_schutz', this.fighters[n].shieldFrom); }
+    if (this.shield <= 0) this.fighters[n].shieldFrom = null; // Prüfbericht HX: verbrauchter Schutz gehört keinem Wirker mehr
     if (this.tierSchutz === n && incoming > 0) { incoming = Math.max(1, Math.floor(incoming * 0.5)); this.tierSchutz = null; } // Codex DF: Hund
     if (this.lehre) incoming = Math.min(incoming, Math.max(0, this.state.hp - 1)); // Training: niemand geht zu Boden
     const damage = this.state.damage(incoming);

@@ -215,7 +215,7 @@ export const partyMethods = {
           this.emit('notice', 'Spieler 2: Ein stechender Kopfschmerz reißt dich aus der Geistsicht.');
           if (this.pathway) this.setUnruhe(this.unruhe + 15);
         }
-      } else {
+      } else if (!this.formActive?.()) { // Prüfbericht HW: in der Gestalt erholen sich die Nerven auch bei Spieler 2 nicht
         const calmMind = this.unruhe >= 60 ? 0.5 : 1;
         this.composure = Math.min(this.maxComposure(), this.composure + P2_COMPOSURE_REGEN * this.passive('composure_regen') * calmMind * dt);
       }
