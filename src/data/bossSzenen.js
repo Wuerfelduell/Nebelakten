@@ -13,7 +13,7 @@
 /** Szenen: Schlüssel `<ordner>/<szene>` → Ablauf. */
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { bg: 'bg_sternwarte', art: 'auftritt' },
-  'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true, nah: true },
+  'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k2_brandt/auftritt': { bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
   'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k3_starling/verwandlung': { bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
@@ -27,7 +27,7 @@ export const BOSS_SZENEN = {
  * Neu geliefert (Codex 2. Fassung, Kampfblatt als Pflichtvorlage) und geprüft 06.12.: ein Kapitel geht erst an, wenn alle seine Szenen passen.
  */
 export const BOSS_SZENEN_AKTIV = {
-  k1_starling: false, // GJ 2. Fassung fehlt noch
+  k1_starling: false, // GJ 2. Fassung (PR #58) eingebaut 06.12., wartet auf Sebs OK
   k2_brandt: true, // GK 2. Fassung geprüft 06.12.
   k3_starling: false, // GL 2. Fassung da, wartet auf Sebs Blick (Gesicht in den ersten Verwandlungsbildern)
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
