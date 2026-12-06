@@ -936,7 +936,10 @@ export class OnlineGuest {
               const zeit = now(), bild = this.messung?.sichtbaresBild(zeit);
               const bildalter = this.messung?.tastenAlter(zeit, this.quality.netRtt, bild);
               if (bildalter != null) msg = { ...msg, bildalter };
-              if (this.rtpbereit && Number.isInteger(bild?.rtpTimestamp)) msg = { ...msg, bildRtp: bild.rtpTimestamp };
+              if (this.rtpbereit) {
+                const bildRtp = this.messung?.tastenBildRtp(zeit, this.video, bild);
+                if (Number.isInteger(bildRtp)) msg = { ...msg, bildRtp };
+              }
             }
             const paket = { ...msg, ...(['c', 'v'].includes(msg.t) ? { rev: this.uiRev } : {}), ...(msg.t === 'k' ? { scope: this.inputScope } : {}) };
             if (msg.t === 'k' && this.tasteSend && zeitkritischerCode(msg.code)) {

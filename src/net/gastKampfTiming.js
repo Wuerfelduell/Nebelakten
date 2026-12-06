@@ -95,7 +95,7 @@ export class GastLatenzmessung {
     this.empfang = [];
   }
 
-  bild({ expectedDisplayTime, captureTime, receiveTime, rtpTimestamp }) {
+  bild({ expectedDisplayTime, captureTime, receiveTime, rtpTimestamp, mediaTime }) {
     if (!Number.isFinite(expectedDisplayTime)) return;
     const abAufnahme = expectedDisplayTime - captureTime;
     const abEmpfang = expectedDisplayTime - receiveTime;
@@ -103,7 +103,7 @@ export class GastLatenzmessung {
       (!Number.isFinite(receiveTime) || captureTime <= receiveTime + 2);
     const mitEmpfang = Number.isFinite(receiveTime) && plausibel(abEmpfang);
     const ms = mitAufnahme ? abAufnahme : mitEmpfang ? abEmpfang : null;
-    this.bilder.push({ zeit: expectedDisplayTime, ms, mitAufnahme, rtpTimestamp });
+    this.bilder.push({ zeit: expectedDisplayTime, ms, mitAufnahme, rtpTimestamp, mediaTime });
     if (this.bilder.length > 180) this.bilder.shift();
   }
 
@@ -130,6 +130,29 @@ export class GastLatenzmessung {
       return seitAnzeige <= MAX_AUSGLEICH ? b : null;
     }
     return null;
+  }
+
+  /** Die Taste kann zwischen zwei rVFC-Aufrufen ein neues, bereits dargestelltes Bild treffen. */
+  tastenBildRtp(zeit, video, basis = this.sichtbaresBild(zeit)) {
+    const bisher = basis?.rtpTimestamp;
+    if (!video || !Number.isFinite(basis?.mediaTime) || typeof globalThis.VideoFrame?.prototype.metadata !== 'function') return bisher;
+    let frame;
+    try {
+      frame = new VideoFrame(video);
+      const rtp = frame.metadata().rtpTimestamp;
+      if (!Number.isInteger(rtp) || rtp < 0 || rtp > 0xffffffff || rtp === bisher) return bisher;
+      const pts = frame.timestamp / 1000000;
+      const fortschritt = (pts - basis.mediaTime) * 1000;
+      // Dieselbe Medienuhr in Sekunden (rVFC) bzw. Mikrosekunden (VideoFrame).
+      // Höchstens 2 ms Rundung zulassen, damit ein vorgezogener VSync nicht zählt.
+      if (!(fortschritt > 0 && fortschritt <= zeit - basis.zeit + 2)) return bisher;
+      for (let i = this.bilder.length - 1; i >= 0 && this.bilder[i].zeit > zeit; i--) {
+        const spaeter = this.bilder[i];
+        if (spaeter.rtpTimestamp === rtp || pts >= spaeter.mediaTime) return bisher;
+      }
+      return rtp;
+    } catch { return bisher; } // Ältere Chromium-Version oder Trackwechsel.
+    finally { frame?.close(); }
   }
 
   /** Alter des zu dieser Taste sichtbaren Bildinhalts bis zur Ankunft beim Host. */
