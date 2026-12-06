@@ -1375,7 +1375,7 @@ export function preloadSprites(scene) {
     else scene.load.image(key, BASE + path);
   };
   for (const [key, [path, w, h = w]] of Object.entries(BATTLE_SHEETS)) kampfBild(key, path, { frameWidth: w, frameHeight: h });
-  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(ENCOUNTER_BACKGROUNDS)])) kampfBild(key, `battle/${key}.png`, null);
+  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(BATTLE_BACKGROUNDS_FLUT), ...Object.values(ENCOUNTER_BACKGROUNDS)])) kampfBild(key, `battle/${key}.png`, null);
   for (const [key, [path, w, h]] of Object.entries(ANIM_SHEETS)) {
     if (!scene.textures.exists(key)) scene.load.spritesheet(key, BASE + path, { frameWidth: w, frameHeight: h });
   }
@@ -2912,7 +2912,7 @@ export const BATTLE_BACKGROUNDS_NIGHT = {
   wx_salzmarkt: 'bg_wx_salzmarkt_nacht_night', wx_leuchtturm: 'bg_wx_leuchtturm_sturm_night',
 };
 /** Kulisse einer Karte zur Tageszeit. */
-export const battleBackgroundFor = (mapId, night = false) => (night && BATTLE_BACKGROUNDS_NIGHT[mapId]) || BATTLE_BACKGROUNDS[mapId];
+export const battleBackgroundFor = (mapId, night = false, flut = false) => (flut && BATTLE_BACKGROUNDS_FLUT[mapId]) || (night && BATTLE_BACKGROUNDS_NIGHT[mapId]) || BATTLE_BACKGROUNDS[mapId];
 
 /** Koop-Oberfläche: Rahmen (9-Slice) je Spieler, 24 Zustandssymbole, Gesichter von Spieler 2 für Dialoge, Trennungsbild. */
 UI_SHEETS.koop2 = ['ui/koop2_symbole.png', 192, 32];
@@ -3156,6 +3156,9 @@ Object.assign(SHEETS, { vmf: 'facades/vm_fassaden.png', vmp: 'props/vm_props.png
 /** CW: Kampfkulissen (Ebbe). */
 Object.assign(BATTLE_BACKGROUNDS, { vm_zollhafen: 'bg_vm_zollhafen_ebbe', vm_stegviertel: 'bg_vm_stege_flut', vm_schlickgassen: 'bg_vm_schlick_ebbe', vm_oberstrasse: 'bg_vm_oberstrasse', vm_wrackfeld: 'bg_vm_wrackfeld_ebbe',
   vm_leuchtbank: 'bg_vm_leuchtbank_ebbe', vm_registerkeller: 'bg_vm_registerkeller_ebbe', vm_grenzzaun: 'bg_vm_grenzzaun' });
+/** Prüfbericht HT: bei Flut die Flutkulisse (Bilder aus manifest-varrowmouth2), Ismays Duell mit der stehenden Welle. */
+export const BATTLE_BACKGROUNDS_FLUT = { vm_zollhafen: 'bg_vm_zollhafen_flut', vm_leuchtbank: 'bg_vm_leuchtbank_flut' };
+ENCOUNTER_BACKGROUNDS.ismay_koenigin = 'bg_vm_duell';
 /** DA: Gegner der Ebbe (Kampf 48er/64er 6x5, Lauf 16x32, Krähen 32x32, Köpfe, Bestiarium ui/bestiar) und die Wrackmutter (128x96, 6x6). */
 export const VM_GEGNER_IDS = ['vme_zollgeist', 'vme_gezeitenlaeufer', 'vme_salzkruste', 'vme_salzkruste_rest', 'vme_tauwerk', 'vme_hafenkraehe', 'vme_pegelknecht'];
 const VM_GEGNER_ZELLE = { vme_zollgeist: 48, vme_salzkruste: 48, vme_salzkruste_rest: 48 };

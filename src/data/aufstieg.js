@@ -249,11 +249,12 @@ function himmelsKarte(enc) {
   const interactables = [
     { id: 'hs_ankunft', kind: 'read', tile: [26, 36], prompt: 'Der Bahnsteig über den Wolken', title: 'Die Himmelsstadt', marker: true, done_flag: 'hs_angekommen',
       text: 'Der Zug hält an einem Bahnsteig aus weißem Stein. Unter dir liegen Wolken, und unter den Wolken irgendwo Dunscar, klein wie ein Kiesel.\n\nHier oben gibt es keine Monster. Hier gibt es nur die, die über dir stehen: Halbgötter im Vorhof, Heilige in den Höfen, Engel auf dem Grat. Ganz oben ein Thron, und auf seinen Stufen Starling.\n\nJeder hier ist so stark wie du oder stärker. Viel stärker.' },
-    { id: 'hs_tafel_vorhof', kind: 'read', tile: [30, 36], prompt: 'Tafel: Der Vorhof', title: 'Der Vorhof', marker: false,
+    // Prüfbericht HS: die drei Tafeln glitzern wie andere Lesestellen, sonst findet man sie erst im Vorbeigehen
+    { id: 'hs_tafel_vorhof', kind: 'read', tile: [30, 36], prompt: 'Tafel: Der Vorhof', title: 'Der Vorhof', marker: true,
       text: 'Hier warten die Halbgötter, bis man sie hinauflässt. Manche warten seit Jahrhunderten. Keiner von ihnen hat vor, dir den Platz in der Schlange zu überlassen.' },
-    { id: 'hs_tafel_hoefe', kind: 'read', tile: [24, 25], prompt: 'Tafel: Die Höfe der Heiligen', title: 'Die Höfe der Heiligen', marker: false,
+    { id: 'hs_tafel_hoefe', kind: 'read', tile: [24, 25], prompt: 'Tafel: Die Höfe der Heiligen', title: 'Die Höfe der Heiligen', marker: true,
       text: 'Wer die dritte Sequenz trinkt, wird ein Heiliger und darf hier beten. Die Gebete sind keine Bitten. Es sind Befehle an die Welt unter den Wolken.' },
-    { id: 'hs_tafel_grat', kind: 'read', tile: [24, 12], prompt: 'Tafel: Der Engelsgrat', title: 'Der Engelsgrat', marker: false,
+    { id: 'hs_tafel_grat', kind: 'read', tile: [24, 12], prompt: 'Tafel: Der Engelsgrat', title: 'Der Engelsgrat', marker: true,
       text: 'Die Engel stehen hier nicht, um etwas zu bewachen. Sie stehen hier, weil es der einzige Ort ist, der ihr Gewicht aushält.' },
     { id: 'hs_starling', kind: 'combat', encounter: 'hs_starling', tile: [28, 6], prompt: 'Starling stellen', marker: true },
     { id: 'hs_thron', kind: 'read', tile: [28, 3], prompt: 'Vor den Thron des Alten treten', title: 'Der Thron des Alten', marker: true, scene: 'kapitel_ende',

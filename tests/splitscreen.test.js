@@ -138,3 +138,16 @@ test('Splitscreen-Kampf in der eigenen Hälfte: Spieler 2 kämpft auf seiner Sic
   assert.equal(s.pathway.id, 'eisen');
   assert.equal(s.map, 'o3_eisen');
 });
+
+test('Splitscreen: Rückweg aus dem Pfadviertel merkt sich jeder Spieler selbst (Prüfbericht HQ)', async () => {
+  const { rueckSetzen, rueckVon } = await import('../src/core/Split.js');
+  for (const reihenfolge of [[1, 2], [2, 1]]) {
+    const flags = new Set();
+    const von = { 1: 'cw_gleisfuss', 2: 'cw_quittungsmarkt' };
+    for (const n of reihenfolge) rueckSetzen(flags, n, von[n]);
+    assert.equal(rueckVon(flags, 1), 'cw_gleisfuss', `P1 ${reihenfolge}`);
+    assert.equal(rueckVon(flags, 2), 'cw_quittungsmarkt', `P2 ${reihenfolge}`);
+  }
+  const alt = new Set(['o3_rueck:cw_gleisfuss']); // alter Stand: nur die gemeinsame Marke
+  assert.equal(rueckVon(alt, 2), 'cw_gleisfuss');
+});

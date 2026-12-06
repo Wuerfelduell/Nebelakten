@@ -147,3 +147,18 @@ test('EN: alle Texte des zweiten Aufstiegs stehen im Wörterbuch', () => {
   const fehlt = zweiterAufstiegTexte(content).filter((t) => !lookup(t));
   assert.deepEqual(fehlt, []);
 });
+
+test('Zweiter Zug: der Aufstiegstext nennt das Briarholt-Ende; Tafeln der Himmelsstadt glitzern (Prüfberichte HR/HS)', () => {
+  const hoch = inter('cw_kronenarchiv', 'k6_zug_hoch');
+  for (const f of ['bha_end_winter', 'bha_end_verwahrt', 'bha_end_schmerzlos', 'bha_end_wahl']) {
+    const s = new GameState(content);
+    s.flags.add(f);
+    const v = hoch.texte.find((x) => s.meets(x));
+    assert.ok(v && v.text.endsWith(hoch.text) && v.text !== hoch.text, f);
+  }
+  for (const map of ['hs_himmelsstadt', HIMMEL2]) {
+    const tafeln = content.maps[map].interactables.filter((i) => /^hs2?_tafel_/.test(i.id));
+    assert.equal(tafeln.length, 3, map);
+    assert.ok(tafeln.every((t) => t.marker === true), map);
+  }
+});

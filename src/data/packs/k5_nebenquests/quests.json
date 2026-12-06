@@ -3,7 +3,7 @@
   "title": "Der Koffer ohne Einweisung",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 20 Minuten.",
+  "summary": "Felix hat einen Gepäckschein für einen Gast, der in keinem Klinikbuch steht. Vergleiche den doppelten Schein mit der Antwort aus dem Wärmesaal und entscheide, ob der Gast seinen Koffer zurück will. Richtwert: 20 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -79,7 +79,7 @@
   "title": "Eine Adresse ohne fremden Namen",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 30 Minuten.",
+  "summary": "Beatrice schreibt jede Woche dieselbe Karte, ohne zu wissen, welches Kind sie lesen soll. Finde über den Abdruck unter der Schreibunterlage und das Postfach am Mühlenhof eine Adresse, ohne fremde Namen preiszugeben. Richtwert: 30 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -155,7 +155,7 @@
   "title": "Die Rückseite der Beete",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 40 Minuten.",
+  "summary": "In Adelines geschlossenen Beeten verraten die Schilder, wem welcher Steckling gehört, und die Inspektion kommt. Vergleiche die Schilder am freien Beet mit dem Auftrag der Inspektionsstelle und entscheide: verbergen oder melden. Richtwert: 40 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -231,7 +231,7 @@
   "title": "Armenwärme im Nebenrohr",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 20 Minuten.",
+  "summary": "Malkin hat für eine heimliche Abzweigung der Armenwärme Geld genommen. Lege seinen getrennten Wartungsplan neben die Quittungen der Wärmestube und mach daraus einen Plan, den man nachprüfen kann. Richtwert: 20 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -307,7 +307,7 @@
   "title": "Ein Heft in Reichweite",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 30 Minuten.",
+  "summary": "Die Klinik sucht Ennas Namensheft. Prüfe das Deckblatt ohne Abschrift und den Vordruck zur Einsicht und entscheide, ob Öffentlichkeit die Menschen darin schützt oder nur eine bequemere Liste liefert. Richtwert: 30 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -383,7 +383,7 @@
   "title": "Der Preis einer leeren Kiste",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 40 Minuten.",
+  "summary": "Unter den Nägeln von Crowthers doppelt berechneter Leihkiste stecken ältere Frachtmarken. Vergleiche das alte Siegel mit dem Gegenbuch der Leihkisten und sichere seinen Ausstieg, ohne seine Vergangenheit umzudatieren. Richtwert: 40 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -459,7 +459,7 @@
   "title": "Zwei Kanten, zwei Zeiten",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 20 Minuten.",
+  "summary": "Dipples ältere Wurzelblätter tragen ein Datum, das die Verwaltung zu seiner Rente führt. Vergleiche die Blattstudie mit Lichtwechsel mit Rentenumschlag und Zeichenliste und entscheide, was gelesen wird. Richtwert: 20 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -535,7 +535,7 @@
   "title": "Der gute Schlüssel",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 30 Minuten.",
+  "summary": "Frost fehlt der gute Schraubenschlüssel seines Bruders, um die Türrolle zu befestigen. Er erkennt ihn an der Kerbe. Finde ihn über die ausgemusterte Türrolle und die Reparaturnotiz. Richtwert: 30 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -611,7 +611,7 @@
   "title": "Die ungeschriebene Zeile",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 40 Minuten.",
+  "summary": "Die Kurkapelle spielt jeden Abend dasselbe Stück, und die Gäste summen eine Zeile dazu, die nicht in den Noten steht. Prüfe die Partitur mit der unberührten Pause und den Zettel aus der Teeküche: Übertönt die Kapelle jemanden? Richtwert: 40 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -687,7 +687,7 @@
   "title": "Ein Paket ohne Vorladung",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 20 Minuten.",
+  "summary": "Ein trockenes Paket aus Calderwick wartet bei Frost darauf, dass du es öffnest. Prüfe den Zustellnachweis und das Inventar unter dem Deckel, bevor du entscheidest, welchen Brief du lesen darfst. Richtwert: 20 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -763,7 +763,7 @@
   "title": "Keine Unterschrift für die Werbung",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 30 Minuten.",
+  "summary": "Die Klinik will Elsbeths wiedergefundenen Namen für ihre Werbung. Prüfe mit Mara Sill den Werbeabzug und die Grenze des Vergleichs: Stammt er aus Elsbeths freiwilligem Brief oder aus Maras eigener Erfahrung? Richtwert: 30 Minuten.",
   "reward": {
    "gives_money": 0
   },
@@ -839,7 +839,7 @@
   "title": "Vier Türen vor dem Winter",
   "kind": "side",
   "case": "kapitel5",
-  "summary": "Prüfe zwei unabhängige Befunde und bestätige eine Folge. Richtwert: 40 Minuten.",
+  "summary": "Frost hat vier Haushaltskarten und eine Reserve, die nur auf dem Papier stimmt. Geh an die vier Türen, prüf Zusatzbedarf und Ersatzwege, ohne dass ein Haushalt für deine Messung frieren muss. Richtwert: 40 Minuten.",
   "reward": {
    "gives_money": 0
   },

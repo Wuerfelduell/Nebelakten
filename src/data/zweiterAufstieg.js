@@ -262,6 +262,13 @@ const ZUG2_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Ein Schaf
 export const LEITUNG_KALT = 'k5s_leitung_kalt';
 export const ZUG2_WARM_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Der Schaffner ohne Gesicht steht daneben und hat die Hand an einem Rohr, das neben dem Gleis in die Wolken steigt. Es ist warm wie ein Körper.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Aber nicht heute. Solange unten noch geliefert wird, hält oben keiner die Tür auf.“\n\nEr hält dir trotzdem einen leeren Bürgschein hin. „Fünf Gefallene müssen für dich unterschreiben. Und dieses Rohr muss kalt sein. Dann prüfe ich dein Gewicht.“';
 const TUER_TEXT = 'Der Schaffner ohne Gesicht nimmt den Bürgschein entgegen. Fünf Namen, fünf Handschriften. Er nickt und tritt vor die Tür des Waggons.\n\n„Die Bürgen sind gut. Jetzt dein Gewicht.“';
+// Prüfbericht HR: je Briarholt-Ende eine Zeile vor dem gemeinsamen Aufstiegstext
+const HOCH_ABSCHIED = [
+  ['bha_end_winter', 'Irgendwo unter den Wolken liegt Briarholt in seinem ersten ehrlichen Winter.'],
+  ['bha_end_verwahrt', 'Irgendwo unter den Wolken stehen Briarholts versiegelte Bestände. Du trägst nur die Abschrift mit hinauf.'],
+  ['bha_end_schmerzlos', 'Irgendwo unter den Wolken nimmt die Klinik in Briarholt weiter Gäste auf, und keiner von ihnen spürt etwas.'],
+  ['bha_end_wahl', 'Irgendwo unter den Wolken entscheidet in Briarholt jeder selbst über seine fehlenden Tage.'],
+];
 const HOCH_TEXT = 'Du steigst ein. Diesmal kippt der Boden nicht weg, er hebt sich. Der Zug fährt durch Rauch, durch Wolken, durch das Licht, das dich beim ersten Mal verbrannt hat. Es brennt noch immer. Aber du bleibst.\n\nDeine Narbe glüht die ganze Fahrt lang.';
 
 function zugAmArchiv(content) {
@@ -276,7 +283,7 @@ function zugAmArchiv(content) {
     text: TUER_TEXT, effects: { start_quests: [K6_QUEST], combat: SCHAFFNER2 } });
   const t2 = freieKachel(archiv, { near: t1, seed: 'k6_zug' });
   archiv.interactables.push({ id: 'k6_zug_hoch', kind: 'read', tile: t2, prompt: 'Mit dem zweiten Zug hinauf', title: 'Der zweite Zug', marker: true,
-    visible_if: { requires_flags: ['k4_arrived'], requires_alle_flag: SCHAFFNER2 }, text: HOCH_TEXT, effects: { start_quests: [K6_QUEST], sets_flags: ['k6_oben'], travel: { map: HIMMEL2, spawn: 'default' } } });
+    visible_if: { requires_flags: ['k4_arrived'], requires_alle_flag: SCHAFFNER2 }, text: HOCH_TEXT, texte: HOCH_ABSCHIED.map(([f, zeile]) => ({ requires_flags: [f], text: `${zeile}\n\n${HOCH_TEXT}` })), effects: { start_quests: [K6_QUEST], sets_flags: ['k6_oben'], travel: { map: HIMMEL2, spawn: 'default' } } });
 }
 
 /** Starling im Fallbuch: Vera trägt ihn ein zweites Mal ein. */
