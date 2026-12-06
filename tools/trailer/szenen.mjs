@@ -39,6 +39,13 @@ async function karte(nebel, szene) {
     // Die Auftragsmarken werden innerhalb des Canvas gezeichnet.
     const ortsschilder = welt.interactables.flatMap(ort => ort.parts ?? []).filter(teil => teil.type === 'Text');
     welt.cameras.main.ignore([welt.goalArrow, welt.goalMark, ...ortsschilder].filter(Boolean));
+    // Gegnernamen und Sprechblasen der Passanten sind Spieltext auf dem Canvas. Sie überlappen sich
+    // und bleiben im englischen Schnitt deutsch, also kommen sie nicht ins Bild, auch wenn sie später entstehen.
+    const mitText = o => o.type === 'Text' || (o.type === 'Container' && o.list.some(mitText));
+    const ausblenden = o => { if (mitText(o)) welt.cameras.main.ignore(o); };
+    welt.children.list.forEach(ausblenden);
+    welt.sys.events.on('addedtoscene', ausblenden);
+    welt.sys.events.once('shutdown', () => welt.sys.events.off('addedtoscene', ausblenden));
   }, { map, tile, wetter, nacht, koop, pfad, kapitel, halbtag: DAY_NIGHT_SECONDS });
 }
 
@@ -165,10 +172,11 @@ export const szenen = [
     },
     async ablauf(_, page) {
       await page.waitForTimeout(2100);
-      await page.getByRole('button', { name: /letzte Nacht bemerkt/ }).click();
+      await page.getByRole('button', { name: /letzte Nacht bemerkt|notice last night/ }).click();
     },
   }),
-  szene('wexmoor', 'Regen über der versunkenen Altstadt', 'wx_altstadt', [13, 8], 5, { wetter: 'regen', kapitel: 2 }),
+  // Die Altstadt ging im Regen in Bodenrauschen unter, die Oberstadt bleibt lesbar (Prüfung 06.12.).
+  szene('wexmoor', 'Regen über der Oberstadt von Wexmoor', 'wx_oberstadt', [3, 7], 5, { wetter: 'regen', kapitel: 2 }),
   szene('chorfanatiker', 'Überfall im Lagerhaus', 'warehouse', [4, 6], 8, kampf('choir_zealots')),
   szene('koop', 'Zwei Ermittler am Kanal', 'ashgrove', [16, 15], 5, {
     koop: true, ablauf: (_, page) => laufen(page, 2600, ['d', 'ArrowRight']),
