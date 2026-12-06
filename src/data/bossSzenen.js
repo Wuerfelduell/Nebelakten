@@ -14,12 +14,12 @@
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { bg: 'bg_sternwarte', art: 'auftritt' },
   'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true, nah: true },
-  'k2_brandt/auftritt': { bg: 'bg_leuchtturm_oben', art: 'verwandlung', schleife: true },
-  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
-  'k3_starling/verwandlung': { bg: 'bg_ds_endbahnhof', art: 'verwandlung', schleife: true },
+  'k2_brandt/auftritt': { bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
+  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k3_starling/verwandlung': { bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
   'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
-  'k6_starling/auftritt': { bg: 'bg_hs_thron', art: 'verwandlung', schleife: true },
-  'k6_starling/niederlage': { bg: 'bg_hs_thron', art: 'niederlage', schleife: true }, // Nahaufnahme zu grob, weggelassen
+  'k6_starling/auftritt': { bg: 'bg_hs_thron', art: 'verwandlung' },
+  'k6_starling/niederlage': { bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
 };
 
 /**
@@ -75,12 +75,10 @@ export function bossSzeneAblauf(key) {
   const halten = { auftritt: [420, 420, 420, 480, 520, 900], verwandlung: [520, 480, 460, 460, 520, 700], niederlage: [520, 520, 520, 520, 600, 900] }[def.art];
   const frames = [];
   let t = 250; // kurz nur der Hintergrund, dann tritt die Figur ein
-  // Seb 06.12.: etwas länger halten (×1,35) und am Ende länger schleifen, statt neue Bilder zu machen
-  for (const h of halten.map((x) => Math.round(x * 1.35))) { frames.push({ t, h }); t += h; }
-  // Zwei-Bild-Schleife (Endpose atmet/schwebt): 05/06 im Wechsel, 5 Durchgänge
-  const RUNDEN = 5, TAKT = 440;
-  const schleife = def.schleife ? Array.from({ length: RUNDEN }, (_, i) => [{ n: 4, t: t + i * TAKT }, { n: 5, t: t + i * TAKT + TAKT / 2 }]).flat() : [];
-  if (def.schleife) t += RUNDEN * TAKT;
+  for (const h of halten) { frames.push({ t, h }); t += h; }
+  // Zwei-Bild-Schleife (fertige Gestalt schwebt): 05/06 im Wechsel
+  const schleife = def.schleife ? [0, 1, 2].flatMap((i) => [{ n: 4, t: t + i * 360 }, { n: 5, t: t + i * 360 + 180 }]) : [];
+  if (def.schleife) t += 3 * 360;
   const fx = [{ i: 0, an: frames[1].t, aus: frames[4].t }, { i: 1, an: frames[3].t, aus: t }];
   const nah = def.nah ? { t, dauer: 1400 } : null;
   const ende = nah ? t + nah.dauer : t + 200;
