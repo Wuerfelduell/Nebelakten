@@ -120,7 +120,7 @@ export const HOCH = {
     2: { name: 'Die Welt ohne Gesicht', welt: { titel: 'Welt ohne Gesicht', farbe: 0x5a4a5a, alpha: 0.12, wanted: 2, text: 'Niemand erkennt mehr ganz sicher den anderen. Die Wachen misstrauen jedem Gesicht und greifen härter durch.', gerede: 'Meine eigene Schwester stand vor der Tür, und ich war mir nicht sicher, ob sie es ist. Die Wache kontrolliert jetzt jeden.' },
       steps: [W('Allen Gesichtern die Sicherheit nehmen'),
         K(16, 'wild', { spare: true, noDodge: true }, 'Sechzehn Gegner unter 15 % Leben verschonen statt töten, ohne Ausweichen'),
-        Z(90, ['form'], [], '90 Sekunden am Stück in deiner mythischen Gestalt'),
+        Z(90, ['form'], [], 'Insgesamt 90 Sekunden in deiner mythischen Gestalt'),
         G('grenz', { noParry: true }, 'Den Grenzwächter besiegen, ohne Parade')] },
     1: { name: 'Niemand', steps: [
       Z(1200, ['danger', 'noArtifacts'], ['combat'], '1200 Sekunden in Monstergebieten ohne Artefakt und ohne Kampf'),
@@ -338,7 +338,7 @@ function ortMapDef(pid, o, enc) {
   const interactables = [
     { id: `o3_${pid}_ausgang`, kind: 'ort3_exit', tile: [1, 15], prompt: 'Den Sitz verlassen', marker: true, label: '← Zurück' },
     { id: `o3_${pid}_bote`, kind: 'read', tile: [4, 13], prompt: `Mitglied ${o.gen}`, title: `Ein Mitglied ${o.gen}`, marker: true,
-      text: `„Die Kernzutat für die dritte Sequenz gibt es nirgends sonst, nicht auf den Treffen, nicht bei den Händlern. Nur hier, beim Oberhaupt. Tritt bei, besteh die fünf Ränge und stell dich ${o.chefF[1]}. Töte das Oberhaupt oder werde selbst eins, für den Kern ist es fast dasselbe. Die Formel musst du dir woanders suchen: selten auf den Zirkeln, noch seltener bei Monstern.“` },
+      text: `„Die Kernzutat für die dritte Sequenz gibt es sicher nur hier, beim Oberhaupt. Nicht auf den Treffen, nicht bei den Händlern. Draußen schleppt sie höchstens mal ein Monster mit sich herum, darauf würde ich nicht warten. Tritt bei, besteh die fünf Ränge und stell dich ${o.chefF[1]}. Töte das Oberhaupt oder werde selbst eins, für den Kern ist es fast dasselbe. Die Formel musst du dir woanders suchen: selten auf den Zirkeln, noch seltener bei Monstern.“` },
     // Beitreten: eigener Pfad, oder ab Sequenz 4 der Nachbarpfad (Pfadwechsel #413)
     ...[[pid, 9], ...(nb ? [[nb, 4]] : [])].map(([req, max], i) => ({ id: `o3_${pid}_beitritt${i ? '_nachbar' : ''}`, kind: 'read', tile: [4, 15], prompt: `${gross(mitArtikel(o.gilde, 'dat'))} beitreten`, title: o.gilde, marker: true,
       text: `${o.text}\n\nDu legst die Hand auf das Zeichen der Gilde. Ab jetzt gehörst du ${praep('zu', o.gilde)}. Die fünf Ränge stehen dir offen, und am Ende wartet ${o.chefF[0]}.${i ? ' Dein Nachbarpfad öffnet dir diese Tür.' : ''}`,
@@ -370,6 +370,9 @@ function ortMapDef(pid, o, enc) {
 }
 
 /** Nach applySeq4: Rituale 3 bis 1 umbauen, Orte anlegen, Weltwandel-Gerede, Kittering ohne Formeln 3 bis 1. */
+/** Text eines Ersatzfachs, dessen Kern-3-Ausgabe die Gildenregel entfernt hat (Seb 2026-11-12, Befund HV 06.12.). */
+export const KERN3_LEER = 'Das Fach ist leer. Am Boden klebt ein frisches Gildensiegel: Die Kernzutat der dritten Sequenz holen sich die Gilden in Calderwick zurück. Sicher bekommst du sie nur beim Oberhaupt der Gilde deines Pfades. Calderwicks Monster schleppen sie nur ganz selten mit sich herum.';
+
 export function applySeqHoch(content) {
   const pathways = {};
   for (const [pid, p] of Object.entries(content.pathways)) {
@@ -437,7 +440,13 @@ export function applySeqHoch(content) {
   for (const d of Object.values(content.dialogues)) {
     const gives3 = new Set(Object.entries(d.nodes ?? {}).filter(([, n]) => Object.keys(n.gives_items ?? {}).some((id) => kern3.test(id))).map(([id]) => id));
     if (!gives3.size) continue;
-    for (const n of Object.values(d.nodes)) if (n.choices) n.choices = n.choices.filter((c) => !gives3.has(c.next));
+    for (const n of Object.values(d.nodes)) {
+      if (!n.choices) continue;
+      const vorher = n.choices.length;
+      n.choices = n.choices.filter((c) => !gives3.has(c.next));
+      // HV 06.12.: Ein Ersatzfach, das nur noch „Schließen“ anbietet, sagt ehrlich, dass es leer ist (Alte Setzerei, Vorhauer-Fach, Glasgärtner)
+      if (n.choices.length < vorher && !n.choices.some((c) => c.next)) n.text = KERN3_LEER;
+    }
   }
   // dasselbe für die Koop-Ansprüche (Paket BG): Bosse zahlen keine Kernzutat 3 mehr aus
   if (content.claimSources) {

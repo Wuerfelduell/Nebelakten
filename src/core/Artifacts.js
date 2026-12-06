@@ -156,7 +156,7 @@ export const artifactMethods = {
     const base = this.artifactRules().pickup_unruhe ?? 10;
     const u = !this.artifactHalbgott() ? base : n <= SEQ4_ART.free ? 0 : n <= SEQ4_ART.light ? Math.ceil(base / 2) : base;
     if (u) this.setUnruhe(this.unruhe + u);
-    this.updateMaxHp();
+    this.updateMaxHp({ heilt: false }); // wie Kleidung: mehr Höchstleben, aber keine Heilung (sonst heilt Hin- und Hergeben)
     this.emit('artifact', { id, active: true });
     const max = this.artifactMaxActive();
     this.emit('notice', `${this.item(id).name} wirkt jetzt, solange du es bei dir hast${u ? ` (+${u} Unruhe)` : ''}.${n > max ? ` ${n} Artefakte auf einmal: Sie zerren heftig aneinander.` : ''}`);

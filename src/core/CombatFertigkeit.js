@@ -141,7 +141,7 @@ export class CombatFertigkeit {
 
   /** Schutz aufstocken, gedeckelt auf SHIELD_CAP_PCT des Höchstlebens des Geschützten (n; ohne n der Handelnde). */
   addShield(current, amount, n = null) {
-    const maxHp = n == null ? this.state.maxHp : this.state.withPlayer(n, () => this.state.maxHp, { quiet: true });
+    const maxHp = n == null ? this.state.maxHp : this.asPlayer(n, () => this.state.maxHp); // Prüfbericht HX: auch aus dem Zug von Spieler 2 heraus der Geschützte
     const cap = Math.max(amount, Math.round(maxHp * SHIELD_CAP_PCT));
     return Math.max(current, Math.min(cap, current + amount));
   }
@@ -155,7 +155,7 @@ export class CombatFertigkeit {
   /** Moor ab Seq 5: Spieler `n` hat gerade als Moor-Wirker gehandelt? */
   moorHigh(n = this.actor) {
     if (this.enc.practice) return false;
-    const p = this.state.withPlayer(n, () => this.state.pathway, { quiet: true });
+    const p = this.asPlayer(n, () => this.state.pathway);
     return p?.id === MOOR_DIGEST.path && p.seq <= MOOR_DIGEST.fromSeq;
   }
 
@@ -167,7 +167,7 @@ export class CombatFertigkeit {
   /** Feste Pfadhandlungen von Spieler n ab Seq 4 (PATH_ACTION_DIGEST), oder null. */
   pathActs(n = this.actor) {
     if (this.enc.practice || !n) return null;
-    return pathActions(this.state.withPlayer(n, () => this.state.pathway, { quiet: true }));
+    return pathActions(this.asPlayer(n, () => this.state.pathway)); // Prüfbericht HX: withPlayer(1) tauscht im Kontext von 2 nicht zurück
   }
 
   /** Feste Pfadhandlung `kind` für Spieler n verdauen, je Kampf gedeckelt. Gibt den Zuwachs zurück (0, wenn nicht sein Pfad). */
@@ -178,7 +178,7 @@ export class CombatFertigkeit {
     const key = `${n}:${kind}`;
     if ((this.pathDigestCount[key] ?? 0) >= a.cap) return 0;
     this.pathDigestCount[key] = (this.pathDigestCount[key] ?? 0) + 1;
-    return this.state.withPlayer(n, () => this.state.addDigestion(a.pct, kind)) ?? 0;
+    return this.asPlayer(n, () => this.state.addDigestion(a.pct, kind)) ?? 0;
   }
 
   /** Verdaut der Schutz von Spieler n beim Abfangen (Moor, Waage)? */
@@ -350,7 +350,7 @@ export class CombatFertigkeit {
       }
     }
     if (sk.drain && total) { effects.push(`+${this.state.heal(Math.round(total * sk.drain))} Leben`); acts.add('echo_entzug'); }
-    if (sk.shield) { this.shield = this.addShield(this.shield, this.skillShield(sk.shield)); if (this.shieldDigests()) this.fighter().shieldFrom = this.actor; effects.push(`Schutz ${this.shield}`); }
+    if (sk.shield) { const leer = this.shield <= 0; this.shield = this.addShield(this.shield, this.skillShield(sk.shield)); if (this.shieldDigests()) this.fighter().shieldFrom = this.actor; else if (leer) this.fighter().shieldFrom = null; effects.push(`Schutz ${this.shield}`); }
     if (sk.evade) { this.evading = true; effects.push('nächster Angriff geht ins Leere'); }
     // Zweite Pfadfertigkeiten: Tempo, Nerven, Deckung für alle
     if (sk.ap_gain) { this.gainAp(sk.ap_gain); effects.push(`+${sk.ap_gain} Konzentration`); }
@@ -360,7 +360,7 @@ export class CombatFertigkeit {
     if (sk.shield_all) {
       const amount = this.skillShield(sk.shield_all);
       const moor = this.shieldDigests();
-      for (const n of this.standing()) { this.fighters[n].shield = this.addShield(this.fighters[n].shield, amount, n); if (moor) this.fighters[n].shieldFrom = this.actor; }
+      for (const n of this.standing()) { const leer = this.fighters[n].shield <= 0; this.fighters[n].shield = this.addShield(this.fighters[n].shield, amount, n); if (moor) this.fighters[n].shieldFrom = this.actor; else if (leer) this.fighters[n].shieldFrom = null; }
       effects.push(`Schutz ${amount} für ${this.standing().length > 1 ? 'alle' : 'dich'}`);
     }
     if (sk.heal_all) {

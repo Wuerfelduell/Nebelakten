@@ -233,7 +233,7 @@ export class Combat {
       if (atk.action) return { kind: 'act', action: atk.action, name: atk.name, value: atk.value ?? 0, pfad: !!atk.pfad };
       return {
         kind: 'attack', name: atk.name, hits: atk.hits?.length ?? 1, damage: Math.max(1, Math.round(atk.damage * this.enemyDmgFactor(false))),
-        unparryable: this.unparryable.has(atk.name) && !this.readNext, slowed: !!this.slowed, enraged: this.enraged(), bleed: atk.bleed ?? null, nerves: atk.nerves ?? 0, pfad: !!atk.pfad,
+        unparryable: this.unparryable.has(atk.name) && !this.readNext, nur_parade: !!atk.nur_parade, slowed: !!this.slowed, enraged: this.enraged(), bleed: atk.bleed ?? null, nerves: atk.nerves ?? 0, pfad: !!atk.pfad,
         sweep: atk.sweep === true && this.duo && this.standing().length > 1,
       };
     });

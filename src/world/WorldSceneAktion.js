@@ -372,12 +372,14 @@ export class WorldSceneAktion {
     this.ui.openDialogue({ ...npc, id: d.npc, name, dialogue: d.dialogue, start: d.node });
   }
 
-  startCombat(id, after = null, { roamer = null, noLoot = false, pack = [] } = {}) {
+  startCombat(id, after = null, { roamer = null, noLoot = false, pack = [], durch = 1 } = {}) {
+    // Prüfbericht HW: Sofortsieg durch die Gestalt prüft den Spieler, der den Gegner berührt hat (durch, gemeinsame Karte zu zweit)
+    const ehrfurcht = () => (durch === 2 && this.state.withPlayer ? this.state.withPlayer(2, () => this.state.awes?.(id), { quiet: true }) : this.state.awes?.(id));
     if (this.leaving || this.kampfStartet || this.scene.isActive(this.combatKey)) return;
     // Story-Einstieg: Kommt es zum ersten echten Kampf, bevor Holt da war, kommt erst Holt (core/Lehrstunde.js)
     if (!roamer && trainingVorKampf(this.state, id)) { this.state.pendingCombat = null; this.checkTraining({ kampf: true }); return; }
     // Kampfbilder kommen nach dem Start im Hintergrund (world/Nachladen.js); fehlt noch etwas, kurz warten statt Platzhalter
-    if (!kampfbilderDa() && !this.state.awes?.(id)) { this.kampfbilderAbwarten(() => this.startCombat(id, after, { roamer, noLoot, pack })); return; }
+    if (!kampfbilderDa() && !ehrfurcht()) { this.kampfbilderAbwarten(() => this.startCombat(id, after, { roamer, noLoot, pack, durch })); return; }
     // Boss-Zwischenszene vor dem Kampf (data/bossSzenen.js): einmal je Spielstand, danach startet der Kampf wie gewohnt
     const bsVor = BOSS_SZENEN_KAEMPFE[id]?.vor;
     if (bsVor && this.ui?.bossSzene && !this.split && !this.state.flags.has(bossSzeneFlag(bsVor))) {
@@ -400,7 +402,7 @@ export class WorldSceneAktion {
     if (!this.state.pendingCombat) this.state.combatBy = this.state.acting;
     this.state.pendingCombat = null;
     // Mythische Gestalt (ab Sequenz 4): Nicht-Beyonder und schwächere Wesen brechen beim Anblick zusammen, kein Kampf
-    if (this.state.awes?.(id)) {
+    if (ehrfurcht()) {
       const c = new Combat(this.state, id);
       c.outcome = 'won';
       const result = c.finish({ deferLoot: !!roamer, noLoot });

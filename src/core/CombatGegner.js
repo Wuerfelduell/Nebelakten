@@ -308,6 +308,8 @@ export class CombatGegner {
     let note = null;
     if (this.rules?.noDodge && result === 'dodge') { result = 'miss'; note = 'forbidden'; this.state.sfx?.('s4ei_ausweichen_verboten'); }
     if (this.rules?.noParry && result === 'parry') { result = 'miss'; note = 'forbidden'; }
+    // Feld `nur_parade` (Starlings Ernte in Dunscar): Lichtfäden folgen dir, Ausweichen (auch per Fertigkeit) hilft nicht, nur Parieren
+    if (attack.nur_parade && result === 'dodge') { result = 'miss'; note = 'nur_parade'; }
     if (this.rules?.uhr) {
       const clean = result === 'dodge' && given === 'dodge' && perfect;
       this.state.sfx?.(clean ? 's4uh_perfekt' : 's4uh_fehler');
@@ -347,6 +349,7 @@ export class CombatGegner {
     incoming -= absorbed;
     // Moor ab Seq 5: abgefangener Schaden verdaut den Trank dessen, der den Schutz gewirkt hat
     if (absorbed > 0 && this.fighters[n].shieldFrom) { this.pathAct('moor_shield', this.fighters[n].shieldFrom); this.pathAct('waage_schutz', this.fighters[n].shieldFrom); }
+    if (this.shield <= 0) this.fighters[n].shieldFrom = null; // Prüfbericht HX: verbrauchter Schutz gehört keinem Wirker mehr
     if (this.tierSchutz === n && incoming > 0) { incoming = Math.max(1, Math.floor(incoming * 0.5)); this.tierSchutz = null; } // Codex DF: Hund
     if (this.lehre) incoming = Math.min(incoming, Math.max(0, this.state.hp - 1)); // Training: niemand geht zu Boden
     const damage = this.state.damage(incoming);
