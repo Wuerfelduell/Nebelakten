@@ -303,3 +303,21 @@ test('Gespräch: keine Vorauswahl, Tastatur wählt nur per Ziffer, Gamepad zeigt
   navigateMenu(g, { prev: true });
   assert.equal(g.padSelEl, d);
 });
+
+test('Einführung und Zwischenszene: Vorauswahl ist „Weiter“, nicht der erste Knopf „Überspringen“ (Neue-Spieler-Prüfung 06.12.)', () => {
+  const now = { lx: 0, ly: 0, rx: 0, ry: 0 };
+  const faelle = {
+    introtour: () => [control('it-skip'), control('it-next', { classes: ['next', 'primary'] })],
+    zwischenszene: () => [control('skip'), control('weiter')],
+    abspann: () => [control('skip'), control('weiter', { classes: ['primary'] })],
+  };
+  for (const [modal, knoepfe] of Object.entries(faelle)) {
+    const [skip, weiter] = knoepfe();
+    const h = windowUi([skip, weiter], modal);
+    restoreMenuFocus(h, null); // wie Ui.open
+    assert.equal(h.padSelEl, weiter, modal);
+    menuPadStep(h, now, { a: true }, 0);
+    assert.equal(skip.clicks, 0, `${modal}: nicht übersprungen`);
+    assert.equal(weiter.clicks, 1, `${modal}: weiter`);
+  }
+});

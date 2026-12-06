@@ -123,7 +123,10 @@ export function restoreMenuFocus(h, token) {
   const list = menuControls(h);
   const same = token?.modal === h.modal && token?.tab === h.tab;
   const el = same && list.find((b) => b.tagName === token.tag && JSON.stringify(Object.entries(b.dataset ?? {}).sort(([a], [b]) => a.localeCompare(b))) === token.data);
-  const primary = ['message', 'ending', 'abspann', 'zwischenszene'].includes(h.modal) && list.find((b) => b.classList.contains('primary'));
+  // Neue-Spieler-Prüfung 06.12.: Einführung und Zwischenszene stehen auf „Weiter“, nicht auf dem ersten Knopf „Überspringen“
+  // (bisher übersprang der erste Druck auf A die ganze Einführung; am Knopf „Weiter“ steht A)
+  const primary = ['message', 'ending', 'abspann', 'zwischenszene', 'introtour'].includes(h.modal)
+    && list.find((b) => b.classList.contains('primary') || b.dataset?.act === 'weiter');
   focusControl(h, el || primary || list[0]);
 }
 

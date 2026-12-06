@@ -71,7 +71,9 @@ export class UiHud {
     if (weg) return `${zielName(this.state.content, t.map, t.id, t.name)} · ${weg}`;
     const where = t.map === this.state.map ? 'hier' : (this.state.content.maps[t.district]?.name ?? t.mapName);
     // Playtest 03.12. (Waisenhaus): verborgene Spur als Ziel, ohne Geistsicht stand man auf leerem Boden
-    const verborgen = t.id && !t.vague && (this.state.content.maps[t.map]?.interactables ?? []).some((d) => d.id === t.id && d.hidden);
+    // Neue-Spieler-Prüfung 06.12. (Bot Fall 3, Zellengitter): Auch beim ungefähren „Genauer umsehen“ sagen, dass es nur die
+    // Geistsicht zeigt. Der Fleck bleibt geheim (Seb 2026-11-10: Gebiet ja, Fleck nein), nur das Werkzeug wird genannt.
+    const verborgen = t.vague ? !!t.exact?.hidden : t.id && (this.state.content.maps[t.map]?.interactables ?? []).some((d) => d.id === t.id && d.hidden);
     const text = `${t.name}${verborgen && !this.state.seesHidden() ? ' (Geistsicht, Q)' : ''} · ${t.map === t.district || t.map === this.state.map ? where : `${t.mapName}, ${where}`}`;
     return t.locked ? `${text} (gesperrt, ${t.locked.how})` : text;
   }

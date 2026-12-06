@@ -403,7 +403,7 @@ export class UiNotizbuchReiter {
   /** Seb 2026-11-26: Was fehlt für die nächsten Sequenzen und wo gibt es das; dazu Wegbeschreibungen in Calderwick. */
   aufstiegHtml({ orte = true } = {}) {
     const s = this.state;
-    if (!s.flags?.has?.('k4_arrived') && !(s.pathway?.seq <= 4)) return '';
+    if (!s.pathway) return ''; // Neue-Spieler-Prüfung 06.12.: auch in Kapitel 1–3, der Wegweiser zeigt bei „Werde stärker“ hierher
     const blocks = aufstiegHinweise(s).map((b) => `<div class="aufstieg"><strong>${esc(b.titel)}</strong><ul class="steps">${b.zeilen.map((z) => `<li class="${z.ok ? 'done' : ''}">${z.ok ? '✓' : '○'} ${esc(z.text)}${z.wo ? `<br><span class="muted">→ ${esc(z.wo)}</span>` : ''}</li>`).join('')}</ul></div>`).join('');
     const o = orte && s.flags?.has?.('k4_arrived') ? wichtigeOrte(s) : [];
     const ol = o.length ? `<h4>Wichtige Orte in Calderwick</h4><ul class="steps">${o.map((x) => `<li><strong>${esc(x.name)}</strong><br><span class="muted">${esc(x.wo)}</span></li>`).join('')}</ul>` : '';
