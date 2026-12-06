@@ -165,19 +165,6 @@ export class CombatScene extends Phaser.Scene {
         // Bei kleinem Gastvideo muss der Zeiger mindestens einen Sendepixel belegen.
         const breite = onlineP2 && this.istSpielerZwei(this.combat.actor) ? 4 : 2;
         g.fillStyle(0xffffff, 1).fillRect(x + pos * w - breite / 2, y - 4, breite, h + 8);
-        if (b.gast && !b.goldUeberschritten) {
-          const rest = b.start + z.center * b.dur - t;
-          const seitBild = t - (b.letzteZeichnung ?? t);
-          if (rest <= 0) {
-            b.goldUeberschritten = true;
-            this.game?.events?.emit('gast-goldbild');
-          } else if (!b.goldAnlauf && rest <= Math.min(z.perfect * b.dur, seitBild / 2)) {
-            // Bei langsamer Hostzeichnung kann dieses letzte echte Bild vor der Mitte näher liegen.
-            b.goldAnlauf = true;
-            this.game?.events?.emit('gast-goldbild');
-          }
-          b.letzteZeichnung = t;
-        }
         if (t >= this.aktuelleFrist(b)) this.gradeBar('miss');
       }
     }
