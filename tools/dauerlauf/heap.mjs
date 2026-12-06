@@ -30,7 +30,7 @@ export async function snapshot(cdp, pfad) {
 
 // V8 schreibt Kopf, Knoten, Kanten und zuletzt die Zeichenkettentabelle. Die
 // Zahlenfelder landen ohne JSON-Zwischenkopie direkt in typisierten Arrays.
-async function lesen(pfad, mitKanten) {
+export async function leseHeapSnapshot(pfad, mitKanten = true) {
   let phase = 'kopf', rest = '', meta, knoten, kanten;
   let kantenzahl, position = 0, zahl = -1;
   const namen = [];
@@ -161,8 +161,8 @@ function haltepfade({ meta, knoten, kanten, namen }, typen, wachstum, alteIds) {
 
 export async function heapVergleichen(frueh, spaet) {
   const alteIds = new Set();
-  const { gruppen: vorher } = gruppieren(await lesen(frueh, false), alteIds);
-  const nachher = await lesen(spaet, true);
+  const { gruppen: vorher } = gruppieren(await leseHeapSnapshot(frueh, false), alteIds);
+  const nachher = await leseHeapSnapshot(spaet);
   const { gruppen, typen } = gruppieren(nachher);
   const wachstum = [...gruppen.values()].map(({ typ, anzahl, bytes }) => ({
     typ, anzahl, bytes, mehr: anzahl - (vorher.get(typ)?.anzahl ?? 0), byteDelta: bytes - (vorher.get(typ)?.bytes ?? 0),
