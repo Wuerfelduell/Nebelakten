@@ -160,6 +160,16 @@ export class CombatScene extends Phaser.Scene {
       g.fillStyle(0xffd890, 1).fillRect(x + (z.center - z.perfect) * w, y, z.perfect * 2 * w, h);
       if (z.meister) g.fillStyle(0xd8402a, 1).fillRect(x + (z.center - z.meister) * w, y, Math.max(2, z.meister * 2 * w), h); // Meistertreffer: roter Kern
       if (farbhilfe()) this.drawQteCvd(g, z);
+      if (onlineP2 && this.istSpielerZwei(this.combat.actor) && this.registry.get('ui')?.netHost?.bildprofil?.taktbild && !b.zentrumGezeichnet && !b.done) {
+        const seitZentrum = t - (b.start + b.dur * z.center);
+        if (seitZentrum >= 0) {
+          b.zentrumGezeichnet = true;
+          if (seitZentrum < 90) {
+            b.start += seitZentrum;
+            b.ende += seitZentrum;
+          }
+        }
+      }
       const pos = b.done ? null : this.qtePos(t);
       if (pos !== null && t >= b.start) {
         // Bei kleinem Gastvideo muss der Zeiger mindestens einen Sendepixel belegen.

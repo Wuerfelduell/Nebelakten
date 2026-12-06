@@ -1,0 +1,58 @@
+name: Mitte des Takts auf einer tatsächlichen Host-Zeichnung
+on:
+  push:
+    branches: [codex/koop-kampf-mitte-20261206]
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Kampfbot TURN 0 ms, probe: '--kampfbot --relay', rtt: '0' }
+          - { name: Kampfbot TURN 100 ms, probe: '--kampfbot --relay', rtt: '100' }
+          - { name: Kampfbot TURN 250 ms, probe: '--kampfbot --relay', rtt: '250' }
+    name: ${{ matrix.name }}
+    env:
+      NET_CANVAS: '1'
+      NET_BASE: http://localhost:5199/?netlocal=1
+      NET_BOT_RTT: ${{ matrix.rtt }}
+      NET_DIAG: '1'
+      NET_REPORT: messung.md
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Alten Gast bauen
+        if: matrix.probe == 'alt'
+        run: |
+          alt="$RUNNER_TEMP/alter-gast"
+          git fetch --depth=1 origin e5bb8d3c65e531399e47bc0f5f248bc8525636c1
+          git worktree add --detach "$alt" e5bb8d3c65e531399e47bc0f5f248bc8525636c1
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$alt/node_modules"
+          (cd "$alt" && node_modules/.bin/vite build --base /alt/ --outDir "$GITHUB_WORKSPACE/public/alt")
+      - name: Spiel und lokales TURN starten
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y coturn
+          sudo systemctl stop coturn || true
+          nohup turnserver -n --listening-ip=127.0.0.1 --relay-ip=127.0.0.1 --listening-port=3478 --lt-cred-mech --user=nebel:akten --realm=nebel --no-tls --no-dtls --allow-loopback-peers --no-cli --min-port=50000 --max-port=50100 >"$RUNNER_TEMP/turn.log" 2>&1 &
+          nohup ./node_modules/.bin/vite --port 5199 --strictPort --base / >"$RUNNER_TEMP/vite.log" 2>&1 &
+          curl --retry 30 --retry-connrefused --retry-delay 1 -fsS 'http://localhost:5199/' >/dev/null
+      - name: Gewöhnliche Zeitleiste
+        env:
+          PROBE: ${{ matrix.probe }}
+        continue-on-error: true
+        run: node tools/net/koop_latenz.mjs $PROBE
+      - name: Zeitleiste mit gezeichnetem Zentrum
+        env:
+          PROBE: ${{ matrix.probe }}
+          NET_BILDPROFIL: '{"taktbild":true}'
+        run: node tools/net/koop_latenz.mjs $PROBE
