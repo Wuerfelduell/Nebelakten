@@ -259,7 +259,9 @@ function brandt(ending) {
   // Stärker als gewöhnliche Seq-5-Gegner (Seb: „Wir geben ihr beides“): das Feuer des Turms (ramp, Heilung) und Starlings Siegelring (Phase 2)
   return {
     name: 'Ilse Brandt, Lichtmeisterin', sprite: 'npc:brandt', sheet: 'enemy_wx_brandt', occult: true, chapter: 2, boss: true, fleeable: false,
-    hp: 520, armor: 5, ramp: 0.05, min_seq: 5, ward_mult: 0.2,
+    // Seb 07.12.: mit 520 Leben lag sie auf Seq 5 (K2-Ende-Ausrüstung) in 2–3 Runden. 1400 Leben und fester Koop-Aufschlag ×2
+    // geben ~6–10 Runden, Sieg nicht sicher (Sim: node tools/sim/brandt.mjs). Schaden bleibt, Dunscar-Bosse liegen weiter deutlich drüber.
+    hp: 1400, duo_hp_mult: 2, armor: 5, ramp: 0.05, min_seq: 5, ward_mult: 0.2,
     intro: 'Brandt hebt die Hand mit dem Ring, und das Leuchtfeuer fällt ihr in den Mantel. Sie ist keine alte Frau mehr. Sie ist eine Laterne, und du stehst in ihrem Licht.',
     attacks: [schlag('Lichtpeitsche', 20, [900, 1400]), schlag('Funkenregen', 10, [600, 850, 1100, 1350, 1600]),
       { name: 'Licht aus dem Turm', action: 'heal', value: 30, text: 'Brandt zieht Licht aus dem Feuer hinter sich. +30 Leben.' },
