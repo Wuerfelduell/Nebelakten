@@ -11,6 +11,25 @@ import { skipTraining } from './Lehrstunde.js';
 const TEST_ZUTATEN = 10; // so viele von jeder Zutat werden immer wieder aufgefüllt
 const TEST_FUELL_SEK = 3; // Abstand der Auffüllung in Sekunden
 
+/**
+ * Ausrüstungs-Sets für ehrliche Kampftests (Seb 07.12.2026: K1-Starling selbst prüfen). Die Werte folgen den
+ * Balance-Simulationen, die Seb abgestimmt hat: tools/sim/kettlegate.mjs (AUSRUESTUNG.typisch, Fall 9 = Starling)
+ * und tools/balance/hv-staerke.mjs (Wexmoor, Dunscar). Ein Set ersetzt Waffen, Kleidung, Artefakte und
+ * Verbrauchsgüter des Spielers und setzt die Sequenz (nur wenn schon ein Pfad gewählt ist).
+ */
+const SIM_K1 = { waffen: ['zirkel_ritualdolch', 'zirkel_bannglocke'], kleidung: ['mantel_leder', 'hut_helm'], artefakte: ['richterhammer', 'rahmenloser_spiegel', 'augenbinde_odile'], dinge: { tonikum: 10 } };
+const SIM_WEX = { waffen: ['ossuarklinge'], kleidung: ['mantel_leder', 'hut_helm'], artefakte: ['richterhammer', 'rahmenloser_spiegel'], dinge: { tonikum: 10 } };
+export const TEST_SETS = [
+  { id: 'k1_knapp', name: 'K1-Ende knapp', seq: 7, info: 'Seq 7, Dienstschlagstock, Wollmantel, Schirmmütze, keine Artefakte, 3 Tonikum, 3 Verband (wer kaum einkauft)',
+    waffen: ['schlagstock'], kleidung: ['mantel_wolle', 'hut_schirmmuetze'], artefakte: [], dinge: { tonikum: 3, verband: 3 } },
+  { id: 'k1_typisch', name: 'K1-Ende typisch (ehrlich)', seq: 7, info: 'Seq 7, Waagschneide + Kreidebannglocke, Ledermantel, Constable-Helm, Richterhammer + Spiegel ohne Rahmen + Augenbinde (Asservaten), 10 Tonikum. So rechnet die Kettlegate-Simulation für Fall 9.', ...SIM_K1 },
+  { id: 'k1_schnell', name: 'K1-Ende schnell (Seq 6)', seq: 6, info: 'Wie „typisch“, aber eine Sequenz voraus (wie dein erster Durchlauf)', ...SIM_K1 },
+  { id: 'k2_ende', name: 'K2-Ende Wexmoor', seq: 5, info: 'Seq 5, Ossuarklinge, Ledermantel, Helm, Richterhammer + Spiegel, 10 Tonikum', ...SIM_WEX },
+  { id: 'k3_ende', name: 'K3-Ende Dunscar', seq: 5, info: 'Seq 5, Steinmetzfäustel, Ledermantel, Helm, Kupplungsring, Richterhammer + Spiegel, 10 Tonikum',
+    waffen: ['k3h_faeustel'], kleidung: ['mantel_leder', 'hut_helm', 'k3h_kupplungsring'], artefakte: ['richterhammer', 'rahmenloser_spiegel'], dinge: { tonikum: 10 } },
+];
+const SET_ARTEN = new Set(['weapon', 'gear', 'artifact', 'consumable']);
+
 // Nur der Hash steht im Code (das Spiel ist öffentlich).
 const SALT = 'nebelakten-test:';
 const HASH = '61040a982a6dc91d793c9fdce69d9057796db8a99274b0c9550c27dbe329c64f';
@@ -136,6 +155,46 @@ export const testmodusMethods = {
   sichtbar(def) {
     if (this.testmodus && def.encounter && (def.boss || this.content.encounters?.[def.encounter]?.boss)) return !this.flags.has(`won_${def.encounter}`);
     return !def.visible_if || this.meets(def.visible_if);
+  },
+
+  /**
+   * Legt ein Ausrüstungs-Set an (spieler 1 oder 2). Waffen, Kleidung, Artefakte und Verbrauchsgüter des Spielers
+   * werden vorher abgegeben, damit nichts Stärkeres aus früheren Tests mitwirkt. Ergebnis: Text für die Anzeige.
+   */
+  testAusruesten(setId, spieler = 1) {
+    if (!this.testmodus) return 'Nur im Testmodus.';
+    const set = TEST_SETS.find((x) => x.id === setId);
+    if (!set) return `Unbekanntes Set: ${setId}`;
+    if (spieler === 2 && !this.hasP2?.()) return 'Spieler 2 spielt nicht mit.';
+    return this.withPlayer(spieler, () => {
+      for (const [id, n] of Object.entries({ ...this.inventory })) if (SET_ARTEN.has(this.item(id)?.kind)) this.removeItem(id, n);
+      for (const id of [...set.waffen, ...set.kleidung, ...set.artefakte]) this.addItem(id);
+      for (const [id, n] of Object.entries(set.dinge)) this.addItem(id, n);
+      this.equip(set.waffen[0]);
+      for (const id of set.kleidung) this.wear(id);
+      let seqText = '';
+      if (this.pathway) { this.pathway.seq = set.seq; seqText = ` Sequenz ${set.seq}.`; } else seqText = ' Noch kein Pfad: Sequenz unverändert (erst einen Trank trinken).';
+      this.updateMaxHp();
+      this.hp = this.maxHp;
+      this.composure = this.maxComposure();
+      this.emit('changed');
+      return `Spieler ${spieler}: ${set.name} angelegt.${seqText}`;
+    });
+  },
+
+  /** Setzt die Sequenz eines Spielers mit Pfad (Testmodus). Leben und Nerven werden voll. */
+  testSequenz(seq, spieler = 1) {
+    if (!this.testmodus) return 'Nur im Testmodus.';
+    if (spieler === 2 && !this.hasP2?.()) return 'Spieler 2 spielt nicht mit.';
+    return this.withPlayer(spieler, () => {
+      if (!this.pathway) return `Spieler ${spieler} hat noch keinen Pfad.`;
+      this.pathway.seq = seq;
+      this.updateMaxHp();
+      this.hp = this.maxHp;
+      this.composure = this.maxComposure();
+      this.emit('changed');
+      return `Spieler ${spieler}: Sequenz ${seq}.`;
+    });
   },
 
   /** Alle Karten nach Stadt, für die Testreise. */
