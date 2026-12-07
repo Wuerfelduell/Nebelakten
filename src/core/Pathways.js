@@ -297,7 +297,7 @@ export const DIGEST_LABELS = {
   schluessel_stehlen: 'im Kampf gestohlen (max. 3× je Kampf)', schluessel_aufbrechen: 'Panzer oder Rüstung aufgebrochen (max. 4× je Kampf)',
   waage_schutz: 'Schaden mit eigenem Schutz abgefangen (max. 6× je Kampf)', waage_schuld: 'Gegner geschwächt: Schuld gewogen (max. 3× je Kampf)',
   uhr_perfekt: 'im perfekten Augenblick ausgewichen (max. 6× je Kampf)', uhr_vorhersage: 'Ablauf vorhergesehen oder verlangsamt (max. 3× je Kampf)',
-  fall_main: 'Hauptfall gelöst', fall_side: 'Nebenauftrag gelöst',
+  fall_main: 'Hauptfall gelöst', fall_side: 'Nebenauftrag gelöst', k6_erstsieg: 'erster Sieg in der zweiten Himmelsstadt',
   boss_win: 'Boss besiegt', elite_win: 'Elitegegner besiegt', talent: 'Welt-Fähigkeit eingesetzt (je 10 Nerven)',
   ritual: 'Ritual vollzogen', gathering: 'Zuschlag auf einem geheimen Treffen', tat: 'große Tat in Dunscar',
   verdau_probe: 'Prüfstein im Pfadviertel bestanden (1× je Spieltag, nur Seq 4)', viertel_sieg: 'Sieg im eigenen Pfadviertel (Seq 4; Herde, Rangprüfungen, Bosse beim ersten Mal mehr)', viertel_erst: 'Erster Sieg über einen Herd, eine Rangprüfung oder einen Boss im eigenen Pfadviertel', nachhall: 'Nachhall in Kettlegate, Wexmoor oder Dunscar gefunden (je Ort einmal, ab Seq 3)', verdau_trost: 'Prüfstein im Pfadviertel: Trostpreis',

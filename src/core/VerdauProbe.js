@@ -7,6 +7,7 @@
 // Funktioniert im Splitscreen: der Versuch hängt am Pfad des Spielers, der den Prüfstein berührt (Combat.combatBy).
 import { VERDAU_PROBE, verdauEncId, verdauStufeMult } from '../data/verdauProbe.js';
 import { VIERTEL_VERDAU, viertelArt } from '../data/seq3Weg.js';
+import { DAY_SECONDS } from './Clock.js';
 
 const tagId = (p2, pid) => `verdau_${p2 ? 'p2_' : ''}${pid}`;
 
@@ -30,8 +31,13 @@ export const verdauProbeMethods = {
     if (!p || p.id !== pid || p.seq > 4) return 'Der Prüfstein schweigt. Er antwortet nur Pfadgängern dieses Pfades ab der vierten Sequenz.';
     if (p.seq < 4) return 'Der Prüfstein schweigt. Ab der dritten Sequenz hat er dir nichts mehr zu geben.'; // Seb 2026-11-27: nur Seq 4
     if (p.digestion >= 100) return 'Dein Trank ist schon vollständig verdaut. Der Prüfstein hat dir nichts mehr zu geben.';
-    if (this.dailyDone(tagId(this.acting === 2, pid))) return 'Der Prüfstein ist noch kalt von deinem letzten Versuch. Morgen wieder.';
+    if (this.dailyDone(tagId(this.acting === 2, pid))) return `Der Prüfstein ist noch kalt von deinem letzten Versuch. Morgen wieder, in etwa ${this.verdauRestMinuten()} Minuten.`; // Seb 07.12. (Entscheidung 23)
     return null;
+  },
+
+  /** Echte Minuten bis zum nächsten Spieltag (Abklingzeit des Prüfsteins), mindestens 1. */
+  verdauRestMinuten() {
+    return Math.max(1, Math.ceil((DAY_SECONDS - ((this.playTime ?? 0) % DAY_SECONDS)) / 60));
   },
 
   /** Effekt `verdau_probe: pid` (Prüfstein im Viertel): Versuch verbrauchen und den Kampf starten. */

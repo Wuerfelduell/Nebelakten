@@ -20,5 +20,13 @@
  "Falsch gelöst. Die Spuren zeigten auf jemand anderen, und die Wahrheit bleibt im Dunkeln.": "Solved wrongly. The clues pointed to someone else, and the truth stays in the dark.",
  "Hauptfall gelöst": "Main case solved",
  "Nebenauftrag gelöst": "Side task solved",
- "Berichte Marlowe, wer Thorne getötet hat. Sie braucht auch den Grund, und der liegt im Waisenhaus St. Brigid (Nan Kettles Fall)": "Report to Marlowe who killed Thorne. She also needs the motive, and that lies in St. Brigid's Orphanage (Nan Kettle's case)"
+ "Berichte Marlowe, wer Thorne getötet hat. Sie braucht auch den Grund, und der liegt im Waisenhaus St. Brigid (Nan Kettles Fall)": "Report to Marlowe who killed Thorne. She also needs the motive, and that lies in St. Brigid's Orphanage (Nan Kettle's case)",
+ "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.": "Condensation briefly blocks the empty maintenance room; you wait where you are until the steam settles. The maintenance cabinet holds the necessary sealing material; all valves stay reachable.",
+ "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt.": "Condensation briefly blocks the empty maintenance room; you wait where you are until the steam settles.",
+ "Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.": "Containers keep the remains separate, clinic returns them to the connection, the empty building briefly blocks a maintenance room and costs two nerves; you stay where you are.",
+ "Der Prüfstein ist noch kalt von deinem letzten Versuch. Morgen wieder, in etwa {0} Minuten.": "The touchstone is still cold from your last attempt. Again tomorrow, in about {0} minutes.",
+ "Spieler 2: Der Prüfstein ist noch kalt von deinem letzten Versuch. Morgen wieder, in etwa {0} Minuten.": "Player 2: The touchstone is still cold from your last attempt. Again tomorrow, in about {0} minutes.",
+ "erster Sieg in der zweiten Himmelsstadt": "first victory in the second Sky City",
+ "Stell dich den Heiligen der Höfe: Jeder erste Sieg bringt dich dem Engel näher": "Face the Saints of the Courts: every first victory brings you closer to angelhood",
+ "Heimkehr: Hol dir den Nachhall in Kettlegate, Wexmoor und Dunscar": "Homecoming: gather the echoes in Kettlegate, Wexmoor and Dunscar"
 }

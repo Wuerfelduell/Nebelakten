@@ -434,6 +434,9 @@ export function applyHeimkehr(content) {
     title: QUEST_TITEL, kind: 'side', case: 'kapitel4_aufstieg', summary: QUEST_TEXT,
     steps, ende_bei_schritten: true, // Prüfbericht HQ: schloss nie
   };
+  // Seb 07.12. (Entscheidung 22): Kapitel 6 zeigt die Heimkehr als eigenen Schritt (alle Nachhall-Orte)
+  const k6 = content.quests.k6_aufstieg2?.steps?.find((st) => st.heimkehr);
+  if (k6) { const of = steps.flatMap((st) => st.done.requires_n_flags.of); k6.done = { requires_n_flags: { n: of.length, of } }; }
   const fuss = content.maps.cw_gleisfuss;
   if (fuss) {
     fuss.interactables.push({ id: 'hk_fahrplan', kind: 'read', tile: freieKachel(fuss, { near: [6, 22], seed: 'hk_fahrplan' }), prompt: FAHRPLAN[0], marker: true,

@@ -2219,7 +2219,7 @@
   "start": "bha_ventil_hof",
   "nodes": {
    "bha_ventil_hof": {
-    "text": "Die Tafel nennt Gepäckhalle als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Gepäckhalle als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2308,7 +2308,7 @@
     ]
    },
    "bha_ventil_hof_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_hof_leer"
     ],
@@ -2317,10 +2317,6 @@
      "bha_ventil_hof_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -2333,7 +2329,7 @@
   "start": "bha_ventil_pult",
   "nodes": {
    "bha_ventil_pult": {
-    "text": "Die Tafel nennt Schreiberpult als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Schreiberpult als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2422,7 +2418,7 @@
     ]
    },
    "bha_ventil_pult_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_pult_leer"
     ],
@@ -2431,10 +2427,6 @@
      "bha_ventil_pult_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -2447,7 +2439,7 @@
   "start": "bha_ventil_tee",
   "nodes": {
    "bha_ventil_tee": {
-    "text": "Die Tafel nennt Teeküche als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Teeküche als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2536,7 +2528,7 @@
     ]
    },
    "bha_ventil_tee_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_tee_leer"
     ],
@@ -2545,10 +2537,6 @@
      "bha_ventil_tee_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -2561,7 +2549,7 @@
   "start": "bha_ventil_palm",
   "nodes": {
    "bha_ventil_palm": {
-    "text": "Die Tafel nennt Palmhaustür als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Palmhaustür als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2650,7 +2638,7 @@
     ]
    },
    "bha_ventil_palm_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_palm_leer"
     ],
@@ -2659,10 +2647,6 @@
      "bha_ventil_palm_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -2675,7 +2659,7 @@
   "start": "bha_ventil_beete",
   "nodes": {
    "bha_ventil_beete": {
-    "text": "Die Tafel nennt Versuchsbeete als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Versuchsbeete als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2764,7 +2748,7 @@
     ]
    },
    "bha_ventil_beete_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_beete_leer"
     ],
@@ -2773,10 +2757,6 @@
      "bha_ventil_beete_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -2789,7 +2769,7 @@
   "start": "bha_ventil_akten",
   "nodes": {
    "bha_ventil_akten": {
-    "text": "Die Tafel nennt Archivgang als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Archivgang als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2878,7 +2858,7 @@
     ]
    },
    "bha_ventil_akten_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_akten_leer"
     ],
@@ -2887,10 +2867,6 @@
      "bha_ventil_akten_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -2903,7 +2879,7 @@
   "start": "bha_ventil_waesche",
   "nodes": {
    "bha_ventil_waesche": {
-    "text": "Die Tafel nennt Trockenraum als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Trockenraum als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -2992,7 +2968,7 @@
     ]
    },
    "bha_ventil_waesche_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_waesche_leer"
     ],
@@ -3001,10 +2977,6 @@
      "bha_ventil_waesche_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -3017,7 +2989,7 @@
   "start": "bha_ventil_reserve",
   "nodes": {
    "bha_ventil_reserve": {
-    "text": "Die Tafel nennt Reservebogen als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Reservebogen als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -3106,7 +3078,7 @@
     ]
    },
    "bha_ventil_reserve_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_reserve_leer"
     ],
@@ -3115,10 +3087,6 @@
      "bha_ventil_reserve_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -3131,7 +3099,7 @@
   "start": "bha_ventil_labor",
   "nodes": {
    "bha_ventil_labor": {
-    "text": "Die Tafel nennt Laborbank als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Laborbank als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -3220,7 +3188,7 @@
     ]
    },
    "bha_ventil_labor_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_labor_leer"
     ],
@@ -3229,10 +3197,6 @@
      "bha_ventil_labor_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -3245,7 +3209,7 @@
   "start": "bha_ventil_wurzel",
   "nodes": {
    "bha_ventil_wurzel": {
-    "text": "Die Tafel nennt Wartungssteg als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Wartungssteg als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -3334,7 +3298,7 @@
     ]
    },
    "bha_ventil_wurzel_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_wurzel_leer"
     ],
@@ -3343,10 +3307,6 @@
      "bha_ventil_wurzel_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -3359,7 +3319,7 @@
   "start": "bha_ventil_kuehlung",
   "nodes": {
    "bha_ventil_kuehlung": {
-    "text": "Die Tafel nennt Kühlstrecke als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Kühlstrecke als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -3448,7 +3408,7 @@
     ]
    },
    "bha_ventil_kuehlung_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_kuehlung_leer"
     ],
@@ -3457,10 +3417,6 @@
      "bha_ventil_kuehlung_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."
@@ -3473,7 +3429,7 @@
   "start": "bha_ventil_klappe",
   "nodes": {
    "bha_ventil_klappe": {
-    "text": "Die Tafel nennt Sperrklappe als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt einen Wartungsraum und kostet zwei Nerven; Frost bringt dich zurück.",
+    "text": "Die Tafel nennt Sperrklappe als Überschusskreis. Wohnräume bleiben grundversorgt; Rücklauf und Wärme sind getrennte Schalter. Wärme ersetzt die anderen drei Kreise dieser Bank. Behälter bewahren getrennte Reste, Klinik führt sie zum Anschluss zurück, das leere Gebäude sperrt kurz einen Wartungsraum und kostet zwei Nerven; du bleibst vor Ort.",
     "choices": [
      {
       "text": "Wärmewechsel bestätigen.",
@@ -3562,7 +3518,7 @@
     ]
    },
    "bha_ventil_klappe_leer": {
-    "text": "Kondensat sperrt kurz den leeren Wartungsraum; Frost führt dich sicher zurück. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
+    "text": "Kondensat sperrt kurz den leeren Wartungsraum; du wartest vor Ort, bis der Dampf sich legt. Der Wartungsschrank enthält das nötige Dichtmaterial; alle Ventile bleiben erreichbar.",
     "sets_flags": [
      "bha_ventil_klappe_leer"
     ],
@@ -3571,10 +3527,6 @@
      "bha_ventil_klappe_klinik"
     ],
     "nerves": -2,
-    "travel": {
-     "map": "bh_buegelraum",
-     "spawn": "default"
-    },
     "choices": [
      {
       "text": "Für jetzt genug."

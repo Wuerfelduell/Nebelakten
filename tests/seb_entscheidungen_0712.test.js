@@ -108,3 +108,35 @@ test('Neue Texte stehen im englischen Wörterbuch', () => {
     }
   } finally { setLang('de'); }
 });
+
+test('21: Briarholt-Ventile schicken nicht mehr in den Bügelraum', () => {
+  for (const [id, d] of Object.entries(content.dialogues)) {
+    if (!id.startsWith('bha_ventil_')) continue;
+    for (const n of Object.values(d.nodes)) assert.notEqual(n.travel?.map, 'bh_buegelraum', id);
+  }
+});
+
+test('22: K6-Erstsiege verdauen auf Seq 3 einmal fest; Heimkehr und Höfe sind K6-Schritte', () => {
+  const s = new GameState(content);
+  s.pathway = { id: 'eisen', seq: 3, digestion: 0 };
+  const id = 'hs2_heiliger_laterne';
+  for (const runde of [1, 2]) {
+    const c = new Combat(s, id);
+    c.outcome = 'won';
+    c.finish();
+    if (runde === 1) assert.ok(s.pathway.digestion >= 7, `erster Sieg: ${s.pathway.digestion}`);
+  }
+  const nachZwei = s.pathway.digestion;
+  assert.ok(nachZwei < 7 + 1, `Wiederholung bringt keine Erstsieg-Verdauung: ${nachZwei}`);
+  const texte = content.quests.k6_aufstieg2.steps.map((x) => x.text).join(' | ');
+  assert.match(texte, /Heiligen der Höfe/);
+  assert.match(texte, /Heimkehr/);
+});
+
+test('23: Der Prüfstein nennt die Restzeit bis zum nächsten Versuch', () => {
+  const s = new GameState(content);
+  s.pathway = { id: 'eisen', seq: 4, digestion: 10 };
+  s.playTime = 600;
+  s.markDaily('verdau_eisen');
+  assert.match(s.verdauProbeBlock('eisen'), /in etwa 20 Minuten/);
+});

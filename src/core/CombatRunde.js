@@ -175,6 +175,7 @@ export class CombatRunde {
         if (enc.boss) s.act('boss_win', zoneMult);
         else if (enc.elite) s.act('elite_win', zoneMult * vm);
         each(() => s.viertelVerdau?.(this.id, enc, first)); // Seq 4 im eigenen Pfadviertel (data/seq3Weg.js)
+        if (first && enc.erstsieg_digest) each(() => { const pct = enc.erstsieg_digest[s.pathway?.seq]; if (pct) s.addDigestion(pct, 'k6_erstsieg'); }); // Seb 07.12.: K6-Erstsiege
         // Begleiter einer Gruppe: eigene Beute (Wiederholungstabelle) und ein Teil der Verdauung je Gegner
         for (let i = 1; i < this.foes.length; i++) this.withFoe(i, () => {
           s.flags.add(`won_${this.id}`);
