@@ -103,11 +103,22 @@ export function marathonListe(content, { pfad, elite = false } = {}) {
     if (o3 && content.pathways?.[o3[1]] && o3[1] !== pfad) continue;
     const ort = marathonOrt(content, id);
     if (begleiter.has(id) && ort.startsWith('kein fester Ort')) continue; // nur als Begleiter eines anderen Gegners
-    const kapitel = marathonKapitel(content, id);
+    let kapitel = marathonKapitel(content, id);
     const [hi, lo] = MARATHON_KAPITEL[kapitel].seq;
     const boss = MARATHON_BOSSE[id];
     const stufe = encounterSeq(enc, content);
-    const seq = boss?.seq ?? Math.max(lo, Math.min(hi, Math.ceil(stufe)));
+    let seq = boss?.seq ?? Math.max(lo, Math.min(hi, Math.ceil(stufe)));
+    // Höhere Wesen (min_seq): darunter prallt fast alles ab (Combat.wardMult), im Spiel trifft man sie erst mit dieser
+    // Sequenz (z. B. Nebelseite: Übergang erst ab Seq 5). Passt das nicht ins Kapitel, kommen sie später: in den alten
+    // Städten mit der Rückreise ab Seq 3 (K5), sonst im ersten Kapitel, in dem man diese Sequenz hat.
+    if (enc.min_seq && seq > enc.min_seq) {
+      if (enc.min_seq >= lo) seq = enc.min_seq;
+      else if (kapitel <= 3) { kapitel = 5; seq = MARATHON_KAPITEL[5].seq[0]; }
+      else {
+        const k = Object.entries(MARATHON_KAPITEL).find(([n, d]) => Number(n) > kapitel && d.seq[1] <= enc.min_seq);
+        if (k) { kapitel = Number(k[0]); seq = Math.min(k[1].seq[0], enc.min_seq); }
+      }
+    }
     out.push({ id, name: enc.name ?? id, kapitel, seq, ort, rang: rang(id, enc), stufe, hp: enc.hp ?? 0, boss: !!boss, frueh: !!boss?.frueh, ende: !!boss?.ende });
   }
   // Rivale ab Wexmoor: je Sequenz einmal (rivale_<pfad>_<seq>), dort, wo man diese Sequenz zuerst hat
