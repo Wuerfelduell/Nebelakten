@@ -19,7 +19,7 @@ const held = () => {
 const unter = (c, anteil) => { c.maxRoundDmg = 0; c.roundDmg = 0; return c.hurtEnemy(c.enemy.hp - Math.floor(c.enemy.maxHp * anteil) + 1, { pierce: true }); };
 
 test('Zweite Phase: der Boss steht danach mit vollem Leben da, einmal', () => {
-  for (const id of ['wx_brandt_rein', 'k4s_wetherby', 'k5s_sammler', 'ds_starling_gestalt']) {
+  for (const id of ['wx_brandt_rein', 'enemy_sk_asche_haupt', 'sg_schlackenvorhauer', 'ds_starling_gestalt']) {
     const c = new Combat(held(), id);
     assert.ok(c.phase2, id);
     unter(c, 0.5);
@@ -77,8 +77,8 @@ test('Ritual-Wächter verwandeln sich nicht: nach ihrer zweiten Phase kein volle
   assert.ok(!c.phaseNote.endsWith(VERWANDLUNG_TEXT));
 });
 
-test('Spätspiel K6/K7 vorerst ohne Heilung (bis zur Neuabstimmung)', () => {
-  for (const id of ['hs2_starling', 'wrackmutter', 'ismay_koenigin']) {
+test('Ab K4 vorerst ohne Heilung (Seb testet das Spätspiel selbst)', () => {
+  for (const id of ['k4s_wetherby', 'k5s_sammler', 'rivale_eisen_1', 'hs2_starling', 'wrackmutter', 'ismay_koenigin']) {
     const c = new Combat(held(), id);
     unter(c, 0.5);
     assert.equal(c.phased, true, id);

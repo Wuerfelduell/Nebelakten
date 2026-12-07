@@ -156,10 +156,11 @@ export const VERWANDLUNG_TEXT = 'Die Verwandlung heilt alle Wunden.';
 /** Ritual-Wächter verwandeln sich nicht, ihre zweite Phase ist nur ein Angriffswechsel: kein volles Leben danach. */
 export const KEINE_VERWANDLUNG = /^hg_\w+waechter_/;
 /**
- * Spätspiel K6/K7 (Himmelsstadt, Seq-1-Pfadgänger, Varrowmouth): vorerst ohne Heilung nach der Verwandlung, bis diese Bosse
- * neu abgestimmt sind (mit voller Heilung kam der Durchspiel-Bot an Starling am Thron und der Wrackmutter nicht mehr vorbei).
+ * Ab K4 (Calderwick, Briarholt, Himmelsstadt, Seq-1-Pfadgänger, Varrowmouth, Rivalen) vorerst ohne Heilung nach der
+ * Verwandlung: Seb testet das Spätspiel selbst in einem eigenen Lauf (07.12.). Mit Heilung kam der Durchspiel-Bot an
+ * Starling am Thron und der Wrackmutter nicht mehr sicher vorbei.
  */
-export const SPAET_OHNE_HEILUNG = /^(hs2_engel_\d|hs2_starling|k6_schaffner2|s1b_\w+|wrackmutter|leuchtfeuerwaechter|pegelherrin|pegelherrin_register|ismay_koenigin)$/;
+export const SPAET_OHNE_HEILUNG = /^(rivale2?_\w+|k4s_wetherby|k5s_sammler|hs2_engel_\d|hs2_starling|k6_schaffner2|s1b_\w+|wrackmutter|leuchtfeuerwaechter|pegelherrin|pegelherrin_register|ismay_koenigin)$/;
 /** Heilt die Verwandlung dieses Gegners (Begegnungs-Id) auf volles Leben? */
 export const verwandlungHeilt = (id) => !KEINE_VERWANDLUNG.test(id ?? '') && !SPAET_OHNE_HEILUNG.test(id ?? '');
 
