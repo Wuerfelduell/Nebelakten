@@ -428,5 +428,9 @@
  "Du bist noch am Zug ({0} Konzentration). Fertigkeiten kosten Konzentration, ein Gegenstand pro Zug.": "It's still your turn ({0} focus). Skills cost focus; one item per turn.",
  "Spieler {0} ist noch am Zug ({1} Konzentration). Fertigkeiten kosten Konzentration, ein Gegenstand pro Zug.": "It's still player {0}'s turn ({1} focus). Skills cost focus; one item per turn.",
  "Fotos gehen im Kampf, wenn ihr am Zug seid.": "In combat, photos work when it's your turn.",
- "Tab: Fotomodus.": "Tab: photo mode."
+ "Tab: Fotomodus.": "Tab: photo mode.",
+ "Die Stimmen nutzen deine Ohnmacht: +{0} Unruhe.": "The voices use your blackout: +{0} Unrest.",
+ "Spieler {0}: Die Stimmen nutzen deine Ohnmacht: +{1} Unruhe.": "Player {0}: The voices use your blackout: +{1} Unrest.",
+ "Der Sturz zerrt an deinen Nerven: −{0} Nerven.": "The fall frays your nerves: −{0} Nerves.",
+ "Spieler {0}: Der Sturz zerrt an deinen Nerven: −{1} Nerven.": "Player {0}: The fall frays your nerves: −{1} Nerves."
 }

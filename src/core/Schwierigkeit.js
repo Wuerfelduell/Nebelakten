@@ -1,5 +1,6 @@
 // Schwierigkeitsgrade (Seb 2026-11-29). „Normal“ ist exakt das Spiel wie bisher: alle Faktoren 1.
 // Alte Spielstände ohne Feld laden als Normal. Im Koop gilt der Grad des Spielstands (lokal ein Stand, online spielt der Gast beim Host).
+// Albtraum (Seb 07.12.): eine Niederlage im Kampf löscht den Spielstand (core/CombatRunde.js albtraumTod, main.js).
 // Wirkt auf: Gegnerleben, Gegnerschaden, Unruhe-Anstieg, Parier- und Ausweichfenster, Zutaten aus Monsterbeute.
 // Nicht auf Übungskämpfe (practice) und Holts Pflichttraining (training). Nicht verwechseln mit dem Kampftempo (core/Zugang.js).
 
@@ -19,7 +20,7 @@ export const GRAD_TEXTE = {
   leicht: 'Für die Geschichte: schwächere Gegner, großzügige Abwehrfenster, mehr Zutaten, die Unruhe steigt langsamer.',
   normal: 'Das Spiel, wie es gedacht ist.',
   schwer: 'Zähere Gegner, die härter zuschlagen, engere Abwehrfenster, weniger Zutaten, mehr Unruhe.',
-  albtraum: 'Für Kenner: jeder Fehler kostet. Sehr enge Fenster, knappe Zutaten, die Stimmen werden schnell laut.',
+  albtraum: 'Für Kenner: jeder Fehler kostet. Sehr enge Fenster, knappe Zutaten, die Stimmen werden schnell laut. Wer im Kampf fällt, verliert den Spielstand.',
 };
 
 export const normGrad = (g) => (GRADE.includes(g) ? g : GRAD_STANDARD);

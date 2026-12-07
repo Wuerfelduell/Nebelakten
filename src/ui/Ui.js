@@ -678,6 +678,7 @@ export class Ui {
   }
 
   close() {
+    if (this.modal === 'message' && this.permatodOffen) { const ende = this.permatodOffen; this.permatodOffen = null; ende(); return; } // Albtraum-Tod (UiKampf.closeCombat)
     cancelCapture(); // Tastenbelegung: offenes Warten auf eine Taste endet mit dem Fenster
     cancelPadCapture();
     this.flushItemsSeen(); // Inventar geschlossen: „neu“ gilt als gesehen

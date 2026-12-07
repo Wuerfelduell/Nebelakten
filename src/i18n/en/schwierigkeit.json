@@ -8,6 +8,11 @@
  "Für die Geschichte: schwächere Gegner, großzügige Abwehrfenster, mehr Zutaten, die Unruhe steigt langsamer.": "For the story: weaker enemies, generous defence windows, more ingredients, unrest rises more slowly.",
  "Das Spiel, wie es gedacht ist.": "The game as it is meant to be played.",
  "Zähere Gegner, die härter zuschlagen, engere Abwehrfenster, weniger Zutaten, mehr Unruhe.": "Tougher enemies that hit harder, tighter defence windows, fewer ingredients, more unrest.",
- "Für Kenner: jeder Fehler kostet. Sehr enge Fenster, knappe Zutaten, die Stimmen werden schnell laut.": "For veterans: every mistake costs. Very tight windows, scarce ingredients, the voices grow loud quickly.",
- "Lässt sich später jederzeit im Pausenmenü unter Optionen ändern. Zu zweit gilt der Grad dieses Spielstands, online also der des Gastgebers.": "Can be changed at any time later in the pause menu under Options. When playing together, this save's difficulty applies, so online it is the host's."
+ "Lässt sich später jederzeit im Pausenmenü unter Optionen ändern. Zu zweit gilt der Grad dieses Spielstands, online also der des Gastgebers.": "Can be changed at any time later in the pause menu under Options. When playing together, this save's difficulty applies, so online it is the host's.",
+ "Für Kenner: jeder Fehler kostet. Sehr enge Fenster, knappe Zutaten, die Stimmen werden schnell laut. Wer im Kampf fällt, verliert den Spielstand.": "For veterans: every mistake costs. Very tight windows, scarce ingredients, the voices grow loud quickly. Fall in combat and the save is lost.",
+ "Albtraum: Dieser Sturz ist endgültig. Dein Spielstand ist gelöscht.": "Nightmare: this fall is final. Your save has been deleted.",
+ "Albtraum: Ihr seid beide gefallen. Der gemeinsame Spielstand ist gelöscht.": "Nightmare: you have both fallen. Your shared save has been deleted.",
+ "Albtraum ist jetzt endgültig": "Nightmare is now final",
+ "Auf Albtraum löscht ab jetzt jede Niederlage im Kampf diesen Spielstand, samt Sicherung und Autospeicherständen. Übungen, Holts Training, Prüfungskämpfe von Ritualen und Festnahmen zählen nicht. Wer das nicht will, stellt im Pausenmenü unter Optionen einen anderen Grad ein.": "On Nightmare, every defeat in combat now deletes this save, including its backup and autosaves. Practice, Holt's training, ritual trial fights and arrests don't count. If you don't want that, pick another difficulty in the pause menu under Options.",
+ "Albtraum: Eine Niederlage im Kampf löscht jetzt den Spielstand.": "Nightmare: a defeat in combat now deletes the save."
 }

@@ -141,3 +141,20 @@ test('Autospeichern: gesperrter Speicher (kein Quota-Fehler) räumt keine Autosp
   assert.equal(s.autos().length, 1);
   assert.deepEqual(s.valid(1).flags, ['a']);
 });
+
+test('Albtraum-Tod: clearAutos nimmt nur die Autospeicher des eigenen Platzes, clear den Rest', () => {
+  const s = createSaves(mem(), { rev: SAVE_REV });
+  s.write(1, stand('eins'));
+  s.write(2, stand('zwei'));
+  s.saveBackup(1, JSON.stringify(stand('sicher')), { force: true });
+  s.writeAuto(1, stand('a1'), 'Vor dem Kampf', 1000);
+  s.writeAuto(2, stand('a2'), 'Vor dem Kampf', 2000);
+  s.writeAuto(1, stand('a3'), 'Vor dem Kampf', 3000);
+  s.clear(1);
+  assert.equal(s.clearAutos(1), 2);
+  assert.equal(s.valid(1), null);
+  assert.equal(s.backup(1), null);
+  assert.equal(s.readSafe(1), null); // nichts mehr, woraus der Stand zurückkäme
+  assert.deepEqual(s.autos().map((a) => a.stand.flags[0]), ['a2']);
+  assert.deepEqual(s.valid(2).flags, ['zwei']);
+});
