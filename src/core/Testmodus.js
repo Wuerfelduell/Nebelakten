@@ -34,6 +34,8 @@ const KAPITELBOSSE = [['starling_fight', 'K1'], ['leuchtfeuer', 'K2'], ['wx_bran
 const BOSS_ORT = { wx_brandt_rein: 'wx_leuchtturm', wx_brandt_moor: 'wx_leuchtturm', wx_brandt_meister: 'wx_leuchtturm' };
 const STADT_NAMEN = { kettlegate: 'Kettlegate', wexmoor: 'Wexmoor', dunscar: 'Dunscar', himmel: 'Himmelsstadt', calderwick: 'Calderwick', briarholt: 'Briarholt', varrowmouth: 'Varrowmouth' };
 const SET_ARTEN = new Set(['weapon', 'gear', 'artifact', 'consumable']);
+/** Kampf-Marathon: vor jedem Kampf fliegt auch Beute (Tränke, Kuriositäten) raus; nur Schlüssel, Zutaten, Formeln bleiben. */
+const MARATHON_ARTEN = new Set([...SET_ARTEN, 'potion', 'trophy']);
 
 // Nur der Hash steht im Code (das Spiel ist öffentlich).
 const SALT = 'nebelakten-test:';
@@ -185,8 +187,14 @@ export const testmodusMethods = {
   },
 
   /** Legt Waffen, Kleidung, Artefakte und Verbrauchsgüter eines Sets an (aktiver Spieler); vorher wird alles davon abgegeben. */
-  testSetAnlegen(set) {
-    for (const [id, n] of Object.entries({ ...this.inventory })) if (SET_ARTEN.has(this.item(id)?.kind)) this.removeItem(id, n);
+  testSetAnlegen(set, { alles = false } = {}) {
+    const arten = alles ? MARATHON_ARTEN : SET_ARTEN;
+    for (const [id, n] of Object.entries({ ...this.inventory })) if (arten.has(this.item(id)?.kind)) this.removeItem(id, n);
+    if (alles) { // Kampf-Marathon: nichts aus früheren Kämpfen (Beute, Korruption, angelegte Kleidung) bleibt
+      this.gear = Object.fromEntries(Object.keys(this.gear ?? {}).map((slot) => [slot, null]));
+      this.refreshGearStats?.();
+      this.resetCorruption?.();
+    }
     for (const id of [...set.waffen, ...set.kleidung, ...set.artefakte]) this.addItem(id);
     for (const [id, n] of Object.entries(set.dinge ?? {})) this.addItem(id, n);
     this.equip(set.waffen[0]);

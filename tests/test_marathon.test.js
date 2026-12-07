@@ -69,6 +69,32 @@ test('Vorbereiten: Pfad, Sequenz, Ausrüstung, volle Leben und Heilmittel, auch 
   }
 });
 
+test('Vor jedem Kampf: Inventar genau das Stations-Kit, Beute aus früheren Kämpfen fliegt raus', () => {
+  const s = new GameState(content);
+  s.startTestmodus();
+  s.addP2();
+  const e = { id: 'nebelaal', kapitel: 1, seq: 9 };
+  const a = marathonAusruestung(1, 9);
+  const kit = new Set([...a.waffen, ...a.kleidung, ...a.artefakte, ...Object.keys(a.heil)]);
+  const fremd = (kind) => Object.keys(content.items).find((id) => content.items[id].kind === kind && !kit.has(id));
+  for (const p of [1, 2]) s.withPlayer(p, () => {
+    for (const k of ['artifact', 'weapon', 'potion', 'trophy', 'gear', 'consumable']) s.addItem(fremd(k), 2);
+    s.wear(fremd('gear'));
+    s.equip(fremd('weapon'));
+    s.corrupted = { [fremd('artifact')]: 1 };
+  }, { quiet: true });
+  s.testMarathonVorbereiten(e, { 1: 'eisen', 2: 'laterne' });
+  for (const p of [1, 2]) s.withPlayer(p, () => {
+    const arten = new Set(['weapon', 'gear', 'artifact', 'consumable', 'potion', 'trophy']);
+    const kampfDinge = Object.keys(s.inventory).filter((id) => arten.has(s.item(id)?.kind));
+    assert.deepEqual(kampfDinge.sort(), [...kit].sort(), `P${p}`);
+    assert.deepEqual(s.activeArtifacts().sort(), [...a.artefakte].sort());
+    assert.equal(s.weapon, a.waffen[0]);
+    for (const g of Object.values(s.gear)) assert.ok(g === null || a.kleidung.includes(g), g);
+    assert.deepEqual(s.corrupted, {});
+  }, { quiet: true });
+});
+
 test('Kampfende merkt sich das Restleben vor dem Aufrappeln', () => {
   const s = new GameState(content);
   s.startTestmodus();

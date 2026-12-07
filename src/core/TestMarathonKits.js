@@ -47,7 +47,7 @@ export const marathonMethods = {
       const pid = pfade?.[p] ?? pfade?.[1];
       this.withPlayer(p, () => {
         this.pathway = { ...(this.pathway?.id === pid ? this.pathway : {}), id: pid, seq: eintrag.seq, digestion: 100 };
-        this.testSetAnlegen({ ...a, dinge: a.heil });
+        this.testSetAnlegen({ ...a, dinge: a.heil }, { alles: true });
         this.unruhe = 0;
         this.updateMaxHp();
         this.hp = this.maxHp;
