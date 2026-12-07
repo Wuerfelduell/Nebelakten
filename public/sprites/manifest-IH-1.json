@@ -1,0 +1,88 @@
+{
+  "batch": "IH-1",
+  "frameWidth": 16,
+  "frameHeight": 32,
+  "fps": 5,
+  "figuren": [
+    {
+      "id": "marlowe",
+      "datei": "public/sprites/characters/marlowe_extra.png",
+      "vorlage": "public/sprites/characters/12_agatha_marlowe_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Schlägt eine Akte auf, liest und sieht kurz auf.",
+      "vorlage_frame1_sha256": "8c393aaec581a1da177d7ff4d5917fd629173eab34bd78fee3c5614fe9ef76a5"
+    },
+    {
+      "id": "holt",
+      "datei": "public/sprites/characters/holt_extra.png",
+      "vorlage": "public/sprites/characters/12_sergeant_holt_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Krempelt den Ärmel hoch und verschränkt die Arme.",
+      "vorlage_frame1_sha256": "621d3dc1a310dc997441aa1551d8c95358896b3d84057a2b875967217e71da20"
+    },
+    {
+      "id": "elias",
+      "datei": "public/sprites/characters/elias_extra.png",
+      "vorlage": "public/sprites/characters/12_elias_thorne_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Hebt die Anzünderstange schräg und senkt sie wieder.",
+      "vorlage_frame1_sha256": "91f135ae5d474520e9d175fba71e5548ac5c22743efc786d19a2567e8d0c58fa"
+    },
+    {
+      "id": "pimm",
+      "datei": "public/sprites/characters/pimm_extra.png",
+      "vorlage": "public/sprites/characters/C_pimm_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Rückt die Brille zurecht und blättert eine Karteikarte um.",
+      "vorlage_frame1_sha256": "bbbf59be4125d7b8f6bd3f4282dec9c4928c810dffe64ba460f938c73836aebb"
+    },
+    {
+      "id": "fenwick",
+      "datei": "public/sprites/characters/fenwick_extra.png",
+      "vorlage": "public/sprites/characters/C_fenwick_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Zieht die Taschenuhr heraus, schaut und steckt sie weg.",
+      "vorlage_frame1_sha256": "c430e916a53898d9db9c24926fdc45525e440e12e68376699250d39ea8b8d522"
+    },
+    {
+      "id": "rook",
+      "datei": "public/sprites/characters/rook_extra.png",
+      "vorlage": "public/sprites/characters/12_constable_rook_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Nimmt den Helm ab, wischt sich die Stirn und setzt ihn auf.",
+      "vorlage_frame1_sha256": "ebe2132b70238b893f9e98d14d1869c01f3a157c542a710aa879f02171bea956"
+    },
+    {
+      "id": "barnaby",
+      "datei": "public/sprites/characters/barnaby_extra.png",
+      "vorlage": "public/sprites/characters/12_barnaby_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Kratzt sich am Kopf und zuckt mit den Schultern.",
+      "vorlage_frame1_sha256": "28e11b9009fdbc5718a571a0841678153fbc46521fca5ab363c41d11869c6e88"
+    },
+    {
+      "id": "hester",
+      "datei": "public/sprites/characters/hester_extra.png",
+      "vorlage": "public/sprites/characters/12_hester_marsh_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Zieht das Schultertuch enger und blickt zur Seite.",
+      "vorlage_frame1_sha256": "7a33303bb8c05482f93ae2f2270782eb13a78f9861a7c97a36a64a4f3be7e9a3"
+    },
+    {
+      "id": "maud",
+      "datei": "public/sprites/characters/maud_extra.png",
+      "vorlage": "public/sprites/characters/C_maud_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Poliert einen Krug mit einem Tuch und hebt ihn prüfend.",
+      "vorlage_frame1_sha256": "15bb3d45d547cfdc67bc104c1d159bc82870b5101aae9882539ea2969655d76c"
+    },
+    {
+      "id": "silas",
+      "datei": "public/sprites/characters/silas_extra.png",
+      "vorlage": "public/sprites/characters/C_silas_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Mischt Karten von Hand zu Hand.",
+      "vorlage_frame1_sha256": "572c01929168500575f4189f80a0f14916d63698cbd888d5cacda39d6cbcead1"
+    }
+  ]
+}
