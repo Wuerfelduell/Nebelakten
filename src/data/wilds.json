@@ -5,7 +5,7 @@
       "tier": 1,
       "travel": {
         "name": "Schwarzwasser-Marsch",
-        "desc": "Moor vor dem Südtor. Gefahr ☠. Viele Kreaturen, gute Beute.",
+        "desc": "Moor vor dem Südtor. Gefahr Stufe 1. Viele Kreaturen, gute Beute.",
         "requires_flags": [
           "travel_ashgrove"
         ]
@@ -364,7 +364,7 @@
       "tier": 2,
       "travel": {
         "name": "Katakomben unter St. Ebba",
-        "desc": "Gebeinhäuser unter der Ruine. Gefahr ☠☠.",
+        "desc": "Gebeinhäuser unter der Ruine. Gefahr Stufe 2.",
         "requires_flags": [
           "travel_ebba"
         ]
@@ -753,7 +753,7 @@
       "tier": 3,
       "travel": {
         "name": "Pestgassen (Quarantäne)",
-        "desc": "Abgesperrtes Viertel am Hafen. Gefahr ☠☠☠.",
+        "desc": "Abgesperrtes Viertel am Hafen. Gefahr Stufe 3.",
         "requires_flags": [
           "travel_docks"
         ]
@@ -1160,7 +1160,7 @@
       "tier": 4,
       "travel": {
         "name": "Kraterwald",
-        "desc": "Toter Wald am Meteoritenkrater. Gefahr ☠☠☠☠.",
+        "desc": "Toter Wald am Meteoritenkrater. Gefahr Stufe 4.",
         "requires_flags": [
           "travel_sternwarte"
         ]

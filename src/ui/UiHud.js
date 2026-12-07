@@ -46,7 +46,7 @@ export class UiHud {
   onSceneReady(scene) {
     this.scene = scene;
     const map = this.state.content.maps[this.state.map];
-    this.$('.place').innerHTML = map.danger ? `${dangerIcon(map.danger)}${esc(map.name)} · Gefahr ${'☠'.repeat(map.danger)}` : esc(map.name);
+    this.$('.place').innerHTML = map.danger ? `${dangerIcon(map.danger)}${esc(map.name)} <span>· Gefahr Stufe ${map.danger}</span>` : esc(map.name);
     this.$('.place').classList.toggle('danger', !!map.danger);
     this.updateWetter();
     if (map.danger && this.lastZone !== map.id) this.zoneBanner(map);
