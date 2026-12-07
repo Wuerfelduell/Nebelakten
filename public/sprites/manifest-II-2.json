@@ -1,0 +1,83 @@
+[
+  {
+    "id": "nell",
+    "datei": "public/sprites/characters/nell_extra.png",
+    "vorlage": "public/sprites/characters/A_nell_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Kraut zerreiben und daran riechen",
+    "vorlagen_sha": "467469f3c7ae33fa1b14ea14ed96e599a4eb1340"
+  },
+  {
+    "id": "kittering",
+    "datei": "public/sprites/characters/kittering_extra.png",
+    "vorlage": "public/sprites/characters/A_kittering_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Papier aufrollen, lesen und einrollen",
+    "vorlagen_sha": "4689ab45213aef88eb08df6bdd4a6431c5ee2fa9"
+  },
+  {
+    "id": "gorse",
+    "datei": "public/sprites/characters/gorse_extra.png",
+    "vorlage": "public/sprites/characters/A_gorse_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Kleinen Beutel in der Hand wiegen",
+    "vorlagen_sha": "5ad32c3617fe1b36db83b4d9a34316bb6d21e563"
+  },
+  {
+    "id": "sabeth",
+    "datei": "public/sprites/characters/sabeth_extra.png",
+    "vorlage": "public/sprites/characters/A_sabeth_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Hut oder Kapuze tiefer ziehen und über Schulter schauen",
+    "vorlagen_sha": "d9919330d5f3c2903919a8e18bca3816f75cc379"
+  },
+  {
+    "id": "grubenwirt",
+    "datei": "public/sprites/characters/grubenwirt_extra.png",
+    "vorlage": "public/sprites/characters/A_brock_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Krug abstellen und Hände an Schürze wischen",
+    "vorlagen_sha": "e6ce4562db0042fe9462b986ccb934fc3a74c9f8"
+  },
+  {
+    "id": "lehrling",
+    "datei": "public/sprites/characters/lehrling_extra.png",
+    "vorlage": "public/sprites/characters/C_lehrling_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Eimer absetzen und Hände reiben",
+    "vorlagen_sha": "bbaac599151c7e1b6a4899c2b6b8ae06297ff08a"
+  },
+  {
+    "id": "schlachtermeister",
+    "datei": "public/sprites/characters/schlachtermeister_extra.png",
+    "vorlage": "public/sprites/characters/C_schlachtermeister_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Messer am Wetzstahl abziehen, ohne Blut",
+    "vorlagen_sha": "e36e5112486ca13b3e1f568f4386daef5c16302e"
+  },
+  {
+    "id": "turmwaechter",
+    "datei": "public/sprites/characters/turmwaechter_extra.png",
+    "vorlage": "public/sprites/characters/C_turmwaechter_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "In Hände hauchen und reiben",
+    "vorlagen_sha": "38c353319122d10602b0f5419536d190307c2f32"
+  },
+  {
+    "id": "gaswerker",
+    "datei": "public/sprites/characters/gaswerker_extra.png",
+    "vorlage": "public/sprites/characters/C_gaswerker_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Mit Schraubenschlüssel drehen und prüfend klopfen",
+    "vorlagen_sha": "5123fea10d8700c553cc398e74ca7c7696140736"
+  }
+]
