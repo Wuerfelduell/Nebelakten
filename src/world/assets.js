@@ -2975,6 +2975,8 @@ for (const [id, base] of [...VG_BOSSES.flatMap((b) => [[`${b}_phase2`, b], [`${b
   ENCOUNTER_SHEETS[id] = `enemy_${base}`;
   BOSS_INTROS[id] = `${base}_bi`;
 }
+BOSS_INTROS.bha_aussaat_schwarm = 'bha_aussaat_schwarm_bi';
+BOSS_INTRO_IMAGES.bha_aussaat_schwarm_bi = ['BI_boss_bha_aussaat_schwarm', 'ui/BI_boss_bha_aussaat_schwarm.png'];
 /** BK: zwei Figuren mit Kampf-Sheet in zwei Phasen (Wetherby, Greavesend), vorerst ohne eigenen Kampf. */
 for (const id of ['cw_wetherby', 'bh_greavesend']) BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 64, 64];
 /** BI: Kulissen der sieben Gefahrengebiete (Briarholt kalt und warm dieselbe). */
