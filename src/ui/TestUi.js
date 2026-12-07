@@ -4,6 +4,7 @@
 import { TEST_SETS, testCodeOk, testmodusOffen, watchUmlautCombo } from '../core/Testmodus.js';
 import { ZWISCHENSZENEN, zwischenszeneBauen } from '../data/zwischenszenen.js';
 import { BOSS_SZENEN } from '../data/bossSzenen.js';
+import { marathonKnopfText, openMarathon } from './TestMarathonUi.js';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
@@ -46,16 +47,24 @@ function openTestReise(ui) {
     <div class="testreise">${maps.map((m) => `<button data-map="${esc(m.id)}" style="margin:1px">${esc(m.name)}</button>`).join('')}</div>`).join('');
   const zw = `<h4>Zwischenszenen ansehen</h4><div class="testreise">${ZWISCHENSZENEN.map((z) => `<button data-zw="${esc(z.id)}" style="margin:1px">${esc(z.id)}</button>`).join('')}</div>`;
   const bs = `<h4>Boss-Zwischenszenen ansehen</h4><div class="testreise">${Object.keys(BOSS_SZENEN).map((k) => `<button data-bs="${esc(k)}" style="margin:1px">${esc(k)}</button>`).join('')}</div>`;
-  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${ausruestungHtml(ui)}${bosseHtml(ui)}${zw}${bs}${groups}</div>
+  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${marathonHtml()}${ausruestungHtml(ui)}${bosseHtml(ui)}${zw}${bs}${groups}</div>
     <div class="actions center"><button data-act="x">Schließen <span class="key">Esc</span></button></div></div>`);
   el.querySelectorAll('[data-map]').forEach((b) => { b.onclick = () => { ui.testRebuild = false; ui.close(); ui.scene?.travelTo?.(b.dataset.map, 'default'); }; });
   el.querySelectorAll('[data-bs]').forEach((b) => { b.onclick = () => { ui.close(); ui.bossSzene(b.dataset.bs, () => {}); }; });
   el.querySelectorAll('[data-zw]').forEach((b) => { b.onclick = () => { ui.close(); ui.zwischenszene(zwischenszeneBauen(ui.state, b.dataset.zw), () => {}); }; });
   el.querySelector('[data-act=x]').onclick = () => closeTestReise(ui);
+  el.querySelector('[data-act=marathon]').onclick = () => { ui.testRebuild = false; openMarathon(ui); };
   const msg = el.querySelector('.test-ausr-msg');
   el.querySelectorAll('[data-set]').forEach((b) => { b.onclick = () => { msg.textContent = ui.state.testAusruesten(b.dataset.set, Number(b.dataset.p)); }; });
   el.querySelectorAll('[data-boss]').forEach((b) => { b.onclick = () => bossStarten(ui, b.dataset.boss, b.dataset.karte); });
   el.querySelectorAll('[data-seq]').forEach((b) => { b.onclick = () => { msg.textContent = ui.state.testSequenz(Number(b.dataset.seq), Number(b.dataset.p)); }; });
+}
+
+/** Kampf-Marathon (Seb 07.12.): alle Gegner nacheinander mit passender Sequenz und Ausrüstung. */
+function marathonHtml() {
+  return `<h4>Kampf-Marathon</h4>
+    <div class="muted" style="font-size:90%">Pfad wählen, dann alle Gegner von Kapitel 1 bis 7 nacheinander, jeweils mit realistischer Sequenz und Ausrüstung, danach wieder voll. Mit Fundort, Kapitel-Sprung und Ergebnis-Log.</div>
+    <div class="testreise"><button class="primary" data-act="marathon" style="margin:1px">${esc(marathonKnopfText())}</button></div>`;
 }
 
 /** Bosse zum Direktstart (Seb 07.12.: „dann kann ich mich gleich durchtesten“). */

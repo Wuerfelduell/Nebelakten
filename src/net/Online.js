@@ -654,7 +654,7 @@ export class OnlineHost {
   privateHostMenu() {
     const ui = this.ctx.ui;
     return (ui.modal === 'pause' && !ui.pauseGast) ||
-      ['title', 'foto', 'notiz', 'notizen', 'testreise', 'testcode'].includes(ui.modal);
+      ['title', 'foto', 'notiz', 'notizen', 'testreise', 'testmarathon', 'testcode'].includes(ui.modal);
   }
 
   hostCombatTurn(sc) {

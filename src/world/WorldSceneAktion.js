@@ -424,7 +424,7 @@ export class WorldSceneAktion {
       }
       if (roamer) this.roamers.afterCombat(roamer, result);
       this.refreshVisibility();
-      if (result.travel) this.travelTo(result.travel.map, result.travel.spawn);
+      if (result.travel && !this.state.testMarathonLaeuft) this.travelTo(result.travel.map, result.travel.spawn); // Kampf-Marathon (Testmodus): kein Ortswechsel
       after?.(result);
       return;
     }
@@ -456,7 +456,7 @@ export class WorldSceneAktion {
         if (roamer) this.roamers.afterCombat(roamer, result);
         for (const p of pack) if (p.roamer?.alive) this.roamers.afterCombat(p.roamer, { ...result, loot: null }); // Beute der Gruppe liegt beim Anführer
         this.refreshVisibility();
-        if (result.travel) this.travelTo(result.travel.map, result.travel.spawn);
+        if (result.travel && !this.state.testMarathonLaeuft) this.travelTo(result.travel.map, result.travel.spawn); // Kampf-Marathon (Testmodus): kein Ortswechsel
         after?.(result);
       },
     });

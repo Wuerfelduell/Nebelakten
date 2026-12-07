@@ -130,7 +130,7 @@ export function menuPadStep(ui, now, fresh, dt, owner = 1, remote = false) {
     return;
   }
   const h = menuOwner(ui, owner);
-  if (remote && ['notiz', 'notizen', 'testcode', 'testreise'].includes(h?.modal)) return;
+  if (remote && ['notiz', 'notizen', 'testcode', 'testreise', 'testmarathon'].includes(h?.modal)) return;
   if (h?.modal === 'combat' || h?.combatScene) {
     const legend = h.layer.querySelector('.cb-legend:not(.hidden)');
     if (legend) scrollBy(legend, { ...now, ly: 0 }, {}, dt, false);

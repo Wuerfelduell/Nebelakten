@@ -150,6 +150,8 @@ export class CombatRunde {
     let travel = null;
     let loot = null;
     const each = (fn) => { for (const n of Object.keys(this.fighters).map(Number)) this.on(n, () => fn(this.fighters[n], n)); };
+    // Restleben vor dem Aufrappeln (Kampf-Marathon im Testmodus, Playtest-Notizen)
+    const rest = Object.keys(this.fighters).map(Number).map((n) => this.on(n, () => ({ p: this.alsP2 ? 2 : n, hp: Math.max(0, Math.round(s.hp)), max: s.maxHp })));
     if (enc.practice) each((f) => { s.hp = Math.max(s.hp, f.hpBefore); });
     // Wer zu Boden ging, der Kampf aber nicht verloren ist, rappelt sich mit wenig Leben auf
     if (this.outcome !== 'lost') each((f) => { if (f.down || s.hp <= 0) s.hp = Math.max(1, Math.round(s.maxHp * 0.25)); });
@@ -225,7 +227,7 @@ export class CombatRunde {
       text = `${enc.name} bleibt liegen, lebt und schweigt. Du lässt es dabei.`;
     }
     if (!enc.practice && this.outcome) for (const n of Object.keys(this.fighters).map(Number)) s.statKampf?.(this.alsP2 ? 2 : n, this.outcome); // Statistik je Spieler
-    if (this.outcome) s.letzterKampf = { gegner: enc.name ?? null, id: this.id ?? null, ausgang: this.outcome, runden: this.round ?? null, gegnerZahl: this.foes?.length ?? 1, uebung: !!enc.practice, zeit: Date.now() }; // Playtest-Notizen (core/Playtest.js), nicht gespeichert
+    if (this.outcome) s.letzterKampf = { gegner: enc.name ?? null, id: this.id ?? null, ausgang: this.outcome, runden: this.round ?? null, gegnerZahl: this.foes?.length ?? 1, uebung: !!enc.practice, rest, zeit: Date.now() }; // Playtest-Notizen (core/Playtest.js), nicht gespeichert
     if (this.ruleBroken) text = `${this.ruleBroken}\n\n${text}`;
     // Schatten: sein Leben geht an die Prüfung zurück, der Körper hat nichts abbekommen
     if (this.rules?.shadow && this.body) {
