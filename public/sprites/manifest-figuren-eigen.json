@@ -23,7 +23,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "1c49f143a18d90c22629ecdf8798aa309b30f3d1ea3c25ffce80761b8ed1d398"
+   "sha256": "6ceba10e85cd2f0e6613678cf0ff1ad952e64c099ceb266aaa4d4e10a22a741e"
   },
   {
    "id": "fig_cwz_pfandmeister",
@@ -43,7 +43,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "b0f6c94fc81eef21862327eb967f9e7dcd434ace709eb505d8230c93e93e4e26"
+   "sha256": "1b44cb22e43971d16ab34e0d2a7154b201a5582811246684b60f40120161245c"
   },
   {
    "id": "fig_cwz_schneiderin",
@@ -63,7 +63,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "a005090c61b22491168e002b22f30d2cbac58487ddc5b7e6bee2931ac0dd17d8"
+   "sha256": "b75b9fc1f94aad44eb3f0db9da6c1240ec591865af704202afee09591161a0f7"
   },
   {
    "id": "fig_cwz_kassenwart",
@@ -83,7 +83,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "ed369ea75f69fec910431f56e50d9b277e1db4d22bdd04411055f30f41dc6331"
+   "sha256": "75b9e7c9f4c1ad17f7db56bd3dbf0a2fb6448e840337f8df3a78d1c1c4c79269"
   },
   {
    "id": "fig_cwz_kesselflicker",
@@ -103,7 +103,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "629a7b07448fe3cf77ae6725151f12382dcaa386957221b5217a66dcd8611edd"
+   "sha256": "d6ae3b24662679bc5d0c711dd2ef6c9ca19268eb218e74de6530454e3255c9d8"
   },
   {
    "id": "fig_cwz_aschehaendler",
@@ -123,7 +123,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "5957abcd2b171636f4471cfa6b6ae0d6fa917c9b9ab6659d115833b3d30d68be"
+   "sha256": "2fa182af3b5fbb2dd147479e3a20ddf4237670a7e75337af245ee06430d3d69c"
   },
   {
    "id": "fig_cwz_bleisetzer",
@@ -143,7 +143,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "bc932c26a755d07768bf9c8abd68387f954ca048d28eaee3d7a1ecde8b83ab11"
+   "sha256": "5bd8dc275c5d2f4dba188842a21b559658930028e34efa876a1c17196121cce3"
   },
   {
    "id": "fig_cwz_schaetzerin",
@@ -163,7 +163,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "3a14020ce7f7ead96c52e8fd6c1898ec71343470df98302f91918b52ba8a252a"
+   "sha256": "b1ce241592426a7dcf73c9791a1972ca20fe5620a42d3c1f69199ad2250fd96a"
   },
   {
    "id": "fig_haus_maklerin",
@@ -183,7 +183,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "b5662d12e19411ecf4b54a335b8424464a434920ad34f8c6d650d150cb2ca0f9"
+   "sha256": "44843b6541ecf5f33ec6d0b61b456c5246fc77dd13394c4c1dcac57ccb0910d3"
   },
   {
    "id": "fig_nebel_kraemerin",
@@ -203,7 +203,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "de97bd70b4e102815b1d644b718f69f33190da7713a2fbcb0da6c771eebb2d25"
+   "sha256": "eacd37ce0826b33cd2a726e5013c5e14e73fa4990c49ebbd3f65f2e7bb280588"
   }
  ]
 }
