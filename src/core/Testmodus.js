@@ -28,6 +28,10 @@ export const TEST_SETS = [
   { id: 'k3_ende', name: 'K3-Ende Dunscar', seq: 5, info: 'Seq 5, Steinmetzfäustel, Ledermantel, Helm, Kupplungsring, Richterhammer + Spiegel, 10 Tonikum',
     waffen: ['k3h_faeustel'], kleidung: ['mantel_leder', 'hut_helm', 'k3h_kupplungsring'], artefakte: ['richterhammer', 'rahmenloser_spiegel'], dinge: { tonikum: 10 } },
 ];
+// Kapitelbosse oben in der Testreise. Brandt startet im Spiel aus einem Gespräch, darum steht ihr Ort hier.
+const KAPITELBOSSE = [['starling_fight', 'K1'], ['wx_brandt_rein', 'K2'], ['wx_brandt_moor', 'K2'], ['wx_brandt_meister', 'K2'], ['ds_starling', 'K3'], ['hs_starling', 'K4'], ['k4s_wetherby', 'K4'], ['hs2_starling', 'K6'], ['ismay_koenigin', 'K7']];
+const BOSS_ORT = { wx_brandt_rein: 'wx_leuchtturm', wx_brandt_moor: 'wx_leuchtturm', wx_brandt_meister: 'wx_leuchtturm' };
+const STADT_NAMEN = { kettlegate: 'Kettlegate', wexmoor: 'Wexmoor', dunscar: 'Dunscar', himmel: 'Himmelsstadt', calderwick: 'Calderwick', briarholt: 'Briarholt', varrowmouth: 'Varrowmouth' };
 const SET_ARTEN = new Set(['weapon', 'gear', 'artifact', 'consumable']);
 
 // Nur der Hash steht im Code (das Spiel ist öffentlich).
@@ -195,6 +199,31 @@ export const testmodusMethods = {
       this.emit('changed');
       return `Spieler ${spieler}: Sequenz ${seq}.`;
     });
+  },
+
+  /**
+   * Bosse zum Direktstart, gruppiert: erst die Kapitelbosse, dann je Stadt. Ohne Folgephasen (die startet der Kampf
+   * selbst) und ohne Ritualwächter (im Testmodus 1 Leben). Ort: wo der Boss auf der Karte steht, sonst seine Zone,
+   * sonst null (Kampf startet dort, wo man gerade ist).
+   */
+  testBosse() {
+    const c = this.content;
+    const ort = {};
+    for (const m of Object.values(c.maps)) for (const o of [...(m.interactables ?? []), ...(m.roamers ?? [])]) if (o.encounter) ort[o.encounter] ??= m.id;
+    const folge = new Set(Object.values(c.encounters).map((e) => e.on_win?.combat).filter(Boolean));
+    const karte = (id) => { const m = ort[id] ?? BOSS_ORT[id] ?? c.encounters[id]?.zone; return c.maps[m] ? m : null; };
+    const eintrag = (id, vor = '') => ({ id, name: `${vor}${c.encounters[id].name ?? id}`, map: karte(id) });
+    const oben = KAPITELBOSSE.filter(([id]) => c.encounters[id]).map(([id, k]) => eintrag(id, `${k}: `));
+    const schon = new Set(oben.map((b) => b.id));
+    const gruppen = {};
+    for (const [id, e] of Object.entries(c.encounters)) {
+      if (!e.boss || schon.has(id) || folge.has(id) || id.startsWith('hg_') || /_phase\d/.test(id)) continue;
+      const b = eintrag(id);
+      const stadt = b.map ? (c.maps[b.map].city ?? 'kettlegate') : null;
+      const titel = stadt ? (STADT_NAMEN[stadt] ?? stadt) : e.chapter ? `Kapitel ${e.chapter} (ohne festen Ort)` : 'Ohne festen Ort';
+      (gruppen[titel] ??= []).push(b);
+    }
+    return [{ titel: 'Kapitelbosse', bosse: oben }, ...Object.entries(gruppen).map(([titel, bosse]) => ({ titel, bosse }))];
   },
 
   /** Alle Karten nach Stadt, für die Testreise. */

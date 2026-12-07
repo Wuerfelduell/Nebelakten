@@ -46,7 +46,7 @@ function openTestReise(ui) {
     <div class="testreise">${maps.map((m) => `<button data-map="${esc(m.id)}" style="margin:1px">${esc(m.name)}</button>`).join('')}</div>`).join('');
   const zw = `<h4>Zwischenszenen ansehen</h4><div class="testreise">${ZWISCHENSZENEN.map((z) => `<button data-zw="${esc(z.id)}" style="margin:1px">${esc(z.id)}</button>`).join('')}</div>`;
   const bs = `<h4>Boss-Zwischenszenen ansehen</h4><div class="testreise">${Object.keys(BOSS_SZENEN).map((k) => `<button data-bs="${esc(k)}" style="margin:1px">${esc(k)}</button>`).join('')}</div>`;
-  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${ausruestungHtml(ui)}${zw}${bs}${groups}</div>
+  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${ausruestungHtml(ui)}${bosseHtml(ui)}${zw}${bs}${groups}</div>
     <div class="actions center"><button data-act="x">Schließen <span class="key">Esc</span></button></div></div>`);
   el.querySelectorAll('[data-map]').forEach((b) => { b.onclick = () => { ui.testRebuild = false; ui.close(); ui.scene?.travelTo?.(b.dataset.map, 'default'); }; });
   el.querySelectorAll('[data-bs]').forEach((b) => { b.onclick = () => { ui.close(); ui.bossSzene(b.dataset.bs, () => {}); }; });
@@ -54,7 +54,26 @@ function openTestReise(ui) {
   el.querySelector('[data-act=x]').onclick = () => closeTestReise(ui);
   const msg = el.querySelector('.test-ausr-msg');
   el.querySelectorAll('[data-set]').forEach((b) => { b.onclick = () => { msg.textContent = ui.state.testAusruesten(b.dataset.set, Number(b.dataset.p)); }; });
+  el.querySelectorAll('[data-boss]').forEach((b) => { b.onclick = () => bossStarten(ui, b.dataset.boss, b.dataset.karte); });
   el.querySelectorAll('[data-seq]').forEach((b) => { b.onclick = () => { msg.textContent = ui.state.testSequenz(Number(b.dataset.seq), Number(b.dataset.p)); }; });
+}
+
+/** Bosse zum Direktstart (Seb 07.12.: „dann kann ich mich gleich durchtesten“). */
+function bosseHtml(ui) {
+  const gruppen = ui.state.testBosse().map((g) => `<div class="testreise"><span class="muted">${esc(g.titel)}:</span> ${g.bosse.map((b) => `<button data-boss="${esc(b.id)}" data-karte="${esc(b.map ?? '')}" title="${esc(b.map ? `Karte: ${b.map}` : 'startet hier')}" style="margin:1px">${esc(b.name)}</button>`).join('')}</div>`).join('');
+  return `<h4>Bosse direkt starten</h4>
+    <div class="muted" style="font-size:90%">Reist zum Ort des Bosses und startet den Kampf (mit Auftritt und allen Phasen). Bosse ohne festen Ort kämpfen dort, wo du gerade bist. Ein Sieg zählt wie im Spiel; der Knopf geht trotzdem immer wieder.</div>${gruppen}`;
+}
+
+/** Zum Boss reisen und den Kampf vormerken; die Welt startet ihn, sobald die Karte steht (HalbgottRitual.update). */
+function bossStarten(ui, id, karte) {
+  ui.testRebuild = false;
+  ui.close();
+  const sc = ui.scene;
+  if (!sc) return;
+  ui.state.flags.delete(`won_${id}`); // im Testmodus wieder sichtbar und erneut spielbar
+  if (karte && karte !== ui.state.map) { ui.state.combatBy = ui.state.acting ?? 1; ui.state.pendingCombat = id; sc.travelTo?.(karte, 'default'); }
+  else sc.startCombat?.(id);
 }
 
 /** Ausrüstungs-Sets und Sequenz für ehrliche Kampftests, je Spieler (Spieler 2 nur, wenn er mitspielt). */
