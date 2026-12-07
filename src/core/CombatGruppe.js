@@ -43,10 +43,12 @@ export class CombatGruppe {
     const testHp = state.testmodus && /^hg_\w+waechter_/.test(encounterId ?? '') ? 1 : hp; // Testmodus: Wächter mit 1 Leben
     state.bestiarBegegnet?.(encounterId); // Bestiarium: ab jetzt mit Name und Ort
     this.enemy = { name: enc.name, hp: testHp, maxHp: testHp, occult: !!enc.occult && !this.rules?.profan, beyonder: beyonderInfo(state.content, enc) }; // Regel profan (Seq-1-Wächter der Laterne): reines Licht ohne Schatten, kein Okkult-Bonus
-    // BQ: Haupt einer Sekte wechselt bei halben Leben einmal die Angriffe (`phase2`: attacks, meldung), ohne Heilung oder Extra-Beute
+    // BQ: Haupt einer Sekte wechselt bei halben Leben einmal die Angriffe (`phase2`: attacks, meldung), ohne Extra-Beute;
+    // seit Seb 2026-12-07 mit vollem Leben danach (CombatGegner.verwandlungHeilt)
     this.phase2 = enc.phase2 ?? null;
     this.phased = false;
     this.phaseNote = null;
+    this.verwandelt = false; // Verwandlung in Rage (RAGE_VERWANDLUNG) schon geschehen?
     // Die härteste Einzelattacke kann man nicht parieren, nur ausweichen (außer die Daten sagen es anders)
     this.unparryable = new Set(unparierbar(enc));
     this.weak = !!enc.weak_if && state.meets(enc.weak_if);

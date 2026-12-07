@@ -390,7 +390,7 @@ export class CombatSceneAblauf {
       return 900;
     }
     const sheet = BOSS_FORMS[this.encounterId];
-    if (!sheet || this.transformed || !this.combat.enraged() || !this.textures.exists(sheet) || !this.enemySheet) return 0;
+    if (!sheet || this.transformed || !(this.combat.verwandelt || this.combat.enraged()) || !this.textures.exists(sheet) || !this.enemySheet) return 0;
     this.transformed = true;
     this.enemySheet = sheet;
     this.enemy.setTexture(sheet, 0).setOrigin(0.5, this.sheetOriginY(sheet)).setScale(1.2);

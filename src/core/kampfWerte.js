@@ -146,6 +146,23 @@ export const ATTACK_NERVES_PERFECT = 6;
 
 export const ENRAGE_AT = 0.4; // unter 40 % Leben wird der Gegner schneller und härter
 
+/**
+ * Seb 2026-12-07: Nach einer Verwandlung steht der Gegner wieder mit vollem Leben da (sonst fiel er nach einem Hieb).
+ * Gilt für jede zweite Phase (`phase2`, bei halben Leben) und für die Verwandlung in Rage (diese Gegner, Kampfblatt in
+ * world/assets.js BOSS_FORMS). Nie in Übungskämpfen.
+ */
+export const RAGE_VERWANDLUNG = new Set(['rost_vater', 'schleier_mutter', 'miriam', 'dreizehnter_gast', 'miss_wren', 'leuchtfeuer']);
+export const VERWANDLUNG_TEXT = 'Die Verwandlung heilt alle Wunden.';
+/** Ritual-Wächter verwandeln sich nicht, ihre zweite Phase ist nur ein Angriffswechsel: kein volles Leben danach. */
+export const KEINE_VERWANDLUNG = /^hg_\w+waechter_/;
+/**
+ * Spätspiel K6/K7 (Himmelsstadt, Seq-1-Pfadgänger, Varrowmouth): vorerst ohne Heilung nach der Verwandlung, bis diese Bosse
+ * neu abgestimmt sind (mit voller Heilung kam der Durchspiel-Bot an Starling am Thron und der Wrackmutter nicht mehr vorbei).
+ */
+export const SPAET_OHNE_HEILUNG = /^(hs2_engel_\d|hs2_starling|k6_schaffner2|s1b_\w+|wrackmutter|leuchtfeuerwaechter|pegelherrin|pegelherrin_register|ismay_koenigin)$/;
+/** Heilt die Verwandlung dieses Gegners (Begegnungs-Id) auf volles Leben? */
+export const verwandlungHeilt = (id) => !KEINE_VERWANDLUNG.test(id ?? '') && !SPAET_OHNE_HEILUNG.test(id ?? '');
+
 export const EARLY_LIMIT = 450; // frühere Tastendrücke zählen noch nicht
 
 export const AP_MAX = 6;
@@ -255,7 +272,7 @@ export const AOE_DMG_MULT = 0.75;
 // Werte, die jeder Gegner für sich hat (Gruppen); lesen und schreiben sich über `this.fi` (aktueller Gegner).
 export const PER_FOE = ['id', 'enc', 'enemy', 'armor', 'unparryable', 'weak', 'stunned', 'confused', 'confuseLock', 'burn', 'enemyGuard', 'veiled',
   'weakened', 'slowed', 'readNext', 'attackIndex', 'phase2', 'phased', 'phaseNote', 'roundDmg', 'capped', 'selfHit', 'struck',
-  'hpMult', 'dmgMult', 'duoFull', 'maxRoundDmg', 'share', 'zoneTier', 'buryLock', 'charging', 'chargeCool', 'lernt'];
+  'hpMult', 'dmgMult', 'duoFull', 'maxRoundDmg', 'share', 'zoneTier', 'buryLock', 'charging', 'chargeCool', 'lernt', 'verwandelt'];
 
 /** Gesperrte Paraden der aktuellen Attackenfolge, für Kampf und Bestiarium. */
 export function unparierbar(enc) {

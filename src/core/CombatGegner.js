@@ -1,5 +1,5 @@
 // Kampf: Gegnerzug, Attacken, Aufladeschläge, Treffer und Paraden.
-import { unparierbar, ELITE_PARRY, WINDOW, SEQ_WARD_MULT, pfadZeile, CHARGE_CHANCE, CHARGE_COOLDOWN, CHARGE_MULT, CHARGE_LEAD, SWEEP_CHANCE_TOUGH, SWEEP_CHANCE, ENRAGE_AT, SLOW_MULT, FOLLOWUP_CHANCE, RING_CURVES, RING_CURVES_SANFT, RHYTHMS, RING_FOLLOW_LEAD, RING_LEAD_MIN, JITTER, RING_GAP, PARRY_GAIN, COUNTER_MULT, CHARGE_HP_CAP, RIPOSTE_MULT, STARK_MULT } from './kampfWerte.js';
+import { unparierbar, ELITE_PARRY, WINDOW, SEQ_WARD_MULT, pfadZeile, CHARGE_CHANCE, CHARGE_COOLDOWN, CHARGE_MULT, CHARGE_LEAD, SWEEP_CHANCE_TOUGH, SWEEP_CHANCE, ENRAGE_AT, SLOW_MULT, FOLLOWUP_CHANCE, RING_CURVES, RING_CURVES_SANFT, RHYTHMS, RING_FOLLOW_LEAD, RING_LEAD_MIN, JITTER, RING_GAP, PARRY_GAIN, COUNTER_MULT, CHARGE_HP_CAP, RIPOSTE_MULT, STARK_MULT, RAGE_VERWANDLUNG, VERWANDLUNG_TEXT, verwandlungHeilt as heiltNachVerwandlung } from './kampfWerte.js';
 import { narbeMult } from './Narbe.js';
 import { UHR as UHR4 } from './Seq4.js';
 import { FIGHT_DIGEST_MULT } from './Pathways.js';
@@ -83,8 +83,23 @@ export class CombatGegner {
       if (this.enc.attacks.some(a => a.unparryable !== undefined)) this.unparryable = new Set(unparierbar(this.enc));
       this.attackIndex = 0;
       this.phaseNote = this.phase2.meldung ?? `${this.enemy.name} wechselt die Haltung.`;
+      this.verwandlungHeilt();
+    }
+    // Verwandlung in Rage (Sektenoberhäupter, Fall-Bosse): einmal je Gegner, auch hier mit vollem Leben danach
+    if (!this.phase2 && !this.verwandelt && RAGE_VERWANDLUNG.has(this.id) && !this.enc.practice && this.enemy.hp > 0 && this.enemy.hp <= this.enemy.maxHp * ENRAGE_AT) {
+      this.verwandelt = true;
+      this.verwandlungHeilt();
     }
     return dmg;
+  }
+
+  /** Seb 2026-12-07: nach der Verwandlung volles Leben (RAGE_VERWANDLUNG, kampfWerte.js). Nie in Übungskämpfen. */
+  verwandlungHeilt() {
+    if (this.enc.practice || !heiltNachVerwandlung(this.id)) return;
+    this.enemy.hp = this.enemy.maxHp;
+    this.verwandlungHeil = (this.verwandlungHeil ?? 0) + 1;
+    if (this.phaseNote) this.phaseNote = `${this.phaseNote} ${VERWANDLUNG_TEXT}`;
+    this.log.push(VERWANDLUNG_TEXT.replace(/\.$/, ''));
   }
 
   // --- Gegner --------------------------------------------------------------
