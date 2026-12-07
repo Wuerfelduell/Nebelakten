@@ -1092,6 +1092,7 @@ export class Ui {
     else if ((this.modal === 'message' || this.modal === 'ending') && (confirm || k === 'escape')) this.close();
     else if (this.modal === 'pause' && k !== '2') handled = titleKey(this, k);
     else if (this.modal === 'testreise' && k === 'escape') closeTestReise(this);
+    else if (this.modal === 'testmarathon' && k === 'escape') this.close();
     else if (this.modal === 'pause' && k === '2' && !e.fromGuest && !this.pauseGast) this.togglePlayer2();
     else if (this.modal === 'dialogue' && num >= 0) this.choose(this.dialogue.keyMap[num]);
     else if (this.modal === 'gift' && num >= 0 && this.giftIds?.[num]) this.giveGift(this.giftIds[num]);

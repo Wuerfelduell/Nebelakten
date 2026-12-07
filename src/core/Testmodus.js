@@ -7,6 +7,7 @@
 // Schwellen- und Grenzwächter mit 1 Leben (Combat.js).
 
 import { skipTraining } from './Lehrstunde.js';
+import { marathonMethods } from './TestMarathonKits.js';
 
 const TEST_ZUTATEN = 10; // so viele von jeder Zutat werden immer wieder aufgefüllt
 const TEST_FUELL_SEK = 3; // Abstand der Auffüllung in Sekunden
@@ -94,6 +95,7 @@ export function testAnzeige(state) {
 }
 
 export const testmodusMethods = {
+  ...marathonMethods,
   /** Schaltet den Testmodus für diesen Spielstand ein und erledigt die Geschichte. */
   startTestmodus() {
     if (!testmodusOffen()) return;
@@ -171,11 +173,7 @@ export const testmodusMethods = {
     if (!set) return `Unbekanntes Set: ${setId}`;
     if (spieler === 2 && !this.hasP2?.()) return 'Spieler 2 spielt nicht mit.';
     return this.withPlayer(spieler, () => {
-      for (const [id, n] of Object.entries({ ...this.inventory })) if (SET_ARTEN.has(this.item(id)?.kind)) this.removeItem(id, n);
-      for (const id of [...set.waffen, ...set.kleidung, ...set.artefakte]) this.addItem(id);
-      for (const [id, n] of Object.entries(set.dinge)) this.addItem(id, n);
-      this.equip(set.waffen[0]);
-      for (const id of set.kleidung) this.wear(id);
+      this.testSetAnlegen(set);
       let seqText = '';
       if (this.pathway) { this.pathway.seq = set.seq; seqText = ` Sequenz ${set.seq}.`; } else seqText = ' Noch kein Pfad: Sequenz unverändert (erst einen Trank trinken).';
       this.updateMaxHp();
@@ -184,6 +182,15 @@ export const testmodusMethods = {
       this.emit('changed');
       return `Spieler ${spieler}: ${set.name} angelegt.${seqText}`;
     });
+  },
+
+  /** Legt Waffen, Kleidung, Artefakte und Verbrauchsgüter eines Sets an (aktiver Spieler); vorher wird alles davon abgegeben. */
+  testSetAnlegen(set) {
+    for (const [id, n] of Object.entries({ ...this.inventory })) if (SET_ARTEN.has(this.item(id)?.kind)) this.removeItem(id, n);
+    for (const id of [...set.waffen, ...set.kleidung, ...set.artefakte]) this.addItem(id);
+    for (const [id, n] of Object.entries(set.dinge ?? {})) this.addItem(id, n);
+    this.equip(set.waffen[0]);
+    for (const id of set.kleidung) this.wear(id);
   },
 
   /** Setzt die Sequenz eines Spielers mit Pfad (Testmodus). Leben und Nerven werden voll. */
