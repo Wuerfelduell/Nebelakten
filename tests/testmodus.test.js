@@ -140,3 +140,20 @@ test('Testmodus: Ausrüstungs-Sets für ehrliche Kampftests, je Spieler, alte Au
   assert.match(t.testAusruesten('k1_typisch'), /Noch kein Pfad/);
   assert.equal(t.weapon, 'zirkel_ritualdolch');
 });
+
+test('Testmodus: Bosse zum Direktstart, Kapitelbosse oben, ohne Folgephasen und Ritualwächter, Orte gültig', () => {
+  const s = new GameState(content);
+  const gruppen = s.testBosse();
+  assert.equal(gruppen[0].titel, 'Kapitelbosse');
+  assert.equal(gruppen[0].bosse[0].id, 'starling_fight');
+  assert.equal(gruppen[0].bosse[0].map, 'sternwarte');
+  const alle = gruppen.flatMap((g) => g.bosse);
+  assert.equal(new Set(alle.map((b) => b.id)).size, alle.length, 'jeder Boss nur einmal');
+  for (const b of alle) {
+    assert.ok(content.encounters[b.id]?.boss, b.id);
+    assert.ok(b.map === null || content.maps[b.map], `${b.id}: ${b.map}`);
+    assert.ok(!b.id.startsWith('hg_') && !/_phase\d/.test(b.id) && b.id !== 'starling_stern', b.id);
+  }
+  assert.ok(alle.some((b) => b.id === 'wx_brandt_rein' && b.map === 'wx_leuchtturm'));
+  assert.ok(alle.some((b) => b.id === 'ds_starling' && b.map === 'ds_endbahnhof'));
+});
