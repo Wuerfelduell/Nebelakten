@@ -26,5 +26,6 @@
  "Die Datei ist beschädigt: Dem Spielstand fehlen Teile.": "This file is damaged: parts of the saved game are missing.",
  "Der Spielstand ließ sich nicht laden. Er liegt unter Spielstände → Sicherungen, ein neues Spiel beginnt.": "Your save couldn't be loaded. You can find it under Saves → Backups. A new game is starting.",
  "Der Spielstand ließ sich nicht laden.": "The saved game could not be loaded.",
- "Ließ sich nicht laden": "Could not be loaded"
+ "Ließ sich nicht laden": "Could not be loaded",
+ "Albtraum-Spielstände lassen sich nicht als Datei sichern oder laden, sonst wäre eine Niederlage nicht endgültig.": "Nightmare saves can't be saved to or loaded from a file, otherwise a defeat wouldn't be final."
 }

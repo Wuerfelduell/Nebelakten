@@ -30,7 +30,7 @@ import { skipTraining } from './core/Lehrstunde.js';
 import { einstiegAusUrl, einstiegWahl, einstiegVariante, einstiegSetzen } from './core/Einstieg.js';
 import { OnlineHost, OnlineGuest, leseRueckkehr } from './net/Online.js';
 import { cleanRoomCode, validRoomCode } from './net/keys.js';
-import { createSaves, speichereWeltstand } from './core/Spielstaende.js';
+import { createSaves, speichereWeltstand, SPIELSTAND_DATEI_AN, exportFileName } from './core/Spielstaende.js';
 import { grabThumb } from './core/Vorschaubild.js';
 import { kampfprotokollAblage } from './core/Kampfprotokoll.js';
 import { ptmAusUrl } from './core/PlaytestModus.js';
@@ -262,7 +262,20 @@ const ui = new Ui(uiRoot, state, {
   activeSlot: () => slot,
   berichtErstellen,
   onDeleteSlot: (n) => { clearSave(n); if (Cloud.currentUser()) Cloud.deleteSave(n).then(() => cloud.refresh(), () => {}); },
-  // Sicherungskopien (Hauptmenü → Spielstände). Datei-Export/-Import entfernt (Seb 01.12.2026: Stände ließen sich umschreiben).
+  // Sicherungskopien (Hauptmenü → Spielstände). Datei-Export/-Import: 01.12. entfernt, 07.12. für die Testphase wieder an,
+  // vor dem EA-Launch SPIELSTAND_DATEI_AN in core/Spielstaende.js auf false (dann fehlen beide Knöpfe). Albtraum: gesperrt.
+  onExportSlot: SPIELSTAND_DATEI_AN ? (n) => {
+    const text = saves.exportText(n);
+    if (!text) return false;
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: exportFileName(n) });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    return true;
+  } : null,
+  onImportSlot: SPIELSTAND_DATEI_AN ? (n, text) => saves.importText(n, text) : null, // belegter Platz wird vorher Sicherung
   backups: () => SLOTS.map((n) => ({ n, save: validSave(n), backup: saves.backup(n) })),
   onRestoreBackup: (n) => saves.restore(n),
   autos: () => saves.autos(),
