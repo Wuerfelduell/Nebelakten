@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ivy",
+    "datei": "public/sprites/characters/ivy_extra.png",
+    "vorlage": "public/sprites/characters/12_ivy_marsh_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Brief an die Brust drücken und Blick senken",
+    "vorlagen_sha": "e968f29d13c7d7b25d53db892d986a498dae465c"
+  },
+  {
+    "id": "anselm",
+    "datei": "public/sprites/characters/anselm_extra.png",
+    "vorlage": "public/sprites/characters/12_sexton_anselm_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Mit Reisigbesen zweimal fegen",
+    "vorlagen_sha": "70626a5ac9beb70cbc8650b921321f1f2453d410"
+  },
+  {
+    "id": "moll",
+    "datei": "public/sprites/characters/moll_extra.png",
+    "vorlage": "public/sprites/characters/12_moll_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Auf Schaufel stützen und Stirn wischen",
+    "vorlagen_sha": "a0e6d88030aa1f926a3815b9ec501d2bb640615b"
+  },
+  {
+    "id": "agnes",
+    "datei": "public/sprites/characters/agnes_extra.png",
+    "vorlage": "public/sprites/characters/C_agnes_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Augen mit Taschentuch tupfen",
+    "vorlagen_sha": "13b85a307b261eb26462049f8df653900b50a30c"
+  },
+  {
+    "id": "diva",
+    "datei": "public/sprites/characters/diva_extra.png",
+    "vorlage": "public/sprites/characters/C_diva_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Fächer öffnen, fächeln und schließen",
+    "vorlagen_sha": "79c7f5d5457a82929395703cd5ce9dc1284616c8"
+  },
+  {
+    "id": "souffleur",
+    "datei": "public/sprites/characters/souffleur_extra.png",
+    "vorlage": "public/sprites/characters/C_souffleur_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Textbuch aufblättern und flüstern",
+    "vorlagen_sha": "61aaec90b934e3293cc2b4c5aad651a7458e307e"
+  },
+  {
+    "id": "maskenmacher",
+    "datei": "public/sprites/characters/maskenmacher_extra.png",
+    "vorlage": "public/sprites/characters/C_maskenmacher_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Helle Halbmaske hochhalten und drehen",
+    "vorlagen_sha": "a4c4eeb7a0a75d2224e36a3006d9b0657a8b6fee"
+  },
+  {
+    "id": "miriam",
+    "datei": "public/sprites/characters/miriam_extra.png",
+    "vorlage": "public/sprites/characters/12_miriam_vey_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Mit erhobenem Finger Takt geben",
+    "vorlagen_sha": "4cfae5d930c05c4573564b2c9b48d6c4204532ea"
+  },
+  {
+    "id": "astronom",
+    "datei": "public/sprites/characters/astronom_extra.png",
+    "vorlage": "public/sprites/characters/C_astronom_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Notizbuch herausziehen und schreiben; gewöhnlicher Mensch",
+    "vorlagen_sha": "23a0d63868adaaf7d8a0a2050defdbfa59a7ffdb"
+  },
+  {
+    "id": "uhrmacherin",
+    "datei": "public/sprites/characters/uhrmacherin_extra.png",
+    "vorlage": "public/sprites/characters/C_uhrmacherin_walk.png",
+    "bilderzahl": 4,
+    "fps": 5,
+    "handlung": "Lupe ans Auge klemmen und Taschenuhr aufziehen",
+    "vorlagen_sha": "469426a79a68b03e436c1efb1900b1c0084af116"
+  }
+]
