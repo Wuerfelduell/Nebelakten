@@ -85,11 +85,40 @@ export const COMPOSURE_BASE = 100;
 export const DEFAULT_GROWTH = { hp: 5, nerves: 5 };
 // Durchbrüche: Sequenz 7 und 6 zählen beim Wachstum doppelt (große Sprünge an Leben und Nerven).
 // Sequenz 5 ist der große Durchbruch (Kapitel 2); 4 bis 1 wie von AF/AU empfohlen auf den Bestand aufgesetzt
-/** Mindestsprung der maximalen Leben beim Aufstieg 6 → 5 (Seb 2026-11-12). */
-export const SEQ5_HP_JUMP = 1.35;
-/** Mindestsprung beim Aufstieg 5 → 4 (Seb 2026-11-12): doppelte Leben, +50 % Nerven gegenüber Sequenz 5. */
-export const SEQ4_HP_JUMP = 2;
-export const SEQ4_NERVES_JUMP = 1.5;
+/**
+ * Mindestsprung der maximalen Leben und Nerven je Aufstieg gegenüber der Sequenz davor (ohne Gegenstände).
+ * Seb 2026-11-12: 6 → 5 Leben +35 %, 5 → 4 doppelte Leben. Seb 07.12.: jede hohe Stufe bringt viel Leben und einen
+ * guten Nervenvorrat (qualitative Änderung): 4 ×2 / ×1,6, 3 ×1,35 / ×1,25, 2 ×1,6 / ×1,5, 1 ×1,35 / ×1,25.
+ */
+export const SEQ_HP_JUMP = { 5: 1.35, 4: 2, 3: 1.35, 2: 1.6, 1: 1.35 };
+export const SEQ_NERVES_JUMP = { 4: 1.6, 3: 1.25, 2: 1.5, 1: 1.25 };
+/**
+ * Seb 07.12.: Die neue Hauptfertigkeit jeder hohen Stufe (4 bis 1) ist viel stärker und kostet viele Nerven:
+ * Wirkung ×HOCH_SKILL_MULT (data/sequenzen.js hochStaerker), Kosten als Anteil am Nervenvorrat der Sequenz.
+ */
+export const HOCH_SKILL_MULT = 1.5;
+export const HOCH_NERVEN_ANTEIL = { 4: 0.25, 3: 0.3, 2: 0.35, 1: 0.4 };
+/**
+ * Meisterschaft (Seb 07.12.): Ältere Fertigkeiten werden mit jeder weiteren Sequenz stärker (Schaden, Heilung, Schutz, Brand).
+ * Faktor je Aufstieg über die Fertigkeit hinaus, nach der neuen Sequenz: klein bis Seq 5, groß an den Durchbrüchen 4 und 2.
+ */
+export const MEISTER_SCHRITT = { 8: 1.05, 7: 1.05, 6: 1.05, 5: 1.05, 4: 1.2, 3: 1.1, 2: 1.2, 1: 1.1 };
+/** Meisterschafts-Faktor einer Fertigkeit aus Sequenz `skillSeq`, wenn man auf Sequenz `seq` steht. */
+export function meisterFaktor(skillSeq, seq) {
+  let f = 1;
+  if (skillSeq == null || seq == null) return f;
+  for (let t = skillSeq - 1; t >= seq; t--) f *= MEISTER_SCHRITT[t] ?? 1;
+  return f;
+}
+/** Wendet einen Wirkungsfaktor auf eine Fertigkeit an (Treffer, Grundschaden, Brand, Heilung, Schutz). */
+export function skillWirkung(sk, f) {
+  if (f === 1) return sk;
+  const out = { ...sk };
+  if (sk.mult) out.mult = sk.mult * f;
+  for (const k of ['flat', 'heal', 'shield', 'shield_all', 'heal_all']) if (sk[k]) out[k] = Math.round(sk[k] * f);
+  if (sk.burn) out.burn = [Math.round(sk.burn[0] * f), sk.burn[1]];
+  return out;
+}
 export const SEQ_GROWTH_STEPS = { 7: 2, 6: 2, 5: 3, 4: 4, 3: 2, 2: 5, 1: 3 };
 /**
  * Die hohen Durchbrüche (Seb, 2026-11-11): Sequenz 4 macht einen Halbgott aus dem Ermittler, Sequenz 2 einen Engel.
@@ -105,7 +134,7 @@ export const HOCH_DURCHBRUCH = {
       { key: 'dmg_mult', value: 2.1, text: 'Halbgott: +110 % Schaden mit allen Angriffen und Fertigkeiten.' }, // +60 % (#378) und +50 % obendrauf (Seb 2026-11-12)
       { key: 'damage_taken', value: 0.7, text: 'Halbgott: Du nimmst 30 % weniger Schaden.' },
       { key: 'max_hp', value: 25, text: 'Halbgott: doppelt so viele Leben wie auf Sequenz 5.' },
-      { key: 'max_nerves', value: 25, text: 'Halbgott: mindestens 50 % mehr Nerven als auf Sequenz 5.' },
+      { key: 'max_nerves', value: 25, text: 'Halbgott: mindestens 60 % mehr Nerven als auf Sequenz 5.' },
       { key: 'composure_regen', value: 1.25, text: 'Halbgott: Nerven erholen sich 25 % schneller.' },
     ],
   },
@@ -115,8 +144,8 @@ export const HOCH_DURCHBRUCH = {
       { key: 'ap_start', value: 1, text: 'Durchbruch: Jeder Kampf beginnt mit einer weiteren Konzentration.' },
       { key: 'dmg_mult', value: 1.2, text: 'Durchbruch: weitere +20 % Schaden.' },
       { key: 'damage_taken', value: 0.9, text: 'Durchbruch: Du nimmst 10 % weniger Schaden.' },
-      { key: 'max_hp', value: 10, text: 'Durchbruch: +10 Leben.' },
-      { key: 'max_nerves', value: 10, text: 'Durchbruch: +10 Nerven.' },
+      { key: 'max_hp', value: 10, text: 'Durchbruch: mindestens 35 % mehr Leben als auf Sequenz 4.' },
+      { key: 'max_nerves', value: 10, text: 'Durchbruch: mindestens 25 % mehr Nerven als auf Sequenz 4.' },
     ],
   },
   2: {
@@ -125,8 +154,8 @@ export const HOCH_DURCHBRUCH = {
       { key: 'ap_start', value: 2, text: 'Engel: Jeder Kampf beginnt mit zwei weiteren Punkten Konzentration.' },
       { key: 'dmg_mult', value: 1.6, text: 'Engel: +60 % Schaden mit allen Angriffen und Fertigkeiten.' },
       { key: 'damage_taken', value: 0.7, text: 'Engel: Du nimmst 30 % weniger Schaden.' },
-      { key: 'max_hp', value: 35, text: 'Engel: +35 Leben.' },
-      { key: 'max_nerves', value: 35, text: 'Engel: +35 Nerven.' },
+      { key: 'max_hp', value: 35, text: 'Engel: mindestens 60 % mehr Leben als auf Sequenz 3.' },
+      { key: 'max_nerves', value: 35, text: 'Engel: mindestens 50 % mehr Nerven als auf Sequenz 3.' },
       { key: 'composure_regen', value: 1.25, text: 'Engel: Nerven erholen sich 25 % schneller.' },
     ],
   },
@@ -136,8 +165,8 @@ export const HOCH_DURCHBRUCH = {
       { key: 'ap_start', value: 1, text: 'Durchbruch: Jeder Kampf beginnt mit einer weiteren Konzentration.' },
       { key: 'dmg_mult', value: 1.25, text: 'Durchbruch: weitere +25 % Schaden.' },
       { key: 'damage_taken', value: 0.85, text: 'Durchbruch: Du nimmst 15 % weniger Schaden.' },
-      { key: 'max_hp', value: 15, text: 'Durchbruch: +15 Leben.' },
-      { key: 'max_nerves', value: 15, text: 'Durchbruch: +15 Nerven.' },
+      { key: 'max_hp', value: 15, text: 'Durchbruch: mindestens 35 % mehr Leben als auf Sequenz 2.' },
+      { key: 'max_nerves', value: 15, text: 'Durchbruch: mindestens 25 % mehr Nerven als auf Sequenz 2.' },
     ],
   },
 };
@@ -274,8 +303,9 @@ export const VISION_DIGEST_CAP = 25; // pro Kartenbesuch
 export const SKILL_COMPOSURE_BY_COST = { 0: 0, 1: 4, 2: 6, 3: 10, 4: 16, 5: 22, 6: 30 };
 // Gewöhnung: Jede Sequenz, die man über die Fertigkeit hinaus gestiegen ist, nimmt ihr 15 % Nervenkosten (bis 40 %).
 // Die Fertigkeit der aktuellen Sequenz kostet immer voll, die aus Sequenz 9 ist mit Sequenz 5 schon zu 60 % Gewohnheit.
-export const HABIT_STEP = 0.15;
-export const HABIT_MIN = 0.4;
+// Seb 07.12.: ältere Fertigkeiten sollen über die Sequenzen immer weniger Nerven kosten: −20 % je Sequenz, bis auf 20 %.
+export const HABIT_STEP = 0.2;
+export const HABIT_MIN = 0.2;
 // Nerven-Abgleich (Seb 2026-11-13): Fähigkeiten zogen zu wenig, weil der Nervenvorrat mit den Sequenzen wächst, die Kosten
 // aber nicht. Jetzt wachsen sie mit dem Vorrat der Sequenz (ohne Gegenstände/Artefakte) über 120 hinaus: bis Seq 6 bleibt
 // alles beim Alten, Seq 5 ~×1,1–1,5, Seq 4 ~×1,6–2,4, Seq 1 ~×2,5–3,6. Welt-Fähigkeiten kosten dazu das 2,5-Fache ihrer Grundwerte.
@@ -475,13 +505,13 @@ export const pathwayMethods = {
 
   /** Höchstwert der Nerven: Grundwert, Sequenzen, Passive und Artefakte. */
   maxComposure() {
-    return Math.max(20, COMPOSURE_BASE + this.growth().nerves * this.growthSteps() + this.passive('max_nerves') + this.seq4NervesBonus());
+    return Math.max(20, COMPOSURE_BASE + this.growth().nerves * this.growthSteps() + this.passive('max_nerves') + this.seqNervesBonus());
   },
 
   /** Höchstwert des Lebens (ohne zu heilen oder zu verletzen). */
   calcMaxHp() {
     const base = this.content.start.hp ?? 40;
-    return Math.max(10, base + this.growth().hp * this.growthSteps() + this.passive('max_hp') + this.seq5HpBonus() + this.seq4HpBonus());
+    return Math.max(10, base + this.growth().hp * this.growthSteps() + this.passive('max_hp') + this.seqHpBonus());
   },
 
   /** Leben allein aus Pfad und Sequenzen bis einschließlich `seq` (ohne Artefakte, Kleidung, Zauber). */
@@ -496,27 +526,22 @@ export const pathwayMethods = {
   },
 
   /**
-   * Seb (2026-11-12): Der Aufstieg auf Sequenz 5 hebt das Leben um mindestens 35 % gegenüber Sequenz 6,
-   * für jeden Pfad und jeden Spieler. Fehlt dem Pfad etwas, gleicht dieser Zuschlag es aus; er bleibt auf 4 bis 1.
+   * Leben aus Pfad und Sequenzen bis `seq` samt Mindestsprüngen (SEQ_HP_JUMP), ohne Artefakte, Kleidung, Zauber.
+   * Jeder Aufstieg ab Sequenz 5 hebt das Leben mindestens um seinen Sprung gegenüber der Stufe davor; was dem Pfad
+   * dafür fehlt, gleicht ein Zuschlag aus, der auf allen höheren Stufen bleibt.
    */
-  seq5HpBonus() {
-    if (!this.pathway || this.pathway.seq > 5) return 0;
-    return Math.max(0, Math.ceil(this.seqCoreHp(6) * SEQ5_HP_JUMP) - this.seqCoreHp(5));
-  },
-
-  /** Leben aus Pfad und Sequenzen bis `seq` samt Seq-5-Ausgleich (ohne Artefakte, Kleidung, Zauber). */
   seqCoreHpFull(seq) {
-    const n = this.seqCoreHp(seq);
-    return seq > 5 ? n : n + Math.max(0, Math.ceil(this.seqCoreHp(6) * SEQ5_HP_JUMP) - this.seqCoreHp(5));
+    if (!this.pathway) return 0;
+    const jump = SEQ_HP_JUMP[seq];
+    if (!jump) return this.seqCoreHp(seq);
+    const prev = this.seqCoreHpFull(seq + 1);
+    return Math.max(prev + this.seqCoreHp(seq) - this.seqCoreHp(seq + 1), Math.ceil(prev * jump));
   },
 
-  /**
-   * Seb (2026-11-12): Sequenz 4 verdoppelt das Leben gegenüber Sequenz 5 (jeder Pfad, jeder Spieler).
-   * Der Halbgott-Durchbruch zählt mit; was fehlt, gleicht dieser Zuschlag aus. Er bleibt auf 3 bis 1.
-   */
-  seq4HpBonus() {
-    if (!this.pathway || this.pathway.seq > 4) return 0;
-    return Math.max(0, Math.ceil(this.seqCoreHpFull(5) * SEQ4_HP_JUMP) - this.seqCoreHpFull(4));
+  /** Zuschlag auf das Leben aus den Mindestsprüngen (SEQ_HP_JUMP). */
+  seqHpBonus() {
+    if (!this.pathway) return 0;
+    return this.seqCoreHpFull(this.pathway.seq) - this.seqCoreHp(this.pathway.seq);
   },
 
   /** Nerven allein aus Pfad und Sequenzen bis einschließlich `seq`. */
@@ -530,10 +555,19 @@ export const pathwayMethods = {
     return n;
   },
 
-  /** Seb (2026-11-12): Sequenz 4 hat mindestens 50 % mehr maximale Nerven als Sequenz 5. */
-  seq4NervesBonus() {
-    if (!this.pathway || this.pathway.seq > 4) return 0;
-    return Math.max(0, Math.ceil(this.seqCoreNerves(5) * SEQ4_NERVES_JUMP) - this.seqCoreNerves(4));
+  /** Nerven aus Pfad und Sequenzen bis `seq` samt Mindestsprüngen (SEQ_NERVES_JUMP, wie seqCoreHpFull). */
+  seqCoreNervesFull(seq) {
+    if (!this.pathway) return 0;
+    const jump = SEQ_NERVES_JUMP[seq];
+    if (!jump) return this.seqCoreNerves(seq);
+    const prev = this.seqCoreNervesFull(seq + 1);
+    return Math.max(prev + this.seqCoreNerves(seq) - this.seqCoreNerves(seq + 1), Math.ceil(prev * jump));
+  },
+
+  /** Zuschlag auf die Nerven aus den Mindestsprüngen (SEQ_NERVES_JUMP). */
+  seqNervesBonus() {
+    if (!this.pathway) return 0;
+    return this.seqCoreNervesFull(this.pathway.seq) - this.seqCoreNerves(this.pathway.seq);
   },
 
   /** Kampffertigkeiten des eigenen Pfades: { id: skill }. Jede erreichte Sequenz bringt zwei (skill und skill2). */
@@ -546,11 +580,26 @@ export const pathwayMethods = {
     // Laterne ausgenommen: ihr heiliger Grundschaden zählt gegen Okkultes doppelt und ist darauf schon eingestellt.
     const atk = form ? 0 : this.weaponStats?.().atk ?? 0;
     const flatWaffe = (sk, pid) => (pid !== 'laterne' && sk.hg?.flat && sk.flat && atk ? { ...sk, flat: Math.max(sk.flat, Math.round(sk.hg.flat * atk / HG_WAFFENWERT)), precise: sk.hg.precise } : sk);
-    const pick = (sk, pid) => (form && sk.hg ? { ...sk, ...sk.hg } : flatWaffe(sk, pid));
+    const cur = this.pathway?.seq;
+    // Wucht eines Einsatzes zum Vergleich (Treffer × Grundschaden bzw. Waffenfaktor × Waffe)
+    const refAtk = atk || HG_WAFFENWERT;
+    const wucht = (sk) => (sk.hits || 0) * (sk.flat || (sk.mult ?? 0) * refAtk);
+    const roh = (sk, pid) => (form && sk.hg ? { ...sk, ...sk.hg } : flatWaffe(sk, pid));
+    const neuSd = this.seqDef(this.seqPid(cur), cur);
+    const neuste = neuSd?.skill ? wucht(roh(neuSd.skill, this.seqPid(cur))) : 0;
+    const pick = (sk, pid, seq) => {
+      const basis = roh(sk, pid);
+      let f = meisterFaktor(seq, cur);
+      // Seb 07.12.: durch die Meisterschaft nie stärker als die Hauptfertigkeit der aktuellen Sequenz
+      const w = wucht(basis);
+      if (f > 1 && neuste && w * f > neuste) f = Math.max(1, neuste / w);
+      const out = skillWirkung(basis, f);
+      return f > 1 ? { ...out, meister: f } : out;
+    };
     for (const s of this.reachedSeqs()) {
-      if (s.skill) out[s.skill.id] = { ...pick(s.skill, s.pid), pathway: s.pid, seq: s.seq };
-      if (s.skill2) out[s.skill2.id] = { ...pick(s.skill2, s.pid), pathway: s.pid, seq: s.seq, second: true };
-      if (s.skill3) out[s.skill3.id] = { ...pick(s.skill3, s.pid), pathway: s.pid, seq: s.seq, second: true, third: true };
+      if (s.skill) out[s.skill.id] = { ...pick(s.skill, s.pid, s.seq), pathway: s.pid, seq: s.seq };
+      if (s.skill2) out[s.skill2.id] = { ...pick(s.skill2, s.pid, s.seq), pathway: s.pid, seq: s.seq, second: true };
+      if (s.skill3) out[s.skill3.id] = { ...pick(s.skill3, s.pid, s.seq), pathway: s.pid, seq: s.seq, second: true, third: true };
     }
     return out;
   },
@@ -567,17 +616,26 @@ export const pathwayMethods = {
 
   /** Nervenkosten einer Fertigkeit: Grundkosten (eigene oder nach Konzentration), Gewöhnung, Passive (Pfad des Echos, Artefakte). */
   skillComposureCost(sk) {
+    // Hauptfertigkeit einer hohen Stufe: Anteil am Nervenvorrat der aktuellen Sequenz (Seb 07.12.), sonst feste Kosten × Vorratsfaktor
+    // Seb 07.12.: ältere Fertigkeiten kosten mit jeder Sequenz weniger. Darum rechnen sie mit dem Vorrat der Sequenz, aus der
+    // sie stammen (nicht mit dem heutigen, größeren), und die Gewöhnung zieht davon ab.
+    const herkunft = sk.seq != null && this.pathway && sk.seq > this.pathway.seq ? sk.seq : undefined;
+    if (sk.vorrat) return Math.max(1, Math.round(sk.vorrat * this.seqNervePool(herkunft) * this.skillHabit(sk.seq) * this.passive('skill_composure')));
     const base = sk.composure ?? SKILL_COMPOSURE_BY_COST[sk.cost] ?? 0;
     if (!base) return 0;
-    return Math.max(1, Math.round(base * SKILL_NERVES_MULT * this.nervePoolFactor() * this.skillHabit(sk.seq) * this.passive('skill_composure')));
+    return Math.max(1, Math.round(base * SKILL_NERVES_MULT * this.nervePoolFactor(herkunft) * this.skillHabit(sk.seq) * this.passive('skill_composure')));
   },
 
   /** Nervenvorrat der Sequenz (ohne Gegenstände und Artefakte) / NERVE_POOL_BASE, mindestens 1; ohne Pfad 1. */
-  nervePoolFactor() {
+  nervePoolFactor(seq) {
     if (!this.pathway) return 1;
-    const seqBonus = this.reachedSeqs().flatMap((x) => x.passives ?? []).filter((p) => p.key === 'max_nerves').reduce((a, p) => a + p.value, 0);
-    const pool = COMPOSURE_BASE + this.growth().nerves * this.growthSteps() + this.seq4NervesBonus() + seqBonus;
-    return Math.max(1, pool / NERVE_POOL_BASE);
+    return Math.max(1, this.seqNervePool(seq) / NERVE_POOL_BASE);
+  },
+
+  /** Nervenvorrat allein aus Pfad und Sequenzen (samt Mindestsprüngen, ohne Gegenstände und Artefakte). */
+  seqNervePool(seq = this.pathway?.seq) {
+    if (!this.pathway) return COMPOSURE_BASE;
+    return this.seqCoreNervesFull(seq ?? this.pathway.seq);
   },
 
   /** Nervenkosten einer Welt-Fähigkeit (Grundwert aus den Daten, hochgerechnet wie die Kampffertigkeiten). */

@@ -1,6 +1,7 @@
 // Kampf: Gegnergruppe, Ziel, Kämpfer im Koop, Reihenfolge, Ausfall.
 import { unparierbar, hpFloor, LATE_DMG_MULT, ENEMY_HP_MULT, ELITE_HP_MULT, ARMOR, beyonderInfo, MAX_FOES, GROUP_HP_SHARE, GROUP_DMG_SHARE, SEQ5_AP_SEQ, SEQ5_AP_BONUS, AP_MAX_CAP, AP_MAX, TORF_RETTER_SHIELD } from './kampfWerte.js';
 import { NEBELNACHT } from './Wetter.js';
+import { gegnerSkala } from './GegnerSeqSkala.js';
 import { zaehltFuerGewoehnung, gewoehnProzent } from './Gewoehnung.js';
 
 /** Teil von Combat: die Methoden landen per mixin() auf Combat.prototype (siehe Combat.js). */
@@ -29,12 +30,16 @@ export class CombatGruppe {
     this.hpMult = enc.practice ? 1 : enc.hp_mult ?? byRank(zone?.hp_mult) ?? 1;
     const late = hpFloor(enc) > 0;
     this.dmgMult = enc.practice ? 1 : enc.dmg_mult ?? zone?.dmg_mult ?? (late ? byRank(LATE_DMG_MULT[enc.chapter]) ?? 1 : 1);
+    // Seb 07.12.: Gegner ab Seq 4 ziehen mit den stärkeren Sequenzen mit (GegnerSeqSkala.js); Begleiter wie ihr Anführer
+    const skala = enc.practice ? { hp: 1, dmg: 1 } : (share < 1 && this.leitSkala) || gegnerSkala(state.content, encounterId);
+    this.leitSkala ??= skala;
+    this.dmgMult *= skala.dmg;
     this.duoFull = !!(enc.min_seq || (enc.duo_full ?? zone?.duo_full ?? late));
     // Seb 07.12.: keine Schadensgrenze je Runde mehr (max_round_dmg komplett entfernt), jeder Treffer kommt voll an.
     this.maxRoundDmg = 0;
     const soloHp = enc.hp * ENEMY_HP_MULT * (enc.elite ? ELITE_HP_MULT : 1) * this.hpMult;
     const floor = hpFloor(enc) * (this.rules?.scale?.hp ?? 1) * (enc.hp_floor_mult ?? 1); // `hp_floor_mult`: benannte Ziele (Anschlagbrett) über der Untergrenze; // Ritualgegner mit eigener Stärke behalten ihren Vorsprung
-    const hp = enc.practice ? enc.hp : Math.max(1, Math.round(Math.max(soloHp, floor) * this.duoHpMult * (welt?.hp ?? 1) * share * (this.wetter?.nebelnacht ? NEBELNACHT.hp : 1) * this.gradFaktor('hp', enc) * (enc.deckel_leben ?? 1))); // Weltwandel nach der Untergrenze · Schwierigkeitsgrad · `deckel_leben`: mehr Leben statt des alten Rundendeckels (Seb 07.12.)
+    const hp = enc.practice ? enc.hp : Math.max(1, Math.round(Math.max(soloHp, floor) * this.duoHpMult * (welt?.hp ?? 1) * share * (this.wetter?.nebelnacht ? NEBELNACHT.hp : 1) * this.gradFaktor('hp', enc) * (enc.deckel_leben ?? 1) * skala.hp)); // Weltwandel nach der Untergrenze · Schwierigkeitsgrad · `deckel_leben`: mehr Leben statt des alten Rundendeckels (Seb 07.12.)
     // Panzer wächst mit der Gefahrenstufe des Gebiets (Marsch 1, ...), Bosse eine Stufe mehr
     const tier = zone?.tier ?? 2;
     this.zoneTier = tier;

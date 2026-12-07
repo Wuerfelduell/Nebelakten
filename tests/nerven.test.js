@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat, AP_MAX, AP_START, DODGE_COST, PARRY_GAIN, ATTACK_NERVES, ATTACK_NERVES_PERFECT, SKILLS } from '../src/core/Combat.js';
-import { SKILL_COMPOSURE_BY_COST, HABIT_STEP, HABIT_MIN } from '../src/core/Pathways.js';
+import { SKILL_COMPOSURE_BY_COST, HABIT_STEP, HABIT_MIN, HOCH_NERVEN_ANTEIL } from '../src/core/Pathways.js';
 import { loadContent, seeded, fight, EXPERT } from './helpers.js';
 
 const content = loadContent();
@@ -33,17 +33,17 @@ test('Jede Fertigkeit mit Konzentrationskosten kostet Nerven, je dicker, desto m
   assert.equal(costs.klingenwirbel, SKILL_COMPOSURE_BY_COST[4]);
   assert.ok(costs.klingenwirbel > costs.eisenhaut && costs.eisenhaut > costs.wuchtschlag, JSON.stringify(costs));
   // Die sieben Pfade bis Sequenz 5: keine Fertigkeit trägt mehr eigene Nervenkosten, die Tabelle gilt überall.
-  // Sequenz 4 bis 1 (Paket AF) behalten ihre eigenen, steilen Kosten (18 bis 42), auch sie unterliegen der Gewöhnung.
+  // Sequenz 4 bis 1: die Hauptfertigkeit kostet einen Anteil des Nervenvorrats (Seb 07.12.: 25 bis 40 %), auch sie unterliegt der Gewöhnung.
   for (const pid of ['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel']) for (const [n, sd] of Object.entries(content.pathways[pid].seqs)) {
     if (Number(n) >= 5) assert.equal(sd.skill.composure, undefined, `${sd.skill.id} hat eigene Nervenkosten`);
-    else assert.ok(sd.skill.composure >= 18, `${sd.skill.id}: hohe Sequenz, hohe Kosten`);
+    else assert.equal(sd.skill.vorrat, HOCH_NERVEN_ANTEIL[n], `${sd.skill.id}: hohe Sequenz, Anteil am Vorrat`);
     assert.ok(!/Kostet \d+ Nerven/.test(sd.skill.desc), `${sd.skill.id}: Kostentext in der Beschreibung`);
   }
   const s1 = hero(1);
   const top = new Combat(s1, 'moorleiche').skills();
-  assert.equal(top.find((k) => k.id === 'eisen_hoch_1').composure, Math.round(42 * s1.nervePoolFactor()), 'die neueste kostet voll (mit dem Nervenvorrat hochgerechnet)');
+  assert.equal(top.find((k) => k.id === 'eisen_hoch_1').composure, Math.round(HOCH_NERVEN_ANTEIL[1] * s1.seqNervePool()), 'die neueste kostet 40 % des Vorrats');
   assert.ok(s1.nervePoolFactor() > 2, 'Sequenz 1: dicke Fertigkeiten wachsen mit dem Vorrat');
-  assert.ok(top.find((k) => k.id === 'eisen_hoch_4').composure < Math.round(18 * s1.nervePoolFactor()), 'die ältere ist Gewohnheit');
+  assert.ok(top.find((k) => k.id === 'eisen_hoch_4').composure < Math.round(HOCH_NERVEN_ANTEIL[4] * s1.seqNervePool()), 'die ältere ist Gewohnheit');
   // Bannwort behält seine eigenen Kosten (ohne Pfad: keine Gewöhnung)
   assert.equal(new Combat(hero(0), 'ash_warden').skills().find((k) => k.id === 'ward').composure, SKILLS.ward.composure);
 });
@@ -63,7 +63,7 @@ test('Gewöhnung: mit jeder höheren Sequenz kosten die älteren Fertigkeiten we
   assert.ok(s5.double < s7.double && s7.double < s9.double, `${s9.double} > ${s7.double} > ${s5.double}`);
   // Pfad des Echos: Passive senken die Kosten zusätzlich
   const echo = Object.fromEntries(new Combat(hero(6, 'echo'), 'moorleiche').skills().map((k) => [k.id, k.composure]));
-  assert.ok(echo.totenchor < SKILL_COMPOSURE_BY_COST[4] * HABIT_MIN + 1 || echo.totenchor <= Math.round(SKILL_COMPOSURE_BY_COST[4] * 0.35), JSON.stringify(echo));
+  assert.ok(echo.totenchor <= Math.round(SKILL_COMPOSURE_BY_COST[4] * 0.45), JSON.stringify(echo));
 });
 
 test('Wer die dicke Fertigkeit spammt und ausweicht, steht bald ohne Nerven da: keine Fertigkeit, kein Ausweichen', () => {

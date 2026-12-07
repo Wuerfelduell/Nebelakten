@@ -18267,7 +18267,7 @@
         "wanted_reason": "Flucht vor der Streife"
       },
       "flee_text": "Du reißt dich los und rennst, bis die Laternen hinter dir nur noch Punkte sind. Der Pfiff der Streife folgt dir durch die Gassen. Das Lichtamt kennt jetzt dein Gesicht.",
-      "hp": 700,
+      "hp": 800,
       "armor": 3,
       "ramp": 0.02,
       "intro": "Die Grauspäher legen die Laternen nicht ab. Sie brauchen beide Hände nicht. Der vordere zieht den Wachsknüppel, und das Licht in seinen Augen ist dasselbe wie das in der Laterne. Was immer du bist: Diese beiden stecken mehr weg, als du in einer Nacht austeilen kannst.",

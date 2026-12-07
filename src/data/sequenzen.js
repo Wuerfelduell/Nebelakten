@@ -7,7 +7,7 @@
  * Die sechs Artefakte sind Belohnungen dieser Seq-4-Aufgaben und stehen schon in artifacts.list.
  */
 import { NACHBARPFADE } from './nachbarpfade.js';
-import { HOCH_DURCHBRUCH, HALBGOTT_EIGENHEIT, ENGEL_EIGENHEIT, HOCH_RITUAL, ordealId } from '../core/Pathways.js';
+import { HOCH_DURCHBRUCH, HALBGOTT_EIGENHEIT, ENGEL_EIGENHEIT, HOCH_RITUAL, HOCH_SKILL_MULT, HOCH_NERVEN_ANTEIL, ordealId } from '../core/Pathways.js';
 
 export const SEQ_HIGHEST = 1; // Kapitel 3: alle Stufen bis 1 sind spielbar
 
@@ -16,9 +16,46 @@ export const SEQ_HIGHEST = 1; // Kapitel 3: alle Stufen bis 1 sind spielbar
  * Durchbruchs (HOCH_DURCHBRUCH) zu dem, was der Pfad dort ohnehin mitbringt; Sequenz 4 dazu die Eigenheit des Pfades.
  * Die Rituale 4 bis 1 werden um Tribut, Siege, Schlussfolgerungen, Nerven und (4 und 2) den Schwellenwächter ergänzt.
  */
+/**
+ * Seb 07.12.2026: Ab Sequenz 4 bringt jede Stufe eine qualitative Änderung. Ihre neue Hauptfertigkeit (`skill`, die *_hoch_N)
+ * wirkt HOCH_SKILL_MULT-mal so stark wie zuvor (Treffer, Grundschaden, Brand, Heilung, Schutz) und kostet statt fester Nerven
+ * einen Anteil des Nervenvorrats (`vorrat`, HOCH_NERVEN_ANTEIL, siehe Pathways.skillComposureCost). Der Text rechnet mit.
+ */
+const ZAHL = (re, get, fmt = (v) => String(v)) => ({ re, get, fmt });
+const HOCH_TEXTE = [
+  ZAHL(/je (\d+(?:\.\d+)?) % Waffenschaden/, (k) => k.mult, (v) => String(Math.round(v * 1000) / 10)),
+  ZAHL(/je (\d+) Grundschaden/, (k) => k.flat),
+  ZAHL(/Runden je (\d+) (?:Folgeschaden|Schaden)/, (k) => k.burn?.[0]),
+  ZAHL(/Gewährt (\d+) Schutz/, (k) => k.shield),
+  ZAHL(/Schutz (\d+)\./, (k) => k.shield),
+  ZAHL(/Heilt (\d+) Leben/, (k) => k.heal),
+  ZAHL(/Schutz (\d+) für jeden Stehenden/, (k) => k.shield_all),
+  ZAHL(/(\d+) Leben für jeden Stehenden/, (k) => k.heal_all),
+];
+export function hochStaerker(sk, n) {
+  if (!sk || !HOCH_NERVEN_ANTEIL[n] || sk.vorrat) return sk;
+  const m = HOCH_SKILL_MULT;
+  const r = (v) => (v == null ? v : Math.round(v * m));
+  const neu = { ...sk, vorrat: HOCH_NERVEN_ANTEIL[n] };
+  if (sk.mult) neu.mult = Math.round(sk.mult * m * 1000) / 1000;
+  for (const k of ['flat', 'heal', 'shield', 'shield_all', 'heal_all']) if (sk[k]) neu[k] = r(sk[k]);
+  if (sk.burn) neu.burn = [r(sk.burn[0]), sk.burn[1]];
+  delete neu.composure;
+  let t = sk.desc ?? '';
+  for (const z of HOCH_TEXTE) {
+    const alt = z.get(sk);
+    if (alt == null) continue;
+    t = t.replace(z.re, (all, num) => (Number(num) === Number(z.fmt(alt)) ? all.replace(num, z.fmt(z.get(neu))) : all));
+  }
+  t = t.replace(/Kostet vor Passiven \d+ Nerven\./, `Kostet ${Math.round(HOCH_NERVEN_ANTEIL[n] * 100)} % deines Nervenvorrats.`);
+  neu.desc = t;
+  return neu;
+}
+
 function withDurchbruch(pid, n, sd) {
   const d = HOCH_DURCHBRUCH[n];
   if (!d) return sd;
+  if (sd.skill) sd = { ...sd, skill: hochStaerker(sd.skill, n) };
   const extra = [...d.passives, ...(Number(n) === 4 && HALBGOTT_EIGENHEIT[pid] ? [HALBGOTT_EIGENHEIT[pid]] : []), ...(Number(n) === 2 ? ENGEL_EIGENHEIT[pid] ?? [] : [])];
   const have = new Set((sd.passives ?? []).map((x) => x.text));
   return { ...sd, durchbruch: d.titel, passives: [...(sd.passives ?? []), ...extra.filter((x) => !have.has(x.text))] };

@@ -1,7 +1,7 @@
 // Teil der HTML-Oberfläche (Klasse Ui, src/ui/Ui.js): Notizbuch-Reiter: Signalstationen, Gegenstände, Fälle, Fraktionen, Personen, Pfad, Rivale, Fertigkeiten, Gestalt.
 // Die Methoden werden per mixin() auf Ui.prototype übertragen; „this“ ist immer die Ui.
 import { uiSound } from '../core/sounds.js';
-import { fmtDigest, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES, FORM_KAMPF_REGEL } from '../core/Pathways.js';
+import { fmtDigest, meisterFaktor, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES, FORM_KAMPF_REGEL } from '../core/Pathways.js';
 import { buffLabel, fmtSec } from '../core/Talents.js';
 import { CARRY_PER_STEP } from '../core/GameState.js';
 import { GEAR_SLOT_NAMES } from '../core/Gear.js';
@@ -431,12 +431,15 @@ export class UiNotizbuchReiter {
       // Seb 04.12.: Namen noch nicht erreichter Sequenzen nicht verraten
       if (!reached) return `<li class="seq locked">${socket}<strong>Sequenz ${n}</strong> <span class="muted">noch nicht erreicht${sd.skill2 || sd.talent ? ` · bringt ${[sd.skill.name, sd.skill2?.name, sd.skill3?.name, sd.talent?.name].filter(Boolean).map(esc).join(', ')}` : ''}</span></li>`;
       const talent = sd.talent ? this.talentRowHtml(s, sd.talent) : '';
+      // Meisterschaft (Seb 07.12.): ältere Fertigkeiten wirken mit jeder weiteren Sequenz stärker
+      const mf = meisterFaktor(n, cur.seq);
+      const meister = mf > 1 ? ` <span class="muted meister">Meisterschaft +${Math.round((mf - 1) * 100)} %</span>` : '';
       const hgScene = (n === 4 || n === 2) && n === cur.seq ? sceneImg(`hg_seq${n}_${cur.id}`) : ''; // Paket CO: Sequenzbild der großen Stufen
       return `<li class="seq${sd.durchbruch ? ' durchbruch' : ''}">${socket}<strong>Sequenz ${n}: ${esc(sd.name)}</strong> ${sd.durchbruch ? `<span class="badge halbgott">${esc(sd.durchbruch)}</span>` : ''}${n === cur.seq ? '<span class="badge likely">aktuell</span>' : ''}${hgScene}<br>
         <span class="desc">${esc(sd.desc)}</span><br>
-        ${skillIcon(sd.skill.id) || '⚔ '}<strong>${esc(sd.skill.name)}</strong> <span class="muted">(${sd.skill.cost} K${s.skillComposureCost({ ...sd.skill, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill, seq: n })} Nerven` : ''})</span> ${esc(sd.skill.desc)}${aoeNote(sd.skill)} ${this.skillVisBtn(s, sd.skill.id)}
-        ${sd.skill2 ? `<br>${skillIcon(sd.skill2.id) || '⚔ '}<strong>${esc(sd.skill2.name)}</strong> <span class="muted">(${sd.skill2.cost} K${s.skillComposureCost({ ...sd.skill2, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill2, seq: n })} Nerven` : ''})</span> ${esc(sd.skill2.desc)}${aoeNote(sd.skill2)} ${this.skillVisBtn(s, sd.skill2.id)}` : ''}
-        ${sd.skill3 ? `<br>${skillIcon(sd.skill3.id) || '⚔ '}<strong>${esc(sd.skill3.name)}</strong> <span class="muted">(${sd.skill3.cost} K${s.skillComposureCost({ ...sd.skill3, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill3, seq: n })} Nerven` : ''})</span> ${esc(sd.skill3.desc)}${aoeNote(sd.skill3)} ${this.skillVisBtn(s, sd.skill3.id)}` : ''}
+        ${skillIcon(sd.skill.id) || '⚔ '}<strong>${esc(sd.skill.name)}</strong> <span class="muted">(${sd.skill.cost} K${s.skillComposureCost({ ...sd.skill, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill, seq: n })} Nerven` : ''})</span> ${esc(sd.skill.desc)}${aoeNote(sd.skill)}${meister} ${this.skillVisBtn(s, sd.skill.id)}
+        ${sd.skill2 ? `<br>${skillIcon(sd.skill2.id) || '⚔ '}<strong>${esc(sd.skill2.name)}</strong> <span class="muted">(${sd.skill2.cost} K${s.skillComposureCost({ ...sd.skill2, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill2, seq: n })} Nerven` : ''})</span> ${esc(sd.skill2.desc)}${aoeNote(sd.skill2)}${meister} ${this.skillVisBtn(s, sd.skill2.id)}` : ''}
+        ${sd.skill3 ? `<br>${skillIcon(sd.skill3.id) || '⚔ '}<strong>${esc(sd.skill3.name)}</strong> <span class="muted">(${sd.skill3.cost} K${s.skillComposureCost({ ...sd.skill3, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill3, seq: n })} Nerven` : ''})</span> ${esc(sd.skill3.desc)}${aoeNote(sd.skill3)}${meister} ${this.skillVisBtn(s, sd.skill3.id)}` : ''}
         ${talent}
         ${(sd.passives ?? []).map((x) => `<br>✧ ${esc(x.text)}`).join('')}</li>`;
     }).join('');
