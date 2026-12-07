@@ -472,8 +472,7 @@
       "map": "gaskanaele",
       "spawn": "default"
     },
-    "win_text": "Die Kröte gleitet zurück ins schwarze Wasser und taucht nicht wieder auf. Am Rand bleibt eine Schleimspur, die man gut verkaufen könnte.",
-    "max_round_dmg": 0.34
+    "win_text": "Die Kröte gleitet zurück ins schwarze Wasser und taucht nicht wieder auf. Am Rand bleibt eine Schleimspur, die man gut verkaufen könnte."
   },
   "gasgeist": {
     "name": "Gasgeist",
@@ -530,7 +529,7 @@
     },
     "lose_text": "Hustend kommst du an der Leiter wieder zu dir. Der Gang vor dir glimmt noch immer gelb.",
     "win_text": "Der Geist zerfasert, und das Gas sinkt als feiner Staub zu Boden. Dahinter liegt der Gang zum Uhrturm frei.",
-    "max_round_dmg": 0.34
+    "deckel_leben": 1.2
   },
   "uhrwerkwaechter": {
     "name": "Uhrwerkwächter",
@@ -584,8 +583,7 @@
       "spawn": "default"
     },
     "lose_text": "Du rollst die Treppe hinunter. Oben tickt der Wächter weiter, Schritt für Schritt.",
-    "win_text": "Die Feder springt mit einem Klang wie eine Saite. Der Wächter bleibt mitten im Schritt stehen. In seinem Werk hängt silbrige Spinnenseide.",
-    "max_round_dmg": 0.34
+    "win_text": "Die Feder springt mit einem Klang wie eine Saite. Der Wächter bleibt mitten im Schritt stehen. In seinem Werk hängt silbrige Spinnenseide."
   },
   "maskenspieler": {
     "name": "Der Maskenspieler",
@@ -629,8 +627,7 @@
     },
     "on_lose": {},
     "lose_text": "Der Maskenspieler tippt dir mit dem Degen an die Nase und verschwindet hinter dem Vorhang. Das Publikum, das es nicht gibt, klatscht.",
-    "win_text": "Die Maske fällt. Darunter ein rotes, verschwitztes Gesicht: Lionel Crabb. „Ich war gut, oder? Sag, dass ich gut war.“",
-    "max_round_dmg": 0.34
+    "win_text": "Die Maske fällt. Darunter ein rotes, verschwitztes Gesicht: Lionel Crabb. „Ich war gut, oder? Sag, dass ich gut war.“"
   },
   "schlachtergehilfe": {
     "name": "Knox, der Schlachtergehilfe",
@@ -671,8 +668,7 @@
     },
     "on_lose": {},
     "lose_text": "Du liegst zwischen den Salzfässern. Knox ist fort, sein Karren auch. Finn hält dir einen Eimer Wasser hin.",
-    "win_text": "Knox sitzt im Sägemehl und hält sich den Arm. Bram steht in der Tür und sagt kein Wort. Das ist schlimmer als jedes Geschrei.",
-    "max_round_dmg": 0.34
+    "win_text": "Knox sitzt im Sägemehl und hält sich den Arm. Bram steht in der Tür und sagt kein Wort. Das ist schlimmer als jedes Geschrei."
   },
   "felix_fight": {
     "name": "Felix Dunmore",
@@ -734,7 +730,7 @@
     "win_text": "Felix sinkt gegen ein Zahnrad. Die fremden Stimmen verstummen, nur seine eigene bleibt, brüchig und klein. „Sie hat mich nie gehört“, flüstert er. „Kein einziges Mal.“",
     "armor": 1,
     "ramp": 0.04,
-    "max_round_dmg": 0.2
+    "deckel_leben": 1.4
   },
   "gesangbuchgeist": {
     "name": "Chor der Seiten",
@@ -823,8 +819,7 @@
         "chorwaechter_defeated"
       ]
     },
-    "win_text": "Der Ton bricht ab. Der Mann sinkt zusammen und atmet, als hätte er es seit Tagen nicht getan.",
-    "max_round_dmg": 0.34
+    "win_text": "Der Ton bricht ab. Der Mann sinkt zusammen und atmet, als hätte er es seit Tagen nicht getan."
   },
   "stimmenfresser": {
     "name": "Stimmenfresser",
@@ -864,8 +859,7 @@
         "stimmenfresser_defeated"
       ]
     },
-    "win_text": "Der Mund schließt sich und ist nur noch ein Fleck an der Wand.",
-    "max_round_dmg": 0.34
+    "win_text": "Der Mund schließt sich und ist nur noch ein Fleck an der Wand."
   },
   "bronzeengel": {
     "name": "Bronzener Engel",
@@ -920,8 +914,7 @@
     },
     "lose_text": "Du wachst auf der Treppe auf. Unten summt die Glocke weiter.",
     "win_text": "Der Engel kippt und zerspringt am Boden in zwei Hälften. Sein Klöppel rollt dir vor die Füße.",
-    "armor": 1,
-    "max_round_dmg": 0.25
+    "armor": 1
   },
   "glockenecho": {
     "name": "Glockenecho",
@@ -954,8 +947,7 @@
         "glockenecho_defeated"
       ]
     },
-    "win_text": "Das Echo verklingt.",
-    "max_round_dmg": 0.34
+    "win_text": "Das Echo verklingt."
   },
   "miriam": {
     "name": "Miriam Vey",
@@ -1025,7 +1017,7 @@
     "win_text": "Vey sinkt gegen die Glocke. Der Taktstock fällt ihr aus der Hand. Die Glocke summt weiter, sieben Stimmen tief.",
     "armor": 1,
     "ramp": 0.02,
-    "max_round_dmg": 0.2
+    "deckel_leben": 1.6
   },
   "schattenabzug": {
     "name": "Schattenabzug",
@@ -1057,8 +1049,7 @@
         "schattenabzug_defeated"
       ]
     },
-    "win_text": "Der Schatten fällt zu Boden und kriecht unter einen Stuhl. Dort bleibt er liegen, als würde er auf jemanden warten.",
-    "max_round_dmg": 0.34
+    "win_text": "Der Schatten fällt zu Boden und kriecht unter einen Stuhl. Dort bleibt er liegen, als würde er auf jemanden warten."
   },
   "negativ_geist": {
     "name": "Negativgeist",
@@ -1100,8 +1091,7 @@
         "belichtungsmesser": 1
       }
     },
-    "win_text": "Die Gestalt verblasst wie eine Platte im Tageslicht.",
-    "max_round_dmg": 0.34
+    "win_text": "Die Gestalt verblasst wie eine Platte im Tageslicht."
   },
   "silberbad_schleim": {
     "name": "Silberbadschleim",
@@ -1141,8 +1131,7 @@
         "schattenrest": 1
       }
     },
-    "win_text": "Der Schleim zerfließt. Zurück bleibt ein Fetzen Dunkelheit, der sich in eine leere Flasche flüchtet.",
-    "max_round_dmg": 0.34
+    "win_text": "Der Schleim zerfließt. Zurück bleibt ein Fetzen Dunkelheit, der sich in eine leere Flasche flüchtet."
   },
   "dreizehnter_gast": {
     "name": "Der dreizehnte Gast",
@@ -1207,7 +1196,7 @@
     "tint": "#b8c4d8",
     "armor": 1,
     "ramp": 0.02,
-    "max_round_dmg": 0.2
+    "deckel_leben": 1.4
   },
   "pratt_fight": {
     "name": "Dr. Horatio Pratt",
@@ -1241,8 +1230,7 @@
         "wundertonikum"
       ]
     },
-    "win_text": "Pratt sitzt zwischen seinen zerbrochenen Flaschen und rechnet laut nach, wie viel ihn das kostet.",
-    "max_round_dmg": 0.34
+    "win_text": "Pratt sitzt zwischen seinen zerbrochenen Flaschen und rechnet laut nach, wie viel ihn das kostet."
   },
   "ertrunkener": {
     "name": "Der Ertrunkene",
@@ -1283,8 +1271,7 @@
         "ertrunkener_defeated"
       ]
     },
-    "win_text": "Die Gestalt fällt in sich zusammen. Zurück bleibt ein Geruch nach Kanal.",
-    "max_round_dmg": 0.34
+    "win_text": "Die Gestalt fällt in sich zusammen. Zurück bleibt ein Geruch nach Kanal."
   },
   "pfandeintreiber": {
     "name": "Der Pfandeintreiber",
@@ -1326,8 +1313,7 @@
       }
     },
     "win_text": "Er lässt das Schuldbuch fallen und rennt.",
-    "armor": 1,
-    "max_round_dmg": 0.34
+    "armor": 1
   },
   "traumfaden": {
     "name": "Gewebe aus Traumfäden",
@@ -1379,8 +1365,7 @@
       "spawn": "keller"
     },
     "win_text": "Die Fäden reißen und sinken zu Boden wie Staub.",
-    "armor": 2,
-    "max_round_dmg": 0.25
+    "armor": 2
   },
   "miss_wren": {
     "name": "Miss Imogen Wren",
@@ -1452,7 +1437,7 @@
     },
     "win_text": "Die Schere fällt. Miss Wren sinkt neben den Webstuhl und summt weiter, ganz leise.",
     "armor": 3,
-    "max_round_dmg": 0.2,
+    "deckel_leben": 1.1,
     "ramp": 0.03
   },
   "sternlicht": {
@@ -1504,8 +1489,7 @@
       "map": "sternwarte",
       "spawn": "default"
     },
-    "win_text": "Das Licht zerfällt in Funken, die zum Teleskop zurückkriechen.",
-    "max_round_dmg": 0.34
+    "win_text": "Das Licht zerfällt in Funken, die zum Teleskop zurückkriechen."
   },
   "starling_fight": {
     "name": "Professor Lucius Starling",
@@ -1586,7 +1570,7 @@
     },
     "lose_text": "Das Brennglas findet dich. Du kommst am Fuß der Treppe zu dir, und oben am Okular steht Starling wieder, als hätte es dich nie gegeben.",
     "win_text": "Die Linse zerspringt. Starling taumelt gegen das Teleskop, und für einen Atemzug glaubst du, es sei vorbei. Du holst Luft, der Kopf wird klarer (+25 Leben, +25 Nerven).\n\nDann richtet er sich auf, ganz gerade, und klopft sich den Staub vom Ärmel. „Gut. Wirklich gut.“ Er legt die Scherben auf den Tisch. „Dann hören wir jetzt auf zu spielen.“",
-    "max_round_dmg": 0.2
+    "deckel_leben": 1.25
   },
   "starling_stern": {
     "name": "Lucius Starling, Sequenz 4",

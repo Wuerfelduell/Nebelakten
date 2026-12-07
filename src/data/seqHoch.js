@@ -304,7 +304,7 @@ function ortEncounters(content, pid, o) {
     loot[nid] = { money: [400, 700], drops: [] };
   }
   const [, b] = strongest;
-  out[`o3_${pid}_tiefe`] = { ...scale(base(b), 7, 1.9), id: `o3_${pid}_tiefe`, ...(OBERHAUPT_PFADE.includes(pid) ? { sheet: `enemy_o3_oberhaupt_${pid}` } : o3Sheet(b, pid, true)), name: `${o.chef} ${o.gen}`, boss: true, elite: false, fleeable: true, max_round_dmg: 0.15,
+  out[`o3_${pid}_tiefe`] = { ...scale(base(b), 7, 1.9), id: `o3_${pid}_tiefe`, ...(OBERHAUPT_PFADE.includes(pid) ? { sheet: `enemy_o3_oberhaupt_${pid}` } : o3Sheet(b, pid, true)), name: `${o.chef} ${o.gen}`, boss: true, elite: false, fleeable: true,
     intro: `${gross(o.chefF[0])} der Gilde erhebt sich. Wer das Oberhaupt besiegt, hält die Kernzutat der dritten Sequenz in der Hand, ob als Mörder oder als Nachfolger.`, win_text: `${gross(o.chefF[0])} liegt am Boden. Jetzt entscheidest du: töten oder selbst Oberhaupt werden.` };
   loot[`o3_${pid}_tiefe`] = { money: [2000, 3000], drops: [] };
   return { encounters: out, loot, normal: Object.keys(out).filter((k) => /_g\d$/.test(k)) };

@@ -30,12 +30,11 @@ export class CombatGruppe {
     const late = hpFloor(enc) > 0;
     this.dmgMult = enc.practice ? 1 : enc.dmg_mult ?? zone?.dmg_mult ?? (late ? byRank(LATE_DMG_MULT[enc.chapter]) ?? 1 : 1);
     this.duoFull = !!(enc.min_seq || (enc.duo_full ?? zone?.duo_full ?? late));
-    // Schadensgrenze je Runde: am Gegner `max_round_dmg` (Anteil der Leben), sonst am Gebiet je Rang.
-    // In Wexmoor nicht mehr gesetzt: dort tanken die Gegner über mehr Leben (hp_mult), der Spieler macht vollen Schaden.
-    this.maxRoundDmg = enc.practice ? 0 : enc.max_round_dmg ?? byRank(zone?.max_round_dmg) ?? 0;
+    // Seb 07.12.: keine Schadensgrenze je Runde mehr (max_round_dmg komplett entfernt), jeder Treffer kommt voll an.
+    this.maxRoundDmg = 0;
     const soloHp = enc.hp * ENEMY_HP_MULT * (enc.elite ? ELITE_HP_MULT : 1) * this.hpMult;
     const floor = hpFloor(enc) * (this.rules?.scale?.hp ?? 1) * (enc.hp_floor_mult ?? 1); // `hp_floor_mult`: benannte Ziele (Anschlagbrett) über der Untergrenze; // Ritualgegner mit eigener Stärke behalten ihren Vorsprung
-    const hp = enc.practice ? enc.hp : Math.max(1, Math.round(Math.max(soloHp, floor) * this.duoHpMult * (welt?.hp ?? 1) * share * (this.wetter?.nebelnacht ? NEBELNACHT.hp : 1) * this.gradFaktor('hp', enc))); // Weltwandel nach der Untergrenze · Schwierigkeitsgrad zuletzt
+    const hp = enc.practice ? enc.hp : Math.max(1, Math.round(Math.max(soloHp, floor) * this.duoHpMult * (welt?.hp ?? 1) * share * (this.wetter?.nebelnacht ? NEBELNACHT.hp : 1) * this.gradFaktor('hp', enc) * (enc.deckel_leben ?? 1))); // Weltwandel nach der Untergrenze · Schwierigkeitsgrad · `deckel_leben`: mehr Leben statt des alten Rundendeckels (Seb 07.12.)
     // Panzer wächst mit der Gefahrenstufe des Gebiets (Marsch 1, ...), Bosse eine Stufe mehr
     const tier = zone?.tier ?? 2;
     this.zoneTier = tier;

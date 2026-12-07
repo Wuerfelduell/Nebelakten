@@ -275,8 +275,7 @@ export class CombatFertigkeit {
       total += dealt;
       entzogen += Math.min(dealt, this.lebenGenommen ?? dealt);
       per.push({ i, hits, total: dealt });
-      if (this.capped) { effects.push(`mehr steckt ${this.enc.name} in dieser Runde nicht weg (${this.capped} prallen ab)`); this.capped = 0; }
-      else if (raw > dealt) effects.push(`Panzer fängt ${raw - dealt} ab`);
+      if (raw > dealt) effects.push(`Panzer fängt ${raw - dealt} ab`);
       const landed = sk.hits === 0 || hits.some((h) => h.grade !== 'miss' && h.damage);
       anyLanded ||= landed;
       const done = this.outcome || this.enemy.hp <= 0;

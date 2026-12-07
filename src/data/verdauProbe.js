@@ -59,7 +59,7 @@ export function applyVerdauProbe(content) {
     content.encounters[verdauEncId(pid)] = {
       id: verdauEncId(pid), name: def.gegner, sprite: 'wild', sheet: `enemy_o3_verdau_${pid}`, // Codex GB: eigene Verdau-Probe
       occult: true, pathway: pid,
-      chapter: 5, boss: false, elite: true, hp, armor: 10, dmg_mult: 1, max_round_dmg: 0.3, fleeable: true, zone: `o3_${pid}`,
+      chapter: 5, boss: false, elite: true, hp, armor: 10, dmg_mult: 1, fleeable: true, zone: `o3_${pid}`,
       attacks, verdau_probe: true,
       intro: `Der Prüfstein im ${cw.viertel.replace(/^Das /, '')} erwacht: ${def.gegner}. ${def.regel}`,
       win_text: `${def.gegner} sinkt in den Stein zurück.`,

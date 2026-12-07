@@ -80,9 +80,9 @@ test('Zu zweit: der Gegner hält mehr aus', () => {
   const s = hero();
   s.addP2();
   const c = new Combat(s, 'miss_wren');
-  assert.equal(c.enemy.maxHp, Math.round(content.encounters.miss_wren.hp * ENEMY_HP_MULT * duoHpMult(s)));
+  assert.equal(c.enemy.maxHp, Math.round(content.encounters.miss_wren.hp * ENEMY_HP_MULT * (content.encounters.miss_wren.deckel_leben ?? 1) * duoHpMult(s)));
   assert.ok(c.enemy.maxHp > new Combat(hero(), 'miss_wren').enemy.maxHp * 1.4);
-  assert.equal(new Combat(hero(), 'miss_wren').enemy.maxHp, Math.round(content.encounters.miss_wren.hp * ENEMY_HP_MULT));
+  assert.equal(new Combat(hero(), 'miss_wren').enemy.maxHp, Math.round(content.encounters.miss_wren.hp * ENEMY_HP_MULT * (content.encounters.miss_wren.deckel_leben ?? 1)));
   // Übungskämpfe bleiben gleich
   assert.equal(new Combat(s, 'sparring').enemy.maxHp, content.encounters.sparring.hp);
 });

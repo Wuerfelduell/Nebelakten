@@ -66,7 +66,7 @@ test('Rituale 4 bis 1: Tribut, Siege, Schlussfolgerungen, Nerven; 4 und 2 verlan
       if (n === 4) {
         assert.ok(r.ordeal && r.min_conclusions && r.min_nerves, `${pid} ${n}: schweres Ritual`);
         const enc = content.encounters[ordealId(pid, n)];
-        assert.ok(enc?.boss && enc.occult && enc.hp >= 400 && enc.max_round_dmg, `${pid} ${n}: Schwellenwächter`);
+        assert.ok(enc?.boss && enc.occult && enc.hp >= 400 && enc.max_round_dmg === undefined, `${pid} ${n}: Schwellenwächter`);
         assert.ok(enc.name.includes(p.name.replace(/^Pfad (der|des) /, '')), enc.name);
         assert.equal(enc.waechter, n === 4 ? 'hg_schwellenwaechter' : 'hg_grenzwaechter');
         assert.equal(ordealId(pid, n), `${enc.waechter}_${pid}`);
@@ -221,7 +221,7 @@ test('Kapitel 4/5 auf Halbgott-Stärke: jeder Vorratsgegner ist skaliert, Calder
   const vg = Object.entries(content.encounters).filter(([id]) => id.startsWith('vg_'));
   assert.ok(vg.length >= 40);
   for (const [id, e] of vg) {
-    assert.ok(e.halbgott_skaliert && e.max_round_dmg && e.tier_seq, id);
+    assert.ok(e.halbgott_skaliert && e.max_round_dmg === undefined && e.tier_seq, id); // Seb 07.12.: kein Rundendeckel mehr
     assert.ok(e.hp >= 350 && e.armor >= 3, `${id}: ${e.hp} Leben, Panzer ${e.armor}`);
   }
   // Seb 2026-11-26: Briarholt trägt jetzt Koop-Leben 15.000+ (gegnerlebenSpaet.js), das schafft die einfache Solo-Simulation nicht mehr

@@ -56,8 +56,7 @@
       "name": "Letternläufer der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -118,8 +117,7 @@
       "name": "Rohrpostwespe der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -181,8 +179,7 @@
       "name": "Stempelhand der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -244,8 +241,7 @@
       "name": "Durchschlag der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -306,8 +302,7 @@
       "name": "Registerratte der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -368,8 +363,7 @@
       "name": "Seilbahnwächter der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -430,8 +424,7 @@
       "name": "Tintenschatten der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -493,8 +486,7 @@
       "name": "Leerfracht der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -556,8 +548,7 @@
       "name": "Dampfschwester der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -618,8 +609,7 @@
       "name": "Wurzelgänger der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -680,8 +670,7 @@
       "name": "Glasmotte der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -743,8 +732,7 @@
       "name": "Blütenkopf der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -805,8 +793,7 @@
       "name": "Rohrwurm der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -868,8 +855,7 @@
       "name": "Postkartenschreiber der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -930,8 +916,7 @@
       "name": "Wäschegeist der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -993,8 +978,7 @@
       "name": "Sudträger der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -1055,8 +1039,7 @@
       "name": "Wegelagerer der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1117,8 +1100,7 @@
       "name": "Kutschengeist der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1179,8 +1161,7 @@
       "name": "Zollhund der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1241,8 +1222,7 @@
       "name": "Nebelkrähe der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1308,8 +1288,7 @@
       "name": "Marktschreier der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1370,8 +1349,7 @@
       "name": "Wandernder Grenzstein der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1432,8 +1410,7 @@
       "name": "Fuhrmannsschatten der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -1495,8 +1472,7 @@
       "name": "Brückenzoll der langen Nacht",
       "hp_mult": 1.4,
       "dmg_mult": 1.2
-    },
-    "max_round_dmg": 0.34,
+    }, 
     "tier_seq": 5,
     "halbgott_skaliert": true
   }
