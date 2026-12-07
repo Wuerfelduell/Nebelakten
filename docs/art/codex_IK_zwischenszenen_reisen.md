@@ -1,4 +1,6 @@
-# IK: Echte Bilder für drei Reise-Zwischenszenen (3 Bilder, Probe IK1 zuerst)
+# IK: Echte Bilder für drei Reise-Zwischenszenen (3 NEUE Bilder, Probe IK1 zuerst)
+
+07.12. neu gefasst: Codex meldete „schon fertig“, weil es die vorläufigen Ersatzbilder fand. Jetzt steht oben im Prompt, was NICHT zählt.
 
 Seb 07.12.: In der Galerie („Szenen ansehen“) und beim Kapitelwechsel waren sechs Einstellungen nur im Code gezeichnet (dunkel, leichte Effekte). Vier zeigen jetzt vorhandene echte Bilder. Für drei Momente gibt es kein passendes Bild:
 - „Über das Moor“ (K1→K2) zeigt vorerst R_szene_lichter (Moor bei Nacht, aber kein Zug).
@@ -8,6 +10,13 @@ Seb 07.12.: In der Galerie („Szenen ansehen“) und beim Kapitelwechsel waren 
 Erst IK1 als Probe schicken, nach Sebs OK IK2+IK3.
 
 ```
+NEUE BILDER ZEICHNEN. Diese drei Dateien gibt es im Repo NOCH NICHT: public/sprites/ui/scenes/zw_moor_zug.png, zw_sturz.png, zw_linie_unten.png. Sie müssen neu erzeugt werden. „Gibt es schon“ / „ist schon fertig“ ist FALSCH und keine gültige Antwort.
+Die Bilder, die das Spiel dort vorerst zeigt, passen NICHT und dürfen NICHT kopiert, umbenannt oder als Ergebnis gemeldet werden:
+- R_szene_lichter.png (Moor ohne Zug) ist KEIN Ersatz für zw_moor_zug.png
+- hs_szene_rezept.png / hs_szene_thron_knarrt.png (Thron, niemand fällt) sind KEIN Ersatz für zw_sturz.png
+- bh_ankunft.png (Kutschenhof, kein Zug) ist KEIN Ersatz für zw_linie_unten.png
+Alle anderen genannten Dateien sind nur Stilvorlagen. Prüfe vor der Antwort: Datei existiert unter dem genannten Pfad, ist 480x270, ist ein neu gemaltes Bild mit dem beschriebenen Motiv. Sonst bist du nicht fertig.
+
 Erzeuge PNGs für das Pixel-Mystery-Spiel im Repo https://github.com/Wuerfelduell/Nebelakten. Fang sofort an, keine Rückfragen.
 
 Stil exakt wie die vorhandenen Szenenbilder public/sprites/ui/scenes/ds_nachtzug.png und public/sprites/ui/laden_19.png (beide ansehen, Pflichtvorlage für Palette, Pixelgröße, Licht): viktorianisch-düstere Industriewelt, gedämpftes Blaugrau mit warmem Laternen-/Fensterlicht, harte Pixel, kein Anti-Aliasing, keine weichen Verläufe, Dithering erlaubt. Format 480x270, deckend (kein Alpha), kein Text, keine Schrift, keine Rahmen. Groß generieren, nur ganzzahlig Nearest Neighbor auf exakt 480x270 setzen. Unteres Fünftel ruhig halten (dort liegt der Textkasten), wichtige Motive in der Bildmitte (das Bild fährt langsam 2–3 % seitlich).
