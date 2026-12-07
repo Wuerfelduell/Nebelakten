@@ -175,7 +175,7 @@ function zweiterAufstiegGegner(content) {
     if (!content.pathways[pid]) continue;
     // Vorhof: Halbgötter (Seq 4). Für einen Heiligen ein harter, fairer Kampf
     out[`hs2_halbgott_${pid}`] = himmel2(`hs2_halbgott_${pid}`, `${seqName(pid, 4)} des Vorhofs`, {
-      sheet: `hg_battle_${pid}__vh`, pathway: pid, elite: true, tier_seq: 4, hp: 6500, armor: 8, max_round_dmg: 0.2,
+      sheet: `hg_battle_${pid}__vh`, pathway: pid, elite: true, tier_seq: 4, hp: 6500, armor: 8,
       erstsieg_digest: K6_ERSTSIEG.halbgott, // Seb 07.12. (Entscheidung 22): erster Sieg verdaut fest, Wiederholungen nicht
       attacks: [schlag('Halbgöttlicher Schlag', 70, [900, 1500]), schlag('Wille des Pfades', 46, [600, 900, 1200, 1500]), schlag('Pfadgestalt', 108, [2100], { unparryable: true })],
       intro: 'Ein Halbgott steht wieder in der Schlange vor den Höfen, so alt wie eine Stadt. Er erkennt deine Narbe. „Du warst schon einmal hier. Damals warst du Asche. Mal sehen, was du jetzt bist.“',
@@ -183,7 +183,7 @@ function zweiterAufstiegGegner(content) {
     });
     // Höfe: Heilige (Seq 3). Ebenbürtig
     out[`hs2_heiliger_${pid}`] = himmel2(`hs2_heiliger_${pid}`, `${seqName(pid, 3)} der Höfe`, {
-      sheet: `enemy_hs_heiliger_${pid}`, pathway: pid, elite: true, tier_seq: 3, hp: 9500, armor: 9, max_round_dmg: 0.18,
+      sheet: `enemy_hs_heiliger_${pid}`, pathway: pid, elite: true, tier_seq: 3, hp: 9500, armor: 9,
       erstsieg_digest: K6_ERSTSIEG.heiliger,
       attacks: [schlag('Heiliges Urteil', 84, [1200], { unparryable: true }), schlag('Lichtkette', 56, [700, 1300, 1900], { nerves: 10 }),
         { name: 'Gebet', action: 'guard', value: 8, text: 'Er betet. Die Welt unter den Wolken antwortet: +8 Abwehr.' }, schlag('Segen, der brennt', 120, [2400])],
@@ -195,7 +195,7 @@ function zweiterAufstiegGegner(content) {
   ['Engel des Grats', 'Engel der Schwelle', 'Engel des Thrones'].forEach((name, i) => {
     const id = `hs2_engel_${i + 1}`;
     out[id] = himmel2(id, name, {
-      sheet: `enemy_hs_engel_${i + 1}`, boss: true, tier_seq: 2, min_seq: 2, hp: 13000 + i * 2000, armor: 12, max_round_dmg: 0.12,
+      sheet: `enemy_hs_engel_${i + 1}`, boss: true, tier_seq: 2, min_seq: 2, hp: 13000 + i * 2000, armor: 12,
       attacks: [schlag('Flügelschlag aus Licht', 120, [1100, 1700]), schlag('Chor der Zerstörung', 76, [800, 1400, 2000], { unparryable: true }),
         { name: 'Schweigen', action: 'guard', value: 12, text: 'Der Engel schweigt. Das Schweigen legt sich wie Rüstung um ihn: +12 Abwehr.' }, schlag('Das Wort', 190, [2600], { unparryable: true, nerves: 18 })],
       phase2: { meldung: 'Der Engel öffnet den Mund. Kein Laut kommt heraus, aber die Wolken unter dem Grat reißen auf.', attacks: [schlag('Das Wort, zweimal', 150, [1300, 2400], { unparryable: true }),
@@ -206,7 +206,7 @@ function zweiterAufstiegGegner(content) {
   });
   // Codex EM: Phase 1 der frierende Mensch (enemy_starling), Phase 2 die Seq-2-Gestalt (ENCOUNTER_PHASE_SHEETS in world/assets.js)
   out[K6_STARLING] = himmel2(K6_STARLING, 'Lucius Starling, Hand des Alten', {
-    sprite: 'npc:cultist', sheet: 'enemy_starling', occult: false, boss: true, tier_seq: 2, min_seq: 2, hp: 16000, armor: 12, max_round_dmg: 0.1, fleeable: false,
+    sprite: 'npc:cultist', sheet: 'enemy_starling', occult: false, boss: true, tier_seq: 2, min_seq: 2, hp: 16000, armor: 12, fleeable: false,
     attacks: [schlag('Brennglas des Alten', 130, [900, 1300]), schlag('Sternregen', 64, [500, 750, 1000, 1250, 1500]),
       { name: 'Kaltes Licht', action: 'guard', value: 12, text: 'Starling zieht den Mantel enger. Das Licht um ihn wird kalt und hart: +12 Abwehr.' }, schlag('Ernte', 210, [2400], { unparryable: true, nerves: 20 })],
     phase2: { meldung: 'Starling steht auf. Ohne die Leitung aus Briarholt ist er leichter geworden, und er weiß es. Er greift nach dem Thron hinter sich, und der Thron lässt ihn.', attacks: [schlag('Zwölf Namen', 72, [400, 650, 900, 1150, 1400, 1650], { nerves: 12 }),
@@ -222,7 +222,7 @@ function zweiterAufstiegGegner(content) {
 function schaffner2Kampf() {
   return {
     id: SCHAFFNER2, name: 'Der Schaffner ohne Gesicht', sprite: 'wild', sheet: 'enemy_bn_schaffner_ohne_zug', tint: '#ffe8a0', occult: true,
-    chapter: 5, boss: true, elite: false, tier_seq: 3, min_seq: 3, hp: 6000, armor: 8, dmg_mult: 1, max_round_dmg: 0.18, fleeable: true, duo_hp_mult: 1.6, sieg_flag: SCHAFFNER2,
+    chapter: 5, boss: true, elite: false, tier_seq: 3, min_seq: 3, hp: 6000, armor: 8, dmg_mult: 1, fleeable: true, duo_hp_mult: 1.6, sieg_flag: SCHAFFNER2,
     intro: 'Der Schaffner ohne Gesicht nimmt den Bürgschein, liest jede Unterschrift und gibt ihn zurück. „Bürgen hast du. Jetzt zeig mir, was du wiegst. Halbgötter verbrennen schon auf der Fahrt. Heilige erst oben.“',
     attacks: [schlag('Lochzange', 72, [1000, 1600]), schlag('Pfiff zur Abfahrt', 48, [700, 1100, 1500], { nerves: 12 }),
       { name: 'Fahrplan', action: 'guard', value: 8, text: 'Er schlägt im Fahrplan nach. Seine Uniform wird schwer wie Gusseisen: +8 Abwehr.' }, schlag('Türen schließen', 108, [1900], { unparryable: true })],

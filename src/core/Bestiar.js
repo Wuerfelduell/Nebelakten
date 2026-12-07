@@ -99,7 +99,6 @@ export function beastSchwaechen(content, id) {
   const np = unparierbar(enc);
   if (np.length) out.push(`Nicht parierbar, nur ausweichen: ${np.join(', ')}.`);
   if (enc.min_seq) out.push(`Höheres Wesen: Blenden und Verwirren wirken erst ab Sequenz ${enc.min_seq}.`);
-  if (enc.max_round_dmg) out.push(`Zäh: nimmt je Runde höchstens ${Math.round(enc.max_round_dmg * 100)} % seiner Leben Schaden.`);
   if (enc.armor) out.push(`Gepanzert: jeder Treffer verliert ${enc.armor} Schaden.`);
   return out;
 }

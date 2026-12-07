@@ -156,7 +156,7 @@ const PFADE = ['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluess
 function himmelsGegner(id, name, { sheet, sprite = 'wild', tint, hp, armor, attacks, intro, boss = false, pathway }) {
   return {
     id, name, sprite, ...(sheet ? { sheet } : {}), ...(tint ? { tint } : {}), ...(pathway ? { pathway } : {}),
-    occult: true, chapter: 4, boss, elite: false, hp, armor, dmg_mult: 1, hp_mult: 1, max_round_dmg: 0.02, fleeable: false, unbesiegbar: true, himmel: true,
+    occult: true, chapter: 4, boss, elite: false, hp, armor, dmg_mult: 1, hp_mult: 1, fleeable: false, unbesiegbar: true, himmel: true,
     attacks, intro,
     on_win: {}, on_lose: STURZ_EFFECTS, lose_to: STURZ_ZIEL, lose_money: 0, lose_text: STURZ_TEXT,
   };
@@ -393,16 +393,16 @@ export const CW_GEBIETE = {
 };
 // Seb 2026-11-13: Die Pfadgebiete stammen aus alten Seq-3-Entwürfen und waren je Pfad völlig ungleich (Schlüssel 136 Leben, Moor 2394).
 // Darum bekommen alle zehn Viertel dieselben Werte je Rang, unabhängig vom Pfad und vom Spieler: Leben, stärkster Schlag (die übrigen
-// Angriffe behalten ihr Verhältnis dazu) und Rundendeckel. Ziel: Seq 4 (Eisen, geübt) gewinnt etwa 65 % der normalen Kämpfe.
+// Angriffe behalten ihr Verhältnis dazu). Ziel: Seq 4 (Eisen, geübt) gewinnt etwa 65 % der normalen Kämpfe.
 export const CW_MONSTER = {
-  normal: { hp: 1700, dmg: 54, max_round_dmg: 0.34 },
-  elite: { hp: 1850, dmg: 52, max_round_dmg: 0.34 },
-  boss: { hp: 8500, dmg: 72, max_round_dmg: 0.15 },
+  normal: { hp: 1700, dmg: 54 },
+  elite: { hp: 1850, dmg: 52 },
+  boss: { hp: 8500, dmg: 72 },
 };
 function cwAngleichen(e, rang) {
   const z = CW_MONSTER[rang];
   const top = Math.max(1, ...e.attacks.filter((a) => !a.action).map((a) => a.damage ?? 0));
-  Object.assign(e, { cw_stark: true, hp: z.hp, max_round_dmg: z.max_round_dmg, attacks: e.attacks.map((a) => (a.action ? a : { ...a, damage: Math.round(((a.damage ?? 0) * z.dmg) / top) })) });
+  Object.assign(e, { cw_stark: true, hp: z.hp, attacks: e.attacks.map((a) => (a.action ? a : { ...a, damage: Math.round(((a.damage ?? 0) * z.dmg) / top) })) });
 }
 const CW_STREIFEN = 18;
 // Seb 02.12.2026: statt Erklärung nur die Kreidezeilen
@@ -434,7 +434,7 @@ function calderwickGebiete(content) {
     const vizeId = `${o3}_vize`;
     content.encounters[vizeId] = {
       id: vizeId, name: `${cw.vize}, Stellvertretung`, sprite: 'wild', sheet: `hg_battle_${pid}__vz`, pathway: pid, occult: true, chapter: 5, boss: true, elite: false,
-      hp: 12000, armor: 8, max_round_dmg: 0.12, fleeable: true, zone: o3, wild: true,
+      hp: 12000, armor: 8, fleeable: true, zone: o3, wild: true,
       attacks: [{ name: 'Halbgöttlicher Schlag', damage: 140, hits: [900, 1500] }, { name: 'Pfadgestalt', damage: 260, hits: [2200], unparryable: true }, { name: 'Wille des Pfades', damage: 90, hits: [600, 900, 1200, 1500] }],
       intro: `${cw.vize}, Halbgott und Stellvertretung des Oberhaupts, tritt dir in den Weg. „Ein Neuer von oben. Alle fallen hierher, und alle glauben, sie wären die Ausnahme.“`,
       win_text: `${cw.vize} geht in die Knie. „Dann versuch es eben bei ${cw.oberhaupt}“, keucht der Halbgott. „Oben warst du Asche. Hier bist du wenigstens Glut.“`,

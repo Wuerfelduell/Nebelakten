@@ -241,13 +241,12 @@ export class Combat {
     });
   }
 
-  /** Schaden am aktuellen Gegner nach Schranke, Rüstung, Panzer und Rundendeckel, ohne etwas zu ändern (Vorschau zu hurtEnemy). */
+  /** Schaden am aktuellen Gegner nach Schranke, Rüstung und Panzer, ohne etwas zu ändern (Vorschau zu hurtEnemy). */
   previewHurt(n, pierce = false) {
     if (this.rules?.potionOnly || n <= 0) return 0;
     n = Math.max(1, Math.round(n * this.wardMult() * narbeMult(this.state, this.enc, 'schaden')));
     if (this.armor && !pierce) n = Math.max(1, n - this.armor);
     n -= Math.min(this.enemyGuard, n);
-    if (this.maxRoundDmg) n = Math.min(n, Math.max(0, Math.round(this.enemy.maxHp * this.maxRoundDmg) - this.roundDmg));
     return n;
   }
 

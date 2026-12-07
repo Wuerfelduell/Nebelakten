@@ -282,9 +282,9 @@ test('Kein Schadensdeckel in Wexmoor: der Spieler macht vollen Schaden, die Gegn
   }
   assert.equal(new Combat(hero(3), 'torfgaenger').maxRoundDmg, 0);
   assert.equal(new Combat(hero(3), 'namenlose').maxRoundDmg, 0);
-  // Grauspäher tanken seit dem Umbau ebenfalls über Leben (kein Deckel mehr), Kettlegate-Bosse behalten ihre Grenze am Gegner
+  // Grauspäher tanken seit dem Umbau ebenfalls über Leben; seit 07.12. haben auch die Kettlegate-Bosse keinen Deckel mehr
   assert.equal(new Combat(hero(3), 'wx_grauspaeher_fight').maxRoundDmg, 0);
-  assert.ok(new Combat(hero(3), 'starling_fight').maxRoundDmg > 0);
+  assert.equal(new Combat(hero(3), 'starling_fight').maxRoundDmg, 0);
   // Voller Schaden kommt an: ein Treffer über dem alten Viertel wird nicht mehr gekappt
   const c = new Combat(hero(3), 'torfgaenger');
   c.hurtEnemy(Math.round(c.enemy.maxHp * 0.6));
