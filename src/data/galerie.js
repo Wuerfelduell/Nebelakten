@@ -227,6 +227,7 @@ export const BILDER_SZENEN = {
   bh_trockenraum: 'Der Trockenraum',
   bh_pfirsich: 'Der Pfirsich',
   hs_szene_rezept: 'Der Thron des Alten',
+  hs_szene_thron_knarrt: 'Der Thronsaal',
   hs_lese_vera_verstorben: 'Neuer Eintrag im Fallbuch: L. Starling',
 };
 export const BILDER_REISE = {
