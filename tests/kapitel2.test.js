@@ -461,8 +461,11 @@ function brandtKampf(s, enc) {
   assert.equal(s.pendingCombat, enc);
   s.pendingCombat = null;
   s.heal(s.maxHp); // zwischen Leuchtfeuer und Brandt durchatmen (wer verliert, wacht ohnehin im Kahn auf)
-  s.setComposure(Math.round(s.maxComposure() * 0.6));
-  s.addItem('tonikum', 4);
+  s.setComposure(s.maxComposure()); // vor dem Endkampf ausgeruht (Seb 07.12.: Brandt 1400 Leben, ~6–10 Runden)
+  // Ausrüstung wie das Testmodus-Set „K2-Ende Wexmoor“ (Brandt hat seit 07.12. 1400 Leben, nackt mit Klinge reicht nicht mehr)
+  for (const id of ['mantel_leder', 'hut_helm']) if (!s.itemCount(id)) { s.addItem(id); s.wear(id); }
+  for (const id of ['richterhammer', 'rahmenloser_spiegel']) if (!s.itemCount(id)) s.addItem(id);
+  s.addItem('tonikum', 10);
   const { result, combat } = fight(s, enc, { defend: EXPERT, skill: 'klingenwirbel', chain: true, healBelow: 18 });
   assert.equal(result.outcome, 'won', `${enc}: mit Seq 5 und Ossuarklinge zu schaffen (Runde ${combat.round}, Gegner ${combat.enemy.hp}, schwach ${combat.weak}, Leben ${s.maxHp})`);
 }

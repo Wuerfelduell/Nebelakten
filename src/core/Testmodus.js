@@ -29,7 +29,7 @@ export const TEST_SETS = [
     waffen: ['k3h_faeustel'], kleidung: ['mantel_leder', 'hut_helm', 'k3h_kupplungsring'], artefakte: ['richterhammer', 'rahmenloser_spiegel'], dinge: { tonikum: 10 } },
 ];
 // Kapitelbosse oben in der Testreise. Brandt startet im Spiel aus einem Gespräch, darum steht ihr Ort hier.
-const KAPITELBOSSE = [['starling_fight', 'K1'], ['wx_brandt_rein', 'K2'], ['wx_brandt_moor', 'K2'], ['wx_brandt_meister', 'K2'], ['ds_starling', 'K3'], ['hs_starling', 'K4'], ['k4s_wetherby', 'K4'], ['hs2_starling', 'K6'], ['ismay_koenigin', 'K7']];
+const KAPITELBOSSE = [['starling_fight', 'K1'], ['leuchtfeuer', 'K2'], ['wx_brandt_rein', 'K2'], ['wx_brandt_moor', 'K2'], ['wx_brandt_meister', 'K2'], ['ds_starling', 'K3'], ['hs_starling', 'K4'], ['k4s_wetherby', 'K4'], ['hs2_starling', 'K6'], ['ismay_koenigin', 'K7']];
 const BOSS_ORT = { wx_brandt_rein: 'wx_leuchtturm', wx_brandt_moor: 'wx_leuchtturm', wx_brandt_meister: 'wx_leuchtturm' };
 const STADT_NAMEN = { kettlegate: 'Kettlegate', wexmoor: 'Wexmoor', dunscar: 'Dunscar', himmel: 'Himmelsstadt', calderwick: 'Calderwick', briarholt: 'Briarholt', varrowmouth: 'Varrowmouth' };
 const SET_ARTEN = new Set(['weapon', 'gear', 'artifact', 'consumable']);
