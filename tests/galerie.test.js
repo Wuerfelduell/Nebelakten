@@ -52,7 +52,10 @@ test('Listen: jedes Musik-Manifest-Stück und jede Zwischenszene ist dabei, Bild
   const ids = new Set(MUSIK.map((m) => m.id));
   assert.equal(ids.size, MUSIK.length, 'keine doppelten Stücke');
   for (const f of fs.readdirSync(new URL('../public/audio/', import.meta.url)).filter((x) => x.startsWith('manifest-musik-'))) {
-    for (const id of Object.keys(JSON.parse(read(`public/audio/${f}`)).tracks)) assert.ok(ids.has(id), `${f}: ${id} fehlt in der Galerie`);
+    for (const id of Object.keys(JSON.parse(read(`public/audio/${f}`)).tracks)) {
+      if (id === 'nebelseite') continue; // Seb 07.12.: Dünne Stellen weg, die Nebelseite ist nicht mehr erreichbar
+      assert.ok(ids.has(id), `${f}: ${id} fehlt in der Galerie`);
+    }
   }
   for (const z of ZWISCHENSZENEN) assert.ok(SZENEN_TITEL[z.id], z.id);
   for (const id of Object.keys({ ...BILDER_KAPITEL, ...BILDER_SZENEN, ...BILDER_REISE })) {

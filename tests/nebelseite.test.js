@@ -5,17 +5,17 @@ import { GameState } from '../src/core/GameState.js';
 
 const content = loadContent();
 
-test('Codex DH: neun Spiegelkarten mit Übergang, Rückweg, stillem Wesen und Funden', () => {
+test('Seb 07.12.: keine Dünnen Stellen mehr auf den Stadtkarten, alte Stände drüben kommen trotzdem zurück', () => {
   const ns = Object.values(content.maps).filter((m) => m.nebelseite);
-  assert.equal(ns.length, 9);
-  assert.equal(ns.filter((m) => m.npcs.some((n) => content.npcs[n.id])).length, 3, 'ein stilles Wesen je Stadt');
+  assert.equal(ns.length, 9, 'Spiegelkarten bleiben für alte Spielstände');
+  for (const m of Object.values(content.maps)) {
+    assert.ok(!(m.interactables ?? []).some((i) => i.kind === 'nebel' || i.label === 'Dünne Stelle'), `${m.id}: Dünne Stelle übrig`);
+  }
   for (const m of ns) {
     const back = m.interactables.find((i) => i.id.endsWith('_rueckweg'));
     const orig = content.maps[back.to];
-    const tor = orig.interactables.find((i) => i.kind === 'nebel' && i.to === m.id);
-    assert.ok(tor?.hidden && tor.lock.requires_seq === 5, m.id);
-    assert.ok(orig.spawns[back.spawn], m.id);
-    assert.ok(m.interactables.filter((i) => i.kind === 'read').length >= 1, `${m.id}: Funde`);
+    assert.ok(orig && orig.spawns[back.spawn], `${m.id}: Rückweg führt ins Leere`);
+    assert.ok(m.nur_alte_staende && !m.npcs.length && !m.roamers.length, `${m.id}: drüben ist noch etwas`);
   }
 });
 

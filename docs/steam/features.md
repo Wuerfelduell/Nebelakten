@@ -117,7 +117,7 @@ Spielergestalt als Kampfbild. Varrowmouth-Gegner und -Bosse brauchen grafische
 - Händler, Pfandleiher, Nachtmarkt und Fahrende Auktion.
 - Geheime Zirkeltreffen mit Auktionen in allen Städten.
 - Eigenes Haus, Lager und Tragkraft.
-- Tiergefährten, Nebelseite, Sekten und Feste.
+- Tiergefährten, Sekten und Feste.
 - Nebenaufgaben in jeder Stadt.
 - 67 spielinterne Erfolge; die Steam-Fassung meldet sie an Steam (gebaut, mit echter App-ID noch ungetestet).
 
