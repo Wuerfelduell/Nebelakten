@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat, DUO_HP_MULT } from '../src/core/Combat.js';
 import { SPAET_LEBEN, CALDERWICK_VERDAUUNG } from '../src/data/gegnerlebenSpaet.js';
+import { gegnerSkala } from '../src/core/GegnerSeqSkala.js';
 import { loadContent } from './helpers.js';
 
 const content = loadContent();
-const hp = (id) => new Combat(new GameState(content), id).enemy.maxHp;
+// Seb 07.12.: ab Seq 4 kommt der Sequenz-Aufschlag (GegnerSeqSkala.js) obendrauf; hier zählt die Grundstaffel ohne ihn
+const hp = (id) => Math.round(new Combat(new GameState(content), id).enemy.maxHp / gegnerSkala(content, id).hp);
 
 test('Seb 2026-11-26: Calderwick 10.000–25.000 Leben im Koop, Briarholt darüber, Heiligenstadt noch darüber', () => {
   assert.equal(hp('vg_cw_letternlaeufer'), SPAET_LEBEN.calderwick.normal);

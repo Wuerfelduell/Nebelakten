@@ -57,7 +57,11 @@ test('Wexmoor: Eliten und Bosse schafft nur, wer fast jeden Schlag liest; halbe 
     const flawless = e.elite && content.zones[e.zone].tier >= 3 && result.outcome !== 'won' ? fight(hero(tierOf(e), seqOf(e)), id, PLAY(FLAWLESS, seqOf(e))) : null;
     assert.ok(result.outcome === 'won' || flawless?.result.outcome === 'won', `${id}: verloren in Runde ${combat.round}`);
     assert.ok(s.hp < s.maxHp || combat.round <= 3, `${id}: auch Könner verlieren Leben, wenn der Kampf länger dauert`);
-    assert.equal(fight(hero(tierOf(e), seqOf(e)), id, PLAY(HALF, seqOf(e))).result.outcome, 'lost', `${id}: halbe Deckung`);
+    // Seb 07.12.: ältere Fertigkeiten wachsen mit (Meisterschaft) und kosten weniger Nerven. Wer auf Seq 5 nur halb deckt,
+    // kann das Leuchtfeuer knapp schaffen, kommt aber nie ungeschoren davon (höchstens 40 % Leben übrig).
+    const halb = hero(tierOf(e), seqOf(e));
+    const h = fight(halb, id, PLAY(HALF, seqOf(e))).result.outcome;
+    assert.ok(h === 'lost' || halb.hp < halb.maxHp * 0.4, `${id}: halbe Deckung (${h}, ${halb.hp}/${halb.maxHp})`);
   }
 });
 

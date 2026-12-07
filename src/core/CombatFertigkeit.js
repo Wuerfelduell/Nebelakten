@@ -327,7 +327,8 @@ export class CombatFertigkeit {
     if (skillId === 'attack') {
       this.gainAp((isPerfectGrade(hits[0]?.grade) ? 2 : 1) + this.state.passive('attack_ap'));
       // Atem holen: Wer nicht nur Fertigkeiten spammt, sondern im Takt schlägt, sammelt Nerven zurück
-      const breath = isPerfectGrade(hits[0]?.grade) ? ATTACK_NERVES_PERFECT : ATTACK_NERVES;
+      // Seb 07.12.: wächst mit dem Nervenvorrat der Sequenz mit, sonst ist ein Atemzug auf Seq 1 nur ein Bruchteil eines Prozents
+      const breath = Math.round((isPerfectGrade(hits[0]?.grade) ? ATTACK_NERVES_PERFECT : ATTACK_NERVES) * this.state.nervePoolFactor());
       const before = this.state.composure;
       this.state.setComposure(before + breath);
       if (this.state.composure > before) effects.push(`+${this.state.composure - before} Nerven`);
