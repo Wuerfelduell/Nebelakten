@@ -546,7 +546,15 @@ export class UiKampf {
     const extra = (list ? `<h4 class="loot-title">${uiSprite('bresult', 'loot', 1 / 8)}${result.lootDeferred ? 'Beute liegt am Boden' : 'Beute'}</h4>${list}` : '') + ptmKampfHinweis(this, result, enc); // Playtest-Modus
     const footer = result.lootDeferred && list ? 'Geh hin und drück E, um sie aufzuheben.' : '';
     const banner = { won: uiSprite('bresult', 'victory', 1 / 8, 'result-banner'), lost: uiSprite('bresult', 'defeat', 1 / 8, 'result-banner') }[result.outcome] ?? '';
-    const zeigen = () => this.showMessage(`${title}: ${enc.name}`, result.text, { extra, footer, aside: banner });
+    // Albtraum-Tod: der Stand ist schon gelöscht (main.js); „Weiter“ führt ins Hauptmenü statt zurück in die Welt
+    const ende = result.permatod ? (this.base ?? this).permatodEnde : null;
+    const zeigen = () => {
+      this.showMessage(`${title}: ${enc.name}`, result.text, { extra, footer: ende ? '' : footer, aside: banner });
+      if (!ende) return;
+      this.permatodOffen = ende; // Ui.close: E, Esc und Klick führen ins Hauptmenü
+      const ok = this.layer.querySelector('[data-act=ok]');
+      if (ok) ok.innerHTML = 'Zum Hauptmenü <span class="key">E</span>';
+    };
     // Boss-Zwischenszene nach dem Sieg (data/bossSzenen.js), einmal je Spielstand, dann die Siegesmeldung
     const bsNach = result.outcome === 'won' && !this.isHalf && !this.netGuest ? BOSS_SZENEN_KAEMPFE[encId]?.nach : null;
     if (bsNach && !this.state.flags.has(bossSzeneFlag(bsNach))) {

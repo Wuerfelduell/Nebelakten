@@ -6,6 +6,8 @@ export const WINDOW = { parry: 80, dodge: 140 }; // ± Millisekunden um den Eins
 export const ELITE_PARRY = 65; // Eliten und Bosse: noch engeres Parierfenster
 
 // Schwierigkeit: echte Gegner (keine Übung) halten mehr aus und schlagen härter.
+/** Niederlage im Kampf (Seb 07.12.): so viel Unruhe (vor Grad/Seq-5-Faktor), ohne Pfad so viele Nerven. Nicht auf Albtraum. */
+export const TOD_UNRUHE = 15;
 export const ENEMY_HP_MULT = 1.4;
 
 export const ENEMY_DMG_MULT = 1.4;

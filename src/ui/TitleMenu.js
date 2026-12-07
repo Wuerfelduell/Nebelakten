@@ -172,7 +172,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
     body = `<h3 class="tm-head">Schwierigkeitsgrad</h3>
       <nav class="tm-menu">${GRADE.map((g) => item(`grad_${g}`, GRAD_NAMEN[g], { sub: GRAD_TEXTE[g], cls: g === GRAD_STANDARD ? 'tm-primary' : '' })).join('')}
         ${item('back', 'Zurück', { cls: 'tm-back', attrs: `data-back="${ui.gradWahl?.opts?.koop ? 'koop' : 'main'}"` })}</nav>
-      <div class="tm-text muted tm-small">Lässt sich später jederzeit im Pausenmenü unter Optionen ändern. Zu zweit gilt der Grad dieses Spielstands, online also der des Gastgebers.</div>`;
+      <div class="tm-text muted tm-small">Lässt sich später im Pausenmenü unter Optionen ändern, außer Albtraum: der gilt nur für neue Spiele und bleibt dann fest. Zu zweit gilt der Grad dieses Spielstands, online also der des Gastgebers.</div>`;
   } else if (view === 'anzeige') {
     body = `<h3 class="tm-head">Anzeige</h3><nav class="tm-menu">${anzeigeMenuHtml(item)}</nav>`;
   } else if (view === 'zugang') {
@@ -439,7 +439,9 @@ function lichtItem() {
 /** Pausenmenü → Optionen: Schwierigkeitsgrad dieses Spielstands (core/Schwierigkeit.js); ← → oder Klick schaltet weiter. */
 function gradItem(s) {
   const cur = s.grad();
-  const parts = GRADE.map((g) => (g === cur ? `<b>${GRAD_NAMEN[g]}</b>` : `<span class="muted">${GRAD_NAMEN[g]}</span>`)).join(' · ');
+  const liste = s.gradeImSpiel?.() ?? GRADE;
+  if (liste.length === 1) return `<div class="tm-item"><span class="tm-flame"></span><span class="tm-label">Schwierigkeit: <b>${GRAD_NAMEN[cur]}</b></span><small class="tm-sub">Albtraum ist fest. Wer im Kampf fällt, verliert den Spielstand.</small></div>`;
+  const parts = liste.map((g) => (g === cur ? `<b>${GRAD_NAMEN[g]}</b>` : `<span class="muted">${GRAD_NAMEN[g]}</span>`)).join(' · ');
   return `<button class="tm-item" data-act="gradstufe" data-lr="1"><span class="tm-flame"></span><span class="tm-label">Schwierigkeit: ${parts}</span><small class="tm-sub">${GRAD_TEXTE[cur]}</small></button>`;
 }
 
@@ -560,7 +562,7 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     else if (a === 'wetterfx') { stepFxStufe(dir || 1); re(view, { sel: items().indexOf(btn) }); }
     else if (a === 'lichtstufe') { stepLichtStufe(dir || 1); re(view, { sel: items().indexOf(btn) }); }
     else if (a === 'zugang') re('zugang', { sel: 0 });
-    else if (a === 'gradstufe') { const i = GRADE.indexOf(ui.state.grad()); ui.state.setGrad(GRADE[(i + (dir || 1) + GRADE.length) % GRADE.length]); re(view, { sel: items().indexOf(btn) }); }
+    else if (a === 'gradstufe') { ui.state.gradWeiter(dir || 1); re(view, { sel: items().indexOf(btn) }); }
     else if (a === 'zgstufe') { stepZugang(btn.dataset.zk, dir || 1); re(view, { sel: items().indexOf(btn) }); }
     else if (a === 'lang') { setLang(getLang() === 'en' ? 'de' : 'en'); re(view, { sel: items().indexOf(btn) }); }
     else if (a === 'vol') {

@@ -5,6 +5,7 @@ import './style.css';
 import { bildFaktor } from './core/Bildgroesse.js';
 import { content } from './data/index.js';
 import { GameState, SAVE_REV } from './core/GameState.js';
+import { ALBTRAUM_FEST } from './core/Schwierigkeit.js';
 import { WorldScene, WorldScene2, VIEW_W, VIEW_H } from './world/WorldScene.js';
 import { Ui } from './ui/Ui.js';
 import { CombatScene, CombatScene2 } from './world/CombatScene.js';
@@ -153,6 +154,21 @@ function autosave(grund, { ring = false } = {}) {
   ui.saveMark?.('ok', grund);
   return true;
 }
+/**
+ * Albtraum (Seb 07.12.): Niederlage im Kampf löscht den Spielstand (core/CombatRunde.js). Ab sofort speichert nichts
+ * mehr (started = false sperrt writeSave/autosave/beforeunload). Platz, Sicherung, Vorschaubild, die Autospeicher dieses
+ * Platzes und der Cloud-Stand gehen weg; nach der Kampfmeldung geht es ins Hauptmenü (UiKampf.closeCombat).
+ */
+state.on('permatod', () => {
+  if (!started || ui.netGuest) return;
+  clearTimeout(saveTimer);
+  started = false;
+  const n = slot;
+  clearSave(n);
+  saves.clearAutos(n);
+  if (Cloud.currentUser()) Cloud.deleteSave(n).then(() => cloud.refresh(), () => {});
+  ui.permatodEnde = () => location.reload();
+});
 const autosaveSoon = (grund, opts, ms = 1200) => setTimeout(() => autosave(grund, opts), ms);
 const encOf = (id) => state.content.encounters?.[id] ?? null;
 // Ortswechsel: kurz warten, bis die neue Welt steht (sonst fehlt die Position)
@@ -268,6 +284,7 @@ const ui = new Ui(uiRoot, state, {
     clearSave();
     state.reset();
     state.setGrad(schwierigkeit); // Schwierigkeitsgrad aus dem Hauptmenü (core/Schwierigkeit.js)
+    if (state.grad() === 'albtraum') { state.flags.add('albtraum_endgueltig_info'); state.flags.add(ALBTRAUM_FEST); } // die Regel stand schon bei der Gradwahl; Albtraum bleibt fest
     const { schnell, trainingAus } = teststartAusUrl(state, location);
     if (koop && !state.hasP2()) state.addP2(); // Hauptmenü „Zu zweit spielen“
     ui.showLoadingSave?.({ neu: true });
@@ -294,6 +311,11 @@ const ui = new Ui(uiRoot, state, {
     setSlot(n);
     if (!loadSlot(n)) state.reset();
     if (koop && !state.hasP2()) state.addP2();
+    // Albtraum-Stände von vor dem 07.12.: einmal sagen, dass eine Niederlage den Stand jetzt löscht
+    if (state.grad() === 'albtraum' && !state.flags.has('albtraum_endgueltig_info') && !ui.netGuest) {
+      state.flags.add('albtraum_endgueltig_info');
+      setTimeout(() => { if (!ui.modal) ui.showMessage('Albtraum ist jetzt endgültig', 'Auf Albtraum löscht ab jetzt jede Niederlage im Kampf diesen Spielstand, samt Sicherung und Autospeicherständen. Übungen, Holts Training, Prüfungskämpfe von Ritualen und Festnahmen zählen nicht. Wer das nicht will, stellt jetzt im Pausenmenü unter Optionen einen anderen Grad ein; zurück zu Albtraum geht es danach nicht mehr.'); else ui.toast?.('Albtraum: Eine Niederlage im Kampf löscht jetzt den Spielstand.', 'warn'); }, 4000);
+    }
     ui.showLoadingSave?.(); // Ladebild mit Kapitel, Tipps und Zitaten, bis die Welt steht
     started = true;
     restartWorld();

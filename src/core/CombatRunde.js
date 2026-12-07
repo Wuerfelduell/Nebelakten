@@ -1,7 +1,8 @@
 // Kampf: Rundenende, Kampfende mit Belohnung, Wetter-Einfluss und Beute.
 import { RELIKT_STAERKE } from './Artifacts.js';
 import { takeLoot, rollLoot } from './Loot.js';
-import { ZONE_DIGEST_STEP, FIGHT_DIGEST_MULT } from './Pathways.js';
+import { ZONE_DIGEST_STEP, FIGHT_DIGEST_MULT, UNRUHE_MAX } from './Pathways.js';
+import { TOD_UNRUHE } from './kampfWerte.js';
 import { GROUP_REWARD, GROUP_LOOT_BONUS } from './kampfWerte.js';
 import { NEBELNACHT } from './Wetter.js';
 import { KOOP_GELD_SPAET } from '../data/kapitelAusgleich.js';
@@ -214,6 +215,19 @@ export class CombatRunde {
         each((f) => { s.hp = Math.max(1, f.hpBefore); });
       }
       text = (s.hasP2?.() && enc.lose_text_koop) || (enc.lose_text ?? (enc.practice ? 'Du liegst auf dem Rücken. Holt reicht dir die Hand.' : 'Dir wird schwarz vor Augen.'));
+      // Seb 07.12.: Wer im Kampf fällt (zaehltAlsTod), dem sitzen die Stimmen im Nacken, nie bis zum Kontrollverlust; ohne
+      // Pfad kostet es Nerven. Auf Albtraum stattdessen: Spielstand weg (albtraumTod, Text und Meldung am Ende von finish).
+      this.permatod = albtraumTod(s, enc, this);
+      if (zaehltAlsTod(enc, this) && s.grad?.() !== 'albtraum') {
+        const zeilen = [];
+        each((f, n) => {
+          const wer = this.duo || this.alsP2 ? `Spieler ${this.alsP2 ? 2 : n}: ` : '';
+          const p = todesFolge(s);
+          if (p.unruhe > 0) zeilen.push(`${wer}Die Stimmen nutzen deine Ohnmacht: +${p.unruhe} Unruhe.`);
+          else if (p.nerven > 0) zeilen.push(`${wer}Der Sturz zerrt an deinen Nerven: −${p.nerven} Nerven.`);
+        });
+        if (zeilen.length) text += `\n\n${zeilen.join('\n')}`;
+      }
       // Gefahrengebiete: Wer dort liegen bleibt, wird ausgeraubt
       if (!enc.practice && enc.lose_money && s.money > 0) {
         const lost = Math.max(1, Math.ceil(s.money * enc.lose_money));
@@ -257,10 +271,14 @@ export class CombatRunde {
     const ph = s.pfadCombatEnd?.(this); // Pfadgänger (core/PfadHandel.js)
     if (ph) text += `\n\n${ph}`;
     if (this.swapped) { s.swapPersonal(); this.swapped = false; }
+    if (this.permatod) {
+      text += this.duo ? '\n\nAlbtraum: Ihr seid beide gefallen. Der gemeinsame Spielstand ist gelöscht.' : '\n\nAlbtraum: Dieser Sturz ist endgültig. Dein Spielstand ist gelöscht.';
+      s.emit('permatod', { id: this.id }); // main.js: Platz, Sicherung, Autospeicher und Cloud-Stand löschen (vor 'changed': nichts darf mehr speichern)
+    }
     s.emit('hp', { value: s.hp, delta: 0 });
     s.emit('party', { active: s.hasP2?.() ?? false });
     s.emit('changed');
-    return { outcome: this.outcome, text, travel, loot, lootDeferred: !!loot && deferLoot };
+    return { outcome: this.outcome, text, travel, loot, lootDeferred: !!loot && deferLoot, ...(this.permatod ? { permatod: true } : {}) };
   }
 
   /**
@@ -314,3 +332,30 @@ export class CombatRunde {
     return loot;
   }
 }
+
+/**
+ * Folge einer Niederlage für den gerade handelnden Spieler (Seb 07.12.): Pfadgänger +TOD_UNRUHE Unruhe (Grad und
+ * Seq-5-Halbierung wirken wie immer), höchstens bis knapp unter den Kontrollverlust; ohne Pfad −TOD_UNRUHE Nerven.
+ * Ergebnis { unruhe, nerven }: tatsächlich gestiegen bzw. verloren (gerundet).
+ */
+export function todesFolge(s) {
+  if (s.testmodus) return { unruhe: 0, nerven: 0 };
+  if (s.isBeyonder?.()) {
+    const vorher = s.unruhe ?? 0;
+    const mult = s.unruheGainMult?.() ?? 1;
+    if (mult <= 0) return { unruhe: 0, nerven: 0 };
+    const roh = Math.max(0, Math.min(TOD_UNRUHE, (UNRUHE_MAX - 1 - vorher) / mult));
+    if (roh > 0) s.setUnruhe(vorher + roh);
+    return { unruhe: Math.round(s.unruhe - vorher), nerven: 0 };
+  }
+  if (typeof s.setComposure !== 'function') return { unruhe: 0, nerven: 0 };
+  const vorher = s.composure ?? 0;
+  s.setComposure(Math.max(0, vorher - TOD_UNRUHE));
+  return { unruhe: 0, nerven: Math.round(vorher - s.composure) };
+}
+
+/** Ein echter Sturz: nicht in Übungen, Holts Training, der Himmelsstadt (niemand fällt) oder Prüfungskämpfen (Rituale, Schatten). */
+export const zaehltAlsTod = (enc, combat) => !enc.practice && !enc.training && !enc.unbesiegbar && !combat.rules;
+
+/** Albtraum: löscht diese Niederlage den Spielstand? Festnahmen (on_lose.arrest, Grauspäher → Zelle) und der Testmodus nicht. */
+export const albtraumTod = (s, enc, combat) => s.grad?.() === 'albtraum' && !s.testmodus && zaehltAlsTod(enc, combat) && !enc.on_lose?.arrest;
