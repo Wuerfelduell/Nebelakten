@@ -27,6 +27,19 @@
  */
 
 export const SAVE_VERSIONS = [2, 3, 4];
+
+/**
+ * Datei-Export/-Import der Spielplätze (Hauptmenü → Spielstände, Knöpfe „Export“/„Import“).
+ * Am 01.12.2026 entfernt (#869, Stände ließen sich umschreiben), am 07.12. auf Sebs Wunsch für die Testphase wieder an.
+ * VOR DEM EARLY-ACCESS-LAUNCH WIEDER AUF false STELLEN (Seb 07.12.: „vor EA wieder raus“, Checkliste docs/FEATURES.md).
+ * false blendet beide Knöpfe aus (main.js reicht dann keine Export-/Import-Funktion an die Ui), die Logik hier bleibt für Tests.
+ */
+export const SPIELSTAND_DATEI_AN = true;
+
+/** Albtraum-Stände: kein Export, kein Import, sonst wäre die Löschung nach einer Niederlage (#129) per Datei umgehbar. */
+export const ALBTRAUM_DATEI = 'Albtraum-Spielstände lassen sich nicht als Datei sichern oder laden, sonst wäre eine Niederlage nicht endgültig.';
+const albtraumStand = (d) => d?.schwierigkeit === 'albtraum' || (Array.isArray(d?.flags) && d.flags.includes('albtraum_fest'));
+
 const EXPORT_TAG = 'nebelakten-spielstand';
 // Weit über den vorhandenen Exporten. Die UI prüft die Dateigröße vor dem Einlesen.
 export const IMPORT_MAX = 32 * 1024 * 1024;
@@ -254,10 +267,10 @@ export function createSaves(storage, { rev = 0 } = {}) {
       const backup = api.backup(n);
       return !!backup && api.replace(n, backup, { swap: true });
     },
-    /** Platz n als Text für eine Datei (mit Kennung, damit der Import fremde Dateien erkennt). */
+    /** Platz n als Text für eine Datei (mit Kennung, damit der Import fremde Dateien erkennt). Albtraum-Stände: null. */
     exportText(n) {
       const d = valid(parse(get(key(n))));
-      if (!d) return null;
+      if (!d || albtraumStand(d)) return null;
       return JSON.stringify({ art: EXPORT_TAG, platz: n, exportiert: new Date().toISOString(), stand: d });
     },
     /** Dateiinhalt prüfen: liefert den Spielstand oder einen Fehlertext. */
@@ -269,6 +282,7 @@ export function createSaves(storage, { rev = 0 } = {}) {
       if (!valid(stand)) return { error: 'Die Datei ist kein Spielstand.' };
       // Grundgerüst muss stimmen (Ort, Merkzettel, Hinweise, Aufträge), sonst ist die Datei beschädigt oder fremd
       if (!vollstaendig(stand)) return { error: 'Die Datei ist beschädigt: Dem Spielstand fehlen Teile.' };
+      if (albtraumStand(stand)) return { error: ALBTRAUM_DATEI };
       if ((stand.rev ?? 0) > rev) return { error: 'Der Spielstand stammt aus einer neueren Spielversion. Lade die Seite neu und versuche es nochmal.' };
       return { stand };
     },
@@ -284,6 +298,9 @@ export function createSaves(storage, { rev = 0 } = {}) {
 }
 
 /** Dateiname für den Export: nebelakten-platz-2-2026-11-29.json */
+/** Lässt sich Platz-Stand d als Datei exportieren? (Albtraum nicht) */
+export const exportierbar = (d) => !!d && !albtraumStand(d);
+
 export function exportFileName(n, date = new Date()) {
   return `nebelakten-platz-${n}-${date.toISOString().slice(0, 10)}.json`;
 }
