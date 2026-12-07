@@ -161,6 +161,13 @@ function himmel2(id, name, o) {
   return { id, name, sprite: 'wild', occult: true, chapter: 5, boss: false, elite: false, armor: 8, dmg_mult: 1, fleeable: true, himmel: true, duo_hp_mult: 1.6, on_win: {}, ...FALL, ...o };
 }
 
+/**
+ * Seb 07.12. (Entscheidung 22, Tempo-Bericht Vorschlag 2): K6 bekommt eigene Erstsiege statt Boss-Wiederholungen. Der erste Sieg über
+ * jeden Heiligen der Höfe und jeden Halbgott des Vorhofs verdaut auf Sequenz 3 fest (Prozent je Gegner, nur einmal je Gegner).
+ * 5 Heilige × 7 + 6 Halbgötter × 2 = 47; mit Heimkehr-Nachhall (18 × 2) und den drei Rachebossen reicht es für Seq 2 ohne Farmen.
+ */
+export const K6_ERSTSIEG = { heiliger: { 3: 7 }, halbgott: { 3: 2 } };
+
 function zweiterAufstiegGegner(content) {
   const out = {};
   const seqName = (pid, n) => content.pathways[pid]?.seqs?.[n]?.name ?? 'Unbekannt';
@@ -169,6 +176,7 @@ function zweiterAufstiegGegner(content) {
     // Vorhof: Halbgötter (Seq 4). Für einen Heiligen ein harter, fairer Kampf
     out[`hs2_halbgott_${pid}`] = himmel2(`hs2_halbgott_${pid}`, `${seqName(pid, 4)} des Vorhofs`, {
       sheet: `hg_battle_${pid}__vh`, pathway: pid, elite: true, tier_seq: 4, hp: 6500, armor: 8, max_round_dmg: 0.2,
+      erstsieg_digest: K6_ERSTSIEG.halbgott, // Seb 07.12. (Entscheidung 22): erster Sieg verdaut fest, Wiederholungen nicht
       attacks: [schlag('Halbgöttlicher Schlag', 70, [900, 1500]), schlag('Wille des Pfades', 46, [600, 900, 1200, 1500]), schlag('Pfadgestalt', 108, [2100], { unparryable: true })],
       intro: 'Ein Halbgott steht wieder in der Schlange vor den Höfen, so alt wie eine Stadt. Er erkennt deine Narbe. „Du warst schon einmal hier. Damals warst du Asche. Mal sehen, was du jetzt bist.“',
       win_text: 'Der Halbgott fällt auf die Knie. Unter ihm gibt der weiße Stein nach, und er rutscht hinab, durch die Wolken, nach Calderwick. Hier oben fällt man nicht. Man wird nur zu leicht.',
@@ -176,6 +184,7 @@ function zweiterAufstiegGegner(content) {
     // Höfe: Heilige (Seq 3). Ebenbürtig
     out[`hs2_heiliger_${pid}`] = himmel2(`hs2_heiliger_${pid}`, `${seqName(pid, 3)} der Höfe`, {
       sheet: `enemy_hs_heiliger_${pid}`, pathway: pid, elite: true, tier_seq: 3, hp: 9500, armor: 9, max_round_dmg: 0.18,
+      erstsieg_digest: K6_ERSTSIEG.heiliger,
       attacks: [schlag('Heiliges Urteil', 84, [1200], { unparryable: true }), schlag('Lichtkette', 56, [700, 1300, 1900], { nerves: 10 }),
         { name: 'Gebet', action: 'guard', value: 8, text: 'Er betet. Die Welt unter den Wolken antwortet: +8 Abwehr.' }, schlag('Segen, der brennt', 120, [2400])],
       intro: 'Ein Heiliger unterbricht sein Gebet und sieht auf deine Narbe. „Ein Heiliger mit einer Narbe. Das gibt es selten. Die meisten von euch bleiben unten.“',
@@ -317,6 +326,7 @@ export function applyZweiterAufstieg(content) {
     it.effects = { ...(it.effects ?? {}), start_quests: [K6_QUEST] };
   }
 
+  const heiligeOben = [...new Set((content.maps[HIMMEL2]?.roamers ?? []).map((r) => r.encounter).filter((e) => e?.startsWith('hs2_heiliger_')))];
   content.cases = [...(content.cases ?? []).filter((c) => c.id !== 'kapitel6_aufstieg2'), { id: 'kapitel6_aufstieg2', title: 'Kapitel 6: Der zweite Aufstieg' }];
   content.quests[K6_QUEST] = {
     title: 'Kapitel 6: Der zweite Aufstieg', kind: 'main', case: 'kapitel6_aufstieg2',
@@ -327,6 +337,9 @@ export function applyZweiterAufstieg(content) {
       { text: 'Werde ein Heiliger: Sequenz 3', done: { requires_seq: 3 } },
       { text: 'Besiege den Schaffner ohne Gesicht', done: { requires_alle_flag: SCHAFFNER2 }, target: { map: 'cw_kronenarchiv', id: 'k6_schaffner2_tuer', label: 'Kronenarchiv' } },
       { text: 'Fahr mit dem zweiten Zug hinauf', done: { requires_flags: ['k6_oben'] }, target: { map: 'cw_kronenarchiv', id: 'k6_zug_hoch', label: 'Kronenarchiv' } },
+      // Seb 07.12. (Entscheidung 22): Der Weg zu Seq 2 als sichtbare Schritte statt Farmen
+      { text: 'Stell dich den Heiligen der Höfe: Jeder erste Sieg bringt dich dem Engel näher', done: { requires_n_flags: { n: heiligeOben.length, of: heiligeOben.map((id) => `won_${id}`) } }, target: { map: HIMMEL2, id: heiligeOben[0] ?? null, label: 'Himmelsstadt' } },
+      { text: 'Heimkehr: Hol dir den Nachhall in Kettlegate, Wexmoor und Dunscar', heimkehr: true, done: { requires_flags: ['hk_nachhall_alle'] } /* data/heimkehr.js setzt die echte Bedingung */, target: { map: 'cw_gleisfuss', id: 'hk_fahrplan', label: 'Gleisfuß' } },
       { text: 'Werde ein Engel: Sequenz 2', done: { requires_seq: 2 } },
       { text: 'Stelle Starling vor dem Thron', done: { requires_flags: [`won_${K6_STARLING}`] }, target: { map: HIMMEL2, id: K6_STARLING, label: 'Himmelsstadt' } },
       { text: 'Tritt vor den Thron des Alten', done: { requires_flags: [K6_ENDE_FLAG] }, target: { map: HIMMEL2, id: 'hs2_thron', label: 'Himmelsstadt' } },
