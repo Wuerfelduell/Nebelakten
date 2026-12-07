@@ -23,6 +23,8 @@ export const KOOP_ROLE_FLAG = /^koop_[a-z_]+_p[12]$/;
 export const PERSONAL = ['hp', 'maxHp', 'inventory', 'weapon', 'gear', 'gearSets', 'invNeu', 'composure', 'pathway', 'unruhe', 'spiritVision', 'visionDigest', 'corrupted', 'setAside', 'corruptionAcc', 'talentCd', 'buffs', 'skillHidden', 'macken', 'launen'];
 
 export const P2_COMPOSURE_REGEN = 6; // pro Sekunde
+/** Seb 07.12. (Entscheidung 5): Hinweis statt Sperre, wenn Spieler 2 unter Sequenz 4 zur Starling-Suche dazukommt. */
+export const KOOP_ZU_SCHWACH = 'Dein Partner muss noch stärker werden. Gegen Starling und den Schaffner des Alten braucht ihr beide Sequenz 4. Mitspielen geht trotzdem, aber es wird hart.';
 
 export const P2_START = { hp: 40, items: { spazierstock: 1, verband: 2 }, weapon: 'spazierstock' };
 
@@ -80,6 +82,8 @@ export const partyMethods = {
     this.p2.hp = Math.max(1, this.p2.hp);
     this.syncKoop();
     this.syncClaims?.(); // BG: späte Beitritte bekommen offene Ansprüche
+    // Seb 07.12. (Entscheidung 5): Wer während „Finde Starling“ unter Sequenz 4 dazukommt, darf mit, bekommt aber einen Hinweis
+    if (this.flags?.has('k3_starling_suche') && !this.flags.has('kapitel3_done') && (this.p2.pathway?.seq ?? 9) > 4) this.emit('notice', KOOP_ZU_SCHWACH);
     this.emit('party', { active: true });
     this.emit('changed');
     return true;

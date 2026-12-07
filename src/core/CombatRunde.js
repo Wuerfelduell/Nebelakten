@@ -208,7 +208,7 @@ export class CombatRunde {
       } else {
         each((f) => { s.hp = Math.max(1, f.hpBefore); });
       }
-      text = enc.lose_text ?? (enc.practice ? 'Du liegst auf dem Rücken. Holt reicht dir die Hand.' : 'Dir wird schwarz vor Augen.');
+      text = (s.hasP2?.() && enc.lose_text_koop) || (enc.lose_text ?? (enc.practice ? 'Du liegst auf dem Rücken. Holt reicht dir die Hand.' : 'Dir wird schwarz vor Augen.'));
       // Gefahrengebiete: Wer dort liegen bleibt, wird ausgeraubt
       if (!enc.practice && enc.lose_money && s.money > 0) {
         const lost = Math.max(1, Math.ceil(s.money * enc.lose_money));

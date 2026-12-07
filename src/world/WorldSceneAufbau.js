@@ -439,6 +439,7 @@ export class WorldSceneAufbau {
       ? this.add.sprite(0, 0, 'e_quest_in_progress').play('e_quest_in_progress').setDepth(DEPTH.vision + 2).setVisible(false) : null;
     this.goalPos = null;
     this.goalCheck = 0;
+    this.kanalBand = undefined; // neu je Karte (goalUeberBruecke)
   }
 
   /** Weltposition des Ziels auf dieser Karte (oder der Tür/Stadtkarte dorthin). */
@@ -451,7 +452,24 @@ export class WorldSceneAufbau {
     if (!id) return null;
     const it = this.interactables.find((x) => x.def.id === id && x.active);
     if (!it) return null;
-    return { x: it.x, y: it.y - (it.kind === 'npc' ? 26 : 12) };
+    return this.goalUeberBruecke({ x: it.x, y: it.y - (it.kind === 'npc' ? 26 : 12) });
+  }
+
+  /**
+   * Seb 07.12. (Entscheidung 10): Trennt ein Kanal über die ganze Kartenbreite Spieler und Ziel (Nordtor), zeigt der Pfeil erst
+   * auf die nächste Brücke („=“ durch alle Kanalzeilen), dann aufs Ziel.
+   */
+  goalUeberBruecke(p) {
+    this.kanalBand ??= kanalBand(this.mapDef?.rows ?? []);
+    const k = this.kanalBand;
+    if (!k || !k.bruecken.length || !this.player) return p;
+    const py = this.player.y / TILE;
+    const gy = p.y / TILE;
+    const seite = (y) => (y < k.von ? -1 : y > k.bis + 1 ? 1 : 0);
+    if (seite(py) === 0 || seite(gy) === 0 || seite(py) === seite(gy)) return p;
+    const px = this.player.x / TILE;
+    const b = k.bruecken.reduce((a, c) => (Math.abs(c - px) < Math.abs(a - px) ? c : a));
+    return { x: b * TILE, y: ((k.von + k.bis + 1) / 2) * TILE };
   }
 
   updateGoalMarker(time) {
@@ -477,4 +495,22 @@ export class WorldSceneAufbau {
       this.goalArrow.setPosition(x, y).setRotation(ang - Math.PI / 2);
     }
   }
+}
+
+/** Kanal über die ganze Breite: zusammenhängende Zeilen nur aus Wasser (~), Ufer (f) und Brücke (=); Brücken = Spaltenmitten mit „=“ in jeder Zeile. */
+export function kanalBand(rows) {
+  const voll = rows.map((r) => !!r && /~/.test(r) && /^[~=f]+$/.test(r));
+  const von = voll.indexOf(true);
+  if (von < 0) return null;
+  let bis = von;
+  while (voll[bis + 1]) bis++;
+  const breite = rows[von].length;
+  const spalten = [];
+  for (let x = 0; x < breite; x++) if (rows.slice(von, bis + 1).every((r) => r[x] === '=')) spalten.push(x);
+  const bruecken = [];
+  for (const x of spalten) {
+    const last = bruecken.at(-1);
+    if (last && x === last.bis + 1) last.bis = x; else bruecken.push({ von: x, bis: x });
+  }
+  return { von, bis, bruecken: bruecken.map((b) => (b.von + b.bis + 1) / 2) };
 }

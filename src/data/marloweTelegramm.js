@@ -18,9 +18,16 @@ export const TELEGRAMM_DIALOG = {
     start: {
       text: 'Ein Telegrammschalter mit einem Messinggerät, das leise vor sich hin tickt. Für ein paar Münzen kabelst du Inspektorin Marlowe in Kettlegate. Sie liest jede Akte, die du ihr schickst, und antwortet schneller, als man denkt.',
       choices: [
+        // Seb 07.12. (Entscheidung 12): erster Schritt in Calderwick, nur einmal
+        { text: 'Marlowe kabeln, dass du noch lebst.', next: 'k4_lebst', requires_flags: ['k4_arrived'], hide_if_flags: ['k4_telegramm', 'k5_arrived'] },
         { text: 'Marlowe um Rat bitten.', next: 'rat' },
         { text: 'Später.' },
       ],
+    },
+    k4_lebst: {
+      text: 'Du schreibst nur drei Wörter: LEBE. CALDERWICK. GEFALLEN. Der Beamte zählt sie zweimal und verlangt trotzdem für fünf.\n\nDie Antwort kommt, bevor du den Schalter verlassen hast. „LEBST ALSO. GUT. IN KETTLEGATE SPRECHEN SIE VON EINEM STERN, DER NACHTS RUNTERKAM. DACHTE MIR, DASS DU DAS WARST. IN CALDERWICK WOHNEN DIE, DIE OBEN ZU LEICHT WAREN. LERN VON IHNEN, NICHT IHRE AUSREDEN. SUCH DIR EIN BETT, DANN WERD SCHWER. DEIN SCHREIBTISCH BLEIBT FREI. M.“',
+      sets_flags: ['k4_telegramm'],
+      choices: [{ text: 'Weiter.', next: 'start' }],
     },
     rat: {
       hint: true,

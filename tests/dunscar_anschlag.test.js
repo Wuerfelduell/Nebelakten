@@ -5,6 +5,7 @@ import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
 import { ANSCHLAG_NPC, JAGDEN, JAGD_STUFE2_AB, LIEFERUNGEN, SPUR, LISTEN } from '../src/data/dunscarAnschlag.js';
 import { loadContent } from './helpers.js';
+import { FALL_DIGEST_FIXED } from '../src/core/Pathways.js';
 
 const content = loadContent();
 const tree = content.dialogues[ANSCHLAG_NPC];
@@ -94,7 +95,8 @@ test('Spur des Alten: erst nach dem Gerücht, Marken → Bote → Hüter → Ber
   assert.ok(sichtbar(s).includes('spur_ende'));
   s.applyEffects(tree.nodes.spur_ende);
   assert.equal(s.quests[SPUR.quest], 'done');
-  const erwartet = 10 + SPUR.marken.length * SPUR.markeDigest + SPUR.bote.digest + SPUR.hueter.digest;
+  // + feste Verdauung für den gelösten Nebenauftrag (Seb 07.12.)
+  const erwartet = 10 + SPUR.marken.length * SPUR.markeDigest + SPUR.bote.digest + SPUR.hueter.digest + FALL_DIGEST_FIXED.fall_side[5];
   assert.ok(Math.abs(s.pathway.digestion - erwartet) < 0.2, `${s.pathway.digestion} ≈ ${erwartet}`);
 });
 
@@ -133,7 +135,7 @@ test('Die leeren Lohnlisten: ab der Ankunft ohne Starling-Gerücht, Spuren → N
   assert.equal(s.quests[LISTEN.quest], 'done');
   const erwartet = 10 + LISTEN.marken.length * LISTEN.markeDigest + LISTEN.fresserin.digest + LISTEN.zahlmeister.digest;
   assert.equal(erwartet, 22);
-  assert.ok(Math.abs(s.pathway.digestion - erwartet) < 0.2, `${s.pathway.digestion} ≈ ${erwartet}`);
+  assert.ok(Math.abs(s.pathway.digestion - erwartet - FALL_DIGEST_FIXED.fall_side[5]) < 0.2, `${s.pathway.digestion} ≈ ${erwartet}`);
   // Keine Starling-Spur: der Bahnsteig zählt diese Flags nicht
   for (const f of ['dan_listenfresserin_besiegt', 'dan_zahlmeister_besiegt', ...LISTEN.marken.map((m) => `dan_${m.id}_gelesen`)]) assert.ok(!content.starlingSpuren.includes(f), f);
 });

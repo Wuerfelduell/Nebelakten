@@ -91,8 +91,8 @@ export function woher(content, pid, itemId, { frueh = false } = {}) {
 export function verdauText(p) {
   const d = Math.max(0, p.digestion ?? 0);
   if (d >= 100) return '100';
-  if (p.seq > 6 || d >= 1) return String(Math.floor(d * (p.seq > 6 ? 1 : 10)) / (p.seq > 6 ? 1 : 10));
-  return d > 0 ? String(Number(d.toPrecision(2))) : '0';
+  if (p.seq > 6 || d >= 1) return String(Math.floor(d * (p.seq > 6 ? 1 : 10)) / (p.seq > 6 ? 1 : 10)).replace('.', ',');
+  return d > 0 ? String(Number(d.toPrecision(2))).replace('.', ',') : '0';
 }
 
 /** Kessel vor Calderwick: nur der in der Stadt, in der man gerade ist (keine Rückreise, dnd-keine-rueckkehr). */

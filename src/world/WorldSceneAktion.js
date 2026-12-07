@@ -182,7 +182,7 @@ export class WorldSceneAktion {
         this.sfx(worldSound('read'));
         const isNew = !def.done_flag || !this.state.flags.has(def.done_flag);
         // `texte` [{ text, ...Bedingungen }]: andere Fassung, wenn die Geschichte anders lief (wie bei Gesprächsknoten); sonst `text`
-        const text = (def.texte ?? []).find((v) => this.state.meets(v))?.text ?? def.text;
+        const text = (def.texte ?? []).find((v) => this.state.meets(v))?.text ?? ((this.state.hasP2?.() && def.text_koop) || def.text); // text_koop: Fassung zu zweit (Seb 07.12.)
         this.ui.showMessage(def.title, text, { footer: def.footer ?? '', scene: def.scene ?? leseSceneOf(`${def.title ?? ''} ${def.prompt ?? ''}`) }); // BW: Lesestellen-Bild
         if (isNew) this.state.applyEffects({ ...def.effects, sets_flags: [...(def.effects?.sets_flags ?? []), ...(def.done_flag ? [def.done_flag] : [])] });
         if (isNew && def.lock && def.done_flag) this.state.act('lock');

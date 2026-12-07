@@ -31,6 +31,9 @@ export const K3_ZETTEL_GELESEN = 'k3_ende_zettel_gelesen';
 /** Der Sturz am Ende von Kapitel 3 (Starling trägt dich hinauf oder du fährst ihm nach). */
 export const STURZ_ENDE_EFFECTS = { ...STURZ_EFFECTS, sets_flags: [...STURZ_FLAGS, K3_ENDE_FLAG] };
 
+/** Seb 07.12. (Entscheidung 12): erste Schritte in Calderwick. */
+export const K4_TELEGRAMM = 'k4_telegramm';
+export const K4_BLEIBE = 'k4_bleibe';
 export const K3_ENDE_TITEL = 'Ende von Kapitel 3: Dunscar';
 export const K3_ENDE_FOOTER = 'Hier endet der Early-Access-Inhalt. Mehr kommt später. Du kannst weiterspielen: Kapitel 4 beginnt an der Aufschlagstelle in Calderwick und ist noch in Arbeit.';
 /** Rückblick je Ausgang des Kampfes am Endbahnhof. */
@@ -38,6 +41,8 @@ export const K3_ENDE_AUSGANG = {
   niederlage: 'Starling war dir wieder eine Stufe voraus. Er hat dich nach oben getragen, vor einen Thron, auf dem niemand sitzt, und das Licht hat dich gewogen und fallen lassen.',
   sieg: 'Du hast Starlings Gestalt gebrochen, auf seinem eigenen Bahnsteig, und sein Fahrschein steckt in deiner Tasche. Oben hat es trotzdem nicht gereicht: Das Licht hat dich gewogen und fallen lassen.',
 };
+/** Seb 07.12. (Entscheidung 7): ein Satz, was offen bleibt. Die Karte sperrt nichts, Kapitel 4 bleibt spielbar (Playtests). */
+export const K3_ENDE_TEASER = 'Oben wartet ein leerer Thron, und er wartet auf dich.';
 export const K3_ENDE_WISSEN = 'Du weißt jetzt, für wen er erntet, und dass der Alte dich sehen wollte. Warum, weiß nicht einmal Starling.';
 /** Eine Stimme aus Dunscar (eigene Tafel vor der Karte): Pfiffs Zettel kommt mit dem Pendelzug und antwortet auf die Nachtzugakte (offen oder eines der vier Enden). */
 export const K3_ENDE_ZETTEL_TITEL = 'Ein Zettel aus Dunscar';
@@ -56,7 +61,7 @@ export const K3_ENDE_NARBE = 'Du siehst nach oben. Über Calderwick, der Stadt d
 export function k3EndeKarte(hat) {
   const ausgang = hat('starling_k3_sieg') ? 'sieg' : 'niederlage';
   const nachtzug = ['feierabend', 'stilllegung', 'gegenstimme', 'vollzaehlig'].find((e) => hat(`k3a_end_${e}`)) ?? 'offen';
-  return { title: K3_ENDE_TITEL, footer: K3_ENDE_FOOTER, text: [K3_ENDE_AUSGANG[ausgang], K3_ENDE_WISSEN, K3_ENDE_NARBE].join('\n\n'),
+  return { title: K3_ENDE_TITEL, footer: K3_ENDE_FOOTER, text: [K3_ENDE_AUSGANG[ausgang], `${K3_ENDE_WISSEN} ${K3_ENDE_TEASER}`, K3_ENDE_NARBE].join('\n\n'),
     epilog: { title: K3_ENDE_ZETTEL_TITEL, text: `${K3_ENDE_ZETTEL}\n\n${K3_ENDE_PFIFF[nachtzug]}` } };
 }
 /**
@@ -105,6 +110,9 @@ function applyStarlingSuche(content) {
 export const SPUREN_NOETIG = 3;
 export const SPUR_ALT = 'k3r_spur_alt';
 export const spurFlag = (gespraech) => `k3r_spur_${gespraech}`;
+/** Seb 07.12. (Entscheidung 4): Meldung, sobald die dritte Spur da ist, damit der Weg zum Bahnsteig nicht nur am Marker hängt. */
+export const SPUREN_MELDUNG_FLAG = 'k3r_spuren_meldung';
+export const SPUREN_MELDUNG = 'Drei Stimmen, drei Richtungen, und alle zeigen auf dasselbe Gleis. Ein Bremser ruft es dir im Vorbeigehen zu, als wäre es nichts: „Der helle Mantel ist wieder da. Endbahnhof, letztes Gleis.“';
 export const SPUREN_SCHRITT = 'Trag drei Spuren zu Starling zusammen: Stimmen aus Dunscar oder die Opferstellen des Alten';
 
 /** Ganz am Ende des Aufbaus (nach Stimmen, Anschlag, Übergängen): keine Starling-Hinweise vor „Finde Starling“. */
@@ -314,6 +322,9 @@ export function applyAufstieg(content) {
     summary: 'Oben wurdest du verbrannt, egal wie stark du warst. Jetzt liegst du in Calderwick, wo die Gefallenen leben: Halbgötter, Halbengel und Engel, die oben gescheitert sind. Werde stärker. Irgendwo hier fährt der nächste Zug nach oben.',
     steps: [
       { text: 'Sieh dich an der Aufschlagstelle um', done: { requires_flags: ['auf_cw_aufgewacht'] }, target: { map: 'cw_gleisfuss', id: 'auf_cw_aufschlag', label: 'Gleisfuß' } },
+      // Seb 07.12. (Entscheidung 12): erst zwei konkrete Schritte, dann das große Ziel
+      { text: 'Kabel Marlowe, dass du noch lebst', done: { requires_flags: [K4_TELEGRAMM] }, target: { map: 'cw_gleisfuss', id: 'marlowe_telegramm', label: 'Gleisfuß' } },
+      { text: 'Such dir eine Bleibe: Klammers Buchbinderei', done: { requires_flags: [K4_BLEIBE] }, target: { map: 'cw_buchbinderei', id: 'cw_crayford', label: 'Buchbinderei' } },
       { text: 'Werde stärker: Sequenz 3 (Heiliger)', done: { requires_seq: 3 } },
     ],
   };
@@ -481,4 +492,15 @@ export function applyCalderwick(content) {
   calderwickGebiete(content);
   calderwickOffen(content);
   return content;
+}
+
+/** Seb 07.12. (Entscheidung 12): Wer Klammer zum ersten Mal begrüßt, hat seine Bleibe (ganz am Ende, nach allen Paketen). */
+export function applyK4Bleibe(content) {
+  const d = content.dialogues.bj_cw_crayford;
+  if (!d) return;
+  const starts = Array.isArray(d.start) ? d.start.map((x) => x.node) : [d.start];
+  for (const id of starts) {
+    const n = d.nodes[id];
+    if (n && !(n.sets_flags ?? []).includes(K4_BLEIBE)) n.sets_flags = [...(n.sets_flags ?? []), K4_BLEIBE];
+  }
 }

@@ -1,10 +1,10 @@
 # Nebelakten – Early-Access-Fragen / Early Access questions
 
 <!-- Redaktion / Editorial (Stand 06.12.2026): Umfang beim Start = Kapitel 1 bis 3, Ende mit dem Starling-Kampf am
-Endbahnhof von Dunscar, danach Anfang Kapitel 4 (in Arbeit). Preisvorschlag EA 14,99 €, Vollversion 19,99 €
-(Seb bestätigt vor dem Einstellen). Stellen mit [SEB] brauchen noch eine Entscheidung. Immer duzen.
+Endbahnhof von Dunscar, danach Anfang Kapitel 4 (in Arbeit). Preis EA 14,99 €, Vollversion 19,99 €
+(Seb bestätigt am 07.12.2026, ebenso EA-Dauer 3 bis 6 Monate). Immer duzen.
 Scope at launch = Chapters 1 to 3, ending with the Starling fight at the Dunscar end station, followed by the
-start of Chapter 4 (work in progress). Suggested price EA €14.99, full release €19.99 (Seb to confirm). -->
+start of Chapter 4 (work in progress). Price EA €14.99, full release €19.99, EA duration 3 to 6 months (confirmed by Seb 07.12.2026). -->
 
 ## Deutsch
 
@@ -14,8 +14,7 @@ Nebelakten verbindet Ermittlungen, einen langen okkulten Aufstieg und Kämpfe mi
 
 ### Wie lange wird das Spiel ungefähr im Early Access sein?
 
-<!-- [SEB] Dauer bestätigen oder ändern. -->
-Wir rechnen mit etwa einem Jahr. In dieser Zeit kommen die Kapitel 4 bis 7 nach und nach dazu. Erst wenn alle sieben Kapitel fertig sind, ist das Spiel aus dem Early Access heraus. Einen festen Termin versprechen wir nicht.
+Wir rechnen mit drei bis sechs Monaten. In dieser Zeit kommen die Kapitel 4 bis 7 nach und nach dazu. Erst wenn alle sieben Kapitel fertig sind, ist das Spiel aus dem Early Access heraus. Einen festen Termin versprechen wir nicht.
 
 ### Wie soll sich die Vollversion von der Early-Access-Version unterscheiden?
 
@@ -33,7 +32,6 @@ Der Online-Koop läuft über einen Raumcode. Er ist eingebaut, wurde aber erst i
 
 ### Wird sich der Preis während und nach Early Access ändern?
 
-<!-- [SEB] Preis bestätigen: Vorschlag 14,99 € im EA, 19,99 € ab Vollversion. -->
 Ja. Im Early Access ist Nebelakten günstiger. Wenn alle sieben Kapitel fertig sind und die Vollversion erscheint, steigt der Preis. Wer jetzt einsteigt, bekommt alle Kapitel, die im Early Access und zur Vollversion dazukommen, ohne Aufpreis.
 
 ### Wie werden Spieler in die Entwicklung eingebunden?
@@ -50,8 +48,7 @@ Nebelakten combines investigation, a long occult ascension and combat with timed
 
 ### Approximately how long will this game be in Early Access?
 
-<!-- [SEB] confirm or change the duration. -->
-We expect about a year. During that time, Chapters 4 to 7 will be added step by step. The game leaves Early Access once all seven chapters are finished. We are not promising a fixed date.
+We expect three to six months. During that time, Chapters 4 to 7 will be added step by step. The game leaves Early Access once all seven chapters are finished. We are not promising a fixed date.
 
 ### How is the full version planned to differ from the Early Access version?
 
@@ -69,7 +66,6 @@ Online co-op works with a room code. It is included, but has only been tested on
 
 ### Will the game be priced differently during and after Early Access?
 
-<!-- [SEB] confirm price: suggested €14.99 during EA, €19.99 at full release. -->
 Yes. Nebelakten costs less during Early Access. When all seven chapters are finished and the full version releases, the price will go up. If you join now, you get every chapter added during Early Access and at full release at no extra cost.
 
 ### How are you planning on involving the community in your development process?

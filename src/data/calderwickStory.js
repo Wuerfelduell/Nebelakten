@@ -333,7 +333,7 @@ export function applyCalderwickStory(content) {
   if (q) {
     q.title = 'Kapitel 4: Die Ernte der Gefallenen';
     q.summary = 'Oben wurdest du verbrannt. Jetzt liegst du in Calderwick, der Stadt der Gefallenen. Zwölf von ihnen sind dieses Jahr verschwunden, gestrichen mit derselben Tinte. Jemand erntet hier, und die Spur führt zu Starling.';
-    const vorne = q.steps.filter((s) => s.done?.requires_flags?.includes('auf_cw_aufgewacht'));
+    const vorne = q.steps.filter((s) => ['auf_cw_aufgewacht', 'k4_telegramm', 'k4_bleibe'].some((f) => s.done?.requires_flags?.includes(f))); // Seb 07.12.: Telegramm und Bleibe gleich nach dem Aufschlag
     const hinten = q.steps.filter((s) => !vorne.includes(s));
     q.steps = [...vorne,
       { text: 'Lass dich bei Vera Darnell ins Fallbuch eintragen', done: { requires_flags: ['k4s_fallbuch'] }, target: { map: 'cw_gepaeckhalle', id: 'cw_darnell', label: 'Gepäckhalle' } },

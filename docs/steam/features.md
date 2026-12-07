@@ -242,7 +242,7 @@ Beurteilung von Einstieg, Aufstieg und Ende durch Spieler.
 | Steam-Fassung | Gebaut (Exe, Erfolge, Cloud-Spiegel, Rich Presence, Deck-Anzeige, Knopfsymbole, Fehlerbericht); mit echter App-ID ungetestet, App-ID noch Test-App 480 |
 | Steam Remote Play Together | Häkchen in Steamworks, vor Erwähnung im Shop testen |
 | Begriffe der Steam-Fassung | Mögliche Umbenennungen laut Feature-Liste noch offene redaktionelle Frage |
-| Early-Access-Dauer und Preis | Vorschlag: etwa ein Jahr, EA 14,99 €, Vollversion 19,99 €; Seb bestätigt |
+| Early-Access-Dauer und Preis | 3 bis 6 Monate, EA 14,99 €, Vollversion 19,99 € (Seb, 07.12.) |
 | Veröffentlichungstermin, Systemanforderungen, Plattformfreigaben | Aus den Quellen nicht ableitbar; keine Angaben erfinden |
 | Steam-Community-Kanäle | Nicht festgelegt; vorhandenes Playtest-Verfahren als Grundlage beschreiben |
 

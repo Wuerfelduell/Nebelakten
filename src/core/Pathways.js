@@ -76,9 +76,10 @@ export const UNRUHE_GAIN_HOCH = 0.5;
 export function digestSlowdown(seq) { return Math.min(1, (DIGEST_RATE[seq] ?? DIGEST_RATE[1]) / DIGEST_RATE[7]); }
 /** Prozentwert fürs Auge: große Werte mit einer Nachkommastelle, winzige mit zwei gültigen Ziffern. */
 export function fmtDigest(v) {
-  if (v >= 1) return String(Math.round(v * 10) / 10);
+  // Seb 07.12. (Entscheidung 8): deutsches Komma („0,35“), Englisch dreht I18n.enZahl zurück
+  if (v >= 1) return String(Math.round(v * 10) / 10).replace('.', ',');
   if (v <= 0) return '0';
-  return String(Number(v.toPrecision(2)));
+  return String(Number(v.toPrecision(2))).replace('.', ',');
 }
 export const COMPOSURE_BASE = 100;
 export const DEFAULT_GROWTH = { hp: 5, nerves: 5 };
@@ -296,6 +297,7 @@ export const DIGEST_LABELS = {
   schluessel_stehlen: 'im Kampf gestohlen (max. 3× je Kampf)', schluessel_aufbrechen: 'Panzer oder Rüstung aufgebrochen (max. 4× je Kampf)',
   waage_schutz: 'Schaden mit eigenem Schutz abgefangen (max. 6× je Kampf)', waage_schuld: 'Gegner geschwächt: Schuld gewogen (max. 3× je Kampf)',
   uhr_perfekt: 'im perfekten Augenblick ausgewichen (max. 6× je Kampf)', uhr_vorhersage: 'Ablauf vorhergesehen oder verlangsamt (max. 3× je Kampf)',
+  fall_main: 'Hauptfall gelöst', fall_side: 'Nebenauftrag gelöst',
   boss_win: 'Boss besiegt', elite_win: 'Elitegegner besiegt', talent: 'Welt-Fähigkeit eingesetzt (je 10 Nerven)',
   ritual: 'Ritual vollzogen', gathering: 'Zuschlag auf einem geheimen Treffen', tat: 'große Tat in Dunscar',
   verdau_probe: 'Prüfstein im Pfadviertel bestanden (1× je Spieltag, nur Seq 4)', viertel_sieg: 'Sieg im eigenen Pfadviertel (Seq 4; Herde, Rangprüfungen, Bosse beim ersten Mal mehr)', viertel_erst: 'Erster Sieg über einen Herd, eine Rangprüfung oder einen Boss im eigenen Pfadviertel', nachhall: 'Nachhall in Kettlegate, Wexmoor oder Dunscar gefunden (je Ort einmal, ab Seq 3)', verdau_trost: 'Prüfstein im Pfadviertel: Trostpreis',
@@ -309,6 +311,11 @@ export const COMMON_DIGEST = { boss_win: 30, elite_win: 8, talent: 6, ritual: 25
 export const FIGHT_DIGEST_MULT = { boss: 4, elite: 2 };
 /** Jeder besiegte Boss verdaut auf jeder Sequenz mindestens so viele Prozent, unabhängig von DIGEST_RATE (Seb 2026-11-26). */
 export const BOSS_DIGEST_FIXED = 3;
+/**
+ * Seb 07.12. (Entscheidung 8): Gelöste Fälle verdauen auf Sequenz 5 und 4 deutlich, fest in Prozent und für jeden Pfad gleich
+ * (vorher je nach Pfad rund 0,05 % auf Seq 5). Jeder Auftrag zählt nur einmal (finishQuest), farmen lässt sich das nicht.
+ */
+export const FALL_DIGEST_FIXED = { fall_main: { 5: 4, 4: 3 }, fall_side: { 5: 1.5, 4: 1 } };
 /**
  * Seb (2026-11-26): Ab Seq 5 verdaut das Moor fest über seine Pfadhandlung. Jede Heilung, die wirklich Leben zurückgibt
  * (sich selbst oder den Partner), bringt `heal` Prozent; jeder Moor-Schutz, der wirklich Schaden abfängt, `shield` Prozent
@@ -615,6 +622,12 @@ export const pathwayMethods = {
   digestOwn(kind, amount = 1) {
     const p = this.pathway;
     if (!p) return 0;
+    if (FALL_DIGEST_FIXED[kind]) { // Seb 07.12.: feste Verdauung für gelöste Fälle (nur Seq 5 und 4)
+      const fest = FALL_DIGEST_FIXED[kind][p.seq] ?? 0;
+      if (!fest) return 0;
+      this.calmUnruhe(fest * 0.5);
+      return this.addDigestion(fest, kind);
+    }
     const base = this.digestWeights()[kind];
     if (!base) return 0;
     let pts = base * amount * (DIGEST_RATE[p.seq] ?? DIGEST_RATE[1]) * this.passive('digest_mult');

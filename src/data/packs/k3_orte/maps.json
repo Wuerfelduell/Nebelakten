@@ -4071,7 +4071,7 @@
         ],
         "prompt": "Stumme Schwelle",
         "title": "Stumme Schwelle",
-        "text": "Oberhalb liegt Dunscar, dessen Kapitel bereits abgeschlossen ist. Dieser Abstieg macht keine frühere Entscheidung rückgängig.",
+        "text": "Über dir liegt Dunscar, Schicht auf Schicht, und jeder Schritt dort oben rieselt hier als Kalk herunter. Wer hier unten wohnt, hört die Stadt, bevor er sie sieht.",
         "marker": false,
         "done_flag": "k3o_unterschicht_gelesen1"
       },

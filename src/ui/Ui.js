@@ -51,6 +51,10 @@ import { meldungenDrosseln, istFallEinstieg } from '../core/Einstieg.js';
 
 export { STATUS_LABEL } from './uiShared.js';
 
+/** Seb 07.12. (Entscheidung 9): Hinweis unter falschen Enden (K1-Fälle mit Marke c<N>_wrong). */
+export const ENDE_FALSCH_TEXT = 'Falsch gelöst. Die Spuren zeigten auf jemand anderen, und die Wahrheit bleibt im Dunkeln.';
+export const endeFalsch = (end) => (end?.sets_flags ?? []).some((f) => /^c\d+_wrong$/.test(f));
+
 /** Speicher-Symbol: Notizbuch mit Feder, 12×12 Pixel als SVG (scharf bei jeder Größe). */
 const SPEICHER_ICON = `<svg class="sm-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
   <rect x="1" y="3" width="7" height="8" fill="#000"/><rect x="2" y="3" width="6" height="7" fill="#6b4a2e"/><rect x="2" y="3" width="1" height="7" fill="#3e2a1a"/>
@@ -999,6 +1003,7 @@ export class Ui {
 
   // --- Ende -------------------------------------------------------------------
 
+  /** Seb 07.12. (Entscheidung 9): falsche Lösung deutlich zeigen (Bots lösten Fall 2/3 falsch, ohne es zu merken). */
   showEnding(id) {
     const s = this.state;
     const end = s.content.endings[id];
@@ -1007,6 +1012,7 @@ export class Ui {
       <div class="sub">${esc(caseTitle)}</div>
       <h1>${esc(end.title)}</h1>
       <div class="text">${paragraphs(end.text)}</div>
+      ${endeFalsch(end) ? `<div class="ende-falsch">${esc(ENDE_FALSCH_TEXT)}</div>` : ''}
       <div class="footer">${(s.lastEndingHonor ?? end.honor) != null ? `Ansehen ${(s.lastEndingHonor ?? end.honor) > 0 ? '+' : ''}${s.lastEndingHonor ?? end.honor} · ` : ''}Rang: ${esc(s.rank().name)}</div>
       <button class="primary" data-act="ok">Weiter <span class="key">E</span></button>`, `ending ending-${end.honor >= 15 ? 'good' : 'bad'}`);
     // Schlussbild als Hintergrund (480x270)

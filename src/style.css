@@ -220,6 +220,7 @@ html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 .panel.ending .sub { color: var(--muted); font-size: 0.9em; }
 .panel.ending-good h1 { color: var(--occult); }
 .panel.ending-bad h1 { color: var(--bad); }
+.panel.ending .ende-falsch { margin: 0.8em 0 0.2em; padding: 0.4em 0.6em; border: 1px solid var(--bad); color: var(--bad); font-weight: bold; }
 
 /* v3: Leben, Inventar, Kampf */
 .meter.life .lfill, .pfill { height: 100%; background: #b8604a; transition: width 0.25s linear; }

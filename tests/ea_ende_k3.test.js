@@ -144,7 +144,7 @@ test('Oberfläche: Karte vor dem Rückblick, in der Welt nach dem Aufprall, Stur
   const welt = worldSource();
   assert.match(welt, /this\.state\.sturzOffen\?\.\(\)/);
   assert.match(welt, /this\.ui\.kapitelendeZeigen\?\.\(\)/);
-  assert.match(welt, /def\.texte \?\? \[\]\)\.find\(\(v\) => this\.state\.meets\(v\)\)\?\.text \?\? def\.text/);
+  assert.match(welt, /def\.texte \?\? \[\]\)\.find\(\(v\) => this\.state\.meets\(v\)\)\?\.text \?\? \(\(this\.state\.hasP2\?\.\(\) && def\.text_koop\) \|\| def\.text\)/);
 });
 
 test('Der Sieger bekommt mindestens so viel Geschichte wie der Verlierer', () => {
@@ -153,7 +153,7 @@ test('Der Sieger bekommt mindestens so viel Geschichte wie der Verlierer', () =>
   assert.equal(zug.text, DS_ZUG_TEXT);
   assert.ok(zug.text.length >= verlierer.length, 'die Szene des Siegers ist nicht kürzer');
   // Was der Verlierer erfährt, erfährt auch der Sieger: warum Starling ihn verschont hat, der Thron, das Wiegen, der Sturz
-  for (const kern of [/Bis hierher durfte ich dich nicht töten/, /Er will dich sehen/, /Thron(?: ab)?, auf dem niemand sitzt/, /zu leicht/, /Narbe aus Licht/]) {
+  for (const kern of [/Bis hierher durfte ich dich nicht töten/, /Er will dich sehen/, /Thron(?: ab)?, auf dem niemand sitzt/, /zu leicht/]) { // Seb 07.12. (Entscheidung 13): Fall und Narbe erzählt die Zwischenszene, nicht mehr der Text
     assert.match(verlierer, kern);
     assert.match(zug.text, kern);
   }

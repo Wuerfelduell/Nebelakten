@@ -29,7 +29,7 @@ function stuckInCase7() {
 test('Fall 7: Marlowe blockiert → Wegweiser zeigt ins Kontor Thorne (nur den Ort, nicht das Pult) und sagt warum', () => {
   const s = stuckInCase7();
   const t = questTarget(s, 'case_07');
-  assert.equal(t.step, 'Berichte Marlowe, wer Thorne getötet hat');
+  assert.equal(t.step, 'Berichte Marlowe, wer Thorne getötet hat. Sie braucht auch den Grund, und der liegt im Waisenhaus St. Brigid (Nan Kettles Fall)');
   assert.equal(t.map, 'kontor_thorne');
   assert.equal(t.id, null, 'kein Fleck in der Welt markiert');
   assert.ok(t.vague);
