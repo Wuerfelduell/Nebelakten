@@ -23,7 +23,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "107c91b09aa4b21208de538a7838f67751f4105bd07343e6bf8fe5fa4b089bee"
+   "sha256": "855717d2d5f7ff549a85385ddc56a2f95b1c3fb371722d5b76ff19c17c94e8c1"
   },
   {
    "id": "fig_vme_netzflickerin",
@@ -43,7 +43,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "f05b4e31b7abd92f820ffd4d08e3a24b66c4c2f094c48bae7ca80beeb78055ea"
+   "sha256": "3b3675f360b2d4d7af02ca7f417b2dc8f55da3ebd387856ec86bc5b7a1d42657"
   },
   {
    "id": "fig_vme_zoellnerin",
@@ -63,7 +63,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "440cd1b866a3348199990ade9d6ac5c0bdad805fbb97f548073562fb2fbf3ddc"
+   "sha256": "e64eadd63101ae0e86134c9f46e3697460f74e150c15fbb5613481c08c2339fd"
   },
   {
    "id": "fig_vme_schauermann",
@@ -83,7 +83,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "43c7909eace0a84b6de1762e63c6a7eb94734379652a7aaf2be72a45b09da1c9"
+   "sha256": "11ac10eda708a67bf1b1e6785e7ccc3b1f5454d9418a941df7cc876a806a94b6"
   },
   {
    "id": "fig_vme_pegelwaerter",
@@ -103,7 +103,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "640e63f912833057e27d42fd52d0d2eb0cd9a2eb1884e66c29d4662ebb0fb708"
+   "sha256": "a63d12fdf8f90138e44418a1170b396ed6bb0320dbe14d37721a14d54f95acea"
   },
   {
    "id": "fig_vme_wrackgaenger",
@@ -123,7 +123,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "687a743eef67af9a334c8b9df55a4d9a0502868fd3f28aa4f3c2ded8c0c2c77b"
+   "sha256": "0fa0810843445afb16cf62093e2192c7f85a1a1dc97811dc821774043d9ddf6b"
   },
   {
    "id": "fig_vme_muschelsammlerin",
@@ -143,7 +143,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "8197bfa5eb1344afb2aa4e03a68b629adf39da1cd3182b65a7ad2daa5b1c72c6"
+   "sha256": "640d72bc0f14a46a73ffef2ab791aa7b330f0b8af6bd9da5c3110769f898fa61"
   },
   {
    "id": "fig_vme_registerschreiber",
@@ -163,7 +163,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "132d483051da33642884fb4f3f799be8e62fe75e0c9fa713ba28d7f04a6c6b3d"
+   "sha256": "cdf67e02657fc4a8fbf8f4500272cafd94e82e88e72ed64e94704b2c783ac1d5"
   },
   {
    "id": "fig_vme_zaunwaechter",
@@ -183,7 +183,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "657b81c80a8debe0a5039a0cbcfd494cdae08dfefa07e35c46e167a4d61bed56"
+   "sha256": "18746b58cc970a48292f63e3238290ac1141ba3df8dda386c32b4311a5f5d811"
   },
   {
    "id": "fig_vme_schlicklaeuferin",
@@ -203,7 +203,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "258fdfac1aabbb8e308db13103b9e032c9719155bbadc5d27564eaf66271f500"
+   "sha256": "a9b5c9faca805d7d4d36377398a6cffb20f998b6c4e842917e98aee2d9f0423a"
   }
  ]
 }
