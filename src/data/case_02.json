@@ -89,6 +89,6 @@
       "text": "Du hast dem Revier geglaubt: Hester sei weggelaufen. Niemand sucht weiter.\n\nEine Woche später findet Ivy ihre Schwester an den Stufen der Ruine. Hester atmet, aber sie spricht nie wieder. Sie summt nur." },
     "c2_anselm": { "case": "case_02", "title": "Der falsche Mann", "honor": -10,
       "sets_flags": ["case_02_closed", "hester_lost", "c2_wrong"], "complete_quests": ["case_02"],
-      "text": "Küster Anselm wird verhaftet. Er beteuert seine Unschuld, bis man sein Kassenbuch findet. Da ist es zu spät.\n\nHester wird nie gefunden. In der Ruine singt es weiter." }
+      "text": "Küster Anselm wird verhaftet. Er beteuert seine Unschuld, bis man sein Kassenbuch findet. Es spricht ihn frei. Da ist es zu spät.\n\nHester wird nie gefunden. In der Ruine singt es weiter." }
   }
 }

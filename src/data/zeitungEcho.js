@@ -133,7 +133,15 @@ const BOSSE = [
     ['Pegel unverändert. Auf der Leuchtbank hat zum ersten Mal seit vierzig Jahren jemand die Glocke geläutet. Der Wächter aus Messing und Glas, der sie hütete, steht still. Das Pegelblatt hat lange keinen Satz gedruckt, der mit „zum ersten Mal“ beginnt. Wir drucken ihn jetzt.',
       'Level unchanged. On the Lightbank, someone has rung the bell for the first time in forty years. The guardian of brass and glass who kept it stands still. The Tide Sheet has not printed a sentence beginning with "for the first time" in a long while. We print it now.']],
 ];
-for (const [enc, blatt, titel, text] of BOSSE) meldung(`boss_${enc}`, blatt, { requires_flags: [`won_${enc}`] }, titel, text);
+/** Fehler 10 (Seb 07.12.): „Leuchtturm dunkel“ stimmt nur bei den Enden rein und moor; Lichtmeister und Meer bekommen eigene Meldungen. */
+const NICHT_DUNKEL = { leuchtfeuer: ['k2_end_lichtmeister', 'k2_end_meer'] };
+for (const [enc, blatt, titel, text] of BOSSE) meldung(`boss_${enc}`, blatt, { requires_flags: [`won_${enc}`], ...(NICHT_DUNKEL[enc] ? { hide_if_flags: NICHT_DUNKEL[enc] } : {}) }, titel, text);
+meldung('k2_lichtmeister', 'bote', { requires_flags: ['k2_end_lichtmeister'] }, ['Der Leuchtturm brennt weiter, ein neuer Wärter', 'The lighthouse burns on, a new keeper'],
+  ['Das Licht im Leuchtturm brennt, ruhiger als zuvor. Das Lichtamt meldet einen Wechsel im Amt und nennt einen Namen, den in Wexmoor bis vor Kurzem niemand kannte. Magistra Brandt sei „aus gesundheitlichen Gründen“ zurückgetreten. Der Bote hat nachgezählt: Vermisst wird weiter. Nur fragt jetzt keiner mehr, wohin.',
+    'The light in the lighthouse burns, calmer than before. The Lamp Office reports a change in office and gives a name that nobody in Wexmoor knew until recently. Magistra Brandt is said to have stepped down "for reasons of health". The Messenger has counted: people still go missing. Only now nobody asks where.']);
+meldung('k2_meer', 'bote', { requires_flags: ['k2_end_meer'] }, ['Fremder aus Kettlegate spurlos verschwunden', 'Stranger from Kettlegate vanished without a trace'],
+  ['Der Leuchtturm brennt weiter, und Magistra Brandt bleibt im Amt. Der Fremde aus Kettlegate, nach dem die Grauspäher fahnden, ist dagegen fort. Fischer wollen einen Kohlekahn gesehen haben, der nachts aufs offene Meer hinausfuhr, ohne Licht. Das Lichtamt erklärt, es suche niemanden. Der Bote fragt sich, warum es das so laut erklärt.',
+    'The lighthouse burns on, and Magistra Brandt remains in office. The stranger from Kettlegate whom the Grey Scouts are hunting, on the other hand, is gone. Fishermen claim to have seen a coal barge heading out to open sea at night, without a light. The Lamp Office declares it is looking for no one. The Messenger wonders why it declares this so loudly.']);
 
 // Calderwick-Pfadviertel: das Herz jeder Gilde (o3_<pfad>_herz)
 const HERZEN = {

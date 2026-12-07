@@ -273,7 +273,7 @@
         "fact": "wx_tower_strangers",
         "source": "Miriam Vey",
         "name": "Ich bin auch hergeholt worden",
-        "text": "„Ich kam vor zwei Jahren her, auf der Flucht. Am ersten Abend lag ein Brief in meinem Zimmer: ‚Willkommen. Bleib, solange du willst. L.‘ Ich bin am nächsten Morgen wieder abgereist.“ Vey lacht leise. „Fremde, die bleiben, sieht man hier nie wieder. Hast du das noch nicht gemerkt?“ Sie legt den Kopf schief, als lausche sie. „Ich höre sie, die Lichter im Turm. Jedes singt mit seiner eigenen Stimme. Lilians ist nicht dabei. Ich zähle jede Nacht nach.“"
+        "text": "„Vor zwei Jahren war ich schon einmal hier, eine Nacht lang, auf der Flucht. Am ersten Abend lag ein Brief in meinem Zimmer: ‚Willkommen. Bleib, solange du willst. L.‘ Ich bin am nächsten Morgen wieder abgereist. Diesmal bin ich geblieben.“ Vey lacht leise. „Fremde, die bleiben, sieht man hier nie wieder. Hast du das noch nicht gemerkt?“ Sie legt den Kopf schief, als lausche sie. „Ich höre sie, die Lichter im Turm. Jedes singt mit seiner eigenen Stimme. Lilians ist nicht dabei. Ich zähle jede Nacht nach.“"
       },
       "wx_frachtbuch": {
         "fact": "wx_fremde_zug",
@@ -552,7 +552,7 @@
         "text": "Du siehst Brandt an, das Feuer, die Täfelchen. Dann drehst du dich um und rennst.\n\nUnten am Fels liegt ein Kohlekahn, der dort nichts zu suchen hat. Kit sitzt am Ruder und isst einen Hering. „Dachte mir, dass du schlau genug bist“, sagt er. Zunder springt als Letzte an Bord, den Ölkanister unterm Arm.\n\nHinter euch dreht sich das Leuchtfeuer und sucht. Es findet euch nicht. Auf offenem Meer gibt es keine Namen zu holen.",
         "chapter": {
           "title": "Ende von Kapitel 2: Die Moorstadt",
-          "text": "Wexmoor brennt weiter. Brandt bleibt Lichtmeisterin, und irgendwann kommt der nächste Fremde mit dem Zug.\n\nIhr fahrt die Küste entlang, Kit, Zunder und du, von Hafen zu Hafen. In jedem hängt ein Steckbrief, und auf keinem stimmt das Gesicht.\n\nDu hast überlebt. Das ist nicht dasselbe wie gewonnen. Aber es ist nicht nichts.",
+          "text": "Wexmoor brennt weiter. Brandt bleibt Lichtmeisterin, und irgendwann kommt der nächste Fremde mit dem Zug.\n\nIhr fahrt die Küste entlang, Kit, Zunder und du, von Hafen zu Hafen. In jedem hängt ein Steckbrief, und auf keinem stimmt das Gesicht. Drei Wochen später legt Kits Kahn nachts am Torfstich an. Niemand erkennt dich.\n\nDu hast überlebt. Das ist nicht dasselbe wie gewonnen. Aber es ist nicht nichts.",
           "footer": "Wexmoor bleibt offen: Zunders Kahn, die Viertel und das Vergessmoor. Weiter geht es in Kapitel 3: Die Bonusakte im Notizbuch zeigt dir den Weg nach Dunscar."
         },
         "start_quests": [
@@ -1064,7 +1064,7 @@
       "title": "Das siebte Tor",
       "kind": "side",
       "case": "kapitel2",
-      "summary": "Druce sagt, Wexmoor hatte einmal sieben Schleusentore. Das siebte liegt unter Pfahldorf in der alten Stadt und steht seit dreihundert Jahren offen. Darum sinkt Wexmoor.",
+      "summary": "Druce sagt, Wexmoor hatte einmal sieben Schleusentore. Das siebte liegt unter Pfahldorf in der alten Stadt und steht seit dreihundert Jahren offen. Darum sank Wexmoor, bis das Licht kam.",
       "steps": [
         {
           "text": "Schließ das siebte Tor in der Versunkenen Altstadt",
@@ -11696,7 +11696,7 @@
           ]
         },
         "stadt": {
-          "text": "„Wexmoor steht auf Torf und sinkt. Jedes Jahr ein bisschen. Unten am Güterbahnhof die Schleusen, im Salzmarkt die Händler, am Bojenhafen die Fischer und Schmuggler. Oben in der Oberstadt das Lichtamt und die Akademie, da wohnen die, die nicht nasse Füße kriegen. Und draußen das Pfahldorf, da gehst du nur hin, wenn die Alten dich lassen.“\n\n„Wenn du hier was finden willst, musst du die Stadt erst kennen. Alle sechs Ecken.“",
+          "text": "„Wexmoor steht auf Torf. Bis vor dreißig Jahren sank es jedes Jahr ein bisschen, dann kam das Licht. Unten am Güterbahnhof die Schleusen, im Salzmarkt die Händler, am Bojenhafen die Fischer und Schmuggler. Oben in der Oberstadt das Lichtamt und die Akademie, da wohnen die, die nicht nasse Füße kriegen. Und draußen das Pfahldorf, da gehst du nur hin, wenn die Alten dich lassen.“\n\n„Wenn du hier was finden willst, musst du die Stadt erst kennen. Alle sechs Ecken.“",
           "choices": [
             {
               "text": "Noch was anderes.",
@@ -11993,7 +11993,7 @@
           ]
         },
         "tor7": {
-          "text": "Druce sieht dich lange an. „Sieben“, sagt er dann leise. „Mein Großvater hat's mir gesagt. Das siebte war unter der alten Stadt, und als die versank, blieb es offen. Seitdem drückt das Moor von unten.“\n\nEr klopft an sein Schleusenrad. „Ich halte sechs Tore zu, und die Stadt sinkt trotzdem jedes Jahr einen Daumen. Jetzt weißt du, warum. Unter Pfahldorf ist eine Leiter. Ich geh da nicht runter.“",
+          "text": "Druce sieht dich lange an. „Sieben“, sagt er dann leise. „Mein Großvater hat's mir gesagt. Das siebte war unter der alten Stadt, und als die versank, blieb es offen. Seitdem drückt das Moor von unten.“\n\nEr klopft an sein Schleusenrad. „Ich halte sechs Tore zu, und bis vor dreißig Jahren sank die Stadt trotzdem jedes Jahr einen Daumen. Dann kam das Licht. Jetzt weißt du, warum sie sank. Unter Pfahldorf ist eine Leiter. Ich geh da nicht runter.“",
           "start_quests": [
             "k2_s_druce"
           ],
@@ -13870,7 +13870,7 @@
       "start": "start",
       "nodes": {
         "start": {
-          "text": "Ilse Brandt ist klein, weißhaarig und trägt den weißen Mantel des Lichtamts wie einen Morgenrock. Am Finger steckt ein schwerer Siegelring, und das Feuer hinter ihr dreht sich jedes Mal mit, wenn sie die Hand hebt.\n\n„Du bist pünktlich“, sagt sie. „Lucius hat geschrieben, dass du Termine hältst. Setz dich, das Feuer braucht eine Weile, bis es wieder hungrig ist.“",
+          "text": "Ilse Brandt ist klein, weißhaarig und trägt den weißen Mantel des Lichtamts wie einen Morgenrock. Am Finger steckt ein schwerer Siegelring, und das Feuer hinter ihr dreht sich jedes Mal mit, wenn sie die Hand hebt.\n\n„Du bist pünktlich“, sagt sie. „Lucius hat geschrieben, dass du Termine hältst. Seine Briefe hast du ja gelesen. L. für Leuchtfeuer. Ein Name, den man nicht verliert. Setz dich, das Feuer braucht eine Weile, bis es wieder hungrig ist.“",
           "choices": [
             {
               "text": "Warum ich?",

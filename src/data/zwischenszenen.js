@@ -96,7 +96,7 @@ export const ZWISCHENSZENEN = [
       { welt: 'moor', fahrzeug: 'zug', bild: BILD.wxLichter, ort: 'Über das Moor', zeit: 'Nacht', fx: ['nebel'],
         zeilen: [
           l.f('k2_reise_torf') ? npc('Torfstecherin', '„Siehst du das Licht da draußen? Schau nicht zu lange hin.“')
-            : l.f('k2_reise_briefe') ? du('L. Jemand, dem Starling Bericht erstattet. Jemand, der am Ende dieser Strecke wartet.')
+            : l.f('k2_reise_briefe') ? du('L. Jemand, der Starling zuliefert. Jemand, der am Ende dieser Strecke wartet.')
               : npc('Torfstecherin', '„Schlaf nur. Das Moor weckt dich früh genug.“'),
           ...(l.koop ? [p2('„Kein Licht, keine Häuser, nur Wasser. Wohin bringt uns dieser Zug?“')] : []),
         ] },
