@@ -5,6 +5,7 @@ import { MARATHON_KAPITEL, marathonAusruestungText, marathonListe, marathonLogZe
 import { download } from './Download.js';
 
 const SPEICHER = 'nebelakten-test-marathon';
+const ARCHIV = 'nebelakten-test-marathon-archiv'; // beendete Läufe (Text-Logs), damit ein Neustart nichts löscht
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 function laden() {
@@ -12,6 +13,16 @@ function laden() {
 }
 function speichern(m) {
   try { if (m) globalThis.localStorage?.setItem(SPEICHER, JSON.stringify(m)); else globalThis.localStorage?.removeItem(SPEICHER); } catch { /* voll oder gesperrt: dann eben nur bis zum Neuladen */ }
+}
+
+function archiv() {
+  try { return JSON.parse(globalThis.localStorage?.getItem(ARCHIV) ?? '[]'); } catch { return []; }
+}
+function archivieren(ui, m) {
+  if (!m?.log?.length) return;
+  const a = archiv();
+  a.push({ zeit: Date.now(), text: kopf(ui, m) + m.log.map(marathonLogZeile).join('\n') });
+  try { globalThis.localStorage?.setItem(ARCHIV, JSON.stringify(a.slice(-20))); } catch { /* voll */ }
 }
 
 let cache = null;
@@ -45,7 +56,8 @@ function startFenster(ui) {
     <p>Pfad Spieler 1: <select class="mar-p1">${pfade}</select></p>
     ${p2 ? `<p>Pfad Spieler 2: <select class="mar-p2">${pfade}</select></p>` : '<p class="muted" style="font-size:90%">Spieler 2 spielt nicht mit (für Koop vorher Spieler 2 dazuholen).</p>'}
     <p><label><input type="checkbox" class="mar-elite"> Elite-Varianten mitnehmen (verdoppelt etwa die normalen Gegner)</label></p>
-    <div class="actions center"><button class="primary" data-act="los">Start</button><button data-act="x">Schließen</button></div></div>`);
+    <div class="actions center"><button class="primary" data-act="los">Start</button>${archiv().length ? `<button data-act="alt">Frühere Läufe herunterladen (${archiv().length})</button>` : ''}<button data-act="x">Schließen</button></div></div>`);
+  el.querySelector('[data-act=alt]')?.addEventListener('click', () => download(`kampf-marathon-fruehere-${new Date().toISOString().slice(0, 10)}.txt`, archiv().map((x) => x.text).join('\n\n----------\n\n') + '\n', 'text/plain'));
   const sel2 = el.querySelector('.mar-p2');
   if (sel2) sel2.selectedIndex = 1;
   for (const s of el.querySelectorAll('select, input')) s.onkeydown = (e) => e.stopPropagation();
@@ -88,13 +100,14 @@ function uebersicht(ui, m, meldung = '') {
       <button class="primary" data-act="kampf">Kampf starten</button>
       <button data-act="weiter">Überspringen</button>
       <button data-act="zurueck">Zurück</button>
+      <button data-act="laden2">Log herunterladen</button>
     </div>
     <details><summary class="muted">Alle Kämpfe in ${esc(MARATHON_KAPITEL[e.kapitel].name)} (anklicken zum Springen)</summary><div style="max-height:30vh;overflow:auto;font-size:90%">${kapListe}</div></details>
     <details><summary class="muted">Ergebnis-Log (${m.log.length} Kämpfe, ${siege} Siege, ${nieder} Niederlagen)</summary>
       <textarea readonly class="mar-log" style="width:100%;height:20vh;font:inherit;font-size:80%">${esc(logText)}</textarea>
       <div class="actions center"><button data-act="kopieren">Log kopieren</button><button data-act="laden">Log herunterladen</button><button data-act="leeren">Log leeren</button></div>
     </details>
-    <div class="actions center"><button data-act="ende">Marathon beenden</button><button data-act="x">Schließen <span class="key">Esc</span></button></div></div>`);
+    <div class="actions center"><button data-act="ende" title="Das Log bleibt erhalten: im Startfenster unter „Frühere Läufe herunterladen“">Marathon beenden (Log bleibt)</button><button data-act="x">Schließen <span class="key">Esc</span></button></div></div>`);
   const neu = (pos, text = '') => { m.pos = pos; speichern(m); uebersicht(ui, m, text); };
   el.querySelector('[data-act=kampf]').onclick = () => kampfStarten(ui, m, e);
   el.querySelector('[data-act=weiter]').onclick = () => {
@@ -109,7 +122,8 @@ function uebersicht(ui, m, meldung = '') {
   };
   el.querySelector('[data-act=laden]').onclick = () => download(`kampf-marathon-${new Date().toISOString().slice(0, 10)}.txt`, kopf(ui, m) + logText, 'text/plain');
   el.querySelector('[data-act=leeren]').onclick = () => { m.log = []; m.versuche = {}; neu(m.pos, 'Log geleert.'); };
-  el.querySelector('[data-act=ende]').onclick = () => { speichern(null); startFenster(ui); };
+  el.querySelector('[data-act=ende]').onclick = () => { archivieren(ui, m); speichern(null); startFenster(ui); };
+  el.querySelector('[data-act=laden2]').onclick = () => el.querySelector('[data-act=laden]').click();
   el.querySelector('[data-act=x]').onclick = () => ui.close();
 }
 

@@ -1,5 +1,5 @@
 // Vergleich: Sebs Kampf-Marathon-Log (Testmodus, „Log kopieren“ oder „Log herunterladen“) gegen den Bot (tools/sim/marathon.mjs --json).
-// node tools/sim/marathon_vergleich.mjs seb.txt bot.json [--md vergleich.md]
+// node tools/sim/marathon_vergleich.mjs seb.txt|kampfprotokoll.json bot.json [--md vergleich.md]
 // Je Kampf: Sebs Versuche (Sieg/Niederlage, Runden, Restleben) neben Siegquote, Ø Runden und Ø Restleben je Bot-Profil.
 // Auffällig: Seb verliert, wo der Bot fast immer gewinnt (oder umgekehrt), oder Runden/Restleben weichen stark ab.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -16,6 +16,27 @@ export function logLesen(text) {
     out.push({ nr: +m[1], kapitel: +m[2], name: m[3], id: m[4], seq: +m[5], ausgang: AUSGANG[m[6]] ?? m[6], runden: m[7] ? +m[7] : null, rest, restAnteil: rest?.length ? Math.min(...rest.map((r) => r.hp / r.max)) : null, versuch: m[10] ? +m[10] : 1 });
   }
   return out;
+}
+
+/**
+ * Kampfprotokoll (Pause → Statistik → Kampfprotokoll → Exportieren, core/Kampfprotokoll.js) in Log-Einträge umsetzen.
+ * Nur Kämpfe im Testmodus; Restleben = Leben vor dem Aufrappeln (hpEnde) durch Höchstleben, kleinster Wert der Spieler.
+ */
+export function protokollLesen(daten) {
+  const AUS = { won: 'won', lost: 'lost', fled: 'fled', escaped: 'escaped', spared: 'spared' };
+  return (daten.kaempfe ?? []).filter((k) => k.testmodus !== false && k.gegner).map((k, i) => {
+    const sp = Object.values(k.spieler ?? {});
+    const rest = sp.map((p, j) => ({ p: j + 1, hp: Math.max(0, Math.round(p.hpEnde ?? 0)), max: p.maxHp ?? p.lage?.maxHp ?? 1 }));
+    return { nr: i + 1, id: k.gegner, name: k.name ?? k.gegner, seq: sp[0]?.seq ?? null, ausgang: AUS[k.ausgang] ?? k.ausgang, runden: k.runden ?? null,
+      rest, restAnteil: rest.length ? Math.min(...rest.map((r) => r.hp / r.max)) : null, versuch: 1 };
+  });
+}
+
+/** Liest Sebs Datei: Marathon-Log (Text) oder exportiertes Kampfprotokoll (JSON). */
+export function sebLesen(text) {
+  const t = String(text).trim();
+  if (t.startsWith('{')) { const d = JSON.parse(t); if (d.art === 'nebelakten-kampfprotokoll') return protokollLesen(d); }
+  return logLesen(t);
 }
 
 const pct = (x) => (x == null ? '–' : `${Math.round(x * 100)} %`);
@@ -72,7 +93,7 @@ export function markdown({ zeilen, auffaellig, summe, profile }, meta = {}) {
 const main = () => {
   const [sebDatei, botDatei] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   if (!sebDatei || !botDatei) { console.error('Aufruf: node tools/sim/marathon_vergleich.mjs seb.txt bot.json [--md vergleich.md]'); process.exit(1); }
-  const seb = logLesen(readFileSync(sebDatei, 'utf8'));
+  const seb = sebLesen(readFileSync(sebDatei, 'utf8'));
   const bot = JSON.parse(readFileSync(botDatei, 'utf8'));
   const md = markdown(vergleichen(seb, bot), bot.meta);
   const i = process.argv.indexOf('--md');
