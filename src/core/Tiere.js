@@ -108,18 +108,43 @@ export const tiereMethods = {
     return this._tierZonen.has(zone);
   },
 
-  /** Kampfbeginn (Combat.js): das aktive Tier greift einmal ein. */
+  /**
+   * Kampfbeginn (Combat.js): Kater und Hund greifen von selbst einmal ein. Der Rabe nicht: Seb 07.12.2026 wollte keine
+   * Gratis-Betäubung in jedem Kampf, Kessel ist ein Knopf im Kampfmenü (rabeBereit/rabeEinsetzen), einmal je Kampf.
+   */
   tierKampfStart(combat) {
     const id = this.tierAktiv();
-    if (!id || combat.enc?.practice) return;
+    if (!id || id === 'tier_rabe' || combat.enc?.practice) return;
     const name = this.tierDaten().list[id].name;
     const msg = this.tierDaten().list[id].battleMessages?.[0];
-    if (id === 'tier_rabe') {
-      if (combat.unshakable?.()) return;
-      combat.stunned = true;
-    } else if (id === 'tier_kater') this.setComposure(this.composure + 8);
+    if (id === 'tier_kater') this.setComposure(this.composure + 8);
     else if (id === 'tier_hund') combat.tierSchutz = 1;
     combat.log.push(msg ?? `${name} greift ein.`);
+  },
+
+  /**
+   * Kampfknopf des Raben für den Spieler am Zug (Koop: jeder mit eigenem Raben einmal je Kampf).
+   * null = kein Knopf (kein Rabe, schon eingesetzt, Übung oder Ritualprüfung), sonst { ok, grund }.
+   */
+  rabeBereit(combat) {
+    const n = combat.actor ?? 1;
+    if (combat.enc?.practice || combat.rules || combat.outcome) return null;
+    if (combat.on(n, () => this.tierAktiv()) !== 'tier_rabe' || combat.rabeGenutzt?.has(n)) return null;
+    if (combat.unshakable?.()) return { ok: false, grund: 'lässt sich nicht ablenken' };
+    if (combat.stunned) return { ok: false, grund: 'setzt schon aus' };
+    if (!(combat.enemy?.hp > 0)) return { ok: false, grund: '' };
+    return { ok: true, grund: '' };
+  },
+
+  /** Kessel lenkt das gewählte Ziel ab: es setzt seinen nächsten Zug aus. Kostet weder Konzentration noch den Zug. */
+  rabeEinsetzen(combat) {
+    if (!this.rabeBereit(combat)?.ok) return null;
+    (combat.rabeGenutzt ??= new Set()).add(combat.actor ?? 1);
+    combat.stunned = true;
+    const msgs = this.tierDaten().list.tier_rabe.battleMessages ?? [];
+    const text = msgs[Math.floor(Math.random() * msgs.length)] ?? 'Kessel lenkt den Gegner ab.';
+    combat.log.push(text);
+    return { text };
   },
 
   serializeTiere() { return { tiere: this.tiere ?? leer() }; },

@@ -333,6 +333,10 @@ export class UiKampf {
       // Seq-4-Prüfungen: Maske verschont, Faden knüpft den Schicksalsfaden
       if (c.canSpare?.()) entries.splice(3, 0, { text: 'Verschonen', ui: 'skill', info: 'Maske · Ende des Kampfes', act: { type: 'spare' }, desc: `${esc(c.enemy.name)} liegt unter 15 % Leben. Verschone ihn: Er wird an seinen Kräften zweifeln, und der Wächter tritt an.` });
       if (c.canMarkFate?.()) entries.splice(3, 0, { text: 'Schicksalsfaden', ui: 'skill', art: artIcon('s4fa_mark_welt', 0, 1 / 8, 'cbicon'), info: 'Faden · kostet die Aktion', act: { type: 'mark' }, desc: `Knüpfe einen Faden an ${esc(c.enemy.name)}. Fünf verschiedene Wesen aus fünf Gebieten, dann schlafen.` });
+      // Rabe Kessel (Tiergefährte): einmal je Kampf ablenken, Ziel setzt den nächsten Zug aus, kostet weder Konzentration noch Zug
+      const rabe = this.state.rabeBereit?.(c);
+      if (rabe) entries.splice(entries.findIndex((e) => e.ui === 'flee'), 0, { text: 'Kessel', ui: 'skill', info: rabe.ok ? 'einmal je Kampf · kein Zugende' : rabe.grund, act: { type: 'tier' }, disabled: !rabe.ok,
+        desc: `Dein Rabe lenkt ${esc(c.enemy.name)} ab: Das Ziel setzt seinen nächsten Zug aus. Einmal je Kampf, kostet keine Konzentration.` });
       if (c.rules?.shadow && c.roundSkill) entries[1].info = `diese Runde: ${esc(c.skillDef(c.roundSkill)?.name ?? '')}`;
       if (c.canStealVoice?.()) entries.splice(3, 0, { text: 'Stimme rauben', ui: 'skill', art: artIcon('s5_stimme_rauben_knopf_16', 'aktiv', 1 / 8, 'cbicon'), info: 'verschonen · Zutaten gehen drauf', act: { type: 'voice' }, desc: `${esc(c.enemy.name)} liegt unter 10 % Leben. Nimm die Stimme statt das Leben: Der Kampf endet, keine Beute, das Ritual des Echos ist bestanden.` });
       const fleeNote = c.fleeing ? `<p class="flee-note">⏳ Rückzug läuft: ${c.fleeStatus()} durchhalten${c.duo ? ', dann seid ihr weg' : ', dann bist du weg'}.</p>` : '';
