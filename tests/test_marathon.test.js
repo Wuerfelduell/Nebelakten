@@ -95,6 +95,17 @@ test('Vor jedem Kampf: Inventar genau das Stations-Kit, Beute aus früheren Käm
   }, { quiet: true });
 });
 
+test('Koop: Starling am Endbahnhof (K3) mit beiden Spielern auf Seq 4', () => {
+  const s = new GameState(content);
+  s.startTestmodus();
+  s.addP2();
+  const e = marathonListe(content, { pfad: 'sq_waage' }).find((x) => x.id === 'ds_starling');
+  assert.equal(e.kapitel, 3);
+  assert.equal(e.seq, 4);
+  s.testMarathonVorbereiten(e, { 1: 'sq_waage', 2: 'faden' });
+  for (const p of [1, 2]) s.withPlayer(p, () => { assert.equal(s.pathway.seq, 4, `P${p}`); assert.equal(s.weapon, 'k3h_faeustel'); }, { quiet: true });
+});
+
 test('Kampfende merkt sich das Restleben vor dem Aufrappeln', () => {
   const s = new GameState(content);
   s.startTestmodus();
