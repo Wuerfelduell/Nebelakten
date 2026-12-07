@@ -107,6 +107,7 @@ export class WorldScene extends Phaser.Scene {
     this.conditional = []; // Objekte mit visible_if
     this.visitRolls = {}; // CN: Zufallsereignisse werden je Kartenbesuch einmal gewürfelt
     this.lamps = []; // Laternen, die per Bedingung an- oder ausgehen
+    this.flackerLampen = []; // Codex IJ-2: flackernde Laternen (Wind je Wetter)
     this.hidden = []; // nur in der Geistsicht sichtbar
     this.cleanups = [];
     this.coverRects = []; // Sichtschutz vor Grauspähern (Deko mit cover)

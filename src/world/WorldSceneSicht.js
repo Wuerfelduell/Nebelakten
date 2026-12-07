@@ -20,6 +20,7 @@ export class WorldSceneSicht {
     this.overlayFx?.set({ city: cityOf(this.state, this.mapDef.id), wetter: this.state.wetter(), night: !!this.state.isNight?.(), nebelnacht, outdoor, stufe,
       gezeit: this.mapDef.city === 'varrowmouth' ? (this.flutBild ? 'flut' : 'ebbe') : null,
       ownPool: [MAP_WEATHER[this.mapDef.id], ...(this.wexLife?.def?.weather ?? []), ...(this.kgLife?.def?.weather ?? []), ...(this.dsLife?.def?.weather ?? [])].filter(Boolean) });
+    this.lampenWind?.(outdoor ? this.state.wetter() : 'klar');
     this.ui.updateWetter?.();
   }
 

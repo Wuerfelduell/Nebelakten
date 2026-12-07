@@ -2866,6 +2866,17 @@ Object.entries({ bank: [0, 64, 32, 16], karren: [32, 64, 32, 16], kiosk: [64, 64
 export const WX2_TILE_ANIM_NAMES = ['water_0', 'water_1', 'water_2', 'water_3', 'ghost_reflection', 'mist', 'cracks_1', 'cracks_2', 'shimmer'];
 export const WX2_TILE_ANIM_KEYS = WX2_TILE_ANIM_NAMES.flatMap((n, row) => [0, 1, 2, 3].map((f) => `wx2anim_${n}_${f}`));
 WX2_TILE_ANIM_NAMES.forEach((n, row) => [0, 1, 2, 3].forEach((f) => { TILE_CELLS[`wx2anim_${n}_${f}`] = ['wx2_tileanim', row * 4 + f]; }));
+/** Codex IJ-1 (07.12.): Kettlegater Kanalwasser in vier Phasen (fx/kettlegate_tileanim.png, Reihe 0 = water0, 1 = water1).
+ * Reihe 2 (Gaskanal) bleibt aus: die Vorlage hat Nähte, siehe manifest-IJ-1.json. */
+SHEETS.kg_tileanim = 'fx/kettlegate_tileanim.png';
+export const KG_TILE_ANIMS = { water0: 'kanal_0', water1: 'kanal_1' };
+export const KG_TILE_ANIM_KEYS = ['kanal_0', 'kanal_1'].flatMap((n) => [0, 1, 2, 3].map((f) => `kganim_${n}_${f}`));
+['kanal_0', 'kanal_1'].forEach((n, row) => [0, 1, 2, 3].forEach((f) => { TILE_CELLS[`kganim_${n}_${f}`] = ['kg_tileanim', row * 4 + f]; }));
+/** Codex IJ-2 (07.12.): flackernde Gaslaterne (4 Bilder 16x48, 6 fps), Wind-Variante bei Regen und Sturm. */
+SHEETS.kg_laterne = 'props/kettlegate_laterne_anim.png';
+SHEETS.kg_laterne_wind = 'props/kettlegate_laterne_anim_wind.png';
+PROP_ANIMS.lamp_anim = ['kg_laterne', [0, 1, 2, 3].map((f) => [f * 16, 0, 16, 48]), 6];
+PROP_ANIMS.lamp_anim_wind = ['kg_laterne_wind', [0, 1, 2, 3].map((f) => [f * 16, 0, 16, 48]), 6];
 /** Welche Themen-Tiles animiert werden: Thema → Gruppe → Animationsname je Zelle (Reihenfolge wie in THEME_TILES). */
 export const WX2_TILE_ANIMS = {
   r_wexmoor: { water: ['water_0', 'water_1', 'water_2', 'water_3'] },
@@ -3000,6 +3011,12 @@ export const EXTRA_FIGUREN_K2K3 = ['wxn_apothekerin', 'wxn_bestatterin', 'wxn_ha
   'wxn_torfgraeber', 'tm_kerbe', 'k3_adaine', 'k3_esther', 'k3_gallowmere', 'k3_huxford', 'k3_mabel', 'k3_nellie', 'k3_oren', 'k3_pelham', 'k3_pfiff',
   'k3_weichenstellerin', 'k3_willa'];
 for (const id of EXTRA_FIGUREN_K2K3) ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32];
+/** Codex IH/II (07.12.): Handlungs-Streifen der Kettlegate-Figuren aus Kapitel 1 (Bild 1 = Laufblatt-Standbild, 4 Bilder 16x32). */
+export const EXTRA_FIGUREN_K1 = ['marlowe', 'holt', 'elias', 'pimm', 'fenwick', 'rook', 'barnaby', 'hester', 'maud', 'silas',
+  'greta', 'price', 'kit', 'pip', 'halloway', 'wick', 'ned', 'quill', 'ambrose', 'grimes', 'tobias',
+  'ivy', 'anselm', 'moll', 'agnes', 'diva', 'souffleur', 'maskenmacher', 'miriam', 'astronom', 'uhrmacherin',
+  'nell', 'kittering', 'gorse', 'sabeth', 'grubenwirt', 'lehrling', 'schlachtermeister', 'turmwaechter', 'gaswerker'];
+for (const id of EXTRA_FIGUREN_K1) ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32];
 /** BM: Kleidung, Waffen, Artefakte und Schlüsselstücke des Vorrats auch in 32px. */
 ICON32.push(...['vi_hut_setzerkappe', 'vi_hut_kurhaube', 'vi_hut_zylinder_vermesser', 'vi_hut_fuhrmannshut', 'vi_mantel_druckerschurz', 'vi_mantel_dampfmantel', 'vi_mantel_reisepelerine',
   'vi_mantel_archivrobe', 'vi_amulett_bleiletter', 'vi_amulett_pfirsichkern', 'vi_amulett_grenzsteinsplitter', 'vi_amulett_rohrpostkapsel', 'vi_waffe_setzhaken', 'vi_waffe_bleihammer',
