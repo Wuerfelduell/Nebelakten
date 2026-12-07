@@ -129,6 +129,13 @@ export class CombatSceneAblauf {
       this.ritualArt?.mark();
       this.float('Schicksalsfaden', 'enemy', 'good');
       this.toMenu();
+    } else if (action.type === 'tier') { // Rabe Kessel: einmal je Kampf ablenken, kostet nichts (Seb 07.12.2026)
+      const r = c.state.rabeEinsetzen?.(c);
+      if (!r) return;
+      this.ui.combatMessage(r.text);
+      this.float('Kessel!', 'enemy', 'good');
+      this.ui.combatRefresh();
+      this.toMenu();
     } else if (action.type === 'voice') { // Seq-5-Ritual des Echos: verschonen und die Stimme rauben
       const r = c.stealVoice();
       if (!r) return;
