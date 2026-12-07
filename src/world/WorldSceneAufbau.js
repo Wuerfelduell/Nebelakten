@@ -1,6 +1,6 @@
 // Weltszene: Karte, Lampen, Objekte, Figuren, Spieler, Wetter und Zielmarker aufbauen.
 import { TILE, SOLID_KEYS, TILE_INDEX, hash2, createCharacterSheet } from './textures.js';
-import { buildingFacades, facadeAtNight, VM_FLUT, WX2_TILE_ANIMS, themeKeys, PROP_ORIGINS, playSheetAnim, DISGUISE_SHEETS, P2_LOOKS, skinKeyOf, IDLE_SKINS, idleKeyOf, HG_PATHS, MAP_WEATHER } from './assets.js';
+import { buildingFacades, facadeAtNight, VM_FLUT, WX2_TILE_ANIMS, KG_TILE_ANIMS, themeKeys, PROP_ORIGINS, playSheetAnim, DISGUISE_SHEETS, P2_LOOKS, skinKeyOf, IDLE_SKINS, idleKeyOf, HG_PATHS, MAP_WEATHER } from './assets.js';
 import { tileIndexFor } from './weltThemen.js';
 import Phaser from 'phaser';
 import { dekoLicht } from './lichtPlan.js';
@@ -8,6 +8,7 @@ import { INTERACT_RANGE, DIRS, PLAYER_PALETTE, VIEW_W, VIEW_H } from './weltKons
 import { festeSprite } from './Feste.js';
 import { formStageKeys } from '../core/Pathways.js';
 import { DEPTH } from './Lighting.js';
+import { fxStufe } from '../core/Grafik.js';
 import { aktuellesZiel, nextHop } from '../core/Guide.js';
 
 /** Teil von WorldScene: die Methoden landen per mixin() auf WorldScene.prototype (siehe WorldScene.js). */
@@ -38,7 +39,8 @@ export class WorldSceneAufbau {
   animateTiles() {
     const theme = this.mapDef.tiles;
     const spec = WX2_TILE_ANIMS[theme] ?? (theme?.startsWith('r_') || theme === 'c_bahnhof_wx' ? WX2_TILE_ANIMS.r_wexmoor : null);
-    if (!spec || !this.textures.exists('tiles')) return;
+    if (!spec) { this.animateKanal(); return; }
+    if (!this.textures.exists('tiles')) return;
     const animOf = {};
     for (const [t, groups] of Object.entries(WX2_TILE_ANIMS)) {
       if (t !== theme && t !== 'r_wexmoor') continue; // Oberstadt, Salzmarkt, Torf, Bahnhof nutzen die Wasserzellen von r_wexmoor
@@ -54,6 +56,38 @@ export class WorldSceneAufbau {
     };
     step();
     this.time.addEvent({ delay: 260, loop: true, callback: step });
+  }
+
+  /** Codex IJ-1: Kanalwasser (water0/water1) außerhalb von Wexmoor fließt im selben 260-ms-Takt; Grafikstufe „aus“ lässt es stehen. */
+  animateKanal() {
+    if (fxStufe() === 'aus' || !this.textures.exists('tiles')) return;
+    const animOf = {};
+    for (const [k, a] of Object.entries(KG_TILE_ANIMS)) if (TILE_INDEX[k] !== undefined && TILE_INDEX[`kganim_${a}_0`] !== undefined) animOf[TILE_INDEX[k]] = a;
+    const cells = [];
+    this.groundLayer.forEachTile((tile) => { const a = animOf[tile.index]; if (a) cells.push([tile.x, tile.y, a]); });
+    if (!cells.length) return;
+    let phase = 0;
+    const step = () => {
+      phase = (phase + 1) % 4;
+      for (const [x, y, a] of cells) this.groundLayer.putTileAt(TILE_INDEX[`kganim_${a}_${(phase + x + y) % 4}`], x, y, false);
+    };
+    step();
+    this.time.addEvent({ delay: 260, loop: true, callback: step });
+  }
+
+  /** Codex IJ-2: brennende Laterne flackert (Startbild zufällig), bei Regen/Sturm die Wind-Variante. Ohne Blatt Standbild. */
+  litLamp(x, y) {
+    if (fxStufe() === 'aus' || !this.anims.exists('lamp_anim')) return this.add.image(x, y, 'lamp_lit');
+    const s = this.add.sprite(x, y, 'lamp_anim', 0);
+    s.play({ key: 'lamp_anim', startFrame: Math.floor(Math.random() * 4) });
+    this.flackerLampen.push(s);
+    return s;
+  }
+
+  /** Wind-Variante der Laternen je Wetter (aus updateWetterFx). */
+  lampenWind(wetter) {
+    const key = (wetter === 'regen' || wetter === 'sturm') && this.anims.exists('lamp_anim_wind') ? 'lamp_anim_wind' : 'lamp_anim';
+    for (const s of this.flackerLampen ?? []) if (s.active && s.anims.currentAnim?.key !== key) s.play({ key, startFrame: Math.floor(Math.random() * 4) });
   }
 
   forEachTile(chars, fn) {
@@ -80,7 +114,7 @@ export class WorldSceneAufbau {
       const y = ty * TILE + 15;
       if (ch === 'L' || ch === 'X') {
         const lit = ch === 'L';
-        this.add.image(x, y + 1, lit ? 'lamp_lit' : 'lamp_frost').setOrigin(0.5, 1).setDepth(100 + y);
+        (lit ? this.litLamp(x, y + 1) : this.add.image(x, y + 1, 'lamp_frost')).setOrigin(0.5, 1).setDepth(100 + y);
         this.addBlocker(x, y - 2, 6, 4);
         if (lit) this.lighting.add({ x, y: y - 36, radius: 78, intensity: 1, color: 0xffb860, glowAlpha: 0.32, flicker: 0.12 });
         else this.lighting.add({ x, y: y - 36, radius: 34, intensity: 0.55, color: 0x6fe0d0, glowAlpha: 0.35, flicker: 0.3, active: vision });
@@ -126,6 +160,9 @@ export class WorldSceneAufbau {
       if (def.anim) {
         playSheetAnim(img, ...def.anim);
         this.critters.add(img, def);
+      } else if (def.sprite === 'lamp_lit' && fxStufe() !== 'aus' && this.anims.exists('lamp_anim')) { // Codex IJ-2: Kulissen-Laternen flackern mit
+        img.play({ key: 'lamp_anim', startFrame: Math.floor(hash2(tx, ty, 1) * 4) });
+        this.flackerLampen.push(img);
       } else if (this.anims.exists(def.sprite)) img.play({ key: def.sprite, startFrame: Math.floor(hash2(tx, ty, 1) * (img.texture.frameTotal - 1)) });
       if (def.solid) this.addBlocker(x + (def.solid[2] ?? 0), y + (def.solid[3] ?? 0), def.solid[0], def.solid[1]);
       // Kapitel 2: Deko mit `cover` verdeckt die Sicht der Grauspäher (Fläche des Bildes, unteres Drittel bis Fuß)
@@ -202,7 +239,7 @@ export class WorldSceneAufbau {
   buildLamp(x, y, litIf) {
     const isLit = () => this.state.meets(litIf);
     const frost = this.add.image(x, y, 'lamp_frost').setOrigin(0.5, 1).setDepth(100 + y);
-    const lit = this.add.image(x, y, 'lamp_lit').setOrigin(0.5, 1).setDepth(100 + y);
+    const lit = this.litLamp(x, y).setOrigin(0.5, 1).setDepth(100 + y);
     this.addBlocker(x, y - 3, 6, 4);
     this.lighting.add({ x, y: y - 37, radius: 78, intensity: 1, color: 0xffb860, glowAlpha: 0.32, flicker: 0.12, active: isLit });
     this.lighting.add({ x, y: y - 37, radius: 34, intensity: 0.55, color: 0x6fe0d0, glowAlpha: 0.35, flicker: 0.3, active: () => !isLit() && this.state.spiritVision });

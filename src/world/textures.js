@@ -2,7 +2,7 @@
 // Alles hält sich an die Asset-Maße (Tiles 16x16, Figuren 16x32, Sheets 64x128),
 // damit echte PNGs später 1:1 die Platzhalter ersetzen können (siehe README).
 
-import { createSpriteTextures, drawTileFromSheet, THEME_TILE_LIST, FACADE_TILE_LIST, WX2_TILE_ANIM_KEYS, WX2_TILE_ANIM_WALKABLE, GC_MOEBEL_KEYS } from './assets.js';
+import { createSpriteTextures, drawTileFromSheet, THEME_TILE_LIST, FACADE_TILE_LIST, WX2_TILE_ANIM_KEYS, WX2_TILE_ANIM_WALKABLE, GC_MOEBEL_KEYS, KG_TILE_ANIM_KEYS } from './assets.js';
 
 export const TILE = 16;
 
@@ -32,6 +32,8 @@ export const TILE_KEYS = [
   ...WX2_TILE_ANIM_KEYS,
   // Codex GC: Revier-Regale und -Schreibtische
   ...GC_MOEBEL_KEYS,
+  // Codex IJ-1: Kettlegater Kanalwasser in vier Phasen (hinten angehängt, damit alte Indizes bleiben)
+  ...KG_TILE_ANIM_KEYS,
 ];
 export const TILE_INDEX = Object.fromEntries(TILE_KEYS.map((k, i) => [k, i]));
 export const SOLID_KEYS = [
@@ -44,6 +46,7 @@ export const SOLID_KEYS = [
   ...FACADE_TILE_LIST.map((t) => t.key),
   ...WX2_TILE_ANIM_KEYS.filter((k) => !WX2_TILE_ANIM_WALKABLE.some((w) => k.startsWith(`wx2anim_${w}_`))),
   ...GC_MOEBEL_KEYS,
+  ...KG_TILE_ANIM_KEYS,
 ];
 
 /** Deterministischer Hash für Variationen pro Tile. */
@@ -365,6 +368,7 @@ for (const t of THEME_TILE_LIST) TILE_PAINTERS[t.key] = (p) => TILE_PAINTERS[t.f
 for (const t of FACADE_TILE_LIST) TILE_PAINTERS[t.key] = (p) => TILE_PAINTERS[t.fallback](p);
 for (const k of GC_MOEBEL_KEYS) TILE_PAINTERS[k] = (p) => TILE_PAINTERS[k.startsWith('gc_shelf') ? 'shelf' : 'desk'](p);
 for (const k of WX2_TILE_ANIM_KEYS) TILE_PAINTERS[k] = (p) => TILE_PAINTERS[k.includes('cracks') ? 'stone' : 'water0'](p);
+for (const k of KG_TILE_ANIM_KEYS) TILE_PAINTERS[k] = (p) => TILE_PAINTERS[k.includes('kanal_1') ? 'water1' : 'water0'](p);
 
 
 // --- Figuren ---------------------------------------------------------------
