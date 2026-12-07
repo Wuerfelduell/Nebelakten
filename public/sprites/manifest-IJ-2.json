@@ -1,0 +1,32 @@
+{
+  "batch": "IJ-2",
+  "images": [
+    {
+      "id": "normal",
+      "path": "public/sprites/props/kettlegate_laterne_anim.png"
+    },
+    {
+      "id": "wind",
+      "path": "public/sprites/props/kettlegate_laterne_anim_wind.png"
+    }
+  ],
+  "frameWidth": 16,
+  "frameHeight": 48,
+  "columns": 4,
+  "fps": 6,
+  "source": "public/sprites/props/05_01_street_props_v2.png",
+  "crop": [
+    16,
+    0,
+    16,
+    48
+  ],
+  "mutableMask": [
+    6,
+    9,
+    4,
+    4
+  ],
+  "preview": "docs/art/vergleich_IJ/laterne.png",
+  "gif": "docs/art/vergleich_IJ/laterne.gif"
+}
