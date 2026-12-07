@@ -80,7 +80,7 @@ test('Einstieg mit Fall: Greta erzählt zuerst, danach keine zweite Begrüßung'
   const s = new GameState(content);
   s.flags.add('einstieg_fall');
   const g = gespraech(s, 'greta');
-  assert.match(g.text(), /Endlich\. Mir glaubt ja keiner/);
+  assert.match(g.text(), /Endlich\. Er ist mein Bruder, und mir glaubt ja keiner/);
   g.waehle('Noch etwas anderes ...');
   assert.doesNotMatch(g.text(), /du bist der Ermittler/);
 });

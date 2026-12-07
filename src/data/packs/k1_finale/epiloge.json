@@ -22,9 +22,21 @@
     "requires_flags": [
       "kapitel1_done"
     ],
+    "hide_if_flags": [
+      "kit_arrested"
+    ],
+    "title": "3 · Der Güterbahnhof",
+    "text": "Kit kennt den Güterbahnhof besser als die Eisenbahn. Zwischen zwei Kohlewaggons wartet ihr, bis die Lampe des Rangierers vorbei ist. „Du kommst wieder, oder?“, fragt er, und wartet die Antwort nicht ab.\n\nDer Nachtzug nach Wexmoor geht erst nach Einbruch der Dunkelheit. Bis dahin versteckt Kit dich im Kohlenhof, und die Fahrkarte in deiner Tasche wird mit jeder Stunde schwerer."
+  },
+  {
+    "ending": "c9_perfect",
+    "requires_flags": [
+      "kapitel1_done",
+      "kit_arrested"
+    ],
     "hide_if_flags": [],
     "title": "3 · Der Güterbahnhof",
-    "text": "Kit kennt den Güterbahnhof besser als die Eisenbahn. Zwischen zwei Kohlewaggons wartet ihr, bis die Lampe des Rangierers vorbei ist. „Du kommst wieder, oder?“, fragt er, und wartet die Antwort nicht ab.\n\nDer Frühzug nach Wexmoor geht erst im Morgengrauen. Bis dahin versteckt Kit dich im Kohlenhof, und die Fahrkarte in deiner Tasche wird mit jeder Stunde schwerer."
+    "text": "Kit kennt den Güterbahnhof besser als die Eisenbahn. „Zwei Wochen Zelle, und trotzdem steh ich hier“, sagt er. „Kein Groll. Fast keiner.“ Zwischen zwei Kohlewaggons wartet ihr, bis die Lampe des Rangierers vorbei ist. „Du kommst wieder, oder?“, fragt er, und wartet die Antwort nicht ab.\n\nDer Nachtzug nach Wexmoor geht erst nach Einbruch der Dunkelheit. Bis dahin versteckt Kit dich im Kohlenhof, und die Fahrkarte in deiner Tasche wird mit jeder Stunde schwerer."
   },
   {
     "ending": "c9_good",
@@ -49,9 +61,21 @@
     "requires_flags": [
       "kapitel1_done"
     ],
+    "hide_if_flags": [
+      "kit_arrested"
+    ],
+    "title": "3 · Der Güterbahnhof",
+    "text": "Kit kennt den Güterbahnhof besser als die Eisenbahn. Zwischen zwei Kohlewaggons wartet ihr, bis die Lampe des Rangierers vorbei ist. „Du kommst wieder, oder?“, fragt er, und wartet die Antwort nicht ab.\n\nDer Nachtzug nach Wexmoor geht erst nach Einbruch der Dunkelheit. Bis dahin versteckt Kit dich im Kohlenhof, und die Fahrkarte in deiner Tasche wird mit jeder Stunde schwerer.\n\nKit zieht einen dicken Umschlag aus der Jacke. „Von der Inspektorin.“ Darin: Abschriften von Starlings vier Briefen, in Marlowes Handschrift."
+  },
+  {
+    "ending": "c9_good",
+    "requires_flags": [
+      "kapitel1_done",
+      "kit_arrested"
+    ],
     "hide_if_flags": [],
     "title": "3 · Der Güterbahnhof",
-    "text": "Kit kennt den Güterbahnhof besser als die Eisenbahn. Zwischen zwei Kohlewaggons wartet ihr, bis die Lampe des Rangierers vorbei ist. „Du kommst wieder, oder?“, fragt er, und wartet die Antwort nicht ab.\n\nDer Frühzug nach Wexmoor geht erst im Morgengrauen. Bis dahin versteckt Kit dich im Kohlenhof, und die Fahrkarte in deiner Tasche wird mit jeder Stunde schwerer."
+    "text": "Kit kennt den Güterbahnhof besser als die Eisenbahn. „Zwei Wochen Zelle, und trotzdem steh ich hier“, sagt er. „Kein Groll. Fast keiner.“ Zwischen zwei Kohlewaggons wartet ihr, bis die Lampe des Rangierers vorbei ist. „Du kommst wieder, oder?“, fragt er, und wartet die Antwort nicht ab.\n\nDer Nachtzug nach Wexmoor geht erst nach Einbruch der Dunkelheit. Bis dahin versteckt Kit dich im Kohlenhof, und die Fahrkarte in deiner Tasche wird mit jeder Stunde schwerer.\n\nKit zieht einen dicken Umschlag aus der Jacke. „Von der Inspektorin.“ Darin: Abschriften von Starlings vier Briefen, in Marlowes Handschrift."
   },
   {
     "ending": "c9_early",
@@ -69,7 +93,7 @@
     ],
     "hide_if_flags": [],
     "title": "2 · Der Güterbahnhof",
-    "text": "Marlowe bringt dich selbst zum Güterbahnhof, im Dienstwagen, unter einer Decke. Sie sagt den ganzen Weg kein Wort.\n\nAm Gleis drückt sie dir die Fahrkarte in die Hand. „Ich habe Starlings Briefe gelesen. Jeden Satz zweimal. Das Schlimme ist nicht, dass sie lügen. Das Schlimme ist, wie gut sie es tun.“ Der Frühzug fährt erst im Morgengrauen. Bis dahin bist du allein."
+    "text": "Marlowe bringt dich selbst zum Güterbahnhof, im Dienstwagen, unter einer Decke. Sie sagt den ganzen Weg kein Wort.\n\nAm Gleis drückt sie dir die Fahrkarte in die Hand. „Ich habe Starlings Briefe gelesen. Jeden Satz zweimal. Das Schlimme ist nicht, dass sie lügen. Das Schlimme ist, wie gut sie es tun.“ Dazu legt sie einen Umschlag mit Abschriften aller vier Briefe. Der Nachtzug fährt erst nach Einbruch der Dunkelheit. Bis dahin bist du allein."
   },
   {
     "ending": "c9_vey",
@@ -87,6 +111,6 @@
     ],
     "hide_if_flags": [],
     "title": "2 · Der Güterbahnhof",
-    "text": "Du läufst vom Baustellenzaun bis zum Güterbahnhof, ohne dich umzudrehen. Niemand folgt dir. Das ist das Unheimlichste daran.\n\nAn der Fahrkarte steckt ein zweiter Zettel, in winziger Schrift: „Wexmoor. Frag nach dem Licht.“ Bis zum Frühzug sind es noch Stunden."
+    "text": "Du läufst vom Baustellenzaun bis zum Güterbahnhof, ohne dich umzudrehen. Niemand folgt dir. Das ist das Unheimlichste daran.\n\nAn der Fahrkarte steckt ein zweiter Zettel, in winziger Schrift: „Wexmoor. Frag nach dem Licht.“ Bis zum Nachtzug sind es noch Stunden.\n\nIn deiner Manteltasche steckt ein Umschlag, den du nicht eingesteckt hast: Abschriften von Starlings vier Briefen, in Marlowes Handschrift. Ganz aufgegeben hat sie dich also nicht."
   }
 ]

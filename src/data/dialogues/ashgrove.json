@@ -25,7 +25,7 @@
     ],
     "nodes": {
       "start": {
-        "text": "Blumen für jemanden daheim? ... Ach, du bist der Ermittler. Wegen Elias, nicht wahr? Armer Kerl.",
+        "text": "Blumen für jemanden daheim? ... Ach, du bist der Ermittler. Wegen Elias, nicht wahr? Er ist mein Bruder. Seit heute früh ist er weg, und alle reden schon, als wär er tot.",
         "choices": [
           {
             "text": "Was hast du letzte Nacht bemerkt?",
@@ -148,7 +148,7 @@
             ],
             "frueher": false,
             "erneut": false,
-            "text": "Blumen für jemanden daheim? ... Ach, du bist der Ermittler. Wegen Elias, nicht wahr? Armer Kerl.\n\nGreta zählt die Münzen in ihrer Schürze, schon zum zweiten Mal, und presst die Lippen zusammen."
+            "text": "Blumen für jemanden daheim? ... Ach, du bist der Ermittler. Wegen Elias, nicht wahr? Er ist mein Bruder. Seit heute früh ist er weg, und alle reden schon, als wär er tot.\n\nGreta zählt die Münzen in ihrer Schürze, schon zum zweiten Mal, und presst die Lippen zusammen."
           },
           {
             "hide_if_quests": [
@@ -341,6 +341,15 @@
           {
             "text": "Pass auf dich auf."
           }
+        ],
+        "texte": [
+          {
+            "requires_flags": [
+              "elias_rescued"
+            ],
+            "frueher": false,
+            "text": "Die Laternen brennen wieder. Fast. Und Elias lebt. Er liegt im Hinterzimmer vom Revier und schimpft über das Bett.\n\nGreta drückt dir die Hand, fester, als du gedacht hättest. „Danke. Für meinen Bruder.“"
+          }
         ]
       },
       "hound": {
@@ -371,7 +380,7 @@
         ]
       },
       "watch": {
-        "text": "Greta wird blass. „Das ist ... die hab ich Elias geschenkt. Meinem Bruder. Zur Hochzeit.“",
+        "text": "Greta wird blass. „Das ist ... die hab ich Elias geschenkt. Zur Hochzeit. Er hat sie nie abgelegt.“",
         "sets_flags": [
           "watch_owner_known"
         ],
@@ -448,7 +457,7 @@
         ]
       },
       "erzaehlt": {
-        "text": "Greta lässt die Blumen sinken, kaum dass du vor ihr stehst. „Du bist wegen Elias hier, oder? Endlich. Mir glaubt ja keiner.“\n\n„Gegen Mitternacht flackerten alle Laternen gleichzeitig. Und vom Kanal kam ein Summen. Ein Wiegenlied, so alt wie meine Großmutter. Mir standen die Haare zu Berge. Und heute früh war Elias weg.“",
+        "text": "Greta lässt die Blumen sinken, kaum dass du vor ihr stehst. „Du bist wegen Elias hier, oder? Endlich. Er ist mein Bruder, und mir glaubt ja keiner.“\n\n„Gegen Mitternacht flackerten alle Laternen gleichzeitig. Und vom Kanal kam ein Summen. Ein Wiegenlied, so alt wie meine Großmutter. Mir standen die Haare zu Berge. Und heute früh war Elias weg.“",
         "gives_clues": [
           "testimony_humming"
         ],

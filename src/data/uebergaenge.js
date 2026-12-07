@@ -46,7 +46,7 @@ const K1K2 = {
     },
     fahrt: {
       scene: 'reise_nebel',
-      text: 'Der Zug rollt aus der Halle. Hinter den letzten Schornsteinen wird das Land flach, dann nass, dann still. Das Moor.\n\nStundenlang nur Nebel, Birkenstümpfe und Wasser, das im Licht der Lok aufblitzt. Im Abteil sitzt eine alte Torfstecherin mit einem Korb voller Soden, die dich mustert, als würde sie dein Gewicht schätzen.\n\nIn deiner Tasche knistern Starlings Briefe. Vier Stück, alle unterschrieben mit „L. S.“.',
+      text: 'Der Zug rollt aus der Halle. Hinter den letzten Schornsteinen wird das Land flach, dann nass, dann still. Das Moor.\n\nStundenlang nur Nebel, Birkenstümpfe und Wasser, das im Licht der Lok aufblitzt. Im Abteil sitzt eine alte Torfstecherin mit einem Korb voller Soden, die dich mustert, als würde sie dein Gewicht schätzen.\n\nIn deiner Tasche knistern Marlowes Abschriften von Starlings Briefen. Vier Stück, alle unterschrieben mit „L. S.“.',
       choices: [
         { text: 'Schlafen, solange es geht.', next: 'fahrt_schlaf' },
         { text: 'Der Torfstecherin zuhören.', next: 'fahrt_torf' },
@@ -67,7 +67,7 @@ const K1K2 = {
     fahrt_briefe: {
       nerves: 1,
       sets_flags: ['k2_reise_briefe'],
-      text: 'Starlings Schrift ist eng und höflich. „Die Ernte aus Kettlegate wie besprochen. L. wird zufrieden sein.“ Und weiter unten: „Das Licht braucht Namen, nicht Körper.“\n\nL. Nicht Lucius. Jemand, dem Starling Bericht erstattet. Jemand, der in der Stadt wartet, in die dieser Zug fährt.\n\nDu faltest die Briefe zusammen und merkst erst jetzt, dass deine Hände zittern.',
+      text: 'Starlings Schrift ist eng und höflich. „Die Ernte aus Kettlegate wie besprochen. L. wird zufrieden sein.“ Und weiter unten: „Das Licht braucht Namen, nicht Körper.“\n\nL. Nicht Lucius. Jemand, der Starling zuliefert. Jemand, der in der Stadt wartet, in die dieser Zug fährt.\n\nDu faltest die Briefe zusammen und merkst erst jetzt, dass deine Hände zittern.',
       choices: [{ text: 'Aus dem Fenster sehen.', next: 'einfahrt' }],
     },
     einfahrt: {

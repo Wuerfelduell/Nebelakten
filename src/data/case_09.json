@@ -189,7 +189,7 @@
       "case": "case_09",
       "title": "Der Stern sieht sich selbst",
       "honor": 40,
-      "text": "Du drehst den Spiegel, bis der Stern sich selbst ansieht. Dann rufst du die Namen, einen nach dem anderen: Elias, Odile Varenne, die sieben Frauen, Lady Ashcombe, Molly, Benji. Bei jedem Namen löst sich ein Licht und fliegt über die Dächer davon, diesmal nach Hause.\n\nDer Stern wird blass und erlischt. Starling hat er nicht gehalten, nur seine Ernte. Was er schon mitgenommen hat, bleibt bei ihm, und mit ihm der einzige Beweis gegen ihn.\n\nIm Morgengrauen stehen Price und sechs Constables vor der Kuppel, einen Haftbefehl in der Hand. Marlowe tritt dazwischen. „Mein Ermittler, bis ich etwas anderes sage.“ Leise, nur für dich: „Drei Stunden. Mehr kann ich nicht.“ Sie drückt dir einen Umschlag in die Hand: eine Fahrkarte und ein Empfehlungsschreiben, unterschrieben mit einem fremden Namen.",
+      "text": "Du drehst den Spiegel, bis der Stern sich selbst ansieht. Dann rufst du die Namen, einen nach dem anderen: Elias, Odile Varenne, die sieben Frauen, Lady Ashcombe, Molly, Benji. Bei jedem Namen löst sich ein Licht und fliegt über die Dächer davon, diesmal nach Hause.\n\nDer Stern wird blass und erlischt. Starling hat er nicht gehalten, nur seine Ernte. Was er schon mitgenommen hat, bleibt bei ihm, und mit ihm der einzige Beweis gegen ihn.\n\nIm Morgengrauen stehen Price und sechs Constables vor der Kuppel, einen Haftbefehl in der Hand. Marlowe tritt dazwischen. „Mein Ermittler, bis ich etwas anderes sage.“ Leise, nur für dich: „Drei Stunden. Mehr kann ich nicht.“ Sie drückt dir einen Umschlag in die Hand: eine Fahrkarte, ein Empfehlungsschreiben, unterschrieben mit einem fremden Namen, und Abschriften von Starlings vier Briefen in ihrer eigenen Handschrift. „Damit du weißt, wen du suchst.“",
       "sets_flags": [
         "case_09_closed",
         "kapitel1_done",
@@ -201,7 +201,7 @@
       ],
       "chapter": {
         "title": "Ende von Kapitel 1: Kettlegate",
-        "text": "Der Frühzug fährt in ein paar Stunden. Kettlegate liegt noch im Nebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
+        "text": "Der Nachtzug fährt in ein paar Stunden. Kettlegate liegt schon im Abendnebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
         "footer": "Wenn du bereit bist, nimm über die Stadtkarte den Zug nach Wexmoor. Danach gibt es kein Zurück. In Kettlegate lässt Price nach dir suchen: Constables laufen auf dem Altmarkt und am Nordtor Streife. Nebenaufträge, Kopfgelder und Gefahrengebiete bleiben offen, aber lass dich nicht sehen."
       },
       "gives_money": 80,
@@ -225,7 +225,7 @@
       ],
       "chapter": {
         "title": "Ende von Kapitel 1: Kettlegate",
-        "text": "Der Frühzug fährt in ein paar Stunden. Kettlegate liegt noch im Nebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
+        "text": "Der Nachtzug fährt in ein paar Stunden. Kettlegate liegt schon im Abendnebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
         "footer": "Wenn du bereit bist, nimm über die Stadtkarte den Zug nach Wexmoor. Danach gibt es kein Zurück. In Kettlegate lässt Price nach dir suchen: Constables laufen auf dem Altmarkt und am Nordtor Streife. Nebenaufträge, Kopfgelder und Gefahrengebiete bleiben offen, aber lass dich nicht sehen."
       },
       "gives_money": 40,
@@ -248,7 +248,7 @@
       ],
       "chapter": {
         "title": "Ende von Kapitel 1: Kettlegate",
-        "text": "Der Frühzug fährt in ein paar Stunden. Kettlegate liegt noch im Nebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
+        "text": "Der Nachtzug fährt in ein paar Stunden. Kettlegate liegt schon im Abendnebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
         "footer": "Wenn du bereit bist, nimm über die Stadtkarte den Zug nach Wexmoor. Danach gibt es kein Zurück. In Kettlegate lässt Price nach dir suchen: Constables laufen auf dem Altmarkt und am Nordtor Streife. Nebenaufträge, Kopfgelder und Gefahrengebiete bleiben offen, aber lass dich nicht sehen."
       },
       "gives_items": {
@@ -271,7 +271,7 @@
       ],
       "chapter": {
         "title": "Ende von Kapitel 1: Kettlegate",
-        "text": "Der Frühzug fährt in ein paar Stunden. Kettlegate liegt noch im Nebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
+        "text": "Der Nachtzug fährt in ein paar Stunden. Kettlegate liegt schon im Abendnebel, die Schornsteine, der Uhrturm, die Ruine von St. Ebba. An jeder Laterne hängt schon ein Steckbrief mit deinem Gesicht.\n\nIn deiner Manteltasche steckt eine Fahrkarte nach Wexmoor, ausgestellt auf einen Namen, der nicht deiner ist.\n\nKapitel 2 beginnt: Die Moorstadt.",
         "footer": "Wenn du bereit bist, nimm über die Stadtkarte den Zug nach Wexmoor. Danach gibt es kein Zurück. In Kettlegate lässt Price nach dir suchen: Constables laufen auf dem Altmarkt und am Nordtor Streife. Nebenaufträge, Kopfgelder und Gefahrengebiete bleiben offen, aber lass dich nicht sehen."
       },
       "gives_items": {
