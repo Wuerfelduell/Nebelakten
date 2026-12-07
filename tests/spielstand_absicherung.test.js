@@ -165,7 +165,6 @@ test('Datei-Export auf einem Gerät, Import auf einem anderen: jeder alte Stand 
   for (const { tag, data } of alle) {
     assert.ok(a.write(2, data), tag);
     const text = a.exportText(2);
-    if (data.schwierigkeit === 'albtraum') { assert.equal(text, null, tag); continue; } // Albtraum: kein Export (tests/spielstand_datei.test.js)
     const r = b.importText(3, text);
     assert.ok(r.ok, `${tag}: ${r.error}`);
     assert.deepEqual(ohneStempel(b.read(3)), ohneStempel(a.read(2)), tag);

@@ -4,7 +4,7 @@ import { CREDITS as ABSPANN_CREDITS, ABSPANN_UI } from '../data/abspann.js';
 import { abspannVerfuegbar, standNachEnde } from '../core/Abspann.js';
 import { CHRONIK_UI } from '../data/chronik.js';
 import { getLang, setLang, tr } from '../core/I18n.js';
-import { IMPORT_MAX, IMPORT_ZU_GROSS, exportierbar } from '../core/Spielstaende.js';
+import { IMPORT_MAX, IMPORT_ZU_GROSS } from '../core/Spielstaende.js';
 import { SAVE_REV } from '../core/GameState.js';
 import { erfolgeSeite } from './ErfolgeUi.js';
 import { fxStufe, stepFxStufe, FX_STUFEN, FX_NAMEN, lichtStufe, stepLichtStufe, LICHT_STUFEN, LICHT_NAMEN } from '../core/Grafik.js';
@@ -330,7 +330,7 @@ function slotCard(ui, n, d, active, thumb = null) {
     <div class="tm-slotmain">
       <div class="tm-slotname"><span>Platz ${n}</span>${d ? mark(ch, `Kapitel ${ch + 1}`) : ''}${d?.p2?.active ? mark(6, 'Koop') : ''}</div>
       ${zeilen}
-      <div class="tm-slotbtns">${d ? btn('load', 'Laden', active ? 'tm-primary' : '') : ''}${btn('slotnew', 'Neu', d ? '' : 'tm-primary')}${d ? btn('delete', 'Löschen') : ''}${exportierbar(d) && ui.onExportSlot ? btn('export', 'Export', 'tm-file-btn') : ''}${ui.onImportSlot ? btn('import', 'Import', 'tm-file-btn') : ''}</div>
+      <div class="tm-slotbtns">${d ? btn('load', 'Laden', active ? 'tm-primary' : '') : ''}${btn('slotnew', 'Neu', d ? '' : 'tm-primary')}${d ? btn('delete', 'Löschen') : ''}${d && ui.onExportSlot ? btn('export', 'Export', 'tm-file-btn') : ''}${ui.onImportSlot ? btn('import', 'Import', 'tm-file-btn') : ''}</div>
     </div>
   </div>`;
 }

@@ -70,8 +70,7 @@ Heimkehr ab Sequenz 3).
   Klang-Hinweise).
 - **Spielstände:** drei Speicherplätze im Browser (localStorage), automatisch gespeichert, mit Sicherungen vor
   Bossen und Ritualen. Mit Konto zusätzlich in der Cloud (Supabase, siehe [docs/konto-cloud.md](docs/konto-cloud.md)).
-  Datei-Export/-Import je Platz ist seit 07.12. für die Testphase wieder an (nicht für Albtraum-Stände) und kommt
-  vor dem Early-Access-Launch wieder raus: `SPIELSTAND_DATEI_AN` in `src/core/Spielstaende.js` auf `false`.
+  Den Datei-Export gibt es seit PR #869 nicht mehr.
 
 ## Steuerung
 

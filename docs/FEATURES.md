@@ -118,7 +118,7 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 | Funktion | Stand | Anmerkung |
 |---|---|---|
 | Drei Plätze, Autospeichern sichtbar, geprüftes Schreiben, Warnung beim Schließen | ✅ | |
-| Sicherungen, alte Stände aus 4 Versionen ladbar (Datei-Export/-Import am 01.12. entfernt, #869, am 07.12. für die Testphase wieder an, Albtraum gesperrt; vor EA wieder aus) | ✅ | Vor dem Playtest abgesichert (#766), Laden unvollständiger Stände gehärtet (#835/#856/#865). Speichertest-Bot jede Nacht. |
+| Sicherungen, alte Stände aus 4 Versionen ladbar (Datei-Export/-Import am 01.12. entfernt, #869) | ✅ | Vor dem Playtest abgesichert (#766), Laden unvollständiger Stände gehärtet (#835/#856/#865). Speichertest-Bot jede Nacht. |
 | Konto und Cloud-Speicher (Supabase) | 🟡 | Gebaut; Mailversand im Gratis-Tarif begrenzt. Auf Steam laufen Spielstände über Steam Cloud. Einziger Weg, Browser-Stände in die Steam-Fassung mitzunehmen (im Browser abgleichen, in der Exe mit demselben Konto anmelden), in der Exe noch nicht ausprobiert; Erfolge wandern nicht mit (`desktop/README.md`). |
 
 ## 9. Sprache, Klang, Grafik
@@ -155,8 +155,6 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
    und Waage ohne eigenes Blatt.
 6. Steam-Fassung auf der echten Steam-Seite testen (App-ID, Upload, Erfolge und Rich Presence in Steamworks, Deck-Hardware), Screenshots und Trailer.
 7. Begriffsfrage vor Steam entscheiden (siehe Technik-Tabelle).
-8. Spielstand-Datei-Export/-Import wieder abschalten (Seb 07.12.: „vor EA wieder raus“): `SPIELSTAND_DATEI_AN = false` in
-   `src/core/Spielstaende.js`, dann README-Abschnitt Spielstände und Zeile in Abschnitt 8 anpassen. Test `tests/spielstand_datei.test.js` mit anpassen.
 
 ## Kandidaten für „Was kommt noch“ (EA-Roadmap)
 
