@@ -16371,7 +16371,7 @@
       "tier": 2,
       "travel": {
         "name": "Das Vergessmoor",
-        "desc": "Gefahr ☠☠. Hier holt sich das Moor, was zu lange stillsteht. Starling ist hierher geflohen.",
+        "desc": "Gefahr Stufe 2. Hier holt sich das Moor, was zu lange stillsteht. Starling ist hierher geflohen.",
         "requires_conclusions": [
           "dk2_jagd"
         ],
@@ -16670,7 +16670,7 @@
       "tier": 4,
       "travel": {
         "name": "Der Leuchtturm",
-        "desc": "Gefahr ☠☠☠☠. Bracks Boot bringt dich zur Insel. Oben brennt das Feuer, unten liegen die Namen.",
+        "desc": "Gefahr Stufe 4. Bracks Boot bringt dich zur Insel. Oben brennt das Feuer, unten liegen die Namen.",
         "requires_flags": [
           "k2v_boot_bereit"
         ],
@@ -17023,7 +17023,7 @@
       "tier": 3,
       "travel": {
         "name": "Das Salzwatt",
-        "desc": "Gefahr ☠☠☠. Bei Ebbe läuft man vom Bojenhafen hinaus aufs Watt. Bei Flut läuft das Watt hinter dir her.",
+        "desc": "Gefahr Stufe 3. Bei Ebbe läuft man vom Bojenhafen hinaus aufs Watt. Bei Flut läuft das Watt hinter dir her.",
         "requires_flags": [
           "k2_known_hafen"
         ],
@@ -17433,7 +17433,7 @@
       "tier": 3,
       "travel": {
         "name": "Die Versunkene Altstadt",
-        "desc": "Gefahr ☠☠☠. Unter Pfahldorf führt eine Leiter hinab in die Stadt, die zuerst versunken ist. Die Häuser stehen noch, manche sind bewohnt.",
+        "desc": "Gefahr Stufe 3. Unter Pfahldorf führt eine Leiter hinab in die Stadt, die zuerst versunken ist. Die Häuser stehen noch, manche sind bewohnt.",
         "requires_flags": [
           "k2_known_pfahl",
           "k2_akt2_done"
