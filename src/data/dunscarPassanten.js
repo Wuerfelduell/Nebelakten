@@ -6,6 +6,7 @@
 // Figuren: Lauf-Blätter aus Kettlegate und Wexmoor, aber eingefärbt (Kalk, Ruß, Rost).
 
 import { DAY_NIGHT_SECONDS, isNightAt } from '../core/Clock.js';
+import { DSP_AKTIV } from './dspIds.js';
 
 /** Art je Viertel; bestimmt Dichte und Gerede. Andere Dunscar-Außenkarten (Gefahrengebiete) bekommen keine Passanten. */
 export const VIERTEL_ART = {
@@ -67,8 +68,8 @@ export const FIGUREN = [
 ];
 
 /** Codex HC (05.12.): eigene Dunscarer Straßenleute (characters/dsp_<id>_walk.png), ohne Farbstich. Ersetzen in Dunscar die eingefärbten Leihblätter aus FIGUREN (die bleiben für Kettlegate/Wexmoor). */
-export { DSP_IDS } from './dspIds.js';
-export const DSP_FIGUREN = [
+export { DSP_IDS, DSP_AKTIV } from './dspIds.js';
+const DSP_ALLE = [
   { sheet: 'npc_dsp_heizer', rollen: ['arbeiter', 'nacht'], eigen: true },
   { sheet: 'npc_dsp_kalkbrennerin', rollen: ['arbeiter'], eigen: true },
   { sheet: 'npc_dsp_streckenlaeufer', rollen: ['arbeiter'], eigen: true },
@@ -95,6 +96,8 @@ export const DSP_FIGUREN = [
   { sheet: 'npc_dsp_schlafwandlerin', rollen: ['nacht'], eigen: true },
   { sheet: 'npc_dsp_totengraeber', rollen: ['nacht'], eigen: true },
 ];
+/** Leer, solange DSP_AKTIV aus ist: dann greifen überall die eingefärbten Leihblätter aus FIGUREN. */
+export const DSP_FIGUREN = DSP_AKTIV ? DSP_ALLE : [];
 
 /** Farbstiche (Phaser-Tint, multipliziert): Kalkstaub, Ruß, Rost, Schlacke, kaltes Signalblau. */
 export const FARBSTICH = [0xe4ddcf, 0xd2cabb, 0xb9b2a8, 0xd8b9a0, 0xc4cbd6, 0xcfc3a6, 0xa9a39b];
