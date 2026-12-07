@@ -10,6 +10,8 @@
 // - Sequenz je Kapitel wie der Durchspiel-Bot (tools/durchspiel/bot.mjs, Grenze je Kapitel 7,5,4,3,3,2,2)
 import { beastPlaces } from './Bestiar.js';
 import { encounterSeq } from './Fear.js';
+import { PH_OFFERS, DS_PH_OFFERS } from '../data/pfadHandel.js';
+import { NACHBARPFADE } from '../data/nachbarpfade.js';
 import { MARATHON_AUSRUESTUNG, marathonAusruestung } from './TestMarathonKits.js';
 
 export { MARATHON_AUSRUESTUNG, marathonAusruestung };
@@ -77,6 +79,26 @@ export function marathonOrt(content, id) {
   }).join(' · ');
 }
 
+/**
+ * Im normalen Spiel nicht (mehr) zu finden (Prüfung 07.12.2026 mit tools/sackgassen.mjs und Code-Suche): bleiben aus dem
+ * Marathon draußen. Nebelseite (Gegner mit `nebelseite`) ist seit PR #108 zu und wird über das Feld erkannt.
+ */
+export const MARATHON_UNERREICHBAR = {
+  glockenecho: 'steht auf keiner Karte, in keinem Gespräch und keinem Ereignis',
+};
+
+/** Pfadhandel-Kämpfe (data/pfadHandel.js): nur für den Pfad des Angebots, bei `nachbar` auch für den Nachbarpfad. */
+function pfadHandelKaempfe(pfad) {
+  const out = new Set();
+  const alle = new Set();
+  for (const o of [...PH_OFFERS, ...DS_PH_OFFERS]) {
+    const ids = [o.fight, ...(o.fights ?? []).map((f) => f.id ?? f)].filter(Boolean);
+    for (const id of ids) alle.add(id);
+    if (o.pathway === pfad || (o.nachbar && NACHBARPFADE[pfad] === o.pathway)) for (const id of ids) out.add(id);
+  }
+  return { out, alle };
+}
+
 const rang = (id, enc) => (MARATHON_BOSSE[id] ? 'Kapitelboss' : enc.boss ? 'Boss' : /_elite$/.test(id) ? 'Elite' : enc.mittelboss || enc.zwischenboss ? 'Zwischenboss' : 'Gegner');
 
 /**
@@ -91,6 +113,7 @@ export function marathonListe(content, { pfad, elite = false } = {}) {
     if (e.on_win?.combat) folge.add(e.on_win.combat);
     if (e.phase2?.combat) folge.add(e.phase2.combat);
   }
+  const ph = pfadHandelKaempfe(pfad);
   const begleiter = new Set();
   for (const e of Object.values(E)) for (const b of e.begleiter ?? []) begleiter.add(typeof b === 'string' ? b : b?.id);
   const out = [];
@@ -98,7 +121,12 @@ export function marathonListe(content, { pfad, elite = false } = {}) {
     if (enc.practice || enc.training || enc.unbesiegbar || enc.waechter || enc.rivale || enc.rivale_jagd) continue;
     if (/^(hg_|rivale)/.test(id) || /_phase\d+$/.test(id) || /_(rest|schwarm)$/.test(id) || folge.has(id)) continue;
     if (!elite && /_elite$/.test(id)) continue;
-    if (enc.pathway && enc.pathway !== pfad) continue;
+    if (MARATHON_UNERREICHBAR[id] || enc.nebelseite) continue; // Nebelseite seit PR #108 nicht mehr erreichbar
+    if (enc.ritual && enc.ritual !== pfad) continue; // Ritualkampf eines anderen Pfades (Seq 5)
+    if (ph.alle.has(id) && !ph.out.has(id)) continue; // Pfadhandel-Aufgabe eines anderen Pfades
+    // `pathway` heißt bei Kopfgeldjägern, Seq-1-Pfadgängern und Gegnern der Himmelsstadt nur „Pfadgänger dieses Pfades“:
+    // die trifft jeder. Spielerbezogen sind nur die Kämpfe im eigenen Pfadviertel (o3_, unten) und Rituale.
+    if (/^hs2_(halbgott|heiliger)_/.test(id) && !beastPlaces(content, id).some((o) => o.map)) continue; // nicht auf der Karte
     const o3 = /^o3_(.+?)_(g\d|siegel\d|herd\d|herz|vize|verdau|tiefe)$/.exec(id); // Pfadviertel: nur das eigene Viertel
     if (o3 && content.pathways?.[o3[1]] && o3[1] !== pfad) continue;
     const ort = marathonOrt(content, id);

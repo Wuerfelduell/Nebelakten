@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { marathonBot } from '../tools/sim/marathon.mjs';
 import { marathonLogZeile } from '../src/core/TestMarathon.js';
-import { logLesen, vergleichen, markdown } from '../tools/sim/marathon_vergleich.mjs';
+import { logLesen, vergleichen, markdown, sebLesen } from '../tools/sim/marathon_vergleich.mjs';
 
 test('Bot spielt dieselben Stationen wie das Spiel', () => {
   const r = marathonBot({ pfade: { 1: 'laterne' }, profile: ['normal'], seeds: [1], filter: (e) => e.nr <= 3 || e.id === 'starling_fight' });
@@ -33,4 +33,14 @@ test('Sebs Log wird gelesen und neben den Bot gestellt', () => {
   assert.equal(v.zeilen.length, 2);
   assert.match(v.auffaellig[0].hinweise.join(), /Seb verliert, Bot normal gewinnt 100 %/);
   assert.match(markdown(v, bot.meta), /Siegquote Seb 50 %, Bot normal 100 %/);
+});
+
+test('Exportiertes Kampfprotokoll geht auch', () => {
+  const d = { art: 'nebelakten-kampfprotokoll', v: 1, kaempfe: [
+    { gegner: 'nebelaal', ausgang: 'won', runden: 3, testmodus: true, spieler: { 1: { seq: 9, hpEnde: 30, maxHp: 60 } } },
+    { gegner: 'papierkraehe', ausgang: 'lost', runden: 4, testmodus: false, spieler: { 1: { seq: 9, hpEnde: 0, maxHp: 60 } } },
+  ] };
+  const seb = sebLesen(JSON.stringify(d));
+  assert.equal(seb.length, 1);
+  assert.deepEqual([seb[0].id, seb[0].ausgang, seb[0].runden, seb[0].restAnteil, seb[0].seq], ['nebelaal', 'won', 3, 0.5, 9]);
 });

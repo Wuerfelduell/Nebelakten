@@ -20,7 +20,9 @@ test('Liste: jeder Pfad, nur echte Gegner, Kapitel 1 bis 7 in Reihenfolge, Endbo
       assert.ok(e, x.id);
       assert.ok(!e.practice && !e.training && !e.waechter && !e.unbesiegbar, x.id);
       assert.ok(!/_phase\d+$/.test(x.id) && !/^hg_/.test(x.id), x.id);
-      assert.ok(!e.pathway || e.pathway === pfad, `${x.id} gehört zu einem anderen Pfad`);
+      assert.ok(!/^o3_/.test(x.id) || x.id.startsWith(`o3_${pfad}_`), `${x.id}: fremdes Pfadviertel`);
+      assert.ok(!e.ritual || e.ritual === pfad, `${x.id}: Ritual eines anderen Pfades`);
+      assert.ok(!e.nebelseite && x.id !== 'glockenecho', `${x.id}: im Spiel nicht erreichbar`);
       assert.ok(x.ort && x.seq >= 1 && x.seq <= 9, x.id);
       if (e.min_seq) assert.ok(x.seq <= e.min_seq, `${x.id}: höheres Wesen erst ab Seq ${e.min_seq}, Station hat ${x.seq}`);
     }
