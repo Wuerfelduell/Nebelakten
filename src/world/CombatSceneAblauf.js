@@ -135,6 +135,17 @@ export class CombatSceneAblauf {
       this.ui.combatMessage(r.text);
       this.ui.combatRefresh();
       this.over();
+    } else if (action.type === 'form') { // Pfadgestalt: einmal je Kampf, kostet keine Aktion (core/CombatGestalt.js)
+      const r = c.useForm();
+      if (!r) return;
+      if (!r.ok) { this.ui.combatMessage(r.text); this.time.delayedCall(900, () => this.toMenu()); return; }
+      this.refreshPlayerLook(r.player);
+      this.focusPlayer(r.player);
+      this.float('Pfadgestalt!', 'player', 'good');
+      this.ui.combatMessage(r.text);
+      this.ui.combatRefresh();
+      this.phase = 'anim';
+      this.time.delayedCall(900, () => this.toMenu());
     } else if (action.type === 'end') {
       this.phase = 'anim';
       this.afterPlayer();
@@ -592,6 +603,11 @@ export class CombatSceneAblauf {
     this.ritualArt?.round();
     if (this.combat.outcome === 'fled') { this.ui.combatRefresh(); this.over(); return; } // Rückzug durchgehalten
     const bleed = this.combat.bleedTick;
+    for (const n of this.combat.formEnded ?? []) { // Pfadgestalt nach der letzten Runde abgefallen
+      this.refreshPlayerLook(n);
+      this.focusPlayer(n);
+      this.float('Gestalt fällt ab', 'player', 'hurt');
+    }
     if (this.combat.drainTick) { this.focusPlayer(this.combat.actor); this.float(`-${this.combat.drainTick} Nerven`, 'player', 'hurt'); }
     if (this.combat.regenTick) { this.focusPlayer(this.combat.actor); this.float(`+${this.combat.regenTick} Nerven`, 'player', 'good'); }
     for (const [n, f] of Object.entries(this.combat.fighters)) {

@@ -24,6 +24,7 @@ export class CombatRunde {
 
   endRound() {
     this.prot?.rundeZu();
+    this.formEnded = [];
     this.round += 1;
     // DS (Eisen): jede der ersten fünf Runden schlägt eine Niete ein, mit Runde 6 springt der Ring
     if (this.rules?.minKillRound && !this.outcome) this.state.sfx?.(this.round === this.rules.minKillRound ? 's4ei_waechter_frei' : this.round < this.rules.minKillRound ? 's4ei_runde_ueberstanden' : null);
@@ -74,6 +75,7 @@ export class CombatRunde {
       if (delta < 0) this.drainTick += before - this.state.composure;
       else this.regenTick += this.state.composure - before;
     });
+    this.formRound(); // Pfadgestalt: nach FORM_KAMPF_RUNDEN Runden fällt sie ab
     this.focusRound();
     this.startTurn();
     this.rufNote = this.ruf(this.round);

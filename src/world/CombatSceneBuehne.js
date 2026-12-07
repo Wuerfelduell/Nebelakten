@@ -193,17 +193,7 @@ export class CombatSceneBuehne {
     for (const n of Object.keys(this.homes).map(Number)) {
       const h = this.homes[n];
       let spr;
-      // Paket AH: Spieler 2 kämpft mit seiner eigenen Figur, sonst getönt mit dem Ermittler-Sheet
-      const look = n === 2 ? this.state.p2Look?.() : null;
-      // Paket CO: wer seine Kreaturform trägt, kämpft mit ihrem 96er-Blatt (hg_battle_<pfad>), ohne eigene Posen-Sheets
-      const formPid = this.state.withPlayer?.(n, () => (this.state.formActive?.() ? this.state.pathway?.id : null), { quiet: true });
-      const formSeq = formPid && this.state.withPlayer?.(n, () => this.state.pathway?.seq, { quiet: true });
-      const formSheet = formStageKeys(formPid, formSeq, 'battle').find((k) => this.textures.exists(k)) ?? null; // Seq 3/2 gewachsen, Seq 1 still
-      // Codex DN/DO: in der Maskenprüfung kämpft der Zivilist, beim Schlüssel der Schatten (eigene 6x9-Blätter je Figur)
-      const ritualSheet = ritualBattleSheet(ritualLook(this.state, this.combat, n), n === 2 ? look ?? 'p2a' : 'player');
-      const sheets = ritualSheet && this.textures.exists(ritualSheet) ? { base: ritualSheet, skills: ritualSheet, weapons: ritualSheet, own: true, ritual: true }
-        : formSheet ? { base: formSheet, skills: formSheet, weapons: formSheet, own: true, form: true }
-        : look && this.textures.exists(`${look}_battle`) ? { ...battleSheetsOf(look), own: true } : battleSheetsOf(null);
+      const { sheets, formPid } = this.playerSheetsFor(n);
       if (this.textures.exists(sheets.base)) {
         // Kampf-Sheet (48x48, Blick nach rechts); Füße liegen am unteren Zellrand. Kreaturformen (96x96) in Originalgröße.
         spr = this.add.sprite(h.x, h.y, sheets.base, 0).setOrigin(0.5, 1).setScale(sheets.form ? 1 : 1.5).setDepth(n === 2 ? 11 : 10);
@@ -280,6 +270,47 @@ export class CombatSceneBuehne {
     // Gruppen: Gegner anklicken bzw. antippen wählt das Ziel
     if (this.combat.group) e.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.pickTarget(i));
     return e;
+  }
+
+  /** Kampfblätter von Spieler n: Ritualfigur, Kreaturform oder Ermittler. Ergebnis { sheets, formPid }. */
+  playerSheetsFor(n) {
+    // Paket AH: Spieler 2 kämpft mit seiner eigenen Figur, sonst getönt mit dem Ermittler-Sheet
+    const look = n === 2 ? this.state.p2Look?.() : null;
+    // Paket CO: wer seine Kreaturform trägt, kämpft mit ihrem 96er-Blatt (hg_battle_<pfad>), ohne eigene Posen-Sheets
+    const formPid = this.state.withPlayer?.(n, () => (this.state.formActive?.() ? this.state.pathway?.id : null), { quiet: true });
+    const formSeq = formPid && this.state.withPlayer?.(n, () => this.state.pathway?.seq, { quiet: true });
+    const formSheet = formStageKeys(formPid, formSeq, 'battle').find((k) => this.textures.exists(k)) ?? null; // Seq 3/2 gewachsen, Seq 1 still
+    // Codex DN/DO: in der Maskenprüfung kämpft der Zivilist, beim Schlüssel der Schatten (eigene 6x9-Blätter je Figur)
+    const ritualSheet = ritualBattleSheet(ritualLook(this.state, this.combat, n), n === 2 ? look ?? 'p2a' : 'player');
+    const sheets = ritualSheet && this.textures.exists(ritualSheet) ? { base: ritualSheet, skills: ritualSheet, weapons: ritualSheet, own: true, ritual: true }
+      : formSheet ? { base: formSheet, skills: formSheet, weapons: formSheet, own: true, form: true }
+      : look && this.textures.exists(`${look}_battle`) ? { ...battleSheetsOf(look), own: true } : battleSheetsOf(null);
+    return { sheets, formPid };
+  }
+
+  /**
+   * Gestalt mitten im Kampf angenommen oder abgefallen (core/CombatGestalt.js): Figur von Spieler n auf das passende Blatt
+   * umstellen, mit kurzem Aufblitzen. Ohne ladbares Blatt bleibt die Figur, wie sie ist.
+   */
+  refreshPlayerLook(n) {
+    const spr = this.players?.[n];
+    if (!spr) return;
+    const { sheets, formPid } = this.playerSheetsFor(n);
+    if (!this.textures.exists(sheets.base) || sheets.base === spr.sheets?.base) return;
+    for (const k of ['formGlow', 'formHalo']) { spr[k]?.destroy(); spr[k] = null; }
+    spr.formAnker = null;
+    spr.sheets = sheets;
+    spr.anims?.stop();
+    spr.setTexture(sheets.base, 0).setScale(sheets.form ? 1 : 1.5);
+    spr.baseTint = this.combat.rules?.shadow && !sheets.ritual ? 0x2a2238 : n === 2 && !sheets.own ? P2_TINT : null;
+    if (spr.baseTint) spr.setTint(spr.baseTint); else spr.clearTint();
+    if (!spr.downed) this.idle(spr);
+    if (sheets.form) this.formGlow(spr, formPid);
+    if (this.textures.exists('glow')) {
+      const blitz = this.add.image(spr.x, spr.y - 40, 'glow').setScale(2.4).setAlpha(0.8).setDepth(spr.depth + 0.2);
+      blitz.setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: blitz, alpha: 0, scale: 4, duration: 500, onComplete: () => blitz.destroy() });
+    }
   }
 
   /**

@@ -1,0 +1,23 @@
+{
+  "Im Kampf hält die Gestalt höchstens 4 Runden und lässt sich nur einmal je Kampf annehmen.": "In combat the form holds for at most 4 rounds and can be assumed only once per combat.",
+  "Gestalt {0}": "Form {0}",
+  "kampfunfähig": "knocked out",
+  "noch {0} Runde": "{0} more round",
+  "{0} Runde": "{0} round",
+  "1× je Kampf · {0} Runden": "1× per combat · {0} rounds",
+  "Du kämpfst in deiner Pfadgestalt. Sie hält noch {0} Runden, diese mitgezählt, dann fällt sie ab.": "You are fighting in your Path Form. It holds for {0} more rounds, this one included, then it falls away.",
+  "Du kämpfst in deiner Pfadgestalt. Sie hält noch {0} Runde, diese mitgezählt, dann fällt sie ab.": "You are fighting in your Path Form. It holds for {0} more round, this one included, then it falls away.",
+  "Die Pfadgestalt lässt sich nur einmal je Kampf annehmen.": "The Path Form can be assumed only once per combat.",
+  "Nimm die Pfadgestalt an: 30 % mehr Schaden, 20 % weniger erlittener Schaden, Pfadfertigkeiten in ihrer Gestaltfassung. Sie hält {0} Runden, diese mitgezählt, und geht nur einmal je Kampf. Kostet keine Aktion.": "Assume your Path Form: 30% more damage, 20% less damage taken, path skills in their form version. It holds for {0} rounds, this one included, and works only once per combat. Costs no action.",
+  "Du nimmst die Pfadgestalt an. Sie hält höchstens {0} Runden, diese mitgezählt, und nur einmal in diesem Kampf.": "You assume your Path Form. It holds for at most {0} rounds, this one included, and only once in this combat.",
+  "Spieler {0} nimmt die Pfadgestalt an. Sie hält höchstens {1} Runden, diese mitgezählt, und nur einmal in diesem Kampf.": "Player {0} assumes the Path Form. It holds for at most {1} rounds, this one included, and only once in this combat.",
+  "Du nimmst die Pfadgestalt an": "You assume your Path Form",
+  "Spieler {0} nimmt die Pfadgestalt an": "Player {0} assumes the Path Form",
+  "Sie hält höchstens {0} Runden, diese mitgezählt, und nur einmal in diesem Kampf": "It holds for at most {0} rounds, this one included, and only once in this combat",
+  "Deine Pfadgestalt fällt ab": "Your Path Form falls away",
+  "Deine Pfadgestalt fällt ab.": "Your Path Form falls away.",
+  "Die Pfadgestalt von Spieler {0} fällt ab": "Player {0}'s Path Form falls away",
+  "Die Pfadgestalt von Spieler {0} fällt ab.": "Player {0}'s Path Form falls away.",
+  "Pfadgestalt!": "Path Form!",
+  "Gestalt fällt ab": "Form falls away"
+}

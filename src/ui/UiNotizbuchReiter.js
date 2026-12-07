@@ -1,7 +1,7 @@
 // Teil der HTML-Oberfläche (Klasse Ui, src/ui/Ui.js): Notizbuch-Reiter: Signalstationen, Gegenstände, Fälle, Fraktionen, Personen, Pfad, Rivale, Fertigkeiten, Gestalt.
 // Die Methoden werden per mixin() auf Ui.prototype übertragen; „this“ ist immer die Ui.
 import { uiSound } from '../core/sounds.js';
-import { fmtDigest, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES } from '../core/Pathways.js';
+import { fmtDigest, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES, FORM_KAMPF_REGEL } from '../core/Pathways.js';
 import { buffLabel, fmtSec } from '../core/Talents.js';
 import { CARRY_PER_STEP } from '../core/GameState.js';
 import { GEAR_SLOT_NAMES } from '../core/Gear.js';
@@ -587,8 +587,8 @@ export class UiNotizbuchReiter {
     const cp = form?.beschreibung ? `<p class="desc"><strong>${esc(form.name)}.</strong> ${esc(form.beschreibung)}${form.karte ? ` <span class="muted">${esc(form.karte)}</span>` : ''}</p>` : '';
     return `<div class="gestalt ${active ? 'active' : ''}"><h4>${stufe}${hud}Pfadgestalt ${active ? '<span class="badge halbgott">angenommen</span>' : ''}</h4>${cp}
       <p class="muted">${active
-        ? `Menschen ohne Pfad und Wesen, die deutlich unter dir stehen, brechen beim Anblick zusammen (Sieg samt Beute, ohne Kampf). Pfadfertigkeiten mit eigener Gestaltfassung treffen jetzt mit festem Grundschaden statt über die Waffe; Grundangriff und ältere Fertigkeiten nutzen weiter die Waffe. ${s.formUnruheRate() ? `Kostet ${FORM_NERVES_PER_SEC} Nerven und ${String(s.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde; diese Unruhe senkt kein Tee und kein Mittel.` : `Kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde; Unruhe kostet sie nur noch einmal beim Annehmen.`} Fällt ab, wenn die Nerven unter ${FORM_MIN_NERVES} sinken. Bosse und höhere Wesen bleiben.`
-        : `Ab ${FORM_MIN_DIGEST} % Verdauung auf Sequenz ${FORM_SEQ}: die wahre Gestalt des Pfades. Nicht-Pfadgänger und schwächere Monster fallen vor ihr um, in ihr treffen Pfadfertigkeiten mit eigener Gestaltfassung mit festem Grundschaden statt über die Waffe. Annehmen nur unter ${FORM_MAX_UNRUHE} % Unruhe. Auf Sequenz 4 und 3 treibt sie die Unruhe hoch, und kein Tee senkt diese; ab Sequenz 2 beherrschst du sie.`}</p>
+        ? `Menschen ohne Pfad und Wesen, die deutlich unter dir stehen, brechen beim Anblick zusammen (Sieg samt Beute, ohne Kampf). Pfadfertigkeiten mit eigener Gestaltfassung treffen jetzt mit festem Grundschaden statt über die Waffe; Grundangriff und ältere Fertigkeiten nutzen weiter die Waffe. ${s.formUnruheRate() ? `Kostet ${FORM_NERVES_PER_SEC} Nerven und ${String(s.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde; diese Unruhe senkt kein Tee und kein Mittel.` : `Kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde; Unruhe kostet sie nur noch einmal beim Annehmen.`} Fällt ab, wenn die Nerven unter ${FORM_MIN_NERVES} sinken. Bosse und höhere Wesen bleiben. ${FORM_KAMPF_REGEL}`
+        : `Ab ${FORM_MIN_DIGEST} % Verdauung auf Sequenz ${FORM_SEQ}: die wahre Gestalt des Pfades. Nicht-Pfadgänger und schwächere Monster fallen vor ihr um, in ihr treffen Pfadfertigkeiten mit eigener Gestaltfassung mit festem Grundschaden statt über die Waffe. Annehmen nur unter ${FORM_MAX_UNRUHE} % Unruhe. Auf Sequenz 4 und 3 treibt sie die Unruhe hoch, und kein Tee senkt diese; ab Sequenz 2 beherrschst du sie. ${FORM_KAMPF_REGEL}`}</p>
       <p class="muted">${formReif(s.pathway) ? 'Halb verdaut: Deine Fähigkeiten wirken dauerhaft 10 % stärker, auch ohne Gestalt.' : 'Ab 50 % Verdauung wirken deine Fähigkeiten dauerhaft 10 % stärker, auch ohne Gestalt.'}</p>
       <button class="small ${block ? '' : 'primary'}" data-form="1" ${block ? 'disabled' : ''}>${active ? 'Gestalt ablegen' : 'Gestalt annehmen'}</button> ${block ? `<span class="muted">${esc(block)}</span>` : ''}
       ${s.formUnlocked() ? this.formBarBtn(s) : ''}</div>`;
