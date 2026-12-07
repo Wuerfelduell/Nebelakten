@@ -2,6 +2,7 @@
 // Die Methoden werden per mixin() auf Ui.prototype übertragen; „this“ ist immer die Ui.
 import { ruleBlockSound } from '../core/sounds.js';
 import { isPrecise } from '../core/Combat.js';
+import { FORM_KAMPF_RUNDEN } from '../core/Pathways.js';
 import { translateNow } from '../core/I18n.js';
 import { ptmKampfHinweis } from './PlaytestUi.js';
 import { KAMPF_TIPP, kampfTippFaellig, tippGezeigt } from '../core/Einstiegstipps.js';
@@ -9,7 +10,7 @@ import { einstiegsTippsAn } from '../core/Zugang.js';
 import { itemRarity, hiddenLoot } from '../core/Loot.js';
 import { factionEmblemUrl } from '../world/assets.js';
 import {
-  AOE_NOTE, itemIcon, itemIconBig, artIcon, turnFace, skillIconBig, statusIcon, sceneImg, uiSprite, touchIcon, damageDigits, hudMeter, lootHtml, esc, paragraphs, LOOT_ICONS,
+  AOE_NOTE, itemIcon, itemIconBig, artIcon, formFaceIcon, turnFace, skillIconBig, statusIcon, sceneImg, uiSprite, touchIcon, damageDigits, hudMeter, lootHtml, esc, paragraphs, LOOT_ICONS,
 } from './uiShared.js';
 import { fotoStart } from './Fotomodus.js';
 import { BOSS_SZENEN_KAEMPFE, bossSzeneFlag } from '../data/bossSzenen.js';
@@ -20,6 +21,15 @@ import { intentText, previewShort, previewHtml, tipText, BASICS } from './kampfA
  * Seb 2026-12-03: Gegnerabsicht („Nächster Angriff“) und Rundenzahl nur noch auf Leicht. Auf den anderen Graden bleibt die Warnung
  * im Moment des Angriffs (Ansage „nicht parierbar“, Ringfarbe, Warnklang) und das Abzeichen „⚡ lädt auf“ für den Aufladeschlag.
  */
+
+/** Pfadgestalt am Spielerfeld: „Gestalt N“ mit verbleibenden Runden, solange sie hält; danach blass „Gestalt 0“ (in diesem Kampf verbraucht). */
+function gestaltStatus(c, n, st) {
+  const g = c.formInfo?.(n);
+  if (!g) return '';
+  if (g.active) return st(`<span class="cb-gestalt">Gestalt ${g.left}</span>`, tipText('gestalt', g.left));
+  return g.used ? st('<span class="cb-gestalt muted">Gestalt 0</span>', tipText('gestalt_weg')) : '';
+}
+
 export const kampfHilfe = (c) => (c?.state?.grad?.() ?? 'normal') === 'leicht';
 
 const intentIcon = (it) => ({
@@ -138,7 +148,7 @@ export class UiKampf {
       const st = (inner, tip) => `<span class="cb-st" data-tip="${esc(tip)}">${inner}</span>`;
       b('.cb-status').innerHTML = [f.down ? st('<span class="curse">K.o.</span>', tipText('ko')) : '', f.shield ? st(statusIcon('eisenhaut') + f.shield, tipText('schutz', f.shield)) : '', f.evading ? st(statusIcon('vorahnung'), tipText('ausweichen')) : '',
         f.bleed ? st(statusIcon('blutung') + f.bleed.rounds, tipText('blutung', f.bleed.damage, f.bleed.rounds)) : '',
-        f.focused ? st(statusIcon('schwachstelle'), tipText('fokus')) : '', f.torfWard != null ? st(statusIcon('starre'), tipText('torf')) : ''].join(' ');
+        f.focused ? st(statusIcon('schwachstelle'), tipText('fokus')) : '', f.torfWard != null ? st(statusIcon('starre'), tipText('torf')) : '', gestaltStatus(c, Number(n), st)].join(' ');
       b('.pfill').style.width = `${(v.hp / v.maxHp) * 100}%`;
       b('.pfill').classList.toggle('low', v.hp / v.maxHp < 0.3);
       b('.cb-hp').textContent = `${v.hp}/${v.maxHp}`;
@@ -330,6 +340,20 @@ export class UiKampf {
         { text: 'Fliehen', ui: 'flee', half: true, info: c.fleeing ? `Rückzug läuft · ${c.fleeStatus()}` : c.canFlee() ? (c.fleeRounds > 0 ? `${c.fleeRounds} Runden durchhalten` : '') : 'unmöglich', act: { type: 'flee' }, disabled: !c.canFlee(),
           desc: c.fleeRounds > 0 && !c.fleeing ? `${esc(c.enemy.name)} lässt dich nicht einfach gehen: Nach „Fliehen“ ist dein Zug vorbei, und du musst noch ${c.fleeRounds} Runden durchhalten.` : '' },
       ];
+      // Pfadgestalt (Seb 2026-12-07): einmal je Kampf, höchstens FORM_KAMPF_RUNDEN Runden, kostet keine Aktion (core/CombatGestalt.js)
+      const gestalt = c.formInfo?.(c.actor);
+      if (gestalt) {
+        const pid = mine(() => this.state.pathway?.id);
+        const seq = mine(() => this.state.pathway?.seq);
+        const runden = (n) => `${n} ${n === 1 ? 'Runde' : 'Runden'}`;
+        entries.splice(3, 0, {
+          text: 'Pfadgestalt', ui: 'skill', art: formFaceIcon(pid, 1 / 16, 'cbicon', seq), act: { type: 'form' }, disabled: !c.canForm(c.actor),
+          info: gestalt.active ? `noch ${runden(gestalt.left)}` : gestalt.used ? 'in diesem Kampf verbraucht' : gestalt.block ?? `1× je Kampf · ${runden(FORM_KAMPF_RUNDEN)}`,
+          desc: gestalt.active ? `Du kämpfst in deiner Pfadgestalt. Sie hält noch ${runden(gestalt.left)}, diese mitgezählt, dann fällt sie ab.`
+            : gestalt.used ? 'Die Pfadgestalt lässt sich nur einmal je Kampf annehmen.'
+              : `Nimm die Pfadgestalt an: 30 % mehr Schaden, 20 % weniger erlittener Schaden, Pfadfertigkeiten in ihrer Gestaltfassung. Sie hält ${runden(FORM_KAMPF_RUNDEN)}, diese mitgezählt, und geht nur einmal je Kampf. Kostet keine Aktion.`,
+        });
+      }
       // Seq-4-Prüfungen: Maske verschont, Faden knüpft den Schicksalsfaden
       if (c.canSpare?.()) entries.splice(3, 0, { text: 'Verschonen', ui: 'skill', info: 'Maske · Ende des Kampfes', act: { type: 'spare' }, desc: `${esc(c.enemy.name)} liegt unter 15 % Leben. Verschone ihn: Er wird an seinen Kräften zweifeln, und der Wächter tritt an.` });
       if (c.canMarkFate?.()) entries.splice(3, 0, { text: 'Schicksalsfaden', ui: 'skill', art: artIcon('s4fa_mark_welt', 0, 1 / 8, 'cbicon'), info: 'Faden · kostet die Aktion', act: { type: 'mark' }, desc: `Knüpfe einen Faden an ${esc(c.enemy.name)}. Fünf verschiedene Wesen aus fünf Gebieten, dann schlafen.` });

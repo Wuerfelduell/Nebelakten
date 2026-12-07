@@ -304,6 +304,9 @@ export function play(s, encId, P, seed, stats, { chain = true, pack = [], waffen
   const rng = seeded(seed);
   let id = encId;
   let rounds = 0;
+  // Pfadgestalt (Seb 2026-12-07): im Kampf einmal je Kampf, höchstens 4 Runden. Wer sie zu Beginn trägt, nimmt sie in jeder
+  // weiteren Phase (eigener Kampf) gleich wieder an, sobald das geht.
+  const gestalt = Object.fromEntries([1, 2].map((n) => [n, (n === 1 || !!s.hasP2?.()) && !!s.withPlayer(n, () => s.formActive?.(), { quiet: true })]));
   for (let phase = 0; phase < 3; phase++) {
     TAKT.seed = seed * 7 + phase;
     s.rng = seeded(seed * 13 + phase);
@@ -339,6 +342,7 @@ export function play(s, encId, P, seed, stats, { chain = true, pack = [], waffen
       for (const n of [1, 2]) {
         if (!c.fighters[n] || c.fighters[n].down || c.outcome) continue;
         c.actor = n;
+        if (gestalt[n] && c.canForm?.(n)) c.useForm();
         c.focusAim();
         const m = mems[n];
         const hp0 = c.enemy.hp;

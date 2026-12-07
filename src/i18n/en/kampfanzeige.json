@@ -125,5 +125,7 @@
  "K.o.!": "Knocked out!",
  "Alles pariert! Gegenschlag: {0} Schaden.": "Every blow parried! Riposte: {0} damage.",
  "Beide parieren alles! Doppelter Gegenschlag: {0} Schaden.": "You both parried every blow! Double riposte: {0} damage.",
- "Kalkstaub-Welle": "Chalk Dust Wave"
+ "Kalkstaub-Welle": "Chalk Dust Wave",
+ "Pfadgestalt: noch {0} Runden, diese mitgezählt, dann fällt sie ab. Nur einmal je Kampf.": "Path Form: {0} more rounds, this one included, then it falls away. Only once per combat.",
+ "Pfadgestalt: in diesem Kampf schon genutzt.": "Path Form: already used this combat."
 }

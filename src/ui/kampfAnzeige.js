@@ -140,6 +140,8 @@ export const STATUS_TIPS = {
   blutung: 'Blutung: {0} Schaden pro Runde, noch {1} Runden.',
   fokus: 'Fokus: die nächste Fertigkeit trifft eine Bewertungsstufe besser.',
   torf: 'Torf-Retter: fällst du, hält dich der Torf einmal mit 1 Leben.',
+  gestalt: 'Pfadgestalt: noch {0} Runden, diese mitgezählt, dann fällt sie ab. Nur einmal je Kampf.',
+  gestalt_weg: 'Pfadgestalt: in diesem Kampf schon genutzt.',
 };
 
 /** Erklärung mit Zahlen. */

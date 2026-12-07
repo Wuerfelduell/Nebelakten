@@ -25,6 +25,7 @@ import { CombatGruppe } from './CombatGruppe.js';
 import { CombatFertigkeit } from './CombatFertigkeit.js';
 import { CombatGegner } from './CombatGegner.js';
 import { CombatRunde } from './CombatRunde.js';
+import { CombatGestalt } from './CombatGestalt.js';
 import { mixin } from './mixin.js';
 // Kampfwerte liegen in kampfWerte.js; hier weiter exportiert, damit alle bisherigen Importe gleich bleiben.
 export {
@@ -167,6 +168,7 @@ export class Combat {
     this.capped = 0; // davon abgeprallt, für die Meldung der nächsten Aktion
     // Kampfprotokoll für den Balance-Abgleich (core/Kampfprotokoll.js): nur mit Ablage (im Spiel), nie in Übungen
     this.prot = state.kprotSink && !enc.practice && !enc.training ? new KampfRekorder(this) : null;
+    this.formStart(); // Pfadgestalt: einmal je Kampf, höchstens FORM_KAMPF_RUNDEN Runden (core/CombatGestalt.js)
   }
 
   /**
@@ -321,7 +323,7 @@ export class Combat {
   }
 }
 
-mixin(Combat, CombatGruppe, CombatFertigkeit, CombatGegner, CombatRunde);
+mixin(Combat, CombatGruppe, CombatFertigkeit, CombatGegner, CombatRunde, CombatGestalt);
 
 // Gegnerwerte: gehören dem gerade betroffenen Gegner (this.fi)
 for (const key of PER_FOE) {

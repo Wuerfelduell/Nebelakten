@@ -222,6 +222,9 @@ export const FORM_NERVES_PER_SEC = 1.5;
 export const FORM_UNRUHE = { 4: 1.5, 3: 0.7 };
 export const FORM_MAX_UNRUHE = 15;
 export const FORM_MIN_NERVES = 15;
+/** Seb 2026-12-07, allgemeine Regel: im Kampf nur einmal je Kampf und höchstens so viele Runden (core/CombatGestalt.js). */
+export const FORM_KAMPF_RUNDEN = 4;
+export const FORM_KAMPF_REGEL = `Im Kampf hält die Gestalt höchstens ${FORM_KAMPF_RUNDEN} Runden und lässt sich nur einmal je Kampf annehmen.`;
 /** Im Kampf (Seb 2026-11-17: Gestalt soll stark spürbar sein): gegen alles, was nicht vor ihr umfällt, kämpft man in der Gestalt härter. */
 export const FORM_KAMPF = [
   { key: 'dmg_mult', value: 1.3, text: 'Pfadgestalt: +30 % Schaden.' },
@@ -1272,7 +1275,7 @@ export const pathwayMethods = {
     this.emit('form', { active: true, player: this.acting ?? 1, form: form.id });
     this.emit('form_annehmen', { player: this.acting ?? 1, form: form.id });
     this.emit('changed');
-    const rules = `Menschen ohne Pfad und schwächere Wesen brechen zusammen, wenn sie dich sehen. Gegen alle anderen kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde${this.formUnruheRate() ? ` und ${String(this.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde, die kein Tee und kein Mittel senkt` : ''}. Pfadfertigkeiten mit eigener Gestaltfassung treffen in ihr mit festem Grundschaden statt über die Waffe.`;
+    const rules = `Menschen ohne Pfad und schwächere Wesen brechen zusammen, wenn sie dich sehen. Gegen alle anderen kämpfst du mit 30 % mehr Schaden und nimmst 20 % weniger. Die Gestalt kostet ${FORM_NERVES_PER_SEC} Nerven je Sekunde${this.formUnruheRate() ? ` und ${String(this.formUnruheRate()).replace('.', ',')} Unruhe je Sekunde, die kein Tee und kein Mittel senkt` : ''}. Pfadfertigkeiten mit eigener Gestaltfassung treffen in ihr mit festem Grundschaden statt über die Waffe. ${FORM_KAMPF_REGEL}`;
     return { ok: true, active: true, text: form.annehmen ? `${form.annehmen} ${form.name}${form.beschreibung ? `: ${form.beschreibung}` : '.'}\n\n${rules}` : `Du lässt los. Was unter deiner Haut gewartet hat, richtet sich auf: ${form.name}, die wahre Gestalt des ${pd.name.replace('Pfad', 'Pfads')}. ${rules}` };
   },
 
