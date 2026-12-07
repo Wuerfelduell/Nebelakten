@@ -19,7 +19,7 @@ export { MARATHON_AUSRUESTUNG, marathonAusruestung };
 export const MARATHON_KAPITEL = {
   1: { name: 'K1 Kettlegate', seq: [9, 7] },
   2: { name: 'K2 Wexmoor', seq: [7, 5] },
-  3: { name: 'K3 Dunscar', seq: [5, 5] },
+  3: { name: 'K3 Dunscar', seq: [5, 4] }, // Seq-4-Ritual geht in Dunscar (PR #521); Bot-Regel K3 bis Seq 4
   4: { name: 'K4 Himmelsstadt (Aufstieg) und Calderwick', seq: [4, 3] },
   5: { name: 'K5 Briarholt', seq: [3, 3] },
   6: { name: 'K6 Thron (Himmelsstadt)', seq: [3, 2] },
@@ -34,7 +34,7 @@ export const MARATHON_BOSSE = {
   wx_brandt_rein: { kapitel: 2, seq: 5 },
   wx_brandt_moor: { kapitel: 2, seq: 5 },
   wx_brandt_meister: { kapitel: 2, seq: 5 },
-  ds_starling: { kapitel: 3, seq: 5, ende: true },
+  ds_starling: { kapitel: 3, seq: 4, ende: true }, // Seb 07.12.: Starling am Endbahnhof beide auf Seq 4
   hs_starling: { kapitel: 4, seq: 4, frueh: true },
   k4s_wetherby: { kapitel: 4, seq: 3, ende: true },
   k5s_sammler: { kapitel: 5, seq: 3, ende: true },
