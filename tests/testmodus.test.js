@@ -155,5 +155,6 @@ test('Testmodus: Bosse zum Direktstart, Kapitelbosse oben, ohne Folgephasen und 
     assert.ok(!b.id.startsWith('hg_') && !/_phase\d/.test(b.id) && b.id !== 'starling_stern', b.id);
   }
   assert.ok(alle.some((b) => b.id === 'wx_brandt_rein' && b.map === 'wx_leuchtturm'));
+  assert.ok(alle.some((b) => b.id === 'leuchtfeuer' && b.name === 'K2: Das Leuchtfeuer' && b.map === 'wx_leuchtturm'), 'Leuchtfeuer steht bei den Kapitelbossen vor Brandt');
   assert.ok(alle.some((b) => b.id === 'ds_starling' && b.map === 'ds_endbahnhof'));
 });
