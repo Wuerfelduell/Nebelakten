@@ -20,6 +20,15 @@ function midgame() {
   return s;
 }
 
+/** Die Schmugglerkönigin gibt es erst nach Fall 4, da hat man einen Pfad (Seq 9). Seb 07.12.: 120 Leben statt 48, mit Schlagstock ohne Pfad nicht mehr zu schaffen. */
+function mitPfad(s = midgame()) {
+  s.pathway = { id: 'eisen', seq: 9, digestion: 0 };
+  s.updateMaxHp();
+  s.hp = s.maxHp;
+  s.addItem('tonikum', 4);
+  return s;
+}
+
 test('Alle elf Stadtgegner aus Paket L haben Werte, Beute und einen Platz in der Stadt', () => {
   const placed = new Set(CITY.flatMap((m) => (content.maps[m].roamers ?? []).map((r) => r.encounter)));
   for (const id of Object.keys(L_ENEMIES)) {
@@ -59,7 +68,7 @@ test('Balance: Geübte schaffen Stadtgegner mit dem Dienstschlagstock, Eliten un
   for (const [id, e] of Object.entries(content.encounters)) {
     if (!e.city || e.chapter === 3 || id.startsWith('wxk_') || id.startsWith('wxs_')) continue; // Wexmoor-Kopfgelder (DR): tests/seq4_dr.test.js // Dunscar (BD) prüft tests/k3_leben.test.js mit Kapitel-3-Ausrüstung
     const tough = e.elite || e.boss || id.startsWith('kopfgeld_');
-    const { result, combat } = fight(midgame(), id, { defend: tough ? EXPERT : SKILLED, healBelow: 15 });
+    const { result, combat } = fight(id === 'schmugglerkoenigin' ? mitPfad() : midgame(), id, { defend: tough ? EXPERT : SKILLED, healBelow: 15 });
     assert.equal(result.outcome, 'won', `${id}: verloren in Runde ${combat.round}`);
   }
 });
@@ -92,18 +101,19 @@ test('Kopfgeld-Brett: Steckbrief nehmen, Ziel stellen, Belohnung kassieren', () 
 });
 
 test('Schmugglerkönigin: Kopfgeld-Bossin, Fluchtweg vom verhörten Schmuggler macht sie verwundbar', () => {
-  const s = midgame();
+  const s = mitPfad();
   talk(s, 'kopfgeldbrett', ['Schmugglerkönigin', 'abnehmen']);
   assert.equal(s.quests.kopfgeld_koenigin, 'active');
   const queen = content.encounters.schmugglerkoenigin;
   assert.ok(queen.boss && !queen.fleeable);
   // Ohne Fluchtweg: keine Schwachstelle
-  assert.ok(!fight(midgame(), 'schmugglerkoenigin', { defend: EXPERT, healBelow: 15 }).combat.weak);
+  assert.ok(!fight(mitPfad(), 'schmugglerkoenigin', { defend: EXPERT, healBelow: 15 }).combat.weak);
   fight(s, 'kanalschmuggler', { defend: SKILLED, healBelow: 15 });
   const verhoer = content.maps.docks.interactables.find((i) => i.id === 'verhoer');
   assert.ok(s.meets(verhoer.visible_if), 'Der besiegte Schmuggler lässt sich verhören');
   talk(s, 'schmuggler_verhoer', ['Wo legt']);
   assert.ok(s.flags.has('koenigin_route'));
+  s.heal(s.maxHp); // vor dem Boss ausruhen
   const { combat, result } = fight(s, 'schmugglerkoenigin', { defend: EXPERT, healBelow: 15 });
   assert.ok(combat.weak);
   assert.equal(result.outcome, 'won');
