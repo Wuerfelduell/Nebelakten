@@ -27,6 +27,8 @@ const BILD = {
   dsBahnhof: { laden: 7 },
   cwTerrassen: { laden: 12 },
   cwStube: { laden: 11 },
+  hsThronsaal: { szene: 'hs_szene_thron_knarrt' },
+  hsThron: { szene: 'hs_szene_rezept' },
   cwZugfenster: { szene: 'cw_aufzug' },
   bhKutschenhof: { szene: 'bh_ankunft' },
   vmHafen: { laden: 16 },
@@ -82,6 +84,8 @@ function rivaleZeilen(lage, id) {
 /**
  * Die Szenen. `von`/`nach`: Städte (maps[].city), `wann(f)`: Kapitel-Flags, `shots(lage)`: Einstellungen.
  * Einstellung: { bild } (Standbild mit langsamer Fahrt) oder { welt, fahrzeug } (gezeichnete Fahrt; bild nur als Rückfall),
+ * Seb 07.12.: Moor, Kalkberge und Fähre zeigen ihr echtes Bild statt der gezeichneten Fahrt (fahrzeug bleibt für den Klang);
+ * Der Thron zeigt den Thronsaal (hs_szene_thron_knarrt). Der Sturz zeigt den Thron (hs_szene_rezept), die Frost-Fahrt ist vorerst raus; beide warten auf Codex IK (docs/art/codex_IK_zwischenszenen_reisen.md).
  * ort / zeit für die Einblendung oben, fx für Partikel, zeilen (wer, text).
  */
 export const ZWISCHENSZENEN = [
@@ -93,7 +97,7 @@ export const ZWISCHENSZENEN = [
         zeilen: [l.f('marlowe_trusts') ? npc('Marlowe', '„Steig ein, bevor Price es sich anders überlegt.“', true)
           : l.f('c9_wrong') ? du('Miriam Vey ist in Abwesenheit verurteilt worden, für etwas, das ein anderer getan hat. Das nehme ich mit, bis es bezahlt ist.')
             : npc('Schaffner', '„Einsteigen, bitte. Der Nachtzug wartet auf niemanden.“')] },
-      { welt: 'moor', fahrzeug: 'zug', bild: BILD.wxLichter, ort: 'Über das Moor', zeit: 'Nacht', fx: ['nebel'],
+      { fahrzeug: 'zug', bild: BILD.wxLichter, ort: 'Über das Moor', zeit: 'Nacht', fx: ['nebel'],
         zeilen: [
           l.f('k2_reise_torf') ? npc('Torfstecherin', '„Siehst du das Licht da draußen? Schau nicht zu lange hin.“')
             : l.f('k2_reise_briefe') ? du('L. Jemand, dem Starling Bericht erstattet. Jemand, der am Ende dieser Strecke wartet.')
@@ -117,7 +121,7 @@ export const ZWISCHENSZENEN = [
             : l.f('k2_end_meer') ? { bild: BILD.moorKahn, ort: 'Wexmoor, Verladestelle', zeit: 'Abend', fx: ['nebel'],
               zeilen: [npc('Kit', '„Wir halten den Fluchtweg warm. Und du bringst den Kerl mit.“', true), npc('Zunder', '„Und iss den Hering, bevor er kalt wird.“', true)] }
               : { bild: BILD.wxBahnhof, ort: 'Wexmoor, Güterbahnhof', zeit: 'Abend', fx: ['nebel', 'dampf'], zeilen: [du('Wexmoor bleibt im Nebel zurück.')] },
-      { welt: 'kalk', fahrzeug: 'zug', bild: BILD.dsNachtzug, ort: 'Durch die Kalkberge', zeit: 'Nacht', fx: ['staub'],
+      { fahrzeug: 'zug', bild: BILD.dsNachtzug, ort: 'Durch die Kalkberge', zeit: 'Nacht', fx: ['staub'],
         zeilen: [
           ...(rivaleZeilen(l, 'k2k3').length ? rivaleZeilen(l, 'k2k3') : [l.f('k3a_bergmann_gehoert') ? du('Der Bergmann schläft mit dem Gesicht zur Wand. Unter Dunscar schläft etwas, hat er gesagt.') : npc('Bergmann', '„Erste Fahrt nach Dunscar? Halt die Lampe nah am Körper. Da unten wird es früh dunkel.“')]),
           ...(l.koop ? [p2('„Weiß wie Knochen, diese Berge. Ich mag den Ort jetzt schon nicht.“')] : []),
@@ -132,7 +136,8 @@ export const ZWISCHENSZENEN = [
     id: 'sturz', von: ['himmel', 'dunscar'], nach: 'calderwick',
     wann: (f, von) => f('auf_verbrannt') && !f('kapitel4_done') && (von !== 'dunscar' || f('k3_ende_karte')),
     shots: (l) => [
-      { welt: 'himmel', fahrzeug: 'sturz', bild: BILD.cwTerrassen, ort: 'Die Himmelsstadt', fx: ['glut'],
+      // Seb 07.12.: statt der dünnen gezeichneten Himmelsfahrt der Thron mit dem gesprungenen Boden, bis Codex IK ein echtes Sturzbild liefert.
+      { bild: BILD.hsThron, ort: 'Die Himmelsstadt', fx: ['glut'],
         zeilen: [du('Zu leicht für diesen Ort. Der Boden lässt mich los.'), ...(l.koop ? [p2('„Halt dich fest! Nein … hier gibt es nichts zum Festhalten!“')] : [])] },
       { bild: BILD.cwTerrassen, ort: 'Calderwick', zeit: 'Nacht', fx: ['glut', 'staub'],
         zeilen: [du('Stein fängt mich auf. Über mir hängt kein Himmel, nur eine Narbe aus Licht.')] },
@@ -146,20 +151,20 @@ export const ZWISCHENSZENEN = [
         zeilen: [l.f('cwa_ida_fort') ? npc('Noel', '„Ich decke weiter zwei Teller. Such sie, wenn du zurückkommst.“', true)
           : l.f('k4s_ida') ? npc('Noel', '„Der große Topf ist für alle. Komm wieder, wenn du Hunger hast.“', true)
           : du('Calderwick bleibt oben zurück. Der Zug rollt nicht hinauf, sondern hinunter.')] },
-      { welt: 'frost', fahrzeug: 'fracht', bild: BILD.bhKutschenhof, ort: 'Die Linie nach unten', zeit: 'Nacht', fx: ['schnee', 'nebel'],
+      // Seb 07.12.: dünne gezeichnete Frost-Fahrt raus, bis Codex IK ein echtes Bild der Linie nach unten liefert.
+      { fahrzeug: 'fracht', bild: BILD.bhKutschenhof, ort: 'Briarholt, Kutschenhof', zeit: 'Morgen', fx: ['schnee', 'nebel'],
         zeilen: [
           ...(rivaleZeilen(l, 'k4k5').length ? rivaleZeilen(l, 'k4k5') : [du('Erst Nebel, dann Frost. Dann riecht die Luft nach Kräutersud.')]),
           ...(l.koop ? [p2('„Wenigstens sitzen wir auf den Kisten und nicht darin.“')] : []),
-        ] },
-      { bild: BILD.bhKutschenhof, ort: 'Briarholt, Kutschenhof', zeit: 'Morgen', fx: ['nebel'],
-        zeilen: [du('Ein Kurort, in dem Gefallene geheilt werden. Angeblich.')] },
+          du('Ein Kurort, in dem Gefallene geheilt werden. Angeblich.'),
+        ].slice(0, 3) },
     ],
   },
   {
     id: 'thron', von: 'himmel', nach: 'calderwick',
     wann: (f) => f('k6_thron') && f('kapitel6_done') && !f('kapitel7_done'),
     shots: (l) => [
-      { welt: 'himmel', fahrzeug: 'sinken', bild: BILD.cwStube, ort: 'Vor dem Thron des Alten', fx: ['licht'],
+      { bild: BILD.hsThronsaal, ort: 'Vor dem Thron des Alten', fx: ['licht'],
         zeilen: [du('Diesmal brenne ich nicht. Ich werde hinuntergeschickt.'), ...(l.koop ? [p2('„Er hat uns angesehen wie ein Werkstück, das noch nicht fertig ist.“')] : [])] },
       { bild: BILD.cwStube, ort: 'Calderwick', zeit: 'Nacht', fx: ['staub'],
         zeilen: [du('Drei Reste von Erzengeln. Einen trage ich schon. Ein zweiter Erzengel fiel vor vierzig Jahren und schlug nirgends auf. Die Spur endet an der Küste.')] },
@@ -174,7 +179,7 @@ export const ZWISCHENSZENEN = [
           : l.f('bha_end_verwahrt') ? du('Die versiegelten Bestände bleiben zurück. Ich trage nur die Abschrift.')
             : l.f('bha_end_schmerzlos') ? du('An der Küste klappert eine lose Scheibe ganz ohne Takt. Wie sehr mir dieses Geräusch gefehlt hat.')
               : du('Einzeln beschriftete Abschriften, kein allgemeines Heilversprechen. Briarholt bleibt hinter dem Zug zurück.')] },
-      { welt: 'kueste', fahrzeug: 'faehre', bild: BILD.dampfer, ort: 'Auf der Fähre', zeit: 'Abend', fx: ['gischt', 'nebel'],
+      { fahrzeug: 'faehre', bild: BILD.dampfer, ort: 'Auf der Fähre', zeit: 'Abend', fx: ['gischt', 'nebel'],
         zeilen: [
           ...(rivaleZeilen(l, 'k6k7').length ? rivaleZeilen(l, 'k6k7') : [npc('Matrose', '„Ab hier gibt es keine Rückfahrkarten. Nur Gezeiten.“')]),
           ...(l.koop ? [p2('„Zwei Plätze in der Bahn, eine Bank auf der Fähre. Rück ein Stück.“')] : []),
