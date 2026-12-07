@@ -103,3 +103,40 @@ test('Testmodus: jeder Trank jedes Pfads lässt sich trinken (auch Kessel 5 ohne
     });
   }
 });
+
+test('Testmodus: Ausrüstungs-Sets für ehrliche Kampftests, je Spieler, alte Ausrüstung weg', async () => {
+  const { TEST_SETS } = await import('../src/core/Testmodus.js');
+  for (const set of TEST_SETS) for (const id of [...set.waffen, ...set.kleidung, ...set.artefakte, ...Object.keys(set.dinge)]) assert.ok(content.items[id], `${set.id}: ${id}`);
+  const s = new GameState(content);
+  assert.match(s.testAusruesten('k1_typisch'), /Nur im Testmodus/);
+  s.startTestmodus();
+  s.pathway = { id: 'eisen', seq: 4, digestion: 100 };
+  s.addItem('k3h_faeustel');
+  s.testAusruesten('k3_ende');
+  s.testAusruesten('k1_typisch');
+  assert.equal(s.pathway.seq, 7);
+  assert.equal(s.weapon, 'zirkel_ritualdolch');
+  assert.equal(s.itemCount('k3h_faeustel'), 0, 'stärkere Waffe aus früherem Test weg');
+  assert.equal(s.itemCount('k3h_kupplungsring'), 0);
+  assert.ok(s.isWorn('mantel_leder') && s.isWorn('hut_helm'));
+  assert.deepEqual(s.activeArtifacts().sort(), ['augenbinde_odile', 'rahmenloser_spiegel', 'richterhammer']);
+  assert.equal(s.itemCount('tonikum'), 10);
+  assert.equal(s.hp, s.maxHp);
+  assert.ok(Object.keys(s.inventory).some((id) => content.items[id]?.kind === 'formula'), 'Formeln bleiben');
+  // Spieler 2 bekommt sein eigenes Set, Spieler 1 bleibt unberührt
+  assert.match(s.testAusruesten('k1_knapp', 2), /Spieler 2 spielt nicht mit/);
+  s.addP2();
+  s.p2.pathway = { id: 'laterne', seq: 9, digestion: 100 };
+  s.testAusruesten('k1_knapp', 2);
+  assert.equal(s.p2.pathway.seq, 7);
+  assert.equal(s.p2.weapon, 'schlagstock');
+  assert.equal(s.weapon, 'zirkel_ritualdolch');
+  s.testSequenz(6, 2);
+  assert.equal(s.p2.pathway.seq, 6);
+  assert.equal(s.pathway.seq, 7);
+  // ohne Pfad: Ausrüstung ja, Sequenz nicht
+  const t = new GameState(content);
+  t.startTestmodus();
+  assert.match(t.testAusruesten('k1_typisch'), /Noch kein Pfad/);
+  assert.equal(t.weapon, 'zirkel_ritualdolch');
+});

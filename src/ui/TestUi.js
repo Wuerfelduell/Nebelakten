@@ -1,7 +1,7 @@
 // i18n: ignorieren (nur für Seb, erscheint nirgends in der Oberfläche und wird nicht übersetzt)
 // Verborgener Testmodus: Nach „Neues Spiel“ Umschalt + Ä + Ö + Ü gleichzeitig → Kennwort.
 // Ist er an, öffnet dieselbe Tastenfolge die Testreise zu allen Karten.
-import { testCodeOk, testmodusOffen, watchUmlautCombo } from '../core/Testmodus.js';
+import { TEST_SETS, testCodeOk, testmodusOffen, watchUmlautCombo } from '../core/Testmodus.js';
 import { ZWISCHENSZENEN, zwischenszeneBauen } from '../data/zwischenszenen.js';
 import { BOSS_SZENEN } from '../data/bossSzenen.js';
 
@@ -46,12 +46,28 @@ function openTestReise(ui) {
     <div class="testreise">${maps.map((m) => `<button data-map="${esc(m.id)}" style="margin:1px">${esc(m.name)}</button>`).join('')}</div>`).join('');
   const zw = `<h4>Zwischenszenen ansehen</h4><div class="testreise">${ZWISCHENSZENEN.map((z) => `<button data-zw="${esc(z.id)}" style="margin:1px">${esc(z.id)}</button>`).join('')}</div>`;
   const bs = `<h4>Boss-Zwischenszenen ansehen</h4><div class="testreise">${Object.keys(BOSS_SZENEN).map((k) => `<button data-bs="${esc(k)}" style="margin:1px">${esc(k)}</button>`).join('')}</div>`;
-  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${zw}${bs}${groups}</div>
+  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${ausruestungHtml(ui)}${zw}${bs}${groups}</div>
     <div class="actions center"><button data-act="x">Schließen <span class="key">Esc</span></button></div></div>`);
   el.querySelectorAll('[data-map]').forEach((b) => { b.onclick = () => { ui.testRebuild = false; ui.close(); ui.scene?.travelTo?.(b.dataset.map, 'default'); }; });
   el.querySelectorAll('[data-bs]').forEach((b) => { b.onclick = () => { ui.close(); ui.bossSzene(b.dataset.bs, () => {}); }; });
   el.querySelectorAll('[data-zw]').forEach((b) => { b.onclick = () => { ui.close(); ui.zwischenszene(zwischenszeneBauen(ui.state, b.dataset.zw), () => {}); }; });
   el.querySelector('[data-act=x]').onclick = () => closeTestReise(ui);
+  const msg = el.querySelector('.test-ausr-msg');
+  el.querySelectorAll('[data-set]').forEach((b) => { b.onclick = () => { msg.textContent = ui.state.testAusruesten(b.dataset.set, Number(b.dataset.p)); }; });
+  el.querySelectorAll('[data-seq]').forEach((b) => { b.onclick = () => { msg.textContent = ui.state.testSequenz(Number(b.dataset.seq), Number(b.dataset.p)); }; });
+}
+
+/** Ausrüstungs-Sets und Sequenz für ehrliche Kampftests, je Spieler (Spieler 2 nur, wenn er mitspielt). */
+function ausruestungHtml(ui) {
+  const spieler = ui.state.hasP2?.() ? [1, 2] : [1];
+  const reihe = (p) => `<div class="testreise">${spieler.length > 1 ? `<b>Spieler ${p}:</b> ` : ''}${TEST_SETS.map((x) => `<button data-set="${esc(x.id)}" data-p="${p}" title="${esc(x.info)}" style="margin:1px">${esc(x.name)}</button>`).join('')}</div>
+    <div class="testreise"><span class="muted">Sequenz:</span> ${[9, 8, 7, 6, 5, 4].map((n) => `<button data-seq="${n}" data-p="${p}" style="margin:1px">${n}</button>`).join('')}</div>`;
+  const liste = TEST_SETS.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(x.info)}</li>`).join('');
+  return `<h4>Ausrüstung für Kampftests</h4>
+    <div class="muted" style="font-size:90%">Ein Set ersetzt Waffen, Kleidung, Artefakte und Verbrauchsgüter des Spielers, setzt die Sequenz (wenn schon ein Pfad gewählt ist) und füllt Leben und Nerven.</div>
+    ${spieler.map(reihe).join('')}
+    <div class="test-ausr-msg" style="min-height:1.2em;color:#e8d9a0"></div>
+    <details><summary class="muted">Was steckt in den Sets?</summary><ul style="font-size:90%;margin:2px 0 6px 16px">${liste}</ul></details>`;
 }
 
 /** Schließen; direkt nach dem Freischalten wird die Karte neu aufgebaut (Bosse, Gegner, Zirkel). */
