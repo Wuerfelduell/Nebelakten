@@ -1,0 +1,48 @@
+{
+  "batch": "IJ-1",
+  "image": "public/sprites/fx/kettlegate_tileanim.png",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "columns": 4,
+  "rows": [
+    {
+      "id": "kanal_0",
+      "row": 0,
+      "source": "public/sprites/tilesets/02_05_canal.png",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "kanal_1",
+      "row": 1,
+      "source": "public/sprites/tilesets/02_05_canal.png",
+      "crop": [
+        16,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "gaskanal",
+      "row": 2,
+      "source": "public/sprites/tilesets/C_09_gaskanaele.png",
+      "crop": [
+        192,
+        64,
+        16,
+        16
+      ],
+      "integrationBlocked": true,
+      "reason": "Original dark bottom border and structural vertical band prevent seamless tiling with fixed edges."
+    }
+  ],
+  "frameDurationMs": 260,
+  "preview": "docs/art/vergleich_IJ/wasser.png",
+  "gif": "docs/art/vergleich_IJ/wasser.gif",
+  "status": "gas row not approved for integration"
+}
