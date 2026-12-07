@@ -23,6 +23,9 @@ export const GRAD_TEXTE = {
   albtraum: 'Für Kenner: jeder Fehler kostet. Sehr enge Fenster, knappe Zutaten, die Stimmen werden schnell laut. Wer im Kampf fällt, verliert den Spielstand.',
 };
 
+/** Flag eines auf Albtraum begonnenen Spiels: der Grad lässt sich nicht mehr wechseln. */
+export const ALBTRAUM_FEST = 'albtraum_fest';
+
 export const normGrad = (g) => (GRADE.includes(g) ? g : GRAD_STANDARD);
 
 export const schwierigkeitMethods = {
@@ -30,6 +33,21 @@ export const schwierigkeitMethods = {
   grad() { return normGrad(this.schwierigkeit); },
   /** Faktor des aktuellen Grads, z. B. gradWert('hp'). */
   gradWert(key) { return GRAD_WERTE[this.grad()][key] ?? 1; },
+  /**
+   * Grade, die das Pausenmenü anbietet (Seb 07.12., wie der Ehrenmodus anderer Spiele): Albtraum gibt es nur beim neuen
+   * Spiel und er bleibt dann fest (Flag albtraum_fest). Alte Albtraum-Stände ohne Flag dürfen ihn noch verlassen, aber
+   * nicht zurück.
+   */
+  gradeImSpiel() {
+    if (this.grad() === 'albtraum' && this.flags?.has?.(ALBTRAUM_FEST)) return ['albtraum'];
+    return GRADE.filter((g) => g !== 'albtraum' || this.grad() === 'albtraum');
+  },
+  /** Pausenmenü: nächster erlaubter Grad in Richtung dir (±1). */
+  gradWeiter(dir = 1) {
+    const liste = this.gradeImSpiel();
+    const i = Math.max(0, liste.indexOf(this.grad()));
+    this.setGrad(liste[(i + (dir || 1) + liste.length) % liste.length]);
+  },
   setGrad(g) {
     const n = normGrad(g);
     if (n === this.grad()) return;

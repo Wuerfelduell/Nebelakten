@@ -129,3 +129,20 @@ test('Koop: beide Spieler bekommen Unruhe, mit Namen im Text', () => {
   assert.match(r.text, /Spieler 1: Die Stimmen/);
   assert.match(r.text, /Spieler 2: Die Stimmen/);
 });
+
+test('Wie ein Ehrenmodus: neues Albtraum-Spiel bleibt fest, sonst kein Weg zurück zu Albtraum', async () => {
+  const { ALBTRAUM_FEST } = await import('../src/core/Schwierigkeit.js');
+  const fest = hero();
+  fest.setGrad('albtraum');
+  fest.flags.add(ALBTRAUM_FEST);
+  assert.deepEqual(fest.gradeImSpiel(), ['albtraum']);
+  fest.gradWeiter(1); fest.gradWeiter(-1);
+  assert.equal(fest.grad(), 'albtraum');
+  const alt = hero(); // Albtraum-Stand von vor der Regel: darf noch weg
+  alt.setGrad('albtraum');
+  alt.gradWeiter(1);
+  assert.notEqual(alt.grad(), 'albtraum');
+  for (let i = 0; i < 6; i++) { alt.gradWeiter(1); assert.notEqual(alt.grad(), 'albtraum'); }
+  const normal = hero();
+  assert.deepEqual(normal.gradeImSpiel(), ['leicht', 'normal', 'schwer']);
+});

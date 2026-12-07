@@ -5,6 +5,7 @@ import './style.css';
 import { bildFaktor } from './core/Bildgroesse.js';
 import { content } from './data/index.js';
 import { GameState, SAVE_REV } from './core/GameState.js';
+import { ALBTRAUM_FEST } from './core/Schwierigkeit.js';
 import { WorldScene, WorldScene2, VIEW_W, VIEW_H } from './world/WorldScene.js';
 import { Ui } from './ui/Ui.js';
 import { CombatScene, CombatScene2 } from './world/CombatScene.js';
@@ -283,7 +284,7 @@ const ui = new Ui(uiRoot, state, {
     clearSave();
     state.reset();
     state.setGrad(schwierigkeit); // Schwierigkeitsgrad aus dem Hauptmenü (core/Schwierigkeit.js)
-    if (state.grad() === 'albtraum') state.flags.add('albtraum_endgueltig_info'); // die Regel stand schon bei der Gradwahl
+    if (state.grad() === 'albtraum') { state.flags.add('albtraum_endgueltig_info'); state.flags.add(ALBTRAUM_FEST); } // die Regel stand schon bei der Gradwahl; Albtraum bleibt fest
     const { schnell, trainingAus } = teststartAusUrl(state, location);
     if (koop && !state.hasP2()) state.addP2(); // Hauptmenü „Zu zweit spielen“
     ui.showLoadingSave?.({ neu: true });
@@ -313,7 +314,7 @@ const ui = new Ui(uiRoot, state, {
     // Albtraum-Stände von vor dem 07.12.: einmal sagen, dass eine Niederlage den Stand jetzt löscht
     if (state.grad() === 'albtraum' && !state.flags.has('albtraum_endgueltig_info') && !ui.netGuest) {
       state.flags.add('albtraum_endgueltig_info');
-      setTimeout(() => { if (!ui.modal) ui.showMessage('Albtraum ist jetzt endgültig', 'Auf Albtraum löscht ab jetzt jede Niederlage im Kampf diesen Spielstand, samt Sicherung und Autospeicherständen. Übungen, Holts Training, Prüfungskämpfe von Ritualen und Festnahmen zählen nicht. Wer das nicht will, stellt im Pausenmenü unter Optionen einen anderen Grad ein.'); else ui.toast?.('Albtraum: Eine Niederlage im Kampf löscht jetzt den Spielstand.', 'warn'); }, 4000);
+      setTimeout(() => { if (!ui.modal) ui.showMessage('Albtraum ist jetzt endgültig', 'Auf Albtraum löscht ab jetzt jede Niederlage im Kampf diesen Spielstand, samt Sicherung und Autospeicherständen. Übungen, Holts Training, Prüfungskämpfe von Ritualen und Festnahmen zählen nicht. Wer das nicht will, stellt jetzt im Pausenmenü unter Optionen einen anderen Grad ein; zurück zu Albtraum geht es danach nicht mehr.'); else ui.toast?.('Albtraum: Eine Niederlage im Kampf löscht jetzt den Spielstand.', 'warn'); }, 4000);
     }
     ui.showLoadingSave?.(); // Ladebild mit Kapitel, Tipps und Zitaten, bis die Welt steht
     started = true;
