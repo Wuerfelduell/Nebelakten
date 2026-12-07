@@ -70,7 +70,6 @@ export const MUSIK = [
   ["treffen", "Hinter geschlossenen Türen", "kettlegate"],
   ["kampf_okkult", "Die fremde Hand", "kettlegate"],
   ["boss", "Kettlegates Schuld", "kettlegate"],
-  ["nebelseite", "Die Nebelseite", "kettlegate"],
   ["nebelnacht", "Nebelnacht", "kettlegate"],
   ["fest_laternennacht", "Lichter auf dem Kanal", "feste"],
   ["fest_salzsegen", "Die Bojen gehen voran", "feste"],

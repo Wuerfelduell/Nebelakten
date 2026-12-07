@@ -16,7 +16,7 @@ test('Jeder Schritt jedes startbaren Auftrags ist erreichbar', () => {
 });
 
 test('Jeder Ort ist erreichbar (die Zelle in Wexmoor nur über eine Festnahme)', () => {
-  assert.deepEqual(Object.keys(content.maps).filter((m) => !a.R.map.has(m) && m !== 'wx_zelle' && m !== 'hs_himmelsstadt'), []); // erste Himmelsstadt nur noch für alte Stände (Seb 2026-11-26)
+  assert.deepEqual(Object.keys(content.maps).filter((m) => !a.R.map.has(m) && m !== 'wx_zelle' && m !== 'hs_himmelsstadt' && !content.maps[m].nur_alte_staende), []); // erste Himmelsstadt nur noch für alte Stände (Seb 2026-11-26), Nebelseite ebenso (Dünne Stellen weg, Seb 07.12.)
 });
 
 test('Pfiffs Paket in Calderwick kommt auch nach dem neuen Kapitel-3-Ende (Sturz) an', () => {

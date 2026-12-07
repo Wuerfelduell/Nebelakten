@@ -87,7 +87,7 @@ Umfang laut `src/data` (alle Pakete zusammengesetzt, gezählt am 01.12. über `t
 | Träume (Vorahnungen, Rückblicke, Visionen) | ✅ | |
 | Händler, Pfandleiher, Nachtmarkt, Fahrende Auktion | ✅ | |
 | Geheime Zirkeltreffen mit Auktionen (alle Städte) | ✅ | |
-| Eigenes Haus und Lager, Tragkraft, Tiergefährten, Nebelseite, Sekten, Feste | ✅ | |
+| Eigenes Haus und Lager, Tragkraft, Tiergefährten, Sekten, Feste | ✅ | |
 | Nebenaufgaben in allen sieben Städten | ✅ | |
 | Bestiarium als Wegweiser, 67 Erfolge in 6 Gruppen | ✅ | In der Desktop-Fassung an Steam angebunden (Liste `desktop/steam-erfolge.json` wird aus `ERFOLGE` erzeugt). Symbole und Einträge müssen in Steamworks noch angelegt werden. |
 | Launische Artefakte, Ausrüstungs-Sets, Vergleich grün/rot | ✅ | |

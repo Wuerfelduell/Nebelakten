@@ -1,11 +1,18 @@
 // Codex DH: Die Nebelseite (Seb, 2026-11-12: „alle restlichen Codex-Sachen einbauen“).
 // Neun Spiegelkarten (Kettlegate, Wexmoor, Dunscar je drei); Calderwick/Briarholt/Varrowmouth bleiben draußen.
 // Übergang: verborgene Stelle auf der Originalkarte (nur in der Geistsicht zu sehen), nachts und ab Sequenz 5.
+// Seit 07.12. abgeschaltet (NS_UEBERGAENGE_AKTIV): keine Dünnen Stellen mehr auf den Stadtkarten.
 // Drüben: Kopie der Originalkarte ohne Figuren und Türen, dichter Nebel, ein stilles Wesen mit Fragen (3 je Spieltag
 // vereinfacht zu: alle Fragen frei), zwei einmalige Funde, ein Wesen als Gegner. Alle 20 s +1 Unruhe (core/Nebelseite.js).
 // Zurück nur am selben Übergang.
 export const NS_FILES = ['karten', 'stilles_wesen', 'wesen', 'uebergaenge', 'gerede', 'lesestuecke', 'zeitung'];
 export const NS_STAEDTE = ['kettlegate', 'wexmoor', 'dunscar'];
+/**
+ * Seb 07.12.: Die „Dünnen Stellen“ (EN „Thin spot“) kommen überall weg. Ohne sie ist die Nebelseite nicht mehr
+ * erreichbar. Die Spiegelkarten bleiben gebaut (samt Rückweg und Ankunftspunkt auf der Originalkarte), damit ein alter
+ * Spielstand, der drüben gespeichert wurde, noch lädt und zurück nach diesseits kommt. Auf `true`, um sie zurückzuholen.
+ */
+export const NS_UEBERGAENGE_AKTIV = false;
 /** Gegnerstärke: Sequenz 5 erwartet (Leben/Schaden der Vorlage sind Kapitel-1-Werte). */
 const STAERKE = { kettlegate: [5, 2.5], wexmoor: [7, 3], dunscar: [14, 5] };
 const WALK = /[.,=wgpcsP]/;
@@ -69,6 +76,13 @@ export function applyNebelseite(content) {
       ambient: { night: 0.82, fog: 0.5 }, spawns: { default: tor }, npcs: [], interactables: [], decor: [], roamers: [] };
     const used = new Set([`${tor}`]);
     m.interactables.push({ id: `${k.id}_rueckweg`, kind: 'door', tile: tor, to: orig.id, spawn: back, prompt: 'Durch den Übergang zurück nach diesseits', marker: true, reach: 22, label: 'Rückweg' });
+    if (!NS_UEBERGAENGE_AKTIV) {
+      // Nur noch für alte Spielstände: leere Karte mit Rückweg, kein Wesen, keine Funde, keine Gegner (sonst tauchen sie im Wegweiser auf).
+      m.nur_alte_staende = true;
+      content.maps[k.id] = m;
+      content.maps[orig.id] = { ...orig, spawns: { ...orig.spawns, [back]: tor } };
+      continue;
+    }
     const still = ns.still.find((s) => s.map === k.id);
     if (still) { const t = naechste(m, [tor[0] + 2, tor[1] - 2], used); if (t) m.npcs.push({ id: still.id, tile: t }); }
     const fund = naechste(m, k.geometry?.find_location?.tile ?? [tor[0] + 6, tor[1]], used) ?? naechste(m, [tor[0] + 5, tor[1]], used);
