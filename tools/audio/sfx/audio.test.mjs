@@ -181,3 +181,21 @@ test('old settings keep the layer default; new settings clamp and persist it', (
   assert.equal(JSON.parse(globalThis.saved).schichten, 1);
   f.audio.destroy();
 });
+
+// Phaser 3.90: sound.volume liest gain.value, das nach setVolume erst im nächsten Audio-Takt stimmt; play(config) übernimmt config.volume.
+class PhaserSound extends Sound {
+  constructor(key) { super(key); this.node = 1; }
+  get volume() { return this.node ?? 1; }
+  set volume(v) { /* geplant, gain.value bleibt bis zum nächsten Takt alt */ }
+  play(...args) { this.calls.push(args); const c = args.find((a) => a && typeof a === 'object'); if (c && 'volume' in c) this.node = c.volume; return true; }
+}
+test('new sounds start at the mixed level even though Phaser reports a stale volume (Regler 0 = stumm)', async () => {
+  const f = fixture({ storage: '{"master":0,"musik":0.65,"effekte":0.8}' });
+  f.manager.add = (key) => { const s = new PhaserSound(key); f.manager.created.push(s); return s; };
+  f.register('sfx', { innen_ruhe: { volume: .08 }, ui_klick: { volume: .5 } }); await f.audio.unlock();
+  assert.equal(f.audio.loop('innen_ruhe').volume, 0);
+  assert.equal(f.audio.play('ui_klick').volume, 0);
+  f.audio.setVolumes({ master: 1, effekte: .5 });
+  assert.equal(f.audio.play('ui_klick').calls[0][0].volume, .25);
+  f.audio.destroy();
+});
