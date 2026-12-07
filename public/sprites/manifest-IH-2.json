@@ -1,0 +1,96 @@
+{
+  "batch": "IH-2",
+  "frameWidth": 16,
+  "frameHeight": 32,
+  "fps": 5,
+  "figuren": [
+    {
+      "id": "greta",
+      "datei": "public/sprites/characters/greta_extra.png",
+      "vorlage": "public/sprites/characters/12_greta_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Hebt einen kleinen Strauß und bietet ihn an.",
+      "vorlage_frame1_sha256": "7480b0dcf02548a8a87a40a8115e951ed302501697d0ee8afd52b86924b4d011"
+    },
+    {
+      "id": "price",
+      "datei": "public/sprites/characters/price_extra.png",
+      "vorlage": "public/sprites/characters/12_constable_price_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Klopft den Schlagstock in die flache Hand.",
+      "vorlage_frame1_sha256": "fea66535199b845512da6003e6796fc8e3d488d886d7b0a32d7a01ed4477429e"
+    },
+    {
+      "id": "kit",
+      "datei": "public/sprites/characters/kit_extra.png",
+      "vorlage": "public/sprites/characters/12_kit_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Schnippt eine Münze hoch und fängt sie.",
+      "vorlage_frame1_sha256": "d245192568083658ec9ebf1393e5c90cc477f4ebaeddc6c7fb773d571d1264e8"
+    },
+    {
+      "id": "pip",
+      "datei": "public/sprites/characters/pip_extra.png",
+      "vorlage": "public/sprites/characters/C_pip_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Hält eine Zeitung hoch und ruft aus.",
+      "vorlage_frame1_sha256": "d1b8213a7e6c6b1d3d3399d650eb6e97a8775e79295f0cbbafd80d552f81f604"
+    },
+    {
+      "id": "halloway",
+      "datei": "public/sprites/characters/halloway_extra.png",
+      "vorlage": "public/sprites/characters/12_mr_halloway_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Hält einen Ring vors Auge und prüft ihn.",
+      "vorlage_frame1_sha256": "35b69f76b66a11a9d14625e7ea277979042eb93230ab9408f944c2334db60c7e"
+    },
+    {
+      "id": "wick",
+      "datei": "public/sprites/characters/wick_extra.png",
+      "vorlage": "public/sprites/characters/C_wick_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Stützt sich auf die Stange und gähnt.",
+      "vorlage_frame1_sha256": "f5842314280dad7b7a46ce1ec159a967f4b0ab11049b93ce53c034f1287c9324"
+    },
+    {
+      "id": "ned",
+      "datei": "public/sprites/characters/ned_extra.png",
+      "vorlage": "public/sprites/characters/C_ned_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Tastet mit dem Stock vor sich und hält den Becher hin.",
+      "vorlage_frame1_sha256": "bf3ea8c6d0063666c76f58a28f1544de0d871fd59ccb651f314bb25a78b53289"
+    },
+    {
+      "id": "quill",
+      "datei": "public/sprites/characters/quill_extra.png",
+      "vorlage": "public/sprites/characters/C_quill_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Poliert eine kleine Messingfigur mit dem Ärmel.",
+      "vorlage_frame1_sha256": "ab1d9d23a165bff70326691fb411436bb753541dbadd863791fd2de70e76380f"
+    },
+    {
+      "id": "ambrose",
+      "datei": "public/sprites/characters/ambrose_extra.png",
+      "vorlage": "public/sprites/characters/C_ambrose_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Faltet die Hände, senkt den Kopf und nickt.",
+      "vorlage_frame1_sha256": "e5525aced565055b8590d20c2e18ebd02e2d341527116ddfa4ec64fc1f8b1ede"
+    },
+    {
+      "id": "grimes",
+      "datei": "public/sprites/characters/grimes_extra.png",
+      "vorlage": "public/sprites/characters/C_grimes_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Notiert etwas in ein Büchlein.",
+      "vorlage_frame1_sha256": "5fa388c34a2138b6cc349d397757ae04613e5f7ab3caf443a52ea2bc3c961e90"
+    },
+    {
+      "id": "tobias",
+      "datei": "public/sprites/characters/tobias_extra.png",
+      "vorlage": "public/sprites/characters/C_tobias_walk.png",
+      "bilderzahl": 4,
+      "handlung": "Streckt sich und reibt sich den Rücken.",
+      "vorlage_frame1_sha256": "1d9fb19c595e05f57c8acdcf94f420b49c51ab055ef72f81c73740b9f6aab4a5"
+    }
+  ]
+}
