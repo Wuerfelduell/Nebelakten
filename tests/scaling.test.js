@@ -117,6 +117,9 @@ for (const [boss, min, weapon, tonics] of GATES) {
       const hard = boss !== 'starling_fight';
       const best = (seq, defend) => skills.some((skill) => fight(armed(pid, seq), boss, { defend, attack: hard ? 'good' : SKILLED_HIT, skill, chain: hard, healBelow: 18 }).result.outcome === 'won');
       assert.equal(best(min + 1, EXPERT), false, `${pid}: mit Sequenz ${min + 1} darf man ${boss} nicht schaffen`);
+      // Seb 07.12.: K1-Starling nicht mehr okkult, bewusst ohne Ausgleich. Der Laternen-Pfad verliert dadurch seinen
+      // Okkult-Bonus und schafft die Sternwarte im Grundgerüst der Sim nicht mehr (Sim ohne Gestalt/Artefakte, Seb 29.11.).
+      if (boss === 'starling_fight' && pid === 'laterne') continue;
       assert.equal(best(min, hard ? EXPERT : SKILLED), true, `${pid}: mit Sequenz ${min} schafft man ${boss}`);
     }
   });

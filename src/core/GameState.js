@@ -56,7 +56,7 @@ import { kartennotizenMethods } from './Kartennotizen.js';
 import { statistikMethods } from './Statistik.js';
 import { chiffreMethods } from './Chiffre.js';
 import { starlingBogenMethods } from './StarlingBogen.js';
-import { CALDERWICK_WELT_FLAGS, ALTE_AKTE_FLAGS, SUCHE_FLAG, SPUR_ALT, SUCHE_QUEST, SUCHE_EFFECTS, SUCHE_TEXT, K3_ENDE_FLAG, K3_ENDE_GESEHEN, K3_ZETTEL_GELESEN, STURZ_ZIEL, k3EndeKarte } from '../data/aufstieg.js';
+import { CALDERWICK_WELT_FLAGS, ALTE_AKTE_FLAGS, SUCHE_FLAG, SPUR_ALT, SUCHE_QUEST, SPUREN_MELDUNG, SPUREN_MELDUNG_FLAG, SUCHE_EFFECTS, SUCHE_TEXT, K3_ENDE_FLAG, K3_ENDE_GESEHEN, K3_ZETTEL_GELESEN, STURZ_ZIEL, k3EndeKarte } from '../data/aufstieg.js';
 
 /** Kurze Rückfrage, wenn man im selben Gespräch ins Menü einer Person zurückkehrt (statt die Begrüßung zu wiederholen). */
 export const NOCH_ETWAS = ['„Noch etwas?“', '„Was willst du noch wissen?“', '„Sonst noch was?“', '„Frag ruhig weiter.“', '„Und weiter?“'];
@@ -553,6 +553,7 @@ export class GameState {
     if (e.arrest && this.policeRules()) { const r = this.arrest(e.arrest === true ? {} : e.arrest); this.pendingTravel = { map: r.map, spawn: r.spawn }; }
     if (e.sets_flags || e.ending) this.checkPapers(); // Paket AD: neue Zeitungsausgabe?
     this.questsAusSchritten();
+    this.starlingSpurenMeldung();
     if (gained.length || e.sets_flags || e.start_quests || e.complete_quests || e.honor || e.gives_items || e.takes_items || e.gives_money || e.takes_money || e.daily) this.emit('changed');
     return gained;
   }
@@ -570,6 +571,15 @@ export class GameState {
         if (q?.ende_bei_schritten && q.steps?.length && q.steps.every((x) => this.meets(x.done))) this.finishQuest(id, 'done');
       }
     } finally { this.schrittPruefung = false; }
+  }
+
+  /** Seb 07.12. (Entscheidung 4): Die dritte Spur meldet den Bahnsteig, einmal je Spielstand. */
+  starlingSpurenMeldung() {
+    if (this.quests[SUCHE_QUEST] !== 'active' || this.flags.has(SPUREN_MELDUNG_FLAG) || this.flags.has('auf_starling_gesehen')) return;
+    const schritt = this.quest(SUCHE_QUEST)?.steps?.[0];
+    if (!schritt || !this.meets(schritt.done)) return;
+    this.flags.add(SPUREN_MELDUNG_FLAG);
+    this.emit('notice', SPUREN_MELDUNG);
   }
 
   // --- Aufträge ---------------------------------------------------------------------
@@ -631,7 +641,7 @@ export class GameState {
     if (neu.length) this.applyEffects({ sets_flags: neu });
     // Seb 02.12.2026: Seit dem EA-Ende nach Kapitel 3 beginnt Kapitel 4 erst an der Aufschlagstelle (Marke k3_ende_karte); alte Stände bekommen den Auftrag wie bisher
     if (this.quest('k4_aufstieg') && this.quests.k4_aufstieg === undefined && !this.flags.has('kapitel4_done')
-      && (!this.flags.has(K3_ENDE_FLAG) || this.flags.has('auf_cw_aufgewacht'))) this.startQuest('k4_aufstieg');
+      && (!this.flags.has(K3_ENDE_FLAG) || this.flags.has(K3_ENDE_GESEHEN) || this.flags.has('auf_cw_aufgewacht'))) this.startQuest('k4_aufstieg');
     // Kapitel 6 (data/zweiterAufstieg.js): alte Stände, die die Leitung in Briarholt schon abgedreht haben, bekommen den zweiten Aufstieg
     if (this.flags.has('k5s_leitung_kalt') && this.quest('k6_aufstieg2') && this.quests.k6_aufstieg2 === undefined) this.startQuest('k6_aufstieg2');
   }
@@ -658,7 +668,11 @@ export class GameState {
   kapitelendeZettelGelesen() { this.flags.add(K3_ZETTEL_GELESEN); }
 
   /** Die Kapitelende-Karte wurde weggeklickt: erst jetzt gilt sie als gesehen. */
-  kapitelendeGesehen() { this.flags.add(K3_ZETTEL_GELESEN); this.flags.add(K3_ENDE_GESEHEN); }
+  kapitelendeGesehen() {
+    this.flags.add(K3_ZETTEL_GELESEN); this.flags.add(K3_ENDE_GESEHEN);
+    // Seb 07.12. (Entscheidung 11): Kapitel 4 beginnt beim Wegklicken, der erste Schritt zeigt auf die Aufschlagstelle
+    if (this.quest('k4_aufstieg') && this.quests.k4_aufstieg === undefined && !this.flags.has('kapitel4_done')) this.startQuest('k4_aufstieg');
+  }
 
   /** Gestürzt, aber noch in Dunscar (Spiel zwischen Kampf und Sturz beendet und neu geladen): Ziel des Sturzes, sonst null. */
   sturzOffen() {
@@ -689,6 +703,7 @@ export class GameState {
       if (money) this.addMoney(money, { loot: true, reason: q.title });
       this.act('quest');
       if (q.kind !== 'main') this.act('side_quest');
+      this.act(q.kind === 'main' ? 'fall_main' : 'fall_side'); // Seb 07.12.: fest auf Seq 5 und 4
     }
     return true;
   }

@@ -279,7 +279,7 @@ test('Verdauung ab Sequenz 6: jede Stufe zehnmal so langsam wie die davor', () =
   g.withPlayer(2, () => { g.pathway = { id: 'eisen', seq: 5, digestion: 0 }; });
   g.act('combat_win');
   assert.ok(g.pathway.digestion > 0 && Math.abs(g.pathway.digestion - g.withPlayer(2, () => g.pathway.digestion)) < 1e-12, 'Sequenz 5: beide gleich schnell');
-  assert.equal(fmtDigest(0.014), '0.014');
+  assert.equal(fmtDigest(0.014), '0,014');
   assert.equal(fmtDigest(14), '14');
 });
 

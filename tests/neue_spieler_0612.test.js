@@ -58,8 +58,8 @@ test('Marlowe sagt beim Sequenz-Schritt, woran es hängt (Verdauung), ohne Ort u
   assert.ok(!zeilen.some((z) => /Im Moment liegt nichts an/.test(z)));
   assert.match(advice(k3(6, 100), 'marlowe')[0], /Dein Trank ist verdaut/);
   // Seq 5: Verdauung mit Nachkommastellen, nie „100“ vor dem Ziel
-  assert.match(advice(k3(5, 0.35), 'marlowe')[0], /bei 0\.35 von 100 %/);
-  assert.match(advice(k3(5, 99.99), 'marlowe')[0], /bei 99\.9 von 100 %/);
+  assert.match(advice(k3(5, 0.35), 'marlowe')[0], /bei 0,35 von 100 %/);
+  assert.match(advice(k3(5, 99.99), 'marlowe')[0], /bei 99,9 von 100 %/);
 });
 
 test('Englisch: neue Zeilen sind übersetzt', () => {

@@ -15,7 +15,7 @@ import { applyPfadHandel } from './pfadHandel.js';
 import { applySeq5 } from './seq5.js';
 import { applySeq4 } from './seq4.js';
 import { applySeqHoch, addRitualformeln } from './seqHoch.js';
-import { applyPendelzugPlatz, applyAufstieg, gateStarlingHinweise } from './aufstieg.js';
+import { applyPendelzugPlatz, applyAufstieg, gateStarlingHinweise, applyK4Bleibe } from './aufstieg.js';
 import { applyCalderwickStory } from './calderwickStory.js';
 import { applyCalderwickAkte } from './calderwickAkte.js';
 import { applyBriarholtStory } from './briarholtStory.js';
@@ -253,6 +253,7 @@ export function buildContent({ campaign, quests, cases, maps, dialogues, items =
   applyVmFinale(content); // Seb 2026-12-02: Kapitel-7-Finale (Ismay als verteilter Erzengel, drei Tage, Duell, neue Enden)
   applyIsmayHinweise(content); // Story-Umbau K7 Teil 2: Spuren auf Ismay in Akt I–IV, Harrow kämpft nicht selbst
   applyStarlingBogen(content); // Seb 2026-11-30: Starling immer eine Stufe voraus (Dunscar-Kampf, Fahrschein am Thron, Beute)
+  applyK4Bleibe(content); // Seb 07.12.: Klammers Werkstatt als erster K4-Schritt
   gateStarlingHinweise(content); // Seb 2026-11-18: Starling-Gerüchte erst im Fall „Finde Starling“ (ganz zuletzt)
   applySkriptSheets(content); // Skript-Grafik Runde 9: eigene Kampfblätter statt geliehener
   applyKampfEigen(content); // zehn eigene Kampffiguren für Gegner, die das Bild eines anderen Gegners trugen (zuletzt)

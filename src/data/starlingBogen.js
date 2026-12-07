@@ -97,15 +97,18 @@ const dsKampfIntro = (nacht) => `${dsIntro(nacht)}\n\n„Fangen wir klein an. So
 
 // Der Sieger fährt Starling nach (auf_zug_nach_oben): Gespräch im Waggon, Thron, Sturz. Starling weiß nicht, dass du seinen Fahrschein hast
 // (Kapitel 6: „Du hast ihn aufgehoben?“), und sein eigener Fall bleibt Kapitel 4 vorbehalten (Ruth Malliver liest den Eintrag vor).
-export const DS_ZUG_TEXT = [
+const DS_ZUG_TEILE = [
   'Du steigst ein. Die Türen schließen sich ohne Laut, und der Boden unter dem Zug kippt weg. Kein Rattern, kein Pfiff, nur ein langes Steigen durch Rauch, dann durch Wolken, dann durch etwas, das heller ist als jedes Licht, das du kennst.',
   'Starling sitzt einen Waggon weiter, den Mantel bis zum Kragen geschlossen. Er steht nicht auf, als du die Tür aufschiebst. „Setz dich“, sagt er. „Hier oben schlägt man sich nicht. Hier wird gewogen.“ Zum ersten Mal sieht er müde aus.',
   '„Bis hierher durfte ich dich nicht töten, und du solltest wachsen“, sagt er. „Er will dich sehen. Als Halbgott, nicht vorher. Warum, hat er mir nie gesagt.“ Er betrachtet seine Hände, als fehle eine. „Dass du mir dabei die Gestalt zerbrichst, stand in keinem Fahrplan.“',
   'Der Zug hält, wo nichts ist außer Licht und einem Thron, auf dem niemand sitzt und der trotzdem voll ist. Starling steigt mit dir aus und bleibt neben dir stehen, nicht vor dir. „Mich zu schlagen macht dich nicht schwer“, sagt er leise. „Hier wiegt man, was man geerntet hat. Du hast nur gewonnen. Das ist nicht dasselbe.“',
   'Dann trifft dich das Licht. Es frisst dich nicht, es wiegt dich, und du bist zu leicht. Starling sieht zu, die Hände in den Manteltaschen, und sieht nicht weg. „Ich kenne den Weg nach unten“, sagt er noch. „Besser, als du denkst. Steh schneller wieder auf als die anderen.“',
-  'Du fällst, durch Wolken, durch Rauch, durch die Nacht, bis Stein dich auffängt. In deiner Tasche steckt sein Fahrschein. Er hat nicht gemerkt, dass er fehlt.',
-  'Du liegst in Calderwick, und über dir hängt eine Narbe aus Licht, wo du durchgebrochen bist. Hinauf kommst du erst wieder, wenn du schwer genug bist.',
-].join('\n\n');
+  // Seb 07.12. (Entscheidung 13): Der Fall selbst gehört der Zwischenszene, der Text endet beim Licht. Der Fahrschein bleibt.
+  'In deiner Tasche steckt sein Fahrschein. Er hat nicht gemerkt, dass er fehlt.',
+];
+export const DS_ZUG_TEXT = DS_ZUG_TEILE.join('\n\n');
+/** Seb 07.12. (Entscheidung 14): zu zweit steigt ihr beide ein. */
+export const DS_ZUG_TEXT_KOOP = [DS_ZUG_TEILE[0], 'Dein Mitspieler steigt direkt hinter dir ein. Die Tür schließt sich erst, als ihr beide drin seid, als hätte der Zug gezählt.', ...DS_ZUG_TEILE.slice(1)].join('\n\n');
 
 function dsStarling() {
   return {
@@ -147,7 +150,9 @@ function dsGestalt() {
     on_win: { sets_flags: [K3_SIEG], honor: 20, honor_reason: 'Einen Heiligen geschlagen', starling_beute: 'k3' },
     on_lose: { ...STURZ_ENDE_EFFECTS, sets_flags: [...STURZ_ENDE_EFFECTS.sets_flags, 'starling_k3_niederlage'] },
     lose_to: STURZ_ZIEL, lose_money: 0,
-    lose_text: 'Du liegst auf dem Bahnsteig, und Starling hebt dich auf, als wögest du nichts. Für ihn wiegst du nichts.\n\n„Du bist gewachsen“, sagt er. „Ich auch. Komm, ich zeig dir, wofür wir wachsen.“ Leiser, mehr zu sich selbst: „Er will dich sehen. Als Halbgott, nicht vorher. Bis hierher durfte ich dich nicht töten, und du solltest wachsen. Warum, hat er mir nie gesagt.“\n\nEr trägt dich in den Zug. Die Türen schließen sich ohne Laut, der Boden kippt weg, und ihr steigt, durch Rauch, durch Wolken, durch etwas, das heller ist als jedes Licht, das du kennst. Oben setzt er dich vor einem Thron ab, auf dem niemand sitzt und der trotzdem voll ist.\n\nDann trifft dich das Licht. Es frisst dich nicht, es wiegt dich, und du bist zu leicht. Starling sieht zu, die Hände in den Manteltaschen. Du fällst, durch Wolken, durch Rauch, durch die Nacht, bis Stein dich auffängt.\n\nDu liegst in Calderwick, und über dir hängt eine Narbe aus Licht, wo du durchgebrochen bist.',
+    lose_text: 'Du liegst auf dem Bahnsteig, und Starling hebt dich auf, als wögest du nichts. Für ihn wiegst du nichts.\n\n„Du bist gewachsen“, sagt er. „Ich auch. Komm, ich zeig dir, wofür wir wachsen.“ Leiser, mehr zu sich selbst: „Er will dich sehen. Als Halbgott, nicht vorher. Bis hierher durfte ich dich nicht töten, und du solltest wachsen. Warum, hat er mir nie gesagt.“\n\nEr trägt dich in den Zug. Die Türen schließen sich ohne Laut, der Boden kippt weg, und ihr steigt, durch Rauch, durch Wolken, durch etwas, das heller ist als jedes Licht, das du kennst. Oben setzt er dich vor einem Thron ab, auf dem niemand sitzt und der trotzdem voll ist.\n\nDann trifft dich das Licht. Es frisst dich nicht, es wiegt dich, und du bist zu leicht. Starling sieht zu, die Hände in den Manteltaschen.',
+    // Seb 07.12. (Entscheidung 14): zu zweit trägt er euch beide
+    lose_text_koop: 'Ihr liegt beide auf dem Bahnsteig. Starling hebt dich auf, als wögest du nichts, und nimmt deinen Mitspieler unter den anderen Arm. Für ihn wiegt ihr nichts.\n\n„Du bist gewachsen“, sagt er. „Ich auch. Komm, ich zeig dir, wofür wir wachsen.“ Leiser, mehr zu sich selbst: „Er will dich sehen. Als Halbgott, nicht vorher. Bis hierher durfte ich dich nicht töten, und du solltest wachsen. Warum, hat er mir nie gesagt.“\n\nEr trägt euch beide in den Zug. Die Türen schließen sich ohne Laut, der Boden kippt weg, und ihr steigt, durch Rauch, durch Wolken, durch etwas, das heller ist als jedes Licht, das du kennst. Oben setzt er euch vor einem Thron ab, auf dem niemand sitzt und der trotzdem voll ist.\n\nDann trifft euch das Licht. Es frisst euch nicht, es wiegt euch, und ihr seid zu leicht. Starling sieht zu, die Hände in den Manteltaschen.',
     // „Schon wieder“ sagt er nur, wenn du schon in Kettlegate seine Erscheinung geschlagen hast
     win_text: DS_GESTALT_SIEG('„Sieh an“'), win_texte: [{ requires_flags: [K1_SIEG], text: DS_GESTALT_SIEG('„Schon wieder“') }],
   };
@@ -189,12 +194,14 @@ function applyDunscar(content) {
     schaffner.visible_if = { ...rest, requires_flags: rf.filter((f) => f !== K3_SIEG), requires_n_flags: { n: 1, of: [K3_SIEG, 'auf_rueckweg'] } };
   }
   const zug = it('auf_zug_nach_oben');
-  if (zug) zug.text = DS_ZUG_TEXT;
+  if (zug) Object.assign(zug, { text: DS_ZUG_TEXT, text_koop: DS_ZUG_TEXT_KOOP });
   const q = content.quests.k3_starling;
   if (q) {
     q.steps = [
       q.steps[0],
       { text: 'Starling am Endbahnhof stellen', done: { requires_n_flags: { n: 1, of: [K3_SIEG, 'auf_verbrannt'] } }, target: { map: 'ds_endbahnhof', id: 'ds_starling_kampf', label: 'Endbahnhof' } },
+      // Seb 07.12. (Entscheidung 4): Nach dem Sieg fehlte der Schritt zum Schaffner, der Marker zeigte auf den noch unsichtbaren Zug
+      q.steps[2],
       { ...q.steps[3], text: 'Nach oben', done: { requires_flags: ['auf_verbrannt'] } },
     ];
   }

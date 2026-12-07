@@ -966,7 +966,7 @@
         }
       },
       {
-        "text": "Sichere beides mit je zwei Quellen ab",
+        "text": "Sichere beides mit je zwei Quellen ab (Veys Gesicht: Oda Vey in Ashgrove und Nan Kettle am Nachtmarkt)",
         "done": {
           "requires_certain": [
             "voice_bell",
@@ -1154,7 +1154,7 @@
         }
       },
       {
-        "text": "Berichte Marlowe, wer Thorne getötet hat",
+        "text": "Berichte Marlowe, wer Thorne getötet hat. Sie braucht auch den Grund, und der liegt im Waisenhaus St. Brigid (Nan Kettles Fall)",
         "done": {
           "requires_flags": [
             "case_07_closed"
