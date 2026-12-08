@@ -346,7 +346,7 @@
     "interactable": {
       "id": "k3a_ankunft",
       "kind": "read",
-      "auto": 40,
+      "auto": 4000,
       "marker": false,
       "prompt": "Am Endbahnhof umsehen",
       "title": "Kapitel 3: Rache an Starling",

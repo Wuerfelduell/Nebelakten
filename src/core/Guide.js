@@ -109,14 +109,16 @@ export function nextHop(content, from, to) {
 }
 
 /** Ziel auf der Stadtkarte: der Ort selbst oder der Bezirk, über dessen Tür man hineinkommt. */
-export function districtOf(content, mapId) {
-  const travelMaps = content.travel.map((t) => t.map);
+export function districtOf(content, mapId, state = null) {
+  const travelMaps = [...new Set(content.travel.map((t) => t.map))];
   if (travelMaps.includes(mapId)) return mapId;
-  for (const t of travelMaps) {
-    const hop = nextHop(content, t, mapId);
-    if (hop && !hop.travel) return t;
-  }
-  return null;
+  const stadt = (m) => content.maps[m]?.city ?? 'kettlegate';
+  const alle = travelMaps.filter((t) => { const hop = nextHop(content, t, mapId); return hop && !hop.travel; });
+  // Bezirke derselben Stadt zuerst (Türen können über Bahnhöfe in andere Städte weiterführen)
+  const kandidaten = [...alle.filter((t) => stadt(t) === stadt(mapId)), ...alle.filter((t) => stadt(t) !== stadt(mapId))];
+  // Mit Spielstand: ein schon offener Bezirk vor einem gesperrten (Kahn: Torfstich statt gesperrter Torfbrüche, JF 08.12.)
+  if (state) return kandidaten.find((t) => !lockedDistrict(state, t)) ?? kandidaten[0] ?? null;
+  return kandidaten[0] ?? null;
 }
 
 /**
@@ -132,7 +134,7 @@ export function personPlaces(state, npcId) {
     const defs = (map.npcs ?? []).filter((n) => n.id === npcId);
     if (!defs.length) continue;
     const now = defs.some((d) => state.meets(d.visible_if));
-    const district = districtOf(c, mapId);
+    const district = districtOf(c, mapId, state);
     const locked = district && district !== state.map ? lockedDistrict(state, district) : null;
     const districtName = c.travel.find((t) => t.map === district)?.name ?? c.maps[district]?.name ?? null;
     out.push({ map: mapId, mapName: map.name ?? mapId, district, districtName, city: map.city ?? 'kettlegate', now, ...(locked ? { locked } : {}) });
@@ -146,8 +148,11 @@ export function personPlaces(state, npcId) {
  */
 export function lockedDistrict(state, district) {
   const c = state.content;
-  const t = c.travel.find((x) => x.map === district);
-  if (!t || state.meets(t)) return null;
+  // Ein Bezirk kann mehrere Reiseeinträge haben (Wexmoor-Bahnhof: Zug aus Kettlegate und Fahrt innerhalb der Stadt).
+  // Offen ist er, sobald einer davon erfüllt ist (JF 08.12.).
+  const alle = c.travel.filter((x) => x.map === district);
+  if (!alle.length || alle.some((x) => state.meets(x))) return null;
+  const t = alle[0];
   const idx = guideIndex(c);
   const missing = (t.requires_flags ?? []).filter((f) => !state.flags.has(f));
   const src = missing.flatMap((f) => idx.flag[f] ?? []).find((x) => x.map !== district);
@@ -207,6 +212,9 @@ function needs(state, done) {
   if (done.requires_any_clues && !done.requires_any_clues.some((id) => state.hasClue(id))) out.clues.push(...done.requires_any_clues);
   for (const f of done.requires_flags ?? []) if (!state.flags.has(f)) out.flags.push(f);
   for (const i of done.requires_items ?? []) if (state.itemCount(i) < 1) out.items.push(i);
+  // n von m Merkmalen (Starling-Suche: drei Stimmen): fehlende Merkmale als Quellen anbieten, sonst fiel Marlowe auf Nebenaufträge zurück (JG 08.12.)
+  const nf = done.requires_n_flags;
+  if (nf && (nf.of ?? []).filter((f) => state.flags.has(f)).length < nf.n) out.flags.push(...new Set((nf.of ?? []).filter((f) => !state.flags.has(f))));
   // Informationen absichern: fehlende Quellen zu einer Information suchen
   const factClues = (f) => Object.entries(c.clues).filter(([id, cl]) => cl.fact === f && !state.hasClue(id)).map(([id]) => id);
   for (const f of done.requires_likely ?? []) if (state.factStatus(f) !== 'likely') out.clues.push(...factClues(f));
@@ -233,7 +241,7 @@ function needs(state, done) {
 /** Ziel mit Ort, Ortsname, Bezirk und Sperrhinweis anreichern. */
 function finishTarget(state, base, src) {
   const c = state.content;
-  const district = districtOf(c, src.map);
+  const district = districtOf(c, src.map, state);
   const locked = district && district !== state.map ? lockedDistrict(state, district) : null;
   return {
     ...base, map: src.map, id: src.id, name: src.label ?? src.name,
