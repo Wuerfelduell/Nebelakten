@@ -1,5 +1,5 @@
 // Freie Tastenbelegung: muss als erster Tastatur-Lauscher auf window hängen (vor Phaser und der Oberfläche)
-import { installKeymap, watchKeyHints } from './core/Keymap.js';
+import { installKeymap, installTextFieldGuard, watchKeyHints } from './core/Keymap.js';
 import Phaser from 'phaser';
 import './style.css';
 import { bildFaktor } from './core/Bildgroesse.js';
@@ -111,6 +111,7 @@ lazyTextureUpload(Phaser); // Bilder erst beim ersten Zeichnen auf die Grafikkar
 cullOffscreen(Phaser); // Bilder außerhalb des Kamerabilds nicht zeichnen (core/Culling.js)
 watchDom(uiRoot, document.getElementById('rotate'), document.getElementById('boot'), fehlerDialog);
 installKeymap(window);
+installTextFieldGuard(document); // Buchstaben in E-Mail/Passwort/Koop-Code nicht an Phaser verlieren
 zugangAnwenden(); // Barrierefreiheit: Textgröße, Farbhilfe, Ruhe als Klassen am <html>
 kameraDaempfen(Phaser.Cameras.Scene2D.Camera); // Wackeln/Blitze je nach Einstellung gedämpft
 watchKeyHints(document.getElementById('frame') ?? uiRoot);

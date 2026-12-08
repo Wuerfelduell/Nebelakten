@@ -361,6 +361,27 @@ export function installKeymap(target = globalThis.window) {
   target.addEventListener('keyup', onKey, true);
 }
 
+const NON_TEXT = /^(checkbox|radio|button|submit|reset|range|color|file|image)$/i;
+/** Felder, in die getippt wird (E-Mail, Passwort, Koop-Code, Suche, Notizen …). */
+export function isTypingTarget(t) {
+  if (!t) return false;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA') return true;
+  return t.tagName === 'INPUT' && !NON_TEXT.test(t.type ?? '');
+}
+
+/**
+ * Tippen in Textfelder vor Phaser schützen: Phaser lauscht auf window (Bubble-Phase) und ruft für gefangene
+ * Tasten (W/A/S/D, R/F, Pfeile …) preventDefault auf – dann landen die Buchstaben nicht im Feld.
+ * Wir halten Tastenereignisse aus Textfeldern auf document an; die eigenen Lauscher des Feldes laufen vorher.
+ */
+export function installTextFieldGuard(doc = globalThis.document) {
+  if (!doc?.addEventListener) return;
+  const stop = (e) => { if (isTypingTarget(e.target)) e.stopPropagation(); };
+  doc.addEventListener('keydown', stop, false);
+  doc.addEventListener('keyup', stop, false);
+  doc.addEventListener('keypress', stop, false);
+}
+
 /** Nur für Tests. */
 export function _remapTable() { return remap; }
 export function _reset() { binds = {}; labels = {}; rebuild(); }
