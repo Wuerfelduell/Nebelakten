@@ -1,0 +1,15 @@
+Vergleich mit origin/main (0ec2740a360ef43c4d0b56b03af378fb5b8f817e)
+Gezählt werden unterschiedliche RGBA-Werte an derselben Koordinate.
+Vollständig transparente Pixel auf beiden Seiten bleiben unberücksichtigt.
+
+public/sprites/battle/enemy_k5s_sammler.png
+  Alt oder neu deckend: 98256/100880 = 97.40 %
+  Im Original deckend: 89891/92515 = 97.16 %
+  In beiden Fassungen deckend: 29045/31669 = 91.71 %
+
+public/sprites/ui/FD_boss_k5s_sammler.png
+  Alt oder neu deckend: 15227/15900 = 95.77 %
+  Im Original deckend: 9099/9772 = 93.11 %
+  In beiden Fassungen deckend: 9099/9772 = 93.11 %
+
+40-%-Schwelle je PNG in allen drei Zählweisen erreicht.
