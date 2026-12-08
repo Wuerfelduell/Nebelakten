@@ -135,7 +135,7 @@
         }
       },
       {
-        "text": "Untersuche die Pausecke",
+        "text": "Untersuche die Pausenecke",
         "done": {
           "requires_flags": [
             "kg_pausennische_gelesen"
@@ -144,7 +144,7 @@
         "target": {
           "map": "giesserei",
           "id": "kg_pausennische",
-          "label": "Pausecke"
+          "label": "Pausenecke"
         }
       },
       {

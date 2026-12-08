@@ -142,14 +142,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: schutz",
+            "text": "Ergebnis: Schutz",
             "next": "kg_waschtag_schutz_erinnerung",
             "requires_flags": [
               "kg_waschtag_schutz"
             ]
           },
           {
-            "text": "Ergebnis: bericht",
+            "text": "Ergebnis: Bericht",
             "next": "kg_waschtag_bericht_erinnerung",
             "requires_flags": [
               "kg_waschtag_bericht"
@@ -324,7 +324,7 @@
             ]
           },
           {
-            "text": "Ergebnis: bezahlt kampf",
+            "text": "Ergebnis: bezahlt Kampf",
             "next": "kg_schornstein_bezahlt_kampf_erinnerung",
             "requires_flags": [
               "kg_schornstein_bezahlt_kampf"
@@ -400,7 +400,7 @@
         ]
       },
       "kg_nachtschicht_annehmen": {
-        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
+        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausenecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
         "start_quests": [
           "kg_nachtschicht"
         ],
@@ -415,7 +415,7 @@
         ]
       },
       "kg_nachtschicht_stand": {
-        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
+        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausenecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
         "choices": [
           {
             "text": "Eine Bank hinstellen und eine gemeinsame Pause halten.",
@@ -494,14 +494,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: bank",
+            "text": "Ergebnis: Bank",
             "next": "kg_nachtschicht_bank_erinnerung",
             "requires_flags": [
               "kg_nachtschicht_bank"
             ]
           },
           {
-            "text": "Ergebnis: farbe",
+            "text": "Ergebnis: Farbe",
             "next": "kg_nachtschicht_farbe_erinnerung",
             "requires_flags": [
               "kg_nachtschicht_farbe"
@@ -698,14 +698,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: ankunft",
+            "text": "Ergebnis: Ankunft",
             "next": "kg_letzte_fahrt_ankunft_erinnerung",
             "requires_flags": [
               "kg_letzte_fahrt_ankunft"
             ]
           },
           {
-            "text": "Ergebnis: wahrheit",
+            "text": "Ergebnis: Wahrheit",
             "next": "kg_letzte_fahrt_wahrheit_erinnerung",
             "requires_flags": [
               "kg_letzte_fahrt_wahrheit"
@@ -883,14 +883,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: original",
+            "text": "Ergebnis: Original",
             "next": "kg_totenbild_original_erinnerung",
             "requires_flags": [
               "kg_totenbild_original"
             ]
           },
           {
-            "text": "Ergebnis: retusche",
+            "text": "Ergebnis: Retusche",
             "next": "kg_totenbild_retusche_erinnerung",
             "requires_flags": [
               "kg_totenbild_retusche"
@@ -1061,14 +1061,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: rueckzahlung",
+            "text": "Ergebnis: Rückzahlung",
             "next": "kg_gezinkt_rueckzahlung_erinnerung",
             "requires_flags": [
               "kg_gezinkt_rueckzahlung"
             ]
           },
           {
-            "text": "Ergebnis: anteil",
+            "text": "Ergebnis: Anteil",
             "next": "kg_gezinkt_anteil_erinnerung",
             "requires_flags": [
               "kg_gezinkt_anteil"
@@ -1257,7 +1257,7 @@
             ]
           },
           {
-            "text": "Ergebnis: oeffentlich",
+            "text": "Ergebnis: öffentlich",
             "next": "kg_kartenlegerin_oeffentlich_erinnerung",
             "requires_flags": [
               "kg_kartenlegerin_oeffentlich"
@@ -1428,14 +1428,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: anzeige",
+            "text": "Ergebnis: Anzeige",
             "next": "kg_landgang_anzeige_erinnerung",
             "requires_flags": [
               "kg_landgang_anzeige"
             ]
           },
           {
-            "text": "Ergebnis: ausloesen",
+            "text": "Ergebnis: auslösen",
             "next": "kg_landgang_ausloesen_erinnerung",
             "requires_flags": [
               "kg_landgang_ausloesen"
@@ -1620,7 +1620,7 @@
             ]
           },
           {
-            "text": "Ergebnis: vergleich",
+            "text": "Ergebnis: Vergleich",
             "next": "kg_kodizill_vergleich_erinnerung",
             "requires_flags": [
               "kg_kodizill_vergleich"
@@ -1821,14 +1821,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: lohn frei",
+            "text": "Ergebnis: Lohn frei",
             "next": "kg_rattenkoenig_lohn_frei_erinnerung",
             "requires_flags": [
               "kg_rattenkoenig_lohn_frei"
             ]
           },
           {
-            "text": "Ergebnis: lohn kampf",
+            "text": "Ergebnis: Lohn Kampf",
             "next": "kg_rattenkoenig_lohn_kampf_erinnerung",
             "requires_flags": [
               "kg_rattenkoenig_lohn_kampf"
@@ -2003,7 +2003,7 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: oeffentlich",
+            "text": "Ergebnis: öffentlich",
             "next": "kg_flugblatt_oeffentlich_erinnerung",
             "requires_flags": [
               "kg_flugblatt_oeffentlich"

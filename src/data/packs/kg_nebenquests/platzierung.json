@@ -153,8 +153,8 @@
     "interactable": {
       "id": "kg_pausennische",
       "kind": "read",
-      "title": "Zugemauerte Pausecke",
-      "prompt": "Zugemauerte Pausecke",
+      "title": "Zugemauerte Pausenecke",
+      "prompt": "Zugemauerte Pausenecke",
       "text": "Am Mauerfuß sind Abriebspuren einer alten Bank. Dahinter steckt ein Schichtplan: Dieser Pausenraum wurde vor Jahren zugemauert, als die Öfen vergrößert wurden. Aus dem Mörtel riecht es für einen Moment nach billigem Tee. An der Wand schlägt ein Löffel genau dort an, wo Emil die Tasse malt.",
       "footer": "Im Notizbuch festgehalten.",
       "done_flag": "kg_pausennische_gelesen",

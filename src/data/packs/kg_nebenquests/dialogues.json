@@ -216,14 +216,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: rueckzahlung",
+            "text": "Ergebnis: Rückzahlung",
             "next": "kg_gezinkt_rueckzahlung_erinnerung",
             "requires_flags": [
               "kg_gezinkt_rueckzahlung"
             ]
           },
           {
-            "text": "Ergebnis: anteil",
+            "text": "Ergebnis: Anteil",
             "next": "kg_gezinkt_anteil_erinnerung",
             "requires_flags": [
               "kg_gezinkt_anteil"
@@ -420,7 +420,7 @@
             ]
           },
           {
-            "text": "Ergebnis: oeffentlich",
+            "text": "Ergebnis: öffentlich",
             "next": "kg_kartenlegerin_oeffentlich_erinnerung",
             "requires_flags": [
               "kg_kartenlegerin_oeffentlich"
@@ -613,7 +613,7 @@
             ]
           },
           {
-            "text": "Ergebnis: vergleich",
+            "text": "Ergebnis: Vergleich",
             "next": "kg_kodizill_vergleich_erinnerung",
             "requires_flags": [
               "kg_kodizill_vergleich"
@@ -889,14 +889,14 @@
         "text": "Du gehst die Entscheidung noch einmal im Kopf durch. Die Rechnung ist bereits bezahlt.",
         "choices": [
           {
-            "text": "Ergebnis: lohn frei",
+            "text": "Ergebnis: Lohn frei",
             "next": "kg_rattenkoenig_lohn_frei_erinnerung",
             "requires_flags": [
               "kg_rattenkoenig_lohn_frei"
             ]
           },
           {
-            "text": "Ergebnis: lohn kampf",
+            "text": "Ergebnis: Lohn Kampf",
             "next": "kg_rattenkoenig_lohn_kampf_erinnerung",
             "requires_flags": [
               "kg_rattenkoenig_lohn_kampf"

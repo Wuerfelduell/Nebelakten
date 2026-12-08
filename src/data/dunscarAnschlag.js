@@ -30,7 +30,7 @@ export const JAGDEN = [
   { id: 'staubkoenig', stufe: 1, base: 'kalkstaubgeist', map: 'ds_klopfbruch', name: 'Der Staubkönig', geld: 1300, digest: 1.5, item: 'ds_beute_signalsilber',
     text: 'Gesucht: ein Kalkstaubgeist im Klopfbruch, so dicht, dass man ihn für eine Wand hält. Zwei Hauer sind hineingelaufen. Lohn von den Witwen der Schicht.' },
   { id: 'falsches_signal', stufe: 1, base: 'nachhall', map: 'ds_rufschlucht', name: 'Das Falsche Signal', geld: 1300, digest: 1.5, item: 'ds_beute_signalsilber',
-    text: 'Gesucht: ein Nachhall in der Rufschlucht, der Abfahrtsignale nachahmt. Seinetwegen sind drei Draisinen in den Abgrund gefahren.' },
+    text: 'Gesucht: ein Nachhall in der Rufschlucht, der Abfahrtssignale nachahmt. Seinetwegen sind drei Draisinen in den Abgrund gefahren.' },
   { id: 'lohnfresserin', stufe: 1, base: 'lohnlistenmotte', map: 'ds_unterschicht', name: 'Die Lohnfresserin', geld: 1200, digest: 1.5, item: 'ds_beute_signalsilber',
     text: 'Gesucht: eine Lohnlistenmotte in der Unterschicht, die ganze Namen von den Listen frisst. Wer gefressen ist, bekommt keinen Lohn mehr und wird von niemandem vermisst.' },
   { id: 'vorarbeiterin', stufe: 2, base: 'geruestklang', map: 'ds_unterschicht', name: 'Die Vorarbeiterin aus Klang', geld: 2200, digest: 2, item: 'ds_beute_schichtgold',
