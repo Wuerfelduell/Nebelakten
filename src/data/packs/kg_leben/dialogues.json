@@ -15,7 +15,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Meine Leiter hat mehr Dienstjahre als der Inspektor. Sie darf trotzdem nicht in Pension.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Meine Leiter hat mehr Dienstjahre als der Inspektor. Sie darf trotzdem nicht in Pension.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -49,7 +49,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Meine Leiter hat mehr Dienstjahre als der Inspektor. Sie darf trotzdem nicht in Pension.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Meine Leiter hat mehr Dienstjahre als der Inspektor. Sie darf trotzdem nicht in Pension.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -83,7 +83,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Meine Leiter hat mehr Dienstjahre als der Inspektor. Sie darf trotzdem nicht in Pension.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Meine Leiter hat mehr Dienstjahre als der Inspektor. Sie darf trotzdem nicht in Pension.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -154,7 +154,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Die frischen Blätter sind noch warm. Die Berichtigungen von gestern leider auch.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Die frischen Blätter sind noch warm. Die Berichtigungen von gestern leider auch.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -188,7 +188,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Die frischen Blätter sind noch warm. Die Berichtigungen von gestern leider auch.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Die frischen Blätter sind noch warm. Die Berichtigungen von gestern leider auch.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -222,7 +222,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Die frischen Blätter sind noch warm. Die Berichtigungen von gestern leider auch.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Die frischen Blätter sind noch warm. Die Berichtigungen von gestern leider auch.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -293,7 +293,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Der Fisch ist frisch, der Kanal nicht. Verwechsle mir die beiden nicht.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Der Fisch ist frisch, der Kanal nicht. Verwechsle mir die beiden nicht.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -327,7 +327,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Der Fisch ist frisch, der Kanal nicht. Verwechsle mir die beiden nicht.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Der Fisch ist frisch, der Kanal nicht. Verwechsle mir die beiden nicht.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -361,7 +361,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Der Fisch ist frisch, der Kanal nicht. Verwechsle mir die beiden nicht.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Der Fisch ist frisch, der Kanal nicht. Verwechsle mir die beiden nicht.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -432,7 +432,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Glück bringe ich nur gegen Termin. Ruß bringe ich leider immer.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Glück bringe ich nur gegen Termin. Ruß bringe ich leider immer.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -466,7 +466,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Glück bringe ich nur gegen Termin. Ruß bringe ich leider immer.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Glück bringe ich nur gegen Termin. Ruß bringe ich leider immer.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -500,7 +500,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Glück bringe ich nur gegen Termin. Ruß bringe ich leider immer.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Glück bringe ich nur gegen Termin. Ruß bringe ich leider immer.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -571,7 +571,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Mein Pferd kennt alle Abkürzungen. Es verweigert sie aus beruflichem Stolz.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Mein Pferd kennt alle Abkürzungen. Es verweigert sie aus beruflichem Stolz.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -605,7 +605,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Mein Pferd kennt alle Abkürzungen. Es verweigert sie aus beruflichem Stolz.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Mein Pferd kennt alle Abkürzungen. Es verweigert sie aus beruflichem Stolz.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -639,7 +639,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Mein Pferd kennt alle Abkürzungen. Es verweigert sie aus beruflichem Stolz.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Mein Pferd kennt alle Abkürzungen. Es verweigert sie aus beruflichem Stolz.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -710,7 +710,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -744,7 +744,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -778,7 +778,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Ein sauberes Tuch ist kein Urteil. Das verwechseln hier sogar die Lebenden.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -849,7 +849,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Die Werkstattuhr geht vor. So kommt der Meister wenigstens einmal pünktlich zu spät.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Die Werkstattuhr geht vor. So kommt der Meister wenigstens einmal pünktlich zu spät.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -883,7 +883,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Die Werkstattuhr geht vor. So kommt der Meister wenigstens einmal pünktlich zu spät.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Die Werkstattuhr geht vor. So kommt der Meister wenigstens einmal pünktlich zu spät.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -917,7 +917,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Die Werkstattuhr geht vor. So kommt der Meister wenigstens einmal pünktlich zu spät.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Die Werkstattuhr geht vor. So kommt der Meister wenigstens einmal pünktlich zu spät.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -988,7 +988,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Der Hund heißt Knopf. Er gehört niemandem, aber er wartet jeden Abend auf mich.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Der Hund heißt Knopf. Er gehört niemandem, aber er wartet jeden Abend auf mich.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1022,7 +1022,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Der Hund heißt Knopf. Er gehört niemandem, aber er wartet jeden Abend auf mich.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Der Hund heißt Knopf. Er gehört niemandem, aber er wartet jeden Abend auf mich.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1056,7 +1056,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Der Hund heißt Knopf. Er gehört niemandem, aber er wartet jeden Abend auf mich.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Der Hund heißt Knopf. Er gehört niemandem, aber er wartet jeden Abend auf mich.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1127,7 +1127,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Regenwasser kostet nichts. Das ist der einzige Teil meiner Arbeit, der nichts kostet.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Regenwasser kostet nichts. Das ist der einzige Teil meiner Arbeit, der nichts kostet.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1161,7 +1161,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Regenwasser kostet nichts. Das ist der einzige Teil meiner Arbeit, der nichts kostet.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Regenwasser kostet nichts. Das ist der einzige Teil meiner Arbeit, der nichts kostet.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1195,7 +1195,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Regenwasser kostet nichts. Das ist der einzige Teil meiner Arbeit, der nichts kostet.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Regenwasser kostet nichts. Das ist der einzige Teil meiner Arbeit, der nichts kostet.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1266,7 +1266,7 @@
   ],
   "nodes": {
    "kgl_gruss_hoch": {
-    "text": "„Für dich nehme ich mir einen Augenblick.“ Tagsüber bewache ich meinen Schlaf. Nachts bewache ich Leute, die Schlaf spielen.",
+    "text": "„Für dich nehme ich mir einen Augenblick. Tagsüber bewache ich meinen Schlaf. Nachts bewache ich Leute, die Schlaf spielen.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1300,7 +1300,7 @@
     ]
    },
    "kgl_gruss_mittel": {
-    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan.“ Tagsüber bewache ich meinen Schlaf. Nachts bewache ich Leute, die Schlaf spielen.",
+    "text": "„Guten Abend oder guten Morgen, je nach Dienstplan. Tagsüber bewache ich meinen Schlaf. Nachts bewache ich Leute, die Schlaf spielen.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
@@ -1334,7 +1334,7 @@
     ]
    },
    "kgl_gruss_niedrig": {
-    "text": "„Ich kenne dich noch nicht gut genug für Versprechen.“ Tagsüber bewache ich meinen Schlaf. Nachts bewache ich Leute, die Schlaf spielen.",
+    "text": "„Ich kenne dich noch nicht gut genug für Versprechen. Tagsüber bewache ich meinen Schlaf. Nachts bewache ich Leute, die Schlaf spielen.“",
     "choices": [
      {
       "text": "Was beschäftigt dich?",
