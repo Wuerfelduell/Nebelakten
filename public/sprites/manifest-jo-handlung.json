@@ -1,0 +1,606 @@
+{
+  "version": 1,
+  "batch": "jo-handlung",
+  "status": "exported; registered via JO.js; full npm test pending",
+  "paletteMaxVisibleColors": 32,
+  "assets": [
+    {
+      "id": "schwindler_extra",
+      "file": "characters/schwindler_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "student_extra",
+      "file": "characters/student_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "schleierbote_extra",
+      "file": "characters/schleierbote_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "wahrsagerin_extra",
+      "file": "characters/wahrsagerin_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "kutscher_extra",
+      "file": "characters/kutscher_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_chor_sprecher_ansgar_extra",
+      "file": "characters/sk_chor_sprecher_ansgar_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_chor_aussteiger_rike_extra",
+      "file": "characters/sk_chor_aussteiger_rike_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_chor_opfer_jost_extra",
+      "file": "characters/sk_chor_opfer_jost_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_flut_sprecher_maren_extra",
+      "file": "characters/sk_flut_sprecher_maren_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_flut_aussteiger_pell_extra",
+      "file": "characters/sk_flut_aussteiger_pell_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_flut_opfer_lotte_extra",
+      "file": "characters/sk_flut_opfer_lotte_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "nba_lockfeuer_geber_extra",
+      "file": "characters/nba_lockfeuer_geber_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "jory_extra",
+      "file": "characters/jory_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "lavinia_extra",
+      "file": "characters/lavinia_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "schleier_novizin_extra",
+      "file": "characters/schleier_novizin_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "tilly_extra",
+      "file": "characters/tilly_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "schleier_messerin_extra",
+      "file": "characters/schleier_messerin_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "brannock_extra",
+      "file": "characters/brannock_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "nachtwaechter_extra",
+      "file": "characters/nachtwaechter_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_asche_sprecher_ida_extra",
+      "file": "characters/sk_asche_sprecher_ida_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_asche_aussteiger_tobin_extra",
+      "file": "characters/sk_asche_aussteiger_tobin_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "sk_asche_opfer_wenz_extra",
+      "file": "characters/sk_asche_opfer_wenz_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "oda_vey_extra",
+      "file": "characters/oda_vey_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "fotografin_extra",
+      "file": "characters/fotografin_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "mews_extra",
+      "file": "characters/mews_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "ashcombe_extra",
+      "file": "characters/ashcombe_extra.png",
+      "width": 64,
+      "height": 32,
+      "kind": "character",
+      "transparent": true,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "animations": {
+        "action": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    }
+  ]
+}

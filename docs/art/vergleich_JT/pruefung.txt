@@ -1,0 +1,25 @@
+Prüfung JT gegen origin/main
+
+public/sprites/characters/dan_anschlagschreiber_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/ds_ok_arbeiterbogen_extra.png  [neu]  64x32, 65 Farben
+public/sprites/characters/ds_ok_endbahnhof_extra.png  [neu]  64x32, 18 Farben
+public/sprites/characters/ds_ok_schwellenring_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/dsz_apotheker_extra.png  [neu]  64x32, 58 Farben
+public/sprites/characters/ez_ds_rangierer_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/ez_ds_schrankenkind_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/ez_ds_walzenstimme_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/fs_schichtwechsel_gast_1_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/fs_schichtwechsel_gast_2_extra.png  [neu]  64x32, 11 Farben
+public/sprites/characters/fs_schichtwechsel_gast_3_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/k3e_bahnbettler_extra.png  [neu]  64x32, 56 Farben
+public/sprites/characters/k3e_kalkjunge_extra.png  [neu]  64x32, 56 Farben
+public/sprites/characters/k3e_schichtwitwe_extra.png  [neu]  64x32, 51 Farben
+public/sprites/characters/k3e_signalkind_extra.png  [neu]  64x32, 47 Farben
+public/sprites/characters/k3e_steinmetzgeselle_extra.png  [neu]  64x32, 51 Farben
+public/sprites/characters/k3e_teesaalgast_extra.png  [neu]  64x32, 59 Farben
+public/sprites/characters/k3e_wagenputzer_extra.png  [neu]  64x32, 57 Farben
+public/sprites/characters/k3e_zeitungsfrau_extra.png  [neu]  64x32, 54 Farben
+public/sprites/characters/nba_lohntueten_geber_extra.png  [neu]  64x32, 43 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
