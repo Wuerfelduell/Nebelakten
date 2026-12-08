@@ -4010,6 +4010,7 @@ export function codexEintragen(eintraege) {
     for (const [id, datei] of Object.entries(e.portraets ?? {})) { PORTRAITS[id] = datei; neu.push(`portrait:${id}`); }
     for (const [enc, bg] of Object.entries(e.hintergruende ?? {})) { ENCOUNTER_BACKGROUNDS[enc] = bg; neu.push(`bg:${enc}`); }
     for (const [ort, bg] of Object.entries(e.orte ?? {})) { BATTLE_BACKGROUNDS[ort] = bg; neu.push(`ort:${ort}`); }
+    for (const [ort, bg] of Object.entries(e.nachts ?? {})) { BATTLE_BACKGROUNDS_NIGHT[ort] = bg; neu.push(`nacht:${ort}`); }
   }
   return neu;
 }

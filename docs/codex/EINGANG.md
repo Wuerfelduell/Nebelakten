@@ -21,6 +21,7 @@ export default {
   portraets: { neue_npc_id: 'neue_npc_id_emotions.png' },       // Datei unter public/sprites/portraits/
   hintergruende: { neue_begegnung: 'bg_neu' },                  // Begegnung → battle/bg_neu.png
   orte: { karten_id: 'bg_neu' },                                // Karte → Kampfhintergrund
+  nachts: { karten_id: 'bg_neu_nacht' },                       // Karte → Kampfhintergrund nachts (battle/bg_neu_nacht.png)
   extras: ['npc_id'],                                            // Handlungs-Streifen characters/<npc_id>_extra.png (64x32 = 4 Bilder 16x32)
 };
 ```
