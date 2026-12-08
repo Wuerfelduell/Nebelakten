@@ -7,7 +7,6 @@ export default {
     wx_bojenhafen: 'bg_ka_steg_am_schilfgericht_nacht',
     wx_oberstadt: 'bg_wx_oberstadt_nacht',
     wx_pfahldorf: 'bg_wx_pfahldorf_nacht',
-    wx_vergessmoor: 'bg_vergessmoor_nacht',
     wx_salzwatt: 'bg_salzwatt_nacht',
     wx_altstadt: 'bg_altstadt_nacht',
     wx_flossfriedhof: 'bg_ka_versunkener_damm_nacht',
