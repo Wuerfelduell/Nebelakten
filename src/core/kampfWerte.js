@@ -62,6 +62,17 @@ export const SWEEP_DMG_MULT = 1.0; // Stellschraube: Schaden je Getroffenem beim
 
 export const ARMOR = { elite: 2, boss: 3 }; // zieht jedem Treffer so viel ab (mindestens 1 bleibt)
 
+/**
+ * Rüstungsdurchbruch (`armor_break`): Die Werte 1 und 2 stammen aus der Zeit, als Bosse 3 Rüstung hatten, und meinen
+ * „eine Stufe“ bzw. „zwei Stufen“ (Text der Laterne: „der Panzer verliert eine Stufe“). Gegen gepanzerte Gegner wie
+ * Starling (40) nahmen sie nur 1 bis 2 Punkte, also fast nichts (Seb 08.12.: „Rüstungsdurchbruch funktioniert nicht“).
+ * Jetzt nimmt jede Stufe ein Drittel der Anfangsrüstung, mindestens so viele Punkte wie angegeben.
+ */
+export function ruestungsBruch(stufen, ruestung, anfang = ruestung) {
+  if (!stufen || !ruestung) return 0;
+  return Math.min(ruestung, Math.max(stufen, Math.round((anfang || ruestung) * stufen / ARMOR.boss)));
+}
+
 export const COUNTER_MULT = 0.3; // Konter nach einer Parade
 
 export const RIPOSTE_MULT = 1.0; // Gegenschlag nach voll parierter Attacke
@@ -255,7 +266,7 @@ export const GROUP_LOOT_BONUS = 0.25;
 export const AOE_DMG_MULT = 0.75;
 
 // Werte, die jeder Gegner für sich hat (Gruppen); lesen und schreiben sich über `this.fi` (aktueller Gegner).
-export const PER_FOE = ['id', 'enc', 'enemy', 'armor', 'unparryable', 'weak', 'stunned', 'confused', 'confuseLock', 'burn', 'enemyGuard', 'veiled',
+export const PER_FOE = ['id', 'enc', 'enemy', 'armor', 'armorStart', 'unparryable', 'weak', 'stunned', 'confused', 'confuseLock', 'burn', 'enemyGuard', 'veiled',
   'weakened', 'slowed', 'readNext', 'attackIndex', 'phase2', 'phased', 'phaseNote', 'roundDmg', 'capped', 'selfHit', 'struck',
   'hpMult', 'dmgMult', 'duoFull', 'maxRoundDmg', 'share', 'zoneTier', 'buryLock', 'charging', 'chargeCool', 'lernt'];
 
