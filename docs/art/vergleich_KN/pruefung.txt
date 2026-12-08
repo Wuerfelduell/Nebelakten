@@ -1,0 +1,20 @@
+Prüfung KN gegen origin/main
+
+public/sprites/battle/bg_cw_gleisfuss_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_cw_quittungsmarkt_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_cw_roehrenhof_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_cw_setzergasse_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_cw_witwenterrasse_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_o3_echo_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_o3_eisen_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_o3_faden_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_o3_kessel_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_o3_laterne_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_o3_maske_nacht.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_o3_schluessel_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_o3_sq_moor_nacht.png  [neu]  480x270, 30 Farben
+public/sprites/battle/bg_o3_sq_uhr_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_o3_sq_waage_nacht.png  [neu]  480x270, 32 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

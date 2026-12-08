@@ -1,0 +1,21 @@
+export default {
+  id: 'KN',
+  auftrag: 'Nachtkulissen Calderwick (Kapitel 4)',
+  nachts: {
+    cw_gleisfuss: 'bg_cw_gleisfuss_nacht',
+    cw_setzergasse: 'bg_cw_setzergasse_nacht',
+    cw_quittungsmarkt: 'bg_cw_quittungsmarkt_nacht',
+    cw_roehrenhof: 'bg_cw_roehrenhof_nacht',
+    cw_witwenterrasse: 'bg_cw_witwenterrasse_nacht',
+    o3_laterne: 'bg_o3_laterne_nacht',
+    o3_faden: 'bg_o3_faden_nacht',
+    o3_maske: 'bg_o3_maske_nacht',
+    o3_echo: 'bg_o3_echo_nacht',
+    o3_kessel: 'bg_o3_kessel_nacht',
+    o3_eisen: 'bg_o3_eisen_nacht',
+    o3_schluessel: 'bg_o3_schluessel_nacht',
+    o3_sq_waage: 'bg_o3_sq_waage_nacht',
+    o3_sq_moor: 'bg_o3_sq_moor_nacht',
+    o3_sq_uhr: 'bg_o3_sq_uhr_nacht',
+  },
+};
