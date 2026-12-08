@@ -1,0 +1,29 @@
+Prüfung JP gegen origin/main
+
+public/sprites/characters/crane_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/dunn_extra.png  [neu]  64x32, 25 Farben
+public/sprites/characters/erbe_extra.png  [neu]  64x32, 14 Farben
+public/sprites/characters/finch_extra.png  [neu]  64x32, 18 Farben
+public/sprites/characters/gouvernante_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/kohlenjem_extra.png  [neu]  64x32, 11 Farben
+public/sprites/characters/molly_extra.png  [neu]  64x32, 18 Farben
+public/sprites/characters/quint_extra.png  [neu]  64x32, 25 Farben
+public/sprites/characters/thale_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/tm_ashdown_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/tm_brann_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/tm_cobb_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/tm_corve_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/tm_dot_extra.png  [neu]  64x32, 16 Farben
+public/sprites/characters/tm_ferro_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/tm_halloran_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/tm_oddny_extra.png  [neu]  64x32, 16 Farben
+public/sprites/characters/tm_pemberley_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/tm_rusk_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/tm_sallow_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/tm_sorrel_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/tresswell_extra.png  [neu]  64x32, 16 Farben
+public/sprites/characters/varga_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/vellacourt_extra.png  [neu]  64x32, 18 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
