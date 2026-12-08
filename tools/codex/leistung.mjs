@@ -1,5 +1,6 @@
 // npm run build && npm run preview; node tools/codex/leistung.mjs [Preview-URL]
 // JSONL auf stdout, Fortschritt auf stderr. KJ_FILTER filtert IDs (RegExp).
+// KJ_PROFIL=1 zeichnet stattdessen einen ergänzenden 4×-Lauf mit V8-Profil auf.
 import { chromium } from 'playwright';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -7,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 const url = new URL(process.argv[2] ?? 'http://localhost:4173/');
 const filter = new RegExp(process.env.KJ_FILTER ?? '');
 const timeout = 120_000;
+const profile = process.env.KJ_PROFIL === '1';
 const viewport = { width: 1280, height: 720 };
 const fights = [
   ['sternwarte', 'starling_fight'], ['wx_leuchtturm', 'leuchtfeuer'],
@@ -18,6 +20,7 @@ const emit = row => console.log(JSON.stringify(row));
 
 async function openWorld(browser, split) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  page.on('pageerror', error => console.error('Browser:', error.message));
   try {
     const start = new URL(url);
     start.searchParams.set('aufstieg', 'calderwick');
@@ -75,6 +78,7 @@ async function measure(page, target) {
       const intervals = [];
       const phases = new Set();
       let nextInput = 2000, selections = 0;
+      const notices = new Set();
       const finish = err => {
         clearTimeout(deadline);
         cancelAnimationFrame(raf);
@@ -82,7 +86,8 @@ async function measure(page, target) {
         if (err) reject(err);
       };
       const deadline = setTimeout(() => finish(Error('Zeitlimit: ' + JSON.stringify({
-        map: world.mapDef?.id, modal: ui.modal, split: state.splitOn, combat: combat.encounterId,
+        map: world.mapDef?.id, modal: ui.modal, notices: [...notices], elapsed,
+        active: active(world), leaving: world.leaving, split: state.splitOn, combat: combat.encounterId,
       }))), timeout);
       const frame = t => {
         if (!ready() || document.hidden) {
@@ -92,6 +97,7 @@ async function measure(page, target) {
         // Einmalige Hinweise nach dem Ortswechsel quittieren. Erst danach
         // zählen wieder 30 zusammenhängende Sekunden mit sichtbarem Spiel.
         if (!isFight && ui.modal) {
+          notices.add(ui.modal + ': ' + (ui.layer?.innerText ?? '').slice(0, 100));
           ui.close();
           start = undefined;
           intervals.length = 0;
@@ -143,6 +149,12 @@ async function measure(page, target) {
         if (!ready() || (!isFight && world.player === previousPlayer)) return;
         game.events.off('postrender', rendered);
         loadMs = performance.now() - requested;
+        if (target.map === 'wx_wachhaus') {
+          // Der Standard-Einstieg (13,9) liegt auf der Runde der Flurstreife.
+          // Fester Beobachtungspunkt im westlichen Dienstraum, nach dem Laden.
+          const tile = world.mapW / world.mapDef.rows[0].length;
+          world.player.body.reset(4.5 * tile, 4 * tile - 1);
+        }
         if (!isFight && ui.modal) ui.close();
         raf = requestAnimationFrame(frame);
       }
@@ -181,12 +193,17 @@ try {
   routes.push(cities.flatMap(list => list.slice(0, 1)));
   routes.push(...cities.map(list => list.slice(1)));
   for (const route of routes.filter(list => list.length)) {
-    for (const rate of [1, 4]) {
+    for (const rate of (profile ? [4] : [1, 4])) {
       let page, cdp;
       try {
-        for (const target of route) {
+        for (const [index, target] of route.entries()) {
           console.error('Start', target.id, rate);
           try {
+            // Der Einzel-Nachlauf fürs Wachhaus beginnt und endet mit einem frischen Stand.
+            if (page && (target.id === 'wx_wachhaus' || route[index - 1]?.id === 'wx_wachhaus')) {
+              await page.close();
+              page = null;
+            }
             if (!page) {
               page = await openWorld(browser, target.kind === 'Koop');
               cdp = await page.context().newCDPSession(page);
@@ -200,8 +217,17 @@ try {
             }
             await page.evaluate(() => { if (__nebel.ui.modal) __nebel.ui.close(); });
             await cdp.send('Emulation.setCPUThrottlingRate', { rate });
+            if (profile) {
+              await cdp.send('Profiler.enable');
+              await cdp.send('Profiler.setSamplingInterval', { interval: 2000 });
+              await cdp.send('Profiler.start');
+            }
             const result = await measure(page, target);
-            emit({ type: 'sample', ...target, rate, ...result });
+            if (profile) {
+              const trace = await cdp.send('Profiler.stop');
+              await cdp.send('Profiler.disable');
+              emit({ type: 'profile', ...target, rate, ...result, profile: trace.profile });
+            } else emit({ type: 'sample', ...target, rate, ...result });
             console.error(target.id, rate, result.fps.toFixed(1), 'FPS');
           } catch (error) {
             emit({ type: 'error', ...target, rate, error: error.message });
