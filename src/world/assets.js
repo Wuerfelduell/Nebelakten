@@ -1494,6 +1494,7 @@ export function battleSheetDef(scene, sheet) {
     const def = assets.find((a) => a.id === sheet && a.animations) ?? (file && assets.find((a) => a.file === file && a.animations));
     if (def) return def;
   }
+  if (CODEX_ANIM[sheet]) return CODEX_ANIM[sheet]; // Codex-Eingang (src/data/codex/)
   return GEGNER_VARIANTEN[sheet] ? battleSheetDef(scene, GEGNER_VARIANTEN[sheet]) : null; // Skript-Variante: Animationen des Basis-Sheets
 }
 /** Paket F: Bosse nennen ihre Animationen anders als der Kampfablauf. */
@@ -3964,3 +3965,49 @@ for (const [id, person] of Object.entries(HD_PORTRAETS)) {
  */
 const UEBERGROSS = /^enemy_(starling_s[123]|pegelherrin_register_(neu|p2)|ismay_koenigin)/;
 for (const k of Object.keys(BATTLE_SHEET_SCALE)) if (!UEBERGROSS.test(k)) delete BATTLE_SHEET_SCALE[k];
+
+/**
+ * Codex-Eingang (Seb 08.12.): Jeder Codex-Auftrag trägt seine Grafik in EINE eigene Datei src/data/codex/<ID>.js ein,
+ * statt diese Datei zu ändern (sonst Merge-Konflikte bei vielen PRs am Tag). Format: docs/codex/EINGANG.md.
+ * Im Browser lädt Vite alle Dateien des Ordners; in Node-Tests prüft tests/codex_eingang.test.js sie einzeln.
+ */
+/** Feste Kampfblatt-Raster. standard = 6x5 (idle 4, attack1 6, attack2 6, hurt 3, defeated 6), boss = 6x6 (+ special 6). */
+export const CODEX_RASTER = {
+  standard: { columns: 6, rows: 5, reihen: [['idle', 4, -1, 4], ['attack1', 6], ['attack2', 6], ['hurt', 3], ['defeated', 6]] },
+  boss: { columns: 6, rows: 6, reihen: [['idle', 4, -1, 4], ['attack1', 6], ['attack2', 6], ['special', 6], ['hurt', 3], ['defeated', 6]] },
+};
+/** Kampfblatt → Animationsdefinition (für Blätter aus dem Codex-Eingang, die kein Manifest haben). */
+export const CODEX_ANIM = {};
+export function codexRasterDef(raster) {
+  const r = CODEX_RASTER[raster];
+  if (!r) return null;
+  const animations = {};
+  r.reihen.forEach(([name, n, repeat = 0, fps = 8], reihe) => {
+    animations[name] = { frames: Array.from({ length: n }, (_, i) => reihe * r.columns + i), frameRate: fps, repeat };
+  });
+  return { columns: r.columns, rows: r.rows, animations };
+}
+/** Trägt Codex-Einträge ein. Liefert die Liste der eingetragenen Schlüssel (für Tests). */
+export function codexEintragen(eintraege) {
+  const neu = [];
+  for (const e of eintraege) {
+    for (const [key, datei] of Object.entries(e.sheets ?? {})) { SHEETS[key] = datei; neu.push(key); }
+    for (const [npc, key] of Object.entries(e.figuren ?? {})) { CHARACTER_SHEETS[`npc_${npc}`] = key; neu.push(`npc_${npc}`); }
+    for (const [key, k] of Object.entries(e.kampf ?? {})) {
+      BATTLE_SHEETS[key] = [k.datei, k.zelle];
+      const def = k.raster && codexRasterDef(k.raster);
+      if (def) CODEX_ANIM[key] = { id: key, file: k.datei, frameWidth: k.zelle, frameHeight: k.zelle, ...def };
+      ANIM_ALIASES[key] = k.aliase ?? (k.raster === 'boss' ? { attack: 'attack1', special: 'special', cast: 'attack2' } : { attack: 'attack1', special: 'attack2', cast: 'attack2' });
+      delete GEGNER_VARIANTEN[key]; // eigenes Blatt statt Umfärbung
+      neu.push(key);
+    }
+    for (const [enc, key] of Object.entries(e.begegnungen ?? {})) { ENCOUNTER_SHEETS[enc] = key; neu.push(`enc:${enc}`); }
+    for (const [enc, def] of Object.entries(e.kartenfiguren ?? {})) { OVERWORLD_SHEETS[enc] = typeof def === 'string' ? [def, 16, 32] : def; neu.push(`karte:${enc}`); }
+    for (const [id, datei] of Object.entries(e.portraets ?? {})) { PORTRAITS[id] = datei; neu.push(`portrait:${id}`); }
+    for (const [enc, bg] of Object.entries(e.hintergruende ?? {})) { ENCOUNTER_BACKGROUNDS[enc] = bg; neu.push(`bg:${enc}`); }
+    for (const [ort, bg] of Object.entries(e.orte ?? {})) { BATTLE_BACKGROUNDS[ort] = bg; neu.push(`ort:${ort}`); }
+  }
+  return neu;
+}
+const CODEX_MODULE = import.meta.env ? import.meta.glob('../data/codex/*.js', { eager: true }) : {};
+codexEintragen(Object.keys(CODEX_MODULE).sort().map((k) => CODEX_MODULE[k].default).filter(Boolean));
