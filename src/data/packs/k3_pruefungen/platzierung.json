@@ -956,8 +956,8 @@
     "interactable": {
       "id": "k3p_schluessel_ritual1_beleg",
       "kind": "read",
-      "prompt": "Letzte Probe: Schluessel",
-      "title": "Letzte Probe: Schluessel",
+      "prompt": "Letzte Probe: Schlüssel",
+      "title": "Letzte Probe: Schlüssel",
       "text": "Dein früherer Zugangsschein beanspruchte das Gepäck. Du widerrufst den Anspruch und lässt den Ausgang auch für Menschen offen, die dir misstrauen.",
       "done_flag": "k3p_schluessel_ritual1_beleg_gelesen",
       "effects": {

@@ -639,7 +639,7 @@
     ]
    },
    {
-    "text": "Ein Arbeiter sammelt Nägel, die andere liegenlassen.",
+    "text": "Ein Arbeiter sammelt Nägel, die andere liegen lassen.",
     "hide_if_flags": [
      "case_03_closed"
     ],

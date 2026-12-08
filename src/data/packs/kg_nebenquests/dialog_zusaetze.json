@@ -400,7 +400,7 @@
         ]
       },
       "kg_nachtschicht_annehmen": {
-        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
+        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausenecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
         "start_quests": [
           "kg_nachtschicht"
         ],
@@ -415,7 +415,7 @@
         ]
       },
       "kg_nachtschicht_stand": {
-        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
+        "text": "„Frag erst Emil am Altmarkt, dann sieh dir die zugemauerte Pausenecke in der Gießerei an. Ich gehe meine Runde, wenn du weißt, was dort auf mich wartet.“",
         "choices": [
           {
             "text": "Eine Bank hinstellen und eine gemeinsame Pause halten.",
