@@ -20,7 +20,7 @@ import { KampfRekorder } from './Kampfprotokoll.js';
 import { Lehrstunde } from './Lehrstunde.js';
 import { narbeMult } from './Narbe.js';
 import { gewoehnMult, zaehltFuerGewoehnung } from './Gewoehnung.js';
-import { PER_FOE, PER_FIGHTER, playerPower, ENEMY_HP_MULT, ENEMY_DMG_MULT, duoHpMult, taktRng, TAKT, FLEE_ROUNDS_TOUGH, AP_START, WEAK_MULT, CHARGE_MULT, isPrecise, PRECISE_GRADE_MULT, GRADE_MULT, AOE_DMG_MULT, skillBars, GRADE_UP, isPerfectGrade, ELITE_DMG_MULT, DUO_DMG_MULT, SWEEP_DMG_MULT } from './kampfWerte.js';
+import { PER_FOE, PER_FIGHTER, playerPower, ENEMY_HP_MULT, ENEMY_DMG_MULT, duoHpMult, taktRng, TAKT, FLEE_ROUNDS_TOUGH, AP_START, WEAK_MULT, CHARGE_MULT, isPrecise, PRECISE_GRADE_MULT, GRADE_MULT, AOE_DMG_MULT, skillBars, GRADE_UP, isPerfectGrade, ELITE_DMG_MULT, DUO_DMG_MULT, SWEEP_DMG_MULT, ruestungsBruch } from './kampfWerte.js';
 import { CombatGruppe } from './CombatGruppe.js';
 import { CombatFertigkeit } from './CombatFertigkeit.js';
 import { CombatGegner } from './CombatGegner.js';
@@ -242,10 +242,10 @@ export class Combat {
   }
 
   /** Schaden am aktuellen Gegner nach Schranke, Rüstung und Panzer, ohne etwas zu ändern (Vorschau zu hurtEnemy). */
-  previewHurt(n, pierce = false) {
+  previewHurt(n, pierce = false, armor = this.armor) {
     if (this.rules?.potionOnly || n <= 0) return 0;
     n = Math.max(1, Math.round(n * this.wardMult() * narbeMult(this.state, this.enc, 'schaden')));
-    if (this.armor && !pierce) n = Math.max(1, n - this.armor);
+    if (armor && !pierce) n = Math.max(1, n - armor);
     n -= Math.min(this.enemyGuard, n);
     return n;
   }
@@ -268,14 +268,15 @@ export class Combat {
       const gm = zaehlt ? gewoehnMult(lern?.id === skillId ? lern.n : 0) : 1;
       const focused = this.focused && skillBars(sk) > 0;
       const hits = sk.hits ?? 0;
+      const bruch = sk.armor_break ? ruestungsBruch(sk.armor_break, this.armor, this.armorStart) : 0; // wirkt schon auf diesen Schlag
       const total = (grade0) => {
         const g1 = focused ? GRADE_UP[grade0] ?? grade0 : grade0;
         const grade = sk.sure && g1 === 'miss' ? 'good' : g1;
         let raw = 0;
         for (let h = 0; h < hits; h++) raw += this.veiled && !isPerfectGrade(grade) ? 0 : this.skillHitDamage(sk, skillId, grade, gradeMult, aoeMult, gm);
-        return this.previewHurt(raw, !!sk.pierce);
+        return this.previewHurt(raw, !!sk.pierce, this.armor - (grade === 'miss' && !sk.sure ? 0 : bruch));
       };
-      const out = { hits, precise, aoe: !!sk.aoe, targets: sk.aoe ? this.livingFoes().length : 1, veiled: this.veiled && hits > 0, focused, known: gm < 1, armor: sk.pierce ? 0 : this.armor ?? 0, guard: this.enemyGuard ?? 0, fx: [] };
+      const out = { hits, precise, aoe: !!sk.aoe, targets: sk.aoe ? this.livingFoes().length : 1, veiled: this.veiled && hits > 0, focused, known: gm < 1, armor: sk.pierce ? 0 : (this.armor ?? 0) - bruch, guard: this.enemyGuard ?? 0, fx: [] };
       if (hits) {
         Object.assign(out, { miss: total('miss'), low: total('good'), high: total('perfect'), master: total('meister') });
         out.kills = out.low >= this.enemy.hp;
@@ -300,7 +301,7 @@ export class Combat {
       if (sk.evade) fx.push({ k: 'evade' });
       if (sk.focus) fx.push({ k: 'focus' });
       if (sk.guard_break && this.enemyGuard) fx.push({ k: 'guard_break', v: this.enemyGuard });
-      if (sk.armor_break && this.armor) fx.push({ k: 'armor_break', v: Math.min(this.armor, sk.armor_break) });
+      if (bruch) fx.push({ k: 'armor_break', v: bruch });
       if (sk.ap_gain) fx.push({ k: 'ap', v: sk.ap_gain });
       if (sk.nerves_gain) fx.push({ k: 'nerves', v: sk.nerves_gain });
       if (skillId === 'attack') fx.push({ k: 'ap', v: 1 + this.state.passive('attack_ap'), r: 2 + this.state.passive('attack_ap') });

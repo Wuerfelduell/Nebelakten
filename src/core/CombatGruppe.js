@@ -44,6 +44,7 @@ export class CombatGruppe {
     const tier = zone?.tier ?? 2;
     this.zoneTier = tier;
     this.armor = enc.practice ? 0 : enc.armor ?? (enc.boss ? Math.min(ARMOR.boss, tier) : enc.elite ? Math.min(ARMOR.elite, tier - 1) : 0);
+    this.armorStart = this.armor; // Maß für den Rüstungsdurchbruch (ruestungsBruch)
     const testHp = state.testmodus && /^hg_\w+waechter_/.test(encounterId ?? '') ? 1 : hp; // Testmodus: Wächter mit 1 Leben
     state.bestiarBegegnet?.(encounterId); // Bestiarium: ab jetzt mit Name und Ort
     this.enemy = { name: enc.name, hp: testHp, maxHp: testHp, occult: !!enc.occult && !this.rules?.profan, beyonder: beyonderInfo(state.content, enc) }; // Regel profan (Seq-1-Wächter der Laterne): reines Licht ohne Schatten, kein Okkult-Bonus
