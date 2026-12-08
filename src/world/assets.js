@@ -4006,6 +4006,7 @@ export function codexEintragen(eintraege) {
     }
     for (const [enc, key] of Object.entries(e.begegnungen ?? {})) { ENCOUNTER_SHEETS[enc] = key; neu.push(`enc:${enc}`); }
     for (const [enc, def] of Object.entries(e.kartenfiguren ?? {})) { OVERWORLD_SHEETS[enc] = typeof def === 'string' ? [def, 16, 32] : def; neu.push(`karte:${enc}`); }
+    for (const id of e.extras ?? []) { ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32]; neu.push(`extra:${id}`); } // Handlungs-Streifen 64x32
     for (const [id, datei] of Object.entries(e.portraets ?? {})) { PORTRAITS[id] = datei; neu.push(`portrait:${id}`); }
     for (const [enc, bg] of Object.entries(e.hintergruende ?? {})) { ENCOUNTER_BACKGROUNDS[enc] = bg; neu.push(`bg:${enc}`); }
     for (const [ort, bg] of Object.entries(e.orte ?? {})) { BATTLE_BACKGROUNDS[ort] = bg; neu.push(`ort:${ort}`); }
