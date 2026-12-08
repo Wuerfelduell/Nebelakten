@@ -3467,6 +3467,7 @@ for (const id of BN_IDS) {
   HEADS.push(id);
   HEAD_FILES[id] = `portraits/heads/${id}.png`;
 }
+OVERWORLD_SHEETS.bn_kalkbraut__sg_schlackenbraut = ['characters/bn_kalkbraut__sg_schlackenbraut.png', 16, 32];
 BATTLE_SHEETS.enemy_wx_brandt = ['battle/enemy_wx_brandt.png', 64];
 ANIM_ALIASES.enemy_wx_brandt = { attack: 'attack1', special: 'attack2', cast: 'attack2' };
 ICON32.push('bnl_zollkrone', 'bnl_stilleschlacke', 'bnl_lohnwurzel', 'bnl_lochzange', 'bnl_kalkband', 'bnl_umkehrletter', 'bnl_kaltventil', 'bnl_gesichtsabdruck');
