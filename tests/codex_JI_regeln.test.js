@@ -41,6 +41,7 @@ test('Spieltexte duzen den Spieler', t => {
   ].map(teil => 'Sie haben ' + teil);
   // Zitate an andere Figuren, Gebote an die Auktionatorin und Erzähltext.
   const ausnahmen = [...drittePerson, 'Sie müssen ihre Stadt nicht bewohnen',
+    'Die Stützen tragen keine fremden Namen. Ihre Aufgabe ist, versiegelte Proben',
     'nennen Sie bei meiner nächsten Bestellung', 'dürfen Sie mir dann vorlesen',
     'wecken Sie mich am Tor', 'Welches Vertrauen meinen Sie', 'Nehmen Sie meinen Betrag auf',
     'schreiben Sie mein nächstes Gebot auf', 'lassen Sie das Tuch darauf'];
