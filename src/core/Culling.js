@@ -29,6 +29,9 @@ export function imOff(o, camera) {
   if (o.parentContainer || o.scrollFactorX !== 1 || o.scrollFactorY !== 1 || !camera?.worldView) return false;
   const v = camera.worldView;
   if (!(v.width > 0) || !(v.height > 0)) return false;
+  // Liegt der Anker im Bild, kann der bisherige positive Sicherheitsrand das Objekt nie ausschließen.
+  // Spar die beiden Phaser-Größenabfragen für diese Bilder und Figuren.
+  if (o.x >= v.x && o.x <= v.x + v.width && o.y >= v.y && o.y <= v.y + v.height) return false;
   const r = Math.abs(o.displayWidth ?? 0) + Math.abs(o.displayHeight ?? 0) + 2;
   return o.x + r < v.x || o.x - r > v.x + v.width || o.y + r < v.y || o.y - r > v.y + v.height;
 }
