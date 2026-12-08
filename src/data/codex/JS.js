@@ -21,6 +21,6 @@ export default {
     'dsz_sb_kassiererin',
     'dsz_sb_heizer',
     'dsz_sb_vorarbeiterin',
-    'dsz_kalkhexe',
+    'dsz_kalkhexe'
   ],
 };

@@ -18,9 +18,6 @@ export default {
     'ds_ok_signalhang',
     'nba_hauer_geber',
     'dsg_wirtin',
-    'dsg_heizer',
-    'dsg_naeherin',
-    'dsa_apothekerin',
-    'dsa_lehrling',
+    'dsa_lehrling'
   ],
 };

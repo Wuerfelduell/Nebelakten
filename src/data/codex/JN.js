@@ -25,8 +25,7 @@ export default {
     'kgl_e_waescherin',
     'kgl_e_nachtwaechter',
     'nba_rattenschwaenze_geber',
-    'nebel_kraemerin',
     'kgl_e_uhrlehrling',
-    'kind_streuner',
+    'kind_streuner'
   ],
 };
