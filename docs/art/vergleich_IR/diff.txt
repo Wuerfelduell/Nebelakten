@@ -1,0 +1,11 @@
+ALT = a1528364960d5ef7e847c2e4f5eb8357691aadad
+NEU = PNGs im Arbeitsbaum
+Je Frame unten mittig ausgerichtet. RGBA-Vergleich ohne Skalierung.
+Deckend = Alpha 255. Transparenter Hintergrund zählt nicht.
+
+enemy_wx_brandt.png
+  Alt oder neu deckend: 35643/36357 geändert (98.04 %)
+  Zuvor deckend: 13529/14243 geändert (94.99 %)
+starling_s3.png
+  Alt oder neu deckend: 210190/237409 geändert (88.53 %)
+  Zuvor deckend: 196502/223721 geändert (87.83 %)
