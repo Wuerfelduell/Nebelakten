@@ -25,7 +25,7 @@ test('Monsterpack 200: Blätter im Raster 6x5 mit allen Kampfanimationen', () =>
     const [fw, fh] = m200Zelle(name);
     assert.deepEqual(BATTLE_SHEETS[key], [`battle/${key}.png`, fw, fh]);
     assert.deepEqual(pngSize(`battle/${key}.png`), [fw * 6, fh * 5], key);
-    assert.ok(BATTLE_SHEET_SCALE[key]);
+    assert.ok(!BATTLE_SHEET_SCALE[key], 'einheitliche Kampfskala (Seb 08.12.)');
     const def = manifest.assets.find((a) => a.id === key);
     assert.equal(def.frameHeight, fh, key);
     for (const a of ['idle', 'attack', 'special', 'hurt', 'defeated']) assert.equal(def.animations[a].frames.length, 6, `${key} ${a}`);
