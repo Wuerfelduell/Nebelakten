@@ -11,15 +11,16 @@
  */
 
 /** Szenen: Schlüssel `<ordner>/<szene>` → Ablauf. */
+/** zwischen: Codex IT/IU (08.12.) lieferten je fünf Zwischenbilder 01b…05b. */
 export const BOSS_SZENEN = {
-  'k1_starling/auftritt': { bg: 'bg_sternwarte', art: 'auftritt' },
-  'k1_starling/verwandlung': { bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
-  'k2_brandt/auftritt': { bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
-  'k2_brandt/niederlage': { bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
-  'k3_starling/verwandlung': { bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
-  'k3_starling/sieg': { bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
-  'k6_starling/auftritt': { bg: 'bg_hs_thron', art: 'verwandlung' },
-  'k6_starling/niederlage': { bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
+  'k1_starling/auftritt': { zwischen: true, bg: 'bg_sternwarte', art: 'auftritt' },
+  'k1_starling/verwandlung': { zwischen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k2_brandt/auftritt': { zwischen: true, bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
+  'k2_brandt/niederlage': { zwischen: true, bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k3_starling/verwandlung': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
+  'k3_starling/sieg': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
+  'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
 };
 
 /**

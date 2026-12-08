@@ -1,0 +1,20 @@
+Basis für git show <Basis>:<Pfad> = a1528364960d5ef7e847c2e4f5eb8357691aadad
+Vereinigung = geänderte RGBA-Pixel / alle in ALT oder NEU deckenden Pixel.
+Altfläche = geänderte Pixel / alte deckende Pixel, nur auf der alten Silhouette.
+Überlappung = geänderte RGB-Pixel / in beiden Blättern deckende Pixel.
+Datei | Vereinigung (geändert/gesamt) | Altfläche | Überlappung | Idle 0 ALT -> NEU
+enemy_wxk_linsendieb.png | 95.3% (18364/19273) | 93.8% | 91.8% | 32 -> 41 px
+enemy_wxs_laternendieb.png | 95.0% (18426/19395) | 93.7% | 91.1% | 32 -> 40 px
+enemy_wxs_kanalschmuggler.png | 95.4% (20008/20971) | 93.3% | 92.1% | 32 -> 41 px
+enemy_wxk_moorhehler.png | 95.5% (21074/22077) | 94.0% | 92.2% | 33 -> 41 px
+enemy_wxk_moorhehler__rivale_jagd_6.png | 94.8% (16844/17775) | 92.2% | 88.1% | 32 -> 42 px
+enemy_wxk_gleispluenderer.png | 93.2% (15089/16184) | 91.6% | 88.6% | 33 -> 41 px
+enemy_wxs_nachtkraemer.png | 96.2% (18322/19039) | 94.9% | 94.2% | 34 -> 42 px
+enemy_wx_pfandleiherin.png | 95.4% (20536/21537) | 93.9% | 92.8% | 34 -> 41 px
+enemy_wxk_salzfaelscher.png | 96.7% (22736/23521) | 96.1% | 95.9% | 35 -> 40 px
+enemy_rost_schlaeger__rost_streife.png | 95.8% (26045/27194) | 94.1% | 92.8% | 34 -> 41 px
+enemy_falschgeldpraeger__falschgeldpraeger_elite.png | 97.6% (22472/23027) | 96.3% | 95.7% | 35 -> 42 px
+enemy_falschgeldpraeger__kopfgeld_falschgeldpraeger.png | 95.3% (18762/19693) | 91.9% | 90.9% | 35 -> 43 px
+enemy_k3k_staubschmuggler__k3k_staubschmuggler_elite.png | 97.2% (22861/23512) | 95.5% | 95.1% | 35 -> 42 px
+enemy_bn_schaffner_ohne_zug__sg_glutschaffner.png | 96.9% (23291/24034) | 95.9% | 94.8% | 35 -> 42 px
+enemy_felix.png | 95.7% (26848/28068) | 94.7% | 91.7% | 36 -> 45 px
