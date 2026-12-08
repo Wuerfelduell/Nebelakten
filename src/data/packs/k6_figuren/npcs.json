@@ -20,7 +20,7 @@
       "speech": "Knapp, nautisch, mit trockenem Lachen ausschließlich bei Ebbe.",
       "examples": [
         "Die Trosse hält mehr aus als der Poller.",
-        "Setzen Sie den Fuß quer auf das Brett."
+        "Setz den Fuß quer auf das Brett."
       ]
     }
   },
@@ -45,7 +45,7 @@
       "speech": "Er verbessert einzelne Wörter und lässt dann lange Pausen.",
       "examples": [
         "Die Lampe braucht Luft, keine Zustimmung.",
-        "Sehen Sie die Tinte am Daumen? Die ist älter als der Mantel."
+        "Siehst du die Tinte am Daumen? Die ist älter als der Mantel."
       ]
     }
   },
@@ -70,7 +70,7 @@
       "speech": "Sie zählt Gegenstände statt Gründe und spricht in kurzen, sachlichen Sätzen.",
       "examples": [
         "Auf dem dritten Stein rutscht man.",
-        "Halten Sie meine Mütze nicht fest. Ich komme mit."
+        "Halt meine Mütze nicht fest. Ich komme mit."
       ]
     }
   },
@@ -95,7 +95,7 @@
       "speech": "Sie spricht ohne Drohgebärden und nennt Kosten vor Wünschen.",
       "examples": [
         "Die Uhr zeigt den Stand, nicht die Schuld.",
-        "Sie dürfen Ihre Eingabe berichtigen."
+        "Du darfst deine Eingabe berichtigen."
       ]
     }
   },
@@ -120,7 +120,7 @@
       "speech": "Höfliche Nebensätze; bei einer Lüge wird er auffällig genau.",
       "examples": [
         "Ein Zollsatz muss auch morgen noch erklärbar sein.",
-        "Stellen Sie die Tasche bitte neben die Waage."
+        "Stell die Tasche bitte neben die Waage."
       ]
     }
   },
@@ -145,7 +145,7 @@
       "speech": "Sie nennt genaue Maße und korrigiert sich selten.",
       "examples": [
         "Die Marke steht drei Finger unter gestern.",
-        "Berühren Sie die Latte nicht. Das Holz arbeitet."
+        "Berühr die Latte nicht. Das Holz arbeitet."
       ]
     }
   },
@@ -170,7 +170,7 @@
       "speech": "Kurze Hauptsätze; bei Einwänden hört er sichtbar angestrengt zu.",
       "examples": [
         "Eine Abschrift macht eine Fessel nicht milder.",
-        "Lassen Sie das Fenster offen. Hier riecht alles nach Leim."
+        "Lass das Fenster offen. Hier riecht alles nach Leim."
       ]
     }
   },
@@ -219,8 +219,8 @@
       "secret": "Sie hat Lohnkopien außerhalb der Amtsbücher angelegt und vertraut sie noch niemandem an.",
       "speech": "Sie fragt nach Arbeitsschritten und unterbricht abstrakte Reden.",
       "examples": [
-        "Wer macht die Arbeit nach Ihrer Rede?",
-        "Die Rechnung hat zwei Seiten. Zeigen Sie mir beide."
+        "Wer macht die Arbeit nach deiner Rede?",
+        "Die Rechnung hat zwei Seiten. Zeig mir beide."
       ]
     }
   },
@@ -244,7 +244,7 @@
       "secret": "Sie hat Osrics damalige Abschriften gesegnet, ohne sie zu lesen, und schämt sich dafür.",
       "speech": "Leise und direkt; sie vermeidet tröstliche Gewissheiten.",
       "examples": [
-        "Sie müssen mir keinen Glauben nachweisen.",
+        "Du musst mir keinen Glauben nachweisen.",
         "Ein leerer Platz ist kein Beweis für Schuld."
       ]
     }
@@ -269,7 +269,7 @@
       "secret": "Er rechnet Mahlzeiten für nicht eingetragene Bewohner als Küchenschwund ab.",
       "speech": "Warm, aber ohne Kosenamen; er beginnt mit konkreten Bedürfnissen.",
       "examples": [
-        "Haben Sie heute schon etwas Warmes bekommen?",
+        "Hast du heute schon etwas Warmes bekommen?",
         "Für eine Schüssel verlange ich keinen Stammbaum."
       ]
     }
@@ -294,7 +294,7 @@
       "secret": "Er bemerkte das falsche Eintragsdatum des Spielers und bewahrte dessen Durchschlag vor der Korrektur.",
       "speech": "Er schreibt Antworten; Durchstreichungen bleiben lesbar und er spricht nie hörbar.",
       "examples": [
-        "Bitte lesen Sie bis zum Punkt.",
+        "Bitte lies bis zum Punkt.",
         "Das Datum stand schon dort."
       ]
     }
@@ -320,7 +320,7 @@
       "speech": "Sie vergleicht Preise und Gewichte, nie Menschen mit Ware.",
       "examples": [
         "Die kleinen sind frisch, die großen auch.",
-        "Drücken Sie nicht auf die Kiemen."
+        "Drück nicht auf die Kiemen."
       ]
     }
   },
@@ -345,7 +345,7 @@
       "speech": "Er spricht in Portionen und fragt vor jedem Nachschlag.",
       "examples": [
         "Die Suppe ist dünn. Sie ist wenigstens heiß.",
-        "Möchten Sie noch Brot dazu?"
+        "Möchtest du noch Brot dazu?"
       ]
     }
   },
@@ -394,7 +394,7 @@
       "secret": "Er kennt eine sichere Sammelstelle für eine Räumung, hat aber zu wenige Rettungswesten.",
       "speech": "Bedächtig; er beantwortet die praktische Frage zuerst.",
       "examples": [
-        "Setzen Sie sich mittig, bitte.",
+        "Setz dich mittig, bitte.",
         "Die Holzsohle findet jede lose Planke."
       ]
     }
@@ -419,8 +419,8 @@
       "secret": "Sie führt eine Liste benötigter Medikamente ohne Namen; ohne deren Reihenfolge käme Hilfe nicht an.",
       "speech": "Sie spricht leise und trennt Einladung von Forderung.",
       "examples": [
-        "Hier genügt es, dass Sie angekommen sind.",
-        "Die Tasse dürfen Sie behalten, den Platz nicht besetzen."
+        "Hier genügt es, dass du angekommen bist.",
+        "Die Tasse darfst du behalten, den Platz nicht besetzen."
       ]
     }
   },
@@ -444,7 +444,7 @@
       "secret": "Sie bewahrt Nells vergessene Wörter auf einzelnen Zetteln auf, behauptet aber, es seien Einkaufslisten.",
       "speech": "Sie fragt nach dem nächsten Schritt und akzeptiert keine Beschwichtigung.",
       "examples": [
-        "Die Naht hält, wenn Sie sie trocknen lassen.",
+        "Die Naht hält, wenn du sie trocknen lässt.",
         "Nell entscheidet mit. Ich höre trotzdem zu."
       ]
     }
@@ -470,7 +470,7 @@
       "speech": "Rasch bei Mechanik, vorsichtig bei Menschen.",
       "examples": [
         "Der Zeiger klemmt nicht. Er widerspricht.",
-        "Halten Sie die Laterne etwas tiefer."
+        "Halt die Laterne etwas tiefer."
       ]
     }
   },
@@ -495,7 +495,7 @@
       "speech": "Dienstlich, stockend bei persönlichen Fragen.",
       "examples": [
         "Die Kontrolle dauert nur einen Augenblick.",
-        "Nein, die Tasche müssen Sie nicht ausleeren."
+        "Nein, die Tasche musst du nicht ausleeren."
       ]
     }
   },
@@ -519,7 +519,7 @@
       "secret": "Sie fand ein unbeschriftetes Tauchgewicht, das im Wasser ihren eigenen Namen flüstert, und hat es wieder versenkt.",
       "speech": "Kurze Atemgruppen; sie prüft Zusagen wie Schlauchkupplungen.",
       "examples": [
-        "Fassen Sie den Schlauch nicht am Anschluss an.",
+        "Fass den Schlauch nicht am Anschluss an.",
         "Ein Klopfen heißt warten. Zwei heißt ziehen."
       ]
     }
@@ -544,8 +544,8 @@
       "secret": "Er sah den Spieler nach Fall 9 und schickte dessen Namen in einem Geschäftsbrief nach Varrowmouth; die Wirkung kannte er nicht.",
       "speech": "Umständlich bei Entschuldigungen, genau bei Datum und Papier.",
       "examples": [
-        "Ich kenne Sie aus Kettlegate, nach der Sternwarte.",
-        "Das Datum kann ich Ihnen zeigen."
+        "Ich kenne dich aus Kettlegate, nach der Sternwarte.",
+        "Das Datum kann ich dir zeigen."
       ]
     }
   },

@@ -47,18 +47,8 @@ test('Spieltexte duzen den Spieler', t => {
     'schreiben Sie mein nächstes Gebot auf', 'lassen Sie das Tuch darauf'];
   const anrede = /\b(?:Ihnen|Sie (?:haben|können|erhalten|bekommen|dürfen|müssen|möchten)|Ihr(?:en|em|es)? Auftrag|Ihre (?:Aufgabe|Mission|Belohnung)|Ihrer Rede|(?:[Ss]ind|dass|wenn|kenne|[\p{L}]+(?:en|ern|eln)) Sie)\b/gu;
   // Kurze Belegstellen identifizieren bestehende Anreden auch nach Zeilenverschiebungen.
-  const bestand = {
-    'packs/k6_figuren/npcs.json': [
-      'Setzen Sie den Fuß', 'Sehen Sie die Tinte', 'Halten Sie meine Mütze', 'Sie dürfen Ihre Eingabe',
-      'Stellen Sie die Tasche', 'Berühren Sie die Latte', 'Lassen Sie das Fenster', 'Ihrer Rede',
-      'Zeigen Sie mir beide', 'Sie müssen mir keinen Glauben', 'Haben Sie heute', 'lesen Sie bis zum Punkt',
-      'Drücken Sie nicht auf die Kiemen', 'Möchten Sie noch Brot', 'Setzen Sie sich mittig',
-      'dass Sie angekommen sind', 'dürfen Sie behalten', 'wenn Sie sie trocknen', 'Halten Sie die Laterne',
-      'müssen Sie nicht ausleeren', 'Fassen Sie den Schlauch', 'kenne Sie aus Kettlegate', 'Ihnen zeigen',
-    ],
-    'packs/fahrende_auktion/bieter.json': ['Ihnen dienen'],
-    'packs/post/briefe.json': ['Ihnen.', 'Können Sie mir schreiben', 'schicken Sie keine große neue Puppe'],
-  };
+  // Alle Altfunde aus JI wurden am 08.12. aufs Du umgestellt; neue Treffer machen den Test rot.
+  const bestand = {};
   const funde = [];
   for (const { datei, zeile, text } of textZeilen(new URL('../src/data/', import.meta.url))) {
     if (!/\b(?:Sie|Ihnen|Ihr\w*)\b/.test(text)) continue;
