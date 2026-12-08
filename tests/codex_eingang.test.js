@@ -8,7 +8,7 @@ import { SHEETS, BATTLE_SHEETS, PORTRAITS, ENCOUNTER_SHEETS, CODEX_ANIM, CODEX_R
 const ORDNER = new URL('../src/data/codex/', import.meta.url);
 const SPRITES = new URL('../public/sprites/', import.meta.url);
 const dateien = readdirSync(ORDNER).filter((f) => f.endsWith('.js')).sort();
-const SCHLUESSEL = new Set(['id', 'auftrag', 'ersetzt', 'sheets', 'figuren', 'kampf', 'begegnungen', 'kartenfiguren', 'portraets', 'hintergruende', 'orte']);
+const SCHLUESSEL = new Set(['id', 'auftrag', 'ersetzt', 'sheets', 'figuren', 'kampf', 'begegnungen', 'kartenfiguren', 'portraets', 'hintergruende', 'orte', 'extras']);
 
 /** PNG-Größe ohne Bildbibliothek (IHDR). */
 function pngGroesse(url) {
@@ -53,6 +53,7 @@ for (const f of dateien) {
       assert.ok(!ENCOUNTER_SHEETS[enc] || ersetzt.has(`enc:${enc}`), `${enc} hat schon ein Blatt (enc:${enc} in ersetzt eintragen)`);
     }
     for (const def of Object.values(e.kartenfiguren ?? {})) pruefeBild(typeof def === 'string' ? def : def[0]);
+    for (const id of e.extras ?? []) pruefeBild(`characters/${id}_extra.png`);
     for (const [id, datei] of Object.entries(e.portraets ?? {})) {
       pruefeBild(`portraits/${datei}`);
       assert.ok(!PORTRAITS[id] || ersetzt.has(`portrait:${id}`), `${id} hat schon ein Porträt`);
