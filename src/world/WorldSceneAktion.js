@@ -84,7 +84,7 @@ export class WorldSceneAktion {
         break;
       }
       case 'dialogue':
-        this.ui.openDialogue({ name: def.title, role: def.role ?? '', dialogue: def.dialogue, start: this.fahndungNode(def) });
+        this.ui.openDialogue({ name: def.title ?? def.prompt ?? '', role: def.role ?? '', dialogue: def.dialogue, start: this.fahndungNode(def) }); // JF 08.12.: ohne Titel stand "undefined" als Sprecher
         break;
       case 'travel': {
         this.playPlayerAction('door');

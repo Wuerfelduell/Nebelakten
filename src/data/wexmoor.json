@@ -12933,7 +12933,10 @@
               ],
               "requires_items": [
                 "ratssiegel"
-              ]
+              ],
+              "requires_item_counts": {
+                "ratssiegel": 3
+              }
             },
             {
               "text": "Was sind das für Lichter über dem Moor?",
@@ -13313,7 +13316,10 @@
               ],
               "requires_items": [
                 "salzkristall"
-              ]
+              ],
+              "requires_item_counts": {
+                "salzkristall": 3
+              }
             },
             {
               "text": "Brauchst du Hilfe, Kit?",
@@ -14088,7 +14094,10 @@
               "hide_if_flags": [
                 "ez_reetkoenig_freund",
                 "ez_reetkoenig_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "reetfaser": 3
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -14349,7 +14358,10 @@
               "hide_if_flags": [
                 "ez_brennerin_freund",
                 "ez_brennerin_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "fremdlicht_phiole": 2
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -14391,7 +14403,7 @@
           ]
         },
         "dank": {
-          "text": "Mara hält die Phiolen gegen ihre Laterne. Das Licht darin wird warm, golden, und dann fliegt es davon, nach Süden. „Nach Hause.“ Sie wischt sich über die Augen. „Die Lichtlosen sollten dich kennenlernen. Ich bürge für dich.“",
+          "text": "Mara hält die Phiolen gegen ihre Laterne. Das Licht darin wird warm, golden, und dann fliegt es davon, nach Süden. „Nach Hause.“ Sie wischt sich über die Augen. „Die Lichtlosen sollten dich kennenlernen. Wenn wir einander noch etwas besser kennen, bürge ich für dich.“",
           "takes_items": {
             "fremdlicht_phiole": 2
           },
@@ -14628,7 +14640,10 @@
               "hide_if_flags": [
                 "ez_spinnerin_freund",
                 "ez_spinnerin_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "linsenscherbe": 2
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -14889,7 +14904,10 @@
               "hide_if_flags": [
                 "ez_baender_freund",
                 "ez_baender_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "salzkristall": 4
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -15168,7 +15186,10 @@
               "hide_if_flags": [
                 "ez_maskenwirt_freund",
                 "ez_maskenwirt_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "torfasche": 3
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -15736,7 +15757,7 @@
           ]
         },
         "auftrag": {
-          "text": "„Mein Bruder sitzt im Wachhaus, Kaution fünfundzwanzig Schilling. Ich hab achtzehn. Leih mir den Rest, und du hast einen Freund bei jeder Tür in Wexmoor.“",
+          "text": "„Mein Bruder sitzt im Wachhaus, Kaution fünfundzwanzig Schilling, und ich hab keinen Groschen. Leih sie mir, und du hast einen Freund bei jeder Tür in Wexmoor.“",
           "sets_flags": [
             "ez_schleusendieb_auftrag"
           ],
