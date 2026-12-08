@@ -44,7 +44,7 @@ test('Spieltexte duzen den Spieler', t => {
     'nennen Sie bei meiner nächsten Bestellung', 'dürfen Sie mir dann vorlesen',
     'wecken Sie mich am Tor', 'Welches Vertrauen meinen Sie', 'Nehmen Sie meinen Betrag auf',
     'schreiben Sie mein nächstes Gebot auf', 'lassen Sie das Tuch darauf'];
-  const anrede = /\b(?:Ihnen|Sie (?:haben|können|erhalten|bekommen|dürfen|müssen|möchten)|Ihr(?:en|em|es)? Auftrag|Ihrer Rede|(?:dass|wenn|kenne|[\p{L}]+(?:en|ern|eln)) Sie)\b/gu;
+  const anrede = /\b(?:Ihnen|Sie (?:haben|können|erhalten|bekommen|dürfen|müssen|möchten)|Ihr(?:en|em|es)? Auftrag|Ihre (?:Aufgabe|Mission|Belohnung)|Ihrer Rede|(?:[Ss]ind|dass|wenn|kenne|[\p{L}]+(?:en|ern|eln)) Sie)\b/gu;
   // Kurze Belegstellen identifizieren bestehende Anreden auch nach Zeilenverschiebungen.
   const bestand = {
     'packs/k6_figuren/npcs.json': [
@@ -83,7 +83,7 @@ test('Nur Starling, Ismay und der Spieler dürfen Sequenz 1 haben, Engel haben S
   // Der Bronzeengel ist eine Statue. Wetherby beschreibt den Engelsrang als seine frühere Stufe.
   const keineEngelsstufe = new Set(['bronzeengel', 'cw_wetherby', 'k4s_wetherby']);
   const funde = [];
-  for (const [gruppe, figuren] of [['NPC', content.npcs], ['Gegner', content.encounters]]) {
+  for (const [gruppe, figuren] of [['NPC', content.npcs], ['Einzelgänger', content.loners.list], ['Gegner', content.encounters]]) {
     for (const [id, figur] of Object.entries(figuren)) {
       if (privilegiert.has(id)) continue;
       const engel = !keineEngelsstufe.has(id) && (/^(?:s1b_|hs2?_engel_)/.test(id) || /\bEngel\b/i.test([figur.name, figur.role].join(' ')));
@@ -123,7 +123,10 @@ test('Pfadhandel und reguläre Händler bieten keine Seq-4-Formel an', () => {
     assert.ok(!/^formel_.+_4$/.test(id) && !(item?.kind === 'formula' && Number(item.seq) === 4),
       quelle + ' bietet ' + id + ' an');
   }
-  for (const angebot of content.pfadHandel.offers) pruefe(angebot, angebot.npc);
+  for (const angebot of content.pfadHandel.offers) {
+    // Ein Fundorthinweis schaltet einen Gegnerdrop frei. Der NPC übergibt dabei kein Item.
+    if (angebot.kind !== 'hinweis') pruefe(angebot, angebot.npc);
+  }
   // Zirkelangebote und Kampfbeute haben eigene Datenquellen.
   for (const [id, haendler] of Object.entries(content.market.merchants)) {
     for (const angebot of haendler.stock) pruefe(angebot, id);
@@ -152,11 +155,20 @@ test('Aktive und pausierte Kämpfe beider Spieler sperren den Speicherzugriff', 
 
 test('Nur Marlowe gibt im Dialog oder per Telegramm Tipps', t => {
   const marlowe = new Set(['marlowe', 'marlowe_telegramm']);
+  const tippDialoge = new Set();
   const funde = [];
   for (const [id, dialog] of Object.entries(content.dialogues)) {
     for (const [knoten, daten] of Object.entries(dialog.nodes ?? {})) {
-      if (daten.hint && !marlowe.has(id)) funde.push({ ort: id + '.' + knoten, bekannt: id === 'holt' && knoten === 'tip' });
+      if (!daten.hint) continue;
+      tippDialoge.add(id);
+      if (!marlowe.has(id)) funde.push({ ort: id + '.' + knoten, bekannt: id === 'holt' && knoten === 'tip' });
     }
+  }
+  // Ein anderer Sprecher darf auch keinen bestehenden Marlowe-Dialog als Tippquelle übernehmen.
+  const quellen = Object.entries(content.npcs).map(([id, npc]) => ({ id, dialogue: npc.dialogue }));
+  for (const ort of Object.values(content.maps)) quellen.push(...(ort.interactables ?? []), ...(ort.npcs ?? []));
+  for (const { id, dialogue } of quellen) {
+    if (id !== dialogue && tippDialoge.has(dialogue) && !marlowe.has(id)) funde.push({ ort: id + ' → ' + dialogue });
   }
   pruefeFunde(t, funde);
 });
