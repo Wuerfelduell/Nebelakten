@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, protocol, session, net, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, protocol, session, net, ipcMain, shell, dialog } = require('electron');
 const path = require('node:path');
 const { START_URL, intern, extern, handler } = require('./lib/protokoll.cjs');
 const { berichtSchreiben } = require('./lib/fehlerbericht.cjs');
@@ -164,6 +164,25 @@ async function starten() {
     // Konsolenfehler und fehlende lokale Dateien lassen den CI-Starttest fehlschlagen.
     win.webContents.on('console-message', details => { if (details.level === 'error') fehler.push(details.message); });
     win.webContents.on('preload-error', (_event, _file, error) => fehler.push(error.message));
+  }
+  // Das Spielfenster prüft WebGL mit seiner eigenen Grafikkonfiguration.
+  // Vor dem Laden prüfen, damit bei gesperrtem WebGL kein entstelltes Spielbild erscheint.
+  await win.loadURL('about:blank');
+  const webgl = await win.webContents.executeJavaScript(`(() => {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl', { stencil: true });
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  })()`);
+  if (!webgl) {
+    const text = app.getLocale().startsWith('de')
+      ? 'WebGL ist auf deinem PC nicht verfügbar. Aktiviere die Grafikbeschleunigung oder aktualisiere deinen Grafiktreiber und starte Nebelakten erneut.'
+      : 'WebGL is unavailable on your PC. Enable graphics acceleration or update your graphics driver, then restart Nebelakten.';
+    console.error(text);
+    if (!rauchtest) await dialog.showMessageBox(win, { type: 'warning', title: 'Nebelakten', message: text });
+    app.exit(1);
+    return;
   }
   await win.loadURL(START_URL);
   meldeVollbild();

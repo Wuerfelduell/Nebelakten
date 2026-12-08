@@ -47,7 +47,7 @@ async function teuerste(profile) {
       maps.set(bundle, map);
     }
     const source = maps.get(bundle)?.findEntry(f.lineNumber, f.columnNumber);
-    const file = source?.originalSource?.replace(/^(\.\.\/)+/, '');
+    const file = source?.originalSource?.replace(/^(\.\.\/)+/, '').replace(/^.*\/node_modules\//, 'node_modules/');
     const name = source?.name || f.functionName || '(anonym)';
     const key = name + ' · ' + (file ? file + ':' + (source.originalLine + 1)
       : bundle + ':' + (f.lineNumber + 1) + ':' + (f.columnNumber + 1));
