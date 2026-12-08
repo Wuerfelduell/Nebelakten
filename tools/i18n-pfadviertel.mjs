@@ -103,7 +103,7 @@ Object.assign(out, {
   'Ersatzzutat für den eigenen Pfad': 'Substitute ingredient for your own path', 'Eine Spur der Verderbnis': 'A trace of corruption',
   'Du kommst am Rand des Viertels zu dir. Der Herd brennt weiter.': 'You come to at the edge of the quarter. The hotbed keeps burning.',
   'Du weichst zurück. Der Herd folgt dir nicht, er muss nicht.': 'You fall back. The hotbed does not follow you. It does not need to.',
-  'Das Viertel legt sich um sein Herz: +10 Abwehr.': 'The quarter wraps itself around its heart: +10 defence.', Verderbnis: 'Corruption',
+  'Das Viertel legt sich um sein Herz: +10 Abwehr.': 'The quarter wraps itself around its heart: +10 defense.', Verderbnis: 'Corruption',
   'Das Herz stößt dich aus wie einen Splitter. Du liegst am Eingang des Viertels.': 'The heart expels you like a splinter. You lie at the entrance of the quarter.',
   'Du fliehst aus dem Takt des Herzens.': 'You flee the rhythm of the heart.',
 });
