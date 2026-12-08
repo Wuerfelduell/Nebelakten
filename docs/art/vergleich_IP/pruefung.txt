@@ -1,0 +1,12 @@
+Prüfung IP gegen origin/main
+
+public/sprites/battle/enemy_bn_kalkbraut.png  [überschrieben]  384x320, 22 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_bn_kalkbraut__sg_schlackenbraut.png  [überschrieben]  384x320, 23 Farben; 93 % Pixel geändert
+public/sprites/characters/bn_kalkbraut.png  [überschrieben]  64x128, 13 Farben; 98 % Pixel geändert
+public/sprites/portraits/heads/bn_kalkbraut.png  [überschrieben]  24x24, 19 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiar/bn_kalkbraut.png  [überschrieben]  64x64, 19 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_bn_kalkbraut__sg_schlackenbraut.png  [überschrieben]  96x128, 21 Farben; 94 % Pixel geändert
+public/sprites/characters/bn_kalkbraut__sg_schlackenbraut.png  [neu]  64x128, 9 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
