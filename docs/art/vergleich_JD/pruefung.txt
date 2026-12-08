@@ -1,0 +1,10 @@
+Prüfung JD gegen origin/main
+
+public/sprites/portraits/heads/dan_anschlagschreiber.png  [überschrieben]  24x24, 14 Farben; 100 % Pixel geändert
+public/sprites/battle/bg_ds_kalkmarkt.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_wx_lichtamt.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_wx_lucent.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_wx_zelle.png  [neu]  480x270, 32 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
