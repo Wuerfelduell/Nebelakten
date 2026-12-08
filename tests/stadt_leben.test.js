@@ -74,3 +74,12 @@ test('Tagesabläufe: englisches Wörterbuch ist aktuell', () => {
   const en = JSON.parse(readFileSync(new URL('../src/i18n/en/stadt_leben.json', import.meta.url), 'utf8'));
   assert.deepEqual(en, slWoerterbuch());
 });
+
+test('Tagesabläufe: K1–K3-Straßen leihen keine GY-Passanten aus K4+ (Stil bleibt einheitlich)', () => {
+  for (const [id, [stadt]] of Object.entries(SL_KARTEN)) {
+    if (!['kettlegate', 'wexmoor', 'dunscar'].includes(stadt)) continue;
+    const figuren = content.maps[id]?.stadtleben?.figuren ?? [];
+    assert.ok(figuren.length >= 8, `${id}: zu wenige Passanten`);
+    for (const f of figuren) assert.ok(!/^npc_(cwp|bhp|vmp|pvp)_/.test(f.sheet), `${id}: ${f.sheet}`);
+  }
+});

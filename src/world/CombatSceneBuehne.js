@@ -5,7 +5,7 @@ import { combatSound, trefferKlang } from '../core/sounds.js';
 import { VIEW_W, VIEW_H, PLAYER_PALETTE } from './WorldScene.js';
 import { skillVariant, PFAD_STIL, SkillFx } from './SkillFx.js';
 import { ritualBackground, ritualLook, RitualCombat } from './RitualCombat.js';
-import { STAGE_LIFT, GROUND_Y, DUO_HOMES, PLAYER_X, P2_TINT, FOE_SLOTS, ENEMY_X, BAR } from './kampfSzeneWerte.js';
+import { STAGE_LIFT, GROUND_Y, DUO_HOMES, PLAYER_X, P2_TINT, FOE_SLOTS, ENEMY_X, BAR, KAMPF_SKALA } from './kampfSzeneWerte.js';
 import Phaser from 'phaser';
 import { formStageKeys } from '../core/Pathways.js';
 import { createCharacterSheet } from './textures.js';
@@ -196,7 +196,7 @@ export class CombatSceneBuehne {
       const { sheets, formPid } = this.playerSheetsFor(n);
       if (this.textures.exists(sheets.base)) {
         // Kampf-Sheet (48x48, Blick nach rechts); Füße liegen am unteren Zellrand. Kreaturformen (96x96) in Originalgröße.
-        spr = this.add.sprite(h.x, h.y, sheets.base, 0).setOrigin(0.5, 1).setScale(sheets.form ? 1 : 1.5).setDepth(n === 2 ? 11 : 10);
+        spr = this.add.sprite(h.x, h.y, sheets.base, 0).setOrigin(0.5, 1).setScale(KAMPF_SKALA).setDepth(n === 2 ? 11 : 10);
       } else {
         createCharacterSheet(this, 'player', PLAYER_PALETTE);
         spr = this.add.sprite(h.x, h.y, 'player', 8).setOrigin(0.5, 1).setScale(2).setDepth(n === 2 ? 11 : 10);
@@ -230,7 +230,7 @@ export class CombatSceneBuehne {
     const battleSheet = [enc.sheet, ENCOUNTER_SHEETS[encId], ENEMY_BATTLE_SHEETS[spr]].find((k) => k && this.textures.exists(k));
     let e;
     if (battleSheet) {
-      e = this.add.sprite(x, y, battleSheet, 0).setOrigin(0.5, this.sheetOriginY(battleSheet)).setScale(1.5);
+      e = this.add.sprite(x, y, battleSheet, 0).setOrigin(0.5, this.sheetOriginY(battleSheet)).setScale(KAMPF_SKALA);
     } else if (spr.startsWith('npc:')) {
       const id = spr.slice(4);
       createCharacterSheet(this, `npc_${id}`, this.state.content.npcs[id].palette);
@@ -249,7 +249,7 @@ export class CombatSceneBuehne {
     // Benannte tragen eigene Blätter in ihren Farben (Codex DJ, tools/art/vm_kampf): kein Elite-Rot darüber; ebenso Elite mit eigenem Blatt (Codex EI)
     e.foeTint = enc.elite && !enc.eigenes_blatt && !EIGENE_BLAETTER.has(battleSheet) && !(enc.benannt && !enc.tint) ? 0xff9080 : enc.tint ? Number.parseInt(enc.tint.slice(1), 16) : null;
     if (e.foeTint !== null) e.setTint(e.foeTint);
-    if (enc.elite || enc.boss) e.setScale(e.scaleX * (enc.boss ? 1.35 : 1.18));
+    // Elite und Boss werden nicht mehr aufgebläht (Seb 08.12.: eine Pixelgröße je Kampf); Elite erkennt man an Tönung/Aura, Bosse an der Zeichnung.
     if (battleSheet && BATTLE_SHEET_SCALE[battleSheet]) e.setScale(BATTLE_SHEET_SCALE[battleSheet]);
     if (battleSheet && ENTER_ANIMS[battleSheet]) this.anim(e, ENTER_ANIMS[battleSheet]); // BS: Starling fährt als Sternsammler ein
     if (i === 0) {
@@ -301,7 +301,7 @@ export class CombatSceneBuehne {
     spr.formAnker = null;
     spr.sheets = sheets;
     spr.anims?.stop();
-    spr.setTexture(sheets.base, 0).setScale(sheets.form ? 1 : 1.5);
+    spr.setTexture(sheets.base, 0).setScale(KAMPF_SKALA);
     spr.baseTint = this.combat.rules?.shadow && !sheets.ritual ? 0x2a2238 : n === 2 && !sheets.own ? P2_TINT : null;
     if (spr.baseTint) spr.setTint(spr.baseTint); else spr.clearTint();
     if (!spr.downed) this.idle(spr);

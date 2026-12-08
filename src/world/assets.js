@@ -3957,3 +3957,10 @@ for (const [id, person] of Object.entries(HD_PORTRAETS)) {
   PORTRAITS[id] = `${person}_emotions.png`;
   delete NB2_PORTRAETS[id]; delete NA_PORTRAETS[id]; delete CW_VORRAT_PORTRAETS[id]; // Vorrats-Bild ist ersetzt
 }
+
+/**
+ * Seb 08.12.: alle Kampffiguren in einer Pixelgröße (KAMPF_SKALA 1,5). Die alten Sonder-Skalen je Blatt fallen weg.
+ * Ausnahme nur, wo die Zeichnung bei 1,5 über die Bühne hinausragt (> 150 px): diese Blätter brauchen eine kleinere Neuzeichnung (Codex).
+ */
+const UEBERGROSS = /^enemy_(starling_s[123]|pegelherrin_register_(neu|p2)|ismay_koenigin)/;
+for (const k of Object.keys(BATTLE_SHEET_SCALE)) if (!UEBERGROSS.test(k)) delete BATTLE_SHEET_SCALE[k];

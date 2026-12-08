@@ -1,6 +1,6 @@
 // Kampfszene: Eingabe, Menüwahl, Takt-Leisten, Gegnerzug, Treffer, Rundenende und Verlassen.
 import { connectedScenePads, padOwner } from '../ui/PadInput.js';
-import { now, TELEGRAPH, RING_LEAD } from './kampfSzeneWerte.js';
+import { now, TELEGRAPH, RING_LEAD, KAMPF_SKALA } from './kampfSzeneWerte.js';
 import { tempoFaktor } from '../core/Zugang.js';
 import { gastKampfTiming, gastTastenAusgleich, gastTastenAktion, netdiagAktiv } from '../net/gastKampfTiming.js';
 import { kesselWurfSound, ritualSkillSound, pfadSkillKlaenge, gegnerPfadKlang, combatSound, trefferKlang, worldSound } from '../core/sounds.js';
@@ -383,7 +383,7 @@ export class CombatSceneAblauf {
       if (p2 && this.textures.exists(p2)) {
         this.enemySheet = p2;
         this.enemy.setTexture(p2, 0);
-        if (eigen) this.enemy.setOrigin(0.5, this.sheetOriginY(p2)).setScale(BATTLE_SHEET_SCALE[p2] ?? 1.5);
+        if (eigen) this.enemy.setOrigin(0.5, this.sheetOriginY(p2)).setScale(BATTLE_SHEET_SCALE[p2] ?? KAMPF_SKALA);
         this.cameras.main.flash(180, 140, 200, 190);
       }
       if (!this.anim(this.enemy, 'phase2')) this.idle(this.enemy);
@@ -393,7 +393,7 @@ export class CombatSceneAblauf {
     if (!sheet || this.transformed || !this.combat.enraged() || !this.textures.exists(sheet) || !this.enemySheet) return 0;
     this.transformed = true;
     this.enemySheet = sheet;
-    this.enemy.setTexture(sheet, 0).setOrigin(0.5, this.sheetOriginY(sheet)).setScale(1.2);
+    this.enemy.setTexture(sheet, 0).setOrigin(0.5, this.sheetOriginY(sheet)).setScale(BATTLE_SHEET_SCALE[sheet] ?? KAMPF_SKALA);
     this.cameras.main.shake(300, 0.006);
     this.cameras.main.flash(200, 120, 60, 40);
     this.float('Verwandlung!', 'enemy', 'crit');
