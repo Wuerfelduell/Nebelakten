@@ -1,0 +1,6 @@
+Basis: origin/main
+Pixeldiff: geänderte RGBA-Werte / in ALT oder NEU sichtbare Pixel.
+Idle: alle vier Frames, bei Miriam anschließend auch alle vier aus phase2_idle.
+public/sprites/battle/enemy_miriam.png | 576 × 768 | 41 Frames | 25 Farben | Idle [58, 57, 58, 58, 58, 57, 58, 58] px | Fußlinie 94 | 113956/118858 = 95.88 %
+public/sprites/battle/enemy_miss_wren.png | 576 × 672 | 37 Frames | 26 Farben | Idle [58, 57, 58, 58] px | Fußlinie 94 | 85194/90210 = 94.44 %
+public/sprites/battle/enemy_starling.png | 576 × 672 | 37 Frames | 25 Farben | Idle [58, 57, 58, 58] px | Fußlinie 94 | 91472/95675 = 95.61 %

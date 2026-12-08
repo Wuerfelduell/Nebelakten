@@ -1,0 +1,8 @@
+Prüfung IW gegen origin/main
+
+public/sprites/battle/enemy_miriam.png  [überschrieben]  576x768, 25 Farben; 96 % Pixel geändert
+public/sprites/battle/enemy_miss_wren.png  [überschrieben]  576x672, 26 Farben; 94 % Pixel geändert
+public/sprites/battle/enemy_starling.png  [überschrieben]  576x672, 25 Farben; 96 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
