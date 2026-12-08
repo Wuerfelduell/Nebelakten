@@ -258,7 +258,7 @@ export const BRANDT_KAEMPFE = { wx_brandt_rein: 'k2_rein', wx_brandt_moor: 'k2_m
 function brandt(ending) {
   // Stärker als gewöhnliche Seq-5-Gegner (Seb: „Wir geben ihr beides“): das Feuer des Turms (ramp, Heilung) und Starlings Siegelring (Phase 2)
   return {
-    name: 'Ilse Brandt, Lichtmeisterin', sprite: 'npc:brandt', sheet: 'enemy_wx_brandt', occult: true, chapter: 2, boss: true, fleeable: false,
+    name: 'Ilse Brandt, Lichtmeisterin', sprite: 'npc:brandt', sheet: 'enemy_wx_brandt', eigenes_blatt: true, occult: true, chapter: 2, boss: true, fleeable: false,
     // Seb 07.12.: mit 520 Leben lag sie auf Seq 5 (K2-Ende-Ausrüstung) in 2–3 Runden. 1400 Leben und fester Koop-Aufschlag ×2
     // geben ~6–10 Runden, Sieg nicht sicher (Sim: node tools/sim/brandt.mjs). Schaden bleibt, Dunscar-Bosse liegen weiter deutlich drüber.
     hp: 1400, duo_hp_mult: 2, armor: 5, ramp: 0.05, min_seq: 5, ward_mult: 0.2,

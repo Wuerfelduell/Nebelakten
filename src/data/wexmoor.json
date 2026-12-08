@@ -2560,14 +2560,14 @@
           ]
         },
         {
-          "sprite": "r_bahnhof_lok",
+          "sprite": "wx_lok",
           "tile": [
             6,
             7
           ],
           "offset": [
             0,
-            8
+            13
           ],
           "origin": [
             0.5,
@@ -2576,10 +2576,10 @@
           "alpha": 1,
           "ysort": true,
           "solid": [
-            76,
+            92,
             12,
             0,
-            -4
+            -6
           ],
           "cover": true
         },

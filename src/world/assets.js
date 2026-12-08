@@ -419,7 +419,9 @@ export const PROP_CELLS = {
 export const PROP_ORIGINS = { locker: 0.75, bellmount: 0.75 };
 
 /** Animierte Deko aus Regionen eines Sheets: Key → [sheet, [[x, y, w, h], ...], frameRate]. */
+SHEETS.wx_lok = 'props/wx_lok.png';
 export const PROP_ANIMS = {
+  wx_lok: ['wx_lok', [[0, 0, 96, 56], [96, 0, 96, 56]], 3],
   market_lanterns: ['marketProps', [[48, 48, 48, 16], [112, 48, 48, 16]], 4],
   brazier: ['marketProps', [[0, 96, 16, 32], [16, 96, 16, 32], [32, 96, 16, 32], [48, 96, 16, 32]], 6],
   fountain: ['altmarktTiles', [[96, 0, 48, 48], [144, 0, 48, 48], [192, 0, 48, 48], [0, 16, 48, 48]], 4],
@@ -3464,6 +3466,8 @@ for (const id of BN_IDS) {
   HEADS.push(id);
   HEAD_FILES[id] = `portraits/heads/${id}.png`;
 }
+BATTLE_SHEETS.enemy_wx_brandt = ['battle/enemy_wx_brandt.png', 64];
+ANIM_ALIASES.enemy_wx_brandt = { attack: 'attack1', special: 'attack2', cast: 'attack2' };
 ICON32.push('bnl_zollkrone', 'bnl_stilleschlacke', 'bnl_lohnwurzel', 'bnl_lochzange', 'bnl_kalkband', 'bnl_umkehrletter', 'bnl_kaltventil', 'bnl_gesichtsabdruck');
 
 /** Codex DE: Fahrende Auktion (Perpetua Vance, Träger, drei Mitbieter): Lauf-Sheets, Köpfe und Porträts. */
@@ -3588,7 +3592,6 @@ export const GEGNER_VARIANTEN = {
   enemy_wxk_moorhehler: 'enemy_k3k_walzenhehler',
   enemy_wxk_linsendieb: 'enemy_laternendieb',
   enemy_wx_pfandleiherin: 'enemy_schleier_messerin', // eigenes Blatt: tools/art/claude_code/maud_kampf.py
-  enemy_wx_brandt: 'enemy_schleier_messerin', // Brandt: Mauds Blatt umgefärbt (tools/art/varianten/gegner.py)
   enemy_k5s_sammler: 'enemy_starling',
 };
 /** Pfadviertel-Gegner je Pfad (tools/art/claude_code/o3_varianten.py): <basis>__o3_<pfad>, Oberhaupt <basis>__o3t_<pfad>. Gesetzt in data/seqHoch.js. */
@@ -3962,5 +3965,5 @@ for (const [id, person] of Object.entries(HD_PORTRAETS)) {
  * Seb 08.12.: alle Kampffiguren in einer Pixelgröße (KAMPF_SKALA 1,5). Die alten Sonder-Skalen je Blatt fallen weg.
  * Ausnahme nur, wo die Zeichnung bei 1,5 über die Bühne hinausragt (> 150 px): diese Blätter brauchen eine kleinere Neuzeichnung (Codex).
  */
-const UEBERGROSS = /^enemy_(starling_s[123]|pegelherrin_register_(neu|p2)|ismay_koenigin)/;
+const UEBERGROSS = /^enemy_(starling_s[12]|pegelherrin_register_(neu|p2)|ismay_koenigin)/;
 for (const k of Object.keys(BATTLE_SHEET_SCALE)) if (!UEBERGROSS.test(k)) delete BATTLE_SHEET_SCALE[k];

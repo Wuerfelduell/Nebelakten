@@ -1,0 +1,11 @@
+Ausgangsstand: a1528364960d5ef7e847c2e4f5eb8357691aadad
+
+Frames einzeln, unten mittig, ohne Skalierung. Verglichen wird RGBA.
+
+enemy_wx_brandt.png (48 -> 64 px/Zelle)
+  Alt oder neu deckend: 38411/39312 geändert (97.71%)
+  Zuvor deckend: 13342/14243 geändert (93.67%)
+
+starling_s3.png (128 -> 128 px/Zelle)
+  Alt oder neu deckend: 220877/241100 geändert (91.61%)
+  Zuvor deckend: 203498/223721 geändert (90.96%)
