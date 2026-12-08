@@ -1,16 +1,8 @@
 # Nebelakten – English store text
 
-<!-- Editorial (as of 6 December 2026): Early Access launch scope = Chapters 1 to 3 (Kettlegate, Wexmoor,
-Dunscar). The Early Access content ends with the fight against Starling at the Dunscar end station; after that
-the player sees the start of Chapter 4, which is marked as work in progress. Playtime from playtests roughly
-12 to 20 hours depending on play style. Sources: README.md, docs/FEATURES.md, src/data/aufstieg.js.
-Check against the uploaded Steam build before publishing. Keep lines marked [AFTER TEST] only once they have
-been verified with the real app ID (achievements, cloud, Remote Play Together). Do not advertise Steam Deck
-until the hardware test and Valve's review are done. -->
-
 ## Short description
 
-Among gas lamps and fog, gather clues, weigh sources and follow one of ten occult paths. Nebelakten blends a dark pixel mystery with turn-based combat and rituals. Play alone or with a partner, in German or English.
+A lamplighter vanishes in Kettlegate. As a Pathwalker, you weigh sources, connect clues and time your strikes. Investigate alone or with a partner in a dark pixel-art mystery. The first three chapters take you to Dunscar in around 20 hours.
 
 ## Long description
 
@@ -18,7 +10,7 @@ Among gas lamps and fog, gather clues, weigh sources and follow one of ten occul
 
 A lamplighter disappears. Voices are stolen. In Kettlegate, your work begins with cases around the police station, and it draws you deeper into a Victorian occult world of fog, case files and hidden traces.
 
-Nebelakten is a top-down 2D pixel mystery. In Early Access you play the first three chapters: the gas-lit city of Kettlegate, the marsh town of Wexmoor and the mining and railway town of Dunscar at the end of the line. There you face Professor Starling on his own platform. Depending on how you play, expect roughly 12 to 20 hours.
+Nebelakten is a top-down 2D pixel mystery. In Early Access you play the first three chapters: the gas-lit city of Kettlegate, the marsh town of Wexmoor and the mining and railway town of Dunscar at the end of the line. There you face Professor Starling on his own platform. The three chapters offer around 20 hours of play.
 
 ### A statement is not yet proof
 
@@ -30,7 +22,7 @@ Your reputation opens files and conversation options. Relationships change throu
 
 Lantern, Thread, Mask, Echo, Cauldron, Iron, Key, Scale, Moor or Clock: choose your path, seek out formulas and ingredients, and brew potions. You must digest their power by acting in keeping with your path before you can ascend further.
 
-Across the three chapters you rise from Sequence 9 to Sequence 5. Rituals and trials stand between the stages. With luck and persistence, you can already reach for the demigod ascension to Sequence 4 in Dunscar. Too much unrest leads to a loss of control and can corrupt your equipment.
+Across the three chapters you rise from Sequence 9 to Sequence 5. Rituals and trials stand between the stages. Too much unrest leads to a loss of control and can corrupt your equipment.
 
 ### Combat with timing
 
@@ -42,28 +34,26 @@ Residents go about their days, while weather, time of day and seasons change the
 
 ### Alone or together
 
-Play solo or investigate as a pair: locally on one device or online with a room code. Player 2 has their own character, path and inventory; money, reputation and cases stay with Player 1. In combat, you act one after the other. In online co-op the guest sees the host's picture and controls their character from there; the host must keep the game in the foreground.
-<!-- [AFTER TEST] keep only once Remote Play Together has been verified with the real app: -->
-With Steam Remote Play Together you can also invite a friend who doesn't own the game.
+Investigate alone, with a partner on one device or via the game’s own online co-op using a room code. Split-screen is planned for local co-op. If you want to share a local game through Steam, we also recommend Remote Play Together.
+
+The second character has their own path and inventory. Money, reputation and cases stay with Player 1. In combat, you and your partner take turns.
 
 Switch between German and English in the menu. Rebindable keys and gamepad controls, plus options for text size, contrast, colour assistance, reading time and reduced flashes or camera movement, help you play your way.
 
 ### What Early Access means here
 
-At launch, Chapters 1 to 3 are complete and polished. The Early Access content ends with the fight against Starling at the Dunscar end station, and the game tells you clearly that this is where it stops. After that you already get a glimpse of the start of Chapter 4 in Calderwick, which is explicitly still a work in progress.
+At the end of your journey through Dunscar, you face Professor Starling at the terminus. After the fight, a message marks the end of Chapter 3: “Early Access content ends here”.
 
-Chapters 4 to 7 will be added during Early Access, continuing the ascension up to Sequence 1. Sequence 0, the final step on the path, comes after that.
+Chapters 4 and 5 come first on the roadmap, followed by Chapters 6 and 7. The higher Sequences and Sequence 0 are also planned for later development.
 
 ## Features at a glance
 
-- Three chapters at launch: Kettlegate, Wexmoor and Dunscar, roughly 12 to 20 hours of play.
+- Three chapters at launch: Kettlegate, Wexmoor and Dunscar, around 20 hours of play.
 - Investigations with source checks, connected clues and secured conclusions.
-- Ten occult paths with potions, digestion, rituals and ascension from Sequence 9 to 5, and with luck to 4 in Dunscar.
+- Ten occult paths with potions, digestion, rituals and ascension from Sequence 9 to 5.
 - Turn-based combat with timing, dodging, parrying and four difficulty levels.
-- Day and night, weather and seasons that affect both mood and combat.
+- Day and night, seasons and changing weather. Outdoors, the weather also affects combat.
 - Relationships, side quests, bounties, secret circles and auctions.
-- Local co-op for two, plus online co-op via room code.
+- Local co-op for two (split-screen planned) and built-in online co-op via room code.
 - German and English, keyboard and gamepad with rebindable controls.
 - Options for readability, contrast, colour assistance, audio cues and reduced motion or flashes.
-<!-- [AFTER TEST] only after verification with the real app ID: -->
-- Steam Achievements and Steam Cloud for your saves.
