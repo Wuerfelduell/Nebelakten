@@ -34,7 +34,7 @@ Residents go about their days, while weather, time of day and seasons change the
 
 ### Alone or together
 
-Investigate alone, with a partner on one device or via the game’s own online co-op using a room code. Split-screen is planned for local co-op. If you want to share a local game through Steam, we also recommend Remote Play Together.
+Investigate alone, with a partner on one device or via the game’s own online co-op using a room code. Local co-op shares one screen. If you want to share a local game through Steam, we also recommend Remote Play Together.
 
 The second character has their own path and inventory. Money, reputation and cases stay with Player 1. In combat, you and your partner take turns.
 
@@ -54,6 +54,6 @@ Chapters 4 and 5 come first on the roadmap, followed by Chapters 6 and 7. The hi
 - Turn-based combat with timing, dodging, parrying and four difficulty levels.
 - Day and night, seasons and changing weather. Outdoors, the weather also affects combat.
 - Relationships, side quests, bounties, secret circles and auctions.
-- Local co-op for two (split-screen planned) and built-in online co-op via room code.
+- Local co-op for two on one screen and built-in online co-op via room code.
 - German and English, keyboard and gamepad with rebindable controls.
 - Options for readability, contrast, colour assistance, audio cues and reduced motion or flashes.

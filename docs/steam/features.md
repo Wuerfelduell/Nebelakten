@@ -24,7 +24,7 @@ Zusammen umfassen die drei Kapitel rund 20 Spielstunden. Nach dem Starling-Kampf
 
 | Bereich | Redaktioneller Stand |
 | --- | --- |
-| Lokal | Zwei Figuren an einem Gerät. Für den Start ist Splitscreen vorgesehen. Im geprüften Code aktiviert `splitSoll()` in `src/core/Split.js` die geteilte Ansicht nur in Calderwicks Pfadvierteln (Kapitel 4). Splitscreen in Kapitel 1–3 ist am Startbuild zu prüfen. |
+| Lokal | Zwei Figuren an einem gemeinsamen Bildschirm. Geteilte Ansicht gibt es erst in Calderwicks Pfadvierteln (Kapitel 4, `splitSoll()` in `src/core/Split.js`), also nicht im Startumfang. |
 | Online | Eigener Online-Koop per Raumcode. Der Gast spielt die zweite Figur mit eigenem Pfad und Inventar. Geld, Ansehen und Fälle bleiben bei Spieler 1. |
 | Steam Remote Play Together | Zusätzliche Empfehlung zum Teilen einer lokalen Partie. Für den eigenen Online-Koop gibt es den Raumcode. |
 | Sprachen | Deutsch und Englisch. Im Deutschen duzen. Begriffe für die Spielfigur sind „Pfadgänger“ und „Pathwalker“. |

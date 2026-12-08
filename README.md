@@ -6,7 +6,7 @@ Du ermittelst, sammelst Quellen, verknüpfst Hinweise zu Schlussfolgerungen und 
 **Online spielen:** https://wuerfelduell.github.io/Nebelakten/ · *English version below: [English](#english)*
 
 Läuft am Rechner mit Tastatur oder Gamepad und am Handy per Touch. Deutsch und Englisch sind im Titel- und
-Pausenmenü umschaltbar. Du kannst lokal zu zweit an einem Gerät oder im eigenen Online-Koop per Raumcode spielen. Für den lokalen Koop ist Splitscreen vorgesehen. Zum Teilen einer lokalen Partie über Steam empfehlen wir zusätzlich Remote Play Together.
+Pausenmenü umschaltbar. Du kannst lokal zu zweit an einem Gerät oder im eigenen Online-Koop per Raumcode spielen. Lokal spielt ihr auf einem gemeinsamen Bildschirm. Zum Teilen einer lokalen Partie über Steam empfehlen wir zusätzlich Remote Play Together.
 
 ## Early Access
 
@@ -96,7 +96,7 @@ Am Handy: Tippen zum Hinlaufen und Interagieren, Knöpfe für Menüs und Kampf, 
 
 Spieler 2 kommt über das Pausenmenü (`Esc`) dazu, mit eigener Figur, eigenem Pfad, Leben, Nerven, Inventar und
 Waffe. Geld, Ansehen und Fälle gehören dem Ermittler (Spieler 1). Im Kampf handeln beide nacheinander, und jeder
-wehrt die Schläge gegen sich selbst ab. Für die Steam-Startfassung ist Splitscreen vorgesehen.
+wehrt die Schläge gegen sich selbst ab.
 
 ### Online zu zweit
 
@@ -204,7 +204,7 @@ Victorian-occult world of its own. You investigate cases, weigh sources, link cl
 of ten occult paths as a Pathwalker.
 
 **Play online:** https://wuerfelduell.github.io/Nebelakten/ (switch to English in the title or pause menu).
-Keyboard, gamepad or touch. Play solo, with a partner on one device or via the game’s own online co-op using a room code. Split-screen is planned for local co-op. To share a local game through Steam, we also recommend Remote Play Together.
+Keyboard, gamepad or touch. Play solo, with a partner on one device or via the game’s own online co-op using a room code. Local co-op shares one screen. To share a local game through Steam, we also recommend Remote Play Together.
 
 ### Early Access
 

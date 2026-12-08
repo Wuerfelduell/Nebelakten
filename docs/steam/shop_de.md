@@ -34,7 +34,7 @@ Einwohner folgen ihrem Alltag, Wetter, Tageszeit und Jahreszeiten verändern die
 
 ### Allein oder gemeinsam
 
-Du kannst allein, lokal zu zweit an einem Gerät oder im Online-Koop des Spiels per Raumcode ermitteln. Für den lokalen Koop ist Splitscreen vorgesehen. Wenn du eine lokale Partie über Steam teilen möchtest, empfehlen wir zusätzlich Remote Play Together.
+Du kannst allein, lokal zu zweit an einem Gerät oder im Online-Koop des Spiels per Raumcode ermitteln. Lokal spielt ihr auf einem gemeinsamen Bildschirm. Wenn du eine lokale Partie über Steam teilen möchtest, empfehlen wir zusätzlich Remote Play Together.
 
 Die zweite Figur hat einen eigenen Pfad und ein eigenes Inventar. Geld, Ansehen und Fälle bleiben bei Spieler 1. Im Kampf bist du abwechselnd mit deinem Partner am Zug.
 
@@ -54,6 +54,6 @@ Auf der Roadmap stehen zuerst Kapitel 4 und 5, dann Kapitel 6 und 7. Auch die ho
 - Rundenkämpfe mit Timing, Ausweichen, Parieren und vier Schwierigkeitsgraden.
 - Tag und Nacht, Jahreszeiten und Wetter. Im Freien beeinflusst das Wetter auch Kämpfe.
 - Beziehungen, Nebenaufgaben, Kopfgelder, geheime Zirkel und Auktionen.
-- Lokaler Koop für zwei (Splitscreen vorgesehen) und eigener Online-Koop per Raumcode.
+- Lokaler Koop für zwei an einem Bildschirm und eigener Online-Koop per Raumcode.
 - Deutsch und Englisch, Tastatur und Gamepad mit frei belegbaren Eingaben.
 - Optionen für Lesbarkeit, Kontrast, Farbhilfen, Klang-Hinweise und weniger Bewegung oder Blitze.
