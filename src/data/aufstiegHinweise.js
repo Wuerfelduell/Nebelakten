@@ -68,7 +68,7 @@ export function woher(content, pid, itemId, { frueh = false } = {}) {
     }
     if (itemId === `formel_${pid}_${n}`) {
       return {
-        4: 'Monster ab Dunscar (selten), Kopfgeld-Pfadgänger deines Pfades und geheime Zirkel, nie von Pfadgängern. Keiner dieser Wege ist vertrauenswürdig',
+        4: 'Selten bei Monstern ab Dunscar, als Beute besiegter Kopfgeld-Pfadgänger deines Pfades oder auf geheimen Zirkeltreffen. Kein Pfadgänger bietet sie dir an. Keiner dieser Wege ist vertrauenswürdig',
         3: `Gildenkrämer ${im} (30.000 Schilling); jedes geheime Zirkeltreffen bietet eine zufällige Seq-3-Formel an`,
         2: `Archiv des Oberhaupts ${im} (nach dem Oberhaupt); selten bei den Monstern ${im}`,
         1: `Herz der Verderbnis ${im} (nach den sechs Herden, sicher beim ersten Sieg)`,
