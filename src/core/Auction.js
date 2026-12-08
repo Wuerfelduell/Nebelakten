@@ -75,7 +75,7 @@ export const auctionMethods = {
     const info = { kind: it.kind, boons: (it.boons ?? []).map((b) => b.text), curses: (it.curses ?? []).map((c) => c.text), notes: [] };
     if (it.kind === 'formula') {
       // Pfad und Sequenz stehen schon in der Beschreibung; hier nur, ob sie einem selbst etwas nützt
-      if (!this.pathway) info.notes.push('Du hast noch keinen Pfad. Als Formel nur etwas für den Weiterverkauf, bis du einen betrittst.');
+      if (!this.pathway) info.notes.push(it.seq === 9 ? 'Du hast noch keinen Pfad. Mit dieser Formel und ihren Zutaten kannst du ihn betreten.' : 'Du hast noch keinen Pfad. Diese Stufe ist erst später dran, bis dahin nur zum Weiterverkauf.'); // JE 08.12.
       else if (this.pathway.id !== it.pathway) info.notes.push('Nicht dein Pfad: nur zum Weiterverkauf.');
       else if (it.seq >= this.pathway.seq) info.notes.push('Dein Pfad, aber diese Stufe hast du schon hinter dir.');
       else if (it.seq === this.pathway.seq - 1) info.notes.push('Dein Pfad, deine nächste Stufe.');

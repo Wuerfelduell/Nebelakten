@@ -4,7 +4,7 @@
     "kind": "ingredient",
     "weight": 0.2,
     "price": 10,
-    "desc": "Messingstaub aus einer eingelösten Pfandmarke. Händler: Sabeth auf dem Nachtmarkt, unbeschränkter Grundvorrat."
+    "desc": "Messingstaub aus einer eingelösten Pfandmarke. Händler: Nell Rauhfuß auf dem Nachtmarkt, unbeschränkter Grundvorrat."
   },
   "sq_zutat_waage_8": {
     "name": "Waagschnur",
@@ -39,7 +39,7 @@
     "kind": "ingredient",
     "weight": 0.2,
     "price": 10,
-    "desc": "Torf mit ungestörter Schichtung aus einer markierten Fundstelle. Händler: Sabeth auf dem Nachtmarkt, unbeschränkter Grundvorrat."
+    "desc": "Torf mit ungestörter Schichtung aus einer markierten Fundstelle. Händler: Nell Rauhfuß auf dem Nachtmarkt, unbeschränkter Grundvorrat."
   },
   "sq_zutat_moor_8": {
     "name": "Kerbenschilf",
@@ -74,7 +74,7 @@
     "kind": "ingredient",
     "weight": 0.2,
     "price": 10,
-    "desc": "Späne vom Ausrichten einer öffentlichen Uhr. Händler: Sabeth auf dem Nachtmarkt, unbeschränkter Grundvorrat."
+    "desc": "Späne vom Ausrichten einer öffentlichen Uhr. Händler: Nell Rauhfuß auf dem Nachtmarkt, unbeschränkter Grundvorrat."
   },
   "sq_zutat_uhr_8": {
     "name": "Pendelfaser",

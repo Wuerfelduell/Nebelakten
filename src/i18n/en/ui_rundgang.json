@@ -68,5 +68,7 @@
  "{0} Grundlast Pfund. Jede Sequenz trägt mehr.": "{0} lb base load. Every sequence carries more.",
  "{0} Grundlast + {1} Sequenzen Pfund. Jede Sequenz trägt mehr.": "{0} base load + {1} from sequences, in lb. Every sequence carries more.",
  "{0} Grundlast + {1} Boni Pfund. Jede Sequenz trägt mehr.": "{0} base load + {1} bonuses, in lb. Every sequence carries more.",
- "{0} Grundlast + {1} Sequenzen + {2} Boni Pfund. Jede Sequenz trägt mehr.": "{0} base load + {1} from sequences + {2} bonuses, in lb. Every sequence carries more."
+ "{0} Grundlast + {1} Sequenzen + {2} Boni Pfund. Jede Sequenz trägt mehr.": "{0} base load + {1} from sequences + {2} bonuses, in lb. Every sequence carries more.",
+ "Du hast noch keinen Pfad. Mit dieser Formel und ihren Zutaten kannst du ihn betreten.": "You have no path yet. With this formula and its ingredients you can enter it.",
+ "Du hast noch keinen Pfad. Diese Stufe ist erst später dran, bis dahin nur zum Weiterverkauf.": "You have no path yet. This step comes much later; until then it's only for resale."
 }
