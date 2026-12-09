@@ -1716,6 +1716,8 @@ html.touch.net-guest #ui .talentbar.p2 { bottom: 0.6em; left: 50%; right: auto; 
 html.touch .touch-only-inline { display: inline; }
 /* Handy: Erfolgs-Einblendung nicht über die Reiter eines offenen Fensters legen, sondern unten in die Mitte */
 html.touch #ui:has(.layer:not(:empty)) .erfbanner { top: auto; bottom: 3.4em; }
+/* Codex KD-V2 (09.12.): offenes Fenster (Epilog, Kapitelbuch, Dialog) wird nicht von Erfolgs- oder Ortsmeldung verdeckt */
+#ui:has(.layer:not(:empty)) .zonebanner { display: none; }
 
 /* --- Tastenbelegung (Optionen) --- */
 .tk-side { display: flex; flex-direction: column; }
