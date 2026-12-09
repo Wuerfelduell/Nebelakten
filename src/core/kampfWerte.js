@@ -68,6 +68,15 @@ export const ARMOR = { elite: 2, boss: 3 }; // zieht jedem Treffer so viel ab (m
  * Starling (40) nahmen sie nur 1 bis 2 Punkte, also fast nichts (Seb 08.12.: „Rüstungsdurchbruch funktioniert nicht“).
  * Jetzt nimmt jede Stufe ein Drittel der Anfangsrüstung, mindestens so viele Punkte wie angegeben.
  */
+/**
+ * Stufen Rüstungsdurchbruch einer Fertigkeit. Seb 09.12. (Tester Hoa): „Panzerbruch funktioniert nicht“. `guard_break`
+ * brach nur den aufgebauten Panzer (enemyGuard), den Starling & Co. meist gar nicht haben; gegen 40 Rüstung blieb der
+ * Schlag wirkungslos. Panzerbrecher zählen jetzt mindestens als eine Stufe Rüstungsdurchbruch.
+ */
+export function bruchStufen(sk) {
+  return Math.max(sk?.armor_break ?? 0, sk?.guard_break ? 1 : 0);
+}
+
 export function ruestungsBruch(stufen, ruestung, anfang = ruestung) {
   if (!stufen || !ruestung) return 0;
   return Math.min(ruestung, Math.max(stufen, Math.round((anfang || ruestung) * stufen / ARMOR.boss)));
