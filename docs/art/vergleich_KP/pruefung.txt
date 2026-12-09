@@ -1,0 +1,21 @@
+KP – lokaler Pillow-Pixelvergleich der verbindlichen Vorlagen (main)
+Alle Bildmaße 64x32, vier Frames 16x32; deckende RGB-Farben ohne Alpha=0.
+Bild 1 pixelgenau inkl. RGBA; neue Farben gegen Vorlage; Füße: untere vier Zeilen (y=27..30); Rand: deckende Pixel in äußersten Zeilen/Spalten je Frame.
+Die Pflichtvorlagen haben teils >32 Farben und berühren teils den Zellrand; unverändert übernommen.
+Die 4. Pose der sechs Neuzeichnungen entspricht der Ruhepose (wie die Rückkehr bei den akzeptierten Vorlagen).
+Die Repo-Befehle python3 tools/codex/pruefen.py KP und npm test konnten ohne lokalen Repo-Checkout nicht ausgeführt werden.
+
+vmn_kantinenwirt_extra.png | 64x32 | 43 Farben (+2) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 75, 68, 0] | Randpixel [0, 0, 0, 0] | Kernprüfung=JA
+vmn_zeuge_kettlegate_extra.png | 64x32 | 39 Farben (+2) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 31, 36, 0] | Randpixel [0, 0, 0, 0] | Kernprüfung=JA
+vme_zoellnerin_extra.png | 64x32 | 62 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 86, 81, 0] | Randpixel [5, 0, 0, 5] | Kernprüfung=JA
+vme_schauermann_extra.png | 64x32 | 55 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 103, 100, 0] | Randpixel [4, 0, 0, 4] | Kernprüfung=JA
+vme_netzflickerin_extra.png | 64x32 | 39 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 65, 72, 0] | Randpixel [0, 0, 0, 0] | Kernprüfung=JA
+vmn_fischerin_extra.png | 64x32 | 47 Farben (+1) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 41, 32, 0] | Randpixel [0, 0, 0, 0] | Kernprüfung=JA
+nba_zollbuch_geber_extra.png | 64x32 | 62 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 86, 81, 0] | Randpixel [5, 0, 0, 5] | Kernprüfung=JA
+nba_ladung_geber_extra.png | 64x32 | 55 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 103, 100, 0] | Randpixel [4, 0, 0, 4] | Kernprüfung=JA
+nba_netz_geber_extra.png | 64x32 | 39 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 65, 72, 0] | Randpixel [0, 0, 0, 0] | Kernprüfung=JA
+nba_lampenoel_geber_extra.png | 64x32 | 54 Farben (+0) | Bild1=JA | Alpha=0/255 | Füße=JA | Δ RGBA [0, 53, 91, 1] | Randpixel [8, 4, 4, 8] | Kernprüfung=JA
+Kopie byteidentisch: nba_zollbuch_geber = vme_zoellnerin | JA
+Kopie byteidentisch: nba_ladung_geber = vme_schauermann | JA
+Kopie byteidentisch: nba_netz_geber = vme_netzflickerin | JA
+Kopie byteidentisch: nba_lampenoel_geber = vme_fischer | JA
