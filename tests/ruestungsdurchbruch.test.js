@@ -52,3 +52,33 @@ test('Durchschlagende Fertigkeiten (pierce) ignorieren Starlings Rüstung ganz',
   assert.equal(r.total, Math.round(r.hits.reduce((n, h) => n + h.damage, 0)));
   assert.equal(c.armor, 40);
 });
+
+// Seb 09.12. (Tester Hoa): „Panzerbruch funktioniert nicht“. guard_break brach nur aufgebauten Panzer, und erst nach dem
+// Schlag; gegen Starling (40 Rüstung, meist kein Panzer) passierte gar nichts.
+test('Panzerbrecher gegen Starling: nehmen eine Stufe Rüstung, auch ohne aufgebauten Panzer', () => {
+  const c = kampf('eisen', 5, 'ds_starling');
+  assert.equal(c.enemyGuard, 0);
+  const vorschau = c.previewSkill('klingenbruch');
+  const r = c.useSkill('klingenbruch', ['good', 'good']);
+  assert.equal(c.armor, 27, 'mindestens eine Stufe (ein Drittel) Rüstung weg');
+  assert.equal(r.total, Math.max(1, Math.round(r.hits.reduce((n, h) => n + h.damage, 0)) - 27));
+  assert.equal(vorschau.low, r.total, 'Vorschau rechnet gleich');
+  // Panzerbrecher ohne eigenes armor_break (Laterne: Nebelriss) zählt als eine Stufe
+  const l = kampf('laterne', 5, 'ds_starling');
+  l.useSkill('nebelriss', ['good']);
+  assert.equal(l.armor, 27);
+});
+
+test('Panzer bricht schon vor dem brechenden Schlag, der volle Schaden kommt an', () => {
+  const c = kampf('eisen', 5, 'ds_starling');
+  c.armor = 0;
+  c.enemyGuard = 50;
+  const vorschau = c.previewSkill('klingenbruch');
+  const r = c.useSkill('klingenbruch', ['good', 'good']);
+  const raw = Math.round(r.hits.reduce((n, h) => n + h.damage, 0));
+  assert.equal(c.enemyGuard, 0);
+  assert.equal(r.total, raw, 'Panzer frisst den brechenden Schlag nicht mehr');
+  assert.ok(r.effects.includes('Panzer 50 gebrochen'));
+  assert.equal(vorschau.low, r.total);
+  assert.equal(vorschau.guard, 0);
+});

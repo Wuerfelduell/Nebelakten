@@ -1,6 +1,6 @@
 // Kampf: Fertigkeiten, Gegenstände, Heilung/Schild, Sonderaktionen und Flucht des Spielers.
 import { SCHATTEN_ATTACKE } from './Seq4.js';
-import { SKILLS, isOffensive, DODGE_COST, LATERNE_PROFAN_SEQ, LATERNE_PROFAN_MULT, GRADE_MULT, WEAK_MULT, HEAL_SCALE_PATHS, HEAL_HP_PCT, HEAL_GRADE_MULT, SHIELD_HP_REF, SHIELD_CAP_PCT, HEAL_TARGET_PATHS, isPrecise, PRECISE_GRADE_MULT, skillBars, GRADE_UP, AOE_DMG_MULT, isPerfectGrade, CONFUSE_LOCK, BURY_LOCK, ATTACK_NERVES_PERFECT, ATTACK_NERVES, ruestungsBruch } from './kampfWerte.js';
+import { SKILLS, isOffensive, DODGE_COST, LATERNE_PROFAN_SEQ, LATERNE_PROFAN_MULT, GRADE_MULT, WEAK_MULT, HEAL_SCALE_PATHS, HEAL_HP_PCT, HEAL_GRADE_MULT, SHIELD_HP_REF, SHIELD_CAP_PCT, HEAL_TARGET_PATHS, isPrecise, PRECISE_GRADE_MULT, skillBars, GRADE_UP, AOE_DMG_MULT, isPerfectGrade, CONFUSE_LOCK, BURY_LOCK, ATTACK_NERVES_PERFECT, ATTACK_NERVES, ruestungsBruch, bruchStufen } from './kampfWerte.js';
 import { FIGHT_DIGEST_MULT, MOOR_DIGEST, pathActions } from './Pathways.js';
 import { zaehltFuerGewoehnung, gewoehnMult, gewoehnProzent } from './Gewoehnung.js';
 
@@ -271,7 +271,11 @@ export class CombatFertigkeit {
       // Rüstungsdurchbruch wirkt schon auf den eigenen Schlag (vorher kam er erst danach und war gegen dicke Rüstung kaum zu spüren)
       const armorVor = this.armor;
       const landet = sk.hits === 0 || hits.some((h) => h.grade !== 'miss' && h.damage);
-      if (sk.armor_break && this.armor && landet) { const cut = ruestungsBruch(sk.armor_break, this.armor, this.armorStart); this.armor -= cut; effects.push(`Rüstung -${cut}`); }
+      const guardVor = this.enemyGuard;
+      // Panzerbrecher brechen Panzer und Rüstung schon vor dem eigenen Schlag (vorher fraß der Panzer erst diesen Schlag)
+      if (sk.guard_break && this.enemyGuard && landet) { effects.push(`Panzer ${this.enemyGuard} gebrochen`); this.enemyGuard = 0; }
+      const stufen = bruchStufen(sk);
+      if (stufen && this.armor && landet) { const cut = ruestungsBruch(stufen, this.armor, this.armorStart); this.armor -= cut; effects.push(`Rüstung -${cut}`); }
       this.curSkill = { id: skillId, holy: !!(sk.holy || skillId === 'ward') };
       this.lebenGenommen = 0;
       const dealt = this.hurtEnemy(raw, { pierce: !!sk.pierce });
@@ -284,7 +288,7 @@ export class CombatFertigkeit {
       anyLanded ||= landed;
       const done = this.outcome || this.enemy.hp <= 0;
       if (landed && dealt > 0 && (sk.holy || skillId === 'ward')) acts.add('laterne_licht');
-      if (landed && (armorVor || this.enemyGuard) && (sk.pierce || sk.guard_break || sk.armor_break)) acts.add('schluessel_aufbrechen');
+      if (landed && (armorVor || guardVor) && (sk.pierce || sk.guard_break || sk.armor_break)) acts.add('schluessel_aufbrechen');
       if (sk.weak && landed) acts.add('faden_schwachstelle');
       // Betäuben gelingt nur mit einem präzisen Takt; sonst bleibt der Gegner wach
       if (sk.stun && !done) {
@@ -314,7 +318,6 @@ export class CombatFertigkeit {
       if (sk.read) { this.readNext = true; effects.push('nächster Angriff lesbar'); acts.add('faden_fokus').add('uhr_vorhersage'); }
       if (sk.slow && !done) { this.slowed = true; effects.push('Gegner wird langsam'); acts.add('uhr_vorhersage'); }
       if (sk.weaken && (landed || sk.hits === 0) && !done) { this.weakened = { mult: sk.weaken[0], rounds: sk.weaken[1] }; effects.push(`Gegner ${Math.round((1 - sk.weaken[0]) * 100)} % schwächer (${sk.weaken[1]} Runden)`); acts.add('waage_schuld'); }
-      if (sk.guard_break && this.enemyGuard) { effects.push(`Panzer ${this.enemyGuard} gebrochen`); this.enemyGuard = 0; }
       if (sk.steal && landed && i === main && !this.enc.practice && !this.enemy.occult) { const got = this.state.addMoney(sk.steal, { loot: true, reason: sk.name }); this.stolen += got; effects.push(`+${got} Schilling`); if (got > 0) acts.add('schluessel_stehlen'); }
     });
     // Reihen fortschreiben: gelesene Gegner zählen weiter, bei allen anderen bricht ein anderer Zug die Reihe
