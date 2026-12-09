@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
 import { DAY_NIGHT_SECONDS, VOLATILE_FLAGS } from '../src/core/Clock.js';
-import { WETTER, WETTER_ARTEN, wetterAt, nebelnachtAt, phaseAt, uhrzeitAt, traumStufe, NEBELNACHT, NAP_COOLDOWN, SCHLAF_TAKT } from '../src/core/Wetter.js';
+import { WETTER, WETTER_ARTEN, wetterAt, nebelnachtAt, phaseAt, uhrzeitAt, traumStufe, NEBELNACHT, NAP_COOLDOWN } from '../src/core/Wetter.js';
 import { NEBEL_MAERKTE, nebelMerchant } from '../src/data/nebelnacht.js';
 import { loadContent } from './helpers.js';
 
@@ -80,16 +80,10 @@ test('Schlafen: nachts einmal je Nacht, tagsüber Nickerchen mit Abklingzeit, Sp
   t.load(s.serialize());
   t.playTime = s.playTime;
   assert.equal(t.schlafStatus().kind, null, 'nach dem Laden nicht erneut');
-  // 10-Minuten-Tag (09.12.): richtig schlafen höchstens alle 30 Minuten (SCHLAF_TAKT), Nickerchen alle 15 (auch nachts)
-  assert.equal(SCHLAF_TAKT, 30 * 60);
+  // Seb 09.12.: auch beim 10-Minuten-Tag einmal je Nacht; Nickerchen bleibt bei 15 Minuten
   assert.equal(NAP_COOLDOWN, 15 * 60);
-  t.playTime = 3 * N + 5; // nächste Nacht, 10 Minuten später
-  assert.equal(t.schlafStatus().kind, null, 'nächste Nacht noch zu früh');
-  assert.match(t.schlafStatus().text, /richtig schlafen in/);
-  t.playTime = 5 * N + 5; // 20 Minuten später: Nickerchen ja, Schlaf nein
-  assert.equal(t.schlafStatus().kind, 'nickerchen');
-  t.playTime = 7 * N + 5; // 30 Minuten später
-  assert.equal(t.schlafStatus().kind, 'nacht', 'nach 30 Minuten wieder');
+  t.playTime = 3 * N + 5;
+  assert.equal(t.schlafStatus().kind, 'nacht', 'nächste Nacht wieder');
   // Alte Stände ohne Schlafdaten dürfen sofort schlafen
   const old = s.serialize(); delete old.schlaf;
   const u = new GameState(content); u.load(old); u.playTime = 20;

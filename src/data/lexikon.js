@@ -290,7 +290,7 @@ export const LEXIKON = [
   // --- Welt und Zeit ----------------------------------------------------------------------
   {
     id: 'zeit', gruppe: 'welt', name: 'Tag, Nacht und Jahreszeiten',
-    text: 'Ein Spieltag dauert 10 Minuten Spielzeit: 5 Minuten Tag (6 bis 18 Uhr) und 5 Minuten Nacht. Sechs Spieltage sind eine Jahreszeit, das Jahr beginnt im Herbst. Am vierten Tag jeder Jahreszeit feiert eine Stadt ein Fest. Manche Händler, Gegner und Begegnungen gibt es nur bei Nacht. Was nur einmal geht (Prüfstein, Post, Tiere füttern, Kopfgeldjäger, richtig schlafen), gilt je halbe Stunde Spielzeit.',
+    text: 'Ein Spieltag dauert 10 Minuten Spielzeit: 5 Minuten Tag (6 bis 18 Uhr) und 5 Minuten Nacht. Sechs Spieltage sind eine Jahreszeit, das Jahr beginnt im Herbst. Am vierten Tag jeder Jahreszeit feiert eine Stadt ein Fest. Manche Händler, Gegner und Begegnungen gibt es nur bei Nacht. Was nur einmal geht (Prüfstein, Post, Tiere füttern, Kopfgeldjäger), gilt je halbe Stunde Spielzeit.',
     siehe: ['wetter', 'schlafen'],
     frei: (s) => !!s.isNight?.() || (s.playTime ?? 0) >= 900,
   },
