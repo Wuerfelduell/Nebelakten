@@ -1,0 +1,378 @@
+{
+  "sprites": [
+    {
+      "id": "pvl_vb_echo_extra",
+      "file": "characters/pvl_vb_echo_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "pvl_vb_kessel_extra",
+      "file": "characters/pvl_vb_kessel_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "pvl_vb_eisen_extra",
+      "file": "characters/pvl_vb_eisen_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "pvl_vb_schluessel_extra",
+      "file": "characters/pvl_vb_schluessel_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "pvl_vb_sq_waage_extra",
+      "file": "characters/pvl_vb_sq_waage_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "pvl_vb_sq_moor_extra",
+      "file": "characters/pvl_vb_sq_moor_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "pvl_vb_sq_uhr_extra",
+      "file": "characters/pvl_vb_sq_uhr_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_bleisetzer_extra",
+      "file": "characters/cwz_bleisetzer_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_waffenwart_extra",
+      "file": "characters/cwz_waffenwart_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_schneiderin_extra",
+      "file": "characters/cwz_schneiderin_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_kesselflicker_extra",
+      "file": "characters/cwz_kesselflicker_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_letternfrau_extra",
+      "file": "characters/cwz_letternfrau_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_pfandmeister_extra",
+      "file": "characters/cwz_pfandmeister_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_schaetzerin_extra",
+      "file": "characters/cwz_schaetzerin_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_kassenwart_extra",
+      "file": "characters/cwz_kassenwart_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_sammlerin_extra",
+      "file": "characters/cwz_sammlerin_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    },
+    {
+      "id": "cwz_aschehaendler_extra",
+      "file": "characters/cwz_aschehaendler_extra.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "transparent": true,
+      "animations": {
+        "extra": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 4
+        }
+      }
+    }
+  ]
+}
