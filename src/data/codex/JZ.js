@@ -1,0 +1,1 @@
+export default { id: 'JZ', auftrag: 'Handlungs-Streifen Varrowmouth', extras: ['vmn_apothekerin', 'vmn_rat_1', 'vmn_rat_2', 'vmn_rat_3', 'vmn_rat_4', 'vmn_rat_5', 'vmn_rat_6', 'vmn_rat_7', 'vmn_kielwirtin', 'vmn_osric_dale', 'vmn_pegelherrin'] };
