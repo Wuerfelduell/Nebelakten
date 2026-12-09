@@ -4,7 +4,7 @@
 export const DAY_NIGHT_SECONDS = 5 * 60;
 /**
  * Versorgungstakt (Seb 09.12.): alles, was früher „einmal je Spieltag“ zählte und auf Spielwerte wirkt (Rivale, Prüfstein,
- * Wexmoor-Einnahmen, Kopfgeldjäger, Benannte, Post, Tiere, Launen, Fahrende Auktion, volle Nachtruhe), bleibt bei 30 Minuten
+ * Wexmoor-Einnahmen, Kopfgeldjäger, Benannte, Post, Tiere, Launen, Fahrende Auktion), bleibt bei 30 Minuten
  * Spielzeit. Sonst liefen Verdauung, Geld und Rivale mit dem kürzeren Tag dreimal so schnell.
  */
 export const TAKT_SECONDS = 30 * 60;
