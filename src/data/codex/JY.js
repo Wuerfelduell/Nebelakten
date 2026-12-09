@@ -1,0 +1,1 @@
+export default { id: 'JY', auftrag: 'Handlungs-Streifen Varrowmouth', extras: ['vmn_tam_verrin', 'vmn_zollschreiber', 'vmn_faehrmann', 'vmn_zollknecht', 'vmn_mechaniker', 'vmn_taucherin', 'vmn_kurgast', 'vme_fischer', 'vmn_mutter', 'vmn_nell_quarrie'] };
