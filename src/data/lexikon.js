@@ -125,7 +125,7 @@ export const LEXIKON = [
   },
   {
     id: 'pruefstein', gruppe: 'pfad', name: 'Prüfstein im Pfadviertel',
-    text: 'In jedem Calderwicker Pfadviertel steht ein Prüfstein. Wer auf diesem Pfad Sequenz 4 ist, stellt sich dort einmal je Spieltag allein einer Kampfprüfung unter der Regel des Pfades. Bestanden: sofort 15 % Verdauung, und der nächste Gegner wird stärker. Misslungen: ein Trostpreis von 1 bis 5 %.',
+    text: 'In jedem Calderwicker Pfadviertel steht ein Prüfstein. Wer auf diesem Pfad Sequenz 4 ist, stellt sich dort einmal je halbe Stunde allein einer Kampfprüfung unter der Regel des Pfades. Bestanden: sofort 15 % Verdauung, und der nächste Gegner wird stärker. Misslungen: ein Trostpreis von 1 bis 5 %.',
     siehe: ['verdauung'],
     frei: (s) => flag('k4_arrived')(s) && seqBis(4)(s),
   },
@@ -242,7 +242,7 @@ export const LEXIKON = [
   },
   {
     id: 'launen', gruppe: 'besitz', name: 'Launische Artefakte',
-    text: 'Artefakte binden sich mit der Tragezeit an dich: Fremd, Vertraut (nach einem Spieltag), Gebunden (nach drei), Verwachsen (nach sechs). Mit jeder Stufe wirken ihre Vorteile stärker, verwachsen auch die Nachteile. Ab „Gebunden“ will das Stück jeden Spieltag etwas, je nach seinem Wesen; wird es enttäuscht, hegt es Groll. Eingelagert ruht die Bindung, verlässt es dich ganz, reißt sie.',
+    text: 'Artefakte binden sich mit der Tragezeit an dich: Fremd, Vertraut (nach einer halben Stunde Tragezeit), Gebunden (nach anderthalb Stunden), Verwachsen (nach drei Stunden). Mit jeder Stufe wirken ihre Vorteile stärker, verwachsen auch die Nachteile. Ab „Gebunden“ will das Stück jede halbe Stunde etwas, je nach seinem Wesen; wird es enttäuscht, hegt es Groll. Eingelagert ruht die Bindung, verlässt es dich ganz, reißt sie.',
     siehe: ['artefakte'],
     frei: (s) => (s.activeArtifacts?.() ?? []).some((id) => (s.launeStufe?.(id)?.stufe ?? 0) >= 1),
   },
@@ -277,7 +277,7 @@ export const LEXIKON = [
   },
   {
     id: 'kopfgeld', gruppe: 'menschen', name: 'Kopfgeld auf dich',
-    text: 'Hast du fünf verschiedene Pfadgänger getötet, ist ein Preis auf dich ausgesetzt. Dann jagt dich je Stadt und Spieltag ein Kopfgeldjäger in einem zufälligen Gefahrengebiet: ein starker Pfadgänger mit den Fertigkeiten seines Pfades, so zäh wie ein Boss. Nach seinem Fall kommt erst am nächsten Spieltag wieder einer. Jäger lassen ihren Rest deutlich öfter fallen.',
+    text: 'Hast du fünf verschiedene Pfadgänger getötet, ist ein Preis auf dich ausgesetzt. Dann jagt dich je Stadt und halbe Stunde ein Kopfgeldjäger in einem zufälligen Gefahrengebiet: ein starker Pfadgänger mit den Fertigkeiten seines Pfades, so zäh wie ein Boss. Nach seinem Fall kommt erst in der nächsten halben Stunde wieder einer. Jäger lassen ihren Rest deutlich öfter fallen.',
     siehe: ['beyonder_rest'],
     frei: (s) => !!s.kgjKopfgeld?.(),
   },
@@ -290,7 +290,7 @@ export const LEXIKON = [
   // --- Welt und Zeit ----------------------------------------------------------------------
   {
     id: 'zeit', gruppe: 'welt', name: 'Tag, Nacht und Jahreszeiten',
-    text: 'Ein Spieltag dauert 30 Minuten Spielzeit: 15 Minuten Tag (6 bis 18 Uhr) und 15 Minuten Nacht. Sechs Spieltage sind eine Jahreszeit, das Jahr beginnt im Herbst. Am vierten Tag jeder Jahreszeit feiert eine Stadt ein Fest. Manche Händler, Gegner und Begegnungen gibt es nur bei Nacht.',
+    text: 'Ein Spieltag dauert 10 Minuten Spielzeit: 5 Minuten Tag (6 bis 18 Uhr) und 5 Minuten Nacht. Sechs Spieltage sind eine Jahreszeit, das Jahr beginnt im Herbst. Am vierten Tag jeder Jahreszeit feiert eine Stadt ein Fest. Manche Händler, Gegner und Begegnungen gibt es nur bei Nacht. Was nur einmal geht (Prüfstein, Post, Tiere füttern, Kopfgeldjäger, richtig schlafen), gilt je halbe Stunde Spielzeit.',
     siehe: ['wetter', 'schlafen'],
     frei: (s) => !!s.isNight?.() || (s.playTime ?? 0) >= 900,
   },

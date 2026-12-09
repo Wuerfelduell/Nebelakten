@@ -52,7 +52,7 @@ export const LADE_TIPPS = [
   { t: 'Zwei Ausrüstungs-Sets merken sich je eine Zusammenstellung. R wechselt zwischen ihnen.', lex: 'ausruestung' },
   { t: 'Wer zu viel schleppt, läuft langsamer. Überzähliges lagerst du im Büro.', lex: 'tragkraft' },
   { t: 'Artefakte wirken, solange sie im Inventar liegen, ihre Nachteile auch.', lex: 'artefakte' },
-  { t: 'Ein gebundenes Artefakt will jeden Spieltag etwas. Enttäuscht es, hegt es Groll.', lex: 'launen' },
+  { t: 'Ein gebundenes Artefakt will jede halbe Stunde etwas. Enttäuscht es, hegt es Groll.', lex: 'launen' },
   // Menschen
   { t: 'Freundliche Händler verlangen weniger. Über „Etwas schenken …“ im Gespräch gewinnst du Freunde.', lex: 'beziehungen' },
   { t: 'Alle fünf Minuten beginnt reihum ein geheimes Treffen und bleibt vier Minuten offen.', lex: 'zirkel' },
@@ -60,7 +60,7 @@ export const LADE_TIPPS = [
   { t: 'Beim Schlafen im Unterschlupf sinkt die Fahndungsstufe.', lex: 'fahndung' },
   { t: 'Zu zweit teilt ihr Ansehen, Fälle und den Geldbeutel, aber jeder verteidigt sich selbst.', lex: 'koop' },
   // Welt
-  { t: 'Ein Spieltag dauert 30 Minuten. Manche Händler und Begegnungen gibt es nur bei Nacht.', lex: 'zeit' },
+  { t: 'Ein Spieltag dauert 10 Minuten. Manche Händler und Begegnungen gibt es nur bei Nacht.', lex: 'zeit' },
   { t: 'Regen schwächt Brand und Gift, Nebel hilft Maske und Echo.', lex: 'wetter' },
   { t: 'In Nebelnächten sind Gegner zäher, dafür fällt doppelt so oft Beute.', lex: 'nebelnacht' },
   { t: 'Wer nachts schläft, träumt manchmal einen Hinweis zum laufenden Fall.', lex: 'schlafen' },

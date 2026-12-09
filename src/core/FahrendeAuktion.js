@@ -1,6 +1,6 @@
 // Codex DE: Fahrplan der Fahrenden Auktion. Der Wagen fährt mit: 2 Spieltage Halt in der Stadt, in der man gerade ist,
 // dann 3 Spieltage Pause. Eine Runde je Halt (Treffen-Auktion, core/Auction.js). Daten: data/fahrendeAuktion.js.
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 
 export const FA2_HALT = 2;
 export const FA2_TAKT = 5;
@@ -8,7 +8,7 @@ export const FA2_TAKT = 5;
 const AB = 'k2_arrived';
 
 export const fahrendeAuktionMethods = {
-  fa2Tag() { return Math.floor((this.playTime ?? 0) / DAY_SECONDS); },
+  fa2Tag() { return Math.floor((this.playTime ?? 0) / TAKT_SECONDS); },
   /** Steht der Wagen gerade? */
   fa2Halt() { return this.flags.has(AB) && this.fa2Tag() % FA2_TAKT < FA2_HALT; },
   /** Nummer des laufenden Halts (für die Lose und „eine Runde je Halt“). */
@@ -30,6 +30,6 @@ export const fahrendeAuktionMethods = {
     if (halt === this.flags.has('fa2_halt')) return;
     if (halt) this.flags.add('fa2_halt'); else this.flags.delete('fa2_halt');
     this.emit('changed');
-    if (halt && this.flags.has('fa2_kontakt')) this.emit('notice', 'Perpetua Vances Wagen steht wieder auf dem Markt. Zwei Spieltage lang wird versteigert.');
+    if (halt && this.flags.has('fa2_kontakt')) this.emit('notice', 'Perpetua Vances Wagen steht wieder auf dem Markt. Eine Stunde lang wird versteigert.');
   },
 };

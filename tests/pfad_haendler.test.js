@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
 import { DAY_NIGHT_SECONDS, NIGHT_FLAG, DAY_B_FLAG } from '../src/core/Clock.js';
-import { PH_OFFERS, PH_SCHEDULE, FORMEL_ELITE_CHANCE, SCHLEUSEN_FRIST, PH_BOND } from '../src/data/pfadHandel.js';
+import { PH_OFFERS, PH_SCHEDULE, FORMEL_ELITE_CHANCE, SCHLEUSEN_FRIST, NACHT_FRIST, PH_BOND } from '../src/data/pfadHandel.js';
 import { loadContent, talk } from './helpers.js';
 
 const content = loadContent();
@@ -166,10 +166,11 @@ test('Hinweise: erst nach dem Gespräch fallen Spindelknochen, Atemglas und Moor
   }
 });
 
-test('Laterne 5: drei Moorlaternen in einer Nacht, jede kostet einen Kampf; ein neuer Abend setzt zurück', () => {
+test('Laterne 5: drei Moorlaternen nachts binnen 15 Minuten, jede kostet einen Kampf; Fristende setzt zurück', () => {
   const s = at('laterne', 6, 'ez_brennerin');
   menu(s, 'ez_brennerin', ['Lichtperle', 'Ich mache es']);
-  s.playTime = DAY_NIGHT_SECONDS * 1 + 10; // Nacht
+  const N = DAY_NIGHT_SECONDS;
+  s.playTime = N * 1 + 10; // Nacht
   s.syncClock();
   talk(s, 'ph_laterne_1', ['Anzünden']);
   assert.equal(s.pendingCombat, 'weisslicht_elite');
@@ -177,10 +178,16 @@ test('Laterne 5: drei Moorlaternen in einer Nacht, jede kostet einen Kampf; ein 
   talk(s, 'ph_laterne_2', ['Anzünden']);
   finish(s, 'weisslicht_elite', 'fled');
   assert.ok(!s.phStepDone('laterne5', 2), 'geflohen zählt nicht');
-  // nächste Nacht: alles von vorn
-  s.playTime = DAY_NIGHT_SECONDS * 3 + 10;
+  // Seit dem 10-Minuten-Tag: die Frist (NACHT_FRIST) überdauert den Tag dazwischen, die nächste Nacht zählt noch mit
+  s.playTime = N * 3 + 10;
   s.syncClock();
-  assert.ok(!s.phStepDone('laterne5', 1));
+  assert.ok(s.phStepDone('laterne5', 1), 'binnen der Frist bleibt die erste Laterne');
+  // nach der Frist: alles von vorn
+  s.playTime = N * 1 + 10 + NACHT_FRIST + N * 2;
+  if (!s.isNight()) s.playTime += N;
+  s.syncClock();
+  assert.ok(s.isNight());
+  assert.ok(!s.phStepDone('laterne5', 1), 'Frist abgelaufen');
   for (const n of [1, 2, 3]) { talk(s, `ph_laterne_${n}`, ['Anzünden']); finish(s, 'weisslicht_elite'); }
   assert.ok(s.flags.has('ph_laterne5_fertig'));
   menu(s, 'ez_brennerin', ['Lichtperle: Erledigt']);
@@ -287,18 +294,28 @@ test('Maske 4: Hales Siegel nur bei voller Fahndung', () => {
   assert.equal(s.itemCount('ph_hales_siegel'), 0);
 });
 
-test('Uhr 4: fünf Siege in Wexmoors Monstergebieten in einer Nacht; Tag oder Niederlage setzt zurück', () => {
+test('Uhr 4: fünf Siege in Wexmoors Monstergebieten, der erste nachts, alle binnen 15 Minuten; Niederlage oder Fristende setzt zurück', () => {
   const s = at('sq_uhr', 5, 'ez_schleusenuhr');
   menu(s, 'ez_schleusenuhr', ['Sequenz 4', 'Ich mache es']);
-  s.playTime = DAY_NIGHT_SECONDS + 5;
+  const N = DAY_NIGHT_SECONDS;
+  s.playTime = N + 5; // Nacht
   for (let i = 0; i < 4; i++) finish(s, 'torfgaenger');
+  assert.equal(s.phState().uhr4.n, 4);
   finish(s, 'torfgaenger', 'lost');
-  assert.equal(s.phState().uhr4.n, 0);
+  assert.equal(s.phState().uhr4, undefined, 'Niederlage setzt zurück');
+  s.playTime = 2 * N + 5; // Tag: ohne laufende Serie zählt kein Sieg
+  finish(s, 'salzgeist');
+  assert.equal(s.phState().uhr4, undefined, 'tagsüber beginnt keine Serie');
+  s.playTime = 3 * N + 5; // Nacht: Serie beginnt
   for (let i = 0; i < 4; i++) finish(s, 'salzgeist');
-  s.playTime = DAY_NIGHT_SECONDS * 3 + 5; // neue Nacht
+  s.playTime = 3 * N + 5 + NACHT_FRIST + 1; // Frist vorbei
   finish(s, 'salzgeist');
   assert.ok(!s.flags.has('ph_uhr4_fertig'));
-  for (let i = 0; i < 4; i++) finish(s, 'salzgeist');
+  s.playTime = 5 * N + NACHT_FRIST; // wieder nachts (Phase ungerade), neue Serie
+  if (!s.isNight()) s.playTime += N;
+  for (let i = 0; i < 3; i++) finish(s, 'salzgeist');
+  s.playTime += N; // es wird hell, aber die Frist läuft noch: Siege zählen weiter
+  for (let i = 0; i < 2; i++) finish(s, 'salzgeist');
   assert.ok(s.flags.has('ph_uhr4_fertig'));
 });
 

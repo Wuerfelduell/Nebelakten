@@ -4,7 +4,7 @@
 // dazu kleine dauerhafte Vorteile je Stufe (wie Kleidung) und beim Kater ein Tagesfund.
 // Beziehung: einmal je Spieltag mit einem gern genommenen Bissen füttern, Schwellen 0/2/5/9 → Stufe 0–3.
 // Im Koop ein gemeinsames Tier für beide (beide sitzen am selben Rechner).
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 
 export const TIER_SCHWELLEN = [0, 2, 5, 9];
 /** Dauerhafte Vorteile des aktiven Tiers je Stufe 0–3. */
@@ -25,7 +25,7 @@ const leer = () => ({ owned: {}, aktiv: null, fundTag: -1 });
 export const tiereMethods = {
   tierDaten() { return this.content.tiere ?? null; },
   tierListe() { return Object.keys(this.tierDaten()?.list ?? {}).filter((id) => this.tiere?.owned?.[id]); },
-  tierTag() { return Math.floor((this.playTime ?? 0) / DAY_SECONDS); },
+  tierTag() { return Math.floor((this.playTime ?? 0) / TAKT_SECONDS); },
 
   tierStufe(id) {
     const p = this.tiere?.owned?.[id]?.punkte ?? 0;

@@ -3,7 +3,7 @@
 // und er noch nicht besiegt ist. Je Gebiet, Spieltag und Nacht gibt es genau einen Wurf (10 %); Neuladen würfelt nicht neu.
 // Er erscheint nur in einem seiner Gebiete gleichzeitig (das erste, in dem der Wurf gelingt, gilt für diese Nacht).
 import { seeded } from './Gatherings.js';
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 
 export const BN_CHANCE = 0.1;
 
@@ -18,7 +18,7 @@ export const benannteMethods = {
 
   /** Würfel für Gegner, Gebiet und Spieltag (fest, damit Laden und Kartenwechsel nichts ändern). */
   bnWurf(id, zone) {
-    const tag = Math.floor((this.playTime ?? 0) / DAY_SECONDS);
+    const tag = Math.floor((this.playTime ?? 0) / TAKT_SECONDS);
     return seeded(`${this.seed ?? ''}|bn|${id}|${zone}|${tag}`)() < (this.bnDef(id)?.erscheinen?.chance ?? BN_CHANCE);
   },
 

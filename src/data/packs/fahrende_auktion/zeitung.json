@@ -2,7 +2,7 @@
   {
     "id": "fa2_zeitung_01",
     "title": "Messing auf Rädern",
-    "text": "Perpetua Vances Fahrende Auktion erwartet Kundschaft in {stadt}. Sechs Lose, zwei Spieltage; die Anschlagtafel nennt den aktuellen Stand.",
+    "text": "Perpetua Vances Fahrende Auktion erwartet Kundschaft in {stadt}. Sechs Lose, eine Stunde; die Anschlagtafel nennt den aktuellen Stand.",
     "trigger": "halt_beginn",
     "einmal_pro": "halt"
   },
@@ -37,7 +37,7 @@
   {
     "id": "fa2_zeitung_06",
     "title": "Drei Tage unterwegs",
-    "text": "Die Fahrende Auktion hat eingepackt. Nach drei vollen Spieltagen Pause kommt der nächste zulässige Halt; offene Abrechnungen reisen mit.",
+    "text": "Die Fahrende Auktion hat eingepackt. Nach anderthalb Stunden Pause kommt der nächste zulässige Halt; offene Abrechnungen reisen mit.",
     "trigger": "pause_beginn",
     "einmal_pro": "halt"
   },

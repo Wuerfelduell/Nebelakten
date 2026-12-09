@@ -4,13 +4,13 @@
 import { DAY_NIGHT_SECONDS } from '../core/Clock.js';
 
 /** Dauer der Dämmerung um jeden Tag/Nacht-Wechsel herum (Sekunden Spielzeit, je zur Hälfte davor und danach). */
-export const DAEMMERUNG_S = 120;
+export const DAEMMERUNG_S = 60; // seit dem 10-Minuten-Tag (09.12.); vorher 120 bei 15-Minuten-Phasen
 
 const glatt = (t) => t * t * (3 - 2 * t);
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 /**
- * Nachtgrad 0 (voller Tag) bis 1 (tiefe Nacht). Am Phasenwechsel (alle 15 Minuten, Clock.isNightAt) läuft er weich über
+ * Nachtgrad 0 (voller Tag) bis 1 (tiefe Nacht). Am Phasenwechsel (alle 5 Minuten, Clock.isNightAt) läuft er weich über
  * DAEMMERUNG_S: Abenddämmerung vor und nach dem Wechsel zur Nacht, Morgengrauen um den Wechsel zum Tag.
  */
 export function nachtGrad(playTime) {

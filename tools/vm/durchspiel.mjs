@@ -164,6 +164,9 @@ function rede(s, dlgId, ctx) {
 function kampf(s, ctx) {
   const id = s.pendingCombat;
   s.pendingCombat = null;
+  // Nebelnacht (+30 % Gegner) wartet der Bot ab wie ein vorsichtiger Spieler; ganze Gezeitenrunden, damit Ebbe/Flut bleibt.
+  // Seit dem 10-Minuten-Tag (09.12.) liegen die Nebelnächte anders, und der Ausgang hing sonst am Zufall der Uhr.
+  for (let i = 0; i < 50 && s.nebelnacht?.(); i++) { s.playTime += 2 * GEZEIT_SECONDS; s.syncClock(); }
   for (let v = 1; v <= 5; v++) {
     // Vor jedem Kampf ausgeruht und mit Verbänden und Tonikum eingedeckt, wie ein Spieler, der vorher einkauft
     for (const p of s.hasP2() ? [1, 2] : [1]) s.withPlayer(p, () => { s.hp = s.maxHp; s.composure = s.maxComposure(); for (const i of ['verband', 'tonikum']) if (s.itemCount(i) < 5) s.addItem(i, 5 - s.itemCount(i)); });

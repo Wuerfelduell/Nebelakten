@@ -22,7 +22,7 @@ export const DICHTE = {
   bruch: { morgen: 6, mittag: 3, abend: 5, nacht: 1 },
 };
 
-/** Tagesabschnitt aus der Spielzeit: die Tagphase (15 Min.) teilt sich in Morgen, Mittag und Abend. */
+/** Tagesabschnitt aus der Spielzeit: die Tagphase (5 Min.) teilt sich in Morgen, Mittag und Abend. */
 export function tagesabschnitt(playTime = 0) {
   if (isNightAt(playTime)) return 'nacht';
   const p = (playTime % DAY_NIGHT_SECONDS) / DAY_NIGHT_SECONDS;

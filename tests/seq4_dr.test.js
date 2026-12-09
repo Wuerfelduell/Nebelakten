@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { loadContent, fight, seeded, talk, EXPERT, SKILLED } from './helpers.js';
 import { GameState } from '../src/core/GameState.js';
 import { HG_FAIL_PCT } from '../src/core/Seq4.js';
-import { DAY_SECONDS } from '../src/core/Clock.js';
+import { TAKT_SECONDS } from '../src/core/Clock.js';
 import { DR_PCT, LOHN, ARBEIT_NERVEN } from '../src/data/seq4Dr.js';
 import { HG_KIND } from '../src/data/seq4.js';
 
@@ -144,7 +144,7 @@ test('Wexmoor-Arbeiten und Funde: einmal je Spieltag, Maud kauft die Funde', () 
   assert.equal(s.money - money, LOHN.arbeit.mittel);
   assert.equal(nerves - s.composure, ARBEIT_NERVEN);
   assert.throws(() => talk(s, 'wxj_salzwagen_bewachen', ['Arbeit annehmen']), /keine verfügbare Option/);
-  s.playTime += DAY_SECONDS;
+  s.playTime += TAKT_SECONDS;
   talk(s, 'wxj_salzwagen_bewachen', ['Arbeit annehmen']);
   assert.equal(s.money - money, 2 * LOHN.arbeit.mittel);
   // Funde: seltene Beute der Monster im Fundgebiet (Eliten doppelt), Maud kauft sie
