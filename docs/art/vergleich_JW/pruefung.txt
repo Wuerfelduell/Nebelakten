@@ -1,0 +1,28 @@
+Prüfung JW gegen main 03f7a92029f72f3f000e228b1ad2881160083544
+Ersatzprüfung: direkt dekodierte RGBA-PNGs, Pixelvergleich und PNG-Roundtrip; kein Aufruf von tools/codex/pruefen.py (lokaler Checkout nicht verfügbar).
+npm test: NICHT AUSGEFÜHRT.
+
+Alle 17 Vorlagen 64x128; Ausschnitt (0,0,16,32). Jeweils 64x32 RGBA, Alpha 0/255, Frame 1 pixelgleich, Fußzeilen 27–31 unverändert und Fußlinie y=30 in allen Frames. Frame 4 drei geänderte Pixel. Keine neuen Palettenfarben.
+
+ID | Maße | deckende Farben | Pixeländerungen zu Frame 1 (0/1/2/3) | Rand aus Vorlage | JW-Pixelprüfung
+pvl_vb_echo 64x32 51 [0,16,25,3] nein OK
+pvl_vb_kessel 64x32 57 [0,23,29,3] nein OK
+pvl_vb_eisen 64x32 52 [0,26,27,3] nein OK
+pvl_vb_schluessel 64x32 69 [0,26,29,3] nein OK
+pvl_vb_sq_waage 64x32 77 [0,24,20,3] nein OK
+pvl_vb_sq_moor 64x32 60 [0,24,38,3] nein OK
+pvl_vb_sq_uhr 64x32 56 [0,19,27,3] nein OK
+cwz_bleisetzer 64x32 57 [0,35,31,3] JA OK
+cwz_waffenwart 64x32 53 [0,32,33,3] nein OK
+cwz_schneiderin 64x32 54 [0,25,24,3] nein OK
+cwz_kesselflicker 64x32 55 [0,43,45,3] JA OK
+cwz_letternfrau 64x32 46 [0,36,30,3] nein OK
+cwz_pfandmeister 64x32 56 [0,34,36,3] nein OK
+cwz_schaetzerin 64x32 55 [0,29,33,3] nein OK
+cwz_kassenwart 64x32 53 [0,50,46,3] JA OK
+cwz_sammlerin 64x32 53 [0,41,33,3] JA OK
+cwz_aschehaendler 64x32 47 [0,37,31,3] JA OK
+
+Auffälligkeiten (übernommen): 46–77 Farben je Startframe statt 16–32; 5 Vorlagen berühren bereits einen Zellrand: cwz_bleisetzer, cwz_kesselflicker, cwz_kassenwart, cwz_sammlerin, cwz_aschehaendler.
+ERGEBNIS: JW-Pixelprüfung 17/17 bestanden; vollständige Repo-Abnahme OFFEN.
+Tafel: 4-fach Nearest-Neighbor, Reihenfolge wie Auftrag. Links Original-Startbild, rechts die vier neuen Frames.
