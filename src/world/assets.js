@@ -2296,6 +2296,7 @@ export const STORY_UMBAU_SCENES = [
   'vm_lese_fallbuch_nicht_angekommen', 'vm_lese_gewichtslos', 'vm_lese_rezept_drei', 'vm_lese_harrow_portraet', 'vm_lese_pegelrad', 'vm_lese_ismay_brief',
   'vm_szene_ismay_erwacht', 'vm_szene_ismay_wartet', 'vm_szene_kettenadern', 'vm_szene_koop_zwei', 'vm_szene_vorbereitung',
   'vm_szene_tag1_morgen', 'vm_szene_tag2_morgen', 'vm_szene_tag3_morgen',
+  'zw_moor_zug', 'zw_sturz', 'zw_linie_unten', // Codex IK: Reisebilder der Zwischenszenen
   'k7_szene_abschied_stadt', 'k7_szene_drei_tage', 'k7_szene_du_nimmst', 'k7_szene_duell_beginn', 'k7_szene_ismay_nimmt', 'k7_szene_koop_rettung',
   'k7_szene_leeres_ritual', 'k7_szene_starlings_rest', 'k7_szene_zustimmung', 'seq0_szene_gewicht', 'seq0_szene_kreis_fremd', 'seq0_szene_kreis_nah',
   'vm_szene_ismay_treffen',
