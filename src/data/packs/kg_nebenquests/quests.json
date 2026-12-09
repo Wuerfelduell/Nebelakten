@@ -479,11 +479,6 @@
           "requires_flags": [
             "kg_wren_befragt"
           ]
-        },
-        "target": {
-          "map": "revier",
-          "id": "kg_wren_besuch",
-          "label": "Wren: Revier bei Haft, sonst St. Brigid"
         }
       },
       {
@@ -492,11 +487,6 @@
           "requires_conclusions": [
             "kg_kodizill_schluss"
           ]
-        },
-        "target": {
-          "map": "kontor_thorne",
-          "id": "kg_kodizill_original",
-          "label": "Notizbuch: Fonds + Anspruch"
         }
       },
       {
@@ -505,11 +495,6 @@
           "requires_flags": [
             "kg_kodizill_done"
           ]
-        },
-        "target": {
-          "map": "kontor_thorne",
-          "id": "erbe",
-          "label": "Edmund: Kontor, bei Haft Revier"
         }
       }
     ]
