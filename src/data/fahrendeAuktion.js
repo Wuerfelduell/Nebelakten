@@ -37,7 +37,7 @@ export function fahrendeAuktionPack({ vance, bieter, lose, gerede, lesestuecke, 
     circles[c.circle] = {
       name: 'Die Fahrende Auktion', short: `Perpetua Vances Wagen am ${city === 'wexmoor' ? 'Salzmarkt' : 'Kalkmarkt'}`, city, fahrend: true,
       member_flag: 'fa2_kontakt', host: 'fa2_vance', map: c.map,
-      invite: 'Perpetua Vances Wagen steht für zwei Spieltage auf dem Markt.',
+      invite: 'Perpetua Vances Wagen steht für eine Stunde auf dem Markt.',
       members: FA2_FIGUREN.map((id, i) => ({ id, offers: verteilt(i), wants: [] })),
     };
   }

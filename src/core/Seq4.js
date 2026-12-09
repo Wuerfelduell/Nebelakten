@@ -31,7 +31,7 @@ import { hpFloor, ENEMY_HP_MULT } from './Combat.js';
 import { HG_NAMES, HG_SUDE, MOORWASSER, RELIKT } from '../data/seq4.js';
 import { LEERES_GEFAESS } from '../data/sude.js';
 import { seeded } from './Gatherings.js';
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 import { drMeldung, drFehlschlag, pct } from '../data/seq4Dr.js';
 import { mitArtikel } from './Grammatik.js';
 
@@ -150,7 +150,7 @@ export const seq4Methods = {
 
   // --- Wexmoor-Einnahmen (DR): einmal je Spieltag -------------------------------------------------
   dailyFlag(id) {
-    return `tag_${id}_${Math.floor((this.playTime ?? 0) / DAY_SECONDS)}`;
+    return `tag_${id}_${Math.floor((this.playTime ?? 0) / TAKT_SECONDS)}`;
   },
 
   dailyDone(id) {

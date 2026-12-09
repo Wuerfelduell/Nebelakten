@@ -137,7 +137,7 @@ export class WorldSceneAktion {
         this.roamers.open(it);
         break;
       case 'rest': {
-        // Schlafen (core/Wetter.js): nachts einmal je Nacht, tagsüber nur ein Nickerchen mit Abklingzeit
+        // Schlafen (core/Wetter.js): nachts einmal je Nacht (höchstens alle 30 Min), sonst nur ein Nickerchen mit Abklingzeit
         const st = this.state.schlafStatus();
         if (!st.kind) { this.ui.showMessage(def.title, st.text); break; }
         const nap = st.kind === 'nickerchen';
@@ -157,7 +157,7 @@ export class WorldSceneAktion {
         const partner = traum ? this.state.traumPartner({ mainId: main ?? null }) : null;
         if (traum) this.state.emit('traum', { kind: traum.kind, partner: partner?.kind ?? null });
         for (const t of [traum, partner]) if (t?.text) galerieMerke('traeume', null, { titel: t.titel ?? (t.kind === 'albtraum' ? 'Albtraum' : ''), text: t.text, tafel: t.tafel }); // Galerie: Traumbild
-        const text = [nap ? 'Du döst eine Weile, richtig schlafen kannst du erst nachts.' : def.text, dream, traum?.text].filter(Boolean).join('\n\n');
+        const text = [nap ? (this.state.isNight() ? 'Du döst eine Weile. Für richtigen Schlaf bist du noch nicht müde genug.' : 'Du döst eine Weile, richtig schlafen kannst du erst nachts.') : def.text, dream, traum?.text].filter(Boolean).join('\n\n');
         const footer = (healed > 0 ? `+${healed} Leben, Nerven beruhigt.` : 'Du bist ausgeruht.') + (calm ? ` Am Waschtisch: -${calm} Unruhe.` : '');
         const titel = traum && traum.kind !== 'ruhig' ? traum.titel ?? (traum.kind === 'albtraum' ? 'Albtraum' : 'Ein Traum') : traum?.titel ?? def.title;
         const schlaf = () => {

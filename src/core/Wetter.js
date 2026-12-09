@@ -1,6 +1,7 @@
 // Tag-Nacht- und Wetterzyklus (Seb 2026-11-26, aus dem Brainstorming):
-//  1. Wetter je Stadt und Tageshälfte (15 Minuten Spielzeit), passend zu Stadt und Jahreszeit: klar, Regen, Sturm, Frost, Nebel.
-//     Schlafen nur noch einmal je Nacht; tagsüber höchstens ein Nickerchen (halbe Heilung) alle 15 Minuten. Das Bett ist nicht mehr spammbar.
+//  1. Wetter je Stadt und Tageshälfte (5 Minuten Spielzeit, seit 09.12.; vorher 15), passend zu Stadt und Jahreszeit: klar, Regen, Sturm, Frost, Nebel.
+//     Schlafen nur noch einmal je Nacht und höchstens alle 30 Minuten (TAKT_SECONDS); sonst höchstens ein Nickerchen (halbe Heilung)
+//     alle 15 Minuten. Das Bett ist nicht mehr spammbar, auch nicht mit dem kürzeren Spieltag (Seb 09.12.).
 //  2. Das Wetter wirkt im Kampf (nur draußen, nie in Übungen und Ritualen): Regen schwächt Brand und Gift, Sturm stärkt das Moor,
 //     Frost verlangsamt alle, Nebel hilft Maske und Echo. Angezeigt im HUD und zu Beginn jedes Kampfes.
 //  3. Nebelnächte: selten (etwa jede sechste Nacht, nie die erste) liegt dichter Nebel über der Stadt. Gegner +30 % Leben und Schaden,
@@ -11,13 +12,13 @@
 //     und den Rivalen, Visionen je Pfad ab Seq 4, Hinweise auf offene Nebenspuren; im Koop träumt der Mitspieler mit (nur Text).
 //     Chancen und Wirkung (Traumklarheit, Albtraum) sind unverändert: die neuen Bilder füllen nur den bisher traumlosen Teil.
 // Alles hängt nur an der Spielzeit (deterministisch), gespeichert werden nur der letzte Schlaf und die letzte Traumnacht.
-import { DAY_NIGHT_SECONDS, seasonAt, isNightAt } from './Clock.js';
+import { DAY_NIGHT_SECONDS, TAKT_SECONDS, seasonAt, isNightAt } from './Clock.js';
 import { isOutdoorMap } from '../world/assets.js';
 import { TRAUM_STADT, TRAUM_VORAHNUNG, TRAUM_RUECKBLICK, TRAUM_RIVALE, TRAUM_PFAD_MEHR, TRAUM_VISION, TRAUM_RAHMEN, TRAUM_SPUR, TRAUM_UI, traumDe } from '../data/traeume.js';
 import { RIVALEN } from '../data/rivale.js';
 
 export const SEASON_NAMES = { herbst: 'Herbst', winter: 'Winter', fruehling: 'Frühling', sommer: 'Sommer' };
-/** Uhrzeit eines Spieltags: der Tag läuft von 6 bis 18 Uhr, die Nacht von 18 bis 6 Uhr (je 15 Minuten Spielzeit). Minuten in Zehnerschritten. */
+/** Uhrzeit eines Spieltags: der Tag läuft von 6 bis 18 Uhr, die Nacht von 18 bis 6 Uhr (je 5 Minuten Spielzeit). Minuten in Zehnerschritten. */
 export function uhrzeitAt(playTime) {
   const t = ((playTime ?? 0) % (2 * DAY_NIGHT_SECONDS) + 2 * DAY_NIGHT_SECONDS) % (2 * DAY_NIGHT_SECONDS);
   const min = Math.floor((6 * 60 + (t / (2 * DAY_NIGHT_SECONDS)) * 24 * 60) / 10) * 10 % (24 * 60);
@@ -41,7 +42,7 @@ export const NEBELNACHT = { hp: 1.3, dmg: 1.3, luck: 2, money: 1.5, wirkung: 'Ne
 export const NEBELNACHT_FLAG = 'nebelnacht';
 /** Etwa jede sechste Nacht; die ersten zwei Spieltage bleiben ruhig. */
 export const NEBELNACHT_TAKT = 6;
-const NEBELNACHT_AB = 4; // erste mögliche Tageshälfte (Index), also frühestens die dritte Nacht
+const NEBELNACHT_AB = Math.ceil(3600 / DAY_NIGHT_SECONDS); // erste mögliche Tageshälfte (Index): frühestens nach einer Stunde Spielzeit
 
 /** Klima je Stadt (Gewichte). Jahreszeiten verschieben es; Frost gibt es nur im Winter. */
 const KLIMA = {
@@ -91,8 +92,10 @@ export function wetterAt(playTime, city = 'kettlegate') {
 }
 
 // --- Schlafen ---------------------------------------------------------------------------
-/** Tagsüber: Nickerchen frühestens so lange nach der letzten Rast. */
-export const NAP_COOLDOWN = DAY_NIGHT_SECONDS;
+/** Nickerchen frühestens so lange nach der letzten Rast (15 Minuten, unabhängig von der Tageslänge). */
+export const NAP_COOLDOWN = 15 * 60;
+/** Richtig schlafen (volle Heilung, Traum) frühestens so lange nach dem letzten richtigen Schlaf. */
+export const SCHLAF_TAKT = TAKT_SECONDS;
 export const NAP_HEAL = 0.5;
 /** Chance auf einen Traum beim Schlafen in der Nacht. */
 export const TRAUM_CHANCE = 0.6;
@@ -192,7 +195,8 @@ export const wetterMethods = {
   // --- Schlafen ------------------------------------------------------------------------
   /**
    * Darf man jetzt ins Bett? { kind: 'nacht' | 'nickerchen' | null, text }.
-   * Nachts einmal je Nacht richtig schlafen; tagsüber ein Nickerchen frühestens NAP_COOLDOWN nach der letzten Rast.
+   * Nachts einmal je Nacht richtig schlafen, frühestens SCHLAF_TAKT nach dem letzten richtigen Schlaf; sonst (auch nachts)
+   * ein Nickerchen frühestens NAP_COOLDOWN nach der letzten Rast.
    */
   schlafStatus() {
     if (this.testmodus) return { kind: this.isNight() ? 'nacht' : 'nickerchen' };
@@ -201,19 +205,22 @@ export const wetterMethods = {
     const s = this.schlaf ?? {};
     const toNext = DAY_NIGHT_SECONDS - (t % DAY_NIGHT_SECONDS);
     const min = (sec) => `${Math.max(1, Math.ceil(sec / 60))} Min`;
+    const waitNap = (s.rast ?? -Infinity) + NAP_COOLDOWN - t;
+    const waitSchlaf = (s.voll ?? -Infinity) + SCHLAF_TAKT - t;
     if (this.isNight()) {
-      if (s.nacht !== p) return { kind: 'nacht' };
-      return { kind: null, text: `Du hast diese Nacht schon geschlafen. Der Morgen kommt in ${min(toNext)}.` };
+      if (s.nacht !== p && waitSchlaf <= 0) return { kind: 'nacht' };
+      if (waitNap <= 0) return { kind: 'nickerchen' };
+      if (s.nacht === p) return { kind: null, text: `Du hast diese Nacht schon geschlafen. Der Morgen kommt in ${min(toNext)}.` };
+      return { kind: null, text: `Du bist nicht müde. Ein Nickerchen geht in ${min(waitNap)}, richtig schlafen in ${min(waitSchlaf)}.` };
     }
-    const wait = (s.rast ?? -Infinity) + NAP_COOLDOWN - t;
-    if (wait <= 0) return { kind: 'nickerchen' };
-    return { kind: null, text: `Du bist nicht müde. Ein Nickerchen geht in ${min(wait)}, richtig schlafen kannst du nachts (in ${min(toNext)}).` };
+    if (waitNap <= 0) return { kind: 'nickerchen' };
+    return { kind: null, text: `Du bist nicht müde. Ein Nickerchen geht in ${min(waitNap)}, richtig schlafen kannst du nachts (in ${min(toNext)}).` };
   },
 
   /** Merkt sich die Rast (für Abklingzeit und „einmal je Nacht“). */
   schlafMerken(kind) {
     const t = this.playTime ?? 0;
-    this.schlaf = { ...(this.schlaf ?? {}), rast: t, ...(kind === 'nacht' ? { nacht: phaseAt(t) } : {}) };
+    this.schlaf = { ...(this.schlaf ?? {}), rast: t, ...(kind === 'nacht' ? { nacht: phaseAt(t), voll: t } : {}) };
   },
 
   /**
@@ -364,7 +371,7 @@ export const wetterMethods = {
   },
   loadWetter(data) {
     const s = data?.schlaf;
-    this.schlaf = s && typeof s === 'object' ? { ...(Number.isFinite(s.rast) ? { rast: s.rast } : {}), ...(Number.isFinite(s.nacht) ? { nacht: s.nacht } : {}), ...(Number.isFinite(s.traum) ? { traum: s.traum } : {}), ...(Array.isArray(s.gesehen) ? { gesehen: s.gesehen.filter((x) => typeof x === 'string').slice(-200) } : {}) } : null;
+    this.schlaf = s && typeof s === 'object' ? { ...(Number.isFinite(s.rast) ? { rast: s.rast } : {}), ...(Number.isFinite(s.nacht) ? { nacht: s.nacht } : {}), ...(Number.isFinite(s.voll) ? { voll: s.voll } : {}), ...(Number.isFinite(s.traum) ? { traum: s.traum } : {}), ...(Array.isArray(s.gesehen) ? { gesehen: s.gesehen.filter((x) => typeof x === 'string').slice(-200) } : {}) } : null;
     this.wetterGesehen = false;
   },
 };

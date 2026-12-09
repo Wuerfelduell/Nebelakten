@@ -1,14 +1,21 @@
-// Tag und Nacht (Kapitel 3, BC/BD): das Spiel hat keine eigene Uhr, Tag- und Nachtphase wechseln alle 15 Minuten
-// Spielzeit (dieselbe Phase wie die Musik). Das flüchtige Flag `k3h_nacht` steht nachts in den Flags und wird
+// Tag und Nacht (Kapitel 3, BC/BD): das Spiel hat keine eigene Uhr, Tag- und Nachtphase wechseln alle 5 Minuten
+// Spielzeit (dieselbe Phase wie die Musik; Seb 09.12.: ein Spieltag dauert 10 Minuten, vorher 30). Das flüchtige Flag `k3h_nacht` steht nachts in den Flags und wird
 // weder gespeichert noch aus einem Spielstand übernommen; es folgt immer der Spielzeit.
-export const DAY_NIGHT_SECONDS = 15 * 60;
+export const DAY_NIGHT_SECONDS = 5 * 60;
+/**
+ * Versorgungstakt (Seb 09.12.): alles, was früher „einmal je Spieltag“ zählte und auf Spielwerte wirkt (Rivale, Prüfstein,
+ * Wexmoor-Einnahmen, Kopfgeldjäger, Benannte, Post, Tiere, Launen, Fahrende Auktion, volle Nachtruhe), bleibt bei 30 Minuten
+ * Spielzeit. Sonst liefen Verdauung, Geld und Rivale mit dem kürzeren Tag dreimal so schnell.
+ */
+export const TAKT_SECONDS = 30 * 60;
+export const taktAt = (playTime) => Math.floor((playTime ?? 0) / TAKT_SECONDS);
 export const NIGHT_FLAG = 'k3h_nacht';
 /** Pfadgänger (Wexmoor): an geraden Tagen der Jahreszeit stehen die Einzelgänger tagsüber an ihrer zweiten Stelle. */
 export const DAY_B_FLAG = 'uhr_tag_b';
 
 export const isNightAt = (playTime) => Math.floor((playTime ?? 0) / DAY_NIGHT_SECONDS) % 2 === 1;
 
-// Paket BV/CK: Jahreszeiten und Feste. Ein Spieltag hat Tag und Nacht (30 Minuten), eine Jahreszeit sechs Spieltage,
+// Paket BV/CK: Jahreszeiten und Feste. Ein Spieltag hat Tag und Nacht (10 Minuten), eine Jahreszeit sechs Spieltage,
 // das Jahr beginnt im Herbst. Am vierten Tag jeder Jahreszeit feiert eine Stadt (den ganzen Tag); an Tag 2 und 3
 // kündigt sich das Fest an, an Tag 5 und 6 wird nachgelesen.
 // Flüchtige Flags (`saison_<name>`, `fs_<name>`, `fest_aktiv_<id>`, `fs_fest_<id>_aktiv`, `fs_<id>_ankuendigung|nachlese`)
