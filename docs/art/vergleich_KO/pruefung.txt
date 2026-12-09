@@ -1,0 +1,68 @@
+KO – ergänzende lokale Pixelprüfung
+Basis: main ecbfbb9a007f4aa5de773a92daa21a305e39b8cc (GitHub-Connector).
+Alle 24 PNG-Zielpfade auf main als nicht vorhanden bestätigt.
+Kein vollständiger Checkout: npm test nicht ausführbar.
+Quelle B/C: unveränderte Referenzframe-Pixel aus main (FNV-1a der RGBA-Bytes abgeglichen).
+
+ds_kleiderhaendlerin_extra.png: 64x32; 17 Farben; Höhe 30–30; Differenz zu Frame 1: [94, 135, 65]; OK
+ds_waffenhaendlerin_extra.png: 64x32; 20 Farben; Höhe 30–30; Differenz zu Frame 1: [43, 61, 31]; OK
+dsa_apothekerin_extra.png: 64x32; 19 Farben; Höhe 30–30; Differenz zu Frame 1: [34, 45, 30]; OK
+dsg_heizer_extra.png: 64x32; 16 Farben; Höhe 30–30; Differenz zu Frame 1: [42, 60, 14]; OK
+dsg_naeherin_extra.png: 64x32; 19 Farben; Höhe 30–30; Differenz zu Frame 1: [41, 44, 33]; OK
+haus_maklerin_extra.png: 64x32; 20 Farben; Höhe 30–30; Differenz zu Frame 1: [54, 71, 42]; OK
+k3e_bahnbettler_extra.png: 64x32; 56 Farben; Höhe 28–28; Differenz zu Frame 1: [29, 23, 23]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_kalkjunge_extra.png: 64x32; 56 Farben; Höhe 26–26; Differenz zu Frame 1: [10, 21, 9]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_schichtwitwe_extra.png: 64x32; 51 Farben; Höhe 28–29; Differenz zu Frame 1: [37, 107, 5]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_signalkind_extra.png: 64x32; 47 Farben; Höhe 24–29; Differenz zu Frame 1: [63, 64, 51]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_steinmetzgeselle_extra.png: 64x32; 51 Farben; Höhe 30–30; Differenz zu Frame 1: [38, 37, 28]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_teesaalgast_extra.png: 64x32; 59 Farben; Höhe 30–30; Differenz zu Frame 1: [36, 54, 30]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_wagenputzer_extra.png: 64x32; 57 Farben; Höhe 30–30; Differenz zu Frame 1: [29, 37, 33]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+k3e_zeitungsfrau_extra.png: 64x32; 54 Farben; Höhe 29–29; Differenz zu Frame 1: [44, 64, 40]; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+ko_ds_kleiderhaendlerin_walk.png: 64x128; 17 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_ds_kraeuterfrau_walk.png: 64x128; 47 Farben; Höhe 26–27; Differenz zu Frame 1: Laufanimation; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+ko_ds_waffenhaendlerin_walk.png: 64x128; 17 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_dsa_apothekerin_walk.png: 64x128; 18 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_dsg_heizer_walk.png: 64x128; 16 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_dsg_naeherin_walk.png: 64x128; 17 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_haus_maklerin_walk.png: 64x128; 19 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_nebel_kraemerin_walk.png: 64x128; 16 Farben; Höhe 29–30; Differenz zu Frame 1: Laufanimation; OK
+ko_wx_schneiderin_walk.png: 64x128; 12 Farben; Höhe 24–25; Differenz zu Frame 1: Laufanimation; OK (Vorgabe Pixelgleichheit/Originalpalette hat Vorrang)
+nebel_kraemerin_extra.png: 64x32; 18 Farben; Höhe 30–30; Differenz zu Frame 1: [39, 43, 31]; OK
+
+Lokale Prüfung: 24/24 Dateien ohne technische Abweichung.
+Der Originalbefehl python3 tools/codex/pruefen.py KO ist ohne echten Repo-Checkout nicht gegen main gelaufen.
+Stil/Lesbarkeit sind visuell abzunehmen, keine automatische Freigabe.
+
+--- Originales Repository-Prüfskript im lokalen Git-Teilbaum ---
+Befehl: python3 tools/codex/pruefen.py KO
+Basis: synthetischer Teilbaum, da alle Zielpfade auf main als neu bestätigt sind. Kein vollständiger Checkout. Die angeforderte Vergleichstafel ersetzt die generische 2x-Tafel des Skripts.
+
+Prüfung KO gegen origin/main
+
+public/sprites/characters/ds_kleiderhaendlerin_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/ds_waffenhaendlerin_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/dsa_apothekerin_extra.png  [neu]  64x32, 19 Farben
+public/sprites/characters/dsg_heizer_extra.png  [neu]  64x32, 16 Farben
+public/sprites/characters/dsg_naeherin_extra.png  [neu]  64x32, 19 Farben
+public/sprites/characters/haus_maklerin_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/k3e_bahnbettler_extra.png  [neu]  64x32, 56 Farben
+public/sprites/characters/k3e_kalkjunge_extra.png  [neu]  64x32, 56 Farben
+public/sprites/characters/k3e_schichtwitwe_extra.png  [neu]  64x32, 51 Farben
+public/sprites/characters/k3e_signalkind_extra.png  [neu]  64x32, 47 Farben
+public/sprites/characters/k3e_steinmetzgeselle_extra.png  [neu]  64x32, 51 Farben
+public/sprites/characters/k3e_teesaalgast_extra.png  [neu]  64x32, 59 Farben
+public/sprites/characters/k3e_wagenputzer_extra.png  [neu]  64x32, 57 Farben
+public/sprites/characters/k3e_zeitungsfrau_extra.png  [neu]  64x32, 54 Farben
+public/sprites/characters/ko_ds_kleiderhaendlerin_walk.png  [neu]  64x128, 17 Farben
+public/sprites/characters/ko_ds_kraeuterfrau_walk.png  [neu]  64x128, 47 Farben
+public/sprites/characters/ko_ds_waffenhaendlerin_walk.png  [neu]  64x128, 17 Farben
+public/sprites/characters/ko_dsa_apothekerin_walk.png  [neu]  64x128, 18 Farben
+public/sprites/characters/ko_dsg_heizer_walk.png  [neu]  64x128, 16 Farben
+public/sprites/characters/ko_dsg_naeherin_walk.png  [neu]  64x128, 17 Farben
+public/sprites/characters/ko_haus_maklerin_walk.png  [neu]  64x128, 19 Farben
+public/sprites/characters/ko_nebel_kraemerin_walk.png  [neu]  64x128, 16 Farben
+public/sprites/characters/ko_wx_schneiderin_walk.png  [neu]  64x128, 12 Farben
+public/sprites/characters/nebel_kraemerin_extra.png  [neu]  64x32, 18 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

@@ -1,0 +1,1 @@
+export default { id: 'KO', auftrag: 'Laufblätter und Streifen nach Seb-Ablehnung', extras: ['ds_waffenhaendlerin', 'ds_kleiderhaendlerin', 'dsg_heizer', 'dsg_naeherin', 'dsa_apothekerin', 'haus_maklerin', 'nebel_kraemerin', 'k3e_schichtwitwe', 'k3e_zeitungsfrau', 'k3e_steinmetzgeselle', 'k3e_teesaalgast', 'k3e_signalkind', 'k3e_wagenputzer', 'k3e_kalkjunge', 'k3e_bahnbettler'] };
