@@ -121,14 +121,17 @@ export function kontoAct(ui, a, btn, el, re, armed) {
     if (!m.includes('@')) { re({ notice: 'Bitte gib deine E-Mail-Adresse ein.', focus: a }); return true; }
     if (pw().length < 6) { re({ notice: 'Das Passwort braucht mindestens 6 Zeichen.', focus: a }); return true; }
     busy('Einen Moment …');
-    if (a === 'kanmelden') run(cl.signIn(m, pw()).then(() => cl.sync()).then((res) => { abgleichKlang(ui, res); return 'Angemeldet. Spielstände abgeglichen.'; }), '', 'ksync');
+    if (a === 'kanmelden') run(cl.signIn(m, pw()).then(() => cl.sync()).then((res) => { abgleichKlang(ui, res); return res?.some?.((r) => r.vorrang) ? cl.summary(res) : 'Angemeldet. Spielstände abgeglichen.'; }), '', 'ksync');
     else run(cl.signUp(m, pw()).then((r) => (r.needsConfirm ? 'Fast geschafft: Wir haben dir eine Mail geschickt. Klicke auf den Link darin und melde dich danach hier an.' : 'Konto erstellt und angemeldet.')), '', 'kanmelden');
   } else if (a === 'kvergessen') {
     const m = mail();
     ui.kontoMail = m;
     if (!m.includes('@')) { re({ notice: 'Gib oben deine E-Mail-Adresse ein, dann schicken wir dir einen Link.', focus: a }); return true; }
     busy('Einen Moment …');
-    run(cl.resetPassword(m), 'Wir haben dir eine Mail mit einem Link geschickt. Darüber setzt du ein neues Passwort.', 'kanmelden');
+    // Steam-Fassung: der Mail-Link öffnet die Browserfassung, dort das neue Passwort setzen (Cloud.redirectUrl)
+    run(cl.resetPassword(m), globalThis.nebelDesktop
+      ? 'Wir haben dir eine Mail mit einem Link geschickt. Er öffnet das Spiel im Browser: Setz dort dein neues Passwort und melde dich danach hier an.'
+      : 'Wir haben dir eine Mail mit einem Link geschickt. Darüber setzt du ein neues Passwort.', 'kanmelden');
   } else if (a === 'kpwsave') {
     if (pw().length < 6) { re({ notice: 'Das Passwort braucht mindestens 6 Zeichen.', focus: a }); return true; }
     busy('Einen Moment …');

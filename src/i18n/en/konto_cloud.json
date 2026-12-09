@@ -53,5 +53,7 @@
  "Diesem Konto zuordnen": "Assign to this account",
  "Diese Welt gehört dir: ab jetzt mit deinem Konto abgleichen": "This world is yours: sync it with your account from now on",
  "Ein Platz enthält die Welt eines anderen Kontos und wurde nicht abgeglichen.": "A slot holds another account's world and was not synced.",
- "Platz {0} gehört jetzt zu diesem Konto und ist abgeglichen.": "Slot {0} now belongs to this account and is synced."
+ "Platz {0} gehört jetzt zu diesem Konto und ist abgeglichen.": "Slot {0} now belongs to this account and is synced.",
+ "Wir haben dir eine Mail mit einem Link geschickt. Er öffnet das Spiel im Browser: Setz dort dein neues Passwort und melde dich danach hier an.": "We've sent you an email with a link. It opens the game in your browser: set your new password there, then sign in here.",
+ "Abgeglichen: {0} hochgeladen, {1} heruntergeladen. Deine Welt aus dem Konto ist jetzt hier, der bisherige Stand dieses Geräts liegt unter Spielstände → Sicherungen.": "Synced: {0} uploaded, {1} downloaded. Your world from your account is now here; this device's previous save is under Saves → Backups."
 }

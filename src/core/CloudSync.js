@@ -42,6 +42,10 @@ export function planAll(slots, locals, rows, opts) {
  * Abgleich ausführen. io: { local(n), localRaw(n), writeLocal(n, stand), backupLocal(n, raw), download(n), upload(n, stand) }.
  * Ohne getrenntes backupLocal sichert writeLocal den bisherigen Stand beim Ersetzen. Optional: allowed(n, local) → false
  * lässt den Platz aus (Ergebnis act 'fremd'), done(n, act) meldet einen abgeglichenen Platz.
+ * Optional erstVerknuepft(n, local) → true: Dieses Gerät gleicht zum ersten Mal mit einem Konto ab und der lokale Stand
+ * war noch nie mit einem Konto verknüpft (neue Steam-Fassung, neuer Browser). Liegt dann auch in der Cloud ein Stand,
+ * gewinnt die Cloud unabhängig von der Uhrzeit (Ergebnis vorrang: true); der lokale Stand wird zur lokalen Sicherung.
+ * Sonst würde ein eben begonnenes neues Spiel die mitgebrachte Welt nur in die Cloud-Sicherung schieben.
  * Gibt eine Liste { n, act, ok } zurück. Fehler einzelner Plätze brechen den Rest nicht ab.
  */
 export async function runSync(slots, rows, io, opts) {
@@ -51,7 +55,10 @@ export async function runSync(slots, rows, io, opts) {
     const local = io.local(n);
     // Platz mit lokaler Welt eines anderen Kontos (gemeinsamer Browser): nicht anfassen (core/SlotKonto.js).
     if (io.allowed && !io.allowed(n, local)) { out.push({ n, act: 'fremd', ok: true }); continue; }
-    const act = planSlot(local, bySlot.get(n), opts);
+    const row = bySlot.get(n);
+    let act = planSlot(local, row, opts);
+    const vorrang = act === 'upload' && !!row && !!local && !!io.erstVerknuepft?.(n, local);
+    if (vorrang) act = (row.save_rev ?? 0) > (opts?.rev ?? 0) ? 'newer-version' : 'download';
     if (act === 'none' || act === 'newer-version') { if (act === 'none' && local) io.done?.(n, act); out.push({ n, act, ok: true }); continue; }
     try {
       if (io.active && !io.active()) throw new Error('Abgleich beendet');
@@ -61,13 +68,13 @@ export async function runSync(slots, rows, io, opts) {
         const stand = await io.download(n);
         if (!stand) throw new Error('leer');
         if ((stand.rev ?? 0) > (opts?.rev ?? 0)) { out.push({ n, act: 'newer-version', ok: true }); continue; }
-        const older = local && Number.isFinite(stand.savedAt) && stand.savedAt - localTime(local) < 1000;
+        const older = !vorrang && local && Number.isFinite(stand.savedAt) && stand.savedAt - localTime(local) < 1000;
         if (older || (io.active && !io.active()) || io.localRaw(n) !== before) throw new Error('Abgleich überholt');
         if (before && local && io.backupLocal?.(n, before) === false) throw new Error('Speicher');
         if (!io.writeLocal(n, stand)) throw new Error('Speicher');
       }
       io.done?.(n, act);
-      out.push({ n, act, ok: true });
+      out.push(vorrang ? { n, act, ok: true, vorrang } : { n, act, ok: true });
     } catch (e) {
       out.push({ n, act, ok: false, error: String(e?.message ?? e) });
     }
