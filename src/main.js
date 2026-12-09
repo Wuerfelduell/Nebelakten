@@ -501,7 +501,9 @@ const cloud = (() => {
           const before = await Cloud.listSaves();
           const allowed = (n, local) => slotKonto.status(n, account, !!local) === 'eigen';
           const done = (n) => { if (Cloud.currentUser()?.id === account) slotKonto.assign(n, account); };
-          const res = await runSync(SLOTS, before, { ...io, active, allowed, done }, { rev: SAVE_REV });
+          // Erstes Konto auf diesem Gerät (z. B. frische Steam-Fassung): mitgebrachte Cloud-Welt geht vor (CloudSync.runSync)
+          const erstVerknuepft = (n) => !slotKonto.owner(n) && !slotKonto.last();
+          const res = await runSync(SLOTS, before, { ...io, active, allowed, done, erstVerknuepft }, { rev: SAVE_REV });
           if (Cloud.currentUser()?.id === account) slotKonto.markDevice(account);
           rows = await Cloud.listSaves();
           return res;
@@ -517,7 +519,10 @@ const cloud = (() => {
       if (bad) return 'Ein Teil des Abgleichs hat nicht geklappt. Versuche es gleich nochmal.';
       if (fremd) return 'Ein Platz enthält die Welt eines anderen Kontos und wurde nicht abgeglichen.';
       if (!up && !down) return 'Alles abgeglichen.';
-      return `Abgeglichen: ${up} hochgeladen, ${down} heruntergeladen.`;
+      const text = `Abgeglichen: ${up} hochgeladen, ${down} heruntergeladen.`;
+      return res.some((r) => r.ok && r.vorrang)
+        ? `${text} Deine Welt aus dem Konto ist jetzt hier, der bisherige Stand dieses Geräts liegt unter Spielstände → Sicherungen.`
+        : text;
     },
     /** Aktiven Platz hochladen, wenn er seit dem letzten Hochladen neu geschrieben wurde. */
     async uploadActive() {

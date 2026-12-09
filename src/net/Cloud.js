@@ -93,7 +93,13 @@ export function authErrorText(err) {
   return 'Das hat nicht geklappt. Versuche es später nochmal.';
 }
 
-export const redirectUrl = (ort = globalThis.location) => ort ? ort.origin + ort.pathname : undefined;
+/** Öffentliche Browserfassung: Mail-Links der Steam-Fassung führen hierher (app://nebelakten öffnet kein Browser). */
+export const WEB_URL = 'https://wuerfelduell.github.io/Nebelakten/';
+/** Rücksprung aus Bestätigungs-/Passwort-Mails: die eigene Seite, in der Desktop-Fassung die Browserfassung. */
+export const redirectUrl = (ort = globalThis.location, desktop = !!globalThis.nebelDesktop) => {
+  if (desktop || (ort && !/^https?:$/.test(ort.protocol))) return WEB_URL;
+  return ort ? ort.origin + ort.pathname : undefined;
+};
 
 export async function signIn(email, password) {
   const sb = await client();

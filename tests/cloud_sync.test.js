@@ -80,3 +80,35 @@ test('EN-Wörterbuch hat alle Konto-Texte', () => {
   const en = JSON.parse(readFileSync(new URL('../src/i18n/en/konto_cloud.json', import.meta.url)));
   for (const k of ['Konto & Cloud', 'Anmelden', 'Konto erstellen', 'Jetzt abgleichen', 'Abmelden', 'E-Mail oder Passwort stimmt nicht.']) assert.ok(en[k], k);
 });
+
+test('Erstes Konto auf neuem Gerät: mitgebrachte Cloud-Welt geht vor einem eben begonnenen Spiel, lokaler Stand wird Sicherung', async () => {
+  const saves = createSaves(memStorage(), { rev: 1 });
+  saves.write(1, st(9000, { map: 'neues_spiel_exe' }), { keepTime: true });
+  saves.write(2, st(9000, { map: 'nur_hier' }), { keepTime: true });
+  const cloud = { 1: st(5000, { map: 'browser_welt' }) };
+  const uploads = [];
+  const io = (erst) => ({
+    local: (n) => saves.valid(n), localRaw: (n) => saves.raw(n),
+    writeLocal: (n, s) => saves.replace(n, s, { keepTime: true }),
+    download: async (n) => cloud[n], upload: async (n, s) => { uploads.push([n, s.map]); },
+    erstVerknuepft: () => erst,
+  });
+  const res = await runSync([1, 2], [row(1, 5000)], io(true), { rev: 1 });
+  assert.deepEqual(res.map((r) => [r.n, r.act, r.ok, !!r.vorrang]), [[1, 'download', true, true], [2, 'upload', true, false]]);
+  assert.equal(saves.valid(1).map, 'browser_welt');
+  assert.equal(saves.backup(1).map, 'neues_spiel_exe');
+  assert.deepEqual(uploads, [[2, 'nur_hier']]);
+  // Schon verknüpft: normale Regel, der neuere lokale Stand lädt hoch
+  saves.write(1, st(9000, { map: 'weitergespielt' }), { keepTime: true });
+  uploads.length = 0;
+  const res2 = await runSync([1], [row(1, 5000)], io(false), { rev: 1 });
+  assert.deepEqual(res2.map((r) => [r.act, !!r.vorrang]), [['upload', false]]);
+  assert.deepEqual(uploads, [[1, 'weitergespielt']]);
+});
+
+test('Mail-Rücksprung: Steam-Fassung (app://) führt auf die Browserfassung', async () => {
+  const { redirectUrl, WEB_URL } = await import('../src/net/Cloud.js');
+  assert.equal(redirectUrl({ protocol: 'app:', origin: 'app://nebelakten', pathname: '/index.html' }, false), WEB_URL);
+  assert.equal(redirectUrl({ protocol: 'https:', origin: 'https://wuerfelduell.github.io', pathname: '/Nebelakten/' }, true), WEB_URL);
+  assert.equal(redirectUrl({ protocol: 'https:', origin: 'https://wuerfelduell.github.io', pathname: '/Nebelakten/' }, false), 'https://wuerfelduell.github.io/Nebelakten/');
+});
