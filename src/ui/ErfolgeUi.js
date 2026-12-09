@@ -76,6 +76,9 @@ export function erfolgBanner(ui, def) {
   const zeige = () => {
     const d = queue[0];
     if (!d) return;
+    // Codex KD-V2 (09.12.): nicht über ein offenes Fenster (Epilog, Kapitelbuch, Dialog) legen, sondern warten, bis es zu ist (außer im Kampf)
+    const layer = root.querySelector('.layer');
+    if (layer?.childElementCount && !root.classList.contains('in-combat')) { setTimeout(zeige, 600); return; }
     const el = document.createElement('div');
     el.className = 'erfbanner';
     el.innerHTML = `${erfIcon(d.index, true, n, 1 / 4, 'erfbannerico')}<div><small>Erfolg freigeschaltet</small><b>${esc(d.name)}</b></div>`;
