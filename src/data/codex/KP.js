@@ -1,1 +1,1 @@
-export default { id: 'KP', auftrag: 'Handlungs-Streifen Varrowmouth nach Seb-Ablehnung', extras: ['vmn_kantinenwirt', 'vmn_zeuge_kettlegate', 'vme_zoellnerin', 'vme_schauermann', 'vme_netzflickerin', 'vmn_fischerin', 'nba_zollbuch_geber', 'nba_ladung_geber', 'nba_netz_geber', 'nba_lampenoel_geber'] };
+export default { id: 'KP', auftrag: 'Handlungs-Streifen Varrowmouth nach Seb-Ablehnung', extras: ['vmn_kantinenwirt', 'vmn_zeuge_kettlegate', 'vmn_fischerin', 'nba_lampenoel_geber'] };
