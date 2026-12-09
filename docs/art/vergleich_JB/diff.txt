@@ -1,0 +1,8 @@
+ALT: origin/main (a1528364960d5ef7e847c2e4f5eb8357691aadad)
+NEU: vier PNGs im Arbeitsbaum
+Ein Pixel zählt einmal, wenn mindestens ein RGB-Kanal abweicht.
+
+k3_feierabend.png     129447 / 129600  99.8819 %  OK
+k3_stilllegung.png    129455 / 129600  99.8881 %  OK
+k3_gegenstimme.png    129240 / 129600  99.7222 %  OK
+k3_vollzaehlig.png    129595 / 129600  99.9961 %  OK

@@ -1,0 +1,12 @@
+Silas Penn · Vergleich gegen origin/main (b3bf9048bd46b3af8435988965e6137ed4317f23)
+Blatt: 288 × 240 px, Zellen: 48 × 48 px
+Deckende Farben: 21, Alphawerte: [0, 255]
+Geänderte Pixel / in ALT oder NEU sichtbare Pixel: 16057 / 17398 = 92,29 %
+
+Idle: 4 Frames, Höhen [43, 42, 42, 43] px, Unterkante [46, 46, 46, 46]
+Prägehammerschlag: 6 Frames, Höhen [43, 44, 46, 40, 40, 42] px, Unterkante [46, 46, 46, 46, 46, 46]
+Münzwurf: 6 Frames, Höhen [43, 42, 41, 41, 40, 43] px, Unterkante [46, 46, 46, 46, 46, 46]
+Getroffen: 3 Frames, Höhen [41, 40, 41] px, Unterkante [46, 46, 46]
+Besiegt: 6 Frames, Höhen [41, 38, 36, 34, 32, 30] px, Unterkante [46, 46, 46, 46, 46, 46]
+
+Ergebnis: OK
