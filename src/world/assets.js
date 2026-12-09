@@ -4018,3 +4018,10 @@ export function codexEintragen(eintraege) {
 }
 const CODEX_MODULE = import.meta.env ? import.meta.glob('../data/codex/*.js', { eager: true }) : {};
 codexEintragen(Object.keys(CODEX_MODULE).sort().map((k) => CODEX_MODULE[k].default).filter(Boolean));
+
+// --- Codex KO Teil B (Seb 09.12.): Kräuterfrau und Schneiderin laufen mit neuem Blatt passend zu ihrem Handlungs-Streifen (ersetzt fig_) ---
+export const KO_LAUFBLAETTER = ['ds_kraeuterfrau', 'wx_schneiderin'];
+for (const id of KO_LAUFBLAETTER) {
+  SHEETS['ko_' + id] = 'characters/ko_' + id + '_walk.png';
+  CHARACTER_SHEETS['npc_' + id] = 'ko_' + id;
+}

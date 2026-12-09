@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadContent } from './helpers.js';
-import { CHARACTER_SHEETS, SHEETS, FIGUREN_EIGEN2 } from '../src/world/assets.js';
+import { CHARACTER_SHEETS, SHEETS, FIGUREN_EIGEN2, KO_LAUFBLAETTER } from '../src/world/assets.js';
 
 const content = loadContent();
 const man = JSON.parse(readFileSync(new URL('../public/sprites/manifest-figuren-eigen2.json', import.meta.url), 'utf8'));
@@ -15,7 +15,8 @@ test('Figuren Runde 2: zehn Blätter 64x128, registriert, Datei vorhanden, Hash 
   assert.deepEqual(man.assets.map((a) => a.npc).sort(), [...FIGUREN_EIGEN2].sort());
   for (const a of man.assets) {
     assert.deepEqual([a.width, a.height, a.frameWidth, a.frameHeight], [64, 128, 16, 32], a.npc);
-    assert.equal(datei(a.npc), a.file);
+    // Codex KO (Seb 09.12.): einzelne Figuren laufen inzwischen mit neuem ko_-Blatt
+    assert.equal(datei(a.npc), KO_LAUFBLAETTER.includes(a.npc) ? `characters/ko_${a.npc}_walk.png` : a.file);
     const url = new URL('../public/sprites/' + a.file, import.meta.url);
     assert.ok(existsSync(url), a.file);
     assert.equal(createHash('sha256').update(readFileSync(url)).digest('hex'), a.sha256, a.file);
