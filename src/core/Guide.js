@@ -330,6 +330,10 @@ export function questTarget(state, questId) {
   if (best) {
     // Blockiert die Figur, weil Wissen fehlt (z. B. „zweite Quelle“)? Dann zeigt der Wegweiser auf die fehlende Quelle.
     const blockers = sourceBlockers(state, best);
+    // Fragenkette bei derselben Figur (Jasper Reed: erst „Miss Wren sagt …“, dann „Kanal“, dann „Wohin“): Die fehlenden
+    // Bausteine gibt sie selbst her, also schlicht zu ihr, ohne „braucht erst: … 1 von 2 Quellen“ (Hoa-Playtest 09.12.)
+    const fromBest = (id) => (idx.clue[id] ?? []).some((x) => x.map === best.map && x.id === best.id);
+    if (blockers.length && blockers.every((b) => !b.notebook && b.clues.length && b.clues.some(fromBest))) return finish(best);
     if (blockers.length) {
       // Geht es auch jetzt schon, nur mit schlechterem Ausgang? Dann sagt der Wegweiser das dazu.
       const easier = sorted.some((s) => s !== best && (honorOf(s) ?? 0) > 0 && !sourceBlockers(state, s).length);

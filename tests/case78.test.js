@@ -219,7 +219,8 @@ test('Fall 8 (Playtest Hoa): Kellertür steht ab den Fäden verriegelt da, und d
   assert.match(tuer.lock.footer, /Marlowe/);
   // Ohne Miss Wrens Grund zeigt der Wegweiser nicht stumm auf Marlowe, sondern auf den fehlenden Schritt
   const t = questTarget(s, 'case_08');
-  assert.match(t.step, /Miss Wrens Grund/);
+  // Seit 09.12. kommt der Kohlenschacht (optional, ebenfalls im Kontor) vor dem Grund, damit man nur einmal ins Kontor muss
+  assert.match(t.step, /Miss Wrens Grund|Optional: Hängen/);
   assert.ok(t.notebook || ['kontor_thorne', 'altmarkt'].includes(t.map), `Ziel zeigt auf Grund-Quellen, nicht ${t.map}`);
   // Mit Grund (Pfändung zweifach belegt + Tee) geht es über Marlowe hinunter
   use(s, 'kontor_thorne', 'letter');
@@ -236,4 +237,84 @@ test('Fall 8: Optionaler Verbindungsschritt fällt weg, wenn Fall 7 schon geschl
   s.quests.case_07 = 'done';
   const step = s.content.quests.case_08.steps.find((x) => /^Optional/.test(x.text));
   assert.ok(s.meets(step.skip_if));
+});
+
+test('Fall 8 (Hoa 09.12.): Wer nur dem Wegweiser folgt, kommt ohne Sackgasse und ohne Hin-und-her zum besten Ende', () => {
+  const s = afterCase6();
+  briefBoth(s);
+  const orte = [];
+  const ziel = () => { const t = questTarget(s, 'case_08'); if (t?.map && orte.at(-1) !== t.map) orte.push(t.map); return t; };
+  // 1. Waisenhaus: ein Besuch reicht für alles, was dort liegt
+  assert.equal(ziel().map, 'waisenhaus');
+  talk(s, 'molly', ['träumst']);
+  talk(s, 'molly', ['Abendtee']);
+  for (const id of ['tea', 'gowns', 'benjibed']) { assert.equal(ziel().map, 'waisenhaus'); use(s, 'waisenhaus', id); }
+  assert.equal(ziel().id, 'threads', 'die verborgenen Fäden gehören zum selben Besuch');
+  use(s, 'waisenhaus', 'threads');
+  assert.ok(ziel().notebook);
+  s.combine('sleep_tea', 'sleepwalk');
+  // 2. Jasper Reed direkt vor der Tür, ohne verwirrendes „braucht erst“
+  let t = ziel();
+  assert.equal(t.id, 'rattenfaenger');
+  assert.equal(t.because, undefined);
+  talk(s, 'rattenfaenger', ['Miss Wren']);
+  talk(s, 'rattenfaenger', ['Kanal']);
+  talk(s, 'rattenfaenger', ['Wohin']);
+  s.combine('dream_thread', 'sleepwalk');
+  // 3. Kontor: Schacht und Pult in einem Besuch, dann Clara draußen am Altmarkt
+  t = ziel();
+  assert.equal(t.map, 'kontor_thorne');
+  use(s, 'kontor_thorne', 'chute');
+  s.combine('coal_prints', 'benji_missing');
+  assert.equal(ziel().map, 'kontor_thorne');
+  use(s, 'kontor_thorne', 'letter');
+  assert.ok(ziel().notebook);
+  s.combine('foreclosure', 'sleep_tea');
+  assert.equal(ziel().id, 'sufragette', 'zweite Quelle für die Räumung: Clara gleich draußen');
+  talk(s, 'sufragette', ['protestiert']);
+  // 4. Marlowe erst, wenn sie wirklich hinunterschickt (früher zeigte der Pfeil schon vorher auf sie und ihr Tee-Ende)
+  assert.ok(s.isCertain('d8_thread') && s.isCertain('link_motive'));
+  assert.equal(ziel().id, 'marlowe');
+  talk(s, 'marlowe', ['St. Brigid', 'Traumfäden']);
+  // 5. Keller: Fäden, Miss Wren, Webstuhl
+  assert.equal(ziel().id, 'threads');
+  fight(s, 'traumfaden', BOSS);
+  assert.equal(ziel().id, 'wren');
+  fight(s, 'miss_wren', BOSS);
+  assert.equal(ziel().id, 'loom');
+  talk(s, 'webstuhl8', ['Namen']);
+  assert.equal(s.endings.case_08, 'c8_perfect');
+  assert.deepEqual(orte, ['waisenhaus', 'ashgrove', 'kontor_thorne', 'altmarkt', 'revier', 'traumkeller']);
+});
+
+test('Fall 8: Solange die Fäden nur eine Quelle haben, zeigt der Wegweiser nicht auf Marlowe', () => {
+  const s = afterCase6();
+  briefBoth(s);
+  case7(s);
+  talk(s, 'molly', ['träumst']);
+  talk(s, 'molly', ['Abendtee']);
+  for (const id of ['tea', 'gowns', 'benjibed', 'threads']) use(s, 'waisenhaus', id);
+  s.combine('sleep_tea', 'sleepwalk');
+  s.combine('dream_thread', 'sleepwalk');
+  s.combine('foreclosure', 'sleep_tea');
+  assert.ok(!s.isCertain('d8_thread'));
+  assert.equal(questTarget(s, 'case_08').id, 'rattenfaenger');
+});
+
+test('Licht für einen Schuldner: Wegweiser folgt Edmund ins Revier und schickt fürs Verknüpfen ins Notizbuch', () => {
+  for (const haft of [false, true]) {
+    const s = new GameState(content);
+    ['case_07_closed', 'case_08_closed', 'wren_arrested', 'case_78_showdown'].forEach((f) => s.flags.add(f));
+    if (haft) s.flags.add('edmund_arrested');
+    Object.assign(s.quests, { case_07: 'done', case_08: 'done', kg_kodizill: 'active' });
+    s.flags.add('kg_kodizill_original_gelesen'); s.addClue('kg_kodizill_fonds');
+    s.flags.add('kg_kodizill_kopie_gelesen'); s.addClue('kg_kodizill_zweck');
+    assert.equal(questTarget(s, 'kg_kodizill').id, 'kg_wren_besuch');
+    s.flags.add('kg_wren_befragt'); s.addClue('kg_wren_fonds');
+    assert.ok(questTarget(s, 'kg_kodizill').notebook, 'Verknüpfen zeigt ins Notizbuch, nicht zurück ins Kontor');
+    const d = content.deductions.find((x) => x.id === 'kg_kodizill_schluss');
+    s.combine(...d.pairs[0]);
+    const t = questTarget(s, 'kg_kodizill');
+    assert.equal(t.map, haft ? 'revier' : 'kontor_thorne', `Edmund ${haft ? 'sitzt im Revier' : 'ist im Kontor'}`);
+  }
 });

@@ -1184,12 +1184,15 @@
     "summary": "Nan Kettle sagt, die Kinder aus dem Waisenhaus St. Brigid in Ashgrove wandeln nachts im Schlaf. Ein Junge namens Benji ist verschwunden.",
     "steps": [
       {
-        "text": "Besuche das Waisenhaus St. Brigid in Ashgrove",
+        "text": "Sieh dich im Waisenhaus St. Brigid in Ashgrove um: Molly, Teedose, Wäschekorb, Benjis Bett und mit der Geistsicht die Fäden über den Betten",
         "done": {
-          "requires_any_clues": [
+          "requires_clues": [
             "molly_walk",
+            "molly_tea",
             "tea_tin",
-            "benji_bed"
+            "muddy_gowns",
+            "benji_bed",
+            "thread_vision"
           ]
         }
       },
@@ -1202,18 +1205,18 @@
         }
       },
       {
-        "text": "Finde heraus, wohin die Kinder gehen und wer sie führt",
+        "text": "Frag den Rattenfänger Jasper Reed vor dem Waisenhaus, wohin die Kinder gehen",
         "done": {
-          "requires_conclusions": [
-            "d8_thread"
+          "requires_clues": [
+            "piper_thread"
           ]
         }
       },
       {
-        "text": "Finde Miss Wrens Grund: Was hat St. Brigid mit Thorne zu tun?",
+        "text": "Finde heraus, wohin die Kinder gehen und wer sie führt",
         "done": {
-          "requires_certain": [
-            "link_motive"
+          "requires_conclusions": [
+            "d8_thread"
           ]
         }
       },
@@ -1231,11 +1234,41 @@
         }
       },
       {
+        "text": "Finde Miss Wrens Grund: Was hat St. Brigid mit Thorne zu tun?",
+        "done": {
+          "requires_certain": [
+            "link_motive"
+          ]
+        }
+      },
+      {
         "text": "Berichte Marlowe, was in St. Brigid geschieht",
+        "done": {
+          "requires_flags": [
+            "case_78_showdown"
+          ]
+        }
+      },
+      {
+        "text": "Steig in den Keller von St. Brigid und stell Miss Wren",
+        "done": {
+          "requires_flags": [
+            "traumfaden_defeated",
+            "wren_beaten"
+          ]
+        }
+      },
+      {
+        "text": "Entscheide am Webstuhl, was aus den Fäden wird",
         "done": {
           "requires_flags": [
             "case_08_closed"
           ]
+        },
+        "target": {
+          "map": "traumkeller",
+          "id": "loom",
+          "label": "Der Webstuhl"
         }
       }
     ],
