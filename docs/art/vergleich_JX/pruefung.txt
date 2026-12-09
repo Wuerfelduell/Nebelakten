@@ -1,0 +1,52 @@
+Prüfung JX gegen origin/main
+
+public/sprites/characters/bhn_e_bote_extra.png  [neu]  64x32, 41 Farben
+public/sprites/characters/bhn_e_kapellmeister_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/bhn_e_kiosk_extra.png  [neu]  64x32, 32 Farben
+public/sprites/characters/bhn_e_koechin_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/bhn_e_lehrer_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/bhn_e_naeherin_extra.png  [neu]  64x32, 72 Farben
+public/sprites/characters/bhn_e_patientin_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/bhn_e_wart_extra.png  [neu]  64x32, 11 Farben
+public/sprites/characters/nba_glasscherben_geber_extra.png  [neu]  64x32, 52 Farben
+public/sprites/characters/nba_mangelfrau_geber_extra.png  [neu]  64x32, 58 Farben
+public/sprites/characters/nba_postkarten_geber_extra.png  [neu]  64x32, 47 Farben
+public/sprites/characters/s1b_echo_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/s1b_eisen_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/s1b_faden_extra.png  [neu]  64x32, 22 Farben
+public/sprites/characters/s1b_kessel_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/s1b_laterne_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/s1b_maske_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/s1b_schluessel_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/s1b_sq_moor_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/s1b_sq_uhr_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/s1b_sq_waage_extra.png  [neu]  64x32, 20 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
+
+Zusatzprüfung JX (Pillow, RGBA; Originalframe aus dem jeweiligen 64x128-Laufblatt):
+bhn_e_bote: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 29, 36, 2]; Fußlinie y=30. Brief aus der Tasche ziehen und prüfen.
+bhn_e_kiosk: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 37, 39, 4]; Fußlinie y=30. Münze über Kassenbuch prüfen.
+s1b_faden: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 39, 44, 4]; Fußlinie y=30. Manschette und Faden prüfen.
+bhn_e_naeherin: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 62, 67, 4]; Fußlinie y=31. Stoff flicken.
+s1b_kessel: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 25, 26, 4]; Fußlinie y=30. Tasse zum Mund heben.
+nba_postkarten_geber: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 32, 32, 4]; Fußlinie y=30. Postkarte vorzeigen.
+bhn_e_lehrer: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 19, 23, 4]; Fußlinie y=30. Brille zurechtrücken.
+bhn_e_kapellmeister: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 27, 31, 2]; Fußlinie y=30. Zwei Taktbewegungen mit Stab.
+s1b_laterne: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 16, 25, 0]; Fußlinie y=30. Ruß von der Schulter wischen.
+bhn_e_wart: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 19, 20, 2]; Fußlinie y=30. Blatt betrachten und wenden.
+s1b_sq_waage: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 14, 19, 3]; Fußlinie y=30. Handfläche ruhig wenden.
+nba_glasscherben_geber: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 27, 31, 2]; Fußlinie y=30. Glasscherbe betrachten.
+bhn_e_patientin: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 51, 41, 4]; Fußlinie y=30. Kassenbuch öffnen und prüfen.
+bhn_e_koechin: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 61, 63, 4]; Fußlinie y=30. Schüssel halten und rühren.
+s1b_echo: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 23, 25, 4]; Fußlinie y=30. Hand ans Ohr legen.
+s1b_eisen: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 50, 52, 4]; Fußlinie y=30. Handschuhmanschette festziehen.
+s1b_maske: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 22, 28, 1]; Fußlinie y=30. Maskenrand zurechtrücken.
+s1b_schluessel: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 35, 30, 4]; Fußlinie y=30. Schlüssel betrachten.
+s1b_sq_uhr: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 33, 32, 4]; Fußlinie y=30. Taschenuhr prüfen.
+nba_mangelfrau_geber: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 62, 52, 4]; Fußlinie y=30. Tuch falten.
+s1b_sq_moor: Bild 1 exakt; Fußpixel y=25–31 exakt; neue Farben 0; veränderte Pixel je Bild [0, 33, 38, 4]; Fußlinie y=30. Torf zwischen den Fingern reiben.
+
+Hinweise: 5 Originalframes enthalten über 32 Farben (bhn_e_bote, bhn_e_naeherin, nba_postkarten_geber, nba_glasscherben_geber, nba_mangelfrau_geber); keine neuen Farben. bhn_e_naeherin hat bereits in der Vorlage Fußlinie y=31; unverändert. Mehrere Vorlagen berühren den Zellrand; unverändert übernommene Randpixel.
+Das unveränderte Prüfen-Skript wurde in einem isolierten Git-Prüfverzeichnis mit den 21 neuen PNGs und JX.js ausgeführt; ein vollständiger Repository-Checkout bzw. npm test war lokal nicht verfügbar.
