@@ -1,0 +1,32 @@
+KQ – alternative PNG-Abnahme (nicht tools/codex/pruefen.py)
+Ausgangsstand: 185d5201bc7120f4ceadd50714466aa065fe0f43
+19 neue Karten mit Pillow gemessen, alle 20 Commit-PNGs unabhängig dekodiert.
+F_sparring.png = F_holt_training.png: gleicher Git-Blob af8293b8acec6f5d0ee49a00fb55cf21b1784cd6
+Fehlende Stilvorlagen (404): F_fs_boxer_2.png, F_dan_zahlmeister.png.
+Die exakte Holt-Kopie ist vom Neuzeichnungs-/Palettenlimit ausgenommen.
+
+Datei | Maße | sichtbare Farben | Alpha | Max. pixelgleich zu verfügbaren Stilvorlagen | Technisch
+public/sprites/ui/bestiary/F_holt_training.png | 96x128 | 21 (Original) | 255 | 0.27% (Kopie) | PASS
+public/sprites/ui/bestiary/F_kg_schlotgeist.png | 96x128 | 24 | 255 | 0.12% | PASS
+public/sprites/ui/bestiary/F_kg_kanalrettung.png | 96x128 | 25 | 255 | 0.24% | PASS
+public/sprites/ui/bestiary/F_kg_rattenschwarm.png | 96x128 | 26 | 255 | 0.13% | PASS
+public/sprites/ui/bestiary/F_wx_grauspaeher_fight.png | 96x128 | 19 | 255 | 1.22% | PASS
+public/sprites/ui/bestiary/F_k2a_tinte_kampf.png | 96x128 | 26 | 255 | 1.64% | PASS
+public/sprites/ui/bestiary/F_k2a_bittere_mittel_kampf.png | 96x128 | 20 | 255 | 1.14% | PASS
+public/sprites/ui/bestiary/F_k2a_hafenrecht_kampf.png | 96x128 | 27 | 255 | 1.16% | PASS
+public/sprites/ui/bestiary/F_k2a_letztes_bild_kampf.png | 96x128 | 23 | 255 | 0.82% | PASS
+public/sprites/ui/bestiary/F_k2a_letztes_bild_vane_kampf.png | 96x128 | 25 | 255 | 0.99% | PASS
+public/sprites/ui/bestiary/F_laternenbestie.png | 96x128 | 24 | 255 | 0.75% | PASS
+public/sprites/ui/bestiary/F_kokonspinne.png | 96x128 | 22 | 255 | 0.56% | PASS
+public/sprites/ui/bestiary/F_ph_namenlose_echo.png | 96x128 | 26 | 255 | 1.29% | PASS
+public/sprites/ui/bestiary/F_ph_buergermeister_echo.png | 96x128 | 26 | 255 | 1.18% | PASS
+public/sprites/ui/bestiary/F_ph_ertrunkener_1.png | 96x128 | 27 | 255 | 1.04% | PASS
+public/sprites/ui/bestiary/F_ph_ertrunkener_2.png | 96x128 | 26 | 255 | 1.03% | PASS
+public/sprites/ui/bestiary/F_ph_ertrunkener_3.png | 96x128 | 27 | 255 | 0.95% | PASS
+public/sprites/ui/bestiary/F_fs_boxer_1.png | 96x128 | 26 | 255 | 0.09% | PASS
+public/sprites/ui/bestiary/F_dan_zahlmeister_boss.png | 96x128 | 25 | 255 | 0.8% | PASS
+public/sprites/ui/bestiary/F_starling_stern.png | 96x128 | 27 | 255 | 1.32% | PASS
+
+Vergleich: 760x6654, 20 Zeilen, Original-Ruhepose 4x (Holt-Kopiervorlage 2x), neue Karte 2x, F_nachhall oben. PNG nach Kodierung vollständig pixelgeprüft.
+Nicht gelaufen: python3 tools/codex/pruefen.py KQ, npm test, node tools/codex/grafik_luecken.mjs (kein Checkout, DNS-Fehler).
+Visuelle Abnahme offen; keine Aussage über 0 fehlende Bestiar-Karten im Gesamtspiel.

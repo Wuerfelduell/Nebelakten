@@ -1,0 +1,153 @@
+{
+  "batch": "KQ",
+  "style_block": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Override for KQ: opaque parchment card, ring binding, ruled note lines, 96x128.",
+  "used_generation": {
+    "gen_id": "43810a76-ead7-49eb-8387-f8ebe8945e75",
+    "prompt": "A cohesive pixel-art bestiary ledger: a 5×4 grid of matching worn parchment cards, each with dark beveled borders, left-side binder rings, an empty lower label box, and decorative note lines only—no readable text—rendered in a muted gothic Victorian/industrial-fantasy palette with consistent shading and left-facing three-quarter poses. The cards depict, in order, smoky wraiths and industrial specters, rats in netting, patrolmen, a Victorian scientist, scholars and dockworkers, an elegant woman, painter, lantern-beast, spider, hooded revenant, drowned officials and laborers, a bellman, boxer, haunted clerk, aristocratic astronomer, and one completely blank parchment card."
+  },
+  "discarded_generations": [
+    "f992c8d9-75cd-4cdc-9de3-23968e50219c",
+    "f6959b5c-e3d8-432e-ad31-2fd034048b51"
+  ],
+  "postprocessing": "New motifs isolated from 240x240 pixel crop and downsampled by integer 3x nearest neighbor; native 96x128 parchment drawn independently, motifs mapped to battle palettes without dithering; specific corrections of costume, smoke, occult glints, and head. Lantern beast and cocoon spider independently redrawn at native size. Holt exact copy of original blob. No sprite from the combat sheet was pasted into a new card.",
+  "references": [
+    {
+      "name": "F_nachhall.png",
+      "sha": "4064392c1366ebbf654a06d576560a3f03bf1e62"
+    },
+    {
+      "name": "gr_za_brask.png",
+      "sha": "d1ffe50642bb8c58e1a7a45e8453f65bcf3e0994"
+    },
+    {
+      "name": "gr_za_kalkfresser.png",
+      "sha": "768c9625ae8296bcb8d21767034587e9767811ee"
+    }
+  ],
+  "missing_references": [
+    "F_fs_boxer_2.png",
+    "F_dan_zahlmeister.png"
+  ],
+  "outputs": [
+    {
+      "file": "public/sprites/ui/bestiary/F_holt_training.png",
+      "reference": "public/sprites/ui/bestiary/F_sparring.png",
+      "method": "exact copy",
+      "colors": 21
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_kg_schlotgeist.png",
+      "reference": "public/sprites/battle/enemy_spiegelschatten__kg_schlotgeist.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 24
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_kg_kanalrettung.png",
+      "reference": "public/sprites/battle/enemy_spiegelschatten__kg_kanalrettung.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 25
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_kg_rattenschwarm.png",
+      "reference": "public/sprites/battle/enemy_aktenfresser__kg_rattenschwarm.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 26
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_wx_grauspaeher_fight.png",
+      "reference": "public/sprites/battle/enemy_k3p_lampengutachter__wx_grauspaeher_fight.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 19
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_k2a_tinte_kampf.png",
+      "reference": "public/sprites/battle/enemy_k2a_senn.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 26
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_k2a_bittere_mittel_kampf.png",
+      "reference": "public/sprites/battle/enemy_k2a_veit.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 20
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_k2a_hafenrecht_kampf.png",
+      "reference": "public/sprites/battle/enemy_k2a_noll.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 27
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_k2a_letztes_bild_kampf.png",
+      "reference": "public/sprites/battle/enemy_gemalte_frau.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 23
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_k2a_letztes_bild_vane_kampf.png",
+      "reference": "public/sprites/battle/enemy_wxn_maler.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 25
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_laternenbestie.png",
+      "reference": "public/sprites/battle/enemy_laternenbestie.png",
+      "method": "native pixel redraw",
+      "colors": 24
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_kokonspinne.png",
+      "reference": "public/sprites/battle/enemy_fadenspinne__kokonspinne.png",
+      "method": "native pixel redraw",
+      "colors": 22
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_ph_namenlose_echo.png",
+      "reference": "public/sprites/battle/enemy_namenlose__ph_namenlose_echo.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 26
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_ph_buergermeister_echo.png",
+      "reference": "public/sprites/battle/enemy_buergermeister__ph_buergermeister_echo.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 26
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_ph_ertrunkener_1.png",
+      "reference": "public/sprites/battle/enemy_nebelfischer__ph_ertrunkener_1.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 27
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_ph_ertrunkener_2.png",
+      "reference": "public/sprites/battle/enemy_nebelfischer__ph_ertrunkener_2.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 26
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_ph_ertrunkener_3.png",
+      "reference": "public/sprites/battle/enemy_nebelfischer__ph_ertrunkener_3.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 27
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_fs_boxer_1.png",
+      "reference": "public/sprites/battle/enemy_holt__fs_boxer_1.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 26
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_dan_zahlmeister_boss.png",
+      "reference": "public/sprites/battle/enemy_nachhall.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 25
+    },
+    {
+      "file": "public/sprites/ui/bestiary/F_starling_stern.png",
+      "reference": "public/sprites/battle/starling2.png",
+      "method": "generated motif + native pixel correction",
+      "colors": 27
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "batch": "kq-bestiar-karten",
+  "base": "185d5201bc7120f4ceadd50714466aa065fe0f43",
+  "measurement": "19 neue PNGs lokal mit Pillow; alle 20 committed PNGs unabhängig aus GitHub-Bytes dekodiert und geprüft.",
+  "missing_style_references": [
+    "F_fs_boxer_2.png",
+    "F_dan_zahlmeister.png"
+  ],
+  "style_references": [
+    {
+      "name": "F_nachhall.png",
+      "sha": "4064392c1366ebbf654a06d576560a3f03bf1e62"
+    },
+    {
+      "name": "gr_za_brask.png",
+      "sha": "d1ffe50642bb8c58e1a7a45e8453f65bcf3e0994"
+    },
+    {
+      "name": "gr_za_kalkfresser.png",
+      "sha": "768c9625ae8296bcb8d21767034587e9767811ee"
+    }
+  ],
+  "cards": [
+    {
+      "id": "holt_training",
+      "file": "public/sprites/ui/bestiary/F_holt_training.png",
+      "width": 96,
+      "height": 128,
+      "colors": 21,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": null,
+      "exact_copy": true,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.24,
+        "gr_za_brask.png": 0.27,
+        "gr_za_kalkfresser.png": 0.27
+      },
+      "style_similarity_pass": null,
+      "source": "public/sprites/ui/bestiary/F_sparring.png",
+      "source_sha": "af8293b8acec6f5d0ee49a00fb55cf21b1784cd6",
+      "card_sha": "af8293b8acec6f5d0ee49a00fb55cf21b1784cd6",
+      "source_cell": [
+        96,
+        128
+      ]
+    },
+    {
+      "id": "kg_schlotgeist",
+      "file": "public/sprites/ui/bestiary/F_kg_schlotgeist.png",
+      "width": 96,
+      "height": 128,
+      "colors": 24,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.1,
+        "gr_za_brask.png": 0.12,
+        "gr_za_kalkfresser.png": 0.1
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_spiegelschatten__kg_schlotgeist.png",
+      "source_sha": "8a1c1e540712496b1b55c4aa10726df0dc3b738f",
+      "card_sha": "f3c00c768f6dd5173b59b4de7c053b2ac898309b",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "kg_kanalrettung",
+      "file": "public/sprites/ui/bestiary/F_kg_kanalrettung.png",
+      "width": 96,
+      "height": 128,
+      "colors": 25,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.2,
+        "gr_za_brask.png": 0.24,
+        "gr_za_kalkfresser.png": 0.22
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_spiegelschatten__kg_kanalrettung.png",
+      "source_sha": "aefab38b20caf26047edaeaa7a7de42c988bca96",
+      "card_sha": "d9421d13c59c4e6421b973bb3c2d320e1e70ea56",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "kg_rattenschwarm",
+      "file": "public/sprites/ui/bestiary/F_kg_rattenschwarm.png",
+      "width": 96,
+      "height": 128,
+      "colors": 26,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.1,
+        "gr_za_brask.png": 0.13,
+        "gr_za_kalkfresser.png": 0.09
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_aktenfresser__kg_rattenschwarm.png",
+      "source_sha": "8dc27d9c737a3163b7d77ed63e7cbc3ca997278b",
+      "card_sha": "264ede75db3fe247c5c29515f90e14d273493e76",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "wx_grauspaeher_fight",
+      "file": "public/sprites/ui/bestiary/F_wx_grauspaeher_fight.png",
+      "width": 96,
+      "height": 128,
+      "colors": 19,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 1.03,
+        "gr_za_brask.png": 1.22,
+        "gr_za_kalkfresser.png": 0.77
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_k3p_lampengutachter__wx_grauspaeher_fight.png",
+      "source_sha": "a6ac3f534ef102510e3f0767a2782c3508967cc1",
+      "card_sha": "1d26fabface3e49016e59ec934e2342dc8841004",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "k2a_tinte_kampf",
+      "file": "public/sprites/ui/bestiary/F_k2a_tinte_kampf.png",
+      "width": 96,
+      "height": 128,
+      "colors": 26,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.99,
+        "gr_za_brask.png": 1.64,
+        "gr_za_kalkfresser.png": 0.53
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_k2a_senn.png",
+      "source_sha": "8b91e0acdc3ef5e98551a9404a0ed27d9fa71dfa",
+      "card_sha": "0fce1fac39c27701a2889f441a1acf018379652f",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "k2a_bittere_mittel_kampf",
+      "file": "public/sprites/ui/bestiary/F_k2a_bittere_mittel_kampf.png",
+      "width": 96,
+      "height": 128,
+      "colors": 20,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 1.03,
+        "gr_za_brask.png": 1.14,
+        "gr_za_kalkfresser.png": 0.56
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_k2a_veit.png",
+      "source_sha": "c17808cbc40086c48f19fb5016e941ea57531d74",
+      "card_sha": "6c51a4d0b69ec6cbd5b4fe663d661fcce487edde",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "k2a_hafenrecht_kampf",
+      "file": "public/sprites/ui/bestiary/F_k2a_hafenrecht_kampf.png",
+      "width": 96,
+      "height": 128,
+      "colors": 27,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.84,
+        "gr_za_brask.png": 1.16,
+        "gr_za_kalkfresser.png": 0.41
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_k2a_noll.png",
+      "source_sha": "782c60235964578ae98b6604d978d6475d55374a",
+      "card_sha": "deb89449328ae225b465a505d76adbb9420023b1",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "k2a_letztes_bild_kampf",
+      "file": "public/sprites/ui/bestiary/F_k2a_letztes_bild_kampf.png",
+      "width": 96,
+      "height": 128,
+      "colors": 23,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.55,
+        "gr_za_brask.png": 0.82,
+        "gr_za_kalkfresser.png": 0.38
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_gemalte_frau.png",
+      "source_sha": "78bc4f228632bdb7cc86b1f797360e8de1a90669",
+      "card_sha": "0005471038614f513ad0d0aa6578400e82ee0805",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "k2a_letztes_bild_vane_kampf",
+      "file": "public/sprites/ui/bestiary/F_k2a_letztes_bild_vane_kampf.png",
+      "width": 96,
+      "height": 128,
+      "colors": 25,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.65,
+        "gr_za_brask.png": 0.99,
+        "gr_za_kalkfresser.png": 0.25
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_wxn_maler.png",
+      "source_sha": "4c8d01bf0bedcf8b471f3271598052bda675ae7d",
+      "card_sha": "6c42f26544b956db7e1b8def3683045acae37746",
+      "source_cell": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "laternenbestie",
+      "file": "public/sprites/ui/bestiary/F_laternenbestie.png",
+      "width": 96,
+      "height": 128,
+      "colors": 24,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.68,
+        "gr_za_brask.png": 0.75,
+        "gr_za_kalkfresser.png": 0.45
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_laternenbestie.png",
+      "source_sha": "05f684aad891730179a303ef450814162b51cc34",
+      "card_sha": "d7a3bf599fbb2387d41c85577136eda76a6f7c32",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "kokonspinne",
+      "file": "public/sprites/ui/bestiary/F_kokonspinne.png",
+      "width": 96,
+      "height": 128,
+      "colors": 22,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.44,
+        "gr_za_brask.png": 0.56,
+        "gr_za_kalkfresser.png": 0.37
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_fadenspinne__kokonspinne.png",
+      "source_sha": "8478a5e94566e22682512ad7f08bd4eb44cfef23",
+      "card_sha": "7ed21b09efc0b9d6419fe5c1fc89bd2792967c1f",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ph_namenlose_echo",
+      "file": "public/sprites/ui/bestiary/F_ph_namenlose_echo.png",
+      "width": 96,
+      "height": 128,
+      "colors": 26,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.95,
+        "gr_za_brask.png": 1.29,
+        "gr_za_kalkfresser.png": 0.5
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_namenlose__ph_namenlose_echo.png",
+      "source_sha": "56673a84419f9c6d88b58c95db6885fadac00fc1",
+      "card_sha": "3f6f79d14dd77d1887911624b494d80ad26bf7a4",
+      "source_cell": [
+        96,
+        96
+      ]
+    },
+    {
+      "id": "ph_buergermeister_echo",
+      "file": "public/sprites/ui/bestiary/F_ph_buergermeister_echo.png",
+      "width": 96,
+      "height": 128,
+      "colors": 26,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.72,
+        "gr_za_brask.png": 1.18,
+        "gr_za_kalkfresser.png": 0.39
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_buergermeister__ph_buergermeister_echo.png",
+      "source_sha": "7a9ff764fcc38c1315c2cb55773f0ba0b55b219f",
+      "card_sha": "dac72b845c08f3b27fb0d0b40dbe0d3efe5516b6",
+      "source_cell": [
+        96,
+        96
+      ]
+    },
+    {
+      "id": "ph_ertrunkener_1",
+      "file": "public/sprites/ui/bestiary/F_ph_ertrunkener_1.png",
+      "width": 96,
+      "height": 128,
+      "colors": 27,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.87,
+        "gr_za_brask.png": 1.04,
+        "gr_za_kalkfresser.png": 0.46
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_nebelfischer__ph_ertrunkener_1.png",
+      "source_sha": "999ecf9a13c2297e92fed1c34b96318f3a4919dc",
+      "card_sha": "5200d888e0fefef82a98bc8d0de3b51c272acea6",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ph_ertrunkener_2",
+      "file": "public/sprites/ui/bestiary/F_ph_ertrunkener_2.png",
+      "width": 96,
+      "height": 128,
+      "colors": 26,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.7,
+        "gr_za_brask.png": 1.03,
+        "gr_za_kalkfresser.png": 0.44
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_nebelfischer__ph_ertrunkener_2.png",
+      "source_sha": "275497f9712dfa357da171974e064c8a5db6a878",
+      "card_sha": "93d66ffa19333e1a1a15c1e337f58d6f9e999df4",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ph_ertrunkener_3",
+      "file": "public/sprites/ui/bestiary/F_ph_ertrunkener_3.png",
+      "width": 96,
+      "height": 128,
+      "colors": 27,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.81,
+        "gr_za_brask.png": 0.95,
+        "gr_za_kalkfresser.png": 0.55
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_nebelfischer__ph_ertrunkener_3.png",
+      "source_sha": "603078bc4c766618cfa8f732829667cc8b7b2a4c",
+      "card_sha": "a528e39adb0e7a045f565836b4a3804b9458fef8",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "fs_boxer_1",
+      "file": "public/sprites/ui/bestiary/F_fs_boxer_1.png",
+      "width": 96,
+      "height": 128,
+      "colors": 26,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.09,
+        "gr_za_brask.png": 0.09,
+        "gr_za_kalkfresser.png": 0.09
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_holt__fs_boxer_1.png",
+      "source_sha": "8a27b927fbe47715b9e92ffcf47303035e67a4c2",
+      "card_sha": "f2b1638c19dba4aff129c34c6d088c3c650daf58",
+      "source_cell": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "dan_zahlmeister_boss",
+      "file": "public/sprites/ui/bestiary/F_dan_zahlmeister_boss.png",
+      "width": 96,
+      "height": 128,
+      "colors": 25,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 0.72,
+        "gr_za_brask.png": 0.8,
+        "gr_za_kalkfresser.png": 0.38
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/enemy_nachhall.png",
+      "source_sha": "0200f10a46ef15f5cad1b2acd7e16bae5aaffc81",
+      "card_sha": "929f950871db80734c7d63bd59381452c6692e83",
+      "source_cell": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "starling_stern",
+      "file": "public/sprites/ui/bestiary/F_starling_stern.png",
+      "width": 96,
+      "height": 128,
+      "colors": 27,
+      "alpha": [
+        255
+      ],
+      "dimensions_pass": true,
+      "alpha_pass": true,
+      "palette_pass": true,
+      "exact_copy": null,
+      "style_similarity_percent": {
+        "F_nachhall.png": 1.09,
+        "gr_za_brask.png": 1.32,
+        "gr_za_kalkfresser.png": 0.47
+      },
+      "style_similarity_pass": true,
+      "source": "public/sprites/battle/starling2.png",
+      "source_sha": "47d62704e2d32cf2304ebd9047f0d21b7e5c6d7b",
+      "card_sha": "07ef67e3186ccd1ac48635db92f6522c8f2356b8",
+      "source_cell": [
+        128,
+        96
+      ]
+    }
+  ],
+  "technical_pass": true,
+  "visual_approval": "Nicht durch Seb abgenommen. Motivtreue trotz Kampfblattbezug nicht garantiert; besonders Sternform, Schatten-Zahlmeister und neu gerasterte Bestien sind visuell zu prüfen.",
+  "not_run": {
+    "npm_test": "Kein Checkout: GitHub DNS-Auflösung im Container fehlgeschlagen.",
+    "repo_pruefen": "Kein Checkout; alternative PNG-Messung, nicht das Repository-Prüfskript.",
+    "grafik_luecken": "Kein Checkout; 20 Zielpfade geprüft, Gesamtsumme fehlt nicht erhoben."
+  },
+  "comparison": {
+    "file": "docs/art/vergleich_KQ/tafel.png",
+    "width": 760,
+    "height": 6654,
+    "left_scale": 4,
+    "right_scale": 2,
+    "holt_left_scale": 2,
+    "background": "#2a2a33",
+    "pixel_verified": true
+  }
+}
