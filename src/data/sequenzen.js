@@ -216,6 +216,8 @@ export function applySequenzen(content, sq, { highSeqs = {}, highItems = {} } = 
     const merchants = { ...m.merchants };
     const nell = { ...merchants.nell, stock: [...merchants.nell.stock] };
     const kit = { ...merchants.kittering, stock: [...merchants.kittering.stock] };
+    // ABSICHT (Seb 10.12.): Hier stehen vorerst alle zehn Pfade im Shop (auch Waage, Moor, Uhr). Die drei werden SPÄTER aus dem
+    // Shop genommen und anders verteilt; Sabeth (nachtmarkt.json, paths) nennt deshalb schon „sieben“. Kein Fehler, nicht „korrigieren“.
     for (const pid of pids) {
       const p = content.pathways[pid];
       // Grundzutat für jeden, die für Sequenz 8 erst ab der Vorstufe

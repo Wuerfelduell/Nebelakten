@@ -21,3 +21,6 @@ Keine Regel-, Balance- oder Story-Änderungen in Kapitel 1–3 (Playtest läuft)
 - Neue Grafik wird über `src/data/codex/<AUFTRAG-ID>.js` eingetragen (EINGANG.md), nie in assets.js.
 - Steht im Auftrag „ACHTUNG – nicht erledigt, auch wenn die Dateien existieren“: Vorhandene Dateien sind abgelehnt. „Ist schon fertig“ ist dann keine gültige Antwort.
 - `npm test` muss grün sein, wenn Code oder `src/data/` geändert wurde.
+
+## Bekannte Absicht (bitte nicht als Fehler melden)
+- **Sieben vs. zehn Pfade:** Sabeth Orr nennt „sieben Pfade“, im Shop (Kittering/Nell) liegen vorerst alle zehn. Waage, Moor und Uhr werden später aus dem Shop genommen (Seb, 10.12.). Stellen: `src/data/dialogues/nachtmarkt.json` (paths), `src/data/sequenzen.js`, `src/core/Einstiegstipps.js`.
