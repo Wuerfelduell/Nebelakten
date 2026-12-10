@@ -31,19 +31,16 @@ function geraet(t, wahl) {
   return { bild, laufen, daten, hinweise: () => hinweise };
 }
 
-test('Vier langsame Fenster schalten genau einmal um und speichern die Stufe am Gerät', t => {
+test('Ohne gespeicherte Wahl sind die Wettereffekte sparsam, die Messung greift nicht ein', t => {
   const g = geraet(t);
-  g.laufen(40, 499);
-  assert.equal(fxStufe(), 'voll');
-  g.bild(40);
-  g.laufen(40, 600);
+  g.laufen(40, 1200);
   assert.equal(fxStufe(), 'sparsam');
-  assert.equal(g.hinweise(), 1);
-  _resetFxStufe();
-  assert.equal(fxStufe(), 'sparsam');
-  assert.equal(fxStartprobe(() => assert.fail()), null);
+  assert.equal(g.hinweise(), 0);
+  assert.equal(g.daten.has('nebelakten-wetterfx'), false);
   setFxStufe('voll');
   assert.equal(g.daten.get('nebelakten-wetterfx'), 'voll');
+  _resetFxStufe();
+  assert.equal(fxStufe(), 'voll');
 });
 
 test('Menüs und lange Hintergrundpausen zählen nicht als langsame Spielzeit', t => {
@@ -55,7 +52,7 @@ test('Menüs und lange Hintergrundpausen zählen nicht als langsame Spielzeit', 
   g.laufen(20, 750);
   g.laufen(50, 500);
   assert.equal(g.hinweise(), 0);
-  assert.equal(fxStufe(), 'voll');
+  assert.equal(fxStufe(), 'sparsam');
 });
 
 test('Ein einzelner langer Frame oder 40 fps lösen keine Absenkung aus', t => {
@@ -63,7 +60,7 @@ test('Ein einzelner langer Frame oder 40 fps lösen keine Absenkung aus', t => {
   g.bild(7000);
   g.laufen(25, 1000);
   assert.equal(g.hinweise(), 0);
-  assert.equal(fxStufe(), 'voll');
+  assert.equal(fxStufe(), 'sparsam');
 });
 
 for (const wahl of ['voll', 'sparsam', 'aus']) {

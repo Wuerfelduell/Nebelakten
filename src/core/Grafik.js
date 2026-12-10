@@ -1,5 +1,5 @@
 // Grafik-Einstellung „Wettereffekte“ (Optionen im Haupt- und Pausenmenü): voll, sparsam oder aus.
-// Gespeichert pro Gerät (localStorage), nicht im Spielstand. Ohne Eintrag: Handys und Tablets sparsam, sonst voll.
+// Gespeichert pro Gerät (localStorage), nicht im Spielstand. Ohne Eintrag: Wettereffekte überall sparsam (Seb 10.12., nach Playtest: Blätter/Regen/Schnee störten am Rechner); Licht: Handys sparsam, sonst voll.
 // Wirkt nur auf die Optik (Regen, Schnee, Nebelbänke, Lichtkegel, Funken, Dampf …), nie auf die Kampfwirkung des Wetters.
 const KEY = 'nebelakten-wetterfx';
 export const FX_STUFEN = ['voll', 'sparsam', 'aus'];
@@ -20,7 +20,7 @@ export function fxStufe() {
   if (stufe) return stufe;
   let s = null;
   try { s = globalThis.localStorage?.getItem(KEY); } catch { /* kein Speicher */ }
-  stufe = FX_STUFEN.includes(s) ? s : standard();
+  stufe = FX_STUFEN.includes(s) ? s : 'sparsam';
   return stufe;
 }
 
