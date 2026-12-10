@@ -75,7 +75,8 @@ export const LEXIKON = [
     id: 'pfad', gruppe: 'pfad', name: 'Pfade und Sequenzen',
     text: 'Ein Pfad ist eine Linie von Tränken mit eigenem Grundsatz. Es gibt zehn: Laterne, Faden, Maske, Echo, Kessel, Eisen, Schlüssel, Waage, Moor und Uhr. Man beginnt mit Sequenz 9 und steigt Stufe um Stufe bis Sequenz 1 auf, je kleiner die Zahl, desto stärker. Keine Stufe lässt sich überspringen. Jede Sequenz bringt mehr Leben, Nerven und Tragkraft; Sequenz 4 (Halbgott) und Sequenz 2 (Engel) sind besonders große Sprünge.',
     siehe: ['trank', 'verdauung', 'rituale'],
-    frei: pw,
+    // Playtest 09.12.: schon frei, wenn Holt oder Marlowe davon erzählt haben oder man am Nachtmarkt steht
+    frei: (s) => !!s.pathway || s.flags?.has('training_nach') || s.flags?.has('marlowe_pfade') || s.map === 'nachtmarkt',
   },
   {
     id: 'trank', gruppe: 'pfad', name: 'Tränke, Formeln und Zutaten',

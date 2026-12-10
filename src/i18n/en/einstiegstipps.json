@@ -5,7 +5,7 @@
  "Y öffnet das Notizbuch beim Inventar, LB und RB blättern die Reiter.": "Press Y to open your inventory, then use LB and RB to switch tabs.",
  "Das Notizbuch liegt oben rechts.": "The notebook is at the top right.",
  "Zwei Informationen gehören zusammen": "Two pieces of information fit together",
- "Dein Ziel oben links sagt: verknüpfen. Im Notizbuch öffnet sich dafür gleich der Reiter des Falls. Wähle die zwei Informationen, die zusammenpassen, und verknüpfe sie. Passt es, entsteht eine Schlussfolgerung und der Fall geht weiter.": "When your objective at the top left asks you to make a link, your notebook opens to the case tab. Select two pieces of information and link them. If they fit, you draw a conclusion and the case moves forward.",
+ "Dein Ziel oben links sagt: verknüpfen. Im Notizbuch öffnet sich dafür gleich der Reiter des Falls. Es passen immer genau zwei zusammen, die sich auf dasselbe beziehen. Wähle sie und verknüpfe sie. Passt es, entsteht eine Schlussfolgerung und der Fall geht weiter.": "When your objective at the top left asks you to make a link, your notebook opens to the case tab. Exactly two always fit together, because they refer to the same thing. Select them and link them. If they fit, you draw a conclusion and the case moves forward.",
  "J öffnet den Fall, ein Klick wählt eine Information, V verknüpft.": "Press J to open the case. Click to select each piece of information, then press V to link them.",
  "Y und RB bis zum Fall, A wählt eine Information, dann „Verknüpfen“.": "Press Y, then use RB to reach the case tab. Press A to select each piece of information, then choose “Link”.",
  "Tippe auf das Ziel oben links, dann auf zwei Informationen und „Verknüpfen“.": "Tap the goal at the top left, then two pieces of information and “Link”.",
@@ -15,7 +15,7 @@
  "Y öffnet das Inventar.": "Y opens the inventory.",
  "Das Inventar liegt oben rechts.": "The inventory is at the top right.",
  "Der Nachtmarkt": "The Night Market",
- "Hier greift dich niemand an. Pfandleiher Gorse hat Verbände und Bannsalz. Wer stärker werden will, als ein Spazierstock erlaubt, fragt nach Sabeth Orr: Sie weiß, wie man Pfadgänger wird.": "You're safe from attack here. Pawnbroker Gorse sells bandages and warding salt. If a walking stick is no longer enough, ask for Sabeth Orr: she knows how to become a Pathwalker.",
+ "Hier greift dich niemand an. Pfandleiher Gorse hat Verbände und Bannsalz. Wer stärker werden will, als ein Spazierstock erlaubt, fragt nach Sabeth Orr: Sie weiß, wie man Pfadgänger wird. Welchen Pfad du gehst, entscheidet der erste Trank, den du trinkst.": "You're safe from attack here. Pawnbroker Gorse sells bandages and warding salt. If a walking stick is no longer enough, ask for Sabeth Orr: she knows how to become a Pathwalker. The path you walk is decided by the first potion you drink.",
  "Eine Formel": "A formula",
  "Eine Formel allein ist noch kein Trank. Dazu kommen eine Hauptzutat und Nebenzutaten, gebraut wird am Braukessel. Was dir noch fehlt, steht im Notizbuch unter Pfad. Erst lesen, dann trinken.": "A formula is only the beginning. You'll need the main ingredient and the secondary ingredients before you can brew the potion in a cauldron. Check the Path tab in your notebook to see what you still need. Read first, then drink.",
  "P öffnet den Pfad.": "P opens the path.",
@@ -43,5 +43,8 @@
  "Festgenommen": "Arrested",
  "Aus der Zelle kommst du auf mehreren Wegen: Zunder holt dich raus, das erste Mal umsonst, danach gegen Kaution. Du kannst auch mit einem Werkzeug das Schloss knacken oder die Strafe absitzen. Ein Ausbruch macht die Fahndung schlimmer.": "There are several ways out of the cell: Zunder gets you out, free the first time and for bail after that. You can also pick the lock with a tool or serve your sentence. A breakout makes the manhunt worse.",
  "Gesucht": "Wanted",
- "Je höher die Fahndung, desto schneller erkennen dich die Grauspäher. Untertauchen und Schlafen senken sie, eine passende Verkleidung lässt dich an den Streifen vorbei. Bei jeder Festnahme verlierst du einen Teil deines Geldes.": "The higher the manhunt, the faster the Grey Scouts recognise you. Lying low and sleeping lower it, and a fitting disguise gets you past the patrols. Every arrest costs you part of your money."
+ "Je höher die Fahndung, desto schneller erkennen dich die Grauspäher. Untertauchen und Schlafen senken sie, eine passende Verkleidung lässt dich an den Streifen vorbei. Bei jeder Festnahme verlierst du einen Teil deines Geldes.": "The higher the manhunt, the faster the Grey Scouts recognise you. Lying low and sleeping lower it, and a fitting disguise gets you past the patrols. Every arrest costs you part of your money.",
+ "Dein nächster Schritt": "Your next step",
+ "Oben links steht immer, was als Nächstes zu tun ist. Ein Klick darauf öffnet das Notizbuch mit allen Aufträgen und Hinweisen.": "Your next step is always shown at the top left. Click it to open the notebook with all your cases and clues.",
+ "Tippe auf das Ziel oben links oder auf das Notizbuch oben rechts.": "Tap the goal at the top left or the notebook at the top right."
 }

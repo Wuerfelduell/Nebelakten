@@ -346,6 +346,13 @@
             "next": "advice"
           },
           {
+            "text": "Was weißt du über Pfade und Tränke?",
+            "next": "pfad_info",
+            "requires_flags": [
+              "briefed_01"
+            ]
+          },
+          {
             "text": "Was weißt du über Miriam Vey?",
             "next": "secret",
             "requires_quests_active": [
@@ -1667,6 +1674,18 @@
         "choices": [
           {
             "text": "Ich gehe zu Nan.",
+            "next": "hub"
+          }
+        ]
+      },
+      "pfad_info": {
+        "text": "Leise. Offiziell habe ich dazu nichts gesagt.\n\nEs gibt Tränke, die Menschen verändern. Wer einen trinkt, folgt einem Pfad: einem festen Grundsatz, nach dem er handeln muss, sonst frisst ihn die Unruhe auf. Zehn Pfade soll es geben, und jeder beginnt mit Sequenz 9.\n\nDie Formel für den ersten Trank gibt es auf dem Nachtmarkt unter der Krähenbrücke, bei Kittering. Die Zutaten hat Nell, gebraut wird am Kessel dort. Lies, bevor du trinkst. Und frag Sabeth Orr, bevor du dich entscheidest. Das Lexikon im Notizbuch (J) erklärt den Rest.",
+        "sets_flags": [
+          "marlowe_pfade"
+        ],
+        "choices": [
+          {
+            "text": "Verstanden.",
             "next": "hub"
           }
         ]

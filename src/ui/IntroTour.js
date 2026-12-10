@@ -29,6 +29,8 @@ export const TRANK_SCHRITTE = [
 ];
 export const TRANK_TOUR_FLAG = 'tour_trank';
 export const HUD_TOUR_FLAG = 'tour_hud';
+/** Einführung beendet, bevor die Tippleiste erklärt war. */
+export const TOUR_UEBERSPRUNGEN_FLAG = 'tour_uebersprungen';
 
 /** Steht die Trank-Erklärung an? Nur in Spielen, die mit der HUD-Einführung begonnen haben (alte Stände nicht). */
 export function trankTourFaellig(s) {
@@ -84,6 +86,8 @@ function weiter(ui) {
 
 export function endeIntroTour(ui) {
   const t = ui.introTour;
+  // Playtest 09.12.: Wer die Einführung wegklickt, verpasst die Tippleiste. Dann kommt später ein Ersatz-Tipp (Einstiegstipps.js, id „tippleiste“).
+  if (t && t.nText > 0 && !t.tippleisteGesehen) ui.state?.flags?.add(TOUR_UEBERSPRUNGEN_FLAG);
   ui.introTour = null;
   ui.layer.classList.remove('it-layer');
   ui.close();
@@ -109,6 +113,7 @@ function zeigeSchritt(ui) {
   while (t.i < t.schritte.length && t.schritte[t.i].art === 'spot' && !t.schritte[t.i].marlowe && !hudRects(ui, t.schritte[t.i]).length) t.i++;
   if (t.i >= t.schritte.length) { endeIntroTour(ui); return; }
   const s = t.schritte[t.i];
+  if (s.id === 'tipps') t.tippleisteGesehen = true;
   const letzter = t.i === t.schritte.length - 1;
   ui.layer.classList.remove('it-layer');
   if (s.art === 'text') {

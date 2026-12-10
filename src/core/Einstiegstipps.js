@@ -18,6 +18,17 @@ const hat = (s, kind) => [s.inventory, s.storage].some((inv) => Object.keys(inv 
  */
 export const TIPPS = [
   {
+    // Playtest 09.12. (Koby, Redleng): Wer die HUD-Einführung wegklickt, erfuhr nie, wo sein nächster Schritt steht.
+    id: 'tippleiste',
+    titel: 'Dein nächster Schritt',
+    text: 'Oben links steht immer, was als Nächstes zu tun ist. Ein Klick darauf öffnet das Notizbuch mit allen Aufträgen und Hinweisen.',
+    tasten: 'J öffnet das Notizbuch.',
+    pad: 'Y öffnet das Notizbuch beim Inventar, LB und RB blättern die Reiter.',
+    touch: 'Tippe auf das Ziel oben links oder auf das Notizbuch oben rechts.',
+    wann: (s) => s.flags.has('tour_uebersprungen') && s.flags.has('briefed_01'),
+    bis: () => true,
+  },
+  {
     id: 'hinweis',
     titel: 'Dein erster Hinweis',
     text: 'Alles, was du herausfindest, landet im Notizbuch beim Fall. Eine Aussage allein ist nur eine Vermutung. Sagt eine zweite Quelle dasselbe, gilt sie als sehr wahrscheinlich.',
@@ -43,7 +54,7 @@ export const TIPPS = [
   {
     id: 'verknuepfen',
     titel: 'Zwei Informationen gehören zusammen',
-    text: 'Dein Ziel oben links sagt: verknüpfen. Im Notizbuch öffnet sich dafür gleich der Reiter des Falls. Wähle die zwei Informationen, die zusammenpassen, und verknüpfe sie. Passt es, entsteht eine Schlussfolgerung und der Fall geht weiter.',
+    text: 'Dein Ziel oben links sagt: verknüpfen. Im Notizbuch öffnet sich dafür gleich der Reiter des Falls. Es passen immer genau zwei zusammen, die sich auf dasselbe beziehen. Wähle sie und verknüpfe sie. Passt es, entsteht eine Schlussfolgerung und der Fall geht weiter.',
     tasten: 'J öffnet den Fall, ein Klick wählt eine Information, V verknüpft.',
     pad: 'Y und RB bis zum Fall, A wählt eine Information, dann „Verknüpfen“.',
     touch: 'Tippe auf das Ziel oben links, dann auf zwei Informationen und „Verknüpfen“.',
@@ -60,9 +71,11 @@ export const TIPPS = [
     bis: (s) => (s.hp ?? 0) < (s.maxHp ?? 0) * 0.6,
   },
   {
+    // ABSICHT (Seb 10.12.): Sabeth nennt sieben Pfade, im Shop (Kittering/Nell, data/sequenzen.js) liegen vorerst alle zehn.
+    // Waage, Moor und Uhr werden SPÄTER aus dem Shop genommen (neue Quellen kommen dann). Bis dahin ist „sieben vs. zehn“ KEIN Fehler.
     id: 'nachtmarkt',
     titel: 'Der Nachtmarkt',
-    text: 'Hier greift dich niemand an. Pfandleiher Gorse hat Verbände und Bannsalz. Wer stärker werden will, als ein Spazierstock erlaubt, fragt nach Sabeth Orr: Sie weiß, wie man Pfadgänger wird.',
+    text: 'Hier greift dich niemand an. Pfandleiher Gorse hat Verbände und Bannsalz. Wer stärker werden will, als ein Spazierstock erlaubt, fragt nach Sabeth Orr: Sie weiß, wie man Pfadgänger wird. Welchen Pfad du gehst, entscheidet der erste Trank, den du trinkst.',
     wann: (s) => s.map === 'nachtmarkt' && !s.pathway,
   },
   {
