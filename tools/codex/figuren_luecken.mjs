@@ -95,11 +95,9 @@ function placementsFrom(content) {
       if (!id) throw new Error(`NPC ohne ID: ${mapId}/${key}`);
       if (!/^[\w.-]+$/.test(id) || id === '.' || id === '..') throw new Error(`Unerwartete NPC-ID: ${id}`);
       const data = { ...(metadata.get(id) ?? {}), ...npc };
-      const walkRefs = unique(['sprite', 'spriteId', 'sprite_id', 'spriteKey', 'walk', 'walkSheet', 'character', 'asset']
-        .flatMap(k => stringRefs(data[k])));
       const portraitRefs = unique(['portrait', 'portraitId', 'portrait_id', 'portraitKey', 'face']
         .flatMap(k => stringRefs(data[k])));
-      placements.push({ id, mapId, ...location, data, walkRefs, portraitRefs });
+      placements.push({ id, mapId, ...location, data, portraitRefs });
     }
   }
   if (!placements.length) throw new Error('Keine NPCs in content.maps[*].npcs gefunden; Datenformat prüfen.');
@@ -117,39 +115,63 @@ function registryMap(value, kind, bare) {
   return result;
 }
 
-function discoverWalkRegistry(assets, placements) {
-  const refs = new Set(placements.flatMap(p => [...p.walkRefs, ...registryKeys(p.id)]));
-  const candidates = [];
-  const consider = (name, value) => {
-    if (!value || typeof value !== 'object' || /portrait|head|extra|battle/i.test(name)) return;
-    const named = /npc|character|walk|figur/i.test(name);
-    const map = registryMap(value, 'walk', named);
-    if (!map.size) return;
-    const overlap = [...refs].filter(key => map.has(key)).length;
-    if (overlap) candidates.push({ name, map, bare: named, overlap });
-  };
-  for (const [name, value] of entries(assets)) {
-    consider(name, value);
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      for (const [key, child] of entries(value)) {
-        if (/npc|character|walk|figur/i.test(key)) consider(`${name}.${key}`, child);
-      }
-    }
+function requireRegistry(assets, name) {
+  const registry = assets[name];
+  if (!registry || typeof registry !== 'object') {
+    throw new Error(`Export ${name} fehlt oder hat unerwartetes Format; Laufblattbestand nicht auswertbar.`);
   }
-  candidates.sort((a, b) => b.overlap - a.overlap || b.map.size - a.map.size || a.name.localeCompare(b.name, 'de'));
-  if (!candidates.length) throw new Error('Keine passende exportierte Laufblatt-Registry in src/world/assets.js gefunden; Registry-Format prüfen.');
-  const best = candidates[0];
-  // Gleichrangige, widersprüchliche Registries dürfen nicht still verwechselt werden.
-  for (const other of candidates.slice(1).filter(c => c.overlap === best.overlap)) {
-    const conflicts = [...refs].filter(key => best.map.has(key) && other.map.has(key)
-      && assetPath(best.map.get(key), 'walk', best.bare) !== assetPath(other.map.get(key), 'walk', other.bare));
-    if (conflicts.length) throw new Error(`Laufblatt-Registries ${best.name} und ${other.name} widersprechen sich: ${conflicts.slice(0, 5).join(', ')}`);
-  }
-  return best;
+  return registry;
 }
 
-function resolveAsset(placement, registry, kind) {
-  const refs = kind === 'walk' ? placement.walkRefs : placement.portraitRefs;
+function registryHas(registry, key) {
+  return registry instanceof Map ? registry.has(key) : Object.hasOwn(registry, key);
+}
+
+function registryGet(registry, key) {
+  return registry instanceof Map ? registry.get(key) : registry[key];
+}
+
+function resolveSheet(sheets, key, trace) {
+  if (!nonempty(key) || !registryHas(sheets, key)) {
+    throw new Error(`Nicht auflösbarer Laufblatt-Schlüssel: ${trace} → SHEETS[${String(key)}]`);
+  }
+  const path = assetPath(registryGet(sheets, key), 'walk', true);
+  if (!path) throw new Error(`Kein PNG-Pfad: ${trace} → SHEETS[${key}]`);
+  return { path, trace: `${trace} → SHEETS[${key}]` };
+}
+
+function resolveWalk(placement, registries) {
+  const { characterSheets, sheets, overworldSheets } = registries;
+  const npcKey = `npc_${placement.id}`;
+  // Die NPC-Textur verweist zunächst auf einen Schlüssel, nicht auf eine PNG-Datei.
+  // Deshalb darf CHARACTER_SHEETS nicht durch registryMap (PNG-Filter) laufen.
+  if (registryHas(characterSheets, npcKey)) {
+    return {
+      ...resolveSheet(sheets, registryGet(characterSheets, npcKey), `CHARACTER_SHEETS[${npcKey}]`),
+      source: 'CHARACTER_SHEETS',
+    };
+  }
+  // Ohne NPC-Texturzuweisung gilt der Overworld-Eintrag, falls vorhanden.
+  for (const key of [npcKey, placement.id]) {
+    if (!registryHas(overworldSheets, key)) continue;
+    const value = registryGet(overworldSheets, key);
+    const trace = `OVERWORLD_SHEETS[${key}]`;
+    if (nonempty(value) && registryHas(sheets, value)) {
+      return { ...resolveSheet(sheets, value, trace), source: 'OVERWORLD_SHEETS' };
+    }
+    const path = assetPath(value, 'walk', true);
+    if (path) return { path, trace, source: 'OVERWORLD_SHEETS' };
+    // Auch strukturierte Overworld-Zuweisungen können einen SHEETS-Schlüssel tragen.
+    const ref = [value?.sheet, value?.sheetKey, value?.key, value?.id].find(v => nonempty(v) && registryHas(sheets, v));
+    if (ref) return { ...resolveSheet(sheets, ref, trace), source: 'OVERWORLD_SHEETS' };
+    throw new Error(`Nicht auflösbarer Overworld-Eintrag: ${trace}`);
+  }
+  return { path: `characters/${placement.id}.png`, trace: 'Standardpfad characters/<id>.png', source: 'Standardpfad' };
+}
+
+function resolvePortrait(placement, registry) {
+  const kind = 'portrait';
+  const refs = placement.portraitRefs;
   for (const ref of unique([...refs, ...registryKeys(placement.id)])) {
     // Ein expliziter Dateipfad ist ebenfalls eine belegte Zuweisung.
     const direct = assetPath(ref, kind);
@@ -216,13 +238,20 @@ function classify(path, id, reverse, existsFile) {
 function analyse(content, assets, existsFile) {
   const placements = placementsFrom(content);
   if (!assets.PORTRAITS || typeof assets.PORTRAITS !== 'object') throw new Error('Export PORTRAITS fehlt oder hat unerwartetes Format.');
-  const walkRegistry = discoverWalkRegistry(assets, placements);
+  const walkRegistries = {
+    characterSheets: requireRegistry(assets, 'CHARACTER_SHEETS'),
+    sheets: requireRegistry(assets, 'SHEETS'),
+    overworldSheets: requireRegistry(assets, 'OVERWORLD_SHEETS'),
+  };
   const portraitRegistry = { name: 'PORTRAITS', map: registryMap(assets.PORTRAITS, 'portrait', true), bare: true };
   const ids = new Set(placements.map(p => p.id));
   const quests = questEvidence(content, ids);
   for (const p of placements) {
-    p.walkPath = resolveAsset(p, walkRegistry, 'walk');
-    p.portraitPath = resolveAsset(p, portraitRegistry, 'portrait');
+    const walk = resolveWalk(p, walkRegistries);
+    p.walkPath = walk.path;
+    p.walkTrace = walk.trace;
+    p.walkSource = walk.source;
+    p.portraitPath = resolvePortrait(p, portraitRegistry);
   }
   const walkUsers = reverseUsers(placements, 'walkPath');
   const portraitUsers = reverseUsers(placements, 'portraitPath');
@@ -249,7 +278,7 @@ function analyse(content, assets, existsFile) {
       cities.get(city).push({ ...figure, placements: figure.placements.filter(p => p.city === city) });
     }
   }
-  return { figures: all, placements, cities, walkRegistry: walkRegistry.name, portraitRegistry: portraitRegistry.name };
+  return { figures: all, placements, cities, walkRegistry: 'CHARACTER_SHEETS → SHEETS; OVERWORLD_SHEETS; Standardpfad', portraitRegistry: portraitRegistry.name };
 }
 
 function hasStatus(figure, field, status) {
@@ -276,6 +305,29 @@ function fmtAsset(placements, key) {
     const label = asset.status === 'geteilt' ? '**GELIEHEN/GETEILT**' : asset.status === 'fehlend' ? '**FEHLT**' : 'eigen';
     return `${label}${asset.reason ? ` (${asset.reason})` : ''}${asset.path ? `: ${asset.path}` : ''}${asset.sharedWith.length ? `; mit ${asset.sharedWith.join(', ')}` : ''}${distinct.size > 1 ? ` [${unique(maps).join(', ')}]` : ''}`;
   }).join('; ');
+}
+
+function walkSamples(figures) {
+  const selected = [];
+  const used = new Set();
+  function add(predicate) {
+    if (selected.length >= 5) return;
+    for (const figure of figures) {
+      if (used.has(figure.id)) continue;
+      const placement = figure.placements.find(predicate);
+      if (!placement) continue;
+      selected.push(placement);
+      used.add(figure.id);
+      return;
+    }
+  }
+  // Die beiden vom Auftrag genannten IDs zuerst, danach unterschiedliche Auflösungswege.
+  for (const id of ['cwz_bleisetzer', 'ds_kraeuterfrau']) add(p => p.id === id);
+  add(p => p.walkSource === 'OVERWORLD_SHEETS');
+  add(p => p.walkSource === 'Standardpfad');
+  add(p => p.walk.status === 'geteilt');
+  while (selected.length < Math.min(5, figures.length)) add(() => true);
+  return selected;
 }
 
 function renderReport(result) {
@@ -311,11 +363,17 @@ function renderReport(result) {
     const n = fn => rows.filter(fn).length;
     lines.push(`| ${esc(city)} | ${rows.length} | ${n(f => f.evidence.length)} | ${n(priority)} | ${n(f => hasStatus(f, 'walk', 'geteilt'))} / ${n(f => hasStatus(f, 'walk', 'fehlend'))} | ${n(f => hasStatus(f, 'portrait', 'geteilt'))} / ${n(f => hasStatus(f, 'portrait', 'fehlend'))} | ${n(f => !f.extra)} | ${n(f => !f.head)} |`);
   }
+  lines.push('', '## Gegenprobe: fünf Figuren mit aufgelöstem Laufblatt', '',
+    '| Figur | Karte | Auflösungsweg | Datei | Befund |', '|---|---|---|---|---|');
+  for (const p of walkSamples(figures)) {
+    lines.push(`| ${[p.id, p.mapId, p.walkTrace, `public/sprites/${p.walkPath}`, p.walk.status].map(esc).join(' | ')} |`);
+  }
   lines.push('', '## Methode und Grenzen', '',
     `- Grundlage: loadContent() aus tests/helpers.js, content.maps[*].npcs; Laufblatt-Registry: ${walkRegistry}; Porträt-Registry: ${portraitRegistry} (beide aus src/world/assets.js importiert).`,
     '- Eine Figur wird global einmal pro ID gezählt; in mehreren Städten erscheint sie jeweils in deren Tabelle. Unterschiedliche Zuweisungen derselben ID werden je Karte ausgewiesen. Statuszahlen können sich bei solchen Varianten überschneiden.',
     '- Geteilt/geliehen: dieselbe normalisierte PNG-Datei wird von mindestens zwei unterschiedlichen NPC-IDs im geladenen Kartenbestand genutzt; alle beteiligten IDs werden markiert, auch ein möglicher Originalbesitzer. Eigen bedeutet nur keine solche Mehrfachnutzung, nicht zwingend neu gezeichnet.',
-    '- Fehlend: kein auflösbarer Eintrag oder zugewiesene Datei fehlt auf dem Datenträger. Ein fehlender Eintrag beweist nicht, dass die Spieloberfläche keinen generischen Fallback zeigt.',
+    '- Laufblätter: CHARACTER_SHEETS[npc_<id>] liefert einen SHEETS-Schlüssel, dessen Eintrag die Datei bestimmt. Ohne Zuweisung folgt OVERWORLD_SHEETS (npc_<id> bzw. <id>); sonst characters/<id>.png. Nicht auflösbare Registry-Verweise brechen die Inventur ab, statt Figuren als fehlend zu zählen.',
+    '- Fehlend: beim Laufblatt nur, wenn die aufgelöste Datei auf dem Datenträger fehlt; beim Porträt auch, wenn kein Registry-Eintrag auflösbar ist. Kein Eintrag allein beweist nicht, dass die Spieloberfläche keinen generischen Porträt-Fallback zeigt.',
     '- Extra: exakter Pfad characters/<id>_extra.png; Kopf: portraits/heads/<id>.png, <id>_head.png oder head_<id>.png. Nur eigene namensgleiche Dateien zählen.',
     '- Wichtig: explizite Dialog-/Auftragsreferenz, identischer Dialogschlüssel oder explizite NPC-Referenz in Auftragsdaten. Indirekte, nur skriptgesteuerte Verknüpfungen können unentdeckt bleiben. Die Markierung ist ein statischer Arbeitsindikator.',
     '- Stadt: explizite Kartenmetadaten bevorzugt; sonst bekannte Kartenpräfixe bzw. Basiskarten aus tests/helpers.js. Mit * markierte Karten nutzen diese Ableitung; unzuordenbare Karten stehen in eigener Gruppe.',
@@ -340,30 +398,72 @@ function renderReport(result) {
 function selfTest() {
   const content = {
     maps: {
-      kg_a: { city: 'kettlegate', npcs: [{ id: 'a', dialogue: 'da' }, { id: 'b' }, { id: 'c', portrait: 'pc' }] },
-      wx_a: { city: 'wexmoor', npcs: [{ id: 'a' }] },
+      kg_a: { city: 'kettlegate', npcs: [
+        { id: 'a', dialogue: 'da' }, { id: 'b' }, { id: 'c', portrait: 'pc' },
+        { id: 'd' }, { id: 'e' }, { id: 'f' },
+      ] },
+      wx_a: { city: 'wexmoor', npcs: [{ id: 'a' }, { id: 'cwz_bleisetzer' }, { id: 'ds_kraeuterfrau' }] },
     },
     quests: { q: { giver: 'b' } },
     dialogues: { da: {} },
   };
   const assets = {
-    NPC_SPRITES: {
-      a: { file: '/sprites/characters/a_walk.png' },
-      b: { file: 'characters/a_walk.png' },
-      c: { file: 'characters/c_walk.png' },
+    CHARACTER_SHEETS: {
+      npc_a: 'fig_a', npc_b: 'fig_b',
+      npc_cwz_bleisetzer: 'fig_cwz_bleisetzer',
+      npc_ds_kraeuterfrau: 'ko_ds_kraeuterfrau',
     },
+    SHEETS: {
+      fig_a: { file: '/sprites/characters/a_walk.png' },
+      fig_b: { file: 'characters/a_walk.png' },
+      fig_e: { file: 'characters/e_walk.png' },
+      fig_cwz_bleisetzer: { file: 'characters/fig_cwz_bleisetzer_walk.png' },
+      ko_ds_kraeuterfrau: { file: 'characters/ko_ds_kraeuterfrau_walk.png' },
+    },
+    OVERWORLD_SHEETS: { npc_a: 'characters/unused.png', c: { file: 'characters/c_walk.png' }, npc_e: 'fig_e' },
     PORTRAITS: { a: 'portraits/a.png', b: 'portraits/a.png', pc: 'portraits/c.png' },
   };
-  const existing = new Set(['characters/a_walk.png', 'characters/c_walk.png', 'portraits/a.png', 'characters/a_extra.png', 'portraits/heads/a.png']);
+  const existing = new Set([
+    'characters/a_walk.png', 'characters/c_walk.png', 'characters/d.png', 'characters/e_walk.png',
+    'characters/fig_cwz_bleisetzer_walk.png', 'characters/ko_ds_kraeuterfrau_walk.png',
+    'portraits/a.png', 'characters/a_extra.png', 'portraits/heads/a.png',
+  ]);
   const result = analyse(content, assets, p => existing.has(p));
-  const [a, b, c] = result.figures;
+  const byId = new Map(result.figures.map(f => [f.id, f]));
+  const [a, b, c, d, e, f] = ['a', 'b', 'c', 'd', 'e', 'f'].map(id => byId.get(id));
+  const samples = walkSamples(result.figures);
+  const report = renderReport(result);
+  let brokenAliasRejected = false;
+  try {
+    analyse(content, { ...assets, CHARACTER_SHEETS: { ...assets.CHARACTER_SHEETS, npc_a: 'nicht_registriert' } }, p => existing.has(p));
+  } catch (error) {
+    brokenAliasRejected = error.message.includes('CHARACTER_SHEETS[npc_a]') && error.message.includes('SHEETS[nicht_registriert]');
+  }
+  let brokenOverworldRejected = false;
+  try {
+    analyse(content, { ...assets, OVERWORLD_SHEETS: { ...assets.OVERWORLD_SHEETS, c: 'nicht_registriert' } }, p => existing.has(p));
+  } catch (error) {
+    brokenOverworldRejected = error.message.includes('OVERWORLD_SHEETS[c]');
+  }
   const checks = [
-    result.figures.length === 3 && result.placements.length === 4 && result.cities.size === 2,
+    result.figures.length === 8 && result.placements.length === 9 && result.cities.size === 2,
     a.placements.every(p => p.walk.status === 'geteilt' && p.portrait.status === 'geteilt'),
+    a.placements.every(p => p.walk.path === 'characters/a_walk.png' && p.walkTrace === 'CHARACTER_SHEETS[npc_a] → SHEETS[fig_a]'),
+    b.placements[0].walk.sharedWith.includes('a'),
     a.extra && a.head && priority(a),
     priority(b) && b.evidence.includes('content.quests.q.giver'),
-    c.placements[0].walk.status === 'eigen' && c.placements[0].portrait.reason === 'PNG fehlt',
-    renderReport(result).includes('**WICHTIG – LÜCKE**') && renderReport(result).includes('## Wexmoor'),
+    c.placements[0].walk.status === 'eigen' && c.placements[0].walkTrace === 'OVERWORLD_SHEETS[c]' && c.placements[0].portrait.reason === 'PNG fehlt',
+    d.placements[0].walk.path === 'characters/d.png' && d.placements[0].walk.status === 'eigen',
+    e.placements[0].walk.path === 'characters/e_walk.png' && e.placements[0].walkTrace === 'OVERWORLD_SHEETS[npc_e] → SHEETS[fig_e]',
+    f.placements[0].walk.path === 'characters/f.png' && f.placements[0].walk.reason === 'PNG fehlt',
+    byId.get('cwz_bleisetzer').placements[0].walk.path === 'characters/fig_cwz_bleisetzer_walk.png',
+    byId.get('ds_kraeuterfrau').placements[0].walk.path === 'characters/ko_ds_kraeuterfrau_walk.png',
+    samples.length === 5 && new Set(samples.map(p => p.id)).size === 5 && samples.every(p => p.walk.path),
+    samples[0].id === 'cwz_bleisetzer' && samples[1].id === 'ds_kraeuterfrau',
+    report.includes('**WICHTIG – LÜCKE**') && report.includes('## Wexmoor'),
+    report.includes('## Gegenprobe: fünf Figuren') && report.includes('public/sprites/characters/fig_cwz_bleisetzer_walk.png'),
+    brokenAliasRejected,
+    brokenOverworldRejected,
   ];
   if (!checks.every(Boolean)) throw new Error(`KG-Selbsttest fehlgeschlagen: ${checks.map(Number).join(',')}`);
   return checks.length;
