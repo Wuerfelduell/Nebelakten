@@ -253,8 +253,9 @@ const restartWorld = () => game.scene.getScene('world').scene.restart();
 // DS: dazu die Ritualklänge (sfx4) und aus Paket DB nur die Halbgott-Klänge (hg_*), die die Rituale wiederverwenden
 // 29.11.: aus sfx3 auch ui_erfolg (Erfolg freigeschaltet) und die Varrowmouth-Klänge vm_* (Hafen, Stege, Schlick, Pegelglocke, Möwen, Taue), sfx5 = Klänge für Lexikon, Rückblick, Fotomodus, Nebenaufgaben, Freunde, Cloud
 // sfx7 = Kampfklang: Fähigkeitsklänge je Pfad, Treffer/Abfangen/Parade/Ausweichen, gestufte Warnklänge (core/sounds.js)
+// sfx8 = Lösen belohnender (11.12.): Spur-Klick, Aktenstempel GELÖST mit Phrase, Akte zu, richtige Spur (ui/LoesenFx.js)
 // sfx6 = Stadtklang: Gassen/Ufer/Terrassen nach Tageszeit, Schenke abends, Regen auf Dächern, Sturm, Schritte nass/Fliese/Reif, Dunscar-Notenklänge (data/stadtKlang.js)
-const audio = new Audio({ kinds: ['sfx', 'sfx2', 'sfx3:hg_|ui_erfolg|vm_', 'sfx4', 'sfx5', 'sfx6', 'sfx7'] }); // Effekte aus Paket Y und CM; Musik kommt als Notendaten (Paket Z)
+const audio = new Audio({ kinds: ['sfx', 'sfx2', 'sfx3:hg_|ui_erfolg|vm_', 'sfx4', 'sfx5', 'sfx6', 'sfx7', 'sfx8'] }); // Effekte aus Paket Y und CM; Musik kommt als Notendaten (Paket Z)
 wireSounds(state, audio, uiRoot, { cityOf: (m) => cityOf(state, m) });
 
 const ui = new Ui(uiRoot, state, {
