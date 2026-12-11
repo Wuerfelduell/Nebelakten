@@ -26,6 +26,7 @@ import { galerieMerke } from '../core/Galerie.js';
 import { endeBildId } from './GalerieUi.js';
 import { abspannOffen } from '../core/Abspann.js';
 import { erfolgBanner } from './ErfolgeUi.js';
+import { fallBilanzHtml, fallStempel, fallStempelArt, richtigeSpurMelden, glimmenMerken } from './LoesenFx.js';
 import { fotoStart, FOTO_KEY } from './Fotomodus.js';
 import { notizStart, notizKey, NOTIZ_ICON } from './PlaytestUi.js';
 import { PT_KEY } from '../core/Playtest.js';
@@ -161,10 +162,11 @@ export class Ui {
       this.toast(`Querverbindung: „${state.fact(fact).text}“ gehört auch zu ${title}`, 'gold');
     });
     state.on('fact', ({ id, status }) => {
+      if (status === 'likely') glimmenMerken(this, id); // Lösen belohnender: glimmt beim nächsten Öffnen der Fallakte
       if (status === 'likely') this.toast(`Bestätigt: ${state.fact(id).text}`, 'gold');
       if (status === 'refuted') this.toast(`Widerlegt: ${state.fact(id).text}`, 'warn');
     });
-    state.on('conclusion', (id) => this.toast(`Schlussfolgerung: ${state.deduction(id).name}`, 'gold'));
+    state.on('conclusion', (id) => { this.toast(`Schlussfolgerung: ${state.deduction(id).name}`, 'gold'); richtigeSpurMelden(this, id); });
     state.on('honor', ({ delta, reason }) => { this.toast(`${delta > 0 ? '+' : ''}${delta} Ansehen${reason ? `: ${reason}` : ''}`, delta > 0 ? 'honor' : 'warn'); this.updateHonor(); });
     state.on('rank', ({ rank, up }) => this.toast(`${up ? 'Neuer Rang' : 'Rang verloren'}: ${rank.name}`, up ? 'gold' : 'warn'));
     state.on('quest', ({ id, status }) => {
@@ -1014,6 +1016,7 @@ export class Ui {
       <h1>${esc(end.title)}</h1>
       <div class="text">${paragraphs(end.text)}</div>
       ${endeFalsch(end) ? `<div class="ende-falsch">${esc(ENDE_FALSCH_TEXT)}</div>` : ''}
+      ${fallBilanzHtml(s, end.case)}
       <div class="footer">${(s.lastEndingHonor ?? end.honor) != null ? `Ansehen ${(s.lastEndingHonor ?? end.honor) > 0 ? '+' : ''}${s.lastEndingHonor ?? end.honor} · ` : ''}Rang: ${esc(s.rank().name)}</div>
       <button class="primary" data-act="ok">Weiter <span class="key">E</span></button>`, `ending ending-${end.honor >= 15 ? 'good' : 'bad'}`);
     // Schlussbild als Hintergrund (480x270)
@@ -1024,6 +1027,7 @@ export class Ui {
     if (end.chapter) this.pendingChapter = end.chapter;
     this.pendingEpilogue = s.epilogue(id);
     el.querySelector('[data-act=ok]').onclick = () => this.close();
+    fallStempel(this, el, fallStempelArt(end, endeFalsch(end))); // Lösen belohnender (11.12.): Aktenstempel aufs Schlussbild
   }
 
   // --- Tastatur ---------------------------------------------------------------

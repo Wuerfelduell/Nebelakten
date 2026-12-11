@@ -1,0 +1,34 @@
+{
+  "batch": "sfx8",
+  "base": "audio/sfx/",
+  "formats": [
+    "ogg",
+    "mp3"
+  ],
+  "sounds": {
+    "ui_spur_klick": {
+      "group": "ui_loesen",
+      "volume": 0.5,
+      "duration": 0.7,
+      "note": "Richtige Verknüpfung: zwei trockene Klicks, dann ein satter Stempel."
+    },
+    "ui_fall_geloest": {
+      "group": "ui_loesen",
+      "volume": 0.4,
+      "duration": 1.8,
+      "note": "Fall gelöst: Aktenstempel, danach drei aufsteigende warme Glockentöne."
+    },
+    "ui_fall_zu": {
+      "group": "ui_loesen",
+      "volume": 0.42,
+      "duration": 0.7,
+      "note": "Akte zu: dumpfer Stempel ohne Phrase."
+    },
+    "ui_richtige_spur": {
+      "group": "ui_loesen",
+      "volume": 0.3,
+      "duration": 1.1,
+      "note": "Auf der richtigen Spur: leiser gläserner Schimmer, zwei Töne."
+    }
+  }
+}

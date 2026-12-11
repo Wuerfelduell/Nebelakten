@@ -2519,3 +2519,43 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .key.ps-symbol[data-symbol="□"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f5a1d7' stroke-width='2'%3E%3Crect x='2' y='2' width='12' height='12'/%3E%3C/svg%3E"); }
 .key.ps-symbol[data-symbol="△"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2380dfac' stroke-width='2'%3E%3Cpath d='M8 2l6 12H2z'/%3E%3C/svg%3E"); }
 @media (forced-colors: active) { .key.ps-symbol { background-image: none; color: ButtonText; font-family: system-ui, sans-serif; } }
+
+/* Lösen belohnender (11.12., ui/LoesenFx.js): einmalige Stempel und Glimmen, kein Dauereffekt */
+.panel.notebook, .panel.ending { position: relative; }
+.spur-stempel { position: absolute; left: 50%; top: 64%; z-index: 30; pointer-events: none; transform: translate(-50%, -50%) rotate(-8deg); animation: stempel-drauf 1.7s ease-out forwards; }
+.spur-stempel span, .fall-stempel span { display: block; padding: 0.15em 0.6em; border: 0.18em solid currentColor; border-radius: 0.2em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; background: rgba(20, 14, 10, 0.55); box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.4); }
+.spur-stempel { color: var(--good); font-size: 1.5em; }
+@keyframes stempel-drauf {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.8); }
+  14% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.94); }
+  22% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+}
+.fall-stempel { position: absolute; right: 1em; bottom: 0.9em; z-index: 5; pointer-events: none; font-size: 1.9em; transform: rotate(-12deg); animation: fallstempel 0.5s cubic-bezier(.2, 1.4, .4, 1) both; opacity: 0.9; }
+.fall-stempel.geloest { color: #d0473a; }
+.fall-stempel.ungeloest { color: #8a8a92; }
+.fall-stempel.abgeschlossen { color: #a89a80; }
+@keyframes fallstempel { 0% { opacity: 0; transform: rotate(-12deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-12deg) scale(0.92); } 100% { opacity: 0.9; transform: rotate(-12deg) scale(1); } }
+.spur-stempel.ruhig { animation: stempel-ruhig 1.7s linear forwards; }
+@keyframes stempel-ruhig { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.fall-stempel.ruhig { animation: none; }
+.ende-bilanz { margin: 0.7em 0 0.2em; padding: 0.35em 0.6em; border-left: 0.15em solid var(--brass); background: rgba(10, 8, 14, 0.5); text-align: left; }
+.ende-bilanz .eb-kopf { color: var(--gold); font-size: 0.9em; }
+.ende-bilanz .eb-namen { display: flex; flex-wrap: wrap; gap: 0.2em 0.5em; margin-top: 0.2em; font-size: 0.85em; }
+.ende-bilanz .eb-name::before { content: '✓ '; color: var(--good); }
+.ende-bilanz .eb-name.muted::before { content: ''; }
+.fact.glimmer, .concl li.glimmer { animation: glimmen 1.6s ease-out 1; }
+@keyframes glimmen { 0% { box-shadow: 0 0 0 0 rgba(232, 192, 112, 0); } 25% { box-shadow: 0 0 0.6em 0.15em rgba(232, 192, 112, 0.75); background-color: rgba(232, 192, 112, 0.18); } 100% { box-shadow: 0 0 0 0 rgba(232, 192, 112, 0); } }
+.spur-karte { position: absolute; left: 0.75em; bottom: 4.2em; z-index: 55; display: flex; align-items: center; gap: 0.6em; max-width: 26em; padding: 0.45em 0.8em 0.45em 0.5em; background: rgba(12, 11, 18, 0.94); border: 0.125em solid var(--brass); box-shadow: 0 0 0 0.125em #000, 0 0.4em 1.2em rgba(0, 0, 0, 0.6); pointer-events: none; animation: spurkarte-in 0.4s ease-out; transition: opacity 0.45s, transform 0.45s; }
+.spur-karte small { display: block; color: var(--gold); font-size: 0.72em; letter-spacing: 0.05em; text-transform: uppercase; }
+.spur-karte .spk-kopf { flex: none; }
+.spur-karte.marlowe .spk-kopf { animation: nicken 0.9s ease-in-out 0.35s 1; }
+.spur-karte.out { opacity: 0; transform: translateY(0.5em); }
+.spur-karte.ruhig, .spur-karte.ruhig .spk-kopf { animation: none; }
+@keyframes spurkarte-in { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+@keyframes nicken { 0%, 100% { transform: none; } 25% { transform: translateY(0.12em); } 50% { transform: none; } 75% { transform: translateY(0.12em); } }
+.glitzer { position: absolute; width: 0; height: 0; z-index: 31; pointer-events: none; }
+.glitzer i { position: absolute; left: -0.22em; top: -0.22em; width: 0.45em; height: 0.45em; background: var(--gold); box-shadow: 0 0 0 0.08em #fff6d0 inset; opacity: 0; animation: funke 0.9s ease-out forwards; }
+.glitzer i:nth-child(odd) { width: 0.3em; height: 0.3em; background: #fff6d0; }
+@keyframes funke { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
