@@ -778,6 +778,33 @@
           },
           {
             "text": "Vey wollte ihn mit einem Ritual holen. Aber Elias lebt, er ist im Keller des Pfandhauses.",
+            "requires_clues": [
+              "elias_hidden"
+            ],
+            "requires_conclusions": [
+              "unnatural_cold",
+              "vey_sigil",
+              "elias_alive"
+            ],
+            "next": [
+              {
+                "node": "end_good",
+                "requires_certain": [
+                  "unnatural_cold",
+                  "vey_sigil",
+                  "elias_alive"
+                ]
+              },
+              {
+                "node": "unsure"
+              }
+            ]
+          },
+          {
+            "text": "Vey wollte ihn mit einem Ritual holen. Elias lebt. Die Spur führt zum Pfandhaus. Schick jemanden hin.",
+            "hide_if_clues": [
+              "elias_hidden"
+            ],
             "requires_conclusions": [
               "unnatural_cold",
               "vey_sigil",

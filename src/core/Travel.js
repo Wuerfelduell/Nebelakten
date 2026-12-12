@@ -74,7 +74,7 @@ export function travelSafe(state, rng = Math.random) {
   const hint = state.nextHint();
   // Eine Vermutung mit nur einer Quelle in Erinnerung rufen: Wer eine zweite findet, bestätigt sie.
   const open = state.content.cases.flatMap((c) => state.knownFacts(c.id))
-    .filter((f) => state.factStatus(f) === 'suspected');
+    .filter((f) => state.factStatus(f) === 'suspected' && (state.hasOpenSource?.(f) ?? true)); // nur, wo es eine zweite Quelle gibt
   const review = open.length ? state.fact(open[Math.floor(rng() * open.length)]).text : null;
   state.emit('changed');
   return { healed, nerves, hint, review };

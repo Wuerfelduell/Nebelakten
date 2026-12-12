@@ -29,6 +29,7 @@ import { titelFxHtml, startTitelFx } from './TitelFx.js';
 import { netErrorText, qualityLevel, qualityText } from '../net/meldungen.js';
 import { netdiagAktiv } from '../net/gastKampfTiming.js';
 import { istFallEinstieg } from '../core/Einstieg.js';
+import { ladeKapitel } from './Ladebildschirm.js';
 
 /** Wählbare Menüpunkte: Knöpfe und Textfelder (Gamepad: A öffnet bei Textfeldern die Bildschirmtastatur, MenuPad.js). */
 const MENU_ITEMS = '.tm-item, input.cloud-input, input.net-code-input';
@@ -291,9 +292,17 @@ function pfadText(c, path) {
  * Inhalt einer Spielstand-Karte: Kapitel · Ort / Pfad + Sequenz (im Koop je Spieler eine Zeile) / Spielzeit · Schwierigkeit.
  * Exportiert für Tests.
  */
+/**
+ * Kapitelnummer eines Stands (Codex-Gesamtprüfung 12.12.): aus den Kapitel-Flags wie der Ladebildschirm, mindestens die
+ * Nummer der Stadt. Vorher zählte nur die Stadt, und weil Kapitel 6 und 7 nicht je eine eigene Stadt haben, stand K7 als K6.
+ */
+export function kapitelNr(c, d) {
+  const city = c.maps?.[d?.map]?.city ?? 'kettlegate';
+  return Math.max(ladeKapitel(d?.flags), DM_CITIES.indexOf(city) + 1, 1);
+}
+
 export function slotZeilen(c, d) {
-  const city = c.maps[d.map]?.city ?? 'kettlegate';
-  const ch = Math.max(0, DM_CITIES.indexOf(city));
+  // Codex-Gesamtprüfung 12.12.: Kapitelnummer aus den Kapitel-Flags wie der Ladebildschirm (Städte ≠ Kapitel, K7 stand als K6)
   const ort = c.maps[d.map]?.name ?? '';
   const koop = !!d.p2?.active;
   const name = (i) => `<span>${esc(d.playerNames?.[i] || `Spieler ${i + 1}`)}</span>`;
@@ -304,7 +313,7 @@ export function slotZeilen(c, d) {
   const min = Math.floor((d.playTime ?? 0) / 60);
   const grad = GRAD_NAMEN[d.schwierigkeit] ?? GRAD_NAMEN[GRAD_STANDARD];
   return [
-    `<span>Kapitel ${ch + 1}</span>${ort ? ` · <span>${esc(ort)}</span>` : ''}`,
+    `<span>Kapitel ${kapitelNr(c, d)}</span>${ort ? ` · <span>${esc(ort)}</span>` : ''}`,
     ...pfade,
     `<span>${Math.floor(min / 60)} Std ${min % 60} Min</span> · <span>${esc(grad)}</span>`,
   ];
@@ -328,7 +337,7 @@ function slotCard(ui, n, d, active, thumb = null) {
   return `<div class="tm-slot${active ? ' active' : ''}${d ? '' : ' empty'}" data-slot="${n}">
     ${pic}
     <div class="tm-slotmain">
-      <div class="tm-slotname"><span>Platz ${n}</span>${d ? mark(ch, `Kapitel ${ch + 1}`) : ''}${d?.p2?.active ? mark(6, 'Koop') : ''}</div>
+      <div class="tm-slotname"><span>Platz ${n}</span>${d ? mark(ch, `Kapitel ${kapitelNr(c, d)}`) : ''}${d?.p2?.active ? mark(6, 'Koop') : ''}</div>
       ${zeilen}
       <div class="tm-slotbtns">${d ? btn('load', 'Laden', active ? 'tm-primary' : '') : ''}${btn('slotnew', 'Neu', d ? '' : 'tm-primary')}${d ? btn('delete', 'Löschen') : ''}${d && ui.onExportSlot ? btn('export', 'Export', 'tm-file-btn') : ''}${ui.onImportSlot ? btn('import', 'Import', 'tm-file-btn') : ''}</div>
     </div>
@@ -345,7 +354,7 @@ function backupCard(ui, { n, save: d, backup: b }) {
   return `<div class="tm-slot tm-backup" data-slot="${n}">
     ${pic}
     <div class="tm-slotmain">
-      <div class="tm-slotname"><span>Platz ${n}</span>${mark(ch, `Kapitel ${ch + 1}`)}${b.p2?.active ? mark(6, 'Koop') : ''}</div>
+      <div class="tm-slotname"><span>Platz ${n}</span>${mark(ch, `Kapitel ${kapitelNr(ui.state.content, b)}`)}${b.p2?.active ? mark(6, 'Koop') : ''}</div>
       <div class="tm-slotinfo"><span class="muted">Sicherung:</span> ${slotInfo(ui, b)}${alt ? ` · ${alt}` : ''}</div>
       <div class="tm-slotinfo"><span class="muted">Jetzt:</span> ${d ? slotInfo(ui, d) : '<span class="muted">leer</span>'}</div>
       <div class="tm-slotbtns"><button class="tm-item tm-btn tm-primary" data-act="restore" data-slot="${n}" data-label="Wiederherstellen"><span class="tm-label">Wiederherstellen</span></button></div>
@@ -373,7 +382,7 @@ function autoCard(ui, { i, platz, grund, at, stand: b }) {
   return `<div class="tm-slot tm-backup tm-auto" data-auto="${i}">
     ${pic}
     <div class="tm-slotmain">
-      <div class="tm-slotname"><span>Platz ${platz}</span>${mark(ch, `Kapitel ${ch + 1}`)}${b.p2?.active ? mark(6, 'Koop') : ''}</div>
+      <div class="tm-slotname"><span>Platz ${platz}</span>${mark(ch, `Kapitel ${kapitelNr(ui.state.content, b)}`)}${b.p2?.active ? mark(6, 'Koop') : ''}</div>
       <div class="tm-slotinfo"><span>${esc(grund || 'Autospeicher')}</span> · <span class="muted">${wannText(at)}</span></div>
       <div class="tm-slotinfo">${slotInfo(ui, b)}</div>
       <div class="tm-slotbtns"><button class="tm-item tm-btn" data-act="restoreauto" data-auto="${i}" data-label="Zurückholen"><span class="tm-label">Zurückholen</span></button></div>

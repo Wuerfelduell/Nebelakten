@@ -14,6 +14,7 @@ const STATUS = {
   'nur-cloud': 'Nur in der Cloud, wird geladen',
   'neuere-version': 'Cloud-Stand aus einer neueren Spielversion (Seite neu laden)',
   fremd: 'Welt eines anderen Kontos, wird nicht abgeglichen',
+  'loeschen-offen': 'Gelöscht, Cloud-Stand wird beim nächsten Abgleich entfernt',
 };
 
 const when = (iso) => {

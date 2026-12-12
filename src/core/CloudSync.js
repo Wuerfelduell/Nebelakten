@@ -8,7 +8,7 @@
  *  - beide gleich alt → nichts
  *  - hier neuer → hochladen (die Cloud hebt ihren alten Stand selbst als Sicherung auf, Spalte prev_payload)
  *  - Cloud neuer → herunterladen, der lokale Stand wird vorher zur lokalen Sicherung (Spielstände → Sicherungen)
- * Stände aus einer neueren Spielversion (rev > SAVE_REV) werden nie heruntergeladen (erst Seite neu laden).
+ * Stände aus einer neueren Spielversion (rev > SAVE_REV) werden weder heruntergeladen noch überschrieben (erst Seite neu laden).
  */
 
 /** Zeitstempel eines lokalen Stands (alte Stände ohne savedAt zählen als uralt). */
@@ -24,12 +24,14 @@ export const cloudTime = (row) => (row?.client_saved_at ? Date.parse(row.client_
 export function planSlot(local, row, { rev = 0 } = {}) {
   if (!local && !row) return 'none';
   if (local && !row) return 'upload';
-  if (!local && row) return (row.save_rev ?? 0) > rev ? 'newer-version' : 'download';
+  // Codex-Gesamtprüfung 12.12.: Ein Cloud-Stand aus einer neueren Spielversion wird nie überschrieben, auch wenn der
+  // lokale Stand jünger ist (sonst ersetzte eine alte Fassung die Welt aus der neuen; die Cloud hebt nur einen Stand auf).
+  if ((row.save_rev ?? 0) > rev) return 'newer-version';
+  if (!local) return 'download';
   const tl = localTime(local);
   const tc = cloudTime(row);
   if (Math.abs(tl - tc) < 1000) return 'none';
-  if (tl > tc) return 'upload';
-  return (row.save_rev ?? 0) > rev ? 'newer-version' : 'download';
+  return tl > tc ? 'upload' : 'download';
 }
 
 /** Plan für alle Plätze: { [n]: Aktion }. locals: { [n]: Stand|null }, rows: Liste der Cloud-Zeilen. */

@@ -44,8 +44,8 @@ import { klangHinweiseVerdrahten } from './core/KlangHinweise.js';
 import * as Cloud from './net/Cloud.js';
 import * as Freunde from './net/Freunde.js';
 import { PING_MS, activityOf, liveInvites, addFriendText } from './core/Freunde.js';
-import { runSync, slotStatus } from './core/CloudSync.js';
-import { createSlotKonto } from './core/SlotKonto.js';
+import { runSync, slotStatus, cloudTime } from './core/CloudSync.js';
+import { createSlotKonto, createErstabgleich, createCloudLoeschen } from './core/SlotKonto.js';
 import { setErfolgBackend } from './core/Erfolge.js';
 import { onlineGruppenId, presenceAus, presenceStart } from './core/SteamPresence.js';
 import { ERFOLGE } from './data/erfolge.js';
@@ -61,7 +61,11 @@ const SLOTS = [1, 2, 3];
 const SLOT_KEY = 'nebelakten-slot';
 const saves = createSaves({ getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: (k) => localStorage.removeItem(k) }, { rev: SAVE_REV });
 // Welcher lokale Platz zu welchem Konto gehört (gemeinsamer Browser, core/SlotKonto.js)
-const slotKonto = createSlotKonto({ getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) });
+const kontoSpeicher = { getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
+const slotKonto = createSlotKonto(kontoSpeicher);
+// Codex-Gesamtprüfung 12.12.: Erstabgleich je Platz und ausstehende Cloud-Löschungen (core/SlotKonto.js)
+const erstabgleich = createErstabgleich(kontoSpeicher);
+const cloudLoeschen = createCloudLoeschen(kontoSpeicher);
 let slot = (() => { try { const n = Number(localStorage.getItem(SLOT_KEY)); return SLOTS.includes(n) ? n : 1; } catch { return 1; } })();
 let thumbAt = 0;
 let thumbMap = null;
@@ -165,9 +169,10 @@ state.on('permatod', () => {
   clearTimeout(saveTimer);
   started = false;
   const n = slot;
+  const besitz = cloud.besitz(n); // vor dem Löschen: wem gehörte der Platz?
   clearSave(n);
   saves.clearAutos(n);
-  if (Cloud.currentUser()) Cloud.deleteSave(n).then(() => cloud.refresh(), () => {});
+  cloud.platzGeloescht(n, besitz, { albtraum: true });
   ui.permatodEnde = () => location.reload();
 });
 const autosaveSoon = (grund, opts, ms = 1200) => setTimeout(() => autosave(grund, opts), ms);
@@ -263,7 +268,7 @@ const ui = new Ui(uiRoot, state, {
   slots: () => SLOTS.map((n) => ({ n, save: validSave(n) ?? (saves.damaged(n) ? saves.readSafe(n)?.stand ?? null : null), thumb: saves.thumb(n) })),
   activeSlot: () => slot,
   berichtErstellen,
-  onDeleteSlot: (n) => { clearSave(n); if (Cloud.currentUser()) Cloud.deleteSave(n).then(() => cloud.refresh(), () => {}); },
+  onDeleteSlot: (n) => { const besitz = cloud.besitz(n); clearSave(n); cloud.platzGeloescht(n, besitz); },
   // Sicherungskopien (Hauptmenü → Spielstände). Datei-Export/-Import entfernt (Seb 01.12.2026: Stände ließen sich umschreiben).
   backups: () => SLOTS.map((n) => ({ n, save: validSave(n), backup: saves.backup(n) })),
   onRestoreBackup: (n) => saves.restore(n),
@@ -466,6 +471,7 @@ const cloud = (() => {
   let rows = null;
   let syncing = null;
   let lastUp = 0;
+  let versionsWarnung = false;
   const io = {
     local: (n) => saves.valid(n),
     localRaw: (n) => saves.raw(n),
@@ -473,12 +479,58 @@ const cloud = (() => {
     download: async (n) => { const d = await Cloud.downloadSave(n); return d && typeof d === 'object' && d.v ? d : null; },
     upload: (n, stand) => Cloud.uploadSave(n, stand),
   };
+  /** Erstverknüpfung für Platz n noch offen (noch nie erfolgreich mit einem Konto abgeglichen, siehe SlotKonto.js)? */
+  const erstOffen = (n, account) => !slotKonto.owner(n) && (!slotKonto.last() || erstabgleich.offen(account).includes(n));
+  /**
+   * Ausstehende Cloud-Löschungen des Kontos nachholen (Codex-Gesamtprüfung 12.12.). Gibt die Plätze zurück, die noch
+   * offen sind (dort darf der Abgleich nichts herunterladen, sonst käme die gelöschte Welt zurück) und die gelöschten.
+   */
+  async function loeschungenNachholen(account, liste) {
+    const offen = new Set();
+    const geloescht = new Set();
+    for (const [n, bis] of cloudLoeschen.offen(account)) {
+      if (Cloud.currentUser()?.id !== account) { offen.add(n); continue; }
+      if (saves.raw(n)) { cloudLoeschen.erledigt(account, n, bis); continue; } // neues Spiel im Platz: der Abgleich lädt es hoch
+      const row = liste?.find((r) => r.slot === n);
+      try {
+        if (row && cloudTime(row) < bis) { await Cloud.deleteSave(n, { account }); geloescht.add(n); }
+        cloudLoeschen.erledigt(account, n, bis); // ohne Zeile oder mit neuerem Stand von einem anderen Gerät: nichts zu tun
+      } catch { offen.add(n); }
+    }
+    return { offen, geloescht };
+  }
   const api = {
     user: () => Cloud.currentUser(),
+    /** Vor dem Löschen eines Platzes: wem gehört er (Menü „Löschen“ und Albtraum-Niederlage)? */
+    besitz(n) {
+      const account = Cloud.currentUser()?.id ?? null;
+      const hatLokal = !!saves.raw(n);
+      return { account, owner: slotKonto.owner(n), eigen: !!account && slotKonto.status(n, account, hatLokal) === 'eigen' };
+    },
+    /**
+     * Platz n wurde lokal gelöscht. Den Cloud-Stand nur für das Konto löschen, dem der Platz gehörte (Codex-Gesamtprüfung
+     * 12.12.: vorher traf es auf einem geteilten Browser den gleichnamigen Platz des gerade angemeldeten Kontos). Die Welt
+     * eines anderen Kontos wird nur lokal gelöscht; nach einer Albtraum-Niederlage wird ihr Cloud-Stand vorgemerkt und
+     * beim nächsten Abgleich dieses Kontos gelöscht (sonst käme die verlorene Welt zurück). Klappt das Löschen nicht,
+     * bleibt es vorgemerkt und der nächste Abgleich holt es nach.
+     */
+    platzGeloescht(n, b, { albtraum = false } = {}) {
+      const bis = Date.now();
+      if (b?.account && b.eigen) {
+        cloudLoeschen.merke(b.account, n, bis);
+        Cloud.deleteSave(n, { account: b.account })
+          .then(() => { cloudLoeschen.erledigt(b.account, n, bis); }, () => {})
+          .finally(() => { api.refresh().catch(() => {}); });
+      } else if (albtraum && b?.owner && b.owner !== b.account) {
+        cloudLoeschen.merke(b.owner, n, bis);
+      }
+    },
     recovery: () => Cloud.inRecovery(),
     rows: () => rows,
     status: (n) => {
       const local = saves.valid(n);
+      const account = Cloud.currentUser()?.id;
+      if (!local && account && cloudLoeschen.offen(account).some(([p]) => p === n)) return 'loeschen-offen';
       const fremd = slotKonto.status(n, Cloud.currentUser()?.id, !!local) === 'fremd';
       return slotStatus(local, rows?.find((r) => r.slot === n) ?? null, { rev: SAVE_REV }, { fremd });
     },
@@ -494,17 +546,27 @@ const cloud = (() => {
     /** Alle Plätze abgleichen. Im laufenden Spiel nur hochladen (sonst überschriebe ein Download den gespielten Stand). */
     sync() {
       if (!Cloud.currentUser() || ui.netGuest) return Promise.resolve([]);
-      if (started) return api.uploadActive().then(() => api.refresh()).then(() => []);
+      if (started) {
+        const account = Cloud.currentUser()?.id;
+        return api.uploadActive().then(() => Cloud.listSaves()).then((l) => loeschungenNachholen(account, l)).then(() => api.refresh()).then(() => []);
+      }
       if (!syncing) {
         syncing = (async () => {
           const account = Cloud.currentUser()?.id;
           const active = () => !started && !ui.netGuest && Cloud.currentUser()?.id === account;
-          const before = await Cloud.listSaves();
+          const liste = await Cloud.listSaves();
+          const loe = await loeschungenNachholen(account, liste);
+          const before = (liste ?? []).filter((r) => !loe.geloescht.has(r.slot));
+          // Erster Abgleich auf diesem Gerät: Plätze mit lokaler Welt ohne Konto merken; für sie gilt die Erstverknüpfung,
+          // bis sie einmal erfolgreich abgeglichen sind (auch wenn der erste Download abbricht).
+          if (!slotKonto.last()) erstabgleich.merke(account, SLOTS.filter((n) => io.local(n) && !slotKonto.owner(n)));
           const allowed = (n, local) => slotKonto.status(n, account, !!local) === 'eigen';
           const done = (n) => { if (Cloud.currentUser()?.id === account) slotKonto.assign(n, account); };
           // Erstes Konto auf diesem Gerät (z. B. frische Steam-Fassung): mitgebrachte Cloud-Welt geht vor (CloudSync.runSync)
-          const erstVerknuepft = (n) => !slotKonto.owner(n) && !slotKonto.last();
-          const res = await runSync(SLOTS, before, { ...io, active, allowed, done, erstVerknuepft }, { rev: SAVE_REV });
+          const erstVerknuepft = (n) => erstOffen(n, account);
+          const plaetze = SLOTS.filter((n) => !loe.offen.has(n));
+          const res = await runSync(plaetze, before, { ...io, active, allowed, done, erstVerknuepft }, { rev: SAVE_REV });
+          for (const n of loe.offen) res.push({ n, act: 'loeschen', ok: false });
           if (Cloud.currentUser()?.id === account) slotKonto.markDevice(account);
           rows = await Cloud.listSaves();
           return res;
@@ -517,7 +579,10 @@ const cloud = (() => {
       const down = res.filter((r) => r.ok && r.act === 'download').length;
       const bad = res.filter((r) => !r.ok).length;
       const fremd = res.filter((r) => r.act === 'fremd').length;
+      const neuer = res.filter((r) => r.act === 'newer-version').length;
+      if (res.some((r) => r.act === 'loeschen' && !r.ok)) return 'Ein gelöschter Platz ist in der Cloud noch nicht gelöscht. Der nächste Abgleich versucht es wieder.';
       if (bad) return 'Ein Teil des Abgleichs hat nicht geklappt. Versuche es gleich nochmal.';
+      if (neuer) return 'Ein Cloud-Stand stammt aus einer neueren Spielversion und wurde nicht abgeglichen. Lade die Seite neu (Steam: Spiel aktualisieren).';
       if (fremd) return 'Ein Platz enthält die Welt eines anderen Kontos und wurde nicht abgeglichen.';
       if (!up && !down) return 'Alles abgeglichen.';
       const text = `Abgeglichen: ${up} hochgeladen, ${down} heruntergeladen.`;
@@ -532,8 +597,18 @@ const cloud = (() => {
       if (!d || !(d.savedAt > lastUp)) return;
       const account = Cloud.currentUser()?.id;
       if (slotKonto.status(slot, account, true) !== 'eigen') return; // Welt eines anderen Kontos: nicht hochladen
+      if (!rows) rows = await Cloud.listSaves();
+      const row = rows?.find((r) => r.slot === slot) ?? null;
+      // Codex-Gesamtprüfung 12.12.: Cloud-Stand aus einer neueren Spielversion nie überschreiben, auch nicht beim Spielen
+      if (row && (row.save_rev ?? 0) > SAVE_REV) {
+        if (!versionsWarnung) { versionsWarnung = true; ui.toast?.('Dein Cloud-Stand stammt aus einer neueren Spielversion. Aktualisiere das Spiel (Seite neu laden), bis dahin wird nichts hochgeladen.', 'warn'); }
+        return;
+      }
+      // Erstverknüpfung noch offen (z. B. erster Download abgebrochen): die Welt aus dem Konto nicht überschreiben
+      if (row && erstOffen(slot, account)) return;
       await Cloud.uploadSave(slot, d);
       slotKonto.assign(slot, account);
+      cloudLoeschen.erledigt(account, slot); // neue Welt im Platz ersetzt eine vorgemerkte Löschung
       lastUp = d.savedAt;
     },
     async loadPrev(n) {

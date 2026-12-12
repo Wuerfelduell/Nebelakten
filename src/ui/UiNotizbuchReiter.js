@@ -275,7 +275,7 @@ export class UiNotizbuchReiter {
     }).join('');
     const ded = s.content.deductions.filter((d) => d.case === caseId && s.hasConclusion(d.id));
     // Eine Vermutung sagt gleich, welche Information noch eine Quelle braucht und wo es eine gibt
-    const concl = ded.map((d) => `<li class="${s.isCertain(d.id) ? '' : 'open'}" data-ded="${d.id}"><strong>${esc(d.name)}</strong> ${s.isCertain(d.id) ? '<span class="badge likely">gesichert</span>' : '<span class="badge suspected">Vermutung</span>'}<br>${esc(d.text)}</li>`).join('');
+    const concl = ded.map((d) => `<li class="${s.isCertain(d.id) ? '' : 'open'}" data-ded="${d.id}"><strong>${esc(d.name)}</strong> ${s.isCertain(d.id) ? '<span class="badge likely">gesichert</span>' : s.canBecomeCertain?.(d.id) === false ? `<span class="badge suspected" title="Mehr Quellen gibt es dazu nicht. Die Schlussfolgerung bleibt offen.">offen · alle Spuren geprüft</span>` : '<span class="badge suspected">Vermutung</span>'}<br>${esc(d.text)}</li>`).join('');
     const total = s.content.deductions.filter((d) => d.case === caseId && d.honor !== 0).length;
     const detailId = this.selected[this.selected.length - 1];
     const detail = detailId
