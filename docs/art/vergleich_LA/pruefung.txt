@@ -1,0 +1,53 @@
+Prüfung LA gegen origin/main
+
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_01.png  [neu]  480x270, 17 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_01a.png  [neu]  480x270, 17 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_01b.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_01c.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_02.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_02a.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_02b.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_02c.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_03.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_03a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_03b.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_03c.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_04.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_04a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_04b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_04c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_05.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_05a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_05b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_05c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_06.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx1.png  [neu]  480x270, 13 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx3.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_01.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_01a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_01b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_01c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_02.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_02a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_02b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_02c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_03.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_03a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_03b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_03c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_04.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_04a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_04b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_04c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_05.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_05a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_05b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_05c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_06.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx1.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx2.png  [neu]  480x270, 2 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx3.png  [neu]  480x270, 4 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
