@@ -1,0 +1,37 @@
+Prüfung LJ gegen origin/main
+
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx1_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx1_ab2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx1_auf1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx1_auf2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx2_ab1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx2_ab2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx2_auf1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_fx2_auf2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx1_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx1_ab2.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx1_auf1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx1_auf2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx2_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx2_ab2.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx2_auf1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_fx2_auf2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx1_ab1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx1_ab2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx1_auf1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx1_auf2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx2_ab1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx2_ab2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx2_auf1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_fx2_auf2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_ab2.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_auf1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_auf2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_ab1.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_ab2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_auf1.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_auf2.png  [neu]  480x270, 8 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
