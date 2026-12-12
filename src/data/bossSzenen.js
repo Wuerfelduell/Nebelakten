@@ -14,7 +14,7 @@
 /**
  * zwischen: Codex IT/IU (08.12.) lieferten je fünf Zwischenbilder 01b…05b.
  * faktor: Vergrößerung der Figur gegenüber dem Kampfblatt (Standard 2); damit fliegt das Schlussbild auf Platz und Größe im Kampf.
- * fxStufen: Effekte haben Auf- und Abbau-Bilder _fx1_auf1/_auf2 und _fx1_ab1/_ab2 (fx3 nur _ab1/_ab2), sonst blenden sie weich.
+ * fxStufen: Effekte haben Auf- und Abbau-Bilder _fx1_auf1…/_ab1… (true = je 2, Zahl = so viele; fx3 nur _ab*), sonst blenden sie weich.
  */
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { zwischen: true, bg: 'bg_sternwarte', art: 'auftritt' },
@@ -96,9 +96,13 @@ export function bossSzeneBilder(key) {
 /** Auf- und Abbau-Bilder je Effekt-Ebene (Seb 12.12.: Effekte sollen sich aufbauen und wieder vergehen, nicht aufploppen). */
 function fxStufen(def) {
   const n = def.fx3 ? 3 : 2;
-  return Array.from({ length: n }, (_, i) => ({ i, auf: def.fxStufen && i < 2 ? ['auf1', 'auf2'] : [], ab: def.fxStufen ? ['ab1', 'ab2'] : [] }));
+  // fxStufen: true = je 2 Stufen, Zahl = so viele (Seb 12.12.: Auftritte mit 4 Stufen, sonst zu abgehackt)
+  const k = def.fxStufen === true ? 2 : def.fxStufen || 0;
+  const reihe = (pre) => Array.from({ length: k }, (_, j) => `${pre}${j + 1}`);
+  return Array.from({ length: n }, (_, i) => ({ i, auf: i < 2 ? reihe('auf') : [], ab: reihe('ab') }));
 }
-export const FX_STUFE = 90; // ms je Auf-/Abbau-Bild
+export const FX_STUFE = 90; // ms je Auf-/Abbau-Bild (bei 4 Stufen je 70 ms, siehe fxStufeMs)
+const fxStufeMs = (def) => (def.fxStufen > 2 ? 70 : FX_STUFE);
 export const FX_AUSBLENDEN = 400; // ms, so lange blendet ein Effekt ohne Abbau-Bilder aus
 
 /**
@@ -125,10 +129,10 @@ export function bossSzeneAblauf(key) {
   for (const e of fx) {
     const { auf, ab } = stufen[e.i];
     e.schritte = [
-      ...auf.map((st, j) => ({ t: Math.max(0, e.an - (auf.length - j) * FX_STUFE), st })),
+      ...auf.map((st, j) => ({ t: Math.max(0, e.an - (auf.length - j) * fxStufeMs(def)), st })),
       { t: e.an, st: '' },
-      ...ab.map((st, j) => ({ t: e.aus + j * FX_STUFE, st })),
-      { t: e.aus + ab.length * FX_STUFE, st: null },
+      ...ab.map((st, j) => ({ t: e.aus + j * fxStufeMs(def), st })),
+      { t: e.aus + ab.length * fxStufeMs(def), st: null },
     ];
   }
   const nah = def.nah ? { t, dauer: 1400 } : null;
