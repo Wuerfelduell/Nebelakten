@@ -1,0 +1,11 @@
+Prüfung KT gegen origin/main
+
+public/sprites/battle/enemy_geruestklang_kt.png  [neu]  384x320, 28 Farben; Figur 48–57 px in 64er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist_kt.png  [neu]  384x320, 13 Farben; Figur 47–51 px in 64er-Zelle
+public/sprites/battle/enemy_lohnlistenmotte_kt.png  [neu]  288x240, 17 Farben; Figur 30–37 px in 48er-Zelle
+public/sprites/battle/enemy_nachhall_kt.png  [neu]  384x320, 18 Farben; Figur 55–57 px in 64er-Zelle
+public/sprites/battle/enemy_schichtgaenger_kt.png  [neu]  288x240, 22 Farben; Figur 36–39 px in 48er-Zelle
+public/sprites/battle/enemy_signalkraehe_kt.png  [neu]  288x240, 26 Farben; Figur 27–30 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
