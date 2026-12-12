@@ -1440,7 +1440,13 @@ html.fx-aus .tm-glimmen { animation: none; opacity: 0; }
 .tm-left:not(.tm-view-main) .tm-logo { margin-bottom: 0.5em; }
 .tm-orn { display: block; width: 16em; height: 2em; margin-top: 0.2em; background: url(/sprites/ui/abspann_trenner.png) 0 0 / 600% 100%; image-rendering: pixelated; opacity: 0.9; }
 .tm-left:not(.tm-view-main) .tm-orn { display: none; }
-.tm-body { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: tm-view 0.35s ease-out; }
+.tm-body { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: tm-view 0.35s ease-out; position: relative; isolation: isolate; }
+/* Ruhiger dunkler Grund nur hinter dem Menü: Nebel und Dithering kreuzen sonst die kleine Schrift (Extras, Unterzeilen). Die Stadt dahinter bewegt sich weiter. */
+.tm-body::before { content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -1.6em -1.6em -1.2em -2.6em;
+  background: linear-gradient(90deg, rgba(6, 6, 12, 0.74) 0%, rgba(6, 6, 12, 0.7) 65%, rgba(6, 6, 12, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%); }
+.tm-body .tm-sub, .tm-body .tm-text { text-shadow: 0 0.06em 0 #000, 0 0 0.35em rgba(0, 0, 0, 0.9); }
 /* Zu viele Punkte (große Schrift, Handy quer): Liste scrollt in ihrer Spalte, statt unter die Tastenleiste zu rutschen */
 .tm-body > .tm-menu:not(.tm-row) { flex: 0 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(176, 138, 82, 0.6) transparent; padding-right: 0.4em; }
 .tm-body > .tm-menu > * { flex-shrink: 0; }
@@ -1604,6 +1610,14 @@ html:not(.touch) .tm-stamp { font-size: max(9px, 0.85em); }
 .laune-hinweis { display: block; margin-top: 0.2em; opacity: 0.85; }
 
 /* --- Ausrüstungs-Sets (Seb 2026-11-27) --- */
+/* Ausrüstung zuklappbar (Handy quer: erstes Item ohne Scrollen sichtbar) */
+.equipbox { margin: 0.3em 0 0.6em; }
+.equipbox .eq-head { display: flex; align-items: center; gap: 0.5em; flex-wrap: wrap; padding: 0.25em 0.5em; background: rgba(255, 240, 210, 0.05); border: 0.125em solid #4a4252; }
+.equipbox.open .eq-head { border-bottom-width: 0; }
+.equipbox .eq-parts { display: inline-flex; gap: 0.15em; align-items: center; }
+.equipbox .eq-toggle { margin-left: auto; }
+.equipbox .paperdoll { margin-top: 0.3em; }
+.items.invlist .item.inv-sel { border-color: var(--gold); }
 .gearsets { margin: -0.3em 0 0.8em; padding: 0.4em 0.6em; background: rgba(255, 240, 210, 0.05); border: 0.125em solid #4a4252; }
 .gearsets .gs-head { margin-bottom: 0.3em; }
 .gearsets ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4em 1.2em; }

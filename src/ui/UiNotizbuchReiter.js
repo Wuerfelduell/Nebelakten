@@ -5,7 +5,7 @@ import { spurBestaetigt, glimmenNehmen } from './LoesenFx.js';
 import { fmtDigest, meisterFaktor, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES, FORM_KAMPF_REGEL } from '../core/Pathways.js';
 import { buffLabel, fmtSec } from '../core/Talents.js';
 import { CARRY_PER_STEP } from '../core/GameState.js';
-import { GEAR_SLOT_NAMES } from '../core/Gear.js';
+import { GEAR_SLOT_NAMES, GEAR_SET_NAMES } from '../core/Gear.js';
 import { INV_SORTS, INV_NEED_FILTERS } from '../core/InvKomfort.js';
 import { SKILLS } from '../core/Combat.js';
 import { itemRarity, RARITY_NAMES } from '../core/Loot.js';
@@ -185,7 +185,7 @@ export class UiNotizbuchReiter {
       }
       const isNew = s.isItemNew(it.id) ? ' <span class="badge neu">neu</span>' : '';
       const wert = sortMode === 'wert' ? ` <span class="muted invwert">${coin}${s.invUnitValue(it.id) * it.count} Sch.</span>` : '';
-      return `${head}<li class="item${tainted ? ' tainted' : ''}${isNew ? ' isnew' : ''}" data-itemrow="${it.id}" data-invtext="${esc(`${it.name} ${it.desc ?? ''}`.toLowerCase())}"><div>${it.kind === 'potion' || it.kind === 'formula' ? itemIconBig(it.id) : itemIcon(it.id)}<strong>${esc(it.name)}</strong>${it.count > 1 ? ` ×${it.count}` : ''}${isNew}${stat}${wert}${tainted ? ` ${korrBadge()}` : ''}${bedarfHtml(need, it.id, { players: p2 })}<br><span class="desc">${esc(it.desc)}</span>${effects}${laune}${taint}</div><div>${action}</div></li>`;
+      return `${head}<li class="item${tainted ? ' tainted' : ''}${isNew ? ' isnew' : ''}${it.id === this.invSelId ? ' inv-sel' : ''}" data-itemrow="${it.id}" data-invtext="${esc(`${it.name} ${it.desc ?? ''}`.toLowerCase())}"><div>${it.kind === 'potion' || it.kind === 'formula' ? itemIconBig(it.id) : itemIcon(it.id)}<strong>${esc(it.name)}</strong>${it.count > 1 ? ` ×${it.count}` : ''}${isNew}${stat}${wert}${tainted ? ` ${korrBadge()}` : ''}${bedarfHtml(need, it.id, { players: p2 })}<br><span class="desc">${esc(it.desc)}</span>${effects}${laune}${taint}</div><div>${action}</div></li>`;
     }).join('');
     const carried = s.activeArtifacts();
     const maxArt = s.artifactMaxActive();
@@ -198,11 +198,57 @@ export class UiNotizbuchReiter {
     return `
       ${carryHtml(s)}${taintBox}
       <div class="status">Leben <strong>${s.hp}/${s.maxHp}</strong> · Nerven <strong>${Math.round(s.composure)}/${s.maxComposure()}</strong> · Waffe <strong>${esc(w.name)}</strong> (Angriff ${w.atk}) · ${coin}<strong>${s.money}</strong> Schilling</div>
-      ${cat.id === 'alle' || cat.id === 'waffen' || cat.id === 'kleidung' ? paperDoll(s) + gearSetsHtml(s) : ''}
+      ${cat.id === 'alle' || cat.id === 'waffen' || cat.id === 'kleidung' ? this.equipBoxHtml() : ''}
       ${cat.id === 'alle' || cat.id === 'artefakte' ? arts : ''}
       ${subtabs}
       ${this.invToolsHtml(showNeed, needF, sortMode)}
       <ul class="items invlist">${rows || (needF !== 'alle' ? '<li class="empty">Nichts davon in dieser Auswahl.</li>' : '<li class="empty">Deine Taschen sind leer.</li>')}<li class="empty inv-none" hidden>Nichts gefunden.</li></ul>`;
+  }
+
+  /** Figur + Ausrüstungs-Sets. Zugeklappt, solange nichts angelegt und kein Set gespeichert ist, und auf
+   *  niedrigen Bildschirmen (Handy quer), damit das erste Item ohne Scrollen sichtbar ist (Codex-Bericht 11.12.).
+   *  Ein Tipp auf „Zeigen“ klappt auf; die Wahl gilt, bis das Spiel neu geladen wird. */
+  equipBoxHtml() {
+    const s = this.state;
+    const worn = ['hut', 'mantel', 'amulett'].map((slot) => s.gear?.[slot]).filter((id) => id && s.itemCount(id));
+    const saved = s.gearSetList().filter(Boolean).length;
+    const niedrig = typeof matchMedia === 'function' && matchMedia('(max-height: 500px)').matches;
+    const open = this.equipOpen ?? (!niedrig && (worn.length > 0 || saved > 0));
+    const icons = [s.weapon, ...worn].filter((id) => id && s.itemCount(id)).map((id) => `<span class="eq-part" title="${esc(s.item(id).name)}">${itemIcon(id)}</span>`).join('');
+    const info = worn.length ? `${worn.length} angelegt` : 'nichts angelegt';
+    const sets = saved ? `<span class="muted">Sets ${saved}/${GEAR_SET_NAMES.length}</span>` : '';
+    const head = `<div class="eq-head"><strong>Ausrüstung</strong><span class="eq-parts">${icons}</span><span class="muted">${info}</span>${sets}
+      <button class="small chip eq-toggle" data-equiptoggle aria-expanded="${open}">${open ? 'Zuklappen ▴' : 'Zeigen ▾'}</button></div>`;
+    return `<div class="equipbox${open ? ' open' : ''}">${head}${open ? paperDoll(s) + gearSetsHtml(s) : ''}</div>`;
+  }
+
+  /** Unterreiter (Alle/Waffen/…) wechseln und dabei das gewählte Item im Blick behalten. */
+  switchItemCat(id) {
+    const rowOf = (n) => n?.closest?.('[data-itemrow]')?.dataset.itemrow;
+    const keep = rowOf(this.padSelEl) ?? rowOf(document.activeElement) ?? this.invSelId ?? null;
+    this.itemCat = id;
+    this.forgetScroll('notebook', /^UL\./);
+    this.renderNotebook('');
+    const el = this.modal === 'notebook' ? this.layer.firstElementChild : null;
+    if (el) this.keepInvView(el, keep);
+  }
+
+  /** Beim Wechsel des Unterreiters: die Reiterleiste oben halten, damit die Liste nicht unter Figur und Sets
+   *  verschwindet, und das gewählte Item in der (eigens scrollenden) Liste wieder zeigen. */
+  keepInvView(el, keepId) {
+    const tabs = el.querySelector('.tabs.subtabs');
+    if (tabs) {
+      const b = el.getBoundingClientRect(); // das Notizbuch-Fenster selbst scrollt
+      const r = tabs.getBoundingClientRect();
+      if (r.top < b.top || r.top > b.top + b.height * 0.4) el.scrollTop += r.top - b.top - 4;
+    }
+    const row = keepId ? el.querySelector(`.invlist [data-itemrow="${CSS.escape(keepId)}"]`) : null;
+    const list = row?.closest('.invlist');
+    if (!row || !list) return;
+    row.classList.add('inv-sel');
+    const l = list.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < l.top || r.bottom > l.bottom) list.scrollTop += r.top - l.top - Math.max(0, (l.height - r.height) / 2);
   }
 
   /** Inventar-Komfort: Sortierknöpfe, Filterfeld und (Alle/Zutaten) der Bedarfs-Filter. Keine .tab-Knöpfe, damit das Gamepad sie erreicht. */
