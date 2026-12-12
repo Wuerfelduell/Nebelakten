@@ -1,0 +1,8 @@
+Prüfung LN gegen origin/main
+
+public/sprites/battle/enemy_sk_asche_haupt_ln.png  [neu]  576x576, 29 Farben; Figur 88–89 px in 96er-Zelle
+public/sprites/battle/enemy_sk_chor_haupt_ln.png  [neu]  576x576, 24 Farben; Figur 78–86 px in 96er-Zelle
+public/sprites/battle/enemy_sk_flut_haupt_ln.png  [neu]  576x576, 27 Farben; Figur 73–84 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
