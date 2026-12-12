@@ -40,7 +40,7 @@ export function zeigeBossSzene(ui, key, onDone, { ersetzen = false } = {}) {
   const u = (p) => esc(SPRITE_BASE + p);
   const el = ui.open('bossszene', `
     <div class="bs-buehne">
-      <div class="bs-kamera" style="--bs-dauer:${a.nah ? a.nah.t : a.ende}ms">
+      <div class="bs-kamera" style="--bs-dauer:${a.nah ? a.nah.t : a.ende}ms;--bs-blend:${a.ueberblenden}ms">
         <img class="bs-bg" src="${u(b.bg)}" alt="">
         ${b.figur.map((p, i) => `<img class="bs-fig" data-n="${i}" src="${u(p)}" alt="">`).join('')}
         ${b.fx.map((p, i) => `<img class="bs-fx" data-i="${i}" src="${u(p)}" alt="">`).join('')}

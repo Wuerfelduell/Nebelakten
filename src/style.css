@@ -2168,7 +2168,8 @@ html.fx-aus .zw-bild { animation: none !important; transform: scale(1.04); }
 .bs-kamera.faehrt { animation: bs-kamera var(--bs-dauer, 3000ms) linear both; }
 .bs-kamera.ruck { animation: bs-kamera var(--bs-dauer, 3000ms) linear both, bs-ruck 0.32s steps(4) 1; }
 .bs-kamera img, .bs-nah { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-.bs-fig { opacity: 0; transition: opacity 0.14s linear; }
+.bs-fig { opacity: 0; transition: opacity var(--bs-blend, 140ms) linear; }
+.bs-kampf-aus { visibility: hidden; }
 .bs-fig.an { opacity: 1; }
 .bs-fx { opacity: 0; transition: opacity 0.35s ease-out; }
 .bs-fx.an { animation: bs-flackern 0.5s steps(2) infinite alternate; opacity: 1; }

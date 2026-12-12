@@ -11,6 +11,7 @@ import { taktAnzeige, taktAnzeigeZone } from './taktAnzeige.js';
 import { now, BAR } from './kampfSzeneWerte.js';
 import { CombatSceneBuehne } from './CombatSceneBuehne.js';
 import { CombatSceneAblauf } from './CombatSceneAblauf.js';
+import { CombatSceneFormSzene } from './CombatSceneFormSzene.js';
 import { mixin } from '../core/mixin.js';
 
 export class CombatScene extends Phaser.Scene {
@@ -49,6 +50,7 @@ export class CombatScene extends Phaser.Scene {
     for (const bild of [intro && bossIntroImage(intro), form]) {
       if (bild && !this.textures.exists(bild[0])) this.load.image(bild[0], SPRITE_BASE + bild[1]);
     }
+    this.formSzeneLaden(); // Zwischenszene der Verwandlung (data/bossSzenen.js, Zuordnung `form`)
   }
 
   create() {
@@ -202,7 +204,7 @@ export class CombatScene extends Phaser.Scene {
   }
 }
 
-mixin(CombatScene, CombatSceneBuehne, CombatSceneAblauf);
+mixin(CombatScene, CombatSceneBuehne, CombatSceneAblauf, CombatSceneFormSzene);
 
 /** Splitscreen im Pfadviertel: zweite Kampfszene, damit beide Spieler gleichzeitig in ihrer Hälfte kämpfen können. */
 export class CombatScene2 extends CombatScene {

@@ -2614,7 +2614,7 @@ for (const [id, [w, h = w]] of Object.entries(DS_ENEMIES)) {
   BESTIARY_FILES[id] = `F_${id}`;
   if (!BESTIARY.includes(id)) BESTIARY.push(id);
 }
-for (const id of ['nachhall', 'kalkstaubgeist']) FADING_SHEETS.push(`enemy_${id}`);
+for (const id of ['nachhall', 'kalkstaubgeist']) FADING_SHEETS.push(`enemy_${id}`, `enemy_${id}_kt`); // _kt: Astra KT (12.12.)
 for (const id of DS_BOSSES) {
   BOSS_INTROS[id] = `${id}_ds`;
   BOSS_INTRO_IMAGES[`${id}_ds`] = [`DS_boss_${id}`, `ui/DS_boss_${id}.png`];
