@@ -1,0 +1,11 @@
+Prüfung LF gegen origin/main
+
+docs/art/lf_kampfblaetter.png  [neu]  4740x1632, 65 Farben
+public/sprites/battle/enemy_k3p_chargenpruefer_lf.png  [neu]  384x384, 30 Farben; Figur 51–56 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_garderobenpfaender_lf.png  [neu]  384x384, 25 Farben; Figur 47–55 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_gegenzeugenknuepfer_lf.png  [neu]  384x384, 26 Farben; Figur 42–46 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_lampengutachter_lf.png  [neu]  384x384, 27 Farben; Figur 47–55 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_pausenfischer_lf.png  [neu]  384x384, 23 Farben; Figur 36–48 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
