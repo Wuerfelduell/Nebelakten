@@ -1,0 +1,38 @@
+Prüfung KR gegen origin/main
+
+public/sprites/ui/fallenden/fall1/a.png  [neu]  480x270, 13 Farben
+public/sprites/ui/fallenden/fall1/ab.png  [neu]  480x270, 17 Farben
+public/sprites/ui/fallenden/fall1/b.png  [neu]  480x270, 7 Farben
+public/sprites/ui/fallenden/fall2/a.png  [neu]  480x270, 12 Farben
+public/sprites/ui/fallenden/fall2/ab.png  [neu]  480x270, 18 Farben
+public/sprites/ui/fallenden/fall2/b.png  [neu]  480x270, 18 Farben
+public/sprites/ui/fallenden/fall3/a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/fallenden/fall3/ab.png  [neu]  480x270, 21 Farben
+public/sprites/ui/fallenden/fall3/b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/fallenden/fall4/a.png  [neu]  480x270, 18 Farben
+public/sprites/ui/fallenden/fall4/ab.png  [neu]  480x270, 18 Farben
+public/sprites/ui/fallenden/fall4/b.png  [neu]  480x270, 18 Farben
+public/sprites/ui/fallenden/fall5/a.png  [neu]  480x270, 9 Farben
+public/sprites/ui/fallenden/fall5/ab.png  [neu]  480x270, 12 Farben
+public/sprites/ui/fallenden/fall5/b.png  [neu]  480x270, 12 Farben
+public/sprites/ui/fallenden/fall5/hg.png  [neu]  480x270, 40 Farben
+public/sprites/ui/fallenden/fall6/a.png  [neu]  480x270, 5 Farben
+public/sprites/ui/fallenden/fall6/ab.png  [neu]  480x270, 4 Farben
+public/sprites/ui/fallenden/fall6/b.png  [neu]  480x270, 5 Farben
+public/sprites/ui/fallenden/fall6/hg.png  [neu]  480x270, 40 Farben
+public/sprites/ui/fallenden/fall7/a.png  [neu]  480x270, 19 Farben
+public/sprites/ui/fallenden/fall7/ab.png  [neu]  480x270, 20 Farben
+public/sprites/ui/fallenden/fall7/b.png  [neu]  480x270, 9 Farben
+public/sprites/ui/fallenden/fall7/hg.png  [neu]  480x270, 40 Farben
+public/sprites/ui/fallenden/fall8/a.png  [neu]  480x270, 13 Farben
+public/sprites/ui/fallenden/fall8/ab.png  [neu]  480x270, 13 Farben
+public/sprites/ui/fallenden/fall8/b.png  [neu]  480x270, 7 Farben
+public/sprites/ui/fallenden/fall8/hg.png  [neu]  480x270, 40 Farben
+public/sprites/ui/fallenden/fall9/a.png  [neu]  480x270, 6 Farben
+public/sprites/ui/fallenden/fall9/ab.png  [neu]  480x270, 7 Farben
+public/sprites/ui/fallenden/fall9/b.png  [neu]  480x270, 4 Farben
+public/sprites/ui/fallenden/fall9/hg.png  [neu]  480x270, 39 Farben
+docs/art/kr_fallenden.png  [neu]  2880x4860, 51 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
