@@ -1,0 +1,46 @@
+Prüfung KW gegen origin/main
+
+docs/art/kw_zwischenbilder.png  [neu]  4748x1134, 1070 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_01a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_01c.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_02a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_02c.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_03a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_03c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_04a.png  [neu]  480x270, 26 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_04c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_05a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_05c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_01a.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_01c.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_02a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_02c.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_03a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_03c.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_04a.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_04c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_05a.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_05c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_01a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_01c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_02a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_02c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_03a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_03c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_04a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_04c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_05a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_05c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_01a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_01c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_02a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_02c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_03a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_03c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_04a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_04c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_05a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_05c.png  [neu]  480x270, 23 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
