@@ -1,0 +1,45 @@
+Prüfung LD gegen origin/main
+
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_01a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_01c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_02a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_02c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_03a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_03c.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_04a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_04c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_05a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_05c.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_01a.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_01c.png  [neu]  480x270, 29 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_02a.png  [neu]  480x270, 29 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_02c.png  [neu]  480x270, 29 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_03a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_03c.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_04a.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_04c.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_05a.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_05c.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_01a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_01c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_02a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_02c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_03a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_03c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_04a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_04c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_05a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_auftritt_05c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_01a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_01c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_02a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_02c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_03a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_03c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_04a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_04c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_05a.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k2_brandt/cs_k2_brandt_niederlage_05c.png  [neu]  480x270, 24 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
