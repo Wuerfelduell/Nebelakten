@@ -270,7 +270,5 @@ export function schlussStatus(state, deductionId) {
   if (state.isCertain(deductionId)) return { key: 'certain', cls: 'likely', label: 'gesichert' };
   if (state.isRefutedConclusion(deductionId)) return { key: 'refuted', cls: 'refuted', label: 'widerlegt' };
   if (state.isOpenEnded(deductionId)) return { key: 'open', cls: 'offen', label: OFFEN_LABEL };
-  // Codex-Gesamtprüfung 12.12.: Auch ohne deduction.offen kann eine Schlussfolgerung nie gesichert werden (zu wenig Quellen)
-  if (state.canBecomeCertain?.(deductionId) === false) return { key: 'open', cls: 'offen', label: OFFEN_LABEL };
   return { key: 'suspected', cls: 'suspected', label: 'Vermutung' };
 }

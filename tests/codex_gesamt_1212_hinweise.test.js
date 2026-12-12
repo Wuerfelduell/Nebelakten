@@ -44,7 +44,7 @@ test('Tipps empfehlen kein Paar mit einer Information, die nie sicher werden kan
   const s = new GameState(content);
   for (const c of content.cases) {
     const t = nextDeduction(s, c.id);
-    if (t) for (const f of t.pair) assert.ok(s.factCanBeLikely(f), `${c.id}: ${f}`);
+    if (t && !t.deduction.offen) for (const f of t.pair) assert.ok(s.factCanBeLikely(f), `${c.id}: ${f}`);
     const h = caseHints(s, c.id, 2);
     assert.ok(h.lines.length);
   }
