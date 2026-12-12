@@ -35,6 +35,19 @@
         ]
       },
       {
+        "text": "Wessen Kinder hingen sonst noch im Vergessmoor?",
+        "next": "k2n_kind_knoten",
+        "requires_quests_active": [
+          "k2n_moorkind"
+        ],
+        "requires_clues": [
+          "k2n_kind_holz"
+        ],
+        "hide_if_flags": [
+          "k2n_kind_knoten_gefragt"
+        ]
+      },
+      {
         "text": "Kann das Kind vorerst einen selbst gewählten Rufnamen haben?",
         "next": "k2n_kind_abkuerzung",
         "requires_quests_active": [
@@ -186,6 +199,20 @@
         ],
         "gives_money": 20,
         "honor": 1
+      },
+      "k2n_kind_knoten": {
+        "text": "Sedge schließt kurz die Augen. „Linnet und Lio habe ich selbst mit begraben. Linnet bekam blaues Garn, Lio rote Wolle, so wie ihre Mütter knüpfen.“\n\nSie tippt auf die Schlinge am Ärmel des Kindes. „Von einem dritten Täfelchen wusste ich nichts. Gelb mit drei Knoten gehört zu keinem der beiden. Das war Lins Zeichen.“",
+        "choices": [
+          {
+            "text": "Weiter."
+          }
+        ],
+        "sets_flags": [
+          "k2n_kind_knoten_gefragt"
+        ],
+        "gives_clues": [
+          "k2n_kind_knoten"
+        ]
       }
     }
   },

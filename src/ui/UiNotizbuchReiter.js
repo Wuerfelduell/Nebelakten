@@ -13,6 +13,7 @@ import { pathwayCardUrl, SPRITE_BASE, caseFileUrl } from '../world/assets.js';
 import { STATION_NAMES, DIRECTION_NAMES } from '../data/k3Ruf.js';
 import { knownPeople } from '../core/journal.js';
 import { personPlaces } from '../core/Guide.js';
+import { schlussStatus } from '../core/hints.js';
 import { RIVALE_REGELN, rivaleName } from '../data/rivale.js';
 import { PVG_UI } from '../data/pfadviertelGeschichte.js';
 import { hatNarbe, NARBE } from '../core/Narbe.js';
@@ -275,7 +276,8 @@ export class UiNotizbuchReiter {
     }).join('');
     const ded = s.content.deductions.filter((d) => d.case === caseId && s.hasConclusion(d.id));
     // Eine Vermutung sagt gleich, welche Information noch eine Quelle braucht und wo es eine gibt
-    const concl = ded.map((d) => `<li class="${s.isCertain(d.id) ? '' : 'open'}" data-ded="${d.id}"><strong>${esc(d.name)}</strong> ${s.isCertain(d.id) ? '<span class="badge likely">gesichert</span>' : '<span class="badge suspected">Vermutung</span>'}<br>${esc(d.text)}</li>`).join('');
+    const badge = (id) => { const st = schlussStatus(s, id); return `<span class="badge ${st.cls}">${esc(st.label)}</span>`; };
+    const concl = ded.map((d) => `<li class="${s.isSettled(d.id) ? '' : 'open'}" data-ded="${d.id}"><strong>${esc(d.name)}</strong> ${badge(d.id)}<br>${esc(d.text)}</li>`).join('');
     const total = s.content.deductions.filter((d) => d.case === caseId && d.honor !== 0).length;
     const detailId = this.selected[this.selected.length - 1];
     const detail = detailId
