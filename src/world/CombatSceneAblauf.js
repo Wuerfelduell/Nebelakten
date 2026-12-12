@@ -392,18 +392,21 @@ export class CombatSceneAblauf {
     const sheet = BOSS_FORMS[this.encounterId];
     if (!sheet || this.transformed || !this.combat.enraged() || !this.textures.exists(sheet) || !this.enemySheet) return 0;
     this.transformed = true;
-    const anwenden = () => {
+    // mitSzene: die Zwischenszene hatte schon Blitz und Ruck und blendet gerade über; dann kein zweiter Blitz und keine Büste
+    const anwenden = (mitSzene = false) => {
       this.enemySheet = sheet;
       this.enemy.setTexture(sheet, 0).setOrigin(0.5, this.sheetOriginY(sheet)).setScale(BATTLE_SHEET_SCALE[sheet] ?? KAMPF_SKALA);
-      this.cameras.main.shake(300, 0.006);
-      this.cameras.main.flash(200, 120, 60, 40);
+      if (!mitSzene) {
+        this.cameras.main.shake(300, 0.006);
+        this.cameras.main.flash(200, 120, 60, 40);
+      }
       this.float('Verwandlung!', 'enemy', 'crit');
-      if (!this.anim(this.enemy, 'phase2')) this.idle(this.enemy);
+      if (mitSzene || !this.anim(this.enemy, 'phase2')) this.idle(this.enemy);
       // Paket J: die Kulisse bricht auf, die Büste der neuen Gestalt blitzt auf
       const bg = BOSS_FORM_BACKGROUNDS[this.encounterId];
       if (bg && this.bgImage && this.textures.exists(bg)) this.bgImage.setTexture(bg);
       const [bust] = BOSS_FORM_INTROS[this.encounterId] ?? [];
-      if (bust && this.textures.exists(bust)) {
+      if (bust && !mitSzene && this.textures.exists(bust)) {
         const img = this.add.image(VIEW_W - 90, 135, bust).setDepth(91).setScale(0.75).setAlpha(0);
         this.tweens.add({ targets: img, alpha: 1, duration: 200, yoyo: true, hold: 700, onComplete: () => img.destroy() });
       }

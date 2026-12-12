@@ -12,6 +12,7 @@ import { now, BAR } from './kampfSzeneWerte.js';
 import { CombatSceneBuehne } from './CombatSceneBuehne.js';
 import { CombatSceneAblauf } from './CombatSceneAblauf.js';
 import { CombatSceneFormSzene } from './CombatSceneFormSzene.js';
+import { bsUebergang } from '../ui/BossSzene.js';
 import { mixin } from '../core/mixin.js';
 
 export class CombatScene extends Phaser.Scene {
@@ -115,6 +116,14 @@ export class CombatScene extends Phaser.Scene {
     const intro = (this.combat.enc.intro_varianten ?? []).find((v) => this.combat.state.meets(v))?.text ?? this.combat.enc.intro;
     this.ui.combatMessage(intro + (this.combat.weak ? `\n\n${this.combat.enc.weak_text}` : '') + ward + pack + (wt ? `\n\n${wt}` : ''), 'Weiter mit E', this.combat.enc.scene);
     // transition_out deckt auf (Schwarz → Bild), transition_in deckt zu
+    // Nach einer Boss-Zwischenszene: deren Schlussbild fliegt auf den Platz des Gegners und blendet aus, die Oberfläche blendet danach ein
+    if (this.ui.bsVorhang && !this.splitHalf) {
+      this.ui.layer.classList.add('bs-kampf-aus');
+      const e = this.enemy;
+      bsUebergang(this.ui, e ? { x: e.x, y: e.y, skala: e.scaleX } : null);
+      this.time.delayedCall(950, () => this.bossIntro()); // Namensbanner erst, wenn die Figur gelandet ist
+      return;
+    }
     this.playTransition('transition_out', () => this.bossIntro()) || (this.cameras.main.fadeIn(250, 0, 0, 0), this.bossIntro());
   }
 
