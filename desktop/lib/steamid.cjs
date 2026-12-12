@@ -27,6 +27,16 @@ function schreiben(datei, appId, depotId) {
   return { appId: a, depotId: d };
 }
 
+// Release-Build (Upload zu Steam): verweigert die Valve-Test-App und ein fehlendes Depot.
+// Der Testpfad (`dist`, `dist -- --steam-test`) bleibt davon unberührt.
+function pruefeRelease(ids) {
+  if (ids.test) throw new Error(`Release verweigert: App-ID ist ${TEST_APP} (Valve-Test-App). Erst \`npm --prefix desktop run steam-id -- <AppID> <DepotID>\`.`);
+  if (!ids.depotId) throw new Error('Release verweigert: keine depotId in steam.config.json. Erst `npm --prefix desktop run steam-id -- <AppID> <DepotID>`.');
+  if (ids.depotId === TEST_APP || ids.depotId === TEST_APP + 1) throw new Error(`Release verweigert: Depot-ID ${ids.depotId} gehört zur Valve-Test-App.`);
+  if (ids.depotId === ids.appId) throw new Error('Release verweigert: Depot-ID und App-ID sind gleich.');
+  return ids;
+}
+
 // SteamPipe-Skripte aus den Vorlagen; Pfade gelten relativ zu desktop/steampipe/.
 function steampipe(ordner, { appId, depotId }) {
   if (!depotId) throw new Error('Keine depotId in steam.config.json: erst `npm --prefix desktop run steam-id -- <AppID> <DepotID>`.');
@@ -39,4 +49,4 @@ function steampipe(ordner, { appId, depotId }) {
   return path.join(ordner, 'app_build.vdf');
 }
 
-module.exports = { TEST_APP, pruefeId, lesen, schreiben, steampipe };
+module.exports = { TEST_APP, pruefeId, lesen, schreiben, pruefeRelease, steampipe };

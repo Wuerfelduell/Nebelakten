@@ -3,6 +3,8 @@
 //
 // Aufruf:  npm run build && node tools/rauchtest/rauchtest.mjs            (startet selbst `vite preview`)
 //          node tools/rauchtest/rauchtest.mjs http://localhost:4173/      (gegen einen laufenden Server)
+//          node tools/rauchtest/rauchtest.mjs --kurz                       (Kurzfassung vor dem Pages-Deploy, deploy.yml:
+//                                                                            Titel, neues Spiel, ein Kampf, Speichern+Laden)
 //
 // Schritte: Titel lädt ohne Konsolenfehler/404 → neues Spiel mit Story-Einstieg (Marlowe sofort, kein Kampf) →
 // Gefahr im Fall ruft Holt, Training (ein Bot kämpft im Takt) → ein normaler Kampf → Notizbuch (alle Reiter) + Lexikon →
@@ -115,8 +117,10 @@ async function kampfDurchspielen(page, ms = 120000) {
 }
 
 // --- Schritte -------------------------------------------------------------------------
+const KURZ = process.argv.includes('--kurz');
 const schritte = [];
-const schritt = (name, fn) => schritte.push({ name, fn });
+// kurz: Schritt gehört zur Kurzfassung vor dem Deploy (lädt Titel, Weltszene, Kampfszene und Spielstand einmal).
+const schritt = (name, fn, { kurz = false } = {}) => schritte.push({ name, fn, kurz });
 let browser;
 let page;
 let stand = null;
@@ -130,7 +134,7 @@ schritt('Titel lädt ohne Fehler', async () => {
   const knöpfe = await page.$$eval('#ui button[data-act]', (bs) => bs.map((b) => b.dataset.act));
   for (const k of ['new', 'koop', 'options']) if (!knöpfe.includes(k)) throw new Error(`Titelmenü ohne Knopf „${k}“`);
   log(`  Titel nach ${((Date.now() - t0) / 1000).toFixed(1)} s bereit`);
-});
+}, { kurz: true });
 
 schritt('Neues Spiel', async () => {
   await page.click('#ui button[data-act="new"]');
@@ -142,7 +146,7 @@ schritt('Neues Spiel', async () => {
   if (s.kampf || !s.fall) throw new Error('Neues Spiel beginnt nicht mit dem Fall');
   await page.evaluate(() => window.__nebel.ui.close());
   log(`  Start in ${s.map}, Marlowe hat den Fall übergeben`);
-});
+}, { kurz: true });
 
 schritt('Gefahr ruft Holt', async () => {
   await page.evaluate(() => window.__nebel.state.startQuest('fog_hound')); // Greta warnt vor dem Ding im Nebel
@@ -168,7 +172,7 @@ schritt('Normaler Kampf', async () => {
   const erg = await page.evaluate(() => window.__kampfErgebnis);
   if (k.ausgang !== 'won') throw new Error(`Kampf gegen ${k.gegner} nicht gewonnen (${k.ausgang})`);
   log(`  ${k.gegner}: ${k.ausgang} nach ${k.zuege} Zügen, ${k.sek} s (Rückgabe: ${JSON.stringify(erg).slice(0, 40)})`);
-});
+}, { kurz: true });
 
 schritt('Notizbuch und Lexikon', async () => {
   await page.keyboard.press('KeyJ');
@@ -201,7 +205,7 @@ schritt('Speichern und Laden', async () => {
   const neu = await page.evaluate(() => { const s = window.__nebel.state; return { map: s.map, money: s.money, flags: [...s.flags].filter((f) => !/^(wetter|gezeit)_/.test(f)).sort().join(','), training: s.flags.has('training_done') }; });
   for (const k of Object.keys(stand)) if (neu[k] !== stand[k]) throw new Error(`Nach dem Laden ${k} = ${neu[k]}, erwartet ${stand[k]}`);
   log(`  Stand zurück: ${JSON.stringify(neu)}`);
-});
+}, { kurz: true });
 
 schritt('Lokaler Koop-Start', async () => {
   await page.context().close();
@@ -233,7 +237,9 @@ const start = Date.now();
 let ok = true;
 try {
   browser = await chromium.launch();
-  for (const [i, s] of schritte.entries()) {
+  const auswahl = KURZ ? schritte.filter((s) => s.kurz) : schritte;
+  if (KURZ) log(`Kurzfassung: ${auswahl.map((s) => s.name).join(' → ')}`);
+  for (const [i, s] of auswahl.entries()) {
     const vorher = fehler.length;
     const t0 = Date.now();
     try {
@@ -256,6 +262,6 @@ try {
   await browser?.close().catch(() => {});
   stopServer();
 }
-log(`\nRauchtest ${ok ? 'bestanden' : 'FEHLGESCHLAGEN'} in ${((Date.now() - start) / 1000).toFixed(0)} s`);
+log(`\nRauchtest${KURZ ? ' (kurz)' : ''} ${ok ? 'bestanden' : 'FEHLGESCHLAGEN'} in ${((Date.now() - start) / 1000).toFixed(0)} s`);
 writeFileSync(join(OUT, 'protokoll.txt'), protokoll.join('\n') + '\n');
 process.exit(ok ? 0 : 1);

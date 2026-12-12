@@ -13,7 +13,7 @@ und die SteamPipe-Skripte für den Upload werden daraus abgeleitet. Bis dahin st
 
    ```powershell
    npm --prefix desktop run steam-id -- 3123450 3123451
-   npm --prefix desktop run dist
+   npm --prefix desktop run release
    ```
 
    Lässt du die Depot-ID weg, wird App-ID + 1 genommen. Das Skript prüft die Zahlen und lehnt 480 ab.
@@ -24,7 +24,9 @@ Ohne Zahlen zeigt `npm --prefix desktop run steam-id` den aktuellen Stand.
 ## Was danach automatisch passiert
 
 - Die Exe meldet sich bei Steam mit der neuen ID an (`steamworks.init`). Läuft Steam nicht, startet das Spiel trotzdem, nur ohne Erfolge, Overlay und Rich Presence.
-- Jeder `dist`-Build schreibt `desktop/steampipe/app_build.vdf` und `depot_build.vdf` mit den richtigen IDs neu.
+- Nur der Release-Build (`npm --prefix desktop run release`) schreibt `desktop/steampipe/app_build.vdf` und `depot_build.vdf`
+  mit den richtigen IDs. Er bricht vor dem Bauen ab, wenn noch 480 eingetragen ist oder die Depot-ID fehlt, und nimmt
+  `--steam-test` nicht an. Ein normaler `dist`-Build (Test) löscht die beiden Skripte, damit kein Test-Build hochgeladen wird.
   Hochladen dann mit:
 
   ```powershell
