@@ -59,3 +59,18 @@ test('zwischen: dicht = 21 Bilder, gleiche Gesamtdauer, fx3 als Einschlag', asyn
     assert.equal(mit.ueberblenden, 60);
   } finally { m.BOSS_SZENEN[key] = vorher; }
 });
+
+test('fxStufen: true = 2 Stufen, Zahl = so viele Auf-/Abbau-Bilder', async () => {
+  const m = await import('../src/data/bossSzenen.js');
+  m.BOSS_SZENEN['test/x2'] = { zwischen: true, bg: 'bg', art: 'auftritt', fxStufen: true };
+  m.BOSS_SZENEN['test/x4'] = { zwischen: true, bg: 'bg', art: 'auftritt', fxStufen: 4, fx3: true };
+  const b2 = m.bossSzeneBilder('test/x2'), b4 = m.bossSzeneBilder('test/x4');
+  assert.equal(b2.fxStufen.length, 8);
+  assert.equal(b4.fxStufen.length, 4 * 4 + 4); // fx1/fx2 je auf1–4 + ab1–4, fx3 nur ab1–4
+  assert.ok(b4.fxStufen.some((x) => x.pfad.endsWith('_fx1_auf4.png')));
+  const a4 = m.bossSzeneAblauf('test/x4');
+  const s = a4.fx[0].schritte;
+  assert.deepEqual(s.map((x) => x.st), ['auf1', 'auf2', 'auf3', 'auf4', '', 'ab1', 'ab2', 'ab3', 'ab4', null]);
+  assert.ok(s.every((x, i) => i === 0 || x.t >= s[i - 1].t));
+  delete m.BOSS_SZENEN['test/x2']; delete m.BOSS_SZENEN['test/x4'];
+});
