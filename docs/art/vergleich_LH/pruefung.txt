@@ -1,0 +1,9 @@
+Prüfung LH gegen origin/main
+
+public/sprites/battle/enemy_ds_gb_bruchmeister_lh.png  [neu]  576x576, 18 Farben; Figur 85–89 px in 96er-Zelle
+public/sprites/battle/enemy_ds_gb_schluchtrufer_lh.png  [neu]  576x576, 20 Farben; Figur 80–92 px in 96er-Zelle
+public/sprites/battle/enemy_ds_gb_tiefenvorarbeiter_lh.png  [neu]  768x768, 23 Farben; Figur 85–98 px in 128er-Zelle
+public/sprites/battle/enemy_ds_gb_weichenfresser_lh.png  [neu]  576x576, 19 Farben; Figur 46–58 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
