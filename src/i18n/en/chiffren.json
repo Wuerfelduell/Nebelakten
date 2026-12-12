@@ -39,7 +39,6 @@
  "Lotsenregister, verschlüsselt ansehen": "Examine pilot register, encrypted",
  "Entschlüsselt: Lotsenregister, verschlüsselt": "Deciphered: Pilot register, encrypted",
  "Geheimschrift": "Cipher",
- "Geheim": "Coded",
  "Entziffert": "Decoded",
  "Ring": "Ring",
  "Entziffert!": "Deciphered!",
@@ -55,6 +54,7 @@
  "Du hast diesen Zettel schon entschlüsselt.": "You have already deciphered this note.",
  "Ring nach links drehen": "Turn ring left",
  "Ring nach rechts drehen": "Turn ring right",
+ "@chiffre Geheim": "Coded",
  "Ring 1": "Ring 1",
  "Ring 2": "Ring 2",
  "Ring 3": "Ring 3"

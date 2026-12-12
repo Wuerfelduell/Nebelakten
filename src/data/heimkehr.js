@@ -37,7 +37,7 @@ const VON = ['kettlegate', 'wexmoor', 'dunscar', 'calderwick']; // Briarholt: Li
 
 // --- Nachhall: sechs Orte je Stadt ------------------------------------------------------------------------------
 
-const prompt = L('Nachhall', 'Echo');
+const prompt = L('Nachhall', 'Reverberation'); // wie die Fertigkeit und die Dunscarer Orte gleichen Namens
 /** [id, Karte, Titel, Text, Varianten?] — der Text erzählt, was dort damals war und was heute davon übrig ist.
  * Varianten [{ flag, title?, text }]: Hat die Geschichte anders geendet (Kapitel-2-Ende), steht dort ein anderer Text. */
 export const NACHHALL = {

@@ -204,7 +204,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
     : view === 'bestiar' ? bestiarTitelHtml(ui, slots)
     : view === 'keys' ? `<aside class="pm-side wide tk-side">${keysListHtml(capturing)}</aside>` : galSide;
   const el = ui.open('title', `
-    <div class="tm-left tm-view-${view}">
+    <div class="tm-left tm-view-${view}"${istGalerieAnsicht(view) ? ' data-tr="galerie"' : ''}>
       <header class="tm-logo">
         <span class="tm-kicker">${kicker}</span>
         <h1 class="tm-title tm-title-logo" aria-label="${esc(c.title)}"><span class="tm-wortmarke" aria-hidden="true"><span class="tm-glimmen"></span></span></h1>

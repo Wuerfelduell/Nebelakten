@@ -6,6 +6,8 @@
  * (abspannWoerterbuch). Logik in core/Abspann.js, Oberfläche in ui/AbspannUi.js. Ändert keine Spielwerte.
  */
 
+import { kontextSchluessel } from '../i18n/kontext.js';
+
 /** Gesetzt von jedem Ende in Varrowmouth (data/varrowmouth.js); der Abspann läuft danach einmal von selbst. */
 export const ABSPANN_OFFEN = 'abspann_offen';
 export const ABSPANN_GESEHEN = 'abspann_gesehen';
@@ -152,9 +154,12 @@ export const ABSPANN_UI = {
 export const ersetzeName = (t, name) => t.replaceAll('{name}', name);
 
 /** Englisches Wörterbuch aller Abspann-Texte (Rivalen-Tafeln für jeden Namen). */
+// Titel, die anderswo etwas anderes heißen („Zu zweit“ ist auch ein Gegnerangriff: Two of them) – nur im Abspann so übersetzt
+const NUR_IM_ABSPANN = new Set(['Zu zweit']);
+
 export function abspannWoerterbuch(rivalen = {}) {
   const out = {};
-  const add = ([de, en]) => { out[de] = en; };
+  const add = ([de, en]) => { out[NUR_IM_ABSPANN.has(de) ? kontextSchluessel('abspann', de) : de] = en; };
   for (const t of Object.values(ABSPANN_TAFELN)) {
     add(t.titel);
     if (t.grund) add(t.grund);

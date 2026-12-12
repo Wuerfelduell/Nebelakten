@@ -68,7 +68,7 @@
  "Rüstung -{0}": "armour -{0}",
  "{0} Leben für die Konzentration": "{0} health for focus",
  "ungenau, nur ein Bruchteil der Wucht": "imprecise, only a fraction of the force",
- "nächster Angriff geht ins Leere": "next attack hits nothing",
+ "nächster Angriff geht ins Leere": "next attack misses",
  "Blutung versiegt": "bleeding stops",
  "nächste Fertigkeit im Fokus": "next skill in focus",
  "Torf-Retter liegt auf euch beiden": "Peat Rescuer lies on you both",

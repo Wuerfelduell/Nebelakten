@@ -135,8 +135,8 @@ export class Ui {
         <div class="talentbar hidden" data-tbar="1"></div>
         <div class="talentbar p2 hidden" data-tbar="2"></div>
       </div>
-      <button class="prompt hidden"></button>
-      <button class="prompt prompt2 hidden"></button>
+      <button class="prompt hidden" data-tr="prompt"></button>
+      <button class="prompt prompt2 hidden" data-tr="prompt"></button>
       <div class="toasts"></div>
       <div class="klanghinweise" aria-live="polite"></div>
       <div class="layer"></div>
@@ -631,7 +631,8 @@ export class Ui {
     this.modal = kind;
     this.layer.classList.remove('has-titlescene', 'tm-layer', 'pm-layer');
     this.layer.onpointermove = null;
-    this.layer.innerHTML = `<div class="panel ${cls}">${html}</div>`;
+    // data-tr: Fensterart als Szene für Kontext-Übersetzungen („@abspann Zu zweit“, core/I18n.js)
+    this.layer.innerHTML = `<div class="panel ${cls}" data-tr="${kind}">${html}</div>`;
     this.setPrompt(null);
     this.restoreScroll(kind);
     if (!['title', 'pause', 'combat', 'chiffre'].includes(kind)) {

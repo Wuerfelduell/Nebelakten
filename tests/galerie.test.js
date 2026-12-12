@@ -87,7 +87,7 @@ test('Figuren: nur mit Porträt, gesperrte als Fragezeichen', () => {
 });
 
 test('Alle Texte stehen im englischen Wörterbuch', () => {
-  const fehlt = [...galerieTexte()].filter((s) => !(s in en));
+  const fehlt = [...galerieTexte()].filter((s) => !(s in en) && !(`@galerie ${s}` in en)); // „@galerie …“: nur in der Galerie so übersetzt (core/I18n.js)
   assert.deepEqual(fehlt, []);
   for (const k of ['{0} / {1} freigeschaltet', '{0} gefunden', '{0} freigeschaltet']) assert.ok(en[k], k);
 });
