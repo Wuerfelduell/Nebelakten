@@ -2168,10 +2168,24 @@ html.fx-aus .zw-bild { animation: none !important; transform: scale(1.04); }
 .bs-kamera.faehrt { animation: bs-kamera var(--bs-dauer, 3000ms) linear both; }
 .bs-kamera.ruck { animation: bs-kamera var(--bs-dauer, 3000ms) linear both, bs-ruck 0.32s steps(4) 1; }
 .bs-kamera img, .bs-nah { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-.bs-fig { opacity: 0; transition: opacity 0.14s linear; }
+.bs-fig { opacity: 0; transition: opacity var(--bs-blend, 140ms) linear; transform-origin: 62.5% 88.889%; }
+/* Kampfoberfläche: blendet beim Kampfstart und nach einer Szene langsam ein (Seb 12.12.) */
+.combat { animation: cb-ein 0.7s ease-out both; }
+.bs-kampf-aus .combat { opacity: 0; animation: none; }
+@keyframes cb-ein { from { opacity: 0; } to { opacity: 1; } }
+/* Vorhang: Schlussbild der Szene steht, bis der Kampf da ist, dann fliegt die Figur auf ihren Kampfplatz */
+.bs-vorhang { position: absolute; inset: 0; z-index: 40; pointer-events: none; transition: opacity 0.36s linear; }
+.bs-vorhang .zw-balken { animation: none; transition: opacity 0.4s ease-out; }
+.bs-vorhang .bs-kamera { transition: transform 0.5s ease-in-out; }
+.bs-vorhang .bs-fig, .bs-vorhang .bs-bg { transition: transform 0.52s ease-in-out, opacity var(--bs-blend, 140ms) linear; }
+.bs-vorhang.landet .zw-balken { opacity: 0; }
+.bs-vorhang.weg { opacity: 0; }
 .bs-fig.an { opacity: 1; }
-.bs-fx { opacity: 0; transition: opacity 0.35s ease-out; }
-.bs-fx.an { animation: bs-flackern 0.5s steps(2) infinite alternate; opacity: 1; }
+.bs-fx { opacity: 0; transition: opacity 0.4s ease-in; }
+.bs-fx.an { animation: bs-fx-ein 0.3s ease-out both, bs-flackern 0.5s steps(2) 0.3s infinite alternate; opacity: 1; }
+.bs-fxs { transition: opacity 0.12s linear; }
+.bs-fxs.an { animation: none; }
+@keyframes bs-fx-ein { from { opacity: 0; } to { opacity: 1; } }
 .bs-blitz { position: absolute; inset: 0; background: #f4ecff; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
 .bs-blitz.an { animation: bs-blitz 0.45s ease-out both; }
 .bs-nah { opacity: 0; z-index: 1; }
@@ -2182,6 +2196,7 @@ html.fx-aus .zw-bild { animation: none !important; transform: scale(1.04); }
 @keyframes bs-blitz { 0% { opacity: 0; } 15% { opacity: 0.85; } 100% { opacity: 0; } }
 @keyframes bs-nah { from { transform: scale(1.0); } to { transform: scale(1.06); } }
 html.fx-aus .bs-kamera, html.fx-aus .bs-nah.an, html.fx-aus .bs-fx.an { animation: none !important; }
+html.fx-aus .combat { animation: none; }
 html.fx-aus .bs-blitz.an { animation: none; }
 @media (max-width: 700px) {
   .zw-zeile { bottom: 11%; width: 92%; font-size: 0.9em; }

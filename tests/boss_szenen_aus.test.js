@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { BOSS_SZENEN, BOSS_SZENEN_AKTIV, BOSS_SZENEN_KAEMPFE, BOSS_SZENEN_ZUORDNUNG, bossSzeneBilder } from '../src/data/bossSzenen.js';
 
 // Seb 05./06.12.2026: Boss-Zwischenszenen je Kapitel-Ordner schaltbar; nur geprüfte Ordner laufen im Spiel.
@@ -29,4 +29,33 @@ test('Zwischenbilder: 11 Frames, gleiche Gesamtdauer', async () => {
     assert.equal(mit.frames.length, 11);
     assert.ok(Math.abs(mit.ende - ohne.ende) <= 5);
   } finally { delete m.BOSS_SZENEN[key].zwischen; }
+});
+
+// Astra KU/KV (12.12.): Miriam und Miss Wren haben Auftritt + Verwandlung; die Verwandlung hängt am Gestaltwechsel (`form`)
+test('Miriam und Wren: Auftritt vor dem Kampf, Verwandlung beim Gestaltwechsel', async () => {
+  const { BOSS_FORMS } = await import('../src/world/assets.js');
+  for (const [enc, ordner] of [['miriam', 'k1_miriam'], ['miss_wren', 'k1_wren']]) {
+    assert.deepEqual(BOSS_SZENEN_KAEMPFE[enc], { vor: `${ordner}/auftritt`, form: `${ordner}/verwandlung` });
+    assert.ok(BOSS_FORMS[enc], `${enc} braucht eine zweite Gestalt`);
+  }
+  const ablauf = readFileSync('src/world/CombatSceneAblauf.js', 'utf8');
+  assert.match(ablauf, /formSzeneSpielen\(anwenden\)/);
+});
+
+test('zwischen: dicht = 21 Bilder, gleiche Gesamtdauer, fx3 als Einschlag', async () => {
+  const m = await import('../src/data/bossSzenen.js');
+  const key = 'k2_brandt/auftritt';
+  const vorher = { ...m.BOSS_SZENEN[key] };
+  const ohne = m.bossSzeneAblauf(key);
+  Object.assign(m.BOSS_SZENEN[key], { zwischen: 'dicht', fx3: true });
+  try {
+    const fr = m.bossSzeneFrames(key);
+    assert.equal(fr.length, 21);
+    assert.deepEqual(fr.slice(0, 5), ['01', '01a', '01b', '01c', '02']);
+    const mit = m.bossSzeneAblauf(key);
+    assert.ok(Math.abs(mit.ende - ohne.ende) <= 10);
+    assert.equal(mit.fx.length, 3);
+    assert.equal(m.bossSzeneBilder(key).fx.length, 3);
+    assert.equal(mit.ueberblenden, 60);
+  } finally { m.BOSS_SZENEN[key] = vorher; }
 });

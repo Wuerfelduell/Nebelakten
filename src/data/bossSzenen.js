@@ -11,16 +11,25 @@
  */
 
 /** Szenen: Schlüssel `<ordner>/<szene>` → Ablauf. */
-/** zwischen: Codex IT/IU (08.12.) lieferten je fünf Zwischenbilder 01b…05b. */
+/**
+ * zwischen: Codex IT/IU (08.12.) lieferten je fünf Zwischenbilder 01b…05b.
+ * faktor: Vergrößerung der Figur gegenüber dem Kampfblatt (Standard 2); damit fliegt das Schlussbild auf Platz und Größe im Kampf.
+ * fxStufen: Effekte haben Auf- und Abbau-Bilder _fx1_auf1/_auf2 und _fx1_ab1/_ab2 (fx3 nur _ab1/_ab2), sonst blenden sie weich.
+ */
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { zwischen: true, bg: 'bg_sternwarte', art: 'auftritt' },
   'k1_starling/verwandlung': { zwischen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
-  'k2_brandt/auftritt': { zwischen: true, bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
-  'k2_brandt/niederlage': { zwischen: true, bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k2_brandt/auftritt': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
+  'k2_brandt/niederlage': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k3_starling/verwandlung': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
   'k3_starling/sieg': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
   'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
+  // Astra KU/KV (12.12., Seb: „pixeltreu und hübsch“): K1-Fallbosse, Verwandlung läuft mitten im Kampf (Zuordnung `form`)
+  'k1_miriam/auftritt': { zwischen: true, bg: 'bg_resonanzkammer', art: 'auftritt' },
+  'k1_miriam/verwandlung': { zwischen: true, bg: 'bg_resonanzkammer', art: 'verwandlung' },
+  'k1_wren/auftritt': { zwischen: true, bg: 'bg_traumkeller', art: 'auftritt' },
+  'k1_wren/verwandlung': { zwischen: true, bg: 'bg_traumkeller', art: 'verwandlung' },
 };
 
 /**
@@ -32,6 +41,8 @@ export const BOSS_SZENEN_AKTIV = {
   k2_brandt: true, // GK 2. Fassung geprüft 06.12.
   k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
+  k1_miriam: true, // Astra KU, Seb-OK 12.12.
+  k1_wren: true, // Astra KV, Seb-OK 12.12.
 };
 const aktiv = (key) => key && BOSS_SZENEN_AKTIV[key.split('/')[0]] === true;
 
@@ -45,6 +56,9 @@ export const BOSS_SZENEN_ZUORDNUNG = {
   ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling/sieg' },
   hs2_starling: { nach: 'k6_starling/niederlage' }, // Verwandlung passiert hier mitten im Kampf, darum keine Szene davor
   hs2_starling_gestalt: { vor: 'k6_starling/auftritt', nach: 'k6_starling/niederlage' },
+  // `form`: beim Gestaltwechsel mitten im Kampf (BOSS_FORMS, world/CombatSceneAblauf.transform), gespielt auf der Kampfbühne
+  miriam: { vor: 'k1_miriam/auftritt', form: 'k1_miriam/verwandlung' },
+  miss_wren: { vor: 'k1_wren/auftritt', form: 'k1_wren/verwandlung' },
 };
 
 /** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (nur eingeschaltete Ordner). */
@@ -60,7 +74,9 @@ export const bossSzeneFlag = (key) => `bs_${key.replace('/', '_')}`;
  */
 export function bossSzeneFrames(key) {
   const def = BOSS_SZENEN[key];
-  return [1, 2, 3, 4, 5, 6].flatMap((n) => (def.zwischen && n < 6 ? [`0${n}`, `0${n}b`] : [`0${n}`]));
+  // zwischen: 'dicht' (Astra KW/KX–LC): je Schritt drei Zwischenbilder 0Na, 0Nb, 0Nc
+  const mitte = def.zwischen === 'dicht' ? ['a', 'b', 'c'] : def.zwischen ? ['b'] : [];
+  return [1, 2, 3, 4, 5, 6].flatMap((n) => (n < 6 ? [`0${n}`, ...mitte.map((z) => `0${n}${z}`)] : [`0${n}`]));
 }
 
 /** Bilder einer Szene (Pfade relativ zu sprites/). */
@@ -71,10 +87,19 @@ export function bossSzeneBilder(key) {
   return {
     bg: `battle/${def.bg}.png`,
     figur: bossSzeneFrames(key).map((s) => p(s)),
-    fx: [p('fx1'), p('fx2')],
+    fx: [p('fx1'), p('fx2'), ...(def.fx3 ? [p('fx3')] : [])],
+    fxStufen: def.fxStufen ? fxStufen(def).flatMap(({ i, auf, ab }) => [...auf, ...ab].map((st) => ({ i, st, pfad: p(`fx${i + 1}_${st}`) }))) : [],
     nah: def.nah ? p('nah') : null,
   };
 }
+
+/** Auf- und Abbau-Bilder je Effekt-Ebene (Seb 12.12.: Effekte sollen sich aufbauen und wieder vergehen, nicht aufploppen). */
+function fxStufen(def) {
+  const n = def.fx3 ? 3 : 2;
+  return Array.from({ length: n }, (_, i) => ({ i, auf: def.fxStufen && i < 2 ? ['auf1', 'auf2'] : [], ab: def.fxStufen ? ['ab1', 'ab2'] : [] }));
+}
+export const FX_STUFE = 90; // ms je Auf-/Abbau-Bild
+export const FX_AUSBLENDEN = 400; // ms, so lange blendet ein Effekt ohne Abbau-Bilder aus
 
 /**
  * Zeitplan in ms: je Figur-Frame [Start, Halten], Überblendung zwischen den Frames, Effekte und Nahaufnahme.
@@ -86,15 +111,28 @@ export function bossSzeneAblauf(key) {
   const frames = [];
   let t = 250; // kurz nur der Hintergrund, dann tritt die Figur ein
   // Mit Zwischenbildern: Haltezeit eines Schlüsselbilds teilt sich 60/40 mit seinem Zwischenbild (Gesamtdauer bleibt gleich)
-  const halt = def.zwischen ? halten.flatMap((h, i) => (i < 5 ? [Math.round(h * 0.6), Math.round(h * 0.4)] : [h])) : halten;
+  const teile = def.zwischen === 'dicht' ? [0.3, 0.2, 0.3, 0.2] : def.zwischen ? [0.6, 0.4] : [1];
+  const halt = halten.flatMap((h, i) => (i < 5 ? teile.map((t) => Math.round(h * t)) : [h]));
   for (const h of halt) { frames.push({ t, h }); t += h; }
   const k = (s) => bossSzeneFrames(key).indexOf(s);
   // Zwei-Bild-Schleife (fertige Gestalt schwebt): 05/06 im Wechsel
   const schleife = def.schleife ? [0, 1, 2].flatMap((i) => [{ n: k('05'), t: t + i * 360 }, { n: k('06'), t: t + i * 360 + 180 }]) : [];
   if (def.schleife) t += 3 * 360;
   const f = (n) => frames[k(`0${n}`)];
-  const fx = [{ i: 0, an: f(2).t, aus: f(5).t }, { i: 1, an: f(4).t, aus: t }];
+  const fx = [{ i: 0, an: f(2).t, aus: f(5).t }, { i: 1, an: f(4).t, aus: t }, ...(def.fx3 ? [{ i: 2, an: f(5).t, aus: f(5).t + 200 }] : [])];
+  // Schritte je Effekt: { t, st } – st '' = Hauptbild, 'auf1'… = Stufenbild, null = aus (blendet weich aus)
+  const stufen = fxStufen(def);
+  for (const e of fx) {
+    const { auf, ab } = stufen[e.i];
+    e.schritte = [
+      ...auf.map((st, j) => ({ t: Math.max(0, e.an - (auf.length - j) * FX_STUFE), st })),
+      { t: e.an, st: '' },
+      ...ab.map((st, j) => ({ t: e.aus + j * FX_STUFE, st })),
+      { t: e.aus + ab.length * FX_STUFE, st: null },
+    ];
+  }
   const nah = def.nah ? { t, dauer: 1400 } : null;
-  const ende = nah ? t + nah.dauer : t + 200;
-  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? f(3).t : null, ueberblenden: 140 };
+  // Schluss: die Effekte vergehen noch (Abbau-Bilder oder Ausblenden), erst dann endet die Szene
+  const ende = nah ? t + nah.dauer : t + Math.max(200, ...fx.map((e) => e.schritte.at(-1).t - t + (stufen[e.i].ab.length ? 120 : FX_AUSBLENDEN)));
+  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? f(3).t : def.fx3 ? f(5).t : null, ueberblenden: def.zwischen === 'dicht' ? 60 : 140, faktor: def.faktor ?? 2 };
 }

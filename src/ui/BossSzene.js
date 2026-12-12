@@ -6,6 +6,7 @@
  * Fenster-Art 'bossszene' (Ui.onKey → bsKey, MenuPad: wie Meldungen).
  */
 import { BOSS_SZENEN, bossSzeneBilder, bossSzeneAblauf } from '../data/bossSzenen.js';
+import { STAGE_LIFT } from '../world/kampfSzeneWerte.js';
 import { SPRITE_BASE } from '../world/assets.js';
 import { esc } from './esc.js';
 import { ZW_TEXTE } from '../data/zwischenszenen.js';
@@ -22,7 +23,7 @@ const laden = (url) => new Promise((ok) => {
 export async function bossSzeneBereit(key) {
   if (!BOSS_SZENEN[key]) return false;
   const b = bossSzeneBilder(key);
-  const urls = [b.bg, ...b.figur, ...b.fx, ...(b.nah ? [b.nah] : [])].map((p) => SPRITE_BASE + p);
+  const urls = [b.bg, ...b.figur, ...b.fx, ...b.fxStufen.map((x) => x.pfad), ...(b.nah ? [b.nah] : [])].map((p) => SPRITE_BASE + p);
   const ok = await Promise.all(urls.map(laden));
   return ok.every(Boolean);
 }
@@ -32,18 +33,19 @@ export async function bossSzeneBereit(key) {
  * Das Fenster öffnet sofort (schwarz), die Bilder laden dahinter. `ersetzen`: onDone öffnet selbst das nächste Fenster
  * (Siegesmeldung), dann schließt die Szene nicht über Ui.close, damit keine vorgemerkte Tafel (Schlussbild) dazwischenrutscht.
  */
-export function zeigeBossSzene(ui, key, onDone, { ersetzen = false } = {}) {
-  const bs = { key, fertig: false, timer: [], onDone, ersetzen };
+export function zeigeBossSzene(ui, key, onDone, { ersetzen = false, halten = false } = {}) {
+  const bs = { key, fertig: false, timer: [], onDone, ersetzen, halten };
   ui.bs = bs;
   const b = bossSzeneBilder(key);
   const a = bossSzeneAblauf(key);
   const u = (p) => esc(SPRITE_BASE + p);
   const el = ui.open('bossszene', `
     <div class="bs-buehne">
-      <div class="bs-kamera" style="--bs-dauer:${a.nah ? a.nah.t : a.ende}ms">
+      <div class="bs-kamera" style="--bs-dauer:${a.nah ? a.nah.t : a.ende}ms;--bs-blend:${a.ueberblenden}ms">
         <img class="bs-bg" src="${u(b.bg)}" alt="">
         ${b.figur.map((p, i) => `<img class="bs-fig" data-n="${i}" src="${u(p)}" alt="">`).join('')}
-        ${b.fx.map((p, i) => `<img class="bs-fx" data-i="${i}" src="${u(p)}" alt="">`).join('')}
+        ${b.fx.map((p, i) => `<img class="bs-fx" data-i="${i}" data-st="" src="${u(p)}" alt="">`).join('')}
+        ${b.fxStufen.map((x) => `<img class="bs-fx bs-fxs" data-i="${x.i}" data-st="${x.st}" src="${u(x.pfad)}" alt="">`).join('')}
         <div class="bs-blitz"></div>
       </div>
       ${b.nah ? `<img class="bs-nah" src="${u(b.nah)}" alt="">` : ''}
@@ -71,9 +73,9 @@ function starten(ui, bs, el, a) {
   requestAnimationFrame(() => el.querySelector('.bs-kamera')?.classList.add('faehrt'));
   a.frames.forEach((f, n) => nach(f.t, () => zeige(n)));
   for (const s of a.schleife) nach(s.t, () => zeige(s.n));
+  // Effekte: Auf-/Abbau-Bilder nacheinander (fxStufen), sonst weich ein- und ausblenden (CSS)
   for (const f of a.fx) {
-    nach(f.an, () => fxs[f.i]?.classList.add('an'));
-    nach(f.aus, () => fxs[f.i]?.classList.remove('an'));
+    for (const s of f.schritte) nach(s.t, () => fxs.forEach((x) => { if (Number(x.dataset.i) === f.i) x.classList.toggle('an', x.dataset.st === s.st); }));
   }
   if (a.blitz != null) nach(a.blitz, () => {
     const blitz = el.querySelector('.bs-blitz');
@@ -93,6 +95,7 @@ function abschluss(ui, bs) {
   bs.fertig = true;
   bs.timer.forEach(clearTimeout);
   if (ui.bs === bs) ui.bs = null;
+  if (bs.halten && !bs.ersetzen && ui.modal === 'bossszene' && bs.el) vorhangStehen(ui, bs);
   if (ui.modal === 'bossszene') {
     if (bs.ersetzen) { ui.modal = null; ui.layer.innerHTML = ''; } else ui.close();
   }
@@ -104,4 +107,54 @@ export function bsKey(ui, k) {
   if (!ui.bs) { ui.close(); return true; }
   if (k === 'escape' || k === 'e' || k === 'enter' || k === ' ') { bsUeberspringen(ui); return true; }
   return false;
+}
+
+/**
+ * Seb 12.12.: Nach der Szene blitzte kurz die Karte auf, bis der Kampf geladen war. Mit `halten` bleibt das Schlussbild als
+ * Vorhang über allem stehen; der Kampf ruft beim Aufbau bsUebergang, dann fliegt die Figur auf ihren Platz im Kampf und der
+ * Vorhang blendet aus. Kommt kein Kampf, verschwindet er nach ein paar Sekunden von selbst.
+ */
+function vorhangStehen(ui, bs) {
+  bsVorhangWeg(ui);
+  const panel = bs.el.closest('.panel') ?? bs.el;
+  const box = document.createElement('div');
+  box.className = 'bs-vorhang';
+  const kam = panel.querySelector('.bs-kamera');
+  // Umhängen startet CSS-Animationen neu: Kamera auf ihrem Endstand festhalten, Balken nicht neu einfahren
+  kam?.classList.remove('faehrt', 'ruck');
+  if (kam) kam.style.transform = 'scale(1.02)';
+  panel.querySelector('.bs-knoepfe')?.remove();
+  box.appendChild(panel);
+  (ui.layer.parentElement ?? document.body).appendChild(box);
+  ui.bsVorhang = { box, key: bs.key, t: setTimeout(() => bsVorhangWeg(ui), 5000) };
+}
+
+/** Kampf ist aufgebaut: Schlussbild auf Platz und Größe des Gegners im Kampf (ziel: Bühnenpixel x/y der Füße, skala), dann ausblenden. */
+export function bsUebergang(ui, ziel) {
+  const v = ui.bsVorhang;
+  if (!v) return false;
+  clearTimeout(v.t);
+  const k = bossSzeneAblauf(v.key).faktor;
+  const box = v.box;
+  const kam = box.querySelector('.bs-kamera');
+  if (kam) kam.style.transform = '';
+  const fig = box.querySelector('.bs-fig.an');
+  if (fig && ziel) fig.style.transform = `translate(${((ziel.x - 300) / 4.8).toFixed(3)}%, ${((ziel.y - 240) / 2.7).toFixed(3)}%) scale(${(ziel.skala / k).toFixed(4)})`;
+  const bg = box.querySelector('.bs-bg');
+  if (bg) bg.style.transform = `translateY(${(-STAGE_LIFT / 2.7).toFixed(3)}%)`;
+  box.classList.add('landet');
+  v.t = setTimeout(() => {
+    box.classList.add('weg');
+    v.t = setTimeout(() => bsVorhangWeg(ui), 380);
+  }, 560);
+  return true;
+}
+
+export function bsVorhangWeg(ui) {
+  const v = ui.bsVorhang;
+  if (!v) return;
+  clearTimeout(v.t);
+  v.box.remove();
+  ui.bsVorhang = null;
+  ui.layer?.classList.remove('bs-kampf-aus'); // Kampfoberfläche blendet jetzt ein
 }

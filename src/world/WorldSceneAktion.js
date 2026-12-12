@@ -393,7 +393,7 @@ export class WorldSceneAktion {
         this.kampfStartet = false;
         this.state.pendingCombat = id; // hält combatBy fest (wer den Kampf ausgelöst hat)
         this.startCombat(id, after, { roamer, noLoot, pack });
-      });
+      }, { halten: true }); // Schlussbild bleibt stehen, bis der Kampf aufgebaut ist (kein Aufblitzen der Karte)
       return;
     }
     // Ein vorgemerkter Kampf aus einem Gespräch (z. B. Widerstand gegen die Streife) kann sich eine Nacharbeit wünschen
