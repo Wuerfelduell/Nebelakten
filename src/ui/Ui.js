@@ -1141,9 +1141,7 @@ export class Ui {
     else if (this.modal === 'notebook' && this.tab === 'items' && (k === 'arrowleft' || k === 'arrowright') && this.itemCats?.length) {
       const i = this.itemCats.findIndex((c) => c.id === this.itemCat);
       const n = this.itemCats.length;
-      this.itemCat = this.itemCats[(i + (k === 'arrowright' ? 1 : n - 1)) % n].id;
-      this.forgetScroll('notebook', /^UL\./);
-      this.renderNotebook('');
+      this.switchItemCat(this.itemCats[(i + (k === 'arrowright' ? 1 : n - 1)) % n].id);
     } else if (this.modal === 'notebook' && num >= 0 && this.notebookTabs[num]) { this.tab = this.notebookTabs[num].id; this.selected = []; this.forgetScroll(); this.renderNotebook(''); }
     else if (k === 'escape' && ['signal', 'testcode'].includes(this.modal)) this.close();
     else handled = false;
