@@ -1,0 +1,11 @@
+Prüfung LG gegen origin/main
+
+docs/art/lg_kampfblaetter.png  [neu]  4690x1660, 47 Farben
+public/sprites/battle/enemy_k3p_brueckenpresser_lg.png  [neu]  384x384, 26 Farben; Figur 40–49 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_fristpfaender_lg.png  [neu]  384x384, 25 Farben; Figur 51–56 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_gangaufseher_lg.png  [neu]  384x384, 25 Farben; Figur 47–61 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_schichtsammler_lg.png  [neu]  384x384, 21 Farben; Figur 45–53 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_zollriegel_lg.png  [neu]  384x384, 26 Farben; Figur 47–53 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
