@@ -84,6 +84,8 @@ export const VISION_HABIT_STEP = 0.1;
 export const VISION_HABIT_MIN = 0.5;
 export const VISION_REGEN_PER_SEC = 6;
 export const LIKELY_SOURCES = 2;
+/** Zwischenspeicher: Hinweise je Information, je Inhaltsobjekt (siehe factClueTotal). */
+const FAKT_HINWEISE = new WeakMap();
 /** Anteil, zu dem Ansehens-Gewinne zählen (Verluste zählen voll). So kommt Rang 4 etwa ab Fall 6/7, nicht schon nach Fall 3. */
 export const HONOR_GAIN = 0.25;
 export const SAVE_VERSION = 4;
@@ -219,6 +221,41 @@ export class GameState {
       || (f.refuted_if_likely ?? []).some((other) => this.factStatus(other) === 'likely');
     if (refuted) return 'refuted';
     return n >= LIKELY_SOURCES ? 'likely' : 'suspected';
+  }
+
+  /** Anzahl aller Hinweise im Spiel, die factId belegen (Codex-Gesamtprüfung 12.12., zwischengespeichert je Inhalt). */
+  factClueTotal(factId) {
+    const clues = this.content.clues ?? {};
+    let m = FAKT_HINWEISE.get(clues);
+    if (!m || m.size0 !== Object.keys(clues).length) {
+      m = new Map();
+      for (const c of Object.values(clues)) if (c?.fact) m.set(c.fact, (m.get(c.fact) ?? 0) + 1);
+      m.size0 = Object.keys(clues).length;
+      FAKT_HINWEISE.set(clues, m);
+    }
+    return m.get(factId) ?? 0;
+  }
+
+  /** Gibt es zu factId noch einen Hinweis, den du nicht hast (also überhaupt eine weitere Quelle)? */
+  hasOpenSource(factId) {
+    return this.factClueTotal(factId) > this.factSources(factId).length;
+  }
+
+  /**
+   * Kann factId noch „sehr wahrscheinlich“ werden? Nein, wenn sie widerlegt ist oder das Spiel weniger als zwei Quellen
+   * dafür hat. Viele Informationen haben bewusst nur eine Quelle: Dann darf kein Tipp nach einer zweiten suchen lassen.
+   */
+  factCanBeLikely(factId) {
+    const st = this.factStatus(factId);
+    if (st === 'likely') return true;
+    if (st === 'refuted') return false;
+    return this.factClueTotal(factId) >= LIKELY_SOURCES;
+  }
+
+  /** Kann die Schlussfolgerung überhaupt gesichert werden (mindestens ein Paar, dessen beide Informationen es können)? */
+  canBecomeCertain(deductionId) {
+    const d = this.deduction(deductionId);
+    return !!d && d.pairs.some((pair) => pair.every((f) => this.factCanBeLikely(f)));
   }
 
   knownFacts(caseId) {

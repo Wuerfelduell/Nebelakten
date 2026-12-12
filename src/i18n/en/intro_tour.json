@@ -15,5 +15,8 @@
  "Deine Fähigkeiten. Mit 1 bis 9 oder einem Klick setzt du sie ein, P zeigt im Pfad, was sie können.": "Your abilities. Use them with 1 to 9 or a click, P shows in the path what they do.",
  "Spieler 2: Ziffernblock 1 bis 9. Am Gamepad wählen LB und RB, X setzt ein.": "Player 2: numpad 1 to 9. On a gamepad, LB and RB select, X uses.",
  "Geistsicht (Q)": "Spirit Sight (Q)",
- "Ansehen bei der Polizei": "Reputation with the police"
+ "Ansehen bei der Polizei": "Reputation with the police",
+ "Tippe auf diesen Knopf, um die Geistsicht an- und auszuschalten. Sie zeigt Spuren und Siegel, die sonst niemand sieht, kostet aber Nerven.": "Tap this button to turn Spirit Sight on and off. It shows traces and seals nobody else can see, but it costs nerves.",
+ "Hier steht immer dein nächster Schritt. Tippe darauf, dann öffnet sich das Notizbuch mit allen Aufträgen.": "Your next step is always shown here. Tap it to open the notebook with all your tasks.",
+ "Deine Fähigkeiten. Tippe auf eine, um sie einzusetzen. Im Notizbuch unter Pfad steht, was sie können.": "Your abilities. Tap one to use it. The Path tab in the notebook shows what they do."
 }

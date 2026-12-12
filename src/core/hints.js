@@ -117,6 +117,9 @@ export function nextDeduction(state, caseId) {
     for (const pair of d.pairs) {
       const st = pair.map((f) => tippStatus(state, d, f));
       if (st.includes('refuted')) continue;
+      // Codex-Gesamtprüfung 12.12.: Paare mit einer Information, für die es keine zweite Quelle gibt, nicht empfehlen
+      // (bewusst offene Befunde, deduction.offen, regelt tippStatus: dort zählt „alle Spuren gefunden“)
+      if (!d.offen && state.factCanBeLikely && !pair.every((f) => state.factCanBeLikely(f))) continue;
       const score = st.reduce((s, x) => s + SCORE[x], 0) + (state.hasConclusion(d.id) ? 0.5 : 0);
       if (!best || score > best.score) best = { deduction: d, pair, status: st, score };
     }
@@ -129,6 +132,13 @@ export function caseHints(state, caseId, level = 1) {
   const t = nextDeduction(state, caseId);
   if (!t) {
     const open = state.content.deductions.some((d) => d.case === caseId && d.honor !== 0 && !state.isSettled(d.id));
+    if (open && state.canBecomeCertain) {
+      // Codex-Gesamtprüfung 12.12.: Kein „Spur widerlegt“, wenn die übrigen Schlussfolgerungen nur mangels Quellen offen sind
+      const offen = state.content.deductions.filter((d) => d.case === caseId && d.honor !== 0 && !state.isSettled(d.id));
+      if (offen.every((d) => !state.canBecomeCertain(d.id) && !d.pairs.some((p) => p.some((f) => state.factStatus(f) === 'refuted')))) {
+        return { key: 'offen', lines: ['Was offen ist, bleibt offen: Zu den übrigen Schlussfolgerungen gibt es keine weiteren Quellen. Du hast alle bekannten Spuren geprüft.'] };
+      }
+    }
     return open
       ? { key: 'stuck', lines: ['Deine Spur ist widerlegt. Such nach einer anderen Erklärung und weiteren Quellen.'] }
       : { key: 'done', lines: [state.content.deductions.some((d) => d.case === caseId && state.isOpenEnded(d.id))

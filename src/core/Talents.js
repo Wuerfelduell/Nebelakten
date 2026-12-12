@@ -161,8 +161,12 @@ export const talentMethods = {
     }
     if (t.hint) { const h = this.nextHint(); parts.push(h ? `${h.quest}: ${h.text}` : 'Kein offener Schritt. Du hast gerade alles getan, was zu tun war.'); }
     if (t.review) {
-      const open = this.content.cases.flatMap((c) => this.knownFacts(c.id)).filter((f) => this.factStatus(f) === 'suspected');
-      parts.push(open.length ? `Vermutung: „${this.fact(open[Math.floor(rng() * open.length)]).text}“ (eine zweite Quelle fehlt noch)` : 'Keine offene Vermutung: Alles, was du weißt, ist bestätigt oder widerlegt.');
+      // Codex-Gesamtprüfung 12.12.: nur Vermutungen nennen, zu denen es im Spiel noch eine weitere Quelle gibt
+      const known = this.content.cases.flatMap((c) => this.knownFacts(c.id)).filter((f) => this.factStatus(f) === 'suspected');
+      const open = known.filter((f) => this.hasOpenSource(f));
+      parts.push(open.length ? `Vermutung: „${this.fact(open[Math.floor(rng() * open.length)]).text}“ (eine zweite Quelle fehlt noch)`
+        : known.length ? 'Keine Vermutung, zu der es noch eine Quelle gibt: Was offen ist, bleibt offen. Du hast alle bekannten Spuren geprüft.'
+          : 'Keine offene Vermutung: Alles, was du weißt, ist bestätigt oder widerlegt.');
     }
     if (t.scout) this.emit('talent', { id, effect: 'scout', player: this.acting ?? 1 });
     const g = t.gimmick;
