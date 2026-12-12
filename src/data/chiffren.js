@@ -12,6 +12,8 @@
  * Das englische Wörterbuch (src/i18n/en/chiffren.json) wird aus diesen Daten erzeugt (chiffrenWoerterbuch).
  */
 
+import { kontextSchluessel } from '../i18n/kontext.js';
+
 export const CHIFFRE_FLAG = (id) => `chiffre_${id}`;
 
 /** Zettel: Karte(n), Ringschlüssel (je 1–25), Texte [de, en], Fund. */
@@ -127,6 +129,9 @@ export function chiffrenWoerterbuch() {
   const pair = (p) => { if (p && de(p) && en(p)) out[de(p)] = en(p); };
   for (const c of CHIFFREN) { pair(c.titel); pair(c.fund); pair(c.hinweis); pair(c.nach); pair([`${de(c.titel)} ansehen`, `Examine ${en(c.titel).toLowerCase()}`]); pair([`${de(CHIFFRE_UI.geloest)}: ${de(c.titel)}`, `${en(CHIFFRE_UI.geloest)}: ${en(c.titel)}`]); }
   for (const p of Object.values(CHIFFRE_UI)) pair(p);
+  // „Geheim“ heißt bei den Erfolgen Secret; auf dem Zettel (Fensterart chiffre) ist die verschlüsselte Zeile gemeint
+  out[kontextSchluessel('chiffre', de(CHIFFRE_UI.geheim))] = en(CHIFFRE_UI.geheim);
+  delete out[de(CHIFFRE_UI.geheim)];
   for (let i = 1; i <= 3; i++) pair([`${de(CHIFFRE_UI.ring)} ${i}`, `${en(CHIFFRE_UI.ring)} ${i}`]);
   return out;
 }

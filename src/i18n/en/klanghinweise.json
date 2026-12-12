@@ -12,7 +12,7 @@
  "Zugpfiff in der Ferne": "Distant train whistle",
  "Ein Zug fährt ein": "A train pulls in",
  "Schichtglocke": "Shift bell",
- "Pegelglocke": "Tide bell",
+ "Pegelglocke": "Gauge bell",
  "Ratsglocke": "Council bell",
  "Fährhorn": "Ferry horn",
  "Kurglocke": "Spa bell",
@@ -39,7 +39,7 @@
  "Die Pegelherrin tobt": "The Tide Mistress rages",
  "Eine Pflanze flüstert": "A plant whispers",
  "Signal gesendet": "Signal sent",
- "Nachhall": "Echo",
+ "Nachhall": "Reverberation",
  "Falsches Signal": "Wrong signal",
  "Richtiges Signal": "Correct signal",
  "Eine Ritualregel ist gebrochen": "A ritual rule has been broken",
@@ -60,5 +60,5 @@
  "Der Gegner lädt einen Schlag auf": "The foe charges a blow",
  "Aufladeschlag mit voller Wucht": "Charged blow at full force",
  "Ein Flächenangriff droht": "A sweeping attack is coming",
- "Nicht parierbar: ausweichen!": "Unparryable: dodge!"
+ "Nicht parierbar: ausweichen!": "Can't be parried: dodge!"
 }
