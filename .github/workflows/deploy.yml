@@ -26,6 +26,31 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # Pflicht vor dem Veröffentlichen: kurzer Browser-Rauchtest auf genau diesem dist/ (Titel, neues Spiel, Kampf,
+      # Speichern+Laden). Schlägt er fehl, wird nichts hochgeladen und Pages behält die letzte gute Fassung.
+      # Auf PRs läuft stattdessen der volle Rauchtest (rauchtest.yml). Ein zweiter Versuch fängt Ruckler der CI-Maschine ab;
+      # ein echter Fehler fällt auch beim zweiten Mal durch.
+      - name: Playwright-Browser
+        if: github.event_name != 'pull_request'
+        run: npx playwright install --with-deps chromium
+      - name: Rauchtest vor dem Deploy (kurz)
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 8
+        run: |
+          node tools/rauchtest/rauchtest.mjs --kurz && exit 0
+          echo "::warning::Kurzer Rauchtest im ersten Versuch fehlgeschlagen, zweiter Versuch"
+          mv rauchtest-ergebnis rauchtest-ergebnis-versuch1
+          node tools/rauchtest/rauchtest.mjs --kurz
+      - name: Rauchtest-Ergebnis
+        if: failure() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rauchtest-deploy
+          path: |
+            rauchtest-ergebnis/
+            rauchtest-ergebnis-versuch1/
+          retention-days: 7
+          if-no-files-found: ignore
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

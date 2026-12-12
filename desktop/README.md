@@ -121,8 +121,8 @@ Beim Start werden bereits global erreichte Erfolge abgeglichen. Danach werden ne
 
 ## Mit SteamPipe hochladen
 
-1. Einmalig App- und Depot-ID eintragen (`npm --prefix desktop run steam-id -- <AppID> <DepotID>`). Jeder Build schreibt dann `desktop/steampipe/app_build.vdf` und `depot_build.vdf` aus den Vorlagen neu. Die relativen Pfade beziehen sich auf diesen Ordner; `ContentRoot` zeigt auf `../release/win-unpacked/`.
-2. Baue regulär ohne `--steam-test`. Kontrolliere, dass der gesamte `win-unpacked`-Ordner bereitliegt.
+1. Einmalig App- und Depot-ID eintragen (`npm --prefix desktop run steam-id -- <AppID> <DepotID>`). Die relativen Pfade der SteamPipe-Skripte beziehen sich auf `desktop/steampipe/`; `ContentRoot` zeigt auf `../release/win-unpacked/`.
+2. Baue im Release-Modus: `npm --prefix desktop run release`. Er verweigert die Test-App 480 und eine fehlende Depot-ID schon vor dem Bauen, nimmt `--steam-test` nicht an und schreibt erst dann `app_build.vdf` und `depot_build.vdf`. Ein normaler `dist`-Build löscht diese beiden Skripte wieder, damit nie ein Test-Build hochgeht. Kontrolliere, dass der gesamte `win-unpacked`-Ordner bereitliegt.
 3. Starte SteamCMD mit deinem Kontonamen. Passwort und Steam-Guard-Code interaktiv eingeben, nicht in Skripte oder Git schreiben:
 
    ```powershell
