@@ -26,6 +26,18 @@
     }
   },
   "clues": {
+    "kg_bestatter_vermerk": {
+      "fact": "kg_tern_wille",
+      "name": "Der Vermerk am Rand",
+      "source": "Vermerk des Bestatters",
+      "text": "Der Bestatter hat Terns Wunsch nach geschlossenen Augen auf der Rechnung festgehalten und der Familie mitgeteilt."
+    },
+    "kg_wren_brief": {
+      "fact": "kg_wren_auslegung",
+      "name": "Wrens Brief an das Kontor",
+      "source": "Brief von Miss Wren",
+      "text": "Wren verlangt schriftlich, das Brenngeld an sie persönlich auszuzahlen, gleich wer St. Brigid künftig leitet."
+    },
     "kg_hemd_spur": {
       "fact": "kg_hemd_tier",
       "name": "Ein Federkiel",

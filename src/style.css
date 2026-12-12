@@ -185,6 +185,7 @@ html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 .badge.suspected { color: #c8a86a; }
 .badge.likely { color: var(--occult); }
 .badge.refuted { color: var(--bad); }
+.badge.offen { color: #a9b4c2; font-style: italic; }
 .factline { margin: 0.2em 0 0.4em; padding: 0.4em 0.5em; background: rgba(0, 0, 0, 0.3); font-size: 0.9em; }
 
 .tabs { display: flex; gap: 0.3em; align-items: center; margin-bottom: 0.7em; flex-wrap: wrap; }
@@ -1765,6 +1766,7 @@ html.cvd .hudbar.hp.low, html.cvd .hudbar.nerves.low { outline: 0.125em dashed #
 html.cvd .badge.suspected::before { content: '? '; }
 html.cvd .badge.likely::before { content: '✓ '; }
 html.cvd .badge.refuted::before { content: '✗ '; }
+html.cvd .badge.offen::before { content: '○ '; }
 html.cvd .notebook .fact.likely { outline: 0.125em solid #2a2018; outline-offset: -0.25em; }
 html.cvd .notebook .fact.suspected { outline: 0.125em dashed #2a2018; outline-offset: -0.25em; }
 html.cvd .toast.warn::before { content: '⚠ '; }

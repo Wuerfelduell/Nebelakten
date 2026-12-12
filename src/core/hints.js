@@ -101,12 +101,21 @@ export function whereToFind(state, missing, { exact = false } = {}) {
 }
 
 /** Die nächste offene Schlussfolgerung und das vielversprechendste Paar dafür. */
+/**
+ * Status einer Information für Tipps: Bei bewusst offenen Schlussfolgerungen (deduction.offen) zählt eine Vermutung,
+ * deren Hinweise alle gefunden sind, als ausreichend. Sonst schickten die Tipps nach einer zweiten Quelle, die es nicht gibt.
+ */
+function tippStatus(state, d, f) {
+  const st = state.factStatus(f);
+  return d.offen && st === 'suspected' && state.factExhausted(f) ? 'likely' : st;
+}
+
 export function nextDeduction(state, caseId) {
-  const open = state.content.deductions.filter((d) => d.case === caseId && d.honor !== 0 && !state.isCertain(d.id));
+  const open = state.content.deductions.filter((d) => d.case === caseId && d.honor !== 0 && !state.isSettled(d.id));
   let best = null;
   for (const d of open) {
     for (const pair of d.pairs) {
-      const st = pair.map((f) => state.factStatus(f));
+      const st = pair.map((f) => tippStatus(state, d, f));
       if (st.includes('refuted')) continue;
       const score = st.reduce((s, x) => s + SCORE[x], 0) + (state.hasConclusion(d.id) ? 0.5 : 0);
       if (!best || score > best.score) best = { deduction: d, pair, status: st, score };
@@ -119,10 +128,12 @@ export function nextDeduction(state, caseId) {
 export function caseHints(state, caseId, level = 1) {
   const t = nextDeduction(state, caseId);
   if (!t) {
-    const open = state.content.deductions.some((d) => d.case === caseId && d.honor !== 0 && !state.isCertain(d.id));
+    const open = state.content.deductions.some((d) => d.case === caseId && d.honor !== 0 && !state.isSettled(d.id));
     return open
       ? { key: 'stuck', lines: ['Deine Spur ist widerlegt. Such nach einer anderen Erklärung und weiteren Quellen.'] }
-      : { key: 'done', lines: ['Alle Schlussfolgerungen sind gesichert. Zeit für die Auflösung.'] };
+      : { key: 'done', lines: [state.content.deductions.some((d) => d.case === caseId && state.isOpenEnded(d.id))
+        ? 'Alle Schlussfolgerungen sind gesichert oder bis zur letzten Spur geprüft. Zeit für die Auflösung.'
+        : 'Alle Schlussfolgerungen sind gesichert. Zeit für die Auflösung.'] };
   }
   const { deduction: d, pair, status } = t;
   const fact = (f) => `„${state.fact(f).text}“`;
@@ -174,10 +185,10 @@ export function factGap(state, factId, { exact = false } = {}) {
  */
 export function deductionGap(state, deductionId) {
   const d = state.deduction(deductionId);
-  if (!d || state.isCertain(d.id)) return null;
+  if (!d || state.isSettled(d.id)) return null;
   let best = null;
   for (const pair of d.pairs) {
-    const st = pair.map((f) => state.factStatus(f));
+    const st = pair.map((f) => tippStatus(state, d, f));
     if (st.includes('refuted')) continue;
     const score = st.reduce((s, x) => s + SCORE[x], 0);
     if (!best || score > best.score) best = { pair, st, score };
@@ -239,6 +250,15 @@ export function onlyKnowledgeMissing(state, cond) {
  */
 export function openGuesses(state, caseId) {
   return state.content.deductions
-    .filter((d) => d.case === caseId && d.honor !== 0 && state.hasConclusion(d.id) && !state.isCertain(d.id))
+    .filter((d) => d.case === caseId && d.honor !== 0 && state.hasConclusion(d.id) && !state.isSettled(d.id))
     .map((d) => deductionGap(state, d.id)).filter(Boolean);
+}
+
+/** Notizbuch-Label einer gezogenen Schlussfolgerung (Hinweis-Netz 12.12.): gesichert, offen, widerlegt oder Vermutung. */
+export const OFFEN_LABEL = 'Offen · alle bekannten Spuren geprüft';
+export function schlussStatus(state, deductionId) {
+  if (state.isCertain(deductionId)) return { key: 'certain', cls: 'likely', label: 'gesichert' };
+  if (state.isRefutedConclusion(deductionId)) return { key: 'refuted', cls: 'refuted', label: 'widerlegt' };
+  if (state.isOpenEnded(deductionId)) return { key: 'open', cls: 'offen', label: OFFEN_LABEL };
+  return { key: 'suspected', cls: 'suspected', label: 'Vermutung' };
 }

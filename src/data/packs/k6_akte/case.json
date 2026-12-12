@@ -606,6 +606,7 @@
   "deductions": [
     {
       "id": "k6_11_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -618,6 +619,7 @@
     },
     {
       "id": "k6_12_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -630,6 +632,7 @@
     },
     {
       "id": "k6_13_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -642,6 +645,7 @@
     },
     {
       "id": "k6_14_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -654,6 +658,7 @@
     },
     {
       "id": "k6_21_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -666,6 +671,7 @@
     },
     {
       "id": "k6_22_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -678,6 +684,7 @@
     },
     {
       "id": "k6_23_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -690,6 +697,7 @@
     },
     {
       "id": "k6_24_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -702,6 +710,7 @@
     },
     {
       "id": "k6_31_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -714,6 +723,7 @@
     },
     {
       "id": "k6_32_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -726,6 +736,7 @@
     },
     {
       "id": "k6_33_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -738,6 +749,7 @@
     },
     {
       "id": "k6_34_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -750,6 +762,7 @@
     },
     {
       "id": "k6_41_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -762,6 +775,7 @@
     },
     {
       "id": "k6_42_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -774,6 +788,7 @@
     },
     {
       "id": "k6_43_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -786,6 +801,7 @@
     },
     {
       "id": "k6_44_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -798,6 +814,7 @@
     },
     {
       "id": "k6_51_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -810,6 +827,7 @@
     },
     {
       "id": "k6_52_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -822,6 +840,7 @@
     },
     {
       "id": "k6_53_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
@@ -834,6 +853,7 @@
     },
     {
       "id": "k6_54_d",
+      "offen": true,
       "case": "kapitel6",
       "pairs": [
         [
