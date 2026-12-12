@@ -52,7 +52,7 @@ test('Build-Skript: Release prüft vor dem Packen, Testpfad bleibt, SteamPipe nu
   const pruefung = src.indexOf('steamId.pruefeRelease(ids)');
   assert.ok(pruefung > 0 && pruefung < src.indexOf('electron-builder/cli.js'), 'Prüfung muss vor dem Packen laufen');
   assert.match(src, /--release und --steam-test schließen sich aus/);
-  assert.match(src, /optionen\.has\('--steam-test'\)\) \{\n\s+await writeFile\(appIdFile/);
+  assert.match(src, /optionen\.has\('--steam-test'\)\) \{\s+await writeFile\(appIdFile/);
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
   assert.equal(pkg.scripts.release, 'node scripts/bauen.mjs --release');
 });
