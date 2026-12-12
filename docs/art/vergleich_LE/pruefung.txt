@@ -1,0 +1,25 @@
+Prüfung LE gegen origin/main
+
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_01a.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_01c.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_02a.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_02c.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_03a.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_03c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_04a.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_04c.png  [neu]  480x270, 26 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_05a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_sieg_05c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_01a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_01c.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_02a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_02c.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_03a.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_03c.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_04a.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_04c.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_05a.png  [neu]  480x270, 28 Farben
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_05c.png  [neu]  480x270, 28 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
