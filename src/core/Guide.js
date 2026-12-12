@@ -433,7 +433,7 @@ export function advice(state, speaker = null) {
           if (g.status === 'unknown') lines.push(`Zu ${q(g.text)} hast du noch nichts in der Hand.${where ? ` Versuch es hier: ${where}.` : ' Sprich mit den Leuten des Falls und sieh dir die Orte genau an.'}`);
           else lines.push(`${q(g.text)} steht erst auf einer Quelle. ${where ? `Eine zweite: ${where}.` : 'Eine zweite findest du bei Leuten und an Orten, die du noch nicht ganz ausgeschöpft hast.'}`);
         }
-      } else if (c.deductions.some((x) => x.case === quest.case && x.honor !== 0 && !state.isCertain(x.id))) {
+      } else if (c.deductions.some((x) => x.case === quest.case && x.honor !== 0 && !state.isSettled(x.id))) {
         lines.push('Deine Spur ist widerlegt. Such eine andere Erklärung und sichere sie mit zwei Quellen ab.');
       }
     }

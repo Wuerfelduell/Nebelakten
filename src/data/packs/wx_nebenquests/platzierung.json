@@ -316,13 +316,14 @@
       "id": "k2n_gift_watt",
       "kind": "read",
       "title": "Die Vergleichsprobe nehmen",
-      "text": "Du füllst klares Wasser in ein sauberes Glas. Eine ältere grüne Tropfspur zieht sich daneben Richtung Stadt, ohne Fußabdrücke. Jorins Rückweg lässt sich verfolgen, sein vermeintlicher Verfolger nicht.",
+      "text": "Du füllst klares Wasser in ein sauberes Glas. Eine ältere grüne Tropfspur zieht sich daneben Richtung Stadt, ohne Fußabdrücke. Jorins Rückweg lässt sich verfolgen, sein vermeintlicher Verfolger nicht. Im Schatten deiner Hand bleibt das Wasser in deinem Glas dunkel und still.",
       "prompt": "Die Vergleichsprobe nehmen",
       "marker": true,
       "done_flag": "k2n_gift_watt_gelesen",
       "effects": {
         "gives_clues": [
-          "k2n_gift_watt"
+          "k2n_gift_watt",
+          "k2n_gift_rein"
         ]
       }
     }
@@ -351,13 +352,14 @@
       "id": "k2n_gift_labor",
       "kind": "read",
       "title": "Den Abfallbehälter prüfen",
-      "text": "Du stellst die reine Probe neben Jorins Abfallglas. Erst ein Körnchen seines Linsensalzes lässt das saubere Wasser im Dunkeln nach dem Glas greifen. Jorin flüstert: „Ich habe das Moorwasser untersucht und meine eigene Zutat vergessen.“",
+      "text": "Du stellst die reine Probe neben Jorins Abfallglas. Erst ein Körnchen seines Linsensalzes lässt das saubere Wasser im Dunkeln nach dem Glas greifen. Jorin flüstert: „Ich habe das Moorwasser untersucht und meine eigene Zutat vergessen.“ Neben dem Behälter steht sein Ranzen mit ungewaschenen Probenflaschen. Am Flaschenhals klebt dieselbe grüne Kruste wie an der Tropfspur im Watt.",
       "prompt": "Den Abfallbehälter prüfen",
       "marker": true,
       "done_flag": "k2n_gift_labor_gelesen",
       "effects": {
         "gives_clues": [
-          "k2n_gift_labor"
+          "k2n_gift_labor",
+          "k2n_gift_flaschen"
         ]
       }
     }
@@ -441,13 +443,14 @@
       "id": "k2n_schleuse_buch",
       "kind": "read",
       "title": "Druces Nachtbuch prüfen",
-      "text": "Drei Durchfahrten stehen am Rand des Nachtbuchs. Jede ist bezahlt, keine beim Zoll angemeldet. Statt eines Namens hat Druce ein schwarzes Streichholz gezeichnet.",
+      "text": "Drei Durchfahrten stehen am Rand des Nachtbuchs. Jede ist bezahlt, keine beim Zoll angemeldet. Statt eines Namens hat Druce ein schwarzes Streichholz gezeichnet. In der Spalte „Ladung“ steht dreimal dasselbe: Dochte, Decken. Eine Spalte für Fahrgäste hat das Buch nicht.",
       "prompt": "Druces Nachtbuch prüfen",
       "marker": true,
       "done_flag": "k2n_schleuse_buch_gelesen",
       "effects": {
         "gives_clues": [
-          "k2n_schleuse_buch"
+          "k2n_schleuse_buch",
+          "k2n_schleuse_ladung"
         ]
       }
     }
@@ -467,13 +470,14 @@
       "id": "k2n_schleuse_kiste",
       "kind": "read",
       "title": "Die lichtlose Fracht öffnen",
-      "text": "Unter einer Lage grober Dochte liegen trockene Decken, keine Fesseln und kein Mensch. Der Absender hat das schwarze Streichholzzeichen der Lichtlosen unter den Deckel gesetzt. Das Ölmonopol macht aus Wärme Schmuggelware.",
+      "text": "Unter einer Lage grober Dochte liegen trockene Decken, keine Fesseln und kein Mensch. Der Absender hat das schwarze Streichholzzeichen der Lichtlosen unter den Deckel gesetzt. Das Ölmonopol macht aus Wärme Schmuggelware. Innen am Deckel klebt eine Quittung: „Durchfahrt für D. bezahlt. Kein Zollschein.“",
       "prompt": "Die lichtlose Fracht öffnen",
       "marker": true,
       "done_flag": "k2n_schleuse_kiste_gelesen",
       "effects": {
         "gives_clues": [
-          "k2n_schleuse_kiste"
+          "k2n_schleuse_kiste",
+          "k2n_schleuse_quittung"
         ]
       }
     }
@@ -557,13 +561,14 @@
       "id": "k2n_kind_holz",
       "kind": "read",
       "title": "Die gelbe Schlinge suchen",
-      "text": "An einer Wurzel hängen drei ausgewaschene Täfelchen: Linnet, Lio und Lin. Nur das letzte trägt eine gelbe Schlinge mit drei Knoten. Du bindest die Schlinge nicht ab. Der Name soll einen Weg zurück behalten.",
+      "text": "An einer Wurzel hängen drei ausgewaschene Täfelchen: Linnet, Lio und Lin. Nur das letzte trägt eine gelbe Schlinge mit drei Knoten. Du bindest die Schlinge nicht ab. Der Name soll einen Weg zurück behalten. In die Rückseite von „Lin“ hat jemand zwei Rufsilben geritzt, die zweite lang gezogen: Li-nnn.",
       "prompt": "Die gelbe Schlinge suchen",
       "marker": true,
       "done_flag": "k2n_kind_holz_gelesen",
       "effects": {
         "gives_clues": [
-          "k2n_kind_holz"
+          "k2n_kind_holz",
+          "k2n_kind_ritz"
         ],
         "sets_flags": [
           "k2n_kind_spur_holz"

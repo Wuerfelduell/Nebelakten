@@ -284,6 +284,34 @@ export class GameState {
     return this.deduction(deductionId).pairs.some(([a, b]) => this.factStatus(a) === 'likely' && this.factStatus(b) === 'likely');
   }
 
+  /** Alle geschriebenen Hinweise einer Information sind gefunden: mehr Quellen gibt es im Spiel nicht. */
+  factExhausted(factId) {
+    return Object.entries(this.content.clues).every(([id, c]) => c.fact !== factId || this.hasClue(id));
+  }
+
+  /**
+   * Bewusst offene Schlussfolgerung (deduction.offen): gezogen, nicht gesichert, und für ein nicht widerlegtes Paar
+   * sind alle geschriebenen Hinweise gefunden. Notizbuch: „Offen · alle bekannten Spuren geprüft“. Tipps schicken
+   * dann nicht mehr nach einer zweiten Quelle, die es nicht gibt.
+   */
+  isOpenEnded(deductionId) {
+    const d = this.deduction(deductionId);
+    if (!d?.offen || !this.hasConclusion(deductionId) || this.isCertain(deductionId)) return false;
+    return d.pairs.some((p) => p.every((f) => this.factStatus(f) !== 'refuted' && this.factExhausted(f)));
+  }
+
+  /** Gezogen, aber jedes Paar enthält inzwischen eine widerlegte Information (falsche Fährte). */
+  isRefutedConclusion(deductionId) {
+    const d = this.deduction(deductionId);
+    if (!d || !this.hasConclusion(deductionId)) return false;
+    return d.pairs.every((p) => p.some((f) => this.factStatus(f) === 'refuted'));
+  }
+
+  /** Nichts mehr zu tun: gesichert oder bewusst offen mit allen Spuren. */
+  isSettled(deductionId) {
+    return this.isCertain(deductionId) || this.isOpenEnded(deductionId);
+  }
+
   /** Fügt einen Hinweis hinzu. Gibt true zurück, wenn er neu war. */
   addClue(id) {
     const clue = this.clue(id);
