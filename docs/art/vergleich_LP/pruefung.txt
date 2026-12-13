@@ -1,0 +1,12 @@
+Prüfung LP gegen origin/main
+
+docs/art/lp_kampfblaetter.png  [neu]  2232x2048, 41 Farben
+public/sprites/battle/enemy_kg_kopfgeld_pfandvogt_lp.png  [neu]  288x240, 26 Farben; Figur 40–41 px in 48er-Zelle
+public/sprites/battle/enemy_kg_kopfgeld_schichtdieb_lp.png  [neu]  288x240, 19 Farben; Figur 40–41 px in 48er-Zelle
+public/sprites/battle/enemy_kg_kopfgeld_siegelbrecher_lp.png  [neu]  288x240, 17 Farben; Figur 39–40 px in 48er-Zelle
+public/sprites/battle/enemy_sk_asche_novize_lp.png  [neu]  288x240, 18 Farben; Figur 37–40 px in 48er-Zelle
+public/sprites/battle/enemy_sk_chor_novize_lp.png  [neu]  288x240, 19 Farben; Figur 37–41 px in 48er-Zelle
+public/sprites/battle/enemy_sk_flut_novize_lp.png  [neu]  288x240, 23 Farben; Figur 38–40 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
