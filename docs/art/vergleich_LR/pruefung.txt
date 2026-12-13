@@ -1,0 +1,10 @@
+Prüfung LR gegen origin/main
+
+docs/art/lr_kampfblaetter.png  [neu]  2048x2608, 152 Farben
+public/sprites/battle/enemy_dan_schichtbaron_lr.png  [neu]  288x288, 27 Farben; Figur 40–43 px in 48er-Zelle
+public/sprites/battle/enemy_dan_staubkoenig_lr.png  [neu]  384x384, 31 Farben; Figur 47–52 px in 64er-Zelle
+public/sprites/battle/enemy_dan_vorarbeiterin_lr.png  [neu]  384x384, 31 Farben; Figur 41–50 px in 64er-Zelle
+public/sprites/battle/enemy_dan_weisse_kraehe_lr.png  [neu]  288x288, 21 Farben; Figur 37–39 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
