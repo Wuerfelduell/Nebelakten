@@ -36,6 +36,19 @@ export const BOSS_SZENEN = {
   'k1_miriam/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_resonanzkammer', art: 'verwandlung' },
   'k1_wren/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_traumkeller', art: 'auftritt' },
   'k1_wren/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_traumkeller', art: 'verwandlung' },
+  // Astra KX–LC + LW/LK–LM/MB–MD (13.12., Seb-OK): Boss-Auftritte K1–K3, Effekte bauen sich auf, laufen als Schleife, vergehen
+  'k1_felix/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 4, bg: 'bg_glockenstube', art: 'auftritt' },
+  'k1_gast/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_spiegelkabinett', art: 'auftritt' },
+  'k1_koenigin/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_markthalle', art: 'auftritt' },
+  'k2_namenlose/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_vergessmoor', art: 'auftritt' },
+  'k2_leuchtfeuer/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_leuchtturm', art: 'auftritt' },
+  'k2_moorbraut/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_brautkammer', art: 'auftritt' },
+  'k2_buergermeister/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 3, bg: 'bg_altstadt', art: 'auftritt' },
+  'k3_schwellenhund/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 3, bg: 'bg_ds_schwellenring', art: 'auftritt' },
+  'k3_vorhauer/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_ds_bruch', art: 'auftritt' },
+  'k3_vielrufer/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_ds_rufschlucht', art: 'auftritt' },
+  'k3_gallowmere/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 3, bg: 'bg_ds_lohnbuero', art: 'auftritt' },
+  'k3_unterschicht/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_ds_unterschicht', art: 'auftritt' },
 };
 
 /**
@@ -51,6 +64,19 @@ export const BOSS_SZENEN_AKTIV = {
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
   k1_miriam: true, // Astra KU, Seb-OK 12.12.
   k1_wren: true, // Astra KV, Seb-OK 12.12.
+  // Boss-Auftritte KX–LC (Seb-OK 13.12.)
+  k1_felix: true,
+  k1_gast: true,
+  k1_koenigin: true,
+  k2_namenlose: true,
+  k2_leuchtfeuer: true,
+  k2_moorbraut: true,
+  k2_buergermeister: true,
+  k3_schwellenhund: true,
+  k3_vorhauer: true,
+  k3_vielrufer: true,
+  k3_gallowmere: true,
+  k3_unterschicht: true,
 };
 const aktiv = (key) => key && BOSS_SZENEN_AKTIV[key.split('/')[0]] === true;
 
@@ -67,6 +93,19 @@ export const BOSS_SZENEN_ZUORDNUNG = {
   // `form`: beim Gestaltwechsel mitten im Kampf (BOSS_FORMS, world/CombatSceneAblauf.transform), gespielt auf der Kampfbühne
   miriam: { vor: 'k1_miriam/auftritt', form: 'k1_miriam/verwandlung' },
   miss_wren: { vor: 'k1_wren/auftritt', form: 'k1_wren/verwandlung' },
+  // Boss-Auftritte K1–K3 (13.12.)
+  felix_fight: { vor: 'k1_felix/auftritt' },
+  dreizehnter_gast: { vor: 'k1_gast/auftritt' },
+  schmugglerkoenigin: { vor: 'k1_koenigin/auftritt' },
+  namenlose: { vor: 'k2_namenlose/auftritt' },
+  leuchtfeuer: { vor: 'k2_leuchtfeuer/auftritt' },
+  moorbraut: { vor: 'k2_moorbraut/auftritt' },
+  buergermeister: { vor: 'k2_buergermeister/auftritt' },
+  schwellenhund: { vor: 'k3_schwellenhund/auftritt' },
+  vorhauer: { vor: 'k3_vorhauer/auftritt' },
+  vielrufer: { vor: 'k3_vielrufer/auftritt' },
+  gallowmere: { vor: 'k3_gallowmere/auftritt' },
+  unterschicht: { vor: 'k3_unterschicht/auftritt' },
 };
 
 /** Begegnung → Szenen davor/danach, wie das Spiel sie nutzt (nur eingeschaltete Ordner). */
