@@ -1,0 +1,21 @@
+Prüfung MH gegen origin/main
+
+public/sprites/characters/F_ow_geruestklang_elite_mh.png  [neu]  64x128, 16 Farben
+public/sprites/characters/F_ow_kalkstaubgeist_elite_mh.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_lohnlistenmotte_elite_mh.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_nachhall_elite_mh.png  [neu]  64x128, 17 Farben
+public/sprites/characters/F_ow_ph_ds_bruchfaden_mh.png  [neu]  64x128, 17 Farben
+public/sprites/characters/F_ow_ph_ds_kalklicht_mh.png  [neu]  64x128, 15 Farben
+public/sprites/characters/F_ow_ph_ds_prellbock_mh.png  [neu]  64x128, 20 Farben
+public/sprites/characters/F_ow_ph_ds_vielrufer_mh.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_schichtgaenger_elite_mh.png  [neu]  64x128, 17 Farben
+public/sprites/characters/F_ow_sg_aschenkraehe_elite_mh.png  [neu]  64x128, 19 Farben
+public/sprites/characters/F_ow_sg_aschenkraehe_mh.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_sg_glutstaub_mh.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_sg_schlackenlaeufer_elite_mh.png  [neu]  64x128, 19 Farben
+public/sprites/characters/F_ow_sg_schlackenlaeufer_mh.png  [neu]  64x128, 16 Farben
+public/sprites/characters/F_ow_signalkraehe_elite_mh.png  [neu]  64x128, 18 Farben
+docs/art/mh_kartenfiguren.png  [neu]  3264x1996, 378 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
