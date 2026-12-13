@@ -14,7 +14,7 @@ test('jede zugeordnete Szene hat ihre Bilder', () => {
   for (const z of Object.values(BOSS_SZENEN_ZUORDNUNG)) for (const key of Object.values(z)) {
     assert.ok(BOSS_SZENEN[key], key);
     const b = bossSzeneBilder(key);
-    for (const f of [b.bg, ...b.figur, ...b.fx, b.nah].filter(Boolean)) assert.ok(existsSync(`public/sprites/${f}`), f);
+    for (const f of [b.bg, ...b.figur, ...b.fx, ...(b.fxStufen ?? []).map((x) => x.pfad), b.nah].filter(Boolean)) assert.ok(existsSync(`public/sprites/${f}`), f);
   }
 });
 
