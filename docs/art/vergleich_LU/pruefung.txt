@@ -1,0 +1,10 @@
+Prüfung LU gegen origin/main
+
+docs/art/lu_kampfblaetter.png  [neu]  1736x2598, 32 Farben
+public/sprites/battle/enemy_rost_schlaeger_lu.png  [neu]  288x240, 21 Farben; Figur 38–40 px in 48er-Zelle
+public/sprites/battle/enemy_rost_schmied_lu.png  [neu]  288x240, 26 Farben; Figur 35–39 px in 48er-Zelle
+public/sprites/battle/enemy_rost_vater_lu.png  [neu]  288x288, 24 Farben; Figur 38–41 px in 48er-Zelle
+public/sprites/battle/enemy_rost_werfer_lu.png  [neu]  288x240, 22 Farben; Figur 35–38 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
