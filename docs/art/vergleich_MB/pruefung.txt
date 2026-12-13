@@ -1,0 +1,30 @@
+Prüfung MB gegen origin/main
+
+docs/art/mb_fx_lauf.png  [neu]  1976x2604, 40 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_l2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_l3.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_l4.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_l2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_l3.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_l4.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_l2.png  [neu]  480x270, 9 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_l3.png  [neu]  480x270, 9 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_l4.png  [neu]  480x270, 9 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_l4.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_l2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_l3.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_l4.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_l2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_l3.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_l4.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_l2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_l3.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_l4.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_l2.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_l3.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_l4.png  [neu]  480x270, 14 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
