@@ -1,7 +1,7 @@
 Prüfung LL gegen origin/main
 
 public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_ab1.png  [neu]  480x270, 7 Farben
-public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_ab2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_ab2.png  [neu]  480x270, 6 Farben
 public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_auf1.png  [neu]  480x270, 7 Farben
 public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_auf2.png  [neu]  480x270, 7 Farben
 public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx2_ab1.png  [neu]  480x270, 10 Farben
@@ -14,10 +14,10 @@ public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_ab1.p
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_ab2.png  [neu]  480x270, 4 Farben
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_auf1.png  [neu]  480x270, 11 Farben
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_auf2.png  [neu]  480x270, 11 Farben
-public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_ab1.png  [neu]  480x270, 12 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_ab1.png  [neu]  480x270, 11 Farben
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_ab2.png  [neu]  480x270, 6 Farben
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_auf1.png  [neu]  480x270, 14 Farben
-public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_auf2.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_auf2.png  [neu]  480x270, 13 Farben
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx3_ab1.png  [neu]  480x270, 19 Farben
 public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx3_ab2.png  [neu]  480x270, 5 Farben
 public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx1_ab1.png  [neu]  480x270, 12 Farben
