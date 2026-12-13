@@ -1,0 +1,53 @@
+Prüfung KX gegen origin/main
+
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01a.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01c.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02.png  [neu]  480x270, 25 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02b.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02c.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03a.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03b.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03c.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05b.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05c.png  [neu]  480x270, 17 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_06.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx3.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02a.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02c.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03a.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04a.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05a.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05c.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_06.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1.png  [neu]  480x270, 9 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx3.png  [neu]  480x270, 4 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
