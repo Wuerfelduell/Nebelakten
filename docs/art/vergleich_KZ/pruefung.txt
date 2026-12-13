@@ -1,0 +1,53 @@
+Prüfung KZ gegen origin/main
+
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_01.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_01a.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_01b.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_01c.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_02.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_02a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_02b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_02c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_03.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_03a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_03b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_03c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_04.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_04a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_04b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_04c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_05.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_05a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_05b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_05c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_06.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx2.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx3.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_01.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_01a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_01b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_01c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_02.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_02a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_02b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_02c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_03.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_03a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_03b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_03c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_04.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_04a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_04b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_04c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_05.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_05a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_05b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_05c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_06.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2.png  [neu]  480x270, 15 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx3.png  [neu]  480x270, 20 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
