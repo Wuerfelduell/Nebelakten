@@ -1,0 +1,29 @@
+Prüfung MD gegen origin/main
+
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_l4.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_l4.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_l4.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_l4.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_l2.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_l3.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_l4.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_l2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_l3.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_l4.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_vielrufer/cs_k3_vielrufer_auftritt_fx1_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_vielrufer/cs_k3_vielrufer_auftritt_fx1_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_vielrufer/cs_k3_vielrufer_auftritt_fx1_l4.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_vielrufer/cs_k3_vielrufer_auftritt_fx2_l2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_vielrufer/cs_k3_vielrufer_auftritt_fx2_l3.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k3_vielrufer/cs_k3_vielrufer_auftritt_fx2_l4.png  [neu]  480x270, 8 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
