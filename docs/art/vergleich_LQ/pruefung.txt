@@ -1,0 +1,10 @@
+Prüfung LQ gegen origin/main
+
+public/sprites/battle/enemy_dan_aschenmutter_lq.png  [neu]  288x288, 30 Farben; Figur 40–41 px in 48er-Zelle
+public/sprites/battle/enemy_dan_bote_lq.png  [neu]  288x288, 31 Farben; Figur 38–41 px in 48er-Zelle
+public/sprites/battle/enemy_dan_eiserner_kessel_lq.png  [neu]  384x384, 30 Farben; Figur 46–50 px in 64er-Zelle
+public/sprites/battle/enemy_dan_falsches_signal_lq.png  [neu]  384x384, 28 Farben; Figur 48–49 px in 64er-Zelle
+public/sprites/battle/enemy_dan_lohnfresserin_lq.png  [neu]  288x288, 31 Farben; Figur 38–41 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
