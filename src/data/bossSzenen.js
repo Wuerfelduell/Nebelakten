@@ -17,19 +17,22 @@
  * fxStufen: Effekte haben Auf- und Abbau-Bilder _fx1_auf1…/_ab1… (true = je 2, Zahl = so viele; fx3 nur _ab*), sonst blenden sie weich.
  */
 export const BOSS_SZENEN = {
-  'k1_starling/auftritt': { zwischen: true, bg: 'bg_sternwarte', art: 'auftritt' },
-  'k1_starling/verwandlung': { zwischen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k1_starling/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_sternwarte', art: 'auftritt' },
+  'k1_starling/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k2_brandt/auftritt': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
   'k2_brandt/niederlage': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  // Astra LY (13.12., Seb-OK): Brandt komplett neu, ersetzt k2_brandt
+  'k2_brandt_neu/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'auftritt' },
+  'k2_brandt_neu/niederlage': { zwischen: 'dicht', fx3: true, fxStufen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' },
   'k3_starling/verwandlung': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
   'k3_starling/sieg': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
   'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
   // Astra KU/KV (12.12., Seb: „pixeltreu und hübsch“): K1-Fallbosse, Verwandlung läuft mitten im Kampf (Zuordnung `form`)
-  'k1_miriam/auftritt': { zwischen: true, bg: 'bg_resonanzkammer', art: 'auftritt' },
-  'k1_miriam/verwandlung': { zwischen: true, bg: 'bg_resonanzkammer', art: 'verwandlung' },
-  'k1_wren/auftritt': { zwischen: true, bg: 'bg_traumkeller', art: 'auftritt' },
-  'k1_wren/verwandlung': { zwischen: true, bg: 'bg_traumkeller', art: 'verwandlung' },
+  'k1_miriam/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_resonanzkammer', art: 'auftritt' },
+  'k1_miriam/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_resonanzkammer', art: 'verwandlung' },
+  'k1_wren/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_traumkeller', art: 'auftritt' },
+  'k1_wren/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_traumkeller', art: 'verwandlung' },
 };
 
 /**
@@ -38,7 +41,8 @@ export const BOSS_SZENEN = {
  */
 export const BOSS_SZENEN_AKTIV = {
   k1_starling: true, // GJ 2. Fassung (PR #58), Seb-OK 06.12.
-  k2_brandt: true, // GK 2. Fassung geprüft 06.12.
+  k2_brandt: false, // GK, ersetzt durch k2_brandt_neu (Seb 13.12.: alte Szenen abgehackt)
+  k2_brandt_neu: true, // Astra LY, Seb-OK 13.12.
   k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
   k1_miriam: true, // Astra KU, Seb-OK 12.12.
@@ -50,9 +54,9 @@ const aktiv = (key) => key && BOSS_SZENEN_AKTIV[key.split('/')[0]] === true;
 export const BOSS_SZENEN_ZUORDNUNG = {
   starling_fight: { vor: 'k1_starling/auftritt' },
   starling_stern: { vor: 'k1_starling/verwandlung' },
-  wx_brandt_rein: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
-  wx_brandt_moor: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
-  wx_brandt_meister: { vor: 'k2_brandt/auftritt', nach: 'k2_brandt/niederlage' },
+  wx_brandt_rein: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
+  wx_brandt_moor: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
+  wx_brandt_meister: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
   ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling/sieg' },
   hs2_starling: { nach: 'k6_starling/niederlage' }, // Verwandlung passiert hier mitten im Kampf, darum keine Szene davor
   hs2_starling_gestalt: { vor: 'k6_starling/auftritt', nach: 'k6_starling/niederlage' },
