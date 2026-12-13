@@ -44,7 +44,7 @@ export function zeigeBossSzene(ui, key, onDone, { ersetzen = false, halten = fal
       <div class="bs-kamera" style="--bs-dauer:${a.nah ? a.nah.t : a.ende}ms;--bs-blend:${a.ueberblenden}ms">
         <img class="bs-bg" src="${u(b.bg)}" alt="">
         ${b.figur.map((p, i) => `<img class="bs-fig" data-n="${i}" src="${u(p)}" alt="">`).join('')}
-        ${b.fx.map((p, i) => `<img class="bs-fx" data-i="${i}" data-st="" src="${u(p)}" alt="">`).join('')}
+        ${b.fx.map((p, i) => `<img class="bs-fx${a.lauf && i < 2 ? ' bs-fxs' : ''}" data-i="${i}" data-st="" src="${u(p)}" alt="">`).join('')}
         ${b.fxStufen.map((x) => `<img class="bs-fx bs-fxs" data-i="${x.i}" data-st="${x.st}" src="${u(x.pfad)}" alt="">`).join('')}
         <div class="bs-blitz"></div>
       </div>

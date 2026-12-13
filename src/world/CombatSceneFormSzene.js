@@ -59,8 +59,8 @@ export class CombatSceneFormSzene {
       for (const sch of f.schritte) nach(sch.t, () => alle.filter((x) => x.i === f.i).forEach((x) => {
         const an = x.st === sch.st;
         this.tweens.killTweensOf(x.img);
-        if (an) this.tweens.add({ targets: x.img, alpha: 1, duration: x.st ? 40 : 260 });
-        else if (x.img.alpha > 0) this.tweens.add({ targets: x.img, alpha: 0, duration: x.st ? 120 : FX_AUSBLENDEN });
+        if (an) this.tweens.add({ targets: x.img, alpha: 1, duration: x.st || (a.lauf && sch.t > f.an) ? 40 : 260 });
+        else if (x.img.alpha > 0) this.tweens.add({ targets: x.img, alpha: 0, duration: a.lauf && sch.st !== null ? 30 : x.st ? 120 : FX_AUSBLENDEN });
       }));
     }
     if (a.blitz != null) nach(a.blitz, () => { this.cameras.main.flash(160, 255, 255, 255); this.cameras.main.shake(250, 0.004); });

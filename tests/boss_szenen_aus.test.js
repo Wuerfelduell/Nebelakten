@@ -74,3 +74,19 @@ test('fxStufen: true = 2 Stufen, Zahl = so viele Auf-/Abbau-Bilder', async () =>
   assert.ok(s.every((x, i) => i === 0 || x.t >= s[i - 1].t));
   delete m.BOSS_SZENEN['test/x2']; delete m.BOSS_SZENEN['test/x4'];
 });
+
+test('fxLauf: Effekte laufen als Schleife, solange sie stehen (Seb 13.12.: zu starr)', async () => {
+  const m = await import('../src/data/bossSzenen.js');
+  m.BOSS_SZENEN['test/lauf'] = { zwischen: 'dicht', bg: 'bg', art: 'auftritt', fxStufen: true, fx3: true, fxLauf: 4 };
+  try {
+    const b = m.bossSzeneBilder('test/lauf');
+    assert.ok(b.fxStufen.some((x) => x.pfad.endsWith('_fx1_l4.png')));
+    assert.ok(!b.fxStufen.some((x) => x.pfad.endsWith('_fx3_l2.png')), 'fx3 ist ein kurzer Einschlag ohne Schleife');
+    const a = m.bossSzeneAblauf('test/lauf');
+    const sts = a.fx[0].schritte.map((s) => s.st);
+    assert.deepEqual(sts.slice(0, 7), ['auf1', 'auf2', '', 'l2', 'l3', 'l4', '']);
+    assert.equal(sts.at(-1), null);
+    assert.equal(sts.at(-3), 'ab1');
+    assert.ok(a.lauf);
+  } finally { delete m.BOSS_SZENEN['test/lauf']; }
+});

@@ -15,6 +15,7 @@
  * zwischen: Codex IT/IU (08.12.) lieferten je fünf Zwischenbilder 01b…05b.
  * faktor: Vergrößerung der Figur gegenüber dem Kampfblatt (Standard 2); damit fliegt das Schlussbild auf Platz und Größe im Kampf.
  * fxStufen: Effekte haben Auf- und Abbau-Bilder _fx1_auf1…/_ab1… (true = je 2, Zahl = so viele; fx3 nur _ab*), sonst blenden sie weich.
+ * fxLauf: Zahl n – fx1/fx2 laufen, solange sie stehen, als Schleife Hauptbild → _l2 … _l<n> → Hauptbild (Seb 13.12.: Effekte wirkten steif und starr).
  */
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_sternwarte', art: 'auftritt' },
@@ -26,6 +27,8 @@ export const BOSS_SZENEN = {
   'k2_brandt_neu/niederlage': { zwischen: 'dicht', fx3: true, fxStufen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' },
   'k3_starling/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
   'k3_starling/sieg': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
+  // Astra LZ + MA (13.12., Seb-OK): Starlings Niederlage in Dunscar neu, ersetzt k3_starling/sieg
+  'k3_starling_neu/sieg': { zwischen: 'dicht', fx3: true, fxStufen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' },
   'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
   'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
   // Astra KU/KV (12.12., Seb: „pixeltreu und hübsch“): K1-Fallbosse, Verwandlung läuft mitten im Kampf (Zuordnung `form`)
@@ -44,6 +47,7 @@ export const BOSS_SZENEN_AKTIV = {
   k2_brandt: false, // GK, ersetzt durch k2_brandt_neu (Seb 13.12.: alte Szenen abgehackt)
   k2_brandt_neu: true, // Astra LY, Seb-OK 13.12.
   k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
+  k3_starling_neu: true, // Astra LZ/MA, Seb-OK 13.12.
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
   k1_miriam: true, // Astra KU, Seb-OK 12.12.
   k1_wren: true, // Astra KV, Seb-OK 12.12.
@@ -57,7 +61,7 @@ export const BOSS_SZENEN_ZUORDNUNG = {
   wx_brandt_rein: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
   wx_brandt_moor: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
   wx_brandt_meister: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
-  ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling/sieg' },
+  ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling_neu/sieg' },
   hs2_starling: { nach: 'k6_starling/niederlage' }, // Verwandlung passiert hier mitten im Kampf, darum keine Szene davor
   hs2_starling_gestalt: { vor: 'k6_starling/auftritt', nach: 'k6_starling/niederlage' },
   // `form`: beim Gestaltwechsel mitten im Kampf (BOSS_FORMS, world/CombatSceneAblauf.transform), gespielt auf der Kampfbühne
@@ -92,7 +96,7 @@ export function bossSzeneBilder(key) {
     bg: `battle/${def.bg}.png`,
     figur: bossSzeneFrames(key).map((s) => p(s)),
     fx: [p('fx1'), p('fx2'), ...(def.fx3 ? [p('fx3')] : [])],
-    fxStufen: def.fxStufen ? fxStufen(def).flatMap(({ i, auf, ab }) => [...auf, ...ab].map((st) => ({ i, st, pfad: p(`fx${i + 1}_${st}`) }))) : [],
+    fxStufen: def.fxStufen || def.fxLauf ? fxStufen(def).flatMap(({ i, auf, lauf, ab }) => [...auf, ...lauf, ...ab].map((st) => ({ i, st, pfad: p(`fx${i + 1}_${st}`) }))) : [],
     nah: def.nah ? p('nah') : null,
   };
 }
@@ -103,10 +107,12 @@ function fxStufen(def) {
   // fxStufen: true = je 2 Stufen, Zahl = so viele (Seb 12.12.: Auftritte mit 4 Stufen, sonst zu abgehackt)
   const k = def.fxStufen === true ? 2 : def.fxStufen || 0;
   const reihe = (pre) => Array.from({ length: k }, (_, j) => `${pre}${j + 1}`);
-  return Array.from({ length: n }, (_, i) => ({ i, auf: i < 2 ? reihe('auf') : [], ab: reihe('ab') }));
+  const lauf = Array.from({ length: Math.max(0, (def.fxLauf || 0) - 1) }, (_, j) => `l${j + 2}`);
+  return Array.from({ length: n }, (_, i) => ({ i, auf: i < 2 ? reihe('auf') : [], lauf: i < 2 ? lauf : [], ab: reihe('ab') }));
 }
 export const FX_STUFE = 90; // ms je Auf-/Abbau-Bild (bei 4 Stufen je 70 ms, siehe fxStufeMs)
 const fxStufeMs = (def) => (def.fxStufen > 2 ? 70 : FX_STUFE);
+export const FX_LAUF = 110; // ms je Schleifenbild (fxLauf)
 export const FX_AUSBLENDEN = 400; // ms, so lange blendet ein Effekt ohne Abbau-Bilder aus
 
 /**
@@ -131,10 +137,15 @@ export function bossSzeneAblauf(key) {
   // Schritte je Effekt: { t, st } – st '' = Hauptbild, 'auf1'… = Stufenbild, null = aus (blendet weich aus)
   const stufen = fxStufen(def);
   for (const e of fx) {
-    const { auf, ab } = stufen[e.i];
+    const { auf, lauf, ab } = stufen[e.i];
+    // Schleife, solange der Effekt steht: '' → l2 … → '' (endet vor dem Abbau)
+    const kreis = ['', ...lauf];
+    const schleife = [];
+    if (lauf.length) for (let t = e.an + FX_LAUF, j = 1; t < e.aus - FX_LAUF / 2; t += FX_LAUF, j++) schleife.push({ t, st: kreis[j % kreis.length] });
     e.schritte = [
       ...auf.map((st, j) => ({ t: Math.max(0, e.an - (auf.length - j) * fxStufeMs(def)), st })),
       { t: e.an, st: '' },
+      ...schleife,
       ...ab.map((st, j) => ({ t: e.aus + j * fxStufeMs(def), st })),
       { t: e.aus + ab.length * fxStufeMs(def), st: null },
     ];
@@ -142,5 +153,5 @@ export function bossSzeneAblauf(key) {
   const nah = def.nah ? { t, dauer: 1400 } : null;
   // Schluss: die Effekte vergehen noch (Abbau-Bilder oder Ausblenden), erst dann endet die Szene
   const ende = nah ? t + nah.dauer : t + Math.max(200, ...fx.map((e) => e.schritte.at(-1).t - t + (stufen[e.i].ab.length ? 120 : FX_AUSBLENDEN)));
-  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? f(3).t : def.fx3 ? f(5).t : null, ueberblenden: def.zwischen === 'dicht' ? 60 : 140, faktor: def.faktor ?? 2 };
+  return { frames, schleife, fx, nah, ende, blitz: def.art === 'verwandlung' ? f(3).t : def.fx3 ? f(5).t : null, ueberblenden: def.zwischen === 'dicht' ? 60 : 140, faktor: def.faktor ?? 2, lauf: !!def.fxLauf };
 }
