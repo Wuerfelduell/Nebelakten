@@ -3992,6 +3992,10 @@ export function codexRasterDef(raster) {
   });
   return { columns: r.columns, rows: r.rows, animations };
 }
+/** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
+export const CODEX_BEGEGNUNGEN = {};
+/** Kampfblatt-Kandidaten einer Begegnung in Vorrangreihenfolge: Codex-Eingang, enc.sheet, Zuordnung, Sprite. */
+export const kampfBlattKandidaten = (encId, enc) => [CODEX_BEGEGNUNGEN[encId], enc?.sheet, ENCOUNTER_SHEETS[encId], ENEMY_BATTLE_SHEETS[enc?.sprite]];
 /** Trägt Codex-Einträge ein. Liefert die Liste der eingetragenen Schlüssel (für Tests). */
 export function codexEintragen(eintraege) {
   const neu = [];
@@ -4006,7 +4010,7 @@ export function codexEintragen(eintraege) {
       delete GEGNER_VARIANTEN[key]; // eigenes Blatt statt Umfärbung
       neu.push(key);
     }
-    for (const [enc, key] of Object.entries(e.begegnungen ?? {})) { ENCOUNTER_SHEETS[enc] = key; neu.push(`enc:${enc}`); }
+    for (const [enc, key] of Object.entries(e.begegnungen ?? {})) { ENCOUNTER_SHEETS[enc] = key; CODEX_BEGEGNUNGEN[enc] = key; neu.push(`enc:${enc}`); }
     for (const [enc, def] of Object.entries(e.kartenfiguren ?? {})) { OVERWORLD_SHEETS[enc] = typeof def === 'string' ? [def, 16, 32] : def; neu.push(`karte:${enc}`); }
     for (const id of e.extras ?? []) { ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32]; neu.push(`extra:${id}`); } // Handlungs-Streifen 64x32
     for (const [id, datei] of Object.entries(e.portraets ?? {})) { PORTRAITS[id] = datei; neu.push(`portrait:${id}`); }
