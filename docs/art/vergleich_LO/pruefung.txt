@@ -1,0 +1,12 @@
+Prüfung LO gegen origin/main
+
+docs/art/lo_kampfblaetter.png  [neu]  3192x3116, 3131 Farben
+public/sprites/battle/enemy_sk_asche_hand_lo.png  [neu]  384x320, 25 Farben; Figur 54–59 px in 64er-Zelle
+public/sprites/battle/enemy_sk_asche_sprecher_lo.png  [neu]  384x320, 24 Farben; Figur 47–51 px in 64er-Zelle
+public/sprites/battle/enemy_sk_chor_hand_lo.png  [neu]  384x320, 21 Farben; Figur 53–57 px in 64er-Zelle
+public/sprites/battle/enemy_sk_chor_sprecher_lo.png  [neu]  384x320, 26 Farben; Figur 52–53 px in 64er-Zelle
+public/sprites/battle/enemy_sk_flut_hand_lo.png  [neu]  384x320, 22 Farben; Figur 51–58 px in 64er-Zelle
+public/sprites/battle/enemy_sk_flut_sprecher_lo.png  [neu]  384x320, 26 Farben; Figur 53–59 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
