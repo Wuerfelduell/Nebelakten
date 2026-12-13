@@ -5,7 +5,7 @@
 // Bestiarium bleibt im Notizbuch (UiNotizbuch.bestiaryHtml). Nichts wird gespeichert.
 import { testAnzeige } from '../core/Testmodus.js';
 import { EIGENE_FIGUREN, EIGENE_BLAETTER } from '../data/skriptSheets.js';
-import { bestiaryUrl, SPRITE_BASE, BATTLE_SHEETS, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, GEGNER_VARIANTEN, VM_PHASE_SHEETS, VM_PHASE_NEU,
+import { kampfBlattKandidaten, bestiaryUrl, SPRITE_BASE, BATTLE_SHEETS, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, GEGNER_VARIANTEN, VM_PHASE_SHEETS, VM_PHASE_NEU,
   ENCOUNTER_PHASE_SHEETS, BOSS_FORMS, BOSS_INTROS, bossIntroImage, OVERWORLD_SHEETS, overworldIdFor } from '../world/assets.js';
 
 const ZOOM = [0, 1, 2, 3, 4, 6, 8];
@@ -43,7 +43,7 @@ const sheetUrl = (k) => (BATTLE_SHEETS[k] ? SPRITE_BASE + BATTLE_SHEETS[k][0] : 
 /** Kampfblatt wie in CombatSceneBuehne.buildFoe (erster Kandidat mit Datei). */
 /** Nur umgefärbt, solange Codex das Blatt nicht neu gezeichnet hat (EIGENE_FIGUREN/EIGENE_BLAETTER). */
 const umgefaerbt = (id, key) => !!GEGNER_VARIANTEN[key] && !EIGENE_BLAETTER.has(key) && !EIGENE_FIGUREN.has(id);
-const kampfBlatt = (id, enc) => [enc?.sheet, ENCOUNTER_SHEETS[id], ENEMY_BATTLE_SHEETS[enc?.sprite]].find((k) => k && BATTLE_SHEETS[k]) ?? null;
+const kampfBlatt = (id, enc) => kampfBlattKandidaten(id, enc).find((k) => k && BATTLE_SHEETS[k]) ?? null;
 
 /** Alle Grafiken eines Gegners: [Titel, URL, Hinweis]. */
 export function gegnerAssets(content, id) {

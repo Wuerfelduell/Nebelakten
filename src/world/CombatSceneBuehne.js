@@ -1,5 +1,5 @@
 // Kampfszene: Bühne, Gegnerfiguren, Animationen, Effekte, Sprüche und Zeichenhilfen.
-import { BOSS_INTROS, bossIntroImage, playBattleAnim, battleSheetDef, CASE_SHEETS, playCaseAnim, SKILL_FX, SELF_FX, AG_SKILL_FX, WEAPON_POSES, PATHWAY_POSES, ENCOUNTER_BACKGROUNDS, battleBackgroundFor, BATTLE_BACKGROUNDS, ritualBattleSheet, battleSheetsOf, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, BATTLE_SHEET_SCALE, ENTER_ANIMS, HG_PATHS, FADING_SHEETS, ENCOUNTER_STAGE, STARLING2_HUD } from './assets.js';
+import { BOSS_INTROS, bossIntroImage, playBattleAnim, battleSheetDef, CASE_SHEETS, playCaseAnim, SKILL_FX, SELF_FX, AG_SKILL_FX, WEAPON_POSES, PATHWAY_POSES, ENCOUNTER_BACKGROUNDS, battleBackgroundFor, BATTLE_BACKGROUNDS, ritualBattleSheet, battleSheetsOf, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, BATTLE_SHEET_SCALE, ENTER_ANIMS, HG_PATHS, FADING_SHEETS, ENCOUNTER_STAGE, STARLING2_HUD, kampfBlattKandidaten } from './assets.js';
 import { koopStartEvent, koopBark } from '../core/Koop.js';
 import { combatSound, trefferKlang } from '../core/sounds.js';
 import { VIEW_W, VIEW_H, PLAYER_PALETTE } from './WorldScene.js';
@@ -227,7 +227,7 @@ export class CombatSceneBuehne {
   /** Baut die Figur eines Gegners (i: Platz in der Gruppe) samt Schatten, Aura und Siegel. */
   buildFoe(enc, encId, x, y, i) {
     const spr = enc.sprite;
-    const battleSheet = [enc.sheet, ENCOUNTER_SHEETS[encId], ENEMY_BATTLE_SHEETS[spr]].find((k) => k && this.textures.exists(k));
+    const battleSheet = kampfBlattKandidaten(encId, enc).find((k) => k && this.textures.exists(k));
     let e;
     if (battleSheet) {
       e = this.add.sprite(x, y, battleSheet, 0).setOrigin(0.5, this.sheetOriginY(battleSheet)).setScale(KAMPF_SKALA);
