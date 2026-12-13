@@ -24,7 +24,7 @@ export const BOSS_SZENEN = {
   // Astra LY (13.12., Seb-OK): Brandt komplett neu, ersetzt k2_brandt
   'k2_brandt_neu/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'auftritt' },
   'k2_brandt_neu/niederlage': { zwischen: 'dicht', fx3: true, fxStufen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' },
-  'k3_starling/verwandlung': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
+  'k3_starling/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_ds_endbahnhof', art: 'verwandlung' },
   'k3_starling/sieg': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
   'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
