@@ -1,6 +1,7 @@
 Prüfung LZ gegen origin/main
 
 docs/art/lz_starling.png  [neu]  1944x1482, 1387 Farben
+docs/art/ma_haende.png  [neu]  1952x2352, 802 Farben
 public/sprites/ui/zwischenszenen/k3_starling_neu/cs_k3_starling_neu_sieg_01.png  [neu]  480x270, 28 Farben
 public/sprites/ui/zwischenszenen/k3_starling_neu/cs_k3_starling_neu_sieg_01a.png  [neu]  480x270, 28 Farben
 public/sprites/ui/zwischenszenen/k3_starling_neu/cs_k3_starling_neu_sieg_01b.png  [neu]  480x270, 28 Farben
