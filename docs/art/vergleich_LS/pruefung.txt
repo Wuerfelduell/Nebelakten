@@ -1,0 +1,12 @@
+Prüfung LS gegen origin/main
+
+docs/art/ls_kampfblaetter.png  [neu]  2488x2448, 61 Farben
+public/sprites/battle/enemy_k3k_kupferdieb_ls.png  [neu]  288x240, 27 Farben; Figur 40–43 px in 48er-Zelle
+public/sprites/battle/enemy_k3k_lohnfaelscher_ls.png  [neu]  288x240, 26 Farben; Figur 41–44 px in 48er-Zelle
+public/sprites/battle/enemy_k3k_schienenlaeufer_ls.png  [neu]  288x240, 27 Farben; Figur 37–42 px in 48er-Zelle
+public/sprites/battle/enemy_k3k_signalbrecher_ls.png  [neu]  384x320, 26 Farben; Figur 55–59 px in 64er-Zelle
+public/sprites/battle/enemy_k3k_staubschmuggler_ls.png  [neu]  288x240, 24 Farben; Figur 37–42 px in 48er-Zelle
+public/sprites/battle/enemy_k3k_walzenhehler_ls.png  [neu]  288x240, 30 Farben; Figur 40–42 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
