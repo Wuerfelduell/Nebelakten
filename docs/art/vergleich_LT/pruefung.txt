@@ -1,0 +1,11 @@
+Prüfung LT gegen origin/main
+
+docs/art/lt_kampfblaetter.png  [neu]  2336x2400, 54 Farben
+public/sprites/battle/enemy_ez_ds_kalkbrennerin_lt.png  [neu]  288x240, 27 Farben; Figur 38–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_rangierer_lt.png  [neu]  288x240, 24 Farben; Figur 36–40 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_schrankenkind_lt.png  [neu]  288x240, 25 Farben; Figur 43–45 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_streckenlaeufer_lt.png  [neu]  288x240, 26 Farben; Figur 41–45 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_walzenstimme_lt.png  [neu]  288x240, 26 Farben; Figur 45–46 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
