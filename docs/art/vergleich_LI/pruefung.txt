@@ -1,0 +1,53 @@
+Prüfung LI gegen origin/main
+
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx1_ab1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx1_ab2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx1_auf1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx1_auf2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx2_ab1.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx2_ab2.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx2_auf1.png  [neu]  480x270, 13 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx2_auf2.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx1_ab1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx1_ab2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx1_auf1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx1_auf2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx2_ab1.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx2_ab2.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx2_auf1.png  [neu]  480x270, 13 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx2_auf2.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_ab1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_ab2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_auf1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_auf2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_ab2.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_auf1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_auf2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_ab2.png  [neu]  480x270, 2 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_auf1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_auf2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_ab1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_ab2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_auf1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_auf2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx1_ab1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx1_ab2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx1_auf1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx1_auf2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx2_ab1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx2_ab2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx2_auf1.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx2_auf2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx1_ab1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx1_ab2.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx1_auf1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx1_auf2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx2_ab1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx2_ab2.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx2_auf1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx2_auf2.png  [neu]  480x270, 6 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
