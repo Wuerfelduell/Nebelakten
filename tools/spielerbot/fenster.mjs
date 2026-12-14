@@ -243,7 +243,7 @@ function paarWert(a, b, thema) {
   const bezug = links.filter(x => rechts.some(y => passt(x, y))).length;
   return 3 * bezug + [...new Set([...links, ...rechts])].filter(x => ziel.some(y => passt(x, y))).length;
 }
-function istAbschied(text) {
+export function istAbschied(text) {
   if (text.includes('?')) return false;
   return /\b(tschüss|auf wiedersehen|gehen|verlassen|muss (?:los|weiter)|mache mich auf den weg|lasse (?:dich|euch|sie) in ruhe|leben sie wohl|verabschieden|schon gut|das war alles|end(?:e|en)|bis (?:bald|später))\b/i.test(text)
     || /^\d*\s*(?:danke|nichts weiter)[.,!]/i.test(text)

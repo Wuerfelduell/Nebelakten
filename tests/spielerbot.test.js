@@ -1957,3 +1957,61 @@ test('Nach dem Hinweis zum nächsten Ort kein neues Thema beginnen, eine offene 
   }
   assert.deepEqual(tasten, ['2', '1']);
 });
+
+test('Für Heilmittel die noch unbekannte Person am Kutschenhalt fragen und danach dem Fernziel folgen', async () => {
+  const handel = neuerHandelsSpieler(), schritte = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async (_, __, option) => schritte.push(option.gemerkt.x) };
+  const halt = { name: 'Stadtkarte öffnen', art: 'travel', x: 24, y: 106 };
+  const revier = { karte: 'Revier', geld: 50, ziele: [{ ...halt, x: 232 }] };
+  const markt = { karte: 'Nachtmarkt unter der Krähenbrücke', fuss: halt, ziele: [halt,
+    { art: 'npc', name: 'Person', x: 56, y: 57 }, { art: 'npc', name: 'Person', x: 376, y: 57 }] };
+  const ziel = 'Den bronzenen Engel stellen · Gießerei';
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: 'Nachtmarkt' }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, markt, nav, 'Nan · hier');
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  nav.letzterKontakt = { ...markt.ziele[1], name: 'Botin', karte: markt.karte };
+  await handel.schritt(page, { art: 'dialog', name: 'Botin', knoepfe: [] }, null, nav, ziel);
+  assert.equal(await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel), null);
+  assert.deepEqual(schritte, [232, 56]);
+  assert.equal(handel.bericht.vorBossen[0].einkaufsort, markt.karte);
+});
+
+test('Nach Rückkehr aus dem Laden kein zweites Mal dasselbe Sortiment öffnen', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [];
+  const page = { evaluate: async () => ({ laden: true, titel: 'Krämer', geld: 10, oben: true, unten: true, zeilen: [] }),
+    keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const ziel = 'Gegner stellen · hier', welt = { karte: 'Markt', geld: 10, ziele: [] };
+  const nav = { letzterKontakt: { art: 'npc', name: 'Krämer', karte: 'Markt', x: 24, y: 106 } };
+  const s = { art: 'dialog', name: 'Krämer', knoepfe: [{ wahl: true, text: '1 Handeln', taste: '1' }] };
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, s, null, nav, ziel);
+  await handel.schritt(page, { art: 'handel' }, null, nav, ziel);
+  await handel.schritt(page, s, null, nav, ziel);
+  assert.deepEqual(tasten, ['i', '1', 'Escape']);
+});
+
+test('Bei leerer Auslage nach der Vorratsprüfung die angebotene Verabschiedung wählen', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [];
+  let imLaden = false;
+  const page = { evaluate: async () => imLaden ? { laden: true, titel: 'Apotheke', geld: 20, oben: true, unten: true, zeilen: [] } : null,
+    waitForTimeout: async () => {}, keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const ziel = 'Gegner stellen · hier', apotheke = { name: 'Apothekerin', art: 'npc', karte: 'Markt', x: 56, y: 57 };
+  const welt = { karte: 'Markt', geld: 20, ziele: [apotheke] };
+  const nav = { schritt: async () => {}, letzterKontakt: apotheke };
+  const fragen = { art: 'dialog', name: apotheke.name, knoepfe: [
+    { wahl: true, taste: '1', text: '1 Handeln' }, { wahl: true, taste: '2', text: '2 Nichts weiter.' }] };
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, fragen, null, nav, ziel);
+  imLaden = true;
+  await handel.schritt(page, { art: 'handel' }, null, nav, ziel);
+  imLaden = false;
+  await handel.schritt(page, fragen, null, nav, ziel);
+  assert.deepEqual(tasten, ['i', 'Escape', '1', 'Escape', '2']);
+  assert.deepEqual(handel.bericht.kaeufe, []);
+});

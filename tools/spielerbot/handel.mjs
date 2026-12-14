@@ -1,5 +1,5 @@
 import { setTimeout as warte } from 'node:timers/promises';
-import { neueStadtkarte, waehleKnopf } from './fenster.mjs';
+import { istAbschied, neueStadtkarte, waehleKnopf } from './fenster.mjs';
 
 function vorratsart(z) {
   if (/^Ruhetee$/iu.test(z.name)) return 'Ruhetee';
@@ -164,7 +164,7 @@ export function neuerHandelsSpieler() {
   const ortsname = text => kurz(text).split(/\s*·\s*Gefahr/i)[0].toLowerCase();
   // Die Kutsche nennt z. B. nur „Nachtmarkt“, das Ortsschild ergänzt
   // „unter der Krähenbrücke“. Die Wortgrenze trennt ähnliche Haltestellen.
-  const besucht = new Set();
+  const besucht = new Map();
   const amMarkt = (laden, hier = ort) => laden?.markt && (ortsname(hier) === ortsname(laden.karte) ||
     ortsname(hier).startsWith(ortsname(laden.karte) + ' '));
   const punktname = p => p.prompt || p.name;
@@ -172,6 +172,13 @@ export function neuerHandelsSpieler() {
   // für alle Anwesenden. An derselben Stelle kann später ein Name stehen.
   const befragt = new Set();
   const platz = p => [p.karte, Math.floor(p.x / 16), Math.floor(p.y / 16)].join('/');
+  // Ohne Ladenschild kommen für einen Abstecher die Personen infrage,
+  // die direkt am Kutschenhalt zu sehen waren (eine Gehstrecke).
+  const amHalt = (p, halt) => Math.hypot(p.x - halt.x, p.y - halt.y) <= 5 * 16;
+  function marktMitAussicht(p) {
+    const dort = [...besucht.keys()].find(o => amMarkt(p, o));
+    return !dort || dort === ort || besucht.get(dort).some(k => !befragt.has(k));
+  }
   const ladenKey = p => p.name === 'Person' ? platz(p) : p.karte + '/' + p.name;
   function merkeLaden(p) {
     if (p?.karte && p.name) laeden.set(ladenKey(p), { ...p, belegt: !!(p.belegt || laeden.get(ladenKey(p))?.belegt) });
@@ -209,9 +216,13 @@ export function neuerHandelsSpieler() {
           wege.get(ort).set(welt.karte, kontakt);
         }
         ort = welt.karte;
-        besucht.add(ort);
+        if (!besucht.has(ort)) besucht.set(ort, []);
         for (const p of welt.ziele) {
-          if (p.art === 'travel' || /stadtkarte/i.test(p.prompt)) ausgaenge.set(ort, { ...p, karte: ort });
+          if (p.art === 'travel' || /stadtkarte/i.test(p.prompt)) {
+            ausgaenge.set(ort, { ...p, karte: ort });
+            besucht.set(ort, welt.ziele.filter(z => z.art === 'npc' && amHalt(z, p))
+              .map(z => platz({ ...z, karte: ort })));
+          }
           // Auch ein Kessel oder eine Drehorgel kann aus der Ferne wie
           // eine Figur aussehen. Das Schild vor Ort korrigiert den Eindruck.
           if (p.art === 'objekt' && p.prompt && !ladenOeffnen.test(p.prompt)) {
@@ -232,10 +243,15 @@ export function neuerHandelsSpieler() {
         // Ein Beruf wie „Blumenverkäuferin“ steht auch bei Zeugen.
         // Nach einem Gespräch zählt ein tatsächlich angebotenes Sortiment.
         if (angebot) merkeLaden({ ...person, belegt: true });
-        if (angebot && (vorhaben || !bedient.has(ladenKey(person))) && /^[1-9]$/.test(angebot.taste)) {
+        const geprueft = (vorhaben?.versucht ?? bedient).has(ladenKey(person));
+        if (angebot && !geprueft && /^[1-9]$/.test(angebot.taste)) {
           bedient.add(ladenKey(person));
           await taste(page, angebot.taste);
           return 'Waren ansehen bei ' + person.name;
+        }
+        if (angebot && geprueft && vorhaben) {
+          const ende = s.knoepfe.find(b => b.wahl && !b.gesperrt && istAbschied(b.text));
+          if (ende && await waehleKnopf(page, ende)) return 'Nach dem Einkauf verabschieden bei ' + person.name;
         }
         if (vorhaben?.laden && vorhaben.laden.karte === ort && !angebot &&
           (vorhaben.laden.name === person.name || Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20)) {
@@ -345,18 +361,24 @@ export function neuerHandelsSpieler() {
         // braucht es einen Anhaltspunkt für einen Laden, nicht nur „Markt“
         // im Ortsnamen oder die Aufschrift „Laternenöl-Händler“.
         vorhaben.laden = anbieter() ?? [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
-          .find(p => !vorhaben.versucht.has(ladenKey(p)) && (amMarkt(p) || ![...besucht].some(o => amMarkt(p, o))));
+          .find(p => !vorhaben.versucht.has(ladenKey(p)) && marktMitAussicht(p));
       }
       if (amMarkt(vorhaben.laden) && welt) {
         const abstand = p => Math.hypot(p.x - welt.fuss.x, p.y - welt.fuss.y);
-        const kandidat = welt.ziele.filter(p => p.art === 'npc' && !befragt.has(platz({ ...p, karte: ort })) &&
+        const halt = ausgaenge.get(ort);
+        const kandidat = welt.ziele.filter(p => p.art === 'npc' && (!halt || ort === vorhaben.zurueck || amHalt(p, halt)) &&
+            !befragt.has(platz({ ...p, karte: ort })) &&
             !vorhaben.versucht.has(ladenKey({ ...p, karte: ort })))
           .sort((a, b) => Number(!!b.prompt) - Number(!!a.prompt) || abstand(a) - abstand(b))[0];
         if (kandidat) vorhaben.laden = { ...kandidat, karte: ort };
         else { vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null; }
       }
       if (!vorhaben.laden) vorhaben.rueckweg = true;
-      if (vorhaben.rueckweg && ort === vorhaben.zurueck) {
+      // Wenn der Wegweiser am Markt direkt zum Gegner führt, erübrigt
+      // sich die zusätzliche Kutschfahrt zurück zum Auftraggeber.
+      const weiter = welt && s.ziel?.split('·')[0].trim() === vorhaben.ziel.split('·')[0].trim()
+        && /\s·\s(?!hier\b|…)/iu.test(s.ziel);
+      if (vorhaben.rueckweg && (ort === vorhaben.zurueck || weiter)) {
         beende(vorhaben.grund ?? (vorhaben.versucht.size ? 'Erreichbare Angebote für die fehlenden Vorräte ausgeschöpft.'
           : 'Vor dem Kampf war noch kein erreichbarer Händler bekannt.'));
         return null;
