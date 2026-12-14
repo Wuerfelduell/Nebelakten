@@ -32,10 +32,13 @@ export const BOSS_SZENEN = {
   'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
   'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
   // Astra KU/KV (12.12., Seb: „pixeltreu und hübsch“): K1-Fallbosse, Verwandlung läuft mitten im Kampf (Zuordnung `form`)
-  'k1_miriam/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_resonanzkammer', art: 'auftritt' },
-  'k1_miriam/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_resonanzkammer', art: 'verwandlung' },
-  'k1_wren/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_traumkeller', art: 'auftritt' },
-  'k1_wren/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_traumkeller', art: 'verwandlung' },
+  // Codex GM2 (PR #214, gemergt 09.12., Seb 14.12.: eintragen): Wetherby in der Druckkammer, Kapitel 4
+  'k4_wetherby/auftritt': { bg: 'bg_cw_druckkammer', art: 'auftritt' },
+  'k4_wetherby/niederlage': { bg: 'bg_cw_druckkammer', art: 'niederlage' }, // Nahaufnahme weggelassen wie bei den anderen
+  'k1_miriam/auftritt': { zwischen: 'dicht', fxStufen: 4, bg: 'bg_resonanzkammer', art: 'auftritt' },
+  'k1_miriam/verwandlung': { zwischen: 'dicht', fxStufen: true, bg: 'bg_resonanzkammer', art: 'verwandlung' },
+  'k1_wren/auftritt': { zwischen: 'dicht', fxStufen: 4, bg: 'bg_traumkeller', art: 'auftritt' },
+  'k1_wren/verwandlung': { zwischen: 'dicht', fxStufen: true, bg: 'bg_traumkeller', art: 'verwandlung' },
   // Astra KX–LC + LW/LK–LM/MB–MD (13.12., Seb-OK): Boss-Auftritte K1–K3, Effekte bauen sich auf, laufen als Schleife, vergehen
   'k1_felix/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 4, bg: 'bg_glockenstube', art: 'auftritt' },
   'k1_gast/auftritt': { zwischen: 'dicht', fx3: true, fxStufen: true, fxLauf: 4, faktor: 2, bg: 'bg_spiegelkabinett', art: 'auftritt' },
@@ -62,8 +65,9 @@ export const BOSS_SZENEN_AKTIV = {
   k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
   k3_starling_neu: true, // Astra LZ/MA, Seb-OK 13.12.
   k6_starling: true, // GO 2. Fassung geprüft 06.12.
-  k1_miriam: true, // Astra KU, Seb-OK 12.12.
-  k1_wren: true, // Astra KV, Seb-OK 12.12.
+  k4_wetherby: true, // Codex GM2, Seb 14.12.
+  k1_miriam: true, // Astra KU, Seb-OK 12.12.; KW-Zwischenbilder a/c (Seb 14.12.)
+  k1_wren: true, // Astra KV, Seb-OK 12.12.; KW-Zwischenbilder a/c (Seb 14.12.)
   // Boss-Auftritte KX–LC (Seb-OK 13.12.)
   k1_felix: true,
   k1_gast: true,
@@ -88,6 +92,7 @@ export const BOSS_SZENEN_ZUORDNUNG = {
   wx_brandt_moor: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
   wx_brandt_meister: { vor: 'k2_brandt_neu/auftritt', nach: 'k2_brandt_neu/niederlage' },
   ds_starling_gestalt: { vor: 'k3_starling/verwandlung', nach: 'k3_starling_neu/sieg' },
+  k4s_wetherby: { vor: 'k4_wetherby/auftritt', nach: 'k4_wetherby/niederlage' },
   hs2_starling: { nach: 'k6_starling/niederlage' }, // Verwandlung passiert hier mitten im Kampf, darum keine Szene davor
   hs2_starling_gestalt: { vor: 'k6_starling/auftritt', nach: 'k6_starling/niederlage' },
   // `form`: beim Gestaltwechsel mitten im Kampf (BOSS_FORMS, world/CombatSceneAblauf.transform), gespielt auf der Kampfbühne
