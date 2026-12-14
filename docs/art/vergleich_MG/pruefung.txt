@@ -1,0 +1,17 @@
+Prüfung MG gegen origin/main
+
+public/sprites/battle/enemy_k3p_gangaufseher__za_brask_elite_mg.png  [neu]  384x384, 30 Farben; Figur 44–50 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_gangaufseher__za_fehr_elite_mg.png  [neu]  384x384, 29 Farben; Figur 44–49 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_gangaufseher__za_kropp_elite_mg.png  [neu]  384x384, 30 Farben; Figur 43–49 px in 64er-Zelle
+public/sprites/battle/enemy_k3p_gangaufseher__za_stieg_elite_mg.png  [neu]  384x384, 29 Farben; Figur 44–51 px in 64er-Zelle
+public/sprites/characters/F_ow_ds_gb_bruchmeister_mg.png  [neu]  64x128, 15 Farben
+public/sprites/characters/F_ow_ds_gb_schluchtrufer_mg.png  [neu]  64x128, 19 Farben
+public/sprites/characters/F_ow_ds_gb_tiefenvorarbeiter_mg.png  [neu]  64x128, 16 Farben
+public/sprites/characters/F_ow_ds_gb_weichenfresser_mg.png  [neu]  64x128, 13 Farben
+public/sprites/characters/F_ow_za_brask_elite_mg.png  [neu]  64x128, 13 Farben
+public/sprites/characters/F_ow_za_fehr_elite_mg.png  [neu]  64x128, 17 Farben
+public/sprites/characters/F_ow_za_kropp_elite_mg.png  [neu]  64x128, 14 Farben
+public/sprites/characters/F_ow_za_stieg_elite_mg.png  [neu]  64x128, 18 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
