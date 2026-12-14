@@ -7,6 +7,12 @@ npm run build
 npm run spielerbot -- --profil normal --seed 1 --bis kapitel3_done
 ```
 
+## Stand der Spielversion
+
+Die ersten 33 Läufe bis einschließlich g1-18 verwendeten die Spielfassung von `main` vor [#330](https://github.com/Wuerfelduell/Nebelakten/pull/330). Die Berichte und Bilder zu den damaligen Wegweisern bleiben als Belege erhalten. Der Kampfuhr-Fix [#308](https://github.com/Wuerfelduell/Nebelakten/pull/308) war beim ersten Abruf noch offen und wurde am 14.12. in `main` übernommen. Er änderte nur den Bot.
+
+Für die Gegenproben nach g1-18 ist `9d369d43` die Basis. Darin ist #330 mit der geänderten Wegweisung nach der Meldung und der vorangestellten Geistsicht-Hilfe enthalten. Die Spieländerungen stammen aus `main`. Dieser PR ändert ausschließlich den Bot, zusätzliche Tests, diesen Bericht und den geplanten Lauf.
+
 ## Kampf-Wand am Aschewächter
 
 Im zweiten Fall führt „Dem Aschewächter entgegentreten“ von der Ruine von St. Ebba in die Krypta. Nach „In die Krypta hinabsteigen“ gelangte der Bot in den Kampf. Nach der Ohnmacht kam er an der Treppe wieder zu sich und konnte wieder hinabsteigen. Die Meldung nennt einen Verlust von 15 Nerven. Die drei Versuche gehören zu einem fortlaufenden Spiel mit verbrauchten Vorräten.
