@@ -214,15 +214,25 @@ export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
 // Bei einem ausdrücklich gewählten Ort (Gespräch oder Einkauf) nicht auf
 // einen anderen, zufällig noch unbesuchten Pin ausweichen.
 export function neueStadtkarte() {
-  const namen = new Map(), besucht = new Set();
-  let schritte = 0;
+  const namen = new Map(), besucht = new Set(), fahrten = new Map();
+  let schritte = 0, stadt = '', gewaehlt = '';
   return {
-    schliessen() { namen.clear(); schritte = 0; },
+    schliessen() { namen.clear(); schritte = 0; stadt = ''; gewaehlt = ''; },
     async schritt(page, s, ziel, ort) {
       const offen = s.knoepfe.filter(b => !b.gesperrt);
       const modi = offen.filter(b => b.modus);
+      if (!modi.length && /^Stadtkarte von /i.test(s.titel)) stadt = s.titel;
+      // Bei der Auswahl der Fahrt steht das Reiseziel auch über dem
+      // ersten Pin. Nur die tatsächlich gewählte Nummer damit verbinden.
+      if (modi.length && stadt && gewaehlt && s.titel &&
+          offen.some(b => b.reiseziel && b.taste === gewaehlt && b.text === s.titel)) {
+        fahrten.set(stadt + '/' + gewaehlt, s.titel);
+        besucht.add(s.titel);
+      }
       const orte = offen.filter(b => b.reiseziel && b.taste).map(b => {
-        if (!/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) namen.set(b.taste, b.text);
+        const bekannt = fahrten.get(stadt + '/' + b.taste);
+        if (!modi.length && !/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) namen.set(b.taste, b.text);
+        else if (bekannt && !namen.has(b.taste)) namen.set(b.taste, bekannt);
         return { ...b, text: namen.get(b.taste) ?? b.text };
       });
       const lesbar = orte.filter(b => namen.has(b.taste));
@@ -238,7 +248,7 @@ export function neueStadtkarte() {
       }
       const wahl = modi.find(b => b.taste === '1') ?? gefunden ?? (!ort && lesbar.find(b => !besucht.has(b.text)));
       if (!wahl || !await waehleKnopf(page, wahl)) return null;
-      if (!modi.length) besucht.add(wahl.text);
+      if (!modi.length) { gewaehlt = wahl.taste; besucht.add(wahl.text); }
       return 'Stadtkarte: ' + wahl.text;
     },
   };

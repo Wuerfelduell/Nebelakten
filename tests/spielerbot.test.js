@@ -1059,3 +1059,52 @@ test('Ein weit entfernter Randpfeil am Kutschenhalt führt ins Viertel, auch wen
   assert.deepEqual(tasten, []);
   assert.equal(await nav.schritt(ziel, { ...karte, marke: { x: 10, y: 116, rand: true } }), 'E – Stadtkarte öffnen');
 });
+
+import { neueStadtkarte } from '../tools/spielerbot/fenster.mjs';
+
+test('Bei einer Rückfahrt gilt die bestätigte Nummer nur für dieselbe Stadtkarte', async () => {
+  const ui = neueStadtkarte(), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const karte = { titel: 'Stadtkarte von Kettlegate', knoepfe: [
+    { reiseziel: true, taste: '1', text: 'Stadtkarte von Kettlegate' },
+    { reiseziel: true, taste: '5', text: 'Kartenmarke 5', zielmarke: 'Ziel' }] };
+  await ui.schritt(page, karte, 'Uhrturm am Nord…');
+  await ui.schritt(page, { titel: 'Nordtor-Viertel', knoepfe: [
+    { reiseziel: true, taste: '1', text: 'Nordtor-Viertel', fokus: true },
+    { reiseziel: true, taste: '5', text: 'Nordtor-Viertel', zielmarke: 'Ziel' },
+    { modus: true, taste: '1', text: 'Langsam und sicher' }] }, 'Uhrturm am Nord…');
+  ui.schliessen();
+  const rueckweg = { ...karte, knoepfe: karte.knoepfe.map(b => ({ ...b, zielmarke: '' })) };
+  await ui.schritt(page, rueckweg, 'Marlowe', 'Nordtor-Viertel');
+  ui.schliessen();
+  await ui.schritt(page, { ...rueckweg, titel: 'Stadtkarte von Dunscar' }, 'Marlowe', 'Nordtor-Viertel');
+  assert.deepEqual(tasten, ['5', '1', '5', 'ArrowDown']);
+});
+
+test('Bei der Rückkehr zur Personensuche fällt die neu hinzugekommene Figur auf', async () => {
+  const nav = new Navigation({}), orte = [];
+  nav.gehe = async (_, punkt) => { orte.push(punkt); return true; };
+  const welt = { karte: 'Turm', fuss: { x: 152, y: 232 }, halb: { x: 5, y: 3 },
+    blick: { links: -80, rechts: 400, oben: 0, unten: 270 }, ziele: [
+      { name: 'Person', art: 'npc', x: 88, y: 232 }, { name: 'Person', art: 'npc', x: 88, y: 184 }] };
+  await nav.schritt('Uhrmacherin · hier', welt);
+  await nav.schritt('Dienststelle · hier', { ...welt, karte: 'Revier' });
+  const fremde = { name: 'Person', art: 'npc', x: 152, y: 72 };
+  const rueckkehr = { ...welt, marke: { x: 152, y: 218 }, ziele: [...welt.ziele, fremde] };
+  await nav.schritt('Zum Turm. · hier', rueckkehr, { wegweiser: false });
+  assert.ok(orte.at(-1).y < 180);
+  assert.equal(orte.at(-1).x, 152);
+});
+
+test('Einen kurzen Schritt bei langsamer Bewegung bis zum Ziel nachsteuern und bei neuem E-Text anhalten', async t => {
+  t.mock.method(globalThis, 'setTimeout', fn => queueMicrotask(fn));
+  const nav = new Navigation({ keyboard: { down: async () => {}, up: async () => {} } });
+  const welt = { karte: 'Sternwarte', fuss: { x: 184, y: 133 } };
+  let y = 133;
+  nav.sicht = async () => ({ ...welt, fuss: { x: 184, y: y += 6 } });
+  assert.equal(await nav.gehe(welt, { x: 184, y: 152 }), true);
+  assert.equal(y, 151);
+  nav.sicht = async () => ({ ...welt, fuss: { x: 184, y: y += 6 }, prompt: 'Stadtkarte öffnen' });
+  await nav.gehe({ ...welt, fuss: { x: 184, y } }, { x: 184, y: 200 });
+  assert.equal(y, 157);
+});

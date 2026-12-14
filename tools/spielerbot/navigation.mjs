@@ -233,6 +233,7 @@ export class Navigation {
     this.geprueft = new Set();
     this.gesehen = new Map();
     this.erkannt = new Map();
+    this.personen = new Map();
     this.wege = new Map();
     this.eingaenge = new Map();
   }
@@ -273,10 +274,16 @@ export class Navigation {
       await this.page.keyboard.down(taste);
       try { await warte(zeit); } finally { await this.page.keyboard.up(taste); }
       await warte(40);
-      ort = (await this.sicht())?.fuss[achse] ?? null;
-      if (ort === null || Math.abs(ort - s.fuss[achse]) > 1 || richtung * (ziel[achse] - ort) <= 1.5) return true;
+      const blick = await this.sicht();
+      if (!blick || blick.karte !== s.karte || blick.prompt && blick.prompt !== s.prompt) return true;
+      const vorher = ort;
+      ort = blick.fuss[achse];
+      // Im selben Zeitfenster nur bis zum geplanten Punkt nachsteuern.
+      // Bei einer Kollision mit bereits zurückgelegtem Teilweg neu planen.
+      if (richtung * (ziel[achse] - ort) <= 2.5) return true;
+      if (Math.abs(ort - vorher) <= 1 && Math.abs(ort - s.fuss[achse]) > 1) return true;
     } while (performance.now() - start < 420);
-    return false;
+    return Math.abs(ort - s.fuss[achse]) > 1;
   }
 
   hindernis(s, ziel, feld, g, ursache) {
@@ -332,6 +339,12 @@ export class Navigation {
     const hier = /\bhier\b/i.test(teile.slice(1).join(' ')) || passtZumOrt(ortsangaben[0])
       || mitGeistsicht && kurzesHier.test(ortsangaben[0]);
     const fernziel = teile.length > 1 && !hier && !optionen.gemerkt;
+    // Nach einer mündlichen Ortsangabe ohne passende HUD-Markierung:
+    // Welche Figuren sind seit dem früheren Besuch hinzugekommen?
+    const ortshinweis = optionen.wegweiser === false && hier && treffer(teile[0], s.karte);
+    if (!this.personen.has(s.karte)) this.personen.set(s.karte, new Map());
+    const personen = this.personen.get(s.karte);
+    for (const z of s.ziele) if (z.art === 'npc' && !personen.has(g.index(z))) personen.set(g.index(z), kontext);
     // „Krypta …, Ruine …“ bezeichnet Eingang und übergeordneten Bezirk.
     // Stehen wir in diesem Bezirk, zuerst auf dieser Karte nach der Tür suchen.
     const imZielbezirk = fernziel && ortsangaben.slice(1).some(passtZumOrt);
@@ -406,6 +419,7 @@ export class Navigation {
       // macht sein Verschwinden aus dem Bild denselben Besuch nicht neu.
       const oft = Math.max(besucht(z), z.markiert && markenziel ? besucht(markenziel) : 0);
       if (oft) return -500 * oft;
+      if (ortshinweis && z.art === 'npc' && personen.get(g.index(z)) === kontext) return 200;
       if (hier && durchgang(z) && !z.markiert && !treff) return -400;
       const ausgang = imZielbezirk && stadtkarte ? -400 : imZielbezirk && z.art === 'door' ? 100 : ['door', 'travel'].includes(z.art) ? 5 : 0;
       return treff + (z.markiert ? 250 : z.geisterspur ? 180 : 0) + ausgang
