@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 import { Navigation, aufgabe } from './navigation.mjs';
 import { liesFenster, neuerFensterSpieler, warteAufOrtswechsel } from './fenster.mjs';
 import { erstelleKampfspieler } from './kampf.mjs';
-import { beobachte, messeZusammen, nachlese, schreibeBericht } from './bericht.mjs';
+import { beobachte, messeZusammen, nachlese, schreibeBericht, vermerkeFall } from './bericht.mjs';
 import { neuesBossarchiv, spieleBossproben, BOSSE } from './bossprobe.mjs';
 import { neuerHandelsSpieler } from './handel.mjs';
 import { neuerStillstand } from './stillstand.mjs';
@@ -134,10 +134,7 @@ async function spieleGeschichte(url) {
       if (!sperren.has(key)) { sperren.add(key); b.sperren.push(eintrag); }
     }
     const fallBeleg = s.fallBeleg || s.fall1Beleg;
-    if (fallBeleg && !b.meilensteine.some(m => m.beleg === fallBeleg)) {
-      b.meilensteine.push({ schritt: b.schritte, beleg: fallBeleg });
-      aktion(fallBeleg);
-    }
+    if (vermerkeFall(b, fallBeleg)) aktion(fallBeleg);
     if (s.fall1Beleg && bis === 'fall1') { b.ergebnis = 'Fall 1 abgeschlossen'; b.beleg = s.fall1Beleg; break; }
     if (s.kapitelText && !b.meilensteine.some(m => m.beleg === s.kapitelText)) {
       b.meilensteine.push({ schritt: b.schritte, beleg: s.kapitelText });

@@ -2,6 +2,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { liesFenster } from './fenster.mjs';
 
+export function vermerkeFall(b, beleg) {
+  // Archiv und Abschlusstafel verwenden unterschiedliche Trennzeichen.
+  const titel = text => text.replaceAll(' · ', ' – ');
+  if (!beleg || b.meilensteine.some(m => titel(m.beleg) === titel(beleg))) return false;
+  b.meilensteine.push({ schritt: b.schritte, beleg });
+  return true;
+}
+
 // Auch für den Abschlussbericht nur das sichtbare Fenster lesen.
 export async function nachlese(page) {
   const s = await liesFenster(page);

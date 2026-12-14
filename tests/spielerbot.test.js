@@ -1147,3 +1147,14 @@ test('Beim Notenblatt auch bei einer Mauerecke mit Vorsprung den Durchgang suche
   assert.deepEqual(blockiert, []);
   assert.ok(welt.fuss.y < 161);
 });
+
+test('Ein späterer Blick ins Archiv zählt denselben Fallabschluss nur einmal', async () => {
+  const { vermerkeFall } = await import('../tools/spielerbot/bericht.mjs');
+  const b = { schritte: 191, meilensteine: [] };
+  const ende = 'Fall 1: Die erloschene Laterne – Fall gelöst';
+  assert.equal(vermerkeFall(b, ende), true);
+  b.schritte = 358;
+  assert.equal(vermerkeFall(b, 'Fall 1: Die erloschene Laterne · Fall gelöst'), false);
+  assert.deepEqual(b.meilensteine, [{ schritt: 191, beleg: ende }]);
+  assert.equal(vermerkeFall(b, 'Fall 2: Asche von St. Ebba – Hester gerettet'), true);
+});
