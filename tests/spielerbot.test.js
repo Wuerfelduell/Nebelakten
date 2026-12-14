@@ -1458,3 +1458,19 @@ test('Der E-Text der Treppe aus dem Journal hat Vorrang vor ihrer Silhouette und
   }
   assert.deepEqual(tasten, ['e', 'e']);
 });
+
+test('Bei einer Entscheidung ein im laufenden Fall erhaltenes Hilfsmittel wiedererkennen', async () => {
+  for (const neuerFall of [false, true]) {
+    const tasten = [], ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+    const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+    const welt = { art: 'welt', ort: 'Turm', notizen: [], knoepfe: [], ziel: 'Die Glocke · hier' };
+    await ui.schritt(page, { ...welt, toasts: ['Neuer Auftrag: Fall 5: Der Chor in der Glocke'] });
+    await ui.schritt(page, { ...welt, toasts: ['Erhalten: Silberne Stimmgabel'] });
+    if (neuerFall) await ui.schritt(page, { ...welt, toasts: ['Neuer Auftrag: Fall 6: Eine andere Aufgabe'] });
+    await ui.schritt(page, { ...welt, art: 'dialog', name: 'Die Glocke', sprecher: 'Die Glocke',
+      text: 'Die Glocke hängt in der Mitte der Kammer. Ihre Münder sind offen.', knoepfe: [
+        { wahl: true, taste: '1', text: 'Die Stimmgabel anschlagen und an den Rand halten.' },
+        { wahl: true, taste: '2', text: 'Die Glocke vom Balken schlagen.' }] });
+    assert.equal(tasten.at(-1), neuerFall ? '2' : '1');
+  }
+});

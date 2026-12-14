@@ -342,6 +342,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   const erschoepfteAkten = new Set(), automatischVerknuepft = new Set();
   const stadtkarte = neueStadtkarte();
   const zugaenge = new Map();
+  const hilfsmittel = new Set();
   let standort = '', ansage = null;
   let aktiverAuftrag = '', akte = '', vorherigeToasts = new Set();
   let fallBeendet = false, leeresHudGeprueft = false, spurLesen = false, spurZiel = '', spurSeiten = 0;
@@ -438,6 +439,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (kampagne && (s.art === 'welt' || s.toasts?.length)) {
         for (const t of s.toasts ?? []) {
           if (t.startsWith('Neuer Auftrag:')) aktiverAuftrag = t.slice('Neuer Auftrag:'.length).trim();
+          // Wenn die Wahl den Gebrauch eines gerade erhaltenen Gegenstands
+          // anbietet, ist das aussagekräftiger als der Name des Rätsels.
+          if (!vorherigeToasts.has(t) && /^Neuer Auftrag: Fall\s/i.test(t)) hilfsmittel.clear();
+          const sache = t.match(/^Erhalten: .*?(\p{Lu}\p{Ll}{4,})(?:\s+×\d+)?$/u)?.[1];
+          if (sache) hilfsmittel.add(sache);
           if (!vorherigeToasts.has(t) && /^Neuer Auftrag: Fall\s/i.test(t) && s.art === 'dialog' && s.name && s.ort) {
             auftraggeber = s.name + ' · ' + s.ort;
           }
@@ -537,12 +543,13 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           .slice(-10).flatMap(woerter).filter(w => w.length >= 4));
         const reihe = fragen.map((b) => ({
           b, oft: wahlen.get(b.text) ?? 0,
+          benutzen: !b.text.includes('?') && (b.text.match(/\p{Lu}\p{Ll}{4,}/gu) ?? []).some(w => hilfsmittel.has(w)),
           passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || '') + (wortanfang(b.text, s.text || '') ? 0.5 : 0),
           ende: istAbschied(b.text),
           belegt: new Set(woerter(b.text).filter(w => belege.has(w))).size,
           los: zufall(),
         })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) ||
-          b.passt - a.passt || b.belegt - a.belegt || a.los - b.los);
+          Number(b.benutzen) - Number(a.benutzen) || b.passt - a.passt || b.belegt - a.belegt || a.los - b.los);
         if (!dialogWarOffen) { dialogfolge = []; dialogWarOffen = true; rueckfrage = null; }
         // Nach einer Ohnmacht kennt der Spieler die Antworten, mit denen er
         // den Kampf ausgelöst hat. Nur weiterbenutzen, solange sie angeboten werden.
