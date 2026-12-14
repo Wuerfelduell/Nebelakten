@@ -1301,3 +1301,15 @@ test('Bei zwei sichtbaren Notizen direkt nach unten blättern und den neuen Foku
     assert.deepEqual(tasten, abwaerts ? ['ArrowDown', 'Enter'] : ['ArrowDown', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Enter']);
   }
 });
+
+test('Bei Küster, Zeitungsjunge und Uhrmacherin haben offene Fragen Vorrang vor den beobachteten Abschieden', async () => {
+  for (const [name, ende] of [['Küster Anselm', 'Gott zum Gruße.'], ['Pip', 'Heute nicht.'], ['Hettie', 'Ich sehe mich um.']]) {
+    const tasten = [], ui = neuerFensterSpieler(1);
+    const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+    const dialog = { art: 'dialog', name, sprecher: name, text: ende, notizen: [], knoepfe: [
+      { wahl: true, taste: '1', text: 'Was hast du gehört?' }, { wahl: true, taste: '2', text: '2 ' + ende }] };
+    await ui.schritt(page, { ...dialog, ziel: name + ' · hier' });
+    await ui.schritt(page, { ...dialog, ziel: 'Im Notizbuch zwei Informationen verknüpf…' });
+    assert.deepEqual(tasten, ['1', '2'], name);
+  }
+});
