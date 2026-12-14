@@ -48,11 +48,18 @@ export function planAll(slots, locals, rows, opts) {
  * war noch nie mit einem Konto verknüpft (neue Steam-Fassung, neuer Browser). Liegt dann auch in der Cloud ein Stand,
  * gewinnt die Cloud unabhängig von der Uhrzeit (Ergebnis vorrang: true); der lokale Stand wird zur lokalen Sicherung.
  * Sonst würde ein eben begonnenes neues Spiel die mitgebrachte Welt nur in die Cloud-Sicherung schieben.
+ * „Beide behalten“ (Codex-Gesamtprüfung 12.12. Nr. 8): Gewinnt die Cloud so beim ersten Abgleich, und ist ein Platz ganz frei
+ * (weder hier noch in der Cloud ein Stand), landet die bisherige Welt dieses Geräts zusätzlich in diesem Platz (Ergebnis
+ * behalten: Platz), statt nur unter den Sicherungen. Die Sicherung entsteht trotzdem. Der neue Platz gehört danach dem
+ * Konto (done) und wird beim Abgleich hochgeladen.
  * Gibt eine Liste { n, act, ok } zurück. Fehler einzelner Plätze brechen den Rest nicht ab.
  */
 export async function runSync(slots, rows, io, opts) {
   const bySlot = new Map((rows ?? []).map(row => [row.slot, row]));
   const out = [];
+  const vergeben = new Set();
+  /** Ganz freier Platz für „Beide behalten“: weder lokal noch in der Cloud ein Stand. */
+  const freierPlatz = (n) => slots.find((m) => m !== n && !vergeben.has(m) && !bySlot.has(m) && !io.localRaw(m) && !io.local(m)) ?? null;
   for (const n of slots) {
     const local = io.local(n);
     // Platz mit lokaler Welt eines anderen Kontos (gemeinsamer Browser): nicht anfassen (core/SlotKonto.js).
@@ -74,6 +81,17 @@ export async function runSync(slots, rows, io, opts) {
         if (older || (io.active && !io.active()) || io.localRaw(n) !== before) throw new Error('Abgleich überholt');
         if (before && local && io.backupLocal?.(n, before) === false) throw new Error('Speicher');
         if (!io.writeLocal(n, stand)) throw new Error('Speicher');
+        // Beide behalten: die bisherige Welt dieses Geräts zusätzlich in einen freien Platz (Sicherung bleibt ohnehin)
+        if (vorrang && local) {
+          const m = freierPlatz(n);
+          if (m !== null && io.writeLocal(m, local)) {
+            vergeben.add(m);
+            io.done?.(m, 'behalten');
+            io.done?.(n, act);
+            out.push({ n, act, ok: true, vorrang, behalten: m });
+            continue;
+          }
+        }
       }
       io.done?.(n, act);
       out.push(vorrang ? { n, act, ok: true, vorrang } : { n, act, ok: true });

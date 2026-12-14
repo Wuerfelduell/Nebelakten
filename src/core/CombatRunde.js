@@ -357,5 +357,9 @@ export function todesFolge(s) {
 /** Ein echter Sturz: nicht in Übungen, Holts Training, der Himmelsstadt (niemand fällt) oder Prüfungskämpfen (Rituale, Schatten). */
 export const zaehltAlsTod = (enc, combat) => !enc.practice && !enc.training && !enc.unbesiegbar && !combat.rules;
 
-/** Albtraum: löscht diese Niederlage den Spielstand? Festnahmen (on_lose.arrest, Grauspäher → Zelle) und der Testmodus nicht. */
-export const albtraumTod = (s, enc, combat) => s.grad?.() === 'albtraum' && !s.testmodus && zaehltAlsTod(enc, combat) && !enc.on_lose?.arrest;
+/**
+ * Albtraum: löscht diese Niederlage den Spielstand? Festnahmen (on_lose.arrest, Grauspäher → Zelle) und der Testmodus nicht.
+ * Seb 14.12.: auch keine Story-Niederlagen (`story_niederlage`: Starling K1 Phase 2, Starling K3 Gestalt, Ismay). Die sind
+ * fast unschaffbar gebaut, die Niederlage ist dort der normale Weg der Geschichte.
+ */
+export const albtraumTod = (s, enc, combat) => s.grad?.() === 'albtraum' && !s.testmodus && zaehltAlsTod(enc, combat) && !enc.on_lose?.arrest && !enc.story_niederlage;

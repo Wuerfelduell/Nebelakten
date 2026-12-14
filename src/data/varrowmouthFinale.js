@@ -372,6 +372,7 @@ function ismayKampf(base) {
     weak_text: L('Du bist vorbereitet. Wo die Krone noch nicht sitzt, triffst du sie.', 'You came prepared. Where the crown does not sit yet, you strike her.'),
     on_win: { sets_flags: ['k6_ismay_besiegt'], ending: ENDE_SIEG },
     on_lose: { ending: ENDE_ISMAY },
+    story_niederlage: true, // Seb 14.12.: „Ismay siegt“ ist ein Ende, kein Albtraum-Tod
     win_text: L('Die Krone bricht. Ismay sinkt auf die Stufen, und das Meer sinkt mit ihr, langsam, als hätte es Zeit.', 'The crown breaks. Ismay sinks onto the steps, and the sea sinks with her, slowly, as if it had time.'),
     lose_text: L('Die stehende Welle fällt auf dich.', 'The standing wave falls on you.'),
     lose_to: { map: 'vm_stegviertel', spawn: 'default' },
@@ -493,6 +494,49 @@ export const REST_ISMAY = {
 
 // ---------------------------------------------------------------------------------------------------------------------
 
+/**
+ * Codex-Gesamtprüfung 12.12. (Nr. 6), Seb 14.12.: Nach „Würdig“ steht Nell am alten Leuchtfeuer. Kein erzwungenes Gespräch:
+ * Wer sie anspricht, hört ihre Antwort aus Akt V gegen Ismays Urteil. Vor allem nach ihrem Nein soll der Widerspruch stehen bleiben.
+ */
+const NELL_WUERDIG = 'k6_nell_wuerdig';
+const NELL_W_START = {
+  nein: L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. Sie sieht auf deine Hände, nicht in dein Gesicht.\n\n„Ich hab Nein gesagt, und du hast trotzdem gelesen“, sagt sie. „Und jetzt nennt sie dich würdig.“ Sie zählt die Stufen bis zum Wasser, laut, bis sieben. „Beides stimmt. Das gefällt mir nicht.“',
+    'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. She looks at your hands, not at your face.\n\n“I said no, and you read anyway,” she says. “And now she calls you worthy.” She counts the steps down to the water, out loud, up to seven. “Both are true. I do not like that.”'),
+  ja: L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. Sie hält ihre Mütze mit beiden Händen.\n\n„Ich hab jeden Namen mitgelesen“, sagt sie. „Auch ihren. Jetzt hat sie ihn selbst ins Wasser gerufen.“ Sie nickt, als hätte sie etwas nachgezählt. „Das war ihrer. Den durfte sie.“',
+    'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. She holds her cap in both hands.\n\n“I read along with every name,” she says. “Hers too. Now she called it into the water herself.” She nods, as if she had counted something again. “That one was hers. She was allowed to.”'),
+  ohne: L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. Sie sieht auf deine Hände.\n\n„Am Pult hat mich keiner gefragt“, sagt sie. „Sie hat dich gefragt, ob du dich wehrst, und du hast Nein gesagt. Mit den Händen.“ Sie zieht die Mütze tiefer. „Nächstes Mal fragst du mich auch.“',
+    'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. She looks at your hands.\n\n“At the lectern nobody asked me,” she says. “She asked you whether you would defend yourself, and you said no. With your hands.” She pulls her cap lower. “Next time you ask me too.”'),
+};
+const NELL_W_BASIS = L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. „Sie hat dich würdig genannt“, sagt sie. „Ich weiß noch nicht, was das heißt.“',
+  'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. “She called you worthy,” she says. “I do not know yet what that means.”');
+function nellWuerdigDialog() {
+  return {
+    start: 'k6_nw_start',
+    nodes: {
+      k6_nw_start: {
+        text: NELL_W_BASIS,
+        texte: Object.entries(NELL_W_START).map(([k, text]) => ({ requires_flags: [LESEN[k]], text })),
+        text_wieder: L('Nell sitzt noch auf der Stufe und zählt die Wellen. Sie sieht kurz auf, dann wieder aufs Wasser.', 'Nell is still sitting on the step, counting the waves. She looks up briefly, then back at the water.'),
+        choices: [
+          { text: L('„Ich weiß.“', '“I know.”'), next: 'k6_nw_weiss', requires_flags: [LESEN.nein] },
+          { text: L('Dich neben sie setzen.', 'Sit down beside her.'), next: 'k6_nw_sitzen' },
+          { text: L('Sie in Ruhe lassen.', 'Leave her be.') },
+        ],
+      },
+      k6_nw_weiss: {
+        text: L('„Gut“, sagt Nell. „Dann musst du es dir nicht von mir merken.“ Sie steht auf, klopft sich den Schlick vom Rock und geht nicht weg.',
+          '“Good,” says Nell. “Then you do not have to remember it from me.” She gets up, brushes the mud off her skirt and does not walk away.'),
+        choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }],
+      },
+      k6_nw_sitzen: {
+        text: L('Du setzt dich eine Stufe über sie. Eine Weile sagt keiner etwas. Unten im Schlick steht ein Name, und die Flut nimmt ihn mit.',
+          'You sit down one step above her. For a while nobody says anything. Down in the mud a name stands written, and the tide takes it away.'),
+        choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }],
+      },
+    },
+  };
+}
+
 /** In buildContent nach dem Varrowmouth-Paket und seinen Einwohnern. */
 const T_VORLESEN = L('Die Schlusszeile vorlesen', 'Read the closing line aloud');
 const T_TAGE = L('Die drei Tage', 'The three days');
@@ -564,6 +608,14 @@ export function applyVmFinale(content) {
   bank.interactables.push({ id: 'k6_duell_station', kind: 'dialogue', dialogue: 'k6_duell', title: T_DUELL, prompt: T_DUELL_P, marker: true,
     tile: freieKachel(bank, { near: turm?.tile ?? bank.spawns.default, seed: 'k6_duell' }) ?? bank.spawns.default, visible_if: { requires_flags: [TAGE[2]], hide_if_flags: ['k6_done'] } });
 
+  // Nach „Würdig“ (Codex-Gesamtprüfung 12.12. Nr. 6, Seb 14.12.): Nell am alten Leuchtfeuer, ansprechbar, aber ohne Zwang
+  content.dialogues[NELL_WUERDIG] = nellWuerdigDialog();
+  const duellPlatz = bank.interactables.find((i) => i.id === 'k6_duell_station')?.tile;
+  bank.npcs = bank.npcs ?? [];
+  bank.npcs.push({ id: 'vmn_nell_quarrie', dialogue: NELL_WUERDIG, facing: 'down',
+    tile: freieKachel(bank, { near: duellPlatz ?? bank.spawns.default, seed: 'k6_nell_wuerdig' }) ?? bank.spawns.default,
+    visible_if: { requires_flags: [ENDE_WUERDIG] } });
+
   // Szenenbilder (Codex FM2, 02.12.): Enthüllung, drei Tage, Treffen, Duell
   const szenen = { k6_ende: { k6_vorlesen_2: 'vm_szene_ismay_erwacht', k6_vorlesen_3: 'k7_szene_starlings_rest', k6_vorlesen_4: 'k7_szene_drei_tage' },
     k6_tage: { k6_tage_start: 'vm_szene_vorbereitung', k6_v_treffen1: 'vm_szene_ismay_treffen', k6_v_treffen2: 'vm_szene_ismay_treffen' },
@@ -579,4 +631,4 @@ export function applyVmFinale(content) {
 }
 
 // Alle Texte einmal bauen, damit VM_FINALE_EN schon beim Import vollständig ist (Wörterbuch-Erzeugung und Test)
-tageDialog(); duellDialog(); epiloge(); ismayKampf({});
+tageDialog(); duellDialog(); epiloge(); ismayKampf({}); nellWuerdigDialog();
