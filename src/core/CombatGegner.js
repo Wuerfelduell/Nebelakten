@@ -1,5 +1,5 @@
 // Kampf: Gegnerzug, Attacken, Aufladeschläge, Treffer und Paraden.
-import { unparierbar, ELITE_PARRY, WINDOW, SEQ_WARD_MULT, pfadZeile, CHARGE_CHANCE, CHARGE_COOLDOWN, CHARGE_MULT, CHARGE_LEAD, SWEEP_CHANCE_TOUGH, SWEEP_CHANCE, ENRAGE_AT, SLOW_MULT, FOLLOWUP_CHANCE, RING_CURVES, RING_CURVES_SANFT, RHYTHMS, RING_FOLLOW_LEAD, RING_LEAD_MIN, JITTER, RING_GAP, PARRY_GAIN, COUNTER_MULT, CHARGE_HP_CAP, RIPOSTE_MULT, STARK_MULT, RAGE_VERWANDLUNG, VERWANDLUNG_TEXT, verwandlungHeilt as heiltNachVerwandlung } from './kampfWerte.js';
+import { unparierbar, ELITE_PARRY, WINDOW, SEQ_WARD_MULT, pfadZeile, CHARGE_CHANCE, CHARGE_COOLDOWN, CHARGE_MULT, CHARGE_LEAD, SWEEP_CHANCE_TOUGH, SWEEP_CHANCE, ENRAGE_AT, SLOW_MULT, FOLLOWUP_CHANCE, RING_CURVES, RING_CURVES_SANFT, RHYTHMS, RING_FOLLOW_LEAD, RING_LEAD_MIN, JITTER, RING_GAP, PARRY_GAIN, COUNTER_MULT, CHARGE_HP_CAP, RIPOSTE_MULT, STARK_MULT, RAGE_VERWANDLUNG, VERWANDLUNG_TEXT, VERWANDLUNG_TEXT_TEIL, verwandlungsAnteil } from './kampfWerte.js';
 import { narbeMult } from './Narbe.js';
 import { UHR as UHR4 } from './Seq4.js';
 import { FIGHT_DIGEST_MULT } from './Pathways.js';
@@ -85,13 +85,16 @@ export class CombatGegner {
     return dmg;
   }
 
-  /** Seb 2026-12-07: nach der Verwandlung volles Leben (RAGE_VERWANDLUNG, kampfWerte.js). Nie in Übungskämpfen. */
+  /** Seb 07./14.12.: die Verwandlung heilt, wie weit steht je Boss in kampfWerte VERWANDLUNG_HEIL. Nie in Übungskämpfen. */
   verwandlungHeilt() {
-    if (this.enc.practice || !heiltNachVerwandlung(this.id)) return;
-    this.enemy.hp = this.enemy.maxHp;
+    const anteil = this.enc.practice ? 0 : verwandlungsAnteil(this.id);
+    const ziel = Math.round(this.enemy.maxHp * anteil);
+    if (ziel <= this.enemy.hp) return;
+    this.enemy.hp = ziel;
     this.verwandlungHeil = (this.verwandlungHeil ?? 0) + 1;
-    if (this.phaseNote) this.phaseNote = `${this.phaseNote} ${VERWANDLUNG_TEXT}`;
-    this.log.push(VERWANDLUNG_TEXT.replace(/\.$/, ''));
+    const text = anteil >= 1 ? VERWANDLUNG_TEXT : VERWANDLUNG_TEXT_TEIL;
+    if (this.phaseNote) this.phaseNote = `${this.phaseNote} ${text}`;
+    this.log.push(text.replace(/\.$/, ''));
   }
 
   // --- Gegner --------------------------------------------------------------
