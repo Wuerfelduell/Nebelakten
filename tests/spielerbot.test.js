@@ -1935,3 +1935,14 @@ test('Ein Schild beim Laternenöl und schon besuchte Märkte lösen keine zweite
   assert.deepEqual(wege, []);
   assert.match(handel.bericht.vorBossen[0].grund, /kein erreichbarer Händler/);
 });
+
+test('Für drei Pixel bis zur Kurve nur antippen, bei ausbleibender Bewegung etwas länger drücken', async t => {
+  const zeiten = [];
+  t.mock.method(globalThis, 'setTimeout', (fn, ms) => { zeiten.push(ms); queueMicrotask(fn); });
+  const nav = new Navigation({ keyboard: { down: async () => {}, up: async () => {} } });
+  const welt = { karte: 'Kanalhafen', fuss: { x: 683.2, y: 311 } };
+  nav.sicht = async () => zeiten.length === 2 ? welt : { ...welt, fuss: { x: 680, y: 311 } };
+  assert.ok(await nav.gehe(welt, { x: 680, y: 311 }));
+  assert.ok(zeiten[0] < 40);
+  assert.equal(zeiten[2], 50);
+});

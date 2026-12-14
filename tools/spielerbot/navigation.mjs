@@ -285,6 +285,7 @@ export class Navigation {
     const richtung = Math.sign(ziel[achse] - s.fuss[achse]);
     const taste = achse === 'x' ? (richtung > 0 ? 'd' : 'a') : (richtung > 0 ? 's' : 'w');
     let ort = s.fuss[achse];
+    let mindestdauer = 25;
     const start = performance.now();
     do {
       // Vor der Ortsabfrage loslassen. Wenn Chromium unter Last erst nach
@@ -292,7 +293,9 @@ export class Navigation {
       // Gemessen an den sichtbaren Fußpositionen auf langen Geraden:
       // etwa 72 Pixel pro Sekunde, dazu rund 1,5 Pixel bis zum Stillstand.
       const strecke = Math.abs(ziel[achse] - ort);
-      const zeit = Math.max(50, Math.min(1150, (strecke - 1.5) * 1000 / 72));
+      // Bei drei Pixeln bis zur Kurve führten 50 ms teils schon sieben
+      // Pixel weit. Erst länger drücken, wenn das Antippen nicht ankam.
+      const zeit = Math.max(mindestdauer, Math.min(1150, (strecke - 1.5) * 1000 / 72));
       await this.page.keyboard.down(taste);
       try { await warte(zeit); } finally { await this.page.keyboard.up(taste); }
       await warte(40);
@@ -303,7 +306,10 @@ export class Navigation {
       // Im selben Zeitfenster nur bis zum geplanten Punkt nachsteuern.
       // Bei einer Kollision mit bereits zurückgelegtem Teilweg neu planen.
       if (richtung * (ziel[achse] - ort) <= 2.5) return true;
-      if (Math.abs(ort - vorher) <= 1 && Math.abs(ort - s.fuss[achse]) > 1) return true;
+      if (Math.abs(ort - vorher) <= 1) {
+        if (Math.abs(ort - s.fuss[achse]) > 1) return true;
+        mindestdauer = 50;
+      }
     } while (performance.now() - start < 420);
     return Math.abs(ort - s.fuss[achse]) > 1;
   }
