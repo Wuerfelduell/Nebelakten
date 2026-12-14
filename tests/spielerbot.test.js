@@ -516,3 +516,71 @@ test('Keine weitere Übungsrunde auf der Suche nach dem Spind, das Pflichttraini
   await dialog('Rooks Spind öffnen · hier', ['Noch eine Runde Übungskampf?', 'Bis später.']);
   assert.deepEqual(tasten, ['1', '2']);
 });
+
+test('Zurück zum Küster den zuvor durchquerten Gang rechts der Mauerecke nutzen', async () => {
+  const nav = new Navigation({});
+  const welt = {
+    karte: 'Ruine', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 340 },
+    fuss: { x: 328, y: 88 }, halb: { x: 5, y: 3 }, marke: { x: 328, y: 300 }, ziele: [],
+  };
+  nav.gehe = async (s, p) => { s.fuss = p; return true; };
+  for (let i = 0; i < 3; i++) await nav.schritt('Ivy Marsh · hier', welt);
+  welt.fuss = { x: 360, y: 296 };
+  welt.marke = { x: 264, y: 109 };
+  welt.ziele = [{ art: 'npc', name: 'Person', x: 264, y: 137 }];
+  for (let i = 0; i < 8 && welt.fuss.y > 152; i++) {
+    await nav.schritt('Küster Anselm · hier', welt);
+    assert.ok(welt.fuss.x >= 320, 'Zu früh nach links in die Mauer eingebogen');
+  }
+  assert.ok(welt.fuss.y <= 152);
+});
+
+test('Denselben markierten Rückweg zum Fernziel auch beim zweiten Mal nehmen', async () => {
+  const tasten = [], prompt = 'Hinaufsteigen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const welt = { karte: 'Krypta', prompt, geistsicht: false, blick: { links: -80, rechts: 400, oben: -39, unten: 231 },
+    fuss: { x: 168, y: 154 }, halb: { x: 5, y: 3 }, marke: { x: 152, y: 152 },
+    ziele: [{ name: prompt, prompt, art: 'door', x: 152, y: 168 }, { name: 'Spieldose', art: 'objekt', x: 152, y: 56 }] };
+  nav.gehe = async () => assert.fail('Treppenhinweis übergangen');
+  await nav.schritt('Küster Anselm · Ruine', welt);
+  await nav.schritt('Küster Anselm · Ruine', welt);
+  assert.deepEqual(tasten, ['e', 'e']);
+});
+
+test('Ohne nächsten Wegweiser bei der ansprechbaren Auftraggeberin nachfragen', async () => {
+  const tasten = [], prompt = 'Mit Inspektorin Marlowe sprechen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  await nav.schritt('', { karte: 'Revier', geistsicht: false, prompt,
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, fuss: { x: 328, y: 81 }, halb: { x: 5, y: 3 },
+    ziele: [{ name: 'Inspektorin Marlowe', prompt, art: 'npc', x: 344, y: 57 }] });
+  assert.deepEqual(tasten, ['e']);
+});
+
+test('Beim nächsten Auftrag eine bekannte Kollision umgehen, ohne den Gang dauerhaft zu sperren', async () => {
+  const nav = new Navigation({});
+  const welt = { karte: 'Ruine', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 168, y: 88 }, halb: { x: 5, y: 3 }, marke: { x: 168, y: 152 }, ziele: [] };
+  const punkte = [];
+  nav.gehe = async (_s, p) => { punkte.push(p); return false; };
+  await nav.schritt('Ivy · hier', welt);
+  await nav.schritt('Pip · Gasse', welt);
+  welt.blick = { ...welt.blick, links: 160, rechts: 176 };
+  await nav.schritt('Agnes · hier', welt);
+  assert.equal(punkte[0].x, 168);
+  assert.notEqual(punkte[1].x, 168);
+  assert.equal(punkte[2].x, 168);
+});
+
+test('Im engen Gang neben Elias vor dem Abbiegen mittig an der Figur vorbeigehen', async () => {
+  const nav = new Navigation({});
+  const welt = { karte: 'Revier', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 242, y: 104 }, halb: { x: 5, y: 3 }, marke: { x: 232, y: 218 },
+    ziele: [{ name: 'Elias', art: 'npc', x: 232, y: 137 }] };
+  nav.gehe = async (s, p) => {
+    assert.ok(p.y < 132 || p.x >= 245, 'Der Mantel bleibt an Elias hängen');
+    s.fuss = p;
+    return true;
+  };
+  for (let i = 0; i < 3 && welt.fuss.y < 152; i++) await nav.schritt('Miriam Vey · Lagerhaus 7, Kanalhafen', welt);
+  assert.ok(welt.fuss.y >= 152);
+});

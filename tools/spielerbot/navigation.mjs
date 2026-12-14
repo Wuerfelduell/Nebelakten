@@ -126,7 +126,11 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
       // Mauerverlauf zu sperren. So bleiben enge Türen erreichbar.
       const rand = sperren.size >= 2 && [1, -1, g.breite, -g.breite]
         .some(d => sperren.has(nach + d) && sperren.has(nach + 2 * d));
-      const neu = kosten.get(i) + 1 + (wechsel ? 0.25 : 0) + (rand || g.belegt.has(nach) ? 3 : 0);
+      // Auf dem Rückweg bekannte Gänge vorziehen. Ältere Kollisionen
+      // bleiben ein Umweggrund, aber ein Durchgang kann wieder frei sein.
+      const erfahrung = g.wege.get(nach);
+      const umweg = rand || g.belegt.has(nach) || erfahrung === 'blockiert';
+      const neu = kosten.get(i) + (erfahrung === 'frei' ? 1 : 1.75) + (wechsel ? 0.25 : 0) + (umweg ? 5 : 0);
       if (neu >= (kosten.get(nach) ?? Infinity)) continue;
       kosten.set(nach, neu);
       rang.set(nach, neu + schaetzung(nach));
@@ -211,6 +215,7 @@ export class Navigation {
     this.geprueft = new Set();
     this.gesehen = new Map();
     this.erkannt = new Map();
+    this.wege = new Map();
   }
 
   async sicht() {
@@ -279,6 +284,17 @@ export class Navigation {
       this.spuren = [];
     }
     const g = raster(s);
+    // Nach einer geraden Gehbewegung ist nur das tatsächlich zurückgelegte
+    // Stück bekannt. Auf dem Rückweg ist ein bekannter Gang oft der kürzere Weg.
+    if (!this.wege.has(s.karte)) this.wege.set(s.karte, new Map());
+    g.wege = this.wege.get(s.karte);
+    const von = this.losgegangen;
+    this.losgegangen = null;
+    if (von?.karte === s.karte && abstand(von, s.fuss) <= 120 && (von.x === s.fuss.x || von.y === s.fuss.y)) {
+      const a = g.index(von), b = g.index(s.fuss);
+      const diff = von.x === s.fuss.x ? g.breite : 1;
+      for (let i = Math.min(a, b); i <= Math.max(a, b); i += diff) g.wege.set(i, 'frei');
+    }
     if (!this.gesehen.has(s.karte)) this.gesehen.set(s.karte, new Set());
     const teile = wegweiser.split('·');
     const fernziel = optionen.wegweiser !== false && teile.length > 1 && !/\bhier\b/i.test(teile.slice(1).join(' '));
@@ -316,13 +332,18 @@ export class Navigation {
     const besucht = z => protokoll(z).get(kontext + kennung(z)) ?? 0;
     const wiederholung = this.neuerVersuch;
     const markenziel = this.markenziel;
+    const nachfragen = z => !wegweiser && z.art === 'npc' && z.prompt && !besucht(z);
     function rang(z) {
       const name = [z.name, z.beschriftung, z.prompt].join(' ');
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
       if (wiederholung?.karte === s.karte && wiederholung.kennung === kennung(z)) return 2000;
+      if (nachfragen(z)) return 120;
       // Am Kartenrand überdeckt der Richtungspfeil oft das Reisesymbol.
       // Der eingeblendete E-Hinweis bestätigt, dass der Ausgang schon erreichbar ist.
       const stadtkarte = /stadtkarte/i.test(z.prompt) || z.art === 'travel';
+      // Ein markierter Ausgang zum Fernziel bleibt nach der Rückkehr
+      // verwendbar, auch wenn wir ihn für denselben Auftrag schon benutzt haben.
+      if (fernziel && z.markiert && (durchgang(z) || z.art === 'marke')) return 1100;
       if (fernziel && z.prompt && !besucht(z) && ((!imZielbezirk && stadtkarte)
         || (z.art === 'door' && treffer(ortsangaben[0], z.prompt)))) return 1200;
       // Zeigt der Randpfeil zurück zu einem bereits befragten Zeugen, dann
@@ -339,7 +360,8 @@ export class Navigation {
     const nahe = !marke || (marke.art !== 'richtung' && abstand(s.fuss, marke) <= 42);
     const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');
     const ausgangBereit = fernziel && verfuegbar.some(z => z.prompt && durchgang(z) && rang(z) >= 1200);
-    const umsehen = !marke && !fernziel && !verfuegbar.some(z => treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
+    const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) ||
+      treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen)) {
       this.geprueft.add(suchschluessel);
       this.vorGeistsicht = { blick: s.blick, ziele: s.ziele };
@@ -385,7 +407,11 @@ export class Navigation {
       const quer = punkt.x === mitteStart.x ? 'x' : 'y';
       const geradeaus = { ...punkt, [quer]: s.fuss[quer] };
       const ausrichten = { ...s.fuss, [quer]: mitteStart[quer] };
-      if (g.frei(s.fuss, geradeaus)) punkt = geradeaus;
+      const versatz = s.fuss[quer] - mitteStart[quer];
+      const seite = Math.sign(versatz) * (quer === 'x' ? 1 : g.breite);
+      const eng = Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1)
+        .some(i => g.belegt.has(i + seite) || g.wege.get(i + seite) === 'blockiert');
+      if (!eng && g.frei(s.fuss, geradeaus)) punkt = geradeaus;
       else if (g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
     }
     if (weg.length === 1 && abstand(s.fuss, punkt) <= 6) {
@@ -399,7 +425,13 @@ export class Navigation {
         return this.melde('Bildrand erreicht, neue Richtung suchen');
       }
     }
-    if (!await this.gehe(s, punkt)) return this.hindernis(s, ziel, weg[1] ?? naechster, g, 'Keine Bewegung');
+    const start = { ...s.fuss, karte: s.karte };
+    if (!await this.gehe(s, punkt)) {
+      const feld = weg[1] ?? naechster;
+      g.wege.set(feld, 'blockiert');
+      return this.hindernis(s, ziel, feld, g, 'Keine Bewegung');
+    }
+    this.losgegangen = start;
     return this.melde(`Laufen zu ${ziel.name} von ${Math.round(s.fuss.x)},${Math.round(s.fuss.y)} in Richtung ${Math.round(punkt.x)},${Math.round(punkt.y)}`);
   }
 }
