@@ -1,0 +1,12 @@
+Prüfung MR gegen origin/main
+
+docs/art/mr_kampfblaetter.png  [neu]  2364x2236, 48 Farben
+public/sprites/battle/enemy_chorwaechter_mr.png  [neu]  288x240, 24 Farben; Figur 34–36 px in 48er-Zelle
+public/sprites/battle/enemy_falschgeldpraeger_mr.png  [neu]  288x240, 24 Farben; Figur 34–38 px in 48er-Zelle
+public/sprites/battle/enemy_kanalschmuggler_mr.png  [neu]  288x240, 23 Farben; Figur 34–37 px in 48er-Zelle
+public/sprites/battle/enemy_laternendieb_mr.png  [neu]  288x240, 21 Farben; Figur 35–39 px in 48er-Zelle
+public/sprites/battle/enemy_nachtkraemer_mr.png  [neu]  288x240, 28 Farben; Figur 41–43 px in 48er-Zelle
+public/sprites/battle/enemy_pfandeintreiber_mr.png  [neu]  288x240, 24 Farben; Figur 37–39 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
