@@ -1,0 +1,11 @@
+Prüfung NA gegen origin/main
+
+public/sprites/battle/enemy_geruestklang__nba_hauer_elite_na.png  [neu]  384x384, 31 Farben; Figur 50–50 px in 64er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist__nba_glutnest_elite_na.png  [neu]  384x384, 17 Farben; Figur 46–47 px in 64er-Zelle
+public/sprites/battle/enemy_schichtgaenger__nba_prediger_elite_na.png  [neu]  288x288, 31 Farben; Figur 38–40 px in 48er-Zelle
+public/sprites/battle/enemy_schwellenhund__ph_ds_kalklicht_na.png  [neu]  576x576, 24 Farben; Figur 41–65 px in 96er-Zelle
+public/sprites/battle/enemy_vorhauer__ph_ds_bruchfaden_na.png  [neu]  576x576, 25 Farben; Figur 70–73 px in 96er-Zelle
+public/sprites/battle/enemy_vorhauer__ph_ds_prellbock_na.png  [neu]  576x576, 24 Farben; Figur 66–72 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
