@@ -1,0 +1,12 @@
+Prüfung MX gegen origin/main
+
+public/sprites/battle/enemy_kgj_eisen_mx.png  [neu]  288x288, 25 Farben; Figur 37–44 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_kessel_mx.png  [neu]  288x288, 28 Farben; Figur 41–45 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_laterne_mx.png  [neu]  288x288, 28 Farben; Figur 39–42 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_maske_mx.png  [neu]  288x288, 24 Farben; Figur 37–41 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_sq_uhr_mx.png  [neu]  288x288, 30 Farben; Figur 37–42 px in 48er-Zelle
+public/sprites/battle/enemy_vielrufer__ph_ds_vielrufer_mx.png  [neu]  576x576, 24 Farben; Figur 60–70 px in 96er-Zelle
+docs/art/mx_kampfblaetter.png  [neu]  2448x3900, 3049 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

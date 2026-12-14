@@ -17,5 +17,11 @@ export default {
     rivale_maske_6: 'enemy_rv_maske_mw',
     rivale_schluessel_6: 'enemy_rv_schluessel_mw',
     k3k_staubschmuggler_elite: 'enemy_k3k_staubschmuggler__k3k_staubschmuggler_elite_mw',
+    // Derselbe Rivale trifft dich je Sequenz 9–5 erneut: überall das neue Blatt (Lückensuche 14.12.)
+    rivale_eisen_5: 'enemy_rv_eisen_mw', rivale_eisen_7: 'enemy_rv_eisen_mw', rivale_eisen_8: 'enemy_rv_eisen_mw', rivale_eisen_9: 'enemy_rv_eisen_mw',
+    rivale_faden_5: 'enemy_rv_faden_mw', rivale_faden_7: 'enemy_rv_faden_mw', rivale_faden_8: 'enemy_rv_faden_mw', rivale_faden_9: 'enemy_rv_faden_mw',
+    rivale_laterne_5: 'enemy_rv_laterne_mw', rivale_laterne_7: 'enemy_rv_laterne_mw', rivale_laterne_8: 'enemy_rv_laterne_mw', rivale_laterne_9: 'enemy_rv_laterne_mw',
+    rivale_maske_5: 'enemy_rv_maske_mw', rivale_maske_7: 'enemy_rv_maske_mw', rivale_maske_8: 'enemy_rv_maske_mw', rivale_maske_9: 'enemy_rv_maske_mw',
+    rivale_schluessel_5: 'enemy_rv_schluessel_mw', rivale_schluessel_7: 'enemy_rv_schluessel_mw', rivale_schluessel_8: 'enemy_rv_schluessel_mw', rivale_schluessel_9: 'enemy_rv_schluessel_mw',
   },
 };

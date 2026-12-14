@@ -149,6 +149,8 @@ function dsGestalt() {
     },
     on_win: { sets_flags: [K3_SIEG], honor: 20, honor_reason: 'Einen Heiligen geschlagen', starling_beute: 'k3' },
     on_lose: { ...STURZ_ENDE_EFFECTS, sets_flags: [...STURZ_ENDE_EFFECTS.sets_flags, 'starling_k3_niederlage'] },
+    // Seb 14.12.: Die Niederlage trägt die Geschichte weiter (kein Albtraum-Tod, Reisestempel im Ergebnis)
+    story_niederlage: true, reise_stempel: true,
     lose_to: STURZ_ZIEL, lose_money: 0,
     lose_text: 'Du liegst auf dem Bahnsteig, und Starling hebt dich auf, als wögest du nichts. Für ihn wiegst du nichts.\n\n„Du bist gewachsen“, sagt er. „Ich auch. Komm, ich zeig dir, wofür wir wachsen.“ Leiser, mehr zu sich selbst: „Er will dich sehen. Als Halbgott, nicht vorher. Bis hierher durfte ich dich nicht töten, und du solltest wachsen. Warum, hat er mir nie gesagt.“\n\nEr trägt dich in den Zug. Die Türen schließen sich ohne Laut, der Boden kippt weg, und ihr steigt, durch Rauch, durch Wolken, durch etwas, das heller ist als jedes Licht, das du kennst. Oben setzt er dich vor einem Thron ab, auf dem niemand sitzt und der trotzdem voll ist.\n\nDann trifft dich das Licht. Es frisst dich nicht, es wiegt dich, und du bist zu leicht. Starling sieht zu, die Hände in den Manteltaschen.',
     // Seb 07.12. (Entscheidung 14): zu zweit trägt er euch beide

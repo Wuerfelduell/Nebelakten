@@ -67,14 +67,17 @@ export class UiHud {
     if (!t) return '';
     if (t.notebook) return `${t.notebook} (J)`;
     // Calderwick (Seb 2026-11-26): kleine Wegbeschreibung zu Personen und Orten
-    const weg = t.map && t.id ? wegbeschreibung(this.state.content, t.map, t.id) : null;
-    if (weg) return `${zielName(this.state.content, t.map, t.id, t.name)} · ${weg}`;
-    const where = t.map === this.state.map ? 'hier' : (this.state.content.maps[t.district]?.name ?? t.mapName);
     // Playtest 03.12. (Waisenhaus): verborgene Spur als Ziel, ohne Geistsicht stand man auf leerem Boden
     // Neue-Spieler-Prüfung 06.12. (Bot Fall 3, Zellengitter): Auch beim ungefähren „Genauer umsehen“ sagen, dass es nur die
     // Geistsicht zeigt. Der Fleck bleibt geheim (Seb 2026-11-10: Gebiet ja, Fleck nein), nur das Werkzeug wird genannt.
+    // Spielerbot NB 14.12. (Ballsaal, Fall 6): Der Zusatz stand hinten und fiel bei langen Namen der Kürzung zum Opfer
+    // („Die Gäste unter dem Kronleuchter betrac…“). Darum steht er jetzt vorn.
     const verborgen = t.vague ? !!t.exact?.hidden : t.id && (this.state.content.maps[t.map]?.interactables ?? []).some((d) => d.id === t.id && d.hidden);
-    const text = `${t.name}${verborgen && !this.state.seesHidden() ? ' (Geistsicht, Q)' : ''} · ${t.map === t.district || t.map === this.state.map ? where : `${t.mapName}, ${where}`}`;
+    const geist = verborgen && !this.state.seesHidden() ? 'Geistsicht (Q): ' : '';
+    const weg = t.map && t.id ? wegbeschreibung(this.state.content, t.map, t.id) : null;
+    if (weg) return `${geist}${zielName(this.state.content, t.map, t.id, t.name)} · ${weg}`;
+    const where = t.map === this.state.map ? 'hier' : (this.state.content.maps[t.district]?.name ?? t.mapName);
+    const text = `${geist}${t.name} · ${t.map === t.district || t.map === this.state.map ? where : `${t.mapName}, ${where}`}`;
     return t.locked ? `${text} (gesperrt, ${t.locked.how})` : text;
   }
 

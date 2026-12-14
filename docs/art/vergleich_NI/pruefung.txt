@@ -1,0 +1,16 @@
+Prüfung NI gegen origin/main
+
+public/sprites/battle/enemy_geruestklang__o3_echo_ni.png  [neu]  384x320, 25 Farben; Figur 47–51 px in 64er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist__o3_sq_waage_ni.png  [neu]  384x320, 31 Farben; Figur 51–54 px in 64er-Zelle
+public/sprites/battle/enemy_lohnlistenmotte__o3_sq_waage_ni.png  [neu]  288x240, 31 Farben; Figur 27–32 px in 48er-Zelle
+public/sprites/battle/enemy_nachhall__o3_sq_waage_ni.png  [neu]  384x320, 31 Farben; Figur 57–57 px in 64er-Zelle
+public/sprites/battle/enemy_schichtgaenger__o3_sq_uhr_ni.png  [neu]  288x240, 27 Farben; Figur 37–39 px in 48er-Zelle
+public/sprites/battle/enemy_vg_bh_rohrwurm__o3_kessel_ni.png  [neu]  384x320, 26 Farben; Figur 33–39 px in 64er-Zelle
+public/sprites/battle/enemy_vg_bh_sudtraeger__o3_sq_moor_ni.png  [neu]  384x320, 31 Farben; Figur 50–55 px in 64er-Zelle
+public/sprites/battle/enemy_vg_bh_waeschegeist__o3_kessel_ni.png  [neu]  384x320, 28 Farben; Figur 51–55 px in 64er-Zelle
+public/sprites/battle/enemy_vg_bh_wurzelgaenger__o3_sq_moor_ni.png  [neu]  384x320, 31 Farben; Figur 44–54 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_seilbahnwaechter__o3_eisen_ni.png  [neu]  384x320, 22 Farben; Figur 53–55 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_tintenschatten__o3_eisen_ni.png  [neu]  384x320, 18 Farben; Figur 22–37 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

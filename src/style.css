@@ -750,7 +750,8 @@ button.small.drop.armed { border-color: var(--bad); color: #ffb09a; }
 /* Seb 2026-11-30: kein dunkler Kasten mehr hinter den Spielerfeldern; lesbar bleibt der Text über eine kräftige Kontur. Ziel-Zeile bleibt einzeilig */
 .hud-left, .hud-p2 { text-shadow: 0 0.125em 0 #000, 0.08em 0 0 #000, -0.08em 0 0 #000, 0 -0.08em 0 #000, 0 0 0.4em rgba(0, 0, 0, 0.85); }
 .hud-left .hudbar, .hud-p2 .hudbar { filter: drop-shadow(0 0.1em 0 rgba(0, 0, 0, 0.7)); }
-.goal .gmain { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Spielerbot NB 14.12.: lange Ziele brachen mitten im Wort ab; jetzt bis zu zwei Zeilen, umgebrochen wird zwischen Wörtern */
+.goal .gmain { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: normal; line-height: 1.25; }
 .hud .hudbar.hp.low { animation: pulse 1s ease-in-out infinite; }
 .hud .hudbar.nerves.low { filter: saturate(0.4) brightness(0.8); }
 .panel.pause { max-width: 40em; }
@@ -2590,3 +2591,9 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .glitzer i { position: absolute; left: -0.22em; top: -0.22em; width: 0.45em; height: 0.45em; background: var(--gold); box-shadow: 0 0 0 0.08em #fff6d0 inset; opacity: 0; animation: funke 0.9s ease-out forwards; }
 .glitzer i:nth-child(odd) { width: 0.3em; height: 0.3em; background: #fff6d0; }
 @keyframes funke { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
+/* Reisestempel nach Starlings Pflicht-Niederlagen (Codex-Gesamtprüfung 12.12. Nr. 7) */
+.reise-stempel { margin: 0.4em auto 0.1em; width: max-content; color: #c9a24a; font-size: 1.35em; transform: rotate(-6deg); animation: reisestempel 0.5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.reise-stempel span { display: block; padding: 0.15em 0.6em; border: 0.18em solid currentColor; border-radius: 0.2em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; background: rgba(20, 14, 10, 0.55); box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.4); }
+.reise-stempel.ruhig { animation: none; }
+.reise-stempel-text { text-align: center; margin: 0.3em 0 0.6em; }
+@keyframes reisestempel { 0% { opacity: 0; transform: rotate(-6deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-6deg) scale(0.92); } 100% { opacity: 1; transform: rotate(-6deg) scale(1); } }

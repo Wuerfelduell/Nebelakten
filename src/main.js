@@ -586,6 +586,10 @@ const cloud = (() => {
       if (fremd) return 'Ein Platz enthält die Welt eines anderen Kontos und wurde nicht abgeglichen.';
       if (!up && !down) return 'Alles abgeglichen.';
       const text = `Abgeglichen: ${up} hochgeladen, ${down} heruntergeladen.`;
+      // Beide behalten (Codex-Gesamtprüfung 12.12. Nr. 8): die bisherige Welt dieses Geräts liegt in einem freien Platz
+      // (Bei drei Plätzen bleibt höchstens einer frei, also höchstens ein solcher Platz.)
+      const beide = res.find((r) => r.ok && r.vorrang && r.behalten);
+      if (beide) return `${text} Beide Welten sind behalten: Die Welt aus deinem Konto liegt in Platz ${beide.n}, die bisherige Welt dieses Geräts jetzt in Platz ${beide.behalten}.`;
       return res.some((r) => r.ok && r.vorrang)
         ? `${text} Deine Welt aus dem Konto ist jetzt hier, der bisherige Stand dieses Geräts liegt unter Spielstände → Sicherungen.`
         : text;
