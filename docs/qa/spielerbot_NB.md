@@ -71,6 +71,18 @@ In g1-18 erreichte der Bot die Resonanzkammer unter der Gießerei (1295) und bes
 
 Der Lauf dauerte 27:19 Minuten. In g1-13 mit demselben Profil und Seed gelang beim dritten Versuch der Sieg (1343, 11/12 abgewehrt).
 
+## Kampf-Wand beim Bronzenen Engel nach #336
+
+In g1-26 erreichte der Bot mit „Den bronzenen Engel stellen · hier“ die Resonanzkammer unter der Gießerei (1262). Vor dem Kampf zeigte das Inventar keine Heiltränke und keinen Ruhetee. Bei Nell Rauhfuß war kein passendes Angebot bestätigt worden. In diesem Lauf hatte der Bot bei Holt und Felix je einen Verband und bei Rook ein Tonikum verbraucht.
+
+| Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch beim Engel | Bild |
+| --- | --- | --- | --- | --- | --- |
+| g1-26 · geuebt 1 | 1264, 1270, 1275 | 8/12, 5/6, 10/12 | 23/30 (76,7 %) | 1 Verband, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/bronzener-engel-g1-26.png) |
+
+Beide Rückwege funktionierten. Der Bot stieg in 1266 und 1272 die Treppe hinab und stellte den Engel in 1269 und 1274 erneut. In den letzten 20 Aktionen stehen unter anderem Bannwort, Ausweichen, „Doppelschlag (≈0–1)“, Angriffe im Takt und „Kampfende: Ohnmacht · Bronzener Engel · 10/12 abgewehrt“. Die ersten beiden Tafeln melden jeweils „−15 Nerven“. Auf dem Abschlussbild steht „Du wachst auf der Treppe auf. Unten summt die Glocke weiter.“ Der Versuch endete nach 24:52 Minuten ohne Browserfehler.
+
+Im vorigen Lauf auf demselben Build hatte der Bot mit 28/29 Abwehren im ersten Anlauf gewonnen (g1-25, 1301). Die beiden Beobachtungen belegen keine allgemeine Siegwahrscheinlichkeit und lassen die Wirkung der Heilung bei der Verwandlung offen.
+
 ## Wegweisung vor und nach #330
 
 Die folgenden vier Beobachtungen stammen aus der früheren Spielfassung. In den Gegenproben mit #330 war der jeweils fehlende Wegweiser oder Hinweis sichtbar.
