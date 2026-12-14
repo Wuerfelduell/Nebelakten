@@ -1,5 +1,5 @@
 // Kampf: Gegnerzug, Attacken, Aufladeschläge, Treffer und Paraden.
-import { unparierbar, ELITE_PARRY, WINDOW, SEQ_WARD_MULT, pfadZeile, CHARGE_CHANCE, CHARGE_COOLDOWN, CHARGE_MULT, CHARGE_LEAD, SWEEP_CHANCE_TOUGH, SWEEP_CHANCE, ENRAGE_AT, SLOW_MULT, FOLLOWUP_CHANCE, RING_CURVES, RING_CURVES_SANFT, RHYTHMS, RING_FOLLOW_LEAD, RING_LEAD_MIN, JITTER, RING_GAP, PARRY_GAIN, COUNTER_MULT, CHARGE_HP_CAP, RIPOSTE_MULT, STARK_MULT } from './kampfWerte.js';
+import { unparierbar, ELITE_PARRY, WINDOW, SEQ_WARD_MULT, pfadZeile, CHARGE_CHANCE, CHARGE_COOLDOWN, CHARGE_MULT, CHARGE_LEAD, SWEEP_CHANCE_TOUGH, SWEEP_CHANCE, ENRAGE_AT, SLOW_MULT, FOLLOWUP_CHANCE, RING_CURVES, RING_CURVES_SANFT, RHYTHMS, RING_FOLLOW_LEAD, RING_LEAD_MIN, JITTER, RING_GAP, PARRY_GAIN, COUNTER_MULT, CHARGE_HP_CAP, RIPOSTE_MULT, STARK_MULT, RAGE_VERWANDLUNG, VERWANDLUNG_TEXT, VERWANDLUNG_TEXT_TEIL, verwandlungsAnteil } from './kampfWerte.js';
 import { narbeMult } from './Narbe.js';
 import { UHR as UHR4 } from './Seq4.js';
 import { FIGHT_DIGEST_MULT } from './Pathways.js';
@@ -75,8 +75,26 @@ export class CombatGegner {
       if (this.enc.attacks.some(a => a.unparryable !== undefined)) this.unparryable = new Set(unparierbar(this.enc));
       this.attackIndex = 0;
       this.phaseNote = this.phase2.meldung ?? `${this.enemy.name} wechselt die Haltung.`;
+      this.verwandlungHeilt();
+    }
+    // Verwandlung in Rage (Sektenoberhäupter, Fall-Bosse): einmal je Gegner, auch hier mit vollem Leben danach
+    if (!this.phase2 && !this.verwandelt && RAGE_VERWANDLUNG.has(this.id) && !this.enc.practice && this.enemy.hp > 0 && this.enemy.hp <= this.enemy.maxHp * ENRAGE_AT) {
+      this.verwandelt = true;
+      this.verwandlungHeilt();
     }
     return dmg;
+  }
+
+  /** Seb 07./14.12.: die Verwandlung heilt, wie weit steht je Boss in kampfWerte VERWANDLUNG_HEIL. Nie in Übungskämpfen. */
+  verwandlungHeilt() {
+    const anteil = this.enc.practice ? 0 : verwandlungsAnteil(this.id);
+    const ziel = Math.round(this.enemy.maxHp * anteil);
+    if (ziel <= this.enemy.hp) return;
+    this.enemy.hp = ziel;
+    this.verwandlungHeil = (this.verwandlungHeil ?? 0) + 1;
+    const text = anteil >= 1 ? VERWANDLUNG_TEXT : VERWANDLUNG_TEXT_TEIL;
+    if (this.phaseNote) this.phaseNote = `${this.phaseNote} ${text}`;
+    this.log.push(text.replace(/\.$/, ''));
   }
 
   // --- Gegner --------------------------------------------------------------

@@ -168,6 +168,45 @@ export const ATTACK_NERVES_PERFECT = 6;
 
 export const ENRAGE_AT = 0.4; // unter 40 % Leben wird der Gegner schneller und härter
 
+/**
+ * Seb 2026-12-07: Nach einer Verwandlung steht der Gegner wieder mit vollem Leben da (sonst fiel er nach einem Hieb).
+ * Gilt für jede zweite Phase (`phase2`, bei halben Leben) und für die Verwandlung in Rage (diese Gegner, Kampfblatt in
+ * world/assets.js BOSS_FORMS). Nie in Übungskämpfen.
+ */
+export const RAGE_VERWANDLUNG = new Set(['rost_vater', 'schleier_mutter', 'miriam', 'dreizehnter_gast', 'miss_wren', 'leuchtfeuer']);
+export const VERWANDLUNG_TEXT = 'Die Verwandlung heilt alle Wunden.';
+export const VERWANDLUNG_TEXT_TEIL = 'Die Verwandlung heilt einen Teil der Wunden.';
+/** Ritual-Wächter verwandeln sich nicht, ihre zweite Phase ist nur ein Angriffswechsel: keine Heilung danach. */
+export const KEINE_VERWANDLUNG = /^hg_\w+waechter_/;
+/**
+ * Seb 14.12.: Heilung bei der Verwandlung gibt es immer; wie weit, ist Balance je Boss. Wert = Anteil des maximalen
+ * Lebens, auf den der Balken nach der Verwandlung steigt (1 = voll). Erster passender Eintrag gilt, sonst 1.
+ * Abgestimmt mit tools/balance/verwandlung-heilung.mjs, Tabelle docs/balance/verwandlung-volles-leben.md.
+ */
+export const VERWANDLUNG_HEIL = [
+  // K1: Lernbosse, Starling (zwei Kämpfe, Sternwarte) bleibt der härteste Boss des Kapitels
+  [/^(miss_wren|miriam|dreizehnter_gast)$/, 0.75],
+  // K2: direkt nach dem Leuchtfeuer kommt Brandt ohne Rast; die Sektenhäupter sind schon die längsten Kämpfe
+  [/^(leuchtfeuer|wx_brandt_(rein|moor|meister)|enemy_sk_\w+_haupt)$/, 0.65],
+  // Rivalen kommen immer wieder (bis zu einmal am Tag), Starling am Thron hat danach noch seine Gestalt
+  [/^(rivale2?_\w+|hs2_starling)$/, 0.65],
+  // Engel des Thrones: Laterne, Faden und Uhr sollen ihn auf Seq 2 allein meistens schlagen (seq2_engel_balance.test.js)
+  [/^hs2_engel_\d$/, 0.6],
+  // Varrowmouth-Kette ohne Rast dazwischen (Wrackmutter, Leuchtfeuerwächter, Pegelherrin): Laterne allein auf Seq 2 muss durch
+  [/^(wrackmutter|leuchtfeuerwaechter|pegelherrin(_register)?)$/, 0.65],
+  // Seq-1-Pfadgänger: Endspiel
+  [/^s1b_\w+$/, 0.75],
+  // Ismay als Königin: das Duell hat keinen zweiten Versuch (Niederlage = Ende „Ismay siegt“)
+  [/^ismay_koenigin$/, 0.65],
+];
+/** Auf welchen Anteil des maximalen Lebens heilt die Verwandlung dieses Gegners (Begegnungs-Id)? 0 = gar nicht. */
+export const verwandlungsAnteil = (id) => {
+  if (KEINE_VERWANDLUNG.test(id ?? '')) return 0;
+  const treffer = VERWANDLUNG_HEIL.find(([muster]) => muster.test(id ?? ''));
+  return treffer ? treffer[1] : 1;
+};
+export const verwandlungHeilt = (id) => verwandlungsAnteil(id) > 0;
+
 export const EARLY_LIMIT = 450; // frühere Tastendrücke zählen noch nicht
 
 export const AP_MAX = 6;
@@ -277,7 +316,7 @@ export const AOE_DMG_MULT = 0.75;
 // Werte, die jeder Gegner für sich hat (Gruppen); lesen und schreiben sich über `this.fi` (aktueller Gegner).
 export const PER_FOE = ['id', 'enc', 'enemy', 'armor', 'armorStart', 'unparryable', 'weak', 'stunned', 'confused', 'confuseLock', 'burn', 'enemyGuard', 'veiled',
   'weakened', 'slowed', 'readNext', 'attackIndex', 'phase2', 'phased', 'phaseNote', 'roundDmg', 'capped', 'selfHit', 'struck',
-  'hpMult', 'dmgMult', 'duoFull', 'maxRoundDmg', 'share', 'zoneTier', 'buryLock', 'charging', 'chargeCool', 'lernt'];
+  'hpMult', 'dmgMult', 'duoFull', 'maxRoundDmg', 'share', 'zoneTier', 'buryLock', 'charging', 'chargeCool', 'lernt', 'verwandelt'];
 
 /** Gesperrte Paraden der aktuellen Attackenfolge, für Kampf und Bestiarium. */
 export function unparierbar(enc) {
