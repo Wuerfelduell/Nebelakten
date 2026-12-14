@@ -313,9 +313,14 @@ export function questTarget(state, questId) {
   if (!step) return null;
   const base = { quest: questId, step: step.text };
   const finish = (src) => finishTarget(state, base, src);
-  if (step.target) return finish(namedTarget(c, step.target));
+  // Festes Ziel, solange es noch etwas hergibt. Tester 14.12. (Bojenhafen): Nach dem Pegelpfahl stand „· hier“ fest,
+  // obwohl die Rechnung noch die zweite Information (Lichter) oder das Verknüpfen brauchte. Ist das Ziel ausgeschöpft,
+  // sucht der Wegweiser wie bei Schritten ohne festes Ziel; findet er nichts, bleibt das feste Ziel.
+  const fixed = step.target && !targetSpent(state, step.target) ? step.target : null;
+  if (fixed) return finish(namedTarget(c, fixed));
   const idx = guideIndex(c);
   const n = needs(state, step.done);
+  const fallback = () => (step.target ? finish(namedTarget(c, step.target)) : null);
   const srcs = [
     ...n.clues.flatMap((id) => idx.clue[id] ?? []),
     ...n.flags.flatMap((id) => idx.flag[id] ?? []),
@@ -366,7 +371,22 @@ export function questTarget(state, questId) {
     return finish(best);
   }
   if (n.notebook) return { ...base, notebook: n.notebook };
-  return null;
+  return fallback();
+}
+
+/**
+ * Hat ein festes Ziel ({ map, id }) schon alles hergegeben? Nur Gegenstände in der Welt (keine Figuren, Gespräche,
+ * Türen, Reisepunkte): ausgeschöpft, wenn sie Spuren/Flags geben und der Spieler alle davon schon hat.
+ */
+function targetSpent(state, target) {
+  const c = state.content;
+  if (c.npcs[target.id]) return false;
+  const def = (c.maps[target.map]?.interactables ?? []).find((x) => x.id === target.id);
+  if (!def || ['dialogue', 'travel', 'door'].includes(def.kind) || Object.keys(def.effects?.gives_items ?? {}).length) return false;
+  const clues = [def.clue, ...(def.effects?.gives_clues ?? [])].filter(Boolean);
+  const flags = [def.done_flag, ...(def.effects?.sets_flags ?? []), ...(def.kind === 'combat' && def.encounter ? [`won_${def.encounter}`] : [])].filter(Boolean);
+  if (!clues.length && !flags.length) return false;
+  return clues.every((x) => state.hasClue(x)) && flags.every((f) => state.flags.has(f));
 }
 
 /**
