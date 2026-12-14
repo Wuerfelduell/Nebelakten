@@ -399,7 +399,7 @@ export class Navigation {
       // Ein markierter Ausgang zum Fernziel bleibt nach der Rückkehr
       // verwendbar, auch wenn wir ihn für denselben Auftrag schon benutzt haben.
       if (fernziel && z.markiert && (durchgang(z) || z.art === 'marke')) return 1100;
-      const markeWoanders = !bekannteFahrt && s.marke && !s.marke.rand && abstand(s.fuss, s.marke) > 48;
+      const markeWoanders = !bekannteFahrt && s.marke && abstand(s.fuss, s.marke) > 48;
       if (fernziel && z.prompt && !besucht(z) && ((!imZielbezirk && stadtkarte && !markeWoanders)
         || (z.art === 'door' && treffer(ortsangaben[0], z.prompt)))) return 1200;
       // Zeigt der Randpfeil zurück zu einem bereits befragten Zeugen, dann

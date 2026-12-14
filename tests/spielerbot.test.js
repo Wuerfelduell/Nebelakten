@@ -1047,3 +1047,15 @@ test('Ein bekannter Zugang auf der anderen Seite des Flusses ist nur über den g
   await nav.schritt('Marlowe · Revier', { ...karte, fuss: { x: 88, y: 216 } });
   assert.deepEqual(schritte.at(-1), { x: 168, y: 216 });
 });
+
+test('Ein weit entfernter Randpfeil am Kutschenhalt führt ins Viertel, auch wenn der Bezirksname fehlt', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const karte = { karte: 'Nordtor-Viertel', fuss: { x: 24, y: 122 }, halb: { x: 5, y: 3 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, marke: { x: 470, y: 28, rand: true },
+    prompt: 'Stadtkarte öffnen', ziele: [{ name: 'Stadtkarte öffnen', prompt: 'Stadtkarte öffnen', art: 'travel', x: 24, y: 122 }] };
+  nav.gehe = async () => true;
+  const ziel = 'Meisterin Hettie Brass · Uhrturm am Nord…';
+  assert.match(await nav.schritt(ziel, karte), /Laufen zu Richtung des sichtbaren Zielpfeils/);
+  assert.deepEqual(tasten, []);
+  assert.equal(await nav.schritt(ziel, { ...karte, marke: { x: 10, y: 116, rand: true } }), 'E – Stadtkarte öffnen');
+});
