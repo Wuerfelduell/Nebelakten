@@ -1573,6 +1573,8 @@
     "deckel_leben": 1.25
   },
   "starling_stern": {
+    "story_niederlage": true,
+    "reise_stempel": true,
     "name": "Lucius Starling, Sequenz 4",
     "sprite": "npc:cultist",
     "tint": "#f4f8ff",
