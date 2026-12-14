@@ -318,7 +318,8 @@ export class Navigation {
     const teile = wegweiser.split('·');
     const ortsangaben = (teile[1] ?? '').split(',').map(o => normalisiere(o.trim()));
     const aktuellerOrt = normalisiere(s.karte.split(/\s*·\s*Gefahr/i)[0].trim());
-    const passtZumOrt = ort => ort === aktuellerOrt || ort.endsWith('…') && ort.length > 2 && aktuellerOrt.startsWith(ort.slice(0, -1));
+    const ortPasst = (ort, name) => ort === name || ort.endsWith('…') && ort.length > 2 && name.startsWith(ort.slice(0, -1));
+    const passtZumOrt = ort => ortPasst(ort, aktuellerOrt);
     const mitGeistsicht = /\b(?:Geistsicht|Q)\b/i.test(teile[0]);
     const hier = /\bhier\b/i.test(teile.slice(1).join(' ')) || passtZumOrt(ortsangaben[0])
       || mitGeistsicht && kurzesHier.test(ortsangaben[0]);
@@ -344,9 +345,14 @@ export class Navigation {
       if (!z.prompt && ['Person', 'Untersuchen'].includes(z.name)) return { ...z, ...this.erkannt.get(ort) };
       return z;
     });
-    const ziele = zielpunkte({ ...s, ziele: bekannt }, fernziel);
     const eingang = this.eingaenge.get(s.karte);
-    const rueckweg = fernziel && !imZielbezirk && !s.marke && !reise;
+    // Bei zwei schon besuchten Stadtplan-Anschlüssen den bekannten
+    // Rückweg nehmen. Zwischenmarken können hinter uns erneut auftauchen.
+    const bekannteFahrt = fernziel && !imZielbezirk && eingang.art === 'travel' &&
+      [...this.eingaenge].some(([ort, tor]) => tor.art === 'travel' && ort !== s.karte &&
+        ortsangaben.some(o => ortPasst(o, normalisiere(ort))));
+    const ziele = zielpunkte({ ...s, ziele: bekannt, marke: bekannteFahrt ? null : s.marke }, fernziel);
+    const rueckweg = fernziel && !imZielbezirk && (!s.marke || bekannteFahrt) && !reise;
     if (rueckweg) {
       // Reicht die Kamera nicht bis zum Eingang, in seine Richtung gehen.
       // Am Bildrand bis zum eingeblendeten E-Hinweis weiterlaufen.
@@ -384,7 +390,7 @@ export class Navigation {
       // Ein markierter Ausgang zum Fernziel bleibt nach der Rückkehr
       // verwendbar, auch wenn wir ihn für denselben Auftrag schon benutzt haben.
       if (fernziel && z.markiert && (durchgang(z) || z.art === 'marke')) return 1100;
-      const markeWoanders = s.marke && !s.marke.rand && abstand(s.fuss, s.marke) > 48;
+      const markeWoanders = !bekannteFahrt && s.marke && !s.marke.rand && abstand(s.fuss, s.marke) > 48;
       if (fernziel && z.prompt && !besucht(z) && ((!imZielbezirk && stadtkarte && !markeWoanders)
         || (z.art === 'door' && treffer(ortsangaben[0], z.prompt)))) return 1200;
       // Zeigt der Randpfeil zurück zu einem bereits befragten Zeugen, dann

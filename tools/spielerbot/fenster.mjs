@@ -66,7 +66,7 @@ export async function liesFenster(page) {
     const name = [...(namensschild?.childNodes ?? [])].filter((n) => n.nodeType === Node.TEXT_NODE)
       .map((n) => n.textContent).join(' ').trim();
     const toasts = liste(root, '.toasts .toast:not(.out)').filter(imHudSichtbar).map(text);
-    const ziel = hud('.hud .goal', wegtext).replace(/^➤\s*/, '');
+    const ziel = (hud('.hud .goal .gmain', wegtext) || hud('.hud .goal', wegtext)).replace(/^➤\s*/, '');
     const anfang = suche(panel, '.ending .sub');
     const archiv = liste(panel, '.archive-list button').map(text);
     const ersterFall = /\bFall\s+(?:0*1|I)(?=\s|:|\b)/i;
@@ -186,7 +186,7 @@ function paarWert(a, b, thema) {
 function istAbschied(text) {
   if (text.includes('?')) return false;
   return /\b(tschüss|auf wiedersehen|gehen|verlassen|muss (?:los|weiter)|mache mich auf den weg|lasse (?:dich|euch|sie) in ruhe|leben sie wohl|verabschieden|schon gut|das war alles|end(?:e|en)|bis (?:bald|später))\b/i.test(text)
-    || /^\d*\s*danke[.,!]/i.test(text);
+    || /^\d*\s*(?:danke|nichts weiter)[.,!]/i.test(text);
 }
 const fallReiter = /\bFall\s+(\d+|[IVXL]+)\b/i;
 const buchZiel = /notizbuch|schluss\s+ziehen|verknüpf|\(J\)/i;
@@ -262,7 +262,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   let leseKontext = '', umfang = null, umgeblaettert = false;
   let letzterHinweis = '', letzterSchluss = '';
   let dialogfolge = [], erneut = [], dialogWarOffen = false;
-  let rueckfrage = null;
+  let rueckfrage = null, nochEinmal = '';
   let letztesZiel = '', buchErschoepft = '';
   async function liesAkte(page, start, kontext) {
     if (kontext !== leseKontext || (start.anzahlFakten != null && umfang !== start.anzahlFakten)) {
@@ -352,6 +352,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       const druecke = async (key, beschreibung) => { await taste(page, key); return beschreibung; };
       if (s.art === 'kampf' || s.art === 'laden') return null;
       if (s.art === 'welt') {
+        if (ziel) nochEinmal = '';
+        if (nochEinmal && s.prompt?.includes(nochEinmal)) {
+          const name = nochEinmal;
+          nochEinmal = '';
+          return druecke('e', 'Auf ausdrücklichen Hinweis erneut mit ' + name + ' sprechen');
+        }
         if (ansage && !ansage.geprueft) {
           ansage.geprueft = true;
           ansage.buch = true;
@@ -412,8 +418,15 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.art === 'dialog') {
         // Denselben sichtbaren Fragenkatalog wiedererkennen, auch wenn die Begrüßung wechselt.
         const auswahl = offen.filter((b) => b.wahl);
+        const erneutAnsprechen = s.text?.match(/\bSprich (.+?) noch (?:einmal|mal) an\b/i)?.[1];
+        if (erneutAnsprechen && s.name?.includes(erneutAnsprechen)) nochEinmal = s.name;
+        // Die Anschuldigung wird schon beim Erteilen des Auftrags angeboten.
+        // Zuerst dem Hinweis folgen, erst bei der Rückkehr Bericht erstatten.
+        const meldung = auswahl.find(b => /\bich (?:weiß|weiss),? wer\b/iu.test(b.text));
+        const andererAuftrag = meldung && ziel && s.name && !treffer(s.name, ziel);
         const fragen = auswahl.filter(b => {
           if (auswahl.length === 1) return true;
+          if (andererAuftrag && b === meldung) return false;
           if (/Etwas schenken/i.test(b.text)) return /schenk/i.test(ziel);
           if (/Übungskampf|beibringen, mich zu verteidigen/i.test(b.text)) return /Train|Übung|verteidig/i.test(ziel);
           return true;
@@ -439,8 +452,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const bekannt = wieder?.schluessel === schluessel && fragen.find((b) => b.text === wieder.text);
         // Nach einem Hinweis direkt ins Notizbuch, statt am Ende des
         // Gesprächs beispielsweise wieder das Training zu beginnen.
-        const abschied = buchZiel.test(ziel) && reihe.find(r => r.ende)?.b;
-        const wahl = bekannt || abschied || reihe[0]?.b;
+        const abschied = (buchZiel.test(ziel) || andererAuftrag || nochEinmal) && reihe.find(r => r.ende)?.b;
+        const bericht = meldung && !wahlen.has(meldung.text) && s.name && treffer(s.name, ziel) && meldung;
+        const wahl = bekannt || abschied || bericht || reihe[0]?.b;
         if (bekannt) erneut.shift();
         if (!wahl) return 'Gespräch: keine offene Antwort sichtbar';
         if (ziffer(wahl)) await taste(page, wahl.taste);

@@ -975,3 +975,55 @@ test('Bei einer Einkaufsfahrt auf der Karte erst den Ortsnamen lesen und kein be
   assert.deepEqual(tasten.slice(-2), ['ArrowDown', '2']);
   assert.deepEqual(handel.bericht.vorBossen, []);
 });
+
+test('Im HUD entscheidet die einzeilige Beschriftung innerhalb der Wegweiser-Box', async () => {
+  const box = { checkVisibility: () => true, innerText: '➤ Ziel · Ort Rest', clientWidth: 128, scrollWidth: 128,
+    getBoundingClientRect: () => ({ top: 0, bottom: 20, left: 0, right: 128 }) };
+  const zeile = { ...box, innerText: '➤ Ziel · Ort…' };
+  const root = { querySelector: () => null, querySelectorAll: sel =>
+    sel === '.hud .goal' ? [box] : sel === '.hud .goal .gmain' ? [zeile] : [] };
+  const document = { querySelector: () => root, querySelectorAll: () => [] };
+  const page = { evaluate: fn => fn({ document, innerWidth: 1280, innerHeight: 720 }) };
+  assert.equal((await liesFenster(page)).ziel, 'Ziel · Ort…');
+});
+
+test('Beim Auftrag für eine andere Person wird keine Anschuldigung vorgezogen', async () => {
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const s = { art: 'dialog', notizen: [], sprecher: 'Inspektorin Marlowe', name: 'Inspektorin Marlowe',
+    text: 'Noch etwas?', knoepfe: ['Wie stehe ich im Revier?', 'Ich weiß, wer der Maulwurf ist.', 'Nichts weiter.']
+      .map((text, i) => ({ text, wahl: true, taste: String(i + 1) })) };
+  await ui.schritt(page, { ...s, ziel: 'Dr. Fenwick · hier' });
+  await ui.schritt(page, { ...s, ziel: 'Inspektorin Marlowe · hier' });
+  assert.deepEqual(tasten, ['3', '2']);
+});
+
+test('„Sprich … noch einmal an“ gilt einmal und nur vor der genannten Person', async () => {
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', notizen: [], knoepfe: [], toasts: [], ort: 'Revier', ziel: '', prompt: 'E Mit Inspektorin Marlowe sprechen' };
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  await ui.schritt(page, { ...welt, art: 'dialog', text: '(Ende von Fall 4. Sprich Marlowe noch einmal an.)',
+    name: 'Inspektorin Marlowe', knoepfe: [{ text: 'Gute Nacht.', wahl: true, taste: '1' }] });
+  await ui.schritt(page, { ...welt, prompt: 'E Mit Holt sprechen' });
+  assert.deepEqual(tasten, ['1']);
+  await ui.schritt(page, welt);
+  await ui.schritt(page, welt);
+  assert.deepEqual(tasten, ['1', 'e']);
+});
+
+test('Zur bekannten Gießerei führt der Rückweg zur Stadtkarte auch bei wechselnder Zwischenmarke', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const stadtkarte = { art: 'travel', prompt: 'Stadtkarte öffnen', name: 'Stadtkarte öffnen', x: 24, y: 90 };
+  const ziel = 'Meister Hugh Brannock · Glockengießerei Br…';
+  const karte = { karte: 'Ashgrove Lane', fuss: { x: 24, y: 90 }, halb: { x: 5, y: 3 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, prompt: stadtkarte.prompt, ziele: [stadtkarte] };
+  await nav.schritt('Martha · Ashgrove Lane', { ...karte, karte: 'Glockengießerei Brannock' });
+  nav.gehe = async () => true;
+  await nav.schritt('Martha · hier', { ...karte, marke: { x: 320, y: 162 } });
+  const mitte = { ...karte, fuss: { x: 632, y: 215 }, ziele: [], prompt: '', blick: { ...karte.blick, links: 392, rechts: 872 } };
+  for (const marke of [{ x: 855, y: 168, rand: true }, { x: 814, y: 162 }]) {
+    assert.match(await nav.schritt(ziel, { ...mitte, marke }), /Rückweg zum Eingang/);
+  }
+  assert.equal(await nav.schritt(ziel, { ...karte, marke: { x: 320, y: 162 } }), 'E – Stadtkarte öffnen');
+  assert.deepEqual(tasten, ['e', 'e']);
+});
