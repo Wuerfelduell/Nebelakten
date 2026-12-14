@@ -1,0 +1,13 @@
+Prüfung NJ gegen origin/main
+
+public/sprites/battle/enemy_k4s_kg_aschmann_nj.png  [neu]  576x576, 31 Farben; Figur 64–76 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_dorn_nj.png  [neu]  576x576, 28 Farben; Figur 67–75 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_hollin_nj.png  [neu]  576x576, 28 Farben; Figur 60–75 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_vell_nj.png  [neu]  576x576, 29 Farben; Figur 61–74 px in 96er-Zelle
+public/sprites/battle/enemy_vg_all_boss_landvermesser_nj.png  [neu]  576x576, 24 Farben; Figur 79–86 px in 96er-Zelle
+public/sprites/battle/enemy_vg_all_boss_schlafkutsche_nj.png  [neu]  576x576, 28 Farben; Figur 70–74 px in 96er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_bleisammler_nj.png  [neu]  576x576, 24 Farben; Figur 74–83 px in 96er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_blinder_zusteller_nj.png  [neu]  576x576, 28 Farben; Figur 87–89 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
