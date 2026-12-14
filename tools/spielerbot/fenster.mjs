@@ -247,7 +247,7 @@ export function istAbschied(text) {
   if (text.includes('?')) return false;
   return /\b(tschüss|auf wiedersehen|gehen|verlassen|muss (?:los|weiter)|mache mich auf den weg|lasse (?:dich|euch|sie) in ruhe|leben sie wohl|verabschieden|schon gut|das war alles|end(?:e|en)|bis (?:bald|später))\b/i.test(text)
     || /^\d*\s*(?:danke|nichts weiter)[.,!]/i.test(text)
-    || /^\d*\s*(?:gott zum gruße|heute nicht|ich sehe mich um|mein beileid|nichts)[.!]?$/iu.test(text);
+    || /^\d*\s*(?:gott zum gruße|heute nicht|bis dann|ich sehe mich um|mein beileid|nichts)[.!]?$/iu.test(text);
 }
 const fallReiter = /\bFall\s+(\d+|[IVXL]+)\b/i;
 const buchZiel = /notizbuch|schluss\s+ziehen|verknüpf|\(J\)/i;

@@ -2177,3 +2177,28 @@ test('Bei „Genauer umsehen“ einen frisch gefundenen Hinweis in der eigenen F
   await ui.schritt(page, welt);
   assert.deepEqual(tasten, ['e', 'j', '6', 'j']);
 });
+
+test('Bei zwei Ständen mit derselben Händlerin nach der zweiten Namensbestätigung weitergehen', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [], schritte = [];
+  const page = { evaluate: async () => null, waitForTimeout: async () => {},
+    keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const nav = { schritt: async (_, __, option) => schritte.push(option.gemerkt.x) };
+  const welt = { karte: 'Nachtmarkt', geld: 529, fuss: { x: 24, y: 106 }, ziele: [
+    { art: 'npc', name: 'Person', x: 72, y: 90 }, { art: 'npc', name: 'Person', x: 56, y: 57 }] };
+  const ziel = 'Den bronzenen Engel stellen · Gießerei';
+  const s = { art: 'dialog', name: 'Nell Rauhfuß', knoepfe: [
+    { wahl: true, taste: '1', text: '1 Waren ansehen.' }, { wahl: true, taste: '4', text: '4 Bis dann.' }] };
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: 'Nachtmarkt' }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  for (const z of welt.ziele) {
+    await handel.schritt(page, { art: 'welt', ziel }, welt, nav, ziel);
+    nav.letzterKontakt = { ...z, karte: welt.karte, name: s.name };
+    await handel.schritt(page, s, null, nav, ziel);
+    if (z.x === 72) await handel.schritt({ ...page, evaluate: async () =>
+      ({ laden: true, oben: true, unten: true, titel: 'Nell', geld: 529, zeilen: [] }) }, { art: 'handel' }, null, nav, ziel);
+  }
+  assert.equal(await handel.schritt(page, { art: 'welt', ziel }, welt, nav, ziel), null);
+  assert.deepEqual(schritte, [72, 56]);
+  assert.deepEqual(tasten, ['i', 'Escape', '1', 'Escape', '4']);
+});

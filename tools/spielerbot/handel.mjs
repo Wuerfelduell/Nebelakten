@@ -254,13 +254,15 @@ export function neuerHandelsSpieler() {
           await taste(page, angebot.taste);
           return 'Waren ansehen bei ' + person.name;
         }
+        // Zwischen zwei Silhouetten kann E dieselbe Händlerin ansprechen.
+        // Wenn ihr Sortiment bekannt ist, gilt auch dieser Anlauf als versucht.
+        if (vorhaben?.laden && vorhaben.laden.karte === ort && (!angebot || geprueft) &&
+          (vorhaben.laden.name === person.name || Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20)) {
+          vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null;
+        }
         if (angebot && geprueft && vorhaben) {
           const ende = s.knoepfe.find(b => b.wahl && !b.gesperrt && istAbschied(b.text));
           if (ende && await waehleKnopf(page, ende)) return 'Nach dem Einkauf verabschieden bei ' + person.name;
-        }
-        if (vorhaben?.laden && vorhaben.laden.karte === ort && !angebot &&
-          (vorhaben.laden.name === person.name || Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20)) {
-          vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null;
         }
       }
       if ((s.art === 'handel' || s.art === 'buch') && (await page.evaluate(auslage))?.laden) {
