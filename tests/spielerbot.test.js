@@ -1225,3 +1225,25 @@ test('„Felix Dunmore stellen“ bezeichnet die sichtbare Person und braucht ke
   assert.equal(nav.letzterKontakt.art, 'npc');
   assert.equal(nav.letzterKontakt.name, 'Felix Dunmore');
 });
+
+test('Bei einer offenen Ermittlung auch den Ort erst mit Belegen melden', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const dialog = { art: 'dialog', name: 'Inspektorin Marlowe', sprecher: 'Inspektorin Marlowe', notizen: [], text: 'Noch etwas?',
+    knoepfe: [{ wahl: true, taste: '1', text: 'Ich weiß, wo die Glocke hängt.' }, { wahl: true, taste: '2', text: 'Nichts weiter.' }] };
+  await ui.schritt(page, { ...dialog, ziel: 'Die Gussform untersuchen · Glockengießer…' });
+  await ui.schritt(page, { ...dialog, ziel: 'Inspektorin Marlowe · hier' });
+  assert.deepEqual(tasten, ['2', '1']);
+});
+
+test('Beim Hinweis auf das Uhrwerk erkennt der Bot den Bezug zur Uhr in der Antwort', async () => {
+  for (const seed of [1, 2, 4101]) {
+    const tasten = [], ui = neuerFensterSpieler(seed, { bis: 'kapitel3_done' });
+    const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+    await ui.schritt(page, { art: 'dialog', name: '', sprecher: 'Regal mit Phiolen', notizen: [], ziel: '',
+      text: 'Auf einem Regal stehen Dutzende Phiolen. Hinter dir tickt das Uhrwerk. Gleich ist es 3:33.',
+      knoepfe: [{ wahl: true, taste: '1', text: 'Die Phiolen zerschlagen.' },
+        { wahl: true, taste: '2', text: 'Die Phiolen im Takt der Uhr öffnen, eine nach der anderen.' }] });
+    assert.deepEqual(tasten, ['2']);
+  }
+});

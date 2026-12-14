@@ -206,6 +206,13 @@ function treffer(text, ziel) {
   const woerterImZiel = woerter(ziel);
   return woerter(text).filter((w) => woerterImZiel.includes(w)).length;
 }
+// Auch das erste Hauptwort einer Zusammensetzung kann auf eine
+// Antwort hindeuten („Uhr“ und „Uhrwerk“). Exakte Wörter wiegen mehr.
+function wortanfang(antwort, text) {
+  const nomen = text.match(/\b\p{Lu}\p{Ll}{4,}/gu) ?? [];
+  return (antwort.match(/\b\p{Lu}\p{Ll}{2,}/gu) ?? []).some(w =>
+    !wegwoerter.has(w.toLowerCase()) && nomen.some(n => n.startsWith(w) && n.length >= w.length + 3));
+}
 // Aussage und Fallthema liefern die Wörter. Statusabzeichen, Quellenzahlen
 // und Querverweise unter demselben Knopf sind keine inhaltliche Gemeinsamkeit.
 function paarWert(a, b, thema) {
@@ -474,7 +481,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         if (erneutAnsprechen && s.name?.includes(erneutAnsprechen)) nochEinmal = s.name;
         // Die Anschuldigung wird schon beim Erteilen des Auftrags angeboten.
         // Zuerst dem Hinweis folgen, erst bei der Rückkehr Bericht erstatten.
-        const meldung = auswahl.find(b => /\bich (?:weiß|weiss),? wer\b/iu.test(b.text));
+        const meldung = auswahl.find(b => /\bich (?:weiß|weiss),? (?:wer|was|wo|wohin|woher|wie|warum)\b/iu.test(b.text));
         const andererAuftrag = meldung && ziel && s.name && !treffer(s.name, ziel);
         const fragen = auswahl.filter(b => {
           if (auswahl.length === 1) return true;
@@ -492,7 +499,8 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           .slice(-10).flatMap(woerter).filter(w => w.length >= 4));
         const reihe = fragen.map((b) => ({
           b, oft: wahlen.get(b.text) ?? 0,
-          passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || ''), ende: istAbschied(b.text),
+          passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || '') + (wortanfang(b.text, s.text || '') ? 0.5 : 0),
+          ende: istAbschied(b.text),
           belegt: new Set(woerter(b.text).filter(w => belege.has(w))).size,
           los: zufall(),
         })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) ||
