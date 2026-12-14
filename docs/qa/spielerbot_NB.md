@@ -43,17 +43,20 @@ Zur Einordnung die ersten Gegenproben am selben Gegner. Der Seed legt die Streuu
 
 ## Kampf-Wand bei Constable Rook
 
-Im Lagerhaus 7 am Kanalhafen stand der Wegweiser auf „Miriam Vey · hier“. Nach dem Sieg über den Chorfanatiker (571) verlor der Bot gegen Rook. Price sagte „Rook ist noch drin. Wir müssen zurück.“ Beide Rückwege gelangen. Die letzten 20 Aktionen in n2-08 zeigen die Rückkehr zu Rook (609–611), „Mit Constable Rook sprechen“ (612), den Dialog (613–615) und den dritten Kampf mit Doppelschlag, Angriffen im Takt und Ausweichversuchen. Das Bild belegt die Ohnmacht und den Verlust von 18 Nerven.
+Im Lagerhaus 7 am Kanalhafen stand der Wegweiser auf „Miriam Vey · hier“. Nach dem Sieg über den Chorfanatiker (571) verlor der Bot gegen Rook. Price sagte „Rook ist noch drin. Wir müssen zurück.“ Beide Rückwege gelangen. Die letzten 20 Aktionen in n2-08 zeigen die Rückkehr zu Rook (609–611), „Mit Constable Rook sprechen“ (612), den Dialog (613–615) und den dritten Kampf mit Doppelschlag, Angriffen im Takt und Ausweichversuchen. Die Tafeln in 581 und 599 melden jeweils „−15 Nerven“. Das Bild belegt die dritte Ohnmacht.
 
 | Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch bei Rook | Bild |
 | --- | --- | --- | --- | --- | --- |
 | n2-08 · normal 2 | 580, 598, 616 | 6/11, 4/7, 0/4 | 10/22 (45,5 %) | 1 Verband, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/constable-rook-n2-08.png) |
+| n1-08 · normal 1 | 568, 585, 601 | 6/12, 9/12, 5/7 | 20/31 (64,5 %) | 0 Verbände, 1 Heiltrank | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/constable-rook-n1-08.png) |
 
-Der Lauf dauerte 14:30 Minuten. Es gab keine Einkäufe. Zuvor verbrauchte der Bot je einen Verband bei Holt und beim Aschewächter sowie einen Heiltrank beim Wachsmann. Im früheren Lauf n2-07 mit demselben Profil und Seed gewann der Bot mit 12/15 abgewehrten Angriffen im ersten Versuch (603).
+Der Lauf n2-08 dauerte 14:30 Minuten. Es gab keine Einkäufe. Zuvor verbrauchte der Bot je einen Verband bei Holt und beim Aschewächter sowie einen Heiltrank beim Wachsmann. Im früheren Lauf n2-07 mit demselben Profil und Seed gewann der Bot mit 12/15 abgewehrten Angriffen im ersten Versuch (603).
+
+Nach #336 endete n1-08 mit dem anderen Seed ebenfalls bei Rook. Nach dem Sieg über den Chorfanatiker (557, 12/15 abgewehrt) trank der Bot im ersten Versuch Fenwicks Tonikum (568). Alle drei Verbände waren bei Holt und beim Aschewächter verbraucht worden. Das Lagerhaus war über den Hafen erneut erreichbar (576 und 593), Rook erneut ansprechbar (581 und 597). Die letzten 20 Aktionen zeigen Doppelschlag, Angriffe im Takt und Ausweichen bis zur dritten Ohnmacht. Das Abschlussbild zeigt „Rook ist noch drin. Wir müssen zurück.“ Der Lauf dauerte 13:41 Minuten und verzeichnete keine Browserfehler.
 
 ## Kampf-Wand bei Felix Dunmore
 
-Im Uhrturm am Nordtor erschien „Felix Dunmore stellen“. Nach zwei Ohnmachten fand der Bot die Treppe und dieselbe Figur wieder. Die letzten 20 Aktionen in n1-07 beginnen mit dem Weg vom Fuß der Treppe zu Felix (941–944) und „E – Felix Dunmore stellen“ (945). Auf Doppelschlag, Angriff im Takt und Ausweichversuche folgt die dritte Ohnmacht. Das Bild zeigt „Du wachst am Fuß der Treppe auf. Oben singt es noch.“ sowie den Verlust von 18 Nerven.
+Im Uhrturm am Nordtor erschien „Felix Dunmore stellen“. Nach zwei Ohnmachten fand der Bot die Treppe und dieselbe Figur wieder. Die letzten 20 Aktionen in n1-07 beginnen mit dem Weg vom Fuß der Treppe zu Felix (941–944) und „E – Felix Dunmore stellen“ (945). Auf Doppelschlag, Angriff im Takt und Ausweichversuche folgt die dritte Ohnmacht. Das Bild zeigt „Du wachst am Fuß der Treppe auf. Oben singt es noch.“. Die Meldung „−15 Nerven“ stand auch in 930 und 938 im sichtbaren Text.
 
 | Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch bei Felix | Bild |
 | --- | --- | --- | --- | --- | --- |
