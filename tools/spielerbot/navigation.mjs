@@ -185,6 +185,14 @@ function kennung(z) {
   return z.art === 'npc' && z.name !== 'Person' ? z.name : [z.art, kachel(z.x), kachel(z.y)].join('/');
 }
 
+// Ein früherer Ankunftsort kann hinter einem Fluss liegen. Nur wenn
+// tatsächlich gegangene Abschnitte lückenlos bis zum Ziel reichen,
+// können wir einen abweichenden Zwischenpfeil durch diesen Weg ersetzen.
+function bekannterWeg(g, fuss, ziel, sperren) {
+  const spur = { ...g, anzahl: Infinity, frei: (_, p) => g.wege.get(g.index(p)) === 'frei' };
+  return wegfinden(spur, fuss, g.punkt(g.index(ziel)), 0, sperren);
+}
+
 // Am Bildrand weitergehen, wenn dort noch nie betrachtete Kacheln anschließen.
 // So findet der Bot auch Figuren außerhalb seines ersten Kameraausschnitts.
 function erkundungsziele(s, g, gesehen) {
@@ -351,8 +359,9 @@ export class Navigation {
     const bekannteFahrt = fernziel && !imZielbezirk && eingang.art === 'travel' &&
       [...this.eingaenge].some(([ort, tor]) => tor.art === 'travel' && ort !== s.karte &&
         ortsangaben.some(o => ortPasst(o, normalisiere(ort))));
-    const ziele = zielpunkte({ ...s, ziele: bekannt, marke: bekannteFahrt ? null : s.marke }, fernziel);
-    const rueckweg = fernziel && !imZielbezirk && (!s.marke || bekannteFahrt) && !reise;
+    const heimweg = bekannteFahrt && !reise ? bekannterWeg(g, s.fuss, eingang, this.sperren) : null;
+    const ziele = zielpunkte({ ...s, ziele: bekannt, marke: heimweg ? null : s.marke }, fernziel);
+    const rueckweg = fernziel && !imZielbezirk && (!s.marke || heimweg) && !reise;
     if (rueckweg) {
       // Reicht die Kamera nicht bis zum Eingang, in seine Richtung gehen.
       // Am Bildrand bis zum eingeblendeten E-Hinweis weiterlaufen.
@@ -442,7 +451,8 @@ export class Navigation {
     }
     const richtung = ['richtung', 'erkunden'].includes(ziel.art);
     const radius = ziel.art === 'erkunden' ? 1 : ziel.art === 'rueckweg' || ziel.art === 'marke' && fokus && !passenderFokus ? 8 : richtung ? 16 : 17;
-    const weg = wegfinden(g, s.fuss, ziel, radius, this.sperren)
+    const weg = (ziel.art === 'rueckweg' ? heimweg : null)
+      ?? wegfinden(g, s.fuss, ziel, radius, this.sperren)
       ?? wegfinden(g, s.fuss, ziel, ziel.art === 'richtung' ? 64 : 21.9, this.sperren);
     if (!weg) return this.hindernis(s, ziel, null, g, 'Kein freier Kachelweg');
     let naechster = weg.length > 1 ? weg[1] : weg[0];

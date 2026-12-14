@@ -1021,9 +1021,29 @@ test('Zur bekannten Gießerei führt der Rückweg zur Stadtkarte auch bei wechse
   nav.gehe = async () => true;
   await nav.schritt('Martha · hier', { ...karte, marke: { x: 320, y: 162 } });
   const mitte = { ...karte, fuss: { x: 632, y: 215 }, ziele: [], prompt: '', blick: { ...karte.blick, links: 392, rechts: 872 } };
+  // Auf dem Hinweg einmal über die westliche Brücke gelaufen.
+  for (const [x, y] of [[104, 90], [184, 90], [264, 90], [312, 90], [312, 152], [312, 215], [392, 215], [472, 215], [552, 215]]) {
+    await nav.schritt('Martha · hier', { ...mitte, fuss: { x, y }, blick: { ...karte.blick, rechts: 872 }, marke: { x: 648, y: 185 } });
+  }
   for (const marke of [{ x: 855, y: 168, rand: true }, { x: 814, y: 162 }]) {
     assert.match(await nav.schritt(ziel, { ...mitte, marke }), /Rückweg zum Eingang/);
   }
   assert.equal(await nav.schritt(ziel, { ...karte, marke: { x: 320, y: 162 } }), 'E – Stadtkarte öffnen');
   assert.deepEqual(tasten, ['e', 'e']);
+});
+
+test('Ein bekannter Zugang auf der anderen Seite des Flusses ist nur über den gegangenen Steg erreichbar', async () => {
+  const nav = new Navigation({});
+  const karte = { karte: 'Gasse', halb: { x: 5, y: 3 }, ziele: [],
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, marke: { x: 320, y: 165 } };
+  const stadtkarte = { art: 'travel', prompt: 'Stadtkarte öffnen', name: 'Stadtkarte öffnen', x: 24, y: 88 };
+  nav.eingaenge.set('Revier', stadtkarte);
+  const schritte = [];
+  nav.gehe = async (_, punkt) => { schritte.push(punkt); return true; };
+  await nav.schritt('Price · hier', { ...karte, fuss: stadtkarte, ziele: [stadtkarte] });
+  for (const [x, y] of [[104, 88], [184, 88], [264, 88], [312, 88], [312, 152], [312, 216], [232, 216], [152, 216]]) {
+    await nav.schritt('Price · hier', { ...karte, fuss: { x, y } });
+  }
+  await nav.schritt('Marlowe · Revier', { ...karte, fuss: { x: 88, y: 216 } });
+  assert.deepEqual(schritte.at(-1), { x: 168, y: 216 });
 });
