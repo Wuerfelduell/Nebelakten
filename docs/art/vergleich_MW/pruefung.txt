@@ -1,6 +1,6 @@
 Prüfung MW gegen origin/main
 
-docs/art/mw_kampfblaetter.png  [neu]  2262x2562, 1855 Farben
+docs/art/mw_kampfblaetter.png  [neu]  2280x2240, 1733 Farben
 public/sprites/battle/enemy_k3k_staubschmuggler__k3k_staubschmuggler_elite_mw.png  [neu]  288x288, 24 Farben; Figur 32–36 px in 48er-Zelle
 public/sprites/battle/enemy_rv_eisen_mw.png  [neu]  288x288, 24 Farben; Figur 39–43 px in 48er-Zelle
 public/sprites/battle/enemy_rv_faden_mw.png  [neu]  288x288, 24 Farben; Figur 38–41 px in 48er-Zelle
