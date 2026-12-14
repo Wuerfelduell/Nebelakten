@@ -2093,3 +2093,40 @@ test('Beim bloßen Umschauen einmal den sichtbaren Hauptauftrag lesen, ein Q-Zie
   assert.equal(ui.nebenziel(), null);
   assert.deepEqual(tasten, ['j', 'j']);
 });
+
+test('Vor einer erneuten Einkaufsfahrt die tatsächlich gelesenen Waren berücksichtigen', async () => {
+  for (const ware of ['Silberstaub', 'Heiltrank']) {
+    const handel = neuerHandelsSpieler(), wege = [];
+    const kontakt = { karte: 'Nachtmarkt', art: 'npc', name: 'Nell', x: 56, y: 57 };
+    const nav = { letzterKontakt: kontakt, schritt: async name => wege.push(name) };
+    const laden = { laden: true, oben: true, unten: true, titel: 'Kräuter und Zutaten', geld: 529,
+      zeilen: [{ name: ware, bestand: 0, aktiv: true, preis: 3 }] };
+    const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+    await handel.schritt(page, { art: 'welt' }, { karte: kontakt.karte, ziele: [kontakt] }, nav, '');
+    await handel.schritt(page, { art: 'dialog', name: 'Nell', knoepfe: [{ wahl: true, text: '1 Waren ansehen.', taste: '1' }] }, null, nav, '');
+    await handel.schritt({ ...page, evaluate: async () => laden }, { art: 'handel' }, null, nav, '');
+    const welt = { karte: 'Revier', geld: 529, ziele: [{ name: 'Stadtkarte öffnen', art: 'travel', x: 232, y: 216 }] };
+    const ziel = 'Lucan Mews stellen · Spiegelkabinett';
+    await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+    await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+    await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+    assert.deepEqual(wege, ware === 'Heiltrank' ? ['Stadtkarte öffnen'] : []);
+  }
+});
+
+test('Für eine bekannte Apothekerin den kürzeren Namen des Marktstopps auf der Stadtkarte verwenden', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [];
+  const page = { evaluate: async () => null, waitForTimeout: async () => {},
+    keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const nav = { schritt: async () => {} }, ziel = 'Gegner stellen · Turm';
+  const markt = { karte: 'Nachtmarkt unter der Krähenbrücke', ziele: [{ art: 'npc', name: 'Apothekerin', x: 56, y: 57 }] };
+  const revier = { karte: 'Revier', geld: 529, ziele: [{ name: 'Stadtkarte öffnen', art: 'travel', x: 232, y: 216 }] };
+  await handel.schritt(page, { art: 'welt' }, markt, nav, '');
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  await handel.schritt(page, { art: 'karte', knoepfe: [
+    { text: 'Altmarkt', taste: '4', reiseziel: true }, { text: 'Nachtmarkt', taste: '9', reiseziel: true }] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'karte', titel: 'Nachtmarkt', knoepfe: [{ modus: true, taste: '1' }] }, null, nav, ziel);
+  assert.deepEqual(tasten.slice(-2), ['9','1']);
+});

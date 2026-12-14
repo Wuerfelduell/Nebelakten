@@ -181,10 +181,15 @@ export function neuerHandelsSpieler() {
   }
   const ladenKey = p => p.name === 'Person' ? platz(p) : p.karte + '/' + p.name;
   function merkeLaden(p) {
-    if (p?.karte && p.name) laeden.set(ladenKey(p), { ...p, belegt: !!(p.belegt || laeden.get(ladenKey(p))?.belegt) });
+    if (!p?.karte || !p.name) return;
+    const key = ladenKey(p);
+    laeden.set(key, { ...laeden.get(key), ...p });
   }
   function anbieter() {
-    return [...laeden.values()].filter(p => !vorhaben.versucht.has(ladenKey(p)) && (p.belegt || !befragt.has(platz(p))))
+    // Einen unbekannten Laden ansehen. Für die nächste Fahrt zählt,
+    // welche der fehlenden Vorräte wir dort schon einmal gesehen haben.
+    return [...laeden.values()].filter(p => !vorhaben.versucht.has(ladenKey(p)) && (p.belegt || !befragt.has(platz(p)))
+        && (!p.vorraete || p.vorraete.some(art => (vorhaben.bestand[art] ?? 0) < 10)))
       .sort((a, b) => Number(b.karte === ort) - Number(a.karte === ort) || Number(!!b.belegt) - Number(!!a.belegt))[0];
   }
   function beende(grund) {
@@ -261,7 +266,10 @@ export function neuerHandelsSpieler() {
       if ((s.art === 'handel' || s.art === 'buch') && (await page.evaluate(auslage))?.laden) {
         const kauf = await einkaufen(page, bericht, vorhaben);
         ausruesten ||= kauf.waffe ?? '';
-        if (person?.karte === ort) { merkeLaden({ ...person, belegt: true }); bedient.add(ladenKey(person)); }
+        if (person?.karte === ort && kauf.stand) {
+          merkeLaden({ ...person, belegt: true, vorraete: Object.keys(kauf.stand) });
+          bedient.add(ladenKey(person));
+        }
         if (vorhaben) {
           if (vorhaben.laden) vorhaben.versucht.add(ladenKey(vorhaben.laden));
           if (person) vorhaben.versucht.add(ladenKey(person));
@@ -385,7 +393,11 @@ export function neuerHandelsSpieler() {
       }
       const nach = vorhaben.rueckweg ? vorhaben.zurueck : vorhaben.laden.karte;
       if (s.art === 'karte') {
-        const fahrt = await stadtkarte.schritt(page, s, ziel, ortsname(nach), ort);
+        // Für einen wiedergefundenen Laden kennen wir den langen Ortsnamen.
+        // Auf dem Plan und der Fahrtbestätigung steht der Name des Halts.
+        const halte = [...maerkte].filter(karte => amMarkt({ karte, markt: true }, nach));
+        const halt = halte.length === 1 ? halte[0] : nach;
+        const fahrt = await stadtkarte.schritt(page, s, ziel, ortsname(halt), ort);
         if (fahrt) return fahrt;
         beende('Gewünschter Ort auf der geöffneten Stadtkarte nicht anwählbar: ' + nach);
         await taste(page, 'Escape');
