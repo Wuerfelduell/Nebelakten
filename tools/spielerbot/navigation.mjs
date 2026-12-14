@@ -55,7 +55,9 @@ function beobachteWelt(verdeckt, { document, window } = globalThis) {
 function ordneHinweisZu(s) {
   const { prompt, fuss, marke } = s;
   if (!prompt) return;
-  const name = prompt.match(/^Mit (.+?) sprechen/i)?.[1];
+  const person = s.ziele.some(z => z.art === 'npc' && abstand(z, fuss) < 34);
+  const name = prompt.match(/^Mit (.+?) sprechen/i)?.[1] ||
+    (person && prompt.match(/^(?!.*\bFragen?\b)(.+?) (?:stellen|herausfordern)$/iu)?.[1]);
   const art = name ? 'npc' : /Stadtkarte/i.test(prompt) ? 'travel' : durchgang({ prompt }) ? 'door' : 'objekt';
   // Ein hängender Mantel ist so hoch wie eine Figur. Der E-Text
   // korrigiert die erste Einschätzung anhand der Silhouette.

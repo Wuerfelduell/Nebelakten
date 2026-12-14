@@ -1213,3 +1213,15 @@ test('Nur eine erstmals geänderte Fallnotiz im sichtbaren Reisejournal ist neu'
   assert.equal(journal(a), null);
   assert.equal(journal(b), null);
 });
+
+test('„Felix Dunmore stellen“ bezeichnet die sichtbare Person und braucht keine Geistsicht', async () => {
+  const tasten = [], prompt = 'Felix Dunmore stellen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} }, evaluate: async () => ({
+    karte: 'Uhrturm am Nordtor', blick: { links: -80, rechts: 400, oben: 0, unten: 270 },
+    fuss: { x: 184, y: 74 }, halb: { x: 5, y: 3 }, prompt,
+    ziele: [{ name: 'Person', art: 'npc', x: 200, y: 73 }] }) });
+  assert.equal(await nav.schritt('Zum Uhrturm. · hier', null, { wegweiser: false }), 'E – ' + prompt);
+  assert.deepEqual(tasten, ['e']);
+  assert.equal(nav.letzterKontakt.art, 'npc');
+  assert.equal(nav.letzterKontakt.name, 'Felix Dunmore');
+});
