@@ -67,31 +67,35 @@ In g1-18 erreichte der Bot die Resonanzkammer unter der Gießerei (1295) und bes
 
 Der Lauf dauerte 27:19 Minuten. In g1-13 mit demselben Profil und Seed gelang beim dritten Versuch der Sieg (1343, 11/12 abgewehrt).
 
-## Widersprüchliche Wegweisung in Fall 4
+## Wegweisung vor und nach #330
+
+Die folgenden vier Beobachtungen stammen aus der früheren Spielfassung. In den Gegenproben mit #330 war der jeweils fehlende Wegweiser oder Hinweis sichtbar.
+
+### Fall 4 im Revier und im Uhrturm
 
 Im Polizeirevier Kettlegate berichtete der Bot Marlowe in n1-06 von Felix Dunmore und dem alten Gaskanal (899). Im Gesprächsprotokoll in `bericht.json` steht in Schritt 900 „Price sperrt das Theater ab. Du gehst durch den Turm hinauf.“ Die einzige Antwort lautete „Zum Uhrturm.“ Der Wegweiser blieb danach bis Schritt 986 auf „Inspektorin Marlowe · hier“. Die Markierung über ihrem Kopf blieb sichtbar. Das [Bild im Revier](../../tools/spielerbot/messungen/nb/marlowe-n1-06.png) zeigt den Stand beim Abbruch.
 
 Der zweite Beleg kommt aus n2-07. „Zum Uhrturm“ (922) bestätigte den Weg. Nach der Fahrt zum Nordtor stand im sichtbaren Reisejournal „Fall 4: Die gestohlenen Stimmen: Stell den Täter im Uhrturm“ (941). Der Bot betrat den Turm (951). Das [Bild bei Hettie im Turm](../../tools/spielerbot/messungen/nb/uhrturm-n2-07.png) zeigt oben links „Inspektorin Marlowe · Polizeirevier Kettle…“. Die Markierung hatte zuvor auf den Ausgang gezeigt.
 
-Gespräch und Reisejournal geben ein Ziel an. Seb könnte nach Annahme des Berichts den Weg zum Turm auch im HUD anzeigen lassen. Das Spiel blieb unverändert.
+In g1-21 führte nach der Meldung im Revier (924) auch der Wegweiser zum Uhrturm. Der Bot erreichte Felix (953) und gewann (955).
 
-## Widersprüchliche Wegweisung in Fall 5
+### Fall 5 im Revier und in der Gießerei
 
 Im Polizeirevier Kettlegate meldete der Bot in g1-11, dass die Glocke bei Neumond unter der Gießerei schlägt (1258). Marlowe forderte ihn auf, in die Kammer hinunterzugehen. Einzige Antwort in Schritt 1259 war „Zur Gießerei.“ In Schritt 1268 nannte Marlowe als Nächstes „Stell Miriam Vey in der Resonanzkammer“ und sagte dazu „Dafür bist du bei mir richtig.“ Das [Bild bei Miss Pimm in Schritt 1310](../../tools/spielerbot/messungen/nb/marlowe-fall5-g1-11.png) zeigt oben links noch „Inspektorin Marlowe · hier“.
 
-Der richtige Bezirk steht im Gespräch. Bereits in Schritt 973 war „Glockengießerei Brannock“ auf der Fahrtbestätigung zu sehen. In g1-12 stand nach „Zur Gießerei.“ (1262) im Reisejournal (1274) „Stell Miriam Vey in der Resonanzkammer“. Der Bot fand den Eingang und betrat die Kammer (1307). Das [Bild vor der Treppe](../../tools/spielerbot/messungen/nb/giesserei-g1-12.png) zeigt zugleich den Hinweis zum Hinabsteigen und den Wegweiser zu Marlowe im Revier. Seb könnte nach der Meldung das nächste Ziel in der Gießerei und den Rat der Inspektorin aufeinander abstimmen.
+Der richtige Bezirk steht im Gespräch. Bereits in Schritt 973 war „Glockengießerei Brannock“ auf der Fahrtbestätigung zu sehen. In g1-12 stand nach „Zur Gießerei.“ (1262) im Reisejournal (1274) „Stell Miriam Vey in der Resonanzkammer“. Der Bot fand den Eingang und betrat die Kammer (1307). Das [Bild vor der Treppe](../../tools/spielerbot/messungen/nb/giesserei-g1-12.png) zeigt zugleich den Hinweis zum Hinabsteigen und den Wegweiser zu Marlowe im Revier. In g1-21 nannte der Wegweiser nach der Meldung den Engel in der Resonanzkammer (1277) und nach dem Sieg Miriam Vey (1326).
 
-## Gekürzter Wegweiser in Fall 6
+### Fall 6 im Ballsaal
 
 Im Ballsaal der Villa Ashcombe war nach der Gästeliste in g1-14 nur „Die Gäste unter dem Kronleuchter betrac…“ lesbar. Das [Bild in Schritt 1695](../../tools/spielerbot/messungen/nb/ballsaal-g1-14.png) zeigt die Lupe links von der Figur. Es fehlt eine sichtbare Zuordnung der Geistsicht zu dieser Lupe. Oben rechts ist Q allgemein als Geistsicht beschriftet. Der Bot lief bei allen 20 letzten Aktionen quer über die Stelle.
 
-In g1-15 stand die Figur in Schritt 1620 und 1621 an derselben Stelle (218, 136). Vor Q gab es keinen E-Hinweis. Danach erschien „Die Gäste unter dem Kronleuchter betrachten“. Auf E folgten „Leere unter dem Kronleuchter“ (1622), „Owen Pike · hier“ und die Bestätigung, dass die Menschen auf den Fotoplatten ihren Schatten verloren haben. Der Bot schaltete die Geistsicht wieder aus (1623). Seb könnte bei einer solchen Aufgabe die benötigte Taste vor dem langen Zieltext anzeigen lassen.
+In g1-15 stand die Figur in Schritt 1620 und 1621 an derselben Stelle (218, 136). Vor Q gab es keinen E-Hinweis. Danach erschien „Die Gäste unter dem Kronleuchter betrachten“. Auf E folgten „Leere unter dem Kronleuchter“ (1622), „Owen Pike · hier“ und die Bestätigung, dass die Menschen auf den Fotoplatten ihren Schatten verloren haben. Der Bot schaltete die Geistsicht wieder aus (1623). In g1-21 stand „Geistsicht (Q)“ vor dem langen Zieltext (1630). Auch die örtliche Q-Hilfe am Kronleuchter war zu lesen (1642).
 
-## Widersprüchliche Wegweisung in Fall 6
+### Fall 6 im Revier und im Spiegelkabinett
 
 Im Revier nannte der Bot Lucan Mews und das Silber aus dem Spiegelkabinett am Nordtor (g1-15, 1654). Marlowe antwortete „Price lässt die Wahrsagerin in Ruhe. Du gehst ins Kabinett. Er wird dort sein, wo die Spiegel sind.“ Die einzige Antwort lautete „Zum Nordtor.“ (1655). Nach der Meldung blieb „Inspektorin Marlowe · hier“ stehen. Das [Bild bei Abbruch im Revier](../../tools/spielerbot/messungen/nb/marlowe-fall6-g1-15.png) zeigt die Lupe über Marlowe. Am Revierausgang stand in diesem Moment „Anweisung für Helfende“.
 
-Im Gespräch ist das Ziel eindeutig. Auf dem Stadtplan stand an Position 5 zweimal „Nordtor-Viertel“ (1672 und 1692). Der Bot überlas beides. Seb könnte auch in diesem Fall nach der Meldung die Markierung im Revier durch diejenige zum neuen Ziel ersetzen.
+Im Gespräch ist das Ziel eindeutig. Auf dem Stadtplan stand an Position 5 zweimal „Nordtor-Viertel“ (1672 und 1692). Der Bot überlas beides. In g1-23 zeigte der Wegweiser nach dem Bericht über Lucan das Kabinett am Nordtor (1602). Der Bot stieg in die richtige Kutsche (1613).
 
 Die Gegenprobe g1-16 zeigt, dass auch das Reisejournal anders als in den Fällen 4 und 5 keinen neuen Hauptauftrag nannte. Vor der Meldung (1599) und auf der Fahrt nach „Zum Nordtor.“ (1627) stand dort jeweils „Optional: Wie bekommen die Gäste ihre Schatten zurück?“. Der Bot nahm die Kutsche (1625–1626) und erreichte das Spiegelkabinett (1646). Im [Bild im Kabinett](../../tools/spielerbot/messungen/nb/spiegelkabinett-g1-16.png) lautet die Anzeige weiterhin „Inspektorin Marlowe · Polizeirevier Kettle…“. Die Lupe zeigt auf den Ausgang. Hinter den Spiegeln oben in der Mitte ist eine neue Figur zu sehen.
 
