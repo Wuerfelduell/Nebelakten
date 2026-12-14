@@ -1695,3 +1695,20 @@ test('Beim zweizeiligen Wegweiser wird eine verdeckte dritte Zeile nicht gelesen
     getComputedStyle: () => ({ overflowY: 'hidden', textOverflow: 'clip', fontSize: '8px', paddingRight: '0px' }) }) };
   assert.equal((await liesFenster(page)).ziel, ausschnitt + '…');
 });
+
+test('Auch zur übernächsten sichtbaren Notiz genügen zwei Pfeiltasten und die Fokusprüfung', async () => {
+  const { waehleKnopf } = await import('../tools/spielerbot/fenster.mjs');
+  const zeilen = ['Die Laterne.', 'Das Lied.', 'Eine ruhige Nacht.', 'Das Siegel an der Brücke.', 'Eine Frau namens Vey.'];
+  const tasten = [];
+  let fokus = 1;
+  const bild = () => ({ art: 'buch', knoepfe: zeilen.map((aussage, i) => ({ aussage, fakt: true, fokus: i === fokus })) });
+  const page = { evaluate: async () => bild(), waitForTimeout: async () => {}, keyboard: {
+    up: async () => {}, down: async k => {
+      tasten.push(k);
+      if (k === 'ArrowDown') fokus++;
+      if (k === 'ArrowUp') fokus = (fokus + zeilen.length - 1) % zeilen.length;
+    } } };
+  assert.equal(await waehleKnopf(page, bild().knoepfe[3]), true);
+  assert.deepEqual(tasten, ['ArrowDown', 'ArrowDown', 'Enter']);
+  assert.equal(fokus, 3);
+});
