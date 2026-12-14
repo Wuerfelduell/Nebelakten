@@ -444,6 +444,9 @@ export class Navigation {
       // Am Kartenrand überdeckt der Richtungspfeil oft das Reisesymbol.
       // Der eingeblendete E-Hinweis bestätigt, dass der Ausgang schon erreichbar ist.
       const stadtkarte = /stadtkarte/i.test(z.prompt) || z.art === 'travel';
+      // Nach einem weiteren Fall kann dieselbe Rückfahrt zum
+      // Auftraggeber nötig sein. Beide Halte sind schon bekannt.
+      if (bekannteFahrt && stadtkarte && z.prompt && !s.marke) return 1200;
       // Ein Pfeil unmittelbar am Haltepunkt bestätigt den Kartenwechsel,
       // auch beim zweiten Auftrag am selben Ort oder bei gekürzter Anzeige.
       const abgeschnitten = teile.length === 1 && wegweiser.endsWith('…');

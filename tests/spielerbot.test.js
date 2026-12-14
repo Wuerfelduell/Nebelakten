@@ -1650,3 +1650,20 @@ test('Bei mehreren sichtbaren Spiegelreihen die Öffnungen nutzen und der neuen 
   }
   assert.ok(Math.hypot(raum.fuss.x - 200, raum.fuss.y - 50) <= 20);
 });
+
+test('Bei einer späteren Rückfahrt ohne Wegweiser wieder die Stadtkarte öffnen, auch am selben Haltepunkt', async () => {
+  const tasten = [], prompt = 'Stadtkarte öffnen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  const bild = { fuss: { x: 24, y: 123 }, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    halb: { x: 5, y: 3 }, prompt, ziele: [
+      { x: 24, y: 123, art: 'travel', name: prompt, prompt }, { x: 136, y: 72, art: 'objekt', name: 'Untersuchen' }] };
+  const welt = { ...bild, karte: 'Nordtor-Viertel' };
+  const ziel = 'Inspektorin Marlowe · Polizeirevier Kettlegate';
+  await nav.schritt('Zum Nordtor · Nordtor-Viertel', { ...bild, karte: 'Polizeirevier Kettlegate' });
+  for (let besuch = 0; besuch < 2; besuch++) {
+    await nav.schritt('Einen anderen Ort aufsuchen · hier', { ...welt, ziele: [], prompt: '', marke: { x: 160, y: 140 } });
+    assert.equal(await nav.schritt(ziel, welt, { wegweiser: false }), 'E – Stadtkarte öffnen');
+  }
+  assert.deepEqual(tasten, ['e', 'e', 'e']);
+});
