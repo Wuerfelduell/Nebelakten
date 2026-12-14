@@ -1,3 +1,5 @@
+import { pruefeBild } from './durchlass.mjs';
+
 const KACHEL = 16;
 const kachel = n => Math.floor(n / KACHEL);
 const mitte = n => n * KACHEL + KACHEL / 2;
@@ -144,9 +146,13 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
       // Auf dem Rückweg bekannte Gänge vorziehen. Ältere Kollisionen
       // bleiben ein Umweggrund, aber ein Durchgang kann wieder frei sein.
       const erfahrung = g.wege.get(nach);
+      // Sichtbare Wandstücke nur als Umweg werten. Eine tatsächliche
+      // Überquerung hat immer Vorrang vor der Vermutung aus dem Bild.
+      const durchlass = g.durchlaesse?.get(kachel(dort.x));
+      const wand = durchlass !== undefined && durchlass !== kachel(dort.y) && erfahrung !== 'frei';
       const umweg = (verlauf.has(nach) && erfahrung !== 'frei') || g.belegt.has(nach) || erfahrung === 'blockiert';
       const neu = kosten.get(i) + (erfahrung === 'frei' ? 1 : unbekannt)
-        + (wechsel ? 0.25 : 0) + (umweg ? 3 * unbekannt : 0);
+        + (wechsel ? 0.25 : 0) + (umweg ? 3 * unbekannt : 0) + (wand ? 12 * unbekannt : 0);
       if (neu >= (kosten.get(nach) ?? Infinity)) continue;
       kosten.set(nach, neu);
       rang.set(nach, neu + schaetzung(nach));
@@ -245,6 +251,7 @@ export class Navigation {
     this.erkannt = new Map();
     this.personen = new Map();
     this.wege = new Map();
+    this.durchlaesse = new Map();
     this.eingaenge = new Map();
   }
 
@@ -324,6 +331,13 @@ export class Navigation {
       this.spuren = [];
     }
     const g = raster(s);
+    if (this.sperren.size && s.blick.links < 0 && s.blick.oben < 0 &&
+        !this.durchlaesse.has(s.karte) && this.page.screenshot) {
+      const luecken = await pruefeBild(this.page, s.blick, KACHEL);
+      this.durchlaesse.set(s.karte, new Map(luecken.map(p => [p.x, p.y])));
+      if (luecken.length) this.melde('Sichtbaren Durchlass im Wandmuster prüfen');
+    }
+    g.durchlaesse = this.durchlaesse.get(s.karte);
     // Nach einer geraden Gehbewegung ist nur das tatsächlich zurückgelegte
     // Stück bekannt. Auf dem Rückweg ist ein bekannter Gang oft der kürzere Weg.
     if (!this.wege.has(s.karte)) this.wege.set(s.karte, new Map());

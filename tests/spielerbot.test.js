@@ -1474,3 +1474,43 @@ test('Bei einer Entscheidung ein im laufenden Fall erhaltenes Hilfsmittel wieder
     assert.equal(tasten.at(-1), neuerFall ? '2' : '1');
   }
 });
+
+test('Bei einer Kollision nur den sichtbaren Durchlass mit wiederkehrendem Bodenmuster vermuten', async () => {
+  const { sichtbarerDurchlass } = await import('../tools/spielerbot/durchlass.mjs');
+  // Eine senkrechte Trennwand wie im Atelier. Ein heller Abschnitt
+  // wiederholt den oberen Abschluss, nur ein Teil die Bodendielen.
+  const bild = (oeffnungen = []) => Array.from({ length: 14 }, (_, y) => Array.from({ length: 24 }, (_, x) => {
+    const wand = x === 0 || x === 23 || x === 15 && !oeffnungen.includes(y);
+    const rand = y === 0 || x === 15 && y === 7;
+    return Array.from({ length: 64 }, (_, i) => {
+      const wert = rand ? (i % 8) : wand ? (i % 4) : Math.floor(i / 8);
+      return 40 + (x === 15 ? 3 : 8) * wert + y;
+    });
+  }));
+  assert.deepEqual(sichtbarerDurchlass(bild([9])), [{ x: 15, y: 9 }]);
+  assert.deepEqual(sichtbarerDurchlass(bild()), []);
+  assert.deepEqual(sichtbarerDurchlass(bild([5, 9])), []);
+  assert.deepEqual(sichtbarerDurchlass(Array.from({ length: 8 }, () => Array(12).fill([12, 12, 12]))), []);
+});
+
+test('Bei den Entwicklerwannen den sichtbaren Durchlass vor dem fünften Fehlversuch probieren', async () => {
+  const blockiert = [];
+  let fotos = 0;
+  const nav = new Navigation({ screenshot: async () => { fotos++; return Buffer.from('Bild'); },
+    evaluate: async () => Array.from({ length: 14 }, (_, y) => Array.from({ length: 24 }, (_, x) =>
+      x === 0 || x === 23 || x === 15 && y !== 9 ? [0, 10, 0, 10] : y === 0 ? [0, 5, 5, 0] : [0, 0, 10, 10])) },
+  { blockiert: f => blockiert.push(f) });
+  const raum = { karte: 'Atelier', fuss: { x: 235, y: 72 }, marke: { x: 296, y: 56 }, halb: { x: 5, y: 3 },
+    blick: { links: -48, rechts: 432, oben: -23, unten: 247 }, ziele: [] };
+  nav.gehe = async (s, p) => {
+    if (p.x > 235 && (s.fuss.y < 147 || s.fuss.y > 157)) return false;
+    s.fuss = p;
+    return true;
+  };
+  for (let i = 0; i < 16 && !blockiert.length && raum.fuss.x <= 235; i++) {
+    await nav.schritt('Die Entwicklerwannen untersuchen · hier', raum);
+  }
+  assert.ok(raum.fuss.x > 235);
+  assert.deepEqual(blockiert, []);
+  assert.equal(fotos, 1);
+});
