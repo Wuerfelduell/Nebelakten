@@ -28,6 +28,8 @@ Zur Einordnung die ersten Gegenproben am selben Gegner. Der Seed legt die Streuu
 | g1-02 | geuebt | 1 | 295 | 9/9 |
 | n2-04 | normal | 2 | 308 | 5/9 |
 | n2-05 | normal | 2 | 304 | 10/14 |
+| g1-04 | geuebt | 1 | 303 | 8/8 |
+| n1-06 | normal | 1 | 262 | 8/14 |
 
 ## Echte Sackgassen
 
@@ -59,6 +61,7 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 | Lagerhaus 7, „Miriam Vey · hier“, nach der ersten Ohnmacht bei Rook | n2-05, Schritt 710 nach 60 Schritten und rund 88 Weltsekunden. Price sagte „Rook ist noch drin. Wir müssen zurück.“ Im Bild steht Rook links neben dem Altar. Nach vier Kollisionen am Hafen und „Lagerhaus 7 betreten“ (687) suchte der Bot in Schritt 690–709 Notenblätter, Lagerlied und Kartenrand ab. | Auch in bekannte Gänge mittig einbiegen. Beim erneuten Betreten die Person merken, die den Kampf ausgelöst hat. Vor dem Ansprechen bleibt der aktuelle E-Hinweis erforderlich. Ein verlorener Versuch mit 2/7 abgewehrten Angriffen belegt noch keine Kampf-Wand. |
 | Nordtor-Viertel, „Madame Odile Varenne · Lumen-Theater, Nordtor-Viertel“ | g1-04, Schritt 796 nach 60 Schritten und 75 Weltsekunden. Das Bild zeigt „E Ins Lumen-Theater“. Seit Schritt 740 stand die Figur am richtigen Eingang. In Schritt 776–795 wechselte der Bot ständig zwischen zwei Positionen vor der Tür. | Kurze Richtungsangaben ohne Verb als Durchgang erkennen. Bei einem Hinweis zum Lesen oder Untersuchen bleibt es bei der Objektaktion. |
 | Gekürzter Wegweiser im selben Bild | Der Wegweiser oben links endet sichtbar bei „Nor…“. Die HTML-Eigenschaft `innerText` lieferte zusätzlich den abgeschnittenen Rest des Bezirks. | Die tatsächlich dargestellten Buchstaben bis zur Auslassung lesen. Bei unvollständiger Ortsangabe der sichtbaren Markierung folgen. Das Verschwinden der Q-Hilfe liefert auch bei gekürztem „hier“ keinen Fortschritt. |
+| Nordtor-Viertel, „Mott Gale · hier“ | n1-06, Schritt 689. Neben der markierten Figur stand „In die alten Gaskanäle steigen“. Der Bot stieg hinab und kehrte in Schritt 692 zurück. Erst dann sprach er Mott an (693). | Bei dicht beieinanderliegenden Zielen zuerst die markierte Person aufsuchen. Die Position der Tür ist nur geschätzt. |
 
 ## Nachprüfung der Dezember-Läufe
 
@@ -75,3 +78,4 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 - Im Kanalhafen plante der Bot in n2-05 vom sichtbaren Fußpunkt (57, 69) eine Gerade bis (152, 69). Im nächsten Bild stand er bei (135, 69). Der folgende Schritt von dort bis (232, 69) endete bei (214, 69). Für Geraden plant er nun höchstens fünf Kacheln pro Tastendruck und richtet die Dauer nach der beobachteten Bewegung. Das Zeitlimit von 1150 ms pro Tastendruck bleibt bestehen.
 - Bei Holt reichte in g1-04 nach der Einblendung der Siegtafel (Schritt 18) eine Bestätigung.
 - In g1-04 gelangen der Sieg über den Chorfanatiker (668) und über Rook (676, 6/7 abgewehrt). Nach dem Abschluss von Fall 3 (685) folgten Auftragsbuch, Rückweg und „Zur Stadtkarte“ (703). Zwei Pfeiltasten genügten für den Namen „Polizeirevier Kettlegate“ (706). Marlowe (716) sprach zunächst über Rook. Nach „Gute Nacht“ fragte der Bot ein zweites Mal nach (719). Mit „Bericht über den Maskenmacher“ und dem Wegweiser zu Madame Odile Varenne (720) begann Fall 4. Das waren 53 Schritte seit der Ankunft im Lagerhaus. Es gibt also einen Weg über die bisherige Auftraggeberin.
+- In n1-06 brauchte der Bot für denselben Abschnitt 49 Schritte (564–613). „Ins Lumen-Theater“ öffnete die Tür in Schritt 630. Er sprach Madame Varenne in Schritt 638 an und verließ das Theater über „Hinaus aufs Nordtor“ (660).

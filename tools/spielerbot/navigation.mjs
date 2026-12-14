@@ -171,8 +171,10 @@ function zielpunkte(s, fernziel) {
   // Das schwebende Zeichen sitzt über dem Gegenstand bzw. Kopf. Ist dort
   // noch kein Objekt erkennbar, erst nahe herangehen und den E-Hinweis lesen.
   const unterschied = z => Math.hypot(z.x - m.x, z.y - m.y - (z.art === 'npc' ? 30 : 16));
+  // Ein Türhinweis bekommt nur eine geschätzte Position. Steht darunter
+  // bei einem lokalen Ziel eine Figur, zählt zuerst deren sichtbarer Kopf.
   const darunter = ziele.filter(z => unterschied(z) < 10 && (!fernziel || durchgang(z)))
-    .sort((a, b) => unterschied(a) - unterschied(b))[0];
+    .sort((a, b) => Number(durchgang(a)) - Number(durchgang(b)) || unterschied(a) - unterschied(b))[0];
   if (darunter) darunter.markiert = true;
   else ziele.push({ x: m.x, y: m.y + 16, name: 'Markierte Stelle', art: 'marke', markiert: true });
   return ziele;

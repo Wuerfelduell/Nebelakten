@@ -890,3 +890,21 @@ test('Der lesbare Q-Hinweis an der Lupe zählt auch mit abgeschnittenem „hier�
     blick: { links: 0, rechts: 480, oben: 0, unten: 270 } });
   assert.deepEqual(tasten, ['q']);
 });
+
+test('Ein E-Hinweis an der Luke neben Mott Gale verdrängt die markierte Person nicht', async () => {
+  const tasten = [], schritte = [];
+  let fuss = { x: 661, y: 338 }, prompt = 'In die alten Gaskanäle steigen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} }, evaluate: async () => ({
+    karte: 'Nordtor-Viertel', blick: { links: 408, rechts: 888, oben: 187, unten: 457 },
+    fuss, halb: { x: 5, y: 3 }, geistsicht: false, prompt, marke: { x: 680, y: 318 },
+    ziele: [{ name: 'Untersuchen', art: 'objekt', x: 648, y: 344 }, { name: 'Person', art: 'npc', x: 680, y: 345 }],
+  }) });
+  nav.gehe = async (_, p) => { schritte.push(p); return true; };
+  await nav.schritt('Mott Gale · hier');
+  assert.deepEqual(tasten, []);
+  assert.equal(schritte.length, 1);
+  fuss = { x: 664, y: 346 };
+  prompt = 'Mit Mott Gale sprechen';
+  assert.equal(await nav.schritt('Mott Gale · hier'), 'E – Mit Mott Gale sprechen');
+  assert.deepEqual(tasten, ['e']);
+});
