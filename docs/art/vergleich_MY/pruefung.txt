@@ -1,0 +1,11 @@
+Prüfung MY gegen origin/main
+
+public/sprites/battle/enemy_geruestklang__sg_ofenpanzer_my.png  [neu]  384x384, 32 Farben; Figur 56–60 px in 64er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist__sg_glutstaub_elite_my.png  [neu]  384x384, 27 Farben; Figur 58–61 px in 64er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist__sg_glutstaub_my.png  [neu]  384x320, 27 Farben; Figur 54–58 px in 64er-Zelle
+public/sprites/battle/enemy_nachhall__sg_kesselbrecher_my.png  [neu]  384x384, 22 Farben; Figur 54–57 px in 64er-Zelle
+public/sprites/battle/enemy_schichtgaenger__sg_schlackenlaeufer_elite_my.png  [neu]  288x288, 32 Farben; Figur 37–40 px in 48er-Zelle
+public/sprites/battle/enemy_schichtgaenger__sg_schlackenlaeufer_my.png  [neu]  288x240, 26 Farben; Figur 35–38 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
