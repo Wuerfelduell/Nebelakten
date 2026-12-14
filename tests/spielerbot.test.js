@@ -820,3 +820,17 @@ test('Bei einer langen Geraden lässt der Bot die Taste an der geplanten Kachelm
   assert.ok(zeiten[0] <= 1150);
   assert.ok(Math.abs((await nav.sicht()).fuss.x - ende) < 3);
 });
+
+test('Auch ein beschrifteter Zugang ohne Verb wie „Ins Lumen-Theater“ ist eine Tür', async () => {
+  for (const prompt of ['Ins Lumen-Theater', 'Zum Lumen-Theater', 'In das Lumen-Theater']) {
+    const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} },
+      evaluate: async () => ({ karte: 'Nordtor-Viertel', fuss: { x: 197, y: 55 }, halb: { x: 5, y: 3 },
+        blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, geistsicht: false,
+        prompt, marke: { x: 200, y: 23 }, ziele: [] }) });
+    nav.gehe = async () => true;
+    const schritt = await nav.schritt('Madame Odile Varenne · Lumen-Theater, Nordtor-Viertel');
+    assert.equal(schritt, 'E – ' + prompt);
+    assert.deepEqual(tasten, ['e']);
+    assert.equal(nav.letzterKontakt.art, 'door');
+  }
+});

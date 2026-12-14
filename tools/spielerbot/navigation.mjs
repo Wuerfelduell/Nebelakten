@@ -152,9 +152,11 @@ function treffer(text, name) {
   return woerter.filter(w => w.length >= 3 && !fuellwoerter.has(w) && n.includes(w)).length;
 }
 
+// Ein Türschild kann auch nur die Richtung nennen („Ins Theater“).
 const durchgang = z => ['door', 'travel', 'nebel', 'ort3_exit'].includes(z.art)
   || /stadtkarte|verlassen|betreten|weiterreisen|durchgang|zurück (?:nach|in|zu|auf)|(?:hinab|hinauf|herab|ab|auf)steigen|(?:hinein|hinaus|weiter)gehen/iu.test(z.prompt)
-  || /^(?:(?:hinaus|hinein|hinab|hinauf) (?:in|zum|zur|nach|auf|an)\b|in (?:den|die|das) .+flügel$)/iu.test(z.prompt);
+  || /^(?:(?:hinaus|hinein|hinab|hinauf) )?(?:ins|in (?:den|die|das)|zum|zur|nach|aufs|auf (?:den|die|das)|an (?:den|die|das))\s+.+/iu.test(z.prompt)
+    && !/(?:untersuchen|lesen|ansehen|suchen|schauen|sprechen)$/iu.test(z.prompt);
 
 function zielpunkte(s, fernziel) {
   const ziele = s.ziele.map(z => ({ ...z }));
