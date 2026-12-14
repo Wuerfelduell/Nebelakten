@@ -1866,3 +1866,37 @@ test('Der neue Q-Hinweis am Kronleuchter ist keine zusätzliche Interaktion mit 
   await nav.schritt('Die Gäste unter dem Kronleuchter betrachten · hier', welt);
   assert.deepEqual(tasten, ['q']);
 });
+
+test('Die sichtbare Kategorie für Heilmittel grenzt die Zählung ein, fehlende Zeilen bleiben unbekannt', async () => {
+  for (const sichtbar of [1, 2]) {
+    const handel = neuerHandelsSpieler(), tasten = [];
+    const welt = { karte: 'Revier', ziele: [], geld: 0 };
+    const ziel = 'Felix Dunmore stellen · Uhrturm';
+    const kat = { kategorie: true, text: 'Tränke & Heilmittel 2', fokus: true };
+    const seite = { art: 'buch', knoepfe: [{ kategorie: true, text: 'Alle 6', aktiv: true }, kat] };
+    const page = { evaluate: async fn => fn.name === 'auslage' ? { oben: true, unten: true,
+      zeilen: [{ name: 'Heiltrank', bestand: 3 }, { name: 'Ruhetee', bestand: 1 }].slice(0, sichtbar) } : seite,
+      waitForTimeout: async () => {}, keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+    await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+    await handel.schritt(page, seite, null, {}, ziel);
+    assert.deepEqual(tasten, ['i', 'Enter']);
+    await handel.schritt(page, { art: 'buch', knoepfe: [{ ...kat, aktiv: true }] }, null, {}, ziel);
+    await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+    assert.deepEqual(handel.bericht.vorBossen[0].bestand, sichtbar === 2
+      ? { Heiltrank: 3, Ruhetee: 1 } : { Heiltrank: null, Ruhetee: null });
+  }
+});
+
+test('Der Inventarleser lässt eine vom äußeren Fenster verdeckte Warenzeile aus', async () => {
+  const box = (oben, unten, eltern) => ({ parentElement: eltern, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left: 0, right: 300, top: oben, bottom: unten }) });
+  const rahmen = box(300, 632);
+  const liste = { ...box(468, 810, rahmen), matches: () => false };
+  const kopf = { ...box(665, 682, liste), get innerText() { assert.fail('Verdeckter Eintrag gelesen'); } };
+  liste.querySelectorAll = () => [{ querySelector: () => kopf }];
+  const panel = { checkVisibility: () => true, querySelector: sel => sel.includes('ul.items') ? liste : null };
+  const ui = { document: { querySelector: () => panel }, innerHeight: 720, innerWidth: 1280,
+    getComputedStyle: el => ({ overflowY: el === rahmen ? 'auto' : 'visible', overflowX: 'visible' }) };
+  const page = { evaluate: async fn => { assert.deepEqual(fn(ui).zeilen, []); return null; } };
+  await neuerHandelsSpieler().schritt(page, { art: 'buch', knoepfe: [] }, null, {}, '');
+});

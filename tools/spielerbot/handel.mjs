@@ -22,28 +22,46 @@ async function taste(page, key) {
 
 // Pro Seite nur den Ausschnitt der scrollbaren Warenliste lesen. Der
 // Preis trägt dieselbe Ziffer, die ein Spieler über die Tastatur eingibt.
-function auslage() {
+function auslage(umgebung = globalThis) {
+  const { document, innerHeight, innerWidth } = umgebung;
   const panel = document.querySelector('#ui .layer > .panel');
   if (!panel?.checkVisibility()) return null;
   const liste = panel.querySelector('.shoplist, ul.items');
   if (!liste || !liste.checkVisibility()) return null;
-  const rahmen = liste.getBoundingClientRect();
-  const sichtbar = el => {
-    if (!el?.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
-    const r = el.getBoundingClientRect();
-    return r.bottom > Math.max(0, rahmen.top) && r.top < Math.min(innerHeight, rahmen.bottom);
-  };
+  // Die Liste kann selbst in einem weiteren Scrollfenster liegen.
+  // Nur vollständig freiliegende Beschriftungen ablesen.
+  let links = 0, oben = 0, rechts = innerWidth, unten = innerHeight, rollen;
+  for (let p = liste; p; p = p.parentElement) {
+    const stil = umgebung.getComputedStyle(p), r = p.getBoundingClientRect();
+    if (p === liste || /auto|scroll|hidden|clip/.test(stil.overflowY)) {
+      oben = Math.max(oben, r.top); unten = Math.min(unten, r.bottom);
+    }
+    if (p === liste || /auto|scroll|hidden|clip/.test(stil.overflowX)) {
+      links = Math.max(links, r.left); rechts = Math.min(rechts, r.right);
+    }
+    if (/auto|scroll/.test(stil.overflowY) && p.scrollHeight > p.clientHeight) rollen ??= p;
+  }
+  rollen ??= liste;
+  const imBild = r => r.left >= links - 1 && r.right <= rechts + 1 && r.top >= oben - 1 && r.bottom <= unten + 1
+    && r.right > r.left && r.bottom > r.top;
+  const sichtbar = el => el?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && imBild(el.getBoundingClientRect());
   const zeilen = [];
   for (const li of liste.querySelectorAll('li.item')) {
     const kopf = li.querySelector('strong');
     if (!sichtbar(kopf)) continue;
     const name = kopf.innerText.trim();
     const knopf = [...li.querySelectorAll('button')].find(k => sichtbar(k) && (k.matches('.pricetag') || k.innerText.trim() === 'Ausrüsten'));
-    const bestandsschild = [...li.querySelectorAll('span.muted')].find(t => /^\(hast\s/.test(t.innerText));
-    const stapel = kopf.nextSibling?.nodeType === Node.TEXT_NODE ? kopf.nextSibling.textContent.match(/×\s*(\d+)/) : null;
-    const bestand = liste.matches('.shoplist')
-      ? !bestandsschild ? 0 : sichtbar(bestandsschild) ? Number(bestandsschild.innerText.match(/\d+/)?.[0]) : null
-      : Number(stapel?.[1] ?? 1);
+    let bestand = 1;
+    if (liste.matches('.shoplist')) {
+      const schilder = [...li.querySelectorAll('span.muted')];
+      const schild = schilder.find(t => sichtbar(t) && /^\(hast\s/.test(t.innerText));
+      bestand = schild ? Number(schild.innerText.match(/\d+/)?.[0]) : schilder.every(sichtbar) ? 0 : null;
+    } else if (kopf.nextSibling?.nodeType === Node.TEXT_NODE) {
+      const zahl = document.createRange();
+      zahl.selectNodeContents(kopf.nextSibling);
+      const r = zahl.getBoundingClientRect();
+      if (r.width) bestand = imBild(r) ? Number(zahl.toString().match(/×\s*(\d+)/)?.[1] ?? 1) : null;
+    }
     const desc = li.querySelector('.desc');
     const besser = [...li.querySelectorAll('.vergleich .cmp.gut')].find(z => sichtbar(z) && /^Angriff\s/i.test(z.innerText.trim()));
     const waffenwert = [...li.querySelectorAll('.offerinfo .note')].some(z => sichtbar(z) && /^Angriff\s+\d+/i.test(z.innerText.trim()));
@@ -55,14 +73,14 @@ function auslage() {
       kraft: angriff && Number(angriff[1]) > Number(angriff[2]) ? Number(angriff[1]) : 0,
       taste: knopf?.querySelector('.key')?.innerText.trim(), knopf: knopf?.innerText,
       aktiv: !!knopf && !knopf.disabled, fokus: !!knopf && (knopf.matches('.pad-sel') || document.activeElement === knopf),
-      ausgeruestet: /ausgerüstet/iu.test(li.innerText),
+      ausgeruestet: [...li.querySelectorAll('span')].some(t => sichtbar(t) && /ausgerüstet/iu.test(t.innerText)),
     });
   }
   return {
     laden: liste.matches('.shoplist'), verkauf: panel.querySelector('.tabs .sel')?.innerText.trim() === 'Verkaufen',
     titel: panel.querySelector('h3')?.innerText.trim(), geld: Number(panel.querySelector('.purse')?.innerText.match(/(\d+)\s+Schilling/u)?.[1] ?? 0),
     feedback: panel.querySelector('.feedback')?.innerText.trim(), zeilen,
-    oben: liste.scrollTop <= 1, unten: liste.scrollTop + liste.clientHeight >= liste.scrollHeight - 2,
+    oben: rollen.scrollTop <= 1, unten: rollen.scrollTop + rollen.clientHeight >= rollen.scrollHeight - 2,
   };
 }
 
@@ -280,14 +298,25 @@ export function neuerHandelsSpieler() {
             return 'Übersicht im Inventar zuklappen, um die Vorräte zu sehen';
           }
         }
-        if (alle?.aktiv || (alle && await waehleKnopf(page, alle))) {
-          const stapel = new Map();
+        const mittel = s.knoepfe.find(b => b.kategorie && !b.gesperrt && /Tränke.*Heilmittel/iu.test(b.text));
+        if (mittel && !mittel.aktiv && !vorhaben.filterVersucht) {
+          vorhaben.filterVersucht = true;
+          if (await waehleKnopf(page, mittel, 'ArrowDown')) return 'Im Inventar Tränke und Heilmittel auswählen';
+        }
+        const kategorie = mittel?.aktiv ? mittel : alle;
+        if (kategorie?.aktiv || (kategorie && await waehleKnopf(page, kategorie))) {
+          const stapel = new Map(), gesehen = new Set();
+          const anzahl = kategorie.text.match(/(\d+)\s*$/)?.[1];
           await suche(page, z => {
+            gesehen.add(z.name);
             const art = vorratsart(z);
             if (art) stapel.set(z.name, { art, n: z.bestand });
             return false;
           });
-          if ((await page.evaluate(auslage))?.unten) {
+          // Auch am Listenende kann eine Zeile beim Scrollen verdeckt
+          // gewesen sein. Mit der angezeigten Zahl der Einträge abgleichen.
+          const komplett = anzahl ? gesehen.size === Number(anzahl) : (await page.evaluate(auslage))?.unten;
+          if (komplett && [...stapel.values()].every(e => Number.isInteger(e.n))) {
             for (const art of ['Heiltrank','Ruhetee']) vorhaben.bestand[art] = [...stapel.values()]
               .filter(e => e.art === art).reduce((summe, e) => summe + e.n, 0);
           }
