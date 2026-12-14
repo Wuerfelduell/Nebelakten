@@ -333,16 +333,16 @@ test('Kit wird nach den Ereignissen gefragt, ohne immer wieder Geschenke zu öff
   assert.deepEqual(tasten, ['2', '3']);
 });
 
-test('Nach einer sichtbaren Schlussfolgerung zuerst die beiden noch offenen Aussagen prüfen', async () => {
+async function paareNachHinweis(anfang, neu, erfolg = true) {
   const ui = neuerFensterSpieler(1);
-  let zeilen = ['Die Glocke läutet', 'Eine Glocke fehlt'];
+  let zeilen = anfang;
   const ziel = 'Im Notizbuch zwei Informationen verknüpfen (J)';
   let art = 'welt', fokus = 0;
   const verknuepft = [], markiert = new Set();
   const bild = () => ({
     art, ziel: art === 'welt' ? ziel : '', ort: 'Gasse', toasts: [], anzahlFakten: zeilen.length,
-    notizen: art === 'welt' && verknuepft.length ? ['Schlussfolgerung: Eine andere Glocke'] : [],
-    knoepfe: art === 'welt' ? [] : [{ text: 'Fall 1', reiter: true, aktiv: true },
+    notizen: art === 'welt' && erfolg && verknuepft.length ? ['Schlussfolgerung: Neue Spur'] : [],
+    knoepfe: art === 'welt' ? [] : [{ text: (zeilen === anfang ? '6' : '7') + ' Fall 1', reiter: true, aktiv: true },
       ...zeilen.map((aussage, i) => ({ text: aussage, fakt: true, aussage, aktiv: markiert.has(i), fokus: i === fokus }))],
   });
   const page = { evaluate: async () => bild(), waitForTimeout: async () => {},
@@ -354,9 +354,26 @@ test('Nach einer sichtbaren Schlussfolgerung zuerst die beiden noch offenen Auss
     } } };
   await ui.schritt(page, bild());
   await ui.schritt(page, bild());
-  zeilen = [...zeilen, 'Der Glocke fehlt ein Teil', 'Am Steg liegt ein Schlüssel'];
+  zeilen = [...anfang, ...neu];
   await ui.schritt(page, bild());
+  return verknuepft;
+}
+
+test('Nach einer sichtbaren Schlussfolgerung zuerst die beiden noch offenen Aussagen prüfen', async () => {
+  const verknuepft = await paareNachHinweis(['Die Glocke läutet', 'Eine Glocke fehlt'],
+    ['Der Glocke fehlt ein Teil', 'Am Steg liegt ein Schlüssel']);
   assert.deepEqual(verknuepft, [[0, 1], [2, 3]]);
+});
+
+test('Die geänderte Ziffer vor dem Fallreiter wiederholt kein schon versuchtes Paar', async () => {
+  const paare = await paareNachHinweis(['Die Glocke läutet', 'Die Glocke läutet dreimal'], ['Das Boot kentert'], false);
+  assert.deepEqual(paare, [[0, 1], [0, 2]]);
+});
+
+test('Mehrere passende Namen führen die neue Aussage auf einen früheren Beleg zurück', async () => {
+  const paare = await paareNachHinweis(['Ein Lied hat Hester gelockt', 'Das Lied ist Miriam Veys Wiegenlied für ihre Tochter Lilian'],
+    ['Miriam Vey will ihre tote Tochter Lilian zurückholen', 'Unter dem Altar liegt eine Krypta']);
+  assert.deepEqual(paare, [[0, 1], [1, 2]]);
 });
 
 test('Der E-Hinweis „In die Krypta hinabsteigen“ führt im Zielbezirk direkt durch die markierte Tür', async () => {
@@ -387,4 +404,115 @@ test('Nach dem Kutschentext wartet der Bot auf das Verschwinden des alten Ortes'
   await ui.schritt(page, { art: 'text', titel: 'Unterwegs: Journal lesen', ort: 'Revier',
     ziel: 'Offenes Grab · Ruine', knoepfe: [], notizen: [], toasts: [] });
   assert.deepEqual(folge, ['e', ['Revier', 'hidden']]);
+});
+
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { schreibeBericht } from '../tools/spielerbot/bericht.mjs';
+
+test('Die Zusammenfassung nennt den belegten Fund oder alle drei Ohnmachten trotz langer Kämpfe', async t => {
+  const ordner = await mkdtemp(join(tmpdir(), 'spielerbot-'));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  const bericht = async b => {
+    await schreibeBericht(ordner, { ziel: 'kapitel3_done', profil: 'normal', seed: 1, schritte: 274, echtSekunden: 465,
+      orte: ['Ruine'], sperren: [], blockiert: [], kaempfe: [], fehler: [], fotos: [], ...b });
+    return readFile(join(ordner, 'bericht.md'), 'utf8');
+  };
+  const bekannt = await bericht({ ergebnis: 'Sackgasse (echt)',
+    sackgasse: { fund: 'NB-12', grund: 'Stillstand', sichtbareZiele: [], aktionen: [] } });
+  assert.match(bekannt, /> \[!WARNING\]\n> .*Bekannter Fund NB-12/);
+  const kampfenden = [261, 267, 274].map(n => n + ' · Kampfende: Ohnmacht · Aschewächter · 3/5 abgewehrt');
+  const wand = await bericht({ ergebnis: 'Kampf-Wand', kampfwand: 'Aschewächter', kampfenden,
+    letzteWelt: { karte: 'Krypta', sichtbareZiele: ['Markierte Stelle'] },
+    letzteAktionen: Array(20).fill('Angriff im Takt') });
+  for (const zeile of kampfenden) assert.ok(wand.includes(zeile));
+  assert.match(wand, /Letztes Weltbild · Krypta.*Markierte Stelle/);
+  assert.equal(wand.match(/Angriff im Takt/g).length, 20);
+});
+
+test('Vor einer längeren Mauer einen Bogen zum Küster gehen, ohne die Krypta erneut zu betreten', async () => {
+  const tasten = [], gesperrt = [];
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } },
+    { blockiert: fund => gesperrt.push(fund) });
+  const kuester = { art: 'npc', name: 'Person', x: 264, y: 137 };
+  const welt = {
+    karte: 'Ruine', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 296, y: 184 }, halb: { x: 5, y: 3 }, marke: { x: 264, y: 109 },
+    ziele: [kuester, { art: 'door', name: 'In die Krypta hinabsteigen', x: 312, y: 72 }],
+  };
+  nav.gehe = async (s, p) => {
+    const alt = s.fuss;
+    if (p.y < alt.y && alt.y === 184 && alt.x === 296) return false;
+    if (p.y < alt.y && alt.x >= 224 && alt.x < 304) {
+      if (alt.y === 168) return false;
+      s.fuss = { x: alt.x, y: 168 };
+      return true;
+    }
+    s.fuss = p;
+    return true;
+  };
+  for (let i = 0; i < 20 && !tasten.length; i++) {
+    if (Math.hypot(welt.fuss.x - kuester.x, welt.fuss.y - kuester.y) < 22) {
+      welt.prompt = kuester.prompt = 'Mit Küster Anselm sprechen';
+    }
+    await nav.schritt('Küster Anselm · hier', welt);
+  }
+  assert.deepEqual(gesperrt, []);
+  assert.deepEqual(tasten, ['e']);
+});
+
+test('Ohne Pfeil fällt die neue Spur nach Q vor den schon sichtbaren Personen im Revier auf', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const welt = {
+    karte: 'Revier', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 375, y: 98 }, halb: { x: 5, y: 3 }, prompt: 'Mit Dr. Fenwick sprechen',
+    ziele: [{ name: 'Dr. Fenwick', art: 'npc', x: 392, y: 105, prompt: 'Mit Dr. Fenwick sprechen' }],
+  };
+  nav.gehe = async () => { tasten.push('gehen'); return true; };
+  await nav.schritt('Genauer umsehen (Geistsicht, Q) · hier', welt);
+  welt.geistsicht = true;
+  const spur = { art: 'objekt', name: 'Untersuchen', x: 120, y: 184 };
+  welt.ziele = [...welt.ziele, spur];
+  assert.match(await nav.schritt('Genauer umsehen · hier', welt), /Laufen zu Untersuchen/);
+  welt.fuss = { x: 135, y: 184 };
+  welt.prompt = spur.prompt = 'Stiefel untersuchen';
+  await nav.schritt('Genauer umsehen · hier', welt);
+  assert.deepEqual(tasten, ['q', 'gehen', 'e']);
+});
+
+test('Mit dem Hinweis aufs Notizbuch beendet der Bot das Gespräch ohne ein weiteres Training', async () => {
+  const tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  await neuerFensterSpieler(2).schritt(page, {
+    art: 'dialog', notizen: [], ziel: 'Im Notizbuch zwei Informationen verknüpfen (J)', sprecher: 'Holt',
+    knoepfe: [{ wahl: true, taste: '3', text: '3 Kannst du mir beibringen, mich zu verteidigen?' },
+      { wahl: true, taste: '6', text: '6 Bis später.' }],
+  });
+  assert.deepEqual(tasten, ['6']);
+});
+
+test('Im hinteren Flügel dem E-Hinweis zur Wachstube folgen, wenn der Spind im Revier liegt', async () => {
+  const tasten = [], prompt = 'Zurück in die Wachstube';
+  const nav = new Navigation({
+    keyboard: { down: async k => tasten.push(k), up: async () => {} },
+    evaluate: async () => ({
+      karte: 'Revier, hinterer Flügel', prompt, geistsicht: false, ziele: [],
+      blick: { links: 0, rechts: 480, oben: -47, unten: 223 }, fuss: { x: 216, y: 138 },
+      halb: { x: 5, y: 3 }, marke: { x: 216, y: 137 },
+    }),
+  });
+  assert.equal(await nav.schritt('Rooks Spind öffnen · Polizeirevier Kettlegate'), 'E – ' + prompt);
+  assert.deepEqual(tasten, ['e']);
+});
+
+test('Keine weitere Übungsrunde auf der Suche nach dem Spind, das Pflichttraining bleibt erhalten', async () => {
+  const tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const ui = neuerFensterSpieler(1);
+  const dialog = (ziel, fragen) => ui.schritt(page, { art: 'dialog', notizen: [], ziel, sprecher: 'Holt',
+    knoepfe: fragen.map((text, i) => ({ wahl: true, taste: String(i + 1), text })) });
+  await dialog('Inspektorin Marlowe · hier', ['(Übungskampf beginnen)']);
+  await dialog('Rooks Spind öffnen · hier', ['Noch eine Runde Übungskampf?', 'Bis später.']);
+  assert.deepEqual(tasten, ['1', '2']);
 });

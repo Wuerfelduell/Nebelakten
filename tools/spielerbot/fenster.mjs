@@ -329,7 +329,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.art === 'dialog') {
         // Denselben sichtbaren Fragenkatalog wiedererkennen, auch wenn die Begrüßung wechselt.
         const auswahl = offen.filter((b) => b.wahl);
-        const fragen = auswahl.filter(b => auswahl.length === 1 || /schenk/i.test(ziel) || !/Etwas schenken/i.test(b.text));
+        const fragen = auswahl.filter(b => {
+          if (auswahl.length === 1) return true;
+          if (/Etwas schenken/i.test(b.text)) return /schenk/i.test(ziel);
+          if (/Übungskampf|beibringen, mich zu verteidigen/i.test(b.text)) return /Train|Übung|verteidig/i.test(ziel);
+          return true;
+        });
         const schluessel = JSON.stringify([ziel, s.sprecher, fragen.map((b) => b.text)]);
         const wahlen = antworten.get(schluessel) ?? new Map();
         antworten.set(schluessel, wahlen);
@@ -343,7 +348,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         // den Kampf ausgelöst hat. Nur weiterbenutzen, solange sie angeboten werden.
         const wieder = erneut[0];
         const bekannt = wieder?.schluessel === schluessel && fragen.find((b) => b.text === wieder.text);
-        const wahl = bekannt || reihe[0]?.b;
+        // Nach einem Hinweis direkt ins Notizbuch, statt am Ende des
+        // Gesprächs beispielsweise wieder das Training zu beginnen.
+        const abschied = buchZiel.test(ziel) && reihe.find(r => r.ende)?.b;
+        const wahl = bekannt || abschied || reihe[0]?.b;
         if (bekannt) erneut.shift();
         if (!wahl) return 'Gespräch: keine offene Antwort sichtbar';
         if (ziffer(wahl)) await taste(page, wahl.taste);
@@ -419,7 +427,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         }
         if (!buchZiel.test(ziel)) return druecke('j', 'Notizbuch nach neuem Wegweiser schließen');
         const vorgabe = (ziel + ' ' + aktiverAuftrag).match(fallReiter)?.[1]?.toUpperCase();
-        const akten = offen.filter((b) => b.reiter && fallReiter.test(b.text) && !erschoepfteAkten.has(b.text));
+        // Neue Reiter verschieben die Tastenziffer, nicht die Fallnummer.
+        const aktenname = b => b.text.replace(/^\d+\s+/, '');
+        const akten = offen.filter((b) => b.reiter && fallReiter.test(b.text) && !erschoepfteAkten.has(aktenname(b)));
         const passend = akten.find((b) => b.text.match(fallReiter)[1].toUpperCase() === (kampagne ? vorgabe : '1'));
         const auftrag = offen.find((b) => b.offeneAkte && b.kontext && aktiverAuftrag === b.kontext);
         if (kampagne && !akte && auftrag && !passend && await waehleKnopf(page, auftrag)) {
@@ -427,7 +437,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           return `Schlüsse zum sichtbaren Auftrag: ${akte}`;
         }
         const reiter = passend ?? akten.find((b) => b.aktiv) ?? akten.at(-1);
-        if (reiter) akte = reiter.text;
+        if (reiter) akte = aktenname(reiter);
         if (reiter && !reiter.aktiv) {
           await waehleKnopf(page, reiter);
           return `Fallakte öffnen: ${reiter.text}`;
@@ -446,11 +456,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const versuche = (automatischVerknuepft.has(akte) ? [] : alle).flatMap((a, i) => alle.slice(i + 1).map((b) => [a, b]))
           .filter((p) => !paare.has(id(p)));
         const thema = ziel + ' ' + aktiverAuftrag;
-        // Zwei ganz neue Aussagen zuerst miteinander abgleichen, bevor
-        // dieselben alten Belege wieder mit jeder neuen Zeile dran sind.
-        const frisch = paar => paar.every(b => !verknuepft.has(b.aussage));
-        versuche.sort((a, b) => Number(frisch(b)) - Number(frisch(a)) ||
-          paarWert(...b, thema) - paarWert(...a, thema));
+        // Zwei unbenutzte Aussagen bevorzugen. Mehrere gemeinsame
+        // Begriffe können trotzdem auf einen früheren Beleg verweisen.
+        const bewertePaar = paar => paarWert(...paar, thema) + (paar.every(b => !verknuepft.has(b.aussage)) ? 4 : 0);
+        versuche.sort((a, b) => bewertePaar(b) - bewertePaar(a));
         const paar = versuche[0];
         if (paar) {
           for (const b of paar) {
@@ -476,7 +485,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           return `Verknüpfen: „${paar[0].aussage}“ + „${paar[1].aussage}“${rueckmeldung ? ' · ' + rueckmeldung : ''}`;
         }
         erschoepfteAkten.add(akte);
-        if (!kampagne || !akten.some((b) => !erschoepfteAkten.has(b.text))) buchErschoepft = ziel;
+        if (!kampagne || !akten.some((b) => !erschoepfteAkten.has(aktenname(b)))) buchErschoepft = ziel;
         akte = '';
         return druecke('j', 'Notizbuch schließen');
       }

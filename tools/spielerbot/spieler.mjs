@@ -39,7 +39,7 @@ const beginn = Date.now();
 const b = {
   ziel: einzel ?? values.bis, profil: values.profil, seed: Number(values.seed), ergebnis: 'Absturz',
   beleg: null, schritte: 0, orte: [], notizen: [], gespraeche: [], meilensteine: [], wegweiser: '', sperren: [], blockiert: [],
-  sackgasse: null, kampfwand: null, kaempfe: [], fehler: [], fotos: [],
+  sackgasse: null, kampfwand: null, kaempfe: [], kampfenden: [], fehler: [], fotos: [],
 };
 let server, browser, page, nav, welt, depot;
 let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
@@ -64,6 +64,8 @@ function aktion(text) {
   if (!text) return;
   const zeile = b.schritte + ' · ' + text;
   depot?.notiert(text);
+  // Ein einzelner Kampf füllt oft schon die letzten 20 Aktionen.
+  if (text.startsWith('Kampfende:')) b.kampfenden.push(zeile);
   letzte.push(zeile);
   if (letzte.length > 20) letzte.shift();
   console.log(zeile);
@@ -74,13 +76,14 @@ async function foto(index, bildtext) {
   await page.screenshot({ path: join(ordner, datei), timeout: 60000 });
   b.fotos.push({ datei, bildtext, schritt: b.schritte });
 }
+function letztesWeltbild() {
+  const sichtbareZiele = (welt?.ziele ?? []).map(z => z.name).filter(Boolean);
+  if (welt?.marke) sichtbareZiele.push(welt.marke.rand ? 'Zielpfeil' : 'Markierte Stelle');
+  return { karte: welt?.karte ?? b.orte.at(-1), position: welt?.position, sichtbareZiele };
+}
 function festgefahren(grund) {
   b.ergebnis = 'Sackgasse';
-  b.sackgasse = {
-    grund, wegweiser: b.wegweiser, karte: welt?.karte ?? b.orte.at(-1), position: welt?.position,
-    sichtbareZiele: (welt?.ziele ?? []).map(z => z.name).filter(Boolean),
-    aktionen: [...letzte], sperren: [...b.sperren],
-  };
+  b.sackgasse = { grund, wegweiser: b.wegweiser, ...letztesWeltbild(), aktionen: [...letzte], sperren: [...b.sperren] };
 }
 
 async function spieleGeschichte(url) {
@@ -233,6 +236,7 @@ try {
     } catch (e) { b.fehler.push({ schritt: b.schritte, art: 'Abschlussbericht', text: e.message }); }
   }
   b.echtSekunden = Math.round((Date.now() - beginn) / 1000);
+  if (b.kampfwand || b.ergebnis === 'Absturz') b.letzteWelt = letztesWeltbild();
   b.letzteAktionen = [...letzte];
   b.kaempfe = b.messreihe?.kaempfe ?? kampf.bericht();
   if (handel) b.handel = handel.bericht;

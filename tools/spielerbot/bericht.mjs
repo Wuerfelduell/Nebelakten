@@ -43,10 +43,6 @@ export async function schreibeBericht(ordner, b) {
     '> Das Spielziel wurde nicht erreicht. Beleg in `docs/qa/spielerbot_NB.md` und im Artefakt `spielerbot-ergebnis`.', '');
   if (b.kampfwand) md.splice(2, 0,
     '> [!WARNING]', '> **Kampf-Wand bei ' + b.kampfwand + '** · drei Ohnmachten in Folge. Das Spielziel wurde nicht erreicht.', '');
-  if (n?.faelle?.length) {
-    const bezeichnung = { active: 'offen', done: 'abgeschlossen', failed: 'gescheitert' };
-    md.push('- Fallstand bei Ende der Messung · ' + n.faelle.map(f => 'Fall ' + f.nummer + ' ' + (bezeichnung[f.status] ?? f.status)).join(', '));
-  }
   if (b.meilensteine?.length) md.push('', '## Erreicht', '', ...b.meilensteine.map(m => '- Schritt ' + m.schritt + ' · ' + m.beleg));
   md.push('', '## Sackgassen', '');
   if (b.sackgasse) {
@@ -72,8 +68,14 @@ export async function schreibeBericht(ordner, b) {
     for (const k of b.kaempfe) md.push('| ' + [k.gegner, k.angriffe.good, k.angriffe.perfect, k.angriffe.meister, k.angriffe.miss].join(' | ') + ' |');
   } else md.push('Keinen Kampf beobachtet.');
   if (b.kampfwand) {
-    md.push('', '**Kampf-Wand bei ' + b.kampfwand + '** · drei Ohnmachten in Folge.',
-      '', ...(b.letzteAktionen ?? []).map(a => '- ' + a));
+    md.push('', '**Kampf-Wand bei ' + b.kampfwand + '** · drei Ohnmachten in Folge.', '',
+      ...(b.kampfenden ?? []).filter(a => a.includes(' · ' + b.kampfwand + ' · ')).slice(-3).map(a => '- ' + a));
+  }
+  if (b.kampfwand || b.ergebnis === 'Absturz') {
+    const w = b.letzteWelt;
+    if (w?.karte) md.push('', 'Letztes Weltbild · ' + w.karte + ', Position ' + ort(w.position) +
+      ', sichtbare Ziele · ' + (w.sichtbareZiele.join(', ') || '–'));
+    md.push('', 'Letzte Aktionen', '', ...(b.letzteAktionen ?? []).map(a => '- ' + a));
     if (b.fotos.at(-1)?.schritt === b.schritte) md.push('', '[Bild nach dem letzten Versuch](' + b.fotos.at(-1).datei + ')');
   }
   if (b.handel?.kaeufe.length || b.handel?.vorBossen.length) {

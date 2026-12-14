@@ -90,7 +90,9 @@ function raster(s) {
     }
     return !s.hindernisse?.some(h => h.links < rechts && h.rechts > links && h.oben < unten && h.unten > oben);
   }
-  return { breite, anzahl, punkt, index, frei };
+  // Sichtbare Figuren und Gegenstände möglichst umgehen. Ob man
+  // wirklich daran hängen bleibt, zeigt erst der Gehversuch.
+  return { breite, anzahl, punkt, index, frei, belegt: new Set(s.ziele.map(index)) };
 }
 
 // A* mit vier Laufrichtungen. Auch die Strecke zwischen zwei Kachelmitten
@@ -119,7 +121,12 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
       // Auf freier Fläche lieber die Taste halten als im Zickzack mit
       // jedem Feld zwischen zwei Tasten wechseln.
       const wechsel = i !== start && i - vorgaenger.get(i) !== nach - i;
-      const neu = kosten.get(i) + 1 + (wechsel ? 0.25 : 0);
+      // Zwei benachbarte Kollisionen deuten auf eine längere Mauer.
+      // Eine Kachel weiter außen probieren, ohne den vermuteten
+      // Mauerverlauf zu sperren. So bleiben enge Türen erreichbar.
+      const rand = sperren.size >= 2 && [1, -1, g.breite, -g.breite]
+        .some(d => sperren.has(nach + d) && sperren.has(nach + 2 * d));
+      const neu = kosten.get(i) + 1 + (wechsel ? 0.25 : 0) + (rand || g.belegt.has(nach) ? 3 : 0);
       if (neu >= (kosten.get(nach) ?? Infinity)) continue;
       kosten.set(nach, neu);
       rang.set(nach, neu + schaetzung(nach));
@@ -138,7 +145,8 @@ function treffer(text, name) {
 }
 
 const durchgang = z => ['door', 'travel', 'nebel', 'ort3_exit'].includes(z.art)
-  || /stadtkarte|verlassen|betreten|weiterreisen|durchgang|zurück nach|(?:hinab|hinauf|herab|ab|auf)steigen|(?:hinein|hinaus|weiter)gehen/iu.test(z.prompt);
+  || /stadtkarte|verlassen|betreten|weiterreisen|durchgang|zurück (?:nach|in|zu|auf)|(?:hinab|hinauf|herab|ab|auf)steigen|(?:hinein|hinaus|weiter)gehen/iu.test(z.prompt)
+  || /^in (?:den|die|das) .+flügel$/iu.test(z.prompt);
 
 function zielpunkte(s, fernziel) {
   const ziele = s.ziele.map(z => ({ ...z }));
@@ -267,6 +275,8 @@ export class Navigation {
       this.fehler.clear();
       this.markenziel = null;
       this.geisterziel = false;
+      this.vorGeistsicht = null;
+      this.spuren = [];
     }
     const g = raster(s);
     if (!this.gesehen.has(s.karte)) this.gesehen.set(s.karte, new Set());
@@ -277,12 +287,21 @@ export class Navigation {
     // „Krypta …, Ruine …“ bezeichnet Eingang und übergeordneten Bezirk.
     // Stehen wir in diesem Bezirk, zuerst auf dieser Karte nach der Tür suchen.
     const imZielbezirk = fernziel && ortsangaben.slice(1).includes(aktuellerOrt);
+    // „Genauer umsehen“ hat keinen Pfeil. Nach Q das neue Bild mit
+    // demselben Ausschnitt ohne Geistsicht vergleichen.
+    if (this.vorGeistsicht && s.geistsicht) {
+      const { blick, ziele } = this.vorGeistsicht;
+      this.spuren = s.ziele.filter(z => z.x >= blick.links && z.x < blick.rechts &&
+        z.y >= blick.oben && z.y < blick.unten && !ziele.some(alt => abstand(alt, z) < 12));
+      this.vorGeistsicht = null;
+    }
     // Das Schild verschwindet, sobald die Person nicht mehr im Fokus ist.
     // Bereits gelesene Namen bleiben für die Wegwahl erhalten. E braucht
     // weiterhin einen aktuellen Hinweis und der Bericht nur das aktuelle Bild.
     const bekannt = s.ziele.map(z => {
       const ort = [s.karte, kachel(z.x), kachel(z.y)].join('/');
       if (z.prompt) this.erkannt.set(ort, { name: z.name, art: z.art });
+      if (s.geistsicht && this.spuren.some(p => abstand(p, z) < 8)) return { ...z, geisterspur: true };
       if (!z.prompt && ['Person', 'Untersuchen'].includes(z.name)) return { ...z, ...this.erkannt.get(ort) };
       return z;
     });
@@ -311,7 +330,7 @@ export class Navigation {
       const oft = Math.max(besucht(z), z.markiert && markenziel ? besucht(markenziel) : 0);
       if (oft) return -500 * oft;
       const ausgang = imZielbezirk && stadtkarte ? -400 : imZielbezirk && z.art === 'door' ? 100 : ['door', 'travel'].includes(z.art) ? 5 : 0;
-      return treff + (z.markiert ? 250 : 0) + ausgang
+      return treff + (z.markiert ? 250 : z.geisterspur ? 180 : 0) + ausgang
         - (z.art === 'erkunden' ? 1 : 0);
     }
     const verfuegbar = ziele.filter(z => (this.fehler.get(kennung(z)) ?? 0) < 5);
@@ -323,6 +342,7 @@ export class Navigation {
     const umsehen = !marke && !fernziel && !verfuegbar.some(z => treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen)) {
       this.geprueft.add(suchschluessel);
+      this.vorGeistsicht = { blick: s.blick, ziele: s.ziele };
       await druecken(this.page, 'q');
       return this.melde('Q – Geistsicht, Umgebung erneut ansehen');
     }
