@@ -1,0 +1,11 @@
+Prüfung MM gegen origin/main
+
+public/sprites/battle/enemy_bronzeengel_mm.png  [neu]  384x320, 28 Farben; Figur 52–55 px in 64er-Zelle
+public/sprites/battle/enemy_irrlicht_mm.png  [neu]  384x320, 13 Farben; Figur 42–47 px in 64er-Zelle
+public/sprites/battle/enemy_kerzenfresser_mm.png  [neu]  384x320, 29 Farben; Figur 44–53 px in 64er-Zelle
+public/sprites/battle/enemy_knochenwurm_mm.png  [neu]  384x320, 24 Farben; Figur 48–52 px in 64er-Zelle
+public/sprites/battle/enemy_moorleiche_mm.png  [neu]  384x320, 23 Farben; Figur 51–55 px in 64er-Zelle
+public/sprites/battle/enemy_schlammegel_mm.png  [neu]  384x320, 22 Farben; Figur 40–48 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
