@@ -416,6 +416,10 @@ export class Navigation {
       // Am Kartenrand überdeckt der Richtungspfeil oft das Reisesymbol.
       // Der eingeblendete E-Hinweis bestätigt, dass der Ausgang schon erreichbar ist.
       const stadtkarte = /stadtkarte/i.test(z.prompt) || z.art === 'travel';
+      // Bei einem abgeschnittenen Auftrag fehlt manchmal sogar das „·“.
+      // Erst der Pfeil unmittelbar am Haltepunkt bestätigt den Kartenwechsel.
+      if (!hier && teile.length === 1 && wegweiser.endsWith('…') && stadtkarte && z.prompt &&
+          !besucht(z) && s.marke?.rand && abstand(s.fuss, s.marke) < 24) return 1200;
       // Ein markierter Ausgang zum Fernziel bleibt nach der Rückkehr
       // verwendbar, auch wenn wir ihn für denselben Auftrag schon benutzt haben.
       if (fernziel && z.markiert && (durchgang(z) || z.art === 'marke')) return 1100;
@@ -501,7 +505,18 @@ export class Navigation {
       if (!eng && g.frei(s.fuss, geradeaus)) punkt = geradeaus;
       else if (!this.sperren.has(weg[0]) && g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
     }
-    if (weg.length === 1 && abstand(s.fuss, punkt) <= 6) {
+    // Eine Brückenmitte hat weder Figur noch E-Hinweis. Auf der Marke
+    // einen Schritt in Laufrichtung weitergehen. Erst hinter der Mitte
+    // zeigt der Pfeil das nächste Teilstück des Weges.
+    let weiter;
+    if (ziel.art === 'marke' && !fokus && von?.karte === s.karte &&
+        abstand(s.fuss, ziel) <= 10 && abstand(von, ziel) > 10) {
+      const achse = von.x === s.fuss.x ? 'y' : 'x';
+      const punktDahinter = { ...s.fuss, [achse]: s.fuss[achse] + Math.sign(s.fuss[achse] - von[achse]) * KACHEL };
+      if (g.frei(s.fuss, punktDahinter) && !this.sperren.has(g.index(punktDahinter))) weiter = punktDahinter;
+    }
+    if (weiter) punkt = weiter;
+    else if (weg.length === 1 && abstand(s.fuss, punkt) <= 6) {
       // Noch kein passender E-Hinweis: dichter heran (etwa bei zwei
       // benachbarten Objekten), ohne einen fremden Hinweis zu bestätigen.
       if (g.frei(s.fuss, ziel) && abstand(s.fuss, ziel) > 5) punkt = ziel;
@@ -516,7 +531,7 @@ export class Navigation {
     if (!await this.gehe(s, punkt)) {
       // Schon das Ausrichten in der jetzigen Kachel kann am Vorsprung
       // scheitern. Die nächste Kachel wurde dann noch gar nicht versucht.
-      const feld = g.index(punkt) === weg[0] ? weg[0] : weg[1] ?? naechster;
+      const feld = weiter ? g.index(punkt) : g.index(punkt) === weg[0] ? weg[0] : weg[1] ?? naechster;
       g.wege.set(feld, 'blockiert');
       return this.hindernis(s, ziel, feld, g, 'Keine Bewegung');
     }

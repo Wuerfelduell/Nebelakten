@@ -1247,3 +1247,21 @@ test('Beim Hinweis auf das Uhrwerk erkennt der Bot den Bezug zur Uhr in der Antw
     assert.deepEqual(tasten, ['2']);
   }
 });
+
+test('Bei einer Zwischenmarke ohne E-Hinweis die Brücke überqueren, bis der nächste Pfeil sichtbar ist', async () => {
+  const nav = new Navigation({}), orte = [];
+  nav.gehe = async (_, punkt) => { orte.push(punkt); return true; };
+  const welt = { karte: 'Nordtor-Viertel', halb: { x: 5, y: 3 }, ziele: [],
+    blick: { links: 277, rechts: 757, oben: 111, unten: 381 }, prompt: '' };
+  const ziel = 'Die Gäste unter dem Kronleuchter betrac…';
+  await nav.schritt(ziel, { ...welt, fuss: { x: 518, y: 248 }, marke: { x: 512, y: 218 } });
+  await nav.schritt(ziel, { ...welt, fuss: { x: 518, y: 236 }, marke: { x: 512, y: 221 } });
+  assert.ok(orte.at(-1).y < 224);
+  assert.equal(orte.at(-1).x, 518);
+  assert.match(await nav.schritt(ziel, { ...welt, fuss: orte.at(-1), marke: { x: 285, y: 120, rand: true } }),
+    /sichtbaren Zielpfeils/);
+  const haltestelle = { x: 24, y: 122, art: 'travel', name: 'Stadtkarte öffnen', prompt: 'Stadtkarte öffnen' };
+  nav.page = { keyboard: { down: async () => {}, up: async () => {} } };
+  assert.equal(await nav.schritt(ziel, { ...welt, fuss: { x: 24, y: 122 }, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    ziele: [haltestelle], prompt: haltestelle.prompt, marke: { x: 10, y: 108, rand: true } }), 'E – Stadtkarte öffnen');
+});
