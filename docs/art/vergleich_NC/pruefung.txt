@@ -1,0 +1,12 @@
+Prüfung NC gegen origin/main
+
+public/sprites/battle/enemy_buergermeister__ph_buergermeister_echo_nc.png  [neu]  576x576, 29 Farben; Figur 77–82 px in 96er-Zelle
+public/sprites/battle/enemy_rv_echo_nc.png  [neu]  288x288, 28 Farben; Figur 42–45 px in 48er-Zelle
+public/sprites/battle/enemy_rv_kessel_nc.png  [neu]  288x288, 28 Farben; Figur 38–39 px in 48er-Zelle
+public/sprites/battle/enemy_rv_sq_moor_nc.png  [neu]  288x288, 28 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_rv_sq_uhr_nc.png  [neu]  288x288, 27 Farben; Figur 40–42 px in 48er-Zelle
+public/sprites/battle/enemy_rv_sq_waage_nc.png  [neu]  288x288, 27 Farben; Figur 35–37 px in 48er-Zelle
+docs/art/nc_kampfblaetter.png  [neu]  3872x2872, 2406 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
