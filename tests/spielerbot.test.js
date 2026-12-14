@@ -1406,3 +1406,55 @@ test('Ein unbekannter oder mehrdeutiger Ortsname im Gespräch ergibt kein Kutsch
   assert.equal(karte.bekannterHalt('Gießerei'), null);
   assert.equal(karte.bekannterHalt('Alte Gießerei'), 'Alte Gießerei');
 });
+
+test('Bei einer Personensuche im Reisejournal fällt die neu hinzugekommene Figur auch ohne Bezirksnamen auf', async () => {
+  const nav = new Navigation({}), orte = [];
+  nav.gehe = async (_, punkt) => { orte.push(punkt); return true; };
+  const welt = { karte: 'Glockengießerei Brannock', fuss: { x: 264, y: 250 }, halb: { x: 5, y: 3 },
+    blick: { links: 16, rechts: 496, oben: 18, unten: 288 }, ziele: [
+      { name: 'Person', art: 'npc', x: 168, y: 178 }, { name: 'Person', art: 'npc', x: 392, y: 153 }] };
+  await nav.schritt('Gussform untersuchen · hier', welt);
+  const neu = { name: 'Person', art: 'npc', x: 392, y: 210 };
+  await nav.schritt('Stell Miriam Vey in der Resonanzkammer · hier', { ...welt,
+    marke: { x: 264, y: 246 }, ziele: [...welt.ziele, neu] }, { wegweiser: false });
+  assert.ok(orte.at(-1).x > 264);
+});
+
+test('In der im Journal genannten Kammer bleibt das Ziel vor Ort, auch wenn der Kutschenhalt draußen liegt', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const page = { keyboard: { down: async () => {}, up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', notizen: [], knoepfe: [], toasts: [], ort: 'Revier', ziel: 'Marlowe · hier' };
+  const ort = 'Glockengießerei Brannock';
+  await ui.schritt(page, { ...welt, art: 'karte', titel: ort, knoepfe: [{ modus: true, taste: '1', text: 'Sicher' }] });
+  await ui.schritt(page, welt);
+  await ui.schritt(page, { ...welt, art: 'dialog', name: 'Marlowe', sprecher: 'Marlowe', text: 'Hinunter!',
+    knoepfe: [{ wahl: true, taste: '1', text: 'Zur Gießerei.' }] });
+  const auftrag = 'Stell Miriam Vey in der Resonanzkammer';
+  await ui.schritt(page, { ...welt, art: 'text', titel: 'Unterwegs: Journal lesen', ziel: '', ort: '',
+    text: 'Fall 5: Der Chor in der Glocke: ' + auftrag });
+  const dort = { ...welt, ort, ziel: 'Marlowe · Polizeirevier Kettle…' };
+  await ui.schritt(page, dort);
+  const kammer = { ...dort, ort: 'Resonanzkammer unter der Gießerei', prompt: 'Hinauf in die Gießerei' };
+  await ui.schritt(page, kammer, { karte: ort, art: 'door', prompt: 'In die Resonanzkammer hinabsteigen' });
+  assert.equal(ui.nebenziel(), auftrag + ' · hier');
+  await ui.schritt(page, dort);
+  assert.equal(ui.nebenziel(), auftrag + ' · hier');
+});
+
+test('Der E-Text der Treppe aus dem Journal hat Vorrang vor ihrer Silhouette und gilt auch zur Rückkehr', async () => {
+  const tasten = [], prompt = 'In die Resonanzkammer hinabsteigen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  const bild = { karte: 'Glockengießerei', fuss: { x: 392, y: 200 }, halb: { x: 5, y: 3 }, prompt,
+    blick: { links: 64, rechts: 544, oben: 18, unten: 288 }, ziele: [
+      { x: 392, y: 210, name: 'Person', art: 'npc' }, { x: 392, y: 200, name: prompt, prompt, art: 'door' }] };
+  const ziel = 'Stell Miriam Vey in der Resonanzkammer · hier';
+  for (let i = 0; i < 2; i++) {
+    assert.equal(await nav.schritt(ziel, bild, { wegweiser: false }), 'E – ' + prompt);
+    const zurueck = 'Hinauf in die Gießerei';
+    const kammer = { ...bild, karte: 'Resonanzkammer unter der Gießerei', prompt: zurueck, ziele: [
+      { x: 360, y: 142, name: 'Person', art: 'npc' }, { x: 392, y: 200, name: zurueck, prompt: zurueck, art: 'door' }] };
+    assert.match(await nav.schritt(ziel, kammer, { wegweiser: false }), /Laufen zu Person/);
+  }
+  assert.deepEqual(tasten, ['e', 'e']);
+});

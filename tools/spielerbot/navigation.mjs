@@ -351,7 +351,8 @@ export class Navigation {
     const fernziel = teile.length > 1 && !hier && !optionen.gemerkt;
     // Nach einer mündlichen Ortsangabe ohne passende HUD-Markierung:
     // Welche Figuren sind seit dem früheren Besuch hinzugekommen?
-    const ortshinweis = optionen.wegweiser === false && hier && treffer(teile[0], s.karte);
+    const ortshinweis = optionen.wegweiser === false && hier &&
+      (treffer(teile[0], s.karte) || /^(?:stell(?:e)?|sprich|befrage|triff)\s/iu.test(teile[0]));
     if (!this.personen.has(s.karte)) this.personen.set(s.karte, new Map());
     const personen = this.personen.get(s.karte);
     for (const z of s.ziele) if (z.art === 'npc' && !personen.has(g.index(z))) personen.set(g.index(z), kontext);
@@ -415,6 +416,9 @@ export class Navigation {
       const name = [z.name, z.beschriftung, z.prompt].join(' ');
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
       if (wiedersehen(z)) return 2000;
+      // Auch eine Treppe kann wie eine Figur aussehen. Der passende
+      // E-Text zum Auftrag im Journal benennt den Eingang eindeutig.
+      if (ortshinweis && z.art === 'door' && z.prompt && treff) return 1200;
       if (nachfragen(z)) return 120;
       if (rueckweg && z.prompt && durchgang(z) && abstand(z, eingang) < 32) return 1150;
       if (z.art === 'rueckweg') return 900;

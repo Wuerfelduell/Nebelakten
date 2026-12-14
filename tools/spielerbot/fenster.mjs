@@ -398,9 +398,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
     wiederhole() { erneut = [...dialogfolge]; },
     liesNeueNotizen() { const n = [...nachgelesen]; nachgelesen.clear(); return n; },
     nebenziel() {
-      if (ansage) return standort === ansage.ort
-        ? (ansage.auftrag || ansage.wortlaut) + ' · hier'
-        : ansage.wortlaut + ' · ' + ansage.halt;
+      if (ansage) {
+        // Der im Journal genannte Raum kann hinter einer weiteren Tür
+        // liegen. Dort nicht gleich wieder zum Kutschenhalt umkehren.
+        const vorOrt = standort === ansage.ort || ansage.auftrag && treffer(standort, ansage.auftrag);
+        return vorOrt ? (ansage.auftrag || ansage.wortlaut) + ' · hier' : ansage.wortlaut + ' · ' + ansage.halt;
+      }
       return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null;
     },
     gemerkteTuer() { return ansage?.tuer?.karte === standort ? ansage.tuer : null; },
