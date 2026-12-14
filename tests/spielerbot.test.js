@@ -1347,3 +1347,20 @@ test('Auch die Ohnmachtstafel nimmt E erst nach der Einblendung an', async () =>
   assert.equal(tasten[0].k, 'e');
   assert.ok(tasten[0].zeit >= 300);
 });
+
+test('Bei einer späteren Fahrt zum selben Ziel gilt der Randpfeil an der Stadtkarte wieder', async () => {
+  const tasten = [], prompt = 'Stadtkarte öffnen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  const ziel = 'Professor Lucius Starling · Sternwarte a…';
+  const welt = { karte: 'Nordtor-Viertel', halb: { x: 5, y: 3 }, fuss: { x: 25, y: 120 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, prompt, marke: { x: 10, y: 108, rand: true },
+    ziele: [{ name: prompt, art: 'travel', prompt, x: 25, y: 120 }] };
+  assert.equal(await nav.schritt(ziel, welt), 'E – ' + prompt);
+  await nav.schritt('Professor Lucius Starling · hier', { ...welt, karte: 'Sternwarte am Krater',
+    marke: { x: 230, y: 74 } });
+  nav.neueNotiz();
+  await nav.schritt('Ezra · hier', { ...welt, marke: { x: 450, y: 50, rand: true } });
+  assert.equal(await nav.schritt(ziel, welt), 'E – ' + prompt);
+  assert.deepEqual(tasten, ['e', 'e']);
+});

@@ -421,10 +421,11 @@ export class Navigation {
       // Am Kartenrand überdeckt der Richtungspfeil oft das Reisesymbol.
       // Der eingeblendete E-Hinweis bestätigt, dass der Ausgang schon erreichbar ist.
       const stadtkarte = /stadtkarte/i.test(z.prompt) || z.art === 'travel';
-      // Bei einem abgeschnittenen Auftrag fehlt manchmal sogar das „·“.
-      // Erst der Pfeil unmittelbar am Haltepunkt bestätigt den Kartenwechsel.
-      if (!hier && teile.length === 1 && wegweiser.endsWith('…') && stadtkarte && z.prompt &&
-          !besucht(z) && s.marke?.rand && abstand(s.fuss, s.marke) < 24) return 1200;
+      // Ein Pfeil unmittelbar am Haltepunkt bestätigt den Kartenwechsel,
+      // auch beim zweiten Auftrag am selben Ort oder bei gekürzter Anzeige.
+      const abgeschnitten = teile.length === 1 && wegweiser.endsWith('…');
+      if (!imZielbezirk && (fernziel || abgeschnitten) && stadtkarte && z.prompt &&
+          s.marke?.rand && abstand(s.fuss, s.marke) < 24) return 1200;
       // Ein markierter Ausgang zum Fernziel bleibt nach der Rückkehr
       // verwendbar, auch wenn wir ihn für denselben Auftrag schon benutzt haben.
       if (fernziel && z.markiert && (durchgang(z) || z.art === 'marke')) return 1100;
