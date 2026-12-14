@@ -338,11 +338,17 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const schluessel = JSON.stringify([ziel, s.sprecher, fragen.map((b) => b.text)]);
         const wahlen = antworten.get(schluessel) ?? new Map();
         antworten.set(schluessel, wahlen);
+        // Bei sonst gleich passenden Aussagen den zuletzt gelesenen
+        // Bestätigungen und Schlüssen folgen. Vermutungen zählen hier nicht.
+        const belege = new Set([...geleseneNotizen].filter(n => /^(Bestätigt|Schlussfolgerung):/i.test(n))
+          .slice(-10).flatMap(woerter).filter(w => w.length >= 4));
         const reihe = fragen.map((b) => ({
           b, oft: wahlen.get(b.text) ?? 0,
           passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || ''), ende: istAbschied(b.text),
+          belegt: new Set(woerter(b.text).filter(w => belege.has(w))).size,
           los: zufall(),
-        })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) || b.passt - a.passt || a.los - b.los);
+        })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) ||
+          b.passt - a.passt || b.belegt - a.belegt || a.los - b.los);
         if (!dialogWarOffen) { dialogfolge = []; dialogWarOffen = true; rueckfrage = null; }
         // Nach einer Ohnmacht kennt der Spieler die Antworten, mit denen er
         // den Kampf ausgelöst hat. Nur weiterbenutzen, solange sie angeboten werden.

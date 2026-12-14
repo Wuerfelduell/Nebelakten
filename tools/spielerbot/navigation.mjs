@@ -101,6 +101,9 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
   const start = g.index(fuss);
   const offen = [start];
   const kosten = new Map([[start, 0]]);
+  // Nach zwei gescheiterten Anläufen lohnt auch ein längerer
+  // Rückweg durch einen bereits benutzten Gang.
+  const unbekannt = sperren.size >= 2 ? 10 : 1.75;
   const vorgaenger = new Map();
   const schaetzung = i => Math.max(0, abstand(g.punkt(i), ziel) - radius) / KACHEL;
   const rang = new Map([[start, schaetzung(start)]]);
@@ -130,7 +133,8 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
       // bleiben ein Umweggrund, aber ein Durchgang kann wieder frei sein.
       const erfahrung = g.wege.get(nach);
       const umweg = rand || g.belegt.has(nach) || erfahrung === 'blockiert';
-      const neu = kosten.get(i) + (erfahrung === 'frei' ? 1 : 1.75) + (wechsel ? 0.25 : 0) + (umweg ? 5 : 0);
+      const neu = kosten.get(i) + (erfahrung === 'frei' ? 1 : unbekannt)
+        + (wechsel ? 0.25 : 0) + (umweg ? 3 * unbekannt : 0);
       if (neu >= (kosten.get(nach) ?? Infinity)) continue;
       kosten.set(nach, neu);
       rang.set(nach, neu + schaetzung(nach));

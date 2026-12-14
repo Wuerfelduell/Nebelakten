@@ -584,3 +584,50 @@ test('Im engen Gang neben Elias vor dem Abbiegen mittig an der Figur vorbeigehen
   for (let i = 0; i < 3 && welt.fuss.y < 152; i++) await nav.schritt('Miriam Vey · Lagerhaus 7, Kanalhafen', welt);
   assert.ok(welt.fuss.y >= 152);
 });
+
+test('Bei einer Fallantwort zählen gelesene Bestätigungen und Schlüsse auch nach dem Schließen des Notizbuchs', async () => {
+  for (const seed of [1, 2, 3]) {
+    const ui = neuerFensterSpieler(seed);
+    const tasten = [];
+    const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+    const ziel = 'Constable Price · hier';
+    await ui.schritt(page, { art: 'welt', ziel, knoepfe: [], notizen: [
+      'Schlussfolgerung: Die Spur führt zu M. Vey', 'Schlussfolgerung: Elias ist nicht ertrunken',
+      'Bestätigt: Elias hat sich aus dem Kanal gezogen.', 'Bestätigt: Elias ist nach dem Sturz zum Pfandhaus gegangen.',
+    ] });
+    await ui.schritt(page, { art: 'dialog', ziel, notizen: [], sprecher: 'Price',
+      text: 'Na dann. Ich höre. Was ist mit Elias Thorne passiert?',
+      knoepfe: ['Er war betrunken und ist im Kanal ertrunken.', 'Miriam Vey hat ihn mit einem Ritual in den Kanal gelockt. Er ist tot.',
+        'Vey wollte ihn mit einem Ritual holen. Elias lebt. Die Spur führt zum Pfandhaus. Schick jemanden hin.', 'Ich brauche noch Zeit.']
+        .map((text, i) => ({ wahl: true, taste: String(i + 1), text })),
+    });
+    assert.deepEqual(tasten, ['3']);
+  }
+});
+
+test('Auf dem Weg zu Hester bei einer langen Wand den bekannten Durchgang wiederfinden', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const welt = { karte: 'Revier', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 376, y: 104 }, halb: { x: 5, y: 3 }, ziele: [] };
+  // Sichtbarer Hinweg vom Arzt über den Gang zum Spind.
+  for (const [x, y] of [[296, 104], [248, 104], [248, 184], [312, 184], [312, 216]]) {
+    welt.marke = { x, y: y - 16 };
+    nav.gehe = async s => { s.fuss = { x, y }; return true; };
+    await nav.schritt('Zum Spind · hier', welt);
+  }
+  const hester = { art: 'npc', name: 'Person', x: 424, y: 105 };
+  welt.ziele = [hester];
+  welt.marke = { x: 424, y: 76 };
+  nav.gehe = async (s, p) => {
+    if (s.fuss.x >= 264 && s.fuss.y > 168 && p.y <= 168) return false;
+    s.fuss = p;
+    return true;
+  };
+  for (let i = 0; i < 22 && !tasten.length; i++) {
+    if (Math.hypot(welt.fuss.x - hester.x, welt.fuss.y - hester.y) < 22) {
+      welt.prompt = hester.prompt = 'Mit Hester Marsh sprechen';
+    }
+    await nav.schritt('Hester Marsh · hier', welt);
+  }
+  assert.deepEqual(tasten, ['e']);
+});
