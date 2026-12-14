@@ -5,7 +5,7 @@ import { setTimeout as warte } from 'node:timers/promises';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { Navigation, aufgabe } from './navigation.mjs';
-import { liesFenster, neuerFensterSpieler, warteAufOrtswechsel } from './fenster.mjs';
+import { liesSpielbild, neuerFensterSpieler, neuesReisejournal, warteAufOrtswechsel } from './fenster.mjs';
 import { erstelleKampfspieler } from './kampf.mjs';
 import { beobachte, messeZusammen, nachlese, schreibeBericht, vermerkeFall } from './bericht.mjs';
 import { neuesBossarchiv, spieleBossproben, BOSSE } from './bossprobe.mjs';
@@ -44,6 +44,7 @@ const b = {
 let server, browser, page, nav, welt, depot;
 let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
 const stillstand = neuerStillstand();
+const journal = neuesReisejournal();
 const wegweiser = new Set();
 const letzte = [];
 const sperren = new Set();
@@ -100,14 +101,7 @@ async function spieleGeschichte(url) {
   fortschritt();
 
   while (b.schritte < schrittgrenze) {
-    // Beim Laden bleibt die Weltszene unter der Tafel stehen. Eine Wartezeit
-    // ist weder ein Spielerschritt noch ein fehlgeschlagener Gehversuch.
-    const s = await liesFenster(page);
-    if (s.art === 'laden') {
-      stillstand.pause();
-      await page.locator('.ladebild:visible, #boot:visible').first().waitFor({ state: 'hidden', timeout: 180000 });
-      continue;
-    }
+    const { s, aktuell } = await liesSpielbild(page, nav, stillstand);
     b.schritte++;
     if (/\bDunscar\b/i.test([s.ort, s.kapitelText].filter(Boolean).join(' '))) dunscarBetreten = true;
     if ((s.ziel || (s.art === 'welt' && s.ort)) && s.ziel !== b.wegweiser) {
@@ -118,6 +112,8 @@ async function spieleGeschichte(url) {
         fortschritt();
       }
     }
+    const eintrag = journal(s);
+    if (eintrag) { s.notizen.push(eintrag); aktion(eintrag); }
     for (const notiz of [...s.notizen, ...ui.liesNeueNotizen()]) if (!b.notizen.includes(notiz)) {
       b.notizen.push(notiz);
       nav.neueNotiz();
@@ -146,7 +142,6 @@ async function spieleGeschichte(url) {
     if (starlingBeleg && bis === 'kapitel3_done' && s.art !== 'kampf') {
       b.ergebnis = 'Starling am Ende von Kapitel 3 besiegt'; b.beleg = starlingBeleg; break;
     }
-    const aktuell = s.art === 'welt' ? await nav.sicht() : null;
     if (aktuell) {
       welt = aktuell;
       if (aktuell.karte && !b.orte.includes(aktuell.karte)) {

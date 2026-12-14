@@ -144,6 +144,40 @@ export async function liesFenster(page) {
   });
 }
 
+// Zwischen dem Überspringen einer Szene und dem Kampfbild fehlen kurz
+// sowohl Welt als auch HUD. In diesem Moment gibt es keine Spielereingabe.
+export async function liesSpielbild(page, nav, stillstand) {
+  const frist = Date.now() + 180000;
+  for (;;) {
+    const s = await liesFenster(page);
+    const aktuell = s.art === 'welt' ? await nav.sicht() : null;
+    const leer = s.art === 'welt' && !aktuell && !s.ort && !s.ziel && !s.uhr && !s.prompt && !s.notizen.length;
+    if (!leer && s.art !== 'laden') return { s, aktuell };
+    stillstand.pause();
+    const rest = frist - Date.now();
+    if (rest <= 0) throw new Error('Drei Minuten lang kein spielbares Bild nach dem Szenenwechsel.');
+    if (leer) await page.waitForTimeout(80);
+    else await page.locator('.ladebild:visible, #boot:visible').first().waitFor({ state: 'hidden', timeout: rest });
+  }
+}
+
+// Bei unverändertem HUD kann sich der schriftliche Auftrag schon geändert
+// haben. Weder der Fahrttext noch ein wiederholter Eintrag sind Fortschritt.
+export function neuesReisejournal() {
+  const faelle = new Map();
+  return s => {
+    if (s.art !== 'text' || s.titel !== 'Unterwegs: Journal lesen' || s.text.endsWith('…')) return null;
+    const eintrag = s.text.match(/\b(Fall \d+: [^:]+): (.+)$/u);
+    if (!eintrag) return null;
+    const [, fall, auftrag] = eintrag;
+    if (!faelle.has(fall)) faelle.set(fall, new Set());
+    const gesehen = faelle.get(fall);
+    const geaendert = gesehen.size > 0 && !gesehen.has(auftrag);
+    gesehen.add(auftrag);
+    return geaendert ? 'Reisejournal · ' + eintrag[0] : null;
+  };
+}
+
 async function taste(page, key) {
   await page.keyboard.down(key);
   try { await page.waitForTimeout(45); } finally { await page.keyboard.up(key); }

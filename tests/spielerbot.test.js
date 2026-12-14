@@ -1177,3 +1177,39 @@ test('Bei geänderter Kutschennummer den angezeigten Ort vor der Abfahrt prüfen
   await ui.schritt(page, fahrt('1', 'Ruine'), '', 'Ruine');
   assert.deepEqual(tasten, ['2', '1', '2', '2', 'Escape', '1', '1']);
 });
+
+test('Bei der Kampfeinleitung sind leere Übergangsbilder keine sechs Tastenschritte', async () => {
+  const { liesSpielbild } = await import('../tools/spielerbot/fenster.mjs');
+  const leer = { art: 'welt', ort: '', ziel: '', uhr: '', prompt: '', notizen: [] };
+  const aktiveWelt = { ...leer, ort: 'Turm', uhr: '07:10' };
+  const bilder = [aktiveWelt, ...Array(6).fill(leer), { art: 'kampf' }, aktiveWelt];
+  let gewartet = 0;
+  const page = { evaluate: () => bilder.shift(), waitForTimeout: async () => { gewartet++; } };
+  const nav = { sicht: async () => null };
+  const uhr = neuerStillstand();
+  uhr.fortschritt(0);
+  assert.equal((await liesSpielbild(page, nav, uhr)).s.ort, 'Turm');
+  assert.equal(uhr.pruefe(58, '07:10'), null);
+  assert.equal((await liesSpielbild(page, nav, uhr)).s.art, 'kampf');
+  assert.equal(gewartet, 6);
+  assert.equal(uhr.pruefe(59, null), null);
+  assert.equal((await liesSpielbild(page, nav, uhr)).s.ort, 'Turm');
+  assert.match(uhr.pruefe(60, '10:10'), /60 Schritten.*0 Spielsekunden/);
+});
+
+test('Nur eine erstmals geänderte Fallnotiz im sichtbaren Reisejournal ist neu', async () => {
+  const { neuesReisejournal } = await import('../tools/spielerbot/fenster.mjs');
+  const journal = neuesReisejournal();
+  const eintrag = (ort, aufgabe) => ({ art: 'text', titel: 'Unterwegs: Journal lesen',
+    text: 'Die Kutsche fährt nach ' + ort + '. Fall 4: Die gestohlenen Stimmen: ' + aufgabe });
+  const a = eintrag('Kettlegate', 'Berichte Inspektorin Marlowe');
+  const b = eintrag('Nordtor-Viertel', 'Stell den Täter im Uhrturm');
+  assert.equal(journal(a), null);
+  assert.equal(journal(eintrag('Ashgrove Lane', 'Berichte Inspektorin Marlowe')), null);
+  assert.equal(journal({ ...b, art: 'dialog' }), null);
+  assert.equal(journal({ ...b, titel: 'Belohnung' }), null);
+  assert.equal(journal(eintrag('Nordtor-Viertel', 'Stell den Täter im Uhr…')), null);
+  assert.equal(journal(b), 'Reisejournal · Fall 4: Die gestohlenen Stimmen: Stell den Täter im Uhrturm');
+  assert.equal(journal(a), null);
+  assert.equal(journal(b), null);
+});
