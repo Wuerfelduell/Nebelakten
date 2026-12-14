@@ -1946,3 +1946,14 @@ test('Für drei Pixel bis zur Kurve nur antippen, bei ausbleibender Bewegung etw
   assert.ok(zeiten[0] < 40);
   assert.equal(zeiten[2], 50);
 });
+
+test('Nach dem Hinweis zum nächsten Ort kein neues Thema beginnen, eine offene Frage aber noch stellen', async () => {
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  for (const text of ['Ich hab eine Geschichte für dich.', 'Wo verkaufst du sonst?']) {
+    const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+    await ui.schritt(page, { art: 'dialog', ziel: 'Agnes Crane · Ruine von St. Ebba', sprecher: 'Pip', name: 'Pip',
+      text: '„Sonst noch was?“', notizen: ['Neuer Hinweis: Graue Frauen am Hafen'],
+      knoepfe: [text, 'Heute nicht.'].map((s, i) => ({ text: (i + 1) + ' ' + s, wahl: true, taste: String(i + 1) })) });
+  }
+  assert.deepEqual(tasten, ['2', '1']);
+});

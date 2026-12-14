@@ -575,7 +575,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const bekannt = wieder?.schluessel === schluessel && fragen.find((b) => b.text === wieder.text);
         // Nach einem Hinweis direkt ins Notizbuch, statt am Ende des
         // Gesprächs beispielsweise wieder das Training zu beginnen.
-        const ausgefragt = reihe.every(r => r.ende || gefragt(r.b));
+        // Nach einer Auskunft mit neuem Fernziel keine sachfremde
+        // Geschichte anbieten, nur weil sie vor dem Abschied steht.
+        const weiterreise = /\s·\s(?!hier\b|…)/iu.test(ziel)
+          && s.notizen.some(n => /^Neuer Hinweis:/i.test(n));
+        const ausgefragt = reihe.every(r => r.ende || gefragt(r.b) ||
+          (weiterreise && !r.b.text.includes('?') && !r.benutzen && !r.passt && !r.belegt));
         const abschied = (buchZiel.test(ziel) || andererAuftrag || nochEinmal || ausgefragt) && reihe.find(r => r.ende)?.b;
         const bericht = meldung && !wahlen.has(meldung.text) && s.name && treffer(s.name, ziel) && meldung;
         const wahl = bekannt || abschied || bericht || reihe[0]?.b;
