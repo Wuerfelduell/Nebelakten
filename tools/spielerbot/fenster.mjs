@@ -537,6 +537,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return await waehleKnopf(page, wahl) ? `Stadtkarte: ${wahl.text}` : `Reiseziel nicht fokussierbar: ${wahl.text}`;
       }
       if (s.art === 'text') {
+        // Die Siegtafel ist schon lesbar, während sie den ersten
+        // Tastendruck noch verwirft. Erst nach der Einblendung bestätigen.
+        if (/^Sieg:/i.test(s.titel)) await page.waitForTimeout(340);
         const weiter = await druecke('e', `Weiter: ${s.titel || s.text.slice(0, 65)}`);
         if (s.ort && /^Unterwegs:/i.test(s.titel)) await warteAufOrtswechsel(page, s.ort);
         return weiter;

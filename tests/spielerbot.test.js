@@ -761,3 +761,14 @@ test('Vor dem offenen Grab nach der Kollision die schmale Lücke zwischen den Hi
   assert.ok(karte.fuss.y < 305);
   assert.equal(karte.fuss.x, 120);
 });
+
+test('Vor Weiter auf der Siegtafel das Einblenden abwarten, damit der erste Tastendruck ankommt', async () => {
+  let zeit = 0;
+  const gedrueckt = [], page = { keyboard: { down: async k => gedrueckt.push({ k, zeit }), up: async () => {} },
+    waitForTimeout: async ms => { zeit += ms; } };
+  await neuerFensterSpieler().schritt(page, { art: 'text', titel: 'Sieg: Sergeant Holt', ziel: 'Inspektorin Marlowe · hier',
+    notizen: [], knoepfe: [{ text: 'Weiter E', taste: 'E', fokus: true }] });
+  assert.equal(gedrueckt.length, 1);
+  assert.equal(gedrueckt[0].k, 'e');
+  assert.ok(gedrueckt[0].zeit >= 300);
+});
