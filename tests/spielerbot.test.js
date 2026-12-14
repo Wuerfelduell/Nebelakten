@@ -744,3 +744,20 @@ test('Ein unbekannter Stillstand bleibt rot und wird im Bericht als ungeprüft g
   assert.match(md, /> \[!CAUTION\]\n> .*Ursache offen/);
   assert.doesNotMatch(md, /Sackgasse \(echt\)/);
 });
+
+test('Vor dem offenen Grab nach der Kollision die schmale Lücke zwischen den Hindernissen mittig nehmen', async () => {
+  const blockiert = [], nav = new Navigation({}, { blockiert: fund => blockiert.push(fund) });
+  const karte = { karte: 'Ruine', geistsicht: false, blick: { links: 0, rechts: 480, oben: 82, unten: 352 },
+    fuss: { x: 168, y: 305 }, halb: { x: 5, y: 3 }, marke: { x: 104, y: 200 },
+    ziele: [{ name: 'Person', art: 'npc', x: 136, y: 281 }] };
+  nav.gehe = async (s, p) => {
+    if (p.y < s.fuss.y && Math.abs(p.x - 120) > 2.5) return false;
+    // Ein längerer Schritt von rechts endet zunächst sechs Pixel neben der Mitte.
+    s.fuss = p.x === 120 && s.fuss.x >= 130 ? { x: 114, y: p.y } : p;
+    return true;
+  };
+  for (let i = 0; i < 10 && karte.fuss.y >= 305; i++) await nav.schritt('Offenes Grab untersuchen · hier', karte);
+  assert.deepEqual(blockiert, []);
+  assert.ok(karte.fuss.y < 305);
+  assert.equal(karte.fuss.x, 120);
+});

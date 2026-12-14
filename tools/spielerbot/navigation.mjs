@@ -432,7 +432,11 @@ export class Navigation {
       const ausrichten = { ...s.fuss, [quer]: mitteStart[quer] };
       const versatz = s.fuss[quer] - mitteStart[quer];
       const seite = Math.sign(versatz) * (quer === 'x' ? 1 : g.breite);
-      const eng = Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1)
+      // Nach einer Kollision erst mittig in einen unbekannten Durchlass
+      // gehen. Ragt der Fuß seitlich heraus, wirkt sonst auch die Lücke blockiert.
+      const seitlich = this.sperren.size && g.wege.get(weg[1]) !== 'frei'
+        && Math.abs(versatz) + s.halb[quer] >= KACHEL / 2;
+      const eng = seitlich || Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1)
         .some(i => g.belegt.has(i + seite) || g.wege.get(i + seite) === 'blockiert');
       if (!eng && g.frei(s.fuss, geradeaus)) punkt = geradeaus;
       else if (g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
