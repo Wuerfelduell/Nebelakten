@@ -435,11 +435,15 @@ export class Navigation {
     const nachfragen = z => !wegweiser && z.art === 'npc' && z.prompt && !besucht(z);
     const geplanterAusgang = z => z.prompt && z.prompt === optionen.gemerkt?.name &&
       durchgang(z) && abstand(z, optionen.gemerkt) < 32;
+    // Beim Näherkommen ersetzt das Namensschild „Person“. Die
+    // benachbarte, weiterhin unbekannte Figur ist kein besseres Ziel.
+    const geplantePerson = z => optionen.gemerkt?.art === 'npc' && z.art === 'npc' &&
+      abstand(z, optionen.gemerkt) < 12;
     function rang(z) {
       const name = [z.name, z.beschriftung, z.prompt].join(' ');
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
       if (wiedersehen(z)) return 2000;
-      if (geplanterAusgang(z)) return 1200;
+      if (geplanterAusgang(z) || geplantePerson(z)) return 1200;
       // Auch eine Treppe kann wie eine Figur aussehen. Der passende
       // E-Text zum Auftrag im Journal benennt den Eingang eindeutig.
       if (ortshinweis && z.art === 'door' && z.prompt && treff) return 1200;
@@ -485,7 +489,7 @@ export class Navigation {
       abstand(von, marke) <= 10 && abstand(s.fuss, marke) <= 24;
     const ausgangBereit = verfuegbar.some(z => geplanterAusgang(z) ||
       fernziel && z.prompt && durchgang(z) && rang(z) >= 1200);
-    const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) || wiedersehen(z) ||
+    const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) || wiedersehen(z) || geplantePerson(z) ||
       hier && z.art === 'npc' && !besucht(z) ||
       treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen || leereLupe)) {

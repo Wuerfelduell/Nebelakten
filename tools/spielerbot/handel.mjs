@@ -144,13 +144,21 @@ export function neuerHandelsSpieler() {
   const laeden = new Map(), maerkte = new Set(), ausgaenge = new Map(), wege = new Map(), bedient = new Set(), vorbereitet = new Set();
   let ort = '', person = null, vorhaben = null, ausruesten = '', inventarOffen = false;
   const ortsname = text => kurz(text).split(/\s*·\s*Gefahr/i)[0].toLowerCase();
+  // Die Kutsche nennt z. B. nur „Nachtmarkt“, das Ortsschild ergänzt
+  // „unter der Krähenbrücke“. Die Wortgrenze trennt ähnliche Haltestellen.
+  const amMarkt = laden => laden?.markt && (ortsname(ort) === ortsname(laden.karte) ||
+    ortsname(ort).startsWith(ortsname(laden.karte) + ' '));
   const punktname = p => p.prompt || p.name;
-  const ladenKey = p => p.karte + '/' + p.name;
+  // „Person“ ist die unbeschriftete Silhouette, kein gemeinsamer Name
+  // für alle Anwesenden. An derselben Stelle kann später ein Name stehen.
+  const befragt = new Set();
+  const platz = p => [p.karte, Math.floor(p.x / 16), Math.floor(p.y / 16)].join('/');
+  const ladenKey = p => p.name === 'Person' ? platz(p) : p.karte + '/' + p.name;
   function merkeLaden(p) {
     if (p?.karte && p.name) laeden.set(ladenKey(p), { ...p, belegt: !!(p.belegt || laeden.get(ladenKey(p))?.belegt) });
   }
   function anbieter() {
-    return [...laeden.values()].filter(p => !vorhaben.versucht.has(ladenKey(p)))
+    return [...laeden.values()].filter(p => !vorhaben.versucht.has(ladenKey(p)) && (p.belegt || !befragt.has(platz(p))))
       .sort((a, b) => Number(b.karte === ort) - Number(a.karte === ort) || Number(!!b.belegt) - Number(!!a.belegt))[0];
   }
   function beende(grund) {
@@ -192,6 +200,7 @@ export function neuerHandelsSpieler() {
       }
       if (s.art === 'dialog' && kontakt?.karte === ort) {
         person = { ...kontakt, name: s.name || kontakt.name };
+        if (kontakt.art === 'npc') befragt.add(platz(kontakt));
         const angebot = s.knoepfe.find(b => b.wahl && !b.gesperrt && ladenOeffnen.test(b.text));
         // Ein Beruf wie „Blumenverkäuferin“ steht auch bei Zeugen.
         // Nach einem Gespräch zählt ein tatsächlich angebotenes Sortiment.
@@ -262,6 +271,15 @@ export function neuerHandelsSpieler() {
       if (!vorhaben) return null;
       if (vorhaben.inventar && s.art === 'buch') {
         const alle = s.knoepfe.find(b => b.kategorie && !b.gesperrt && /^alle\b/i.test(b.text));
+        // Bei ausgeklappter Übersicht liegen die Kategorien unter dem
+        // sichtbaren Ausschnitt. Erst nach dem Zuklappen erneut lesen.
+        if (!alle && !vorhaben.zugeklappt) {
+          const klappe = s.knoepfe.find(b => !b.gesperrt && /^Zuklappen\b/i.test(b.text));
+          if (klappe && await waehleKnopf(page, klappe, 'ArrowDown')) {
+            vorhaben.zugeklappt = true;
+            return 'Übersicht im Inventar zuklappen, um die Vorräte zu sehen';
+          }
+        }
         if (alle?.aktiv || (alle && await waehleKnopf(page, alle))) {
           const stapel = new Map();
           await suche(page, z => {
@@ -280,17 +298,21 @@ export function neuerHandelsSpieler() {
         if (voll) vorhaben.grund = 'Beide Vorräte waren schon im Inventar vollständig.';
         else if (vorhaben.mittellos) vorhaben.grund = 'Das HUD zeigt null Schilling für den Einkauf.';
         await taste(page, 'Escape');
-        return 'Inventar geprüft, Vorräte im Einkaufsbericht vermerkt';
-      }
-      if (vorhaben.laden?.markt && ortsname(ort) === ortsname(vorhaben.laden.karte) && welt) {
-        const befragt = welt.ziele.find(p => p.art === 'npc' && !vorhaben.versucht.has(ladenKey({ ...p, karte: ort })));
-        if (befragt) vorhaben.laden = { ...befragt, karte: ort };
-        else { vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null; }
+        return Object.values(vorhaben.bestand).every(Number.isInteger)
+          ? 'Inventar geprüft, Vorräte im Einkaufsbericht vermerkt'
+          : 'Vorräte nicht vollständig lesbar, unbekannte Mengen offenlassen';
       }
       if (!vorhaben.laden && !vorhaben.rueckweg) {
         vorhaben.laden = anbieter() ?? [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
           .find(p => !vorhaben.versucht.has(ladenKey(p)));
-        if (vorhaben.laden?.markt && ortsname(ort) === ortsname(vorhaben.laden.karte)) return null;
+      }
+      if (amMarkt(vorhaben.laden) && welt) {
+        const abstand = p => Math.hypot(p.x - welt.fuss.x, p.y - welt.fuss.y);
+        const kandidat = welt.ziele.filter(p => p.art === 'npc' && !befragt.has(platz({ ...p, karte: ort })) &&
+            !vorhaben.versucht.has(ladenKey({ ...p, karte: ort })))
+          .sort((a, b) => abstand(a) - abstand(b))[0];
+        if (kandidat) vorhaben.laden = { ...kandidat, karte: ort };
+        else { vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null; }
       }
       if (!vorhaben.laden) vorhaben.rueckweg = true;
       if (vorhaben.rueckweg && ort === vorhaben.zurueck) {
@@ -313,7 +335,7 @@ export function neuerHandelsSpieler() {
         return null;
       }
       const name = punktname(p);
-      await nav.schritt(name, welt, { wegweiser: false, gemerkt: { name, x: p.x, y: p.y } });
+      await nav.schritt(name, welt, { wegweiser: false, gemerkt: { name, art: p.art, x: p.x, y: p.y } });
       return true;
     },
   };

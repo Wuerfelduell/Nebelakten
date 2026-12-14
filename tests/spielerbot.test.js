@@ -1784,3 +1784,68 @@ test('Beim Einkaufsweg wartet die Navigation nach E an der Tür auf den Ortswech
   await nav.schritt(prompt, welt, { wegweiser: false, gemerkt: ausgang });
   assert.deepEqual(folge, ['e', 'Uhrturm am Nordtor']);
 });
+
+test('Nach der Fahrt zum Nachtmarkt den Markt vor Ort erkennen und eine sichtbare Person fragen', async () => {
+  const handel = neuerHandelsSpieler(), wege = [];
+  const page = { evaluate: async () => null, waitForTimeout: async () => {},
+    keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async (name, bild, optionen) => wege.push([name, optionen.gemerkt.x]) };
+  const ziel = 'Den bronzenen Engel stellen · Resonanzkammer unter der Gießerei,…';
+  const tor = { name: 'Stadtkarte öffnen', art: 'travel', x: 24, y: 106 };
+  const karte = { art: 'karte', knoepfe: [{ reiseziel: true, taste: '8', text: 'Nachtmarkt' }] };
+  await handel.schritt(page, karte, null, nav, 'Nan Kettle');
+  await handel.schritt(page, { art: 'welt' }, { karte: 'Revier', geld: 40, ziele: [tor] }, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, { karte: 'Revier', geld: 40, ziele: [tor] }, nav, ziel);
+  await handel.schritt(page, karte, null, nav, ziel);
+  await handel.schritt(page, { art: 'karte', titel: 'Nachtmarkt', knoepfe: [{ modus: true, taste: '1' }] }, null, nav, ziel);
+  const markt = { karte: 'Nachtmarkt unter der Krähenbrücke', ziele: [tor, { art: 'npc', x: 72, y: 90, name: 'Person' }] };
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  assert.deepEqual(wege, [['Stadtkarte öffnen', 24], ['Person', 72]]);
+});
+
+test('Die Vorratsprüfung klappt die sichtbare Übersicht zu und meldet unbekannte Mengen ehrlich', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [];
+  const seite = { art: 'buch', knoepfe: [{ text: 'Zuklappen ▴', fokus: true }] };
+  const page = { evaluate: async () => seite, waitForTimeout: async () => {},
+    keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const ziel = 'Felix Dunmore stellen · hier';
+  const welt = { karte: 'Uhrturm', geld: 40, ziele: [] };
+  await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+  await handel.schritt(page, seite, null, {}, ziel);
+  assert.deepEqual(tasten, ['i', 'Enter']);
+  assert.match(await handel.schritt(page, seite, null, {}, ziel), /nicht vollständig/);
+  assert.equal(tasten.at(-1), 'Escape');
+  await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+  assert.equal(handel.bericht.vorBossen[0].bestand.Heiltrank, null);
+});
+
+test('Die ausgewählte Person am Markt bleibt das Ziel, wenn der E-Hinweis ihren Namen zeigt', async () => {
+  const tasten = [], prompt = 'Mit Nan Kettle sprechen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  const bild = { karte: 'Nachtmarkt unter der Krähenbrücke', halb: { x: 5, y: 3 }, fuss: { x: 126, y: 136 },
+    blick: { links: 0, rechts: 480, oben: -31, unten: 239 }, prompt,
+    ziele: [{ art: 'npc', name: 'Nan Kettle', prompt, x: 136, y: 137 },
+      { art: 'npc', name: 'Person', x: 184, y: 121 }] };
+  const gemerkt = { art: 'npc', x: 136, y: 137, name: 'Person' };
+  assert.equal(await nav.schritt('Person', bild, { wegweiser: false, gemerkt }), 'E – ' + prompt);
+  assert.deepEqual(tasten, ['e']);
+});
+
+test('Zwei unbeschriftete Personen am Markt lassen sich am sichtbaren Standort unterscheiden', async () => {
+  const handel = neuerHandelsSpieler(), orte = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async (_, welt, option) => orte.push(option.gemerkt.x) };
+  const ziel = 'Den bronzenen Engel stellen · Gießerei';
+  const markt = { karte: 'Nachtmarkt', fuss: { x: 24, y: 106 }, ziele: [
+    { art: 'npc', name: 'Person', x: 120, y: 82 }, { art: 'npc', name: 'Person', x: 72, y: 90 }] };
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, taste: '8', text: 'Nachtmarkt' }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  nav.letzterKontakt = { ...markt.ziele[1], karte: markt.karte, name: 'Botin' };
+  await handel.schritt(page, { art: 'dialog', name: 'Botin', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  assert.deepEqual(orte, [72, 120]);
+});
