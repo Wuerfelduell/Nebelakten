@@ -28,25 +28,71 @@ function frameBoden(scene, sheet, name, ctx) {
   return null;
 }
 
-/** Fußzeile eines Kampfblatts als Anteil der Framehöhe (0..1) oder null, wenn nicht messbar. */
-export function fussAnteil(scene, sheet) {
+/**
+ * Fußzeilen eines Kampfblatts je Frame (Anteil der Framehöhe). Gemessen wird je Animation (Reihe):
+ * die unterste deckende Zeile über alle Frames der Animation gilt für jeden ihrer Frames. So bleiben
+ * Sprünge innerhalb einer Animation erhalten, aber Reihen, deren Boden höher gezeichnet ist (z. B. Treffer
+ * oder Angriff), stehen trotzdem auf dem Schatten. Frames ohne Animation nehmen die Ruhe-Fußzeile.
+ */
+function messen(scene, sheet) {
   if (gemessen.has(sheet)) return gemessen.get(sheet);
   let wert = null;
   try {
     if (scene.textures.exists(sheet)) {
-      const frames = battleSheetDef(scene, sheet)?.animations?.idle?.frames ?? [0];
+      const anims = battleSheetDef(scene, sheet)?.animations ?? {};
       const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-      const m = frames.map((n) => frameBoden(scene, sheet, n, ctx)).filter(Boolean);
-      if (m.length) wert = Math.max(...m.map((x) => x.boden)) / m[0].hoehe;
+      const boden = new Map();
+      const bodenVon = (n) => {
+        if (!boden.has(n)) boden.set(n, frameBoden(scene, sheet, n, ctx));
+        return boden.get(n);
+      };
+      const jeFrame = new Map();
+      let hoehe = null;
+      for (const a of Object.values(anims)) {
+        const m = (a?.frames ?? []).map(bodenVon).filter(Boolean);
+        if (!m.length) continue;
+        hoehe ??= m[0].hoehe;
+        const fuss = Math.max(...m.map((x) => x.boden));
+        for (const n of a.frames) jeFrame.set(String(n), Math.max(jeFrame.get(String(n)) ?? 0, fuss));
+      }
+      const idleFrames = anims.idle?.frames ?? [0];
+      const idle = idleFrames.map(bodenVon).filter(Boolean);
+      if (idle.length) {
+        hoehe ??= idle[0].hoehe;
+        wert = { ruhe: Math.max(...idle.map((x) => x.boden)) / hoehe, frames: new Map([...jeFrame].map(([n, b]) => [n, b / hoehe])) };
+      }
     }
   } catch { wert = null; } // z. B. ohne Canvas (Tests): Ursprung bleibt
   gemessen.set(sheet, wert);
   return wert;
 }
 
-/** Ursprung nach unten nur dann anheben, wenn unter den Füßen Luft ist; schwebende Blätter bleiben. */
+/** Fußzeile der Ruhebilder als Anteil der Framehöhe (0..1) oder null, wenn nicht messbar. */
+export function fussAnteil(scene, sheet) {
+  return messen(scene, sheet)?.ruhe ?? null;
+}
+
+const gesetzt = new Set();
+
+/**
+ * Ursprung nach unten nur dann anheben, wenn unter den Füßen Luft ist; schwebende Blätter bleiben.
+ * Setzt zusätzlich je Frame einen eigenen Drehpunkt (Phaser übernimmt ihn bei jedem Framewechsel),
+ * damit auch Angriff, Treffer und Niederlage auf dem Boden stehen.
+ */
 export function fussOrigin(scene, sheet, originY) {
   if (SCHWEBEN.test(sheet)) return originY;
-  const fuss = fussAnteil(scene, sheet);
-  return fuss !== null && fuss < originY ? fuss : originY;
+  const m = messen(scene, sheet);
+  if (!m || m.ruhe === null) return originY;
+  if (!gesetzt.has(sheet)) {
+    gesetzt.add(sheet);
+    const tex = scene.textures.get(sheet);
+    for (const name of tex.getFrameNames()) {
+      const fuss = m.frames.get(String(name)) ?? m.ruhe;
+      const f = tex.get(name);
+      f.customPivot = true;
+      f.pivotX = 0.5;
+      f.pivotY = Math.min(originY, fuss);
+    }
+  }
+  return Math.min(originY, m.ruhe);
 }
