@@ -1,0 +1,12 @@
+Prüfung ME gegen origin/main
+
+public/sprites/battle/enemy_chorfanatiker_me.png  [neu]  288x240, 28 Farben; Figur 38–40 px in 48er-Zelle
+public/sprites/battle/enemy_grubenkaempfer_me.png  [neu]  288x240, 20 Farben; Figur 37–40 px in 48er-Zelle
+public/sprites/battle/enemy_maskenspieler_me.png  [neu]  288x240, 23 Farben; Figur 39–40 px in 48er-Zelle
+public/sprites/battle/enemy_rook_me.png  [neu]  288x240, 19 Farben; Figur 37–40 px in 48er-Zelle
+public/sprites/battle/enemy_schlachtergehilfe_me.png  [neu]  288x240, 18 Farben; Figur 35–39 px in 48er-Zelle
+public/sprites/battle/enemy_silas_me.png  [neu]  288x240, 20 Farben; Figur 36–39 px in 48er-Zelle
+docs/art/me_kampfblaetter.png  [neu]  2364x2286, 38 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
