@@ -1531,3 +1531,22 @@ test('Eine neue Ziffer macht die bereits gestellte Frage im laufenden Gespräch 
   await dialog('Ada', liste, ende);
   assert.deepEqual(tasten, ['2', '1', '1', '1', '2', '1']);
 });
+
+test('Bei einer leeren Lupe nach dem Überqueren einmal Q probieren und den neu sichtbaren E-Hinweis lesen', async () => {
+  const tasten = [], schritte = [];
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async (_, punkt) => { schritte.push(punkt); return true; };
+  const welt = { karte: 'Ballsaal der Villa Ashcombe', halb: { x: 5, y: 3 }, ziele: [],
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, prompt: '' };
+  const ziel = 'Die Gäste unter dem Kronleuchter betrac…';
+  const an = (x, y) => ({ ...welt, fuss: { x, y: 135 }, marke: { x: 200, y } });
+  await nav.schritt(ziel, an(216, 118));
+  await nav.schritt(ziel, an(200, 120));
+  assert.equal(schritte.at(-1).x, 184);
+  assert.match(await nav.schritt(ziel, an(185, 122)), /^Q/);
+  const prompt = 'Die Gäste unter dem Kronleuchter betrachten';
+  await nav.schritt(ziel, { ...an(185, 118), geistsicht: true, prompt,
+    ziele: [{ name: prompt, prompt, art: 'objekt', x: 200, y: 136 }] });
+  await nav.schritt(ziel, an(185, 120));
+  assert.deepEqual(tasten, ['q', 'e']);
+});

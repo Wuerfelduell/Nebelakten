@@ -465,11 +465,16 @@ export class Navigation {
     const marke = verfuegbar.find(z => z.markiert);
     const nahe = !marke || (marke.art !== 'richtung' && abstand(s.fuss, marke) <= 42);
     const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');
+    // Nach einer Brückenmitte wandert das Zeichen weiter. Bleibt die
+    // Lupe über derselben leeren Stelle, kann der Q-Hinweis im HUD
+    // abgeschnitten sein. Einmal vom anderen Rand aus nachsehen.
+    const leereLupe = marke?.art === 'marke' && !s.prompt && von?.karte === s.karte &&
+      abstand(von, marke) <= 10 && abstand(s.fuss, marke) <= 24;
     const ausgangBereit = fernziel && verfuegbar.some(z => z.prompt && durchgang(z) && rang(z) >= 1200);
     const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) || wiedersehen(z) ||
       hier && z.art === 'npc' && !besucht(z) ||
       treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
-    if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen)) {
+    if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen || leereLupe)) {
       this.geprueft.add(suchschluessel);
       this.vorGeistsicht = { blick: s.blick, ziele: s.ziele };
       await druecken(this.page, 'q');
@@ -533,7 +538,7 @@ export class Navigation {
     // einen Schritt in Laufrichtung weitergehen. Erst hinter der Mitte
     // zeigt der Pfeil das nächste Teilstück des Weges.
     let weiter;
-    if (ziel.art === 'marke' && !fokus && von?.karte === s.karte &&
+    if (ziel.art === 'marke' && !fokus && !this.geprueft.has(suchschluessel) && von?.karte === s.karte &&
         abstand(s.fuss, ziel) <= 10 && abstand(von, ziel) > 10) {
       const achse = von.x === s.fuss.x ? 'y' : 'x';
       const punktDahinter = { ...s.fuss, [achse]: s.fuss[achse] + Math.sign(s.fuss[achse] - von[achse]) * KACHEL };
