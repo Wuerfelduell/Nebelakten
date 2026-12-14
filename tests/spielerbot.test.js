@@ -2015,3 +2015,35 @@ test('Bei leerer Auslage nach der Vorratsprüfung die angebotene Verabschiedung 
   assert.deepEqual(tasten, ['i', 'Escape', '1', 'Escape', '2']);
   assert.deepEqual(handel.bericht.kaeufe, []);
 });
+
+test('Bei Finch die offene Frage zum Schacht vor „Mein Beileid“ wählen', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const s = { art: 'dialog', ziel: 'Den Kohlenschacht ansehen · hier', name: 'Mr. Ambrose Finch',
+    sprecher: 'Mr. Ambrose Finch', notizen: [], text: '„Sonst noch was?“',
+    knoepfe: ['Wie kam jemand hier herein?', 'Mein Beileid.'].map((text, i) =>
+      ({ wahl: true, taste: String(i + 1), text: (i + 1) + ' ' + text })) };
+  await ui.schritt(page, s);
+  await ui.schritt(page, { ...s, ziel: 'Im Notizbuch zwei Informationen verknüpfen (J)', knoepfe: [
+    { wahl: true, taste: '1', text: '1 Hatte Mr. Thorne Feinde?' }, s.knoepfe[1]] });
+  assert.deepEqual(tasten, ['1', '2']);
+});
+
+test('Edmunds knappes „Nichts.“ beendet das Gespräch nach der Frage zum Kontor', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const s = { art: 'dialog', ziel: 'Genauer umsehen · hier', name: 'Edmund Thorne', sprecher: 'Edmund Thorne',
+    notizen: [], text: '„Sonst noch was?“', knoepfe: [
+      { wahl: true, taste: '1', text: '1 Was hast du mit dem Kontor vor?' },
+      { wahl: true, taste: '2', text: '2 Nichts.' }] };
+  await ui.schritt(page, s);
+  await ui.schritt(page, { ...s, text: '„Noch etwas?“' });
+  assert.deepEqual(tasten, ['1', '2']);
+});
+
+test('Nur „Nichts.“ ohne Rückfrage ist ein Abschied', async () => {
+  const { istAbschied } = await import('../tools/spielerbot/fenster.mjs');
+  assert.equal(istAbschied('2 Nichts.'), true);
+  assert.equal(istAbschied('2 Nichts gesehen?'), false);
+  assert.equal(istAbschied('2 Nichts verraten.'), false);
+});
