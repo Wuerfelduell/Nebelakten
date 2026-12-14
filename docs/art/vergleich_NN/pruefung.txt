@@ -1,0 +1,8 @@
+Prüfung NN gegen origin/main
+
+docs/art/nn_kampfblaetter.png  [neu]  1792x1728, 73 Farben
+public/sprites/battle/enemy_dan_namensmotte_nn.png  [neu]  288x240, 21 Farben; Figur 29–37 px in 48er-Zelle
+public/sprites/battle/enemy_dan_zahlmeister_nn.png  [neu]  384x384, 28 Farben; Figur 55–60 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
