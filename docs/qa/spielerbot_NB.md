@@ -31,6 +31,16 @@ Zur Einordnung die ersten Gegenproben am selben Gegner. Der Seed legt die Streuu
 | g1-04 | geuebt | 1 | 303 | 8/8 |
 | n1-06 | normal | 1 | 262 | 8/14 |
 
+## Kampf-Wand bei Felix Dunmore
+
+Im Uhrturm am Nordtor erschien „Felix Dunmore stellen“. Nach zwei Ohnmachten fand der Bot die Treppe und dieselbe Figur wieder. Die letzten 20 Aktionen in n1-07 beginnen mit dem Weg vom Fuß der Treppe zu Felix (941–944) und „E – Felix Dunmore stellen“ (945). Auf Doppelschlag, Angriff im Takt und Ausweichversuche folgt die dritte Ohnmacht. Das Bild zeigt „Du wachst am Fuß der Treppe auf. Oben singt es noch.“ sowie den Verlust von 18 Nerven.
+
+| Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch bei Felix | Bild |
+| --- | --- | --- | --- | --- | --- |
+| n1-07 · normal 1 | 929, 937, 946 | 10/15, 3/6, 4/6 | 17/27 (63,0 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/felix-dunmore-n1-07.png) |
+
+Der Lauf dauerte 20:56 Minuten. Es gab keine Einkäufe. Zuvor verbrauchte der Bot bei Holt einen Verband, beim Aschewächter zwei Verbände und beim Chorfanatiker einen Heiltrank. Die Serie belegt die Schwierigkeit auf diesem Weg mit den verbliebenen Mitteln. Die Kampfprofile und die Balance blieben unverändert.
+
 ## Widersprüchliche Wegweisung in Fall 4
 
 Im Polizeirevier Kettlegate berichtete der Bot Marlowe in n1-06 von Felix Dunmore und dem alten Gaskanal (899). Im Gesprächsprotokoll in `bericht.json` steht in Schritt 900 „Price sperrt das Theater ab. Du gehst durch den Turm hinauf.“ Die einzige Antwort lautete „Zum Uhrturm.“ Der Wegweiser blieb danach bis Schritt 986 auf „Inspektorin Marlowe · hier“. Die Markierung über ihrem Kopf blieb sichtbar. Das [Bild im Revier](../../tools/spielerbot/messungen/nb/marlowe-n1-06.png) zeigt den Stand beim Abbruch.
