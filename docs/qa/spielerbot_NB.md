@@ -15,7 +15,7 @@ Die Versuche g1-19 bis g1-24 liefen auf `9d369d43`. Darin ist #330 mit der geän
 
 ## Technische Unterbrechungen
 
-Zwei Neustarts der Cloud-Umgebung beendeten Versuche vor dem Abschlussbericht. In g1-19 endete das Protokoll beim zweiten Wachsmann (514 nach 8:30 Minuten), in g1-25 nach der Rückkehr vom Atelier auf den Altmarkt (1438 nach 27:19 Minuten). Für beide liegen die letzten Aktionen und Zwischenbilder vor. Die nächste Probe begann jeweils bei „Neues Spiel“.
+Neustarts der Cloud-Umgebung beendeten einzelne Versuche vor dem Abschlussbericht. In g1-19 endete das Protokoll beim zweiten Wachsmann (514 nach 8:30 Minuten), in g1-25 nach der Rückkehr vom Atelier auf den Altmarkt (1438 nach 27:19 Minuten) und in g1-27 zu Beginn des Kampfes gegen den Aschewächter (280 nach 4:19 Minuten). Hier liegen nur die bis dahin aufgenommenen Bilder und Aktionen vor. Die nächste Probe begann jeweils bei „Neues Spiel“.
 
 ## Kampf-Wand am Aschewächter
 
