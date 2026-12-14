@@ -7,7 +7,9 @@ const VERDECKT = '#boot, .ladebild, #ui .panel';
 
 // Das HUD blendet die Bedienhilfe aus, sobald Q an ist. Es bleibt
 // dieselbe Aufgabe, auch für den Stillstand und bereits befragte Zeugen.
-export const aufgabe = ziel => ziel.replace(/\s*\(Geistsicht,\s*Q\)/iu, '');
+const kurzesHier = /^(?:h|hi|hie)?…$/iu;
+export const aufgabe = ziel => ziel.replace(/\s*\(Geistsicht(?:,\s*Q?)?(?:\)(?:\s*…$)?|…$)/iu, '')
+  .replace(/\s*·\s*(?:hier|(?:h|hi|hie)?…)$/iu, '');
 
 // Diese Funktion läuft im Browser. Zielpositionen stammen nur von sichtbaren
 // Zeichnungen oder vom gerade eingeblendeten E-Hinweis. Insbesondere gibt es
@@ -313,11 +315,14 @@ export class Navigation {
     const teile = wegweiser.split('·');
     const ortsangaben = (teile[1] ?? '').split(',').map(o => normalisiere(o.trim()));
     const aktuellerOrt = normalisiere(s.karte.split(/\s*·\s*Gefahr/i)[0].trim());
-    const hier = /\bhier\b/i.test(teile.slice(1).join(' ')) || ortsangaben[0] === aktuellerOrt;
+    const passtZumOrt = ort => ort === aktuellerOrt || ort.endsWith('…') && ort.length > 2 && aktuellerOrt.startsWith(ort.slice(0, -1));
+    const mitGeistsicht = /\b(?:Geistsicht|Q)\b/i.test(teile[0]);
+    const hier = /\bhier\b/i.test(teile.slice(1).join(' ')) || passtZumOrt(ortsangaben[0])
+      || mitGeistsicht && kurzesHier.test(ortsangaben[0]);
     const fernziel = teile.length > 1 && !hier && !optionen.gemerkt;
     // „Krypta …, Ruine …“ bezeichnet Eingang und übergeordneten Bezirk.
     // Stehen wir in diesem Bezirk, zuerst auf dieser Karte nach der Tür suchen.
-    const imZielbezirk = fernziel && ortsangaben.slice(1).includes(aktuellerOrt);
+    const imZielbezirk = fernziel && ortsangaben.slice(1).some(passtZumOrt);
     // „Genauer umsehen“ hat keinen Pfeil. Nach Q das neue Bild mit
     // demselben Ausschnitt ohne Geistsicht vergleichen.
     if (this.vorGeistsicht && s.geistsicht) {
@@ -371,7 +376,8 @@ export class Navigation {
       // Ein markierter Ausgang zum Fernziel bleibt nach der Rückkehr
       // verwendbar, auch wenn wir ihn für denselben Auftrag schon benutzt haben.
       if (fernziel && z.markiert && (durchgang(z) || z.art === 'marke')) return 1100;
-      if (fernziel && z.prompt && !besucht(z) && ((!imZielbezirk && stadtkarte)
+      const markeWoanders = s.marke && !s.marke.rand && abstand(s.fuss, s.marke) > 48;
+      if (fernziel && z.prompt && !besucht(z) && ((!imZielbezirk && stadtkarte && !markeWoanders)
         || (z.art === 'door' && treffer(ortsangaben[0], z.prompt)))) return 1200;
       // Zeigt der Randpfeil zurück zu einem bereits befragten Zeugen, dann
       // macht sein Verschwinden aus dem Bild denselben Besuch nicht neu.
@@ -383,7 +389,7 @@ export class Navigation {
         - (z.art === 'erkunden' ? 1 : 0);
     }
     const verfuegbar = ziele.filter(z => (this.fehler.get(kennung(z)) ?? 0) < 5);
-    this.geisterziel ||= !fernziel && /\b(?:Geistsicht|Q)\b/i.test(teile[0]);
+    this.geisterziel ||= !fernziel && mitGeistsicht;
     const marke = verfuegbar.find(z => z.markiert);
     const nahe = !marke || (marke.art !== 'richtung' && abstand(s.fuss, marke) <= 42);
     const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');

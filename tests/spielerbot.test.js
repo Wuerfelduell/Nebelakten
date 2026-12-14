@@ -834,3 +834,59 @@ test('Auch ein beschrifteter Zugang ohne Verb wie „Ins Lumen-Theater“ ist ei
     assert.equal(nav.letzterKontakt.art, 'door');
   }
 });
+
+import { liesFenster } from '../tools/spielerbot/fenster.mjs';
+import { aufgabe } from '../tools/spielerbot/navigation.mjs';
+
+test('Bei einer gekürzten HUD-Zeile bleibt der abgeschnittene Ortsname verborgen', async () => {
+  const gezeigt = 'Madame Odile Varenne · Lumen-Theater, Nor';
+  const innerText = gezeigt + 'dtor-Viertel', breite = (gezeigt.length + 1) * 8;
+  const zeile = { innerText, clientWidth: breite, scrollWidth: innerText.length * 8, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ top: 0, bottom: 20, left: 0, right: breite }) };
+  const root = { querySelector: () => null, querySelectorAll: sel => sel === '.hud .goal' ? [zeile] : [] };
+  const document = { querySelector: () => root, querySelectorAll: () => [],
+    createTreeWalker: () => { const liste = [{ data: innerText }]; return { nextNode: () => liste.shift() }; },
+    createRange: () => {
+      let ende;
+      return { setStart() {}, setEnd(_, i) { ende = i; }, getBoundingClientRect: () => ({ right: ende * 8, width: 8 }) };
+    } };
+  const page = { evaluate: fn => fn({ document, innerWidth: 1280, innerHeight: 720, NodeFilter: { SHOW_TEXT: 4 },
+    getComputedStyle: () => ({ textOverflow: 'ellipsis', fontSize: '8px', paddingRight: '0px' }) }) };
+  assert.equal((await liesFenster(page)).ziel, gezeigt + '…');
+  zeile.scrollWidth = breite;
+  assert.equal((await liesFenster(page)).ziel, innerText);
+});
+
+test('Das Ausschalten der Q-Hilfe am gekürzten Wegweiser ist kein neuer Auftrag', () => {
+  assert.equal(aufgabe('Siegel untersuchen (Geistsicht, Q) · h…'), aufgabe('Siegel untersuchen · hier'));
+  assert.notEqual(aufgabe('Siegel untersuchen · Gasse'), aufgabe('Siegel untersuchen · hier'));
+});
+
+test('Der erkennbare Anfang des Bezirks hält den Bot am Theaterpfeil statt an der Stadtkarte', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const karte = { karte: 'Nordtor-Viertel', fuss: { x: 24, y: 122 }, halb: { x: 5, y: 3 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, marke: { x: 200, y: 26 },
+    ziele: [{ name: 'Stadtkarte öffnen', prompt: 'Stadtkarte öffnen', art: 'travel', x: 24, y: 122 }] };
+  nav.gehe = async () => true;
+  assert.match(await nav.schritt('Madame Odile Varenne · Lumen-Theater, Nor…', karte), /Laufen zu Markierte Stelle/);
+  assert.deepEqual(tasten, []);
+});
+
+test('Bei ganz abgeschnittenem Bezirk zählt die sichtbare Türmarkierung vor dem Eingang zur Stadtkarte', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const karte = { karte: 'Nordtor-Viertel', fuss: { x: 24, y: 122 }, halb: { x: 5, y: 3 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, marke: { x: 200, y: 26 },
+    prompt: 'Stadtkarte öffnen', ziele: [{ name: 'Stadtkarte öffnen', prompt: 'Stadtkarte öffnen', art: 'travel', x: 24, y: 122 }] };
+  nav.gehe = async () => true;
+  assert.match(await nav.schritt('Madame Odile Varenne · Lumen-Theater,…', karte), /Laufen zu Markierte Stelle/);
+  assert.deepEqual(tasten, []);
+});
+
+test('Der lesbare Q-Hinweis an der Lupe zählt auch mit abgeschnittenem „hier“', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  await nav.schritt('Luftzug untersuchen (Geistsicht, Q) · h…', { karte: 'Ruine', ziele: [], geistsicht: false,
+    fuss: { x: 120, y: 120 }, halb: { x: 5, y: 3 }, marke: { x: 144, y: 104 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 } });
+  assert.deepEqual(tasten, ['q']);
+});

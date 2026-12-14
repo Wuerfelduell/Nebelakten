@@ -1,7 +1,9 @@
 // Die Beobachtung verlässt das sichtbare HTML nicht. Auch beim Blättern wählt das Spiel
 // den Fokus selbst. Enter, Ziffern und Buchstaben kommen über dieselbe Tastatur wie beim Spieler.
 export async function liesFenster(page) {
-  return page.evaluate(() => {
+  return page.evaluate((umgebung = globalThis) => {
+    const { document, innerWidth, innerHeight, Node, NodeFilter } = umgebung;
+    const getComputedStyle = el => umgebung.getComputedStyle(el);
     const root = document.querySelector('#ui');
     const lesbar = (el, ganz = false) => {
       if (!el || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
@@ -38,13 +40,33 @@ export async function liesFenster(page) {
       const box = el.getBoundingClientRect(), deckel = panel.getBoundingClientRect();
       return box.bottom <= deckel.top || box.top >= deckel.bottom || box.right <= deckel.left || box.left >= deckel.right;
     };
-    const hud = (sel) => text(liste(root, sel).find(imHudSichtbar));
+    const hud = (sel, lesen = text) => lesen(liste(root, sel).find(imHudSichtbar));
+    // Bei „…“ enthält innerText noch den Rest des Ortsnamens. Nur bis
+    // zum letzten sichtbaren Zeichen vor den Auslassungspunkten lesen.
+    const wegtext = el => {
+      if (!el || el.scrollWidth <= el.clientWidth) return text(el);
+      const stil = getComputedStyle(el);
+      if (stil.textOverflow !== 'ellipsis') return text(el);
+      const rechts = el.getBoundingClientRect().right - parseFloat(stil.paddingRight) - parseFloat(stil.fontSize);
+      const zeile = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), bereich = document.createRange();
+      let sichtbar = '';
+      for (let n = zeile.nextNode(); n; n = zeile.nextNode()) {
+        for (let i = 0; i < n.data.length; i++) {
+          bereich.setStart(n, i);
+          bereich.setEnd(n, i + 1);
+          const r = bereich.getBoundingClientRect();
+          if (r.right > rechts) return sichtbar.trimEnd() + '…';
+          if (r.width) sichtbar += n.data[i];
+        }
+      }
+      return sichtbar.trim();
+    };
     const sprecher = suche(panel, '.speaker');
     const namensschild = liste(panel, '.speaker')[0];
     const name = [...(namensschild?.childNodes ?? [])].filter((n) => n.nodeType === Node.TEXT_NODE)
       .map((n) => n.textContent).join(' ').trim();
     const toasts = liste(root, '.toasts .toast:not(.out)').filter(imHudSichtbar).map(text);
-    const ziel = hud('.hud .goal').replace(/^➤\s*/, '');
+    const ziel = hud('.hud .goal', wegtext).replace(/^➤\s*/, '');
     const anfang = suche(panel, '.ending .sub');
     const archiv = liste(panel, '.archive-list button').map(text);
     const ersterFall = /\bFall\s+(?:0*1|I)(?=\s|:|\b)/i;
