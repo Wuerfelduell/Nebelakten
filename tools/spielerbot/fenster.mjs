@@ -148,11 +148,18 @@ export async function liesFenster(page) {
 // sowohl Welt als auch HUD. In diesem Moment gibt es keine Spielereingabe.
 export async function liesSpielbild(page, nav, stillstand) {
   const frist = Date.now() + 180000;
+  let ueberschrift;
   for (;;) {
     const s = await liesFenster(page);
     const aktuell = s.art === 'welt' ? await nav.sicht() : null;
     const leer = s.art === 'welt' && !aktuell && !s.ort && !s.ziel && !s.uhr && !s.prompt && !s.notizen.length;
-    if (!leer && s.art !== 'laden') return { s, aktuell };
+    if (!leer && s.art !== 'laden') {
+      if (ueberschrift && !s.kapitelText) s.kapitelText = ueberschrift;
+      return { s, aktuell };
+    }
+    // Die Überschrift des Ladebildes ist ein Beleg für den Bericht.
+    // Der Ladevorgang selbst verbraucht keinen Schritt.
+    if (s.kapitelText) ueberschrift = s.kapitelText;
     stillstand.pause();
     const rest = frist - Date.now();
     if (rest <= 0) throw new Error('Drei Minuten lang kein spielbares Bild nach dem Szenenwechsel.');

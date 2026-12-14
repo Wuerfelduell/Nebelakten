@@ -134,6 +134,7 @@ async function spieleGeschichte(url) {
     if (s.fall1Beleg && bis === 'fall1') { b.ergebnis = 'Fall 1 abgeschlossen'; b.beleg = s.fall1Beleg; break; }
     if (s.kapitelText && !b.meilensteine.some(m => m.beleg === s.kapitelText)) {
       b.meilensteine.push({ schritt: b.schritte, beleg: s.kapitelText });
+      aktion(s.kapitelText);
     }
     if (s.kapitel3Beleg && bis === 'kapitel3_done') { b.ergebnis = 'Kapitel 3 abgeschlossen'; b.beleg = s.kapitel3Beleg; break; }
     if (starlingAusgang && /\bKapitel\s+(?:4|IV)\b/i.test(s.kapitelText ?? '')) {

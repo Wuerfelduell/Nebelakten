@@ -1265,3 +1265,20 @@ test('Bei einer Zwischenmarke ohne E-Hinweis die Brücke überqueren, bis der n�
   assert.equal(await nav.schritt(ziel, { ...welt, fuss: { x: 24, y: 122 }, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
     ziele: [haltestelle], prompt: haltestelle.prompt, marke: { x: 10, y: 108, rand: true } }), 'E – Stadtkarte öffnen');
 });
+
+test('Eine kurz sichtbare Kapitelüberschrift im Ladebild bleibt Beleg, ohne einen Schritt zu verbrauchen', async () => {
+  const { liesSpielbild } = await import('../tools/spielerbot/fenster.mjs');
+  const bilder = [{ art: 'laden', kapitelText: 'Kapitel 2' },
+    { art: 'welt', ort: 'Bahnhof', kapitelText: null }, { art: 'welt', ort: 'Bahnhof', kapitelText: null }];
+  const page = { evaluate: () => bilder.shift(), locator: () => ({ first: () => ({ waitFor: async () => {} }) }) };
+  const nav = { sicht: async () => ({ karte: 'Bahnhof' }) };
+  const uhr = neuerStillstand();
+  uhr.fortschritt(0);
+  assert.equal(uhr.pruefe(58, '07:10'), null);
+  const ankunft = await liesSpielbild(page, nav, uhr);
+  assert.equal(ankunft.s.kapitelText, 'Kapitel 2');
+  assert.equal(ankunft.s.art, 'welt');
+  assert.equal(uhr.pruefe(59, '10:10'), null);
+  assert.equal((await liesSpielbild(page, nav, uhr)).s.kapitelText, null);
+  assert.match(uhr.pruefe(60, '10:10'), /60 Schritten.*0 Spielsekunden/);
+});
