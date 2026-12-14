@@ -1,0 +1,21 @@
+Prüfung MI gegen origin/main
+
+docs/art/mi_kartenfiguren.png  [neu]  3584x1984, 333 Farben
+public/sprites/characters/F_ow_dan_listenfresserin_elite_mi.png  [neu]  64x128, 16 Farben
+public/sprites/characters/F_ow_dan_zahlmeister_boss_mi.png  [neu]  64x128, 14 Farben
+public/sprites/characters/F_ow_nba_glutnest_elite_mi.png  [neu]  64x128, 13 Farben
+public/sprites/characters/F_ow_nba_hauer_elite_mi.png  [neu]  64x128, 15 Farben
+public/sprites/characters/F_ow_nba_prediger_elite_mi.png  [neu]  64x128, 19 Farben
+public/sprites/characters/F_ow_sg_glutschaffner_mi.png  [neu]  64x128, 22 Farben
+public/sprites/characters/F_ow_sg_glutschwellenhund_mi.png  [neu]  64x128, 15 Farben
+public/sprites/characters/F_ow_sg_glutstaub_elite_mi.png  [neu]  64x128, 21 Farben
+public/sprites/characters/F_ow_sg_kesselbrecher_mi.png  [neu]  64x128, 12 Farben
+public/sprites/characters/F_ow_sg_ofenpanzer_mi.png  [neu]  64x128, 21 Farben
+public/sprites/characters/F_ow_sg_schlackenvorhauer_mi.png  [neu]  64x128, 19 Farben
+public/sprites/characters/F_ow_za_gerueststimme_elite_mi.png  [neu]  64x128, 20 Farben
+public/sprites/characters/F_ow_za_kalkfresser_elite_mi.png  [neu]  64x128, 15 Farben
+public/sprites/characters/F_ow_za_salzkraehe_elite_mi.png  [neu]  64x128, 17 Farben
+public/sprites/characters/F_ow_za_stellwerksecho_elite_mi.png  [neu]  64x128, 12 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
