@@ -1773,3 +1773,14 @@ test('Bei der zweiten geplanten Rückfahrt gilt der E-Hinweis erneut, auch neben
   assert.equal(await nav.schritt(prompt, welt, optionen), 'E – ' + prompt);
   assert.deepEqual(tasten, ['e', 'e']);
 });
+
+test('Beim Einkaufsweg wartet die Navigation nach E an der Tür auf den Ortswechsel', async () => {
+  const folge = [], prompt = 'Hinaus aufs Nordtor';
+  const page = { keyboard: { down: async k => folge.push(k), up: async () => {} } };
+  const nav = new Navigation(page, { nachTuer: async ort => folge.push(ort) });
+  const ausgang = { name: prompt, art: 'door', x: 152, y: 294, prompt };
+  const welt = { karte: 'Uhrturm am Nordtor', halb: { x: 5, y: 3 }, fuss: { x: 152, y: 282 },
+    blick: { links: 0, rechts: 480, oben: 40, unten: 310 }, prompt, ziele: [ausgang] };
+  await nav.schritt(prompt, welt, { wegweiser: false, gemerkt: ausgang });
+  assert.deepEqual(folge, ['e', 'Uhrturm am Nordtor']);
+});

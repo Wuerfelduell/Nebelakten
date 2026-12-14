@@ -97,7 +97,11 @@ async function spieleGeschichte(url) {
   await page.locator('#ui .tm-item:visible').first().waitFor({ timeout: 90000 });
   await page.locator('#boot').waitFor({ state: 'hidden', timeout: 90000 });
   await foto(0, 'Titel vor dem neuen Spiel');
-  nav = new Navigation(page, { aktion, blockiert: fund => b.blockiert.push(fund) });
+  nav = new Navigation(page, { aktion, blockiert: fund => b.blockiert.push(fund),
+    // Auch beim Einkauf kann die Tür noch kurz im alten Bild stehen.
+    nachTuer: async ort => {
+      if (await warteAufOrtswechsel(page, ort)) stillstand.pause();
+    } });
   fortschritt();
 
   while (b.schritte < schrittgrenze) {
@@ -188,10 +192,7 @@ async function spieleGeschichte(url) {
     if (eingabe) aktion(eingabe);
     else if (aktuell) {
       const nebenziel = ui.nebenziel?.() || (einzel && sichtbarerGegner(aktuell.ziele));
-      const vorher = nav.letzterKontakt;
       await nav.schritt(nebenziel || b.wegweiser, aktuell, { wegweiser: !nebenziel, gemerkt: ui.gemerkteTuer() });
-      if (vorher !== nav.letzterKontakt && nav.letzterKontakt.art === 'door' &&
-          await warteAufOrtswechsel(page, aktuell.karte)) stillstand.pause();
       // Die Navigation wartet selbst auf Tastendruck und neues Bild.
       continue;
     }

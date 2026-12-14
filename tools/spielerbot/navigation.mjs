@@ -239,10 +239,11 @@ async function druecken(page, taste) {
 }
 
 export class Navigation {
-  constructor(page, { aktion = () => {}, blockiert = () => {} } = {}) {
+  constructor(page, { aktion = () => {}, blockiert = () => {}, nachTuer } = {}) {
     this.page = page;
     this.aktion = aktion;
     this.blockiert = blockiert;
+    this.nachTuer = nachTuer;
     this.besuche = new Map();
     this.gespraeche = new Map();
     this.sperren = new Set();
@@ -514,7 +515,9 @@ export class Navigation {
       if (wiederholung?.art !== 'npc' || !durchgang(ziel)) this.neuerVersuch = null;
       protokoll(ziel).set(kontext + kennung(ziel), besucht(ziel) + 1);
       await druecken(this.page, 'e');
-      return this.melde(`E – ${s.prompt}`);
+      const meldung = this.melde(`E – ${s.prompt}`);
+      if (ziel.art === 'door') await this.nachTuer?.(s.karte);
+      return meldung;
     }
     const richtung = ['richtung', 'erkunden'].includes(ziel.art);
     const radius = ziel.art === 'erkunden' ? 1 : ziel.art === 'rueckweg' || ziel.art === 'marke' && fokus && !passenderFokus ? 8 : richtung ? 16 : 17;
