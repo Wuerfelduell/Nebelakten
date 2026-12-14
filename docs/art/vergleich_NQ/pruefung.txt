@@ -1,25 +1,25 @@
 Prüfung NQ gegen origin/main
 
-public/sprites/battle/hg_grenzwaechter__w_echo.png  [überschrieben]  768x768, 27 Farben; 63 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_eisen.png  [überschrieben]  768x768, 26 Farben; 56 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_faden.png  [überschrieben]  768x768, 26 Farben; 64 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_kessel.png  [überschrieben]  768x768, 27 Farben; 55 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_laterne.png  [überschrieben]  768x768, 27 Farben; 64 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_maske.png  [überschrieben]  768x768, 27 Farben; 62 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_schluessel.png  [überschrieben]  768x768, 29 Farben; 65 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_sq_moor.png  [überschrieben]  768x768, 27 Farben; 60 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_sq_uhr.png  [überschrieben]  768x768, 28 Farben; 65 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__w_sq_waage.png  [überschrieben]  768x768, 26 Farben; 63 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_echo.png  [überschrieben]  768x768, 27 Farben; 75 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_eisen.png  [überschrieben]  768x768, 26 Farben; 70 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_faden.png  [überschrieben]  768x768, 26 Farben; 73 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_kessel.png  [überschrieben]  768x768, 27 Farben; 73 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_laterne.png  [überschrieben]  768x768, 27 Farben; 74 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_maske.png  [überschrieben]  768x768, 27 Farben; 75 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_schluessel.png  [überschrieben]  768x768, 28 Farben; 75 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_sq_moor.png  [überschrieben]  768x768, 27 Farben; 72 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_sq_uhr.png  [überschrieben]  768x768, 28 Farben; 74 % Pixel geändert
-public/sprites/battle/hg_grenzwaechter__wt_sq_waage.png  [überschrieben]  768x768, 27 Farben; 74 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_echo.png  [überschrieben]  768x768, 27 Farben; 77 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_eisen.png  [überschrieben]  768x768, 19 Farben; 78 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_faden.png  [überschrieben]  768x768, 27 Farben; 75 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_kessel.png  [überschrieben]  768x768, 27 Farben; 78 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_laterne.png  [überschrieben]  768x768, 25 Farben; 79 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_maske.png  [überschrieben]  768x768, 27 Farben; 78 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_schluessel.png  [überschrieben]  768x768, 26 Farben; 75 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_sq_moor.png  [überschrieben]  768x768, 27 Farben; 77 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_sq_uhr.png  [überschrieben]  768x768, 27 Farben; 76 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__w_sq_waage.png  [überschrieben]  768x768, 25 Farben; 79 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_echo.png  [überschrieben]  768x768, 27 Farben; 84 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_eisen.png  [überschrieben]  768x768, 19 Farben; 85 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_faden.png  [überschrieben]  768x768, 27 Farben; 83 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_kessel.png  [überschrieben]  768x768, 27 Farben; 85 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_laterne.png  [überschrieben]  768x768, 26 Farben; 85 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_maske.png  [überschrieben]  768x768, 27 Farben; 86 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_schluessel.png  [überschrieben]  768x768, 23 Farben; 81 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_sq_moor.png  [überschrieben]  768x768, 27 Farben; 85 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_sq_uhr.png  [überschrieben]  768x768, 27 Farben; 84 % Pixel geändert
+public/sprites/battle/hg_grenzwaechter__wt_sq_waage.png  [überschrieben]  768x768, 27 Farben; 85 % Pixel geändert
 
 Auffälligkeiten: 0
 ERGEBNIS: OK
