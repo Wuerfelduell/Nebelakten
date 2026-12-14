@@ -57,6 +57,16 @@ Im Uhrturm am Nordtor erschien „Felix Dunmore stellen“. Nach zwei Ohnmachten
 
 Der Lauf dauerte 20:56 Minuten. Es gab keine Einkäufe. Zuvor verbrauchte der Bot bei Holt einen Verband, beim Aschewächter zwei Verbände und beim Chorfanatiker einen Heiltrank. Die Serie belegt die Schwierigkeit auf diesem Weg mit den verbliebenen Mitteln. Die Kampfprofile und die Balance blieben unverändert.
 
+## Kampf-Wand bei Miriam Vey
+
+In g1-18 erreichte der Bot die Resonanzkammer unter der Gießerei (1295) und besiegte den Bronzenen Engel (1297, 15/19 abgewehrt). Der Wegweiser zeigte weiterhin auf Marlowe. Nach jeder der ersten beiden Ohnmachten konnte der Bot wieder zu Miriam Vey hinabsteigen. Die letzten 20 Aktionen im dritten Kampf zeigen Angriffe im Takt, Ausweichen, Doppelschlag, Paraden und „Kampfende: Ohnmacht · Miriam Vey · 10/12 abgewehrt“. Das Bild zeigt die Rückkehr in die Gießerei und den Verlust von 10 Nerven.
+
+| Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch bei Miriam | Bild |
+| --- | --- | --- | --- | --- | --- |
+| g1-18 · geuebt 1 | 1304, 1309, 1315 | 1/4, 9/12, 10/12 | 20/28 (71,4 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/miriam-vey-g1-18.png) |
+
+Der Lauf dauerte 27:19 Minuten. In g1-13 mit demselben Profil und Seed gelang beim dritten Versuch der Sieg (1343, 11/12 abgewehrt).
+
 ## Widersprüchliche Wegweisung in Fall 4
 
 Im Polizeirevier Kettlegate berichtete der Bot Marlowe in n1-06 von Felix Dunmore und dem alten Gaskanal (899). Im Gesprächsprotokoll in `bericht.json` steht in Schritt 900 „Price sperrt das Theater ab. Du gehst durch den Turm hinauf.“ Die einzige Antwort lautete „Zum Uhrturm.“ Der Wegweiser blieb danach bis Schritt 986 auf „Inspektorin Marlowe · hier“. Die Markierung über ihrem Kopf blieb sichtbar. Das [Bild im Revier](../../tools/spielerbot/messungen/nb/marlowe-n1-06.png) zeigt den Stand beim Abbruch.
