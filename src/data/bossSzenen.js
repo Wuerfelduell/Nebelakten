@@ -18,8 +18,8 @@
  * fxLauf: Zahl n – fx1/fx2 laufen, solange sie stehen, als Schleife Hauptbild → _l2 … _l<n> → Hauptbild (Seb 13.12.: Effekte wirkten steif und starr).
  */
 export const BOSS_SZENEN = {
-  'k1_starling/auftritt': { zwischen: true, fxStufen: 4, bg: 'bg_sternwarte', art: 'auftritt' },
-  'k1_starling/verwandlung': { zwischen: true, fxStufen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k1_starling/auftritt': { zwischen: 'dicht', fxStufen: 4, bg: 'bg_sternwarte', art: 'auftritt' },
+  'k1_starling/verwandlung': { zwischen: 'dicht', fxStufen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
   'k2_brandt/auftritt': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
   'k2_brandt/niederlage': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   // Astra LY (13.12., Seb-OK): Brandt komplett neu, ersetzt k2_brandt
@@ -56,7 +56,7 @@ export const BOSS_SZENEN = {
  * Neu geliefert (Codex 2. Fassung, Kampfblatt als Pflichtvorlage) und geprüft 06.12.: ein Kapitel geht erst an, wenn alle seine Szenen passen.
  */
 export const BOSS_SZENEN_AKTIV = {
-  k1_starling: true, // GJ 2. Fassung (PR #58), Seb-OK 06.12.
+  k1_starling: true, // GJ 2. Fassung (PR #58), Seb-OK 06.12.; LD-Zwischenbilder a/c (Seb-OK 14.12.)
   k2_brandt: false, // GK, ersetzt durch k2_brandt_neu (Seb 13.12.: alte Szenen abgehackt)
   k2_brandt_neu: true, // Astra LY, Seb-OK 13.12.
   k3_starling: true, // GL 2. Fassung, Seb-OK 06.12.
