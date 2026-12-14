@@ -1,23 +1,16 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { liesFenster } from './fenster.mjs';
 
-// Erst nach der letzten Eingabe. Diese Daten stehen der Spielschleife nicht zur Verfügung.
+// Auch für den Abschlussbericht nur das sichtbare Fenster lesen.
 export async function nachlese(page) {
-  return page.evaluate(() => {
-    const s = window.__nebel?.state;
-    if (!s) return null;
-    const uhr = s.uhrzeit?.();
-    const erledigt = Object.keys(s.quests ?? {}).filter(id => s.quests[id] === 'done');
-    const faelle = Object.entries(s.quests ?? {}).filter(([id]) => /^case_\d+$/.test(id))
-      .map(([id, status]) => ({ nummer: Number(id.slice(5)), status }));
-    let kapitel = 1;
-    while (kapitel < 7 && s.flags.has('kapitel' + kapitel + '_done')) kapitel++;
-    return {
-      kapitel, karte: s.map, spielSekunden: Math.round(s.playTime ?? 0),
-      spieluhr: uhr && [uhr.h, uhr.m].map(n => String(n).padStart(2, '0')).join(':'),
-      tag: s.seasonDay?.(), erledigt, faelle, fallEnden: { ...s.endings },
-    };
-  });
+  const s = await liesFenster(page);
+  return {
+    karte: s.ort || null,
+    kapitel: s.kapitelText?.match(/Kapitel\s+(\d+|[IVX]+)/i)?.[1] ?? null,
+    spieluhr: s.uhr.match(/\b\d\d:\d\d\b/)?.[0] ?? null,
+    tag: s.uhr.match(/\bTag\s+(\d+)/i)?.[1] ?? null,
+  };
 }
 
 export function beobachte(page, origin, abschnitt, fehler) {
@@ -42,9 +35,14 @@ export async function schreibeBericht(ordner, b) {
   const md = ['# Spielerprobe · ' + b.ziel, '',
     '**' + b.ergebnis + '**' + (b.beleg ? ' · ' + b.beleg : ''), '',
     '- Profil ' + b.profil + ', Seed ' + b.seed,
-    '- Kapitel ' + (n?.kapitel ?? 'unbekannt') + ', letzter Wegweiser „' + (b.wegweiser || '–') + '“',
-    '- Laufzeit ' + b.echtSekunden + ' s, Spielzeit ' + (n?.spielSekunden ?? '–') + ' s, Spieluhr ' + (n?.spieluhr ?? '–') + ', Tag ' + (n?.tag ?? '–'),
+    '- ' + (n?.kapitel ? 'Kapitel ' + n.kapitel + ' · ' : '') + 'Letzter Wegweiser „' + (b.wegweiser || '–') + '“',
+    '- Laufzeit ' + b.echtSekunden + ' s, Spieluhr ' + (n?.spieluhr ?? '–') + ', Tag ' + (n?.tag ?? '–'),
     '- ' + b.schritte + ' Schritte im Weltlauf' + (b.orte.length ? ' durch ' + b.orte.join(' → ') : '')];
+  if (b.sackgasse?.fund) md.splice(2, 0,
+    '> [!WARNING]', '> **Bekannter Fund ' + b.sackgasse.fund + ' · Sackgasse (echt)**',
+    '> Das Spielziel wurde nicht erreicht. Beleg in `docs/qa/spielerbot_NB.md` und im Artefakt `spielerbot-ergebnis`.', '');
+  if (b.kampfwand) md.splice(2, 0,
+    '> [!WARNING]', '> **Kampf-Wand bei ' + b.kampfwand + '** · drei Ohnmachten in Folge. Das Spielziel wurde nicht erreicht.', '');
   if (n?.faelle?.length) {
     const bezeichnung = { active: 'offen', done: 'abgeschlossen', failed: 'gescheitert' };
     md.push('- Fallstand bei Ende der Messung · ' + n.faelle.map(f => 'Fall ' + f.nummer + ' ' + (bezeichnung[f.status] ?? f.status)).join(', '));
@@ -54,9 +52,12 @@ export async function schreibeBericht(ordner, b) {
   if (b.sackgasse) {
     const s = b.sackgasse;
     md.push(s.grund, '', 'Wegweiser „' + (s.wegweiser || '–') + '“. Karte ' + (s.karte ?? '–') + ', Position ' + ort(s.position) + '.',
-      '', 'Sichtbare Ziele im letzten Weltbild · ' + (s.sichtbareZiele.join(', ') || '–'), '',
-      ...s.aktionen.map(a => '- ' + a));
-    if (b.fotos.length) md.push('', '[Bild vom Abbruch](' + b.fotos.at(-1).datei + ')');
+      '', 'Sichtbare Ziele im letzten Weltbild · ' + (s.sichtbareZiele.join(', ') || '–'));
+    if (s.hinweis) md.push('', 'Aktuelle Anzeige · ' + s.hinweis);
+    if (s.letzteNotiz) md.push('', 'Letzte Notiz · ' + s.letzteNotiz);
+    md.push('', ...s.aktionen.map(a => '- ' + a));
+    if (s.kennung) md.push('', 'Kennung der Stelle `' + s.kennung + '`.');
+    if (b.fotos.at(-1)?.schritt === b.schritte) md.push('', '[Bild vom Abbruch](' + b.fotos.at(-1).datei + ')');
   } else md.push('Keine gemeldet.');
   md.push('', '## Gesperrte Antworten', '', ...(b.sperren.length ? b.sperren.map(s => '- ' + s.sprecher + ' · ' + s.option + ' · ' + s.grund) : ['Keine beobachtet.']));
   md.push('', '## Weg blockiert', '', ...(b.blockiert.length ? b.blockiert.map(s =>
@@ -70,7 +71,11 @@ export async function schreibeBericht(ordner, b) {
     md.push('', '| Angriffstakt | Gut | Perfekt | Meisterhaft | Verfehlt |', '| --- | ---: | ---: | ---: | ---: |');
     for (const k of b.kaempfe) md.push('| ' + [k.gegner, k.angriffe.good, k.angriffe.perfect, k.angriffe.meister, k.angriffe.miss].join(' | ') + ' |');
   } else md.push('Keinen Kampf beobachtet.');
-  if (b.kampfwand) md.push('', 'Kampf-Wand bei ' + b.kampfwand + '.');
+  if (b.kampfwand) {
+    md.push('', '**Kampf-Wand bei ' + b.kampfwand + '** · drei Ohnmachten in Folge.',
+      '', ...(b.letzteAktionen ?? []).map(a => '- ' + a));
+    if (b.fotos.at(-1)?.schritt === b.schritte) md.push('', '[Bild nach dem letzten Versuch](' + b.fotos.at(-1).datei + ')');
+  }
   if (b.handel?.kaeufe.length || b.handel?.vorBossen.length) {
     md.push('', '## Einkäufe', '');
     for (const k of b.handel.kaeufe) md.push('- ' + k.haendler + ' · ' + k.ware + ' für ' + k.schilling + ' Schilling, danach ' + k.restgeld + ' Schilling.');

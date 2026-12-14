@@ -1,15 +1,17 @@
-import { access, mkdir, unlink } from 'node:fs/promises';
+import { access, mkdir, readFile, unlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { setTimeout as warte } from 'node:timers/promises';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
-import { Navigation } from './navigation.mjs';
-import { liesFenster, neuerFensterSpieler } from './fenster.mjs';
+import { Navigation, aufgabe } from './navigation.mjs';
+import { liesFenster, neuerFensterSpieler, warteAufOrtswechsel } from './fenster.mjs';
 import { erstelleKampfspieler } from './kampf.mjs';
 import { beobachte, messeZusammen, nachlese, schreibeBericht } from './bericht.mjs';
 import { neuesBossarchiv, spieleBossproben, BOSSE } from './bossprobe.mjs';
 import { neuerHandelsSpieler } from './handel.mjs';
+import { neuerStillstand } from './stillstand.mjs';
+import { einordnen, fehlgeschlagen } from './abnahme.mjs';
 
 const { values } = parseArgs({ options: {
   bis: { type: 'string', default: 'fall1' },
@@ -41,7 +43,8 @@ const b = {
 };
 let server, browser, page, nav, welt, depot;
 let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
-let letzteUhr = null, uhrMinuten = 0, uhrBei = 0, fortschrittBei = 0, uhrNachKampf = false;
+const stillstand = neuerStillstand();
+const wegweiser = new Set();
 const letzte = [];
 const sperren = new Set();
 const kampf = erstelleKampfspieler({ profil: b.profil, seed: b.seed, aktion,
@@ -65,16 +68,7 @@ function aktion(text) {
   if (letzte.length > 20) letzte.shift();
   console.log(zeile);
 }
-function fortschritt() { uhrBei = uhrMinuten; fortschrittBei = b.schritte; }
-function liesUhr(text) {
-  const m = text?.match(/\b(\d{2}):(\d{2})\b/);
-  if (!m) return;
-  const minute = Number(m[1]) * 60 + Number(m[2]);
-  // Die Zeit eines Kampfes zählt nicht als Leerlauf auf der Welt.
-  if (letzteUhr !== null && !uhrNachKampf) uhrMinuten += (minute - letzteUhr + 1440) % 1440;
-  uhrNachKampf = false;
-  letzteUhr = minute;
-}
+function fortschritt() { stillstand.fortschritt(b.schritte); }
 async function foto(index, bildtext) {
   const datei = bilder[index];
   await page.screenshot({ path: join(ordner, datei), timeout: 60000 });
@@ -105,16 +99,21 @@ async function spieleGeschichte(url) {
   while (b.schritte < schrittgrenze) {
     // Beim Laden bleibt die Weltszene unter der Tafel stehen. Eine Wartezeit
     // ist weder ein Spielerschritt noch ein fehlgeschlagener Gehversuch.
-    await page.locator('.ladebild:visible, #boot:visible').first().waitFor({ state: 'hidden', timeout: 180000 });
     const s = await liesFenster(page);
-    if (s.art === 'laden') { await warte(150); continue; }
+    if (s.art === 'laden') {
+      stillstand.pause();
+      await page.locator('.ladebild:visible, #boot:visible').first().waitFor({ state: 'hidden', timeout: 180000 });
+      continue;
+    }
     b.schritte++;
     if (/\bDunscar\b/i.test([s.ort, s.kapitelText].filter(Boolean).join(' '))) dunscarBetreten = true;
-    liesUhr(s.uhr);
     if ((s.ziel || (s.art === 'welt' && s.ort)) && s.ziel !== b.wegweiser) {
       b.wegweiser = s.ziel;
       aktion(s.ziel ? 'Wegweiser „' + s.ziel + '“' : 'Kein Wegweiser im HUD');
-      fortschritt();
+      if (s.ziel && !wegweiser.has(aufgabe(s.ziel))) {
+        wegweiser.add(aufgabe(s.ziel));
+        fortschritt();
+      }
     }
     for (const notiz of [...s.notizen, ...ui.liesNeueNotizen()]) if (!b.notizen.includes(notiz)) {
       b.notizen.push(notiz);
@@ -159,16 +158,21 @@ async function spieleGeschichte(url) {
     if (b.fotos.length === 1 && (aktuell?.karte || b.schritte === 25)) {
       await foto(1, 'Unterwegs · ' + (welt?.karte ?? s.art));
     }
-    // Die sichtbare Uhr springt alle 12,5 Spielsekunden um zehn Minuten.
-    const spielSekunden = (uhrMinuten - uhrBei) * 1.25;
-    if (b.schritte - fortschrittBei >= 60 || spielSekunden >= 180) {
-      festgefahren('Gleicher Wegweiser ohne neue Notiz oder neuen Ort seit ' + (b.schritte - fortschrittBei) +
-        ' Schritten (laut HUD rund ' + Math.round(spielSekunden) + ' Spielsekunden).');
+    const grund = stillstand.pruefe(b.schritte, aktuell ? s.uhr : null);
+    if (grund) {
+      festgefahren(grund);
+      const ort = b.sackgasse;
+      ort.fenster = s.art;
+      ort.hinweis = [s.prompt, s.titel, s.sprecher, s.text].filter(Boolean).join(' · ');
+      ort.letzteNotiz = b.notizen.at(-1) ?? '';
+      const qa = await readFile(new URL('../../docs/qa/spielerbot_NB.md', import.meta.url), 'utf8');
+      Object.assign(ort, einordnen(ort, qa));
+      if (ort.fund) b.ergebnis = 'Sackgasse (echt)';
       break;
     }
-    if (depot && await depot.vorSchritt(page, s, aktuell)) continue;
-    if (await kampf.spieleSchritt(page)) {
-      uhrNachKampf = true;
+    if (depot && await depot.vorSchritt(page, s, aktuell)) { stillstand.pause(); continue; }
+    if (s.art === 'kampf' && await kampf.spieleSchritt(page)) {
+      stillstand.pause();
       if (depot && kampf.letzterAusgang) {
         await depot.nachKampf(kampf.letzterGegner, kampf.letzteId);
         if (dunscarBetreten && /Starling.*Sequenz\s*3/i.test(kampf.letzterGegner)) {
@@ -183,14 +187,19 @@ async function spieleGeschichte(url) {
       continue;
     }
     const einkauf = await handel?.schritt(page, s, aktuell, nav, b.wegweiser);
-    if (einkauf === true) { await warte(140); continue; }
+    if (einkauf === true) continue;
     const eingabe = einkauf ?? await ui.schritt(page, s);
     if (eingabe) aktion(eingabe);
     else if (aktuell) {
       const nebenziel = ui.nebenziel?.() || (einzel && sichtbarerGegner(aktuell.ziele));
+      const vorher = nav.letzterKontakt;
       await nav.schritt(nebenziel || b.wegweiser, aktuell, { wegweiser: !nebenziel });
+      if (vorher !== nav.letzterKontakt && nav.letzterKontakt.art === 'door' &&
+          await warteAufOrtswechsel(page, aktuell.karte)) stillstand.pause();
+      // Die Navigation wartet selbst auf Tastendruck und neues Bild.
+      continue;
     }
-    await warte(140);
+    await warte(80);
   }
   if (b.schritte >= schrittgrenze && !b.sackgasse && !b.beleg && !b.kampfwand) festgefahren('Schrittgrenze von ' + schrittgrenze + ' erreicht.');
 }
@@ -224,6 +233,7 @@ try {
     } catch (e) { b.fehler.push({ schritt: b.schritte, art: 'Abschlussbericht', text: e.message }); }
   }
   b.echtSekunden = Math.round((Date.now() - beginn) / 1000);
+  b.letzteAktionen = [...letzte];
   b.kaempfe = b.messreihe?.kaempfe ?? kampf.bericht();
   if (handel) b.handel = handel.bericht;
   if (bis === 'kapitel3_done' && !einzel) b.bossliste = BOSSE;
@@ -240,4 +250,4 @@ try {
   if (bis === 'kapitel3_done') await messeZusammen(basisordner, einzel ? null : b);
 }
 console.log(b.ergebnis + ' nach ' + b.schritte + ' Schritten · ' + join(ordner, 'bericht.md'));
-if (b.ergebnis === 'Absturz' || b.sackgasse || b.fehler.some(e => ['Absturz', 'Seitenfehler', 'Abschlussbericht'].includes(e.art))) process.exitCode = 1;
+if (fehlgeschlagen(b, process.env.SPIELERBOT_GEPLANT === 'true')) process.exitCode = 1;

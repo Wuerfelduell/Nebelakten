@@ -9,7 +9,7 @@ function vorratsart(z) {
 }
 const haendler = /händl|handel|apothek|kräuterfrau|pfandleih|waffenschmied|kaufmann|kauffrau|waffenladen|krämer|verkäufer/iu;
 const markt = /markt|apotheke|warenhaus|basar|handelsplatz/iu;
-const ladenOeffnen = /\b(?:handeln|kaufen|einkaufen)\b|(?:was|waren|sortiment|angebot).*(?:zeig|verkauf|anschau|hast|ansehen)|(?:zeig|kauf|verkauf|an(?:sehen|schauen)).*(?:ware|angebot|sortiment)|zum laden/i;
+const ladenOeffnen = /\b(?:handeln|kaufen|einkaufen)\b|(?:waren|sortiment|angebot).*(?:zeig|verkauf|anschau|hast|ansehen)|was verkaufst|(?:zeig|kauf|verkauf|an(?:sehen|schauen)).*(?:ware|angebot|sortiment)|zum laden/i;
 const boss = /\b(wren|starling|kapitelboss|gebietsboss|boss|bosskampf|endgegner|endkampf|finale|duell|oberhaupt)\b|herausfordern|(?:den|die) .+ stellen\b/iu;
 const kurz = s => s.replace(/\s+/gu, ' ').trim();
 

@@ -23,7 +23,7 @@ export async function liesFenster(page) {
     const text = (el) => lesbar(el) ? el.innerText.replace(/\s+/gu, ' ').trim() : '';
     const liste = (scope, sel) => [...(scope?.querySelectorAll(sel) ?? [])].filter((el) => lesbar(el));
     const suche = (scope, sel) => text(liste(scope, sel)[0]);
-    const ladebild = liste(document, '#boot, #ui .ladebild:not(.out)')[0];
+    const ladebild = liste(document, '#boot, #ui .ladebild')[0];
     if (ladebild) return { art: 'laden', titel: suche(ladebild, '.lb-kicker'), text: suche(ladebild, '.lb-ort'),
       kapitelText: /^Kapitel\s+\d+/i.test(suche(ladebild, '.lb-kicker')) ? suche(ladebild, '.lb-kicker') : null, kapitel3Beleg: null,
       ziel: '', ort: '', uhr: '', sprecher: '', knoepfe: [], toasts: [], notizen: [], sperren: [], fallBeleg: null, fall1Beleg: null };
@@ -124,7 +124,20 @@ export async function liesFenster(page) {
 async function taste(page, key) {
   await page.keyboard.down(key);
   try { await page.waitForTimeout(45); } finally { await page.keyboard.up(key); }
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(key.startsWith('Arrow') ? 40 : 100);
+}
+
+// An Türen und nach der Kutschentafel ist kurz noch der alte Ausgang
+// zu sehen. Keine Bewegung in das erste neue Bild tragen.
+export async function warteAufOrtswechsel(page, ort) {
+  try {
+    await page.locator('.hud .place:visible').filter({ hasText: ort })
+      .first().waitFor({ state: 'hidden', timeout: 2000 });
+    return true;
+  } catch (e) {
+    if (e.name !== 'TimeoutError') throw e;
+    return false;
+  }
 }
 
 const wegwoerter = new Set('aber alle auch auf aus beim bei das dein dem den der des die dort durch eine einen einer eines erst hier ihre nach noch oder schlüsse schon sich sind soll und vom von vor was wie wird zur zum'.split(' '));
@@ -178,7 +191,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   const kampagne = bis === 'kapitel3_done';
   let wert = Number(seed) >>> 0;
   const zufall = () => { wert = (Math.imul(wert, 1664525) + 1013904223) >>> 0; return wert / 4294967296; };
-  const antworten = new Map(), paare = new Set(), reiseBesucht = new Set();
+  const antworten = new Map(), paare = new Set(), verknuepft = new Set(), reiseBesucht = new Set();
   const bekannteFakten = new Map(), geleseneNotizen = new Set();
   const nachgelesen = new Set();
   const erschoepfteAkten = new Set(), automatischVerknuepft = new Set();
@@ -213,12 +226,16 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
     }
     return sicht;
   }
-  async function kontrolliereVerbindung(page, ziel) {
+  async function kontrolliereVerbindung(page, ziel, aussagen = []) {
     const s = await liesFenster(page);
     if (s.art !== 'buch') return '';
     for (const notiz of s.notizen) nachgelesen.add(notiz);
     await taste(page, 'j');
     const welt = await liesFenster(page);
+    if ((welt.ziel && welt.ziel !== ziel) || /^Erkenntnis/i.test(s.rueckmeldung) ||
+        welt.notizen.some(n => /^Schlussfolgerung:/i.test(n) && !geleseneNotizen.has(n))) {
+      for (const aussage of aussagen) verknuepft.add(aussage);
+    }
     // Bei gleichem Auftrag wieder zum Buch zurückkehren. Ein veränderter
     // Wegweiser bleibt fürs Foto, den Bericht und den nächsten Schritt sichtbar.
     if (welt.art === 'welt' && welt.ziel === ziel && buchZiel.test(ziel)) {
@@ -311,12 +328,14 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       }
       if (s.art === 'dialog') {
         // Denselben sichtbaren Fragenkatalog wiedererkennen, auch wenn die Begrüßung wechselt.
-        const fragen = offen.filter((b) => b.wahl);
+        const auswahl = offen.filter((b) => b.wahl);
+        const fragen = auswahl.filter(b => auswahl.length === 1 || /schenk/i.test(ziel) || !/Etwas schenken/i.test(b.text));
         const schluessel = JSON.stringify([ziel, s.sprecher, fragen.map((b) => b.text)]);
         const wahlen = antworten.get(schluessel) ?? new Map();
         antworten.set(schluessel, wahlen);
         const reihe = fragen.map((b) => ({
-          b, oft: wahlen.get(b.text) ?? 0, passt: treffer(b.text, ziel), ende: istAbschied(b.text),
+          b, oft: wahlen.get(b.text) ?? 0,
+          passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || ''), ende: istAbschied(b.text),
           los: zufall(),
         })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) || b.passt - a.passt || a.los - b.los);
         if (!dialogWarOffen) { dialogfolge = []; dialogWarOffen = true; rueckfrage = null; }
@@ -427,7 +446,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const versuche = (automatischVerknuepft.has(akte) ? [] : alle).flatMap((a, i) => alle.slice(i + 1).map((b) => [a, b]))
           .filter((p) => !paare.has(id(p)));
         const thema = ziel + ' ' + aktiverAuftrag;
-        versuche.sort(([a, b], [c, d]) => paarWert(c, d, thema) - paarWert(a, b, thema));
+        // Zwei ganz neue Aussagen zuerst miteinander abgleichen, bevor
+        // dieselben alten Belege wieder mit jeder neuen Zeile dran sind.
+        const frisch = paar => paar.every(b => !verknuepft.has(b.aussage));
+        versuche.sort((a, b) => Number(frisch(b)) - Number(frisch(a)) ||
+          paarWert(...b, thema) - paarWert(...a, thema));
         const paar = versuche[0];
         if (paar) {
           for (const b of paar) {
@@ -449,7 +472,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           }
           await taste(page, 'v');
           paare.add(id(paar));
-          const rueckmeldung = await kontrolliereVerbindung(page, ziel);
+          const rueckmeldung = await kontrolliereVerbindung(page, ziel, paar.map(b => b.aussage));
           return `Verknüpfen: „${paar[0].aussage}“ + „${paar[1].aussage}“${rueckmeldung ? ' · ' + rueckmeldung : ''}`;
         }
         erschoepfteAkten.add(akte);
@@ -474,7 +497,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         if (!modi.length) reiseBesucht.add(wahl.text);
         return await waehleKnopf(page, wahl) ? `Stadtkarte: ${wahl.text}` : `Reiseziel nicht fokussierbar: ${wahl.text}`;
       }
-      if (s.art === 'text') return druecke('e', `Weiter: ${s.titel || s.text.slice(0, 65)}`);
+      if (s.art === 'text') {
+        const weiter = await druecke('e', `Weiter: ${s.titel || s.text.slice(0, 65)}`);
+        if (s.ort && /^Unterwegs:/i.test(s.titel)) await warteAufOrtswechsel(page, s.ort);
+        return weiter;
+      }
       return druecke('Escape', `Fenster schließen: ${s.titel || s.art}`);
     },
   };

@@ -5,60 +5,78 @@ const abstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const normalisiere = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');
 const VERDECKT = '#boot, .ladebild, #ui .panel';
 
+// Das HUD blendet die Bedienhilfe aus, sobald Q an ist. Es bleibt
+// dieselbe Aufgabe, auch für den Stillstand und bereits befragte Zeugen.
+export const aufgabe = ziel => ziel.replace(/\s*\(Geistsicht,\s*Q\)/iu, '');
+
 // Diese Funktion läuft im Browser. Zielpositionen stammen nur von sichtbaren
 // Zeichnungen oder vom gerade eingeblendeten E-Hinweis. Insbesondere gibt es
 // Türen, die nur als Kachel gezeichnet sind: dort hilft der gemalte Wegweiser.
-function beobachteWelt(verdeckt) {
+function beobachteWelt(verdeckt, { document, window } = globalThis) {
   if ([...document.querySelectorAll(verdeckt)].some(el =>
     el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return null;
   const szene = window.__nebel?.scene();
   const kamera = szene?.cameras?.main;
-  const schicht = szene?.groundLayer?.layer;
-  if (!szene?.sys.isVisible() || !szene.sys.isActive() || !szene.player?.body || !schicht || !kamera?.worldView) return null;
+  if (!szene?.sys.isVisible() || !szene.sys.isActive() || !kamera?.worldView) return null;
   const bild = kamera.worldView;
   const sichtbar = teil => teil?.active && teil.visible && teil.alpha > 0.02
     && !(teil.cameraFilter & kamera.id) && bild.contains(teil.x, teil.y);
-  const domText = sel => document.querySelector(sel)?.checkVisibility({ visibilityProperty: true })
+  const domText = sel => document.querySelector(sel)?.checkVisibility({ opacityProperty: true, visibilityProperty: true })
     ? document.querySelector(sel).innerText.trim() : '';
   const prompt = domText('.prompt:not(.prompt2):not(.hidden)').replace(/^E\s*(?:A\s+)?/u, '');
   const p = szene.player;
+  if (!sichtbar(p)) return null;
+  const fuss = { x: p.x, y: p.y - 5 };
   const ziele = [];
-  for (const ding of szene.interactables ?? []) {
-    if (!ding.active || !bild.contains(ding.x, ding.y)) continue;
-    const imFokus = prompt && szene.focus === ding && prompt === ding.prompt;
-    const teile = (ding.parts ?? []).filter(sichtbar);
-    if (!imFokus && !teile.length) continue;
-    // Ein Glitzern ohne sichtbare Geisterspur verrät weder Name noch Inhalt.
-    if (ding.hidden && !imFokus && !sichtbar(ding.sprite) && !szene.visionOverlay?.visible) continue;
+  // Nur die gezeichneten Teile auswerten. Ein Bild ohne Namensschild
+  // bekommt erst im Vorbeigehen durch den eingeblendeten E-Hinweis einen Namen.
+  for (const { parts } of szene.interactables ?? []) {
+    const teile = (parts ?? []).filter(sichtbar);
+    const figur = teile.find(t => t.type === 'Sprite') ?? teile.find(t => t.text);
+    if (!figur) continue;
+    const person = figur.displayHeight >= 28;
     const schild = teile.find(t => t.text)?.text;
-    const name = schild || ding.def?.title || ding.def?.name || (imFokus && prompt) || 'Untersuchen';
-    const beschriftung = [...new Set([schild, ding.def?.name, ding.def?.title].filter(Boolean))].join(' ');
-    ziele.push({ x: ding.x, y: ding.y, name, beschriftung, art: ding.kind, geisterspur: !!ding.hidden, prompt: imFokus ? prompt : '' });
+    ziele.push({ x: figur.x, y: figur.y - (person ? 6 : 0), name: schild || (person ? 'Person' : 'Untersuchen'),
+      art: person ? 'npc' : 'objekt', prompt: '' });
   }
   const zeichen = [szene.goalMark, szene.goalArrow].find(sichtbar);
-  let marke = null;
-  if (zeichen) {
-    const rand = zeichen === szene.goalArrow &&
-      (zeichen.x <= bild.x + 10.1 || zeichen.x >= bild.right - 10.1 ||
-       zeichen.y <= bild.y + 10.1 || zeichen.y >= bild.bottom - 10.1);
-    marke = { x: zeichen.x, y: zeichen.y, rand };
-  }
-  const fest = schicht.data.map(zeile => zeile.map(feld => feld?.collides ? '1' : '0').join(''));
-  const hindernisse = (szene.blockers?.getChildren() ?? []).filter(b => b.body?.enable)
-    .map(({ body }) => ({ links: body.x, rechts: body.right, oben: body.y, unten: body.bottom }));
+  const marke = zeichen ? { x: zeichen.x, y: zeichen.y, rand: zeichen === szene.goalArrow } : null;
   const kasse = domText('.hud .money').match(/(\d+)\s+Schilling/u);
   return {
-    karte: domText('.place'), geld: kasse ? Number(kasse[1]) : null, position: { x: p.x, y: p.y },
-    fuss: { x: p.body.center.x, y: p.body.center.y },
-    halb: { x: p.body.width / 2, y: p.body.height / 2 },
+    karte: domText('.hud .place'), geld: kasse ? Number(kasse[1]) : null, position: { x: p.x, y: p.y },
+    fuss, halb: { x: 5, y: 3 },
     blick: { links: bild.x, oben: bild.y, rechts: bild.right, unten: bild.bottom },
-    geistsicht: !!szene.visionOverlay?.visible, ziele, prompt, marke, fest, hindernisse,
+    geistsicht: !!szene.visionOverlay?.visible, ziele, prompt, marke,
   };
 }
 
+function ordneHinweisZu(s) {
+  const { prompt, fuss, marke } = s;
+  if (!prompt) return;
+  const name = prompt.match(/^Mit (.+?) sprechen/i)?.[1];
+  const art = name ? 'npc' : /Stadtkarte/i.test(prompt) ? 'travel' : durchgang({ prompt }) ? 'door' : 'objekt';
+  // Ein hängender Mantel ist so hoch wie eine Figur. Der E-Text
+  // korrigiert die erste Einschätzung anhand der Silhouette.
+  let ziel = s.ziele.filter(z => (z.art === art || art === 'objekt' && z.name === 'Person') &&
+      abstand(z, fuss) < (name ? 34 : 24))
+    .sort((a, b) => abstand(a, fuss) - abstand(b, fuss))[0];
+  if (!ziel) {
+    const punkt = marke && !marke.rand ? { x: marke.x, y: marke.y + (name ? 30 : 16) } : null;
+    ziel = { ...(punkt && abstand(punkt, fuss) < 25 ? punkt : fuss), art };
+    s.ziele.push(ziel);
+  }
+  ziel.prompt = prompt;
+  ziel.name = name || prompt;
+  ziel.art = art;
+}
+
 function raster(s) {
-  const breite = s.fest[0].length;
-  const anzahl = breite * s.fest.length;
+  // Unbekannte Felder im Blickfeld probieren. Hindernisse lernt der Bot
+  // durch erfolglose Schritte, niemals aus der Kollisionskarte des Spiels.
+  // Für ein wanderndes Blickfeld die Kachelkoordinaten als stabiles
+  // Zahlenpaar speichern, damit die Sperren beim Schwenken gültig bleiben.
+  const breite = s.fest?.[0].length ?? 2 ** 16;
+  const anzahl = breite * (s.fest?.length ?? Math.ceil(s.blick.unten / KACHEL));
   const punkt = i => ({ x: mitte(i % breite), y: mitte(Math.floor(i / breite)) });
   const index = p => kachel(p.y) * breite + kachel(p.x);
   function frei(a, b) {
@@ -66,10 +84,11 @@ function raster(s) {
     const oben = Math.min(a.y, b.y) - s.halb.y, unten = Math.max(a.y, b.y) + s.halb.y;
     for (let y = kachel(oben); y <= kachel(unten - 0.01); y++) {
       for (let x = kachel(links); x <= kachel(rechts - 0.01); x++) {
-        if (s.fest[y]?.[x] !== '0') return false;
+        if (s.fest ? s.fest[y]?.[x] !== '0' : mitte(x) < s.blick.links || mitte(x) >= s.blick.rechts ||
+            mitte(y) < s.blick.oben || mitte(y) >= s.blick.unten) return false;
       }
     }
-    return !s.hindernisse.some(h => h.links < rechts && h.rechts > links && h.oben < unten && h.unten > oben);
+    return !s.hindernisse?.some(h => h.links < rechts && h.rechts > links && h.oben < unten && h.unten > oben);
   }
   return { breite, anzahl, punkt, index, frei };
 }
@@ -97,7 +116,10 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
       if (nach < 0 || nach >= g.anzahl || sperren.has(nach)) continue;
       const dort = g.punkt(nach);
       if (abstand(hier, dort) > KACHEL || !g.frei(i === start ? fuss : hier, dort)) continue;
-      const neu = kosten.get(i) + 1;
+      // Auf freier Fläche lieber die Taste halten als im Zickzack mit
+      // jedem Feld zwischen zwei Tasten wechseln.
+      const wechsel = i !== start && i - vorgaenger.get(i) !== nach - i;
+      const neu = kosten.get(i) + 1 + (wechsel ? 0.25 : 0);
       if (neu >= (kosten.get(nach) ?? Infinity)) continue;
       kosten.set(nach, neu);
       rang.set(nach, neu + schaetzung(nach));
@@ -116,7 +138,7 @@ function treffer(text, name) {
 }
 
 const durchgang = z => ['door', 'travel', 'nebel', 'ort3_exit'].includes(z.art)
-  || /stadtkarte|verlassen|betreten|weiterreisen|durchgang|zurück nach/iu.test(z.prompt);
+  || /stadtkarte|verlassen|betreten|weiterreisen|durchgang|zurück nach|(?:hinab|hinauf|herab|ab|auf)steigen|(?:hinein|hinaus|weiter)gehen/iu.test(z.prompt);
 
 function zielpunkte(s, fernziel) {
   const ziele = s.ziele.map(z => ({ ...z }));
@@ -138,7 +160,7 @@ function zielpunkte(s, fernziel) {
 
 function kennung(z) {
   // Gleich benannte Gegenstände unterscheiden. Figuren können umhergehen.
-  return z.art === 'npc' ? z.name : [z.art, kachel(z.x), kachel(z.y)].join('/');
+  return z.art === 'npc' && z.name !== 'Person' ? z.name : [z.art, kachel(z.x), kachel(z.y)].join('/');
 }
 
 // Am Bildrand weitergehen, wenn dort noch nie betrachtete Kacheln anschließen.
@@ -147,7 +169,8 @@ function erkundungsziele(s, g, gesehen) {
   const { links, rechts, oben, unten } = s.blick;
   const imBlick = p => p.x >= links && p.x < rechts && p.y >= oben && p.y < unten;
   const rand = [];
-  for (let i = 0; i < g.anzahl; i++) {
+  for (let y = Math.max(0, kachel(oben)); y <= kachel(unten); y++) for (let x = Math.max(0, kachel(links)); x <= kachel(rechts); x++) {
+    const i = y * g.breite + x;
     const p = g.punkt(i);
     if (!imBlick(p)) continue;
     gesehen.add(i);
@@ -157,7 +180,7 @@ function erkundungsziele(s, g, gesehen) {
   return rand.filter(i => [i - 1, i + 1, i - g.breite, i + g.breite].some(j => {
     if (j < 0 || j >= g.anzahl || gesehen.has(j)) return false;
     const a = g.punkt(i), b = g.punkt(j);
-    return abstand(a, b) === KACHEL && g.frei(a, b);
+    return abstand(a, b) === KACHEL && (!s.fest || g.frei(a, b));
   })).map(i => ({ ...g.punkt(i), name: 'Unbesichtigter Kartenrand', art: 'erkunden' }));
 }
 
@@ -179,9 +202,15 @@ export class Navigation {
     this.fehler = new Map();
     this.geprueft = new Set();
     this.gesehen = new Map();
+    this.erkannt = new Map();
   }
 
-  sicht() { return this.page.evaluate(beobachteWelt, VERDECKT); }
+  async sicht() {
+    const s = await this.page.evaluate(beobachteWelt, VERDECKT);
+    if (!s) return null;
+    ordneHinweisZu(s);
+    return s;
+  }
 
   melde(text) { this.aktion(text); return text; }
 
@@ -205,18 +234,13 @@ export class Navigation {
     do {
       // Vor der Ortsabfrage loslassen. Wenn Chromium unter Last erst nach
       // mehreren Bildern antwortet, läuft die Figur sonst über die Kurve.
-      const zeit = Math.max(35, Math.min(800, Math.abs(ziel[achse] - ort) * 12));
+      const zeit = Math.max(65, Math.min(1150, Math.abs(ziel[achse] - ort) * 11));
       await this.page.keyboard.down(taste);
       try { await warte(zeit); } finally { await this.page.keyboard.up(taste); }
       await warte(40);
-      ort = await this.page.evaluate(({ achse, verdeckt }) => {
-        if ([...document.querySelectorAll(verdeckt)].some(el =>
-          el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return null;
-        const szene = window.__nebel?.scene();
-        return szene?.sys.isActive() && szene.sys.isVisible() ? szene.player?.body?.center?.[achse] : null;
-      }, { achse, verdeckt: VERDECKT });
+      ort = (await this.sicht())?.fuss[achse] ?? null;
       if (ort === null || Math.abs(ort - s.fuss[achse]) > 1 || richtung * (ziel[achse] - ort) <= 1.5) return true;
-    } while (performance.now() - start < 3000);
+    } while (performance.now() - start < 420);
     return false;
   }
 
@@ -236,12 +260,13 @@ export class Navigation {
   async schritt(wegweiser, s = null, optionen = {}) {
     s ??= await this.sicht();
     if (!s) return this.melde('Welt wird aufgebaut');
-    const kontext = JSON.stringify([wegweiser, s.karte, optionen.wegweiser !== false]);
+    const kontext = JSON.stringify([aufgabe(wegweiser), s.karte, optionen.wegweiser !== false]);
     if (this.kontext !== kontext) {
       this.kontext = kontext;
       this.sperren.clear();
       this.fehler.clear();
       this.markenziel = null;
+      this.geisterziel = false;
     }
     const g = raster(s);
     if (!this.gesehen.has(s.karte)) this.gesehen.set(s.karte, new Set());
@@ -252,7 +277,16 @@ export class Navigation {
     // „Krypta …, Ruine …“ bezeichnet Eingang und übergeordneten Bezirk.
     // Stehen wir in diesem Bezirk, zuerst auf dieser Karte nach der Tür suchen.
     const imZielbezirk = fernziel && ortsangaben.slice(1).includes(aktuellerOrt);
-    const ziele = zielpunkte(optionen.wegweiser === false ? { ...s, marke: null } : s, fernziel);
+    // Das Schild verschwindet, sobald die Person nicht mehr im Fokus ist.
+    // Bereits gelesene Namen bleiben für die Wegwahl erhalten. E braucht
+    // weiterhin einen aktuellen Hinweis und der Bericht nur das aktuelle Bild.
+    const bekannt = s.ziele.map(z => {
+      const ort = [s.karte, kachel(z.x), kachel(z.y)].join('/');
+      if (z.prompt) this.erkannt.set(ort, { name: z.name, art: z.art });
+      if (!z.prompt && ['Person', 'Untersuchen'].includes(z.name)) return { ...z, ...this.erkannt.get(ort) };
+      return z;
+    });
+    const ziele = zielpunkte({ ...s, ziele: bekannt, marke: optionen.wegweiser === false ? null : s.marke }, fernziel);
     if (optionen.gemerkt && !ziele.some(z => treffer(wegweiser, [z.name, z.beschriftung, z.prompt].join(' ')))) {
       ziele.push({ ...optionen.gemerkt, art: 'erinnerung' });
     }
@@ -275,14 +309,19 @@ export class Navigation {
       // Zeigt der Randpfeil zurück zu einem bereits befragten Zeugen, dann
       // macht sein Verschwinden aus dem Bild denselben Besuch nicht neu.
       const oft = Math.max(besucht(z), z.markiert && markenziel ? besucht(markenziel) : 0);
+      if (oft) return -500 * oft;
       const ausgang = imZielbezirk && stadtkarte ? -400 : imZielbezirk && z.art === 'door' ? 100 : ['door', 'travel'].includes(z.art) ? 5 : 0;
       return treff + (z.markiert ? 250 : 0) + ausgang
-        - (z.art === 'erkunden' ? 1 : 0) - 300 * oft;
+        - (z.art === 'erkunden' ? 1 : 0);
     }
     const verfuegbar = ziele.filter(z => (this.fehler.get(kennung(z)) ?? 0) < 5);
-    const suchschluessel = kontext + ':' + Math.floor(s.fuss.x / 96) + ',' + Math.floor(s.fuss.y / 96);
+    this.geisterziel ||= !fernziel && /\b(?:Geistsicht|Q)\b/i.test(teile[0]);
+    const marke = verfuegbar.find(z => z.markiert);
+    const nahe = !marke || (marke.art !== 'richtung' && abstand(s.fuss, marke) <= 42);
+    const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');
     const ausgangBereit = fernziel && verfuegbar.some(z => z.prompt && durchgang(z) && rang(z) >= 1200);
-    if (!ausgangBereit && !verfuegbar.some(z => treffer(teile[0], z.beschriftung || z.name) && !besucht(z)) && !s.geistsicht && !this.geprueft.has(suchschluessel)) {
+    const umsehen = !marke && !fernziel && !verfuegbar.some(z => treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
+    if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen)) {
       this.geprueft.add(suchschluessel);
       await druecken(this.page, 'q');
       return this.melde('Q – Geistsicht, Umgebung erneut ansehen');
@@ -294,7 +333,7 @@ export class Navigation {
     }
     // Nach dem Umschauen Q lösen. Für eine erspähte Geisterspur bleibt Q
     // bis zum Untersuchen an; eine unsichtbare Spur wird nie angeklickt.
-    if (s.geistsicht && !ziel.geisterspur && ziel.art !== 'marke') {
+    if (s.geistsicht && !this.geisterziel && !ziel.geisterspur && ziel.art !== 'marke' && !ziel.prompt) {
       await druecken(this.page, 'q');
       return this.melde('Q – Geistsicht beenden');
     }
@@ -329,10 +368,10 @@ export class Navigation {
       if (g.frei(s.fuss, geradeaus)) punkt = geradeaus;
       else if (g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
     }
-    if (weg.length === 1 && abstand(s.fuss, punkt) <= 3) {
+    if (weg.length === 1 && abstand(s.fuss, punkt) <= 6) {
       // Noch kein passender E-Hinweis: dichter heran (etwa bei zwei
       // benachbarten Objekten), ohne einen fremden Hinweis zu bestätigen.
-      if (g.frei(s.fuss, ziel) && abstand(s.fuss, ziel) > 2) punkt = ziel;
+      if (g.frei(s.fuss, ziel) && abstand(s.fuss, ziel) > 5) punkt = ziel;
       else if (!richtung) {
         return this.hindernis(s, ziel, naechster, g, 'Kein passender E-Hinweis');
       } else {
@@ -340,7 +379,7 @@ export class Navigation {
         return this.melde('Bildrand erreicht, neue Richtung suchen');
       }
     }
-    if (!await this.gehe(s, punkt)) return this.hindernis(s, ziel, weg[1] ?? naechster, g, 'Seit 3 s keine Bewegung');
+    if (!await this.gehe(s, punkt)) return this.hindernis(s, ziel, weg[1] ?? naechster, g, 'Keine Bewegung');
     return this.melde(`Laufen zu ${ziel.name} von ${Math.round(s.fuss.x)},${Math.round(s.fuss.y)} in Richtung ${Math.round(punkt.x)},${Math.round(punkt.y)}`);
   }
 }

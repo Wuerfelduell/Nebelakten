@@ -36,6 +36,7 @@ jobs:
       - run: npm run build
       - name: Mit der Tastatur spielen
         env:
+          SPIELERBOT_GEPLANT: ${{ github.event_name == 'schedule' }}
           PROFIL: ${{ inputs.profil || 'normal' }}
           SEED: ${{ inputs.seed || '1' }}
           BIS: ${{ inputs.bis || 'kapitel3_done' }}

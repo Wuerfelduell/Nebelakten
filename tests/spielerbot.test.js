@@ -172,3 +172,219 @@ test('Vor der markierten Reviertür liest der Bot keine benachbarte Anweisung', 
   assert.deepEqual(tasten, ['e']);
   assert.equal(schritte.length, 2);
 });
+
+import { neuerStillstand } from '../tools/spielerbot/stillstand.mjs';
+import { einordnen, fehlgeschlagen } from '../tools/spielerbot/abnahme.mjs';
+
+test('Nur zusammenhängende HUD-Zeit auf der Welt zählt, auch über Mitternacht', () => {
+  const uhr = neuerStillstand();
+  assert.equal(uhr.pruefe(1, '23:50 · Tag 1'), null);
+  assert.equal(uhr.pruefe(2, '00:10 · Tag 2'), null); // 25 s
+  uhr.pause(); // Kampf oder Ladebild
+  assert.equal(uhr.pruefe(3, '03:40'), null);
+  assert.equal(uhr.pruefe(4, null), null); // Gespräch, auch wenn dahinter eine Uhr steht
+  assert.equal(uhr.pruefe(5, '09:00'), null);
+  assert.equal(uhr.pruefe(6, '11:00'), null); // 25 + 150 s
+  assert.match(uhr.pruefe(7, '11:10'), /188 Spielsekunden/);
+  uhr.fortschritt(8);
+  assert.equal(uhr.pruefe(8, '16:00'), null);
+  assert.match(uhr.pruefe(9, '18:24'), /180 Spielsekunden/);
+});
+
+test('Pausen löschen weder Schritte noch bereits gemessene Weltzeit', () => {
+  const uhr = neuerStillstand();
+  uhr.fortschritt(21);
+  for (let i = 21; i < 81; i++) {
+    uhr.pause();
+    assert.equal(uhr.pruefe(i, '06:00'), null);
+  }
+  assert.match(uhr.pruefe(81, null), /60 Schritten/);
+});
+
+test('Weltbild kennt nur gezeichnete Ziele im Sichtfeld und den eingeblendeten E-Hinweis', async () => {
+  const sprite = (x, y) => ({ type: 'Sprite', active: true, x, y, displayHeight: 32, visible: true, alpha: 1 });
+  const scene = {
+    sys: { isVisible: () => true, isActive: () => true },
+    cameras: { main: { id: 1, worldView: { x: 0, y: 0, right: 100, bottom: 80, contains: (x, y) => x < 100 && y < 80 } } },
+    player: sprite(40, 40), get groundLayer() { assert.fail('Kartendaten'); },
+    get blockers() { assert.fail('Kollisionsdaten'); },
+    interactables: [
+      { parts: [sprite(56, 40)], get def() { assert.fail('unsichtbarer Name'); } },
+      { parts: [sprite(112, 64)] }, { parts: [{ ...sprite(56, 48), visible: false }] },
+    ],
+  };
+  let prompt = '';
+  const document = { querySelectorAll: () => [], querySelector: sel => ({
+    checkVisibility: () => true, innerText: sel.startsWith('.prompt') ? prompt : '',
+  }) };
+  const nav = new Navigation({ evaluate: (fn, arg) => fn(arg, { window: { __nebel: { scene: () => scene } }, document }) });
+  assert.deepEqual((await nav.sicht()).ziele.map(z => z.name), ['Person']);
+  prompt = 'E Mit Ada sprechen';
+  assert.deepEqual((await nav.sicht()).ziele.map(z => z.name), ['Ada']);
+});
+
+test('Ein Geistsicht-Ziel verlangt Q an der Markierung, danach E statt weiterzulaufen', async () => {
+  const tasten = [];
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async (_s, p) => { tasten.push('gehen'); return true; };
+  const ziel = 'Siegel untersuchen (Geistsicht, Q) · hier';
+  const welt = {
+    karte: 'Brücke', geistsicht: false, blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 296, y: 104 }, halb: { x: 5, y: 3 }, ziele: [], marke: { x: 328, y: 88 },
+  };
+  await nav.schritt(ziel, welt);
+  welt.geistsicht = true;
+  const aktiv = 'Siegel untersuchen · hier';
+  welt.ziele = [{ art: 'objekt', x: 328, y: 104, name: 'Untersuchen', prompt: '' }];
+  await nav.schritt(aktiv, welt);
+  welt.fuss.x = 312;
+  welt.prompt = 'Siegel untersuchen';
+  welt.ziele = [{ art: 'objekt', x: 328, y: 104, name: welt.prompt, prompt: welt.prompt }];
+  await nav.schritt(aktiv, welt);
+  assert.deepEqual(tasten, ['q', 'gehen', 'e']);
+});
+
+test('Eine Zeugenfrage „Was hast du …?“ ist kein Warenangebot', async () => {
+  const handel = neuerHandelsSpieler();
+  const nav = { letzterKontakt: { karte: 'Gasse', name: 'Greta' } };
+  const welt = { karte: 'Gasse', ziele: [] };
+  await handel.schritt({}, { art: 'welt' }, welt, nav, 'Greta · hier');
+  const dialog = { art: 'dialog', name: 'Greta', sprecher: 'Greta Blumenverkäuferin',
+    knoepfe: [{ wahl: true, taste: '1', text: '1 Was hast du letzte Nacht bemerkt?' }] };
+  assert.equal(await handel.schritt({}, dialog, null, nav, 'Greta · hier'), null);
+});
+
+test('Nur eine exakt dokumentierte Sackgasse ist im geplanten Lauf eine Warnung', () => {
+  const stelle = { karte: 'Gasse', wegweiser: 'Zeugin · hier', fenster: 'welt', hinweis: 'E Mit Ada sprechen',
+    letzteNotiz: 'Mantel', sichtbareZiele: ['Ada', 'Laterne'] };
+  const unbekannt = einordnen(stelle, '');
+  assert.equal(unbekannt.fund, null);
+  const qa = '<!-- Spielerbot NB-12 ' + unbekannt.kennung + ' -->';
+  const erkannt = einordnen({ ...stelle, sichtbareZiele: ['Laterne', 'Ada'] }, qa);
+  assert.equal(erkannt.fund, 'NB-12');
+  const lauf = { ergebnis: 'Sackgasse (echt)', sackgasse: erkannt, fehler: [] };
+  assert.equal(fehlgeschlagen(lauf), true);
+  assert.equal(fehlgeschlagen(lauf, true), false);
+  for (const anders of [{ karte: 'Brücke' }, { wegweiser: 'Ada' }, { fenster: 'dialog' },
+    { letzteNotiz: 'Lied' }, { hinweis: '' }, { sichtbareZiele: ['Ada'] }]) {
+    const sackgasse = einordnen({ ...stelle, ...anders }, qa);
+    assert.equal(fehlgeschlagen({ ...lauf, sackgasse }, true), true);
+  }
+  for (const art of ['Absturz', 'Seitenfehler']) {
+    assert.equal(fehlgeschlagen({ ...lauf, fehler: [{ art }] }, true), true);
+  }
+  for (const art of ['Abschlussbericht', 'Konsole', 'HTTP']) {
+    assert.equal(fehlgeschlagen({ ...lauf, fehler: [{ art }] }, true), false);
+  }
+  assert.equal(fehlgeschlagen({ ergebnis: 'Fall 1 abgeschlossen', fehler: [{ art: 'Abschlussbericht' }] }), true);
+  assert.equal(fehlgeschlagen({ ergebnis: 'Absturz', fehler: [] }, true), true);
+  assert.equal(fehlgeschlagen({ ergebnis: 'Kampf-Wand', fehler: [] }, true), false);
+  assert.equal(fehlgeschlagen({ ergebnis: 'Kapitel 3 abgeschlossen', fehler: [] }, true), false);
+});
+
+test('Ein einmal befragter Zeuge zieht den Bot nicht vom untersuchbaren Mantel zurück', async () => {
+  const tasten = [], schritte = [];
+  let x = 373, hinweis = 'Mit Mr. Halloway sprechen';
+  const page = {
+    keyboard: { down: async k => tasten.push(k), up: async () => {} },
+    evaluate: async () => ({
+      karte: 'Gasse', prompt: hinweis, geistsicht: false,
+      blick: { links: 112, rechts: 592, oben: 129, unten: 399 },
+      fuss: { x, y: 267 }, halb: { x: 5, y: 3 }, marke: { x: 392, y: 237 },
+      ziele: [344, 392].map(x => ({ art: 'npc', name: 'Person', x, y: 265, prompt: '' })),
+    }),
+  };
+  const nav = new Navigation(page);
+  nav.gehe = async (_s, p) => { schritte.push(p.x); return true; };
+  const ziel = 'Mr. Halloway · hier';
+  await nav.schritt(ziel);
+  await nav.schritt(ziel);
+  assert.ok(schritte[0] < x);
+  x = 348;
+  hinweis = 'Mantel untersuchen';
+  assert.equal(await nav.schritt(ziel), 'E – Mantel untersuchen');
+  assert.deepEqual(tasten, ['e', 'e']);
+  nav.neueNotiz();
+  await nav.schritt(ziel);
+  assert.ok(schritte.at(-1) > x);
+});
+
+test('Eine offene Frage zum genannten Vermissten geht einer allgemeinen Frage vor', async () => {
+  const tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const s = {
+    art: 'dialog', notizen: [], ziel: 'Greta · hier', sprecher: 'Greta', text: 'Wegen Elias, nicht wahr?',
+    knoepfe: ['Was hast du letzte Nacht bemerkt?', 'Hat jemand nach Elias gefragt?', 'Schon gut.']
+      .map((text, i) => ({ text, wahl: true, taste: String(i + 1) })),
+  };
+  await neuerFensterSpieler(1).schritt(page, s);
+  assert.deepEqual(tasten, ['2']);
+});
+
+test('Kit wird nach den Ereignissen gefragt, ohne immer wieder Geschenke zu öffnen', async () => {
+  const ui = neuerFensterSpieler(1);
+  const tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const bild = { art: 'dialog', notizen: [], ziel: 'Kit · hier', sprecher: 'Kit', name: 'Kit',
+    knoepfe: ['Etwas schenken …', 'Was hast du gehört?', 'Schon gut.']
+      .map((text, i) => ({ text, wahl: true, taste: String(i + 1) })) };
+  await ui.schritt(page, bild);
+  await ui.schritt(page, bild);
+  assert.deepEqual(tasten, ['2', '3']);
+});
+
+test('Nach einer sichtbaren Schlussfolgerung zuerst die beiden noch offenen Aussagen prüfen', async () => {
+  const ui = neuerFensterSpieler(1);
+  let zeilen = ['Die Glocke läutet', 'Eine Glocke fehlt'];
+  const ziel = 'Im Notizbuch zwei Informationen verknüpfen (J)';
+  let art = 'welt', fokus = 0;
+  const verknuepft = [], markiert = new Set();
+  const bild = () => ({
+    art, ziel: art === 'welt' ? ziel : '', ort: 'Gasse', toasts: [], anzahlFakten: zeilen.length,
+    notizen: art === 'welt' && verknuepft.length ? ['Schlussfolgerung: Eine andere Glocke'] : [],
+    knoepfe: art === 'welt' ? [] : [{ text: 'Fall 1', reiter: true, aktiv: true },
+      ...zeilen.map((aussage, i) => ({ text: aussage, fakt: true, aussage, aktiv: markiert.has(i), fokus: i === fokus }))],
+  });
+  const page = { evaluate: async () => bild(), waitForTimeout: async () => {},
+    keyboard: { up: async () => {}, down: async k => {
+      if (k === 'j') art = art === 'welt' ? 'buch' : 'welt';
+      if (k === 'ArrowUp') fokus = (fokus + zeilen.length - 1) % zeilen.length;
+      if (k === 'Enter') markiert.add(fokus);
+      if (k === 'v') { verknuepft.push([...markiert].sort()); markiert.clear(); }
+    } } };
+  await ui.schritt(page, bild());
+  await ui.schritt(page, bild());
+  zeilen = [...zeilen, 'Der Glocke fehlt ein Teil', 'Am Steg liegt ein Schlüssel'];
+  await ui.schritt(page, bild());
+  assert.deepEqual(verknuepft, [[0, 1], [2, 3]]);
+});
+
+test('Der E-Hinweis „In die Krypta hinabsteigen“ führt im Zielbezirk direkt durch die markierte Tür', async () => {
+  const tasten = [];
+  const prompt = 'In die Krypta hinabsteigen';
+  const page = {
+    keyboard: { down: async k => tasten.push(k), up: async () => {} },
+    evaluate: async () => ({
+      karte: 'Ruine von St. Ebba', geistsicht: true, prompt,
+      blick: { links: 76, rechts: 556, oben: 0, unten: 270 }, fuss: { x: 313, y: 69 }, halb: { x: 5, y: 3 },
+      ziele: [{ name: 'Untersuchen', x: 296, y: 72, art: 'objekt', prompt: '' }], marke: { x: 312, y: 56 },
+    }),
+  };
+  const nav = new Navigation(page);
+  assert.equal(await nav.schritt('Dem Aschewächter entgegentreten · Krypta unter St. Ebba, Ruine von St. Ebba'), 'E – ' + prompt);
+  assert.deepEqual(tasten, ['e']);
+});
+
+test('Nach dem Kutschentext wartet der Bot auf das Verschwinden des alten Ortes', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const folge = [];
+  const page = {
+    keyboard: { down: async k => folge.push(k), up: async () => {} }, waitForTimeout: async () => {},
+    locator: () => ({ filter: ({ hasText }) => ({ first: () => ({
+      waitFor: async ({ state }) => folge.push([hasText, state]),
+    }) }) }),
+  };
+  await ui.schritt(page, { art: 'text', titel: 'Unterwegs: Journal lesen', ort: 'Revier',
+    ziel: 'Offenes Grab · Ruine', knoepfe: [], notizen: [], toasts: [] });
+  assert.deepEqual(folge, ['e', ['Revier', 'hidden']]);
+});
