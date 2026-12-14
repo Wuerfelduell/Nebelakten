@@ -1849,3 +1849,20 @@ test('Zwei unbeschriftete Personen am Markt lassen sich am sichtbaren Standort u
   await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
   assert.deepEqual(orte, [72, 120]);
 });
+
+test('Der neue Q-Hinweis am Kronleuchter ist keine zusätzliche Interaktion mit E', async () => {
+  const tasten = [];
+  const sprite = (x, y) => ({ active: true, visible: true, alpha: 1, x, y });
+  const szene = { sys: { isVisible: () => true, isActive: () => true }, player: sprite(214, 140),
+    cameras: { main: { id: 1, worldView: { x: 0, y: 0, right: 480, bottom: 270, contains: () => true } } },
+    goalMark: sprite(200, 118) };
+  const document = { querySelectorAll: () => [], querySelector: sel => ({ checkVisibility: () => true,
+    innerText: sel.startsWith('.prompt') ? 'Q Hier verbirgt sich etwas. Schalte die Geistsicht ein.' : '' }) };
+  const nav = new Navigation({ evaluate: (fn, arg) => fn(arg, { document, window: { __nebel: { scene: () => szene } } }),
+    keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const welt = await nav.sicht();
+  assert.deepEqual(welt.ziele, []);
+  assert.equal(welt.prompt, '');
+  await nav.schritt('Die Gäste unter dem Kronleuchter betrachten · hier', welt);
+  assert.deepEqual(tasten, ['q']);
+});

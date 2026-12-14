@@ -28,7 +28,9 @@ function beobachteWelt(verdeckt, { document, window } = globalThis) {
     && !(teil.cameraFilter & kamera.id) && bild.contains(teil.x, teil.y);
   const domText = sel => document.querySelector(sel)?.checkVisibility({ opacityProperty: true, visibilityProperty: true })
     ? document.querySelector(sel).innerText.trim() : '';
-  const prompt = domText('.prompt:not(.prompt2):not(.hidden)').replace(/^E\s*(?:A\s+)?/u, '');
+  const hinweis = domText('.prompt:not(.prompt2):not(.hidden)');
+  const prompt = hinweis.match(/^E\s*(?:A\s+)?(.+)/su)?.[1] ?? '';
+  const qHinweis = /^Q\b/u.test(hinweis);
   const p = szene.player;
   if (!sichtbar(p)) return null;
   const fuss = { x: p.x, y: p.y - 5 };
@@ -51,7 +53,7 @@ function beobachteWelt(verdeckt, { document, window } = globalThis) {
     karte: domText('.hud .place'), geld: kasse ? Number(kasse[1]) : null, position: { x: p.x, y: p.y },
     fuss, halb: { x: 5, y: 3 },
     blick: { links: bild.x, oben: bild.y, rechts: bild.right, unten: bild.bottom },
-    geistsicht: !!szene.visionOverlay?.visible, ziele, prompt, marke,
+    geistsicht: !!szene.visionOverlay?.visible, ziele, prompt, qHinweis, marke,
   };
 }
 
@@ -478,7 +480,7 @@ export class Navigation {
         - (z.art === 'erkunden' ? 1 : 0);
     }
     const verfuegbar = ziele.filter(z => (this.fehler.get(kennung(z)) ?? 0) < 5);
-    this.geisterziel ||= !fernziel && mitGeistsicht;
+    this.geisterziel ||= !fernziel && (mitGeistsicht || s.qHinweis);
     const marke = verfuegbar.find(z => z.markiert);
     const nahe = !marke || (marke.art !== 'richtung' && abstand(s.fuss, marke) <= 42);
     const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');
