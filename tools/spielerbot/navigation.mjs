@@ -52,7 +52,9 @@ function beobachteWelt(verdeckt, { document, window } = globalThis) {
   };
 }
 
-function ordneHinweisZu(s) {
+const ortsschluessel = (s, z) => [s.karte, kachel(z.x), kachel(z.y)].join('/');
+
+function ordneHinweisZu(s, erkannt) {
   const { prompt, fuss, marke } = s;
   if (!prompt) return;
   const person = s.ziele.some(z => z.art === 'npc' && abstand(z, fuss) < 34);
@@ -61,7 +63,10 @@ function ordneHinweisZu(s) {
   const art = name ? 'npc' : /Stadtkarte/i.test(prompt) ? 'travel' : durchgang({ prompt }) ? 'door' : 'objekt';
   // Ein hängender Mantel ist so hoch wie eine Figur. Der E-Text
   // korrigiert die erste Einschätzung anhand der Silhouette.
-  let ziel = s.ziele.filter(z => (z.art === art || art === 'objekt' && z.name === 'Person') &&
+  // Eine schon mit Namen erkannte Figur kann neben einem Gegenstand
+  // stehen. Dessen E-Hinweis darf ihr den Namen nicht wieder nehmen.
+  const unbekannt = z => z.name === 'Person' && erkannt.get(ortsschluessel(s, z))?.art !== 'npc';
+  let ziel = s.ziele.filter(z => (z.art === art || art === 'objekt' && unbekannt(z)) &&
       abstand(z, fuss) < (name ? 34 : 24))
     .sort((a, b) => abstand(a, fuss) - abstand(b, fuss))[0];
   if (!ziel) {
@@ -246,7 +251,7 @@ export class Navigation {
   async sicht() {
     const s = await this.page.evaluate(beobachteWelt, VERDECKT);
     if (!s) return null;
-    ordneHinweisZu(s);
+    ordneHinweisZu(s, this.erkannt);
     return s;
   }
 
@@ -365,7 +370,7 @@ export class Navigation {
     // Bereits gelesene Namen bleiben für die Wegwahl erhalten. E braucht
     // weiterhin einen aktuellen Hinweis und der Bericht nur das aktuelle Bild.
     const bekannt = s.ziele.map(z => {
-      const ort = [s.karte, kachel(z.x), kachel(z.y)].join('/');
+      const ort = ortsschluessel(s, z);
       // Für Durchgänge wurde die Position aus dem E-Hinweis geschätzt.
       // Sie kann mit der eines gezeichneten Gegenstands zusammenfallen.
       if (z.prompt && !durchgang(z)) this.erkannt.set(ort, { name: z.name, art: z.art });

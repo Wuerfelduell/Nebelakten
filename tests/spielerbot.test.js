@@ -1313,3 +1313,26 @@ test('Bei Küster, Zeitungsjunge und Uhrmacherin haben offene Fragen Vorrang vor
     assert.deepEqual(tasten, ['1', '2'], name);
   }
 });
+
+test('Ein Hinweis auf die Zahnräder neben dem bekannten Gegner lenkt nach Ohnmacht nicht vom erneuten Versuch ab', async () => {
+  const tasten = [], schritte = [];
+  let x = 187, prompt = 'Felix Dunmore stellen';
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, evaluate: async () => ({
+    karte: 'Uhrturm', blick: { links: -80, rechts: 400, oben: 0, unten: 270 }, fuss: { x, y: 71 },
+    halb: { x: 5, y: 3 }, prompt, ziele: [{ name: 'Person', art: 'npc', x: 216, y: 178 },
+      { name: 'Person', art: 'npc', x: 200, y: 73 }] }) };
+  const nav = new Navigation(page);
+  nav.gehe = async (_, p) => { schritte.push(p); return true; };
+  const gehen = () => nav.schritt('Zum Uhrturm. · hier', null, { wegweiser: false });
+  assert.equal(await gehen(), 'E – Felix Dunmore stellen');
+  nav.wiederhole();
+  x = 178;
+  prompt = 'Zwischen den Zahnrädern nachsehen';
+  assert.match(await gehen(), /Laufen zu Felix Dunmore/);
+  assert.ok(schritte[0].x > x);
+  assert.deepEqual(tasten, ['e']);
+  x = 183;
+  prompt = 'Felix Dunmore stellen';
+  assert.equal(await gehen(), 'E – Felix Dunmore stellen');
+  assert.deepEqual(tasten, ['e', 'e']);
+});
