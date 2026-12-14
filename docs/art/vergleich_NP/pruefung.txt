@@ -1,0 +1,33 @@
+Prüfung NP gegen origin/main
+
+public/sprites/characters/F_ow_vg_all_boss_landvermesser.png  [überschrieben]  64x128, 15 Farben; 96 % Pixel geändert
+public/sprites/characters/F_ow_vg_all_boss_schlafkutsche.png  [überschrieben]  64x128, 22 Farben; 99 % Pixel geändert
+public/sprites/characters/F_ow_vg_cw_boss_bleisammler.png  [überschrieben]  64x128, 14 Farben; 98 % Pixel geändert
+public/sprites/characters/F_ow_vg_cw_boss_blinder_zusteller.png  [überschrieben]  64x128, 20 Farben; 98 % Pixel geändert
+public/sprites/ui/BI_boss_vg_all_boss_landvermesser.png  [überschrieben]  160x160, 23 Farben; 96 % Pixel geändert
+public/sprites/ui/BI_boss_vg_all_boss_schlafkutsche.png  [überschrieben]  160x160, 28 Farben; 96 % Pixel geändert
+public/sprites/ui/BI_boss_vg_cw_boss_bleisammler.png  [überschrieben]  160x160, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/BI_boss_vg_cw_boss_blinder_zusteller.png  [überschrieben]  160x160, 22 Farben; 96 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_aschmann.png  [überschrieben]  160x160, 23 Farben; 97 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_dorn.png  [überschrieben]  160x160, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_hollin.png  [überschrieben]  160x160, 19 Farben; 95 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_vell.png  [überschrieben]  160x160, 26 Farben; 92 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_boss_landvermesser.png  [überschrieben]  96x128, 24 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_boss_schlafkutsche.png  [überschrieben]  96x128, 27 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_bleisammler.png  [überschrieben]  96x128, 22 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_blinder_zusteller.png  [überschrieben]  96x128, 23 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_aschmann.png  [überschrieben]  96x128, 22 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_dorn.png  [überschrieben]  96x128, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_hollin.png  [überschrieben]  96x128, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_vell.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_k4s_kg_aschmann_np.png  [neu]  576x576, 22 Farben; Figur 71–77 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_dorn_np.png  [neu]  576x576, 21 Farben; Figur 74–78 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_hollin_np.png  [neu]  576x576, 22 Farben; Figur 71–75 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_vell_np.png  [neu]  576x576, 28 Farben; Figur 74–79 px in 96er-Zelle
+public/sprites/battle/enemy_vg_all_boss_landvermesser_np.png  [neu]  576x576, 23 Farben; Figur 76–80 px in 96er-Zelle
+public/sprites/battle/enemy_vg_all_boss_schlafkutsche_np.png  [neu]  576x576, 30 Farben; Figur 72–75 px in 96er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_bleisammler_np.png  [neu]  576x576, 24 Farben; Figur 74–81 px in 96er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_blinder_zusteller_np.png  [neu]  576x576, 26 Farben; Figur 78–82 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
