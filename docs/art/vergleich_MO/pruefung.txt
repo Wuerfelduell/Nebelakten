@@ -1,0 +1,12 @@
+Prüfung MO gegen origin/main
+
+docs/art/mo_kampfblaetter.png  [neu]  5592x1504, 42 Farben
+public/sprites/battle/enemy_kellerkrebs_mo.png  [neu]  384x320, 25 Farben; Figur 35–40 px in 64er-Zelle
+public/sprites/battle/enemy_namensmade_mo.png  [neu]  384x320, 25 Farben; Figur 38–39 px in 64er-Zelle
+public/sprites/battle/enemy_pfahlbohrer_mo.png  [neu]  384x320, 23 Farben; Figur 55–55 px in 64er-Zelle
+public/sprites/battle/enemy_ratsherr_mo.png  [neu]  384x320, 25 Farben; Figur 61–61 px in 64er-Zelle
+public/sprites/battle/enemy_reetmann_mo.png  [neu]  384x320, 22 Farben; Figur 50–54 px in 64er-Zelle
+public/sprites/battle/enemy_weisslicht_mo.png  [neu]  384x320, 14 Farben; Figur 33–36 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
