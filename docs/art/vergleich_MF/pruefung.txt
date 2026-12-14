@@ -1,0 +1,12 @@
+Prüfung MF gegen origin/main
+
+docs/art/mf_kampfblaetter.png  [neu]  2324x2416, 81 Farben
+public/sprites/battle/enemy_ez_schleusenuhr_mf.png  [neu]  288x240, 22 Farben; Figur 42–46 px in 48er-Zelle
+public/sprites/battle/enemy_ez_torfmutter_mf.png  [neu]  288x240, 23 Farben; Figur 41–43 px in 48er-Zelle
+public/sprites/battle/enemy_ke_aschenweberin_mf.png  [neu]  288x288, 13 Farben; Figur 45–47 px in 48er-Zelle
+public/sprites/battle/enemy_ke_grauer_schleier_mf.png  [neu]  288x240, 19 Farben; Figur 38–40 px in 48er-Zelle
+public/sprites/battle/enemy_pratt_mf.png  [neu]  288x240, 22 Farben; Figur 38–41 px in 48er-Zelle
+public/sprites/battle/enemy_wxn_maler_mf.png  [neu]  288x240, 24 Farben; Figur 39–42 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
