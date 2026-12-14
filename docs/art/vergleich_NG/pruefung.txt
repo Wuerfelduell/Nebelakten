@@ -1,16 +1,16 @@
 Prüfung NG gegen origin/main
 
-public/sprites/battle/enemy_kgj_faden_ng.png  [neu]  288x288, 31 Farben; Figur 40–44 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_sq_moor_ng.png  [neu]  288x288, 31 Farben; Figur 34–41 px in 48er-Zelle
-public/sprites/battle/enemy_vg_all_brueckenzoll__vg_all_brueckenzoll_elite_ng.png  [neu]  288x288, 30 Farben; Figur 32–41 px in 48er-Zelle
-public/sprites/battle/enemy_vg_all_brueckenzoll_ng.png  [neu]  288x240, 20 Farben; Figur 34–41 px in 48er-Zelle
-public/sprites/battle/enemy_vg_all_kutschengeist__vg_all_kutschengeist_elite_ng.png  [neu]  384x384, 27 Farben; Figur 48–54 px in 64er-Zelle
-public/sprites/battle/enemy_vg_all_kutschengeist_ng.png  [neu]  384x320, 23 Farben; Figur 48–52 px in 64er-Zelle
-public/sprites/battle/enemy_vg_cw_durchschlag__cwx_cw_witwenterrasse_waechter_ng.png  [neu]  288x240, 16 Farben; Figur 34–35 px in 48er-Zelle
-public/sprites/battle/enemy_vg_cw_durchschlag__vg_cw_durchschlag_elite_ng.png  [neu]  288x288, 30 Farben; Figur 33–36 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_faden_ng.png  [neu]  288x288, 28 Farben; Figur 42–44 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_sq_moor_ng.png  [neu]  288x288, 31 Farben; Figur 36–41 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_brueckenzoll__vg_all_brueckenzoll_elite_ng.png  [neu]  288x288, 31 Farben; Figur 32–41 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_brueckenzoll_ng.png  [neu]  288x240, 19 Farben; Figur 34–41 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_kutschengeist__vg_all_kutschengeist_elite_ng.png  [neu]  384x384, 31 Farben; Figur 48–51 px in 64er-Zelle
+public/sprites/battle/enemy_vg_all_kutschengeist_ng.png  [neu]  384x320, 24 Farben; Figur 48–53 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_durchschlag__cwx_cw_witwenterrasse_waechter_ng.png  [neu]  288x240, 31 Farben; Figur 34–35 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_durchschlag__vg_cw_durchschlag_elite_ng.png  [neu]  288x288, 31 Farben; Figur 34–40 px in 48er-Zelle
 public/sprites/battle/enemy_vg_cw_durchschlag_ng.png  [neu]  288x240, 17 Farben; Figur 34–36 px in 48er-Zelle
-public/sprites/battle/enemy_vg_cw_leerfracht__vg_cw_leerfracht_elite_ng.png  [neu]  384x384, 28 Farben; Figur 40–50 px in 64er-Zelle
-public/sprites/battle/enemy_vg_cw_leerfracht_ng.png  [neu]  384x320, 18 Farben; Figur 45–54 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_leerfracht__vg_cw_leerfracht_elite_ng.png  [neu]  384x384, 31 Farben; Figur 40–50 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_leerfracht_ng.png  [neu]  384x320, 20 Farben; Figur 44–55 px in 64er-Zelle
 
 Auffälligkeiten: 0
 ERGEBNIS: OK
