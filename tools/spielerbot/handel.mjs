@@ -295,7 +295,7 @@ export function neuerHandelsSpieler() {
       }
       const nach = vorhaben.rueckweg ? vorhaben.zurueck : vorhaben.laden.karte;
       if (s.art === 'karte') {
-        const fahrt = await stadtkarte.schritt(page, s, ziel, ortsname(nach));
+        const fahrt = await stadtkarte.schritt(page, s, ziel, ortsname(nach), ort);
         if (fahrt) return fahrt;
         beende('Gewünschter Ort auf der geöffneten Stadtkarte nicht anwählbar: ' + nach);
         await taste(page, 'Escape');

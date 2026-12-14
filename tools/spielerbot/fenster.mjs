@@ -288,7 +288,7 @@ export function neueStadtkarte() {
         ort.toLowerCase().includes(richtung.toLowerCase()));
       return ziele.length === 1 ? ziele[0] : null;
     },
-    async schritt(page, s, ziel, ort) {
+    async schritt(page, s, ziel, ort, von = '') {
       const offen = s.knoepfe.filter(b => !b.gesperrt);
       const modi = offen.filter(b => b.modus);
       const passt = name => name?.toLowerCase().includes(ort.toLowerCase());
@@ -297,7 +297,7 @@ export function neueStadtkarte() {
         // Erst die Tafel mit der Wahl der Reiseart bestätigt den Namen.
         if (gewaehlt && s.titel) {
           namen.set(gewaehlt, s.titel);
-          if (stadt) fahrten.set(stadt + '/' + gewaehlt, s.titel);
+          if (stadt) fahrten.set([stadt, von, gewaehlt].join('/'), s.titel);
         }
         if (ort && !passt(s.titel)) {
           await taste(page, 'Escape');
@@ -315,7 +315,7 @@ export function neueStadtkarte() {
       });
       const lesbar = orte.filter(b => namen.has(b.taste));
       const gefunden = ort
-        ? lesbar.find(b => passt(b.text)) ?? orte.find(b => !namen.has(b.taste) && passt(fahrten.get(stadt + '/' + b.taste)))
+        ? lesbar.find(b => passt(b.text)) ?? orte.find(b => !namen.has(b.taste) && passt(fahrten.get([stadt, von, b.taste].join('/'))))
         : orte.find(b => /^ziel$/i.test(b.zielmarke)) ?? lesbar.filter(b => treffer(b.text, ziel))
           .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
       if (!gefunden && lesbar.length < orte.length && schritte++ < 2 * orte.length + 4) {
@@ -404,7 +404,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         // Der im Journal genannte Raum kann hinter einer weiteren Tür
         // liegen. Dort nicht gleich wieder zum Kutschenhalt umkehren.
         const vorOrt = standort === ansage.ort || !ansage.tuer && ansage.auftrag && treffer(standort, ansage.auftrag);
-        return vorOrt ? (ansage.auftrag || ansage.wortlaut) + ' · hier' : ansage.wortlaut + ' · ' + ansage.halt;
+        return vorOrt ? (ansage.auftrag || ansage.tuer?.prompt || ansage.wortlaut) + ' · hier' : ansage.wortlaut + ' · ' + ansage.halt;
       }
       return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null;
     },
@@ -419,7 +419,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       const ziel = s.ziel || letztesZiel || spurZiel;
       if (ansage) {
         const eintrag = reiseeintrag(s);
-        if (eintrag) ansage.auftrag = eintrag[2];
+        // Optionale Fragen können auch nach der Meldung noch im
+        // Reisejournal stehen. Die mündliche Ortsangabe bleibt gültig.
+        if (eintrag && !/^Optional:/i.test(eintrag[2])) ansage.auftrag = eintrag[2];
       }
       if (s.art === 'welt' && s.ort) {
         // Erst nach dem Ortswechsel ist bekannt, wohin eine Tür führt.
@@ -742,7 +744,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return druecke('j', 'Notizbuch schließen');
       }
       if (s.art === 'karte') {
-        return await stadtkarte.schritt(page, s, ziel, ansage?.halt) ?? druecke('Escape', 'Stadtkarte schließen');
+        return await stadtkarte.schritt(page, s, ziel, ansage?.halt, standort) ?? druecke('Escape', 'Stadtkarte schließen');
       }
       if (s.art === 'text') {
         // Die Kampftafel ist schon lesbar, während sie den ersten

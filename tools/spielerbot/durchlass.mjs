@@ -41,6 +41,37 @@ export function sichtbarerDurchlass(bild) {
   return stellen;
 }
 
+// Mehrere Reihen mit dunklen, senkrechten Rahmen um helle Flächen
+// (z. B. Spiegel) lassen auch ihre Zwischenräume erkennen.
+export function sichtbareRahmen(bild) {
+  function rahmen(werte) {
+    const n = Math.sqrt(werte.length);
+    if (!Number.isInteger(n) || n < 8) return false;
+    const m = kontrast(werte);
+    if (!m) return false;
+    let unterschied = 0;
+    for (let i = 0; i < m.length; i++) {
+      const x = i % n;
+      if (x === 1 || x === n - 2) unterschied -= m[i] / 2;
+      else if (x > 1 && x < n - 2) unterschied += m[i] / (n - 4);
+    }
+    return unterschied > 0.8;
+  }
+  const reihen = [];
+  for (let y = 1; y < bild.length - 1; y++) {
+    const r = bild[y].map(rahmen);
+    if (r.filter(Boolean).length < r.length / 3) continue;
+    const punkte = [];
+    for (let x = 1; x < r.length - 1; x++) {
+      // Einzelne Reflexe auslassen. Eine einzige verdeckte Stelle
+      // zwischen zwei fortlaufenden Rahmenreihen gehört zur Reihe.
+      if (r[x] && (r[x - 1] || r[x + 1]) || r[x - 2] && r[x - 1] && r[x + 1] && r[x + 2]) punkte.push({ x, y });
+    }
+    if (punkte.length >= 5) reihen.push(punkte);
+  }
+  return reihen.length >= 2 ? reihen.flat() : [];
+}
+
 export async function pruefeBild(page, blick, groesse) {
   // Ausschließlich das Bildschirmfoto aus Chromium auswerten, mitsamt
   // HUD und Verdeckungen. Der Bildpuffer des Spiels bleibt unberührt.
@@ -70,5 +101,8 @@ export async function pruefeBild(page, blick, groesse) {
     }
     return bild;
   }, { foto, blick, groesse });
-  return sichtbarerDurchlass(bild);
+  const rahmen = sichtbareRahmen(bild);
+  // Ein wiederkehrender Rahmen zählt nicht als freies Bodenstück.
+  const luecken = sichtbarerDurchlass(bild).filter(p => !rahmen.some(r => r.x === p.x && r.y === p.y));
+  return { luecken, rahmen };
 }

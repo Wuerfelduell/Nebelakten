@@ -1589,3 +1589,64 @@ test('Bei „Zum Nordtor“ den Halt wählen und am Ziel den Eingang ins genannt
   assert.deepEqual(ui.gemerkteTuer(), tuer);
   assert.match(ui.nebenziel(), /Spiegelkabinett/);
 });
+
+test('Zwei verschiedene Abfahrtsorte mit derselben Kutschennummer behalten jeweils ihr bestätigtes Ziel', async () => {
+  const ui = neueStadtkarte(), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const karte = { titel: 'Stadtkarte von Kettlegate', knoepfe: [{ reiseziel: true, taste: '5', text: 'Kartenmarke 5' }] };
+  for (const [von, titel] of [['Revier', 'Nordtor-Viertel'], ['Nordtor-Viertel', 'Altmarkt']]) {
+    await ui.schritt(page, { ...karte, knoepfe: [{ ...karte.knoepfe[0], zielmarke: 'Ziel' }] }, titel, '', von);
+    await ui.schritt(page, { titel, knoepfe: [{ modus: true, taste: '1', text: 'Sicher' }] }, titel, '', von);
+    ui.schliessen();
+  }
+  await ui.schritt(page, karte, 'Marlowe', 'Nordtor-Viertel', 'Revier');
+  assert.deepEqual(tasten, ['5', '1', '5', '1', '5']);
+});
+
+test('Eine wiederholte optionale Journalfrage verdrängt das im Gespräch genannte Gebäude nicht', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const page = { keyboard: { down: async () => {}, up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', notizen: [], knoepfe: [], toasts: [], ort: 'Nordtor', ziel: 'Die blinden Spiegel' };
+  const ort = 'Spiegelkabinett am Nordtor';
+  const tuer = { art: 'door', karte: welt.ort, prompt: 'Das Spiegelkabinett betreten' };
+  await ui.schritt(page, welt);
+  await ui.schritt(page, { ...welt, ort }, tuer);
+  await ui.schritt(page, { ...welt, ort: 'Revier', ziel: 'Marlowe · hier' });
+  await ui.schritt(page, { ...welt, art: 'dialog', name: 'Marlowe', sprecher: 'Marlowe', ziel: 'Marlowe · hier',
+    text: 'Er ist im Kabinett.', knoepfe: [{ wahl: true, taste: '1', text: 'Zum Spiegelkabinett.' }] });
+  await ui.schritt(page, { ...welt, art: 'text', titel: 'Unterwegs: Journal lesen', ziel: '', ort: '',
+    text: 'Fall 6: Der dreizehnte Gast: Optional: Wie bekommen die Gäste ihre Schatten zurück?' });
+  await ui.schritt(page, { ...welt, ort, ziel: 'Marlowe · Revier' });
+  assert.match(ui.nebenziel(), /Spiegelkabinett.*hier/);
+});
+
+test('Bei mehreren sichtbaren Spiegelreihen die Öffnungen nutzen und der neuen Figur folgen', async () => {
+  const { sichtbareRahmen } = await import('../tools/spielerbot/durchlass.mjs');
+  const reihen = [[4, 3, 8], [4, 12, 15], [4, 19, 22], [8, 3, 5], [8, 9, 15], [8, 19, 22],
+    [11, 5, 9], [11, 14, 19]];
+  const spiegel = (x, y) => reihen.some(([zeile, a, b]) => zeile === y && a <= x && x <= b);
+  const bild = Array.from({ length: 16 }, (_, y) => Array.from({ length: 26 }, (_, x) =>
+    Array.from({ length: 196 }, (_, i) => spiegel(x, y) && !(x === 11 && y === 8)
+      ? [1, 12].includes(i % 14) ? 5 : 50 : 40 + Math.floor(i / 14))));
+  assert.ok(sichtbareRahmen(bild).some(p => p.x === 11 && p.y === 8));
+  assert.deepEqual(sichtbareRahmen(bild.slice(0, 7)), []);
+  const nav = new Navigation({ evaluate: async () => bild, screenshot: async () => Buffer.from('Bild') });
+  const raum = { karte: 'Spiegelkabinett am Nordtor', fuss: { x: 200, y: 218 }, halb: { x: 5, y: 3 },
+    blick: { links: -32, rechts: 448, oben: -7, unten: 263 },
+    ziele: [{ name: 'Person', art: 'npc', x: 344, y: 98 }, { name: 'Person', art: 'npc', x: 72, y: 217 }] };
+  nav.gehe = async () => false;
+  await nav.schritt('Madame Orsolya · hier', raum);
+  await nav.schritt('Madame Orsolya · hier', raum);
+  raum.ziele.push({ name: 'Person', art: 'npc', x: 200, y: 50 });
+  nav.gehe = async (s, p) => {
+    for (let y = Math.floor(p.y / 16); y <= Math.floor(s.fuss.y / 16); y++) {
+      assert.equal(spiegel(Math.floor(p.x / 16), y), false);
+    }
+    raum.fuss = p;
+    return true;
+  };
+  for (let i = 0; i < 12 && Math.hypot(raum.fuss.x - 200, raum.fuss.y - 50) > 20; i++) {
+    await nav.schritt('Das Spiegelkabinett betreten · hier', raum, { wegweiser: false });
+  }
+  assert.ok(Math.hypot(raum.fuss.x - 200, raum.fuss.y - 50) <= 20);
+});

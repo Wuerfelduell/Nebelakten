@@ -149,7 +149,7 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
       // Sichtbare Wandstücke nur als Umweg werten. Eine tatsächliche
       // Überquerung hat immer Vorrang vor der Vermutung aus dem Bild.
       const durchlass = g.durchlaesse?.get(kachel(dort.x));
-      const wand = durchlass !== undefined && durchlass !== kachel(dort.y) && erfahrung !== 'frei';
+      const wand = (durchlass !== undefined && durchlass !== kachel(dort.y) || g.rahmen?.has(nach)) && erfahrung !== 'frei';
       const umweg = (verlauf.has(nach) && erfahrung !== 'frei') || g.belegt.has(nach) || erfahrung === 'blockiert';
       const neu = kosten.get(i) + (erfahrung === 'frei' ? 1 : unbekannt)
         + (wechsel ? 0.25 : 0) + (umweg ? 3 * unbekannt : 0) + (wand ? 12 * unbekannt : 0);
@@ -252,6 +252,7 @@ export class Navigation {
     this.personen = new Map();
     this.wege = new Map();
     this.durchlaesse = new Map();
+    this.rahmen = new Map();
     this.eingaenge = new Map();
   }
 
@@ -333,11 +334,15 @@ export class Navigation {
     const g = raster(s);
     if (this.sperren.size && s.blick.links < 0 && s.blick.oben < 0 &&
         !this.durchlaesse.has(s.karte) && this.page.screenshot) {
-      const luecken = await pruefeBild(this.page, s.blick, KACHEL);
+      const { luecken, rahmen } = await pruefeBild(this.page, s.blick, KACHEL);
       this.durchlaesse.set(s.karte, new Map(luecken.map(p => [p.x, p.y])));
+      this.rahmen.set(s.karte, new Set(rahmen.map(p => p.y * g.breite + p.x)));
       if (luecken.length) this.melde('Sichtbaren Durchlass im Wandmuster prüfen');
+      if (rahmen.length) this.melde('Zwischenräume der sichtbaren Rahmenreihen prüfen');
     }
     g.durchlaesse = this.durchlaesse.get(s.karte);
+    g.rahmen = this.rahmen.get(s.karte);
+    for (const i of g.rahmen ?? []) g.belegt.add(i);
     // Nach einer geraden Gehbewegung ist nur das tatsächlich zurückgelegte
     // Stück bekannt. Auf dem Rückweg ist ein bekannter Gang oft der kürzere Weg.
     if (!this.wege.has(s.karte)) this.wege.set(s.karte, new Map());
