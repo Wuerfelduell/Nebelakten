@@ -1916,3 +1916,22 @@ test('Am Markt widerlegt das E-Schild eine vermeintliche Person, die nächste bl
     { art: 'objekt', name: 'Drehorgelspieler', prompt: 'Drehorgelspieler', x: 72, y: 90 }, markt.ziele[1]] }, nav, ziel);
   assert.deepEqual(wege, [72, 56]);
 });
+
+test('Ein Schild beim Laternenöl und schon besuchte Märkte lösen keine zweite Suchfahrt aus', async () => {
+  const handel = neuerHandelsSpieler(), wege = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async name => wege.push(name) };
+  const tor = { name: 'Stadtkarte öffnen', art: 'travel', x: 24, y: 120 };
+  const revier = { karte: 'Revier', geld: 40, ziele: [tor] };
+  const markt = { karte: 'Altmarkt', ziele: [tor, { art: 'objekt', name: 'Laternenöl-Händler',
+    prompt: 'Laternenöl-Händler', x: 472, y: 104 }] };
+  const ziel = 'Lucan Mews stellen · Spiegelkabinett am Nordtor, Nordtor-Viertel';
+  await handel.schritt(page, { art: 'karte', knoepfe: ['Nachtmarkt','Altmarkt'].map(text => ({ reiseziel: true, text })) }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, { karte: 'Nachtmarkt unter der Krähenbrücke', ziele: [tor] }, nav, '');
+  await handel.schritt(page, { art: 'welt' }, markt, nav, '');
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  assert.equal(await handel.schritt(page, { art: 'welt' }, revier, nav, ziel), null);
+  assert.deepEqual(wege, []);
+  assert.match(handel.bericht.vorBossen[0].grund, /kein erreichbarer Händler/);
+});

@@ -164,8 +164,9 @@ export function neuerHandelsSpieler() {
   const ortsname = text => kurz(text).split(/\s*·\s*Gefahr/i)[0].toLowerCase();
   // Die Kutsche nennt z. B. nur „Nachtmarkt“, das Ortsschild ergänzt
   // „unter der Krähenbrücke“. Die Wortgrenze trennt ähnliche Haltestellen.
-  const amMarkt = laden => laden?.markt && (ortsname(ort) === ortsname(laden.karte) ||
-    ortsname(ort).startsWith(ortsname(laden.karte) + ' '));
+  const besucht = new Set();
+  const amMarkt = (laden, hier = ort) => laden?.markt && (ortsname(hier) === ortsname(laden.karte) ||
+    ortsname(hier).startsWith(ortsname(laden.karte) + ' '));
   const punktname = p => p.prompt || p.name;
   // „Person“ ist die unbeschriftete Silhouette, kein gemeinsamer Name
   // für alle Anwesenden. An derselben Stelle kann später ein Name stehen.
@@ -208,16 +209,17 @@ export function neuerHandelsSpieler() {
           wege.get(ort).set(welt.karte, kontakt);
         }
         ort = welt.karte;
+        besucht.add(ort);
         for (const p of welt.ziele) {
           if (p.art === 'travel' || /stadtkarte/i.test(p.prompt)) ausgaenge.set(ort, { ...p, karte: ort });
           // Auch ein Kessel oder eine Drehorgel kann aus der Ferne wie
           // eine Figur aussehen. Das Schild vor Ort korrigiert den Eindruck.
-          if (p.art === 'objekt' && p.prompt && !haendler.test(p.prompt) && !ladenOeffnen.test(p.prompt)) {
+          if (p.art === 'objekt' && p.prompt && !ladenOeffnen.test(p.prompt)) {
             const stelle = platz({ ...p, karte: ort });
             befragt.add(stelle);
             if (vorhaben?.laden?.name === 'Person' && platz(vorhaben.laden) === stelle) vorhaben.laden = null;
           }
-          if (haendler.test(p.beschriftung || p.name)) {
+          if ((p.art === 'npc' && haendler.test(p.beschriftung || p.name)) || ladenOeffnen.test(p.prompt)) {
             const laden = { ...p, karte: ort };
             if (!laeden.has(ladenKey(laden))) merkeLaden(laden);
           }
@@ -339,8 +341,11 @@ export function neuerHandelsSpieler() {
           : 'Vorräte nicht vollständig lesbar, unbekannte Mengen offenlassen';
       }
       if (!vorhaben.laden && !vorhaben.rueckweg) {
+        // Vor Ort Leute fragen und neue Märkte erkunden. Für eine Rückfahrt
+        // braucht es einen Anhaltspunkt für einen Laden, nicht nur „Markt“
+        // im Ortsnamen oder die Aufschrift „Laternenöl-Händler“.
         vorhaben.laden = anbieter() ?? [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
-          .find(p => !vorhaben.versucht.has(ladenKey(p)));
+          .find(p => !vorhaben.versucht.has(ladenKey(p)) && (amMarkt(p) || ![...besucht].some(o => amMarkt(p, o))));
       }
       if (amMarkt(vorhaben.laden) && welt) {
         const abstand = p => Math.hypot(p.x - welt.fuss.x, p.y - welt.fuss.y);
