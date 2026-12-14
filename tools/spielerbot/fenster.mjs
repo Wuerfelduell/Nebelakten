@@ -355,6 +355,8 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   let standort = '', ansage = null;
   let aktiverAuftrag = '', akte = '', vorherigeToasts = new Set();
   let fallBeendet = false, leeresHudGeprueft = false, spurLesen = false, spurZiel = '', spurSeiten = 0;
+  const umgesehen = new Set();
+  let umgebungLesen = false;
   let auftraggeber = '';
   let inventarPruefen = false, aufstieg = null, kesselRezept = '', kesselOrt = '', sequenz = null, gebraut = false;
   let leseKontext = '', umfang = null, umgeblaettert = false;
@@ -423,7 +425,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.art !== 'karte') stadtkarte.schliessen();
       if (s.ziel && s.ziel !== letztesZiel) erschoepfteAkten.clear();
       if (s.fallBeleg) { fallBeendet = true; leeresHudGeprueft = false; }
-      if (s.ziel) { letztesZiel = s.ziel; leeresHudGeprueft = false; spurZiel = ''; }
+      if (s.ziel) {
+        if (s.ziel !== letztesZiel || !/genauer umsehen/i.test(s.ziel)) spurZiel = '';
+        letztesZiel = s.ziel;
+        leeresHudGeprueft = false;
+      }
       else if (s.art === 'welt' && s.ort) letztesZiel = '';
       const ziel = s.ziel || letztesZiel || spurZiel;
       if (ansage) {
@@ -481,6 +487,15 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         if (kampagne && fallBeendet && s.ort && !ziel && !leeresHudGeprueft) {
           leeresHudGeprueft = true; spurLesen = true; spurSeiten = 0;
           return druecke('j', 'Fall beendet: im Auftragsbuch nach dem nächsten Hauptfall suchen');
+        }
+        if (kampagne && s.ort && /genauer umsehen/i.test(ziel)) {
+          const ort = aktiverAuftrag + '/' + s.ort;
+          const neu = !umgesehen.has(ort);
+          umgesehen.add(ort);
+          if (neu && !/Geistsicht|\bQ\b/i.test(ziel) && !/^Q\b/.test(s.prompt)) {
+            umgebungLesen = true;
+            return druecke('j', 'Beim Umschauen den Hauptauftrag nachlesen');
+          }
         }
         if (kampagne && inventarPruefen && !buchZiel.test(ziel)) {
           inventarPruefen = false; aufstieg = 'inventar';
@@ -629,6 +644,14 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return `Gespräch ${s.sprecher}: ${wahl.text}`;
       }
       if (s.art === 'buch') {
+        if (umgebungLesen) {
+          const tab = offen.find(b => b.reiter && /\bAufträge$/i.test(b.text));
+          if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';
+          const hinweis = offen.find(b => b.hauptauftrag)?.auftragsziel?.replace(/^➤\s*/, '');
+          if (hinweis?.includes(' · ') && !/genauer umsehen/i.test(hinweis)) spurZiel = hinweis;
+          umgebungLesen = false;
+          return druecke('j', 'Hauptauftrag beim Umschauen: ' + (hinweis || 'keine weitere Ortsangabe'));
+        }
         if (ansage?.buch) {
           const tab = offen.find(b => b.reiter && /\bAufträge$/i.test(b.text));
           if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';

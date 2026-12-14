@@ -214,8 +214,23 @@ function bekannterWeg(g, fuss, ziel, sperren) {
 
 // Am Bildrand weitergehen, wenn dort noch nie betrachtete Kacheln anschließen.
 // So findet der Bot auch Figuren außerhalb seines ersten Kameraausschnitts.
-function erkundungsziele(s, g, gesehen) {
+function erkundungsziele(s, g, gesehen, umschauen) {
   const { links, rechts, oben, unten } = s.blick;
+  // Sind an beiden Achsen Ränder zu sehen, passt das ganze Zimmer
+  // ins Bild. Hinter dem Rahmen kann kein neuer Bildausschnitt folgen.
+  // Stattdessen in den noch nicht betretenen Bereichen nach E suchen.
+  if (links < 0 && oben < 0) {
+    if (!umschauen) return [];
+    const punkte = [];
+    for (let y = mitte(2); y < unten + oben - KACHEL; y += 4 * KACHEL) {
+      for (let x = mitte(2); x < rechts + links - KACHEL; x += 4 * KACHEL) {
+        const i = g.index({ x, y });
+        if (g.wege.has(i) || g.belegt.has(i) || abstand(s.fuss, { x, y }) < 12) continue;
+        punkte.push({ x, y, name: 'Im Raum umsehen', art: 'erkunden' });
+      }
+    }
+    return punkte;
+  }
   const imBlick = p => p.x >= links && p.x < rechts && p.y >= oben && p.y < unten;
   const rand = [];
   for (let y = Math.max(0, kachel(oben)); y <= kachel(unten); y++) for (let x = Math.max(0, kachel(links)); x <= kachel(rechts); x++) {
@@ -223,8 +238,8 @@ function erkundungsziele(s, g, gesehen) {
     const p = g.punkt(i);
     if (!imBlick(p)) continue;
     gesehen.add(i);
-    if (g.frei(p, p) && (p.x < links + KACHEL || p.x >= rechts - KACHEL ||
-      p.y < oben + KACHEL || p.y >= unten - KACHEL)) rand.push(i);
+    if (g.frei(p, p) && (links >= 0 && (p.x < links + KACHEL || p.x >= rechts - KACHEL) ||
+      oben >= 0 && (p.y < oben + KACHEL || p.y >= unten - KACHEL))) rand.push(i);
   }
   return rand.filter(i => [i - 1, i + 1, i - g.breite, i + g.breite].some(j => {
     if (j < 0 || j >= g.anzahl || gesehen.has(j)) return false;
@@ -258,6 +273,7 @@ export class Navigation {
     this.durchlaesse = new Map();
     this.rahmen = new Map();
     this.eingaenge = new Map();
+    this.offeneLupe = new Map();
   }
 
   async sicht() {
@@ -432,7 +448,20 @@ export class Navigation {
       ziele.push({ name, art: 'erinnerung', x: imBild(x, s.blick.links, s.blick.rechts),
         y: imBild(y, s.blick.oben, s.blick.unten) });
     }
-    ziele.push(...erkundungsziele(s, g, this.gesehen.get(s.karte)));
+    const umschauen = hier && !s.marke && /genauer umsehen/iu.test(teile[0]);
+    ziele.push(...erkundungsziele(s, g, this.gesehen.get(s.karte), umschauen));
+    // Eine Antwort im Gespräch kann den Pfeil wechseln lassen, bevor
+    // ein zuvor markierter Gegenstand untersucht wurde. Die Stelle aus
+    // dem früheren Bild ist ein Anlaufpunkt, kein E-Hinweis.
+    const lupe = ziele.find(z => z.art === 'marke');
+    if (hier && lupe && /untersuchen|ansehen|betrachten|lesen|nachsehen/iu.test(teile[0])) {
+      this.offeneLupe.set(s.karte, { x: lupe.x, y: lupe.y, name: teile[0].trim(), art: 'erinnerung' });
+    }
+    const offen = this.offeneLupe.get(s.karte);
+    if (umschauen && offen) {
+      if (abstand(s.fuss, offen) < 14 && !s.prompt) this.offeneLupe.delete(s.karte);
+      else ziele.push(offen);
+    }
     const ersichtlich = ziele.find(z => z.markiert && !['marke', 'richtung'].includes(z.art));
     if (ersichtlich) this.markenziel = ersichtlich;
     const protokoll = z => z.art === 'npc' ? this.gespraeche : this.besuche;
@@ -451,6 +480,8 @@ export class Navigation {
       const name = [z.name, z.beschriftung, z.prompt].join(' ');
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
       if (wiedersehen(z)) return 2000;
+      if (umschauen && offen && (z === offen || z.prompt && abstand(z, offen) <= 24 &&
+          treffer(offen.name, z.prompt))) return z.prompt ? 500 : 400;
       if (geplanterAusgang(z) || geplantePerson(z)) return 1200;
       // Auch eine Treppe kann wie eine Figur aussehen. Der passende
       // E-Text zum Auftrag im Journal benennt den Eingang eindeutig.
@@ -500,6 +531,7 @@ export class Navigation {
     const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) || wiedersehen(z) || geplantePerson(z) ||
       hier && z.art === 'npc' && !besucht(z) ||
       treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
+    if (s.geistsicht) this.geprueft.add(suchschluessel);
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen || leereLupe)) {
       this.geprueft.add(suchschluessel);
       this.vorGeistsicht = { blick: s.blick, ziele: s.ziele };
@@ -521,6 +553,7 @@ export class Navigation {
     const passenderFokus = fokus && (!fernziel || durchgang(fokus)) && abstand(fokus, ziel) <= 10;
     const passt = ziel.prompt || (ziel.art === 'marke' && passenderFokus && abstand(s.fuss, ziel) < 20);
     if (passt) {
+      if (offen && abstand(s.fuss, offen) <= 25 && treffer(offen.name, s.prompt)) this.offeneLupe.delete(s.karte);
       this.letzterKontakt = { karte: s.karte, kennung: kennung(ziel), art: ziel.art, name: ziel.name, x: ziel.x, y: ziel.y, prompt: s.prompt };
       // Nach einer Ohnmacht kann man vor dem Haus aufwachen. Eine Tür
       // auf dem Rückweg ist noch kein neuer Versuch bei der Person drinnen.

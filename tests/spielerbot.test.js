@@ -2047,3 +2047,49 @@ test('Nur „Nichts.“ ohne Rückfrage ist ein Abschied', async () => {
   assert.equal(istAbschied('2 Nichts gesehen?'), false);
   assert.equal(istAbschied('2 Nichts verraten.'), false);
 });
+
+test('Ein ganz sichtbares Zimmer endet an der Wand, beim Umschauen im Inneren bleiben', async () => {
+  const nav = new Navigation({ keyboard: { down: async () => {}, up: async () => {} } });
+  const s = { karte: 'Kontor', blick: { links: -32, rechts: 448, oben: -7, unten: 263 },
+    fuss: { x: 328, y: 185 }, halb: { x: 5, y: 3 }, ziele: [], prompt: '', geistsicht: true };
+  const punkte = [];
+  nav.gehe = async (_, p) => { punkte.push(p); return true; };
+  await nav.schritt('Genauer umsehen · hier', s);
+  s.geistsicht = false;
+  const aktion = await nav.schritt('Genauer umsehen · hier', s);
+  assert.match(aktion, /Raum/);
+  assert.ok(punkte.length && punkte.every(p => p.x > 16 && p.x < 400 && p.y > 16 && p.y < 240));
+});
+
+test('Eine übersprungene örtliche Lupe beim späteren Umschauen wiederfinden und erst mit E-Hinweis untersuchen', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const s = { karte: 'Kontor', blick: { links: -32, rechts: 448, oben: -7, unten: 263 }, halb: { x: 5, y: 3 },
+    fuss: { x: 216, y: 184 }, marke: { x: 360, y: 104 }, ziele: [], prompt: '' };
+  nav.gehe = async () => true;
+  await nav.schritt('Den Kohlenschacht ansehen · hier', s);
+  const b = { ...s, marke: null, fuss: { x: 328, y: 185 }, ziele: [{ art: 'npc', name: 'Person', x: 216, y: 185 }] };
+  assert.match(await nav.schritt('Genauer umsehen · hier', b), /Kohlenschacht/);
+  assert.deepEqual(tasten, []);
+  const hinweis = 'Den Kohlenschacht ansehen';
+  const stelle = { art: 'objekt', name: hinweis, prompt: hinweis, x: 360, y: 120 };
+  await nav.schritt('Genauer umsehen · hier', { ...b, fuss: { x: 358, y: 124 }, prompt: hinweis, ziele: [stelle] });
+  assert.deepEqual(tasten, ['e']);
+  assert.doesNotMatch(await nav.schritt('Genauer umsehen · hier', b), /Kohlenschacht/);
+});
+
+test('Beim bloßen Umschauen einmal den sichtbaren Hauptauftrag lesen, ein Q-Ziel direkt prüfen', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', ort: 'Kontor', ziel: 'Genauer umsehen · hier', knoepfe: [], notizen: [] };
+  await ui.schritt(page, welt);
+  await ui.schritt(page, { art: 'buch', notizen: [], knoepfe: [
+    { kontext: 'Nebenfall', auftragsziel: '➤ Bote · Kai' },
+    { hauptauftrag: true, kontext: 'Hauptfall', auftragsziel: '➤ Zeuge · Kontor' }] });
+  await ui.schritt(page, welt);
+  assert.deepEqual(tasten, ['j', 'j']);
+  assert.equal(ui.nebenziel(), 'Zeuge · Kontor');
+  await ui.schritt(page, { ...welt, ort: 'Revier', ziel: 'Geistsicht (Q): Genauer umsehen · hier' });
+  await ui.schritt(page, { ...welt, ort: 'Revier' });
+  assert.equal(ui.nebenziel(), null);
+  assert.deepEqual(tasten, ['j', 'j']);
+});
