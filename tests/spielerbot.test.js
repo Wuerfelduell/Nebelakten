@@ -731,3 +731,16 @@ test('Direkt auf eine nahe sichtbare Person zugehen, wenn weder Q noch ein Pfeil
   assert.match(aktion, /Laufen zu Person/);
   assert.deepEqual(tasten, []);
 });
+
+test('Ein unbekannter Stillstand bleibt rot und wird im Bericht als ungeprüft gekennzeichnet', async t => {
+  const ordner = await mkdtemp(join(tmpdir(), 'spielerbot-'));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  const probe = { ziel: 'kapitel3_done', profil: 'normal', seed: 1, ergebnis: 'Stillstand (ungeprüft)',
+    schritte: 733, echtSekunden: 736, orte: ['Revier'], sperren: [], blockiert: [], kaempfe: [], fehler: [], fotos: [],
+    sackgasse: { grund: '60 Schritte', sichtbareZiele: ['Person'], aktionen: ['Laufen zu Person'], fund: null } };
+  assert.equal(fehlgeschlagen(probe, true), true);
+  await schreibeBericht(ordner, probe);
+  const md = await readFile(join(ordner, 'bericht.md'), 'utf8');
+  assert.match(md, /> \[!CAUTION\]\n> .*Ursache offen/);
+  assert.doesNotMatch(md, /Sackgasse \(echt\)/);
+});

@@ -82,7 +82,7 @@ function letztesWeltbild() {
   return { karte: welt?.karte ?? b.orte.at(-1), position: welt?.position, sichtbareZiele };
 }
 function festgefahren(grund) {
-  b.ergebnis = 'Sackgasse';
+  b.ergebnis = 'Stillstand (ungeprüft)';
   b.sackgasse = { grund, wegweiser: b.wegweiser, ...letztesWeltbild(), aktionen: [...letzte], sperren: [...b.sperren] };
 }
 

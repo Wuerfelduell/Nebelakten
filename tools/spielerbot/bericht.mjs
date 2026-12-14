@@ -41,8 +41,12 @@ export async function schreibeBericht(ordner, b) {
   if (b.sackgasse?.fund) md.splice(2, 0,
     '> [!WARNING]', '> **Bekannter Fund ' + b.sackgasse.fund + ' · Sackgasse (echt)**',
     '> Das Spielziel wurde nicht erreicht. Beleg in `docs/qa/spielerbot_NB.md` und im Artefakt `spielerbot-ergebnis`.', '');
+  else if (b.sackgasse) md.splice(2, 0,
+    '> [!CAUTION]', '> **Ursache offen** · Bild, Wegweiser und letzte Aktionen prüfen. Auch ein Bot-Fehler kann den Stillstand erklären.', '');
   if (b.kampfwand) md.splice(2, 0,
     '> [!WARNING]', '> **Kampf-Wand bei ' + b.kampfwand + '** · drei Ohnmachten in Folge. Das Spielziel wurde nicht erreicht.', '');
+  if (b.fehler.some(e => e.art === 'Absturz' || e.art === 'Seitenfehler')) md.splice(2, 0,
+    '> [!CAUTION]', '> **Lauf fehlgeschlagen** · Die Einzelheiten stehen unter „Browserfehler“.', '');
   if (b.meilensteine?.length) md.push('', '## Erreicht', '', ...b.meilensteine.map(m => '- Schritt ' + m.schritt + ' · ' + m.beleg));
   md.push('', '## Sackgassen', '');
   if (b.sackgasse) {
