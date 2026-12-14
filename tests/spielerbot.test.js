@@ -1108,3 +1108,42 @@ test('Einen kurzen Schritt bei langsamer Bewegung bis zum Ziel nachsteuern und b
   await nav.gehe({ ...welt, fuss: { x: 184, y } }, { x: 184, y: 200 });
   assert.equal(y, 157);
 });
+
+test('Ein geschätzter Treppeneingang verdrängt beim nächsten Besuch kein sichtbares Notenblatt', async () => {
+  const tasten = [], prompt = 'In die Krypta hinabsteigen';
+  const ziele = [{ x: 296, y: 72, art: 'objekt', name: 'Untersuchen' }, { x: 312, y: 72, art: 'objekt', name: 'Untersuchen' }];
+  const bild = { fuss: { x: 314, y: 72 }, marke: { x: 296, y: 56 }, karte: 'Ruine', halb: { x: 5, y: 3 },
+    blick: { links: 64, rechts: 544, oben: 0, unten: 270 }, prompt };
+  let sichtbar = [];
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} },
+    evaluate: async () => ({ ...bild, ziele: structuredClone(sichtbar) }) });
+  const orte = [];
+  nav.gehe = async (_, p) => { orte.push(p); return true; };
+  await nav.schritt('Notenblatt untersuchen · hier');
+  sichtbar = ziele;
+  await nav.schritt('Notenblatt untersuchen · hier');
+  assert.equal(orte.at(-1)?.x, 296);
+  assert.deepEqual(tasten, ['e']);
+  bild.fuss = { x: 296, y: 72 };
+  bild.prompt = 'Notenblatt untersuchen';
+  assert.equal(await nav.schritt('Notenblatt untersuchen · hier'), 'E – Notenblatt untersuchen');
+});
+
+test('Beim Notenblatt auch bei einer Mauerecke mit Vorsprung den Durchgang suchen', async () => {
+  const blockiert = [], nav = new Navigation({}, { blockiert: f => blockiert.push(f) });
+  const welt = { karte: 'Ruine', fuss: { x: 280, y: 161 }, halb: { x: 5, y: 3 }, marke: { x: 296, y: 54 },
+    blick: { links: 32, rechts: 512, oben: 20, unten: 290 },
+    ziele: [{ name: 'Person', art: 'npc', x: 264, y: 137 }, { name: 'Untersuchen', art: 'objekt', x: 296, y: 72 }] };
+  nav.gehe = async (s, p) => {
+    const alt = s.fuss;
+    if (alt.x <= 288 && p.x > 288 && alt.y >= 160 && alt.y < 178) p = { ...p, x: 288 };
+    if (alt.y >= 161 && p.y < 161 && alt.x >= 224 && alt.x < 305) p = { ...p, y: 161 };
+    s.fuss = p;
+    return p.x !== alt.x || p.y !== alt.y;
+  };
+  for (let i = 0; i < 20 && welt.fuss.y >= 161 && !blockiert.length; i++) {
+    await nav.schritt('Notenblatt untersuchen · hier', welt);
+  }
+  assert.deepEqual(blockiert, []);
+  assert.ok(welt.fuss.y < 161);
+});

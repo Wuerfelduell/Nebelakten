@@ -107,6 +107,12 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
   // Rückweg durch einen bereits benutzten Gang.
   const unbekannt = sperren.size >= 2 ? 10 : 1.75;
   const vorgaenger = new Map();
+  // Zwei Kollisionen nebeneinander deuten auf dieselbe Mauer hin.
+  // Die vermutete Fortsetzung bleibt begehbar.
+  const verlauf = new Set();
+  for (const i of sperren) for (const d of [1, -1, g.breite, -g.breite]) {
+    if (sperren.has(i - d)) verlauf.add(i + d);
+  }
   const schaetzung = i => Math.max(0, abstand(g.punkt(i), ziel) - radius) / KACHEL;
   const rang = new Map([[start, schaetzung(start)]]);
   while (offen.length) {
@@ -122,19 +128,16 @@ function wegfinden(g, fuss, ziel, radius, sperren) {
     for (const nach of [i - g.breite, i + g.breite, i - 1, i + 1]) {
       if (nach < 0 || nach >= g.anzahl || sperren.has(nach)) continue;
       const dort = g.punkt(nach);
+      // Bei versperrter eigener Mitte zuerst vom Vorsprung wegtreten.
+      if (i === start && sperren.has(start) && abstand(fuss, dort) > KACHEL) continue;
       if (abstand(hier, dort) > KACHEL || !g.frei(i === start ? fuss : hier, dort)) continue;
       // Auf freier Fläche lieber die Taste halten als im Zickzack mit
       // jedem Feld zwischen zwei Tasten wechseln.
       const wechsel = i !== start && i - vorgaenger.get(i) !== nach - i;
-      // Zwei benachbarte Kollisionen deuten auf eine längere Mauer.
-      // Eine Kachel weiter außen probieren, ohne den vermuteten
-      // Mauerverlauf zu sperren. So bleiben enge Türen erreichbar.
-      const rand = sperren.size >= 2 && [1, -1, g.breite, -g.breite]
-        .some(d => sperren.has(nach + d) && sperren.has(nach + 2 * d));
       // Auf dem Rückweg bekannte Gänge vorziehen. Ältere Kollisionen
       // bleiben ein Umweggrund, aber ein Durchgang kann wieder frei sein.
       const erfahrung = g.wege.get(nach);
-      const umweg = rand || g.belegt.has(nach) || erfahrung === 'blockiert';
+      const umweg = (verlauf.has(nach) && erfahrung !== 'frei') || g.belegt.has(nach) || erfahrung === 'blockiert';
       const neu = kosten.get(i) + (erfahrung === 'frei' ? 1 : unbekannt)
         + (wechsel ? 0.25 : 0) + (umweg ? 3 * unbekannt : 0);
       if (neu >= (kosten.get(nach) ?? Infinity)) continue;
@@ -361,7 +364,9 @@ export class Navigation {
     // weiterhin einen aktuellen Hinweis und der Bericht nur das aktuelle Bild.
     const bekannt = s.ziele.map(z => {
       const ort = [s.karte, kachel(z.x), kachel(z.y)].join('/');
-      if (z.prompt) this.erkannt.set(ort, { name: z.name, art: z.art });
+      // Für Durchgänge wurde die Position aus dem E-Hinweis geschätzt.
+      // Sie kann mit der eines gezeichneten Gegenstands zusammenfallen.
+      if (z.prompt && !durchgang(z)) this.erkannt.set(ort, { name: z.name, art: z.art });
       if (s.geistsicht && this.spuren.some(p => abstand(p, z) < 8)) return { ...z, geisterspur: true };
       if (!z.prompt && ['Person', 'Untersuchen'].includes(z.name)) return { ...z, ...this.erkannt.get(ort) };
       return z;
@@ -492,7 +497,7 @@ export class Navigation {
       const eng = seitlich || Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1)
         .some(i => g.belegt.has(i + seite) || g.wege.get(i + seite) === 'blockiert');
       if (!eng && g.frei(s.fuss, geradeaus)) punkt = geradeaus;
-      else if (g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
+      else if (!this.sperren.has(weg[0]) && g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
     }
     if (weg.length === 1 && abstand(s.fuss, punkt) <= 6) {
       // Noch kein passender E-Hinweis: dichter heran (etwa bei zwei
@@ -507,7 +512,9 @@ export class Navigation {
     }
     const start = { ...s.fuss, karte: s.karte };
     if (!await this.gehe(s, punkt)) {
-      const feld = weg[1] ?? naechster;
+      // Schon das Ausrichten in der jetzigen Kachel kann am Vorsprung
+      // scheitern. Die nächste Kachel wurde dann noch gar nicht versucht.
+      const feld = g.index(punkt) === weg[0] ? weg[0] : weg[1] ?? naechster;
       g.wege.set(feld, 'blockiert');
       return this.hindernis(s, ziel, feld, g, 'Keine Bewegung');
     }
