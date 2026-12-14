@@ -153,7 +153,7 @@ function treffer(text, ziel) {
 // Aussage und Fallthema liefern die Wörter. Statusabzeichen, Quellenzahlen
 // und Querverweise unter demselben Knopf sind keine inhaltliche Gemeinsamkeit.
 function paarWert(a, b, thema) {
-  const unwichtig = /^(wurde|wird|war|waren|sein|einer|eine|hatte|sich|hat|etwas|jemand|sehr|nicht|noch|schon)$/;
+  const unwichtig = /^(als|wurde|wird|war|waren|sein|einer|eine|hatte|sich|hat|etwas|jemand|sehr|nicht|noch|schon)$/;
   const staemme = (t) => [...new Set(woerter(t).filter(w => /^\p{L}+$/u.test(w) && !unwichtig.test(w))
     .map(w => w.length >= 6 ? w.replace(/(?:ern|en|er|es|e|s)$/, '') : w.length >= 4 ? w.replace(/s$/, '') : w))];
   const links = staemme(a.aussage), rechts = staemme(b.aussage), ziel = staemme(thema);
@@ -163,7 +163,7 @@ function paarWert(a, b, thema) {
 }
 function istAbschied(text) {
   if (text.includes('?')) return false;
-  return /\b(tschüss|auf wiedersehen|gehen|verlassen|muss (?:los|weiter)|mache mich auf den weg|leben sie wohl|verabschieden|schon gut|das war alles|end(?:e|en)|bis (?:bald|später))\b/i.test(text)
+  return /\b(tschüss|auf wiedersehen|gehen|verlassen|muss (?:los|weiter)|mache mich auf den weg|lasse (?:dich|euch|sie) in ruhe|leben sie wohl|verabschieden|schon gut|das war alles|end(?:e|en)|bis (?:bald|später))\b/i.test(text)
     || /^\d*\s*danke[.,!]/i.test(text);
 }
 const fallReiter = /\bFall\s+(\d+|[IVXL]+)\b/i;

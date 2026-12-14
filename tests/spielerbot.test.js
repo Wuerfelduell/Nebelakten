@@ -690,3 +690,22 @@ test('Ohne Zielpfeil zum gesehenen Eingang zurückkehren und erst beim E-Hinweis
   assert.equal(await zurueck(), 'E – Hinaus zum Kai');
   assert.deepEqual(tasten, ['e']);
 });
+
+test('Bei Agnes nach der Auskunft zur Glocke den Abschied erkennen und der Notizbuchspur folgen', async () => {
+  const tasten = [], ui = neuerFensterSpieler(2);
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const ziel = 'Im Notizbuch zwei Informationen verknüpfen (J)';
+  await ui.schritt(page, { art: 'dialog', sprecher: 'Agnes Crane', ziel, notizen: ['Neuer Hinweis: Drei Stimmen'],
+    knoepfe: [{ wahl: true, taste: '1', text: '1 Kennst du Thomas Rook?' },
+      { wahl: true, taste: '2', text: '2 Ich lasse dich in Ruhe.' }] });
+  await ui.schritt(page, { art: 'welt', ziel, notizen: [], knoepfe: [] });
+  assert.deepEqual(tasten, ['2', 'j']);
+});
+
+test('Ein gemeinsames „als“ ist kein Beleg für die Verknüpfung zweier Aussagen', async () => {
+  const paare = await paareNachHinweis(
+    ['Constable Rook sang als Junge in Miriam Veys Chor.', 'Der Chor versammelt sich im Lagerhaus 7 am Kanalhafen.'],
+    ['Rook war in den Nächten nicht auf seinem Posten.', 'Vey braucht die alte Glocke von St. Ebba als drittes Stück ihres Rituals.'],
+    true, 'Fehlt nur die Glocke.', 'Rooks Nächte führen zum Kanalhafen. Der Chor sammelt sich im Lagerhaus 7.');
+  assert.deepEqual(paare, [[0, 1], [1, 3]]);
+});
