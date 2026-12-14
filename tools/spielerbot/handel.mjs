@@ -210,6 +210,13 @@ export function neuerHandelsSpieler() {
         ort = welt.karte;
         for (const p of welt.ziele) {
           if (p.art === 'travel' || /stadtkarte/i.test(p.prompt)) ausgaenge.set(ort, { ...p, karte: ort });
+          // Auch ein Kessel oder eine Drehorgel kann aus der Ferne wie
+          // eine Figur aussehen. Das Schild vor Ort korrigiert den Eindruck.
+          if (p.art === 'objekt' && p.prompt && !haendler.test(p.prompt) && !ladenOeffnen.test(p.prompt)) {
+            const stelle = platz({ ...p, karte: ort });
+            befragt.add(stelle);
+            if (vorhaben?.laden?.name === 'Person' && platz(vorhaben.laden) === stelle) vorhaben.laden = null;
+          }
           if (haendler.test(p.beschriftung || p.name)) {
             const laden = { ...p, karte: ort };
             if (!laeden.has(ladenKey(laden))) merkeLaden(laden);
@@ -339,7 +346,7 @@ export function neuerHandelsSpieler() {
         const abstand = p => Math.hypot(p.x - welt.fuss.x, p.y - welt.fuss.y);
         const kandidat = welt.ziele.filter(p => p.art === 'npc' && !befragt.has(platz({ ...p, karte: ort })) &&
             !vorhaben.versucht.has(ladenKey({ ...p, karte: ort })))
-          .sort((a, b) => abstand(a) - abstand(b))[0];
+          .sort((a, b) => Number(!!b.prompt) - Number(!!a.prompt) || abstand(a) - abstand(b))[0];
         if (kandidat) vorhaben.laden = { ...kandidat, karte: ort };
         else { vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null; }
       }

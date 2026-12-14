@@ -1900,3 +1900,19 @@ test('Der Inventarleser lässt eine vom äußeren Fenster verdeckte Warenzeile a
   const page = { evaluate: async fn => { assert.deepEqual(fn(ui).zeilen, []); return null; } };
   await neuerHandelsSpieler().schritt(page, { art: 'buch', knoepfe: [] }, null, {}, '');
 });
+
+test('Am Markt widerlegt das E-Schild eine vermeintliche Person, die nächste bleibt ansprechbar', async () => {
+  const handel = neuerHandelsSpieler(), wege = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async (_, welt, option) => wege.push(option.gemerkt.x) };
+  const ziel = 'Den bronzenen Engel stellen · Gießerei';
+  const markt = { karte: 'Nachtmarkt', fuss: { x: 24, y: 106 }, ziele: [
+    { art: 'npc', name: 'Person', x: 72, y: 90 }, { art: 'npc', name: 'Person', x: 56, y: 57 }] };
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, taste: '8', text: 'Nachtmarkt' }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, { ...markt, fuss: { x: 76, y: 106 }, ziele: [
+    { art: 'objekt', name: 'Drehorgelspieler', prompt: 'Drehorgelspieler', x: 72, y: 90 }, markt.ziele[1]] }, nav, ziel);
+  assert.deepEqual(wege, [72, 56]);
+});
