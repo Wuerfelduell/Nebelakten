@@ -1364,3 +1364,31 @@ test('Bei einer späteren Fahrt zum selben Ziel gilt der Randpfeil an der Stadtk
   assert.equal(await nav.schritt(ziel, welt), 'E – ' + prompt);
   assert.deepEqual(tasten, ['e', 'e']);
 });
+
+test('„Zur Gießerei“ führt auch ohne Tür über das besuchte Kutschenziel und danach zum Auftrag aus dem Journal', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', notizen: [], knoepfe: [], toasts: [], ort: 'Revier', ziel: 'Inspektorin Marlowe · hier' };
+  const ort = 'Glockengießerei Brannock';
+  const karte = { ...welt, art: 'karte', ziel: '', titel: 'Stadtkarte von Kettlegate', knoepfe: [
+    { reiseziel: true, taste: '1', text: 'Revier', zielmarke: 'Ziel' }, { reiseziel: true, taste: '7', text: ort }] };
+  await ui.schritt(page, { ...karte, titel: ort, knoepfe: [{ modus: true, taste: '1', text: 'Langsam und sicher' }] });
+  await ui.schritt(page, { ...welt, ort, ziel: 'Gussform · hier' });
+  await ui.schritt(page, welt);
+  await ui.schritt(page, { ...welt, art: 'dialog', name: 'Inspektorin Marlowe', sprecher: 'Inspektorin Marlowe',
+    text: 'Du gehst in die Kammer hinunter.', knoepfe: [{ wahl: true, taste: '1', text: '1 Zur Gießerei.' }] });
+  await ui.schritt(page, welt);
+  assert.deepEqual(tasten, ['1', '1', 'j']);
+  await ui.schritt(page, { ...welt, art: 'buch', ziel: '', knoepfe: [{ hauptauftrag: true, auftragsziel: 'Berichte Marlowe' }] });
+  assert.match(ui.nebenziel(), /Zur Gießerei.*Glockengießerei Brannock/);
+  assert.equal(ui.gemerkteTuer(), null);
+  await ui.schritt(page, karte);
+  assert.equal(tasten.at(-1), '7');
+  const auftrag = 'Stell Miriam Vey in der Resonanzkammer';
+  await ui.schritt(page, { ...welt, art: 'text', titel: 'Unterwegs: Journal lesen', ziel: '',
+    text: 'Die Kutsche rumpelt über das Pflaster. Fall 5: Der Chor in der Glocke: ' + auftrag, ort: '' });
+  await ui.schritt(page, { ...welt, ort, ziel: 'Inspektorin Marlowe · Revier' });
+  assert.equal(ui.nebenziel(), auftrag + ' · hier');
+  await ui.schritt(page, { ...welt, ort, ziel: 'Neues Ziel · hier' });
+  assert.equal(ui.nebenziel(), null);
+});

@@ -168,13 +168,17 @@ export async function liesSpielbild(page, nav, stillstand) {
   }
 }
 
+function reiseeintrag(s) {
+  if (s.art !== 'text' || s.titel !== 'Unterwegs: Journal lesen' || s.text.endsWith('…')) return null;
+  return s.text.match(/\b(Fall \d+: [^:]+): (.+)$/u);
+}
+
 // Bei unverändertem HUD kann sich der schriftliche Auftrag schon geändert
 // haben. Weder der Fahrttext noch ein wiederholter Eintrag sind Fortschritt.
 export function neuesReisejournal() {
   const faelle = new Map();
   return s => {
-    if (s.art !== 'text' || s.titel !== 'Unterwegs: Journal lesen' || s.text.endsWith('…')) return null;
-    const eintrag = s.text.match(/\b(Fall \d+: [^:]+): (.+)$/u);
+    const eintrag = reiseeintrag(s);
     if (!eintrag) return null;
     const [, fall, auftrag] = eintrag;
     if (!faelle.has(fall)) faelle.set(fall, new Set());
@@ -277,6 +281,13 @@ export function neueStadtkarte() {
   let schritte = 0, stadt = '', gewaehlt = '';
   return {
     schliessen() { namen.clear(); schritte = 0; stadt = ''; gewaehlt = ''; },
+    bekannterHalt(richtung) {
+      // „Zur Gießerei“ kann den schon gelesenen Namen einer
+      // Glockengießerei abkürzen. Bei mehreren Treffern nicht raten.
+      const ziele = [...besucht].filter(ort => richtung.length >= 4 &&
+        ort.toLowerCase().includes(richtung.toLowerCase()));
+      return ziele.length === 1 ? ziele[0] : null;
+    },
     async schritt(page, s, ziel, ort) {
       const offen = s.knoepfe.filter(b => !b.gesperrt);
       const modi = offen.filter(b => b.modus);
@@ -387,10 +398,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
     wiederhole() { erneut = [...dialogfolge]; },
     liesNeueNotizen() { const n = [...nachgelesen]; nachgelesen.clear(); return n; },
     nebenziel() {
-      if (ansage) return ansage.wortlaut + ' · ' + (standort === ansage.ort ? 'hier' : ansage.tuer.karte);
+      if (ansage) return standort === ansage.ort
+        ? (ansage.auftrag || ansage.wortlaut) + ' · hier'
+        : ansage.wortlaut + ' · ' + ansage.halt;
       return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null;
     },
-    gemerkteTuer() { return ansage?.tuer.karte === standort ? ansage.tuer : null; },
+    gemerkteTuer() { return ansage?.tuer?.karte === standort ? ansage.tuer : null; },
     async schritt(page, s, kontakt) {
       if (s.art !== 'dialog') dialogWarOffen = false;
       if (s.art !== 'karte') stadtkarte.schliessen();
@@ -399,6 +412,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.ziel) { letztesZiel = s.ziel; leeresHudGeprueft = false; spurZiel = ''; }
       else if (s.art === 'welt' && s.ort) letztesZiel = '';
       const ziel = s.ziel || letztesZiel || spurZiel;
+      if (ansage && !ansage.tuer) {
+        const eintrag = reiseeintrag(s);
+        if (eintrag) ansage.auftrag = eintrag[2];
+      }
       if (s.art === 'welt' && s.ort) {
         // Erst nach dem Ortswechsel ist bekannt, wohin eine Tür führt.
         if (kontakt?.art === 'door' && kontakt.karte === standort && standort !== s.ort && treffer(kontakt.prompt, s.ort)) {
@@ -549,15 +566,15 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         }
         wahlen.set(wahl.text, (wahlen.get(wahl.text) ?? 0) + 1);
         // Eine eindeutige Antwort wie „Zum Uhrturm.“ kann der Anzeige
-        // voraus sein. Nur bereits besuchte Orte mit bekanntem Eingang
+        // voraus sein. Nur bereits besuchte Orte mit Tür oder Kutschenhalt
         // verwenden. Ein neuer HUD-Auftrag hat wieder Vorrang.
         const wortlaut = wahl.text.replace(/^\d+\s*/, '');
         const richtung = wortlaut.match(/^(?:zum|zur|nach|ins|in (?:den|die|das))\s+([^.!?]+)[.!]?$/iu)?.[1];
         if (kampagne && richtung && s.name && treffer(s.name, ziel)) {
           const wege = [...zugaenge].filter(([ort, tuer]) => ort !== standort && treffer(richtung, ort) && treffer(richtung, tuer.prompt));
-          if (wege.length === 1) {
-            const [[ort, tuer]] = wege;
-            ansage = { ort, tuer, wortlaut, vorher: ziel.split('·')[0].trim() };
+          const [ort, tuer] = wege.length === 1 ? wege[0] : [!wege.length && stadtkarte.bekannterHalt(richtung)];
+          if (ort && ort !== standort) {
+            ansage = { ort, tuer, halt: tuer?.karte ?? ort, wortlaut, vorher: ziel.split('·')[0].trim() };
           }
         }
         if (s.name && treffer(s.name, ziel)) {
@@ -700,7 +717,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return druecke('j', 'Notizbuch schließen');
       }
       if (s.art === 'karte') {
-        return await stadtkarte.schritt(page, s, ziel, ansage?.tuer.karte) ?? druecke('Escape', 'Stadtkarte schließen');
+        return await stadtkarte.schritt(page, s, ziel, ansage?.halt) ?? druecke('Escape', 'Stadtkarte schließen');
       }
       if (s.art === 'text') {
         // Die Kampftafel ist schon lesbar, während sie den ersten

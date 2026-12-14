@@ -59,6 +59,12 @@ Der zweite Beleg kommt aus n2-07. „Zum Uhrturm“ (922) bestätigte den Weg. N
 
 Gespräch und Reisejournal geben ein Ziel an. Seb könnte nach Annahme des Berichts den Weg zum Turm auch im HUD anzeigen lassen. Das Spiel blieb unverändert.
 
+## Widersprüchliche Wegweisung in Fall 5
+
+Im Polizeirevier Kettlegate meldete der Bot in g1-11, dass die Glocke bei Neumond unter der Gießerei schlägt (1258). Marlowe forderte ihn auf, in die Kammer hinunterzugehen. Einzige Antwort in Schritt 1259 war „Zur Gießerei.“ In Schritt 1268 nannte Marlowe als Nächstes „Stell Miriam Vey in der Resonanzkammer“ und sagte dazu „Dafür bist du bei mir richtig.“ Das [Bild bei Miss Pimm in Schritt 1310](../../tools/spielerbot/messungen/nb/marlowe-fall5-g1-11.png) zeigt oben links noch „Inspektorin Marlowe · hier“.
+
+Der richtige Bezirk steht im Gespräch. Bereits in Schritt 973 war „Glockengießerei Brannock“ auf der Fahrtbestätigung zu sehen. Für Seb wäre der Vorschlag, nach der Meldung das nächste Ziel in der Gießerei und den Rat der Inspektorin aufeinander abzustimmen. Der Bot kann die eindeutige Fahrt zunächst über die sichtbare Gesprächsantwort auswählen.
+
 ## Echte Sackgassen
 
 Bis zu den erreichten Stellen ist keine echte Sackgasse belegt.
@@ -109,6 +115,7 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 | Küster, Zeitungsjunge, Uhrmacherin | In n2-08 beendete „Gott zum Gruße“ das Gespräch mit Anselm (308). In g1-08 folgten auf „Heute nicht“ bei Pip (485) und „Ich sehe mich um“ bei Hettie (807) jeweils E und eine offene Frage. | Die drei Verabschiedungen erst nach den Fragen nutzen oder bei einer neuen Notizbuchaufgabe gezielt auswählen. |
 | Uhrturm, Rückweg nach der ersten Ohnmacht · g1-09/960 | In 920 verlor der Bot gegen Felix (12/15 abgewehrt). In Schritt 930 hielt er den Hinweis „Zwischen den Zahnrädern nachsehen“ für die schon angesprochene Figur daneben. „Felix Dunmore stellen“ stand in 937 erneut zur Wahl. Die letzten 20 Aktionen zeigen danach den Sieg über den Uhrwerkwächter (957) und einen Schritt weg vom Gegner. Im Bild steht Felix oben im Turm. | Einen zuvor namentlich erkannten Menschen von einem benachbarten Gegenstand unterscheiden. Bei fehlendem E-Hinweis näher an die Person gehen. Das Limit von 60 Schritten seit der Journalnotiz in 900 bleibt bestehen. |
 | Nordtor-Viertel, „Professor Lucius Starling · Sternwarte a…“ | g1-10, Abbruch in Schritt 1288 nach 60 Schritten und 100 Weltsekunden. Bei der ersten Fahrt (840) nutzte der Bot die Stadtkarte. In Fall 5 erschien derselbe Pfeil zusammen mit „Stadtkarte öffnen“ (1243). Die letzten 20 Aktionen wechselten zwischen Eingang und Pfeil. Das Bild zeigt den Pfeil am linken Rand. | Wenn der Pfeil direkt am Haltepunkt steht und die Reise zum Fernziel passt, dieselbe Fahrt erneut erlauben. Die früheren Besuche bleiben im Gedächtnis. |
+| Revier, „Zur Gießerei.“ · g1-11/1310 | Der Bot erkannte Orte bisher nur über eine früher benutzte Haustür. Die Gießerei ist direkt mit der Kutsche erreichbar. In den letzten 20 Aktionen vor dem Abbruch nach 60 Schritten und rund 38 Weltsekunden las der Bot Dienstbuch, geschlossene Akte und Archivordnung und sprach mit Miss Pimm. | Bereits bestätigte Fahrtziele mit der gewählten Antwort abgleichen. Nur bei einem eindeutigen Treffer dorthin fahren und vor Ort den Auftrag aus dem sichtbaren Reisejournal verwenden. |
 
 ## Nachprüfung der Dezember-Läufe
 
@@ -137,3 +144,4 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 - Die Gegenprobe mit normalem Profil und Seed 2 in n2-08 führte von „Molls Spaten“ (253) über „Silber in Molls Jacke“ (256) und die Verknüpfung (259) zu Ivy (260). Im Revier folgten auf Q (371) „Gitter untersuchen“ (377), Holt (389), „Rooks Spind öffnen“ (397) und das Dienstbuch (421). Nach dem Sieg über den Wachsmann (462, 6/8 abgewehrt) umging der Bot nach zwei gescheiterten Gehversuchen ein Hindernis. Er sprach Pip an (470), bekam den Hinweis auf Agnes (479) und öffnete die Stadtkarte (490). Auf diesem Weg blieb Q aus.
 - In g1-09 fragte der Bot Küster Anselm direkt nach dem Grab (312). Im Lagerhaus besiegte er Rook mit 8/8 abgewehrten Angriffen (590). In g1-10 gelang das nochmals (601). Im Uhrturm gewann der Bot mit 12/15 gegen Felix (924). Beim tickenden Uhrwerk wählte er „Die Phiolen im Takt der Uhr öffnen, eine nach der anderen“ (927). Die Abschlusstafel lautete „Die Stimmen kehren heim“ (929).
 - In g1-10 verließ der Bot das Gespräch mit Marlowe (972), untersuchte die Gussform (986) und sprach mit Martha Doyle (1019). Von „Eine Glocke aus Stimmen“ (1025) führte der bereits gegangene Weg über den westlichen Steg (1035) zur Stadtkarte (1043) und zurück zu Brannock (1052). Im Auftragsbuch (1063) fand der Bot den Hinweis, der den Verdacht gegen die Rostbrüder widerlegt (1064). Es folgte Nan Kettle am Nachtmarkt (1081).
+- In g1-11 öffnete der Bot die Stadtkarte am Nordtor in Schritt 840 und bei der erneuten Fahrt zur Sternwarte in Schritt 1221. In 844 und 1225 erschien jeweils „Professor Lucius Starling · hier“. Nach der zweiten Auskunft (1235) kam der Bot zum Revier zurück (1251).
