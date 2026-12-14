@@ -19,8 +19,19 @@ export async function liesFenster(page) {
           oben = Math.max(oben, rahmen.top); unten = Math.min(unten, rahmen.bottom);
         }
       }
-      return rechts > links && unten > oben && (!ganz ||
-        (links <= r.left + 1 && rechts >= r.right - 1 && oben <= r.top + 1 && unten >= r.bottom - 1));
+      if (rechts <= links || unten <= oben) return false;
+      const imBuch = el.closest?.('.journal .nb-body');
+      if ((ganz || imBuch) && (links > r.left + 1 || rechts < r.right - 1 || oben > r.top + 1 || unten < r.bottom - 1)) return false;
+      // Die feste Fußleiste des Notizbuchs überdeckt den unteren Rand
+      // der Liste. Das Element bleibt dabei im Scrollfenster „sichtbar“.
+      if (imBuch) {
+        const x = (links + rechts) / 2, rand = Math.min(3, (unten - oben) / 2);
+        return [oben + rand, unten - rand].every(y => {
+          const vorne = document.elementFromPoint(x, y);
+          return el.contains(vorne) || vorne?.contains(el);
+        });
+      }
+      return true;
     };
     const text = (el) => lesbar(el) ? el.innerText.replace(/\s+/gu, ' ').trim() : '';
     const liste = (scope, sel) => [...(scope?.querySelectorAll(sel) ?? [])].filter((el) => lesbar(el));
@@ -498,7 +509,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           umgesehen.add(ort);
           if (neu && !/Geistsicht|\bQ\b/i.test(ziel) && !/^Q\b/.test(s.prompt)) {
             umgebungLesen = true;
-            umgebungsFall = '';
+            umgebungsFall = null;
             return druecke('j', 'Beim Umschauen den Hauptauftrag nachlesen');
           }
         }
@@ -654,9 +665,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';
           const fall = offen.find(b => b.hauptauftrag && (umgebungsFall ? b.kontext === umgebungsFall : b.verfolgt))
             ?? (!umgebungsFall && offen.find(b => b.hauptauftrag));
-          if (!umgebungsFall && fall?.kontext && !fall.auftragsziel) {
-            umgebungsFall = fall.kontext;
-            return druecke('PageDown', 'Zum Auftrag unter der Überschrift blättern: ' + umgebungsFall);
+          if (umgebungsFall === null && !fall?.auftragsziel) {
+            umgebungsFall = fall?.kontext || '';
+            return druecke('PageDown', umgebungsFall
+              ? 'Zum Auftrag unter der Überschrift blättern: ' + umgebungsFall
+              : 'Zur Liste der Hauptaufträge blättern');
           }
           const hinweis = fall?.auftragsziel?.replace(/^➤\s*/, '');
           if (hinweis?.includes(' · ') && !/genauer umsehen/i.test(hinweis)) spurZiel = hinweis;

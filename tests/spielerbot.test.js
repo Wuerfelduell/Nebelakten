@@ -2202,3 +2202,36 @@ test('Bei zwei Ständen mit derselben Händlerin nach der zweiten Namensbestäti
   assert.deepEqual(schritte, [72, 56]);
   assert.deepEqual(tasten, ['i', 'Escape', '1', 'Escape', '4']);
 });
+
+test('Im Auftragsbuch verdeckt eine feste Fußleiste den Text bis zum Blättern', async () => {
+  let unten = 660;
+  const ziel = { innerText: '➤ Pult · Kontor', checkVisibility: () => true,
+    getBoundingClientRect: () => ({ top: unten - 26, bottom: unten, left: 120, right: 415 }),
+    closest: sel => sel === '.journal .nb-body' ? panel : null,
+    contains: el => el === ziel };
+  const panel = { checkVisibility: () => true, classList: { contains: k => k === 'journal' },
+    getBoundingClientRect: () => ({ top: 20, bottom: 700, left: 85, right: 1195 }),
+    querySelector: () => null, querySelectorAll: sel => sel === '.quest.lead .qgoal' ? [ziel] : [] };
+  const root = { querySelectorAll: sel => sel.includes('.layer > .panel') ? [panel] : [] };
+  const document = { querySelector: () => root, querySelectorAll: () => [],
+    elementFromPoint: (_, y) => y < 632 ? ziel : { contains: () => false } };
+  const page = { evaluate: fn => fn({ document, innerWidth: 1280, innerHeight: 720 }) };
+  assert.equal((await liesFenster(page)).neueSpur, '');
+  unten = 642;
+  assert.equal((await liesFenster(page)).neueSpur, '');
+  unten = 530;
+  assert.equal((await liesFenster(page)).neueSpur, ziel.innerText);
+});
+
+test('Auch bei verdeckter Überschrift einmal blättern und den verfolgten Fall suchen', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  await ui.schritt(page, { art: 'welt', ort: 'Kontor', ziel: 'Genauer umsehen · hier', knoepfe: [], notizen: [] });
+  const buch = { art: 'buch', notizen: [], knoepfe: [], neueSpur: '➤ Anderer Fall · Markt' };
+  await ui.schritt(page, buch);
+  await ui.schritt(page, { ...buch, knoepfe: [
+    { hauptauftrag: true, kontext: 'Fall 8', auftragsziel: '➤ Bote · Kai' },
+    { hauptauftrag: true, verfolgt: true, kontext: 'Fall 7', auftragsziel: '➤ Pult · Kontor' }] });
+  assert.deepEqual(tasten, ['j', 'PageDown', 'j']);
+  assert.equal(ui.nebenziel(), 'Pult · Kontor');
+});
