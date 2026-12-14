@@ -1,0 +1,15 @@
+Prüfung NF gegen origin/main
+
+public/sprites/battle/enemy_vg_all_grenzstein__vg_all_grenzstein_elite_nf.png  [neu]  384x384, 31 Farben; Figur 49–52 px in 64er-Zelle
+public/sprites/battle/enemy_vg_all_grenzstein_nf.png  [neu]  384x320, 19 Farben; Figur 47–53 px in 64er-Zelle
+public/sprites/battle/enemy_vg_all_zollhund__vg_all_zollhund_elite_nf.png  [neu]  288x288, 31 Farben; Figur 23–33 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_zollhund_nf.png  [neu]  288x240, 19 Farben; Figur 22–33 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_seilbahnwaechter__nba_kabinenkasse_ziel_nf.png  [neu]  384x320, 31 Farben; Figur 42–47 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_seilbahnwaechter__vg_cw_seilbahnwaechter_elite_nf.png  [neu]  384x384, 31 Farben; Figur 47–51 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_seilbahnwaechter_nf.png  [neu]  384x320, 20 Farben; Figur 51–52 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_stempelhand__cwx_cw_quittungsmarkt_waechter_nf.png  [neu]  288x240, 31 Farben; Figur 26–31 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_stempelhand__vg_cw_stempelhand_elite_nf.png  [neu]  288x288, 31 Farben; Figur 28–38 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_stempelhand_nf.png  [neu]  288x240, 16 Farben; Figur 25–27 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
