@@ -772,3 +772,36 @@ test('Vor Weiter auf der Siegtafel das Einblenden abwarten, damit der erste Tast
   assert.equal(gedrueckt[0].k, 'e');
   assert.ok(gedrueckt[0].zeit >= 300);
 });
+
+test('Nach der Ohnmacht merkst du dir Rook auch beim erneuten Betreten des Lagerhauses', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const ziel = 'Miriam Vey · hier', prompt = 'Mit Constable Rook sprechen';
+  const welt = { karte: 'Lagerhaus', fuss: { x: 128, y: 86 }, halb: { x: 5, y: 3 }, geistsicht: false,
+    blick: { links: -64, rechts: 416, oben: -39, unten: 231 }, prompt,
+    ziele: [{ name: 'Constable Rook', art: 'npc', x: 120, y: 73, prompt }] };
+  assert.equal(await nav.schritt(ziel, welt), 'E – ' + prompt);
+  assert.equal(nav.wiederhole(), true);
+  const tür = 'Lagerhaus betreten';
+  await nav.schritt('Miriam Vey · Lagerhaus, Hafen', { ...welt, karte: 'Hafen', prompt: tür,
+    ziele: [{ name: tür, prompt: tür, art: 'door', ...welt.fuss }] });
+  welt.prompt = '';
+  welt.fuss = { x: 168, y: 154 };
+  welt.ziele = [{ name: 'Untersuchen', art: 'objekt', x: 72, y: 136 }, { name: 'Person', art: 'npc', x: 120, y: 73 }];
+  nav.gehe = async () => true;
+  assert.match(await nav.schritt(ziel, welt), /Laufen zu Constable Rook/);
+  assert.deepEqual(tasten, ['e', 'e']);
+});
+
+test('Auch auf dem bekannten Weg zum Lagerhaus vor der schmalen Gasse auf die Spur wechseln', async () => {
+  const nav = new Navigation({});
+  const welt = { karte: 'Hafen', fuss: { x: 24, y: 75 }, halb: { x: 5, y: 3 }, geistsicht: false,
+    blick: { links: 0, rechts: 480, oben: -23, unten: 247 }, marke: { x: 312, y: 56 }, ziele: [] };
+  nav.gehe = async s => { s.fuss = { x: 110, y: 75 }; return true; };
+  await nav.schritt('Zum Kai · hier', welt);
+  await nav.schritt('Zum Kai · hier', welt);
+  welt.fuss = { x: 24, y: 78 };
+  welt.marke = { x: 312, y: 24 };
+  nav.gehe = async (s, p) => { s.fuss = p; return true; };
+  await nav.schritt('Zurück · Lagerhaus, Hafen', welt);
+  assert.deepEqual(welt.fuss, { x: 24, y: 72 });
+});

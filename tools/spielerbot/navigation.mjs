@@ -350,12 +350,13 @@ export class Navigation {
     const protokoll = z => z.art === 'npc' ? this.gespraeche : this.besuche;
     const besucht = z => protokoll(z).get(kontext + kennung(z)) ?? 0;
     const wiederholung = this.neuerVersuch;
+    const wiedersehen = z => wiederholung?.karte === s.karte && wiederholung.kennung === kennung(z);
     const markenziel = this.markenziel;
     const nachfragen = z => !wegweiser && z.art === 'npc' && z.prompt && !besucht(z);
     function rang(z) {
       const name = [z.name, z.beschriftung, z.prompt].join(' ');
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
-      if (wiederholung?.karte === s.karte && wiederholung.kennung === kennung(z)) return 2000;
+      if (wiedersehen(z)) return 2000;
       if (nachfragen(z)) return 120;
       if (rueckweg && z.prompt && durchgang(z) && abstand(z, eingang) < 32) return 1150;
       if (z.art === 'rueckweg') return 900;
@@ -382,8 +383,8 @@ export class Navigation {
     const nahe = !marke || (marke.art !== 'richtung' && abstand(s.fuss, marke) <= 42);
     const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');
     const ausgangBereit = fernziel && verfuegbar.some(z => z.prompt && durchgang(z) && rang(z) >= 1200);
-    const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) ||
-      hier && z.art === 'npc' && abstand(s.fuss, z) <= 42 && !besucht(z) ||
+    const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) || wiedersehen(z) ||
+      hier && z.art === 'npc' && !besucht(z) ||
       treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen)) {
       this.geprueft.add(suchschluessel);
@@ -407,7 +408,9 @@ export class Navigation {
     const passt = ziel.prompt || (ziel.art === 'marke' && passenderFokus && abstand(s.fuss, ziel) < 20);
     if (passt) {
       this.letzterKontakt = { karte: s.karte, kennung: kennung(ziel), art: ziel.art, name: ziel.name, x: ziel.x, y: ziel.y, prompt: s.prompt };
-      this.neuerVersuch = null;
+      // Nach einer Ohnmacht kann man vor dem Haus aufwachen. Eine Tür
+      // auf dem Rückweg ist noch kein neuer Versuch bei der Person drinnen.
+      if (wiederholung?.art !== 'npc' || !durchgang(ziel)) this.neuerVersuch = null;
       protokoll(ziel).set(kontext + kennung(ziel), besucht(ziel) + 1);
       await druecken(this.page, 'e');
       return this.melde(`E – ${s.prompt}`);
@@ -432,10 +435,10 @@ export class Navigation {
       const ausrichten = { ...s.fuss, [quer]: mitteStart[quer] };
       const versatz = s.fuss[quer] - mitteStart[quer];
       const seite = Math.sign(versatz) * (quer === 'x' ? 1 : g.breite);
-      // Nach einer Kollision erst mittig in einen unbekannten Durchlass
-      // gehen. Ragt der Fuß seitlich heraus, wirkt sonst auch die Lücke blockiert.
-      const seitlich = this.sperren.size && g.wege.get(weg[1]) !== 'frei'
-        && Math.abs(versatz) + s.halb[quer] >= KACHEL / 2;
+      // Nach einer Kollision und auf dem Rückweg mittig in die Spur
+      // gehen. Ragt der Fuß heraus, wirkt auch ein bekannter Gang blockiert.
+      const seitlich = (this.sperren.size || g.wege.has(weg[1]))
+        && Math.abs(versatz) + s.halb[quer] > KACHEL / 2;
       const eng = seitlich || Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1)
         .some(i => g.belegt.has(i + seite) || g.wege.get(i + seite) === 'blockiert');
       if (!eng && g.frei(s.fuss, geradeaus)) punkt = geradeaus;

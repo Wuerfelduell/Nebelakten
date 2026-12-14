@@ -27,6 +27,7 @@ Zur Einordnung die ersten Gegenproben am selben Gegner. Der Seed legt die Streuu
 | g1-01 | geuebt | 1 | 304 | 6/6 |
 | g1-02 | geuebt | 1 | 295 | 9/9 |
 | n2-04 | normal | 2 | 308 | 5/9 |
+| n2-05 | normal | 2 | 304 | 10/14 |
 
 ## Echte Sackgassen
 
@@ -55,6 +56,7 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 | Lagerhaus 7, „Miriam Vey · hier“ | g1-02, Schritte 641–645. Die Figur stand noch am Eingang. Der Bot bestätigte „Hinaus zum Kai“ und musste erneut hinein. | Bei „hier“ zuerst sichtbare Ziele im Raum aufsuchen. Eine passende oder markierte Tür bleibt anwählbar. |
 | Lagerhaus 7, nach „Der Maulwurf ist gefasst“ | g1-02, Schritt 701 nach 60 Schritten und rund 63 Weltsekunden. Kein Wegweiser. Das Auftragsbuch zeigte fünf abgeschlossene Hauptfälle und nur offene Nebenaufträge. Das Bild zeigt unten die Tür. Nach den Notenblättern und dem „Lagerlied eines Schreibers“ suchte der Bot den Kartenrand ab. | Den Eingang merken und bei fehlender Spur die letzte Auftraggeberin aufsuchen. „Neuer Auftrag: Fall 3“ war in Schritt 373 bei Marlowe im Revier eingeblendet. Die Erinnerung zählt nicht als neuer Wegweiser. |
 | Stadtkarte von Kettlegate, Rückweg ohne Wegweiser | n2-04, Abbruch im Revier bei Schritt 733 nach 60 Schritten und 25 Weltsekunden. Das Bild zeigt Marlowe oben rechts hinter dem Tisch. Von den letzten 20 Aktionen entfielen zwölf auf die Ortsnamen (715–726). Beim Öffnen zeigte die erste Markierung nur den Kartentitel, beim erneuten Anwählen „Polizeirevier Kettlegate“. | Direkt nach der zweiten Markierung mit ↑ die erste nachlesen. Im Lagerhaus zuerst zur sichtbaren Person gehen, wenn kein Hinweis Q verlangt. Beides spart Schritte bei unveränderter Abbruchgrenze. |
+| Lagerhaus 7, „Miriam Vey · hier“, nach der ersten Ohnmacht bei Rook | n2-05, Schritt 710 nach 60 Schritten und rund 88 Weltsekunden. Price sagte „Rook ist noch drin. Wir müssen zurück.“ Im Bild steht Rook links neben dem Altar. Nach vier Kollisionen am Hafen und „Lagerhaus 7 betreten“ (687) suchte der Bot in Schritt 690–709 Notenblätter, Lagerlied und Kartenrand ab. | Auch in bekannte Gänge mittig einbiegen. Beim erneuten Betreten die Person merken, die den Kampf ausgelöst hat. Vor dem Ansprechen bleibt der aktuelle E-Hinweis erforderlich. Ein verlorener Versuch mit 2/7 abgewehrten Angriffen belegt noch keine Kampf-Wand. |
 
 ## Nachprüfung der Dezember-Läufe
 
@@ -66,3 +68,5 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 - In Ashgrove Lane besiegte der Bot den Wachsmann (n2-03, Schritt 572, 4/5 abgewehrt). Der Wegweiser lautete „Agnes Crane · Ruine von St. Ebba“. Nach zwei Schritten in Richtung des sichtbaren Zielpfeils (575–576) erschien „Stadtkarte öffnen“ (577). Es folgten die Kutsche und „Mit Agnes Crane sprechen“ (591). Kein Wechsel der Geistsicht auf diesem Weg.
 - In g1-02 fand der Bot vom Spind (429) zu Hester (441) und zum Dienstbuch (457). Auf dem Weg zu Pip besiegte er die Totenkerze (505) und den Wachsmann (511). Nach dem Bericht an Marlowe erreichte er den Revierausgang (625), den Kanalhafen (629) und Lagerhaus 7 (641).
 - In n2-04 ging der Bot an der Tür im Lagerhaus vorbei. Er besiegte den Chorfanatiker (676) und Rook (688). Auf „Der Maulwurf ist gefasst“ (699) folgten die Suche im Auftragsbuch, „Hinaus zum Kai“ (707), „Zur Stadtkarte“ (714) und die Rückkehr ins Revier (730).
+- In n2-05 folgten auf eine Kollision (242) das Ausrichten in der Lücke (245) und „Offenes Grab untersuchen“ (248). Über Molls Spaten (257) und die Jacke (261) kam der Bot erneut zur Verknüpfung (265) und zu Ivy Marsh (271).
+- Diesmal stand der Wachsmann vor Pip. Nach dem Sieg (n2-05, Schritt 513, 2/4 abgewehrt) ging der Bot um zwei Hindernisse herum und sprach Pip an (524). Bei Agnes verließ er das Gespräch nach dem Hinweis (565). Lagerhaus und Glocke (567) führten im ersten Versuch zu „Glockenstuhl untersuchen“ (568).
