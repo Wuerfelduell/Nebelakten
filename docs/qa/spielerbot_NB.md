@@ -31,6 +31,16 @@ Zur Einordnung die ersten Gegenproben am selben Gegner. Der Seed legt die Streuu
 | g1-04 | geuebt | 1 | 303 | 8/8 |
 | n1-06 | normal | 1 | 262 | 8/14 |
 
+## Kampf-Wand bei Constable Rook
+
+Im Lagerhaus 7 am Kanalhafen stand der Wegweiser auf „Miriam Vey · hier“. Nach dem Sieg über den Chorfanatiker (571) verlor der Bot gegen Rook. Price sagte „Rook ist noch drin. Wir müssen zurück.“ Beide Rückwege gelangen. Die letzten 20 Aktionen in n2-08 zeigen die Rückkehr zu Rook (609–611), „Mit Constable Rook sprechen“ (612), den Dialog (613–615) und den dritten Kampf mit Doppelschlag, Angriffen im Takt und Ausweichversuchen. Das Bild belegt die Ohnmacht und den Verlust von 18 Nerven.
+
+| Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch bei Rook | Bild |
+| --- | --- | --- | --- | --- | --- |
+| n2-08 · normal 2 | 580, 598, 616 | 6/11, 4/7, 0/4 | 10/22 (45,5 %) | 1 Verband, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/constable-rook-n2-08.png) |
+
+Der Lauf dauerte 14:30 Minuten. Es gab keine Einkäufe. Zuvor verbrauchte der Bot je einen Verband bei Holt und beim Aschewächter sowie einen Heiltrank beim Wachsmann. Im früheren Lauf n2-07 mit demselben Profil und Seed gewann der Bot mit 12/15 abgewehrten Angriffen im ersten Versuch (603).
+
 ## Kampf-Wand bei Felix Dunmore
 
 Im Uhrturm am Nordtor erschien „Felix Dunmore stellen“. Nach zwei Ohnmachten fand der Bot die Treppe und dieselbe Figur wieder. Die letzten 20 Aktionen in n1-07 beginnen mit dem Weg vom Fuß der Treppe zu Felix (941–944) und „E – Felix Dunmore stellen“ (945). Auf Doppelschlag, Angriff im Takt und Ausweichversuche folgt die dritte Ohnmacht. Das Bild zeigt „Du wachst am Fuß der Treppe auf. Oben singt es noch.“ sowie den Verlust von 18 Nerven.
