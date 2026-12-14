@@ -537,12 +537,18 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const schluessel = JSON.stringify([ziel, s.sprecher, fragen.map((b) => b.text)]);
         const wahlen = antworten.get(schluessel) ?? new Map();
         antworten.set(schluessel, wahlen);
+        if (!dialogWarOffen) { dialogfolge = []; dialogWarOffen = true; rueckfrage = null; }
+        // Wenn eine Frage verschwindet, rücken die übrigen Ziffern auf.
+        // Im selben Gespräch ist die Frage unter der neuen Nummer bekannt.
+        const frage = text => text.replace(/^\d+\s+/, '');
+        const oft = b => wahlen.get(b.text) ?? Number(b.text.includes('?') &&
+          dialogfolge.some(w => w.sprecher === s.sprecher && frage(w.text) === frage(b.text)));
         // Bei sonst gleich passenden Aussagen den zuletzt gelesenen
         // Bestätigungen und Schlüssen folgen. Vermutungen zählen hier nicht.
         const belege = new Set([...geleseneNotizen].filter(n => /^(Bestätigt|Schlussfolgerung):/i.test(n))
           .slice(-10).flatMap(woerter).filter(w => w.length >= 4));
         const reihe = fragen.map((b) => ({
-          b, oft: wahlen.get(b.text) ?? 0,
+          b, oft: oft(b),
           benutzen: !b.text.includes('?') && (b.text.match(/\p{Lu}\p{Ll}{4,}/gu) ?? []).some(w => hilfsmittel.has(w)),
           passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || '') + (wortanfang(b.text, s.text || '') ? 0.5 : 0),
           ende: istAbschied(b.text),
@@ -550,7 +556,6 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           los: zufall(),
         })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) ||
           Number(b.benutzen) - Number(a.benutzen) || b.passt - a.passt || b.belegt - a.belegt || a.los - b.los);
-        if (!dialogWarOffen) { dialogfolge = []; dialogWarOffen = true; rueckfrage = null; }
         // Nach einer Ohnmacht kennt der Spieler die Antworten, mit denen er
         // den Kampf ausgelöst hat. Nur weiterbenutzen, solange sie angeboten werden.
         const wieder = erneut[0];
@@ -588,11 +593,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           }
         }
         if (s.name && treffer(s.name, ziel)) {
-          const ungelesen = fragen.some((b) => !wahlen.has(b.text) && !istAbschied(b.text));
+          const ungelesen = fragen.some((b) => !oft(b) && !istAbschied(b.text));
           if (ungelesen) rueckfrage = { name: s.name, ziel, schluessel };
           else if (rueckfrage?.schluessel === schluessel) rueckfrage = null;
         }
-        dialogfolge.push({ schluessel, text: wahl.text });
+        dialogfolge.push({ schluessel, text: wahl.text, sprecher: s.sprecher });
         return `Gespräch ${s.sprecher}: ${wahl.text}`;
       }
       if (s.art === 'buch') {

@@ -1514,3 +1514,20 @@ test('Bei den Entwicklerwannen den sichtbaren Durchlass vor dem fünften Fehlver
   assert.deepEqual(blockiert, []);
   assert.equal(fotos, 1);
 });
+
+test('Eine neue Ziffer macht die bereits gestellte Frage im laufenden Gespräch nicht neu', async () => {
+  const ui = neuerFensterSpieler(1), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const bild = { ziel: 'Die Entwicklerwannen untersuchen · Ateli…', notizen: [], knoepfe: [] };
+  const dialog = (sprecher, ...fragen) => ui.schritt(page, { ...bild, art: 'dialog', sprecher, text: 'Gästeliste',
+    knoepfe: fragen.map((frage, i) => ({ wahl: true, taste: String(i + 1), text: (i + 1) + ' ' + frage })) });
+  const liste = 'Darf ich die Gästeliste sehen?', ende = 'Ich sehe mich um.';
+  await dialog('Lady Cordelia', 'Geht es dir gut?', liste, ende);
+  await dialog('Lady Cordelia', 'Danke.');
+  await dialog('Lady Cordelia', 'Geht es dir gut?', liste, ende);
+  await dialog('Lady Cordelia', 'Danke.');
+  await dialog('Lady Cordelia', liste, ende);
+  await ui.schritt(page, { ...bild, art: 'welt' });
+  await dialog('Ada', liste, ende);
+  assert.deepEqual(tasten, ['2', '1', '1', '1', '2', '1']);
+});
