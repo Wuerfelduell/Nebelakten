@@ -450,8 +450,9 @@ function atTheTop(opts) {
   s.updateMaxHp();
   s.addItem('tonikum', 4);
   s.addItem('verband', 2);
+  s.addItem('riechsalz', 2); // Seb 14.12.: die Verwandlung heilt, der Kampf dauert länger; Riechsalz gibt es bei Crane und im Pfandhaus
   s.heal(s.maxHp);
-  const { result } = fight(s, 'leuchtfeuer', { defend: EXPERT, skill: 'klingenwirbel', chain: true, healBelow: 18 });
+  const { result } = fight(s, 'leuchtfeuer', { defend: EXPERT, skill: 'klingenwirbel', chain: true, healBelow: 18, nervesBelow: 25 });
   assert.equal(result.outcome, 'won');
   return s;
 }
@@ -466,7 +467,8 @@ function brandtKampf(s, enc) {
   for (const id of ['mantel_leder', 'hut_helm']) if (!s.itemCount(id)) { s.addItem(id); s.wear(id); }
   for (const id of ['richterhammer', 'rahmenloser_spiegel']) if (!s.itemCount(id)) s.addItem(id);
   s.addItem('tonikum', 10);
-  const { result, combat } = fight(s, enc, { defend: EXPERT, skill: 'klingenwirbel', chain: true, healBelow: 18 });
+  s.addItem('riechsalz', 2);
+  const { result, combat } = fight(s, enc, { defend: EXPERT, skill: 'klingenwirbel', chain: true, healBelow: 18, nervesBelow: 25 });
   assert.equal(result.outcome, 'won', `${enc}: mit Seq 5 und Ossuarklinge zu schaffen (Runde ${combat.round}, Gegner ${combat.enemy.hp}, schwach ${combat.weak}, Leben ${s.maxHp})`);
 }
 

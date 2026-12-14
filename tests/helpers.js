@@ -184,7 +184,7 @@ export function passTrial(state, kind, now = Date.now()) {
   else if (kind !== 'moor') st.done = true;
 }
 
-export function fight(state, encounterId, { attack = 'good', defend = () => 'dodge', skill = 'attack', items = [], healBelow = 0, maxRounds = 60, chain = false, attackAfterItem = false, weak = false } = {}) {
+export function fight(state, encounterId, { attack = 'good', defend = () => 'dodge', skill = 'attack', items = [], healBelow = 0, nervesBelow = 0, maxRounds = 60, chain = false, attackAfterItem = false, weak = false } = {}) {
   const c = new Combat(state, encounterId);
   c.rng = seeded(7); // fester Zufall: Takt und Nachsetzen sind in Tests reproduzierbar
   if (weak && c.enc.weak_if) c.weak = true; // Schwachstelle aus den Ermittlungen bekannt
@@ -213,6 +213,7 @@ export function fight(state, encounterId, { attack = 'good', defend = () => 'dod
     const heal = ['tonikum', 'verband'].find((i) => state.itemCount(i));
     let item = null;
     if (state.hp < healBelow && heal) item = heal;
+    else if (state.composure < nervesBelow && state.itemCount('riechsalz')) item = 'riechsalz'; // Riechsalz gegen leere Nerven
     else if (items.length && state.itemCount(items[0])) item = items.shift();
     if (item) c.useItem(item);
     // Ein Gegenstand beendet den Zug nicht. Bei einer Strategie mit nur einer Aktion bleibt die Waffe stecken.
