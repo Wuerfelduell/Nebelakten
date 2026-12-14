@@ -709,3 +709,25 @@ test('Ein gemeinsames „als“ ist kein Beleg für die Verknüpfung zweier Auss
     true, 'Fehlt nur die Glocke.', 'Rooks Nächte führen zum Kanalhafen. Der Chor sammelt sich im Lagerhaus 7.');
   assert.deepEqual(paare, [[0, 1], [1, 3]]);
 });
+
+test('Die zuerst fokussierte Kartenmarke nach dem Kartentitel noch einmal anwählen', async () => {
+  const ui = neuerFensterSpieler(2, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const zeige = (fokus, name) => ui.schritt(page, { art: 'karte', notizen: [], ziel: 'Inspektorin Marlowe · Polizeirevier Kettlegate',
+    knoepfe: ['1', '2', '3'].map(taste => ({ taste, text: taste === fokus ? name : 'Kartenmarke ' + taste,
+      reiseziel: true, fokus: taste === fokus })) });
+  await zeige('1', 'Stadtkarte von Kettlegate');
+  await zeige('2', 'Ashgrove Lane');
+  await zeige('1', 'Polizeirevier Kettlegate');
+  assert.deepEqual(tasten, ['ArrowDown', 'ArrowUp', '1']);
+});
+
+test('Direkt auf eine nahe sichtbare Person zugehen, wenn weder Q noch ein Pfeil auf eine andere Spur weist', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  const aktion = await nav.schritt('Miriam Vey · hier', { karte: 'Lagerhaus', geistsicht: false,
+    blick: { links: -64, rechts: 416, oben: -39, unten: 231 }, fuss: { x: 168, y: 154 }, halb: { x: 5, y: 3 },
+    ziele: [{ name: 'Person', art: 'npc', x: 168, y: 121 }] });
+  assert.match(aktion, /Laufen zu Person/);
+  assert.deepEqual(tasten, []);
+});

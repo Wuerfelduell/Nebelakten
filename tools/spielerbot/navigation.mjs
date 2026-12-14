@@ -383,6 +383,7 @@ export class Navigation {
     const suchschluessel = kontext + ':' + (marke ? kennung(marke) : 'Umgebung');
     const ausgangBereit = fernziel && verfuegbar.some(z => z.prompt && durchgang(z) && rang(z) >= 1200);
     const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) ||
+      hier && z.art === 'npc' && abstand(s.fuss, z) <= 42 && !besucht(z) ||
       treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen)) {
       this.geprueft.add(suchschluessel);

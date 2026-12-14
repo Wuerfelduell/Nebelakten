@@ -523,6 +523,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           ?? orte.filter((b) => kartennamen.has(b.taste) && treffer(b.text, ziel))
             .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
         if (!modi.length && !bekanntesZiel && orte.some(b => !kartennamen.has(b.taste)) && kartenSchritte++ < 2 * orte.length + 4) {
+          // Beim Öffnen steht über dem ersten Pin oft noch der Kartentitel.
+          // Nach dem ersten Wechsel kurz zurück, um auch diesen Ort zu lesen.
+          if (kartenSchritte === 2 && orte[1]?.fokus && !kartennamen.has(orte[0].taste)) {
+            return druecke('ArrowUp', 'Erste Kartenmarke erneut anwählen und Ortsnamen lesen');
+          }
           return druecke('ArrowDown', 'Nächste Kartenmarke anwählen und Ortsnamen lesen');
         }
         const zielort = bekanntesZiel ?? orte.find((b) => !reiseBesucht.has(b.text));
