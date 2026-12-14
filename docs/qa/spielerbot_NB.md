@@ -76,8 +76,13 @@ In g1-18 erreichte der Bot die Resonanzkammer unter der Gießerei (1295) und bes
 | Lauf | Schritte der Ohnmachten | Abgewehrt je Versuch | Gesamt | Verbrauch bei Miriam | Bild |
 | --- | --- | --- | --- | --- | --- |
 | g1-18 · geuebt 1 | 1304, 1309, 1315 | 1/4, 9/12, 10/12 | 20/28 (71,4 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/miriam-vey-g1-18.png) |
+| g1-28 · geuebt 1 | 1288, 1295, 1302 | 12/14, 9/13, 8/12 | 29/39 (74,4 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/miriam-vey-g1-28.png) |
 
-Der Lauf dauerte 27:19 Minuten. In g1-13 mit demselben Profil und Seed gelang beim dritten Versuch der Sieg (1343, 11/12 abgewehrt).
+Der Lauf g1-18 dauerte 27:19 Minuten. In g1-13 mit demselben Profil und Seed gelang beim dritten Versuch der Sieg (1343, 11/12 abgewehrt).
+
+In g1-28 auf #336 fiel der Bronzene Engel im zweiten Versuch (1274, 16/19 und 1280, 17/19). Der Bot verwendete dabei seinen letzten Verband. Das Tonikum hatte er bereits im zweiten Kampf gegen den Wachsmann eingesetzt (486). Der Wegweiser nannte jetzt „Miriam Vey stellen · hier“ (1281). Die Treppe führte nach den ersten beiden Niederlagen erneut zu ihr (1290 und 1297).
+
+Die letzten 20 Aktionen enthalten Doppelschlag, Angriffe im Takt, Ausweichen und vier Paraden vor „Kampfende: Ohnmacht · Miriam Vey · 8/12 abgewehrt“. Das Bild zeigt die Rückkehr in die Glockengießerei, „−10 Nerven“ und den Wegweiser zur Resonanzkammer. Nach 30:19 Minuten endete dieser Lauf ohne Seitenfehler.
 
 ## Kampf-Wand beim Bronzenen Engel nach #336
 
