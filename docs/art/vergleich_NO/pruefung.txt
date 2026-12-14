@@ -1,6 +1,13 @@
 Prüfung NO gegen origin/main
 
 docs/art/no_vm_tage.png  [neu]  1440x270, 144 Farben
+public/sprites/battle/bg_vm_tag2_registerkeller_no.png  [neu]  480x270, 43 Farben
+public/sprites/battle/bg_vm_tag2_schlick_no.png  [neu]  480x270, 48 Farben
+public/sprites/battle/bg_vm_tag2_wrackfeld_no.png  [neu]  480x270, 48 Farben
+public/sprites/battle/bg_vm_tag2_zollhafen_no.png  [neu]  480x270, 48 Farben
+public/sprites/battle/bg_vm_tag3_leuchtbank_no.png  [neu]  480x270, 48 Farben
+public/sprites/battle/bg_vm_tag3_oberstrasse_no.png  [neu]  480x270, 47 Farben
+public/sprites/battle/bg_vm_tag3_stege_no.png  [neu]  480x270, 48 Farben
 public/sprites/ui/vm_stadtkarte_tag3_no.png  [neu]  480x270, 48 Farben
 
 Auffälligkeiten: 0
