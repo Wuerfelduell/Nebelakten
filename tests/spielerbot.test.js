@@ -805,3 +805,18 @@ test('Auch auf dem bekannten Weg zum Lagerhaus vor der schmalen Gasse auf die Sp
   await nav.schritt('Zurück · Lagerhaus, Hafen', welt);
   assert.deepEqual(welt.fuss, { x: 24, y: 72 });
 });
+
+test('Bei einer langen Geraden lässt der Bot die Taste an der geplanten Kachelmitte los', async t => {
+  const zeiten = [];
+  t.mock.method(globalThis, 'setTimeout', (fn, ms) => { zeiten.push(ms); queueMicrotask(fn); });
+  const nav = new Navigation({ keyboard: { down: async () => {}, up: async () => {} } });
+  // Bei 1056 ms legte die Figur am Kai etwa 80 statt der geplanten 96 Pixel zurück.
+  const welt = { karte: 'Kai', blick: { links: 0, rechts: 480, oben: 0, unten: 270 },
+    fuss: { x: 24, y: 72 }, halb: { x: 5, y: 3 }, marke: { x: 312, y: 56 }, ziele: [] };
+  nav.sicht = async () => ({ fuss: { x: 24 + zeiten[0] * 0.072 + 1.5, y: 72 } });
+  const meldung = await nav.schritt('Eingang · hier', welt);
+  const ende = Number(meldung.match(/Richtung (\d+),72/)[1]);
+  assert.ok(ende - 24 >= 64);
+  assert.ok(zeiten[0] <= 1150);
+  assert.ok(Math.abs((await nav.sicht()).fuss.x - ende) < 3);
+});

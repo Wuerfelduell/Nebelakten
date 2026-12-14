@@ -252,7 +252,10 @@ export class Navigation {
     do {
       // Vor der Ortsabfrage loslassen. Wenn Chromium unter Last erst nach
       // mehreren Bildern antwortet, läuft die Figur sonst über die Kurve.
-      const zeit = Math.max(65, Math.min(1150, Math.abs(ziel[achse] - ort) * 11));
+      // Gemessen an den sichtbaren Fußpositionen auf langen Geraden:
+      // etwa 72 Pixel pro Sekunde, dazu rund 1,5 Pixel bis zum Stillstand.
+      const strecke = Math.abs(ziel[achse] - ort);
+      const zeit = Math.max(50, Math.min(1150, (strecke - 1.5) * 1000 / 72));
       await this.page.keyboard.down(taste);
       try { await warte(zeit); } finally { await this.page.keyboard.up(taste); }
       await warte(40);
@@ -423,7 +426,8 @@ export class Navigation {
     let naechster = weg.length > 1 ? weg[1] : weg[0];
     if (weg.length > 2) {
       const diff = weg[1] - weg[0];
-      for (let i = 2; i < Math.min(7, weg.length) && weg[i] - weg[i - 1] === diff; i++) naechster = weg[i];
+      // Fünf Kacheln sind in einem Tastendruck von höchstens 1150 ms erreichbar.
+      for (let i = 2; i <= 5 && i < weg.length && weg[i] - weg[i - 1] === diff; i++) naechster = weg[i];
     }
     let punkt = g.punkt(naechster);
     if (weg.length > 1) {
