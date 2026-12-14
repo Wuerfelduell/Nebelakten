@@ -2130,3 +2130,50 @@ test('Für eine bekannte Apothekerin den kürzeren Namen des Marktstopps auf der
   await handel.schritt(page, { art: 'karte', titel: 'Nachtmarkt', knoepfe: [{ modus: true, taste: '1' }] }, null, nav, ziel);
   assert.deepEqual(tasten.slice(-2), ['9','1']);
 });
+
+test('Beim Umschauen hat eine neue sichtbare Person Vorrang vor dem eigenen Text „Im Raum umsehen“', async () => {
+  const nav = new Navigation({ keyboard: { down: async () => {}, up: async () => {} } });
+  const brief = { x: 216, y: 168, art: 'objekt', name: 'Briefe lesen', prompt: 'Briefe lesen' };
+  const s = { karte: 'Kontor', blick: { links: -32, rechts: 448, oben: -7, unten: 263 }, halb: { x: 5, y: 3 },
+    fuss: { x: 198, y: 169 }, prompt: brief.prompt, ziele: [brief, { x: 328, y: 194, name: 'Person', art: 'npc' }] };
+  nav.gehe = async () => true;
+  assert.match(await nav.schritt('Briefe lesen · hier', s), /^E/);
+  assert.match(await nav.schritt('Genauer umsehen · hier', s), /Laufen zu Person/);
+  const neu = { x: 312, y: 184, art: 'objekt', name: 'Spuren lesen', prompt: 'Spuren lesen' };
+  assert.match(await nav.schritt('Genauer umsehen · hier', {
+    ...s, fuss: { x: 307, y: 186 }, prompt: neu.prompt, ziele: [neu, s.ziele[1]],
+  }), /^E – Spuren lesen/);
+});
+
+test('Bei verdecktem Text des verfolgten Hauptfalls einmal nach unten blättern und denselben Eintrag lesen', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const ziel = 'Genauer umsehen · hier';
+  await ui.schritt(page, { art: 'welt', ort: 'Kontor', ziel, knoepfe: [], notizen: [] });
+  const zeile = { hauptauftrag: true, verfolgt: true, kontext: 'Fall 7', auftragsziel: '' };
+  await ui.schritt(page, { art: 'buch', notizen: [], knoepfe: [zeile], neueSpur: '➤ Anderer Fall · Hafen' });
+  await ui.schritt(page, { art: 'buch', notizen: [], knoepfe: [
+    { hauptauftrag: true, kontext: 'Fall 8', auftragsziel: '➤ Bote · Kai' },
+    { ...zeile, auftragsziel: '➤ Zeuge · Kontor' }] });
+  assert.deepEqual(tasten, ['j', 'PageDown', 'j']);
+  assert.equal(ui.nebenziel(), 'Zeuge · Kontor');
+});
+
+test('Bei „Genauer umsehen“ einen frisch gefundenen Hinweis in der eigenen Fallakte prüfen', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const ziel = 'Genauer umsehen · hier';
+  await ui.schritt(page, { art: 'text', ziel, titel: 'Briefe', text: 'Räumung zum Monatsende',
+    notizen: ['Neuer Hinweis: Briefe'], knoepfe: [] });
+  const welt = { art: 'welt', ort: 'Kontor', ziel, knoepfe: [], notizen: [] };
+  await ui.schritt(page, welt);
+  const fall = { hauptauftrag: true, verfolgt: true, kontext: 'Fall 7: Kontor', auftragsziel: ziel };
+  const tab = { text: '6 Fall 7', reiter: true, taste: '6' };
+  await ui.schritt(page, { art: 'buch', notizen: [], knoepfe: [fall, { text: '7 Fall 8', reiter: true, taste: '7' }, tab] });
+  assert.deepEqual(tasten.slice(-2), ['j', '6']);
+  await ui.schritt(page, { art: 'buch', notizen: [], anzahlFakten: 1, knoepfe: [
+    { ...tab, aktiv: true }, { text: 'Die Räumung steht bevor.', fakt: true, aussage: 'Die Räumung steht bevor.' }] });
+  assert.deepEqual(ui.liesNeueNotizen(), ['Die Räumung steht bevor.']);
+  await ui.schritt(page, welt);
+  assert.deepEqual(tasten, ['e', 'j', '6', 'j']);
+});

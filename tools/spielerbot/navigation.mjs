@@ -274,6 +274,7 @@ export class Navigation {
     this.rahmen = new Map();
     this.eingaenge = new Map();
     this.offeneLupe = new Map();
+    this.angesprochen = new Set();
   }
 
   async sicht() {
@@ -346,6 +347,10 @@ export class Navigation {
   async schritt(wegweiser, s = null, optionen = {}) {
     s ??= await this.sicht();
     if (!s) return this.melde('Welt wird aufgebaut');
+    if (s.karte !== this.ort) {
+      this.ort = s.karte;
+      this.angesprochen.clear();
+    }
     if (optionen.wegweiser === false && s.marke) s = { ...s, marke: null };
     const kontext = JSON.stringify([aufgabe(wegweiser), s.karte, optionen.wegweiser !== false]);
     if (this.kontext !== kontext) {
@@ -466,6 +471,7 @@ export class Navigation {
     if (ersichtlich) this.markenziel = ersichtlich;
     const protokoll = z => z.art === 'npc' ? this.gespraeche : this.besuche;
     const besucht = z => protokoll(z).get(kontext + kennung(z)) ?? 0;
+    const hierGeprueft = z => umschauen && this.angesprochen.has(ortsschluessel(s, z));
     const wiederholung = this.neuerVersuch;
     const wiedersehen = z => wiederholung?.karte === s.karte && wiederholung.kennung === kennung(z);
     const markenziel = this.markenziel;
@@ -477,6 +483,9 @@ export class Navigation {
     const geplantePerson = z => optionen.gemerkt?.art === 'npc' && z.art === 'npc' &&
       abstand(z, optionen.gemerkt) < 12;
     function rang(z) {
+      // „Im Raum umsehen“ beschreibt unsere Bewegung. Der selbst
+      // gewählte Text kann kein Treffer für den Wegweiser sein.
+      if (z.art === 'erkunden') return besucht(z) ? -500 : -1;
       const name = [z.name, z.beschriftung, z.prompt].join(' ');
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
       if (wiedersehen(z)) return 2000;
@@ -510,11 +519,11 @@ export class Navigation {
       // macht sein Verschwinden aus dem Bild denselben Besuch nicht neu.
       const oft = Math.max(besucht(z), z.markiert && markenziel ? besucht(markenziel) : 0);
       if (oft) return -500 * oft;
+      if (hierGeprueft(z) && !z.geisterspur) return -2;
       if (ortshinweis && z.art === 'npc' && personen.get(g.index(z)) === kontext) return 200;
       if (hier && durchgang(z) && !z.markiert && !treff) return -400;
       const ausgang = imZielbezirk && stadtkarte ? -400 : imZielbezirk && z.art === 'door' ? 100 : ['door', 'travel'].includes(z.art) ? 5 : 0;
-      return treff + (z.markiert ? 250 : z.geisterspur ? 180 : 0) + ausgang
-        - (z.art === 'erkunden' ? 1 : 0);
+      return treff + (z.markiert ? 250 : z.geisterspur ? 180 : 0) + ausgang;
     }
     const verfuegbar = ziele.filter(z => (this.fehler.get(kennung(z)) ?? 0) < 5);
     this.geisterziel ||= !fernziel && (mitGeistsicht || s.qHinweis);
@@ -529,7 +538,7 @@ export class Navigation {
     const ausgangBereit = verfuegbar.some(z => geplanterAusgang(z) ||
       fernziel && z.prompt && durchgang(z) && rang(z) >= 1200);
     const umsehen = !marke && !fernziel && !verfuegbar.some(z => nachfragen(z) || wiedersehen(z) || geplantePerson(z) ||
-      hier && z.art === 'npc' && !besucht(z) ||
+      hier && (z.art === 'npc' || umschauen && z.prompt && !durchgang(z)) && !besucht(z) && !hierGeprueft(z) ||
       treffer(teile[0], z.beschriftung || z.name) && !besucht(z));
     if (s.geistsicht) this.geprueft.add(suchschluessel);
     if (!ausgangBereit && !s.geistsicht && !this.geprueft.has(suchschluessel) && (this.geisterziel && nahe || umsehen || leereLupe)) {
@@ -559,6 +568,7 @@ export class Navigation {
       // auf dem Rückweg ist noch kein neuer Versuch bei der Person drinnen.
       if (wiederholung?.art !== 'npc' || !durchgang(ziel)) this.neuerVersuch = null;
       protokoll(ziel).set(kontext + kennung(ziel), besucht(ziel) + 1);
+      this.angesprochen.add(ortsschluessel(s, fokus || ziel));
       await druecken(this.page, 'e');
       const meldung = this.melde(`E – ${s.prompt}`);
       if (ziel.art === 'door') await this.nachTuer?.(s.karte);

@@ -356,7 +356,8 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   let aktiverAuftrag = '', akte = '', vorherigeToasts = new Set();
   let fallBeendet = false, leeresHudGeprueft = false, spurLesen = false, spurZiel = '', spurSeiten = 0;
   const umgesehen = new Set();
-  let umgebungLesen = false;
+  let umgebungLesen = false, umgebungsFall = '';
+  let hinweisBeimUmschauen = false, eigenePruefung = false;
   let auftraggeber = '';
   let inventarPruefen = false, aufstieg = null, kesselRezept = '', kesselOrt = '', sequenz = null, gebraut = false;
   let leseKontext = '', umfang = null, umgeblaettert = false;
@@ -450,7 +451,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         if (!geleseneNotizen.has(notiz)) {
           buchErschoepft = ''; erschoepfteAkten.clear(); automatischVerknuepft.clear();
           if (/^(Neuer Hinweis|Bestätigt|Widerlegt):/i.test(notiz)) leseKontext = '';
-          if (/^Neuer Hinweis:/i.test(notiz)) letzterHinweis = [notiz, s.titel, s.text].filter(Boolean).join(' ');
+          if (/^Neuer Hinweis:/i.test(notiz)) {
+            letzterHinweis = [notiz, s.titel, s.text].filter(Boolean).join(' ');
+            hinweisBeimUmschauen = /genauer umsehen/i.test(ziel);
+          }
         }
         geleseneNotizen.add(notiz);
       }
@@ -494,6 +498,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           umgesehen.add(ort);
           if (neu && !/Geistsicht|\bQ\b/i.test(ziel) && !/^Q\b/.test(s.prompt)) {
             umgebungLesen = true;
+            umgebungsFall = '';
             return druecke('j', 'Beim Umschauen den Hauptauftrag nachlesen');
           }
         }
@@ -647,9 +652,24 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         if (umgebungLesen) {
           const tab = offen.find(b => b.reiter && /\bAufträge$/i.test(b.text));
           if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';
-          const hinweis = offen.find(b => b.hauptauftrag)?.auftragsziel?.replace(/^➤\s*/, '');
+          const fall = offen.find(b => b.hauptauftrag && (umgebungsFall ? b.kontext === umgebungsFall : b.verfolgt))
+            ?? (!umgebungsFall && offen.find(b => b.hauptauftrag));
+          if (!umgebungsFall && fall?.kontext && !fall.auftragsziel) {
+            umgebungsFall = fall.kontext;
+            return druecke('PageDown', 'Zum Auftrag unter der Überschrift blättern: ' + umgebungsFall);
+          }
+          const hinweis = fall?.auftragsziel?.replace(/^➤\s*/, '');
           if (hinweis?.includes(' · ') && !/genauer umsehen/i.test(hinweis)) spurZiel = hinweis;
           umgebungLesen = false;
+          // Nach einer neuen Notiz ohne genaueres Ziel einmal in derselben
+          // Akte nachsehen. Der Reiter für einen anderen Fall ist keine Spur.
+          const nr = (umgebungsFall || fall?.kontext || aktiverAuftrag).match(fallReiter)?.[1];
+          const reiter = offen.find(b => b.reiter && nr && b.text.match(fallReiter)?.[1] === nr);
+          if (hinweisBeimUmschauen && !spurZiel && reiter && await waehleKnopf(page, reiter)) {
+            hinweisBeimUmschauen = false;
+            eigenePruefung = true;
+            return 'Neuen Hinweis beim Umschauen prüfen: ' + reiter.text;
+          }
           return druecke('j', 'Hauptauftrag beim Umschauen: ' + (hinweis || 'keine weitere Ortsangabe'));
         }
         if (ansage?.buch) {
@@ -713,8 +733,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           aufstieg = null;
           return druecke('j', rezept ? `Zutaten für ${rezept.name} vollständig: Kessel suchen` : 'Pfadseite nach Prüfung der Zutaten schließen');
         }
-        if (!buchZiel.test(ziel)) return druecke('j', 'Notizbuch nach neuem Wegweiser schließen');
-        const vorgabe = (ziel + ' ' + aktiverAuftrag).match(fallReiter)?.[1]?.toUpperCase();
+        if (!buchZiel.test(ziel) && !eigenePruefung) return druecke('j', 'Notizbuch nach neuem Wegweiser schließen');
+        const vorgabe = eigenePruefung ? null : (ziel + ' ' + aktiverAuftrag).match(fallReiter)?.[1]?.toUpperCase();
+        eigenePruefung = false;
         // Neue Reiter verschieben die Tastenziffer, nicht die Fallnummer.
         const aktenname = b => b.text.replace(/^\d+\s+/, '');
         const akten = offen.filter((b) => b.reiter && fallReiter.test(b.text) && !erschoepfteAkten.has(aktenname(b)));
