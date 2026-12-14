@@ -1563,3 +1563,29 @@ test('Vor einer sichtbaren Lücke erst die Mitte ansteuern, wenn der Fuß am unt
   assert.deepEqual(orte[0], { x: 235, y: 152 });
   assert.ok(orte[1].x > 248 && orte[1].y === 150);
 });
+
+test('Bei „Zum Nordtor“ den Halt wählen und am Ziel den Eingang ins genannte Kabinett wiederfinden', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' }), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', notizen: [], knoepfe: [], toasts: [], ort: 'Nordtor-Viertel', ziel: 'Die blinden Spiegel' };
+  const raum = { ...welt, ort: 'Spiegelkabinett am Nordtor' };
+  const tuer = { art: 'door', karte: welt.ort, prompt: 'Das Spiegelkabinett betreten', x: 576, y: 390 };
+  await ui.schritt(page, { ...welt, art: 'karte', titel: welt.ort, knoepfe: [{ modus: true, taste: '1', text: 'Sicher' }] });
+  await ui.schritt(page, welt);
+  await ui.schritt(page, raum, tuer);
+  await ui.schritt(page, welt, { art: 'door', karte: raum.ort, prompt: 'Hinaus zum Nordtor' });
+  const revier = { ...welt, ort: 'Revier', ziel: 'Inspektorin Marlowe · hier' };
+  await ui.schritt(page, revier);
+  await ui.schritt(page, { ...revier, art: 'dialog', name: 'Inspektorin Marlowe', sprecher: 'Inspektorin Marlowe',
+    text: 'Du gehst ins Kabinett. Er wird dort sein, wo die Spiegel sind.',
+    knoepfe: [{ wahl: true, taste: '1', text: '1 Zum Nordtor.' }] });
+  await ui.schritt(page, revier);
+  await ui.schritt(page, { ...revier, art: 'buch' });
+  await ui.schritt(page, { ...welt, art: 'karte', ziel: '', knoepfe: [
+    { reiseziel: true, taste: '1', text: 'Revier', zielmarke: 'Ziel' },
+    { reiseziel: true, taste: '5', text: welt.ort }] });
+  assert.equal(tasten.at(-1), '5');
+  await ui.schritt(page, { ...welt, ziel: 'Inspektorin Marlowe · Revier' });
+  assert.deepEqual(ui.gemerkteTuer(), tuer);
+  assert.match(ui.nebenziel(), /Spiegelkabinett/);
+});

@@ -400,9 +400,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
     liesNeueNotizen() { const n = [...nachgelesen]; nachgelesen.clear(); return n; },
     nebenziel() {
       if (ansage) {
+        if (ansage.tuer?.karte === standort) return ansage.tuer.prompt + ' · hier';
         // Der im Journal genannte Raum kann hinter einer weiteren Tür
         // liegen. Dort nicht gleich wieder zum Kutschenhalt umkehren.
-        const vorOrt = standort === ansage.ort || ansage.auftrag && treffer(standort, ansage.auftrag);
+        const vorOrt = standort === ansage.ort || !ansage.tuer && ansage.auftrag && treffer(standort, ansage.auftrag);
         return vorOrt ? (ansage.auftrag || ansage.wortlaut) + ' · hier' : ansage.wortlaut + ' · ' + ansage.halt;
       }
       return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null;
@@ -416,7 +417,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.ziel) { letztesZiel = s.ziel; leeresHudGeprueft = false; spurZiel = ''; }
       else if (s.art === 'welt' && s.ort) letztesZiel = '';
       const ziel = s.ziel || letztesZiel || spurZiel;
-      if (ansage && !ansage.tuer) {
+      if (ansage) {
         const eintrag = reiseeintrag(s);
         if (eintrag) ansage.auftrag = eintrag[2];
       }
@@ -586,8 +587,17 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const wortlaut = wahl.text.replace(/^\d+\s*/, '');
         const richtung = wortlaut.match(/^(?:zum|zur|nach|ins|in (?:den|die|das))\s+([^.!?]+)[.!]?$/iu)?.[1];
         if (kampagne && richtung && s.name && treffer(s.name, ziel)) {
-          const wege = [...zugaenge].filter(([ort, tuer]) => ort !== standort && treffer(richtung, ort) && treffer(richtung, tuer.prompt));
-          const [ort, tuer] = wege.length === 1 ? wege[0] : [!wege.length && stadtkarte.bekannterHalt(richtung)];
+          // „Zum Nordtor“ kann den Kutschenhalt meinen. Dort nach dem
+          // im Gespräch genannten Haus suchen, nicht nach der Rückseite
+          // der Tür „Hinaus zum Nordtor“ auf dem Stadtplan.
+          const halt = stadtkarte.bekannterHalt(richtung);
+          const wege = [...zugaenge].filter(([ort, tuer]) => {
+            if (ort === standort) return false;
+            if (!halt) return treffer(richtung, ort) && treffer(richtung, tuer.prompt);
+            return tuer.karte === halt && woerter(s.text || '').some(w => w.length >= 5 &&
+              ort.toLowerCase().includes(w) && tuer.prompt.toLowerCase().includes(w));
+          });
+          const [ort, tuer] = wege.length === 1 ? wege[0] : [halt];
           if (ort && ort !== standort) {
             ansage = { ort, tuer, halt: tuer?.karte ?? ort, wortlaut, vorher: ziel.split('·')[0].trim() };
           }
