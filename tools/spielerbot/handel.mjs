@@ -193,7 +193,9 @@ export function neuerHandelsSpieler() {
       if (s.art === 'dialog' && kontakt?.karte === ort) {
         person = { ...kontakt, name: s.name || kontakt.name };
         const angebot = s.knoepfe.find(b => b.wahl && !b.gesperrt && ladenOeffnen.test(b.text));
-        if (angebot || haendler.test(s.sprecher)) merkeLaden({ ...person, belegt: !!angebot });
+        // Ein Beruf wie „Blumenverkäuferin“ steht auch bei Zeugen.
+        // Nach einem Gespräch zählt ein tatsächlich angebotenes Sortiment.
+        if (angebot) merkeLaden({ ...person, belegt: true });
         if (angebot && (vorhaben || !bedient.has(ladenKey(person))) && /^[1-9]$/.test(angebot.taste)) {
           bedient.add(ladenKey(person));
           await taste(page, angebot.taste);
@@ -246,8 +248,11 @@ export function neuerHandelsSpieler() {
           maerkte.add(kurz(b.text).replace(/^\d+\s*/, '').replace(/\s+(?:Ziel|hier)\b.*/iu, ''));
         }
       }
-      if (!vorhaben && welt && boss.test(ziel) && !vorbereitet.has(ziel)) {
-        vorbereitet.add(ziel);
+      // Bei der Ankunft ersetzt „hier“ die Wegbeschreibung. Die Vorräte
+      // wurden für dieselbe Begegnung schon vor der Fahrt geprüft.
+      const begegnung = kurz(ziel.split('·')[0]);
+      if (!vorhaben && welt && boss.test(begegnung) && !vorbereitet.has(begegnung)) {
+        vorbereitet.add(begegnung);
         vorhaben = { ziel, zurueck: ort, schritte: 0, bestand: { Heiltrank: null, Ruhetee: null }, versucht: new Set(),
           rueckweg: false, mittellos: welt.geld === 0 };
         await taste(page, 'i');

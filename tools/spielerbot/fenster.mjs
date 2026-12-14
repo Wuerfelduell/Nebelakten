@@ -553,8 +553,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         // Wenn eine Frage verschwindet, rücken die übrigen Ziffern auf.
         // Im selben Gespräch ist die Frage unter der neuen Nummer bekannt.
         const frage = text => text.replace(/^\d+\s+/, '');
-        const oft = b => wahlen.get(b.text) ?? Number(b.text.includes('?') &&
-          dialogfolge.some(w => w.sprecher === s.sprecher && frage(w.text) === frage(b.text)));
+        const gefragt = b => b.text.includes('?') &&
+          dialogfolge.some(w => w.sprecher === s.sprecher && frage(w.text) === frage(b.text));
+        const oft = b => wahlen.get(b.text) ?? Number(gefragt(b));
         // Bei sonst gleich passenden Aussagen den zuletzt gelesenen
         // Bestätigungen und Schlüssen folgen. Vermutungen zählen hier nicht.
         const belege = new Set([...geleseneNotizen].filter(n => /^(Bestätigt|Schlussfolgerung):/i.test(n))
@@ -574,7 +575,8 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const bekannt = wieder?.schluessel === schluessel && fragen.find((b) => b.text === wieder.text);
         // Nach einem Hinweis direkt ins Notizbuch, statt am Ende des
         // Gesprächs beispielsweise wieder das Training zu beginnen.
-        const abschied = (buchZiel.test(ziel) || andererAuftrag || nochEinmal) && reihe.find(r => r.ende)?.b;
+        const ausgefragt = reihe.every(r => r.ende || gefragt(r.b));
+        const abschied = (buchZiel.test(ziel) || andererAuftrag || nochEinmal || ausgefragt) && reihe.find(r => r.ende)?.b;
         const bericht = meldung && !wahlen.has(meldung.text) && s.name && treffer(s.name, ziel) && meldung;
         const wahl = bekannt || abschied || bericht || reihe[0]?.b;
         if (bekannt) erneut.shift();

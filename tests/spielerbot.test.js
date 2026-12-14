@@ -1712,3 +1712,64 @@ test('Auch zur übernächsten sichtbaren Notiz genügen zwei Pfeiltasten und die
   assert.deepEqual(tasten, ['ArrowDown', 'ArrowDown', 'Enter']);
   assert.equal(fokus, 3);
 });
+
+test('Ein Beruf ohne Warenangebot macht eine bereits befragte Zeugin nicht zum Einkaufsziel', async () => {
+  const handel = neuerHandelsSpieler(), wege = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { letzterKontakt: { karte: 'Gasse', name: 'Greta' }, schritt: async name => wege.push(name) };
+  await handel.schritt(page, { art: 'welt' }, { karte: 'Gasse', ziele: [] }, nav, 'Greta · hier');
+  await handel.schritt(page, { art: 'dialog', name: 'Greta', sprecher: 'Greta Blumenverkäuferin Neutral',
+    knoepfe: [{ wahl: true, taste: '1', text: '1 Pass auf dich auf.' }] }, null, nav, 'Greta · hier');
+  const welt = { karte: 'Revier', geld: 40, ziele: [{ name: 'Stadtkarte öffnen', art: 'travel' }] };
+  const ziel = 'Felix Dunmore stellen · Uhrturm am Nordtor, Nordtor-Viertel';
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  assert.deepEqual(wege, []);
+  assert.match(handel.bericht.vorBossen[0].grund, /kein erreichbarer Händler/);
+});
+
+test('Das verkürzte Ziel am Turmeingang löst keine zweite Einkaufsfahrt für dieselbe Begegnung aus', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [];
+  const page = { evaluate: async () => null, keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const welt = { karte: 'Revier', geld: 40, ziele: [] };
+  const ziel = 'Felix Dunmore stellen · Uhrturm am Nordtor, Nordtor-Viertel';
+  await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, {}, ziel);
+  await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+  const turm = { ...welt, karte: 'Uhrturm am Nordtor' };
+  assert.equal(await handel.schritt(page, { art: 'welt' }, turm, {}, 'Felix Dunmore stellen · hier'), null);
+  assert.deepEqual(tasten, ['i', 'Escape']);
+  await handel.schritt(page, { art: 'welt' }, turm, {}, 'Einen anderen Gegner stellen · hier');
+  assert.equal(tasten.at(-1), 'i');
+});
+
+test('Ein früherer Abschied erzwingt bei der Rückkehr keine doppelte Frage', async () => {
+  const tasten = [], ui = neuerFensterSpieler(1);
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const frage = { wahl: true, taste: '1', text: '1 Kanntest du Elias Thorne?' };
+  const ende = { wahl: true, taste: '2', text: '2 Schon gut.' };
+  const dialog = { art: 'dialog', name: 'Mr. Halloway', sprecher: 'Mr. Halloway Pfandleiher Neutral',
+    ziel: 'Felix Dunmore stellen · Uhrturm am Nordtor', text: 'Geschlossen. Komm morgen wieder.', notizen: [], knoepfe: [frage, ende] };
+  await ui.schritt(page, { ...dialog, knoepfe: [frage, { wahl: true, taste: '2', text: '2 Was ist neu?' }, { ...ende, taste: '3', text: '3 Schon gut.' }] });
+  await ui.schritt(page, { ...dialog, knoepfe: [frage, { wahl: true, taste: '2', text: '2 Was ist neu?' }, { ...ende, taste: '3', text: '3 Schon gut.' }] });
+  await ui.schritt(page, dialog);
+  await ui.schritt(page, { art: 'welt', ziel: dialog.ziel, notizen: [], knoepfe: [] });
+  await ui.schritt(page, dialog);
+  await ui.schritt(page, dialog);
+  assert.deepEqual(tasten.slice(-3), ['2', '1', '2']);
+});
+
+test('Bei der zweiten geplanten Rückfahrt gilt der E-Hinweis erneut, auch neben einer Kiste', async () => {
+  const tasten = [], prompt = 'Stadtkarte öffnen';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  nav.gehe = async () => true;
+  const welt = { karte: 'Ashgrove Lane', halb: { x: 5, y: 3 }, fuss: { x: 23, y: 88 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, prompt, marke: { x: 10, y: 76, rand: true },
+    ziele: [{ name: prompt, art: 'travel', prompt, x: 23, y: 88 },
+      { name: 'Kiste aufheben', art: 'objekt', x: 66, y: 94 }] };
+  const optionen = { wegweiser: false, gemerkt: { name: prompt, x: 24, y: 90 } };
+  assert.equal(await nav.schritt(prompt, welt, optionen), 'E – ' + prompt);
+  assert.equal(await nav.schritt(prompt, welt, optionen), 'E – ' + prompt);
+  assert.deepEqual(tasten, ['e', 'e']);
+});
