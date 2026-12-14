@@ -1190,7 +1190,7 @@
       "name": "Die Schmugglerkönigin",
       "occult": false,
       "boss": true,
-      "hp": 48,
+      "hp": 120,
       "fleeable": false,
       "intro": "Ein flacher Kahn gleitet aus dem Nebel, beladen mit Kisten, zwei Laternen am Bug. Darauf steht eine große Frau in Ölzeug, eine Narbe durch die Augenbraue, das Entermesser locker in der Hand.\n\n„Mag Ashdown. Marlowe hat einen hübschen Preis auf meinen Kopf gesetzt, hab ich gehört. Komm und hol ihn dir.“",
       "attacks": [

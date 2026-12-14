@@ -1,0 +1,954 @@
+{
+  "auftrag": "JW",
+  "basis": "03f7a92029f72f3f000e228b1ad2881160083544",
+  "methode": "Direkte, individuell koordinierte Pixel-Posen auf Basis des ersten RGBA-Frames; keine Bildmodell-Prompts abgesendet. Alle hinzugefügten Pixel nutzen ausschließlich die Vorlagepalette. Frame 1 unverändert, Fußpixel ab y=27 in allen Frames unverändert. Frame 4 drei Pixel Hand-/Kleidungsdetail verändert.",
+  "stilvorgabe": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises.",
+  "aktionen": [
+    {
+      "id": "pvl_vb_echo",
+      "entwurf": "Dirigiert mit zwei Fingern, Hand heben und wieder senken",
+      "pose": {
+        "action": "Dirigiert mit zwei Fingern, Hand heben und wieder senken",
+        "coat": [
+          51,
+          55,
+          72
+        ],
+        "skin": [
+          198,
+          154,
+          114
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            10,
+            16
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "arm3": [
+          [
+            10,
+            16
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "old": null,
+        "prop": "conduct"
+      }
+    },
+    {
+      "id": "pvl_vb_kessel",
+      "entwurf": "Rührt mit einem Löffel in der Suppenschale",
+      "pose": {
+        "action": "Rührt mit einem Löffel in der Suppenschale",
+        "coat": [
+          85,
+          57,
+          45
+        ],
+        "skin": [
+          198,
+          147,
+          111
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            18
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            10,
+            20
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            18
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            9,
+            19
+          ]
+        ],
+        "old": {
+          "rect": [
+            11,
+            21,
+            12,
+            22
+          ],
+          "edge": 13
+        },
+        "prop": "spoon"
+      }
+    },
+    {
+      "id": "pvl_vb_eisen",
+      "entwurf": "Hebt einen kleinen Eisenhammer zur prüfenden Betrachtung",
+      "pose": {
+        "action": "Hebt einen kleinen Eisenhammer zur prüfenden Betrachtung",
+        "coat": [
+          57,
+          61,
+          65
+        ],
+        "skin": [
+          197,
+          154,
+          118
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            14
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            10,
+            17
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            13
+          ]
+        ],
+        "old": {
+          "rect": [
+            11,
+            18,
+            12,
+            19
+          ],
+          "edge": 13
+        },
+        "prop": "hammer"
+      }
+    },
+    {
+      "id": "pvl_vb_schluessel",
+      "entwurf": "Hebt einen einzelnen Schlüssel und dreht ihn",
+      "pose": {
+        "action": "Hebt einen einzelnen Schlüssel und dreht ihn",
+        "coat": [
+          63,
+          64,
+          78
+        ],
+        "skin": [
+          192,
+          152,
+          112
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            11,
+            18
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            11,
+            14
+          ]
+        ],
+        "old": {
+          "rect": [
+            12,
+            19,
+            13,
+            20
+          ],
+          "edge": 14
+        },
+        "prop": "key"
+      }
+    },
+    {
+      "id": "pvl_vb_sq_waage",
+      "entwurf": "Nimmt ein Messgewicht von der Waage und setzt es zurück",
+      "pose": {
+        "action": "Nimmt ein Messgewicht von der Waage und setzt es zurück",
+        "coat": [
+          70,
+          75,
+          90
+        ],
+        "skin": [
+          196,
+          155,
+          114
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            16
+          ],
+          [
+            3,
+            19
+          ],
+          [
+            6,
+            19
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            7,
+            16
+          ]
+        ],
+        "old": {
+          "rect": [
+            3,
+            21,
+            4,
+            21
+          ],
+          "edge": 2
+        },
+        "prop": "weight"
+      }
+    },
+    {
+      "id": "pvl_vb_sq_moor",
+      "entwurf": "Richtet einen kleinen Schilfbund vor der Brust",
+      "pose": {
+        "action": "Richtet einen kleinen Schilfbund vor der Brust",
+        "coat": [
+          81,
+          68,
+          46
+        ],
+        "skin": [
+          197,
+          155,
+          114
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            10,
+            19
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            10,
+            20
+          ]
+        ],
+        "arm3": [
+          [
+            10,
+            19
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            11,
+            15
+          ]
+        ],
+        "old": {
+          "rect": [
+            11,
+            23,
+            12,
+            24
+          ],
+          "edge": 13
+        },
+        "prop": "reed"
+      }
+    },
+    {
+      "id": "pvl_vb_sq_uhr",
+      "entwurf": "Hebt die Taschenuhr zum Ablesen",
+      "pose": {
+        "action": "Hebt die Taschenuhr zum Ablesen",
+        "coat": [
+          60,
+          64,
+          70
+        ],
+        "skin": [
+          198,
+          154,
+          111
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            10,
+            16
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "arm3": [
+          [
+            10,
+            16
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "old": null,
+        "prop": "watch"
+      }
+    },
+    {
+      "id": "cwz_bleisetzer",
+      "entwurf": "Prüft eine Bleiletter im Licht vor der Brust",
+      "pose": {
+        "action": "Prüft eine Bleiletter im Licht vor der Brust",
+        "coat": [
+          65,
+          82,
+          100
+        ],
+        "skin": [
+          206,
+          165,
+          125
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            5,
+            18
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            6,
+            14
+          ]
+        ],
+        "old": {
+          "rect": [
+            2,
+            19,
+            4,
+            22
+          ],
+          "edge": 4,
+          "clear": true
+        },
+        "prop": "type"
+      }
+    },
+    {
+      "id": "cwz_waffenwart",
+      "entwurf": "Prüft eine kurze Klinge mit der Hand",
+      "pose": {
+        "action": "Prüft eine kurze Klinge mit der Hand",
+        "coat": [
+          42,
+          42,
+          49
+        ],
+        "skin": [
+          199,
+          147,
+          103
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            16
+          ],
+          [
+            3,
+            19
+          ],
+          [
+            5,
+            18
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            6,
+            16
+          ]
+        ],
+        "old": {
+          "rect": [
+            2,
+            19,
+            4,
+            21
+          ],
+          "edge": 5
+        },
+        "prop": "blade"
+      }
+    },
+    {
+      "id": "cwz_schneiderin",
+      "entwurf": "Zieht mit beiden Händen einen Nähfaden straff",
+      "pose": {
+        "action": "Zieht mit beiden Händen einen Nähfaden straff",
+        "coat": [
+          78,
+          55,
+          78
+        ],
+        "skin": [
+          196,
+          153,
+          119
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            17
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            10,
+            19
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            17
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "old": {
+          "rect": [
+            12,
+            20,
+            13,
+            22
+          ],
+          "edge": 12,
+          "clear": true
+        },
+        "prop": "needle"
+      }
+    },
+    {
+      "id": "cwz_kesselflicker",
+      "entwurf": "Hebt den Reparaturhammer und führt einen kleinen Klopfer zur Rüstung",
+      "pose": {
+        "action": "Hebt den Reparaturhammer und führt einen kleinen Klopfer zur Rüstung",
+        "coat": [
+          72,
+          89,
+          108
+        ],
+        "skin": [
+          206,
+          166,
+          126
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "old": {
+          "rect": [
+            1,
+            19,
+            4,
+            22
+          ],
+          "edge": 4,
+          "clear": true
+        },
+        "prop": "repair"
+      }
+    },
+    {
+      "id": "cwz_letternfrau",
+      "entwurf": "Hebt ein Amulett an seiner kurzen Kette an",
+      "pose": {
+        "action": "Hebt ein Amulett an seiner kurzen Kette an",
+        "coat": [
+          97,
+          77,
+          64
+        ],
+        "skin": [
+          204,
+          164,
+          125
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            10,
+            18
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "old": {
+          "rect": [
+            11,
+            19,
+            13,
+            22
+          ],
+          "edge": 11,
+          "clear": true
+        },
+        "prop": "amulet"
+      }
+    },
+    {
+      "id": "cwz_pfandmeister",
+      "entwurf": "Prüft eine Pfandmarke zwischen Daumen und Zeigefinger",
+      "pose": {
+        "action": "Prüft eine Pfandmarke zwischen Daumen und Zeigefinger",
+        "coat": [
+          84,
+          70,
+          62
+        ],
+        "skin": [
+          205,
+          161,
+          120
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            11,
+            18
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "old": {
+          "rect": [
+            11,
+            19,
+            14,
+            22
+          ],
+          "edge": 11,
+          "clear": true
+        },
+        "prop": "coin"
+      }
+    },
+    {
+      "id": "cwz_schaetzerin",
+      "entwurf": "Führt die Lupe vor das Auge und senkt sie wieder",
+      "pose": {
+        "action": "Führt die Lupe vor das Auge und senkt sie wieder",
+        "coat": [
+          53,
+          89,
+          94
+        ],
+        "skin": [
+          198,
+          154,
+          112
+        ],
+        "side": "R",
+        "arm2": [
+          [
+            11,
+            17
+          ],
+          [
+            13,
+            19
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "arm3": [
+          [
+            11,
+            17
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "old": {
+          "rect": [
+            11,
+            20,
+            13,
+            22
+          ],
+          "edge": 11,
+          "clear": true
+        },
+        "prop": "lens"
+      }
+    },
+    {
+      "id": "cwz_kassenwart",
+      "entwurf": "Schlägt das Pfandbuch auf und setzt mit der Feder einen Strich",
+      "pose": {
+        "action": "Schlägt das Pfandbuch auf und setzt mit der Feder einen Strich",
+        "coat": [
+          39,
+          52,
+          70
+        ],
+        "skin": [
+          206,
+          166,
+          126
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            19
+          ],
+          [
+            7,
+            19
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            9,
+            17
+          ]
+        ],
+        "old": {
+          "rect": [
+            2,
+            19,
+            4,
+            22
+          ],
+          "edge": 4,
+          "clear": true
+        },
+        "prop": "ledger"
+      }
+    },
+    {
+      "id": "cwz_sammlerin",
+      "entwurf": "Greift in den Sammelsack und betrachtet eine kleine Scherbe",
+      "pose": {
+        "action": "Greift in den Sammelsack und betrachtet eine kleine Scherbe",
+        "coat": [
+          103,
+          75,
+          52
+        ],
+        "skin": [
+          205,
+          164,
+          125
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            10,
+            18
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            8,
+            14
+          ]
+        ],
+        "old": {
+          "rect": [
+            2,
+            19,
+            4,
+            22
+          ],
+          "edge": 4,
+          "clear": true
+        },
+        "prop": "shard"
+      }
+    },
+    {
+      "id": "cwz_aschehaendler",
+      "entwurf": "Prüft ein Stück verkohltes Material mit den Fingerspitzen",
+      "pose": {
+        "action": "Prüft ein Stück verkohltes Material mit den Fingerspitzen",
+        "coat": [
+          76,
+          85,
+          96
+        ],
+        "skin": [
+          205,
+          164,
+          125
+        ],
+        "side": "L",
+        "arm2": [
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            8,
+            21
+          ]
+        ],
+        "arm3": [
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            6,
+            14
+          ]
+        ],
+        "old": {
+          "rect": [
+            2,
+            19,
+            4,
+            22
+          ],
+          "edge": 4,
+          "clear": true
+        },
+        "prop": "charcoal"
+      }
+    }
+  ],
+  "reproduktion_js": "const B=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\",ids=[\"pvl_vb_echo\",\"pvl_vb_kessel\",\"pvl_vb_eisen\",\"pvl_vb_schluessel\",\"pvl_vb_sq_waage\",\"pvl_vb_sq_moor\",\"pvl_vb_sq_uhr\",\"cwz_bleisetzer\",\"cwz_waffenwart\",\"cwz_schneiderin\",\"cwz_kesselflicker\",\"cwz_letternfrau\",\"cwz_pfandmeister\",\"cwz_schaetzerin\",\"cwz_kassenwart\",\"cwz_sammlerin\",\"cwz_aschehaendler\"],lb=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],le=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],db=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],de=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],config=[{\"action\":\"Dirigiert mit zwei Fingern, Hand heben und wieder senken\",\"coat\":[51,55,72],\"skin\":[198,154,114],\"side\":\"R\",\"arm2\":[[10,16],[11,17],[11,14]],\"arm3\":[[10,16],[12,16],[12,12]],\"old\":null,\"prop\":\"conduct\"},{\"action\":\"Rührt mit einem Löffel in der Suppenschale\",\"coat\":[85,57,45],\"skin\":[198,147,111],\"side\":\"R\",\"arm2\":[[11,18],[12,20],[10,20]],\"arm3\":[[11,18],[12,19],[9,19]],\"old\":{\"rect\":[11,21,12,22],\"edge\":13},\"prop\":\"spoon\"},{\"action\":\"Hebt einen kleinen Eisenhammer zur prüfenden Betrachtung\",\"coat\":[57,61,65],\"skin\":[197,154,118],\"side\":\"R\",\"arm2\":[[11,14],[12,17],[10,17]],\"arm3\":[[11,14],[12,15],[11,13]],\"old\":{\"rect\":[11,18,12,19],\"edge\":13},\"prop\":\"hammer\"},{\"action\":\"Hebt einen einzelnen Schlüssel und dreht ihn\",\"coat\":[63,64,78],\"skin\":[192,152,112],\"side\":\"R\",\"arm2\":[[11,15],[12,19],[11,18]],\"arm3\":[[11,15],[13,16],[11,14]],\"old\":{\"rect\":[12,19,13,20],\"edge\":14},\"prop\":\"key\"},{\"action\":\"Nimmt ein Messgewicht von der Waage und setzt es zurück\",\"coat\":[70,75,90],\"skin\":[196,155,114],\"side\":\"L\",\"arm2\":[[4,16],[3,19],[6,19]],\"arm3\":[[4,16],[4,17],[7,16]],\"old\":{\"rect\":[3,21,4,21],\"edge\":2},\"prop\":\"weight\"},{\"action\":\"Richtet einen kleinen Schilfbund vor der Brust\",\"coat\":[81,68,46],\"skin\":[197,155,114],\"side\":\"R\",\"arm2\":[[10,19],[12,22],[10,20]],\"arm3\":[[10,19],[12,18],[11,15]],\"old\":{\"rect\":[11,23,12,24],\"edge\":13},\"prop\":\"reed\"},{\"action\":\"Hebt die Taschenuhr zum Ablesen\",\"coat\":[60,64,70],\"skin\":[198,154,111],\"side\":\"R\",\"arm2\":[[10,16],[12,18],[11,16]],\"arm3\":[[10,16],[12,15],[11,12]],\"old\":null,\"prop\":\"watch\"},{\"action\":\"Prüft eine Bleiletter im Licht vor der Brust\",\"coat\":[65,82,100],\"skin\":[206,165,125],\"side\":\"L\",\"arm2\":[[4,15],[3,18],[5,18]],\"arm3\":[[4,15],[4,16],[6,14]],\"old\":{\"rect\":[2,19,4,22],\"edge\":4,\"clear\":true},\"prop\":\"type\"},{\"action\":\"Prüft eine kurze Klinge mit der Hand\",\"coat\":[42,42,49],\"skin\":[199,147,103],\"side\":\"L\",\"arm2\":[[4,16],[3,19],[5,18]],\"arm3\":[[4,16],[4,17],[6,16]],\"old\":{\"rect\":[2,19,4,21],\"edge\":5},\"prop\":\"blade\"},{\"action\":\"Zieht mit beiden Händen einen Nähfaden straff\",\"coat\":[78,55,78],\"skin\":[196,153,119],\"side\":\"R\",\"arm2\":[[11,17],[12,19],[10,19]],\"arm3\":[[11,17],[12,17],[11,16]],\"old\":{\"rect\":[12,20,13,22],\"edge\":12,\"clear\":true},\"prop\":\"needle\"},{\"action\":\"Hebt den Reparaturhammer und führt einen kleinen Klopfer zur Rüstung\",\"coat\":[72,89,108],\"skin\":[206,166,126],\"side\":\"L\",\"arm2\":[[4,15],[3,18],[6,15]],\"arm3\":[[4,15],[5,18],[8,19]],\"old\":{\"rect\":[1,19,4,22],\"edge\":4,\"clear\":true},\"prop\":\"repair\"},{\"action\":\"Hebt ein Amulett an seiner kurzen Kette an\",\"coat\":[97,77,64],\"skin\":[204,164,125],\"side\":\"R\",\"arm2\":[[11,15],[12,18],[10,18]],\"arm3\":[[11,15],[12,15],[10,14]],\"old\":{\"rect\":[11,19,13,22],\"edge\":11,\"clear\":true},\"prop\":\"amulet\"},{\"action\":\"Prüft eine Pfandmarke zwischen Daumen und Zeigefinger\",\"coat\":[84,70,62],\"skin\":[205,161,120],\"side\":\"R\",\"arm2\":[[11,15],[13,18],[11,18]],\"arm3\":[[11,15],[12,15],[11,12]],\"old\":{\"rect\":[11,19,14,22],\"edge\":11,\"clear\":true},\"prop\":\"coin\"},{\"action\":\"Führt die Lupe vor das Auge und senkt sie wieder\",\"coat\":[53,89,94],\"skin\":[198,154,112],\"side\":\"R\",\"arm2\":[[11,17],[13,19],[11,16]],\"arm3\":[[11,17],[12,15],[10,12]],\"old\":{\"rect\":[11,20,13,22],\"edge\":11,\"clear\":true},\"prop\":\"lens\"},{\"action\":\"Schlägt das Pfandbuch auf und setzt mit der Feder einen Strich\",\"coat\":[39,52,70],\"skin\":[206,166,126],\"side\":\"L\",\"arm2\":[[4,15],[3,19],[7,19]],\"arm3\":[[4,15],[5,17],[9,17]],\"old\":{\"rect\":[2,19,4,22],\"edge\":4,\"clear\":true},\"prop\":\"ledger\"},{\"action\":\"Greift in den Sammelsack und betrachtet eine kleine Scherbe\",\"coat\":[103,75,52],\"skin\":[205,164,125],\"side\":\"L\",\"arm2\":[[4,15],[4,19],[10,18]],\"arm3\":[[4,15],[5,16],[8,14]],\"old\":{\"rect\":[2,19,4,22],\"edge\":4,\"clear\":true},\"prop\":\"shard\"},{\"action\":\"Prüft ein Stück verkohltes Material mit den Fingerspitzen\",\"coat\":[76,85,96],\"skin\":[205,164,125],\"side\":\"L\",\"arm2\":[[4,15],[4,19],[8,21]],\"arm3\":[[4,15],[4,16],[6,14]],\"old\":{\"rect\":[2,19,4,22],\"edge\":4,\"clear\":true},\"prop\":\"charcoal\"}],T=[0,0,0,0];\nconst same=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3],key=v=>v.join(\",\");\nfunction dec(s){s=s.replace(/[^A-Za-z0-9+/]/g,\"\");let a=[],v=0,n=0;for(const c of s){v=(v<<6)|B.indexOf(c);n+=6;if(n>=8){n-=8;a.push((v>>n)&255)}}return a}\nfunction enc(a){let s=\"\";for(let i=0;i<a.length;i+=3){let v=(a[i]<<16)|((a[i+1]||0)<<8)|(a[i+2]||0);s+=B[v>>18]+B[(v>>12)&63]+(i+1<a.length?B[(v>>6)&63]:\"=\")+(i+2<a.length?B[v&63]:\"=\")}return s}\nfunction inflate(a){let p=16,out=[];function bits(n){let v=0;for(let i=0;i<n;i++,p++)v|=((a[p>>3]>>(p&7))&1)<<i;return v}function tree(l){let cnt=Array(16).fill(0),next=Array(16).fill(0),maps=Array.from({length:16},()=>new Map());for(const x of l)if(x)cnt[x]++;for(let n=1;n<16;n++)next[n]=(next[n-1]+cnt[n-1])<<1;for(let i=0;i<l.length;i++)if(l[i])maps[l[i]].set(next[l[i]]++,i);return maps}function sym(t){let v=0;for(let n=1;n<16;n++){v=v*2+bits(1);if(t[n].has(v))return t[n].get(v)}throw Error(\"bad huffman\")}let last=0;while(!last){last=bits(1);let k=bits(2),lt,dt;if(k===0){p=(p+7)&~7;let n=bits(16);bits(16);for(let i=0;i<n;i++)out.push(bits(8));continue}if(k===1){lt=tree(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8));dt=tree(Array(32).fill(5))}else if(k===2){let nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,order=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],cl=Array(19).fill(0);for(let i=0;i<nc;i++)cl[order[i]]=bits(3);let ct=tree(cl),l=[];while(l.length<nl+nd){let s=sym(ct);if(s<16)l.push(s);else{let n=s===16?bits(2)+3:s===17?bits(3)+3:bits(7)+11,v=s===16?l[l.length-1]:0;while(n--)l.push(v)}}lt=tree(l.slice(0,nl));dt=tree(l.slice(nl))}else throw Error(\"block\");while(true){let s=sym(lt);if(s<256)out.push(s);else if(s===256)break;else{let n=lb[s-257]+bits(le[s-257]),d=sym(dt),dist=db[d]+bits(de[d]);while(n--)out.push(out[out.length-dist])}}}return out}\nfunction readPng(s){let a=dec(s),u=i=>((a[i]*16777216)+(a[i+1]<<16)+(a[i+2]<<8)+a[i+3])>>>0,w=u(16),h=u(20),depth=a[24],type=a[25],bpp=type===6?4:type===2?3:0;if(depth!==8||!bpp||a[28])throw Error(\"format \"+[w,h,depth,type,a[28]]);let z=[];for(let p=8;p<a.length;){let n=u(p),t=String.fromCharCode(...a.slice(p+4,p+8));if(t===\"IDAT\")z=z.concat(a.slice(p+8,p+8+n));p+=n+12}let raw=inflate(z),stride=w*bpp,r=new Uint8Array(h*stride),p=0;function pa(a,b,c){let q=a+b-c,aa=Math.abs(q-a),bb=Math.abs(q-b),cc=Math.abs(q-c);return aa<=bb&&aa<=cc?a:bb<=cc?b:c}for(let y=0;y<h;y++){let f=raw[p++];for(let x=0;x<stride;x++){let i=y*stride+x,a=x>=bpp?r[i-bpp]:0,b=y?r[i-stride]:0,c=y&&x>=bpp?r[i-stride-bpp]:0;r[i]=(raw[p++]+(f===1?a:f===2?b:f===3?Math.floor((a+b)/2):f===4?pa(a,b,c):0))&255}}if(raw.length!==p)throw Error(\"length\");let px=[];for(let i=0;i<r.length;i+=bpp)px.push([r[i],r[i+1],r[i+2],bpp===4?r[i+3]:255]);return {w,h,px}}\nfunction deflate(raw){let out=[120,1],byte=0,nb=0;function put(v,n){for(let i=0;i<n;i++){byte|=((v>>i)&1)<<nb;if(++nb===8){out.push(byte);byte=nb=0}}}function rev(v,n){let r=0;while(n--){r=(r<<1)|(v&1);v>>>=1}return r}function sym(s){let n,v;if(s<144){n=8;v=48+s}else if(s<256){n=9;v=400+s-144}else if(s<280){n=7;v=s-256}else{n=8;v=192+s-280}put(rev(v,n),n)}put(1,1);put(1,2);let map=new Map(),prev=new Int32Array(raw.length);prev.fill(-1);function hash(i){return ((raw[i]<<24)|(raw[i+1]<<16)|(raw[i+2]<<8)|raw[i+3])|0}function add(i){if(i+3>=raw.length)return;let k=hash(i),v=map.get(k);prev[i]=v===undefined?-1:v;map.set(k,i)}for(let i=0;i<raw.length;){let best=0,dist=0;if(i+3<raw.length){let p=map.get(hash(i)),tries=0;while(p!==undefined&&p>=0&&i-p<=32768&&tries++<12){let n=0,lim=Math.min(258,raw.length-i);while(n<lim&&raw[i+n]===raw[p+n])n++;if(n>best){best=n;dist=i-p;if(n===lim)break}p=prev[p]}}if(best>=4){let li=lb.length-1;while(lb[li]>best)li--;sym(257+li);put(best-lb[li],le[li]);let di=db.length-1;while(db[di]>dist)di--;put(rev(di,5),5);put(dist-db[di],de[di]);for(let k=0;k<best;k++)add(i+k);i+=best}else{sym(raw[i]);add(i);i++}}sym(256);if(nb)out.push(byte);let s1=1,s2=0;for(const v of raw){s1=(s1+v)%65521;s2=(s2+s1)%65521}out.push(s2>>8,s2&255,s1>>8,s1&255);return out}\nfunction png(w,h,px){let be=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255],chunk=(t,d)=>{let b=[...t].map(c=>c.charCodeAt(0)).concat(d),c=0xffffffff;for(let v of b){c^=v;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return be(d.length).concat(b,be((c^0xffffffff)>>>0))};let raw=new Uint8Array(h*(w*4+1)),i=0;for(let y=0;y<h;y++){raw[i++]=0;for(let x=0;x<w;x++){let v=px[y*w+x];raw.set(v,i);i+=4}}return enc([137,80,78,71,13,10,26,10].concat(chunk(\"IHDR\",be(w).concat(be(h),[8,6,0,0,0])),chunk(\"IDAT\",deflate(raw)),chunk(\"IEND\",[])))}\nfunction build(orig,c){\n let pal=[...new Map(orig.filter(v=>v[3]===255).map(v=>[key(v),v])).values()];\n let near=(t,ps=pal)=>ps.reduce((a,b)=>{let d=v=>(v[0]-t[0])**2+(v[1]-t[1])**2+(v[2]-t[2])**2;return d(b)<d(a)?b:a},ps[0]);\n let o=near([26,28,44]),m=near(c.coat),d=near(c.coat.map(v=>v*.68)),h=near(c.coat.map(v=>v+26)),s=near(c.skin),l=near(c.skin.map(v=>v+26)),k=near(c.skin.map(v=>v*.77));\n let iron=[near([49,53,60]),near([110,116,122]),near([174,181,177])],brass=[near([76,59,36]),near([147,115,66]),near([202,169,112])],wood=[near([58,40,30]),near([109,76,45]),near([164,123,76])],paper=[near([70,59,45]),near([151,137,109]),near([218,201,164])],coal=[near([29,31,36]),near([55,52,48]),near([104,99,91])];\n function draw(frame,stage){\n   let a=frame.slice(),p=(x,y,v)=>{if(x>=1&&x<=14&&y>=1&&y<=26)a[y*16+x]=v},at=(x,y)=>a[y*16+x];\n   function line(x0,y0,x1,y1,v){let pts=[],dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,e=dx+dy;while(true){pts.push([x0,y0]);if(v)p(x0,y0,v);if(x0===x1&&y0===y1)break;let e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}return pts}\n   function pat(x,y,rows,colors){for(let yy=0;yy<rows.length;yy++)for(let xx=0;xx<rows[yy].length;xx++){let q=rows[yy][xx];if(q!==\".\")p(x+xx,y+yy,colors[q])}}\n   function eraseOld(){if(!c.old)return;let {rect,edge,clear}=c.old,[x0,y0,x1,y1]=rect;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(clear){p(x,y,x===edge?o:T)}else if(at(x,y)[3]){p(x,y,x===edge?o:(c.side===\"L\"?x<edge:x>edge)?(x===x0||x===x1?d:m):m)}}}\n   function arm(points){let pts=[];for(let i=1;i<points.length;i++)pts.push(...line(...points[i-1],...points[i]));const distinct=[...new Map(pts.map(q=>[q.join(\",\"),q])).values()];\n     for(const [x,y] of distinct){p(x,y,o);p(x-1,y,o);p(x+1,y,o);p(x,y-1,o);p(x,y+1,o)}\n     for(const [x,y] of distinct)p(x,y,m);\n     for(const [x,y] of distinct){if((x+y)%3!==0&&distinct.some(q=>q[0]===x&&q[1]===y+1))p(x-1,y,h);else if(distinct.some(q=>q[0]===x+1&&q[1]===y))p(x,y+1,d)}\n   }\n   function hand(x,y){p(x,y-1,k);p(x-1,y,k);p(x,y,s);p(x+1,y,k);p(x,y+1,k);p(x-1,y,l)}\n   function hammer(x,y,up){let hx=up?x-1:x+3,hy=up?y-4:y+1;line(x,y,hx,hy,wood[0]);line(x,y-1,hx,hy,wood[1]);pat(hx-2,hy-1,[\".OOO.\",\"OHHMO\",\".OOO.\"],{O:iron[0],M:iron[1],H:iron[2]})}\n   eraseOld();let pts=stage===2?c.arm2:c.arm3, [x,y]=pts[2];arm(pts);\n   switch(c.prop){\n    case \"conduct\":\n      hand(x,y); if(stage===2){p(x,y-2,k);p(x,y-1,l)}else{p(x,y-2,s);p(x,y-3,k);p(x+1,y-2,l);p(x+1,y-1,k)}break;\n    case \"spoon\":{let tx=stage===2?9:6,ty=24;line(x,y,tx,ty,wood[0]);line(x-1,y,tx,ty-1,wood[1]);p(tx,ty,wood[2]);p(tx+1,ty,wood[0]);hand(x,y);break}\n    case \"hammer\":hammer(x,y,stage===3);hand(x,y);break;\n    case \"key\":{let xx=stage===2?x-2:x-3,yy=y+1;pat(xx-1,yy-2,[\".oo.\",\"omHo\",\".oo.\",\"..m.\",\"..mH\",\"..m.\"],{o:brass[0],m:brass[1],H:brass[2]});hand(x,y);break}\n    case \"weight\":pat(x-2,y-2,[\".p.\",\"pHp\",\"pMp\",\"ppp\"],{p:iron[0],H:iron[2],M:iron[1]});hand(x,y);break;\n    case \"reed\":{let xx=x-2,yy=y-(stage===3?5:3);line(x,y,xx,yy,wood[1]);line(x,y,xx+2,yy-1,wood[2]);line(x,y,xx-1,yy+1,wood[0]);p(xx,yy-1,wood[0]);p(xx+2,yy-2,wood[0]);hand(x,y);break}\n    case \"watch\":{let xx=x-3,yy=y+1;pat(xx,yy-2,[\".pp.\",\"pHLp\",\"pLMp\",\".pp.\"],{p:brass[0],H:paper[2],L:brass[2],M:brass[1]});p(x-1,y,brass[1]);hand(x,y);break}\n    case \"type\":pat(x+1,y-2,[\".oo\",\"oHm\",\"omm\",\".oo\"],{o:iron[0],H:iron[2],m:iron[1]});hand(x,y);break;\n    case \"blade\":{let xx=stage===2?x+1:x+2,yy=y-2;pat(xx,yy,[\"...o\",\"..oH\",\".oHm\",\"oHmo\",\"mo..\"],{o:iron[0],H:iron[2],m:iron[1]});p(x+1,y,wood[1]);hand(x,y);break}\n    case \"needle\":{let xx=stage===2?6:5,yy=stage===2?20:19;line(xx,yy,x-1,y+1,paper[1]);line(x-2,y-1,x+1,y-3,iron[2]);hand(x,y);p(xx,yy,k);p(xx+1,yy,s);break}\n    case \"repair\":hammer(x,y,stage===2);hand(x,y);break;\n    case \"amulet\":{let xx=x-2,yy=y+3;line(x,y,xx,yy,brass[1]);pat(xx-1,yy-1,[\".o.\",\"oHo\",\"oMo\",\".o.\"],{o:brass[0],H:brass[2],M:brass[1]});hand(x,y);break}\n    case \"coin\":{pat(x-3,y-2,[\".oo.\",\"oHmo\",\".oo.\"],{o:brass[0],H:brass[2],m:brass[1]});hand(x,y);break}\n    case \"lens\":{let xx=x-2,yy=y-3;pat(xx-1,yy-1,[\".oo.\",\"o..H\",\"o..m\",\".mm.\"],{o:iron[0],H:iron[2],m:iron[1]});line(xx+1,yy+2,x,y,iron[0]);p(xx+1,yy+2,iron[1]);hand(x,y);break}\n    case \"ledger\":{pat(9,15,[\".o..o.\",\"oHLHLo\",\"oMLLMo\",\".oooo.\"],{o:paper[0],H:paper[2],L:paper[1],M:paper[1]});line(x,y,x+2,y-2,iron[2]);hand(x,y);break}\n    case \"shard\":if(stage===3)pat(x-1,y-3,[\".o.\",\"oH.\",\"oMo\",\".o.\"],{o:iron[0],H:iron[2],M:iron[1]});hand(x,y);break;\n    case \"charcoal\":if(stage===3)pat(x+1,y-3,[\".o.\",\"oHo\",\"oMo\"],{o:coal[0],H:coal[2],M:coal[1]});hand(x,y);break;\n   }\n   return a\n }\n let f2=draw(orig,2),f3=draw(orig,3),f4=orig.slice();\n let candidates=[];for(let y=15;y<=23;y++)for(let x=1;x<15;x++){let v=orig[y*16+x];if(v[3]===255&&(c.side===\"L\"?x<=7:x>=8)){let dd=(v[0]-c.skin[0])**2+(v[1]-c.skin[1])**2+(v[2]-c.skin[2])**2;candidates.push({i:y*16+x,dd})}}\n candidates.sort((a,b)=>a.dd-b.dd);for(let i=0;i<Math.min(3,candidates.length);i++){let j=candidates[i].i;f4[j]=same(f4[j],s)?k:s}\n return [orig,f2,f3,f4]\n}\nfunction buildFromSource(id,src64){let i=ids.indexOf(id),src=readPng(src64);if(src.w!==64||src.h!==128)throw Error(\"source size \"+id);let orig=Array.from({length:512},(_,j)=>src.px[(j>>4)*64+j%16]);let frames=build(orig,config[i]);let px=[];for(let y=0;y<32;y++)for(let f of frames)px.push(...f.slice(y*16,y*16+16));let data=png(64,32,px),decoded=readPng(data);if(decoded.w!==64||decoded.h!==32||decoded.px.some((v,j)=>!same(v,px[j])))throw Error(\"roundtrip \"+id);let diff=frames.map(f=>f.reduce((n,v,j)=>n+(!same(v,orig[j])?1:0),0));let feet=frames.every(f=>f.slice(27*16).every((v,j)=>same(v,orig[j+27*16])));let alphas=[...new Set(px.map(v=>v[3]))],colors=new Set(px.filter(v=>v[3]).map(key)).size,sourceColors=new Set(orig.filter(v=>v[3]).map(key)).size,sourceSet=new Set(src.px.filter(v=>v[3]).map(key)),newColors=[...new Set(px.filter(v=>v[3]).map(key))].filter(v=>!sourceSet.has(v)).length;let borders=frames.map(f=>f.some((v,j)=>v[3]&&(j%16===0||j%16===15||j<16||j>=496)));let bottoms=frames.map(f=>Math.max(...f.map((v,j)=>v[3]?j>>4:-1)));let passed=diff[0]===0&&diff[1]>0&&diff[2]>0&&diff[3]<=8&&feet&&alphas.every(a=>a===0||a===255)&&newColors<=3&&bottoms.every(v=>v===30);if(!passed)throw Error(\"failed \"+id);return {id,frames,px,data,stats:{id,colors,sourceColors,newColors,diff,feet,alphas,borders,bottoms,passed,action:config[i].action}}}\nfunction sheet(results,scale,cols){let cellw=16*5*scale+12,cellh=32*scale+8,w=cols*cellw,h=Math.ceil(results.length/cols)*cellh;let bg=[42,42,51,255],px=Array(w*h).fill(bg);\n for(let i=0;i<results.length;i++){let {frames}=results[i],ox=(i%cols)*cellw,oy=Math.floor(i/cols)*cellh+4;for(let j=0;j<5;j++){let f=frames[j===0?0:j-1],x0=ox+(j===0?0:8+j*16*scale);for(let y=0;y<32;y++)for(let x=0;x<16;x++){let v=f[y*16+x];if(!v[3])continue;for(let yy=0;yy<scale;yy++)for(let xx=0;xx<scale;xx++)px[(oy+y*scale+yy)*w+x0+x*scale+xx]=v}}}\n return {w,h,data:png(w,h,px)}\n}\nreturn {ids,config,readPng,buildFromSource,sheet};"
+}

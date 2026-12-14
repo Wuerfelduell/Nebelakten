@@ -1,0 +1,12 @@
+Prüfung KM gegen origin/main
+
+public/sprites/battle/bg_ds_arbeiterbogen_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_ds_bruchstufen_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_ds_endbahnhof_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_ds_klopfbruch_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_ds_letzter_bahnsteig_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_ds_schlucht_nacht.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_ka_bremserhaeuschen_nacht.png  [neu]  480x270, 31 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

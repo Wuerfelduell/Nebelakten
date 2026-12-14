@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
-import { DAY_SECONDS } from '../src/core/Clock.js';
+import { TAKT_SECONDS } from '../src/core/Clock.js';
 import { isBeyonderFoe } from '../src/core/Seq5.js';
 import { KGJ_GRUPPEN, KGJ_AB_BEYONDERN, REST_CHANCE_JAEGER, kgjZonen } from '../src/data/kopfgeldjaeger.js';
 import { restId } from '../src/data/beyonderRest.js';
@@ -43,11 +43,11 @@ test('ohne Kopfgeld kein Jäger; mit Kopfgeld genau einer je Stadt und Tag; nach
   const beyonder = Object.entries(content.encounters).filter(([id, e]) => !e.kopfgeldjaeger && isBeyonderFoe(id, e)).map(([id]) => id);
   beyonder.slice(0, KGJ_AB_BEYONDERN).forEach((id) => s.flags.add(`won_${id}`));
   assert.ok(s.kgjKopfgeld());
-  s.playTime = 3 * DAY_SECONDS + 10;
+  s.playTime = 3 * TAKT_SECONDS + 10;
   assert.equal(zaehle(), 1);
   const h = s.kgjHeute(gruppe);
   s.kgjSieg(h.id);
   assert.equal(zaehle(), 0);
-  s.playTime += DAY_SECONDS;
+  s.playTime += TAKT_SECONDS;
   assert.equal(zaehle(), 1);
 });

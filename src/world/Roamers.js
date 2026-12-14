@@ -84,7 +84,7 @@ export class Roamers {
       r.light = s.lighting.add({ follow: r.sprite, offsetY: -r.sprite.displayHeight * 0.5, radius: r.boss ? 56 : r.elite ? 34 : 26, intensity: r.boss ? 0.6 : 0.42,
         color, glowAlpha: r.elite || r.boss ? 0.4 : 0.25, flicker: 0.25, active: () => r.alive });
       if (r.elite || r.boss) {
-        r.label = s.add.text(x, y - 34, r.boss ? `☠ ${enc.name}` : enc.mittelboss ? `★★ ${enc.name}` : `★ ${enc.name}`, {
+        r.label = s.add.text(x, y - 34, r.boss ? enc.name : enc.mittelboss ? `★★ ${enc.name}` : `★ ${enc.name}`, {
           fontFamily: 'monospace', fontSize: '8px', color: r.boss ? '#ff7060' : '#ffb080', stroke: '#1a1c2c', strokeThickness: 2,
         }).setOrigin(0.5, 1).setDepth(DEPTH.dark + 3).setAlpha(0.9);
       }

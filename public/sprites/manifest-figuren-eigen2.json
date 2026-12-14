@@ -23,7 +23,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "00ce412c1f8558e0e598affe89b3d107d88703c5aff0d5df4d64a09cdf0dbe45"
+   "sha256": "43f16a98bf732aacf2c95498c5c0733b549f74c30bb0390fe22e893ab2f72435"
   },
   {
    "id": "fig_cwz_tuersteherin",
@@ -43,7 +43,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "abcf3a1b7d8e95e96c3f51954d28f548508e4716f723097aa41d627a00d27a35"
+   "sha256": "20b701fc5e97ea18ebddf25ec3ed4986ea1b01d40b7f824976ddf23cf88ece1b"
   },
   {
    "id": "fig_cwz_waffenwart",
@@ -63,7 +63,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "414dd14b3d4ec90a56e94890fbc3028648ad1d71dabb5106e11a84629dc183fa"
+   "sha256": "f1fe2962e0ffe768b93faf34a5309858e872f00132c1b1c9c0fcfdd13f5c32f1"
   },
   {
    "id": "fig_cwz_letternfrau",
@@ -83,7 +83,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "843b87ea55980ac277c90661b3e00aed2e03fdc901b10355c0ecc3899befdc15"
+   "sha256": "847903348059f300309602f6d80f48c5e226ae1b2486bf3adca2fec0c8d17819"
   },
   {
    "id": "fig_ds_waffenhaendlerin",
@@ -103,7 +103,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "7ae33cb89825dcf258729cd9c8848b60a8e8366893b724eb077c6604faa06908"
+   "sha256": "020a19c8d1507bca31898d082f22adaf45d54d0fb91a8f452142a61f9635c0af"
   },
   {
    "id": "fig_ds_kleiderhaendlerin",
@@ -123,7 +123,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "3a60b86f8a0bf369701deddbfa1769cc299c6292720d630cefa787ade168f179"
+   "sha256": "1f19b30431f97ad8611cd6e11ab8d76cb6255e11ee4613a6812e2acc2b07efe6"
   },
   {
    "id": "fig_ds_kraeuterfrau",
@@ -143,7 +143,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "92d062069bebcbfb0c15af9725a898c5b0c7440094f4f8a605f91d394121fe67"
+   "sha256": "0f3012c6a6a06ffe083cddb2e22623342b75f34501ae30a82834ea2b84c485d7"
   },
   {
    "id": "fig_dsa_apothekerin",
@@ -163,7 +163,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "3b078b05e237cde5db6b3ee2c6461573e9da8da434c4f68667fc3d5fd47f05cf"
+   "sha256": "0fdf731cd4cbc78a600fb80079a7ddff66e35218297199024d7072e3fc7a3fad"
   },
   {
    "id": "fig_dsg_naeherin",
@@ -183,7 +183,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "80b0e711f9690832417e547350c69da037b195eb3b338e270428f8c03d0476ae"
+   "sha256": "a928007ac462c37f2b20b2069bbe953a6ce937692167161f65cfbef8ffe37bef"
   },
   {
    "id": "fig_dsg_heizer",
@@ -203,7 +203,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "6d9823715d8bdb915fbba18ce539945cd85dcc0c2e2eb8032bce0efac6896069"
+   "sha256": "3864c72446b67c7a24c3ce18fca7a5f1208a7b000b683aa9517205d85cdf6010"
   }
  ]
 }

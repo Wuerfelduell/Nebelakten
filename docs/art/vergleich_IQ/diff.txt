@@ -1,0 +1,6 @@
+Basis: 64a5fdc3260dcfdb709086f8ad6eb4584c2228ca
+Nenner: Pixel mit Alpha > 0 in ALT oder NEU. Zähler: davon in RGBA verschieden.
+
+public/sprites/battle/enemy_nachhall.png  27384/27386  99.99 %
+public/sprites/battle/enemy_nachhall__nachhall_elite.png  29975/30419  98.54 %
+public/sprites/ui/bestiary/F_nachhall.png  12287/12288  99.99 %

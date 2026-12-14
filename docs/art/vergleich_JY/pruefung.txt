@@ -1,0 +1,27 @@
+JY – lokale Pillow-Prüfung (Ersatz, nicht tools/codex/pruefen.py)
+Alle Laufblätter 64x128; erster Down-Frame (0,0,16,32).
+Alle 20: RGBA 64x32, Alpha 0/255, Frame 1 gleich, Zeilen 27–31 unverändert, Fußlinie y=30, 0 neue Farben.
+Alle 16 Originalframes wurden zusätzlich mit den GitHub-Quelldateien abgeglichen.
+Hinweis: 15 Originalpaletten enthalten >32 Farben; 6 Streifen übernehmen vorhandene Randpixel. Keine zusätzlichen Randpixel. Pixelgleichheit und Originalpalette haben Vorrang.
+Repo-Abnahme und npm test nicht lokal ausführbar (kein vollständiger Checkout wegen fehlendem Netzwerkzugang).
+
+vmn_tam_verrin: 46 Farben, Delta F1–F4=[0, 30, 46, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_zollschreiber: 18 Farben, Delta F1–F4=[0, 83, 77, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_kantinenwirt: 41 Farben, Delta F1–F4=[0, 70, 74, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_faehrmann: 41 Farben, Delta F1–F4=[0, 77, 67, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_zollknecht: 47 Farben, Delta F1–F4=[0, 29, 30, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_mechaniker: 21 Farben, Delta F1–F4=[0, 46, 55, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_zeuge_kettlegate: 37 Farben, Delta F1–F4=[0, 59, 68, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vme_zoellnerin: 62 Farben, Delta F1–F4=[0, 89, 87, 1], Rand=[True, False, False, True], lokale Kernprüfung OK
+vme_schauermann: 55 Farben, Delta F1–F4=[0, 92, 92, 1], Rand=[True, True, True, True], lokale Kernprüfung OK
+nba_zollbuch_geber: 62 Farben, Delta F1–F4=[0, 94, 91, 1], Rand=[True, False, False, True], lokale Kernprüfung OK
+nba_ladung_geber: 55 Farben, Delta F1–F4=[0, 84, 87, 1], Rand=[True, True, True, True], lokale Kernprüfung OK
+vmn_fischerin: 46 Farben, Delta F1–F4=[0, 84, 78, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_taucherin: 15 Farben, Delta F1–F4=[0, 61, 89, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_kurgast: 22 Farben, Delta F1–F4=[0, 78, 72, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vme_fischer: 54 Farben, Delta F1–F4=[0, 53, 91, 1], Rand=[True, True, True, True], lokale Kernprüfung OK
+vme_netzflickerin: 39 Farben, Delta F1–F4=[0, 73, 75, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+nba_netz_geber: 39 Farben, Delta F1–F4=[0, 74, 79, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+nba_lampenoel_geber: 54 Farben, Delta F1–F4=[0, 50, 100, 1], Rand=[True, True, True, True], lokale Kernprüfung OK
+vmn_mutter: 44 Farben, Delta F1–F4=[0, 75, 68, 1], Rand=[False, False, False, False], lokale Kernprüfung OK
+vmn_nell_quarrie: 12 Farben, Delta F1–F4=[0, 31, 36, 1], Rand=[False, False, False, False], lokale Kernprüfung OK

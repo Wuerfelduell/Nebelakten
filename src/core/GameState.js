@@ -84,6 +84,8 @@ export const VISION_HABIT_STEP = 0.1;
 export const VISION_HABIT_MIN = 0.5;
 export const VISION_REGEN_PER_SEC = 6;
 export const LIKELY_SOURCES = 2;
+/** Zwischenspeicher: Hinweise je Information, je Inhaltsobjekt (siehe factClueTotal). */
+const FAKT_HINWEISE = new WeakMap();
 /** Anteil, zu dem Ansehens-Gewinne zählen (Verluste zählen voll). So kommt Rang 4 etwa ab Fall 6/7, nicht schon nach Fall 3. */
 export const HONOR_GAIN = 0.25;
 export const SAVE_VERSION = 4;
@@ -221,6 +223,41 @@ export class GameState {
     return n >= LIKELY_SOURCES ? 'likely' : 'suspected';
   }
 
+  /** Anzahl aller Hinweise im Spiel, die factId belegen (Codex-Gesamtprüfung 12.12., zwischengespeichert je Inhalt). */
+  factClueTotal(factId) {
+    const clues = this.content.clues ?? {};
+    let m = FAKT_HINWEISE.get(clues);
+    if (!m || m.size0 !== Object.keys(clues).length) {
+      m = new Map();
+      for (const c of Object.values(clues)) if (c?.fact) m.set(c.fact, (m.get(c.fact) ?? 0) + 1);
+      m.size0 = Object.keys(clues).length;
+      FAKT_HINWEISE.set(clues, m);
+    }
+    return m.get(factId) ?? 0;
+  }
+
+  /** Gibt es zu factId noch einen Hinweis, den du nicht hast (also überhaupt eine weitere Quelle)? */
+  hasOpenSource(factId) {
+    return this.factClueTotal(factId) > this.factSources(factId).length;
+  }
+
+  /**
+   * Kann factId noch „sehr wahrscheinlich“ werden? Nein, wenn sie widerlegt ist oder das Spiel weniger als zwei Quellen
+   * dafür hat. Viele Informationen haben bewusst nur eine Quelle: Dann darf kein Tipp nach einer zweiten suchen lassen.
+   */
+  factCanBeLikely(factId) {
+    const st = this.factStatus(factId);
+    if (st === 'likely') return true;
+    if (st === 'refuted') return false;
+    return this.factClueTotal(factId) >= LIKELY_SOURCES;
+  }
+
+  /** Kann die Schlussfolgerung überhaupt gesichert werden (mindestens ein Paar, dessen beide Informationen es können)? */
+  canBecomeCertain(deductionId) {
+    const d = this.deduction(deductionId);
+    return !!d && d.pairs.some((pair) => pair.every((f) => this.factCanBeLikely(f)));
+  }
+
   knownFacts(caseId) {
     const seen = new Set(this.clues.map((c) => this.clue(c).fact));
     return Object.keys(this.content.facts).filter((f) => seen.has(f) && (!caseId || this.fact(f).case === caseId || this.crossListed(f, caseId)));
@@ -245,6 +282,34 @@ export class GameState {
   isCertain(deductionId) {
     if (!this.hasConclusion(deductionId)) return false;
     return this.deduction(deductionId).pairs.some(([a, b]) => this.factStatus(a) === 'likely' && this.factStatus(b) === 'likely');
+  }
+
+  /** Alle geschriebenen Hinweise einer Information sind gefunden: mehr Quellen gibt es im Spiel nicht. */
+  factExhausted(factId) {
+    return Object.entries(this.content.clues).every(([id, c]) => c.fact !== factId || this.hasClue(id));
+  }
+
+  /**
+   * Bewusst offene Schlussfolgerung (deduction.offen): gezogen, nicht gesichert, und für ein nicht widerlegtes Paar
+   * sind alle geschriebenen Hinweise gefunden. Notizbuch: „Offen · alle bekannten Spuren geprüft“. Tipps schicken
+   * dann nicht mehr nach einer zweiten Quelle, die es nicht gibt.
+   */
+  isOpenEnded(deductionId) {
+    const d = this.deduction(deductionId);
+    if (!d?.offen || !this.hasConclusion(deductionId) || this.isCertain(deductionId)) return false;
+    return d.pairs.some((p) => p.every((f) => this.factStatus(f) !== 'refuted' && this.factExhausted(f)));
+  }
+
+  /** Gezogen, aber jedes Paar enthält inzwischen eine widerlegte Information (falsche Fährte). */
+  isRefutedConclusion(deductionId) {
+    const d = this.deduction(deductionId);
+    if (!d || !this.hasConclusion(deductionId)) return false;
+    return d.pairs.every((p) => p.some((f) => this.factStatus(f) === 'refuted'));
+  }
+
+  /** Nichts mehr zu tun: gesichert oder bewusst offen mit allen Spuren. */
+  isSettled(deductionId) {
+    return this.isCertain(deductionId) || this.isOpenEnded(deductionId);
   }
 
   /** Fügt einen Hinweis hinzu. Gibt true zurück, wenn er neu war. */

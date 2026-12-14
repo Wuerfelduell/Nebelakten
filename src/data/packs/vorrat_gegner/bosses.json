@@ -53,7 +53,6 @@
         "vg_cw_boss_bleisammler_phase1_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -111,7 +110,6 @@
         "vg_cw_boss_blinder_zusteller_phase1_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -170,7 +168,6 @@
         "vg_cw_boss_nullfundament_phase2_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -228,7 +225,6 @@
         "vg_bh_boss_glasgaertner_phase1_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -286,7 +282,6 @@
         "vg_bh_boss_waescherei_phase1_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -345,7 +340,6 @@
         "vg_bh_boss_mutterwurzel_phase2_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 4,
     "halbgott_skaliert": true
   },
@@ -403,7 +397,6 @@
         "vg_all_boss_landvermesser_phase1_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 5,
     "halbgott_skaliert": true
   },
@@ -461,7 +454,6 @@
         "vg_all_boss_schlafkutsche_phase1_done"
       ]
     },
-    "max_round_dmg": 0.2,
     "tier_seq": 5,
     "halbgott_skaliert": true
   }

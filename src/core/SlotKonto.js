@@ -60,3 +60,69 @@ export function createSlotKonto(storage) {
     },
   };
 }
+
+/**
+ * Codex-Gesamtprüfung 12.12.: Erstabgleich je Platz. Ein Gerät, auf dem noch nie ein Konto abgeglichen hat, merkt sich
+ * beim ersten Abgleich, welche Plätze schon eine lokale Welt ohne Konto hatten. Für diese Plätze gilt die
+ * Erstverknüpfung (Cloud-Welt geht vor, CloudSync.runSync) so lange, bis der Platz einmal erfolgreich abgeglichen ist
+ * (dann hat er einen Besitzer). Vorher wurde das Gerät schon nach dem ersten Versuch als verknüpft markiert: brach der
+ * Download ab, lud der nächste Versuch die frische lokale Welt über die Cloud-Welt.
+ */
+export const ERST_KEY = 'nebelakten_erstabgleich';
+/** Gelöschte Plätze, deren Cloud-Stand noch gelöscht werden muss: { "<konto>": { "1": <Zeitpunkt ms> } }. */
+export const LOESCHEN_KEY = 'nebelakten_cloud_loeschen';
+
+const readJson = (storage, key) => {
+  try {
+    const o = JSON.parse(storage.getItem(key) ?? 'null');
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+  } catch { return null; }
+};
+const writeJson = (storage, key, o) => { try { storage.setItem(key, JSON.stringify(o)); return true; } catch { return false; } };
+
+export function createErstabgleich(storage) {
+  return {
+    /** Plätze, deren Erstverknüpfung für account noch offen ist. */
+    offen(account) {
+      const o = readJson(storage, ERST_KEY);
+      if (!o || o.konto !== account || !Array.isArray(o.slots)) return [];
+      return o.slots.filter((n) => Number.isInteger(n));
+    },
+    /** Beim ersten Abgleich des Geräts: diese Plätze (lokale Welt, noch kein Besitzer) sind offen. */
+    merke(account, slots) {
+      if (!account || !ID.test(account)) return false;
+      return writeJson(storage, ERST_KEY, { konto: account, slots: slots.filter((n) => Number.isInteger(n)) });
+    },
+  };
+}
+
+/**
+ * Ausstehende Cloud-Löschungen. Ein Platz wird lokal sofort gelöscht; klappt das Löschen in der Cloud nicht (offline),
+ * bleibt es hier vermerkt und der nächste Abgleich holt es nach, statt die gelöschte Welt wieder herunterzuladen.
+ * `bis` = Zeitpunkt des Löschens: ein Cloud-Stand, der danach geschrieben wurde (anderes Gerät), bleibt stehen.
+ */
+export function createCloudLoeschen(storage) {
+  const read = () => readJson(storage, LOESCHEN_KEY) ?? {};
+  return {
+    merke(account, n, bis) {
+      if (!account || !ID.test(account) || !Number.isFinite(bis)) return false;
+      const o = read();
+      o[account] = { ...(o[account] && typeof o[account] === 'object' ? o[account] : {}), [n]: bis };
+      return writeJson(storage, LOESCHEN_KEY, o);
+    },
+    /** [[platz, bis], …] für account. */
+    offen(account) {
+      const e = read()[account];
+      if (!e || typeof e !== 'object') return [];
+      return Object.entries(e).filter(([k, v]) => /^\d{1,2}$/.test(k) && Number.isFinite(v)).map(([k, v]) => [Number(k), v]);
+    },
+    /** Erledigt (nur, wenn kein neuerer Vermerk für den Platz dazugekommen ist). */
+    erledigt(account, n, bis) {
+      const o = read();
+      if (!o[account] || (bis !== undefined && o[account][n] !== bis)) return true;
+      delete o[account][n];
+      if (!Object.keys(o[account]).length) delete o[account];
+      return writeJson(storage, LOESCHEN_KEY, o);
+    },
+  };
+}

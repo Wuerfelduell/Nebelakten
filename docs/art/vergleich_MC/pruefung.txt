@@ -1,0 +1,30 @@
+Prüfung MC gegen origin/main
+
+docs/art/mc_fx_lauf.png  [neu]  1984x2660, 70 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_l2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_l3.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx1_l4.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx2_l2.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx2_l3.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k2_leuchtfeuer/cs_k2_leuchtfeuer_auftritt_fx2_l4.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_l2.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_l3.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx1_l4.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_l2.png  [neu]  480x270, 15 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_l3.png  [neu]  480x270, 15 Farben
+public/sprites/ui/zwischenszenen/k2_moorbraut/cs_k2_moorbraut_auftritt_fx2_l4.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx1_l2.png  [neu]  480x270, 13 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx1_l3.png  [neu]  480x270, 13 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx1_l4.png  [neu]  480x270, 13 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx2_l2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx2_l3.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_schwellenhund/cs_k3_schwellenhund_auftritt_fx2_l4.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx1_l2.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx1_l3.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx1_l4.png  [neu]  480x270, 11 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx2_l2.png  [neu]  480x270, 2 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx2_l3.png  [neu]  480x270, 2 Farben
+public/sprites/ui/zwischenszenen/k3_vorhauer/cs_k3_vorhauer_auftritt_fx2_l4.png  [neu]  480x270, 2 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

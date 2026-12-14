@@ -66,6 +66,7 @@
  "deductions": [
   {
    "id": "fs_laternennacht_schluss",
+   "offen": true,
    "case": "side",
    "pairs": [
     [
@@ -78,6 +79,7 @@
   },
   {
    "id": "fs_salzsegen_schluss",
+   "offen": true,
    "case": "side",
    "pairs": [
     [
@@ -90,6 +92,7 @@
   },
   {
    "id": "fs_schichtwechsel_schluss",
+   "offen": true,
    "case": "side",
    "pairs": [
     [

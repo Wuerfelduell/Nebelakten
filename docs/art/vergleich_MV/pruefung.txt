@@ -1,0 +1,12 @@
+Prüfung MV gegen origin/main
+
+docs/art/mv_kampfblaetter.png  [neu]  2880x4660, 232 Farben
+public/sprites/battle/enemy_k3p_lampengutachter__wx_grauspaeher_fight_mv.png  [neu]  384x320, 28 Farben; Figur 52–56 px in 64er-Zelle
+public/sprites/battle/enemy_kellerkrebs__kellerkrebs_elite_mv.png  [neu]  384x384, 31 Farben; Figur 33–46 px in 64er-Zelle
+public/sprites/battle/enemy_namenlose__ph_namenlose_echo_mv.png  [neu]  576x576, 28 Farben; Figur 87–91 px in 96er-Zelle
+public/sprites/battle/enemy_namensmade__namensmade_elite_mv.png  [neu]  384x384, 31 Farben; Figur 39–42 px in 64er-Zelle
+public/sprites/battle/enemy_pfahlbohrer__pfahlbohrer_elite_mv.png  [neu]  384x384, 31 Farben; Figur 54–54 px in 64er-Zelle
+public/sprites/battle/enemy_ratsherr__ratsherr_elite_mv.png  [neu]  384x384, 31 Farben; Figur 58–58 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

@@ -1,0 +1,32 @@
+Prüfung KV gegen origin/main
+
+docs/art/kv_wren_szenen.png  [neu]  2784x1232, 1560 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_01.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_01b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_02.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_02b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_03.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_03b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_04.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_04b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_05.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_05b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_06.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_auftritt_fx2.png  [neu]  480x270, 8 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_01.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_01b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_02.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_02b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_03.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_03b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_04.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_04b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_05.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_05b.png  [neu]  480x270, 23 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_06.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k1_wren/cs_k1_wren_verwandlung_fx2.png  [neu]  480x270, 6 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

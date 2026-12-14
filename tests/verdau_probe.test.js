@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
 import { VERDAU_PROBE, verdauEncId } from '../src/data/verdauProbe.js';
-import { DAY_SECONDS } from '../src/core/Clock.js';
+import { TAKT_SECONDS } from '../src/core/Clock.js';
 import { loadContent } from './helpers.js';
 
 const content = loadContent();
@@ -51,7 +51,7 @@ test('Erfolg: +15 %, solo mit Pfadregel; zweiter Versuch erst am nächsten Spiel
   s.pendingCombat = null;
   s.applyEffects({ verdau_probe: 'faden' });
   assert.equal(s.pendingCombat, null, 'heute kein zweiter Versuch');
-  s.playTime = (s.playTime ?? 0) + DAY_SECONDS;
+  s.playTime = (s.playTime ?? 0) + TAKT_SECONDS;
   s.applyEffects({ verdau_probe: 'faden' });
   assert.equal(s.pendingCombat, verdauEncId('faden'));
 });
@@ -120,7 +120,7 @@ test('Prüfstein wird nach jedem Sieg stärker; Stufe bleibt im Spielstand und w
   assert.match(res.text, /Stufe 2/);
   assert.equal(s.pathway.verdauSiege, 1);
   s.pendingCombat = null;
-  s.playTime = (s.playTime ?? 0) + DAY_SECONDS;
+  s.playTime = (s.playTime ?? 0) + TAKT_SECONDS;
   s.applyEffects({ verdau_probe: 'faden' });
   const b = new Combat(s, verdauEncId('faden'));
   assert.equal(b.rules.verdauStufe, 2);

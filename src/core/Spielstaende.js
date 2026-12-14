@@ -213,6 +213,12 @@ export function createSaves(storage, { rev = 0 } = {}) {
       return api.replace(a.platz, a.stand) ? a.platz : false;
     },
     clear: (n) => { del(key(n)); del(backupKey(n)); del(thumbKey(n)); },
+    /** Albtraum-Tod: auch die Autospeicherstände dieses Platzes entfernen (die anderer Plätze bleiben). Anzahl gelöschter. */
+    clearAutos(n) {
+      const weg = autos().filter((a) => a.platz === n);
+      for (const a of weg) del(autoKey(a.i));
+      return weg.length;
+    },
     backupRaw: (n) => get(backupKey(n)),
     /** Sicherung als Spielstand-Objekt (nur wenn gültig), sonst null. */
     backup: (n) => valid(parse(get(backupKey(n)))),

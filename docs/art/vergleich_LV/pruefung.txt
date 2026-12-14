@@ -1,0 +1,10 @@
+Prüfung LV gegen origin/main
+
+docs/art/lv_kampfblaetter.png  [neu]  1660x2612, 42 Farben
+public/sprites/battle/enemy_schleier_messerin_lv.png  [neu]  288x240, 26 Farben; Figur 40–42 px in 48er-Zelle
+public/sprites/battle/enemy_schleier_mutter_lv.png  [neu]  288x288, 26 Farben; Figur 39–40 px in 48er-Zelle
+public/sprites/battle/enemy_schleier_novizin_lv.png  [neu]  288x240, 23 Farben; Figur 44–46 px in 48er-Zelle
+public/sprites/battle/enemy_schleier_seherin_lv.png  [neu]  288x240, 26 Farben; Figur 45–46 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

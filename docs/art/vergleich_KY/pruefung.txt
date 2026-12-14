@@ -1,0 +1,54 @@
+Prüfung KY gegen origin/main
+
+docs/art/ky_auftritte.png  [neu]  2784x1706, 2386 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01b.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02b.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03b.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04b.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05b.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05c.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_06.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx3.png  [neu]  480x270, 3 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01b.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01c.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04a.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05a.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05c.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_06.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2.png  [neu]  480x270, 14 Farben
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx3.png  [neu]  480x270, 3 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

@@ -1,0 +1,14 @@
+Prüfung KK gegen origin/main
+
+public/sprites/battle/bg_altmarkt_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_ashgrove_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_hafen_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_ka_unter_der_drehbruecke_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_kraterwald_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_marsch_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_nordtor_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_pestgassen_nacht.png  [neu]  480x270, 32 Farben
+public/sprites/battle/bg_uhrturm_nacht.png  [neu]  480x270, 32 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

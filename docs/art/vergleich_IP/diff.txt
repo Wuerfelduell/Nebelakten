@@ -1,0 +1,10 @@
+Basis: 1099f94d0ceea89c7adef513220c3b3c96bc1816
+Nenner: Pixel mit Deckung im alten oder neuen Bild (Vereinigung).
+Zähler: davon Pixel mit geändertem RGBA-Wert. Mindestanteil: 40 %.
+
+public/sprites/battle/enemy_bn_kalkbraut.png  44114/44164  99.89 %
+public/sprites/characters/bn_kalkbraut.png  5127/5215  98.31 %
+public/sprites/ui/bestiar/bn_kalkbraut.png  2983/2994  99.63 %
+public/sprites/portraits/heads/bn_kalkbraut.png  355/356  99.72 %
+public/sprites/battle/enemy_bn_kalkbraut__sg_schlackenbraut.png  48446/52011  93.15 %
+public/sprites/ui/bestiary/gr_bn_kalkbraut__sg_schlackenbraut.png  11573/12288  94.18 %

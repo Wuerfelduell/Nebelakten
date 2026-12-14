@@ -248,7 +248,7 @@ export class UiHandel {
     const e = this.vault?.[i];
     if (!e || e.disabled) return;
     if (e.type === 'potion') {
-      const r = this.state.takeRevierPotion(e.pathway);
+      const r = this.as(() => this.state.takeRevierPotion(e.pathway)); // JH 08.12.: bei P2 landete der Trank bei P1
       this.openExpert(`<span class="${r.ok ? 'good' : ''}">${esc(r.text)}</span>`);
       return;
     }
@@ -262,7 +262,7 @@ export class UiHandel {
       this.openExpert(`<span class="${r.ok ? 'good' : ''}">${esc(r.text)}</span>`);
       return;
     }
-    const r = e.borrowed ? this.state.returnArtifact(e.id) : this.state.borrowArtifact(e.id);
+    const r = this.as(() => (e.borrowed ? this.state.returnArtifact(e.id) : this.state.borrowArtifact(e.id)));
     this.openVault(`<span class="${r.ok ? 'good' : ''}">${esc(r.text)}</span>`);
   }
 
@@ -325,7 +325,7 @@ export class UiHandel {
   // --- Geheime Treffen: die Runde (core/Auction.js) ---------------------------------------
 
   openAuction(circleId) {
-    const r = this.state.startSession(circleId);
+    const r = this.as(() => this.state.startSession(circleId)); // JH 08.12.: Waage-Betrug und Lose gehören dem, der die Runde eröffnet
     if (!r.ok) { this.showMessage(this.state.gatheringDef(circleId)?.name ?? 'Treffen', r.text); return; }
     this.renderAuction();
   }
@@ -430,7 +430,7 @@ export class UiHandel {
     if (!x || x.off) return;
     const a0 = this.state.auction;
     const before = a0 ? a0.bought.length + a0.sold.length : 0;
-    const r = x.fn();
+    const r = this.as(() => x.fn());
     // CM: Gebot (Papier und Räuspern), Zuschlag (Hammer), Fassung (Metall klickt), Fehlschlag (Doppel-Tock)
     if (/^(Über)?[Bb]ieten/.test(x.label)) this.sfx(worldSound('bid', r ?? { ok: true }));
     else if (/ fassen /.test(x.label)) this.sfx(worldSound('craft', r ?? { ok: false }));
@@ -461,7 +461,7 @@ export class UiHandel {
   }
 
   finishAuction() {
-    const sum = this.state.endSession();
+    const sum = this.as(() => this.state.endSession());
     this.close();
     if (!sum) return;
     const line = (l, verb) => l.map((x) => `${this.state.item(x.item).name} (${x.price} Sch.)`).join(', ') || 'nichts';

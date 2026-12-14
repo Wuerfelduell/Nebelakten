@@ -45,7 +45,7 @@ export const launeHtml = (s, id) => {
   if (!info) return '';
   const { stufe, groll, wesen, bisNaechste, faktor, forderung } = info;
   const parts = [`<span class="laune-stufe s${stufe.stufe}">Bindung: ${esc(stufe.name)}</span>`];
-  if (bisNaechste) parts.push(`<span class="muted">noch ${bisNaechste.tage} Spieltage bis ${esc(bisNaechste.name)}</span>`);
+  if (bisNaechste) parts.push(`<span class="muted">noch ${bisNaechste.min} Min. bis ${esc(bisNaechste.name)}</span>`);
   if (faktor.boon !== 1) parts.push(faktor.boon > 0 ? `<span class="${faktor.boon > 1 ? 'boon' : 'curse'}">Vorteile ×${fmtX(faktor.boon)}</span>` : '<span class="curse">Vorteile ruhen</span>');
   if (faktor.curse !== 1) parts.push(`<span class="curse">Flüche ×${fmtX(faktor.curse)}</span>`);
   const lines = [parts.join(' · ')];

@@ -1,0 +1,12 @@
+Prüfung MZ gegen origin/main
+
+docs/art/mz_kampfblaetter.png  [neu]  5128x1533, 107 Farben
+public/sprites/battle/enemy_geruestklang__za_gerueststimme_elite_mz.png  [neu]  384x384, 30 Farben; Figur 42–46 px in 64er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist__za_kalkfresser_elite_mz.png  [neu]  384x384, 27 Farben; Figur 52–55 px in 64er-Zelle
+public/sprites/battle/enemy_nachhall__za_stellwerksecho_elite_mz.png  [neu]  384x384, 20 Farben; Figur 56–58 px in 64er-Zelle
+public/sprites/battle/enemy_signalkraehe__sg_aschenkraehe_elite_mz.png  [neu]  288x288, 32 Farben; Figur 22–28 px in 48er-Zelle
+public/sprites/battle/enemy_signalkraehe__sg_aschenkraehe_mz.png  [neu]  288x240, 27 Farben; Figur 20–28 px in 48er-Zelle
+public/sprites/battle/enemy_signalkraehe__za_salzkraehe_elite_mz.png  [neu]  288x288, 28 Farben; Figur 24–30 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

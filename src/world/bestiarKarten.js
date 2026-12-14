@@ -2,6 +2,14 @@
 // Neue Lieferungen hier ergänzen (Zuordnung steht in der Einbau-Notiz des jeweiligen Prompts).
 // Seb 05.12.: Rivalen-Stufen 1–4 zeigen die Karte ihrer eigenen Person (gr_rv_/gr_rv2_<pfad>) statt der gemeinsamen Halbgott-Karte, die sich Corvin und Ada usw. teilten.
 export const BESTIAR_KARTEN = {
+  gr_za_kalkfresser: ['za_kalkfresser', 'za_kalkfresser_elite'],
+  gr_za_brask: ['za_brask', 'za_brask_elite'],
+  gr_za_stellwerksecho: ['za_stellwerksecho', 'za_stellwerksecho_elite'],
+  gr_za_stieg: ['za_stieg', 'za_stieg_elite'],
+  gr_za_gerueststimme: ['za_gerueststimme', 'za_gerueststimme_elite'],
+  gr_za_kropp: ['za_kropp', 'za_kropp_elite'],
+  gr_za_salzkraehe: ['za_salzkraehe', 'za_salzkraehe_elite'],
+  gr_za_fehr: ['za_fehr', 'za_fehr_elite'],
   // Codex HA (05.12.): eigene Karten für Gegner, die sich bisher eine Karte teilten (stehen oben, weil die erste Zuordnung gilt)
   ha_cwx_cw_gleisfuss_waechter: ['cwx_cw_gleisfuss_waechter'],
   ha_cwx_cw_kronenarchiv_waechter: ['cwx_cw_kronenarchiv_waechter'],

@@ -1,0 +1,35 @@
+Prüfung IO gegen origin/main
+
+public/sprites/battle/hg_battle_echo__s1.png  [überschrieben]  576x576, 44 Farben; 98 % Pixel geändert
+public/sprites/battle/hg_battle_eisen__s1.png  [überschrieben]  576x576, 44 Farben; 98 % Pixel geändert
+public/sprites/battle/hg_battle_faden__s1.png  [überschrieben]  576x576, 44 Farben; 96 % Pixel geändert
+public/sprites/battle/hg_battle_kessel__s1.png  [überschrieben]  576x576, 44 Farben; 98 % Pixel geändert
+public/sprites/battle/hg_battle_laterne__s1.png  [überschrieben]  576x576, 44 Farben; 97 % Pixel geändert
+public/sprites/battle/hg_battle_maske__s1.png  [überschrieben]  576x576, 44 Farben; 98 % Pixel geändert
+public/sprites/battle/hg_battle_schluessel__s1.png  [überschrieben]  576x576, 44 Farben; 97 % Pixel geändert
+public/sprites/battle/hg_battle_sq_moor__s1.png  [überschrieben]  576x576, 44 Farben; 96 % Pixel geändert
+public/sprites/battle/hg_battle_sq_uhr__s1.png  [überschrieben]  576x576, 44 Farben; 98 % Pixel geändert
+public/sprites/battle/hg_battle_sq_waage__s1.png  [überschrieben]  576x576, 44 Farben; 98 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_echo.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_eisen.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_faden.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_kessel.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_laterne.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_maske.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_schluessel.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_sq_moor.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_sq_uhr.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/FD_boss_s1b_sq_waage.png  [überschrieben]  160x160, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_echo__s1.png  [überschrieben]  96x128, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_eisen__s1.png  [überschrieben]  96x128, 43 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_faden__s1.png  [überschrieben]  96x128, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_kessel__s1.png  [überschrieben]  96x128, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_laterne__s1.png  [überschrieben]  96x128, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_maske__s1.png  [überschrieben]  96x128, 43 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_schluessel__s1.png  [überschrieben]  96x128, 43 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_sq_moor__s1.png  [überschrieben]  96x128, 43 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_sq_uhr__s1.png  [überschrieben]  96x128, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_hg_battle_sq_waage__s1.png  [überschrieben]  96x128, 44 Farben; 100 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

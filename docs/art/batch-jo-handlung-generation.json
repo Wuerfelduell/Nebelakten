@@ -1,0 +1,33 @@
+{
+  "method": "Manuelle Pixel-Keyframes auf Basis der gelesenen ersten Laufblattzelle; keine generative Neuzeichnung der Identität. Frame 1 unverändert, Frames 2–3 Arm-/Handpose und ggf. schattiertes Requisit; Frame 4 Rückkehr mit einem abweichenden Pixel. Keine neuen Farben.",
+  "style": "Top-down 3/4 pixel art for a dark 2D mystery game. Original foggy Victorian industrial world with occult undertones. Crisp hard pixels, no anti-aliasing, no gradients, 2-3 shades per material, light from top-left, 1px outline #1a1c2c. Max 32 muted colors: slate blue, fog grey, soot brown, moss green, rust, brass, bone white (#ebcd8d/#bbae95, never pure white); amber only for holy light; turquoise #6fe0d0 or violet only for occult effects. Melancholic, dignified, unsettling, never gory, never cute. Transparent background, no text. Avoid: flat shapes, vector or 3D look, chibi, anime eyes, existing games or franchises. Auftragsspezifisch: Originalpalette und pixelgleiche erste Zelle haben Vorrang.",
+  "actions": {
+    "schwindler": "Prüft eine Arzneiflasche",
+    "student": "Schlägt ein Notizbuch auf",
+    "schleierbote": "Zeigt einen verschlossenen Brief",
+    "wahrsagerin": "Wendet eine einzelne Karte",
+    "kutscher": "Rückt die Kappe zurecht",
+    "sk_chor_sprecher_ansgar": "Gibt ein knappes Handzeichen",
+    "sk_chor_aussteiger_rike": "Hält kurz die Hand ans Ohr",
+    "sk_chor_opfer_jost": "Prüft eine Signalpfeife",
+    "sk_flut_sprecher_maren": "Deutet zum Fähranleger",
+    "sk_flut_aussteiger_pell": "Prüft ein Stück Tau",
+    "sk_flut_opfer_lotte": "Flickt ein Stück Netz",
+    "nba_lockfeuer_geber": "Prüft eine Angelschnur mit Haken",
+    "jory": "Wischt sich die Stirn",
+    "lavinia": "Drückt ein Taschentuch an die Brust",
+    "schleier_novizin": "Glättet die Schürze mit einem Tuch",
+    "tilly": "Faltet ein Staubtuch",
+    "schleier_messerin": "Prüft ein Stück Hutband",
+    "brannock": "Prüft einen kleinen Gießerhammer",
+    "nachtwaechter": "Prüft den Verschluss seiner Laterne",
+    "sk_asche_sprecher_ida": "Wischt Ruß vom Ärmel",
+    "sk_asche_aussteiger_tobin": "Prüft die kleine Bürste",
+    "sk_asche_opfer_wenz": "Zieht einen Kesselkratzer hoch",
+    "oda_vey": "Drückt einen gefalteten Brief an die Brust",
+    "fotografin": "Hebt eine kleine Plattenkamera zum Prüfen",
+    "mews": "Prüft eine Fotoplattenkassette",
+    "ashcombe": "Öffnet einen kleinen Fächer"
+  },
+  "basis": "b3bf9048bd46b3af8435988965e6137ed4317f23"
+}

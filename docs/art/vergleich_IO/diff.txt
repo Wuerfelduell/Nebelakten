@@ -1,0 +1,35 @@
+Basis b3bf9048bd46b3af8435988965e6137ed4317f23
+Bezugsfläche: alle Pixel, die vorher oder nachher sichtbar sind.
+Gezählt wird jede Änderung an RGBA innerhalb dieser Fläche.
+
+Datei | geändert | Bezugsfläche | Anteil
+public/sprites/battle/hg_battle_laterne__s1.png | 185775 | 191174 | 97.18 %
+public/sprites/ui/bestiary/gr_hg_battle_laterne__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_laterne.png | 14719 | 14728 | 99.94 %
+public/sprites/battle/hg_battle_faden__s1.png | 178815 | 186100 | 96.09 %
+public/sprites/ui/bestiary/gr_hg_battle_faden__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_faden.png | 16954 | 16968 | 99.92 %
+public/sprites/battle/hg_battle_maske__s1.png | 166853 | 170294 | 97.98 %
+public/sprites/ui/bestiary/gr_hg_battle_maske__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_maske.png | 18269 | 18272 | 99.98 %
+public/sprites/battle/hg_battle_echo__s1.png | 169180 | 171838 | 98.45 %
+public/sprites/ui/bestiary/gr_hg_battle_echo__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_echo.png | 18078 | 18080 | 99.99 %
+public/sprites/battle/hg_battle_kessel__s1.png | 226378 | 231831 | 97.65 %
+public/sprites/ui/bestiary/gr_hg_battle_kessel__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_kessel.png | 18685 | 18688 | 99.98 %
+public/sprites/battle/hg_battle_eisen__s1.png | 183140 | 187497 | 97.68 %
+public/sprites/ui/bestiary/gr_hg_battle_eisen__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_eisen.png | 17232 | 17239 | 99.96 %
+public/sprites/battle/hg_battle_schluessel__s1.png | 150021 | 154695 | 96.98 %
+public/sprites/ui/bestiary/gr_hg_battle_schluessel__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_schluessel.png | 17731 | 17732 | 99.99 %
+public/sprites/battle/hg_battle_sq_waage__s1.png | 198796 | 202054 | 98.39 %
+public/sprites/ui/bestiary/gr_hg_battle_sq_waage__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_sq_waage.png | 19719 | 19723 | 99.98 %
+public/sprites/battle/hg_battle_sq_moor__s1.png | 174300 | 180766 | 96.42 %
+public/sprites/ui/bestiary/gr_hg_battle_sq_moor__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_sq_moor.png | 19808 | 19820 | 99.94 %
+public/sprites/battle/hg_battle_sq_uhr__s1.png | 159936 | 162449 | 98.45 %
+public/sprites/ui/bestiary/gr_hg_battle_sq_uhr__s1.png | 12288 | 12288 | 100.00 %
+public/sprites/ui/FD_boss_s1b_sq_uhr.png | 18419 | 18423 | 99.98 %

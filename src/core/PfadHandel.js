@@ -1,14 +1,15 @@
 // Pfadgänger in Wexmoor (Seb, 2026-11-12; Daten in data/pfadHandel.js): Die Einzelgänger helfen bei den
 // Kernzutaten für Sequenz 5 und 4 mit Wucher, Gefallen, Aufgaben oder Hinweisen. Hier steht, was die Daten nicht können:
-// Schritte mit Frist (Laternen in einer Nacht, Schleusenräder in drei Minuten), Kampfserien ohne Heilung, Kämpfe mit
+// Schritte mit Frist (Laternen nachts binnen 15 Minuten, Schleusenräder in drei Minuten), Kampfserien ohne Heilung, Kämpfe mit
 // Sonderregeln (keine Heilung, kein Ausweichen, Taubheit, Moorwasser), Hinweis-Beute und die Seq-4-Formel als seltene
 // Elite-Beute (0,5 %; sonst gibt es sie nur auf geheimen Treffen).
-import { DAY_NIGHT_SECONDS } from './Clock.js';
 import { NACHBARPFADE } from '../data/sequenzen.js';
-import { FORMEL_ELITE_CHANCE, FORMEL_K3_CHANCE, K3_ZUTAT4_CHANCE, SCHLEUSEN_FRIST, WX_ZONES } from '../data/pfadHandel.js';
+import { FORMEL_ELITE_CHANCE, FORMEL_K3_CHANCE, K3_ZUTAT4_CHANCE, SCHLEUSEN_FRIST, NACHT_FRIST, WX_ZONES } from '../data/pfadHandel.js';
 
 /** Wie viele Schritte jede Aufgabe mit Stationen hat. */
 const STEPS = { laterne5: 3, uhr5: 4, echo4: 3 };
+/** Fristen ab dem ersten Schritt (Sekunden Spielzeit). Die Laternen brennen ohnehin nur nachts (data/pfadHandel.js). */
+const PH_FRIST = { laterne5: NACHT_FRIST, uhr5: SCHLEUSEN_FRIST };
 
 export const pfadHandelMethods = {
   phState() {
@@ -23,11 +24,11 @@ export const pfadHandelMethods = {
     return this.flags.has(`ph_${id}_aktiv`) && !this.flags.has(`ph_${id}_fertig`);
   },
 
-  /** Laufendes Fenster eines Schritts: Laternen je Nacht, Schleusen mit Frist ab dem ersten Rad, sonst dauerhaft. */
+  /** Laufendes Fenster eines Schritts: Laternen und Schleusen mit Frist ab dem ersten Schritt, sonst dauerhaft. */
   phWindowOk(task, st) {
     if (!st) return false;
-    if (task === 'laterne5') return st.win === Math.floor((this.playTime ?? 0) / DAY_NIGHT_SECONDS) && this.isNight?.();
-    if (task === 'uhr5') return (this.playTime ?? 0) - st.start <= SCHLEUSEN_FRIST;
+    const frist = PH_FRIST[task];
+    if (frist) return Number.isFinite(st.start) && (this.playTime ?? 0) - st.start <= frist;
     return true;
   },
 
@@ -61,7 +62,7 @@ export const pfadHandelMethods = {
     const all = this.phState();
     const now = this.playTime ?? 0;
     let st = all[task];
-    if (!this.phWindowOk(task, st)) st = all[task] = task === 'laterne5' ? { win: Math.floor(now / DAY_NIGHT_SECONDS), set: [] } : { start: now, set: [] };
+    if (!this.phWindowOk(task, st)) st = all[task] = { start: now, set: [] };
     if (!st.set.includes(n)) st.set.push(n);
     const total = STEPS[task] ?? 1;
     if (st.set.length >= total) {
@@ -69,7 +70,7 @@ export const pfadHandelMethods = {
       delete all[task];
       this.emit('notice', 'Erledigt. Zurück zum Auftraggeber.');
     } else {
-      const left = task === 'uhr5' ? ` Noch ${Math.max(0, Math.ceil(SCHLEUSEN_FRIST - (now - st.start)))} Sekunden.` : '';
+      const left = PH_FRIST[task] ? ` Noch ${Math.max(0, Math.ceil(PH_FRIST[task] - (now - st.start)))} Sekunden.` : '';
       this.emit('notice', `${st.set.length} von ${total}.${left}`);
     }
     this.emit('changed');
@@ -142,15 +143,22 @@ export const pfadHandelMethods = {
     }
     const uhr = this.phOffer('uhr4');
     if (uhr && this.phActive('uhr4') && WX_ZONES.includes(combat.enc.zone)) {
-      const night = Math.floor((this.playTime ?? 0) / DAY_NIGHT_SECONDS);
-      let st = (all.uhr4 ??= { n: 0 });
-      if (st.night !== night || !this.isNight?.()) st = all.uhr4 = { n: 0, night };
-      if (!this.isNight?.()) out.push('Corvin wollte Siege in der Nacht. Tagsüber zählt keiner.');
-      else if (won) {
+      // Seit dem 10-Minuten-Tag (09.12.): der erste Sieg nachts, dann 15 Minuten Frist (NACHT_FRIST), so lang wie früher eine Nacht
+      const now = this.playTime ?? 0;
+      let st = all.uhr4;
+      if (st && !(Number.isFinite(st.start) && now - st.start <= NACHT_FRIST)) {
+        if (Number.isFinite(st.start) && st.n > 0) out.push('Corvins Frist ist abgelaufen. Die Zählung beginnt von vorn.');
+        delete all.uhr4; st = null;
+      }
+      if (!won) {
+        if (st) { delete all.uhr4; out.push('Die Nacht ist verdorben. Die Zählung beginnt von vorn.'); }
+      } else if (!st && !this.isNight?.()) out.push('Corvin will, dass die Serie nachts beginnt. Dieser Sieg zählt nicht.');
+      else {
+        st ??= all.uhr4 = { n: 0, start: now };
         st.n += 1;
-        if (st.n >= uhr.count) { this.flags.add('ph_uhr4_fertig'); delete all.uhr4; out.push(`${uhr.count} Siege in einer Nacht. Corvin wartet.`); }
-        else out.push(`Siege in dieser Nacht: ${st.n} von ${uhr.count}.`);
-      } else { st.n = 0; out.push('Die Nacht ist verdorben. Die Zählung beginnt von vorn.'); }
+        if (st.n >= uhr.count) { this.flags.add('ph_uhr4_fertig'); delete all.uhr4; out.push(`${uhr.count} Siege in Corvins Frist. Corvin wartet.`); }
+        else out.push(`Siege in Corvins Frist: ${st.n} von ${uhr.count}. Noch ${Math.max(0, Math.ceil(NACHT_FRIST - (now - st.start)))} Sekunden.`);
+      }
     }
     if (out.length) this.emit('changed');
     return out.length ? out.join(' ') : null;

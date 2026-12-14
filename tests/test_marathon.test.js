@@ -20,8 +20,11 @@ test('Liste: jeder Pfad, nur echte Gegner, Kapitel 1 bis 7 in Reihenfolge, Endbo
       assert.ok(e, x.id);
       assert.ok(!e.practice && !e.training && !e.waechter && !e.unbesiegbar, x.id);
       assert.ok(!/_phase\d+$/.test(x.id) && !/^hg_/.test(x.id), x.id);
-      assert.ok(!e.pathway || e.pathway === pfad, `${x.id} gehört zu einem anderen Pfad`);
+      assert.ok(!/^o3_/.test(x.id) || x.id.startsWith(`o3_${pfad}_`), `${x.id}: fremdes Pfadviertel`);
+      assert.ok(!e.ritual || e.ritual === pfad, `${x.id}: Ritual eines anderen Pfades`);
+      assert.ok(!e.nebelseite && x.id !== 'glockenecho', `${x.id}: im Spiel nicht erreichbar`);
       assert.ok(x.ort && x.seq >= 1 && x.seq <= 9, x.id);
+      if (e.min_seq) assert.ok(x.seq <= e.min_seq, `${x.id}: höheres Wesen erst ab Seq ${e.min_seq}, Station hat ${x.seq}`);
     }
     for (let i = 1; i < l.length; i++) assert.ok(l[i].kapitel >= l[i - 1].kapitel, `${pfad}: Kapitelreihenfolge bei ${l[i].id}`);
     for (let k = 1; k <= 7; k++) {
@@ -64,6 +67,43 @@ test('Vorbereiten: Pfad, Sequenz, Ausrüstung, volle Leben und Heilmittel, auch 
       assert.equal(s.hp, s.maxHp);
     }, { quiet: true });
   }
+});
+
+test('Vor jedem Kampf: Inventar genau das Stations-Kit, Beute aus früheren Kämpfen fliegt raus', () => {
+  const s = new GameState(content);
+  s.startTestmodus();
+  s.addP2();
+  const e = { id: 'nebelaal', kapitel: 1, seq: 9 };
+  const a = marathonAusruestung(1, 9);
+  const kit = new Set([...a.waffen, ...a.kleidung, ...a.artefakte, ...Object.keys(a.heil)]);
+  const fremd = (kind) => Object.keys(content.items).find((id) => content.items[id].kind === kind && !kit.has(id));
+  for (const p of [1, 2]) s.withPlayer(p, () => {
+    for (const k of ['artifact', 'weapon', 'potion', 'trophy', 'gear', 'consumable']) s.addItem(fremd(k), 2);
+    s.wear(fremd('gear'));
+    s.equip(fremd('weapon'));
+    s.corrupted = { [fremd('artifact')]: 1 };
+  }, { quiet: true });
+  s.testMarathonVorbereiten(e, { 1: 'eisen', 2: 'laterne' });
+  for (const p of [1, 2]) s.withPlayer(p, () => {
+    const arten = new Set(['weapon', 'gear', 'artifact', 'consumable', 'potion', 'trophy']);
+    const kampfDinge = Object.keys(s.inventory).filter((id) => arten.has(s.item(id)?.kind));
+    assert.deepEqual(kampfDinge.sort(), [...kit].sort(), `P${p}`);
+    assert.deepEqual(s.activeArtifacts().sort(), [...a.artefakte].sort());
+    assert.equal(s.weapon, a.waffen[0]);
+    for (const g of Object.values(s.gear)) assert.ok(g === null || a.kleidung.includes(g), g);
+    assert.deepEqual(s.corrupted, {});
+  }, { quiet: true });
+});
+
+test('Koop: Starling am Endbahnhof (K3) mit beiden Spielern auf Seq 4', () => {
+  const s = new GameState(content);
+  s.startTestmodus();
+  s.addP2();
+  const e = marathonListe(content, { pfad: 'sq_waage' }).find((x) => x.id === 'ds_starling');
+  assert.equal(e.kapitel, 3);
+  assert.equal(e.seq, 4);
+  s.testMarathonVorbereiten(e, { 1: 'sq_waage', 2: 'faden' });
+  for (const p of [1, 2]) s.withPlayer(p, () => { assert.equal(s.pathway.seq, 4, `P${p}`); assert.equal(s.weapon, 'k3h_faeustel'); }, { quiet: true });
 });
 
 test('Kampfende merkt sich das Restleben vor dem Aufrappeln', () => {

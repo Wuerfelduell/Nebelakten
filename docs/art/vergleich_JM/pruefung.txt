@@ -1,0 +1,6 @@
+Prüfung JM gegen origin/main
+
+public/sprites/battle/enemy_falschgeldpraeger__kopfgeld_falschgeldpraeger.png  [überschrieben]  288x240, 21 Farben; 92 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

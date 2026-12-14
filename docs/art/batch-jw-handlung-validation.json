@@ -1,0 +1,694 @@
+{
+  "auftrag": "JW",
+  "basis": "03f7a92029f72f3f000e228b1ad2881160083544",
+  "methode": "RGBA-Pixelvergleich und PNG-Kodierung/Dekodierung im JavaScript-Arbeitslauf; Pillow-Prüfskript liegt bei, wurde nicht ausgeführt.",
+  "offizielle_abnahme": "python3 tools/codex/pruefen.py JW nicht ausgeführt (kein lokaler Repo-Checkout); npm test nicht ausgeführt.",
+  "hinweise": [
+    "46–77 deckende Farben durch pixelidentischen Frame 1 vorgegeben; keine neuen Farben.",
+    "Fünf Originale berühren bereits den Zellrand; keine zusätzlichen Randpixel. Der Bildausschnitt (0,0,16,32) wurde unverändert übernommen.",
+    "Manifest-frameRate 4 ist reine Metadatenannahme; die Laufzeitsteuerung wird nicht geändert."
+  ],
+  "alle_auftragsspezifischen_pruefungen_bestanden": true,
+  "dateien": [
+    {
+      "id": "pvl_vb_echo",
+      "datei": "public/sprites/characters/pvl_vb_echo_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_echo_walk.png",
+      "sha": "5827d089008989b3c437aa73b3077bea598d7edc",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 51,
+      "vorlage_farben": 51,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        16,
+        25,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Dirigiergeste",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "pvl_vb_kessel",
+      "datei": "public/sprites/characters/pvl_vb_kessel_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_kessel_walk.png",
+      "sha": "ea429ae92878e4093f365c6b52d1a539b63ff3bf",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 57,
+      "vorlage_farben": 57,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        23,
+        29,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Suppenschale rühren",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "pvl_vb_eisen",
+      "datei": "public/sprites/characters/pvl_vb_eisen_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_eisen_walk.png",
+      "sha": "e736c0c4f30e1bafd33be737c53e7133031cbfab",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 52,
+      "vorlage_farben": 52,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        26,
+        27,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Hammer prüfen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "pvl_vb_schluessel",
+      "datei": "public/sprites/characters/pvl_vb_schluessel_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_schluessel_walk.png",
+      "sha": "4144620f57b41306da4d9280a407eba7ba912cdb",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 69,
+      "vorlage_farben": 69,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        26,
+        29,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Schlüssel heben und drehen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "pvl_vb_sq_waage",
+      "datei": "public/sprites/characters/pvl_vb_sq_waage_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_sq_waage_walk.png",
+      "sha": "4c0b5afdd90a9fb6d1ec192b97482ad10f5411b4",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 77,
+      "vorlage_farben": 77,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        24,
+        20,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Messgewicht anheben",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "pvl_vb_sq_moor",
+      "datei": "public/sprites/characters/pvl_vb_sq_moor_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_sq_moor_walk.png",
+      "sha": "de54cd952af8113f02518cbd9259176aa28f99d0",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 60,
+      "vorlage_farben": 60,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        24,
+        38,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Schilfbund richten",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "pvl_vb_sq_uhr",
+      "datei": "public/sprites/characters/pvl_vb_sq_uhr_extra.png",
+      "quelle": "public/sprites/characters/pvl_vb_sq_uhr_walk.png",
+      "sha": "510aa248edbf7ec44a6bad8eed92cfc004708d15",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 56,
+      "vorlage_farben": 56,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        19,
+        27,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Taschenuhr ablesen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_bleisetzer",
+      "datei": "public/sprites/characters/cwz_bleisetzer_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_bleisetzer_walk.png",
+      "sha": "870d13d137ebe55801ab1ed14fa282b435981321",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 57,
+      "vorlage_farben": 57,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        35,
+        31,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": true,
+      "rand_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "handlung": "Bleiletter prüfen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_waffenwart",
+      "datei": "public/sprites/characters/cwz_waffenwart_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_waffenwart_walk.png",
+      "sha": "af7916cf8d414fb4269351d7479ef4129198c63a",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 53,
+      "vorlage_farben": 53,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        32,
+        33,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Kurze Klinge prüfen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_schneiderin",
+      "datei": "public/sprites/characters/cwz_schneiderin_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_schneiderin_walk.png",
+      "sha": "c3ce5b30eb5dbe9e12443433c18071e35a6c86a4",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 54,
+      "vorlage_farben": 54,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        25,
+        24,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Nähfaden straffen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_kesselflicker",
+      "datei": "public/sprites/characters/cwz_kesselflicker_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_kesselflicker_walk.png",
+      "sha": "d48917a067259d9f94761e98cc15be168480672b",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 55,
+      "vorlage_farben": 55,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        43,
+        45,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": true,
+      "rand_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "handlung": "Reparaturhammer heben und klopfen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_letternfrau",
+      "datei": "public/sprites/characters/cwz_letternfrau_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_letternfrau_walk.png",
+      "sha": "e6ea30b048128f7af686ed3c2e364f096274e5b5",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 46,
+      "vorlage_farben": 46,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        36,
+        30,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Amulett heben",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_pfandmeister",
+      "datei": "public/sprites/characters/cwz_pfandmeister_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_pfandmeister_walk.png",
+      "sha": "fefff351bdcf792f117042526532c37b96af9c71",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 56,
+      "vorlage_farben": 56,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        34,
+        36,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Pfandmarke prüfen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_schaetzerin",
+      "datei": "public/sprites/characters/cwz_schaetzerin_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_schaetzerin_walk.png",
+      "sha": "cc83cefe821314ac928491212df3d6d499512151",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 55,
+      "vorlage_farben": 55,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        29,
+        33,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": false,
+      "rand_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "handlung": "Lupe anheben",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_kassenwart",
+      "datei": "public/sprites/characters/cwz_kassenwart_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_kassenwart_walk.png",
+      "sha": "fb6579a005796c6d514ca1dbc505d17e67339dd8",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 53,
+      "vorlage_farben": 53,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        50,
+        46,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": true,
+      "rand_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "handlung": "Pfandbuch aufschlagen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_sammlerin",
+      "datei": "public/sprites/characters/cwz_sammlerin_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_sammlerin_walk.png",
+      "sha": "6ed8d95313b60e1798b74914e635499ade709f61",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 53,
+      "vorlage_farben": 53,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        41,
+        33,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": true,
+      "rand_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "handlung": "Sammelsack durchsuchen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    },
+    {
+      "id": "cwz_aschehaendler",
+      "datei": "public/sprites/characters/cwz_aschehaendler_extra.png",
+      "quelle": "public/sprites/characters/fig_cwz_aschehaendler_walk.png",
+      "sha": "353b6c9cef9c8120a1ce84f04c22691cc66e5040",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "farben": 47,
+      "vorlage_farben": 47,
+      "neue_farben": 0,
+      "alpha": [
+        0,
+        255
+      ],
+      "pixel_diff_zu_frame1": [
+        0,
+        37,
+        31,
+        3
+      ],
+      "fusslinie": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "fusszeilen_27_bis_31_identisch": true,
+      "rand_vorlage": true,
+      "rand_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "handlung": "Verkohltes Material prüfen",
+      "bestanden": true,
+      "stil_farbgrenze_bestanden": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Prüfung JU gegen origin/main
+
+public/sprites/characters/ds_kleiderhaendlerin_extra.png  [neu]  64x32, 57 Farben
+public/sprites/characters/ds_kraeuterfrau_extra.png  [neu]  64x32, 47 Farben
+public/sprites/characters/ds_ok_bruchstufen_extra.png  [neu]  64x32, 70 Farben
+public/sprites/characters/ds_ok_kalkmarkt_extra.png  [neu]  64x32, 19 Farben
+public/sprites/characters/ds_ok_signalhang_extra.png  [neu]  64x32, 56 Farben
+public/sprites/characters/ds_waffenhaendlerin_extra.png  [neu]  64x32, 48 Farben
+public/sprites/characters/dsa_apothekerin_extra.png  [neu]  64x32, 14 Farben
+public/sprites/characters/dsa_lehrling_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/dsg_heizer_extra.png  [neu]  64x32, 28 Farben
+public/sprites/characters/dsg_naeherin_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/dsg_wirtin_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/ez_ds_kalkbrennerin_extra.png  [neu]  64x32, 24 Farben
+public/sprites/characters/ez_ds_streckenlaeufer_extra.png  [neu]  64x32, 19 Farben
+public/sprites/characters/fs_schichtwechsel_gast_4_extra.png  [neu]  64x32, 14 Farben
+public/sprites/characters/k3h_lampenwart_extra.png  [neu]  64x32, 18 Farben
+public/sprites/characters/k3h_steinmetz_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/k3h_troedlerin_extra.png  [neu]  64x32, 22 Farben
+public/sprites/characters/k3n_secondhaendler_extra.png  [neu]  64x32, 16 Farben
+public/sprites/characters/nba_hauer_geber_extra.png  [neu]  64x32, 51 Farben
+public/sprites/characters/nba_prediger_geber_extra.png  [neu]  64x32, 15 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

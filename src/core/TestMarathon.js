@@ -10,6 +10,8 @@
 // - Sequenz je Kapitel wie der Durchspiel-Bot (tools/durchspiel/bot.mjs, Grenze je Kapitel 7,5,4,3,3,2,2)
 import { beastPlaces } from './Bestiar.js';
 import { encounterSeq } from './Fear.js';
+import { PH_OFFERS, DS_PH_OFFERS } from '../data/pfadHandel.js';
+import { NACHBARPFADE } from '../data/nachbarpfade.js';
 import { MARATHON_AUSRUESTUNG, marathonAusruestung } from './TestMarathonKits.js';
 
 export { MARATHON_AUSRUESTUNG, marathonAusruestung };
@@ -17,7 +19,7 @@ export { MARATHON_AUSRUESTUNG, marathonAusruestung };
 export const MARATHON_KAPITEL = {
   1: { name: 'K1 Kettlegate', seq: [9, 7] },
   2: { name: 'K2 Wexmoor', seq: [7, 5] },
-  3: { name: 'K3 Dunscar', seq: [5, 5] },
+  3: { name: 'K3 Dunscar', seq: [5, 4] }, // Seq-4-Ritual geht in Dunscar (PR #521); Bot-Regel K3 bis Seq 4
   4: { name: 'K4 Himmelsstadt (Aufstieg) und Calderwick', seq: [4, 3] },
   5: { name: 'K5 Briarholt', seq: [3, 3] },
   6: { name: 'K6 Thron (Himmelsstadt)', seq: [3, 2] },
@@ -32,7 +34,7 @@ export const MARATHON_BOSSE = {
   wx_brandt_rein: { kapitel: 2, seq: 5 },
   wx_brandt_moor: { kapitel: 2, seq: 5 },
   wx_brandt_meister: { kapitel: 2, seq: 5 },
-  ds_starling: { kapitel: 3, seq: 5, ende: true },
+  ds_starling: { kapitel: 3, seq: 4, ende: true }, // Seb 07.12.: Starling am Endbahnhof beide auf Seq 4
   hs_starling: { kapitel: 4, seq: 4, frueh: true },
   k4s_wetherby: { kapitel: 4, seq: 3, ende: true },
   k5s_sammler: { kapitel: 5, seq: 3, ende: true },
@@ -77,6 +79,26 @@ export function marathonOrt(content, id) {
   }).join(' · ');
 }
 
+/**
+ * Im normalen Spiel nicht (mehr) zu finden (Prüfung 07.12.2026 mit tools/sackgassen.mjs und Code-Suche): bleiben aus dem
+ * Marathon draußen. Nebelseite (Gegner mit `nebelseite`) ist seit PR #108 zu und wird über das Feld erkannt.
+ */
+export const MARATHON_UNERREICHBAR = {
+  glockenecho: 'steht auf keiner Karte, in keinem Gespräch und keinem Ereignis',
+};
+
+/** Pfadhandel-Kämpfe (data/pfadHandel.js): nur für den Pfad des Angebots, bei `nachbar` auch für den Nachbarpfad. */
+function pfadHandelKaempfe(pfad) {
+  const out = new Set();
+  const alle = new Set();
+  for (const o of [...PH_OFFERS, ...DS_PH_OFFERS]) {
+    const ids = [o.fight, ...(o.fights ?? []).map((f) => f.id ?? f)].filter(Boolean);
+    for (const id of ids) alle.add(id);
+    if (o.pathway === pfad || (o.nachbar && NACHBARPFADE[pfad] === o.pathway)) for (const id of ids) out.add(id);
+  }
+  return { out, alle };
+}
+
 const rang = (id, enc) => (MARATHON_BOSSE[id] ? 'Kapitelboss' : enc.boss ? 'Boss' : /_elite$/.test(id) ? 'Elite' : enc.mittelboss || enc.zwischenboss ? 'Zwischenboss' : 'Gegner');
 
 /**
@@ -91,6 +113,7 @@ export function marathonListe(content, { pfad, elite = false } = {}) {
     if (e.on_win?.combat) folge.add(e.on_win.combat);
     if (e.phase2?.combat) folge.add(e.phase2.combat);
   }
+  const ph = pfadHandelKaempfe(pfad);
   const begleiter = new Set();
   for (const e of Object.values(E)) for (const b of e.begleiter ?? []) begleiter.add(typeof b === 'string' ? b : b?.id);
   const out = [];
@@ -98,16 +121,32 @@ export function marathonListe(content, { pfad, elite = false } = {}) {
     if (enc.practice || enc.training || enc.unbesiegbar || enc.waechter || enc.rivale || enc.rivale_jagd) continue;
     if (/^(hg_|rivale)/.test(id) || /_phase\d+$/.test(id) || /_(rest|schwarm)$/.test(id) || folge.has(id)) continue;
     if (!elite && /_elite$/.test(id)) continue;
-    if (enc.pathway && enc.pathway !== pfad) continue;
+    if (MARATHON_UNERREICHBAR[id] || enc.nebelseite) continue; // Nebelseite seit PR #108 nicht mehr erreichbar
+    if (enc.ritual && enc.ritual !== pfad) continue; // Ritualkampf eines anderen Pfades (Seq 5)
+    if (ph.alle.has(id) && !ph.out.has(id)) continue; // Pfadhandel-Aufgabe eines anderen Pfades
+    // `pathway` heißt bei Kopfgeldjägern, Seq-1-Pfadgängern und Gegnern der Himmelsstadt nur „Pfadgänger dieses Pfades“:
+    // die trifft jeder. Spielerbezogen sind nur die Kämpfe im eigenen Pfadviertel (o3_, unten) und Rituale.
+    if (/^hs2_(halbgott|heiliger)_/.test(id) && !beastPlaces(content, id).some((o) => o.map)) continue; // nicht auf der Karte
     const o3 = /^o3_(.+?)_(g\d|siegel\d|herd\d|herz|vize|verdau|tiefe)$/.exec(id); // Pfadviertel: nur das eigene Viertel
     if (o3 && content.pathways?.[o3[1]] && o3[1] !== pfad) continue;
     const ort = marathonOrt(content, id);
     if (begleiter.has(id) && ort.startsWith('kein fester Ort')) continue; // nur als Begleiter eines anderen Gegners
-    const kapitel = marathonKapitel(content, id);
+    let kapitel = marathonKapitel(content, id);
     const [hi, lo] = MARATHON_KAPITEL[kapitel].seq;
     const boss = MARATHON_BOSSE[id];
     const stufe = encounterSeq(enc, content);
-    const seq = boss?.seq ?? Math.max(lo, Math.min(hi, Math.ceil(stufe)));
+    let seq = boss?.seq ?? Math.max(lo, Math.min(hi, Math.ceil(stufe)));
+    // Höhere Wesen (min_seq): darunter prallt fast alles ab (Combat.wardMult), im Spiel trifft man sie erst mit dieser
+    // Sequenz (z. B. Nebelseite: Übergang erst ab Seq 5). Passt das nicht ins Kapitel, kommen sie später: in den alten
+    // Städten mit der Rückreise ab Seq 3 (K5), sonst im ersten Kapitel, in dem man diese Sequenz hat.
+    if (enc.min_seq && seq > enc.min_seq) {
+      if (enc.min_seq >= lo) seq = enc.min_seq;
+      else if (kapitel <= 3) { kapitel = 5; seq = MARATHON_KAPITEL[5].seq[0]; }
+      else {
+        const k = Object.entries(MARATHON_KAPITEL).find(([n, d]) => Number(n) > kapitel && d.seq[1] <= enc.min_seq);
+        if (k) { kapitel = Number(k[0]); seq = Math.min(k[1].seq[0], enc.min_seq); }
+      }
+    }
     out.push({ id, name: enc.name ?? id, kapitel, seq, ort, rang: rang(id, enc), stufe, hp: enc.hp ?? 0, boss: !!boss, frueh: !!boss?.frueh, ende: !!boss?.ende });
   }
   // Rivale ab Wexmoor: je Sequenz einmal (rivale_<pfad>_<seq>), dort, wo man diese Sequenz zuerst hat

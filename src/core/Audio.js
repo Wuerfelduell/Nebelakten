@@ -169,8 +169,10 @@ export class Audio {
     this.active.add(record);
     this.mix(record);
     sound.setMute(this.hidden);
+    // Phaser liest sound.volume aus gain.value, das erst nach dem nächsten Audio-Takt stimmt: direkt nach setVolume
+    // käme noch 1 zurück und play() würde jeden neuen Klang mit voller Lautstärke starten (Regler auf 0 wirkungslos).
     const config = {
-      volume: sound.volume, loop: !!opts.loop,
+      volume: this.level(record), loop: !!opts.loop,
       rate: kind === 'sfx' && !opts.loop ? 0.97 + this.random() * 0.06 : 1,
     };
     let started;
@@ -181,7 +183,7 @@ export class Audio {
         sound.addMarker({ name: 'intro', start: 0, duration: start });
         sound.once('complete', () => {
           if (this.active.has(record)) {
-            if (!sound.play('body', { ...config, volume: sound.volume })) this.remove(record);
+            if (!sound.play('body', { ...config, volume: this.level(record) })) this.remove(record);
           }
         });
         started = sound.play('intro', { ...config, loop: false });
@@ -251,9 +253,14 @@ export class Audio {
     return record.sound;
   }
 
-  mix(record) {
+  /** Ziel-Lautstärke eines Klangs aus Reglern, Manifest, Einzelpegel und Blende (nie aus sound.volume lesen). */
+  level(record) {
     const bus = record.kind === 'musik' ? 'musik' : 'effekte';
-    record.sound.setVolume(clamp(this.master * this.levels[bus] * record.entry.volume * record.gain * record.envelope));
+    return clamp(this.master * this.levels[bus] * record.entry.volume * record.gain * record.envelope);
+  }
+
+  mix(record) {
+    record.sound.setVolume(this.level(record));
   }
 
   fade(record, to, ms, remove = false) {

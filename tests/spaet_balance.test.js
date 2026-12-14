@@ -31,7 +31,10 @@ test('Ab Seq 4 wächst Grundschaden außerhalb der Gestalt mit der Waffe (wie Wa
   const lat = content.pathways.laterne.seqs[3].skill;
   assert.equal(held('laterne', 3, 'cwz_quittungsdegen').pathwaySkills()[lat.id].flat, lat.flat);
   const s5skill = content.pathways.echo.seqs[5].skill;
-  assert.equal(held('echo', 3, 'cwz_quittungsdegen').pathwaySkills()[s5skill.id].flat, s5skill.flat);
+  // Seq 5 wächst nicht mit der Waffe, nur mit der Meisterschaft (Seb 07.12.: ältere Fertigkeiten werden stärker)
+  const alt = held('echo', 3, 'cwz_quittungsdegen').pathwaySkills()[s5skill.id];
+  assert.ok(alt.meister > 1);
+  assert.equal(alt.flat, Math.round(s5skill.flat * alt.meister));
 });
 
 test('Ab Kapitel 4 ist der Koop-Aufschlag gedeckelt; Story-Bosse mit festem Wert bleiben', () => {

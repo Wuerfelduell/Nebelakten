@@ -3,7 +3,7 @@
 // sonst hätte ein Spieler Vorteile). Zustand `rivalen`: { p1: {...}, p2: {...} } mit Pfad, Sequenz, Status usw.
 // Alles, was würfelt, würfelt mit festem Startwert je Spieltag (bzw. je Treffen) und Spieler, damit Neuladen nichts ändert.
 import { seeded } from './Gatherings.js';
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 import { RIVALEN, RIVALE_REGELN as R, RIVALE_ART, rivaleArtText, rivaleEncId, rivaleName, rivaleText } from '../data/rivale.js';
 import { pvgFlag } from '../data/pfadviertelGeschichte.js';
 import { aufstiegHinweise } from '../data/aufstiegHinweise.js';
@@ -36,7 +36,7 @@ export function cleanRivalen(data) {
 
 export const rivaleMethods = {
   rivaleTagNr() {
-    return Math.floor((this.playTime ?? 0) / DAY_SECONDS);
+    return Math.floor((this.playTime ?? 0) / TAKT_SECONDS);
   },
 
   /** Pfad von Spieler n (1 oder 2), egal wer gerade handelt. */

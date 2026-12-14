@@ -41,7 +41,7 @@ const b = {
 };
 let server, browser, page, nav, welt, depot;
 let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
-let letzteUhr = null, uhrMinuten = 0, uhrBei = 0, fortschrittBei = 0;
+let letzteUhr = null, uhrMinuten = 0, uhrBei = 0, fortschrittBei = 0, uhrNachKampf = false;
 const letzte = [];
 const sperren = new Set();
 const kampf = erstelleKampfspieler({ profil: b.profil, seed: b.seed, aktion,
@@ -70,7 +70,9 @@ function liesUhr(text) {
   const m = text?.match(/\b(\d{2}):(\d{2})\b/);
   if (!m) return;
   const minute = Number(m[1]) * 60 + Number(m[2]);
-  if (letzteUhr !== null) uhrMinuten += (minute - letzteUhr + 1440) % 1440;
+  // Die Zeit eines Kampfes zählt nicht als Leerlauf auf der Welt.
+  if (letzteUhr !== null && !uhrNachKampf) uhrMinuten += (minute - letzteUhr + 1440) % 1440;
+  uhrNachKampf = false;
   letzteUhr = minute;
 }
 async function foto(index, bildtext) {
@@ -166,6 +168,7 @@ async function spieleGeschichte(url) {
     }
     if (depot && await depot.vorSchritt(page, s, aktuell)) continue;
     if (await kampf.spieleSchritt(page)) {
+      uhrNachKampf = true;
       if (depot && kampf.letzterAusgang) {
         await depot.nachKampf(kampf.letzterGegner, kampf.letzteId);
         if (dunscarBetreten && /Starling.*Sequenz\s*3/i.test(kampf.letzterGegner)) {

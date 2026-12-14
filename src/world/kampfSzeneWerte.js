@@ -10,6 +10,9 @@ export const STAGE_LIFT = 32;
 
 export const GROUND_Y = 200 - STAGE_LIFT;
 
+/** Seb 08.12.: alle Kampffiguren (Ermittler, Gestalt, Gegner, Elite, Boss) in EINER Pixelgröße. Größenunterschiede kommen nur aus der Zeichnung. */
+export const KAMPF_SKALA = 1.5;
+
 export const PLAYER_X = 140;
 
 export const ENEMY_X = 345;

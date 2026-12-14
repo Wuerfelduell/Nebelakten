@@ -109,7 +109,7 @@ function kampf(content, pid) {
   const n = seq1Namen(content, pid);
   const base = {
     id, name: n.name[0], sprite: 'wild', sheet: `hg_battle_${pid}__s1`, pathway: pid, occult: true, chapter: 5,
-    boss: true, elite: false, beyonder: true, tier_seq: 1, min_seq: 1, hp: SEQ1_HP, armor: 16, dmg_mult: 1, max_round_dmg: 0.16,
+    boss: true, elite: false, beyonder: true, tier_seq: 1, min_seq: 1, hp: SEQ1_HP, armor: 16, dmg_mult: 1,
     fleeable: true, duo_hp_mult: SEQ1_DUO_HP_MULT, spaet_leben: true, on_win: {},
     attacks: [schlag(S(0), 170, [1000, 1600]), schlag(S(1), 96, [700, 1200, 1700, 2200], { nerves: 14 }),
       { name: S(3), action: 'guard', value: 8, text: T('guard') }, schlag(S(2), 260, [2300], { unparryable: true, nerves: 20 })],

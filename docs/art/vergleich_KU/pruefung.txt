@@ -1,0 +1,32 @@
+Prüfung KU gegen origin/main
+
+docs/art/ku_miriam_szenen.png  [neu]  2792x1117, 1276 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_01.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_01b.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_02.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_02b.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_03.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_03b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_04.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_04b.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_05.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_05b.png  [neu]  480x270, 26 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_06.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx1.png  [neu]  480x270, 5 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_auftritt_fx2.png  [neu]  480x270, 18 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_01.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_01b.png  [neu]  480x270, 19 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_02.png  [neu]  480x270, 20 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_02b.png  [neu]  480x270, 21 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_03.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_03b.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_04.png  [neu]  480x270, 22 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_04b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_05.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_05b.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_06.png  [neu]  480x270, 24 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx1.png  [neu]  480x270, 7 Farben
+public/sprites/ui/zwischenszenen/k1_miriam/cs_k1_miriam_verwandlung_fx2.png  [neu]  480x270, 20 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

@@ -113,3 +113,17 @@ Typografie macht `src/core/typografieEn.js` beim Anzeigen für jeden englischen 
 - Nebelseite → Fog Side; Übergang → crossing; diesseits → on this side; stilles Wesen → silent being
 - Fasserin → the setter; Fassung → setting; Fasserlohn → setting fee; Beutestück → trophy; Gastgeber → host; Auftrag → commission
 - Spitznamen „Klammer“, „Frost“ bleiben deutsch (Glossar oben: Pfiff → Whistle, Zunder → Tinder)
+
+## Kontext (seit 12.12.)
+
+Ein schlichter deutscher Schlüssel hat über alle Wörterbuch-Dateien genau EINE Übersetzung (tests/i18n_kontext.test.js). Heißt ein Wort je nach Szene anders, steht es als „@<szene> Text“ (src/i18n/kontext.js). Szene = data-tr eines Vorfahren: Ui.open setzt die Fensterart (abspann, chiffre, notebook, combat …), dazu galerie, prompt (Hinweiszeile „E …“), rivale. Phaser-Texte: `.trKontext`.
+
+| Deutsch | schlicht | in Szene |
+|---|---|---|
+| Ansehen | reputation | prompt: Look · galerie: View |
+| Zu zweit | Two of them (Gegnerangriff) | abspann: Together |
+| Geheim | Secret (Erfolge) | chiffre: Coded |
+| Ziel | Goal | rivale: Agenda |
+| Kontrollverlust / Ein Traum | Loss of control / A dream | galerie: Loss of Control / A Dream |
+| Fallbuch | Book of the Fallen | |
+| Kalkberge | Lime Hills | |

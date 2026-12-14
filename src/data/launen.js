@@ -3,7 +3,7 @@
  * Es wird stärker, aber auch eigenwilliger: Ab „Gebunden“ will es jeden Spieltag etwas, und wer es enttäuscht,
  * spürt seinen Groll. Logik: core/Launen.js. Werte hier, damit Balance an einer Stelle bleibt.
  */
-import { DAY_SECONDS } from '../core/Clock.js';
+import { TAKT_SECONDS } from '../core/Clock.js';
 
 /**
  * Bindungsstufen nach Tragezeit (gespielte Sekunden im Inventar, nicht beiseitegelegt).
@@ -12,9 +12,9 @@ import { DAY_SECONDS } from '../core/Clock.js';
  */
 export const LAUNE_STUFEN = [
   { stufe: 0, ab: 0, name: 'Fremd', boon: 1, curse: 1, fordert: false, pfad: false, text: 'Es kennt dich noch nicht.' },
-  { stufe: 1, ab: DAY_SECONDS, name: 'Vertraut', boon: 1.25, curse: 1, fordert: false, pfad: false, text: 'Es hat sich an deine Hand gewöhnt.' },
-  { stufe: 2, ab: DAY_SECONDS * 3, name: 'Gebunden', boon: 1.5, curse: 1, fordert: true, pfad: false, text: 'Es gehört zu dir. Und es will etwas.' },
-  { stufe: 3, ab: DAY_SECONDS * 6, name: 'Verwachsen', boon: 2, curse: 1.25, fordert: true, pfad: true, text: 'Es ist ein Teil von dir geworden, mit eigenem Willen.' },
+  { stufe: 1, ab: TAKT_SECONDS, name: 'Vertraut', boon: 1.25, curse: 1, fordert: false, pfad: false, text: 'Es hat sich an deine Hand gewöhnt.' },
+  { stufe: 2, ab: TAKT_SECONDS * 3, name: 'Gebunden', boon: 1.5, curse: 1, fordert: true, pfad: false, text: 'Es gehört zu dir. Und es will etwas.' },
+  { stufe: 3, ab: TAKT_SECONDS * 6, name: 'Verwachsen', boon: 2, curse: 1.25, fordert: true, pfad: true, text: 'Es ist ein Teil von dir geworden, mit eigenem Willen.' },
 ];
 
 /**
@@ -31,7 +31,7 @@ export const GROLL_STUFEN = [
 export const GROLL_MAX = 3;
 
 /** Nur wer an einem Tag mindestens so lange (Sekunden) dabei war, wird an diesem Tag beurteilt. */
-export const LAUNE_TAG_MIN = DAY_SECONDS / 2;
+export const LAUNE_TAG_MIN = TAKT_SECONDS / 2;
 
 /**
  * Wesen eines Artefakts (aus seinen Vorteilen abgeleitet) und was es ab „Gebunden“ jeden Spieltag will.
@@ -87,7 +87,7 @@ export function cleanLaunen(l) {
 /** Meldungen beim Aufstieg der Bindung (Stufe 1–3). */
 export const STUFE_MELDUNG = {
   1: 'Die Bindung wächst. Es ist dir jetzt vertraut, seine Vorteile wirken stärker.',
-  2: 'Es ist jetzt an dich gebunden und noch stärker. Ab jetzt will es jeden Spieltag etwas von dir.',
+  2: 'Es ist jetzt an dich gebunden und noch stärker. Ab jetzt will es jede halbe Stunde etwas von dir.',
   3: 'Es ist mit dir verwachsen. Seine Vorteile wirken doppelt, seine Flüche schwerer, und es will auch, dass du nach deinem Pfad lebst.',
 };
 /** Meldungen, wenn der Groll steigt (Stufe 1–3). */

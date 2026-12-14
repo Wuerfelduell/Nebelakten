@@ -57,7 +57,11 @@ test('Wexmoor: Eliten und Bosse schafft nur, wer fast jeden Schlag liest; halbe 
     const flawless = e.elite && content.zones[e.zone].tier >= 3 && result.outcome !== 'won' ? fight(hero(tierOf(e), seqOf(e)), id, PLAY(FLAWLESS, seqOf(e))) : null;
     assert.ok(result.outcome === 'won' || flawless?.result.outcome === 'won', `${id}: verloren in Runde ${combat.round}`);
     assert.ok(s.hp < s.maxHp || combat.round <= 3, `${id}: auch Könner verlieren Leben, wenn der Kampf länger dauert`);
-    assert.equal(fight(hero(tierOf(e), seqOf(e)), id, PLAY(HALF, seqOf(e))).result.outcome, 'lost', `${id}: halbe Deckung`);
+    // Seb 07.12.: ältere Fertigkeiten wachsen mit (Meisterschaft) und kosten weniger Nerven. Wer auf Seq 5 nur halb deckt,
+    // kann das Leuchtfeuer knapp schaffen, kommt aber nie ungeschoren davon (höchstens 40 % Leben übrig).
+    const halb = hero(tierOf(e), seqOf(e));
+    const h = fight(halb, id, PLAY(HALF, seqOf(e))).result.outcome;
+    assert.ok(h === 'lost' || halb.hp < halb.maxHp * 0.4, `${id}: halbe Deckung (${h}, ${halb.hp}/${halb.maxHp})`);
   }
 });
 
@@ -282,9 +286,9 @@ test('Kein Schadensdeckel in Wexmoor: der Spieler macht vollen Schaden, die Gegn
   }
   assert.equal(new Combat(hero(3), 'torfgaenger').maxRoundDmg, 0);
   assert.equal(new Combat(hero(3), 'namenlose').maxRoundDmg, 0);
-  // Grauspäher tanken seit dem Umbau ebenfalls über Leben (kein Deckel mehr), Kettlegate-Bosse behalten ihre Grenze am Gegner
+  // Grauspäher tanken seit dem Umbau ebenfalls über Leben; seit 07.12. haben auch die Kettlegate-Bosse keinen Deckel mehr
   assert.equal(new Combat(hero(3), 'wx_grauspaeher_fight').maxRoundDmg, 0);
-  assert.ok(new Combat(hero(3), 'starling_fight').maxRoundDmg > 0);
+  assert.equal(new Combat(hero(3), 'starling_fight').maxRoundDmg, 0);
   // Voller Schaden kommt an: ein Treffer über dem alten Viertel wird nicht mehr gekappt
   const c = new Combat(hero(3), 'torfgaenger');
   c.hurtEnemy(Math.round(c.enemy.maxHp * 0.6));

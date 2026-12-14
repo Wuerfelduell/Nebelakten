@@ -1,0 +1,9 @@
+Prüfung KS gegen origin/main
+
+public/sprites/battle/enemy_gallowmere_ks.png  [neu]  384x384, 23 Farben; Figur 47–50 px in 64er-Zelle
+public/sprites/battle/enemy_schwellenhund_ks.png  [neu]  576x576, 26 Farben; Figur 43–76 px in 96er-Zelle
+public/sprites/battle/enemy_vielrufer_ks.png  [neu]  576x576, 27 Farben; Figur 79–81 px in 96er-Zelle
+public/sprites/battle/enemy_vorhauer_ks.png  [neu]  576x576, 24 Farben; Figur 64–73 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

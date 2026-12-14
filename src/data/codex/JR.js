@@ -1,0 +1,1 @@
+export default { id: 'JR', auftrag: 'Handlungs-Streifen Wexmoor', extras: ['fs_salzsegen_gast_2', 'fs_salzsegen_gast_3', 'fs_salzsegen_gast_4', 'sedge', 'brack', 'fa2_vance', 'fa2_traeger', 'price_wx', 'pedell', 'k2n_zeichner', 'k2a_veit', 'nba_ratsakte_geber', 'wyle', 'k2n_student', 'lichtmann', 'nba_schreiber_geber', 'brandt', 'k2n_waerter', 'nba_torfstecherin_geber'] };

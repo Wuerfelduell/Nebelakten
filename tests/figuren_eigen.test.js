@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadContent } from './helpers.js';
-import { CHARACTER_SHEETS, SHEETS, FIGUREN_EIGEN } from '../src/world/assets.js';
+import { CHARACTER_SHEETS, SHEETS, FIGUREN_EIGEN, KO_LAUFBLAETTER } from '../src/world/assets.js';
 
 const content = loadContent();
 const man = JSON.parse(readFileSync(new URL('../public/sprites/manifest-figuren-eigen.json', import.meta.url), 'utf8'));
@@ -15,7 +15,9 @@ test('Eigene Figuren: zehn Blätter 64x128, registriert, Datei vorhanden', () =>
     const a = man.assets.find((x) => x.npc === id);
     assert.ok(a, id);
     assert.deepEqual([a.width, a.height, a.frameWidth, a.frameHeight], [64, 128, 16, 32], id);
-    assert.equal(CHARACTER_SHEETS['npc_' + id], 'fig_' + id);
+    // Codex KO (Seb 09.12.): einzelne Figuren laufen inzwischen mit neuem ko_-Blatt
+    const ko = KO_LAUFBLAETTER.includes(id);
+    assert.equal(CHARACTER_SHEETS['npc_' + id], (ko ? 'ko_' : 'fig_') + id);
     assert.equal(SHEETS['fig_' + id], a.file);
     assert.ok(existsSync(new URL('../public/sprites/' + a.file, import.meta.url)), a.file);
     assert.ok(content.npcs[id], id + ' fehlt im Inhalt');

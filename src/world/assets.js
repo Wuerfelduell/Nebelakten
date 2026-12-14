@@ -1494,6 +1494,7 @@ export function battleSheetDef(scene, sheet) {
     const def = assets.find((a) => a.id === sheet && a.animations) ?? (file && assets.find((a) => a.file === file && a.animations));
     if (def) return def;
   }
+  if (CODEX_ANIM[sheet]) return CODEX_ANIM[sheet]; // Codex-Eingang (src/data/codex/)
   return GEGNER_VARIANTEN[sheet] ? battleSheetDef(scene, GEGNER_VARIANTEN[sheet]) : null; // Skript-Variante: Animationen des Basis-Sheets
 }
 /** Paket F: Bosse nennen ihre Animationen anders als der Kampfablauf. */
@@ -2295,6 +2296,7 @@ export const STORY_UMBAU_SCENES = [
   'vm_lese_fallbuch_nicht_angekommen', 'vm_lese_gewichtslos', 'vm_lese_rezept_drei', 'vm_lese_harrow_portraet', 'vm_lese_pegelrad', 'vm_lese_ismay_brief',
   'vm_szene_ismay_erwacht', 'vm_szene_ismay_wartet', 'vm_szene_kettenadern', 'vm_szene_koop_zwei', 'vm_szene_vorbereitung',
   'vm_szene_tag1_morgen', 'vm_szene_tag2_morgen', 'vm_szene_tag3_morgen',
+  'zw_moor_zug', 'zw_sturz', 'zw_linie_unten', // Codex IK: Reisebilder der Zwischenszenen
   'k7_szene_abschied_stadt', 'k7_szene_drei_tage', 'k7_szene_du_nimmst', 'k7_szene_duell_beginn', 'k7_szene_ismay_nimmt', 'k7_szene_koop_rettung',
   'k7_szene_leeres_ritual', 'k7_szene_starlings_rest', 'k7_szene_zustimmung', 'seq0_szene_gewicht', 'seq0_szene_kreis_fremd', 'seq0_szene_kreis_nah',
   'vm_szene_ismay_treffen',
@@ -2612,7 +2614,7 @@ for (const [id, [w, h = w]] of Object.entries(DS_ENEMIES)) {
   BESTIARY_FILES[id] = `F_${id}`;
   if (!BESTIARY.includes(id)) BESTIARY.push(id);
 }
-for (const id of ['nachhall', 'kalkstaubgeist']) FADING_SHEETS.push(`enemy_${id}`);
+for (const id of ['nachhall', 'kalkstaubgeist']) FADING_SHEETS.push(`enemy_${id}`, `enemy_${id}_kt`); // _kt: Astra KT (12.12.)
 for (const id of DS_BOSSES) {
   BOSS_INTROS[id] = `${id}_ds`;
   BOSS_INTRO_IMAGES[`${id}_ds`] = [`DS_boss_${id}`, `ui/DS_boss_${id}.png`];
@@ -2856,6 +2858,8 @@ WX2_PROPS.forEach((n, i) => { PROP_CELLS[`wx2_${n}`] = ['wx2_props', (i % 8) * 1
 export const WX2_GROSS = ['kahn', 'torfstapel', 'kran', 'schleusenrad', 'fischkutter', 'salzwagen', 'netzgestell', 'torfkarre',
   'gangway', 'schleusentor', 'bojenmast', 'holzstapel', 'salzberg', 'reusengruppe', 'nebelhorn', 'rettungsboot'];
 WX2_GROSS.forEach((n, i) => { PROP_CELLS[`wx2g_${n}`] = ['wx2_gross', (i % 4) * 32, Math.floor(i / 4) * 32, 32, 32]; PROP_ORIGINS[`wx2g_${n}`] = 0.85; });
+SHEETS.wx_lok = 'props/wx_lok.png';
+PROP_ANIMS.wx_lok = ['wx_lok', [[0, 0, 96, 56], [96, 0, 96, 56]], 3];
 /** Animierte Props (4 Frames je Zeile), Anim-Key wx2a_<name>. */
 export const WX2_ANIMS = ['laterne', 'netz', 'reuse', 'boje', 'schilf', 'nebelhorn'];
 WX2_ANIMS.forEach((n, row) => { PROP_ANIMS[`wx2a_${n}`] = ['wx2_anim', [0, 1, 2, 3].map((f) => [f * 16, row * 16, 16, 16]), 6]; });
@@ -3464,6 +3468,9 @@ for (const id of BN_IDS) {
   HEADS.push(id);
   HEAD_FILES[id] = `portraits/heads/${id}.png`;
 }
+OVERWORLD_SHEETS.bn_kalkbraut__sg_schlackenbraut = ['characters/bn_kalkbraut__sg_schlackenbraut.png', 16, 32];
+BATTLE_SHEETS.enemy_wx_brandt = ['battle/enemy_wx_brandt.png', 64];
+ANIM_ALIASES.enemy_wx_brandt = { attack: 'attack1', special: 'attack2', cast: 'attack2' };
 ICON32.push('bnl_zollkrone', 'bnl_stilleschlacke', 'bnl_lohnwurzel', 'bnl_lochzange', 'bnl_kalkband', 'bnl_umkehrletter', 'bnl_kaltventil', 'bnl_gesichtsabdruck');
 
 /** Codex DE: Fahrende Auktion (Perpetua Vance, Träger, drei Mitbieter): Lauf-Sheets, Köpfe und Porträts. */
@@ -3588,7 +3595,6 @@ export const GEGNER_VARIANTEN = {
   enemy_wxk_moorhehler: 'enemy_k3k_walzenhehler',
   enemy_wxk_linsendieb: 'enemy_laternendieb',
   enemy_wx_pfandleiherin: 'enemy_schleier_messerin', // eigenes Blatt: tools/art/claude_code/maud_kampf.py
-  enemy_wx_brandt: 'enemy_schleier_messerin', // Brandt: Mauds Blatt umgefärbt (tools/art/varianten/gegner.py)
   enemy_k5s_sammler: 'enemy_starling',
 };
 /** Pfadviertel-Gegner je Pfad (tools/art/claude_code/o3_varianten.py): <basis>__o3_<pfad>, Oberhaupt <basis>__o3t_<pfad>. Gesetzt in data/seqHoch.js. */
@@ -3956,4 +3962,70 @@ export const HD_PORTRAETS = {'kgl_e_laternenanzuender': 'kgl_e_laternenanzuender
 for (const [id, person] of Object.entries(HD_PORTRAETS)) {
   PORTRAITS[id] = `${person}_emotions.png`;
   delete NB2_PORTRAETS[id]; delete NA_PORTRAETS[id]; delete CW_VORRAT_PORTRAETS[id]; // Vorrats-Bild ist ersetzt
+}
+
+/**
+ * Seb 08.12.: alle Kampffiguren in einer Pixelgröße (KAMPF_SKALA 1,5). Die alten Sonder-Skalen je Blatt fallen weg.
+ * Ausnahme nur, wo die Zeichnung bei 1,5 über die Bühne hinausragt (> 150 px): diese Blätter brauchen eine kleinere Neuzeichnung (Codex).
+ */
+const UEBERGROSS = /^enemy_(starling_s[12]|pegelherrin_register_(neu|p2)|ismay_koenigin)/;
+for (const k of Object.keys(BATTLE_SHEET_SCALE)) if (!UEBERGROSS.test(k)) delete BATTLE_SHEET_SCALE[k];
+
+/**
+ * Codex-Eingang (Seb 08.12.): Jeder Codex-Auftrag trägt seine Grafik in EINE eigene Datei src/data/codex/<ID>.js ein,
+ * statt diese Datei zu ändern (sonst Merge-Konflikte bei vielen PRs am Tag). Format: docs/codex/EINGANG.md.
+ * Im Browser lädt Vite alle Dateien des Ordners; in Node-Tests prüft tests/codex_eingang.test.js sie einzeln.
+ */
+/** Feste Kampfblatt-Raster. standard = 6x5 (idle 4, attack1 6, attack2 6, hurt 3, defeated 6), boss = 6x6 (+ special 6). */
+export const CODEX_RASTER = {
+  standard: { columns: 6, rows: 5, reihen: [['idle', 4, -1, 4], ['attack1', 6], ['attack2', 6], ['hurt', 3], ['defeated', 6]] },
+  boss: { columns: 6, rows: 6, reihen: [['idle', 4, -1, 4], ['attack1', 6], ['attack2', 6], ['special', 6], ['hurt', 3], ['defeated', 6]] },
+};
+/** Kampfblatt → Animationsdefinition (für Blätter aus dem Codex-Eingang, die kein Manifest haben). */
+export const CODEX_ANIM = {};
+export function codexRasterDef(raster) {
+  const r = CODEX_RASTER[raster];
+  if (!r) return null;
+  const animations = {};
+  r.reihen.forEach(([name, n, repeat = 0, fps = 8], reihe) => {
+    animations[name] = { frames: Array.from({ length: n }, (_, i) => reihe * r.columns + i), frameRate: fps, repeat };
+  });
+  return { columns: r.columns, rows: r.rows, animations };
+}
+/** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
+export const CODEX_BEGEGNUNGEN = {};
+/** Kampfblatt-Kandidaten einer Begegnung in Vorrangreihenfolge: Codex-Eingang, enc.sheet, Zuordnung, Sprite. */
+export const kampfBlattKandidaten = (encId, enc) => [CODEX_BEGEGNUNGEN[encId], enc?.sheet, ENCOUNTER_SHEETS[encId], ENEMY_BATTLE_SHEETS[enc?.sprite]];
+/** Trägt Codex-Einträge ein. Liefert die Liste der eingetragenen Schlüssel (für Tests). */
+export function codexEintragen(eintraege) {
+  const neu = [];
+  for (const e of eintraege) {
+    for (const [key, datei] of Object.entries(e.sheets ?? {})) { SHEETS[key] = datei; neu.push(key); }
+    for (const [npc, key] of Object.entries(e.figuren ?? {})) { CHARACTER_SHEETS[`npc_${npc}`] = key; neu.push(`npc_${npc}`); }
+    for (const [key, k] of Object.entries(e.kampf ?? {})) {
+      BATTLE_SHEETS[key] = [k.datei, k.zelle];
+      const def = k.raster && codexRasterDef(k.raster);
+      if (def) CODEX_ANIM[key] = { id: key, file: k.datei, frameWidth: k.zelle, frameHeight: k.zelle, ...def };
+      ANIM_ALIASES[key] = k.aliase ?? (k.raster === 'boss' ? { attack: 'attack1', special: 'special', cast: 'attack2' } : { attack: 'attack1', special: 'attack2', cast: 'attack2' });
+      delete GEGNER_VARIANTEN[key]; // eigenes Blatt statt Umfärbung
+      neu.push(key);
+    }
+    for (const [enc, key] of Object.entries(e.begegnungen ?? {})) { ENCOUNTER_SHEETS[enc] = key; CODEX_BEGEGNUNGEN[enc] = key; neu.push(`enc:${enc}`); }
+    for (const [enc, def] of Object.entries(e.kartenfiguren ?? {})) { OVERWORLD_SHEETS[enc] = typeof def === 'string' ? [def, 16, 32] : def; neu.push(`karte:${enc}`); }
+    for (const id of e.extras ?? []) { ANIM_SHEETS[`extra_npc_${id}`] = [`characters/${id}_extra.png`, 16, 32]; neu.push(`extra:${id}`); } // Handlungs-Streifen 64x32
+    for (const [id, datei] of Object.entries(e.portraets ?? {})) { PORTRAITS[id] = datei; neu.push(`portrait:${id}`); }
+    for (const [enc, bg] of Object.entries(e.hintergruende ?? {})) { ENCOUNTER_BACKGROUNDS[enc] = bg; neu.push(`bg:${enc}`); }
+    for (const [ort, bg] of Object.entries(e.orte ?? {})) { BATTLE_BACKGROUNDS[ort] = bg; neu.push(`ort:${ort}`); }
+    for (const [ort, bg] of Object.entries(e.nachts ?? {})) { BATTLE_BACKGROUNDS_NIGHT[ort] = bg; neu.push(`nacht:${ort}`); }
+  }
+  return neu;
+}
+const CODEX_MODULE = import.meta.env ? import.meta.glob('../data/codex/*.js', { eager: true }) : {};
+codexEintragen(Object.keys(CODEX_MODULE).sort().map((k) => CODEX_MODULE[k].default).filter(Boolean));
+
+// --- Codex KO Teil B (Seb 09.12.): Kräuterfrau und Schneiderin laufen mit neuem Blatt passend zu ihrem Handlungs-Streifen (ersetzt fig_) ---
+export const KO_LAUFBLAETTER = ['ds_kraeuterfrau', 'wx_schneiderin'];
+for (const id of KO_LAUFBLAETTER) {
+  SHEETS['ko_' + id] = 'characters/ko_' + id + '_walk.png';
+  CHARACTER_SHEETS['npc_' + id] = 'ko_' + id;
 }

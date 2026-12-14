@@ -44,8 +44,7 @@
     "lose_text": "Du kommst auf der Pritsche im Revier zu dir. Der Auftrag bleibt offen; nach einer Pause kannst du zurückkehren.",
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
     "win_text": "Der Ruß fällt auseinander. Ben wird den Schlot neu verfugen müssen.",
-    "occult": true,
-    "max_round_dmg": 0.34
+    "occult": true
   },
   "kg_kanalrettung": {
     "name": "Gasgeist am hinteren Ventil",
@@ -92,8 +91,7 @@
     "lose_text": "Du kommst auf der Pritsche im Revier zu dir. Der Auftrag bleibt offen; nach einer Pause kannst du zurückkehren.",
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
     "win_text": "Der Geist zerfällt. Du ziehst Orrin vom undichten Ventil zur Leiter und übergibst ihn Hale.",
-    "occult": true,
-    "max_round_dmg": 0.34
+    "occult": true
   },
   "kg_rattenschwarm": {
     "name": "Verfangener Rattenschwarm",
@@ -138,8 +136,7 @@
     },
     "lose_text": "Du kommst auf der Pritsche im Revier zu dir. Der Auftrag bleibt offen; nach einer Pause kannst du zurückkehren.",
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
-    "win_text": "Der Schwarm flieht durch den Ablauf und lässt Draht und Fell zurück. Der Schlachthofmeister besteht auf dem Wort „vernichtet“ für seine Rechnung.",
-    "max_round_dmg": 0.34
+    "win_text": "Der Schwarm flieht durch den Ablauf und lässt Draht und Fell zurück. Der Schlachthofmeister besteht auf dem Wort „vernichtet“ für seine Rechnung."
   },
   "kg_kopfgeld_siegelbrecher": {
     "name": "Leda Marn, die Siegelbrecherin",
@@ -180,7 +177,7 @@
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
     "win_text": "Leda legt die Brechstange quer über eine leere Kiste. „Mit Siegeln schließen sie Lager, ohne Siegel schließen sie mich ein. Verstanden.“",
     "armor": 1,
-    "max_round_dmg": 0.25
+    "deckel_leben": 1.4
   },
   "kg_kopfgeld_schichtdieb": {
     "name": "Bramwell Silt, der Schichtdieb",
@@ -221,7 +218,7 @@
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
     "win_text": "Silt lässt seine Kerbzange fallen. „Die Schicht war doch ohnehin bezahlt.“ Er hört selbst, wie wenig das erklärt.",
     "armor": 1,
-    "max_round_dmg": 0.25
+    "deckel_leben": 1.4
   },
   "kg_kopfgeld_pfandvogt": {
     "name": "Nessa Rusk, die Pfandvögtin",
@@ -262,6 +259,6 @@
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
     "win_text": "Rusk setzt den Haken ab und zählt ihre Kisten. „Wer unterschreibt mir den Verlust?“ Du zeigst ihr den Haftauftrag.",
     "armor": 1,
-    "max_round_dmg": 0.25
+    "deckel_leben": 1.4
   }
 }

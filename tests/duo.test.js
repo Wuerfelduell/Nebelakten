@@ -208,7 +208,7 @@ test('Gegnerleben zu zweit richtet sich nach der Schlagkraft von Spieler 2', () 
   const strong = pair();
   const weak = hero();
   weak.addP2(); // Spieler 2 mit Spazierstock
-  const base = content.encounters.miss_wren.hp * ENEMY_HP_MULT;
+  const base = content.encounters.miss_wren.hp * ENEMY_HP_MULT * (content.encounters.miss_wren.deckel_leben ?? 1);
   assert.equal(new Combat(strong, 'miss_wren').enemy.maxHp, Math.round(base * (1 + DUO_HP_SHARE)), 'gleich stark: +150 %');
   const w = new Combat(weak, 'miss_wren').enemy.maxHp;
   assert.ok(w < base * (1 + DUO_HP_SHARE) && w >= Math.round(base * (1 + DUO_HP_SHARE_MIN)), 'schwacher Spieler 2: mindestens +70 %');

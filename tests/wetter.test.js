@@ -40,6 +40,7 @@ test('Nebelnacht: selten, nie in den ersten Nächten, setzt flüchtige Flags; Ne
   for (let p = 1; p < 600; p += 2) if (nebelnachtAt(p * N + 1)) count++;
   assert.ok(count > 20 && count < 100, `etwa jede sechste Nacht (${count} von 300)`);
   assert.ok(!nebelnachtAt(N + 1) && !nebelnachtAt(3 * N + 1), 'die ersten Nächte bleiben ruhig');
+  for (let t = 1; t < 3600; t += 60) assert.ok(!nebelnachtAt(t), 'die erste Spielstunde bleibt ruhig');
   const p = ersteNebelnacht();
   const s = new GameState(content);
   s.playTime = p * N + 10;
@@ -59,7 +60,7 @@ test('Nebelnacht: selten, nie in den ersten Nächten, setzt flüchtige Flags; Ne
   s.playTime = p * N + 10;
   const a = s.merchantStock(nebelMerchant('wexmoor'));
   assert.equal(a.length, 3);
-  s.playTime = p * N + 800;
+  s.playTime = p * N + N - 10;
   assert.deepEqual(s.merchantStock(nebelMerchant('wexmoor')), a, 'die ganze Nacht dasselbe Angebot');
 });
 
@@ -70,7 +71,7 @@ test('Schlafen: nachts einmal je Nacht, tagsüber Nickerchen mit Abklingzeit, Sp
   s.schlafMerken('nickerchen');
   assert.equal(s.schlafStatus().kind, null);
   assert.match(s.schlafStatus().text, /nicht müde/);
-  s.playTime = 10 + NAP_COOLDOWN - 1;
+  s.playTime = N + 5;
   assert.equal(s.schlafStatus().kind, 'nacht', 'nachts geht Schlafen trotz Nickerchen');
   s.schlafMerken('nacht');
   assert.equal(s.schlafStatus().kind, null);
@@ -79,6 +80,8 @@ test('Schlafen: nachts einmal je Nacht, tagsüber Nickerchen mit Abklingzeit, Sp
   t.load(s.serialize());
   t.playTime = s.playTime;
   assert.equal(t.schlafStatus().kind, null, 'nach dem Laden nicht erneut');
+  // Seb 09.12.: auch beim 10-Minuten-Tag einmal je Nacht; Nickerchen bleibt bei 15 Minuten
+  assert.equal(NAP_COOLDOWN, 15 * 60);
   t.playTime = 3 * N + 5;
   assert.equal(t.schlafStatus().kind, 'nacht', 'nächste Nacht wieder');
   // Alte Stände ohne Schlafdaten dürfen sofort schlafen

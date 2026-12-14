@@ -12,6 +12,12 @@ Ohne Konto ändert sich nichts, alles bleibt im Browser.
   lokalen Sicherung (Spielstände → Sicherungen). Ist der lokale neuer, hebt die Cloud ihren alten Stand als
   **Cloud-Sicherung** auf (`prev_payload`), im Konto-Menü per „Cloud-Sicherung laden“ zurückholbar.
   Stände aus einer neueren Spielversion werden nicht heruntergeladen.
+- **Erstes Konto auf einem Gerät** (frische Steam-Fassung, neuer Browser): Liegt im selben Platz lokal ein Stand, der noch
+  nie mit einem Konto verknüpft war, und in der Cloud ebenfalls einer, gewinnt die Cloud unabhängig von der Uhrzeit
+  (`erstVerknuepft` in `runSync`). Der lokale Stand wird lokale Sicherung. Sonst schöbe ein eben begonnenes neues Spiel
+  die mitgebrachte Welt nur in die Cloud-Sicherung, und das nächste Hochladen beim Spielen überschriebe auch die.
+- **Steam-Fassung**: Mail-Links führen auf die Browserfassung (`Cloud.redirectUrl`), weil `app://nebelakten` aus einer
+  Mail nicht zu öffnen ist.
 - **Löschen** eines Platzes löscht ihn auch in der Cloud (wenn angemeldet).
 
 ## Technik

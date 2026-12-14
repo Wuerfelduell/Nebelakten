@@ -7,7 +7,7 @@ import { WetterFx } from './WetterFx.js';
 import { WetterBoden } from './WetterBoden.js';
 import { UnruheSpurenFx } from './UnruheSpurenFx.js';
 import { OverlayFx, UNTER_TAGE } from './OverlayFx.js';
-import { onFxStufe, lichtStufe, onLichtStufe } from '../core/Grafik.js';
+import { fxStartprobe, onFxStufe, lichtStufe, onLichtStufe } from '../core/Grafik.js';
 import { createTextures } from './textures.js';
 import { Lighting, DEPTH } from './Lighting.js';
 import { lichtLage, ZAUBER_LICHT } from './lichtPlan.js';
@@ -47,6 +47,7 @@ export class WorldScene extends Phaser.Scene {
   constructor(key = 'world') {
     super(key);
     this.splitRole = key === 'world2' ? 2 : 1;
+    this.fxProbe = this.splitRole === 1 ? fxStartprobe(() => this.ui.toast('Die Bildrate ist niedrig. Die Wettereffekte stehen jetzt auf „Sparsam“. Du kannst sie in den Optionen ändern.', 'info')) : null;
   }
 
   preload() {
@@ -355,6 +356,7 @@ export class WorldScene extends Phaser.Scene {
 
   update(time, delta) {
     const blocked = this.ui.isBlocking() || this.leaving;
+    if (this.fxProbe?.(time, !blocked && !globalThis.document?.hidden)) this.fxProbe = null;
     if (!blocked && this.splitRole !== 2) this.state.tick(delta / 1000); // im Splitscreen tickt nur die Hauptwelt // im Splitscreen tickt nur die Hauptwelt
     // Codex DL: Erfolge alle 1,5 s prüfen (die erste Prüfung trägt still nach)
     this.erfTimer = (this.erfTimer ?? 0) + delta;

@@ -6,9 +6,27 @@
       "case_01_closed",
       "elias_rescued"
     ],
-    "hide_if_flags": [],
+    "hide_if_flags": [
+      "price_korrigiert"
+    ],
     "title": "Lampenanzünder lebend gefunden",
     "text": "Elias Thorne ist am Leben. Nach Angaben aus dem Revier wurde der vermisste Lampenanzünder im Keller eines Pfandhauses entdeckt und in Sicherheit gebracht. Weshalb ein Mann dort festgehalten wurde, dessen Arbeit doch auf der Straße liegt, bleibt Gegenstand der Ermittlungen. Eine Frau namens Vey wird gesucht. Der Pfandleiher war für unsere Fragen nicht erreichbar. In Ashgrove Lane brennt heute wieder Licht. Ob es deshalb weniger Gründe gibt, die Vorhänge zuzuziehen, konnten wir nicht feststellen.",
+    "kurz": [
+      "Gaswerk: Defekte Laternen mit Straßennamen melden, nicht mit Flüchen.",
+      "Bei St. Ebba soll nachts jemand proben. Ein Konzert ist nicht angekündigt."
+    ]
+  },
+  {
+    "id": "lore_kurier_c1_good_vermisst",
+    "zeitung": "kurier",
+    "requires_flags": [
+      "case_01_closed",
+      "elias_rescued",
+      "price_korrigiert"
+    ],
+    "hide_if_flags": [],
+    "title": "Lampenanzünder lebend gefunden. Revier berichtigt sich",
+    "text": "Elias Thorne ist am Leben. Nach Angaben aus dem Revier wurde der vermisste Lampenanzünder im Keller eines Pfandhauses entdeckt und in Sicherheit gebracht. Weshalb ein Mann dort festgehalten wurde, dessen Arbeit doch auf der Straße liegt, bleibt Gegenstand der Ermittlungen. Eine Frau namens Vey wird gesucht. Der Pfandleiher war für unsere Fragen nicht erreichbar. Bemerkenswert ist eine Berichtigung im Polizeibericht: Wo zunächst „betrunken“ stand, steht nun, sauber durchgestrichen und überschrieben, „vermisst“. Eine Berichtigung des Reviers ist in diesem Blatt bisher nicht vorgekommen. In Ashgrove Lane brennt heute wieder Licht. Ob es deshalb weniger Gründe gibt, die Vorhänge zuzuziehen, konnten wir nicht feststellen.",
     "kurz": [
       "Gaswerk: Defekte Laternen mit Straßennamen melden, nicht mit Flüchen.",
       "Bei St. Ebba soll nachts jemand proben. Ein Konzert ist nicht angekündigt."

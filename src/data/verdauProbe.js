@@ -59,7 +59,7 @@ export function applyVerdauProbe(content) {
     content.encounters[verdauEncId(pid)] = {
       id: verdauEncId(pid), name: def.gegner, sprite: 'wild', sheet: `enemy_o3_verdau_${pid}`, // Codex GB: eigene Verdau-Probe
       occult: true, pathway: pid,
-      chapter: 5, boss: false, elite: true, hp, armor: 10, dmg_mult: 1, max_round_dmg: 0.3, fleeable: true, zone: `o3_${pid}`,
+      chapter: 5, boss: false, elite: true, hp, armor: 10, dmg_mult: 1, fleeable: true, zone: `o3_${pid}`,
       attacks, verdau_probe: true,
       intro: `Der Prüfstein im ${cw.viertel.replace(/^Das /, '')} erwacht: ${def.gegner}. ${def.regel}`,
       win_text: `${def.gegner} sinkt in den Stein zurück.`,
@@ -69,7 +69,7 @@ export function applyVerdauProbe(content) {
     const near = map.spawns.default;
     map.interactables.push({ id: `o3_${pid}_pruefstein`, kind: 'read', tile: freieKachel(map, { near: [near[0] + 7, near[1] + 1] }), prompt: 'Der Prüfstein des Viertels', marker: true, label: 'Prüfstein (Verdauung)', // gut sichtbar rechts vom Eingang, nicht unter der Anzeige am linken Rand
       title: `Prüfstein: ${def.name}`, visible_if: { requires_flags: ['k4_arrived'], requires_pathway: [pid, 4], requires_seq_ab: 4 }, effects: { verdau_probe: pid }, // Seb 2026-11-27: ab Seq 3 nicht mehr
-      text: `Ein Stein, der warm ist wie eine Hand. Wer diesen Pfad geht, kann sich ihm einmal am Tag stellen.\n\n${def.regel}\n\nBestanden: 15 % deines Tranks sofort verdaut. Misslungen: 1 bis 5 %. Allein, ein Versuch je Spieltag. Mit jedem Sieg wird der Prüfstein stärker.` });
+      text: `Ein Stein, der warm ist wie eine Hand. Wer diesen Pfad geht, kann sich ihm einmal je halbe Stunde stellen.\n\n${def.regel}\n\nBestanden: 15 % deines Tranks sofort verdaut. Misslungen: 1 bis 5 %. Allein, ein Versuch je halbe Stunde. Mit jedem Sieg wird der Prüfstein stärker.` });
   }
   return content;
 }

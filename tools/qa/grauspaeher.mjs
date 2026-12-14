@@ -43,11 +43,12 @@ export function pair(seq, id1 = 'eisen', id2 = 'laterne') {
 // Dokumentierte Siege vor der Halbgottstufe, jeweils mit Kette, EXPERT-Abwehr und SKILLED_HIT.
 // Im Duo nimmt Spieler 2 dieselbe Grundfertigkeit oder die eigene Pfadfertigkeit am entsprechenden Listenplatz.
 export const bekannteSiege = {
+  // Stand 07.12. (Sequenz-Umbau: ältere Fertigkeiten wachsen mit, Streife 800 Leben): neu erzeugt mit node tools/qa/grauspaeher.mjs
   7: { solo: { faden: 'vorahnung', maske: 'doppelgaenger', kessel: 'rauchphiole' }, duo: {} },
   6: { solo: { faden: 'vorahnung', maske: 'doppelgaenger', kessel: 'rauchphiole', schluessel: 'schattenschritt', sq_uhr: 'uhr_stufe_8' }, duo: {} },
   5: {
-    solo: { laterne: 'lichtbann', faden: 'vorahnung', maske: 'spiegelschritt', kessel: 'rauchphiole', eisen: 'wuchtschlag', schluessel: 'schattenschritt', sq_uhr: 'uhr_stufe_8' },
-    duo: { laterne: 'nebelriss', maske: 'spiegelbild', eisen: 'schulterstoss' },
+    solo: { laterne: 'lichtbann', faden: 'vorahnung', maske: 'spiegelschritt', kessel: 'rauchphiole', eisen: 'wuchtschlag', schluessel: 'schattenschritt', sq_uhr: 'uhr_stufe_6' },
+    duo: { laterne: 'lichtstoss', maske: 'spiegelbild', kessel: 'lebenselixier', eisen: 'schulterstoss', schluessel: 'schattenhaut' },
   },
 };
 
@@ -67,7 +68,8 @@ export function bestTry(mk, { beispiel, siegBis = 0, statistik } = {}) {
       maxRounds: 250, healBelow: Math.round(s.maxHp * 0.5),
     });
     const details = `${s.pathway.id} Seq ${s.pathway.seq}, ${skill}, ${chain ? 'Kette' : 'Einzelzug'}, Runde ${combat.round}`;
-    assert.ok(['won', 'lost'].includes(result.outcome), `${details}: kein Kampfergebnis`);
+    // Patt nach 250 Runden (perfekte Deckung, billige alte Fertigkeiten, Seb 07.12.) zählt wie eine Niederlage: man kommt nicht durch
+    assert.ok(['won', 'lost'].includes(result.outcome) || combat.round >= 250, `${details}: kein Kampfergebnis`);
     assert.ok(Number.isFinite(combat.enemy.hp) && Number.isFinite(s.hp) && (!p2Skills || Number.isFinite(s.p2.hp)), details);
     if (statistik) {
       statistik.kaempfe++;

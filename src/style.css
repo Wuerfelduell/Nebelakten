@@ -185,6 +185,7 @@ html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 .badge.suspected { color: #c8a86a; }
 .badge.likely { color: var(--occult); }
 .badge.refuted { color: var(--bad); }
+.badge.offen { color: #a9b4c2; font-style: italic; }
 .factline { margin: 0.2em 0 0.4em; padding: 0.4em 0.5em; background: rgba(0, 0, 0, 0.3); font-size: 0.9em; }
 
 .tabs { display: flex; gap: 0.3em; align-items: center; margin-bottom: 0.7em; flex-wrap: wrap; }
@@ -749,7 +750,8 @@ button.small.drop.armed { border-color: var(--bad); color: #ffb09a; }
 /* Seb 2026-11-30: kein dunkler Kasten mehr hinter den Spielerfeldern; lesbar bleibt der Text über eine kräftige Kontur. Ziel-Zeile bleibt einzeilig */
 .hud-left, .hud-p2 { text-shadow: 0 0.125em 0 #000, 0.08em 0 0 #000, -0.08em 0 0 #000, 0 -0.08em 0 #000, 0 0 0.4em rgba(0, 0, 0, 0.85); }
 .hud-left .hudbar, .hud-p2 .hudbar { filter: drop-shadow(0 0.1em 0 rgba(0, 0, 0, 0.7)); }
-.goal .gmain { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Spielerbot NB 14.12.: lange Ziele brachen mitten im Wort ab; jetzt bis zu zwei Zeilen, umgebrochen wird zwischen Wörtern */
+.goal .gmain { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: normal; line-height: 1.25; }
 .hud .hudbar.hp.low { animation: pulse 1s ease-in-out infinite; }
 .hud .hudbar.nerves.low { filter: saturate(0.4) brightness(0.8); }
 .panel.pause { max-width: 40em; }
@@ -1439,7 +1441,13 @@ html.fx-aus .tm-glimmen { animation: none; opacity: 0; }
 .tm-left:not(.tm-view-main) .tm-logo { margin-bottom: 0.5em; }
 .tm-orn { display: block; width: 16em; height: 2em; margin-top: 0.2em; background: url(/sprites/ui/abspann_trenner.png) 0 0 / 600% 100%; image-rendering: pixelated; opacity: 0.9; }
 .tm-left:not(.tm-view-main) .tm-orn { display: none; }
-.tm-body { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: tm-view 0.35s ease-out; }
+.tm-body { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: tm-view 0.35s ease-out; position: relative; isolation: isolate; }
+/* Ruhiger dunkler Grund nur hinter dem Menü: Nebel und Dithering kreuzen sonst die kleine Schrift (Extras, Unterzeilen). Die Stadt dahinter bewegt sich weiter. */
+.tm-body::before { content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -1.6em -1.6em -1.2em -2.6em;
+  background: linear-gradient(90deg, rgba(6, 6, 12, 0.74) 0%, rgba(6, 6, 12, 0.7) 65%, rgba(6, 6, 12, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 2em, #000 calc(100% - 2em), transparent 100%); }
+.tm-body .tm-sub, .tm-body .tm-text { text-shadow: 0 0.06em 0 #000, 0 0 0.35em rgba(0, 0, 0, 0.9); }
 /* Zu viele Punkte (große Schrift, Handy quer): Liste scrollt in ihrer Spalte, statt unter die Tastenleiste zu rutschen */
 .tm-body > .tm-menu:not(.tm-row) { flex: 0 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(176, 138, 82, 0.6) transparent; padding-right: 0.4em; }
 .tm-body > .tm-menu > * { flex-shrink: 0; }
@@ -1603,6 +1611,14 @@ html:not(.touch) .tm-stamp { font-size: max(9px, 0.85em); }
 .laune-hinweis { display: block; margin-top: 0.2em; opacity: 0.85; }
 
 /* --- Ausrüstungs-Sets (Seb 2026-11-27) --- */
+/* Ausrüstung zuklappbar (Handy quer: erstes Item ohne Scrollen sichtbar) */
+.equipbox { margin: 0.3em 0 0.6em; }
+.equipbox .eq-head { display: flex; align-items: center; gap: 0.5em; flex-wrap: wrap; padding: 0.25em 0.5em; background: rgba(255, 240, 210, 0.05); border: 0.125em solid #4a4252; }
+.equipbox.open .eq-head { border-bottom-width: 0; }
+.equipbox .eq-parts { display: inline-flex; gap: 0.15em; align-items: center; }
+.equipbox .eq-toggle { margin-left: auto; }
+.equipbox .paperdoll { margin-top: 0.3em; }
+.items.invlist .item.inv-sel { border-color: var(--gold); }
 .gearsets { margin: -0.3em 0 0.8em; padding: 0.4em 0.6em; background: rgba(255, 240, 210, 0.05); border: 0.125em solid #4a4252; }
 .gearsets .gs-head { margin-bottom: 0.3em; }
 .gearsets ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4em 1.2em; }
@@ -1716,6 +1732,8 @@ html.touch.net-guest #ui .talentbar.p2 { bottom: 0.6em; left: 50%; right: auto; 
 html.touch .touch-only-inline { display: inline; }
 /* Handy: Erfolgs-Einblendung nicht über die Reiter eines offenen Fensters legen, sondern unten in die Mitte */
 html.touch #ui:has(.layer:not(:empty)) .erfbanner { top: auto; bottom: 3.4em; }
+/* Codex KD-V2 (09.12.): offenes Fenster (Epilog, Kapitelbuch, Dialog) wird nicht von Erfolgs- oder Ortsmeldung verdeckt */
+#ui:has(.layer:not(:empty)) .zonebanner { display: none; }
 
 /* --- Tastenbelegung (Optionen) --- */
 .tk-side { display: flex; flex-direction: column; }
@@ -1763,6 +1781,7 @@ html.cvd .hudbar.hp.low, html.cvd .hudbar.nerves.low { outline: 0.125em dashed #
 html.cvd .badge.suspected::before { content: '? '; }
 html.cvd .badge.likely::before { content: '✓ '; }
 html.cvd .badge.refuted::before { content: '✗ '; }
+html.cvd .badge.offen::before { content: '○ '; }
 html.cvd .notebook .fact.likely { outline: 0.125em solid #2a2018; outline-offset: -0.25em; }
 html.cvd .notebook .fact.suspected { outline: 0.125em dashed #2a2018; outline-offset: -0.25em; }
 html.cvd .toast.warn::before { content: '⚠ '; }
@@ -2150,10 +2169,24 @@ html.fx-aus .zw-bild { animation: none !important; transform: scale(1.04); }
 .bs-kamera.faehrt { animation: bs-kamera var(--bs-dauer, 3000ms) linear both; }
 .bs-kamera.ruck { animation: bs-kamera var(--bs-dauer, 3000ms) linear both, bs-ruck 0.32s steps(4) 1; }
 .bs-kamera img, .bs-nah { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-.bs-fig { opacity: 0; transition: opacity 0.14s linear; }
+.bs-fig { opacity: 0; transition: opacity var(--bs-blend, 140ms) linear; transform-origin: 62.5% 88.889%; }
+/* Kampfoberfläche: blendet beim Kampfstart und nach einer Szene langsam ein (Seb 12.12.) */
+.combat { animation: cb-ein 0.7s ease-out both; }
+.bs-kampf-aus .combat { opacity: 0; animation: none; }
+@keyframes cb-ein { from { opacity: 0; } to { opacity: 1; } }
+/* Vorhang: Schlussbild der Szene steht, bis der Kampf da ist, dann fliegt die Figur auf ihren Kampfplatz */
+.bs-vorhang { position: absolute; inset: 0; z-index: 40; pointer-events: none; transition: opacity 0.36s linear; }
+.bs-vorhang .zw-balken { animation: none; transition: opacity 0.4s ease-out; }
+.bs-vorhang .bs-kamera { transition: transform 0.5s ease-in-out; }
+.bs-vorhang .bs-fig, .bs-vorhang .bs-bg { transition: transform 0.52s ease-in-out, opacity var(--bs-blend, 140ms) linear; }
+.bs-vorhang.landet .zw-balken { opacity: 0; }
+.bs-vorhang.weg { opacity: 0; }
 .bs-fig.an { opacity: 1; }
-.bs-fx { opacity: 0; transition: opacity 0.35s ease-out; }
-.bs-fx.an { animation: bs-flackern 0.5s steps(2) infinite alternate; opacity: 1; }
+.bs-fx { opacity: 0; transition: opacity 0.4s ease-in; }
+.bs-fx.an { animation: bs-fx-ein 0.3s ease-out both, bs-flackern 0.5s steps(2) 0.3s infinite alternate; opacity: 1; }
+.bs-fxs { transition: opacity 0.12s linear; }
+.bs-fxs.an { animation: none; }
+@keyframes bs-fx-ein { from { opacity: 0; } to { opacity: 1; } }
 .bs-blitz { position: absolute; inset: 0; background: #f4ecff; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
 .bs-blitz.an { animation: bs-blitz 0.45s ease-out both; }
 .bs-nah { opacity: 0; z-index: 1; }
@@ -2164,6 +2197,7 @@ html.fx-aus .zw-bild { animation: none !important; transform: scale(1.04); }
 @keyframes bs-blitz { 0% { opacity: 0; } 15% { opacity: 0.85; } 100% { opacity: 0; } }
 @keyframes bs-nah { from { transform: scale(1.0); } to { transform: scale(1.06); } }
 html.fx-aus .bs-kamera, html.fx-aus .bs-nah.an, html.fx-aus .bs-fx.an { animation: none !important; }
+html.fx-aus .combat { animation: none; }
 html.fx-aus .bs-blitz.an { animation: none; }
 @media (max-width: 700px) {
   .zw-zeile { bottom: 11%; width: 92%; font-size: 0.9em; }
@@ -2517,3 +2551,49 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .key.ps-symbol[data-symbol="□"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f5a1d7' stroke-width='2'%3E%3Crect x='2' y='2' width='12' height='12'/%3E%3C/svg%3E"); }
 .key.ps-symbol[data-symbol="△"] { --ps-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2380dfac' stroke-width='2'%3E%3Cpath d='M8 2l6 12H2z'/%3E%3C/svg%3E"); }
 @media (forced-colors: active) { .key.ps-symbol { background-image: none; color: ButtonText; font-family: system-ui, sans-serif; } }
+
+/* Lösen belohnender (11.12., ui/LoesenFx.js): einmalige Stempel und Glimmen, kein Dauereffekt */
+.panel.notebook, .panel.ending { position: relative; }
+.spur-stempel { position: absolute; left: 50%; top: 64%; z-index: 30; pointer-events: none; transform: translate(-50%, -50%) rotate(-8deg); animation: stempel-drauf 1.7s ease-out forwards; }
+.spur-stempel span, .fall-stempel span { display: block; padding: 0.15em 0.6em; border: 0.18em solid currentColor; border-radius: 0.2em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; background: rgba(20, 14, 10, 0.55); box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.4); }
+.spur-stempel { color: var(--good); font-size: 1.5em; }
+@keyframes stempel-drauf {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.8); }
+  14% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.94); }
+  22% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+}
+.fall-stempel { position: absolute; right: 1em; bottom: 0.9em; z-index: 5; pointer-events: none; font-size: 1.9em; transform: rotate(-12deg); animation: fallstempel 0.5s cubic-bezier(.2, 1.4, .4, 1) both; opacity: 0.9; }
+.fall-stempel.geloest { color: #d0473a; }
+.fall-stempel.ungeloest { color: #8a8a92; }
+.fall-stempel.abgeschlossen { color: #a89a80; }
+@keyframes fallstempel { 0% { opacity: 0; transform: rotate(-12deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-12deg) scale(0.92); } 100% { opacity: 0.9; transform: rotate(-12deg) scale(1); } }
+.spur-stempel.ruhig { animation: stempel-ruhig 1.7s linear forwards; }
+@keyframes stempel-ruhig { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.fall-stempel.ruhig { animation: none; }
+.ende-bilanz { margin: 0.7em 0 0.2em; padding: 0.35em 0.6em; border-left: 0.15em solid var(--brass); background: rgba(10, 8, 14, 0.5); text-align: left; }
+.ende-bilanz .eb-kopf { color: var(--gold); font-size: 0.9em; }
+.ende-bilanz .eb-namen { display: flex; flex-wrap: wrap; gap: 0.2em 0.5em; margin-top: 0.2em; font-size: 0.85em; }
+.ende-bilanz .eb-name::before { content: '✓ '; color: var(--good); }
+.ende-bilanz .eb-name.muted::before { content: ''; }
+.fact.glimmer, .concl li.glimmer { animation: glimmen 1.6s ease-out 1; }
+@keyframes glimmen { 0% { box-shadow: 0 0 0 0 rgba(232, 192, 112, 0); } 25% { box-shadow: 0 0 0.6em 0.15em rgba(232, 192, 112, 0.75); background-color: rgba(232, 192, 112, 0.18); } 100% { box-shadow: 0 0 0 0 rgba(232, 192, 112, 0); } }
+.spur-karte { position: absolute; left: 0.75em; bottom: 4.2em; z-index: 55; display: flex; align-items: center; gap: 0.6em; max-width: 26em; padding: 0.45em 0.8em 0.45em 0.5em; background: rgba(12, 11, 18, 0.94); border: 0.125em solid var(--brass); box-shadow: 0 0 0 0.125em #000, 0 0.4em 1.2em rgba(0, 0, 0, 0.6); pointer-events: none; animation: spurkarte-in 0.4s ease-out; transition: opacity 0.45s, transform 0.45s; }
+.spur-karte small { display: block; color: var(--gold); font-size: 0.72em; letter-spacing: 0.05em; text-transform: uppercase; }
+.spur-karte .spk-kopf { flex: none; }
+.spur-karte.marlowe .spk-kopf { animation: nicken 0.9s ease-in-out 0.35s 1; }
+.spur-karte.out { opacity: 0; transform: translateY(0.5em); }
+.spur-karte.ruhig, .spur-karte.ruhig .spk-kopf { animation: none; }
+@keyframes spurkarte-in { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+@keyframes nicken { 0%, 100% { transform: none; } 25% { transform: translateY(0.12em); } 50% { transform: none; } 75% { transform: translateY(0.12em); } }
+.glitzer { position: absolute; width: 0; height: 0; z-index: 31; pointer-events: none; }
+.glitzer i { position: absolute; left: -0.22em; top: -0.22em; width: 0.45em; height: 0.45em; background: var(--gold); box-shadow: 0 0 0 0.08em #fff6d0 inset; opacity: 0; animation: funke 0.9s ease-out forwards; }
+.glitzer i:nth-child(odd) { width: 0.3em; height: 0.3em; background: #fff6d0; }
+@keyframes funke { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); } }
+/* Reisestempel nach Starlings Pflicht-Niederlagen (Codex-Gesamtprüfung 12.12. Nr. 7) */
+.reise-stempel { margin: 0.4em auto 0.1em; width: max-content; color: #c9a24a; font-size: 1.35em; transform: rotate(-6deg); animation: reisestempel 0.5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.reise-stempel span { display: block; padding: 0.15em 0.6em; border: 0.18em solid currentColor; border-radius: 0.2em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; background: rgba(20, 14, 10, 0.55); box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.4); }
+.reise-stempel.ruhig { animation: none; }
+.reise-stempel-text { text-align: center; margin: 0.3em 0 0.6em; }
+@keyframes reisestempel { 0% { opacity: 0; transform: rotate(-6deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-6deg) scale(0.92); } 100% { opacity: 1; transform: rotate(-6deg) scale(1); } }

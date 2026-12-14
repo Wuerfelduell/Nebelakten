@@ -177,7 +177,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "86fcfe3820afba6bb6c814938f63a2eb7e80558c4ac132fa1608f9ebc836454b"
+      "sha256": "78b3ccc0677c6ba50a4ac8ca78d9ec4f0e3ee4c9d55f8a102428131015347f73"
     },
     {
       "id": "cw_crayford_extra",
@@ -204,7 +204,7 @@
       },
       "baseline": 30,
       "action": "binding a book",
-      "sha256": "581711db2b1d9cfe499a178ebabce2faf00439acf4360c99f62048f73d89ac70"
+      "sha256": "2e829eb25749c7c13b3c99bfcf3b5a1972f2aa13a663f3c044c7c41f04135cc8"
     },
     {
       "id": "cw_ida_bellcross_emotions",
@@ -346,7 +346,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "b49d3e2c60d2715449586aafb286aeea186b6093da8401466f264d9df4fa0e49"
+      "sha256": "c2ce4739d58274f79674b99e143b529bfa63466c600dca2506d087a4f86e87da"
     },
     {
       "id": "cw_ida_bellcross_extra",
@@ -373,7 +373,7 @@
       },
       "baseline": 30,
       "action": "setting metal type",
-      "sha256": "16709de9927a116d38cbe93d5d0388a964cfc170a5606a63e64ee5c7497b45bc"
+      "sha256": "9b2817e16bc4a8aa257fb5abb11d7318d691cd4deb0098b6ea0a0b082808f8f5"
     },
     {
       "id": "cw_noel_bellcross_emotions",
@@ -515,7 +515,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "9d6ddeb08ecc444a6adba94e618db8d335a28e1b3c566d96aff5d21677da298d"
+      "sha256": "a627396389607ba5fec28448c66613cb009c225a278660021951d632ddd08754"
     },
     {
       "id": "cw_noel_bellcross_extra",
@@ -542,7 +542,7 @@
       },
       "baseline": 30,
       "action": "serving soup",
-      "sha256": "a7c7bf61fe0387ec0aef794374096d5ee2779559605fa137ee806ae1edf67052"
+      "sha256": "27137fc67f92dae151ab8732e3adf7267818e39e9cba0af252d9cf39b52401cf"
     },
     {
       "id": "cw_wetherby_emotions",
@@ -853,7 +853,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "b2ac3513dab102d24a8197e8d9fbf88dbf4db3de6ebc8a1d4f3710b0172dff3d"
+      "sha256": "05ff02e98080ee4a25d900afb43a0ede54e54f16ed078d0c3bcd95d90065aede"
     },
     {
       "id": "cw_darnell_extra",
@@ -1022,7 +1022,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "858fc812b513b8df1981260a9515365a0a3a519dc7f4bff0f127c1643c954579"
+      "sha256": "14163e4aefdee81b6397e75f7dcc66969d1fb5d1f14c748f29fe05649c38c3ad"
     },
     {
       "id": "cw_hesk_extra",
@@ -1191,7 +1191,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "031af47b42e5cbed23a83508024eb2573381ae2a2a7415f32a3838aec8af3b08"
+      "sha256": "2635000ae8e99dd68b315f4e16518652697424d7cf7b5da4de119781a94f1c06"
     },
     {
       "id": "cw_wicksend_extra",
@@ -1698,7 +1698,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "5f6da825d341e5276f50c6326071598a66be56c4bd0d61a3a083e058d7604c9e"
+      "sha256": "31b0a22d976ef79dd5a8bf7fe1db6b2ba862b1f103cb958b851f8841357731ff"
     },
     {
       "id": "cw_pritch_extra",
@@ -1725,7 +1725,7 @@
       },
       "baseline": 30,
       "action": "stirring a strike soup pot",
-      "sha256": "39b1d48edaa328fdd7c5c16d33910912d06ae00c16ca0a5f421c5e638bb32cbf"
+      "sha256": "490f43f6cd616934ac833a80ce696cc897452fe246d92a688007d6cdb3ce7fa9"
     },
     {
       "id": "bh_bellweather_emotions",
@@ -2543,7 +2543,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "0df05f108bc11fe1a9eecf511af7b7d3cfd8593b38910b7d1d7b7f5052657386"
+      "sha256": "d3f99849dafca355a441a9e4bbd7820a199bdee1f24ac6e09d10a10c132a6f88"
     },
     {
       "id": "bh_vellish_extra",
@@ -2881,7 +2881,7 @@
         }
       },
       "baseline": 30,
-      "sha256": "8ba4fe893da77997e0ff8d75dae79afa9ceacd53b8343d83c589000389c63a23"
+      "sha256": "00407ef7b892bcde7906d6334eeb02414396790e158d0eb1795145048bf65b05"
     },
     {
       "id": "bh_rookwell_extra",

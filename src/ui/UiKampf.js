@@ -6,7 +6,7 @@ import { FORM_KAMPF_RUNDEN } from '../core/Pathways.js';
 import { translateNow } from '../core/I18n.js';
 import { ptmKampfHinweis } from './PlaytestUi.js';
 import { KAMPF_TIPP, kampfTippFaellig, tippGezeigt } from '../core/Einstiegstipps.js';
-import { einstiegsTippsAn } from '../core/Zugang.js';
+import { einstiegsTippsAn, zugang } from '../core/Zugang.js';
 import { itemRarity, hiddenLoot } from '../core/Loot.js';
 import { factionEmblemUrl } from '../world/assets.js';
 import {
@@ -543,10 +543,22 @@ export class UiKampf {
     const title = { won: 'Sieg', lost: 'Ohnmacht', fled: 'Rückzug', escaped: 'Entkommen', spared: 'Verschont' }[result.outcome];
     this.keysBlockedUntil = performance.now() + 400; // hastiges E-Drücken schließt die Meldung nicht sofort
     const list = result.loot ? lootHtml(result.loot, this.state.content.items) : '';
-    const extra = (list ? `<h4 class="loot-title">${uiSprite('bresult', 'loot', 1 / 8)}${result.lootDeferred ? 'Beute liegt am Boden' : 'Beute'}</h4>${list}` : '') + ptmKampfHinweis(this, result, enc); // Playtest-Modus
+    // Reisestempel (Codex-Gesamtprüfung 12.12. Nr. 7): Starlings Pflicht-Niederlagen tragen die Geschichte weiter. Der Stempel
+    // steht im Ergebnis, bevor jemand ans Neuladen denkt (auf Albtraum löschen sie seit 14.12. auch nichts mehr).
+    const stempel = result.outcome === 'lost' && enc?.reise_stempel && !result.permatod
+      ? `<div class="reise-stempel${zugang().ruhe === 'aus' ? ' ruhig' : ''}"><span>Die Reise geht weiter</span></div><p class="dim reise-stempel-text">Diese Niederlage gehört zur Geschichte. Du musst nicht neu laden.</p>` : '';
+    const extra = stempel + (list ? `<h4 class="loot-title">${uiSprite('bresult', 'loot', 1 / 8)}${result.lootDeferred ? 'Beute liegt am Boden' : 'Beute'}</h4>${list}` : '') + ptmKampfHinweis(this, result, enc); // Playtest-Modus
     const footer = result.lootDeferred && list ? 'Geh hin und drück E, um sie aufzuheben.' : '';
     const banner = { won: uiSprite('bresult', 'victory', 1 / 8, 'result-banner'), lost: uiSprite('bresult', 'defeat', 1 / 8, 'result-banner') }[result.outcome] ?? '';
-    const zeigen = () => this.showMessage(`${title}: ${enc.name}`, result.text, { extra, footer, aside: banner });
+    // Albtraum-Tod: der Stand ist schon gelöscht (main.js); „Weiter“ führt ins Hauptmenü statt zurück in die Welt
+    const ende = result.permatod ? (this.base ?? this).permatodEnde : null;
+    const zeigen = () => {
+      this.showMessage(`${title}: ${enc.name}`, result.text, { extra, footer: ende ? '' : footer, aside: banner });
+      if (!ende) return;
+      this.permatodOffen = ende; // Ui.close: E, Esc und Klick führen ins Hauptmenü
+      const ok = this.layer.querySelector('[data-act=ok]');
+      if (ok) ok.innerHTML = 'Zum Hauptmenü <span class="key">E</span>';
+    };
     // Boss-Zwischenszene nach dem Sieg (data/bossSzenen.js), einmal je Spielstand, dann die Siegesmeldung
     const bsNach = result.outcome === 'won' && !this.isHalf && !this.netGuest ? BOSS_SZENEN_KAEMPFE[encId]?.nach : null;
     if (bsNach && !this.state.flags.has(bossSzeneFlag(bsNach))) {

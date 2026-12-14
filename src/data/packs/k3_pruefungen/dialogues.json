@@ -1282,7 +1282,7 @@
             ]
           },
           {
-            "text": "Über den Pfad Schluessel.",
+            "text": "Über den Pfad Schlüssel.",
             "next": "k3p_schluessel_pfad"
           },
           {
@@ -1303,7 +1303,7 @@
             ]
           },
           {
-            "text": "Ich bereite die letzte Probe von Schluessel vor.",
+            "text": "Ich bereite die letzte Probe von Schlüssel vor.",
             "next": "k3p_schluessel_ritual1_start",
             "requires_flags": [
               "kapitel3_done"

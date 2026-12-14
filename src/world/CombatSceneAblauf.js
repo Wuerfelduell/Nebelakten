@@ -1,6 +1,6 @@
 // Kampfszene: Eingabe, Menüwahl, Takt-Leisten, Gegnerzug, Treffer, Rundenende und Verlassen.
 import { connectedScenePads, padOwner } from '../ui/PadInput.js';
-import { now, TELEGRAPH, RING_LEAD } from './kampfSzeneWerte.js';
+import { now, TELEGRAPH, RING_LEAD, KAMPF_SKALA } from './kampfSzeneWerte.js';
 import { tempoFaktor } from '../core/Zugang.js';
 import { gastKampfTiming, gastTastenAusgleich, gastTastenAktion, netdiagAktiv } from '../net/gastKampfTiming.js';
 import { kesselWurfSound, ritualSkillSound, pfadSkillKlaenge, gegnerPfadKlang, combatSound, trefferKlang, worldSound } from '../core/sounds.js';
@@ -383,7 +383,7 @@ export class CombatSceneAblauf {
       if (p2 && this.textures.exists(p2)) {
         this.enemySheet = p2;
         this.enemy.setTexture(p2, 0);
-        if (eigen) this.enemy.setOrigin(0.5, this.sheetOriginY(p2)).setScale(BATTLE_SHEET_SCALE[p2] ?? 1.5);
+        if (eigen) this.enemy.setOrigin(0.5, this.sheetOriginY(p2)).setScale(BATTLE_SHEET_SCALE[p2] ?? KAMPF_SKALA);
         this.cameras.main.flash(180, 140, 200, 190);
       }
       if (!this.anim(this.enemy, 'phase2')) this.idle(this.enemy);
@@ -392,20 +392,29 @@ export class CombatSceneAblauf {
     const sheet = BOSS_FORMS[this.encounterId];
     if (!sheet || this.transformed || !(this.combat.verwandelt || this.combat.enraged()) || !this.textures.exists(sheet) || !this.enemySheet) return 0;
     this.transformed = true;
-    this.enemySheet = sheet;
-    this.enemy.setTexture(sheet, 0).setOrigin(0.5, this.sheetOriginY(sheet)).setScale(1.2);
-    this.cameras.main.shake(300, 0.006);
-    this.cameras.main.flash(200, 120, 60, 40);
-    this.float('Verwandlung!', 'enemy', 'crit');
-    if (!this.anim(this.enemy, 'phase2')) this.idle(this.enemy);
-    // Paket J: die Kulisse bricht auf, die Büste der neuen Gestalt blitzt auf
-    const bg = BOSS_FORM_BACKGROUNDS[this.encounterId];
-    if (bg && this.bgImage && this.textures.exists(bg)) this.bgImage.setTexture(bg);
-    const [bust] = BOSS_FORM_INTROS[this.encounterId] ?? [];
-    if (bust && this.textures.exists(bust)) {
-      const img = this.add.image(VIEW_W - 90, 135, bust).setDepth(91).setScale(0.75).setAlpha(0);
-      this.tweens.add({ targets: img, alpha: 1, duration: 200, yoyo: true, hold: 700, onComplete: () => img.destroy() });
-    }
+    // mitSzene: die Zwischenszene hatte schon Blitz und Ruck und blendet gerade über; dann kein zweiter Blitz und keine Büste
+    const anwenden = (mitSzene = false) => {
+      this.enemySheet = sheet;
+      this.enemy.setTexture(sheet, 0).setOrigin(0.5, this.sheetOriginY(sheet)).setScale(BATTLE_SHEET_SCALE[sheet] ?? KAMPF_SKALA);
+      if (!mitSzene) {
+        this.cameras.main.shake(300, 0.006);
+        this.cameras.main.flash(200, 120, 60, 40);
+      }
+      this.float('Verwandlung!', 'enemy', 'crit');
+      if (mitSzene || !this.anim(this.enemy, 'phase2')) this.idle(this.enemy);
+      // Paket J: die Kulisse bricht auf, die Büste der neuen Gestalt blitzt auf
+      const bg = BOSS_FORM_BACKGROUNDS[this.encounterId];
+      if (bg && this.bgImage && this.textures.exists(bg)) this.bgImage.setTexture(bg);
+      const [bust] = BOSS_FORM_INTROS[this.encounterId] ?? [];
+      if (bust && !mitSzene && this.textures.exists(bust)) {
+        const img = this.add.image(VIEW_W - 90, 135, bust).setDepth(91).setScale(0.75).setAlpha(0);
+        this.tweens.add({ targets: img, alpha: 1, duration: 200, yoyo: true, hold: 700, onComplete: () => img.destroy() });
+      }
+    };
+    // Astra KU/KV: erst die Zwischenszene der Verwandlung (world/CombatSceneFormSzene.js), dann der Wechsel
+    const szene = this.formSzeneSpielen(anwenden);
+    if (szene) return szene + 900;
+    anwenden();
     return 900;
   }
 

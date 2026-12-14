@@ -1,7 +1,7 @@
 // Ab Fall 4 werden die Gegner deutlich stärker (Seb, 2026-11-10): ohne Pfad ist am Nordtor Schluss,
 // Fall 5/6 verlangen Sequenz 8, Fall 7/8 den Durchbruch auf 7. Wer nur jedem zweiten Schlag ausweicht, verliert.
 // Maßstab ist die realistische Spielweise: bessere Waffe (Stockdegen, ab Fall 5 Ossuarklinge), Pfad-Fertigkeit
-// verkettet, Schwachstelle aus den Ermittlungen bekannt. Selbst der stärkste Build braucht mehrere Runden (max_round_dmg).
+// verkettet, Schwachstelle aus den Ermittlungen bekannt. Selbst der stärkste Build braucht mehrere Runden (Bosse tanken über mehr Leben, seit 07.12. kein Deckel mehr).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
@@ -97,12 +97,13 @@ test('Kurve: ab Fall 4 hält jeder Gegner mehr aus als die Laufgegner der Fälle
   for (const id of ['felix_fight', 'miriam', 'dreizehnter_gast']) assert.ok(E[id].armor >= 1 && E[id].ramp > 0, id);
 });
 
-test('Schadensgrenze: ab Fall 4 steckt ein Boss je Runde höchstens einen Teil seiner Leben weg, der Rest prallt ab', () => {
+test('Keine Schadensgrenze mehr (Seb 07.12.): Bosse tanken über mehr Leben, fallen aber trotzdem nicht in zwei Runden', () => {
   const E = content.encounters;
-  for (const id of ['felix_fight', 'miriam', 'dreizehnter_gast', 'miss_wren', 'starling_fight']) assert.ok(E[id].max_round_dmg <= 0.2, `${id}: höchstens 20 % je Runde`);
-  // Starling als Seq 4 (Phase 2) bewusst ohne Deckel: keine harten Sperren, wer ewig pariert, gewinnt (Seb 2026-11-30)
-  assert.equal(E.starling_stern.max_round_dmg, undefined);
-  for (const [id] of [...FALL4, ...FALL56, ...FALL78, ...KG]) assert.ok(E[id].max_round_dmg <= 0.34, `${id}: höchstens 34 % je Runde`);
+  for (const [id] of [...FALL4, ...FALL56, ...FALL78, ...KG]) {
+    assert.equal(E[id].max_round_dmg, undefined, `${id}: kein Deckel`);
+    assert.equal(new Combat(hero(8), id).maxRoundDmg, 0, `${id}: voller Schaden kommt an`);
+  }
+  for (const id of ['felix_fight', 'miriam', 'dreizehnter_gast', 'miss_wren', 'starling_fight']) assert.ok(E[id].deckel_leben > 1, `${id}: mehr Leben statt Deckel`);
   // Selbst mit Laterne, Ossuarklinge, bekannter Schwachstelle und präzisem Takt fällt kein Boss in zwei Runden
   for (const [id, seq] of [['felix_fight', 9], ['miriam', 8], ['dreizehnter_gast', 8], ['miss_wren', 7]]) {
     const s = hero(seq, 'laterne', 'ossuarklinge');
@@ -116,16 +117,5 @@ test('Schadensgrenze: ab Fall 4 steckt ein Boss je Runde höchstens einen Teil s
       c.endRound();
     }
     assert.notEqual(c.outcome, 'won', `${id} fällt nicht in zwei Runden`);
-    assert.ok(c.enemy.hp >= c.enemy.maxHp * (1 - 2 * E[id].max_round_dmg) - 1, `${id}: höchstens ${Math.round(200 * E[id].max_round_dmg)} % in zwei Runden`);
   }
-  // Die Meldung nennt den abgeprallten Schaden
-  const s = hero(8, 'laterne', 'ossuarklinge');
-  const c = new Combat(s, 'miriam');
-  c.weak = true;
-  c.useSkill('attack', ['perfect']); // Konzentration sammeln
-  c.endEnemyTurn(); c.endRound();
-  c.useSkill('lichtstoss', ['perfect']);
-  const r = c.useSkill('attack', ['perfect']);
-  assert.ok(c.roundDmg <= Math.round(c.enemy.maxHp * 0.2), 'eine Runde höchstens 20 %');
-  assert.ok(r.effects?.some((e) => e.includes('prallen ab')) || c.roundDmg < Math.round(c.enemy.maxHp * 0.2), 'Meldung nennt den abgeprallten Schaden');
 });

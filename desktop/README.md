@@ -44,7 +44,7 @@ Beim ersten Start läuft das Spiel im Vollbild. F11, Alt+Enter und der vorhanden
 
 Alle Spielstände, Optionen und Profile bleiben im bisherigen `localStorage`-Format. Sie liegen im Electron-Profil unter **`%APPDATA%\Nebelakten`**, innerhalb der Partition `persist:nebelakten`. Für eine manuelle vollständige Sicherung das Spiel schließen und diesen gesamten Ordner kopieren. Browser- und Desktop-Spielstände sind getrennte Profile. Einen Datei-Export oder -Import gibt es seit #869 nicht mehr.
 
-**Umstieg vom Browser auf die Steam-Fassung:** Der einzige Weg im Spiel ist **Hauptmenü → Konto & Cloud** (Supabase). Im Browser anmelden und „Jetzt abgleichen“ wählen, danach in der Exe mit demselben Konto anmelden; die Stände werden in die drei Plätze geholt. Technisch ist das in der Exe nicht gesperrt (die Seite erlaubt Verbindungen zu Supabase), mit der Exe aber **noch nicht ausprobiert**. Ohne Konto gibt es keinen Umzug: Wer vom Browser kommt, beginnt in der Steam-Fassung neu. Erfolge aus dem Browser werden nicht übertragen (Konto & Cloud gleicht nur die drei Spielplätze ab).
+**Umstieg vom Browser auf die Steam-Fassung:** Der einzige Weg im Spiel ist **Hauptmenü → Konto & Cloud** (Supabase). Im Browser anmelden und „Jetzt abgleichen“ wählen, danach in der Exe mit demselben Konto anmelden; die Stände werden in die drei Plätze geholt. Am 09.12.2026 mit der Electron-Hülle unter `app://nebelakten` gegen einen nachgebauten Supabase-Server durchgespielt (Anmelden, Stände holen, Neustart mit gespeicherter Anmeldung, Konto erstellen, Passwort vergessen); die Anfragen tragen Origin `app://nebelakten`, Supabase antwortet mit `Access-Control-Allow-Origin: *`. Hat jemand in der Exe schon ein neues Spiel begonnen, bevor er sich zum ersten Mal anmeldet, geht die Welt aus dem Konto vor; das neue Spiel liegt dann unter Spielstände → Sicherungen. Mail-Links (Bestätigung, Passwort vergessen) öffnen aus der Exe die Browserfassung `https://wuerfelduell.github.io/Nebelakten/`; dort das neue Passwort setzen, danach in der Exe anmelden. Ohne Konto gibt es keinen Umzug: Wer vom Browser kommt, beginnt in der Steam-Fassung neu. Erfolge aus dem Browser werden nicht übertragen (Konto & Cloud gleicht nur die drei Spielplätze ab).
 
 **Niemals Origin `app://nebelakten`, Partition `persist:nebelakten` oder userData-Pfad ändern.** Installationsordner, Exe-Dateiname und Updates beeinflussen diesen Speicherort nicht. Nur eine Instanz darf gleichzeitig laufen.
 
@@ -121,8 +121,8 @@ Beim Start werden bereits global erreichte Erfolge abgeglichen. Danach werden ne
 
 ## Mit SteamPipe hochladen
 
-1. Einmalig App- und Depot-ID eintragen (`npm --prefix desktop run steam-id -- <AppID> <DepotID>`). Jeder Build schreibt dann `desktop/steampipe/app_build.vdf` und `depot_build.vdf` aus den Vorlagen neu. Die relativen Pfade beziehen sich auf diesen Ordner; `ContentRoot` zeigt auf `../release/win-unpacked/`.
-2. Baue regulär ohne `--steam-test`. Kontrolliere, dass der gesamte `win-unpacked`-Ordner bereitliegt.
+1. Einmalig App- und Depot-ID eintragen (`npm --prefix desktop run steam-id -- <AppID> <DepotID>`). Die relativen Pfade der SteamPipe-Skripte beziehen sich auf `desktop/steampipe/`; `ContentRoot` zeigt auf `../release/win-unpacked/`.
+2. Baue im Release-Modus: `npm --prefix desktop run release`. Er verweigert die Test-App 480 und eine fehlende Depot-ID schon vor dem Bauen, nimmt `--steam-test` nicht an und schreibt erst dann `app_build.vdf` und `depot_build.vdf`. Ein normaler `dist`-Build löscht diese beiden Skripte wieder, damit nie ein Test-Build hochgeht. Kontrolliere, dass der gesamte `win-unpacked`-Ordner bereitliegt.
 3. Starte SteamCMD mit deinem Kontonamen. Passwort und Steam-Guard-Code interaktiv eingeben, nicht in Skripte oder Git schreiben:
 
    ```powershell

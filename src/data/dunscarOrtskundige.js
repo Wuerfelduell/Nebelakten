@@ -61,7 +61,7 @@ export const DS_ORTSKUNDIGE = {
   }, 'Ortskundiger: Anton Riegel am Platz. Rast, Lager und Kessel im Speisewagen.'),
   ds_arbeiterbogen: ok('ds_ok_arbeiterbogen', 'ds_einwohner_3', 'Wäscherin Grete Lind', 'Ortskundige im Arbeiterbogen', '#6a5a4a', {
     gruss: 'Eine Frau mit nassen Ärmeln hängt Hemden auf, die nie ganz trocken werden. „Lind. Bei dem Staub wäscht man zweimal am Tag oder gar nicht.“',
-    viertel: '„Hier wohnen die, die noch Schicht haben. Oben an der Nordseite der Teesaal „Zur letzten Schicht“, da gibt Mabel Tee gegen die Unruhe. In der Mitte reden die Leute, Nordost meistens, wenn sie nicht gerade arbeiten.“',
+    viertel: '„Hier wohnen die, die noch Schicht haben. Oben an der Nordseite der Teesaal ‚Zur letzten Schicht‘, da gibt Mabel Tee gegen die Unruhe. In der Mitte reden die Leute, Nordost meistens, wenn sie nicht gerade arbeiten.“',
     wege: '„Nach Osten zum Kalkmarkt, da kriegst du alles, was man kaufen kann. Nach Süden zurück zum Schwellenring. Die Stadtkarte hängt am Platz.“',
     gefahr: '„Hier ist es ruhig. Nachts gehen die Aufseher die Hauptstraße ab. Wer gesucht wird, nimmt die Ecken.“',
     gerede: '„Am Abendtisch ist immer ein Platz leer. Keiner deckt ihn ab, keiner setzt sich hin.“',

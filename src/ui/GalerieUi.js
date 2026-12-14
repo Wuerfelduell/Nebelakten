@@ -204,7 +204,7 @@ export function galerieAnsicht(ui, view, { zeige = null, item, back }) {
     const punkte = GAL_BEREICHE.map((b) => item(`gal_${b}`, T[b], { sub: standText(b, galerieStand(b, { content, p })) })).join('');
     return {
       body: `<h3 class="tm-head">${T.galerie}</h3><nav class="tm-menu">${punkte}${back()}</nav>`,
-      side: `<aside class="pm-side wide galside gal-start"><p class="pm-lead">${T.einleitung}</p>${galVorschau(content, p)}</aside>`,
+      side: `<aside data-tr="galerie" class="pm-side wide galside gal-start"><p class="pm-lead">${T.einleitung}</p>${galVorschau(content, p)}</aside>`,
     };
   }
   const bereich = view.slice(4);
@@ -218,7 +218,7 @@ export function galerieAnsicht(ui, view, { zeige = null, item, back }) {
       body: `<h3 class="tm-head">${T[bereich]}</h3><nav class="tm-menu">
         ${frei.length > 1 ? item('galblaettern', `‹ <span>${T.blaettern}</span> ›`, { sub: `${i + 1} / ${frei.length}`, attrs: 'data-lr="1"' }) : ''}
         ${item('galzu', T.schliessen, { cls: 'tm-back' })}</nav>`,
-      side: `<aside class="pm-side wide galside galbox">${grossHtml(bereich, frei[i])}</aside>`,
+      side: `<aside data-tr="galerie" class="pm-side wide galside galbox">${grossHtml(bereich, frei[i])}</aside>`,
     };
   }
   ui.galZeige = null;
@@ -231,7 +231,7 @@ export function galerieAnsicht(ui, view, { zeige = null, item, back }) {
     body: `<h3 class="tm-head">${T[bereich]}</h3><p class="tm-text tm-small">${standText(bereich, s)}${hinweis ? `<br><span class="muted">${hinweis}</span>` : ''}</p>
       ${jetzt ? `<p class="tm-text tm-small gal-jetzt"><span>♪</span> <span>${esc(T.laeuft)}</span>: <span>${esc(jetzt.titel)}</span></p>` : ''}
       <nav class="tm-menu tm-row">${jetzt ? item('galstopp', T.anhalten) : ''}${zurueck}</nav>`,
-    side: `<aside class="pm-side wide galside">${leer}${raster(bereich, liste, ui)}</aside>`,
+    side: `<aside data-tr="galerie" class="pm-side wide galside">${leer}${raster(bereich, liste, ui)}</aside>`,
   };
 }
 

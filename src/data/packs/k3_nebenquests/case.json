@@ -266,6 +266,7 @@
   "deductions": [
     {
       "id": "k3n_tischgedeck_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -278,6 +279,7 @@
     },
     {
       "id": "k3n_grabstein_ohne_namen_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -290,6 +292,7 @@
     },
     {
       "id": "k3n_falsche_zeit_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -302,6 +305,7 @@
     },
     {
       "id": "k3n_attest_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -314,6 +318,7 @@
     },
     {
       "id": "k3n_vermessung_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -326,6 +331,7 @@
     },
     {
       "id": "k3n_schichtmarke_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -338,6 +344,7 @@
     },
     {
       "id": "k3n_secondhand_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -350,6 +357,7 @@
     },
     {
       "id": "k3n_drehscheibe_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -362,6 +370,7 @@
     },
     {
       "id": "k3n_brief_aus_wexmoor_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -374,6 +383,7 @@
     },
     {
       "id": "k3n_kettlegate_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [
@@ -386,6 +396,7 @@
     },
     {
       "id": "k3n_kalkkinder_schluss",
+      "offen": true,
       "case": "kapitel3",
       "pairs": [
         [

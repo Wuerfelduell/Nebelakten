@@ -32,6 +32,10 @@ const BILD = {
   cwZugfenster: { szene: 'cw_aufzug' },
   bhKutschenhof: { szene: 'bh_ankunft' },
   vmHafen: { laden: 16 },
+  // Codex IK (08.12.): eigene Reisebilder
+  moorZug: { szene: 'zw_moor_zug' },
+  sturz: { szene: 'zw_sturz' },
+  linieUnten: { szene: 'zw_linie_unten' },
 };
 
 /** Oberflächentexte (Deutsch; Englisch im Wörterbuch). */
@@ -85,7 +89,7 @@ function rivaleZeilen(lage, id) {
  * Die Szenen. `von`/`nach`: Städte (maps[].city), `wann(f)`: Kapitel-Flags, `shots(lage)`: Einstellungen.
  * Einstellung: { bild } (Standbild mit langsamer Fahrt) oder { welt, fahrzeug } (gezeichnete Fahrt; bild nur als Rückfall),
  * Seb 07.12.: Moor, Kalkberge und Fähre zeigen ihr echtes Bild statt der gezeichneten Fahrt (fahrzeug bleibt für den Klang);
- * Der Thron zeigt den Thronsaal (hs_szene_thron_knarrt). Der Sturz zeigt den Thron (hs_szene_rezept), die Frost-Fahrt ist vorerst raus; beide warten auf Codex IK (docs/art/codex_IK_zwischenszenen_reisen.md).
+ * Der Thron zeigt den Thronsaal (hs_szene_thron_knarrt). Moor, Sturz und Linie nach unten haben seit Codex IK eigene Bilder (zw_*).
  * ort / zeit für die Einblendung oben, fx für Partikel, zeilen (wer, text).
  */
 export const ZWISCHENSZENEN = [
@@ -97,7 +101,7 @@ export const ZWISCHENSZENEN = [
         zeilen: [l.f('marlowe_trusts') ? npc('Marlowe', '„Steig ein, bevor Price es sich anders überlegt.“', true)
           : l.f('c9_wrong') ? du('Miriam Vey ist in Abwesenheit verurteilt worden, für etwas, das ein anderer getan hat. Das nehme ich mit, bis es bezahlt ist.')
             : npc('Schaffner', '„Einsteigen, bitte. Der Nachtzug wartet auf niemanden.“')] },
-      { fahrzeug: 'zug', bild: BILD.wxLichter, ort: 'Über das Moor', zeit: 'Nacht', fx: ['nebel'],
+      { fahrzeug: 'zug', bild: BILD.moorZug, ort: 'Über das Moor', zeit: 'Nacht', fx: ['nebel'],
         zeilen: [
           l.f('k2_reise_torf') ? npc('Torfstecherin', '„Siehst du das Licht da draußen? Schau nicht zu lange hin.“')
             : l.f('k2_reise_briefe') ? du('L. Jemand, der Starling zuliefert. Jemand, der am Ende dieser Strecke wartet.')
@@ -136,8 +140,8 @@ export const ZWISCHENSZENEN = [
     id: 'sturz', von: ['himmel', 'dunscar'], nach: 'calderwick',
     wann: (f, von) => f('auf_verbrannt') && !f('kapitel4_done') && (von !== 'dunscar' || f('k3_ende_karte')),
     shots: (l) => [
-      // Seb 07.12.: statt der dünnen gezeichneten Himmelsfahrt der Thron mit dem gesprungenen Boden, bis Codex IK ein echtes Sturzbild liefert.
-      { bild: BILD.hsThron, ort: 'Die Himmelsstadt', fx: ['glut'],
+      // Codex IK: echtes Sturzbild (vorher der Thron mit dem gesprungenen Boden)
+      { bild: BILD.sturz, ort: 'Die Himmelsstadt', fx: ['glut'],
         zeilen: [du('Zu leicht für diesen Ort. Der Boden lässt mich los.'), ...(l.koop ? [p2('„Halt dich fest! Nein … hier gibt es nichts zum Festhalten!“')] : [])] },
       { bild: BILD.cwTerrassen, ort: 'Calderwick', zeit: 'Nacht', fx: ['glut', 'staub'],
         zeilen: [du('Stein fängt mich auf. Über mir hängt kein Himmel, nur eine Narbe aus Licht.')] },
@@ -151,7 +155,9 @@ export const ZWISCHENSZENEN = [
         zeilen: [l.f('cwa_ida_fort') ? npc('Noel', '„Ich decke weiter zwei Teller. Such sie, wenn du zurückkommst.“', true)
           : l.f('k4s_ida') ? npc('Noel', '„Der große Topf ist für alle. Komm wieder, wenn du Hunger hast.“', true)
           : du('Calderwick bleibt oben zurück. Der Zug rollt nicht hinauf, sondern hinunter.')] },
-      // Seb 07.12.: dünne gezeichnete Frost-Fahrt raus, bis Codex IK ein echtes Bild der Linie nach unten liefert.
+      // Codex IK: die Linie nach unten als eigenes Bild (die dünne gezeichnete Frost-Fahrt bleibt raus)
+      { fahrzeug: 'fracht', bild: BILD.linieUnten, ort: 'Die Linie nach unten', zeit: 'Nacht', fx: ['schnee', 'nebel'],
+        zeilen: [du('Der Güterzug rollt hinunter, Kurve um Kurve. Unten im Tal leuchten Glaskuppeln.')] },
       { fahrzeug: 'fracht', bild: BILD.bhKutschenhof, ort: 'Briarholt, Kutschenhof', zeit: 'Morgen', fx: ['schnee', 'nebel'],
         zeilen: [
           ...(rivaleZeilen(l, 'k4k5').length ? rivaleZeilen(l, 'k4k5') : [du('Erst Nebel, dann Frost. Dann riecht die Luft nach Kräutersud.')]),

@@ -14,7 +14,7 @@
           "k3p_laterne_done"
         ]
       },
-      "desc": "Du stellst lampe und widersprechende prüftafel zusammen öffentlich aus. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du stellst Lampe und widersprechende Prüftafel zusammen öffentlich aus. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Aschenprotokollant: die offene Probe",
@@ -85,7 +85,7 @@
           "k3p_faden_done"
         ]
       },
-      "desc": "Du verbindest die zeiten und lässt die frage nach dem öffner ausdrücklich offen. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du verbindest die Zeiten und lässt die Frage nach dem Öffner ausdrücklich offen. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Bruchhefter: die offene Probe",
@@ -156,7 +156,7 @@
           "k3p_maske_done"
         ]
       },
-      "desc": "Du spielst ihren widerspruch und legst danach mantel und fremde stimme ab. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du spielst ihren Widerspruch und legst danach Mantel und fremde Stimme ab. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Rollenverwahrer: die offene Probe",
@@ -227,7 +227,7 @@
           "k3p_echo_done"
         ]
       },
-      "desc": "Du hörst die aufnahme ganz an und lässt ihre pause unbesetzt. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du hörst die Aufnahme ganz an und lässt ihre Pause unbesetzt. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Nachrufgefäß: die offene Probe",
@@ -298,7 +298,7 @@
           "k3p_kessel_done"
         ]
       },
-      "desc": "Du trennst die charge, sichere den rest und bewahrst eine beschriftete probe. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du trennst die Charge, sicherst den Rest und bewahrst eine beschriftete Probe. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Kreislaufgefäß: die offene Probe",
@@ -369,7 +369,7 @@
           "k3p_eisen_done"
         ]
       },
-      "desc": "Du hältst den leeren steg, setzt beide keile und löst die hand erst nach der lastprobe. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du hältst den leeren Steg, setzt beide Keile und löst die Hand erst nach der Lastprobe. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Gegenlast: die offene Probe",
@@ -440,7 +440,7 @@
           "k3p_schluessel_done"
         ]
       },
-      "desc": "Du entlastest die feder, öffnest das tor und lässt paket und ersatzschlüssel am ausgewiesenen platz. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du entlastest die Feder, öffnest das Tor und lässt Paket und Ersatzschlüssel am ausgewiesenen Platz. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Riegelabwesenheit: die offene Probe",
@@ -511,7 +511,7 @@
           "k3p_waage_done"
         ]
       },
-      "desc": "Du streichst doppelzahlung und prüferprämie und quittierst die rückgabe. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du streichst Doppelzahlung und Prüferprämie und quittierst die Rückgabe. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Saldenhüter: die offene Probe",
@@ -582,7 +582,7 @@
           "k3p_moor_done"
         ]
       },
-      "desc": "Du sicherst fundtiefe und namensrest getrennt und lässt die fehlenden buchstaben offen. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du sicherst Fundtiefe und Namensrest getrennt und lässt die fehlenden Buchstaben offen. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Namensediment: die offene Probe",
@@ -653,7 +653,7 @@
           "k3p_uhr_done"
         ]
       },
-      "desc": "Du stellst die voreilende uhr nach und erhältst die pause des wartenden. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
+      "desc": "Du stellst die voreilende Uhr nach und erhältst die Pause des Wartenden. Du wiederholst die geprüfte Handlung bewusst mit dem gebrauten Trank. Die Antwort entsteht aus deiner Handlung, nicht aus einer fremden Stimme."
     },
     "3": {
       "name": "Fristlauscher: die offene Probe",

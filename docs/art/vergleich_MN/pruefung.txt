@@ -1,0 +1,12 @@
+Prüfung MN gegen origin/main
+
+docs/art/mn_kampfblaetter.png  [neu]  5808x1584, 32 Farben
+public/sprites/battle/enemy_glaskraehe_mn.png  [neu]  384x320, 19 Farben; Figur 38–45 px in 64er-Zelle
+public/sprites/battle/enemy_hustender_mn.png  [neu]  384x320, 23 Farben; Figur 43–49 px in 64er-Zelle
+public/sprites/battle/enemy_kraterbrut_mn.png  [neu]  384x320, 15 Farben; Figur 36–43 px in 64er-Zelle
+public/sprites/battle/enemy_pestratte_mn.png  [neu]  384x320, 27 Farben; Figur 30–42 px in 64er-Zelle
+public/sprites/battle/enemy_schaedelschwarm_mn.png  [neu]  384x320, 16 Farben; Figur 41–50 px in 64er-Zelle
+public/sprites/battle/enemy_splitterling_mn.png  [neu]  288x240, 21 Farben; Figur 40–42 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

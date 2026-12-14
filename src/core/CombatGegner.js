@@ -55,14 +55,6 @@ export class CombatGegner {
     const absorbed = Math.min(this.enemyGuard, n);
     this.enemyGuard -= absorbed;
     let dmg = n - absorbed;
-    // Feld `max_round_dmg` (Anteil der Leben): ab Fall 4 steckt ein Gegner je Runde nur so viel weg,
-    // der Rest prallt ab. Kein Build erledigt ihn damit in zwei Runden, schwache Treffer bleiben unberührt.
-    let gekappt = 0;
-    if (this.maxRoundDmg && dmg > 0) {
-      const room = Math.max(0, Math.round(this.enemy.maxHp * this.maxRoundDmg) - this.roundDmg);
-      if (dmg > room) { gekappt = dmg - room; this.capped += gekappt; dmg = room; }
-      this.roundDmg += dmg;
-    }
     // Ritual des Eisens: vor Runde 6 fällt der Wächter nicht
     if (this.rules?.minKillRound && this.round < this.rules.minKillRound && dmg >= this.enemy.hp) { dmg = Math.max(0, this.enemy.hp - 1); this.state.sfx?.('s4r_waechter_immun', { throttle: 800 }); }
     if (this.lehre && !this.lehre.done) dmg = Math.min(dmg, Math.max(0, this.enemy.hp - 1)); // Training: Holt fällt erst nach allen Übungen
@@ -71,7 +63,7 @@ export class CombatGegner {
     this.enemy.hp = Math.max(0, this.enemy.hp - dmg);
     this.lebenGenommen = hpVorher - this.enemy.hp; // Seb 06.12.: Lebensraub nur aus dem, was der Gegner wirklich verliert
     if (!this.enc.practice && !this.dotTick && dmg > 0) this.state.statTreffer?.(dmg, this.enemy.name); // Statistik: stärkster Schlag je Spieler
-    this.prot?.treffer(dmg, gekappt, !!this.dotTick);
+    this.prot?.treffer(dmg, 0, !!this.dotTick);
     if (this.enemy.hp === 0) { this.burn = null; this.stunned = false; this.confused = false; }
     // Gruppe: gewonnen ist erst, wenn der letzte Gegner fällt
     if (this.enemy.hp === 0 && !this.outcome && this.foes.every((f) => f.enemy.hp <= 0)) { this.outcome = 'won'; this.killedBy = this.curSkill ?? null; }

@@ -3,13 +3,13 @@
 // Gefahrengebiet. Gebiet und Jäger sind je Tag fest (Neuladen würfelt nicht neu). Nach seinem Sieg kommt erst am
 // nächsten Spieltag wieder einer (Flag kgj_tag_<gruppe>_<tag>), damit sich Reste nicht farmen lassen.
 import { seeded } from './Gatherings.js';
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 import { isBeyonderFoe } from './Seq5.js';
 import { KGJ_AB_BEYONDERN, KGJ_GRUPPEN, kgjZonen, kgjGebiet } from '../data/kopfgeldjaeger.js';
 
 export const kopfgeldjaegerMethods = {
   kgjTag() {
-    return Math.floor((this.playTime ?? 0) / DAY_SECONDS);
+    return Math.floor((this.playTime ?? 0) / TAKT_SECONDS);
   },
 
   /** Wie viele verschiedene Pfadgänger hat man getötet (Jäger zählen nicht)? */

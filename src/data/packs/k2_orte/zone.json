@@ -4,7 +4,7 @@
     "tier": 3,
     "travel": {
       "name": "Die Torfbrüche",
-      "desc": "Gefahr ☠☠☠. Alte Stollen unter dem Moorrand. Jonas kennt den trockenen Eingang.",
+      "desc": "Gefahr Stufe 3. Alte Stollen unter dem Moorrand. Jonas kennt den trockenen Eingang.",
       "requires_flags": [
         "k2o_torf_offen"
       ],

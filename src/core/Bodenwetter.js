@@ -1,6 +1,6 @@
 // Bodenwetter (2026-11-29): was das Wetter auf der Straße hinterlässt und was der Wind herumträgt. Nur Optik, nie Kampfwirkung.
-//  - Nässe: bei Regen und Sturm füllen sich Pfützen (nach etwa anderthalb Minuten voll), danach trocknen sie in rund vier Minuten.
-//  - Schnee: bei Frost bleibt Schnee liegen (nach etwa zweieinhalb Minuten geschlossen), danach taut er; Regen auf Schnee taut schneller.
+//  - Nässe: bei Regen und Sturm füllen sich Pfützen (nach etwa 40 Sekunden voll), danach trocknen sie in rund anderthalb Minuten.
+//  - Schnee: bei Frost bleibt Schnee liegen (nach etwa einer Minute geschlossen), danach taut er; Regen auf Schnee taut schneller.
 //    Beides hängt nur an der Spielzeit und dem Wetter der laufenden und der vorigen Tageshälfte (core/Wetter.js): gleich nach
 //    Kartenwechsel, Laden und im Koop, ohne etwas zu speichern.
 //  - Wind treibt je Stadt und Jahreszeit eigenes Zeug: Laub und Zeitungsfetzen in Kettlegate, Quittungen in Calderwick, Ried-Flaum in
@@ -13,7 +13,7 @@ import { wetterAt, phaseAt } from './Wetter.js';
 const TILE = 16;
 const NASS = new Set(['regen', 'sturm']);
 /** Sekunden bis voll bzw. leer. */
-export const PEGEL_ZEIT = { nassAuf: 90, nassAb: 240, schneeAuf: 150, schneeAb: 400, schneeRegen: 150 };
+export const PEGEL_ZEIT = { nassAuf: 40, nassAb: 100, schneeAuf: 60, schneeAb: 150, schneeRegen: 60 }; // passend zu 5-Minuten-Tageshälften (09.12.)
 
 /**
  * Nässe und Schneedecke (je 0..1) einer Stadt zur Spielzeit.

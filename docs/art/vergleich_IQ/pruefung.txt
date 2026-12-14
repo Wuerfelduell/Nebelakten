@@ -1,0 +1,20 @@
+Prüfung IQ gegen origin/main
+
+public/sprites/battle/enemy_nachhall.png  [überschrieben]  384x256, 19 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_nachhall__nachhall_elite.png  [überschrieben]  384x256, 28 Farben; 99 % Pixel geändert
+public/sprites/battle/enemy_nachhall__o3_sq_waage.png  [überschrieben]  384x256, 35 Farben; 98 % Pixel geändert
+public/sprites/battle/enemy_nachhall__o3t_sq_waage.png  [überschrieben]  384x256, 36 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_nachhall__sg_kesselbrecher.png  [überschrieben]  384x256, 22 Farben; 98 % Pixel geändert
+public/sprites/battle/enemy_nachhall__za_stellwerksecho_elite.png  [überschrieben]  384x256, 20 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/F_nachhall.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_za_brask.png  [neu]  96x128, 25 Farben
+public/sprites/ui/bestiary/gr_za_fehr.png  [neu]  96x128, 25 Farben
+public/sprites/ui/bestiary/gr_za_gerueststimme.png  [neu]  96x128, 30 Farben
+public/sprites/ui/bestiary/gr_za_kalkfresser.png  [neu]  96x128, 26 Farben
+public/sprites/ui/bestiary/gr_za_kropp.png  [neu]  96x128, 23 Farben
+public/sprites/ui/bestiary/gr_za_salzkraehe.png  [neu]  96x128, 23 Farben
+public/sprites/ui/bestiary/gr_za_stellwerksecho.png  [neu]  96x128, 24 Farben
+public/sprites/ui/bestiary/gr_za_stieg.png  [neu]  96x128, 25 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

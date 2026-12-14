@@ -1,0 +1,12 @@
+Prüfung MS gegen origin/main
+
+docs/art/ms_kampfblaetter.png  [neu]  2352x2464, 1381 Farben
+public/sprites/battle/enemy_chorfanatiker__reise_kultist_ms.png  [neu]  288x240, 26 Farben; Figur 35–39 px in 48er-Zelle
+public/sprites/battle/enemy_price_ms.png  [neu]  288x240, 27 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_rost_schlaeger__rost_streife_ms.png  [neu]  288x240, 27 Farben; Figur 32–35 px in 48er-Zelle
+public/sprites/battle/enemy_schattenabzug_ms.png  [neu]  288x240, 14 Farben; Figur 35–41 px in 48er-Zelle
+public/sprites/battle/enemy_schnabelmaske_ms.png  [neu]  288x240, 27 Farben; Figur 34–35 px in 48er-Zelle
+public/sprites/battle/enemy_silas__reise_strassenraeuber_ms.png  [neu]  288x240, 21 Farben; Figur 35–38 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

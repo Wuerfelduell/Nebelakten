@@ -10,7 +10,7 @@
 //   der sie macht (wie die Verdauung, Pathways.PERSONAL_DIGEST).
 // - Wer einen ganzen halben Spieltag mit einem fordernden Artefakt verbracht hat und es nicht satt bekommt, erntet
 //   Groll (bis 3): Vorteile schwächer bis ruhend, Flüche stärker, Unruhe. Wird es satt, sinkt der Groll um 1.
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 import { MULT_KEYS } from './Pathways.js';
 import {
   LAUNE_STUFEN, GROLL_STUFEN, GROLL_MAX, LAUNE_TAG_MIN, WESEN, WESEN_KEYS, PFAD_MENGE, PFAD_VISION_SEK,
@@ -47,7 +47,7 @@ export function wesenOf(item) {
   return 'geist';
 }
 
-const tagAt = (playTime) => Math.floor((playTime ?? 0) / DAY_SECONDS);
+const tagAt = (playTime) => Math.floor((playTime ?? 0) / TAKT_SECONDS);
 const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
 
 export const launenMethods = {
@@ -229,7 +229,7 @@ export const launenMethods = {
     const w = WESEN[this.launeWesen(id)];
     return {
       stufe: st, groll: g, wesen: w,
-      bisNaechste: next ? { name: next.name, tage: fmt(Math.max(0.1, (next.ab - (e?.t ?? 0)) / DAY_SECONDS)) } : null,
+      bisNaechste: next ? { name: next.name, min: Math.max(1, Math.ceil((next.ab - (e?.t ?? 0)) / 60)) } : null,
       faktor: this.launeFaktor(id), forderung: this.launeForderung(id),
     };
   },

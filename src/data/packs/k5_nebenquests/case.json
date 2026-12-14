@@ -246,6 +246,7 @@
  "deductions": [
   {
    "id": "bhn_gepaeckschein_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -258,6 +259,7 @@
   },
   {
    "id": "bhn_postkarten_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -270,6 +272,7 @@
   },
   {
    "id": "bhn_umgedrehte_schilder_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -282,6 +285,7 @@
   },
   {
    "id": "bhn_waermeschwarz_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -294,6 +298,7 @@
   },
   {
    "id": "bhn_namensheft_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -306,6 +311,7 @@
   },
   {
    "id": "bhn_frachtbelege_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -318,6 +324,7 @@
   },
   {
    "id": "bhn_wurzelzeichnungen_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -330,6 +337,7 @@
   },
   {
    "id": "bhn_schraubenschluessel_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -342,6 +350,7 @@
   },
   {
    "id": "bhn_kurkonzert_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -354,6 +363,7 @@
   },
   {
    "id": "bhn_brief_aus_calderwick_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -366,6 +376,7 @@
   },
   {
    "id": "bhn_elsbeth_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -378,6 +389,7 @@
   },
   {
    "id": "bhn_wintervorrat_schluss",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [

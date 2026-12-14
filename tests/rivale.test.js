@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameState } from '../src/core/GameState.js';
-import { DAY_SECONDS } from '../src/core/Clock.js';
+import { TAKT_SECONDS } from '../src/core/Clock.js';
 import { Combat } from '../src/core/Combat.js';
 import { RIVALEN, RIVALE_REGELN, RIVALE_TEXTE, rivaleEncId, rivaleText, rivaleWoerterbuch } from '../src/data/rivale.js';
 import { restId } from '../src/data/beyonderRest.js';
@@ -51,12 +51,12 @@ test('erst ab Wexmoor, dann auf der Sequenz des Spielers', () => {
 test('steigt parallel auf: holt auf, zieht höchstens eine Sequenz davon', () => {
   const s = spieler('faden', 7);
   s.rivaleDaten(1);
-  s.playTime = DAY_SECONDS * 40;
+  s.playTime = TAKT_SECONDS * 40;
   assert.equal(s.rivaleDaten(1).seq, 6, 'nach vielen Tagen eine voraus');
   s.pathway.seq = 4;
-  s.playTime += DAY_SECONDS;
+  s.playTime += TAKT_SECONDS;
   assert.equal(s.rivaleDaten(1).seq, 5, 'holt einen Tag auf');
-  s.playTime += DAY_SECONDS * 3;
+  s.playTime += TAKT_SECONDS * 3;
   assert.ok(s.rivaleDaten(1).seq >= 3 && s.rivaleDaten(1).seq <= 4);
 });
 
@@ -67,7 +67,7 @@ test('kauft Zutaten des nächsten Tranks weg (nur Zutaten, an manchen Tagen)', (
   assert.ok(haendler.length);
   let weg = 0;
   for (let tag = 0; tag < 40; tag++) {
-    s.playTime = tag * DAY_SECONDS;
+    s.playTime = tag * TAKT_SECONDS;
     for (const mid of haendler) {
       const stock = s.shopStock(mid);
       for (const e of stock.filter((x) => x.rivale)) {
@@ -87,7 +87,7 @@ test('Ritual: steht er im Kreis, muss man ihn hinauswerfen; verloren = heute bes
   const s = spieler('laterne', 6);
   let tag = 0;
   for (; tag < 200; tag++) {
-    s.playTime = tag * DAY_SECONDS;
+    s.playTime = tag * TAKT_SECONDS;
     s.rivaleDaten(1).seq = 5;
     s.pendingCombat = null;
     if (s.rivaleImKreis('laterne', 5)) break;
@@ -99,7 +99,7 @@ test('Ritual: steht er im Kreis, muss man ihn hinauswerfen; verloren = heute bes
   const r = c.finish();
   assert.match(r.text ?? '', /besetzt/);
   assert.match(s.rivaleImKreis('laterne', 5).text, /besetzt/);
-  s.playTime += DAY_SECONDS * 400; // ein anderer Tag: wieder frei oder neuer Wurf
+  s.playTime += TAKT_SECONDS * 400; // ein anderer Tag: wieder frei oder neuer Wurf
   s.rivalen.p1.status = 'verbuendet';
   assert.equal(s.rivaleImKreis('laterne', 5), null, 'Verbündete stören kein Ritual');
 });

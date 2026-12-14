@@ -1,0 +1,16 @@
+Prüfung LM gegen origin/main
+
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_ab1.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_ab2.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_auf1.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx1_auf2.png  [neu]  480x270, 10 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_ab1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_ab2.png  [neu]  480x270, 2 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_auf1.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx2_auf2.png  [neu]  480x270, 6 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx3_ab1.png  [neu]  480x270, 4 Farben
+public/sprites/ui/zwischenszenen/k3_unterschicht/cs_k3_unterschicht_auftritt_fx3_ab2.png  [neu]  480x270, 2 Farben
+docs/art/lm_fx_stufen.png  [neu]  2496x1097, 47 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

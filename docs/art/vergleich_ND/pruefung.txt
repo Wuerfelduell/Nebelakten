@@ -1,0 +1,16 @@
+Prüfung ND gegen origin/main
+
+public/sprites/battle/enemy_vg_all_nebelkraehe__vg_all_nebelkraehe_elite_nd.png  [neu]  288x288, 31 Farben; Figur 29–36 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_nebelkraehe_nd.png  [neu]  288x240, 18 Farben; Figur 29–42 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_wegelagerer__vg_all_wegelagerer_elite_nd.png  [neu]  288x288, 31 Farben; Figur 38–40 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_wegelagerer_nd.png  [neu]  288x240, 16 Farben; Figur 34–39 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_letternlaeufer__cwx_cw_setzergasse_waechter_nd.png  [neu]  384x320, 31 Farben; Figur 31–39 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_letternlaeufer__nba_namenszeile_ziel_nd.png  [neu]  384x320, 31 Farben; Figur 36–42 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_letternlaeufer__vg_cw_letternlaeufer_elite_nd.png  [neu]  384x384, 31 Farben; Figur 35–39 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_letternlaeufer_nd.png  [neu]  384x320, 22 Farben; Figur 34–41 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_registerratte__cwx_cw_gleisfuss_waechter_nd.png  [neu]  288x240, 31 Farben; Figur 31–36 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_registerratte__vg_cw_registerratte_elite_nd.png  [neu]  288x288, 31 Farben; Figur 26–41 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_registerratte_nd.png  [neu]  288x240, 19 Farben; Figur 24–33 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

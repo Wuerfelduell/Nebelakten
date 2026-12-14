@@ -1,0 +1,1 @@
+export default { id: 'JP', auftrag: 'Handlungs-Streifen Kettlegate', extras: ['finch', 'erbe', 'gouvernante', 'molly', 'crane', 'quint', 'dunn', 'thale', 'varga', 'tresswell', 'tm_halloran', 'tm_rusk', 'tm_oddny', 'tm_ferro', 'vellacourt', 'tm_sallow', 'tm_corve', 'tm_ashdown', 'tm_pemberley', 'kohlenjem', 'tm_dot', 'tm_brann', 'tm_cobb', 'tm_sorrel'] };

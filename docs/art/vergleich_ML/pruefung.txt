@@ -1,0 +1,11 @@
+Prüfung ML gegen origin/main
+
+public/sprites/battle/enemy_ertrunkener_ml.png  [neu]  384x320, 22 Farben; Figur 55–56 px in 64er-Zelle
+public/sprites/battle/enemy_negativ_geist_ml.png  [neu]  384x320, 19 Farben; Figur 57–59 px in 64er-Zelle
+public/sprites/battle/enemy_silberbad_schleim_ml.png  [neu]  384x320, 19 Farben; Figur 46–48 px in 64er-Zelle
+public/sprites/battle/enemy_sternlicht_ml.png  [neu]  384x320, 20 Farben; Figur 51–53 px in 64er-Zelle
+public/sprites/battle/enemy_stimmenfresser_ml.png  [neu]  384x320, 25 Farben; Figur 54–56 px in 64er-Zelle
+public/sprites/battle/enemy_traumfaden_ml.png  [neu]  384x320, 18 Farben; Figur 45–47 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

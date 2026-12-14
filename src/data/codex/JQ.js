@@ -1,0 +1,1 @@
+export default { id: 'JQ', auftrag: 'Handlungs-Streifen Wexmoor', extras: ['zirkel_lichtlose', 'tm_docht', 'tm_mareike', 'tm_fenn', 'zirkel_salzbruder', 'tm_gischt', 'tm_lake', 'tm_tam', 'tm_esse', 'tm_mulde', 'zunder', 'druce', 'elsbeth', 'hesper', 'hale', 'wx_pfandleiherin', 'k2n_eichmeisterin', 'k2a_senn', 'k2a_noll', 'fs_salzsegen_gast_1'] };

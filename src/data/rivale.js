@@ -1,4 +1,5 @@
 import { RIVALEN2_EIGEN } from './rivalenBlaetter.js';
+import { kontextSchluessel } from '../i18n/kontext.js';
 /**
  * Rivale auf dem eigenen Pfad (Seb 2026-11-26, Brainstorming): ab Wexmoor geht ein zweiter Pfadgänger denselben Pfad.
  *
@@ -269,7 +270,9 @@ export function rivaleText(key, pid, nr = 1) {
 
 /** Englisches Wörterbuch (alle Texte für alle Rivalen). */
 export function rivaleWoerterbuch() {
-  const out = { ...RIVALE_UI };
+  // „Ziel“ heißt sonst Goal (Karte, Aufträge); beim Rivalen im Notizbuch (data-tr="rivale") ist es seine Agenda
+  const { Ziel, ...ui } = RIVALE_UI;
+  const out = { ...ui, [kontextSchluessel('rivale', 'Ziel')]: Ziel };
   for (const r of Object.values(RIVALEN)) {
     for (const name of [r.name, r.name2]) for (const [de, en] of Object.values(RIVALE_TEXTE)) out[de.replaceAll('{name}', name)] = en.replaceAll('{name}', name);
   }

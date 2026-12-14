@@ -695,6 +695,17 @@
             ]
           },
           {
+            "text": "Elias war nicht betrunken. Sieh dir das an.",
+            "next": "korrektur",
+            "requires_clues": [
+              "gin_bottle",
+              "greta_sober"
+            ],
+            "hide_if_flags": [
+              "price_korrigiert"
+            ]
+          },
+          {
             "text": "Ich weiß, was mit Elias passiert ist.",
             "next": "accuse"
           },
@@ -702,7 +713,15 @@
             "text": "Ich sehe mich noch um."
           }
         ],
-        "text_wieder": "Du schon wieder. Ich hab zu tun. Was willst du?"
+        "text_wieder": "Du schon wieder. Ich hab zu tun. Was willst du?",
+        "texte": [
+          {
+            "requires_flags": [
+              "price_korrigiert"
+            ],
+            "text": "Price tippt auf sein Notizbuch, ohne es aufzuschlagen. „Vermisst, nicht betrunken. Steht jetzt so drin. Was willst du?“"
+          }
+        ]
       },
       "facts": {
         "text": "Elias Thorne, zweiundfünfzig, verschwunden seit Mitternacht. Seine Laterne an der Brücke ist aus. Der Mann war ein Säufer, das weiß jeder. Gin und Kanal, Fall erledigt.",
@@ -712,6 +731,26 @@
         "choices": [
           {
             "text": "Wir werden sehen.",
+            "next": "start"
+          }
+        ],
+        "texte": [
+          {
+            "requires_flags": [
+              "price_korrigiert"
+            ],
+            "text": "Elias Thorne, zweiundfünfzig, vermisst seit Mitternacht. Seine Laterne an der Brücke ist aus. Mehr steht nicht drin, seit du mir die Flasche gezeigt hast."
+          }
+        ]
+      },
+      "korrektur": {
+        "text": "Du stellst die verstaubte Ginflasche auf seinen Tisch und wiederholst, was Greta gesagt hat: Seit seiner Hochzeit kein Tropfen.\n\nPrice sieht die Flasche lange an. Dann wischt er mit dem Daumen durch den Staub, als könnte er ihn wegreden. „Die liegt da seit Tagen“, sagt er schließlich. „Und Greta lügt nicht für ihren Bruder. Die lügt für niemanden.“\n\nEr schlägt sein Notizbuch auf, streicht ein Wort durch und schreibt ein anderes darüber. Du kannst es lesen, bevor er das Buch zuklappt. Aus „betrunken“ ist „vermisst“ geworden.",
+        "sets_flags": [
+          "price_korrigiert"
+        ],
+        "choices": [
+          {
+            "text": "Dann such ihn auch wie einen Vermissten.",
             "next": "start"
           }
         ]
@@ -755,7 +794,10 @@
         "choices": [
           {
             "text": "Er war betrunken und ist im Kanal ertrunken.",
-            "next": "end_drowned"
+            "next": "end_drowned",
+            "hide_if_flags": [
+              "price_korrigiert"
+            ]
           },
           {
             "text": "Miriam Vey hat ihn mit einem Ritual in den Kanal gelockt. Er ist tot.",
@@ -778,6 +820,33 @@
           },
           {
             "text": "Vey wollte ihn mit einem Ritual holen. Aber Elias lebt, er ist im Keller des Pfandhauses.",
+            "requires_clues": [
+              "elias_hidden"
+            ],
+            "requires_conclusions": [
+              "unnatural_cold",
+              "vey_sigil",
+              "elias_alive"
+            ],
+            "next": [
+              {
+                "node": "end_good",
+                "requires_certain": [
+                  "unnatural_cold",
+                  "vey_sigil",
+                  "elias_alive"
+                ]
+              },
+              {
+                "node": "unsure"
+              }
+            ]
+          },
+          {
+            "text": "Vey wollte ihn mit einem Ritual holen. Elias lebt. Die Spur führt zum Pfandhaus. Schick jemanden hin.",
+            "hide_if_clues": [
+              "elias_hidden"
+            ],
             "requires_conclusions": [
               "unnatural_cold",
               "vey_sigil",

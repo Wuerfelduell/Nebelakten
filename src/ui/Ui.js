@@ -26,6 +26,7 @@ import { galerieMerke } from '../core/Galerie.js';
 import { endeBildId } from './GalerieUi.js';
 import { abspannOffen } from '../core/Abspann.js';
 import { erfolgBanner } from './ErfolgeUi.js';
+import { fallBilanzHtml, fallStempel, fallStempelArt, richtigeSpurMelden, glimmenMerken } from './LoesenFx.js';
 import { fotoStart, FOTO_KEY } from './Fotomodus.js';
 import { notizStart, notizKey, NOTIZ_ICON } from './PlaytestUi.js';
 import { PT_KEY } from '../core/Playtest.js';
@@ -134,8 +135,8 @@ export class Ui {
         <div class="talentbar hidden" data-tbar="1"></div>
         <div class="talentbar p2 hidden" data-tbar="2"></div>
       </div>
-      <button class="prompt hidden"></button>
-      <button class="prompt prompt2 hidden"></button>
+      <button class="prompt hidden" data-tr="prompt"></button>
+      <button class="prompt prompt2 hidden" data-tr="prompt"></button>
       <div class="toasts"></div>
       <div class="klanghinweise" aria-live="polite"></div>
       <div class="layer"></div>
@@ -161,10 +162,11 @@ export class Ui {
       this.toast(`Querverbindung: „${state.fact(fact).text}“ gehört auch zu ${title}`, 'gold');
     });
     state.on('fact', ({ id, status }) => {
+      if (status === 'likely') glimmenMerken(this, id); // Lösen belohnender: glimmt beim nächsten Öffnen der Fallakte
       if (status === 'likely') this.toast(`Bestätigt: ${state.fact(id).text}`, 'gold');
       if (status === 'refuted') this.toast(`Widerlegt: ${state.fact(id).text}`, 'warn');
     });
-    state.on('conclusion', (id) => this.toast(`Schlussfolgerung: ${state.deduction(id).name}`, 'gold'));
+    state.on('conclusion', (id) => { this.toast(`Schlussfolgerung: ${state.deduction(id).name}`, 'gold'); richtigeSpurMelden(this, id); });
     state.on('honor', ({ delta, reason }) => { this.toast(`${delta > 0 ? '+' : ''}${delta} Ansehen${reason ? `: ${reason}` : ''}`, delta > 0 ? 'honor' : 'warn'); this.updateHonor(); });
     state.on('rank', ({ rank, up }) => this.toast(`${up ? 'Neuer Rang' : 'Rang verloren'}: ${rank.name}`, up ? 'gold' : 'warn'));
     state.on('quest', ({ id, status }) => {
@@ -629,7 +631,8 @@ export class Ui {
     this.modal = kind;
     this.layer.classList.remove('has-titlescene', 'tm-layer', 'pm-layer');
     this.layer.onpointermove = null;
-    this.layer.innerHTML = `<div class="panel ${cls}">${html}</div>`;
+    // data-tr: Fensterart als Szene für Kontext-Übersetzungen („@abspann Zu zweit“, core/I18n.js)
+    this.layer.innerHTML = `<div class="panel ${cls}" data-tr="${kind}">${html}</div>`;
     this.setPrompt(null);
     this.restoreScroll(kind);
     if (!['title', 'pause', 'combat', 'chiffre'].includes(kind)) {
@@ -678,6 +681,7 @@ export class Ui {
   }
 
   close() {
+    if (this.modal === 'message' && this.permatodOffen) { const ende = this.permatodOffen; this.permatodOffen = null; ende(); return; } // Albtraum-Tod (UiKampf.closeCombat)
     cancelCapture(); // Tastenbelegung: offenes Warten auf eine Taste endet mit dem Fenster
     cancelPadCapture();
     this.flushItemsSeen(); // Inventar geschlossen: „neu“ gilt als gesehen
@@ -1013,6 +1017,7 @@ export class Ui {
       <h1>${esc(end.title)}</h1>
       <div class="text">${paragraphs(end.text)}</div>
       ${endeFalsch(end) ? `<div class="ende-falsch">${esc(ENDE_FALSCH_TEXT)}</div>` : ''}
+      ${fallBilanzHtml(s, end.case)}
       <div class="footer">${(s.lastEndingHonor ?? end.honor) != null ? `Ansehen ${(s.lastEndingHonor ?? end.honor) > 0 ? '+' : ''}${s.lastEndingHonor ?? end.honor} · ` : ''}Rang: ${esc(s.rank().name)}</div>
       <button class="primary" data-act="ok">Weiter <span class="key">E</span></button>`, `ending ending-${end.honor >= 15 ? 'good' : 'bad'}`);
     // Schlussbild als Hintergrund (480x270)
@@ -1023,6 +1028,7 @@ export class Ui {
     if (end.chapter) this.pendingChapter = end.chapter;
     this.pendingEpilogue = s.epilogue(id);
     el.querySelector('[data-act=ok]').onclick = () => this.close();
+    fallStempel(this, el, fallStempelArt(end, endeFalsch(end))); // Lösen belohnender (11.12.): Aktenstempel aufs Schlussbild
   }
 
   // --- Tastatur ---------------------------------------------------------------
@@ -1136,9 +1142,7 @@ export class Ui {
     else if (this.modal === 'notebook' && this.tab === 'items' && (k === 'arrowleft' || k === 'arrowright') && this.itemCats?.length) {
       const i = this.itemCats.findIndex((c) => c.id === this.itemCat);
       const n = this.itemCats.length;
-      this.itemCat = this.itemCats[(i + (k === 'arrowright' ? 1 : n - 1)) % n].id;
-      this.forgetScroll('notebook', /^UL\./);
-      this.renderNotebook('');
+      this.switchItemCat(this.itemCats[(i + (k === 'arrowright' ? 1 : n - 1)) % n].id);
     } else if (this.modal === 'notebook' && num >= 0 && this.notebookTabs[num]) { this.tab = this.notebookTabs[num].id; this.selected = []; this.forgetScroll(); this.renderNotebook(''); }
     else if (k === 'escape' && ['signal', 'testcode'].includes(this.modal)) this.close();
     else handled = false;

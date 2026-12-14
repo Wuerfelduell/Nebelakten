@@ -806,6 +806,7 @@
  "deductions": [
   {
    "id": "bha_11_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -818,6 +819,7 @@
   },
   {
    "id": "bha_12_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -830,6 +832,7 @@
   },
   {
    "id": "bha_13_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -842,6 +845,7 @@
   },
   {
    "id": "bha_14_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -854,6 +858,7 @@
   },
   {
    "id": "bha_21_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -866,6 +871,7 @@
   },
   {
    "id": "bha_22_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -878,6 +884,7 @@
   },
   {
    "id": "bha_23_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -890,6 +897,7 @@
   },
   {
    "id": "bha_24_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -902,6 +910,7 @@
   },
   {
    "id": "bha_31_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -914,6 +923,7 @@
   },
   {
    "id": "bha_32_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -926,6 +936,7 @@
   },
   {
    "id": "bha_33_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -938,6 +949,7 @@
   },
   {
    "id": "bha_34_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -950,6 +962,7 @@
   },
   {
    "id": "bha_41_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -962,6 +975,7 @@
   },
   {
    "id": "bha_42_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -974,6 +988,7 @@
   },
   {
    "id": "bha_43_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -986,6 +1001,7 @@
   },
   {
    "id": "bha_44_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -998,6 +1014,7 @@
   },
   {
    "id": "bha_51_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -1010,6 +1027,7 @@
   },
   {
    "id": "bha_52_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -1022,6 +1040,7 @@
   },
   {
    "id": "bha_53_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [
@@ -1034,6 +1053,7 @@
   },
   {
    "id": "bha_54_d",
+   "offen": true,
    "case": "kapitel5",
    "pairs": [
     [

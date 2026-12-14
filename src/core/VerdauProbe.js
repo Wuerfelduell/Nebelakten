@@ -2,12 +2,12 @@
 // Wer auf diesem Pfad ist (Seq 4 oder höher), kann sich einmal je Spieltag einer pfadtypischen Kampfprüfung stellen:
 // solo, unter der Regel des Pfades, gegen einen harten Gegner des Viertels. Bestanden: sofort 15 % des Tranks verdaut.
 // Misslungen (verloren, geflohen oder Regel gebrochen): ein Trostpreis von 1 bis 5 % (zufällig).
-// Abklingzeit: ein Versuch je Spieltag (30 Minuten Spielzeit) und Spieler. 15 % sind auf Seq 4 so viel wie dutzende Bosse,
+// Abklingzeit: ein Versuch je halbe Stunde (30 Minuten Spielzeit) und Spieler. 15 % sind auf Seq 4 so viel wie dutzende Bosse,
 // darum kein Spam; einmal am Tag hält es als feste Gewohnheit neben der Jagd, ohne die langsame Verdauung auszuhebeln.
 // Funktioniert im Splitscreen: der Versuch hängt am Pfad des Spielers, der den Prüfstein berührt (Combat.combatBy).
 import { VERDAU_PROBE, verdauEncId, verdauStufeMult } from '../data/verdauProbe.js';
 import { VIERTEL_VERDAU, viertelArt } from '../data/seq3Weg.js';
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 
 const tagId = (p2, pid) => `verdau_${p2 ? 'p2_' : ''}${pid}`;
 
@@ -37,7 +37,7 @@ export const verdauProbeMethods = {
 
   /** Echte Minuten bis zum nächsten Spieltag (Abklingzeit des Prüfsteins), mindestens 1. */
   verdauRestMinuten() {
-    return Math.max(1, Math.ceil((DAY_SECONDS - ((this.playTime ?? 0) % DAY_SECONDS)) / 60));
+    return Math.max(1, Math.ceil((TAKT_SECONDS - ((this.playTime ?? 0) % TAKT_SECONDS)) / 60));
   },
 
   /** Effekt `verdau_probe: pid` (Prüfstein im Viertel): Versuch verbrauchen und den Kampf starten. */

@@ -78,7 +78,7 @@ function herdKampf(content, pid, i, cw) {
   const z = HERDE[i - 1];
   return {
     id: herdId(pid, i), name: `${v.herde[i - 1]}`, sprite: 'wild', sheet: herdSheet(herdId(pid, i)) ?? base.sheet, occult: true, pathway: pid,
-    chapter: 5, boss: false, elite: true, hp: z.hp, armor: 6 + i, dmg_mult: 1, max_round_dmg: 0.3, fleeable: true, zone: `o3_${pid}`,
+    chapter: 5, boss: false, elite: true, hp: z.hp, armor: 6 + i, dmg_mult: 1, fleeable: true, zone: `o3_${pid}`,
     attacks: angleichen(base, z),
     intro: `${i}. Herd der Verderbnis im ${cw.viertel.replace(/^Das /, '')}: ${v.herde[i - 1]}. ${cw.verderbnis.split('. ')[0]}.`,
     win_text: `${v.herde[i - 1]} zerfällt. Für einen Atemzug ist das Viertel ein ganz gewöhnliches Viertel. Dann nicht mehr.`,
@@ -93,7 +93,7 @@ function herzKampf(content, pid, cw) {
   return {
     id: herzId(pid), name: v.herz, sprite: 'wild', sheet: `enemy_o3_herz_${pid}`, // Codex GB: eigenes Herz-Blatt statt umgefärbtem Oberhaupt
     occult: true, pathway: pid,
-    chapter: 5, boss: true, elite: false, tier_seq: 3, hp: HERZ.hp, armor: 10, dmg_mult: 1, max_round_dmg: 0.2, fleeable: true, zone: `o3_${pid}`, duo_hp_mult: 2.2,
+    chapter: 5, boss: true, elite: false, tier_seq: 3, hp: HERZ.hp, armor: 10, dmg_mult: 1, fleeable: true, zone: `o3_${pid}`, duo_hp_mult: 2.2,
     attacks: [...angleichen(chef, HERZ), { name: 'Verderbnis', action: 'guard', value: 10, text: 'Das Viertel legt sich um sein Herz: +10 Abwehr.' }],
     intro: `Unter dem ${cw.viertel.replace(/^Das /, '')} schlägt etwas. ${v.herz}. Alles, was hier verdorben ist, kommt von hier: ${cw.verderbnis}`,
     win_text: `${v.herz} hört auf zu schlagen. Das Viertel bleibt verdorben, aber es wächst nicht mehr. In der Asche liegt etwas, das nur ein Pfad je gebraucht hat.`,

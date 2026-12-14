@@ -80,7 +80,9 @@ export class UiNotizbuch {
     this.notebookTabs = tabs;
     this.bindNotebookSearch(el);
     el.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { if (this.tab !== b.dataset.tab) this.sfx(uiSound('notebook', 'tab')); this.tab = b.dataset.tab; this.selected = []; this.forgetScroll(); this.renderNotebook(''); }; });
-    el.querySelectorAll('[data-itemcat]').forEach((b) => { b.onclick = () => { if (this.itemCat !== b.dataset.itemcat) this.sfx(uiSound('notebook', 'page')); this.itemCat = b.dataset.itemcat; this.forgetScroll('notebook', /^UL\./); this.renderNotebook(''); }; });
+    el.querySelectorAll('[data-itemcat]').forEach((b) => { b.onclick = () => { if (this.itemCat !== b.dataset.itemcat) this.sfx(uiSound('notebook', 'page')); this.switchItemCat(b.dataset.itemcat); }; });
+    el.querySelectorAll('.invlist [data-itemrow]').forEach((li) => li.addEventListener('click', () => { this.invSelId = li.dataset.itemrow; }, true));
+    el.querySelector('[data-equiptoggle]')?.addEventListener('click', () => { this.equipOpen = !el.querySelector('.equipbox.open'); this.sfx(uiSound('notebook', 'page')); this.renderNotebook(''); });
     // Inventar-Komfort: Sortieren, Bedarfs-Filter, Filterfeld (blendet nur aus, damit das Feld den Fokus behält)
     el.querySelectorAll('[data-invsort]').forEach((b) => { b.onclick = () => { this.setInvSort(b.dataset.invsort); this.sfx(uiSound('notebook', 'page')); this.forgetScroll('notebook', /^UL\./); this.renderNotebook(''); }; });
     el.querySelectorAll('[data-invneed]').forEach((b) => { b.onclick = () => { this.invNeed = b.dataset.invneed; this.sfx(uiSound('notebook', 'page')); this.forgetScroll('notebook', /^UL\./); this.renderNotebook(''); }; });
@@ -291,7 +293,7 @@ export class UiNotizbuch {
         ${fut.map((f) => `<button data-tier-futter="${id}|${f.id}">${esc(st.item(f.id).name)} füttern${f.gern ? '' : ' (mag es nicht)'}</button>`).join(' ')}
         ${lese ? `<button data-tier-lesen="${lese.id}">${esc(lese.title)}</button>` : ''}</p></div>`;
     }).join('');
-    return `${rows}<p class="dim">Einmal je Spieltag füttern lässt das Vertrauen wachsen (Salzbrot, Räucherfisch, Festbrot, Setzerbrot). Es folgt immer nur ein Tier.</p>`;
+    return `${rows}<p class="dim">Einmal je halbe Stunde füttern lässt das Vertrauen wachsen (Salzbrot, Räucherfisch, Festbrot, Setzerbrot). Es folgt immer nur ein Tier.</p>`;
   }
 
   postHtml() {
@@ -310,7 +312,7 @@ export class UiNotizbuch {
       ${f.antwort === null ? (b.antworten ?? []).map((a, i) => `<button class="antwort" data-antwort="${f.id}|${i}">${esc(a.text)}</button>`).join('')
         : `<p class="dim">Deine Antwort: „${esc(b.antworten?.[f.antwort]?.text ?? '')}“</p><p class="dim">${esc(b.antworten?.[f.antwort]?.abschluss_text ?? '')}</p>`}</div>`;
     const tipp = st.postDaten()?.post?.notizbuch?.[0]?.text;
-    return `<div class="postfach"><ul class="postliste">${list}</ul>${brief}</div>${tipp ? `<p class="dim">Pro Spieltag kommen höchstens zwei neue Briefe. Lesen und Antworten geht von überall.</p>` : ''}`;
+    return `<div class="postfach"><ul class="postliste">${list}</ul>${brief}</div>${tipp ? `<p class="dim">Je halbe Stunde kommen höchstens zwei neue Briefe. Lesen und Antworten geht von überall.</p>` : ''}`;
   }
 
   /** Gesamtstatistik des Spielstands (Pausenmenü → Statistik). */

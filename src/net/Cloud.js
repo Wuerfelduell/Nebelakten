@@ -93,7 +93,13 @@ export function authErrorText(err) {
   return 'Das hat nicht geklappt. Versuche es später nochmal.';
 }
 
-export const redirectUrl = (ort = globalThis.location) => ort ? ort.origin + ort.pathname : undefined;
+/** Öffentliche Browserfassung: Mail-Links der Steam-Fassung führen hierher (app://nebelakten öffnet kein Browser). */
+export const WEB_URL = 'https://wuerfelduell.github.io/Nebelakten/';
+/** Rücksprung aus Bestätigungs-/Passwort-Mails: die eigene Seite, in der Desktop-Fassung die Browserfassung. */
+export const redirectUrl = (ort = globalThis.location, desktop = !!globalThis.nebelDesktop) => {
+  if (desktop || (ort && !/^https?:$/.test(ort.protocol))) return WEB_URL;
+  return ort ? ort.origin + ort.pathname : undefined;
+};
 
 export async function signIn(email, password) {
   const sb = await client();
@@ -198,9 +204,23 @@ export async function uploadSave(slot, stand) {
   finally { if (uploads.get(key) === upload) uploads.delete(key); }
 }
 
-export async function deleteSave(slot) {
+/**
+ * Cloud-Stand eines Platzes löschen. account (Codex-Gesamtprüfung 12.12.): das Konto, dem der gelöschte Platz gehört;
+ * ist inzwischen ein anderes angemeldet, wird nichts gelöscht. Läuft in derselben Warteschlange wie das Hochladen des
+ * Platzes, damit ein noch laufender Upload den gelöschten Stand nicht danach wieder anlegt (und umgekehrt).
+ */
+export async function deleteSave(slot, { account } = {}) {
   const sb = await client();
-  if (!user) return;
-  const { error } = await sb.from(TABLE).delete().eq('user_id', user.id).eq('slot', slot);
-  if (error) throw error;
+  if (!user) throw new Error('nicht angemeldet');
+  if (account && user.id !== account) throw new Error('anderes Konto');
+  const userId = user.id;
+  const key = `${userId}:${slot}`;
+  const previous = uploads.get(key) ?? Promise.resolve();
+  const job = previous.catch(() => {}).then(async () => {
+    const { error } = await sb.from(TABLE).delete().eq('user_id', userId).eq('slot', slot);
+    if (error) throw error;
+  });
+  uploads.set(key, job);
+  try { await job; }
+  finally { if (uploads.get(key) === job) uploads.delete(key); }
 }

@@ -6,6 +6,8 @@ export const WINDOW = { parry: 80, dodge: 140 }; // ± Millisekunden um den Eins
 export const ELITE_PARRY = 65; // Eliten und Bosse: noch engeres Parierfenster
 
 // Schwierigkeit: echte Gegner (keine Übung) halten mehr aus und schlagen härter.
+/** Niederlage im Kampf (Seb 07.12.): so viel Unruhe (vor Grad/Seq-5-Faktor), ohne Pfad so viele Nerven. Nicht auf Albtraum. */
+export const TOD_UNRUHE = 15;
 export const ENEMY_HP_MULT = 1.4;
 
 export const ENEMY_DMG_MULT = 1.4;
@@ -59,6 +61,26 @@ export const SWEEP_CHANCE_TOUGH = 0.45;
 export const SWEEP_DMG_MULT = 1.0; // Stellschraube: Schaden je Getroffenem beim Flächenangriff
 
 export const ARMOR = { elite: 2, boss: 3 }; // zieht jedem Treffer so viel ab (mindestens 1 bleibt)
+
+/**
+ * Rüstungsdurchbruch (`armor_break`): Die Werte 1 und 2 stammen aus der Zeit, als Bosse 3 Rüstung hatten, und meinen
+ * „eine Stufe“ bzw. „zwei Stufen“ (Text der Laterne: „der Panzer verliert eine Stufe“). Gegen gepanzerte Gegner wie
+ * Starling (40) nahmen sie nur 1 bis 2 Punkte, also fast nichts (Seb 08.12.: „Rüstungsdurchbruch funktioniert nicht“).
+ * Jetzt nimmt jede Stufe ein Drittel der Anfangsrüstung, mindestens so viele Punkte wie angegeben.
+ */
+/**
+ * Stufen Rüstungsdurchbruch einer Fertigkeit. Seb 09.12. (Tester Hoa): „Panzerbruch funktioniert nicht“. `guard_break`
+ * brach nur den aufgebauten Panzer (enemyGuard), den Starling & Co. meist gar nicht haben; gegen 40 Rüstung blieb der
+ * Schlag wirkungslos. Panzerbrecher zählen jetzt mindestens als eine Stufe Rüstungsdurchbruch.
+ */
+export function bruchStufen(sk) {
+  return Math.max(sk?.armor_break ?? 0, sk?.guard_break ? 1 : 0);
+}
+
+export function ruestungsBruch(stufen, ruestung, anfang = ruestung) {
+  if (!stufen || !ruestung) return 0;
+  return Math.min(ruestung, Math.max(stufen, Math.round((anfang || ruestung) * stufen / ARMOR.boss)));
+}
 
 export const COUNTER_MULT = 0.3; // Konter nach einer Parade
 
@@ -271,7 +293,7 @@ export const GROUP_LOOT_BONUS = 0.25;
 export const AOE_DMG_MULT = 0.75;
 
 // Werte, die jeder Gegner für sich hat (Gruppen); lesen und schreiben sich über `this.fi` (aktueller Gegner).
-export const PER_FOE = ['id', 'enc', 'enemy', 'armor', 'unparryable', 'weak', 'stunned', 'confused', 'confuseLock', 'burn', 'enemyGuard', 'veiled',
+export const PER_FOE = ['id', 'enc', 'enemy', 'armor', 'armorStart', 'unparryable', 'weak', 'stunned', 'confused', 'confuseLock', 'burn', 'enemyGuard', 'veiled',
   'weakened', 'slowed', 'readNext', 'attackIndex', 'phase2', 'phased', 'phaseNote', 'roundDmg', 'capped', 'selfHit', 'struck',
   'hpMult', 'dmgMult', 'duoFull', 'maxRoundDmg', 'share', 'zoneTier', 'buryLock', 'charging', 'chargeCool', 'lernt', 'verwandelt'];
 

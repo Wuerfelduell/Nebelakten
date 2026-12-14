@@ -184,7 +184,7 @@ function vmGegner(cz) {
     loot[`${id}_elite`] = { repeat: true, money: VM_GELD.map((v) => Math.round(v * VM_ELITE.geld)), drops: g.drops.map((d) => ({ ...d, chance: 1 })) };
   }
   const w = cz.bosses.wrackmutter;
-  gegner.wrackmutter = { ...VM_ART, gezeit: 'ebbe', flut_text: 'Die Flut kommt über das Wrackfeld. Die Wrackmutter zieht sich in ihren Rumpf zurück, und Tam zieht dich auf den Steg. Bei der nächsten Ebbe wartet sie wieder, ganz.', id: 'wrackmutter', name: 'Die Wrackmutter', sheet: VM_BOSSE_NEU.includes('wrackmutter') ? 'enemy_wrackmutter_neu' : 'enemy_wrackmutter', sprite: 'wild', boss: true, fleeable: false, tier_seq: 2, hp: 13500, armor: 12, max_round_dmg: 0.14,
+  gegner.wrackmutter = { ...VM_ART, gezeit: 'ebbe', flut_text: 'Die Flut kommt über das Wrackfeld. Die Wrackmutter zieht sich in ihren Rumpf zurück, und Tam zieht dich auf den Steg. Bei der nächsten Ebbe wartet sie wieder, ganz.', id: 'wrackmutter', name: 'Die Wrackmutter', sheet: VM_BOSSE_NEU.includes('wrackmutter') ? 'enemy_wrackmutter_neu' : 'enemy_wrackmutter', sprite: 'wild', boss: true, fleeable: false, tier_seq: 2, hp: 13500, armor: 12,
     begleiter: ['vme_tauwerk'], // Durchspiel-Bot: mit zwei Tauen schwerer als der Engel des Thrones, obwohl erster Boss des Kapitels
     intro: 'Der Rumpf atmet. Aus dem Kiel schiebt sich etwas, das aus Netzen, Tauen und den Namen auf alten Planken gemacht ist. Es hält eine Seite an die Brust gedrückt, wie eine Mutter ihr Kind. Ein Tau löst sich von ihr und kommt auf dich zu.',
     attacks: [schlag('Tauschlag', 124, [1000, 1600]), schlag('Rumpfstoß', 92, [700, 1200, 1700], { nerves: 10 }),
@@ -197,7 +197,7 @@ function vmGegner(cz) {
   loot.wrackmutter = { money: [9000, 9000], drops: [{ item: 'vmi_registerseite', chance: 1 }] };
 
   // Akt IV: der Leuchtfeuerwächter. Unter der Linse sitzt ein Mensch im Rad (CZ-Phase „mensch“), darum die zweite Phase.
-  gegner.leuchtfeuerwaechter = { ...VM_ART, id: 'leuchtfeuerwaechter', name: 'Der Leuchtfeuerwächter', sheet: VM_BOSSE_NEU.includes('leuchtfeuerwaechter') ? 'enemy_leuchtfeuerwaechter_neu' : 'enemy_leuchtfeuerwaechter', sprite: 'wild', boss: true, fleeable: false, tier_seq: 2, hp: 16500, armor: 12, max_round_dmg: 0.13,
+  gegner.leuchtfeuerwaechter = { ...VM_ART, id: 'leuchtfeuerwaechter', name: 'Der Leuchtfeuerwächter', sheet: VM_BOSSE_NEU.includes('leuchtfeuerwaechter') ? 'enemy_leuchtfeuerwaechter_neu' : 'enemy_leuchtfeuerwaechter', sprite: 'wild', boss: true, fleeable: false, tier_seq: 2, hp: 16500, armor: 12,
     begleiter: ['vme_zollgeist'],
     intro: 'Die Linse dreht sich zu dir, und der Lichtkegel bleibt auf dir stehen. Das Leuchtfeuer hat Arme bekommen, aus Messing und Glas. Es hütet die Glocke, und es hat vierzig Jahre lang niemanden läuten lassen.',
     attacks: [schlag('Linsenschlag', 128, [1000, 1600]), schlag('Flammenpuls', 70, [600, 900, 1200, 1500], { nerves: 10 }), schlag('Lichtkegel', 182, [2300], { unparryable: true, nerves: 18 }),
@@ -213,14 +213,14 @@ function vmGegner(cz) {
   const harrow = { ...VM_ART, sprite: 'wild', boss: true, fleeable: false, tier_seq: 1.5, armor: 13, gezeit: 'ebbe',
     flut_text: 'Wasser schießt durch die Fugen. Harrow hebt die Hand, und die Flut gehorcht ihr, nicht dir. Du musst hinauf, bevor die Treppe unter Wasser steht. Bei Ebbe wartet sie.',
     lose_to: { map: 'vm_oberstrasse', spawn: 'von_registerkeller' }, lose_text: 'Du wachst auf der Kellertreppe auf. Jemand hat deinen Namen auf einen Zettel geschrieben und dir in die Hand gelegt. Die Schrift ist deine eigene.' };
-  gegner.pegelherrin = { ...harrow, id: 'pegelherrin', name: 'Ismay Harrow, die Pegelherrin', sheet: VM_BOSSE_NEU.includes('pegelherrin') ? 'enemy_pegelherrin_neu' : 'enemy_pegelherrin', hp: 18000, max_round_dmg: 0.12,
+  gegner.pegelherrin = { ...harrow, id: 'pegelherrin', name: 'Ismay Harrow, die Pegelherrin', sheet: VM_BOSSE_NEU.includes('pegelherrin') ? 'enemy_pegelherrin_neu' : 'enemy_pegelherrin', hp: 18000,
     intro: 'Harrow steht auf. Sie ist kleiner, als du dachtest, und das Wasser in den Fugen steigt, wenn sie atmet. „Ich habe diese Stadt vor dem Meer gerettet“, sagt sie. „Du willst mir die Rettung aus der Hand nehmen. Dann nimm sie.“',
     attacks: [schlag('Pegelstoß', 132, [1000, 1500]), schlag('Amtszeichen', 78, [600, 1000, 1400], { nerves: 14 }), schlag('Registerdruck', 196, [2300], { unparryable: true, nerves: 16 }),
       { name: 'Aufnahme', action: 'guard', value: 13, text: 'Harrow nimmt einen Namen auf. Die Wasserzeichen auf ihrer Haut werden dichter: +13 Abwehr.' }],
     phase2: { meldung: 'Harrow sinkt auf die Knie, aber die Namen auf ihrer Haut stehen auf. Sie lesen sich selbst vor.',
       attacks: [schlag('Vierzig Jahre', 156, [900, 1400]), schlag('Namensflut', 70, [400, 700, 1000, 1300, 1600], { nerves: 12 }), schlag('Sturmflut', 230, [2400], { unparryable: true })] },
     on_win: {}, win_text: 'Harrow fällt nicht. Sie setzt sich, wie man sich nach einer langen Schicht setzt. Aber das Register an den Wänden atmet weiter, ohne sie.' };
-  gegner.pegelherrin_register = { ...harrow, id: 'pegelherrin_register', name: 'Das lebende Register', sheet: VM_BOSSE_NEU.includes('pegelherrin_register') ? 'enemy_pegelherrin_register_neu' : 'enemy_pegelherrin_register', hp: 17000, tier_seq: 1, max_round_dmg: 0.1,
+  gegner.pegelherrin_register = { ...harrow, id: 'pegelherrin_register', name: 'Das lebende Register', sheet: VM_BOSSE_NEU.includes('pegelherrin_register') ? 'enemy_pegelherrin_register_neu' : 'enemy_pegelherrin_register', hp: 17000, tier_seq: 1,
     begleiter: ['vme_zollgeist'], // Durchspiel-Bot: mit zwei Zollgeistern gewann fast kein Pfad, auch zu zweit nicht
     intro: 'Die Regale lösen sich von den Wänden. Seiten fliegen auf, und aus den Seiten wird eine Gestalt, so groß wie der Keller, mit einem Gesicht aus vierzigtausend Namen. Ein Zollgeist stempelt jeden deiner Schritte.',
     attacks: [schlag('Namensflut', 120, [800, 1300], { nerves: 10 }), schlag('Registerschnitt', 146, [1000, 1600]), schlag('Fähigkeit eintragen', 84, [500, 900, 1300], { nerves: 20 }),

@@ -166,20 +166,20 @@ for (const [pfad, [gilde, gildeEn, herz, herzEn]] of Object.entries(HERZEN)) {
 // --- Kapitel 4 und 6 in Calderwick (data/calderwickStory.js, data/zweiterAufstieg.js) ---------------------------------
 meldung('k4_ida', 'calderwicker_anzeiger', { requires_flags: ['k4s_ida'] }, ['Gefallene aus der Kiste geholt', 'Fallen woman taken out of the crate'],
   ['Eintrag: Eine gefallene Halbengel namens Ida, in der Sortiergrube in einer Kiste verwahrt, ist wieder unter Lebenden verzeichnet. Noel Bellcross bestätigt die Identität. Der Erntehelfer, der die Kiste bewachte, ist aus dem Register gestrichen. Vera Darnell lehnt es ab, Idas Eintrag im Fallbuch zu ändern: „Gefallen ist gefallen. Verloren ist etwas anderes.“',
-    'Entry: A fallen half-angel named Ida, kept in a crate in the Sorting Pit, is once again listed among the living. Noel Bellcross confirms her identity. The harvest hand who guarded the crate has been struck from the register. Vera Darnell declines to change Ida\'s entry in the Fall Book: "Fallen is fallen. Lost is something else."']);
+    'Entry: A fallen half-angel named Ida, kept in a crate in the Sorting Pit, is once again listed among the living. Noel Bellcross confirms her identity. The harvest hand who guarded the crate has been struck from the register. Vera Darnell declines to change Ida\'s entry in the Book of the Fallen: "Fallen is fallen. Lost is something else."']);
 meldung('k4_kasse', 'calderwicker_anzeiger', { requires_n_flags: { of: ['won_k4s_kg_aschmann', 'won_k4s_kg_vell', 'won_k4s_kg_dorn', 'won_k4s_kg_hollin'], n: 4 } },
   ['Pritchs Kasse: alle Posten beglichen', 'Pritch\'s ledger: all items settled'],
   ['Eintrag: Alle vier Kopfgelder an Pritchs Brett sind ausgezahlt. Aschmann, Vell, Dorn und Hollin stehen in keiner offenen Spalte mehr. Pritch lässt mitteilen, das Brett bleibe hängen. Der Anzeiger vermerkt: Ein leeres Brett in Calderwick ist eine Nachricht, kein Zustand.',
     'Entry: All four bounties on Pritch\'s board have been paid out. Aschmann, Vell, Dorn and Hollin no longer stand in any open column. Pritch lets it be known that the board stays up. The Gazette notes: an empty board in Calderwick is a piece of news, not a state of affairs.']);
 meldung('k4_wetherby', 'calderwicker_anzeiger', { requires_flags: ['won_k4s_wetherby'] }, ['Die Ernte ist eingestellt', 'The harvest is discontinued'],
   ['Eintrag: Oswin Wetherby, verzeichnet als gefallener Engel, betreibt keine Ernte mehr. Die Kisten zum Kronenarchiv bleiben leer, die Linie nach Briarholt fährt ohne sie. Hesk trägt seit heute jeden nur noch einmal. Der Anzeiger druckt die zwölf gestrichenen Namen aus dem Fallbuch auf der Rückseite, in derselben Tinte, aber ohne Strich.',
-    'Entry: Oswin Wetherby, listed as a fallen angel, runs no harvest any more. The crates to the Crown Archive stay empty, the line to Briarholt runs without them. As of today, Hesk carries everyone only once. The Gazette prints the twelve struck names from the Fall Book on the back page, in the same ink, but without the line through them.']);
+    'Entry: Oswin Wetherby, listed as a fallen angel, runs no harvest any more. The crates to the Crown Archive stay empty, the line to Briarholt runs without them. As of today, Hesk carries everyone only once. The Gazette prints the twelve struck names from the Book of the Fallen on the back page, in the same ink, but without the line through them.']);
 meldung('k6_schaffner', 'calderwicker_anzeiger', { requires_flags: ['won_k6_schaffner2'] }, ['Der zweite Zug ist abgefahren', 'The second train has departed'],
   ['Eintrag: Am Kronenarchiv hat der Schaffner ohne Gesicht einen Bürgschein angenommen und einen Fahrgast nach oben gelassen. Fünf Calderwicker haben unterschrieben. Der Anzeiger veröffentlicht ihre Namen nicht. Sie wissen, wer sie sind, und oben weiß man es jetzt auch.',
     'Entry: At the Crown Archive, the Conductor Without a Face has accepted a surety and let a passenger go up. Five people of Calderwick signed. The Gazette does not publish their names. They know who they are, and up there they know now too.']);
-meldung('k6_starling', 'calderwicker_anzeiger', { requires_flags: ['kapitel6_done'] }, ['Neuer Eintrag im Fallbuch: L. Starling', 'New entry in the Fall Book: L. Starling'],
+meldung('k6_starling', 'calderwicker_anzeiger', { requires_flags: ['kapitel6_done'] }, ['Neuer Eintrag im Fallbuch: L. Starling', 'New entry in the Book of the Fallen: L. Starling'],
   ['Eintrag: Professor Lucius Starling ist gefallen, zum zweiten Mal in einundvierzig Jahren. Vera Darnell hat ihn eingetragen, ohne aufzusehen. Diesmal, vermerkt sie, ist er nach der Ankunft verstorben. Der Fahrgast, der ihn gestellt hat, kam ebenfalls herunter, aber nicht verbrannt. Das Fallbuch führt dafür keine Spalte. Vera hat eine gezogen.',
-    'Entry: Professor Lucius Starling has fallen, for the second time in forty-one years. Vera Darnell entered him without looking up. This time, she notes, he died after arrival. The passenger who confronted him also came down, but not burned. The Fall Book has no column for that. Vera has drawn one.']);
+    'Entry: Professor Lucius Starling has fallen, for the second time in forty-one years. Vera Darnell entered him without looking up. This time, she notes, he died after arrival. The passenger who confronted him also came down, but not burned. The Book of the Fallen has no column for that. Vera has drawn one.']);
 
 // --- Varrowmouth: das Pegelblatt (Kapitel 7, data/varrowmouth.js) ------------------------------------------------------
 meldung('vm_akt1', PEGELBLATT, { requires_flags: ['k6_akt1_done'] }, ['Name vor Ankunft verzeichnet', 'Name recorded before arrival'],
@@ -354,10 +354,10 @@ const ANKUNFT = [
   ['calderwick', 'kapitel3_done', 'kapitel4_done',
     [['Eintrag: Gefallener mit Ruf', 'Entry: fallen one with a reputation'],
       ['Eintrag ins Fallbuch: ein Gefallener aus Kettlegate, über den in drei Städten geschrieben wurde. Vera Darnell vermerkt, dass Ruf beim Fallen nicht bremst. Der Anzeiger vermerkt, dass er beim Aufstehen hilft.',
-        'Entry in the Fall Book: a fallen one from Kettlegate who has been written about in three cities. Vera Darnell notes that reputation does not slow a fall. The Gazette notes that it helps when getting up.']],
+        'Entry in the Book of the Fallen: a fallen one from Kettlegate who has been written about in three cities. Vera Darnell notes that reputation does not slow a fall. The Gazette notes that it helps when getting up.']],
     [['Eintrag: ein weiterer Gefallener', 'Entry: another fallen one'],
       ['Eintrag ins Fallbuch: ein Gefallener, Herkunft Kettlegate, sonst ohne Vermerk. Der Anzeiger führt ihn unter „neu“, bis jemand etwas Besseres einträgt.',
-        'Entry in the Fall Book: a fallen one, origin Kettlegate, otherwise without remark. The Gazette files the newcomer under "new" until somebody enters something better.']]],
+        'Entry in the Book of the Fallen: a fallen one, origin Kettlegate, otherwise without remark. The Gazette files the newcomer under "new" until somebody enters something better.']]],
   ['briarholt', 'kapitel4_done', 'kapitel5_done',
     [['Prominenter Gast eingetroffen', 'Prominent guest arrived'],
       ['Briarholt begrüßt einen Gast, dessen Name aus Kettlegate bis zur Kur vorausgeeilt ist. Die Klinik bittet, ihn nicht zu stören. Das Kurblatt bittet ihn, die Klinik nicht zu stören. Beides dient der Ruhe.',

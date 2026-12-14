@@ -1,0 +1,11 @@
+Prüfung MK gegen origin/main
+
+public/sprites/battle/enemy_aktenfresser_mk.png  [neu]  384x320, 22 Farben; Figur 44–45 px in 64er-Zelle
+public/sprites/battle/enemy_gasgeist_mk.png  [neu]  384x320, 19 Farben; Figur 52–56 px in 64er-Zelle
+public/sprites/battle/enemy_gesangbuchgeist_mk.png  [neu]  384x320, 26 Farben; Figur 47–56 px in 64er-Zelle
+public/sprites/battle/enemy_kanalkroete_mk.png  [neu]  384x320, 25 Farben; Figur 33–40 px in 64er-Zelle
+public/sprites/battle/enemy_spiegelschatten_mk.png  [neu]  384x320, 26 Farben; Figur 55–55 px in 64er-Zelle
+public/sprites/battle/enemy_uhrwerkwaechter_mk.png  [neu]  384x320, 20 Farben; Figur 52–57 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

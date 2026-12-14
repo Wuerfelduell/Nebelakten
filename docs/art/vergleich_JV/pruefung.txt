@@ -1,0 +1,48 @@
+Prüfung JV gegen origin/main
+
+public/sprites/characters/cwn_aufzugswaerter_extra.png  [neu]  64x32, 52 Farben
+public/sprites/characters/cwn_e_archivdienerin_extra.png  [neu]  64x32, 69 Farben
+public/sprites/characters/cwn_e_bote_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/cwn_e_fensterputzerin_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/cwn_e_griffmacherin_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/cwn_e_laternenwart_extra.png  [neu]  64x32, 10 Farben
+public/sprites/characters/cwn_e_marktfrau_extra.png  [neu]  64x32, 11 Farben
+public/sprites/characters/cwn_e_nachtsetzer_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/cwn_e_waescherin_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/cwo_marktstand_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/cwz_tuersteherin_extra.png  [neu]  64x32, 50 Farben
+public/sprites/characters/nba_kapseln_geber_extra.png  [neu]  64x32, 33 Farben
+public/sprites/characters/nba_namenszeile_geber_extra.png  [neu]  64x32, 47 Farben
+public/sprites/characters/nba_witwentinte_geber_extra.png  [neu]  64x32, 37 Farben
+public/sprites/characters/pvl_vb_faden_extra.png  [neu]  64x32, 62 Farben
+public/sprites/characters/pvl_vb_laterne_extra.png  [neu]  64x32, 60 Farben
+public/sprites/characters/pvl_vb_maske_extra.png  [neu]  64x32, 75 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
+
+Ausführung von python3 tools/codex/pruefen.py JV auf reduzierter lokaler Prüfrepository-Kopie mit unverändertem Prüfer und byteidentischen Git-Blobs. Alle 17 Zielpfade auf Basis 03f7a92029f72f3f000e228b1ad2881160083544 nicht vorhanden. Kein vollständiger Checkout möglich.
+
+Ergänzende Prüfung: 17/17 RGBA, Alpha ausschließlich 0/255, erster Frame pixelgleich zum tatsächlichen ersten Laufblattframe, Fußbereich y=26–31 über alle vier Frames unverändert, alle Zellen belegt, keine neuen Farben. Alle Vorlagen 64x128; Ausschnitt (0,0,16,32).
+Pixelabweichungen gegenüber Frame 1 (F2/F3/F4):
+cwn_aufzugswaerter: 55/50/3
+cwn_e_bote: 62/47/3
+cwn_e_laternenwart: 54/48/3
+cwn_e_griffmacherin: 54/45/2
+cwn_e_nachtsetzer: 49/55/3
+nba_namenszeile_geber: 37/39/2
+cwo_marktstand: 45/54/4
+cwn_e_marktfrau: 54/57/2
+cwz_tuersteherin: 33/36/4
+cwn_e_fensterputzerin: 54/51/2
+nba_kapseln_geber: 51/42/3
+cwn_e_waescherin: 54/55/3
+cwn_e_archivdienerin: 33/39/4
+nba_witwentinte_geber: 38/29/2
+pvl_vb_laterne: 23/25/1
+pvl_vb_faden: 56/56/4
+pvl_vb_maske: 35/44/2
+
+Übernommene Abweichungen: Berta Voss hat im Original sichtbare Pixel bis y=31 statt y=30; Füße bleiben unverändert. Original-Randkontakt bei Lene Riegel (2 Pixel), Wanda Steeg (1 Pixel), Berta Voss (3 Pixel). Kein neuer Randkontakt. Die originale Palette hat bei neun Figuren >32, bei acht <16 Farben; die exakte Vorlage und Palettentreue haben Vorrang. Keine Umfärbung.
+node --check --experimental-default-type=module src/data/codex/JV.js: OK.
+npm test: nicht ausgeführt, vollständiger Checkout nicht verfügbar (DNS-Fehler). Kein Test als grün behauptet.

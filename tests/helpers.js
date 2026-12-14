@@ -23,6 +23,19 @@ const load = (p) => JSON.parse(readFileSync(new URL(`../src/data/${p}`, import.m
 const PACKS = ['kg_nebenquests', 'wx_nebenquests', 'koop', 'k2_akten', 'k2_orte', 'k2_gilde', 'k2_akte', 'k3_orte', 'k3_akte', 'k3_nebenquests', 'k3_pruefungen', 'k3_handel', 'k3_leben', 'koop_k3'];
 const PACK_FILES = ['quests', 'items', 'encounters', 'dialogues', 'npcs', 'case', 'dialog_zusaetze', 'platzierung'];
 
+/**
+ * Reihenfolge der Pakete wie in src/data/index.js (Codex-Gesamtprüfung 12.12.): Die Reihenfolge entscheidet, in welcher
+ * Folge Dialog-Zusätze Optionen einfügen und Zeitungen/Epiloge/Gerede stehen. Vorher wich sie ab (z. B. Kittering:
+ * Optionen 4 und 5 vertauscht). tests/codex_gesamt_1212_paritaet.test.js vergleicht beide Ladewege vollständig.
+ */
+export const PACK_REIHENFOLGE = ['k1_finale', 'kg_nebenquests', 'wx_nebenquests', 'koop', 'k2_akten', 'k2_orte', 'k2_gilde', 'k2_akte', 'k3_orte', 'k3_akte', 'k3_nebenquests', 'k3_pruefungen', 'k3_handel', 'ds_zirkel',
+  'vorrat_stuecke', 'tiere', 'nebelseite', 'eigenes_haus', 'fahrende_auktion', 'k3_leben', 'koop_k3', 'koop_beute', 'k3_ruf', 'beziehungen', 'fasserin', 'fasserin_auftrag', 'halbgott', 'feste', 'sekten', 'seq4_dr',
+  'erfolge', 'post', 'benannte_gegner', 'vorrat_gegner', 'vorrat_figuren', 'vorrat_items', 'k4_orte', 'k4_akte', 'k4_nebenquests', 'k5_akte', 'k5_orte', 'k5_nebenquests', 'feste_leben', 'kg_leben', 'varrowmouth'];
+const produktionsReihenfolge = (packs) => {
+  const rang = (p) => { const i = PACK_REIHENFOLGE.indexOf(p.name); return i < 0 ? PACK_REIHENFOLGE.length : i; };
+  return packs.map((p, i) => [p, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(([p]) => p);
+};
+
 /** sequenzen: false lädt den Stand ohne Paket AF (für docs/story/sequenzen/pruefen.mjs). */
 export function loadContent({ sequenzen = true, without = [] } = {}) {
   return buildContent({
@@ -42,7 +55,7 @@ export function loadContent({ sequenzen = true, without = [] } = {}) {
     gatherings: load('treffen.json'),
     city: load('stadtgegner.json'),
     wexmoor: load('wexmoor.json'),
-    packs: [...PACKS.filter((name) => !without.includes(name)).map((name) => ({ name, ...Object.fromEntries(PACK_FILES.map((f) => [f, load(`packs/${name}/${f}.json`)])),
+    packs: produktionsReihenfolge([...PACKS.filter((name) => !without.includes(name)).map((name) => ({ name, ...Object.fromEntries(PACK_FILES.map((f) => [f, load(`packs/${name}/${f}.json`)])),
       ...(name === 'wx_nebenquests' ? { kahn_ausbau: load('packs/wx_nebenquests/kahn_ausbau.json') } : {}),
       ...(name === 'k2_akten' ? { faelle: load('packs/k2_akten/faelle.json'), zeitung: load('packs/k2_akten/zeitung.json') } : {}),
       ...(name === 'k2_akte' ? (() => {
@@ -89,7 +102,7 @@ export function loadContent({ sequenzen = true, without = [] } = {}) {
     ...(without.includes('runde8') ? [] : runde8Packs(Object.fromEntries(Object.entries(RUNDE8_FILES).map(([pack, files]) => [pack, Object.fromEntries(files.map((f) => [f, load(`packs/${pack}/${f}.json`)]))])))),
     ...(without.includes('varrowmouth') ? [] : [varrowmouthPack(Object.fromEntries(Object.entries(VM_FILES).map(([pack, files]) => [pack, Object.fromEntries(files.map((f) => [f, load(`packs/${pack}/${f}.json`)]))])))]),
     ...(without.includes('seq4_dr') ? [] : [seq4DrPack(Object.fromEntries(SEQ4_DR_FILES.map((f) => [f, load(`packs/seq4_dr/${f}.json`)])))]),
-    ...(without.includes('koop_beute') ? [] : [{ name: 'koop_beute', dialog_zusaetze: load('packs/koop_beute/dialog_zusaetze.json'), ansprueche: load('packs/koop_beute/ansprueche.json'), ersatz: load('packs/koop_beute/ersatz.json'), texte: load('packs/koop_beute/texte.json') }])],
+    ...(without.includes('koop_beute') ? [] : [{ name: 'koop_beute', dialog_zusaetze: load('packs/koop_beute/dialog_zusaetze.json'), ansprueche: load('packs/koop_beute/ansprueche.json'), ersatz: load('packs/koop_beute/ersatz.json'), texte: load('packs/koop_beute/texte.json') }])]),
     beziehungen: load('beziehungen.json'),
     lore: Object.fromEntries(['bestiarium', 'gerede', 'item_texte', 'lesestuecke', 'zeitungen'].map((f) => [f, load(`packs/lore/${f}.json`)])),
     sequenzen: sequenzen ? { ...Object.fromEntries(['neue_pfade', 'seq_4_bis_1', 'zutaten', 'artefakte'].map((f) => [f, load(`packs/sequenzen/${f}.json`)])),

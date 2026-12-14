@@ -372,6 +372,7 @@ function ismayKampf(base) {
     weak_text: L('Du bist vorbereitet. Wo die Krone noch nicht sitzt, triffst du sie.', 'You came prepared. Where the crown does not sit yet, you strike her.'),
     on_win: { sets_flags: ['k6_ismay_besiegt'], ending: ENDE_SIEG },
     on_lose: { ending: ENDE_ISMAY },
+    story_niederlage: true, // Seb 14.12.: „Ismay siegt“ ist ein Ende, kein Albtraum-Tod
     win_text: L('Die Krone bricht. Ismay sinkt auf die Stufen, und das Meer sinkt mit ihr, langsam, als hätte es Zeit.', 'The crown breaks. Ismay sinks onto the steps, and the sea sinks with her, slowly, as if it had time.'),
     lose_text: L('Die stehende Welle fällt auf dich.', 'The standing wave falls on you.'),
     lose_to: { map: 'vm_stegviertel', spawn: 'default' },
@@ -452,7 +453,7 @@ function epiloge() {
     ep('koenig_tam', S, [S], L('Tam Verrin', 'Tam Verrin'), L('Tam zeichnet die Küste neu. Die Karte stimmt zum ersten Mal mit dem Wasser überein. „Sie hat ihr Wort gehalten“, sagt Tam. „Drei Tage. Keinen mehr, keinen weniger.“', 'Tam draws the coast anew. For the first time the chart matches the water. “She kept her word,” says Tam. “Three days. Not one more, not one less.”')),
     ep('koenig_nell', S, [S], L('Nell Quarrie', 'Nell Quarrie'), L('Nell vergisst wieder Dinge, wie Kinder Dinge vergessen: Schals, Schlüssel, die Zeit. Niemand vergisst mehr sie.', 'Nell forgets things again, the way children forget things: scarves, keys, the time. Nobody forgets her any more.')),
     ep('koenig_rat', S, [S], L('Der Pegelrat', 'The Tide Council'), L('Die sieben Ämter haben ihre Vollmachten zurückgegeben. Der Pegelrat entscheidet wieder selbst, und er entscheidet langsamer. Das Pegelblatt findet das beruhigend.', 'The seven offices have returned their authority. The Tide Council decides for itself again, and it decides more slowly. The Tide Sheet finds that reassuring.')),
-    ep('koenig_wrackmutter', S, [S], L('Das Wrackfeld', 'The wreck field'), L('Bei Ebbe liegen die Wracks still. Die Wrackgänger sagen, eines fehle seit dem Duell: das, in dem einmal eine Krone lag.', 'At low tide the wrecks lie still. The wreck walkers say one has been missing since the duel: the one that once held a crown.')),
+    ep('koenig_wrackmutter', S, [S], L('Das Wrackfeld', 'The Wreck Field'), L('Bei Ebbe liegen die Wracks still. Die Wrackgänger sagen, eines fehle seit dem Duell: das, in dem einmal eine Krone lag.', 'At low tide the wrecks lie still. The wreck walkers say one has been missing since the duel: the one that once held a crown.')),
     ep('koenig_reste', S, [S], L('Zwei Reste', 'Two remnants'), L('Starlings Rest und Ismays Rest liegen nebeneinander in deinem Gepäck. Sie berühren sich nicht. Der dritte fehlt, und das Ritual auch. Unter dem Fels, hat sie gesagt.', 'Starling\'s remnant and Ismay\'s remnant lie side by side in your pack. They do not touch. The third is missing, and so is the ritual. Beneath the rock, she said.')),
     ep('koenig_behaelter', S, [S, vflag('behaelter')], L('Das Gefäß', 'The vessel'), L('Ismays Rest liegt im Gefäß aus Bleiglas, und nichts davon ist ins Meer zurückgelaufen. Es ist voll bis zum Rand.', 'Ismay\'s remnant lies in the vessel of lead glass, and none of it has run back into the sea. It is full to the brim.')),
     ep('koenig_ohne_behaelter', S, [S], L('Was ins Meer lief', 'What ran into the sea'), L('Ohne Gefäß ist ein Teil von Ismays Rest zurück ins Meer gelaufen, bevor du ihn halten konntest. Was bleibt, reicht. Aber es ist weniger, als sie war.', 'Without a vessel, part of Ismay\'s remnant ran back into the sea before you could hold it. What remains is enough. But it is less than she was.'), [vflag('behaelter')]),
@@ -478,8 +479,8 @@ function epiloge() {
     ep('ismay_osric', I, [I], L('Osric Dale', 'Osric Dale'), L('Osric läutet die Glocke nicht mehr. Er sagt, er habe vierzig Jahre lang einen Namen verschwiegen, damit genau das nicht geschieht. Dann sagt er nichts mehr.', 'Osric no longer rings the bell. He says he kept a name silent for forty years so that exactly this would not happen. Then he says nothing more.')),
     ep('ismay_nell', I, [I], L('Nell Quarrie', 'Nell Quarrie'), L('Nell sitzt jeden Abend am Oststeg und sieht nach Norden. Sie sagt, die Frau mit der Krone habe ihr zum Abschied den Namen zurückgegeben, ganz, ohne Lücken.', 'Every evening Nell sits on the East Pier and looks north. She says the woman with the crown gave her back her name when she left, whole, without gaps.')),
     ep('ismay_rat', I, [I], L('Der Pegelrat', 'The Tide Council'), L('Die sieben Ämter haben ihre Vollmachten verloren, ohne sie zurückzubekommen. Der Pegelrat tagt trotzdem, aus Gewohnheit, und vertagt sich jedes Mal.', 'The seven offices lost their authority without getting it back. The Tide Council meets anyway, out of habit, and adjourns every time.')),
-    ep('ismay_wrackfeld', I, [I], L('Das Wrackfeld', 'The wreck field'), L('Bei Ebbe liegt das Wrackfeld still. Ein Rumpf ist leer, der, in dem einmal eine Krone lag. Die Wrackgänger machen einen Bogen darum.', 'At low tide the wreck field lies still. One hull is empty, the one that once held a crown. The wreck walkers give it a wide berth.')),
-    ep('ismay_kielraum', I, [I], L('Der Kielraum', 'The keel room'), L('Dessa Orren schenkt dir im Kielraum ein, ohne dass du fragst, und rechnet es nicht ab. „Gegen eine Königin verliert man nicht“, sagt sie. „Man kommt nur nicht mit.“', 'In the keel room Dessa Orren pours you a drink without being asked and does not put it on your tab. “You don\'t lose against a queen,” she says. “You just don\'t get to come along.”')),
+    ep('ismay_wrackfeld', I, [I], L('Das Wrackfeld', 'The Wreck Field'), L('Bei Ebbe liegt das Wrackfeld still. Ein Rumpf ist leer, der, in dem einmal eine Krone lag. Die Wrackgänger machen einen Bogen darum.', 'At low tide the wreck field lies still. One hull is empty, the one that once held a crown. The wreck walkers give it a wide berth.')),
+    ep('ismay_kielraum', I, [I], L('Der Kielraum', 'The Keel Room'), L('Dessa Orren schenkt dir im Kielraum ein, ohne dass du fragst, und rechnet es nicht ab. „Gegen eine Königin verliert man nicht“, sagt sie. „Man kommt nur nicht mit.“', 'In the keel room Dessa Orren pours you a drink without being asked and does not put it on your tab. “You don\'t lose against a queen,” she says. “You just don\'t get to come along.”')),
     ep('ismay_koop', I, [I, 'koop_aktiv'], L('Zwei Hände', 'Two hands'), L('Ihr seid beide gefallen. Sie hat sich verbeugt, bevor sie ging, vor jedem von euch einzeln.', 'You both fell. She bowed before she left, to each of you in turn.')),
   );
   return out;
@@ -492,6 +493,49 @@ export const REST_ISMAY = {
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Codex-Gesamtprüfung 12.12. (Nr. 6), Seb 14.12.: Nach „Würdig“ steht Nell am alten Leuchtfeuer. Kein erzwungenes Gespräch:
+ * Wer sie anspricht, hört ihre Antwort aus Akt V gegen Ismays Urteil. Vor allem nach ihrem Nein soll der Widerspruch stehen bleiben.
+ */
+const NELL_WUERDIG = 'k6_nell_wuerdig';
+const NELL_W_START = {
+  nein: L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. Sie sieht auf deine Hände, nicht in dein Gesicht.\n\n„Ich hab Nein gesagt, und du hast trotzdem gelesen“, sagt sie. „Und jetzt nennt sie dich würdig.“ Sie zählt die Stufen bis zum Wasser, laut, bis sieben. „Beides stimmt. Das gefällt mir nicht.“',
+    'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. She looks at your hands, not at your face.\n\n“I said no, and you read anyway,” she says. “And now she calls you worthy.” She counts the steps down to the water, out loud, up to seven. “Both are true. I do not like that.”'),
+  ja: L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. Sie hält ihre Mütze mit beiden Händen.\n\n„Ich hab jeden Namen mitgelesen“, sagt sie. „Auch ihren. Jetzt hat sie ihn selbst ins Wasser gerufen.“ Sie nickt, als hätte sie etwas nachgezählt. „Das war ihrer. Den durfte sie.“',
+    'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. She holds her cap in both hands.\n\n“I read along with every name,” she says. “Hers too. Now she called it into the water herself.” She nods, as if she had counted something again. “That one was hers. She was allowed to.”'),
+  ohne: L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. Sie sieht auf deine Hände.\n\n„Am Pult hat mich keiner gefragt“, sagt sie. „Sie hat dich gefragt, ob du dich wehrst, und du hast Nein gesagt. Mit den Händen.“ Sie zieht die Mütze tiefer. „Nächstes Mal fragst du mich auch.“',
+    'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. She looks at your hands.\n\n“At the lectern nobody asked me,” she says. “She asked you whether you would defend yourself, and you said no. With your hands.” She pulls her cap lower. “Next time you ask me too.”'),
+};
+const NELL_W_BASIS = L('Nell sitzt auf der untersten Stufe des alten Leuchtfeuers, wo das Wasser wieder kommt und geht. „Sie hat dich würdig genannt“, sagt sie. „Ich weiß noch nicht, was das heißt.“',
+  'Nell sits on the lowest step of the old lighthouse, where the water comes and goes again. “She called you worthy,” she says. “I do not know yet what that means.”');
+function nellWuerdigDialog() {
+  return {
+    start: 'k6_nw_start',
+    nodes: {
+      k6_nw_start: {
+        text: NELL_W_BASIS,
+        texte: Object.entries(NELL_W_START).map(([k, text]) => ({ requires_flags: [LESEN[k]], text })),
+        text_wieder: L('Nell sitzt noch auf der Stufe und zählt die Wellen. Sie sieht kurz auf, dann wieder aufs Wasser.', 'Nell is still sitting on the step, counting the waves. She looks up briefly, then back at the water.'),
+        choices: [
+          { text: L('„Ich weiß.“', '“I know.”'), next: 'k6_nw_weiss', requires_flags: [LESEN.nein] },
+          { text: L('Dich neben sie setzen.', 'Sit down beside her.'), next: 'k6_nw_sitzen' },
+          { text: L('Sie in Ruhe lassen.', 'Leave her be.') },
+        ],
+      },
+      k6_nw_weiss: {
+        text: L('„Gut“, sagt Nell. „Dann musst du es dir nicht von mir merken.“ Sie steht auf, klopft sich den Schlick vom Rock und geht nicht weg.',
+          '“Good,” says Nell. “Then you do not have to remember it from me.” She gets up, brushes the mud off her skirt and does not walk away.'),
+        choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }],
+      },
+      k6_nw_sitzen: {
+        text: L('Du setzt dich eine Stufe über sie. Eine Weile sagt keiner etwas. Unten im Schlick steht ein Name, und die Flut nimmt ihn mit.',
+          'You sit down one step above her. For a while nobody says anything. Down in the mud a name stands written, and the tide takes it away.'),
+        choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }],
+      },
+    },
+  };
+}
 
 /** In buildContent nach dem Varrowmouth-Paket und seinen Einwohnern. */
 const T_VORLESEN = L('Die Schlusszeile vorlesen', 'Read the closing line aloud');
@@ -564,6 +608,14 @@ export function applyVmFinale(content) {
   bank.interactables.push({ id: 'k6_duell_station', kind: 'dialogue', dialogue: 'k6_duell', title: T_DUELL, prompt: T_DUELL_P, marker: true,
     tile: freieKachel(bank, { near: turm?.tile ?? bank.spawns.default, seed: 'k6_duell' }) ?? bank.spawns.default, visible_if: { requires_flags: [TAGE[2]], hide_if_flags: ['k6_done'] } });
 
+  // Nach „Würdig“ (Codex-Gesamtprüfung 12.12. Nr. 6, Seb 14.12.): Nell am alten Leuchtfeuer, ansprechbar, aber ohne Zwang
+  content.dialogues[NELL_WUERDIG] = nellWuerdigDialog();
+  const duellPlatz = bank.interactables.find((i) => i.id === 'k6_duell_station')?.tile;
+  bank.npcs = bank.npcs ?? [];
+  bank.npcs.push({ id: 'vmn_nell_quarrie', dialogue: NELL_WUERDIG, facing: 'down',
+    tile: freieKachel(bank, { near: duellPlatz ?? bank.spawns.default, seed: 'k6_nell_wuerdig' }) ?? bank.spawns.default,
+    visible_if: { requires_flags: [ENDE_WUERDIG] } });
+
   // Szenenbilder (Codex FM2, 02.12.): Enthüllung, drei Tage, Treffen, Duell
   const szenen = { k6_ende: { k6_vorlesen_2: 'vm_szene_ismay_erwacht', k6_vorlesen_3: 'k7_szene_starlings_rest', k6_vorlesen_4: 'k7_szene_drei_tage' },
     k6_tage: { k6_tage_start: 'vm_szene_vorbereitung', k6_v_treffen1: 'vm_szene_ismay_treffen', k6_v_treffen2: 'vm_szene_ismay_treffen' },
@@ -579,4 +631,4 @@ export function applyVmFinale(content) {
 }
 
 // Alle Texte einmal bauen, damit VM_FINALE_EN schon beim Import vollständig ist (Wörterbuch-Erzeugung und Test)
-tageDialog(); duellDialog(); epiloge(); ismayKampf({});
+tageDialog(); duellDialog(); epiloge(); ismayKampf({}); nellWuerdigDialog();

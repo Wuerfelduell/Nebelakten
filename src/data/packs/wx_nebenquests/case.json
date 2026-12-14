@@ -50,6 +50,42 @@
     }
   },
   "clues": {
+    "k2n_gift_rein": {
+      "fact": "k2n_gift_abfall",
+      "name": "Das dunkle Glas",
+      "source": "Eigene Probe im Salzwatt",
+      "text": "Unbehandeltes Wattwasser bleibt im Dunkeln still. Das Moor allein leuchtet nicht."
+    },
+    "k2n_gift_flaschen": {
+      "fact": "k2n_gift_spur",
+      "name": "Die ungewaschenen Flaschen",
+      "source": "Jorins Ranzen",
+      "text": "An Jorins ungewaschenen Probenflaschen klebt dieselbe grüne Kruste wie an der Tropfspur im Watt."
+    },
+    "k2n_schleuse_ladung": {
+      "fact": "k2n_schleuse_fracht",
+      "name": "Dochte, Decken",
+      "source": "Ladespalte im Nachtbuch",
+      "text": "Jede unbeleuchtete Fahrt führt nur Dochte und Decken als Ladung. Für Fahrgäste gibt es keine Spalte."
+    },
+    "k2n_schleuse_quittung": {
+      "fact": "k2n_schleuse_steuer",
+      "name": "Durchfahrt ohne Zollschein",
+      "source": "Quittung im Kistendeckel",
+      "text": "Die Lichtlosen haben Druce die Durchfahrt bezahlt, ausdrücklich ohne Zollschein."
+    },
+    "k2n_kind_ritz": {
+      "fact": "k2n_kind_laut",
+      "name": "Die geritzten Rufsilben",
+      "source": "Rückseite des Täfelchens",
+      "text": "Auf der Rückseite von „Lin“ stehen die Rufsilben „Li“ und ein lang gezogenes N, genau wie das Kind sich erinnert."
+    },
+    "k2n_kind_knoten": {
+      "fact": "k2n_kind_schlinge",
+      "name": "Sedges Erinnerung an die Knoten",
+      "source": "Mutter Sedge",
+      "text": "Sedge hat Linnet und Lio selbst mit begraben: blaues Garn und rote Wolle. Gelb mit drei Knoten gehörte nur zu Lin."
+    },
     "k2n_reet_kerbe": {
       "fact": "k2n_reet_adresse",
       "source": "Türbalken im Torfstich",

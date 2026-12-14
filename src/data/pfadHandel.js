@@ -27,6 +27,8 @@ export const FORMEL_K3_CHANCE = {
 export const K3_ZUTAT4_CHANCE = { elite: 0.06, boss: 0.15 };
 /** Uhr (Seq 5): so viele Sekunden Spielzeit für alle vier Schleusenräder. */
 export const SCHLEUSEN_FRIST = 180;
+/** Nachtaufgaben (Maras Laternen, Corvins Siege): nachts beginnen, dann 15 Minuten Zeit. Seit dem 10-Minuten-Tag (09.12.) ist eine Nacht nur 5 Minuten lang. */
+export const NACHT_FRIST = 15 * 60;
 /** Wexmoors Monstergebiete (Uhr, Seq 4: fünf Siege in einer Nacht). */
 export const WX_ZONES = ['wx_vergessmoor', 'wx_salzwatt', 'wx_altstadt', 'wx_leuchtturm', 'wx_torfbrueche'];
 
@@ -71,7 +73,7 @@ const Z = (pid, n) => `sq_zutat_${pid}_${n}`;
 export const PH_OFFERS = [
   // Laterne
   { id: 'laterne5', npc: 'ez_brennerin', pathway: 'laterne', seq: 5, kind: 'gefallen', item: 'lichtperle', task: 'laternen',
-    ask: '„Im Vergessmoor stehen drei alte Moorlaternen, aus der Zeit, als man dort noch Torf stach. Das Lichtamt hat sie ausgehen lassen. Zünde alle drei in einer einzigen Nacht wieder an. An jeder lauert ein Weißlicht, das dir das Feuer nicht gönnt.“',
+    ask: '„Im Vergessmoor stehen drei alte Moorlaternen, aus der Zeit, als man dort noch Torf stach. Das Lichtamt hat sie ausgehen lassen. Zünde alle drei wieder an, nachts und binnen einer Viertelstunde ab der ersten. An jeder lauert ein Weißlicht, das dir das Feuer nicht gönnt.“',
     done: '„Drei Lichter, eine Nacht.“ Mara legt dir eine Perle in die Hand, die im Dunkeln heller wird. „Lichtperle. Die gebe ich nicht jedem.“' },
   { id: 'laterne4', npc: 'ez_brennerin', pathway: 'laterne', seq: 4, kind: 'wucher', item: Z('laterne', 4), price: 3500,
     ask: '„Einen Zeugendocht? Der hat gebrannt, während jemand gelogen hat, und er hat sich die Lüge gemerkt. Ich habe genau einen. 3500 Schilling, und ich handle nicht.“',
@@ -143,7 +145,7 @@ export const PH_OFFERS = [
     ask: `„Vier Schleusenräder in vier Vierteln: Bahnhof, Torfstich, Bojenhafen, Pfahldorf. Stell alle vier, bevor die Frist abläuft, ${SCHLEUSEN_FRIST / 60} Minuten ab dem ersten Rad. Zu spät, und du fängst wieder beim Rad an, an dem du gerade stehst.“`,
     done: 'Corvin lauscht. Irgendwo in der Stadt schließt sich eine Schleuse im Takt. Er lächelt und gibt dir die Zutat. „Pünktlich.“' },
   { id: 'uhr4', npc: 'ez_schleusenuhr', pathway: 'sq_uhr', seq: 4, kind: 'aufgabe', item: Z('uhr', 4), task: 'nacht', count: 5,
-    ask: '„Fünf Siege in Wexmoors Monstergebieten, alle in derselben Nacht. Wer verliert oder flieht, fängt neu an. Wird es hell, auch.“',
+    ask: '„Fünf Siege in Wexmoors Monstergebieten, der erste in der Nacht, alle binnen einer Viertelstunde. Wer verliert oder flieht, fängt neu an. Wer zu lange braucht, auch.“',
     done: 'Corvin klappt seine Uhr auf. Zwischen zwei Sekunden steckt etwas. Er zieht es heraus wie einen Splitter. „Zwischensekunde. Die Nacht war lang genug.“' },
 ];
 

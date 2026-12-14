@@ -1,0 +1,29 @@
+JZ – lokale Pillow-Prüfung der 20 Handlungs-Streifen
+Basis: 03f7a92029f72f3f000e228b1ad2881160083544
+Offizielle Prüfung (tools/codex/pruefen.py JZ) und npm test nicht ausführbar: kein lokaler Repo-Checkout (DNS/Netzwerk blockiert).
+node --input-type=module --check für src/data/codex/JZ.js: bestanden.
+Quelle: erste 16×32-Zelle aller 64×128-Laufblätter; Quellen aus GitHub, FNV-1a nach Byte-Transfer abgeglichen.
+RGBA, 64×32, 4×16×32, Bild 1 exakt, Fußbereich y=26–31 pixelgleich, Fußlinie y=30, Alpha nur 0/255, keine neuen Farben.
+Quellpaletten 33–62 deckende Farben; Randkontakte werden aus Original übernommen (pixelgleiches Bild 1 hat Vorrang).
+Format: ID | deckende Farben | neue Farben | geänderte Pixel gegenüber Bild 1 (1,2,3,4) | Randpixel (1,2,3,4) | Fuß/Original/Alpha/Raster
+vme_schlicklaeuferin | 47 | 0 | [0, 26, 38, 2] | [0, 0, 0, 0] | OK
+nba_botschaften_geber | 47 | 0 | [0, 25, 34, 2] | [0, 0, 0, 0] | OK
+vmn_apothekerin | 33 | 0 | [0, 25, 31, 1] | [0, 0, 0, 0] | OK
+vmn_rat_1 | 44 | 0 | [0, 31, 38, 2] | [0, 0, 0, 0] | OK
+vmn_rat_2 | 54 | 0 | [0, 22, 24, 1] | [0, 0, 0, 0] | OK
+vmn_rat_3 | 46 | 0 | [0, 29, 37, 1] | [0, 0, 0, 0] | OK
+vmn_rat_4 | 40 | 0 | [0, 34, 30, 1] | [0, 0, 0, 0] | OK
+vmn_rat_5 | 49 | 0 | [0, 28, 31, 2] | [0, 0, 0, 0] | OK
+vmn_rat_6 | 41 | 0 | [0, 20, 27, 2] | [0, 0, 0, 0] | OK
+vmn_rat_7 | 42 | 0 | [0, 27, 30, 2] | [0, 0, 0, 0] | OK
+vmn_kielwirtin | 41 | 0 | [0, 35, 41, 2] | [0, 0, 0, 0] | OK
+vme_wrackgaenger | 56 | 0 | [0, 31, 31, 2] | [0, 0, 0, 0] | OK
+vme_muschelsammlerin | 50 | 0 | [0, 28, 34, 2] | [6, 6, 6, 6] | OK
+nba_muschel_geber | 50 | 0 | [0, 25, 25, 2] | [6, 6, 6, 6] | OK
+nba_galion_geber | 56 | 0 | [0, 35, 38, 2] | [0, 0, 0, 0] | OK
+vmn_osric_dale | 55 | 0 | [0, 28, 34, 2] | [0, 0, 0, 0] | OK
+vme_pegelwaerter | 57 | 0 | [0, 14, 15, 2] | [0, 0, 0, 0] | OK
+vmn_pegelherrin | 53 | 0 | [0, 22, 31, 2] | [0, 0, 0, 0] | OK
+vme_registerschreiber | 62 | 0 | [0, 24, 34, 2] | [5, 5, 5, 5] | OK
+vme_zaunwaechter | 59 | 0 | [0, 22, 46, 2] | [6, 6, 6, 6] | OK
+Ergebnis: 20/20 lokale Kernprüfungen bestanden; Quellfarben/Randkontakte wie oben dokumentiert. Keine Aussage über npm test oder die offizielle Abnahme.

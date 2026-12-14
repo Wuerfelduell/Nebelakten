@@ -1,0 +1,25 @@
+Prüfung JS gegen origin/main
+
+public/sprites/characters/dsz_aschenleserin_extra.png  [neu]  64x32, 55 Farben
+public/sprites/characters/dsz_brenner_extra.png  [neu]  64x32, 58 Farben
+public/sprites/characters/dsz_flickerin_extra.png  [neu]  64x32, 70 Farben
+public/sprites/characters/dsz_fundsammler_extra.png  [neu]  64x32, 52 Farben
+public/sprites/characters/dsz_glasblaeserin_extra.png  [neu]  64x32, 22 Farben
+public/sprites/characters/dsz_kalkhexe_extra.png  [neu]  64x32, 22 Farben
+public/sprites/characters/dsz_loeschmeister_extra.png  [neu]  64x32, 55 Farben
+public/sprites/characters/dsz_ofenmutter_extra.png  [neu]  64x32, 56 Farben
+public/sprites/characters/dsz_rangierer_extra.png  [neu]  64x32, 54 Farben
+public/sprites/characters/dsz_sb_hauer_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/dsz_sb_heizer_extra.png  [neu]  64x32, 22 Farben
+public/sprites/characters/dsz_sb_kassiererin_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/dsz_sb_vorarbeiterin_extra.png  [neu]  64x32, 59 Farben
+public/sprites/characters/dsz_stellwerker_extra.png  [neu]  64x32, 50 Farben
+public/sprites/characters/dsz_telegrafistin_extra.png  [neu]  64x32, 45 Farben
+public/sprites/characters/dsz_weichenwaerter_extra.png  [neu]  64x32, 41 Farben
+public/sprites/characters/tm_ds_kerbholz_extra.png  [neu]  64x32, 21 Farben
+public/sprites/characters/tm_ds_lampe_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/tm_ds_stimme_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/zirkel_schichtbund_extra.png  [neu]  64x32, 18 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

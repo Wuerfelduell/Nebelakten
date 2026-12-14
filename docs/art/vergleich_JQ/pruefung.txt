@@ -1,0 +1,26 @@
+Prüfung JQ gegen origin/main
+
+public/sprites/characters/druce_extra.png  [neu]  64x32, 19 Farben
+public/sprites/characters/elsbeth_extra.png  [neu]  64x32, 19 Farben
+public/sprites/characters/fs_salzsegen_gast_1_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/hale_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/hesper_extra.png  [neu]  64x32, 18 Farben
+public/sprites/characters/k2a_noll_extra.png  [neu]  64x32, 11 Farben
+public/sprites/characters/k2a_senn_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/k2n_eichmeisterin_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/tm_docht_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/tm_esse_extra.png  [neu]  64x32, 22 Farben
+public/sprites/characters/tm_fenn_extra.png  [neu]  64x32, 10 Farben
+public/sprites/characters/tm_gischt_extra.png  [neu]  64x32, 18 Farben
+public/sprites/characters/tm_lake_extra.png  [neu]  64x32, 20 Farben
+public/sprites/characters/tm_mareike_extra.png  [neu]  64x32, 13 Farben
+public/sprites/characters/tm_mulde_extra.png  [neu]  64x32, 23 Farben
+public/sprites/characters/tm_tam_extra.png  [neu]  64x32, 15 Farben
+public/sprites/characters/wx_pfandleiherin_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/wx_schneiderin_extra.png  [neu]  64x32, 12 Farben
+public/sprites/characters/zirkel_lichtlose_extra.png  [neu]  64x32, 16 Farben
+public/sprites/characters/zirkel_salzbruder_extra.png  [neu]  64x32, 17 Farben
+public/sprites/characters/zunder_extra.png  [neu]  64x32, 18 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

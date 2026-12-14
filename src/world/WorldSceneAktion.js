@@ -84,7 +84,7 @@ export class WorldSceneAktion {
         break;
       }
       case 'dialogue':
-        this.ui.openDialogue({ name: def.title, role: def.role ?? '', dialogue: def.dialogue, start: this.fahndungNode(def) });
+        this.ui.openDialogue({ name: def.title ?? def.prompt ?? '', role: def.role ?? '', dialogue: def.dialogue, start: this.fahndungNode(def) }); // JF 08.12.: ohne Titel stand "undefined" als Sprecher
         break;
       case 'travel': {
         this.playPlayerAction('door');
@@ -393,7 +393,7 @@ export class WorldSceneAktion {
         this.kampfStartet = false;
         this.state.pendingCombat = id; // hält combatBy fest (wer den Kampf ausgelöst hat)
         this.startCombat(id, after, { roamer, noLoot, pack });
-      });
+      }, { halten: true }); // Schlussbild bleibt stehen, bis der Kampf aufgebaut ist (kein Aufblitzen der Karte)
       return;
     }
     // Ein vorgemerkter Kampf aus einem Gespräch (z. B. Widerstand gegen die Streife) kann sich eine Nacharbeit wünschen

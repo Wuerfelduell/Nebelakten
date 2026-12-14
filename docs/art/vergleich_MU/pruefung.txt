@@ -1,0 +1,12 @@
+Prüfung MU gegen origin/main
+
+public/sprites/battle/enemy_ez_spinnerin_mu.png  [neu]  288x240, 24 Farben; Figur 41–42 px in 48er-Zelle
+public/sprites/battle/enemy_gemalte_frau_mu.png  [neu]  384x320, 31 Farben; Figur 55–60 px in 64er-Zelle
+public/sprites/battle/enemy_wx_pfandleiherin_mu.png  [neu]  288x240, 29 Farben; Figur 33–35 px in 48er-Zelle
+public/sprites/battle/enemy_wxk_moorhehler_mu.png  [neu]  288x288, 28 Farben; Figur 31–35 px in 48er-Zelle
+public/sprites/battle/enemy_wxk_torfschneider_mu.png  [neu]  288x240, 28 Farben; Figur 35–37 px in 48er-Zelle
+public/sprites/battle/enemy_wxk_wattgaenger_mu.png  [neu]  288x240, 25 Farben; Figur 35–36 px in 48er-Zelle
+docs/art/mu_kampfblaetter.png  [neu]  3044x2400, 1762 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

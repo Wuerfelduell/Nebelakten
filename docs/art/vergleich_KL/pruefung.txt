@@ -1,0 +1,15 @@
+Prüfung KL gegen origin/main
+
+public/sprites/battle/bg_altstadt_nacht.png  [neu]  480x270, 30 Farben
+public/sprites/battle/bg_ka_bruecke_der_torfloren_nacht.png  [neu]  480x270, 28 Farben
+public/sprites/battle/bg_ka_fundament_im_torfstich_nacht.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_ka_steg_am_schilfgericht_nacht.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_ka_versunkener_damm_nacht.png  [neu]  480x270, 27 Farben
+public/sprites/battle/bg_salzwatt_nacht.png  [neu]  480x270, 27 Farben
+public/sprites/battle/bg_vergessmoor_nacht.png  [neu]  480x270, 24 Farben
+public/sprites/battle/bg_wx_oberstadt_nacht.png  [neu]  480x270, 28 Farben
+public/sprites/battle/bg_wx_pfahldorf_nacht.png  [neu]  480x270, 27 Farben
+public/sprites/battle/bg_wx_torfstich_nacht.png  [neu]  480x270, 27 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

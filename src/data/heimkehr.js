@@ -37,7 +37,7 @@ const VON = ['kettlegate', 'wexmoor', 'dunscar', 'calderwick']; // Briarholt: Li
 
 // --- Nachhall: sechs Orte je Stadt ------------------------------------------------------------------------------
 
-const prompt = L('Nachhall', 'Echo');
+const prompt = L('Nachhall', 'Reverberation'); // wie die Fertigkeit und die Dunscarer Orte gleichen Namens
 /** [id, Karte, Titel, Text, Varianten?] — der Text erzählt, was dort damals war und was heute davon übrig ist.
  * Varianten [{ flag, title?, text }]: Hat die Geschichte anders geendet (Kapitel-2-Ende), steht dort ein anderer Text. */
 export const NACHHALL = {
@@ -319,7 +319,7 @@ function racheKampf(content, city, art, r) {
   const id = `hkr_${city}_${art}`;
   return {
     id, name: r.name, sprite: base.sprite ?? 'wild', ...(r.sheet ?? base.sheet ? { sheet: r.sheet ?? base.sheet } : {}), occult: true, chapter: 5, boss: true, elite: false, tier_seq: 3,
-    hp: v.hp, armor: 8, dmg_mult: 1, max_round_dmg: 0.2, fleeable: true, duo_hp_mult: 2.2, heimkehr_rache: true,
+    hp: v.hp, armor: 8, dmg_mult: 1, fleeable: true, duo_hp_mult: 2.2, heimkehr_rache: true,
     attacks: [
       { name: RACHE_ANGRIFF[0], damage: v.dmg, hits: [900, 1500] },
       { name: RACHE_ANGRIFF[1], damage: Math.round(v.dmg * 0.6), hits: [600, 1000, 1400, 1800] },

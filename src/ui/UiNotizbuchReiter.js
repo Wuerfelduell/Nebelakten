@@ -1,10 +1,11 @@
 // Teil der HTML-Oberfläche (Klasse Ui, src/ui/Ui.js): Notizbuch-Reiter: Signalstationen, Gegenstände, Fälle, Fraktionen, Personen, Pfad, Rivale, Fertigkeiten, Gestalt.
 // Die Methoden werden per mixin() auf Ui.prototype übertragen; „this“ ist immer die Ui.
 import { uiSound } from '../core/sounds.js';
-import { fmtDigest, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES, FORM_KAMPF_REGEL } from '../core/Pathways.js';
+import { spurBestaetigt, glimmenNehmen } from './LoesenFx.js';
+import { fmtDigest, meisterFaktor, FORM_SEQ, FORM_MIN_DIGEST, formReif, FORM_NERVES_PER_SEC, FORM_MAX_UNRUHE, FORM_MIN_NERVES, FORM_KAMPF_REGEL } from '../core/Pathways.js';
 import { buffLabel, fmtSec } from '../core/Talents.js';
 import { CARRY_PER_STEP } from '../core/GameState.js';
-import { GEAR_SLOT_NAMES } from '../core/Gear.js';
+import { GEAR_SLOT_NAMES, GEAR_SET_NAMES } from '../core/Gear.js';
 import { INV_SORTS, INV_NEED_FILTERS } from '../core/InvKomfort.js';
 import { SKILLS } from '../core/Combat.js';
 import { itemRarity, RARITY_NAMES } from '../core/Loot.js';
@@ -12,6 +13,7 @@ import { pathwayCardUrl, SPRITE_BASE, caseFileUrl } from '../world/assets.js';
 import { STATION_NAMES, DIRECTION_NAMES } from '../data/k3Ruf.js';
 import { knownPeople } from '../core/journal.js';
 import { personPlaces } from '../core/Guide.js';
+import { schlussStatus } from '../core/hints.js';
 import { RIVALE_REGELN, rivaleName } from '../data/rivale.js';
 import { PVG_UI } from '../data/pfadviertelGeschichte.js';
 import { hatNarbe, NARBE } from '../core/Narbe.js';
@@ -183,12 +185,12 @@ export class UiNotizbuchReiter {
       }
       const isNew = s.isItemNew(it.id) ? ' <span class="badge neu">neu</span>' : '';
       const wert = sortMode === 'wert' ? ` <span class="muted invwert">${coin}${s.invUnitValue(it.id) * it.count} Sch.</span>` : '';
-      return `${head}<li class="item${tainted ? ' tainted' : ''}${isNew ? ' isnew' : ''}" data-itemrow="${it.id}" data-invtext="${esc(`${it.name} ${it.desc ?? ''}`.toLowerCase())}"><div>${it.kind === 'potion' || it.kind === 'formula' ? itemIconBig(it.id) : itemIcon(it.id)}<strong>${esc(it.name)}</strong>${it.count > 1 ? ` ×${it.count}` : ''}${isNew}${stat}${wert}${tainted ? ` ${korrBadge()}` : ''}${bedarfHtml(need, it.id, { players: p2 })}<br><span class="desc">${esc(it.desc)}</span>${effects}${laune}${taint}</div><div>${action}</div></li>`;
+      return `${head}<li class="item${tainted ? ' tainted' : ''}${isNew ? ' isnew' : ''}${it.id === this.invSelId ? ' inv-sel' : ''}" data-itemrow="${it.id}" data-invtext="${esc(`${it.name} ${it.desc ?? ''}`.toLowerCase())}"><div>${it.kind === 'potion' || it.kind === 'formula' ? itemIconBig(it.id) : itemIcon(it.id)}<strong>${esc(it.name)}</strong>${it.count > 1 ? ` ×${it.count}` : ''}${isNew}${stat}${wert}${tainted ? ` ${korrBadge()}` : ''}${bedarfHtml(need, it.id, { players: p2 })}<br><span class="desc">${esc(it.desc)}</span>${effects}${laune}${taint}</div><div>${action}</div></li>`;
     }).join('');
     const carried = s.activeArtifacts();
     const maxArt = s.artifactMaxActive();
     const arts = carried.length
-      ? `<div class="status"><span class="artslots">${artifactSlots(carried, maxArt, carried.length > maxArt || s.unruhe >= 60)}</span>Artefakte dabei <strong>${carried.length}</strong>${s.artifactUnruhe() ? ` · <span class="curse">Unruhe +${fmtRate(s.artifactUnruhe() * s.unruheGainMult())} pro Sekunde</span>` : ''} · Alles, was du bei dir trägst, wirkt: Vorteile wie Flüche. Was du nicht brauchst, lagere im Büro ein. <span class="laune-hinweis">Lange getragene Artefakte binden sich an dich: Sie werden stärker, wollen ab „Gebunden“ aber jeden Spieltag etwas und grollen, wenn sie es nicht bekommen.</span>${carried.length > maxArt ? ` <span class="curse">Mehr als ${maxArt} zerren heftig aneinander.</span>` : ''}</div>` : '';
+      ? `<div class="status"><span class="artslots">${artifactSlots(carried, maxArt, carried.length > maxArt || s.unruhe >= 60)}</span>Artefakte dabei <strong>${carried.length}</strong>${s.artifactUnruhe() ? ` · <span class="curse">Unruhe +${fmtRate(s.artifactUnruhe() * s.unruheGainMult())} pro Sekunde</span>` : ''} · Alles, was du bei dir trägst, wirkt: Vorteile wie Flüche. Was du nicht brauchst, lagere im Büro ein. <span class="laune-hinweis">Lange getragene Artefakte binden sich an dich: Sie werden stärker, wollen ab „Gebunden“ aber jede halbe Stunde etwas und grollen, wenn sie es nicht bekommen.</span>${carried.length > maxArt ? ` <span class="curse">Mehr als ${maxArt} zerren heftig aneinander.</span>` : ''}</div>` : '';
     const drain = s.corruptionDrain();
     const taintBox = drain.count
       ? `<div class="status taintbox">${korrIcon('pulse1', 'Korruption')}<strong>${drain.count}</strong> korrumpierte${drain.count === 1 ? 's Stück zehrt' : ' Stücke zehren'} an dir: <span class="curse">−${fmtRate(drain.hp)} Leben, −${fmtRate(drain.nerves)} Nerven pro Sekunde</span>. Ablegen hilft sofort, reinigen Dr. Varga im Revier oder Läutersalz (Nell).</div>`
@@ -196,11 +198,57 @@ export class UiNotizbuchReiter {
     return `
       ${carryHtml(s)}${taintBox}
       <div class="status">Leben <strong>${s.hp}/${s.maxHp}</strong> · Nerven <strong>${Math.round(s.composure)}/${s.maxComposure()}</strong> · Waffe <strong>${esc(w.name)}</strong> (Angriff ${w.atk}) · ${coin}<strong>${s.money}</strong> Schilling</div>
-      ${cat.id === 'alle' || cat.id === 'waffen' || cat.id === 'kleidung' ? paperDoll(s) + gearSetsHtml(s) : ''}
+      ${cat.id === 'alle' || cat.id === 'waffen' || cat.id === 'kleidung' ? this.equipBoxHtml() : ''}
       ${cat.id === 'alle' || cat.id === 'artefakte' ? arts : ''}
       ${subtabs}
       ${this.invToolsHtml(showNeed, needF, sortMode)}
       <ul class="items invlist">${rows || (needF !== 'alle' ? '<li class="empty">Nichts davon in dieser Auswahl.</li>' : '<li class="empty">Deine Taschen sind leer.</li>')}<li class="empty inv-none" hidden>Nichts gefunden.</li></ul>`;
+  }
+
+  /** Figur + Ausrüstungs-Sets. Zugeklappt, solange nichts angelegt und kein Set gespeichert ist, und auf
+   *  niedrigen Bildschirmen (Handy quer), damit das erste Item ohne Scrollen sichtbar ist (Codex-Bericht 11.12.).
+   *  Ein Tipp auf „Zeigen“ klappt auf; die Wahl gilt, bis das Spiel neu geladen wird. */
+  equipBoxHtml() {
+    const s = this.state;
+    const worn = ['hut', 'mantel', 'amulett'].map((slot) => s.gear?.[slot]).filter((id) => id && s.itemCount(id));
+    const saved = s.gearSetList().filter(Boolean).length;
+    const niedrig = typeof matchMedia === 'function' && matchMedia('(max-height: 500px)').matches;
+    const open = this.equipOpen ?? (!niedrig && (worn.length > 0 || saved > 0));
+    const icons = [s.weapon, ...worn].filter((id) => id && s.itemCount(id)).map((id) => `<span class="eq-part" title="${esc(s.item(id).name)}">${itemIcon(id)}</span>`).join('');
+    const info = worn.length ? `${worn.length} angelegt` : 'nichts angelegt';
+    const sets = saved ? `<span class="muted">Sets ${saved}/${GEAR_SET_NAMES.length}</span>` : '';
+    const head = `<div class="eq-head"><strong>Ausrüstung</strong><span class="eq-parts">${icons}</span><span class="muted">${info}</span>${sets}
+      <button class="small chip eq-toggle" data-equiptoggle aria-expanded="${open}">${open ? 'Zuklappen ▴' : 'Zeigen ▾'}</button></div>`;
+    return `<div class="equipbox${open ? ' open' : ''}">${head}${open ? paperDoll(s) + gearSetsHtml(s) : ''}</div>`;
+  }
+
+  /** Unterreiter (Alle/Waffen/…) wechseln und dabei das gewählte Item im Blick behalten. */
+  switchItemCat(id) {
+    const rowOf = (n) => n?.closest?.('[data-itemrow]')?.dataset.itemrow;
+    const keep = rowOf(this.padSelEl) ?? rowOf(document.activeElement) ?? this.invSelId ?? null;
+    this.itemCat = id;
+    this.forgetScroll('notebook', /^UL\./);
+    this.renderNotebook('');
+    const el = this.modal === 'notebook' ? this.layer.firstElementChild : null;
+    if (el) this.keepInvView(el, keep);
+  }
+
+  /** Beim Wechsel des Unterreiters: die Reiterleiste oben halten, damit die Liste nicht unter Figur und Sets
+   *  verschwindet, und das gewählte Item in der (eigens scrollenden) Liste wieder zeigen. */
+  keepInvView(el, keepId) {
+    const tabs = el.querySelector('.tabs.subtabs');
+    if (tabs) {
+      const b = el.getBoundingClientRect(); // das Notizbuch-Fenster selbst scrollt
+      const r = tabs.getBoundingClientRect();
+      if (r.top < b.top || r.top > b.top + b.height * 0.4) el.scrollTop += r.top - b.top - 4;
+    }
+    const row = keepId ? el.querySelector(`.invlist [data-itemrow="${CSS.escape(keepId)}"]`) : null;
+    const list = row?.closest('.invlist');
+    if (!row || !list) return;
+    row.classList.add('inv-sel');
+    const l = list.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < l.top || r.bottom > l.bottom) list.scrollTop += r.top - l.top - Math.max(0, (l.height - r.height) / 2);
   }
 
   /** Inventar-Komfort: Sortierknöpfe, Filterfeld und (Alle/Zutaten) der Bedarfs-Filter. Keine .tab-Knöpfe, damit das Gamepad sie erreicht. */
@@ -268,12 +316,14 @@ export class UiNotizbuchReiter {
     const factItems = facts.map((f) => {
       const st = s.factStatus(f);
       const n = s.factSources(f).length;
-      return `<li><button class="fact ${st} ${this.selected.includes(f) ? 'sel' : ''}" data-fact="${f}" ${st === 'refuted' ? 'data-refuted="1"' : ''}>
+      const glimmt = glimmenNehmen(this, f) ? ' glimmer' : ''; // frisch bestätigt: glimmt beim ersten Öffnen einmal auf
+      return `<li><button class="fact ${st} ${this.selected.includes(f) ? 'sel' : ''}${glimmt}" data-fact="${f}" ${st === 'refuted' ? 'data-refuted="1"' : ''}>
         ${this.badge(st)} ${linkable.has(f) ? `${journalMark('string_pin', 'Lässt sich verknüpfen')} ` : ''}${esc(s.fact(f).text)} <span class="src">${n}×</span>${s.fact(f).case !== caseId ? `<span class="cross">Spur aus ${esc(s.content.cases.find((c) => c.id === s.fact(f).case)?.title.split(':')[0] ?? 'einem anderen Fall')}</span>` : ''}</button></li>`;
     }).join('');
     const ded = s.content.deductions.filter((d) => d.case === caseId && s.hasConclusion(d.id));
     // Eine Vermutung sagt gleich, welche Information noch eine Quelle braucht und wo es eine gibt
-    const concl = ded.map((d) => `<li class="${s.isCertain(d.id) ? '' : 'open'}"><strong>${esc(d.name)}</strong> ${s.isCertain(d.id) ? '<span class="badge likely">gesichert</span>' : '<span class="badge suspected">Vermutung</span>'}<br>${esc(d.text)}</li>`).join('');
+    const badge = (id) => { const st = schlussStatus(s, id); return `<span class="badge ${st.cls}">${esc(st.label)}</span>`; };
+    const concl = ded.map((d) => `<li class="${s.isSettled(d.id) ? '' : 'open'}" data-ded="${d.id}"><strong>${esc(d.name)}</strong> ${badge(d.id)}<br>${esc(d.text)}</li>`).join('');
     const total = s.content.deductions.filter((d) => d.case === caseId && d.honor !== 0).length;
     const detailId = this.selected[this.selected.length - 1];
     const detail = detailId
@@ -383,6 +433,7 @@ export class UiNotizbuchReiter {
       none: 'Diese Informationen ergeben zusammen keinen Sinn.',
     }[result];
     this.renderNotebook(msg);
+    if (result === 'new') spurBestaetigt(this, { facts: [a, b], deductions: [deduction.id] }); // Lösen belohnender (11.12.)
   }
 
   /** Ab Wexmoor: alle Paare des offenen Falls auf einmal verknüpfen. */
@@ -395,6 +446,7 @@ export class UiNotizbuchReiter {
       ? `<span class="good">Automatisch verknüpft: ${deductions.map((d) => esc(d.name)).join(', ')}</span>`
       : 'Nichts Neues zu verknüpfen. Dir fehlen noch Informationen.';
     this.renderNotebook(msg);
+    if (result === 'new') spurBestaetigt(this, { deductions: deductions.map((d) => d.id) });
   }
 
 
@@ -431,12 +483,15 @@ export class UiNotizbuchReiter {
       // Seb 04.12.: Namen noch nicht erreichter Sequenzen nicht verraten
       if (!reached) return `<li class="seq locked">${socket}<strong>Sequenz ${n}</strong> <span class="muted">noch nicht erreicht${sd.skill2 || sd.talent ? ` · bringt ${[sd.skill.name, sd.skill2?.name, sd.skill3?.name, sd.talent?.name].filter(Boolean).map(esc).join(', ')}` : ''}</span></li>`;
       const talent = sd.talent ? this.talentRowHtml(s, sd.talent) : '';
+      // Meisterschaft (Seb 07.12.): ältere Fertigkeiten wirken mit jeder weiteren Sequenz stärker
+      const mf = meisterFaktor(n, cur.seq);
+      const meister = mf > 1 ? ` <span class="muted meister">Meisterschaft +${Math.round((mf - 1) * 100)} %</span>` : '';
       const hgScene = (n === 4 || n === 2) && n === cur.seq ? sceneImg(`hg_seq${n}_${cur.id}`) : ''; // Paket CO: Sequenzbild der großen Stufen
       return `<li class="seq${sd.durchbruch ? ' durchbruch' : ''}">${socket}<strong>Sequenz ${n}: ${esc(sd.name)}</strong> ${sd.durchbruch ? `<span class="badge halbgott">${esc(sd.durchbruch)}</span>` : ''}${n === cur.seq ? '<span class="badge likely">aktuell</span>' : ''}${hgScene}<br>
         <span class="desc">${esc(sd.desc)}</span><br>
-        ${skillIcon(sd.skill.id) || '⚔ '}<strong>${esc(sd.skill.name)}</strong> <span class="muted">(${sd.skill.cost} K${s.skillComposureCost({ ...sd.skill, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill, seq: n })} Nerven` : ''})</span> ${esc(sd.skill.desc)}${aoeNote(sd.skill)} ${this.skillVisBtn(s, sd.skill.id)}
-        ${sd.skill2 ? `<br>${skillIcon(sd.skill2.id) || '⚔ '}<strong>${esc(sd.skill2.name)}</strong> <span class="muted">(${sd.skill2.cost} K${s.skillComposureCost({ ...sd.skill2, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill2, seq: n })} Nerven` : ''})</span> ${esc(sd.skill2.desc)}${aoeNote(sd.skill2)} ${this.skillVisBtn(s, sd.skill2.id)}` : ''}
-        ${sd.skill3 ? `<br>${skillIcon(sd.skill3.id) || '⚔ '}<strong>${esc(sd.skill3.name)}</strong> <span class="muted">(${sd.skill3.cost} K${s.skillComposureCost({ ...sd.skill3, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill3, seq: n })} Nerven` : ''})</span> ${esc(sd.skill3.desc)}${aoeNote(sd.skill3)} ${this.skillVisBtn(s, sd.skill3.id)}` : ''}
+        ${skillIcon(sd.skill.id) || '⚔ '}<strong>${esc(sd.skill.name)}</strong> <span class="muted">(${sd.skill.cost} K${s.skillComposureCost({ ...sd.skill, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill, seq: n })} Nerven` : ''})</span> ${esc(sd.skill.desc)}${aoeNote(sd.skill)}${meister} ${this.skillVisBtn(s, sd.skill.id)}
+        ${sd.skill2 ? `<br>${skillIcon(sd.skill2.id) || '⚔ '}<strong>${esc(sd.skill2.name)}</strong> <span class="muted">(${sd.skill2.cost} K${s.skillComposureCost({ ...sd.skill2, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill2, seq: n })} Nerven` : ''})</span> ${esc(sd.skill2.desc)}${aoeNote(sd.skill2)}${meister} ${this.skillVisBtn(s, sd.skill2.id)}` : ''}
+        ${sd.skill3 ? `<br>${skillIcon(sd.skill3.id) || '⚔ '}<strong>${esc(sd.skill3.name)}</strong> <span class="muted">(${sd.skill3.cost} K${s.skillComposureCost({ ...sd.skill3, seq: n }) ? ` · ${s.skillComposureCost({ ...sd.skill3, seq: n })} Nerven` : ''})</span> ${esc(sd.skill3.desc)}${aoeNote(sd.skill3)}${meister} ${this.skillVisBtn(s, sd.skill3.id)}` : ''}
         ${talent}
         ${(sd.passives ?? []).map((x) => `<br>✧ ${esc(x.text)}`).join('')}</li>`;
     }).join('');
@@ -480,7 +535,7 @@ export class UiNotizbuchReiter {
     const status = { rivale: 'Feindlich', ruht: 'Hält sich zurück', verbuendet: 'Verbündet', erledigt: 'Erledigt', fort: 'Hat den Pfad verlassen' };
     return `<h4>Rivale auf deinem Pfad</h4><ul class="steps">${list.map((r) => (r.getroffen
       ? `<li>${list.length > 1 ? `<span class="role">Spieler ${r.nr}</span> ` : ''}<strong>${esc(r.name)}</strong> · <span>Sequenz ${r.seq}</span> · <span class="badge ${r.status === 'verbuendet' ? 'likely' : ''}">${esc(status[r.status])}</span>${r.hass ? ' · <span class="badge">Will deinen Aufstieg verhindern</span>' : ''} · <span class="muted">Siege: ${r.siege}, Niederlagen: ${r.niederlagen}</span>${r.bogen ? ` · <span class="muted">Bogen: ${Math.min(3, r.bogen)}/3</span>` : ''}`
-        + `<br><span class="muted"><strong>Wesen</strong>: ${esc(r.wesen)}</span><br><span class="muted"><strong>Ziel</strong>: ${esc(r.ziel)}</span>${r.aktion ? `<br><span class="muted">${esc(r.aktion)}</span>` : ''}</li>`
+        + `<br><span class="muted"><strong>Wesen</strong>: ${esc(r.wesen)}</span><br><span class="muted" data-tr="rivale"><strong>Ziel</strong>: ${esc(r.ziel)}</span>${r.aktion ? `<br><span class="muted">${esc(r.aktion)}</span>` : ''}</li>`
       : '<li class="muted">Noch nicht begegnet. Ab Wexmoor geht jemand denselben Pfad wie du.</li>')).join('')}</ul>`;
   }
 

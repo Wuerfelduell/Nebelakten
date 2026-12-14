@@ -48,7 +48,7 @@ export const K4S_ERNTEHELFER = 'k4s_erntehelfer';
 function wetherbyKampf() {
   return {
     id: K4S_WETHERBY, name: 'Oswin Wetherby, gefallener Engel', sprite: 'wild', sheet: 'enemy_k4s_wetherby', occult: true,
-    chapter: 5, boss: true, elite: false, tier_seq: 3, hp: 7000, armor: 8, dmg_mult: 1, max_round_dmg: 0.2, fleeable: true, duo_hp_mult: 2.2,
+    chapter: 5, boss: true, elite: false, tier_seq: 3, hp: 7000, armor: 8, dmg_mult: 1, fleeable: true, duo_hp_mult: 2.2,
     intro: 'Wetherby legt den Federhalter ab. Hinter ihm entfaltet sich etwas, das einmal Flügel aus Licht waren und jetzt verkohlt und gebrochen von ihm absteht. Lose Aktenblätter kreisen um ihn. „Ich war ein Engel“, sagt er ruhig. „Gefallen bin ich bis auf das Gewicht eines Halbgotts. Den Rest trage ich als Erinnerung. Du wiegst weniger, als du glaubst.“',
     attacks: [schlag('Stempel des Archivs', 75, [900, 1500]), schlag('Gestrichener Name', 52, [700, 1100, 1500], { nerves: 14 }),
       { name: 'Ablage', action: 'guard', value: 8, text: 'Er legt sich selbst ab. Papier schichtet sich vor ihn: +8 Abwehr.' }, schlag('Flügel aus Akten', 115, [1800], { unparryable: true })],
@@ -66,7 +66,7 @@ function erntehelferKampf(content) {
   const base = Object.values(content.encounters).find((e) => e.zone === 'cw_sortiergrube' && e.elite && !e.boss) ?? {};
   return {
     id: K4S_ERNTEHELFER, name: 'Erntehelfer des Archivs', sprite: 'wild', sheet: base.sheet ?? 'enemy_vg_cw_leerfracht', occult: true,
-    chapter: 5, boss: false, elite: true, hp: 4200, armor: 6, dmg_mult: 1, max_round_dmg: 0.3, fleeable: true, zone: 'cw_sortiergrube',
+    chapter: 5, boss: false, elite: true, hp: 4200, armor: 6, dmg_mult: 1, fleeable: true, zone: 'cw_sortiergrube',
     intro: 'Neben der Kiste steht ein Halbgott in einer Trägerweste mit dem Stempel des Kronenarchivs. „Abgezählte Fracht“, sagt er. „Wer sie öffnet, wird mitgezählt.“',
     attacks: [schlag('Frachthaken', 60, [900, 1500]), schlag('Zählen', 42, [700, 1100, 1500], { nerves: 8 }), schlag('Deckel drauf', 85, [1900], { unparryable: true })],
     on_win: {}, lose_money: 0, lose_to: { map: 'cw_sortiergrube', spawn: 'default' },
@@ -91,7 +91,7 @@ export const K4S_KOPFGELDER = [
 function kopfgeldKampf(k) {
   return {
     id: k.id, name: k.name, sprite: 'wild', sheet: `enemy_${k.id}`, pathway: k.pfad, occult: true, chapter: 5, boss: true, elite: false,
-    hp: 5000, armor: 5, dmg_mult: 1, max_round_dmg: 0.16, fleeable: true, zone: k.zone, wild: true,
+    hp: 5000, armor: 5, dmg_mult: 1, fleeable: true, zone: k.zone, wild: true,
     attacks: [schlag('Halbgöttlicher Schlag', 60, [900, 1500]), schlag('Wille des Pfades', 40, [600, 900, 1200, 1500]), schlag('Pfadgestalt', 92, [2100], { unparryable: true })],
     intro: `${k.name.split(',')[0]} dreht sich um. „Pritch schickt dich? Pritch hat selbst einmal geerntet. Frag ihn mal danach.“`,
     win_text: `${k.name.split(',')[0]} bleibt liegen. Pritch wird sich freuen. Oder zumindest zahlen.`,

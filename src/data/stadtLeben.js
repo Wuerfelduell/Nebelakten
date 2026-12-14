@@ -71,6 +71,9 @@ export const SL_STADT = {
   calderwick: { stich: [0xe8e4f0, 0xd6dbe6, 0xc8c3d6], figuren: [...CW_FIGUREN] },
 };
 
+/** Städte mit dem älteren Figurenstil (K1–K3): leihen sich Passanten nur untereinander. */
+export const SL_STIL_K1K3 = ['kettlegate', 'wexmoor', 'dunscar'];
+
 export const SL_ROLLEN = {
   morgen: ['arbeiter', 'arbeiter', 'markt', 'wohnen', 'kind'],
   mittag: ['markt', 'markt', 'wohnen', 'arbeiter', 'kind'],
@@ -400,12 +403,17 @@ export function applyStadtLeben(content) {
   const stadtVon = (id, m) => (SL_KARTEN[id.replace(/__warm$/, '')]?.[0] ?? SL_SCHENKEN[id] ?? m.city ?? 'kettlegate');
   const besetzt = {};
   for (const [id, m] of Object.entries(maps)) for (const n of m.npcs ?? []) (besetzt[stadtVon(id, m)] ??= new Set()).add(`npc_${n.id}`);
-  const vorrat = [...new Map(Object.values(SL_STADT).flatMap((st) => st.figuren).map((f) => [f.sheet, f])).values()];
+  // Geliehen wird nur aus Städten desselben Zeichenstils: K1–K3 (ältere Blätter, harte Kontur, Gesichter) bleiben unter sich,
+  // die weicheren GY-Passanten ab K4 laufen nicht durch Kettlegate/Wexmoor/Dunscar.
+  const vorratFuer = (stadt) => {
+    const staedte = SL_STIL_K1K3.includes(stadt) ? SL_STIL_K1K3 : Object.keys(SL_STADT);
+    return [...new Map(staedte.flatMap((s) => SL_STADT[s]?.figuren ?? []).map((f) => [f.sheet, f])).values()];
+  };
   const figuren = (stadt) => {
     const ok = (f) => !besetzt[stadt]?.has(f.sheet);
     const eigen = (SL_STADT[stadt]?.figuren ?? []).filter(ok);
     if (eigen.length >= 8) return eigen;
-    return [...eigen, ...vorrat.filter((f) => ok(f) && !eigen.includes(f))]; // zu wenige eigene: aus den anderen Städten leihen (mit Stadtfarbe)
+    return [...eigen, ...vorratFuer(stadt).filter((f) => ok(f) && !eigen.includes(f))]; // zu wenige eigene: aus den anderen Städten leihen (mit Stadtfarbe)
   };
   for (const [id, m] of Object.entries(maps)) {
     const basis = id.replace(/__warm$/, '');

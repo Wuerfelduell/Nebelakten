@@ -95,6 +95,34 @@ function skriptHashes() {
   };
 }
 
+// Spielinhalt vorab bauen (src/core/InhaltVorab.js): buildContent() läuft einmal hier in Node statt bei jedem Start im
+// Browser (Handy 4×: ~3,5 s Hauptthread). src/data/index.js wird im Bau durch JSON.parse des fertigen Inhalts ersetzt.
+// INHALT_VORAB=aus baut wie früher (zum Vergleichen).
+function inhaltVorab() {
+  let packung = null;
+  const ziel = join(process.cwd(), 'src', 'data', 'index.js');
+  return {
+    name: 'inhalt-vorab',
+    apply: (_config, { command }) => command === 'build' && process.env.INHALT_VORAB !== 'aus',
+    async buildStart() {
+      const { createServer } = await import('vite');
+      const server = await createServer({ configFile: false, root: process.cwd(), logLevel: 'error', appType: 'custom',
+        server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } });
+      try {
+        const { content } = await server.ssrLoadModule('/src/data/index.js');
+        const { inhaltPacken } = await server.ssrLoadModule('/src/core/InhaltVorab.js');
+        packung = inhaltPacken(content);
+      } finally { await server.close(); }
+      console.log(`Inhalt vorab: ${(packung.json.length / 1e6).toFixed(1)} MB JSON, ${packung.korrekturen.length} Korrekturen`);
+    },
+    load(id) {
+      if (!packung || id.split('?')[0] !== ziel) return null;
+      return `import { inhaltEntpacken } from '../core/InhaltVorab.js';\n`
+        + `export const content = inhaltEntpacken(JSON.parse(${JSON.stringify(packung.json)}), ${JSON.stringify(packung.korrekturen)});\n`;
+    },
+  };
+}
+
 // Stand im Titelbild: Commit und Bauzeit, damit man sieht, ob die Seite aktuell ist
 const sha = (() => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'dev'; } })();
 const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
@@ -103,7 +131,7 @@ const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 // (z. B. GitHub Pages: https://<user>.github.io/<repo>/) funktioniert.
 export default defineConfig({
   base: './',
-  plugins: [woerterbuchVorab(), sammelpakete(), skriptHashes(), serviceWorker()],
+  plugins: [inhaltVorab(), woerterbuchVorab(), sammelpakete(), skriptHashes(), serviceWorker()],
   define: { __BUILD__: JSON.stringify(`${sha} · ${stamp} UTC`) },
   server: { host: true, port: 5173 },
   // Phaser als eigener Baustein: ändert sich das Spiel, bleibt er im Speicher des Browsers (Service Worker) gültig

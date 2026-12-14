@@ -1,0 +1,12 @@
+Prüfung MT gegen origin/main
+
+docs/art/mt_kampfblaetter.png  [neu]  2172x2272, 38 Farben
+public/sprites/battle/enemy_ez_baender_mt.png  [neu]  288x240, 21 Farben; Figur 35–37 px in 48er-Zelle
+public/sprites/battle/enemy_ez_brennerin_mt.png  [neu]  288x240, 23 Farben; Figur 36–38 px in 48er-Zelle
+public/sprites/battle/enemy_ez_glockenfischer_mt.png  [neu]  288x240, 26 Farben; Figur 41–43 px in 48er-Zelle
+public/sprites/battle/enemy_ez_maskenwirt_mt.png  [neu]  288x240, 23 Farben; Figur 39–40 px in 48er-Zelle
+public/sprites/battle/enemy_ez_reetkoenig_mt.png  [neu]  288x240, 24 Farben; Figur 36–39 px in 48er-Zelle
+public/sprites/battle/enemy_ez_schleusendieb_mt.png  [neu]  288x240, 24 Farben; Figur 36–39 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

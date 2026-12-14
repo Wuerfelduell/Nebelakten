@@ -1,0 +1,16 @@
+Prüfung NE gegen origin/main
+
+public/sprites/battle/enemy_vg_all_fuhrmannsschatten__vg_all_fuhrmannsschatten_elite_ne.png  [neu]  384x384, 31 Farben; Figur 53–54 px in 64er-Zelle
+public/sprites/battle/enemy_vg_all_fuhrmannsschatten_ne.png  [neu]  384x320, 15 Farben; Figur 50–52 px in 64er-Zelle
+public/sprites/battle/enemy_vg_all_marktschreier__vg_all_marktschreier_elite_ne.png  [neu]  288x288, 31 Farben; Figur 34–35 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_marktschreier_ne.png  [neu]  288x240, 18 Farben; Figur 38–40 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_rohrpostwespe__cwx_cw_roehrenhof_waechter_ne.png  [neu]  288x240, 25 Farben; Figur 31–39 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_rohrpostwespe__k4s_erntehelfer_ne.png  [neu]  288x240, 27 Farben; Figur 25–28 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_rohrpostwespe__vg_cw_rohrpostwespe_elite_ne.png  [neu]  288x288, 31 Farben; Figur 29–37 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_rohrpostwespe_ne.png  [neu]  288x240, 22 Farben; Figur 30–35 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_tintenschatten__cwx_cw_kronenarchiv_waechter_ne.png  [neu]  384x320, 31 Farben; Figur 28–41 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_tintenschatten__vg_cw_tintenschatten_elite_ne.png  [neu]  384x384, 31 Farben; Figur 26–34 px in 64er-Zelle
+public/sprites/battle/enemy_vg_cw_tintenschatten_ne.png  [neu]  384x320, 15 Farben; Figur 26–43 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

@@ -79,16 +79,16 @@ test('Funken über Feuern und Staub in Innenräumen kommen irgendwo vor', () => 
 
 test('Stufe der Wettereffekte: reihum, gespeichert, meldet Änderungen', () => {
   _resetFxStufe();
-  assert.equal(fxStufe(), 'voll'); // ohne Touch: voll
+  assert.equal(fxStufe(), 'sparsam'); // Standard überall sparsam (10.12.)
   const seen = [];
   const off = onFxStufe((s) => seen.push(s));
-  assert.equal(stepFxStufe(), 'sparsam');
   assert.equal(stepFxStufe(), 'aus');
   assert.equal(stepFxStufe(), 'voll');
-  assert.equal(stepFxStufe(-1), 'aus');
+  assert.equal(stepFxStufe(), 'sparsam');
+  assert.equal(stepFxStufe(-1), 'voll');
   setFxStufe('quatsch');
-  assert.equal(fxStufe(), 'aus');
+  assert.equal(fxStufe(), 'voll');
   off();
   setFxStufe('voll');
-  assert.deepEqual(seen, ['sparsam', 'aus', 'voll', 'aus']);
+  assert.deepEqual(seen, ['aus', 'voll', 'sparsam', 'voll']);
 });

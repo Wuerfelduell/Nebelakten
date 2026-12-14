@@ -10,6 +10,12 @@
  *      und im localStorage zwischengespeichert. Ohne Übersetzer bleibt der deutsche Text stehen.
  * Das Wörterbuch wächst Stück für Stück (tools/i18n-extract.mjs listet, was noch fehlt) und gewinnt immer
  * gegen die automatische Übersetzung.
+ *
+ * Kontext: Dasselbe deutsche Wort kann je nach Szene anders heißen („Ansehen“ = reputation im Inventar, View in der Galerie).
+ * Ein Wörterbuch-Schlüssel „@<kontext> <Text>“ gilt nur in dieser Szene und gewinnt dort vor dem schlichten Schlüssel.
+ * Die Szene ergibt sich aus dem nächsten Vorfahren mit data-tr (Ui.open setzt dort die Fensterart, z. B. „abspann“,
+ * „chiffre“; einzelne Bereiche wie die Galerie oder der Hinweis „E …“ setzen ihn selbst), bei Phaser-Texten aus .trKontext.
+ * Schlichte Schlüssel dürfen über alle Dateien hinweg nur EINE Übersetzung haben (tests/i18n_kontext.test.js).
  */
 
 import { typoEn } from './typografieEn.js';
@@ -43,6 +49,7 @@ export function woerterbuchBereit(ms = 15000) {
 function splitParagraphs(d) {
   const out = { ...d };
   for (const [de, en] of Object.entries(d)) {
+    if (de.startsWith('@')) continue; // Kontextschlüssel bleiben ganz
     for (const sep of ['\n\n', '\n']) {
       if (!de.includes(sep)) continue;
       const a = de.split(sep);
@@ -96,25 +103,45 @@ export function setLang(l) {
  */
 const enZahl = (n) => (n.includes(',') ? n.replace(/[.,]/g, (c) => (c === ',' ? '.' : ',')) : /^\d{1,3}(?:\.\d{3})+$/.test(n) ? n.replaceAll('.', ',') : n);
 
-/** Wörterbuch-Treffer (exakt oder mit Zahlen-Platzhaltern), sonst null. */
-export function lookup(s) {
+export { kontextSchluessel } from '../i18n/kontext.js';
+const KONTEXT_KEY = /^@[a-z0-9_]+ /;
+// Szenen des gerade laufenden Nachschlagens (innen nach außen), damit auch Teile zusammengesetzter Texte sie kennen
+let KTX = null;
+const hasKey = (k) => Object.prototype.hasOwnProperty.call(DICT, k);
+
+/** Exakter Treffer oder Treffer mit Zahlen-Platzhaltern für genau diesen Schlüsseltext, sonst null. */
+function direkt(s, nums, pre = '') {
+  if (hasKey(pre + s)) return DICT[pre + s];
+  if (!nums) return null;
+  let i = 0;
+  const hit = DICT[pre + s.replace(NUM, () => `{${i++}}`)];
+  return hit == null ? null : hit.replace(/\{(\d+)\}/g, (m, k) => (nums[Number(k)] != null ? enZahl(nums[Number(k)]) : m));
+}
+
+/**
+ * Wörterbuch-Treffer (exakt oder mit Zahlen-Platzhaltern), sonst null.
+ * kontext: Szene(n), innen nach außen („rivale notebook“ oder Liste); ohne Angabe gilt die des äußeren Aufrufs.
+ */
+export function lookup(s, kontext) {
   if (!s) return null;
-  if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+  if (kontext === undefined) return lookupIn(s);
+  const vorher = KTX;
+  KTX = kontext ? (Array.isArray(kontext) ? kontext : String(kontext).split(/\s+/)).filter(Boolean) : null;
+  if (KTX && !KTX.length) KTX = null;
+  try { return lookupIn(s); } finally { KTX = vorher; }
+}
+function lookupIn(s) {
+  if (!s) return null;
   const nums = s.match(NUM);
-  if (nums) {
-    let i = 0;
-    const key = s.replace(NUM, () => `{${i++}}`);
-    const hit = DICT[key];
-    if (hit != null) return hit.replace(/\{(\d+)\}/g, (m, k) => (nums[Number(k)] != null ? enZahl(nums[Number(k)]) : m));
-  }
-  return composite(s) ?? upperCase(s, nums) ?? bareTitle(s);
+  if (KTX) for (const k of KTX) { const hit = direkt(s, nums, `@${k} `); if (hit != null) return hit; }
+  return direkt(s, nums) ?? composite(s) ?? upperCase(s, nums) ?? bareTitle(s);
 }
 
 // Großgeschriebene Anzeigen (Gegnername im Kampfbanner, CombatScene: enc.name.toUpperCase()) über das Wörterbuch in Großbuchstaben
 const IS_UPPER = /^[^a-zäöüß]*[A-ZÄÖÜ]{2}[^a-zäöüß]*$/;
 function upperCase(s, nums) {
   if (!IS_UPPER.test(s)) return null;
-  if (!UPPER) { UPPER = new Map(); for (const [de, en] of Object.entries(DICT)) { const k = de.toUpperCase(); if (!UPPER.has(k)) UPPER.set(k, en); } }
+  if (!UPPER) { UPPER = new Map(); for (const [de, en] of Object.entries(DICT)) { if (KONTEXT_KEY.test(de)) continue; const k = de.toUpperCase(); if (!UPPER.has(k)) UPPER.set(k, en); } }
   let i = 0;
   const key = nums ? s.replace(NUM, () => `{${i++}}`) : s;
   const hit = UPPER.get(s) ?? UPPER.get(key);
@@ -217,13 +244,14 @@ const part = (x) => (K_COST.test(x) ? x.replace(K_COST, '$1 F') : NO_WORD.test(x
 function composite(s) {
   if (depth > 24) return null;
   if (s.length > 800) return depth ? null : fillTemplate(s); // überlange Texte nur über Schablonen (z. B. Korruption mit vielen Namen)
-  if (memo.has(s)) return memo.get(s);
+  const mk = KTX ? `${KTX.join(' ')}\u0001${s}` : s; // Teile können je Szene anders heißen
+  if (memo.has(mk)) return memo.get(mk);
   if (memo.size > 50000) memo = new Map();
-  memo.set(s, null); // gegen Schleifen
+  memo.set(mk, null); // gegen Schleifen
   depth++;
   let out = null;
   try { out = compose(s); } finally { depth--; }
-  memo.set(s, out);
+  memo.set(mk, out);
   return out;
 }
 /**
@@ -239,7 +267,7 @@ function templates() {
   if (TPL) return TPL;
   TPL = [];
   for (const [de, en] of Object.entries(DICT)) {
-    if (!SLOT_SPLIT.test(de)) continue;
+    if (!SLOT_SPLIT.test(de) || KONTEXT_KEY.test(de)) continue;
     const parts = de.split(SLOT_SPLIT);
     const fixed = parts.filter((p) => !SLOT.test(p));
     // Rein nummerierte Vorlagen bedient lookup direkt, außer feste Ziffern gehören
@@ -355,9 +383,16 @@ const HAS_WORD = /[A-Za-zÄÖÜäöüß]{2,}/;
  * Text für die aktuelle Sprache. Führende/abschließende Leerzeichen bleiben erhalten.
  * Ohne Treffer: automatischer Übersetzer (asynchron, `onLate` wird danach aufgerufen) oder der Originaltext.
  */
-export function tr(s, onLate, kontext) {
+export function tr(s, onLate, kontext, szene) {
   const anzeigen = (t) => post(withNames(t), kontext);
-  return anzeigen(trLang(s, onLate && ((t) => onLate(anzeigen(t)))));
+  return anzeigen(trLang(s, onLate && ((t) => onLate(anzeigen(t))), szene));
+}
+
+/** Szenen eines DOM-Elements: data-tr aller Vorfahren, innen nach außen (null ohne). */
+export function szeneVon(el) {
+  let out = null;
+  for (let e = el?.closest?.('[data-tr]'); e; e = e.parentElement?.closest('[data-tr]')) (out ??= []).push(...e.dataset.tr.split(/\s+/));
+  return out;
 }
 
 // --- Nachbearbeitung nach der Übersetzung (z. B. umbelegte Tasten in Sätzen, core/Keymap.js) ---------
@@ -371,13 +406,13 @@ export function setTextPost(fn) {
   retranslateAll();
 }
 
-function trLang(s, onLate) {
+function trLang(s, onLate, szene) {
   if (lang !== 'en' || typeof s !== 'string') return s;
   if (!HAS_WORD.test(s)) return s.includes('%') ? typoEn(s) : s; // „30 %“ ohne Wort
 
   const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
   const core = m[2];
-  const hit = lookup(core);
+  const hit = lookup(core, szene ?? null);
   if (hit != null) return m[1] + typoEn(hit) + m[3];
   // erst nach dem Laden des Wörterbuchs mitschreiben, sonst landet alles vom Start als „fehlt“ in der Liste
   if (dictLaden && Object.keys(DICT).length && MISSES.size < 20000) MISSES.add(missingPart(core));
@@ -491,7 +526,7 @@ function doText(node) {
     SHOWN.set(node, t);
     if (node.nodeValue !== t) node.nodeValue = t;
   };
-  const out = tr(cur, set, node.parentElement?.closest('[data-pad-text]')?.dataset);
+  const out = tr(cur, set, node.parentElement?.closest('[data-pad-text]')?.dataset, szeneVon(node.parentElement));
   if (out !== cur) set(out);
 }
 
@@ -503,7 +538,7 @@ function doAttrs(el) {
     if (el.getAttribute(`data-en-${a}`) === cur) continue;
     el.setAttribute(key, cur);
     if (plain()) continue;
-    const out = tr(cur, (t) => { if (el.getAttribute(key) === cur) { el.setAttribute(`data-en-${a}`, t); el.setAttribute(a, t); } });
+    const out = tr(cur, (t) => { if (el.getAttribute(key) === cur) { el.setAttribute(`data-en-${a}`, t); el.setAttribute(a, t); } }, undefined, szeneVon(el));
     if (out !== cur) { el.setAttribute(`data-en-${a}`, out); el.setAttribute(a, out); }
   }
 }
@@ -585,7 +620,7 @@ export function patchPhaser(Phaser) {
     const de = Array.isArray(value) ? value.join('\n') : value == null ? '' : String(value);
     this.__de = de;
     phaserTexts.add(this);
-    const out = tr(de, (t) => { if (this.__de === de && this.scene) orig.call(this, t); });
+    const out = tr(de, (t) => { if (this.__de === de && this.scene) orig.call(this, t); }, undefined, this.trKontext ?? null);
     return orig.call(this, out);
   };
 }

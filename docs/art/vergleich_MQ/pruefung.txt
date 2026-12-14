@@ -1,0 +1,12 @@
+Prüfung MQ gegen origin/main
+
+docs/art/mq_kampfblaetter.png  [neu]  5856x1512, 1596 Farben
+public/sprites/battle/enemy_glasmoewe_mq.png  [neu]  384x320, 22 Farben; Figur 37–45 px in 64er-Zelle
+public/sprites/battle/enemy_lichtbrut_mq.png  [neu]  384x320, 22 Farben; Figur 23–33 px in 64er-Zelle
+public/sprites/battle/enemy_linsensplitter_mq.png  [neu]  384x320, 23 Farben; Figur 50–54 px in 64er-Zelle
+public/sprites/battle/enemy_salzgeist_mq.png  [neu]  384x320, 20 Farben; Figur 42–48 px in 64er-Zelle
+public/sprites/battle/enemy_torfleiche_mq.png  [neu]  384x320, 16 Farben; Figur 45–56 px in 64er-Zelle
+public/sprites/battle/enemy_torfwurm_mq.png  [neu]  384x320, 16 Farben; Figur 39–52 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

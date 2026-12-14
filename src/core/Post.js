@@ -4,7 +4,7 @@
 // Höchstens zwei neue Briefe pro Spieltag; der Rest wartet. Lesen, Antworten und Beilage abholen
 // geht überall im Notizbuch (Reiter „Post“), eine Rückreise ist nie nötig.
 // Vereinfachung im Koop: ein gemeinsames Postfach, antworten darf jeder (beide sitzen am selben Rechner).
-import { DAY_SECONDS } from './Clock.js';
+import { TAKT_SECONDS } from './Clock.js';
 
 export const POST_LIMIT = 2;
 const ANKUNFT = { 2: 'k2_arrived', 3: 'k3_arrived', 4: 'k4_arrived', 5: 'k5_arrived', 6: 'k6_arrived' };
@@ -19,7 +19,7 @@ export const postMethods = {
   },
 
   postTag() {
-    return Math.floor((this.playTime ?? 0) / DAY_SECONDS);
+    return Math.floor((this.playTime ?? 0) / TAKT_SECONDS);
   },
 
   postBrief(id) {

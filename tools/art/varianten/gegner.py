@@ -25,8 +25,6 @@ GEGNER = {
     # Codex FX 04.12., eigene Zeichnung: 'enemy_wxk_moorhehler': ('enemy_k3k_walzenhehler', (60, 80, 55), ['moss'], 0),
     # Codex FX 04.12., eigene Zeichnung: 'enemy_wxk_linsendieb': ('enemy_laternendieb', (120, 100, 150), [], 0),
     # Maud Keel (enemy_wx_pfandleiherin) hat ein eigenes Blatt: tools/art/claude_code/maud_kampf.py
-    # Ilse Brandt (Wexmoor, Lichtmeisterin, Seq 5 Laterne): Mauds Blatt im weißen Mantel des Lichtamts (bis Codex ein eigenes liefert)
-    # Codex FX 04.12., eigene Zeichnung: 'enemy_wx_brandt': ('enemy_wx_pfandleiherin', (250, 246, 232), [], 0),
     # Sammler der Linie (Briarholt): Starlings heller Mantel, kühl statt golden
     'enemy_k5s_sammler': ('enemy_starling', (170, 190, 210), [], 0),
 }

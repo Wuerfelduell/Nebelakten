@@ -2560,14 +2560,14 @@
           ]
         },
         {
-          "sprite": "r_bahnhof_lok",
+          "sprite": "wx_lok",
           "tile": [
             6,
             7
           ],
           "offset": [
             0,
-            8
+            16
           ],
           "origin": [
             0.5,
@@ -2576,10 +2576,10 @@
           "alpha": 1,
           "ysort": true,
           "solid": [
-            76,
+            88,
             12,
             0,
-            -4
+            -8
           ],
           "cover": true
         },
@@ -12933,7 +12933,10 @@
               ],
               "requires_items": [
                 "ratssiegel"
-              ]
+              ],
+              "requires_item_counts": {
+                "ratssiegel": 3
+              }
             },
             {
               "text": "Was sind das für Lichter über dem Moor?",
@@ -13313,7 +13316,10 @@
               ],
               "requires_items": [
                 "salzkristall"
-              ]
+              ],
+              "requires_item_counts": {
+                "salzkristall": 3
+              }
             },
             {
               "text": "Brauchst du Hilfe, Kit?",
@@ -14088,7 +14094,10 @@
               "hide_if_flags": [
                 "ez_reetkoenig_freund",
                 "ez_reetkoenig_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "reetfaser": 3
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -14349,7 +14358,10 @@
               "hide_if_flags": [
                 "ez_brennerin_freund",
                 "ez_brennerin_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "fremdlicht_phiole": 2
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -14391,7 +14403,7 @@
           ]
         },
         "dank": {
-          "text": "Mara hält die Phiolen gegen ihre Laterne. Das Licht darin wird warm, golden, und dann fliegt es davon, nach Süden. „Nach Hause.“ Sie wischt sich über die Augen. „Die Lichtlosen sollten dich kennenlernen. Ich bürge für dich.“",
+          "text": "Mara hält die Phiolen gegen ihre Laterne. Das Licht darin wird warm, golden, und dann fliegt es davon, nach Süden. „Nach Hause.“ Sie wischt sich über die Augen. „Die Lichtlosen sollten dich kennenlernen. Wenn wir einander noch etwas besser kennen, bürge ich für dich.“",
           "takes_items": {
             "fremdlicht_phiole": 2
           },
@@ -14628,7 +14640,10 @@
               "hide_if_flags": [
                 "ez_spinnerin_freund",
                 "ez_spinnerin_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "linsenscherbe": 2
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -14889,7 +14904,10 @@
               "hide_if_flags": [
                 "ez_baender_freund",
                 "ez_baender_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "salzkristall": 4
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -15168,7 +15186,10 @@
               "hide_if_flags": [
                 "ez_maskenwirt_freund",
                 "ez_maskenwirt_feind"
-              ]
+              ],
+              "requires_item_counts": {
+                "torfasche": 3
+              }
             },
             {
               "text": "Was bist du, wenn ich fragen darf?",
@@ -15736,7 +15757,7 @@
           ]
         },
         "auftrag": {
-          "text": "„Mein Bruder sitzt im Wachhaus, Kaution fünfundzwanzig Schilling. Ich hab achtzehn. Leih mir den Rest, und du hast einen Freund bei jeder Tür in Wexmoor.“",
+          "text": "„Mein Bruder sitzt im Wachhaus, Kaution fünfundzwanzig Schilling, und ich hab keinen Groschen. Leih sie mir, und du hast einen Freund bei jeder Tür in Wexmoor.“",
           "sets_flags": [
             "ez_schleusendieb_auftrag"
           ],
@@ -16371,7 +16392,7 @@
       "tier": 2,
       "travel": {
         "name": "Das Vergessmoor",
-        "desc": "Gefahr ☠☠. Hier holt sich das Moor, was zu lange stillsteht. Starling ist hierher geflohen.",
+        "desc": "Gefahr Stufe 2. Hier holt sich das Moor, was zu lange stillsteht. Starling ist hierher geflohen.",
         "requires_conclusions": [
           "dk2_jagd"
         ],
@@ -16670,7 +16691,7 @@
       "tier": 4,
       "travel": {
         "name": "Der Leuchtturm",
-        "desc": "Gefahr ☠☠☠☠. Bracks Boot bringt dich zur Insel. Oben brennt das Feuer, unten liegen die Namen.",
+        "desc": "Gefahr Stufe 4. Bracks Boot bringt dich zur Insel. Oben brennt das Feuer, unten liegen die Namen.",
         "requires_flags": [
           "k2v_boot_bereit"
         ],
@@ -17023,7 +17044,7 @@
       "tier": 3,
       "travel": {
         "name": "Das Salzwatt",
-        "desc": "Gefahr ☠☠☠. Bei Ebbe läuft man vom Bojenhafen hinaus aufs Watt. Bei Flut läuft das Watt hinter dir her.",
+        "desc": "Gefahr Stufe 3. Bei Ebbe läuft man vom Bojenhafen hinaus aufs Watt. Bei Flut läuft das Watt hinter dir her.",
         "requires_flags": [
           "k2_known_hafen"
         ],
@@ -17433,7 +17454,7 @@
       "tier": 3,
       "travel": {
         "name": "Die Versunkene Altstadt",
-        "desc": "Gefahr ☠☠☠. Unter Pfahldorf führt eine Leiter hinab in die Stadt, die zuerst versunken ist. Die Häuser stehen noch, manche sind bewohnt.",
+        "desc": "Gefahr Stufe 3. Unter Pfahldorf führt eine Leiter hinab in die Stadt, die zuerst versunken ist. Die Häuser stehen noch, manche sind bewohnt.",
         "requires_flags": [
           "k2_known_pfahl",
           "k2_akt2_done"
@@ -18267,7 +18288,7 @@
         "wanted_reason": "Flucht vor der Streife"
       },
       "flee_text": "Du reißt dich los und rennst, bis die Laternen hinter dir nur noch Punkte sind. Der Pfiff der Streife folgt dir durch die Gassen. Das Lichtamt kennt jetzt dein Gesicht.",
-      "hp": 700,
+      "hp": 800,
       "armor": 3,
       "ramp": 0.02,
       "intro": "Die Grauspäher legen die Laternen nicht ab. Sie brauchen beide Hände nicht. Der vordere zieht den Wachsknüppel, und das Licht in seinen Augen ist dasselbe wie das in der Laterne. Was immer du bist: Diese beiden stecken mehr weg, als du in einer Nacht austeilen kannst.",
