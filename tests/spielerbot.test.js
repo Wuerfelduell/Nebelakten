@@ -1282,3 +1282,22 @@ test('Eine kurz sichtbare Kapitelüberschrift im Ladebild bleibt Beleg, ohne ein
   assert.equal((await liesSpielbild(page, nav, uhr)).s.kapitelText, null);
   assert.match(uhr.pruefe(60, '10:10'), /60 Schritten.*0 Spielsekunden/);
 });
+
+test('Bei zwei sichtbaren Notizen direkt nach unten blättern und den neuen Fokus vor Enter prüfen', async () => {
+  const { waehleKnopf } = await import('../tools/spielerbot/fenster.mjs');
+  const zeilen = ['Eine ruhige Nacht.', 'Das Siegel an der Brücke.', 'Eine Frau namens Vey.', 'Der Sturz.'];
+  for (const abwaerts of [true, false]) {
+    const tasten = [];
+    let zeile = 1;
+    const bild = () => ({ art: 'buch', knoepfe: zeilen.map((aussage, i) => ({ aussage, fakt: true, fokus: i === zeile })) });
+    const page = { evaluate: async () => bild(), waitForTimeout: async () => {}, keyboard: {
+      up: async () => {}, down: async k => {
+        tasten.push(k);
+        if (k === 'ArrowDown' && abwaerts) zeile++;
+        if (k === 'ArrowUp') zeile = (zeile + zeilen.length - 1) % zeilen.length;
+      } } };
+    assert.equal(await waehleKnopf(page, bild().knoepfe[2]), true);
+    assert.equal(zeile, 2);
+    assert.deepEqual(tasten, abwaerts ? ['ArrowDown', 'Enter'] : ['ArrowDown', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Enter']);
+  }
+});

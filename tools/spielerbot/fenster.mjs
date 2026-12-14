@@ -244,7 +244,7 @@ const ziffer = (b) => /^[1-9]$/.test(b?.taste);
 // Im Notizbuch führt ↑ vom ersten Reiter direkt ans untere Ende, ohne im Suchfeld zu landen.
 export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
   if (ziffer(knopf)) { await taste(page, knopf.taste); return true; }
-  let art;
+  let art, abwaertsVersucht = false;
   for (let i = 0; i < 80; i++) {
     const s = await liesFenster(page);
     art ??= s.art;
@@ -253,6 +253,16 @@ export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
     const aktuell = s.knoepfe.find((b) => b.fokus && (knopf.aussage ? b.aussage === knopf.aussage && !b.widerlegt : b.text === knopf.text)
       && (!knopf.kontext || b.kontext === knopf.kontext) && !b.gesperrt);
     if (aktuell) { await taste(page, 'Enter'); return true; }
+    // Zur direkt darunter sichtbaren Aussage genügt ein ↓. Erreicht
+    // der Tastendruck sie nicht, wie sonst mit ↑ weiterblättern.
+    if (knopf.aussage && !abwaertsVersucht && !s.feldFokus) {
+      const fokus = s.knoepfe.findIndex(b => b.fokus && b.fakt && b.aussage);
+      if (fokus >= 0 && s.knoepfe[fokus + 1]?.aussage === knopf.aussage) {
+        abwaertsVersucht = true;
+        await taste(page, 'ArrowDown');
+        continue;
+      }
+    }
     await taste(page, richtung);
   }
   return false;
