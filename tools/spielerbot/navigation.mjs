@@ -529,8 +529,11 @@ export class Navigation {
       // gehen. Ragt der Fuß heraus, wirkt auch ein bekannter Gang blockiert.
       const seitlich = (this.sperren.size || g.wege.has(weg[1]))
         && Math.abs(versatz) + s.halb[quer] > KACHEL / 2;
-      const eng = seitlich || Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1)
-        .some(i => g.belegt.has(i + seite) || g.wege.get(i + seite) === 'blockiert');
+      const eng = seitlich || Math.abs(versatz) > 3.5 && weg.slice(0, weg.indexOf(naechster) + 1).some(i => {
+        const p = g.punkt(i);
+        const luecke = quer === 'y' && g.durchlaesse?.get(kachel(p.x)) === kachel(p.y);
+        return luecke || g.belegt.has(i + seite) || g.wege.get(i + seite) === 'blockiert';
+      });
       if (!eng && g.frei(s.fuss, geradeaus)) punkt = geradeaus;
       else if (!this.sperren.has(weg[0]) && g.frei(s.fuss, ausrichten) && abstand(s.fuss, ausrichten) > 2.5) punkt = ausrichten;
     }

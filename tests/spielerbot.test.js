@@ -1550,3 +1550,16 @@ test('Bei einer leeren Lupe nach dem Überqueren einmal Q probieren und den neu 
   await nav.schritt(ziel, an(185, 120));
   assert.deepEqual(tasten, ['q', 'e']);
 });
+
+test('Vor einer sichtbaren Lücke erst die Mitte ansteuern, wenn der Fuß am unteren Rand hängen bleibt', async () => {
+  const nav = new Navigation({}), orte = [];
+  nav.durchlaesse.set('Atelier', new Map([[15, 9]]));
+  nav.gehe = async (_, p) => { orte.push(p); return true; };
+  const bild = { karte: 'Atelier', marke: { x: 296, y: 57 }, halb: { x: 5, y: 3 },
+    blick: { links: -48, rechts: 432, oben: -23, unten: 247 }, ziele: [] };
+  for (const y of [156.2, 150]) {
+    await nav.schritt('Die Entwicklerwannen untersuchen · hier', { ...bild, fuss: { x: 235, y } });
+  }
+  assert.deepEqual(orte[0], { x: 235, y: 152 });
+  assert.ok(orte[1].x > 248 && orte[1].y === 150);
+});
