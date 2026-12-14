@@ -10,6 +10,7 @@ import Phaser from 'phaser';
 import { formStageKeys } from '../core/Pathways.js';
 import { createCharacterSheet } from './textures.js';
 import { KampfFx } from './KampfFx.js';
+import { fussOrigin } from './Fusslinie.js';
 import { GESTALT_ANKER } from '../data/gestaltAnker.js';
 import { EIGENE_BLAETTER } from '../data/skriptSheets.js';
 import { speechBubble } from './WexmoorLife.js';
@@ -71,6 +72,10 @@ export class CombatSceneBuehne {
 
   /** Fußpunkt laut Manifest (Kampf-Sheets aus Paket B haben unten 3 px Luft). */
   sheetOriginY(sheet) {
+    return fussOrigin(this, sheet, this.manifestOriginY(sheet)); // Seb 14.12.: auf die echten Füße stellen statt auf leere Zeilen
+  }
+
+  manifestOriginY(sheet) {
     const a = this.cache.json.get('manifestKampf')?.assets?.find((x) => x.id === sheet);
     if (a?.origin) return a.origin[1];
     // Paket F: Fußlinie als Pixelzeile
