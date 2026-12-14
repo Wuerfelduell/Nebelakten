@@ -1,0 +1,12 @@
+Prüfung MJ gegen origin/main
+
+docs/art/mj_kampfblaetter.png  [neu]  6112x1496, 46 Farben
+public/sprites/battle/enemy_fadenspinne_mj.png  [neu]  384x320, 29 Farben; Figur 43–51 px in 64er-Zelle
+public/sprites/battle/enemy_glockenhund_mj.png  [neu]  384x320, 26 Farben; Figur 40–46 px in 64er-Zelle
+public/sprites/battle/enemy_nebelaal_mj.png  [neu]  384x320, 23 Farben; Figur 37–48 px in 64er-Zelle
+public/sprites/battle/enemy_papierkraehe_mj.png  [neu]  384x320, 19 Farben; Figur 35–47 px in 64er-Zelle
+public/sprites/battle/enemy_russgeist_mj.png  [neu]  384x320, 15 Farben; Figur 41–51 px in 64er-Zelle
+public/sprites/battle/enemy_wachsmann_mj.png  [neu]  384x320, 24 Farben; Figur 53–59 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
