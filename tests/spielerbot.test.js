@@ -1336,3 +1336,14 @@ test('Ein Hinweis auf die Zahnräder neben dem bekannten Gegner lenkt nach Ohnma
   assert.equal(await gehen(), 'E – Felix Dunmore stellen');
   assert.deepEqual(tasten, ['e', 'e']);
 });
+
+test('Auch die Ohnmachtstafel nimmt E erst nach der Einblendung an', async () => {
+  let zeit = 0;
+  const tasten = [], page = { keyboard: { down: async k => tasten.push({ k, zeit }), up: async () => {} },
+    waitForTimeout: async ms => { zeit += ms; } };
+  await neuerFensterSpieler().schritt(page, { art: 'text', titel: 'Ohnmacht: Constable Rook', ziel: 'Miriam Vey · hier',
+    notizen: [], knoepfe: [{ text: 'Weiter E', taste: 'E', fokus: true }] });
+  assert.equal(tasten.length, 1);
+  assert.equal(tasten[0].k, 'e');
+  assert.ok(tasten[0].zeit >= 300);
+});

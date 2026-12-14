@@ -703,9 +703,9 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return await stadtkarte.schritt(page, s, ziel, ansage?.tuer.karte) ?? druecke('Escape', 'Stadtkarte schließen');
       }
       if (s.art === 'text') {
-        // Die Siegtafel ist schon lesbar, während sie den ersten
+        // Die Kampftafel ist schon lesbar, während sie den ersten
         // Tastendruck noch verwirft. Erst nach der Einblendung bestätigen.
-        if (/^Sieg:/i.test(s.titel)) await page.waitForTimeout(340);
+        if (/^(Sieg|Ohnmacht):/i.test(s.titel)) await page.waitForTimeout(340);
         const weiter = await druecke('e', `Weiter: ${s.titel || s.text.slice(0, 65)}`);
         if (s.ort && /^Unterwegs:/i.test(s.titel)) await warteAufOrtswechsel(page, s.ort);
         return weiter;
