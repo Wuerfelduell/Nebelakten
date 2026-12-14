@@ -650,5 +650,6 @@
  "{0}/{1} K": "{0}/{1} F",
  "Noch keinem Gegner begegnet.": "No enemies encountered yet.",
  "Gegner aus allen Spielständen": "Enemies from all save slots",
- "(Geistsicht, Q)": "(Spirit Sight, Q)"
+ "(Geistsicht, Q)": "(Spirit Sight, Q)",
+ "Hier verbirgt sich etwas. Schalte die Geistsicht ein.": "Something is hidden here. Turn on your Spirit Sight."
 }

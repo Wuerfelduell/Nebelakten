@@ -750,7 +750,8 @@ button.small.drop.armed { border-color: var(--bad); color: #ffb09a; }
 /* Seb 2026-11-30: kein dunkler Kasten mehr hinter den Spielerfeldern; lesbar bleibt der Text über eine kräftige Kontur. Ziel-Zeile bleibt einzeilig */
 .hud-left, .hud-p2 { text-shadow: 0 0.125em 0 #000, 0.08em 0 0 #000, -0.08em 0 0 #000, 0 -0.08em 0 #000, 0 0 0.4em rgba(0, 0, 0, 0.85); }
 .hud-left .hudbar, .hud-p2 .hudbar { filter: drop-shadow(0 0.1em 0 rgba(0, 0, 0, 0.7)); }
-.goal .gmain { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Spielerbot NB 14.12.: lange Ziele brachen mitten im Wort ab; jetzt bis zu zwei Zeilen, umgebrochen wird zwischen Wörtern */
+.goal .gmain { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: normal; line-height: 1.25; }
 .hud .hudbar.hp.low { animation: pulse 1s ease-in-out infinite; }
 .hud .hudbar.nerves.low { filter: saturate(0.4) brightness(0.8); }
 .panel.pause { max-width: 40em; }

@@ -165,10 +165,11 @@ export function lockedDistrict(state, district) {
  * gerade unerfüllten Bedingungen (Startvarianten, Optionen, Folgevarianten) und gibt diese unerfüllten zurück.
  * So lässt sich erklären, warum Marlowe einen Fall noch nicht abschließt: z. B. `requires_certain` auf dem Weg zum Ende.
  */
-export function dialogueGate(state, dialogueId, nodeId) {
+export function dialogueGate(state, dialogueId, nodeId, { skipClosed = false } = {}) {
   const tree = state.content.dialogues[dialogueId];
   if (!tree?.nodes?.[nodeId]) return [];
-  const cost = (cond) => (state.meets(cond) ? 0 : 1);
+  // skipClosed: Wege über endgültig verborgene Optionen zählen nicht; ist der Knoten so nicht erreichbar, gibt es null
+  const cost = (cond) => (skipClosed && closedForGood(state, cond) ? Infinity : state.meets(cond) ? 0 : 1);
   const best = {}; // node → { cost, unmet }
   const queue = [];
   const push = (node, c, unmet) => {
@@ -177,19 +178,62 @@ export function dialogueGate(state, dialogueId, nodeId) {
     queue.push(node);
   };
   const starts = Array.isArray(tree.start) ? tree.start : [{ node: tree.start }];
-  for (const v of starts) push(v.node, cost(v), cost(v) ? [v] : []);
+  for (const v of starts) if (cost(v) !== Infinity) push(v.node, cost(v), cost(v) ? [v] : []);
   while (queue.length) {
     queue.sort((a, b) => best[a].cost - best[b].cost);
     const cur = queue.shift();
     const { cost: c0, unmet } = best[cur];
     for (const ch of tree.nodes[cur].choices ?? []) {
       const c1 = c0 + cost(ch);
+      if (c1 === Infinity) continue;
       const u1 = cost(ch) ? [...unmet, ch] : unmet;
       if (typeof ch.next === 'string') push(ch.next, c1, u1);
-      else if (Array.isArray(ch.next)) for (const v of ch.next) push(v.node, c1 + cost(v), cost(v) ? [...u1, v] : u1);
+      else if (Array.isArray(ch.next)) for (const v of ch.next) if (cost(v) !== Infinity) push(v.node, c1 + cost(v), cost(v) ? [...u1, v] : u1);
     }
   }
+  if (skipClosed && !best[nodeId]) return null;
   return best[nodeId]?.unmet ?? [];
+}
+
+/**
+ * Ist eine Option für immer verborgen? Flags, Spuren, Schlussfolgerungen und begonnene Aufträge gehen nicht mehr weg,
+ * ein abgeschlossener Auftrag wird nicht wieder aktiv. (Gegenstände können verbraucht werden, die zählen nicht.)
+ */
+const clearableCache = new WeakMap();
+/** Flags, die irgendwo wieder gelöscht werden (`clears_flags`): die verbergen nicht endgültig. */
+function clearableFlags(content) {
+  if (clearableCache.has(content)) return clearableCache.get(content);
+  const out = new Set();
+  const seen = new Set();
+  const walk = (o) => {
+    if (!o || typeof o !== 'object' || seen.has(o)) return;
+    seen.add(o);
+    if (Array.isArray(o.clears_flags)) o.clears_flags.forEach((f) => out.add(f));
+    for (const v of Object.values(o)) walk(v);
+  };
+  walk(content.dialogues); walk(content.maps); walk(content.encounters); walk(content.endings);
+  clearableCache.set(content, out);
+  return out;
+}
+
+function closedForGood(state, cond) {
+  if (!cond || typeof cond !== 'object') return false;
+  const any = (list, has) => (list ?? []).some(has);
+  const clearable = clearableFlags(state.content);
+  return any(cond.hide_if_flags, (f) => state.flags.has(f) && !clearable.has(f))
+    || any(cond.hide_if_clues, (x) => state.hasClue(x))
+    || any(cond.hide_if_conclusions, (x) => state.hasConclusion(x))
+    || any(cond.hide_if_quests, (q) => state.quests[q] !== undefined)
+    || any(cond.requires_quests_active, (q) => state.quests[q] === 'done');
+}
+
+/**
+ * Kann diese Quelle nie mehr etwas hergeben, weil ihr Gesprächsknoten nur über endgültig verborgene Optionen erreichbar ist?
+ * Spielerbot NB 14.12.: Nach dem Bericht bei Marlowe zeigte der Pfeil in Fall 4 und 5 weiter auf sie (Ende „zu früh verhaften“),
+ * obwohl diese Frage mit `hide_if_flags: case_0X_showdown` verschwunden war und der Weg zum Uhrturm/zur Gießerei führte.
+ */
+function sourceClosed(state, src) {
+  return !!(src?.dialogue && src.node && dialogueGate(state, src.dialogue, src.node, { skipClosed: true }) === null);
 }
 
 /**
@@ -321,17 +365,33 @@ export function questTarget(state, questId) {
   const idx = guideIndex(c);
   const n = needs(state, step.done);
   const fallback = () => (step.target ? finish(namedTarget(c, step.target)) : null);
-  const srcs = [
+  const allSrcs = [
     ...n.clues.flatMap((id) => idx.clue[id] ?? []),
     ...n.flags.flatMap((id) => idx.flag[id] ?? []),
     ...n.items.flatMap((id) => idx.item[id] ?? []),
   ];
+  // Endgültig verschlossene Gesprächswege fallen weg, solange es noch andere Quellen gibt
+  const openSrcs = allSrcs.filter((s) => !sourceClosed(state, s));
+  const srcs = openSrcs.length ? openSrcs : allSrcs;
   const visible = (s) => state.meets(s.def.visible_if);
   // Ein Ende mit schlechtem Ausgang (negatives Ansehen) ist kein Ziel; das beste Ende steht vorn
   const honorOf = (s) => (s.node ? c.endings?.[c.dialogues[s.dialogue]?.nodes?.[s.node]?.ending]?.honor : undefined);
   const rank = (s) => (visible(s) ? 0 : 2) + (s.map === state.map ? 0 : 1) + ((honorOf(s) ?? 0) < 0 ? 10 : 0) - Math.min(9, Math.max(0, honorOf(s) ?? 0)) / 10;
   const sorted = [...srcs].sort((a, b) => rank(a) - rank(b));
   const best = sorted[0];
+  // Erscheint die beste Quelle erst nach etwas anderem (Phiolen im Uhrturm erst nach dem Kampf gegen Felix), zeigt der
+  // Wegweiser auf das, was sie sichtbar macht, sofern das gerade sichtbar ist (Spielerbot NB 14.12.)
+  // Auch über mehrere Stufen: Glocke erst nach Miriam, Miriam erst nach dem bronzenen Engel.
+  const unlocker = (src, depth = 0) => {
+    if (depth > 3 || !src?.def || visible(src)) return null;
+    const missing = (src.def.visible_if?.requires_flags ?? []).filter((f) => !state.flags.has(f));
+    const pres = missing.flatMap((f) => idx.flag[f] ?? []).filter((x) => x.def && x !== src && !sourceClosed(state, x)).sort((a, b) => rank(a) - rank(b));
+    for (const x of pres) if (visible(x)) return x;
+    for (const x of pres) { const y = unlocker(x, depth + 1); if (y) return y; }
+    return null;
+  };
+  const pre = best && unlocker(best);
+  if (pre) return finish(pre);
   if (best) {
     // Blockiert die Figur, weil Wissen fehlt (z. B. „zweite Quelle“)? Dann zeigt der Wegweiser auf die fehlende Quelle.
     const blockers = sourceBlockers(state, best);
@@ -406,7 +466,9 @@ export function advice(state, speaker = null) {
   };
   // Eindeutig (Seb 2026-11-13): wohin und mit wem reden, oder wohin und wonach suchen
   const goTo = (t) => {
-    const e = t.exact ?? { name: t.name, npc: !!c.npcs[t.id], hidden: !!t.hidden };
+    // Spielerbot NB 14.12.: feste Ziele trugen kein `hidden`, Marlowe verschwieg dann die Geistsicht (Ballsaal-Kronleuchter)
+    const hiddenDef = !!t.id && (c.maps[t.map]?.interactables ?? []).some((d) => d.id === t.id && d.hidden);
+    const e = t.exact ?? { name: t.name, npc: !!c.npcs[t.id], hidden: !!t.hidden || hiddenDef };
     const where = t.map === state.map ? null : `zum Ort „${t.mapName}“${t.district && t.map !== t.district ? ` (${c.maps[t.district]?.name ?? t.district})` : ''}`;
     const lock = t.locked ? ` ${t.locked.name} ist noch gesperrt: ${t.locked.how}` : '';
     const go = where ? `Geh ${where} und ` : '';
