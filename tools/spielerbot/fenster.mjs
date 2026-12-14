@@ -89,9 +89,10 @@ export async function liesFenster(page) {
         rufmuster: b.matches('[data-pattern]'), richtung: b.matches('[data-dir]'), bedeutung: suche(zeile, '.desc'),
       };
     });
+    const schluesse = liste(panel, '.concl li:not(.empty)').filter((el) => lesbar(el, true)).map(text);
     const notizen = [...toasts.filter((t) => /^(Neuer Hinweis|Bestätigt|Widerlegt|Schlussfolgerung|Querverbindung):/i.test(t)),
       ...knoepfe.filter((b) => b.fakt && b.aussage).map((b) => b.text),
-      ...liste(panel, '.concl li:not(.empty)').filter((el) => lesbar(el, true)).map(text)];
+      ...schluesse];
     if (suche(panel, '.factline') && /im Notizbuch vermerkt/i.test(suche(panel, '.footer'))) {
       notizen.push(`Neuer Hinweis: ${suche(panel, 'h3')}`);
     }
@@ -105,7 +106,7 @@ export async function liesFenster(page) {
       }), seq: Number(suche(zeile, '.muted').match(/Seq\.\s*(\d+)/)?.[1]) || null }];
     });
     return {
-      art, ziel, toasts, notizen, fallBeleg, fall1Beleg, sprecher, name, knoepfe, uhr: hud('.hud .uhr'),
+      art, ziel, toasts, notizen, letzterSchluss: schluesse.at(-1), fallBeleg, fall1Beleg, sprecher, name, knoepfe, uhr: hud('.hud .uhr'),
       prompt: hud('.prompt:not(.prompt2)'),
       ort: hud('.hud .place'), titel: kopf, kapitelText, kapitel3Beleg, rezepte,
       pfad: suche(panel, '.pathhead'), hilfe: suche(panel, '.nb-body .lead'), text: lesetext, rueckmeldung: suche(panel, '.feedback'),
@@ -199,17 +200,21 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   let kartenSchritte = 0;
   let aktiverAuftrag = '', akte = '', vorherigeToasts = new Set();
   let fallBeendet = false, leeresHudGeprueft = false, spurLesen = false, spurZiel = '', spurSeiten = 0;
+  let auftraggeber = '';
   let inventarPruefen = false, aufstieg = null, kesselRezept = '', kesselOrt = '', sequenz = null, gebraut = false;
   let leseKontext = '', umfang = null, umgeblaettert = false;
+  let letzterHinweis = '', letzterSchluss = '';
   let dialogfolge = [], erneut = [], dialogWarOffen = false;
   let rueckfrage = null;
   let letztesZiel = '', buchErschoepft = '';
   async function liesAkte(page, start, kontext) {
     if (kontext !== leseKontext || (start.anzahlFakten != null && umfang !== start.anzahlFakten)) {
       bekannteFakten.clear(); umfang = start.anzahlFakten; umgeblaettert = false; leseKontext = kontext;
+      letzterSchluss = '';
     }
     let sicht = start, ersterFokus = '';
     for (let i = 0; i < 100; i++) {
+      if (sicht.letzterSchluss) letzterSchluss = sicht.letzterSchluss;
       for (const b of sicht.knoepfe.filter(b => b.fakt && b.aussage)) {
         bekannteFakten.set(b.aussage, b);
         nachgelesen.add(b.text);
@@ -255,17 +260,21 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.fallBeleg) { fallBeendet = true; leeresHudGeprueft = false; }
       if (s.ziel) { letztesZiel = s.ziel; leeresHudGeprueft = false; spurZiel = ''; }
       else if (s.art === 'welt' && s.ort) letztesZiel = '';
-      const ziel = s.ziel || letztesZiel;
+      const ziel = s.ziel || letztesZiel || spurZiel;
       for (const notiz of s.notizen) {
         if (!geleseneNotizen.has(notiz)) {
           buchErschoepft = ''; erschoepfteAkten.clear(); automatischVerknuepft.clear();
           if (/^(Neuer Hinweis|Bestätigt|Widerlegt):/i.test(notiz)) leseKontext = '';
+          if (/^Neuer Hinweis:/i.test(notiz)) letzterHinweis = [notiz, s.titel, s.text].filter(Boolean).join(' ');
         }
         geleseneNotizen.add(notiz);
       }
       if (kampagne && (s.art === 'welt' || s.toasts?.length)) {
         for (const t of s.toasts ?? []) {
           if (t.startsWith('Neuer Auftrag:')) aktiverAuftrag = t.slice('Neuer Auftrag:'.length).trim();
+          if (!vorherigeToasts.has(t) && /^Neuer Auftrag: Fall\s/i.test(t) && s.art === 'dialog' && s.name && s.ort) {
+            auftraggeber = s.name + ' · ' + s.ort;
+          }
           if (!vorherigeToasts.has(t) && /^(Erhalten:|Bereit für den nächsten Trank)/i.test(t)) inventarPruefen = true;
         }
         vorherigeToasts = new Set(s.toasts);
@@ -396,6 +405,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           spurZiel ||= (offen.find((b) => b.hauptauftrag && b.verfolgt)?.auftragsziel || s.neueSpur || '').replace(/^➤\s*/, '');
           if (!spurZiel && spurSeiten++ < 2) return druecke('PageDown', 'Auftragsbuch nach einer neuen Spur durchsehen');
           spurLesen = false;
+          if (!spurZiel && auftraggeber) {
+            spurZiel = auftraggeber;
+            return druecke('j', 'Kein neuer Hauptfall. Nachfragen bei ' + auftraggeber);
+          }
           return druecke('j', spurZiel ? `Spur aus dem Auftragsbuch: ${spurZiel}` : 'Auftragsbuch ohne neue Ortsangabe schließen');
         }
         if (kampagne && aufstieg === 'inventar') {
@@ -464,9 +477,14 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const thema = ziel + ' ' + aktiverAuftrag;
         // Zwei unbenutzte Aussagen bevorzugen. Mehrere gemeinsame
         // Begriffe können trotzdem auf einen früheren Beleg verweisen.
-        const bewertePaar = paar => paarWert(...paar, thema) + (paar.every(b => !verknuepft.has(b.aussage)) ? 4 : 0);
-        versuche.sort((a, b) => bewertePaar(b) - bewertePaar(a));
-        const paar = versuche[0];
+        // Erwähnt eine Aussage den letzten Schluss und die andere die
+        // gerade gehörte Auskunft? Längere Hauptwörter sind gute Anker.
+        const nennt = (b, text) => (b.aussage.match(/\p{Lu}\p{L}{4,}/gu) ?? []).some(w => text.includes(w));
+        const verbindet = (a, b) => nennt(a, letzterSchluss) && nennt(b, letzterHinweis);
+        const bewertePaar = ([a, b]) => paarWert(a, b, thema)
+          + (!verknuepft.has(a.aussage) && !verknuepft.has(b.aussage) ? 4 : 0)
+          + (verbindet(a, b) || verbindet(b, a) ? 6 : 0);
+        const paar = versuche.map(p => ({ p, wert: bewertePaar(p) })).sort((a, b) => b.wert - a.wert)[0]?.p;
         if (paar) {
           for (const b of paar) {
             const ok = await waehleKnopf(page, b);
@@ -498,11 +516,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       if (s.art === 'karte') {
         const modi = offen.filter((b) => b.modus);
         const orte = offen.filter((b) => b.reiseziel && b.taste).map((b) => {
-          if (!/^Kartenmarke\b/.test(b.text)) kartennamen.set(b.taste, b.text);
+          if (!/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) kartennamen.set(b.taste, b.text);
           return { ...b, text: kartennamen.get(b.taste) ?? b.text };
         });
         const bekanntesZiel = orte.find((b) => /^ziel$/i.test(b.zielmarke))
-          ?? orte.filter((b) => treffer(b.text, ziel)).sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
+          ?? orte.filter((b) => kartennamen.has(b.taste) && treffer(b.text, ziel))
+            .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
         if (!modi.length && !bekanntesZiel && orte.some(b => !kartennamen.has(b.taste)) && kartenSchritte++ < 2 * orte.length + 4) {
           return druecke('ArrowDown', 'Nächste Kartenmarke anwählen und Ortsnamen lesen');
         }

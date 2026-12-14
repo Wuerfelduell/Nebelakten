@@ -333,7 +333,7 @@ test('Kit wird nach den Ereignissen gefragt, ohne immer wieder Geschenke zu öff
   assert.deepEqual(tasten, ['2', '3']);
 });
 
-async function paareNachHinweis(anfang, neu, erfolg = true) {
+async function paareNachHinweis(anfang, neu, erfolg = true, hinweis = '', schluss = '') {
   const ui = neuerFensterSpieler(1);
   let zeilen = anfang;
   const ziel = 'Im Notizbuch zwei Informationen verknüpfen (J)';
@@ -341,6 +341,7 @@ async function paareNachHinweis(anfang, neu, erfolg = true) {
   const verknuepft = [], markiert = new Set();
   const bild = () => ({
     art, ziel: art === 'welt' ? ziel : '', ort: 'Gasse', toasts: [], anzahlFakten: zeilen.length,
+    letzterSchluss: zeilen === anfang ? '' : schluss,
     notizen: art === 'welt' && erfolg && verknuepft.length ? ['Schlussfolgerung: Neue Spur'] : [],
     knoepfe: art === 'welt' ? [] : [{ text: (zeilen === anfang ? '6' : '7') + ' Fall 1', reiter: true, aktiv: true },
       ...zeilen.map((aussage, i) => ({ text: aussage, fakt: true, aussage, aktiv: markiert.has(i), fokus: i === fokus }))],
@@ -355,6 +356,8 @@ async function paareNachHinweis(anfang, neu, erfolg = true) {
   await ui.schritt(page, bild());
   await ui.schritt(page, bild());
   zeilen = [...anfang, ...neu];
+  if (hinweis) await ui.schritt(page, { art: 'text', titel: 'Auskunft', text: hinweis, ziel,
+    notizen: ['Neuer Hinweis: Auskunft'], knoepfe: [] });
   await ui.schritt(page, bild());
   return verknuepft;
 }
@@ -629,5 +632,61 @@ test('Auf dem Weg zu Hester bei einer langen Wand den bekannten Durchgang wieder
     }
     await nav.schritt('Hester Marsh · hier', welt);
   }
+  assert.deepEqual(tasten, ['e']);
+});
+
+test('Eine neue Auskunft mit dem im letzten Schluss genannten Ort abgleichen', async () => {
+  const paare = await paareNachHinweis(
+    ['Rook sang als Junge in Miriam Veys Chor.', 'Der Chor versammelt sich im Lagerhaus am Kanalhafen.'],
+    ['Rook war in den Nächten nicht auf seinem Posten.', 'Vey braucht die alte Glocke für ihr Ritual.'],
+    true, 'Fehlt nur die Glocke. Schau in den Glockenstuhl.', 'Der Chor sammelt sich im Lagerhaus am Kanalhafen.');
+  assert.deepEqual(paare, [[0, 1], [1, 3]]);
+});
+
+test('Im Lagerhaus bei einem Ziel „hier“ zuerst der Person nähern, statt zum Kai zurückzugehen', async () => {
+  const tasten = [], prompt = 'Hinaus zum Kai';
+  const nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} }, evaluate: async () => ({
+    karte: 'Lagerhaus', geistsicht: tasten.at(-1) === 'q' && tasten.length === 1, prompt,
+    blick: { links: -64, rechts: 416, oben: -39, unten: 231 }, fuss: { x: 168, y: 154 }, halb: { x: 5, y: 3 },
+    ziele: [{ name: 'Person', art: 'npc', x: 168, y: 121 }],
+  }) });
+  nav.gehe = async (_s, p) => { tasten.push(p.y < 154 ? 'hoch' : 'weg'); return true; };
+  for (let i = 0; i < 3 && !tasten.some(t => t !== 'q'); i++) await nav.schritt('Miriam Vey · hier');
+  assert.equal(tasten.at(-1), 'hoch');
+});
+
+test('Nach dem Fall ohne neue Spur bei der früheren Auftraggeberin nachfragen', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const feld = { notizen: [], ziel: '', toasts: [], knoepfe: [], ort: 'Lagerhaus' };
+  await ui.schritt(page, { ...feld, art: 'dialog', name: 'Frau Kurz', sprecher: 'Frau Kurz', ort: 'Amt in London',
+    toasts: ['Neuer Auftrag: Fall 3'], knoepfe: [{ wahl: true, taste: '1', text: 'Verstanden.' }] });
+  await ui.schritt(page, { ...feld, art: 'text', titel: 'Geschafft', fallBeleg: 'Fall 3 abgeschlossen' });
+  await ui.schritt(page, { ...feld, art: 'welt' });
+  for (let i = 0; i < 3; i++) await ui.schritt(page, { ...feld, art: 'buch' });
+  assert.equal(ui.nebenziel(), 'Frau Kurz · Amt in London');
+  const marke = text => ({ text, taste: '2', reiseziel: true });
+  await ui.schritt(page, { ...feld, art: 'karte', knoepfe: [marke('Stadtkarte von London')] });
+  await ui.schritt(page, { ...feld, art: 'karte', knoepfe: [marke('Amt in London')] });
+  assert.deepEqual(tasten.slice(-2), ['ArrowDown', '2']);
+  await ui.schritt(page, { ...feld, art: 'welt', ziel: 'Neue Zeugin · hier' });
+  assert.equal(ui.nebenziel(), null);
+});
+
+test('Ohne Zielpfeil zum gesehenen Eingang zurückkehren und erst beim E-Hinweis hinausgehen', async () => {
+  const tasten = [], nav = new Navigation({ keyboard: { down: async k => tasten.push(k), up: async () => {} } });
+  const welt = { karte: 'Lagerhaus', geistsicht: false, blick: { links: -64, rechts: 416, oben: -39, unten: 231 },
+    fuss: { x: 168, y: 154 }, halb: { x: 5, y: 3 }, marke: { x: 232, y: 43 }, ziele: [] };
+  nav.gehe = async () => true;
+  await nav.schritt('Miriam Vey · hier', welt);
+  welt.fuss = { x: 211, y: 72 };
+  welt.marke = null;
+  const zurueck = () => nav.schritt('Marlowe · Revier', welt, { wegweiser: false });
+  assert.match(await zurueck(), /Rückweg zum Eingang/);
+  assert.deepEqual(tasten, []);
+  welt.fuss = { x: 168, y: 154 };
+  welt.prompt = 'Hinaus zum Kai';
+  welt.ziele = [{ ...welt.fuss, name: welt.prompt, art: 'door', prompt: welt.prompt }];
+  assert.equal(await zurueck(), 'E – Hinaus zum Kai');
   assert.deepEqual(tasten, ['e']);
 });

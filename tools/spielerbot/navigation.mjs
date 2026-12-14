@@ -154,7 +154,7 @@ function treffer(text, name) {
 
 const durchgang = z => ['door', 'travel', 'nebel', 'ort3_exit'].includes(z.art)
   || /stadtkarte|verlassen|betreten|weiterreisen|durchgang|zurück (?:nach|in|zu|auf)|(?:hinab|hinauf|herab|ab|auf)steigen|(?:hinein|hinaus|weiter)gehen/iu.test(z.prompt)
-  || /^in (?:den|die|das) .+flügel$/iu.test(z.prompt);
+  || /^(?:(?:hinaus|hinein|hinab|hinauf) (?:in|zum|zur|nach|auf|an)\b|in (?:den|die|das) .+flügel$)/iu.test(z.prompt);
 
 function zielpunkte(s, fernziel) {
   const ziele = s.ziele.map(z => ({ ...z }));
@@ -220,6 +220,7 @@ export class Navigation {
     this.gesehen = new Map();
     this.erkannt = new Map();
     this.wege = new Map();
+    this.eingaenge = new Map();
   }
 
   async sicht() {
@@ -300,10 +301,15 @@ export class Navigation {
       for (let i = Math.min(a, b); i <= Math.max(a, b); i += diff) g.wege.set(i, 'frei');
     }
     if (!this.gesehen.has(s.karte)) this.gesehen.set(s.karte, new Set());
+    // Nach der letzten Tafel kann der Wegweiser ganz verschwinden.
+    // Merken, wo man angekommen ist und wo die Stadtkarte zu öffnen war.
+    const reise = s.ziele.find(z => z.prompt && z.art === 'travel');
+    if (reise || !this.eingaenge.has(s.karte)) this.eingaenge.set(s.karte, { ...(reise || s.fuss) });
     const teile = wegweiser.split('·');
-    const fernziel = optionen.wegweiser !== false && teile.length > 1 && !/\bhier\b/i.test(teile.slice(1).join(' '));
     const ortsangaben = (teile[1] ?? '').split(',').map(o => normalisiere(o.trim()));
     const aktuellerOrt = normalisiere(s.karte.split(/\s*·\s*Gefahr/i)[0].trim());
+    const hier = /\bhier\b/i.test(teile.slice(1).join(' ')) || ortsangaben[0] === aktuellerOrt;
+    const fernziel = teile.length > 1 && !hier && !optionen.gemerkt;
     // „Krypta …, Ruine …“ bezeichnet Eingang und übergeordneten Bezirk.
     // Stehen wir in diesem Bezirk, zuerst auf dieser Karte nach der Tür suchen.
     const imZielbezirk = fernziel && ortsangaben.slice(1).includes(aktuellerOrt);
@@ -326,6 +332,15 @@ export class Navigation {
       return z;
     });
     const ziele = zielpunkte({ ...s, ziele: bekannt, marke: optionen.wegweiser === false ? null : s.marke }, fernziel);
+    const eingang = this.eingaenge.get(s.karte);
+    const rueckweg = fernziel && !imZielbezirk && !s.marke && !reise;
+    if (rueckweg) {
+      // Reicht die Kamera nicht bis zum Eingang, in seine Richtung gehen.
+      // Am Bildrand bis zum eingeblendeten E-Hinweis weiterlaufen.
+      const rand = (wert, von, bis) => wert - von < 32 ? von + 8 : bis - wert < 32 ? bis - 8 : wert;
+      ziele.push({ name: 'Rückweg zum Eingang', art: 'rueckweg',
+        x: rand(eingang.x, s.blick.links, s.blick.rechts), y: rand(eingang.y, s.blick.oben, s.blick.unten) });
+    }
     if (optionen.gemerkt && !ziele.some(z => treffer(wegweiser, [z.name, z.beschriftung, z.prompt].join(' ')))) {
       ziele.push({ ...optionen.gemerkt, art: 'erinnerung' });
     }
@@ -342,6 +357,8 @@ export class Navigation {
       const treff = treffer(teile[0], name) * 90 + treffer(teile.slice(1).join(' '), name) * 24;
       if (wiederholung?.karte === s.karte && wiederholung.kennung === kennung(z)) return 2000;
       if (nachfragen(z)) return 120;
+      if (rueckweg && z.prompt && durchgang(z) && abstand(z, eingang) < 32) return 1150;
+      if (z.art === 'rueckweg') return 900;
       // Am Kartenrand überdeckt der Richtungspfeil oft das Reisesymbol.
       // Der eingeblendete E-Hinweis bestätigt, dass der Ausgang schon erreichbar ist.
       const stadtkarte = /stadtkarte/i.test(z.prompt) || z.art === 'travel';
@@ -354,6 +371,7 @@ export class Navigation {
       // macht sein Verschwinden aus dem Bild denselben Besuch nicht neu.
       const oft = Math.max(besucht(z), z.markiert && markenziel ? besucht(markenziel) : 0);
       if (oft) return -500 * oft;
+      if (hier && durchgang(z) && !z.markiert && !treff) return -400;
       const ausgang = imZielbezirk && stadtkarte ? -400 : imZielbezirk && z.art === 'door' ? 100 : ['door', 'travel'].includes(z.art) ? 5 : 0;
       return treff + (z.markiert ? 250 : z.geisterspur ? 180 : 0) + ausgang
         - (z.art === 'erkunden' ? 1 : 0);
@@ -394,7 +412,7 @@ export class Navigation {
       return this.melde(`E – ${s.prompt}`);
     }
     const richtung = ['richtung', 'erkunden'].includes(ziel.art);
-    const radius = ziel.art === 'erkunden' ? 1 : ziel.art === 'marke' && fokus && !passenderFokus ? 8 : richtung ? 16 : 17;
+    const radius = ziel.art === 'erkunden' ? 1 : ziel.art === 'rueckweg' || ziel.art === 'marke' && fokus && !passenderFokus ? 8 : richtung ? 16 : 17;
     const weg = wegfinden(g, s.fuss, ziel, radius, this.sperren)
       ?? wegfinden(g, s.fuss, ziel, ziel.art === 'richtung' ? 64 : 21.9, this.sperren);
     if (!weg) return this.hindernis(s, ziel, null, g, 'Kein freier Kachelweg');
