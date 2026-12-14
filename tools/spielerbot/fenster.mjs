@@ -44,10 +44,14 @@ export async function liesFenster(page) {
     // Bei „…“ enthält innerText noch den Rest des Ortsnamens. Nur bis
     // zum letzten sichtbaren Zeichen vor den Auslassungspunkten lesen.
     const wegtext = el => {
-      if (!el || el.scrollWidth <= el.clientWidth) return text(el);
+      if (!el || el.scrollWidth <= el.clientWidth && !(el.scrollHeight > el.clientHeight)) return text(el);
       const stil = getComputedStyle(el);
-      if (stil.textOverflow !== 'ellipsis') return text(el);
-      const rechts = el.getBoundingClientRect().right - parseFloat(stil.paddingRight) - parseFloat(stil.fontSize);
+      const umbruch = el.scrollHeight > el.clientHeight && /hidden|clip/.test(stil.overflowY);
+      if (!umbruch && stil.textOverflow !== 'ellipsis') return text(el);
+      const box = el.getBoundingClientRect();
+      const schrift = parseFloat(stil.fontSize);
+      const punkte = stil.textOverflow === 'ellipsis' || parseInt(stil.webkitLineClamp, 10) > 0;
+      const rechts = box.right - parseFloat(stil.paddingRight) - (punkte ? schrift : 0);
       const zeile = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), bereich = document.createRange();
       let sichtbar = '';
       for (let n = zeile.nextNode(); n; n = zeile.nextNode()) {
@@ -55,8 +59,12 @@ export async function liesFenster(page) {
           bereich.setStart(n, i);
           bereich.setEnd(n, i + 1);
           const r = bereich.getBoundingClientRect();
-          if (r.right > rechts) return sichtbar.trimEnd() + '…';
-          if (r.width) sichtbar += n.data[i];
+          // Bei Zeilenumbruch ist die volle Breite der ersten Zeile
+          // lesbar. Erst in der letzten Zeile Platz für „…“ abziehen.
+          const letzte = !umbruch || r.bottom > box.bottom - schrift;
+          if (umbruch && r.top >= box.bottom || letzte && r.right > rechts) return sichtbar.trimEnd() + '…';
+          // Chromium weist dem Leerzeichen am Umbruch Breite null zu.
+          if (r.width || r.height && /\s/u.test(n.data[i])) sichtbar += n.data[i];
         }
       }
       return sichtbar.trim();

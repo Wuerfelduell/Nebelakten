@@ -1667,3 +1667,31 @@ test('Bei einer späteren Rückfahrt ohne Wegweiser wieder die Stadtkarte öffne
   }
   assert.deepEqual(tasten, ['e', 'e', 'e']);
 });
+
+test('Die vorangestellte Q-Bedienhilfe aus #330 ändert weder Auftrag noch Stillstand', () => {
+  const lupe = 'Die Gäste unter dem Kronleuchter betrachten · hier';
+  assert.equal(aufgabe('Geistsicht (Q): ' + lupe), aufgabe(lupe));
+  assert.equal(aufgabe('Geistsicht (Q): Gitter untersuchen · Revier'), aufgabe('Gitter untersuchen · Revier'));
+  assert.notEqual(aufgabe('Geistsicht am Kanal · hier'), aufgabe('am Kanal · hier'));
+});
+
+test('Beim zweizeiligen Wegweiser wird eine verdeckte dritte Zeile nicht gelesen', async () => {
+  const ausschnitt = 'Geistsicht (Q): Die Gäste unter dem Kronleuchter betrachten';
+  const innerText = ausschnitt + ' · Ballsaal der Villa Ashcombe';
+  const el = { innerText, clientWidth: 250, scrollWidth: 250, clientHeight: 40, scrollHeight: 60,
+    checkVisibility: () => true, getBoundingClientRect: () => ({ top: 0, bottom: 40, left: 0, right: 250 }) };
+  const root = { querySelector: () => null, querySelectorAll: sel => sel === '.hud .goal .gmain' ? [el] : [] };
+  const document = { querySelector: () => root, querySelectorAll: () => [],
+    createTreeWalker: () => { const liste = [{ data: innerText }]; return { nextNode: () => liste.shift() }; },
+    createRange: () => {
+      let i;
+      return { setStart(_, beginn) { i = beginn; }, setEnd() {}, getBoundingClientRect: () => {
+        const umbruch = innerText.indexOf(' unter');
+        const y = i >= ausschnitt.length ? 40 : i > umbruch ? 20 : 0;
+        return { top: y, bottom: y + 18, right: (1 + i % 31) * 7, width: i === umbruch ? 0 : 7, height: 18 };
+      } };
+    } };
+  const page = { evaluate: fn => fn({ document, innerWidth: 1280, innerHeight: 720, NodeFilter: { SHOW_TEXT: 4 },
+    getComputedStyle: () => ({ overflowY: 'hidden', textOverflow: 'clip', fontSize: '8px', paddingRight: '0px' }) }) };
+  assert.equal((await liesFenster(page)).ziel, ausschnitt + '…');
+});

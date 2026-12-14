@@ -10,7 +10,8 @@ const VERDECKT = '#boot, .ladebild, #ui .panel';
 // Das HUD blendet die Bedienhilfe aus, sobald Q an ist. Es bleibt
 // dieselbe Aufgabe, auch für den Stillstand und bereits befragte Zeugen.
 const kurzesHier = /^(?:h|hi|hie)?…$/iu;
-export const aufgabe = ziel => ziel.replace(/\s*\(Geistsicht(?:,\s*Q?)?(?:\)(?:\s*…$)?|…$)/iu, '')
+export const aufgabe = ziel => ziel.replace(/^Geistsicht\s*\(Q\)\s*:\s*/iu, '')
+  .replace(/\s*\(Geistsicht(?:,\s*Q?)?(?:\)(?:\s*…$)?|…$)/iu, '')
   .replace(/\s*·\s*(?:hier|(?:h|hi|hie)?…)$/iu, '');
 
 // Diese Funktion läuft im Browser. Zielpositionen stammen nur von sichtbaren
