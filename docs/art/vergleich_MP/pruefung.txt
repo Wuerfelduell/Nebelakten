@@ -1,0 +1,11 @@
+Prüfung MP gegen origin/main
+
+public/sprites/battle/enemy_bojenglocke_mp.png  [neu]  384x320, 25 Farben; Figur 55–59 px in 64er-Zelle
+public/sprites/battle/enemy_grubenlicht_mp.png  [neu]  384x320, 21 Farben; Figur 45–50 px in 64er-Zelle
+public/sprites/battle/enemy_nebelfischer_mp.png  [neu]  384x320, 22 Farben; Figur 51–54 px in 64er-Zelle
+public/sprites/battle/enemy_schlickaal_mp.png  [neu]  384x320, 21 Farben; Figur 38–43 px in 64er-Zelle
+public/sprites/battle/enemy_schlickhund_mp.png  [neu]  288x240, 20 Farben; Figur 19–29 px in 48er-Zelle
+public/sprites/battle/enemy_torfgaenger_mp.png  [neu]  384x320, 19 Farben; Figur 52–54 px in 64er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
