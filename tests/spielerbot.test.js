@@ -1158,3 +1158,22 @@ test('Ein späterer Blick ins Archiv zählt denselben Fallabschluss nur einmal',
   assert.deepEqual(b.meilensteine, [{ schritt: 191, beleg: ende }]);
   assert.equal(vermerkeFall(b, 'Fall 2: Asche von St. Ebba – Hester gerettet'), true);
 });
+
+test('Bei geänderter Kutschennummer den angezeigten Ort vor der Abfahrt prüfen', async () => {
+  const ui = neueStadtkarte(), tasten = [];
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const b = (taste, text) => ({ reiseziel: true, taste, text });
+  const karte = { titel: 'Stadtkarte von Kettlegate', knoepfe: [b('1', 'Kartenmarke 1'), b('2', 'Kartenmarke 2')] };
+  const fahrt = (nummer, titel) => ({ titel, knoepfe: [b(nummer, titel), { modus: true, taste: '1', text: 'Langsam und sicher' }] });
+  const markiert = { ...karte, knoepfe: [karte.knoepfe[0], { ...karte.knoepfe[1], zielmarke: 'Ziel' }] };
+  await ui.schritt(page, markiert, 'Ruine');
+  await ui.schritt(page, fahrt('2', 'Ruine'), 'Ruine');
+  ui.schliessen();
+  assert.doesNotMatch(await ui.schritt(page, markiert, 'Pip · Ashgrove Lane'), /Ruine/);
+  ui.schliessen();
+  await ui.schritt(page, karte, '', 'Ruine');
+  await ui.schritt(page, fahrt('2', 'Ashgrove Lane'), '', 'Ruine');
+  await ui.schritt(page, { ...karte, knoepfe: [b('1', 'Ruine'), karte.knoepfe[1]] }, '', 'Ruine');
+  await ui.schritt(page, fahrt('1', 'Ruine'), '', 'Ruine');
+  assert.deepEqual(tasten, ['2', '1', '2', '2', 'Escape', '1', '1']);
+});

@@ -221,35 +221,43 @@ export function neueStadtkarte() {
     async schritt(page, s, ziel, ort) {
       const offen = s.knoepfe.filter(b => !b.gesperrt);
       const modi = offen.filter(b => b.modus);
-      if (!modi.length && /^Stadtkarte von /i.test(s.titel)) stadt = s.titel;
-      // Bei der Auswahl der Fahrt steht das Reiseziel auch über dem
-      // ersten Pin. Nur die tatsächlich gewählte Nummer damit verbinden.
-      if (modi.length && stadt && gewaehlt && s.titel &&
-          offen.some(b => b.reiseziel && b.taste === gewaehlt && b.text === s.titel)) {
-        fahrten.set(stadt + '/' + gewaehlt, s.titel);
-        besucht.add(s.titel);
+      const passt = name => name?.toLowerCase().includes(ort.toLowerCase());
+      if (modi.length) {
+        // Je nach Abfahrtsort haben dieselben Tasten andere Ziele.
+        // Erst die Tafel mit der Wahl der Reiseart bestätigt den Namen.
+        if (gewaehlt && s.titel) {
+          namen.set(gewaehlt, s.titel);
+          if (stadt) fahrten.set(stadt + '/' + gewaehlt, s.titel);
+        }
+        if (ort && !passt(s.titel)) {
+          await taste(page, 'Escape');
+          return 'Anderes Ziel angezeigt, vor der Abfahrt erneut suchen';
+        }
+        const fahrt = modi.find(b => b.taste === '1');
+        if (!fahrt || !await waehleKnopf(page, fahrt)) return null;
+        if (s.titel) besucht.add(s.titel);
+        return 'Stadtkarte: ' + [s.titel, fahrt.text].filter(Boolean).join(' · ');
       }
+      if (/^Stadtkarte von /i.test(s.titel)) stadt = s.titel;
       const orte = offen.filter(b => b.reiseziel && b.taste).map(b => {
-        const bekannt = fahrten.get(stadt + '/' + b.taste);
-        if (!modi.length && !/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) namen.set(b.taste, b.text);
-        else if (bekannt && !namen.has(b.taste)) namen.set(b.taste, bekannt);
+        if (!/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) namen.set(b.taste, b.text);
         return { ...b, text: namen.get(b.taste) ?? b.text };
       });
       const lesbar = orte.filter(b => namen.has(b.taste));
       const gefunden = ort
-        ? lesbar.find(b => b.text.toLowerCase().includes(ort.toLowerCase()))
+        ? lesbar.find(b => passt(b.text)) ?? orte.find(b => !namen.has(b.taste) && passt(fahrten.get(stadt + '/' + b.taste)))
         : orte.find(b => /^ziel$/i.test(b.zielmarke)) ?? lesbar.filter(b => treffer(b.text, ziel))
           .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
-      if (!modi.length && !gefunden && lesbar.length < orte.length && schritte++ < 2 * orte.length + 4) {
+      if (!gefunden && lesbar.length < orte.length && schritte++ < 2 * orte.length + 4) {
         // Beim Öffnen steht über dem ersten Pin oft noch der Kartentitel.
         const zurueck = schritte === 2 && orte[1]?.fokus && !namen.has(orte[0].taste);
         await taste(page, zurueck ? 'ArrowUp' : 'ArrowDown');
         return (zurueck ? 'Erste Kartenmarke erneut' : 'Nächste Kartenmarke') + ' anwählen und Ortsnamen lesen';
       }
-      const wahl = modi.find(b => b.taste === '1') ?? gefunden ?? (!ort && lesbar.find(b => !besucht.has(b.text)));
+      const wahl = gefunden ?? (!ort && lesbar.find(b => !besucht.has(b.text)));
       if (!wahl || !await waehleKnopf(page, wahl)) return null;
-      if (!modi.length) { gewaehlt = wahl.taste; besucht.add(wahl.text); }
-      return 'Stadtkarte: ' + wahl.text;
+      gewaehlt = wahl.taste;
+      return 'Stadtkarte: ' + (namen.get(gewaehlt) ?? 'Kartenmarke ' + gewaehlt);
     },
   };
 }
