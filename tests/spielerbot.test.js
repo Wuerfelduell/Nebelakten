@@ -1392,3 +1392,17 @@ test('„Zur Gießerei“ führt auch ohne Tür über das besuchte Kutschenziel 
   await ui.schritt(page, { ...welt, ort, ziel: 'Neues Ziel · hier' });
   assert.equal(ui.nebenziel(), null);
 });
+
+test('Ein unbekannter oder mehrdeutiger Ortsname im Gespräch ergibt kein Kutschenziel', async () => {
+  const karte = neueStadtkarte();
+  const page = { keyboard: { down: async () => {}, up: async () => {} }, waitForTimeout: async () => {} };
+  const fahrt = titel => karte.schritt(page, { titel, knoepfe: [{ modus: true, taste: '1', text: 'Langsam und sicher' }] }, '');
+  assert.equal(karte.bekannterHalt('Gießerei'), null);
+  await fahrt('Glockengießerei Brannock');
+  karte.schliessen();
+  assert.equal(karte.bekannterHalt('Gießerei'), 'Glockengießerei Brannock');
+  await fahrt('Alte Gießerei');
+  karte.schliessen();
+  assert.equal(karte.bekannterHalt('Gießerei'), null);
+  assert.equal(karte.bekannterHalt('Alte Gießerei'), 'Alte Gießerei');
+});
