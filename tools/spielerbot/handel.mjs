@@ -1,5 +1,5 @@
 import { setTimeout as warte } from 'node:timers/promises';
-import { waehleKnopf } from './fenster.mjs';
+import { neueStadtkarte, waehleKnopf } from './fenster.mjs';
 
 function vorratsart(z) {
   if (/^Ruhetee$/iu.test(z.name)) return 'Ruhetee';
@@ -10,7 +10,8 @@ function vorratsart(z) {
 const haendler = /händl|handel|apothek|kräuterfrau|pfandleih|waffenschmied|kaufmann|kauffrau|waffenladen|krämer|verkäufer/iu;
 const markt = /markt|apotheke|warenhaus|basar|handelsplatz/iu;
 const ladenOeffnen = /\b(?:handeln|kaufen|einkaufen)\b|(?:waren|sortiment|angebot).*(?:zeig|verkauf|anschau|hast|ansehen)|was verkaufst|(?:zeig|kauf|verkauf|an(?:sehen|schauen)).*(?:ware|angebot|sortiment)|zum laden/i;
-const boss = /\b(wren|starling|kapitelboss|gebietsboss|boss|bosskampf|endgegner|endkampf|finale|duell|oberhaupt)\b|herausfordern|(?:den|die) .+ stellen\b/iu;
+// Ein Name im Wegweiser kann auch nur ein Gespräch ankündigen.
+const boss = /\b(kapitelboss|gebietsboss|boss|bosskampf|endgegner|endkampf|finale|duell|oberhaupt)\b|herausfordern|^(?!.*\bFragen?\b).+ stellen\b/iu;
 const kurz = s => s.replace(/\s+/gu, ' ').trim();
 
 async function taste(page, key) {
@@ -139,6 +140,7 @@ async function einkaufen(page, bericht, vorhaben) {
 
 export function neuerHandelsSpieler() {
   const bericht = { kaeufe: [], vorBossen: [] };
+  const stadtkarte = neueStadtkarte();
   const laeden = new Map(), maerkte = new Set(), ausgaenge = new Map(), wege = new Map(), bedient = new Set(), vorbereitet = new Set();
   let ort = '', person = null, vorhaben = null, ausruesten = '', inventarOffen = false;
   const ortsname = text => kurz(text).split(/\s*·\s*Gefahr/i)[0].toLowerCase();
@@ -172,6 +174,7 @@ export function neuerHandelsSpieler() {
   return {
     bericht,
     async schritt(page, s, welt, nav, ziel) {
+      if (s.art !== 'karte') stadtkarte.schliessen();
       const kontakt = nav.letzterKontakt;
       if (welt) {
         if (ort && ort !== welt.karte && kontakt?.karte === ort && kontakt.art === 'door') {
@@ -292,11 +295,11 @@ export function neuerHandelsSpieler() {
       }
       const nach = vorhaben.rueckweg ? vorhaben.zurueck : vorhaben.laden.karte;
       if (s.art === 'karte') {
-        const modi = s.knoepfe.filter(b => b.modus && !b.gesperrt);
-        const knopf = modi.find(b => b.taste === '1') ?? s.knoepfe.find(b => b.reiseziel && !b.gesperrt && b.text.toLowerCase().includes(ortsname(nach)));
-        if (knopf && /^[1-9]$/.test(knopf.taste)) { await taste(page, knopf.taste); return 'Kutschenfahrt: ' + knopf.text; }
+        const fahrt = await stadtkarte.schritt(page, s, ziel, ortsname(nach));
+        if (fahrt) return fahrt;
         beende('Gewünschter Ort auf der geöffneten Stadtkarte nicht anwählbar: ' + nach);
-        return null;
+        await taste(page, 'Escape');
+        return 'Keine Einkaufsfahrt nach ' + nach;
       }
       if (!welt) return null;
       const p = ort === nach ? vorhaben.laden : route(nach);

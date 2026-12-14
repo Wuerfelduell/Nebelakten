@@ -31,6 +31,12 @@ Zur Einordnung die ersten Gegenproben am selben Gegner. Der Seed legt die Streuu
 | g1-04 | geuebt | 1 | 303 | 8/8 |
 | n1-06 | normal | 1 | 262 | 8/14 |
 
+## Widersprüchliche Wegweisung in Fall 4
+
+Im Polizeirevier Kettlegate berichtete der Bot Marlowe in n1-06 von Felix Dunmore und dem alten Gaskanal (899). Im Gesprächsprotokoll in `bericht.json` steht in Schritt 900 „Price sperrt das Theater ab. Du gehst durch den Turm hinauf.“ Die einzige Antwort lautete „Zum Uhrturm.“ Der Wegweiser blieb danach bis Schritt 986 auf „Inspektorin Marlowe · hier“. Die Markierung über ihrem Kopf blieb sichtbar. Das [Bild im Revier](../../tools/spielerbot/messungen/nb/marlowe-n1-06.png) zeigt den Stand beim Abbruch.
+
+Der Wegweiser gab keinen neuen Ort an. Das Gespräch nannte aber den zuvor besuchten Uhrturm. Vorschlag für Seb: Sobald der Bericht angenommen ist, den nächsten Weg zum Turm auch im HUD anzeigen. Das Spiel blieb unverändert.
+
 ## Echte Sackgassen
 
 Bis zu den erreichten Stellen ist keine echte Sackgasse belegt.
@@ -62,6 +68,8 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 | Nordtor-Viertel, „Madame Odile Varenne · Lumen-Theater, Nordtor-Viertel“ | g1-04, Schritt 796 nach 60 Schritten und 75 Weltsekunden. Das Bild zeigt „E Ins Lumen-Theater“. Seit Schritt 740 stand die Figur am richtigen Eingang. In Schritt 776–795 wechselte der Bot ständig zwischen zwei Positionen vor der Tür. | Kurze Richtungsangaben ohne Verb als Durchgang erkennen. Bei einem Hinweis zum Lesen oder Untersuchen bleibt es bei der Objektaktion. |
 | Gekürzter Wegweiser im selben Bild | Der Wegweiser oben links endet sichtbar bei „Nor…“. Die HTML-Eigenschaft `innerText` lieferte zusätzlich den abgeschnittenen Rest des Bezirks. | Die tatsächlich dargestellten Buchstaben bis zur Auslassung lesen. Bei unvollständiger Ortsangabe der sichtbaren Markierung folgen. Das Verschwinden der Q-Hilfe liefert auch bei gekürztem „hier“ keinen Fortschritt. |
 | Nordtor-Viertel, „Mott Gale · hier“ | n1-06, Schritt 689. Neben der markierten Figur stand „In die alten Gaskanäle steigen“. Der Bot stieg hinab und kehrte in Schritt 692 zurück. Erst dann sprach er Mott an (693). | Bei dicht beieinanderliegenden Zielen zuerst die markierte Person aufsuchen. Die Position der Tür ist nur geschätzt. |
+| Sternwarte am Krater, „Professor Lucius Starling · hier“ | n1-06, Schritte 836–870. Der bloße Name löste eine Einkaufsfahrt aus. Der Einkaufsbericht nannte Ashgrove Lane nicht anwählbar, die normale Steuerung fuhr kurz darauf dorthin. Zurück an der Sternwarte war Starling ein Gesprächspartner. | Erst bei einem sichtbaren Kampfauftrag einkaufen. Dieselbe Kartensteuerung für Aufträge und Einkäufe verwenden. Bei einer gezielten Fahrt die Beschriftung nach dem Fokussieren lesen. |
+| Revier, nach „Zum Uhrturm.“ | n1-06, Schritt 986 nach 60 Schritten und 50 Weltsekunden. Nachdem der Bot in Schritt 926 noch den Zettel „Für M. V.“ fand, zeigen die letzten 20 Aktionen Pritsche, Verbandskasten und den Weg zurück zu Rooks Spind. | Bei einem Widerspruch das Auftragsbuch prüfen und einer eindeutigen Ortsangabe aus der gewählten Antwort folgen. Der bekannte Eingang „In den Uhrturm“ war schon in Schritt 786 sichtbar. Der selbst gewählte Rückweg zählt nicht als Fortschritt. |
 
 ## Nachprüfung der Dezember-Läufe
 

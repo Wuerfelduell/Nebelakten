@@ -908,3 +908,70 @@ test('Ein E-Hinweis an der Luke neben Mott Gale verdrängt die markierte Person 
   assert.equal(await nav.schritt('Mott Gale · hier'), 'E – Mit Mott Gale sprechen');
   assert.deepEqual(tasten, ['e']);
 });
+
+test('Ein ausdrücklich gewählter Rückweg im Gespräch bleibt bei unverändertem HUD Ziel der Fahrt', async () => {
+  const ui = neuerFensterSpieler(1, { bis: 'kapitel3_done' });
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  const welt = { art: 'welt', notizen: [], knoepfe: [], toasts: [], ort: 'Nordtor-Viertel', ziel: 'Hettie · Uhrturm' };
+  const tor = { art: 'door', karte: welt.ort, name: 'In den Uhrturm', prompt: 'In den Uhrturm', x: 536, y: 40 };
+  await ui.schritt(page, welt);
+  await ui.schritt(page, { ...welt, ort: 'Uhrturm am Nordtor', ziel: 'Hettie · hier' }, tor);
+  const revier = { ...welt, ort: 'Revier', ziel: 'Inspektorin Marlowe · hier', prompt: 'Mit Inspektorin Marlowe sprechen' };
+  await ui.schritt(page, revier);
+  await ui.schritt(page, { ...revier, art: 'dialog', name: 'Inspektorin Marlowe', sprecher: 'Inspektorin Marlowe',
+    text: 'Du gehst durch den Turm hinauf.', knoepfe: [{ wahl: true, taste: '1', text: '1 Zum Uhrturm.' }] });
+  await ui.schritt(page, revier);
+  assert.deepEqual(tasten, ['1', 'j']);
+  await ui.schritt(page, { ...welt, art: 'buch', ziel: '', knoepfe: [{ hauptauftrag: true, auftragsziel: 'Finde den Dieb' }] });
+  assert.match(ui.nebenziel(), /Uhrturm.*Nordtor-Viertel/);
+  await ui.schritt(page, { ...welt, art: 'karte', ziel: '', knoepfe: [
+    { reiseziel: true, taste: '1', text: 'Revier', zielmarke: 'Ziel' },
+    { reiseziel: true, taste: '5', text: 'Nordtor-Viertel' }] });
+  assert.equal(tasten.at(-1), '5');
+  await ui.schritt(page, { ...welt, ziel: 'Inspektorin Marlowe · Revier' });
+  assert.equal(ui.gemerkteTuer().x, 536);
+  await ui.schritt(page, { ...welt, ort: 'Uhrturm am Nordtor', ziel: 'Neues Ziel · hier' }, tor);
+  assert.equal(ui.nebenziel(), null);
+  assert.equal(ui.gemerkteTuer(), null);
+});
+
+test('Eine zuvor benutzte Tür außerhalb des Bildes über den sichtbaren Bildrand erreichen', async () => {
+  const nav = new Navigation({}), weg = [];
+  nav.gehe = async (_, p) => { weg.push(p); return true; };
+  const welt = { karte: 'Nordtor-Viertel', fuss: { x: 24, y: 122 }, halb: { x: 5, y: 3 },
+    blick: { links: 0, rechts: 480, oben: 0, unten: 270 }, geistsicht: false,
+    marke: { x: 8, y: 96 }, ziele: [{ name: 'Stadtkarte öffnen', art: 'travel', prompt: 'Stadtkarte öffnen', x: 24, y: 122 }] };
+  const gemerkt = { x: 536, y: 40, name: 'In den Uhrturm' };
+  assert.match(await nav.schritt('Zum Uhrturm · Nordtor-Viertel', welt, { gemerkt, wegweiser: false }), /Laufen zu In den Uhrturm/);
+  assert.ok(weg[0].x > 24 && weg[0].x < 480);
+});
+
+test('Ein Gespräch mit einem namentlich bekannten Astronomen löst keine Bossfahrt aus', async () => {
+  const tasten = [], page = { keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+  const handel = neuerHandelsSpieler();
+  const welt = { karte: 'Sternwarte am Krater', ziele: [{ name: 'Stadtkarte öffnen', art: 'travel' }] };
+  const aktion = await handel.schritt(page, { art: 'welt' }, welt, {}, 'Professor Lucius Starling · hier');
+  assert.equal(aktion, null);
+  assert.deepEqual(tasten, []);
+});
+
+test('Bei einer Einkaufsfahrt auf der Karte erst den Ortsnamen lesen und kein beliebiges Ziel wählen', async () => {
+  const tasten = [], handel = neuerHandelsSpieler();
+  const page = { keyboard: { down: async k => tasten.push(k), up: async () => {} }, waitForTimeout: async () => {} };
+  page.evaluate = async () => null;
+  const nav = { schritt: async () => {} };
+  await handel.schritt(page, { art: 'welt' }, { karte: 'Altmarkt',
+    ziele: [{ name: 'Apothekerin', art: 'npc', x: 8, y: 8 }] }, nav, 'Zum Revier');
+  const welt = { karte: 'Revier', geld: 40, ziele: [{ name: 'Stadtkarte öffnen', art: 'travel', x: 8, y: 8 }] };
+  const ziel = 'Starling stellen · hier';
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  for (const text of ['Kartenmarke 2', 'Altmarkt']) {
+    await handel.schritt(page, { art: 'karte', knoepfe: [
+      { reiseziel: true, taste: '1', text: 'Sternwarte', zielmarke: 'Ziel' },
+      { reiseziel: true, taste: '2', text }] }, null, nav, ziel);
+  }
+  assert.deepEqual(tasten.slice(-2), ['ArrowDown', '2']);
+  assert.deepEqual(handel.bericht.vorBossen, []);
+});

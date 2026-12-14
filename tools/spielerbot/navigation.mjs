@@ -287,6 +287,7 @@ export class Navigation {
   async schritt(wegweiser, s = null, optionen = {}) {
     s ??= await this.sicht();
     if (!s) return this.melde('Welt wird aufgebaut');
+    if (optionen.wegweiser === false && s.marke) s = { ...s, marke: null };
     const kontext = JSON.stringify([aufgabe(wegweiser), s.karte, optionen.wegweiser !== false]);
     if (this.kontext !== kontext) {
       this.kontext = kontext;
@@ -343,7 +344,7 @@ export class Navigation {
       if (!z.prompt && ['Person', 'Untersuchen'].includes(z.name)) return { ...z, ...this.erkannt.get(ort) };
       return z;
     });
-    const ziele = zielpunkte({ ...s, ziele: bekannt, marke: optionen.wegweiser === false ? null : s.marke }, fernziel);
+    const ziele = zielpunkte({ ...s, ziele: bekannt }, fernziel);
     const eingang = this.eingaenge.get(s.karte);
     const rueckweg = fernziel && !imZielbezirk && !s.marke && !reise;
     if (rueckweg) {
@@ -353,8 +354,13 @@ export class Navigation {
       ziele.push({ name: 'Rückweg zum Eingang', art: 'rueckweg',
         x: rand(eingang.x, s.blick.links, s.blick.rechts), y: rand(eingang.y, s.blick.oben, s.blick.unten) });
     }
-    if (optionen.gemerkt && !ziele.some(z => treffer(wegweiser, [z.name, z.beschriftung, z.prompt].join(' ')))) {
-      ziele.push({ ...optionen.gemerkt, art: 'erinnerung' });
+    if (optionen.gemerkt && !ziele.some(z => treffer(teile[0], [z.name, z.beschriftung, z.prompt].join(' ')))) {
+      // Kein E aus der Erinnerung. Den sichtbaren Teil des Weges
+      // ablaufen, bis der passende Hinweis im aktuellen Bild erscheint.
+      const { name, x, y } = optionen.gemerkt;
+      const imBild = (wert, von, bis) => Math.min(bis - 12, Math.max(von + 12, wert));
+      ziele.push({ name, art: 'erinnerung', x: imBild(x, s.blick.links, s.blick.rechts),
+        y: imBild(y, s.blick.oben, s.blick.unten) });
     }
     ziele.push(...erkundungsziele(s, g, this.gesehen.get(s.karte)));
     const ersichtlich = ziele.find(z => z.markiert && !['marke', 'richtung'].includes(z.art));

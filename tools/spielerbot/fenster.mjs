@@ -210,16 +210,51 @@ export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
   return false;
 }
 
+// Ziele werden auf der Stadtkarte erst beim Fokussieren beschriftet.
+// Bei einem ausdrücklich gewählten Ort (Gespräch oder Einkauf) nicht auf
+// einen anderen, zufällig noch unbesuchten Pin ausweichen.
+export function neueStadtkarte() {
+  const namen = new Map(), besucht = new Set();
+  let schritte = 0;
+  return {
+    schliessen() { namen.clear(); schritte = 0; },
+    async schritt(page, s, ziel, ort) {
+      const offen = s.knoepfe.filter(b => !b.gesperrt);
+      const modi = offen.filter(b => b.modus);
+      const orte = offen.filter(b => b.reiseziel && b.taste).map(b => {
+        if (!/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) namen.set(b.taste, b.text);
+        return { ...b, text: namen.get(b.taste) ?? b.text };
+      });
+      const lesbar = orte.filter(b => namen.has(b.taste));
+      const gefunden = ort
+        ? lesbar.find(b => b.text.toLowerCase().includes(ort.toLowerCase()))
+        : orte.find(b => /^ziel$/i.test(b.zielmarke)) ?? lesbar.filter(b => treffer(b.text, ziel))
+          .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
+      if (!modi.length && !gefunden && lesbar.length < orte.length && schritte++ < 2 * orte.length + 4) {
+        // Beim Öffnen steht über dem ersten Pin oft noch der Kartentitel.
+        const zurueck = schritte === 2 && orte[1]?.fokus && !namen.has(orte[0].taste);
+        await taste(page, zurueck ? 'ArrowUp' : 'ArrowDown');
+        return (zurueck ? 'Erste Kartenmarke erneut' : 'Nächste Kartenmarke') + ' anwählen und Ortsnamen lesen';
+      }
+      const wahl = modi.find(b => b.taste === '1') ?? gefunden ?? (!ort && lesbar.find(b => !besucht.has(b.text)));
+      if (!wahl || !await waehleKnopf(page, wahl)) return null;
+      if (!modi.length) besucht.add(wahl.text);
+      return 'Stadtkarte: ' + wahl.text;
+    },
+  };
+}
+
 export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   const kampagne = bis === 'kapitel3_done';
   let wert = Number(seed) >>> 0;
   const zufall = () => { wert = (Math.imul(wert, 1664525) + 1013904223) >>> 0; return wert / 4294967296; };
-  const antworten = new Map(), paare = new Set(), verknuepft = new Set(), reiseBesucht = new Set();
+  const antworten = new Map(), paare = new Set(), verknuepft = new Set();
   const bekannteFakten = new Map(), geleseneNotizen = new Set();
   const nachgelesen = new Set();
   const erschoepfteAkten = new Set(), automatischVerknuepft = new Set();
-  const kartennamen = new Map();
-  let kartenSchritte = 0;
+  const stadtkarte = neueStadtkarte();
+  const zugaenge = new Map();
+  let standort = '', ansage = null;
   let aktiverAuftrag = '', akte = '', vorherigeToasts = new Set();
   let fallBeendet = false, leeresHudGeprueft = false, spurLesen = false, spurZiel = '', spurSeiten = 0;
   let auftraggeber = '';
@@ -274,15 +309,27 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
   return {
     wiederhole() { erneut = [...dialogfolge]; },
     liesNeueNotizen() { const n = [...nachgelesen]; nachgelesen.clear(); return n; },
-    nebenziel() { return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null; },
-    async schritt(page, s) {
+    nebenziel() {
+      if (ansage) return ansage.wortlaut + ' · ' + (standort === ansage.ort ? 'hier' : ansage.tuer.karte);
+      return kesselRezept ? ['Braukessel', kesselOrt].filter(Boolean).join(' · ') : spurZiel || null;
+    },
+    gemerkteTuer() { return ansage?.tuer.karte === standort ? ansage.tuer : null; },
+    async schritt(page, s, kontakt) {
       if (s.art !== 'dialog') dialogWarOffen = false;
-      if (s.art !== 'karte') { kartennamen.clear(); kartenSchritte = 0; }
+      if (s.art !== 'karte') stadtkarte.schliessen();
       if (s.ziel && s.ziel !== letztesZiel) erschoepfteAkten.clear();
       if (s.fallBeleg) { fallBeendet = true; leeresHudGeprueft = false; }
       if (s.ziel) { letztesZiel = s.ziel; leeresHudGeprueft = false; spurZiel = ''; }
       else if (s.art === 'welt' && s.ort) letztesZiel = '';
       const ziel = s.ziel || letztesZiel || spurZiel;
+      if (s.art === 'welt' && s.ort) {
+        // Erst nach dem Ortswechsel ist bekannt, wohin eine Tür führt.
+        if (kontakt?.art === 'door' && kontakt.karte === standort && standort !== s.ort && treffer(kontakt.prompt, s.ort)) {
+          zugaenge.set(s.ort, kontakt);
+        }
+        standort = s.ort;
+        if (ansage && s.ziel && s.ziel.split('·')[0].trim() !== ansage.vorher) ansage = null;
+      }
       for (const notiz of s.notizen) {
         if (!geleseneNotizen.has(notiz)) {
           buchErschoepft = ''; erschoepfteAkten.clear(); automatischVerknuepft.clear();
@@ -305,6 +352,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       const druecke = async (key, beschreibung) => { await taste(page, key); return beschreibung; };
       if (s.art === 'kampf' || s.art === 'laden') return null;
       if (s.art === 'welt') {
+        if (ansage && !ansage.geprueft) {
+          ansage.geprueft = true;
+          ansage.buch = true;
+          return druecke('j', 'Nach „' + ansage.wortlaut + '“ den unveränderten Wegweiser im Auftragsbuch prüfen');
+        }
         if (kampagne && fallBeendet && s.ort && !ziel && !leeresHudGeprueft) {
           leeresHudGeprueft = true; spurLesen = true; spurSeiten = 0;
           return druecke('j', 'Fall beendet: im Auftragsbuch nach dem nächsten Hauptfall suchen');
@@ -317,7 +369,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           return druecke('j', 'Notizbuch öffnen');
         }
         if (!buchZiel.test(ziel)) buchErschoepft = '';
-        if (rueckfrage?.ziel === ziel && s.prompt?.includes(rueckfrage.name)) {
+        if (!ansage && rueckfrage?.ziel === ziel && s.prompt?.includes(rueckfrage.name)) {
           rueckfrage = null;
           return druecke('e', 'Dieselbe Person nach einer noch offenen Antwort fragen');
         }
@@ -404,6 +456,18 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           await taste(page, 'Space');
         }
         wahlen.set(wahl.text, (wahlen.get(wahl.text) ?? 0) + 1);
+        // Eine eindeutige Antwort wie „Zum Uhrturm.“ kann der Anzeige
+        // voraus sein. Nur bereits besuchte Orte mit bekanntem Eingang
+        // verwenden. Ein neuer HUD-Auftrag hat wieder Vorrang.
+        const wortlaut = wahl.text.replace(/^\d+\s*/, '');
+        const richtung = wortlaut.match(/^(?:zum|zur|nach|ins|in (?:den|die|das))\s+([^.!?]+)[.!]?$/iu)?.[1];
+        if (kampagne && richtung && s.name && treffer(s.name, ziel)) {
+          const wege = [...zugaenge].filter(([ort, tuer]) => ort !== standort && treffer(richtung, ort) && treffer(richtung, tuer.prompt));
+          if (wege.length === 1) {
+            const [[ort, tuer]] = wege;
+            ansage = { ort, tuer, wortlaut, vorher: ziel.split('·')[0].trim() };
+          }
+        }
         if (s.name && treffer(s.name, ziel)) {
           const ungelesen = fragen.some((b) => !wahlen.has(b.text) && !istAbschied(b.text));
           if (ungelesen) rueckfrage = { name: s.name, ziel, schluessel };
@@ -413,6 +477,14 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return `Gespräch ${s.sprecher}: ${wahl.text}`;
       }
       if (s.art === 'buch') {
+        if (ansage?.buch) {
+          const tab = offen.find(b => b.reiter && /\bAufträge$/i.test(b.text));
+          if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';
+          const fall = offen.find(b => b.hauptauftrag);
+          ansage.buch = false;
+          const stand = fall?.auftragsziel || s.neueSpur || 'keine weitere Ortsangabe';
+          return druecke('j', 'Auftragsbuch: ' + stand + ' · Gespräch: ' + ansage.wortlaut);
+        }
         if (spurLesen) {
           const tab = offen.find((b) => b.reiter && /\bAufträge$/i.test(b.text));
           if (tab && !tab.aktiv && await waehleKnopf(page, tab)) return 'Aufträge aufschlagen';
@@ -536,27 +608,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         return druecke('j', 'Notizbuch schließen');
       }
       if (s.art === 'karte') {
-        const modi = offen.filter((b) => b.modus);
-        const orte = offen.filter((b) => b.reiseziel && b.taste).map((b) => {
-          if (!/^(Kartenmarke|Stadtkarte von)\b/.test(b.text)) kartennamen.set(b.taste, b.text);
-          return { ...b, text: kartennamen.get(b.taste) ?? b.text };
-        });
-        const bekanntesZiel = orte.find((b) => /^ziel$/i.test(b.zielmarke))
-          ?? orte.filter((b) => kartennamen.has(b.taste) && treffer(b.text, ziel))
-            .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
-        if (!modi.length && !bekanntesZiel && orte.some(b => !kartennamen.has(b.taste)) && kartenSchritte++ < 2 * orte.length + 4) {
-          // Beim Öffnen steht über dem ersten Pin oft noch der Kartentitel.
-          // Nach dem ersten Wechsel kurz zurück, um auch diesen Ort zu lesen.
-          if (kartenSchritte === 2 && orte[1]?.fokus && !kartennamen.has(orte[0].taste)) {
-            return druecke('ArrowUp', 'Erste Kartenmarke erneut anwählen und Ortsnamen lesen');
-          }
-          return druecke('ArrowDown', 'Nächste Kartenmarke anwählen und Ortsnamen lesen');
-        }
-        const zielort = bekanntesZiel ?? orte.find((b) => !reiseBesucht.has(b.text));
-        const wahl = modi.find((b) => b.taste === '1') ?? zielort;
-        if (!wahl) return druecke('Escape', 'Stadtkarte schließen');
-        if (!modi.length) reiseBesucht.add(wahl.text);
-        return await waehleKnopf(page, wahl) ? `Stadtkarte: ${wahl.text}` : `Reiseziel nicht fokussierbar: ${wahl.text}`;
+        return await stadtkarte.schritt(page, s, ziel, ansage?.tuer.karte) ?? druecke('Escape', 'Stadtkarte schließen');
       }
       if (s.art === 'text') {
         // Die Siegtafel ist schon lesbar, während sie den ersten

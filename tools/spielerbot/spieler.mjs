@@ -191,12 +191,12 @@ async function spieleGeschichte(url) {
     }
     const einkauf = await handel?.schritt(page, s, aktuell, nav, b.wegweiser);
     if (einkauf === true) continue;
-    const eingabe = einkauf ?? await ui.schritt(page, s);
+    const eingabe = einkauf ?? await ui.schritt(page, s, nav.letzterKontakt);
     if (eingabe) aktion(eingabe);
     else if (aktuell) {
       const nebenziel = ui.nebenziel?.() || (einzel && sichtbarerGegner(aktuell.ziele));
       const vorher = nav.letzterKontakt;
-      await nav.schritt(nebenziel || b.wegweiser, aktuell, { wegweiser: !nebenziel });
+      await nav.schritt(nebenziel || b.wegweiser, aktuell, { wegweiser: !nebenziel, gemerkt: ui.gemerkteTuer() });
       if (vorher !== nav.letzterKontakt && nav.letzterKontakt.art === 'door' &&
           await warteAufOrtswechsel(page, aktuell.karte)) stillstand.pause();
       // Die Navigation wartet selbst auf Tastendruck und neues Bild.
