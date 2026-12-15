@@ -1,0 +1,26 @@
+Prüfung NS gegen origin/main
+
+docs/art/ns_tafel.png  [neu]  1184x4234, 175 Farben
+public/sprites/battle/hg_grenzwaechter__wt_echo_ns.png  [neu]  1536x768, 27 Farben; Figur 116–123 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_echo_ns_fx.png  [neu]  3072x768, 10 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_eisen_ns.png  [neu]  1536x768, 19 Farben; Figur 116–123 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_eisen_ns_fx.png  [neu]  3072x768, 11 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_faden_ns.png  [neu]  1536x768, 27 Farben; Figur 116–124 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_faden_ns_fx.png  [neu]  3072x768, 7 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_kessel_ns.png  [neu]  1536x768, 27 Farben; Figur 116–122 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_kessel_ns_fx.png  [neu]  3072x768, 7 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_laterne_ns.png  [neu]  1536x768, 25 Farben; Figur 116–124 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_laterne_ns_fx.png  [neu]  3072x768, 9 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_maske_ns.png  [neu]  1536x768, 27 Farben; Figur 116–123 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_maske_ns_fx.png  [neu]  3072x768, 11 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_schluessel_ns.png  [neu]  1536x768, 23 Farben; Figur 116–123 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_schluessel_ns_fx.png  [neu]  3072x768, 9 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_sq_moor_ns.png  [neu]  1536x768, 27 Farben; Figur 116–122 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_sq_moor_ns_fx.png  [neu]  3072x768, 13 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_sq_uhr_ns.png  [neu]  1536x768, 27 Farben; Figur 116–123 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_sq_uhr_ns_fx.png  [neu]  3072x768, 10 Farben; Figur 5–20 px in 256er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_sq_waage_ns.png  [neu]  1536x768, 27 Farben; Figur 116–123 px in 128er-Zelle
+public/sprites/battle/hg_grenzwaechter__wt_sq_waage_ns_fx.png  [neu]  3072x768, 10 Farben; Figur 5–20 px in 256er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
