@@ -28,26 +28,39 @@ const DRAWN_KINDS = ['consumable', 'trophy', 'gear', 'ingredient', 'potion'];
 /** Wert eines Geschenks ohne Preis, je Art (Schilling). */
 const KIND_VALUE = { consumable: 6, potion: 25, ingredient: 5, trophy: 10, gear: 15, weapon: 20, artifact: 40 };
 
-/** Figuren, deren Beziehung irgendwo eine Bedingung ist (requires_relation/_max, requires_mood, hide_if_mood), je Inhalt einmal gesucht. */
+/**
+ * Bedingungen an der Beziehung (requires_relation/_max, requires_mood, hide_if_mood), je Figur gesammelt und je Inhalt einmal gesucht:
+ * Figur → Liste der Objekte (Optionen, Aufträge …), an denen sie hängen.
+ */
 const REL_KEYS = ['requires_relation', 'requires_relation_max', 'requires_mood', 'hide_if_mood'];
 const relationUsers = new WeakMap();
 function findRelationUsers(content) {
-  let set = relationUsers.get(content);
-  if (set) return set;
-  set = new Set();
+  let map = relationUsers.get(content);
+  if (map) return map;
+  map = new Map();
   const seen = new WeakSet();
   const walk = (o) => {
     if (!o || typeof o !== 'object' || seen.has(o)) return;
     seen.add(o);
     if (Array.isArray(o)) { for (const x of o) walk(x); return; }
     // Reine Zufallssätze je Stimmung (zufall/chance, z. B. Dunscar-Stimmen) bringen nichts, zählen nicht
-    if (!('zufall' in o) && !('chance' in o)) for (const k of REL_KEYS) if (o[k] && typeof o[k] === 'object') for (const id of Object.keys(o[k])) set.add(id);
+    if (!('zufall' in o) && !('chance' in o)) {
+      for (const k of REL_KEYS) if (o[k] && typeof o[k] === 'object') for (const id of Object.keys(o[k])) {
+        const l = map.get(id) ?? [];
+        if (!l.includes(o)) l.push(o);
+        map.set(id, l);
+      }
+    }
     for (const v of Object.values(o)) walk(v);
   };
   for (const [k, v] of Object.entries(content)) if (k !== 'relations' && k !== 'maps') walk(v);
-  relationUsers.set(content, set);
-  return set;
+  relationUsers.set(content, map);
+  return map;
 }
+
+/** Stimmungen von schlecht nach gut. */
+const MOOD_RANK = { feindselig: 0, neutral: 1, freundlich: 2 };
+const asList = (m) => (Array.isArray(m) ? m : [m]);
 
 /** Kleiner fester Streuwert, damit jede Figur immer denselben allgemeinen Satz benutzt. */
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -135,14 +148,32 @@ export const relationMethods = {
   },
 
   /**
-   * Bringt ein Geschenk bei dieser Figur etwas? (Seb 2026-11-26: „Etwas schenken“ nur, wo es wirkt.)
-   * Ja bei Einzelgängern/Gefährten (Vertrauen, Bürgen), Händlern (Nachlass) und Figuren, deren Beziehung
-   * in einer Bedingung vorkommt (Gesprächsoptionen, Aufträge).
+   * Bringt ein Geschenk bei dieser Figur JETZT etwas? (Seb 2026-11-26 / 15.12.: „Etwas schenken“ nur, wo es wirkt.)
+   * Nie, wenn schon `geschenk_max` Geschenke angenommen wurden (jedes weitere zählt nicht mehr).
+   * Sonst ja bei Einzelgängern/Gefährten (Vertrauen, Bürgen), bei Händlern, solange sie noch nicht freundlich sind
+   * (Nachlass gibt es nur einmal), und bei Figuren mit einer noch offenen Bedingung an ihre Beziehung, die ein
+   * höherer Wert erfüllen würde (z. B. die freundliche Option, die noch nicht abgeholt ist).
    */
   giftMatters(id) {
     if (!this.content.npcs?.[id]) return false;
-    if (this.usesBond(id) || this.content.market?.merchants?.[id]) return true;
-    return findRelationUsers(this.content).has(id);
+    if ((this.gifts?.[id] ?? 0) >= this.relationRules().geschenk_max) return false;
+    if (this.usesBond(id)) return true;
+    const mood = this.mood(id);
+    if (this.content.market?.merchants?.[id] && mood !== 'freundlich') return true;
+    return (findRelationUsers(this.content).get(id) ?? []).some((o) => this.relationStillOpen(o, id, mood));
+  },
+
+  /** Hängt an `o` eine Beziehungsbedingung zu `id`, die heute nicht erfüllt ist und die ein höherer Wert erfüllen würde? */
+  relationStillOpen(o, id, mood = this.mood(id)) {
+    if ((o.hide_if_flags ?? []).some((f) => this.flags?.has?.(f))) return false; // schon abgeholt
+    const rank = MOOD_RANK[mood];
+    const n = o.requires_relation?.[id];
+    if (Number.isFinite(n) && this.relation(id) < n && n <= this.relationRules().max) return true;
+    const want = o.requires_mood?.[id];
+    if (want != null) { const l = asList(want); if (!l.includes(mood) && l.some((m) => MOOD_RANK[m] > rank)) return true; }
+    const hide = o.hide_if_mood?.[id];
+    if (hide != null) { const l = asList(hide); if (l.includes(mood) && Object.keys(MOOD_RANK).some((m) => MOOD_RANK[m] > rank && !l.includes(m))) return true; }
+    return false;
   },
 
   /** Preisfaktor eines Händlers nach Stimmung (1 = normal). */
