@@ -2278,3 +2278,76 @@ test('Am empfohlenen Markt auch jenseits der Haltestelle nach fehlenden Vorräte
   await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel);
   assert.doesNotMatch(handel.bericht.vorBossen[0].grund, /ausgeschöpft/);
 });
+
+test('Eine hinter der Fußleiste liegende Information vor der Auswahl mit Bild↓ freilegen', async () => {
+  const ui = neuerFensterSpieler(1), tasten = [], markiert = new Set();
+  const notizen = ['Ruhige Nacht.', 'Elias lief zum Pfandhaus.', 'Elias stieg aus dem Kanal.'];
+  let art = 'welt', fokus = 0, verdeckt = false;
+  const bild = () => ({ art, ziel: art === 'welt' ? 'Im Notizbuch zwei Informationen verknüpfen (J)' : '',
+    knoepfe: [{ text: '7 Fall 1', reiter: true, aktiv: true },
+      ...notizen.flatMap((aussage, i) => i === 1 && verdeckt || i === 1 && fokus !== 1 ? [] :
+        [{ text: aussage, aussage, fakt: true, aktiv: markiert.has(i), fokus: i === fokus }])],
+    notizen: [], anzahlFakten: 3 });
+  const page = { evaluate: async () => bild(), waitForTimeout: async () => {},
+    keyboard: { up: async () => {}, down: async k => {
+      tasten.push(k);
+      if (k === 'j') art = art === 'welt' ? 'buch' : 'welt';
+      if (k === 'ArrowUp' || k === 'ArrowDown') {
+        fokus = (fokus + (k === 'ArrowUp' ? 2 : 1)) % 3;
+        verdeckt = fokus === 1;
+      }
+      if (k === 'PageDown') verdeckt = false;
+      if (k === 'Enter') { assert.equal(verdeckt, false); markiert.add(fokus); }
+    } } };
+  await ui.schritt(page, bild());
+  await ui.schritt(page, bild());
+  assert.deepEqual([...markiert].sort(), [1, 2]);
+  assert.equal(ui.liesNeueNotizen().length, 3);
+  assert.ok(tasten.includes('PageDown'));
+});
+
+test('Von der Karte hinter dem Buchfuß nur den sichtbaren Rahmen erkennen, nie den Inhalt', async () => {
+  let top = 610;
+  const rand = { checkVisibility: () => true, closest: () => panel,
+    matches: sel => sel === '.pad-sel' || sel === '.fact', contains: el => el === rand,
+    getBoundingClientRect: () => ({ top, bottom: top + 74, left: 108, right: 561 }),
+    get innerText() { assert.fail('Verdeckter Karteninhalt gelesen'); } };
+  const panel = { checkVisibility: () => true, classList: { contains: k => k === 'journal' },
+    getBoundingClientRect: () => ({ top: 20, bottom: 700, left: 85, right: 1195 }),
+    querySelector: () => null, querySelectorAll: sel => ['button', 'button.fact'].includes(sel) ? [rand] : [] };
+  const root = { querySelectorAll: sel => sel.includes('.layer > .panel') ? [panel] : [] };
+  const document = { querySelector: () => root, querySelectorAll: () => [], activeElement: rand,
+    elementFromPoint: (_, y) => y < 632 ? rand : { contains: () => false } };
+  const page = { evaluate: fn => fn({ document, innerWidth: 1280, innerHeight: 720 }) };
+  const s = await liesFenster(page);
+  assert.deepEqual(s.notizen, []);
+  assert.equal(s.knoepfe.length, 1);
+  assert.equal(s.knoepfe[0].angeschnitten, true);
+  assert.equal(s.knoepfe[0].fokus, true);
+  assert.equal(s.knoepfe[0].aussage, '');
+  top = 635;
+  assert.equal((await liesFenster(page)).knoepfe.length, 0);
+});
+
+test('Bei einer einzigen fehlenden Karte den sichtbaren Rand anwählen, ohne ihn als neue Notiz zu zählen', async () => {
+  const ui = neuerFensterSpieler(1), tasten = [], markiert = new Set();
+  let art = 'welt', fokus = 0;
+  const bild = () => ({ art, ziel: art === 'welt' ? 'Im Notizbuch zwei Informationen verknüpfen (J)' : '',
+    knoepfe: [{ text: '7 Fall 1', reiter: true, aktiv: true },
+      { text: 'Das Siegel.', aussage: 'Das Siegel.', fakt: true, aktiv: markiert.has(0), fokus: fokus === 0 },
+      { text: 'Karte am unteren Rand', aussage: '', fakt: true, angeschnitten: true,
+        aktiv: markiert.has(1), fokus: fokus === 1 }], notizen: [], anzahlFakten: 2 });
+  const page = { evaluate: async () => bild(), waitForTimeout: async () => {},
+    keyboard: { up: async () => {}, down: async k => {
+      tasten.push(k);
+      if (k === 'j') art = art === 'welt' ? 'buch' : 'welt';
+      if (k.startsWith('Arrow')) fokus = 1 - fokus;
+      if (k === 'Enter') markiert.add(fokus);
+    } } };
+  await ui.schritt(page, bild());
+  const meldung = await ui.schritt(page, bild());
+  assert.deepEqual([...markiert].sort(), [0, 1]);
+  assert.match(meldung, /Karte am unteren Rand/);
+  assert.ok(tasten.indexOf('PageDown') >= 0 && tasten.indexOf('PageDown') < tasten.indexOf('v'));
+  assert.deepEqual(ui.liesNeueNotizen(), ['Das Siegel.']);
+});

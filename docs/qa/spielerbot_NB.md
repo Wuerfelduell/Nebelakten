@@ -131,6 +131,16 @@ Im Gespräch ist das Ziel eindeutig. Auf dem Stadtplan stand an Position 5 zweim
 
 Die Gegenprobe g1-16 zeigt, dass auch das Reisejournal anders als in den Fällen 4 und 5 keinen neuen Hauptauftrag nannte. Vor der Meldung (1599) und auf der Fahrt nach „Zum Nordtor.“ (1627) stand dort jeweils „Optional: Wie bekommen die Gäste ihre Schatten zurück?“. Der Bot nahm die Kutsche (1625–1626) und erreichte das Spiegelkabinett (1646). Im [Bild im Kabinett](../../tools/spielerbot/messungen/nb/spiegelkabinett-g1-16.png) lautet die Anzeige weiterhin „Inspektorin Marlowe · Polizeirevier Kettle…“. Die Lupe zeigt auf den Ausgang. Hinter den Spiegeln oben in der Mitte ist eine neue Figur zu sehen.
 
+## Verdeckte Information in der Fallakte bei 1280 × 720
+
+In Ashgrove Lane nach dem Gespräch mit Halloway steht „Im Notizbuch zwei Informationen verknüpfen (J)“. Die Fallakte nennt sieben Informationen. Beim Blättern ist von der letzten Karte im unteren Listenbereich nur der obere Streifen samt Auswahlrahmen frei. Der Text liegt hinter der Leiste mit „Verknüpfen“ und „Schließen“. Auch Bild↓ legte ihn in g1-31 (109) nicht frei. [Bild der ausgewählten Karte](../../tools/spielerbot/messungen/nb/notizbuch-g1-31.png).
+
+Die frühere Sichtprüfung berücksichtigte den Rand des Scrollfensters, übersah aber die darüberliegende Fußleiste. Dadurch konnte der Bot verdeckten Text einbeziehen. Die Läufe bis einschließlich g1-29 sind für die Lesbarkeit dieser Stelle kein verlässlicher Beleg. Der Befund betrifft auch die Auftragsliste im Kontor (g1-24/1754).
+
+In g1-32 blieb der obere Rand der siebten Karte sichtbar. Nach der Wahl per Tastatur leuchtete [„Verknüpfen V“](../../tools/spielerbot/messungen/nb/notizbuch-g1-32.png) auf. In 110 und 111 steht im Protokoll „Karte am unteren Rand“. Ihr Text blieb unbekannt. Der zweite Versuch mit „Elias hat sich aus dem Kanal gezogen.“ führte zu „Schlussfolgerung: Elias ist nicht ertrunken“ und „Greta · hier“ (112). Das Bild belegt einen Lesbarkeitsfehler. Eine Sackgasse ist damit nicht bestätigt.
+
+Vorschlag für Seb: Den sichtbaren Bereich der Liste oberhalb der festen Leiste enden lassen und beim Fokussieren die ganze Karte ins Bild scrollen. Gegenprobe bei 1280 × 720 mit sieben Informationen und zwei Zeilen Reitern. Keine Änderung am Spiel in diesem PR.
+
 ## Echte Sackgassen
 
 Bis zu den erreichten Stellen ist keine echte Sackgasse belegt.
@@ -216,6 +226,7 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 | Nachtmarkt · g1-28, 1247–1260 | Auf die erste Warenprüfung bei Nell folgte der Versuch, am nächsten Platz eine „Person“ zu fragen. E nannte wieder Nell (1253), es folgten zwei weitere Ansprachen und eine zweite Warenprüfung. Der Weg zur Resonanzkammer gelang trotzdem (1272). | Nach bestätigtem Namen und schon geprüftem Angebot auch diesen Platz als versucht merken. „Bis dann.“ beendet den Einkauf. |
 | Fußleiste des Auftragsbuchs im Kontor · g1-24/1754 | Das Bild zeigt oben „Verfolgt · Fall 7“ und die neue Spur zu Fall 8. Der untere Listeneintrag mit „4/5“ liegt hinter „Schließen“. Die Auswertung erkannte dennoch den unteren Knopf. | Im Buch den gesamten beschrifteten Bereich und die Überdeckung am oberen und unteren Rand prüfen. Wenn auch die Überschrift verdeckt ist, einmal weiterblättern. In der Chromium-Nachstellung waren Falltitel, Auftrag und Notiz erst nach Bild↓ lesbar. |
 | Geld-Tipp und Einkauf · g1-29 | Beim Einstieg stand „Damit kaufst du Heilmittel und Ausrüstung, zum Beispiel auf dem Nachtmarkt.“ (14). Vor Felix meldete der Bot keinen erreichbaren Händler. Nach Nells Zutatenstand (1299) bezeichnete er die Angebote als ausgeschöpft, obwohl noch andere Figuren im Bild standen. | Den genannten Markt als mögliches Ziel merken und die Fahrt erst bei passender Anzeige bestätigen. Bei einer solchen ausdrücklichen Empfehlung auch weitere sichtbare Stände prüfen. Nur über geprüfte Angebote berichten. Einkaufsliste, Obergrenze pro Artikel, 45 Suchschritte und Kampfeingaben bleiben unverändert. |
+| Ashgrove Lane, Fallakte 1 · g1-30/185 und g1-31/191 | Beide Bilder zeigen „Im Notizbuch zwei Informationen verknüpfen (J)“ am Kanal, die letzten 20 Aktionen nur noch Gehversuche und Hindernisse. Nach 60 Schritten und rund 113 Weltsekunden war Schluss. Mit strikter Prüfung der Fußleiste las der Bot beim Blättern nur sechs der sieben Karten und ging dann auf die Suche. Bild↓ allein reichte im zweiten Lauf nicht. | Beim Verlust der Markierung nachblättern. Fehlt noch genau eine Karte, ihren sichtbaren Rahmen anwählen und die Auswahl prüfen. Weder verdeckten Inhalt auslesen noch den Rand als Notiz zählen. Das Bild in g1-32 belegt die Wahl, in 112 folgte Greta. |
 
 ## Nachprüfung der Dezember-Läufe
 

@@ -130,6 +130,16 @@ export async function liesFenster(page) {
         rufmuster: b.matches('[data-pattern]'), richtung: b.matches('[data-dir]'), bedeutung: suche(zeile, '.desc'),
       };
     });
+    // Bei kleiner Fensterhöhe ragt manchmal nur noch der obere Rand der
+    // letzten Karte aus der Fußleiste. Deren Rahmen lässt sich anwählen,
+    // der Text bleibt unbekannt. Eine vollständig verdeckte Karte fällt weg.
+    if (art === 'buch') for (const b of panel.querySelectorAll('button.fact')) {
+      if (!b.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || lesbar(b, true)) continue;
+      const r = b.getBoundingClientRect();
+      if (![r.left + 12, r.right - 12].every(x => b.contains(document.elementFromPoint(x, r.top + 8)))) continue;
+      knoepfe.push({ text: 'Karte am unteren Rand', aussage: '', fakt: true, angeschnitten: true,
+        fokus: b.matches('.pad-sel') || document.activeElement === b, aktiv: b.matches('.sel') });
+    }
     const schluesse = liste(panel, '.concl li:not(.empty)').filter((el) => lesbar(el, true)).map(text);
     const notizen = [...toasts.filter((t) => /^(Neuer Hinweis|Bestätigt|Widerlegt|Schlussfolgerung|Querverbindung):/i.test(t)),
       ...knoepfe.filter((b) => b.fakt && b.aussage).map((b) => b.text),
@@ -264,13 +274,24 @@ const fallReiter = /\bFall\s+(\d+|[IVXL]+)\b/i;
 const buchZiel = /notizbuch|schluss\s+ziehen|verknüpf|\(J\)/i;
 const ziffer = (b) => /^[1-9]$/.test(b?.taste);
 
-// Für Knöpfe ohne Ziffer: sichtbaren Rahmen mit Pfeilen zum Knopf bewegen.
+// Beim Blättern kann die Markierung hinter „Schließen“ verschwinden,
+// obwohl daneben weitere Informationen sichtbar sind. Erst die Zeile
+// ins Bild holen, dann ihren Wortlaut oder die Auswahl auswerten.
+async function liesBuchseite(page) {
+  const s = await liesFenster(page);
+  if (s.art !== 'buch' || s.feldFokus || s.knoepfe.some(b => b.fokus && !b.angeschnitten) ||
+      !s.knoepfe.some(b => b.fakt)) return s;
+  await taste(page, 'PageDown');
+  return liesFenster(page);
+}
+
+// Für Knöpfe ohne Ziffer den sichtbaren Rahmen mit den Pfeiltasten bewegen.
 // Im Notizbuch führt ↑ vom ersten Reiter direkt ans untere Ende, ohne im Suchfeld zu landen.
 export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
   if (ziffer(knopf)) { await taste(page, knopf.taste); return true; }
   let art, letzterAbstand = Infinity;
   for (let i = 0; i < 80; i++) {
-    const s = await liesFenster(page);
+    const s = knopf.fakt ? await liesBuchseite(page) : await liesFenster(page);
     art ??= s.art;
     if (s.art !== art) return false;
     if (s.feldFokus) await taste(page, 'Escape');
@@ -389,13 +410,18 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         nachgelesen.add(b.text);
       }
       umfang ??= sicht.anzahlFakten;
+      // Nur der sichtbare Auswahlrahmen nach dem Blättern und die Zahl
+      // „Informationen (n)“ erlauben den Versuch mit der letzten Karte.
+      // Sie liefert keine Aussage und zählt niemals selbst als Fortschritt.
+      const rand = sicht.knoepfe.find(b => b.angeschnitten && b.fokus);
+      if (rand && i > 0 && bekannteFakten.size + 1 === umfang) bekannteFakten.set('', rand);
       if (umgeblaettert || (umfang != null && bekannteFakten.size >= umfang)) { umgeblaettert = true; break; }
       const fokus = sicht.knoepfe.find(b => b.fakt && b.fokus)?.aussage;
       if (fokus && ersterFokus === fokus) { umgeblaettert = true; break; }
       if (fokus && !ersterFokus) ersterFokus = fokus;
       if (sicht.feldFokus) await taste(page, 'Escape');
       await taste(page, 'ArrowUp');
-      sicht = await liesFenster(page);
+      sicht = await liesBuchseite(page);
       if (sicht.art !== 'buch') break;
     }
     return sicht;
@@ -790,26 +816,27 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const paar = versuche.map(p => ({ p, wert: bewertePaar(p) })).sort((a, b) => b.wert - a.wert)[0]?.p;
         if (paar) {
           for (const b of paar) {
+            const dieselbe = e => b.angeschnitten ? e.angeschnitten : e.aussage === b.aussage;
             const ok = await waehleKnopf(page, b);
             const nach = await liesFenster(page);
-            if (!ok || !nach.knoepfe.some(e => e.aussage === b.aussage && e.aktiv)) {
+            if (!ok || !nach.knoepfe.some(e => dieselbe(e) && e.aktiv)) {
               // Beim Neuzeichnen kann ein Knopf aus dem Bild rücken. Über
               // die normale Tastatur zurück zur markierten Aussage blättern.
               let markierung = false;
               for (let i = 0; ok && i < 35; i++) {
-                const blick = await liesFenster(page);
-                const eintrag = blick.knoepfe.find(e => e.aussage === b.aussage);
+                const blick = await liesBuchseite(page);
+                const eintrag = blick.knoepfe.find(dieselbe);
                 if (eintrag) { markierung = eintrag.aktiv; break; }
                 if (blick.feldFokus) await taste(page, 'Escape');
                 await taste(page, 'ArrowDown');
               }
-              if (!markierung) { leseKontext = ''; await taste(page, 'j'); return `Markierung nicht bestätigt: ${b.aussage}`; }
+              if (!markierung) { leseKontext = ''; await taste(page, 'j'); return `Markierung nicht bestätigt: ${b.aussage || b.text}`; }
             }
           }
           await taste(page, 'v');
           paare.add(id(paar));
           const rueckmeldung = await kontrolliereVerbindung(page, ziel, paar.map(b => b.aussage));
-          return `Verknüpfen: „${paar[0].aussage}“ + „${paar[1].aussage}“${rueckmeldung ? ' · ' + rueckmeldung : ''}`;
+          return `Verknüpfen: „${paar[0].aussage || paar[0].text}“ + „${paar[1].aussage || paar[1].text}“${rueckmeldung ? ' · ' + rueckmeldung : ''}`;
         }
         erschoepfteAkten.add(akte);
         if (!kampagne || !akten.some((b) => !erschoepfteAkten.has(aktenname(b)))) buchErschoepft = ziel;
