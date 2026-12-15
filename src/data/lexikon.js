@@ -251,7 +251,7 @@ export const LEXIKON = [
   // --- Menschen und Zirkel ----------------------------------------------------------------
   {
     id: 'beziehungen', gruppe: 'menschen', name: 'Beziehungen',
-    text: 'Jede Figur hat eine Beziehung zu dir und daraus eine von drei Stimmungen: feindselig, neutral oder freundlich. Gespräche, Aufträge und Geschenke ändern sie; über „Etwas schenken …“ im Gespräch gibst du etwas, das die Figur mag. Freundliche Händler verlangen weniger, feindselige mehr.',
+    text: 'Jede Figur hat eine Beziehung zu dir und daraus eine von drei Stimmungen: feindselig, neutral oder freundlich. Gespräche, Aufträge und Geschenke ändern sie; über „Etwas schenken …“ im Gespräch gibst du etwas, das die Figur mag. Die Option steht nur bei Figuren, bei denen ein Geschenk gerade etwas bewirkt. Freundliche Händler verlangen weniger, feindselige mehr.',
     frei: (s) => (s.relationList?.().length ?? 0) > 0,
   },
   {

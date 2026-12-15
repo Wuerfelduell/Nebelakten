@@ -244,3 +244,45 @@ test('„Etwas schenken“ nur bei Figuren, bei denen die Beziehung etwas bewirk
   assert.ok(ohne.length > 0, 'manche Figuren haben nichts davon');
   assert.equal(s.giftMatters('gibt_es_nicht'), false);
 });
+
+test('„Etwas schenken“ verschwindet, sobald ein Geschenk nichts mehr bewirkt (Seb 15.12.)', () => {
+  const max = content.relations.rules.geschenk_max ?? 3;
+  // Bedingung offen: Gretas freundliche Option (Riechsalz) ist noch nicht abgeholt
+  let s = fresh();
+  assert.ok(s.giftMatters('greta'), 'neutral: freundliche Option noch offen');
+  s.changeRelation('greta', 3);
+  assert.equal(s.mood('greta'), 'freundlich');
+  assert.equal(s.giftMatters('greta'), false, 'schon freundlich: mehr bringt nichts');
+  s.changeRelation('greta', -10);
+  assert.equal(s.mood('greta'), 'feindselig');
+  s.flags.add('bz_greta_geschenk');
+  assert.equal(s.giftMatters('greta'), false, 'feindselig, Riechsalz längst abgeholt: keine offene Bedingung');
+  s.flags.delete('bz_greta_geschenk');
+  assert.ok(s.giftMatters('greta'), 'feindselig, Riechsalz noch offen: Geschenke helfen zurück');
+  // Händler: nur bis freundlich (Nachlass gibt es einmal)
+  const merchant = Object.keys(content.market.merchants).find((id) => content.npcs[id] && !s.usesBond(id));
+  s = fresh();
+  assert.ok(s.giftMatters(merchant));
+  s.changeRelation(merchant, 3);
+  assert.equal(s.giftMatters(merchant), false, 'freundlicher Händler: Nachlass schon da');
+  // Gefährte: bis zur Obergrenze der zählenden Geschenke
+  s = fresh();
+  assert.ok(s.giftMatters('zunder'));
+  s.gifts.zunder = max;
+  assert.equal(s.giftMatters('zunder'), false, `nach ${max} angenommenen Geschenken zählt keins mehr`);
+});
+
+test('K1–K3: jede Figur mit „Etwas schenken“ hat eine echte Wirkung, und reine Statisten haben keine Option (Seb 15.12.)', () => {
+  const s = fresh();
+  const spaet = /^(cw_|bh_|vm_|o3_|hs_|reise_|treffen_cw)/;
+  const figuren = new Set();
+  for (const [mid, m] of Object.entries(content.maps)) if (!spaet.test(mid)) for (const n of m.npcs ?? []) if (content.npcs[n.id]) figuren.add(n.id);
+  const mit = [...figuren].filter((id) => s.giftMatters(id));
+  for (const id of mit) {
+    const merchant = !!content.market.merchants[id];
+    assert.ok(s.usesBond(id) || merchant || Object.values(content.dialogues).some((d) => Object.values(d.nodes ?? {})
+      .some((n) => (n.choices ?? []).some((c) => s.relationStillOpen(c, id)))), `${id}: Schenken ohne Wirkung`);
+  }
+  for (const id of ['kgl_e_bettler', 'ned', 'barnaby', 'ds_ok_kalkmarkt', 'fs_salzsegen_gast_1']) assert.equal(s.giftMatters(id), false, `${id}: Statist ohne Wirkung`);
+  assert.ok(mit.length >= 40 && mit.length < figuren.size / 2, `${mit.length} von ${figuren.size}`);
+});

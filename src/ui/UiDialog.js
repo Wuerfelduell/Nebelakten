@@ -147,9 +147,9 @@ export class UiDialog {
       <h3>Etwas schenken${who}</h3>
       <p class="tastes">Hat ein Auge für <b>${esc(known)}</b>${s.relationRules().geschenk_wert ? `; Wertvolles (ab ${s.relationRules().geschenk_wert} Schilling) nimmt jeder an` : ''}. Zählt bis zu ${s.relationRules().geschenk_max} Mal${(s.gifts[npc.id] ?? 0) ? ` (${Math.min(s.gifts[npc.id], s.relationRules().geschenk_max)} schon)` : ''}.</p>
       ${feedback ? `<div class="feedback">${esc(feedback)}</div>` : ''}
-      <ul class="choices giftlist">${items.map((it, i) => `<li><button data-gift="${it.id}" class="${it.fit}">${i < 9 ? `<span class="key">${i + 1}</span> ` : ''}${itemIcon(it.id)}${esc(it.name)} <span class="muted">×${it.count}</span>${tag(it)}</button></li>`).join('') || '<li class="empty">Du hast nichts, was du verschenken könntest.</li>'}</ul>
+      <ul class="choices giftlist">${!s.giftMatters(npc.id) ? '<li class="empty">Ein weiteres Geschenk bringt hier gerade nichts mehr.</li>' : items.map((it, i) => `<li><button data-gift="${it.id}" class="${it.fit}">${i < 9 ? `<span class="key">${i + 1}</span> ` : ''}${itemIcon(it.id)}${esc(it.name)} <span class="muted">×${it.count}</span>${tag(it)}</button></li>`).join('') || '<li class="empty">Du hast nichts, was du verschenken könntest.</li>'}</ul>
       <div class="actions"><button data-act="back">Zurück <span class="key">Esc</span></button></div>`, `dialogue with-portrait gift`);
-    this.giftIds = items.map((it) => it.id);
+    this.giftIds = s.giftMatters(npc.id) ? items.map((it) => it.id) : []; // Wirkung erreicht: nichts mehr anbieten
     el.querySelectorAll('[data-gift]').forEach((b) => { b.onclick = () => this.giveGift(b.dataset.gift); });
     el.querySelector('[data-act=back]').onclick = () => this.closeGift();
   }
