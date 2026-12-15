@@ -15,7 +15,7 @@ Die Versuche g1-19 bis g1-24 liefen auf `9d369d43`. Darin ist #330 mit der geän
 
 ## Technische Unterbrechungen
 
-Neustarts der Cloud-Umgebung beendeten einzelne Versuche vor dem Abschlussbericht. In g1-19 endete das Protokoll beim zweiten Wachsmann (514 nach 8:30 Minuten), in g1-25 nach der Rückkehr vom Atelier auf den Altmarkt (1438 nach 27:19 Minuten) und in g1-27 zu Beginn des Kampfes gegen den Aschewächter (280 nach 4:19 Minuten). Hier liegen nur die bis dahin aufgenommenen Bilder und Aktionen vor. Die nächste Probe begann jeweils bei „Neues Spiel“.
+Neustarts der Cloud-Umgebung beendeten einzelne Versuche vor dem Abschlussbericht. In g1-19 endete das Protokoll beim zweiten Wachsmann (514 nach 8:30 Minuten), in g1-25 nach der Rückkehr vom Atelier auf den Altmarkt (1438 nach 27:19 Minuten) und in g1-27 zu Beginn des Kampfes gegen den Aschewächter (280 nach 4:19 Minuten). In g1-32 brach die Verbindung nach „Fall gelöst“ (179) auf dem Rückweg in Ashgrove Lane ab (187 nach 3:15 Minuten). Nach der Wiederverbindung war der Prozess beendet. Hier liegen nur die bis dahin aufgenommenen Bilder und Aktionen vor. Die nächste Probe begann jeweils bei „Neues Spiel“.
 
 ## Kampf-Wand am Aschewächter
 
@@ -139,7 +139,7 @@ Die frühere Sichtprüfung berücksichtigte den Rand des Scrollfensters, übersa
 
 In g1-32 blieb der obere Rand der siebten Karte sichtbar. Nach der Wahl per Tastatur leuchtete [„Verknüpfen V“](../../tools/spielerbot/messungen/nb/notizbuch-g1-32.png) auf. In 110 und 111 steht im Protokoll „Karte am unteren Rand“. Ihr Text blieb unbekannt. Der zweite Versuch mit „Elias hat sich aus dem Kanal gezogen.“ führte zu „Schlussfolgerung: Elias ist nicht ertrunken“ und „Greta · hier“ (112). Das Bild belegt einen Lesbarkeitsfehler. Eine Sackgasse ist damit nicht bestätigt.
 
-Vorschlag für Seb: Den sichtbaren Bereich der Liste oberhalb der festen Leiste enden lassen und beim Fokussieren die ganze Karte ins Bild scrollen. Gegenprobe bei 1280 × 720 mit sieben Informationen und zwei Zeilen Reitern. Keine Änderung am Spiel in diesem PR.
+Ich schlage vor, die Liste oberhalb der festen Leiste enden zu lassen und beim Fokussieren die ganze Karte ins Bild zu scrollen. Seb kann den Ausschnitt bei 1280 × 720 mit sieben Informationen und zwei Zeilen Reitern prüfen. Der Spielcode bleibt unverändert.
 
 ## Echte Sackgassen
 
