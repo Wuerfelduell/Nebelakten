@@ -16,6 +16,13 @@ export default {
     enemy_wx_brandt: { datei: 'battle/enemy_wx_brandt.png', zelle: 64, raster: 'standard' },
     // raster: 'standard' | 'boss' (siehe STIL.md). Andere Raster nur mit eigenem aliase-Objekt nach Absprache.
   },
+  // raster: 'boss12' (Seb 15.12., feine Bosse): 12x6, Reihe 0 = Ruhe Phase 1/2/3 je 4 Bilder (idle_p1/_p2/_p3), dann attack1 12, attack2 12, special 12, hurt 6, defeated 12.
+  kampfEffekte: {                                                // Effekt-Ebene, die über die Figurenzelle hinausragt (nur Bosse)
+    enemy_wx_brandt: { datei: 'battle/enemy_wx_brandt_fx.png', zelle: 256 },
+    // raster 'fx12' (Standard): 12x3 = attack1, attack2, special, Bild für Bild synchron zur Körperreihe gleichen Namens.
+    // Die Figurenzelle (z. B. 128) liegt in der Effektzelle bei versatz (Standard: x = (256-128)/2 = 64, y = (256-128)*3/4 = 96),
+    // also 64 px Platz links/rechts, 96 oben, 32 unten. Effekt-Pixel nur außerhalb/über der Figur, die Figur selbst NICHT mitzeichnen.
+  },
   begegnungen: { wx_brandt_rein: 'enemy_wx_brandt' },          // Begegnungs-Id → Kampfblatt
   kartenfiguren: { neue_begegnung: 'characters/x.png' },        // Kartengegner 16x32
   portraets: { neue_npc_id: 'neue_npc_id_emotions.png' },       // Datei unter public/sprites/portraits/

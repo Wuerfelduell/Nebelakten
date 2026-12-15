@@ -3980,6 +3980,10 @@ for (const k of Object.keys(BATTLE_SHEET_SCALE)) if (!UEBERGROSS.test(k)) delete
 export const CODEX_RASTER = {
   standard: { columns: 6, rows: 5, reihen: [['idle', 4, -1, 4], ['attack1', 6], ['attack2', 6], ['hurt', 3], ['defeated', 6]] },
   boss: { columns: 6, rows: 6, reihen: [['idle', 4, -1, 4], ['attack1', 6], ['attack2', 6], ['special', 6], ['hurt', 3], ['defeated', 6]] },
+  // Seb 15.12.: feinere Bosse, doppelt so viele Zwischenbilder. 12x6: Reihe 0 = Ruhe in drei Phasen (je 4), dann 12/12/12/6/12.
+  boss12: { columns: 12, rows: 6, reihen: [['idle', 4, -1, 6, [['idle_p1', 0, 4, -1, 6], ['idle_p2', 4, 4, -1, 6], ['idle_p3', 8, 4, -1, 6]]], ['attack1', 12, 0, 14], ['attack2', 12, 0, 14], ['special', 12, 0, 14], ['hurt', 6, 0, 12], ['defeated', 12, 0, 12]] },
+  // Effekt-Ebene eines Bosses (kampfEffekte): 12x3 große Zellen über der Figur, gleicher Takt wie die Körperreihen von boss12.
+  fx12: { columns: 12, rows: 3, reihen: [['attack1', 12, 0, 14], ['attack2', 12, 0, 14], ['special', 12, 0, 14]] },
 };
 /** Kampfblatt → Animationsdefinition (für Blätter aus dem Codex-Eingang, die kein Manifest haben). */
 export const CODEX_ANIM = {};
@@ -3987,10 +3991,20 @@ export function codexRasterDef(raster) {
   const r = CODEX_RASTER[raster];
   if (!r) return null;
   const animations = {};
-  r.reihen.forEach(([name, n, repeat = 0, fps = 8], reihe) => {
+  r.reihen.forEach(([name, n, repeat = 0, fps = 8, teile = []], reihe) => {
     animations[name] = { frames: Array.from({ length: n }, (_, i) => reihe * r.columns + i), frameRate: fps, repeat };
+    for (const [teil, start, len, rep = 0, f = fps] of teile) animations[teil] = { frames: Array.from({ length: len }, (_, i) => reihe * r.columns + start + i), frameRate: f, repeat: rep };
   });
   return { columns: r.columns, rows: r.rows, animations };
+}
+/** Kampfblatt → Effekt-Ebene { key, versatz: [x, y] } (Codex `kampfEffekte`): große Zellen, die über die Figurenzelle hinausragen. */
+export const GEGNER_KAMPF_FX = {};
+/** Welche Effekt-Reihe gehört zu einer Kampfanimation der Figur? (Aliasse des Körperblatts zählen.) */
+export function gegnerFxReihe(sheet, name) {
+  const fx = GEGNER_KAMPF_FX[sheet];
+  const anims = fx && CODEX_ANIM[fx.key]?.animations;
+  if (!anims) return null;
+  return [name, ANIM_ALIASES[sheet]?.[name]].find((n) => n && anims[n]) ?? null;
 }
 /** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
 export const CODEX_BEGEGNUNGEN = {};
@@ -4009,6 +4023,15 @@ export function codexEintragen(eintraege) {
       ANIM_ALIASES[key] = k.aliase ?? (k.raster === 'boss' ? { attack: 'attack1', special: 'special', cast: 'attack2' } : { attack: 'attack1', special: 'attack2', cast: 'attack2' });
       delete GEGNER_VARIANTEN[key]; // eigenes Blatt statt Umfärbung
       neu.push(key);
+    }
+    for (const [key, k] of Object.entries(e.kampfEffekte ?? {})) {
+      const fxKey = `${key}__fx`;
+      const def = codexRasterDef(k.raster ?? 'fx12');
+      BATTLE_SHEETS[fxKey] = [k.datei, k.zelle];
+      if (def) CODEX_ANIM[fxKey] = { id: fxKey, file: k.datei, frameWidth: k.zelle, frameHeight: k.zelle, ...def };
+      const z = BATTLE_SHEETS[key]?.[1] ?? k.zelle;
+      GEGNER_KAMPF_FX[key] = { key: fxKey, versatz: k.versatz ?? [(k.zelle - z) / 2, ((k.zelle - z) * 3) / 4] };
+      neu.push(fxKey);
     }
     for (const [enc, key] of Object.entries(e.begegnungen ?? {})) { ENCOUNTER_SHEETS[enc] = key; CODEX_BEGEGNUNGEN[enc] = key; neu.push(`enc:${enc}`); }
     for (const [enc, def] of Object.entries(e.kartenfiguren ?? {})) { OVERWORLD_SHEETS[enc] = typeof def === 'string' ? [def, 16, 32] : def; neu.push(`karte:${enc}`); }
