@@ -106,6 +106,7 @@ export async function liesFenster(page) {
     const kapitel3Beleg = art === 'text' && (endeK3.test(kopf) || eaEnde.test(tafelsatz)) ? tafelsatz : null;
     const knoepfe = liste(panel, 'button').map((b) => {
       const taste = suche(b, '.key, .num');
+      const pin = b.matches('.pin') && b.getBoundingClientRect();
       // Auf der Stadtkarte erscheint der Ortsname erst beim Anwählen: der
       // Name im durchsichtigen Schild gehört bis dahin nicht zur Beobachtung.
       const beschriftung = b.matches('.pin')
@@ -121,6 +122,7 @@ export async function liesFenster(page) {
         reiter: b.matches('.tabs > .tab[data-tab]'), fakt: b.matches('.fact'), aussage,
         aktiv: b.matches('.sel'), widerlegt: b.matches('.fact.refuted'),
         zielmarke: suche(b, '.goaltag'), reiseziel: b.matches('.pin, .unpinned button'),
+        lage: pin ? Math.round((pin.left + pin.right) / 2) + '/' + Math.round((pin.top + pin.bottom) / 2) : '',
         modus: b.matches('.modes .mode'),
         kontext: suche(zeile, '.qname, strong'), auftragsziel: suche(zeile, '.qgoal'),
         offeneAkte: b.matches('[data-quest-case]') && !b.closest('.quest.done'),
@@ -319,9 +321,9 @@ export async function waehleKnopf(page, knopf, richtung = 'ArrowUp') {
 // einen anderen, zufällig noch unbesuchten Pin ausweichen.
 export function neueStadtkarte() {
   const namen = new Map(), besucht = new Set(), fahrten = new Map();
-  let schritte = 0, stadt = '', gewaehlt = '';
+  let schritte = 0, stadt = '', gewaehlt;
   return {
-    schliessen() { namen.clear(); schritte = 0; stadt = ''; gewaehlt = ''; },
+    schliessen() { namen.clear(); schritte = 0; stadt = ''; gewaehlt = null; },
     bekannterHalt(richtung) {
       // „Zur Gießerei“ kann den schon gelesenen Namen einer
       // Glockengießerei abkürzen. Bei mehreren Treffern nicht raten.
@@ -333,12 +335,16 @@ export function neueStadtkarte() {
       const offen = s.knoepfe.filter(b => !b.gesperrt);
       const modi = offen.filter(b => b.modus);
       const passt = name => name?.toLowerCase().includes(ort.toLowerCase());
+      // Neue Halte verschieben die Nummern. Nur eine bereits bestätigte
+      // Stelle auf dem sichtbaren Plan wiederverwenden. Bei Listen ohne
+      // Pins bleibt die vom Abfahrtsort abhängige Taste ein Anhaltspunkt.
+      const stelle = b => JSON.stringify([stadt, von, b.lage || b.taste]);
       if (modi.length) {
         // Je nach Abfahrtsort haben dieselben Tasten andere Ziele.
         // Erst die Tafel mit der Wahl der Reiseart bestätigt den Namen.
         if (gewaehlt && s.titel) {
-          namen.set(gewaehlt, s.titel);
-          if (stadt) fahrten.set([stadt, von, gewaehlt].join('/'), s.titel);
+          namen.set(gewaehlt.taste, s.titel);
+          if (stadt) fahrten.set(stelle(gewaehlt), s.titel);
         }
         if (ort && !passt(s.titel)) {
           await taste(page, 'Escape');
@@ -356,7 +362,7 @@ export function neueStadtkarte() {
       });
       const lesbar = orte.filter(b => namen.has(b.taste));
       const gefunden = ort
-        ? lesbar.find(b => passt(b.text)) ?? orte.find(b => !namen.has(b.taste) && passt(fahrten.get([stadt, von, b.taste].join('/'))))
+        ? lesbar.find(b => passt(b.text)) ?? orte.find(b => !namen.has(b.taste) && passt(fahrten.get(stelle(b))))
         : orte.find(b => /^ziel$/i.test(b.zielmarke)) ?? lesbar.filter(b => treffer(b.text, ziel))
           .sort((a, b) => treffer(b.text, ziel) - treffer(a.text, ziel))[0];
       if (!gefunden && lesbar.length < orte.length && schritte++ < 2 * orte.length + 4) {
@@ -367,8 +373,8 @@ export function neueStadtkarte() {
       }
       const wahl = gefunden ?? (!ort && lesbar.find(b => !besucht.has(b.text)));
       if (!wahl || !await waehleKnopf(page, wahl)) return null;
-      gewaehlt = wahl.taste;
-      return 'Stadtkarte: ' + (namen.get(gewaehlt) ?? 'Kartenmarke ' + gewaehlt);
+      gewaehlt = wahl;
+      return 'Stadtkarte: ' + (namen.get(wahl.taste) ?? 'Kartenmarke ' + wahl.taste);
     },
   };
 }

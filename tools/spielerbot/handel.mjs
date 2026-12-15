@@ -294,6 +294,9 @@ export function neuerHandelsSpieler() {
           if (vorhaben.laden) vorhaben.versucht.add(ladenKey(vorhaben.laden));
           if (person) vorhaben.versucht.add(ladenKey(person));
           Object.assign(vorhaben.bestand, kauf.stand);
+          // Sind beide Waren im Laden geprüft, vor dem Kampf nur noch
+          // zu einem konkreten Anbieter gehen. Den offenen Bestand melden.
+          if (Number.isInteger(kauf.stand?.Heiltrank) && Number.isInteger(kauf.stand.Ruhetee)) vorhaben.beideGeprueft = true;
           vorhaben.laden = null;
           if (kauf.restgeld <= 0) vorhaben.grund = 'Alle verfügbaren Schilling ausgegeben.';
           if (['Heiltrank','Ruhetee'].every(n => vorhaben.bestand[n] >= 10)) vorhaben.grund = 'Mindestens zehn Heiltränke und zehn Ruhetee bestätigt.';
@@ -388,8 +391,11 @@ export function neuerHandelsSpieler() {
         // Vor Ort Leute fragen und neue Märkte erkunden. Für eine Rückfahrt
         // braucht es einen Anhaltspunkt für einen Laden, nicht nur „Markt“
         // im Ortsnamen oder die Aufschrift „Laternenöl-Händler“.
-        vorhaben.laden = anbieter() ?? [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
-          .find(p => !vorhaben.versucht.has(ladenKey(p)) && marktMitAussicht(p));
+        vorhaben.laden = anbieter();
+        if (!vorhaben.laden && !vorhaben.beideGeprueft) {
+          vorhaben.laden = [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
+            .find(p => !vorhaben.versucht.has(ladenKey(p)) && marktMitAussicht(p));
+        }
       }
       if (amMarkt(vorhaben.laden) && welt) {
         const abstand = p => Math.hypot(p.x - welt.fuss.x, p.y - welt.fuss.y);
