@@ -383,6 +383,14 @@ button.small { font-size: 0.8em; padding: 0.1em 0.5em; }
 .portrait { float: left; width: 4.5em; height: 4.5em; margin: 0 0.8em 0.3em 0; background-size: 400% 100%; background-repeat: no-repeat;
   image-rendering: pixelated; border: 0.125em solid var(--line); }
 .panel.dialogue.with-portrait .choices { clear: both; }
+/* Seb 15.12.2026: Gespräche mit vielen Antworten (Zunder, Dunscar-Einwohner, Hedda …) liefen oben aus dem Bild.
+   Das Fenster bleibt jetzt in der Bildhöhe: Die Antwortliste scrollt ab 22em, der Text darüber nimmt den Rest und
+   scrollt selbst, wenn er länger ist. Bild und Steckbrief schrumpfen nicht. */
+.panel.dialogue.gespraech { max-height: 100%; display: flex; flex-direction: column; }
+.panel.dialogue.gespraech > * { flex: none; }
+.panel.dialogue.gespraech > .dlg-kopf { flex: 0 1 auto; min-height: 5em; overflow-y: auto; overflow-x: hidden; }
+.panel.dialogue.gespraech > .dlg-kopf::after { content: ''; display: block; clear: both; }
+.panel.dialogue.gespraech > .choices { max-height: 22em; overflow-y: auto; overflow-x: hidden; padding-right: 0.2em; }
 .badge .atlas-icon { margin-right: 3px; vertical-align: -4px; }
 
 .meter.digest .dfill { height: 100%; background: var(--gold); transition: width 0.3s linear; }
