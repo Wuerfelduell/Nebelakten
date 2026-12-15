@@ -1574,6 +1574,11 @@ html:not(.touch) .tm-stamp { font-size: max(9px, 0.85em); }
   background: rgba(24, 20, 16, 0.97); border-top: 0.125em solid var(--line);
 }
 .panel.notebook.journal > .feedback:empty { min-height: 0; margin: 0; }
+/* Spielerbot NB (15.12.): Nur der Inhalt scrollt, nicht das ganze Fenster. Vorher lag das Ende innerer Listen
+   (letzte Karte der Fallakte, unterster Auftrag) bei 1280×720 hinter der festen Leiste mit Verknüpfen/Schließen. */
+.panel.notebook.journal { overflow: hidden; }
+.panel.notebook.journal > :is(.nb-body, .nb-results) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.panel.notebook.journal > .actions:last-child { position: static; margin-top: 0.3em; }
 .build-stamp { font-size: 0.55em; opacity: 0.55; }
 
 /* Bestiarium als Wegweiser (core/Bestiar.js): Fundorte, Stufen, Schwächen, „Für deinen Pfad gesucht“ */

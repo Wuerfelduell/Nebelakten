@@ -316,9 +316,16 @@ export function withSpawnOffset(content, p) {
   const { spawn_offset: off, ...rest } = p;
   const taken = new Set([...(m.npcs ?? []), ...(m.interactables ?? [])].filter((o) => o.tile).map((o) => `${o.tile[0]},${o.tile[1]}`));
   const free = (x, y) => !taken.has(`${x},${y}`) && /[.swg]/.test(m.rows?.[y]?.[x] ?? ''); // außerhalb der Karte ist nichts frei
+  // Spielerbot NB 15.12.: Mindestens drei Kacheln Abstand zu Ausgängen und Türen, wo möglich. Der Spawn steht meist vor dem Eingang; dort fing
+  // „Anweisung für Helfende lesen“ im Revier das E vor „Revier verlassen (Stadtkarte)“ ab.
+  const tueren = (m.interactables ?? []).filter((o) => o.tile && ['travel', 'door'].includes(o.kind));
+  const abseits = (x, y) => !tueren.some((o) => Math.max(Math.abs(o.tile[0] - x), Math.abs(o.tile[1] - y)) <= 2);
   // Vorgabe-Versatz, sonst die nächste freie Bodenkachel rund um den Spawn, damit kein Objekt eines anderen Pakets überdeckt wird
   const candidates = [off, [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 2], [0, -2]];
-  const pick = candidates.find(([dx, dy]) => free(base[0] + dx, base[1] + dy)) ?? off;
+  const weiter = [[2, -1], [-2, -1], [2, 1], [-2, 1], [1, -2], [-1, -2], [2, -2], [-2, -2], [3, 0], [-3, 0], [0, -3], [3, -1], [-3, -1]];
+  const at = ([dx, dy]) => [base[0] + dx, base[1] + dy];
+  const pick = [...candidates, ...weiter].find((d) => free(...at(d)) && abseits(...at(d)))
+    ?? candidates.find((d) => free(...at(d))) ?? off;
   return { ...rest, tile: [base[0] + pick[0], base[1] + pick[1]] };
 }
 
