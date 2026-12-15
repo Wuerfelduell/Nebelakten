@@ -2438,3 +2438,23 @@ test('Nennt E am nächsten Stand dieselbe befragte Person, geht der Einkauf ohne
     ziele: markt.ziele.map(p => p.x === 248 ? { ...p, name, prompt } : p) }, nav, ziel);
   assert.deepEqual(orte, [216, 248, 328]);
 });
+
+test('Auf dem Einkaufsweg sind „Nein, danke.“ und „Ein andermal.“ Ausgänge ohne Ausgabe oder Einsatz', async () => {
+  for (const [angebot, ende] of [['Eine Flasche, bitte.', 'Nein, danke.'], ['Ich kämpfe. (3 Schilling)', 'Ein andermal.']]) {
+    const handel = neuerHandelsSpieler(), tasten = [];
+    const page = { evaluate: async () => null, waitForTimeout: async () => {},
+      keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+    const ziel = 'Gegner stellen · Gießerei', p = { art: 'npc', name: 'Person', x: 328, y: 121 };
+    const welt = { karte: 'Nachtmarkt', geld: 529, fuss: { x: 330, y: 106 }, ziele: [p] };
+    const nav = { schritt: async () => {} };
+    await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: welt.karte }] }, null, nav, '');
+    await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+    await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+    await handel.schritt(page, { art: 'welt', ziel }, welt, nav, ziel);
+    nav.letzterKontakt = { ...p, karte: welt.karte };
+    await handel.schritt(page, { art: 'dialog', name: 'Marktstand', knoepfe: [
+      { wahl: true, text: '1 ' + angebot, taste: '1' }, { wahl: true, text: '2 ' + ende, taste: '2' }] }, null, nav, ziel);
+    assert.deepEqual(tasten, ['i', 'Escape', '2']);
+    assert.deepEqual(handel.bericht.kaeufe, []);
+  }
+});

@@ -278,7 +278,8 @@ export function neuerHandelsSpieler() {
         // Auf der Suche nach Vorräten keine anderen Aufträge oder
         // Übungskämpfe beginnen. Außerhalb des Einkaufs weiter zuhören.
         if ((amStand && !angebot) || (angebot && geprueft && vorhaben)) {
-          const ende = s.knoepfe.find(b => b.wahl && !b.gesperrt && istAbschied(b.text));
+          const ende = s.knoepfe.find(b => b.wahl && !b.gesperrt && (istAbschied(b.text) ||
+            /^\d*\s*(?:nein,? danke|ein andermal)[.!]?$/iu.test(b.text)));
           if (ende && await waehleKnopf(page, ende)) return (angebot ? 'Nach dem Einkauf' : 'Ohne Warenangebot') + ' verabschieden bei ' + person.name;
         }
       }
