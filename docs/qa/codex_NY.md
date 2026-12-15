@@ -2,7 +2,7 @@
 
 **7/10.** Pfiffs Zettel und die EA-Karte schließen K3 bewusst ab, doch in Fall 3 und 9 zeigt der Wegweiser auf unsichtbare Ziele und in Wexmoor widersprechen mehrere Szenen dem gewählten Ende.
 
-Stand `4d6d2450` · **1 BLOCKER** im Nebenauftrag, **5 STARK**, **9 KLEIN**. Beide Browserläufe erreichten K3. Der Spielerbot mit sichtbaren Hinweisen und Tasten kam bis Fall 3. Zustandsproben arbeiten mit `loadContent()` aus `tests/helpers.js`.
+Prüfstand `4d6d2450` · **1 BLOCKER** im Nebenauftrag, **5 STARK**, **9 KLEIN**. Beide Browserläufe erreichten K3. Der Spielerbot mit sichtbaren Hinweisen und Tasten kam bis Fall 3. Zustandsproben arbeiten mit `loadContent()` aus `tests/helpers.js`.
 
 ## Befunde nach Schwere
 
@@ -16,17 +16,17 @@ Stand `4d6d2450` · **1 BLOCKER** im Nebenauftrag, **5 STARK**, **9 KLEIN**. Bei
 
 **S2 · In der Sternwarte zeigt der Wegweiser zu früh auf den Spiegel.** `src/data/quests.json:1503–1510`, `src/core/Guide.js:44–49,388–400`, `src/data/maps/sternwarte.json:168–225`, `src/data/encounters.json:1565,1637,1655`. Fall 9 verfolgen, Marlowe Professor und Neumond nennen, die Sternwarte betreten. Für „Stelle den Drahtzieher“ liefert `aktuellesZiel` vor und nach dem Sternlicht `spiegel9`. Beide Male ist `meets(visible_if)` falsch. Erst die zweite Starling-Phase setzt `starling_beaten`. Der Wegweiser sollte die Effekte verketteter Kämpfe berücksichtigen und nacheinander `sternlicht9 → starling9 → spiegel9` zeigen.
 
-**S3 · Der Bote nimmt die Entscheidung am Leuchtfeuer vorweg.** `src/data/wexmoor.json:16796,13934–13965`, `src/core/CombatRunde.js:151–164`, `src/core/GameState.js:619`, `src/data/zeitungEcho.js:70–71,137–143`, `src/core/Newspapers.js:15–17,35–37`. Nach dem Sieg bleibt „eine Flamme in einer Linse“. Noch vor Brandts Wahl löst `won_leuchtfeuer` die Meldung „Das Licht im Leuchtturm ist aus“ aus. Danach Meer oder Ring wählen. Das Archiv behält die Meldung neben „brennt weiter“ (`src/data/packs/lore/zeitungen.json:658,673`). **A (empfohlen)** Die Dunkelmeldung erst bei `k2_end_moor` auslösen. **B** Vor der Wahl nur vom Verstummen der Stimmen berichten.
+**S3 · Der Bote nimmt die Entscheidung am Leuchtfeuer vorweg.** `src/data/wexmoor.json:16796,13934–13965`, `src/core/CombatRunde.js:151–164`, `src/core/GameState.js:619`, `src/data/zeitungEcho.js:70–71,137–143`, `src/core/Newspapers.js:15–17,35–37`. Nach dem Sieg bleibt „eine Flamme in einer Linse“. Noch vor Brandts Wahl löst `won_leuchtfeuer` die Meldung „Das Licht im Leuchtturm ist aus“ aus. Danach Kits Kahn oder den Ring wählen. Das Archiv behält die Meldung neben „brennt weiter“ (`src/data/packs/lore/zeitungen.json:658,673`, `src/data/zeitungEcho.js:139–144`). **A (empfohlen)** Die Dunkelmeldung erst bei `k2_end_moor` auslösen. **B** Vor der Wahl nur vom Verstummen der Stimmen berichten.
 
 **S4 · Zunder kehrt trotz Abschied an den Kahn zurück.** `src/data/wexmoor.json:533,3853,11526–11537`, `src/data/lagerfeuer.js:23,189–196`, `src/core/Lagerfeuer.js:97–106`. Den Ring übernehmen, auf dem Kahn Zunders Zettel lesen, in der Koje schlafen. Laut Karte „Zunder kommt nicht mehr zum Kahn“. In `k2_abschied` sitzt sie dort und drückt dir einen Becher in die Hand. **A (empfohlen)** Ihre Warnung auf dem Zettel lassen und persönliche Feuerrunden nach der Amtsübernahme ausblenden. **B** Den Besuch als ausdrücklich letzte Ausnahme erzählen.
 
-**S5 · Nach drei Wochen auf See stehst du wieder im Turm.** `src/data/wexmoor.json:552–556,1334–1364,13960–13965`, `src/core/GameState.js:1057–1066`, `src/ui/Ui.js:1028–1030`. Bei Brandt über Kit fliehen. „Drei Wochen später legt Kits Kahn nachts am Torfstich an.“ Im Zustandsversuch mit `s.map='wx_leuchtturm'` und `s.applyEffects({ending:'k2_meer'})` bleibt die Karte `wx_leuchtturm`. Der nächste Brief liegt auf Zunders Kahn. **A (empfohlen)** Nach der Kapitelkarte am Torfstich einsetzen. **B** Den Rückweg zum Turm erzählen.
+**S5 · Nach drei Wochen auf Kits Kahn stehst du wieder im Turm.** `src/data/wexmoor.json:552–556,1334–1364,13960–13965`, `src/core/GameState.js:1057–1066`, `src/ui/Ui.js:1028–1030`. Bei Brandt über Kit fliehen (`k2_meer`). „Drei Wochen später legt Kits Kahn nachts am Torfstich an.“ Im Zustandsversuch mit `s.map='wx_leuchtturm'` und `s.applyEffects({ending:'k2_meer'})` bleibt die Karte `wx_leuchtturm`. Der nächste Brief liegt auf Zunders Kahn. In `main` bei `0a8d9a13` führt die Flucht nun übers Moor („Hinaus aufs Moor“, Z. 542), Anlegestelle und fehlender Ortswechsel bleiben gleich. **A (empfohlen)** Nach der Kapitelkarte am Torfstich einsetzen. **B** Den Rückweg zum Turm erzählen.
 
 ### KLEIN
 
 **L1 · Fall 7 kann die Abreise verdrängen.** `src/data/dialogues/revier.json:458–465,1375,1412,1494,177–182`, `src/data/case_08.json:259–271`, `src/core/GameState.js:655–660`, `src/core/Guide.js:575–577`. Fall 7 annehmen, das Kontor aufschieben, über Nan und Marlowe Fall 8 öffnen, den Rattenfänger und danach in Fall 9 Vey beschuldigen. Neben `k1_abreise` bleibt Fall 7 aktiv. `aktuellesZiel` nennt „Mr. Ambrose Finch“. **A (empfohlen)** Die Abreise automatisch verfolgen, Fall 7 wählbar lassen. **B** Vor dem Einsteigen auf den offenen Fall hinweisen.
 
-**L2 · Vey sitzt angeblich schon ein.** `src/data/einwohnerGeplauder.js:79`, `src/data/dialogues/revier.json:1553–1557`, `src/data/case_09.json:262`, `src/data/uebergaenge.js:33`. Bei `c9_vey` kann man „Miriam Vey sitzt“ hören. Die Wahl setzt voraus, dass Vey nicht verhaftet ist. Der Bahnhof nennt „in Abwesenheit verurteilt“. **A (empfohlen)** „Sie suchen Vey.“ B Als unsicheres Gerücht kennzeichnen.
+**L2 · Vey sitzt angeblich schon ein.** `src/data/einwohnerGeplauder.js:79`, `src/data/dialogues/revier.json:1553–1557`, `src/data/case_09.json:262`, `src/data/uebergaenge.js:33`. Bei `c9_vey` kann man „Miriam Vey sitzt“ hören. Die Wahl setzt voraus, dass Vey nicht verhaftet ist. Der Bahnhof nennt „in Abwesenheit verurteilt“. **A (empfohlen)** „Sie suchen Vey.“ **B** Als unsicheres Gerücht kennzeichnen.
 
 **L3 · Die Abfahrtszeit schwankt.** `src/data/packs/lore/zeitungen.json:495,511,529,546`, `src/data/case_09.json:204`, `src/data/zwischenszenen.js:100–111`. Der Kurier meldet in allen vier Varianten „Die Verbindung nach Wexmoor fährt weiter im Morgengrauen“. Die Reisesequenz zeigt Nachtfahrt und Morgenankunft. **A (empfohlen)** Im Kurier Abfahrt und Ankunft trennen. **B** Ausdrücklich einen zweiten Zug nennen.
 
@@ -47,7 +47,7 @@ Stand `4d6d2450` · **1 BLOCKER** im Nebenauftrag, **5 STARK**, **9 KLEIN**. Bei
 | Befehl | Ergebnis |
 | --- | --- |
 | `npm ci` | 27 Pakete installiert |
-| `npm test` | 2.625 bestanden, 9 fehlgeschlagen, 2 TODO. Neun Fehler durch fehlende Dateien im reduzierten Checkout. Alle sieben betroffenen Testdateien anschließend separat grün. |
+| `npm test` | [Vollständiger PR-Lauf](https://github.com/Wuerfelduell/Nebelakten/actions/runs/49592829142/job/152714661012) · 2.654 bestanden, 0 Fehler, 2 TODO. Ein DOM-Test mangels Chromium automatisch übersprungen, lokal bestanden. Erster lokaler Lauf mit reduziertem Checkout · 2.625 bestanden, 9 Fehler wegen fehlender Dateien, 2 TODO. |
 | `node --test tests/freunde.test.js tests/k3_ruf.test.js tests/playtest.test.js tests/sicherheit-pages.test.js tests/sicherheit2_online.test.js tests/sicherheit_cloud.test.js tests/steamPresence.test.js` | Derselbe Commit mit vollständigen Testvoraussetzungen und LF wie im Git-Objekt (`tests/sicherheit-pages.test.js:38` prüft wörtlich auf LF). 60 bestanden, 0 fehlgeschlagen. |
 | `node tools/sackgassen.mjs` | 163/174 Orte, 303/324 Aufträge, 0 hängende Schritte. Die sechs unerreichten Enden gehören zu K6. Der Test kombiniert mögliche Zustände und erkennt B1 daher nicht. |
 | `node tools/verweise.mjs` | 0 kaputte Verweise, 26 Datenvorräte übersprungen |
@@ -57,15 +57,15 @@ Stand `4d6d2450` · **1 BLOCKER** im Nebenauftrag, **5 STARK**, **9 KLEIN**. Bei
 | `npm run speichertest -- --bis kapitel3_done` | OK bis K3, Eisen, Seed 1, 48 Runden, 16 Ladungen, 0 Speicherfunde |
 | `npm run spielerbot -- --bis kapitel1_done --profil normal --seed 2` | Fall 1 gelöst (159), Hester gerettet (433), Stillstand vor Rook (779). K1 blieb offen. |
 
-Windows mit Node 24.24.0. Beide statischen Skripte liefen direkt ohne Ausgabe (`tools/sackgassen.mjs:130–133`, `tools/verweise.mjs:90–92`). Deshalb zusätzlich die exportierten Prüfungen mit geladenem Inhalt und Windows-Pfaden ausgeführt, beim Flag-Scan `src/world/assets.js` ausgenommen. Browser über separat gestartete Vite-Preview mit URL als letztem Argument. Ein früher Versuch während der Erstellung von `sw.js` ergab im Koop und beim Spielerbot einen MIME-Fehler (`text/html`). Die ersten Browserläufe überschritten vor Holt das Zeitlimit, EN auch mit 420 s bei 99 % der Kampfbilder. Nach dem vollständigen Build und mit längeren Wartefristen liefen beide Varianten bis K3. Der Konsolenfehler trat dabei nicht mehr auf.
+Lokal Windows mit Node 24.24.0. Beide statischen Skripte liefen direkt ohne Ausgabe (`tools/sackgassen.mjs:130–133`, `tools/verweise.mjs:90–92`). Deshalb zusätzlich die exportierten Prüfungen mit geladenem Inhalt und Windows-Pfaden ausgeführt, beim Flag-Scan `src/world/assets.js` ausgenommen. Browser über separat gestartete Vite-Preview mit URL als letztem Argument. Ein früher Versuch während der Erstellung von `sw.js` ergab im Koop und beim Spielerbot einen MIME-Fehler (`text/html`). Die ersten Browserläufe überschritten vor Holt das Zeitlimit, EN auch mit 420 s bei 99 % der Kampfbilder. Nach dem vollständigen Build und mit längeren Wartefristen liefen beide Varianten bis K3. Der Konsolenfehler trat dabei nicht mehr auf.
 
-Beide Durchspiel-Bots wählten das Training und nutzten danach den Spielzustand (`tools/durchspiel/browser.mjs:144–162,203–209`). Nur der Spielerbot startete regulär mit dem Fall und bediente das Spiel über sichtbare Informationen und Tasten. Er meldete „Absturz“, als die Auswertung nach 60 Schritten ohne Fortschritt einen älteren QA-Bericht öffnen wollte (`ENOENT`, `tools/spielerbot/spieler.mjs:168–178`). Der alte Bericht blieb ungelesen. Im letzten Bild bot Rook noch die Antwort „Du hast Hester in die Krypta getragen“ an. Der Dialog war weiterhin bedienbar (S1).
+Beide Durchspiel-Bots wählten das Training und nutzten danach den Spielzustand (`tools/durchspiel/browser.mjs:144–162,203–209`). Nur der Spielerbot startete regulär mit dem Fall und bediente das Spiel über sichtbare Informationen und Tasten. Er meldete „Absturz“, als die Auswertung nach 60 Schritten ohne Fortschritt einen älteren QA-Bericht öffnen wollte (`ENOENT`, `tools/spielerbot/spieler.mjs:168–178`). Der alte Bericht blieb ungelesen. Im letzten Bild bot Rook noch „Du hast Hester in die Krypta getragen“ an (S1).
 
 ## Geprüft, kein Fehler
 
 ### 1. Kettlegate, Fälle 1–9
 
-Der Standardstart führt über Marlowe in den Fall. Holt kann bei Gefahr oder vor dem ersten Kampf einspringen (`src/core/Lehrstunde.js:111–130`). 63 Schritte aller neun Fälle auf Quellen, Ziele und Schluss-Paare geprüft. Beispiel für eine Ersatzspur sind Fenwicks Fasern bei Verlust von Hesters Aussage (`src/data/dialogues/revier.json:641,656`). Falsche Anklagen haben Folgen. Fall 1 nennt die „eigene falsche Geschichte“, Fall 2 spricht den Beschuldigten frei, nach der Holt-Anklage ändert sich die Besetzung des Reviers (`src/data/case_01.json:83`, `src/data/case_02.json:92`, `src/data/maps/revier.json:855–879`). Im EN-Lauf führten auch neun ungünstige Ausgänge über `c9_vey` zu `kapitel1_done`. Einschränkungen bei der Zielführung siehe S1, S2 und L1.
+Der Standardstart führt über Marlowe in den Fall. Holt kann bei Gefahr oder vor dem ersten Kampf einspringen (`src/core/Lehrstunde.js:111–130`). 63 Schritte aller neun Fälle auf Quellen, Ziele und Schluss-Paare geprüft. Beispiel für eine Ersatzspur sind Fenwicks Fasern bei Verlust von Hesters Aussage (`src/data/dialogues/revier.json:641,656`). Falsche Anklagen haben Folgen. Fall 1 nennt die „eigene falsche Geschichte“, Fall 2 spricht den Beschuldigten frei, nach der Holt-Anklage ändert sich die Besetzung des Reviers (`src/data/case_01.json:83`, `src/data/case_02.json:92`, `src/data/maps/revier.json:855–879`). Der EN-Lauf führte trotz der Fehlanklagen bis `c9_vey` und `kapitel1_done`. Einschränkungen bei der Zielführung siehe S1, S2 und L1.
 
 ### 2. Bahnhof und Reise nach Wexmoor
 
@@ -73,11 +73,11 @@ Alle vier Endeffekte einzeln angewendet. Je ein Ticket und `k1_abreise`. Bei `c9
 
 ### 3. Wexmoors vier Ausgänge
 
-Brandts Wahl im geladenen Inhalt geprüft. „Vor Gericht“ verlangt Hale, Marlowe, zwei Schlüsse und Lucent oder das Ratsbuch. Moor und Ring sind direkt wählbar. Fürs Meer zählen Kits Spur oder die Bootsabsprache (`src/data/wexmoor.json:13905–13965`). Endkarten, Zeitungen und Anreise auf Zeit, Ort und Beteiligte abgeglichen. Die Widersprüche stehen oben.
+Brandts Wahl im geladenen Inhalt geprüft. „Vor Gericht“ verlangt Hale, Marlowe, zwei Schlüsse und Lucent oder das Ratsbuch. Moor und Ring sind direkt wählbar. Für die Flucht mit Kit zählen Kits Spur oder die Bootsabsprache (`src/data/wexmoor.json:13905–13965`). Endkarten, Zeitungen und Anreise auf Zeit, Ort und Beteiligte abgeglichen. Die Widersprüche stehen oben.
 
 ### 4. Vier Abschiede nach Dunscar
 
-Jeweils den aktiven Brief, seine Wirkung und die freigeschaltete Reise bis `ds_endbahnhof/zug` geprüft. Der Brief liegt beim Ring im Turm, sonst auf dem Kahn. Beim Freispruch kommen Hale und Zunder, beim Moor Zunder, beim Ring bleibt ihr Zettel, beim Meer kommen Kit und Zunder (`src/data/wexmoor.json:1232–1367`, `src/data/packs/k3_akte/platzierung.json:141–328`, `src/data/uebergaenge.js:99–102,154–159`).
+Jeweils den aktiven Brief, seine Wirkung und die freigeschaltete Reise bis `ds_endbahnhof/zug` geprüft. Der Brief liegt beim Ring im Turm, sonst auf dem Kahn. Beim Freispruch kommen Hale und Zunder, beim Moor Zunder, beim Ring bleibt ihr Zettel, bei `k2_meer` kommen Kit und Zunder (`src/data/wexmoor.json:1232–1367`, `src/data/packs/k3_akte/platzierung.json:141–328`, `src/data/uebergaenge.js:99–102,154–159`).
 
 ### 5. Dunscar und der Zug nach oben
 
@@ -87,7 +87,7 @@ Die Menschenform erlaubt nach einer Niederlage einen neuen Versuch. Nach Sieg ü
 
 ### 6. EA-Ende und Rückblicke
 
-24 Kombinationen geprüft. Bei den K1-Enden mit Kampf richten sich Bahnsteig und Kampfintro nach Sieg über das Abbild oder Niederlage. Sonst unterscheiden sie Razzia und Vey. Bei Moor wird nach der Zahl gefragt, bei Freispruch nach dem Gericht. Ring und Meer verwenden den allgemeinen Anschluss (`src/data/starlingBogen.js:69–96`). Pfiffs Zettel reagiert auf offen, Feierabend, Stilllegung, Gegenstimme und vollzählige Schicht. Die Karte trennt Sieg mit Fahrschein von Niederlage, nennt „Hier endet der Early-Access-Inhalt“ und erklärt das Weiterspielen. Die Narbe am Himmel verbindet den Sturz mit Calderwick (`src/data/aufstieg.js:37–65`). In beiden Durchspielen verlor der Bot gegen die Gestalt. Sieg und Niederlage zusätzlich mit gesetzten Kampfergebnissen geprüft.
+24 Kombinationen geprüft. Bei den K1-Enden mit Kampf richten sich Bahnsteig und Kampfintro nach Sieg über das Abbild oder Niederlage. Sonst unterscheiden sie Razzia und Vey. Bei Moor wird nach der Zahl gefragt, bei Freispruch nach dem Gericht. Ring und Flucht verwenden den allgemeinen Anschluss (`src/data/starlingBogen.js:69–96`). Pfiffs Zettel reagiert auf offen, Feierabend, Stilllegung, Gegenstimme und vollzählige Schicht. Die Karte trennt Sieg mit Fahrschein von Niederlage, nennt „Hier endet der Early-Access-Inhalt“ und erklärt das Weiterspielen. Die Narbe am Himmel verbindet den Sturz mit Calderwick (`src/data/aufstieg.js:37–65`). In beiden Durchspielen verlor der Bot gegen die Gestalt. Sieg und Niederlage zusätzlich mit gesetzten Kampfergebnissen geprüft.
 
 ### 7. Erste Minuten in Calderwick
 
