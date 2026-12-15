@@ -8,6 +8,9 @@ import { padTranslate } from '../core/PadMap.js';
 import { formStageKeys } from '../core/Pathways.js';
 import { worldSound } from '../core/sounds.js';
 import { TILE } from './textures.js';
+import { aktuellesZiel } from '../core/Guide.js';
+
+const GEIST_HINWEIS = 'Hier verbirgt sich etwas. Schalte die Geistsicht ein.';
 
 /** Codex HI: so lange (ms) steht die Figur auf dem Stand-Frame, bevor die Stand-Animation beginnt. */
 export const IDLE_DELAY = 1200;
@@ -235,7 +238,27 @@ export class WorldSceneSpieler {
     this.focus2 = this.p2 && !blocked ? this.nearestInteractable(this.p2.x, this.p2.y - 3, 2) : null;
     if (best) this.ui.setPrompt(best.prompt, 'E', best.kind);
     else if (this.focus2) this.ui.setPrompt(`Spieler 2: ${this.focus2.prompt}`, 'Enter', this.focus2.kind);
+    else if (!blocked && this.verborgenesZiel()) this.ui.setPrompt(GEIST_HINWEIS, 'Q', 'clue');
     else this.ui.setPrompt(null);
+  }
+
+  /**
+   * Steht man auf dem markierten Ziel, das nur die Geistsicht zeigt? Spielerbot NB 14.12. (Ballsaal, Fall 6): Ohne Geistsicht
+   * gab es an der Markierung keinen Hinweis, man lief darüber und nichts geschah. Nur das aktuelle Ziel (das der Wegweiser
+   * ohnehin markiert), keine anderen verborgenen Spuren. Das Ziel wird höchstens alle 0,5 s neu bestimmt.
+   */
+  verborgenesZiel() {
+    if (this.state.seesHidden()) return false;
+    const px = this.player.x;
+    const py = this.player.y - 3;
+    const nah = this.interactables.filter((it) => it.active && it.hidden && Phaser.Math.Distance.Between(px, py, it.x, it.y) < it.reach);
+    if (!nah.length) return false;
+    const now = this.time?.now ?? Date.now();
+    if (!this.zielCache || now - this.zielCache.at > 500) {
+      const t = aktuellesZiel(this.state);
+      this.zielCache = { at: now, map: t?.map, id: t?.id };
+    }
+    return this.zielCache.map === this.state.map && nah.some((it) => it.def?.id === this.zielCache.id);
   }
 
   handleKeys(blocked) {

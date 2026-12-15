@@ -94,6 +94,6 @@ test('HUD: auch beim ungefähren „Genauer umsehen“ steht dabei, dass nur die
   assert.equal(t.vague, true);
   assert.equal(t.exact?.hidden, true);
   const text = UiHud.prototype.goalText.call({ state: s }, t);
-  assert.equal(text, 'Genauer umsehen (Geistsicht, Q) · hier');
+  assert.equal(text, 'Geistsicht (Q): Genauer umsehen · hier');
   assert.doesNotMatch(text, /Gitter/, 'der Fleck bleibt geheim');
 });

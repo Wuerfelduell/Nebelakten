@@ -1,5 +1,5 @@
 // Kampfszene: Bühne, Gegnerfiguren, Animationen, Effekte, Sprüche und Zeichenhilfen.
-import { BOSS_INTROS, bossIntroImage, playBattleAnim, battleSheetDef, CASE_SHEETS, playCaseAnim, SKILL_FX, SELF_FX, AG_SKILL_FX, WEAPON_POSES, PATHWAY_POSES, ENCOUNTER_BACKGROUNDS, battleBackgroundFor, BATTLE_BACKGROUNDS, ritualBattleSheet, battleSheetsOf, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, BATTLE_SHEET_SCALE, ENTER_ANIMS, HG_PATHS, FADING_SHEETS, ENCOUNTER_STAGE, STARLING2_HUD, kampfBlattKandidaten } from './assets.js';
+import { BOSS_INTROS, bossIntroImage, playBattleAnim, battleSheetDef, CASE_SHEETS, playCaseAnim, SKILL_FX, SELF_FX, AG_SKILL_FX, WEAPON_POSES, PATHWAY_POSES, ENCOUNTER_BACKGROUNDS, battleBackgroundFor, BATTLE_BACKGROUNDS, ritualBattleSheet, battleSheetsOf, ENCOUNTER_SHEETS, ENEMY_BATTLE_SHEETS, BATTLE_SHEET_SCALE, ENTER_ANIMS, HG_PATHS, FADING_SHEETS, ENCOUNTER_STAGE, STARLING2_HUD, kampfBlattKandidaten, GEGNER_KAMPF_FX, gegnerFxReihe } from './assets.js';
 import { koopStartEvent, koopBark } from '../core/Koop.js';
 import { combatSound, trefferKlang } from '../core/sounds.js';
 import { VIEW_W, VIEW_H, PLAYER_PALETTE } from './WorldScene.js';
@@ -433,7 +433,30 @@ export class CombatSceneBuehne {
 
   /** Kampfanimation abspielen, danach zurück in die Idle-Schleife. Ohne Kampf-Sheet: nichts. */
   anim(sprite, name, back = true) {
-    return playBattleAnim(sprite, name, back ? () => this.idle(sprite) : null, this.baseSheet(sprite));
+    const ok = playBattleAnim(sprite, name, back ? () => this.idle(sprite) : null, this.baseSheet(sprite));
+    if (ok && sprite.foeSheet) this.gegnerFx(sprite, name);
+    return ok;
+  }
+
+  /**
+   * Seb 15.12.: Boss-Effekte dürfen über die Figurenzelle hinausgehen. Eigene Effekt-Ebene (Codex `kampfEffekte`)
+   * läuft Bild für Bild mit der Körperreihe mit, an derselben Fußlinie, und verschwindet danach.
+   */
+  gegnerFx(sprite, name) {
+    const reihe = gegnerFxReihe(sprite.foeSheet, name);
+    const fx = GEGNER_KAMPF_FX[sprite.foeSheet];
+    if (!reihe || !this.textures.exists(fx.key)) return;
+    sprite.fxEbene?.destroy();
+    const z = sprite.frame.realWidth ?? sprite.width;
+    const Z = this.textures.get(fx.key).get(0).realWidth;
+    const ox = (fx.versatz[0] + z * sprite.originX) / Z;
+    const oy = (fx.versatz[1] + z * sprite.originY) / Z;
+    const e = this.add.sprite(sprite.x, sprite.y, fx.key, 0).setOrigin(ox, oy).setScale(sprite.scaleX, sprite.scaleY)
+      .setFlipX(sprite.flipX).setDepth(sprite.depth + 0.3);
+    sprite.fxEbene = e;
+    e.on('animationupdate', () => e.setPosition(sprite.x, sprite.y)); // folgt dem Ausfallschritt der Figur
+    const weg = () => { if (sprite.fxEbene === e) sprite.fxEbene = null; e.destroy(); };
+    if (!playBattleAnim(e, reihe, weg)) weg();
   }
 
   idle(sprite) {

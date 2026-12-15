@@ -1,0 +1,10 @@
+Prüfung NR gegen origin/main
+
+docs/art/nr_schlafkutsche.png  [neu]  1152x1344, 96 Farben
+public/sprites/battle/enemy_vg_all_boss_schlafkutsche_nr.png  [neu]  576x576, 29 Farben; Figur 82–88 px in 96er-Zelle
+public/sprites/characters/F_ow_vg_all_boss_schlafkutsche.png  [überschrieben]  64x128, 25 Farben; 91 % Pixel geändert
+public/sprites/ui/BI_boss_vg_all_boss_schlafkutsche.png  [überschrieben]  160x160, 28 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_boss_schlafkutsche.png  [überschrieben]  96x128, 28 Farben; 97 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

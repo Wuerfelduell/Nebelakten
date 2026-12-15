@@ -101,6 +101,8 @@ test('Fall 7 und 8: bestes Ende, beide Fälle über die Verbindung gelöst und B
   assert.ok(s.flags.has('case_78_showdown'));
   assert.equal(use(s, 'waisenhaus', 'keller'), 'ok');
   assert.equal(fight(s, 'traumfaden', BOSS).result.outcome, 'won');
+  // Seb 07.12.: Miss Wren steht nach ihrer Verwandlung mit vollem Leben da; wer zu ihr hinabsteigt, verschnauft vorher (volle Leben und Nerven)
+  s.hp = s.maxHp; s.composure = s.maxComposure();
   const { combat, result } = fight(s, 'miss_wren', BOSS);
   assert.ok(combat.weak);
   assert.equal(result.outcome, 'won');

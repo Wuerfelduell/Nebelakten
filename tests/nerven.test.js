@@ -108,6 +108,9 @@ test('Atem holen: der einfache Angriff bringt Nerven zurück, präzise mehr; Par
 test('Geübte gewinnen die Bosse von Kapitel 1 weiterhin, kommen aber mit sichtbar angegriffenen Nerven heraus', () => {
   for (const id of ['miriam', 'miss_wren']) { // Starling Phase 2 (Seq 4) verliert man fast immer: starling_bogen.test.js
     const s = hero(7);
+    // Seb 14.12.: Miss Wren heilt sich bei der Verwandlung (75 %). Mit dem Schlagstock und der Wut (ramp) reicht es dann
+    // nicht mehr; zu Fall 7/8 hat man die Ossuarklinge (wie scaling.test.js „mit Sequenz 7 gewinnt man“).
+    if (id === 'miss_wren') { s.addItem('ossuarklinge'); s.equip('ossuarklinge'); }
     const { result } = fight(s, id, { defend: EXPERT, skill: 'klingenwirbel', healBelow: 15, chain: true, weak: true });
     assert.equal(result.outcome, 'won', id);
     assert.ok(s.composure < s.maxComposure() * 0.7, `${id}: ${s.composure} von ${s.maxComposure()} Nerven übrig, der Kampf hat nicht gezehrt`);
