@@ -77,12 +77,15 @@ In g1-18 erreichte der Bot die Resonanzkammer unter der Gießerei (1295) und bes
 | --- | --- | --- | --- | --- | --- |
 | g1-18 · geuebt 1 | 1304, 1309, 1315 | 1/4, 9/12, 10/12 | 20/28 (71,4 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/miriam-vey-g1-18.png) |
 | g1-28 · geuebt 1 | 1288, 1295, 1302 | 12/14, 9/13, 8/12 | 29/39 (74,4 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/miriam-vey-g1-28.png) |
+| g1-29 · geuebt 1 | 1319, 1325, 1330 | 18/20, 6/8, 7/9 | 31/37 (83,8 %) | 0 Verbände, 0 Heiltränke | [Dritte Ohnmacht](../../tools/spielerbot/messungen/nb/miriam-vey-g1-29.png) |
 
 Der Lauf g1-18 dauerte 27:19 Minuten. In g1-13 mit demselben Profil und Seed gelang beim dritten Versuch der Sieg (1343, 11/12 abgewehrt).
 
 In g1-28 auf #336 fiel der Bronzene Engel im zweiten Versuch (1274, 16/19 und 1280, 17/19). Der Bot verwendete dabei seinen letzten Verband. Das Tonikum hatte er bereits im zweiten Kampf gegen den Wachsmann eingesetzt (486). Der Wegweiser nannte jetzt „Miriam Vey stellen · hier“ (1281). Die Treppe führte nach den ersten beiden Niederlagen erneut zu ihr (1290 und 1297).
 
 Die letzten 20 Aktionen enthalten Doppelschlag, Angriffe im Takt, Ausweichen und vier Paraden vor „Kampfende: Ohnmacht · Miriam Vey · 8/12 abgewehrt“. Das Bild zeigt die Rückkehr in die Glockengießerei, „−10 Nerven“ und den Wegweiser zur Resonanzkammer. Nach 30:19 Minuten endete dieser Lauf ohne Seitenfehler.
+
+Auch in g1-29 war der letzte Verband beim Sieg über den Engel (1312, 21/23) verbraucht. Im ersten Kampf gegen Miriam genügten 18 von 20 Abwehren nicht. Nach den beiden Rückwegen (1321 und 1327) war „Miriam Vey stellen“ jeweils wieder möglich (1324 und 1329). Die letzten 20 Aktionen zeigen unter anderem zwei Doppelschläge und zwei Ausweichversuche unmittelbar vor der Ohnmacht (7/9). Das Bild bestätigt Miriam, die Rückkehr in die Gießerei und den Wegweiser zur Resonanzkammer. Laufzeit 29:05 Minuten. Beide Serien auf #336 wurden ohne Heilvorrat bei Miriam gespielt.
 
 ## Kampf-Wand beim Bronzenen Engel nach #336
 
@@ -262,3 +265,4 @@ Für einen bestätigten Fund hier Ort, Wegweiser, sichtbare Hinweise, fehlenden 
 - In g1-25 zeigte der Wegweiser nach Marlowes Bericht zum Uhrturm (878). Nach dem Sieg über Felix (914, 17/18) öffnete der Bot die Phiolen im Takt (917). Auf „Die Stimmen kehren heim“ (919) folgte der fünfte Fall. Beim Bronzenen Engel stand die letzte Weltuhr vor dem Kampf auf 19:20 (1300) und die erste danach auf 01:30 (1303). Die Kampfdauer von rund 157 realen Sekunden ging nicht in den Leerlauf ein. Nach den Siegen über den Engel (1301, 28/29) und Miriam (1310, 14/14) brach der Ton der Stimmgabel die Glocke (1313), gefolgt von „Sieben Stimmen kehren heim“ (1315).
 - In g1-26 folgten nach „Hester gerettet“ (361) Gitter (392), Spind (414) und Pip (482). Der erste Wachsmann fiel in 490 (2/3), der zweite in 495 (4/4). Die letzte Weltuhr vor dem zweiten Kampf war 18:40 (494), die nächste 19:50 (497). Der Bot folgte seinem Rückweg, öffnete die Stadtkarte (503) und sprach Agnes an (516), ohne erneut Geistsicht zu aktivieren. Die Verknüpfung in 521 führte zum Glockenstuhl (522).
 - Auf dem Build mit #336 starteten n1-08 und n2-09 ohne Zusatzprotokoll. Das Holt-Training endete jeweils in Schritt 17 mit einem Sieg (8/11 und 5/11), gefolgt von „Fall gelöst“ in 178 bzw. 187. „Silber in Molls Jacke“ erschien in 236 bzw. 245, Ivy Marsh war in 243 bzw. 252 ansprechbar. In beiden Läufen folgten „Hester gerettet“ (341), Q (365), „Gitter untersuchen“ (371) und Q aus (373). Der Lieferschein aus Rooks Spind lag in 394 bzw. 398 vor.
+- In g1-29 besiegte der Bot Rook beim ersten Versuch (577, 8/8). Zwei Wachsmannkämpfe in Fall 5 zeigen, wie der Bot die Weltuhr nach einer Pause wieder abliest. Auf 12:00 (988) und den Sieg (989, 4/5) folgten 13:50 (991) und das Gespräch mit Martha (1006). Auf 17:50 (1162) und den zweiten Sieg (1163, 3/3) folgten 19:00 (1165) und die Stadtkarte (1170). Auf beiden Wegen blieb Q aus. Vor dem Engel prüfte der Bot Nells Waren einmal (1298–1299), nahm die Kutsche (1302–1304) und betrat in 1310 die Resonanzkammer.
