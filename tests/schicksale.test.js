@@ -66,14 +66,14 @@ test('Heimkehr: Kahn, Leuchtturm und Rache in Wexmoor passen zum Ende von Kapite
       const s = held(ende);
       const v = sichtbar(s, map, id);
       assert.equal(v.length, 1, `${ende} ${id}: genau ein Nachhall`);
-      if (ende === 'k2_end_meer') assert.match(v[0].text, id === 'wx_kahn' ? /auf See/ : /brennt noch/);
+      if (ende === 'k2_end_meer') assert.match(v[0].text, id === 'wx_kahn' ? /draußen im Moor/ : /brennt noch/);
       s.applyEffects(v[0].effects);
       assert.equal(sichtbar(s, map, id).length, 0, `${ende} ${id}: nach dem Lesen weg`);
     }
   }
   const boss = content.encounters.hkr_wexmoor_boss;
   const intro = (s) => boss.intro_varianten.find((v) => s.meets(v))?.text ?? boss.intro;
-  assert.match(intro(held('k2_end_meer')), /über das Meer entkommen/);
+  assert.match(intro(held('k2_end_meer')), /übers Moor entkommen/);
   assert.match(intro(held('k2_end_lichtmeister')), /Lichtmeister/);
   assert.equal(intro(held('k2_end_moor')), boss.intro);
   const rost = content.encounters.hkr_kettlegate_trupp;
