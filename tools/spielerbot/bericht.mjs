@@ -42,7 +42,7 @@ export async function schreibeBericht(ordner, b) {
   const n = b.nachlese;
   const md = ['# Spielerprobe · ' + b.ziel, '',
     '**' + b.ergebnis + '**' + (b.beleg ? ' · ' + b.beleg : ''), '',
-    '- Profil ' + b.profil + ', Seed ' + b.seed,
+    '- Profil ' + b.profil + ', Seed ' + b.seed + (b.einstieg ? ', Einstieg ' + b.einstieg : ''),
     '- ' + (n?.kapitel ? 'Kapitel ' + n.kapitel + ' · ' : '') + 'Letzter Wegweiser „' + (b.wegweiser || '–') + '“',
     '- Laufzeit ' + b.echtSekunden + ' s, Spieluhr ' + (n?.spieluhr ?? '–') + ', Tag ' + (n?.tag ?? '–'),
     '- ' + b.schritte + ' Schritte im Weltlauf' + (b.orte.length ? ' durch ' + b.orte.join(' → ') : '')];

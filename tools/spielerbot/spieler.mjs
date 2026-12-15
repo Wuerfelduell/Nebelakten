@@ -19,13 +19,15 @@ const { values } = parseArgs({ options: {
   seed: { type: 'string', default: '1' },
   'nur-kampf': { type: 'string' },
   n: { type: 'string', default: '20' },
+  einstieg: { type: 'string' },
 } });
 const einzel = values['nur-kampf'];
-if (!['normal', 'geuebt'].includes(values.profil) || !['fall1', 'kapitel3_done'].includes(values.bis) ||
+if (!['normal', 'geuebt'].includes(values.profil) || !['fall1', 'kapitel1_done', 'kapitel3_done'].includes(values.bis) ||
+    (values.einstieg !== undefined && !['fall', 'training'].includes(values.einstieg)) ||
     !/^-?\d+$/.test(values.seed) || !Number.isSafeInteger(Number(values.seed)) ||
     (einzel !== undefined && !/^[a-z0-9_]+$/.test(einzel)) ||
     !/^[1-9]\d*$/.test(values.n) || !Number.isSafeInteger(Number(values.n))) {
-  throw new Error('Aufruf: npm run spielerbot -- [--bis fall1|kapitel3_done | --nur-kampf <gegnerId> --n 20] --profil normal|geuebt --seed <Ganzzahl>');
+  throw new Error('Aufruf: npm run spielerbot -- [--bis fall1|kapitel1_done|kapitel3_done | --nur-kampf <gegnerId> --n 20] [--einstieg fall|training] --profil normal|geuebt --seed <Ganzzahl>');
 }
 const basisordner = resolve('spielerbot-ergebnis');
 const ordner = einzel ? join(basisordner, 'bossproben', einzel) : basisordner;
@@ -52,8 +54,12 @@ const kampf = erstelleKampfspieler({ profil: b.profil, seed: b.seed, aktion,
   beiBeginn: page => depot?.vorSchritt(page, { art: 'kampf' }) });
 const bis = einzel ? 'kapitel3_done' : values.bis;
 const schrittgrenze = bis === 'fall1' ? 1500 : 4500;
+// Neue Spieler bekommen den Standard-Einstieg „fall“ (src/core/Einstieg.js).
+// Die älteren Ziele behalten ihren Trainingseinstieg, damit Läufe vergleichbar bleiben.
+const einstieg = values.einstieg ?? (bis === 'kapitel1_done' ? 'fall' : 'training');
+b.einstieg = einstieg;
 const ui = neuerFensterSpieler(b.seed, { bis });
-const handel = bis === 'kapitel3_done' ? neuerHandelsSpieler() : null;
+const handel = bis === 'fall1' ? null : neuerHandelsSpieler();
 // Eine vom Aufrufer gewünschte Begegnung darf bevorzugt werden, sobald
 // ihr Name tatsächlich über einer Figur steht. Ihre Position bleibt unbekannt.
 const suchwoerter = einzel?.split('_').filter(w => w.length >= 4) ?? [];
@@ -89,8 +95,8 @@ function festgefahren(grund) {
 
 async function spieleGeschichte(url) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-  // Derselbe reguläre Trainingseinstieg wie beim Durchspieltest. Keine Kapitelvorwahl.
-  await ctx.addInitScript(() => { localStorage.setItem('nebelakten-einstieg', 'training'); });
+  // Trainingseinstieg wie beim Durchspieltest, oder gar nichts setzen (Standard eines Neulings). Keine Kapitelvorwahl.
+  if (einstieg === 'training') await ctx.addInitScript(() => { localStorage.setItem('nebelakten-einstieg', 'training'); });
   page = await ctx.newPage();
   beobachte(page, url, () => b.schritte, b.fehler);
   await page.goto(url);
@@ -140,6 +146,7 @@ async function spieleGeschichte(url) {
       b.meilensteine.push({ schritt: b.schritte, beleg: s.kapitelText });
       aktion(s.kapitelText);
     }
+    if (s.kapitel1Beleg && bis === 'kapitel1_done') { b.ergebnis = 'Kapitel 1 abgeschlossen'; b.beleg = s.kapitel1Beleg; break; }
     if (s.kapitel3Beleg && bis === 'kapitel3_done') { b.ergebnis = 'Kapitel 3 abgeschlossen'; b.beleg = s.kapitel3Beleg; break; }
     if (starlingAusgang && /\bKapitel\s+(?:4|IV)\b/i.test(s.kapitelText ?? '')) {
       b.ergebnis = 'Kapitel 3 abgeschlossen'; b.beleg = starlingAusgang + ' · ' + s.kapitelText; break;
