@@ -38,7 +38,7 @@ export async function liesFenster(page) {
     const suche = (scope, sel) => text(liste(scope, sel)[0]);
     const ladebild = liste(document, '#boot, #ui .ladebild')[0];
     if (ladebild) return { art: 'laden', titel: suche(ladebild, '.lb-kicker'), text: suche(ladebild, '.lb-ort'),
-      kapitelText: /^Kapitel\s+\d+/i.test(suche(ladebild, '.lb-kicker')) ? suche(ladebild, '.lb-kicker') : null, kapitel3Beleg: null,
+      kapitelText: /^Kapitel\s+\d+/i.test(suche(ladebild, '.lb-kicker')) ? suche(ladebild, '.lb-kicker') : null, kapitel1Beleg: null, kapitel3Beleg: null,
       ziel: '', ort: '', uhr: '', sprecher: '', knoepfe: [], toasts: [], notizen: [], sperren: [], fallBeleg: null, fall1Beleg: null };
     const panel = liste(root, '.layer > .panel, .layer > .combat')[0];
     const ist = (klasse) => panel?.classList.contains(klasse);
@@ -104,6 +104,9 @@ export async function liesFenster(page) {
     const endeK3 = /^(?:Ende (?:von |des )?Kapitel[s]?\s*(?:3|III)|Kapitel\s*(?:3|III)\s*(?:[–:·-]\s*)?(?:ist\s+)?(?:zu Ende|abgeschlossen|beendet))\b/i;
     const eaEnde = /\b(?:(?:EA[- ]Inhalt|Early[- ]Access(?:[- ]Inhalt)?)\s+endet (?:hier|an dieser Stelle)|(?:hier|damit) endet (?:der |das )?(?:EA[- ]Inhalt|Early[- ]Access))\b/i;
     const kapitel3Beleg = art === 'text' && (endeK3.test(kopf) || eaEnde.test(tafelsatz)) ? tafelsatz : null;
+    // Kapitelkarte nach Fall 9: „Ende von Kapitel 1: Kettlegate“.
+    const endeK1 = /^(?:Ende (?:von |des )?Kapitel[s]?\s*(?:1|I)|Kapitel\s*(?:1|I)\s*(?:[–:·-]\s*)?(?:ist\s+)?(?:zu Ende|abgeschlossen|beendet))(?![\dIV])/i;
+    const kapitel1Beleg = art === 'text' && endeK1.test(kopf) ? tafelsatz : null;
     const knoepfe = liste(panel, 'button').map((b) => {
       const taste = suche(b, '.key, .num');
       const pin = b.matches('.pin') && b.getBoundingClientRect();
@@ -161,7 +164,7 @@ export async function liesFenster(page) {
     return {
       art, ziel, toasts, notizen, letzterSchluss: schluesse.at(-1), fallBeleg, fall1Beleg, sprecher, name, knoepfe, uhr: hud('.hud .uhr'),
       prompt: hud('.prompt:not(.prompt2)'),
-      ort: hud('.hud .place'), titel: kopf, kapitelText, kapitel3Beleg, rezepte,
+      ort: hud('.hud .place'), titel: kopf, kapitelText, kapitel1Beleg, kapitel3Beleg, rezepte,
       pfad: suche(panel, '.pathhead'), hilfe: suche(panel, '.nb-body .lead'), text: lesetext, rueckmeldung: suche(panel, '.feedback'),
       horchhinweise: art === 'horchstelle' ? liste(panel, '.hints li').map(text).join(' ') : '',
       neueSpur: suche(panel, '.quest.lead .qgoal'),
@@ -254,6 +257,22 @@ function wortanfang(antwort, text) {
   const nomen = text.match(/\b\p{Lu}\p{Ll}{4,}/gu) ?? [];
   return (antwort.match(/\b\p{Lu}\p{Ll}{2,}/gu) ?? []).some(w =>
     !wegwoerter.has(w.toLowerCase()) && nomen.some(n => n.startsWith(w) && n.length >= w.length + 3));
+}
+// Eine Antwort, die einer gelesenen Bestätigung widerspricht („Ada lebt
+// noch“ gegen „Ada ist tot“), wählt ein aufmerksamer Spieler nicht zuerst.
+// „nicht“ dreht die Aussage um. Er/Sie zählt nur, wenn die Frage den Namen nennt.
+export function widerspricht(antwort, frage, belege) {
+  const aussage = /\b(\p{Lu}\p{Ll}+)\s+(lebt\b(?: noch| nicht mehr)?|ist (?:nicht )?(?:tot|gestorben|ertrunken|verstorben|umgekommen)\b)/gu;
+  const lebt = verb => verb.includes('nicht') !== verb.startsWith('lebt');
+  for (const [, wer, verb] of antwort.matchAll(aussage)) {
+    for (const notiz of belege) for (const [, name, bekannt] of notiz.matchAll(aussage)) {
+      if (/^(Er|Sie|Es)$/u.test(name)) continue;
+      if (wer === name || /^(Er|Sie)$/u.test(wer) && frage.includes(name)) {
+        if (lebt(verb) !== lebt(bekannt)) return true;
+      }
+    }
+  }
+  return false;
 }
 // Aussage und Fallthema liefern die Wörter. Statusabzeichen, Quellenzahlen
 // und Querverweise unter demselben Knopf sind keine inhaltliche Gemeinsamkeit.
@@ -380,7 +399,7 @@ export function neueStadtkarte() {
 }
 
 export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
-  const kampagne = bis === 'kapitel3_done';
+  const kampagne = bis === 'kapitel3_done' || bis === 'kapitel1_done';
   let wert = Number(seed) >>> 0;
   const zufall = () => { wert = (Math.imul(wert, 1664525) + 1013904223) >>> 0; return wert / 4294967296; };
   const antworten = new Map(), paare = new Set(), verknuepft = new Set();
@@ -595,7 +614,11 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
       }
       if (s.art === 'dialog') {
         // Denselben sichtbaren Fragenkatalog wiedererkennen, auch wenn die Begrüßung wechselt.
-        const auswahl = offen.filter((b) => b.wahl);
+        const angebot = offen.filter((b) => b.wahl);
+        // Holts Angebot an der Revier-Tür: Ein Neuling hat noch nie gekämpft
+        // und sagt nicht „Nein, ich bin schon geübt“.
+        const geuebt = b => /ich bin (?:schon|bereits) geübt/i.test(b.text);
+        const auswahl = angebot.length > 1 && angebot.some(geuebt) ? angebot.filter(b => !geuebt(b)) : angebot;
         const erneutAnsprechen = s.text?.match(/\bSprich (.+?) noch (?:einmal|mal) an\b/i)?.[1];
         if (erneutAnsprechen && s.name?.includes(erneutAnsprechen)) nochEinmal = s.name;
         // Die Anschuldigung wird schon beim Erteilen des Auftrags angeboten.
@@ -621,16 +644,17 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const oft = b => wahlen.get(b.text) ?? Number(gefragt(b));
         // Bei sonst gleich passenden Aussagen den zuletzt gelesenen
         // Bestätigungen und Schlüssen folgen. Vermutungen zählen hier nicht.
-        const belege = new Set([...geleseneNotizen].filter(n => /^(Bestätigt|Schlussfolgerung):/i.test(n))
-          .slice(-10).flatMap(woerter).filter(w => w.length >= 4));
+        const bezeugt = [...geleseneNotizen].filter(n => /^(Bestätigt|Schlussfolgerung):/i.test(n)).slice(-10);
+        const belege = new Set(bezeugt.flatMap(woerter).filter(w => w.length >= 4));
         const reihe = fragen.map((b) => ({
           b, oft: oft(b),
+          widerspruch: widerspricht(b.text, s.text || '', bezeugt),
           benutzen: !b.text.includes('?') && (b.text.match(/\p{Lu}\p{Ll}{4,}/gu) ?? []).some(w => hilfsmittel.has(w)),
           passt: 3 * treffer(b.text, ziel) + treffer(b.text, s.text || '') + (wortanfang(b.text, s.text || '') ? 0.5 : 0),
           ende: istAbschied(b.text),
           belegt: new Set(woerter(b.text).filter(w => belege.has(w))).size,
           los: zufall(),
-        })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) ||
+        })).sort((a, b) => a.oft - b.oft || Number(a.ende) - Number(b.ende) || Number(a.widerspruch) - Number(b.widerspruch) ||
           Number(b.benutzen) - Number(a.benutzen) || b.passt - a.passt || b.belegt - a.belegt || a.los - b.los);
         // Nach einer Ohnmacht kennt der Spieler die Antworten, mit denen er
         // den Kampf ausgelöst hat. Nur weiterbenutzen, solange sie angeboten werden.
@@ -653,11 +677,12 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         else {
           // Bei zweistelligen Nummern unterstützt das Spiel nur den nativen Knopffokus.
           for (let i = 0; i < 70; i++) {
-            const fokus = await page.evaluate(() => document.activeElement?.innerText?.replace(/\s+/gu, ' ').trim());
+            // Nur den sichtbar markierten Knopf vergleichen, wie ihn der Spieler sieht.
+            const fokus = (await liesFenster(page)).knoepfe.find(b => b.wahl && b.fokus)?.text;
             if (fokus === wahl.text) break;
             await taste(page, 'Tab');
           }
-          const erreicht = await page.evaluate(() => document.activeElement?.innerText?.replace(/\s+/gu, ' ').trim());
+          const erreicht = (await liesFenster(page)).knoepfe.find(b => b.wahl && b.fokus)?.text;
           if (erreicht !== wahl.text) return `Antwort nicht fokussierbar: ${wahl.text}`;
           await taste(page, 'Space');
         }

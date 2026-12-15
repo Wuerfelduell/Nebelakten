@@ -13,7 +13,7 @@ on:
       bis:
         description: Spielziel
         type: choice
-        options: [fall1, kapitel3_done]
+        options: [fall1, kapitel1_done, kapitel3_done]
         default: kapitel3_done
   schedule:
     - cron: '41 2 * * *'
