@@ -177,6 +177,7 @@ export function applyUebergaenge(content) {
   content.quests.k1_abreise = {
     title: 'Der letzte Zug',
     kind: 'main',
+    verfolgen: true,
     case: 'case_09',
     summary: 'Kapitel 1 ist vorbei. In deiner Tasche steckt eine Fahrkarte nach Wexmoor. Wenn du in Kettlegate alles erledigt hast, nimm den Zug. Danach gibt es kein Zurück.',
     steps: [{ text: 'Nimm über die Stadtkarte den „Zug nach Wexmoor“', done: { requires_flags: ['k2_arrived'] } }],

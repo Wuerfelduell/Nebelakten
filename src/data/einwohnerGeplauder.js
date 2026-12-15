@@ -76,7 +76,7 @@ const SAETZE = {
     { text: T('Ertrunken im trockenen Kontor. Und Price wollte den Neffen hängen.', 'Drowned in a dry counting house. And Price wanted to hang the nephew.'), if: { requires_quests_done: ['case_07'] } },
     { text: T('Die Kinder von St. Brigid schlafen wieder. In ihren Betten.', 'The St Brigid children sleep again. In their own beds.'), if: { requires_quests_done: ['case_08'] } },
     { text: T('Der Neue Stern ist weg. Der Himmel sieht wieder leer aus. Ordentlich leer.', 'The New Star is gone. The sky looks empty again. Properly empty.'), ende: ['c9_perfect', 'c9_good'] },
-    { text: T('Miriam Vey sitzt. Für was, weiß keiner so genau.', 'Miriam Vey is locked up. For what, nobody quite knows.'), ende: ['c9_vey'] },
+    { text: T('Sie suchen Miriam Vey. Für was, weiß keiner so genau.', 'They’re looking for Miriam Vey. For what, nobody quite knows.'), ende: ['c9_vey'] },
     { text: T('Seit „Funzel“ Moe weg ist, bleiben die Gasstrümpfe drin.', 'Since “Glim” Moe is gone, the gas mantles stay put.'), if: { requires_quests_done: ['kopfgeld_laternendieb'] } },
     { text: T('Mag Ashdown ist erledigt? Dann wird Schnaps bald teurer.', 'Mag Ashdown is finished? Then gin will be dearer soon.'), if: { requires_quests_done: ['kopfgeld_koenigin'] } },
     { text: T('Unten in den Gaskanälen quakt nichts mehr. Mott ist ganz gerührt.', 'Nothing croaks down in the gas canals anymore. Mott’s quite touched.'), if: { requires_quests_done: ['toad'] } },

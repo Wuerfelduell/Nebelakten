@@ -91,7 +91,7 @@ test('Geplauder: Taten, Kapitel, Ruf und Fahndung schalten Sätze frei', () => {
   s.quests.case_01 = 'done';
   assert.ok(egSaetze(s, 'kettlegate').includes(satz));
   s.endings.kapitel1 = 'c9_vey';
-  assert.ok(egSaetze(s, 'kettlegate').includes('Miriam Vey sitzt. Für was, weiß keiner so genau.'));
+  assert.ok(egSaetze(s, 'kettlegate').includes('Sie suchen Miriam Vey. Für was, weiß keiner so genau.'));
   s.honor = 80;
   assert.ok(egSaetze(s, 'kettlegate').includes('Mit dir legt sich keiner mehr an, hört man.'));
   assert.ok(!egSaetze(s, 'kettlegate').includes('Neu hier? Dann pass auf deine Taschen auf.'));

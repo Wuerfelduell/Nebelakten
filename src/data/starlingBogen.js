@@ -108,7 +108,9 @@ const DS_ZUG_TEILE = [
 ];
 export const DS_ZUG_TEXT = DS_ZUG_TEILE.join('\n\n');
 /** Seb 07.12. (Entscheidung 14): zu zweit steigt ihr beide ein. */
-export const DS_ZUG_TEXT_KOOP = [DS_ZUG_TEILE[0], 'Dein Mitspieler steigt direkt hinter dir ein. Die Tür schließt sich erst, als ihr beide drin seid, als hätte der Zug gezählt.', ...DS_ZUG_TEILE.slice(1)].join('\n\n');
+// Prüfung NY: die Türen schließen sich nur einmal, erst wenn ihr beide drin seid
+export const DS_ZUG_KOOP_EINSTIEG = 'Du steigst ein, dein Mitspieler direkt hinter dir. Die Tür schließt sich erst, als ihr beide drin seid, als hätte der Zug gezählt. Dann kippt der Boden unter dem Zug weg. Kein Rattern, kein Pfiff, nur ein langes Steigen durch Rauch, dann durch Wolken, dann durch etwas, das heller ist als jedes Licht, das du kennst.';
+export const DS_ZUG_TEXT_KOOP = [DS_ZUG_KOOP_EINSTIEG, ...DS_ZUG_TEILE.slice(1)].join('\n\n');
 
 function dsStarling() {
   return {

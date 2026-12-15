@@ -17,5 +17,7 @@ export function typoEn(s) {
   if (t.includes('’')) t = t.replace(/(\w)’(\w)/g, "$1'$2").replace(/(s)’(?=[\s,.;:!?)]|$)/g, "$1'");
   if (t.includes('"')) t = curly(t);
   if (t.includes('the The ')) t = t.replace(/\bthe The /g, 'the ');
+  // Prüfung NY: eingesetzte Zitate mit eigenem Satzzeichen („…cold.”.“) bekommen keinen zweiten Punkt
+  if (t.includes('”')) t = t.replace(/([.!?])”\./g, '$1”');
   return t;
 }

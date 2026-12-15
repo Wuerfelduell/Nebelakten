@@ -634,6 +634,8 @@ export class GameState {
       for (const [id, st] of Object.entries(this.quests)) {
         const q = st === 'active' ? this.quest(id) : null;
         if (q?.ende_bei_schritten && q.steps?.length && q.steps.every((x) => this.meets(x.done))) this.finishQuest(id, 'done');
+        // Prüfung NY (15.12.): Nebenaufträge, deren Abgabestelle mit dem Kapitelende verschwindet, verfallen statt ewig offen zu bleiben
+        else if (q?.verfaellt_mit && this.flags.has(q.verfaellt_mit)) this.finishQuest(id, 'failed');
       }
     } finally { this.schrittPruefung = false; }
   }
@@ -657,7 +659,8 @@ export class GameState {
     if (this.quests[id]) return false;
     this.quests[id] = 'active';
     // Neuer Hauptfall oder gerade nichts verfolgt: direkt als Ziel übernehmen
-    if (!this.tracked || !journalQuestVisible(this, this.tracked) || (this.quest(id).kind === 'main' && this.quest(this.tracked)?.kind !== 'main')) this.tracked = id;
+    // `verfolgen: true` (Kapitelabreise) übernimmt das Ziel immer, sonst verdrängt ein aufgeschobener Fall die Abfahrt (Prüfung NY L1)
+    if (this.quest(id).verfolgen || !this.tracked || !journalQuestVisible(this, this.tracked) || (this.quest(id).kind === 'main' && this.quest(this.tracked)?.kind !== 'main')) this.tracked = id;
     this.emit('quest', { id, status: 'active' });
     return true;
   }

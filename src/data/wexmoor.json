@@ -1151,6 +1151,7 @@
     "k2_s_marlowe": {
       "title": "Das Ratsbuch",
       "kind": "side",
+      "verfaellt_mit": "kapitel2_done",
       "case": "kapitel2",
       "summary": "Marlowe braucht mehr als Worte gegen Brandt. Im Rathaus der Versunkenen Altstadt soll das Ratsbuch liegen, in dem jeder Vertrag mit dem Lichtamt steht. Es wird bewacht.",
       "steps": [
@@ -13534,6 +13535,7 @@
       "nodes": {
         "start": {
           "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Ich müsste dich festnehmen.“ Pause. „Sag mir, warum ich es nicht tue.“",
+          "texte": [{"requires_n_flags": {"n": 1, "of": ["k2_end_rein", "k2_end_moor"]}, "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Festnehmen muss ich dich nicht mehr.“ Pause. „Aber reden will ich trotzdem mit dir.“"}],
           "choices": [
             {
               "text": "Die Ablieferliste aus dem Turm.",
@@ -13960,6 +13962,10 @@
         "meer": {
           "text": "Brandt ruft dir nichts nach.",
           "ending": "k2_meer",
+          "travel": {
+            "map": "wx_torfstich",
+            "spawn": "wx_kahn"
+          },
           "choices": [
             {
               "text": "Weiter."
