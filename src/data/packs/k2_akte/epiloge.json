@@ -106,7 +106,7 @@
     ],
     "hide_if_flags": [],
     "title": "1 · Wexmoor am nächsten Morgen",
-    "text": "Vom Meer aus ist Wexmoor ein Lichtstreifen unter einem dunklen Himmel. Brandts Turm dreht sich weiter, und irgendwo wird ein neuer Steckbrief auf einen trockenen Untergrund geklebt. Du siehst weder den Mann mit dem Kleister noch den Reisenden, dessen Zug noch nicht angekommen ist. Zwischen zwei Wellen verschwindet die Stadt fast vollständig. Dann ist sie wieder da. Das Wasser erleichtert dir den Abstand, nicht die Erinnerung. Hinter euch leben Menschen weiter in einer Ordnung, aus der ihr entkommen seid."
+    "text": "Vom offenen Moor aus ist Wexmoor ein Lichtstreifen unter einem dunklen Himmel. Brandts Turm dreht sich weiter, und irgendwo wird ein neuer Steckbrief auf einen trockenen Untergrund geklebt. Du siehst weder den Mann mit dem Kleister noch den Reisenden, dessen Zug noch nicht angekommen ist. Zwischen zwei Nebelbänken verschwindet die Stadt fast vollständig. Dann ist sie wieder da. Das Wasser erleichtert dir den Abstand, nicht die Erinnerung. Hinter euch leben Menschen weiter in einer Ordnung, aus der ihr entkommen seid."
   },
   {
     "ending": "k2_meer",
@@ -117,7 +117,7 @@
     ],
     "hide_if_flags": [],
     "title": "2 · Zunder und Kit",
-    "text": "Zunder schläft auf dem Kahn erstmals mit den Händen offen. Wenn du nachts an Deck kommst, rückt sie auf der Bank zur Seite und teilt den letzten warmen Becher. Kit steuert von Hafen zu Hafen und erfindet für jede Kontrolle einen anderen Grund für eure Reise. Die Geschichten sind schlecht, die Heringsvorräte ordentlich. Du lernst, dass beides zum Überleben reichen kann. Abends bleibt eine Leine länger in ihrer Hand als nötig. Niemand nennt das Gewohnheit; niemand nimmt sie ihr ab."
+    "text": "Zunder schläft auf dem Kahn erstmals mit den Händen offen. Wenn du nachts an Deck kommst, rückt sie auf der Bank zur Seite und teilt den letzten warmen Becher. Kit steuert von Pfahldorf zu Pfahldorf und erfindet für jede Kontrolle einen anderen Grund für eure Reise. Die Geschichten sind schlecht, die Heringsvorräte ordentlich. Du lernst, dass beides zum Überleben reichen kann. Abends bleibt eine Leine länger in ihrer Hand als nötig. Niemand nennt das Gewohnheit; niemand nimmt sie ihr ab."
   },
   {
     "ending": "k2_meer",
@@ -129,7 +129,7 @@
       "k2v_zunder_vertraut"
     ],
     "title": "2 · Zunder und Kit",
-    "text": "Zunder prüft jeden Morgen den Ölkanister und die Leinen. Sie spricht mit dir über Wind und Vorräte. Auf engstem Raum gibt es noch immer Dinge, für die sie Abstand braucht. Kit steuert von Hafen zu Hafen und erfindet für jede Kontrolle einen anderen Grund für eure Reise. Die Geschichten sind schlecht, die Heringsvorräte ordentlich. Du lernst, dass beides zum Überleben reichen kann. Abends bleibt eine Leine länger in ihrer Hand als nötig. Niemand nennt das Gewohnheit; niemand nimmt sie ihr ab."
+    "text": "Zunder prüft jeden Morgen den Ölkanister und die Leinen. Sie spricht mit dir über Wind und Vorräte. Auf engstem Raum gibt es noch immer Dinge, für die sie Abstand braucht. Kit steuert von Pfahldorf zu Pfahldorf und erfindet für jede Kontrolle einen anderen Grund für eure Reise. Die Geschichten sind schlecht, die Heringsvorräte ordentlich. Du lernst, dass beides zum Überleben reichen kann. Abends bleibt eine Leine länger in ihrer Hand als nötig. Niemand nennt das Gewohnheit; niemand nimmt sie ihr ab."
   },
   {
     "ending": "k2_rein",
@@ -320,7 +320,7 @@
       "k2_hale_ally"
     ],
     "title": "3 · Hale und Price",
-    "text": "Hale bleibt in Brandts Wache. Aus dem nächsten Hafen erfährst du nichts Verlässliches über sie. Auf deinem letzten Blatt steht deshalb kein späterer Mut, den du nicht selbst gesehen hast. Price hat den anonymen Auftrag durchschaut. Er behält eine Kopie seines Briefes und schickt seine nächste Meldung direkt an Marlowe. Sie besteht vor allem aus überprüfbaren Uhrzeiten. Zwischen beiden Berichten bleibt eine leere Zeile. Sie wird erst gefüllt, wenn jemand etwas bezeugen kann."
+    "text": "Hale bleibt in Brandts Wache. Aus dem nächsten Pfahldorf erfährst du nichts Verlässliches über sie. Auf deinem letzten Blatt steht deshalb kein späterer Mut, den du nicht selbst gesehen hast. Price hat den anonymen Auftrag durchschaut. Er behält eine Kopie seines Briefes und schickt seine nächste Meldung direkt an Marlowe. Sie besteht vor allem aus überprüfbaren Uhrzeiten. Zwischen beiden Berichten bleibt eine leere Zeile. Sie wird erst gefüllt, wenn jemand etwas bezeugen kann."
   },
   {
     "ending": "k2_meer",
@@ -333,7 +333,7 @@
       "k2_price_ally"
     ],
     "title": "3 · Hale und Price",
-    "text": "Hale bleibt in Brandts Wache. Aus dem nächsten Hafen erfährst du nichts Verlässliches über sie. Auf deinem letzten Blatt steht deshalb kein späterer Mut, den du nicht selbst gesehen hast. Price gehört nicht zu deinen Verbündeten. Sein alter Haftbefehl bleibt als Dokument in den Akten, nicht als Zeichen einer nachträglich erfundenen Freundschaft. Über seine nächste Entscheidung hast du keinen Bericht. Zwischen beiden Berichten bleibt eine leere Zeile. Sie wird erst gefüllt, wenn jemand etwas bezeugen kann."
+    "text": "Hale bleibt in Brandts Wache. Aus dem nächsten Pfahldorf erfährst du nichts Verlässliches über sie. Auf deinem letzten Blatt steht deshalb kein späterer Mut, den du nicht selbst gesehen hast. Price gehört nicht zu deinen Verbündeten. Sein alter Haftbefehl bleibt als Dokument in den Akten, nicht als Zeichen einer nachträglich erfundenen Freundschaft. Über seine nächste Entscheidung hast du keinen Bericht. Zwischen beiden Berichten bleibt eine leere Zeile. Sie wird erst gefüllt, wenn jemand etwas bezeugen kann."
   },
   {
     "ending": "k2_rein",
@@ -645,7 +645,7 @@
     ],
     "hide_if_flags": [],
     "title": "6 · Ein Blatt für später",
-    "text": "Marlowe erhält eine knappe Nachricht von der Küste. Sie bestätigt den Empfang, ohne eure Flucht einen Sieg zu nennen. Zwischen ihren Zeilen ist Platz für eine Rückkehr, aber kein Versprechen, dass dann alles so bleibt, wie du es verlassen hast. Von Mira, die einst nach Wexmoor floh, kommt eine einzelne mündliche Nachricht: Im Pfahldorf lauscht nachts jemand unter den Bohlen. Die Stimme wird nicht als Beweis in eine Akte geschrieben. Am Morgen fehlt auf einem alten Blatt ein Name, während der restliche Satz lesbar bleibt. Vielleicht war es Feuchtigkeit. Unter dem Moor hat nichts geantwortet, das diese Möglichkeit ausschließt."
+    "text": "Marlowe erhält eine knappe Nachricht aus dem Moor. Sie bestätigt den Empfang, ohne eure Flucht einen Sieg zu nennen. Zwischen ihren Zeilen ist Platz für eine Rückkehr, aber kein Versprechen, dass dann alles so bleibt, wie du es verlassen hast. Von Mira, die einst nach Wexmoor floh, kommt eine einzelne mündliche Nachricht: Im Pfahldorf lauscht nachts jemand unter den Bohlen. Die Stimme wird nicht als Beweis in eine Akte geschrieben. Am Morgen fehlt auf einem alten Blatt ein Name, während der restliche Satz lesbar bleibt. Vielleicht war es Feuchtigkeit. Unter dem Moor hat nichts geantwortet, das diese Möglichkeit ausschließt."
   },
   {
     "ending": "k2_meer",
@@ -657,6 +657,6 @@
       "vey_fled"
     ],
     "title": "6 · Ein Blatt für später",
-    "text": "Marlowe erhält eine knappe Nachricht von der Küste. Sie bestätigt den Empfang, ohne eure Flucht einen Sieg zu nennen. Zwischen ihren Zeilen ist Platz für eine Rückkehr, aber kein Versprechen, dass dann alles so bleibt, wie du es verlassen hast. Eine Nachricht aus dem Pfahldorf nennt keinen verlässlichen Absender. Darin steht, unter den Bohlen lausche nachts etwas. Du setzt keinen bekannten Namen darunter, nur damit das Gerücht eine Stimme bekommt. Am Morgen fehlt auf einem alten Blatt ein Name, während der restliche Satz lesbar bleibt. Vielleicht war es Feuchtigkeit. Unter dem Moor hat nichts geantwortet, das diese Möglichkeit ausschließt."
+    "text": "Marlowe erhält eine knappe Nachricht aus dem Moor. Sie bestätigt den Empfang, ohne eure Flucht einen Sieg zu nennen. Zwischen ihren Zeilen ist Platz für eine Rückkehr, aber kein Versprechen, dass dann alles so bleibt, wie du es verlassen hast. Eine Nachricht aus dem Pfahldorf nennt keinen verlässlichen Absender. Darin steht, unter den Bohlen lausche nachts etwas. Du setzt keinen bekannten Namen darunter, nur damit das Gerücht eine Stimme bekommt. Am Morgen fehlt auf einem alten Blatt ein Name, während der restliche Satz lesbar bleibt. Vielleicht war es Feuchtigkeit. Unter dem Moor hat nichts geantwortet, das diese Möglichkeit ausschließt."
   }
 ]

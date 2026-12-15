@@ -85,7 +85,7 @@ const BRIEF = {
   rein: 'Marlowe telegrafiert aus Kettlegate: „HAFTBEFEHL GEGEN STARLING ABGELEHNT STOP MINISTERIUM NENNT IHN ZEUGEN STOP LOKFÜHRER DER KALKBAHN SAH IHN IN DUNSCAR AUSSTEIGEN STOP ICH DARF IHN NICHT JAGEN STOP DU SCHON“',
   moor: 'Zunder legt dir einen ölverschmierten Zettel auf den Tisch. „Hat ein Bahnarbeiter in einem leeren Güterwagen gefunden.“ Es ist Starlings Schrift, eine Liste mit Namen, und unten ein Lieferschild: Kalkbahn, Endbahnhof Dunscar.\n\n„Das Feuer ist aus“, sagt Zunder. „Aber dein Sammler läuft noch frei herum.“',
   lichtmeister: 'Auf dem Schreibtisch im Leuchtturm liegt ein Brief, adressiert an „den neuen Lichtmeister“. Starlings Schrift. „Gratuliere. Du hast das Feuer, ich habe Dunscar. Dort gibt es etwas, das älter ist als jedes Licht, und es mag mich. Komm, wenn du dich traust.“\n\nDaneben eine Fahrkarte erster Klasse, auf deinen Amtstitel ausgestellt.',
-  meer: 'Kit hat beim Umladen eine Kohlenkiste aufgebrochen. Darin: ein Fahrplan der Kalkbahn und eine Quittung über eine Passage nach Dunscar, bezahlt mit Starlings Siegel.\n\n„Der Kerl hat sich abgesetzt, während wir auf dem Wasser waren“, sagt Kit und spuckt über die Reling. „Ins Landesinnere. Da, wo keiner ein Meer kennt.“',
+  meer: 'Kit hat beim Umladen eine Kohlenkiste aufgebrochen. Darin: ein Fahrplan der Kalkbahn und eine Quittung über eine Passage nach Dunscar, bezahlt mit Starlings Siegel.\n\n„Der Kerl hat sich abgesetzt, während wir auf dem Wasser waren“, sagt Kit und spuckt über die Reling. „Ins Landesinnere. Dahin, wo es nicht mal mehr Moor gibt.“',
 };
 
 /**

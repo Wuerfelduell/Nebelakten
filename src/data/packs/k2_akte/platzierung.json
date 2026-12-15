@@ -1080,7 +1080,7 @@
       "kind": "read",
       "title": "Waschrechnung",
       "prompt": "Waschrechnung",
-      "text": "Die Wäscherei berechnete die Reinigung der Turmdecken als Seenothilfe. Am Rand steht „auch für Fremde“. Es ist eine alte Zweckbindung, keine Aussage über Brandts heutige Praxis.",
+      "text": "Die Wäscherei berechnete die Reinigung der Turmdecken als Nothilfe für Gestrandete. Am Rand steht „auch für Fremde“. Es ist eine alte Zweckbindung, keine Aussage über Brandts heutige Praxis.",
       "footer": "Die Beobachtung steht in deinem Notizbuch.",
       "marker": true,
       "done_flag": "k2v_keller_spur3_gelesen",

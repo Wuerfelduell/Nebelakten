@@ -641,7 +641,7 @@
         ]
       },
       "wexmoor_meer": {
-        "text": "„Wer aufs Meer fährt, kennt vielleicht den Wert einer losen Leine.“",
+        "text": "„Wer aufs Moor hinausfährt, kennt vielleicht den Wert einer losen Leine.“",
         "choices": [
           {
             "text": "Auf Wiedersehen."
@@ -1727,7 +1727,7 @@
         ]
       },
       "wexmoor_meer": {
-        "text": "„Das Meer nimmt keine Fahrkarten. Das gefällt mir.“",
+        "text": "„Das Moor nimmt keine Fahrkarten. Das gefällt mir.“",
         "choices": [
           {
             "text": "Auf Wiedersehen."
