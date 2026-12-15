@@ -239,7 +239,11 @@ export function neuerHandelsSpieler() {
           }
           // Auch ein Kessel oder eine Drehorgel kann aus der Ferne wie
           // eine Figur aussehen. Das Schild vor Ort korrigiert den Eindruck.
-          if (p.art === 'objekt' && p.prompt && !ladenOeffnen.test(p.prompt)) {
+          // Zwischen zwei Ständen kann E weiter denselben Namen tragen.
+          // Das Gespräch dieses Einkaufs dann nicht noch einmal beginnen.
+          const schonBefragt = p.art === 'npc' && p.name !== 'Person' &&
+            vorhaben?.versucht.has(ladenKey({ ...p, karte: ort }));
+          if (p.prompt && (schonBefragt || (p.art === 'objekt' && !ladenOeffnen.test(p.prompt)))) {
             const stelle = platz({ ...p, karte: ort });
             befragt.add(stelle);
             if (vorhaben?.laden?.name === 'Person' && platz(vorhaben.laden) === stelle) vorhaben.laden = null;
@@ -268,6 +272,7 @@ export function neuerHandelsSpieler() {
         const amStand = vorhaben?.laden?.karte === ort && (vorhaben.laden.name === person.name ||
           Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20);
         if (amStand && (!angebot || geprueft)) {
+          vorhaben.versucht.add(ladenKey(person));
           vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null;
         }
         // Auf der Suche nach Vorräten keine anderen Aufträge oder

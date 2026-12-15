@@ -2416,3 +2416,25 @@ test('Nach sichtbarem Zuwachs der Fallakte ist der neue untere Kartenrand nicht 
   assert.deepEqual(paare, [[0, 1], [0, 2]]);
   assert.deepEqual(ui.liesNeueNotizen(), ['Das Lied.', 'Eine Kiste.']);
 });
+
+test('Nennt E am nächsten Stand dieselbe befragte Person, geht der Einkauf ohne zweite Ansprache weiter', async () => {
+  const handel = neuerHandelsSpieler(), orte = [];
+  const page = { evaluate: async () => null, waitForTimeout: async () => {},
+    keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async (_, __, option) => orte.push(option.gemerkt.x) };
+  const ziel = 'Gegner stellen · Turm', name = 'Cornelius Kittering';
+  const markt = { karte: 'Nachtmarkt', geld: 310, fuss: { x: 201, y: 57 },
+    ziele: [216, 248, 328].map(x => ({ art: 'npc', name: 'Person', x, y: x === 216 ? 57 : 73 })) };
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: 'Nachtmarkt' }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel);
+  nav.letzterKontakt = { ...markt.ziele[0], name, karte: markt.karte };
+  await handel.schritt(page, { art: 'dialog', name, knoepfe: [
+    { wahl: true, taste: '1', text: '1 Formeln ansehen.' }, { wahl: true, taste: '6', text: '6 Bis dann.' }] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel);
+  const prompt = 'Mit Cornelius Kittering sprechen';
+  await handel.schritt(page, { art: 'welt', ziel }, { ...markt, fuss: { x: 232, y: 74 }, prompt,
+    ziele: markt.ziele.map(p => p.x === 248 ? { ...p, name, prompt } : p) }, nav, ziel);
+  assert.deepEqual(orte, [216, 248, 328]);
+});
