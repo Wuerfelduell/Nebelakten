@@ -9,7 +9,9 @@ function vorratsart(z) {
 }
 const haendler = /händl|handel|apothek|kräuterfrau|pfandleih|waffenschmied|kaufmann|kauffrau|waffenladen|krämer|verkäufer/iu;
 const markt = /markt|apotheke|warenhaus|basar|handelsplatz/iu;
-const ladenOeffnen = /\b(?:handeln|kaufen|einkaufen)\b|(?:waren|sortiment|angebot).*(?:zeig|verkauf|anschau|hast|ansehen)|was verkaufst|(?:zeig|kauf|verkauf|an(?:sehen|schauen)).*(?:ware|angebot|sortiment)|zum laden/i;
+// „Eine verlorene Formel erneut kaufen“ ist ein einzelner Auftrag.
+const ladenOeffnen = /\b(?:handeln|einkaufen)\b|^\d*\s*kaufen[.!…]?$|(?:waren|sortiment|angebot).*(?:zeig|verkauf|anschau|hast|ansehen)|was verkaufst|(?:zeig|kauf|verkauf|an(?:sehen|schauen)).*(?:ware|angebot|sortiment)|zum laden/i;
+const suchschritte = 45;
 // Ein Name im Wegweiser kann auch nur ein Gespräch ankündigen.
 const boss = /\b(kapitelboss|gebietsboss|boss|bosskampf|endgegner|endkampf|finale|duell|oberhaupt)\b|herausfordern|^(?!.*\bFragen?\b).+ stellen\b/iu;
 const kurz = s => s.replace(/\s+/gu, ' ').trim();
@@ -263,13 +265,16 @@ export function neuerHandelsSpieler() {
         }
         // Zwischen zwei Silhouetten kann E dieselbe Händlerin ansprechen.
         // Wenn ihr Sortiment bekannt ist, gilt auch dieser Anlauf als versucht.
-        if (vorhaben?.laden && vorhaben.laden.karte === ort && (!angebot || geprueft) &&
-          (vorhaben.laden.name === person.name || Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20)) {
+        const amStand = vorhaben?.laden?.karte === ort && (vorhaben.laden.name === person.name ||
+          Math.hypot(person.x - vorhaben.laden.x, person.y - vorhaben.laden.y) < 20);
+        if (amStand && (!angebot || geprueft)) {
           vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null;
         }
-        if (angebot && geprueft && vorhaben) {
+        // Auf der Suche nach Vorräten keine anderen Aufträge oder
+        // Übungskämpfe beginnen. Außerhalb des Einkaufs weiter zuhören.
+        if ((amStand && !angebot) || (angebot && geprueft && vorhaben)) {
           const ende = s.knoepfe.find(b => b.wahl && !b.gesperrt && istAbschied(b.text));
-          if (ende && await waehleKnopf(page, ende)) return 'Nach dem Einkauf verabschieden bei ' + person.name;
+          if (ende && await waehleKnopf(page, ende)) return (angebot ? 'Nach dem Einkauf' : 'Ohne Warenangebot') + ' verabschieden bei ' + person.name;
         }
       }
       if ((s.art === 'handel' || s.art === 'buch') && (await page.evaluate(auslage))?.laden) {
@@ -322,7 +327,7 @@ export function neuerHandelsSpieler() {
       const begegnung = kurz(ziel.split('·')[0]);
       if (!vorhaben && welt && boss.test(begegnung) && !vorbereitet.has(begegnung)) {
         vorbereitet.add(begegnung);
-        vorhaben = { ziel, zurueck: ort, schritte: 0, bestand: { Heiltrank: null, Ruhetee: null }, versucht: new Set(),
+        vorhaben = { ziel, zurueck: ort, schritte: 0, amMarkt: 0, bestand: { Heiltrank: null, Ruhetee: null }, versucht: new Set(),
           rueckweg: false, mittellos: welt.geld === 0 };
         await taste(page, 'i');
         vorhaben.inventar = true;
@@ -390,6 +395,13 @@ export function neuerHandelsSpieler() {
         if (kandidat) vorhaben.laden = { ...kandidat, karte: ort };
         else { vorhaben.versucht.add(ladenKey(vorhaben.laden)); vorhaben.laden = null; }
       }
+      // Für eine unbekannte Person höchstens den halben Suchweg am Markt
+      // verbrauchen. Einen schon erreichten Stand noch ansprechen.
+      if (welt && vorhaben.laden?.name === 'Person' && vorhaben.laden.karte === ort &&
+          !welt.prompt && vorhaben.amMarkt >= Math.floor(suchschritte / 2)) {
+        vorhaben.grund = 'Suche nach weiteren Ständen beendet, um den Rückweg anzutreten.';
+        vorhaben.laden = null;
+      }
       if (!vorhaben.laden) vorhaben.rueckweg = true;
       // Wenn der Wegweiser am Markt direkt zum Gegner führt, erübrigt
       // sich die zusätzliche Kutschfahrt zurück zum Auftraggeber.
@@ -414,10 +426,11 @@ export function neuerHandelsSpieler() {
       }
       if (!welt) return null;
       const p = ort === nach ? vorhaben.laden : route(nach);
-      if (!p || ++vorhaben.schritte > 45) {
-        beende(p ? 'Händlerweg nach 45 Suchschritten aufgegeben.' : 'Kein beobachteter Weg zum Einkauf oder zurück.');
+      if (!p || ++vorhaben.schritte > suchschritte) {
+        beende(p ? 'Händlerweg nach ' + suchschritte + ' Suchschritten aufgegeben.' : 'Kein beobachteter Weg zum Einkauf oder zurück.');
         return null;
       }
+      if (ort === nach && !vorhaben.rueckweg) vorhaben.amMarkt++;
       const name = punktname(p);
       await nav.schritt(name, welt, { wegweiser: false, gemerkt: { name, art: p.art, x: p.x, y: p.y } });
       return true;

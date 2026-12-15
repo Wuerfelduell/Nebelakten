@@ -2351,3 +2351,43 @@ test('Bei einer einzigen fehlenden Karte den sichtbaren Rand anwählen, ohne ihn
   assert.ok(tasten.indexOf('PageDown') >= 0 && tasten.indexOf('PageDown') < tasten.indexOf('v'));
   assert.deepEqual(ui.liesNeueNotizen(), ['Das Siegel.']);
 });
+
+test('Beim Einkauf einen Übungskampf ablehnen und keinen Ersatz für eine verlorene Formel bestellen', async () => {
+  for (const [name, fragen, ende] of [
+    ['Wegkundige', ['4 Ich will meine Fähigkeiten ausprobieren.'], '5 Bis später.'],
+    ['Händler', ['1 Formeln ansehen.', '4 Eine verlorene Formel erneut kaufen.'], '6 Bis dann.'],
+  ]) {
+    const handel = neuerHandelsSpieler(), tasten = [];
+    const page = { evaluate: async () => null, waitForTimeout: async () => {},
+      keyboard: { down: async k => tasten.push(k), up: async () => {} } };
+    const ziel = 'Gegner stellen · Turm', p = { art: 'npc', name: 'Person', x: 72, y: 90 };
+    const markt = { karte: 'Nachtmarkt', geld: 310, fuss: { x: 56, y: 90 }, ziele: [p] };
+    const nav = { schritt: async () => {} };
+    await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: markt.karte }] }, null, nav, '');
+    await handel.schritt(page, { art: 'welt' }, markt, nav, ziel);
+    await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+    await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel);
+    nav.letzterKontakt = { ...p, karte: markt.karte, name };
+    const knoepfe = [...fragen, ende].map(text => ({ wahl: true, taste: text[0], text }));
+    await handel.schritt(page, { art: 'dialog', knoepfe, name }, null, nav, ziel);
+    assert.deepEqual(tasten, ['i', 'Escape', ende[0]]);
+    assert.equal(await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel), null);
+  }
+});
+
+test('Bei der Suche nach einem unbekannten Stand am Markt bleibt Zeit für den Rückweg', async () => {
+  const handel = neuerHandelsSpieler(), wege = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async name => wege.push(name) };
+  const ziel = 'Gegner stellen · Turm', halt = { art: 'travel', name: 'Stadtkarte öffnen', x: 24, y: 106 };
+  const markt = { karte: 'Nachtmarkt', geld: 310, fuss: halt, ziele: [halt,
+    { art: 'npc', name: 'Person', x: 328, y: 121 }] };
+  await handel.schritt(page, { art: 'text', text: 'Damit kaufst du Heilmittel auf dem Nachtmarkt.' }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, { karte: 'Revier', geld: 310, ziele: [halt] }, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  for (let i = 0; i < 23; i++) {
+    await handel.schritt(page, { art: 'welt', ziel }, { ...markt, fuss: { x: 24 + 10 * i, y: 106 } }, nav, ziel);
+  }
+  assert.equal(wege.length, 22);
+  assert.match(handel.bericht.vorBossen[0].grund, /Rückweg/);
+});
