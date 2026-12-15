@@ -349,7 +349,12 @@ export function questTarget(state, questId) {
   const q = c.quests[questId];
   if (!q || state.quests[questId] !== 'active' || !journalQuestVisible(state, questId)) return null;
   // `skip_if`: ein Schritt (meist optional), der nicht mehr wichtig ist, sobald die Bedingung gilt (z. B. Fall 9 nach Starlings Sturz)
-  const open = (q.steps ?? []).filter((s) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)));
+  // Spielerbot NB 15.12.: Ein optionaler Schritt, hinter dem schon ein späterer Schritt erledigt ist (Bericht bei Marlowe),
+  // ist vorbei. Vorher nannten Wegweiser und Reisejournal in Fall 6 nach der Meldung weiter „Optional: Wie bekommen die
+  // Gäste ihre Schatten zurück?“ statt „Stell den dreizehnten Gast im Spiegelkabinett“ (ebenso Fall 2, 4 und 5).
+  const steps = q.steps ?? [];
+  const vorbei = (s, i) => /^Optional/i.test(s.text ?? '') && steps.slice(i + 1).some((l) => state.meets(l.done));
+  const open = steps.filter((s, i) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)) && !vorbei(s, i));
   // Ein optionaler Schritt, dessen Quellen gerade alle gesperrt sind (Rang, unsichtbar, Gesprächsbedingung), soll den
   // Wegweiser nicht festhalten: dann zeigt er auf den nächsten Schritt (z. B. „Berichte Marlowe“). Spielerbot 06.12.:
   // Fall 2 zeigte nach dem Kampf in der Krypta auf den verschlossenen Aktenschrank (Ansehen 35) statt auf Marlowe.
