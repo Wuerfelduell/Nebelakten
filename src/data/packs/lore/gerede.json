@@ -388,7 +388,7 @@
         ]
       },
       {
-        "text": "Der Fremde ist übers Meer fort. Das Amt bleibt hier.",
+        "text": "Der Fremde ist übers Moor fort. Das Amt bleibt hier.",
         "requires_flags": [
           "k2_end_meer"
         ]
@@ -429,7 +429,7 @@
         ]
       },
       {
-        "text": "Die Flüchtigen sind auf See. Hier kontrolliert man jetzt selbst leere Kähne.",
+        "text": "Die Flüchtigen sind draußen im Moor. Hier kontrolliert man jetzt selbst leere Kähne.",
         "requires_flags": [
           "k2_end_meer"
         ]

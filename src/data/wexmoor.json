@@ -47,7 +47,7 @@
       },
       "wx_lights": {
         "case": "kapitel2",
-        "text": "Nachts ziehen kleine Lichter vom Meer her über das Moor zum Leuchtturm."
+        "text": "Nachts ziehen kleine Lichter aus dem tiefen Moor herein zum Leuchtturm."
       },
       "wx_no_oil": {
         "case": "kapitel2",
@@ -505,7 +505,7 @@
           "k2_akt5"
         ],
         "gives_money": 40,
-        "text": "Du drehst die Linse vom Meer weg, bis das Feuer sich selbst sieht, und dann löschst du es mit Brandts eigenem Mantel. Die Lichter fliegen hinaus, hunderte, tausende, über die Stadt, über das Moor, nach Kettlegate und weiter.\n\nBrandt sitzt auf den Stufen, ohne Ring, ohne Feuer, eine alte Frau. „Vierzig Jahre“, sagt sie. „Das hab ich ausgerechnet. Dann ist die Stadt weg.“\n\n„Dann haben sie vierzig Jahre, um sich etwas anderes auszudenken.“\n\nAls du unten ankommst, ist Brandt fort. Jemand hat sie abgeholt: Auf der Treppe liegen Fußspuren aus Asche, die nach oben führen und nirgendwohin, und daneben ein Täfelchen mit ihrem Namen.",
+        "text": "Du drehst die Linse vom Moor weg, bis das Feuer sich selbst sieht, und dann löschst du es mit Brandts eigenem Mantel. Die Lichter fliegen hinaus, hunderte, tausende, über die Stadt, über das Moor, nach Kettlegate und weiter.\n\nBrandt sitzt auf den Stufen, ohne Ring, ohne Feuer, eine alte Frau. „Vierzig Jahre“, sagt sie. „Das hab ich ausgerechnet. Dann ist die Stadt weg.“\n\n„Dann haben sie vierzig Jahre, um sich etwas anderes auszudenken.“\n\nAls du unten ankommst, ist Brandt fort. Jemand hat sie abgeholt: Auf der Treppe liegen Fußspuren aus Asche, die nach oben führen und nirgendwohin, und daneben ein Täfelchen mit ihrem Namen.",
         "chapter": {
           "title": "Ende von Kapitel 2: Die Moorstadt",
           "text": "Wexmoor sinkt wieder, einen Zoll im Jahr. Die Leute bauen höhere Stege und schimpfen auf das Lichtamt, das es nicht mehr gibt.\n\nDie Grauspäher hängen deinen Steckbrief ab. Zunder verkauft jetzt Öl an alle, die wollen, und du schläfst zum ersten Mal ohne Fahndungsstufe.\n\nNur manchmal, wenn der Nebel tief liegt, geht draußen auf dem Moor ein Licht an, das niemand angezündet hat.",
@@ -539,7 +539,7 @@
       },
       "k2_meer": {
         "case": "kapitel2",
-        "title": "Aufs Meer hinaus",
+        "title": "Hinaus aufs Moor",
         "honor": 5,
         "sets_flags": [
           "kapitel2_done",
@@ -549,10 +549,10 @@
           "k2_akt5"
         ],
         "gives_money": 20,
-        "text": "Du siehst Brandt an, das Feuer, die Täfelchen. Dann drehst du dich um und rennst.\n\nUnten am Fels liegt ein Kohlekahn, der dort nichts zu suchen hat. Kit sitzt am Ruder und isst einen Hering. „Dachte mir, dass du schlau genug bist“, sagt er. Zunder springt als Letzte an Bord, den Ölkanister unterm Arm.\n\nHinter euch dreht sich das Leuchtfeuer und sucht. Es findet euch nicht. Auf offenem Meer gibt es keine Namen zu holen.",
+        "text": "Du siehst Brandt an, das Feuer, die Täfelchen. Dann drehst du dich um und rennst.\n\nUnten am Fels liegt ein Kohlekahn, der dort nichts zu suchen hat. Kit sitzt am Ruder und isst einen Hering. „Dachte mir, dass du schlau genug bist“, sagt er. Zunder springt als Letzte an Bord, den Ölkanister unterm Arm.\n\nHinter euch dreht sich das Leuchtfeuer und sucht. Es findet euch nicht. Draußen im offenen Moor, im Nebel, gibt es keine Namen zu holen.",
         "chapter": {
           "title": "Ende von Kapitel 2: Die Moorstadt",
-          "text": "Wexmoor brennt weiter. Brandt bleibt Lichtmeisterin, und irgendwann kommt der nächste Fremde mit dem Zug.\n\nIhr fahrt die Küste entlang, Kit, Zunder und du, von Hafen zu Hafen. In jedem hängt ein Steckbrief, und auf keinem stimmt das Gesicht. Drei Wochen später legt Kits Kahn nachts am Torfstich an. Niemand erkennt dich.\n\nDu hast überlebt. Das ist nicht dasselbe wie gewonnen. Aber es ist nicht nichts.",
+          "text": "Wexmoor brennt weiter. Brandt bleibt Lichtmeisterin, und irgendwann kommt der nächste Fremde mit dem Zug.\n\nIhr treibt tief ins Moor hinaus, Kit, Zunder und du, von Pfahldorf zu Pfahldorf. In jedem hängt ein Steckbrief, und auf keinem stimmt das Gesicht. Drei Wochen später legt Kits Kahn nachts am Torfstich an. Niemand erkennt dich.\n\nDu hast überlebt. Das ist nicht dasselbe wie gewonnen. Aber es ist nicht nichts.",
           "footer": "Wexmoor bleibt offen: Zunders Kahn, die Viertel und das Vergessmoor. Weiter geht es in Kapitel 3: Der neue Auftrag im Notizbuch zeigt dir den Weg nach Dunscar."
         },
         "start_quests": [
