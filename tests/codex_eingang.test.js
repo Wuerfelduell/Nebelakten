@@ -3,12 +3,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
-import { SHEETS, BATTLE_SHEETS, PORTRAITS, ENCOUNTER_SHEETS, CODEX_ANIM, CODEX_RASTER, codexEintragen } from '../src/world/assets.js';
+import { SHEETS, BATTLE_SHEETS, PORTRAITS, ENCOUNTER_SHEETS, CODEX_ANIM, CODEX_RASTER, codexEintragen, GEGNER_KAMPF_FX, gegnerFxReihe } from '../src/world/assets.js';
 
 const ORDNER = new URL('../src/data/codex/', import.meta.url);
 const SPRITES = new URL('../public/sprites/', import.meta.url);
 const dateien = readdirSync(ORDNER).filter((f) => f.endsWith('.js')).sort();
-const SCHLUESSEL = new Set(['id', 'auftrag', 'ersetzt', 'sheets', 'figuren', 'kampf', 'begegnungen', 'kartenfiguren', 'portraets', 'hintergruende', 'orte', 'extras', 'nachts']);
+const SCHLUESSEL = new Set(['id', 'auftrag', 'ersetzt', 'sheets', 'figuren', 'kampf', 'begegnungen', 'kartenfiguren', 'portraets', 'hintergruende', 'orte', 'extras', 'nachts', 'kampfEffekte']);
 
 /** PNG-Größe ohne Bildbibliothek (IHDR). */
 function pngGroesse(url) {
@@ -24,6 +24,24 @@ test('Codex-Eingang: Eintragen funktioniert (Beispiel)', () => {
   assert.equal(CODEX_ANIM.enemy_codex_test.animations.defeated.frames.at(-1), 29);
   delete BATTLE_SHEETS.enemy_codex_test; delete CODEX_ANIM.enemy_codex_test;
   assert.deepEqual(BATTLE_SHEETS, vorher);
+});
+
+test('Codex-Eingang: boss12 + Effekt-Ebene über die Zelle hinaus (Seb 15.12.)', () => {
+  codexEintragen([{
+    kampf: { enemy_fx_test: { datei: 'x.png', zelle: 128, raster: 'boss12', aliase: { attack: 'attack1', cast: 'special', phase2: 'idle_p2' } } },
+    kampfEffekte: { enemy_fx_test: { datei: 'y.png', zelle: 256 } },
+  }]);
+  const a = CODEX_ANIM.enemy_fx_test.animations;
+  assert.deepEqual(a.idle.frames, [0, 1, 2, 3]);
+  assert.deepEqual(a.idle_p3.frames, [8, 9, 10, 11]);
+  assert.equal(a.special.frames.length, 12);
+  assert.equal(a.defeated.frames.at(-1), 71);
+  assert.deepEqual(GEGNER_KAMPF_FX.enemy_fx_test, { key: 'enemy_fx_test__fx', versatz: [64, 96] });
+  assert.equal(gegnerFxReihe('enemy_fx_test', 'cast'), 'special');
+  assert.equal(gegnerFxReihe('enemy_fx_test', 'attack'), 'attack1');
+  assert.equal(gegnerFxReihe('enemy_fx_test', 'hurt'), null);
+  for (const k of ['enemy_fx_test', 'enemy_fx_test__fx']) { delete BATTLE_SHEETS[k]; delete CODEX_ANIM[k]; }
+  delete GEGNER_KAMPF_FX.enemy_fx_test;
 });
 
 for (const f of dateien) {
@@ -47,6 +65,14 @@ for (const f of dateien) {
         assert.ok(r, `${key}: raster ${k.raster} unbekannt`);
         assert.deepEqual(pngGroesse(new URL(k.datei, SPRITES)), [r.columns * k.zelle, r.rows * k.zelle], `${key}: Bildgröße passt nicht zum Raster`);
       }
+    }
+    for (const [key, k] of Object.entries(e.kampfEffekte ?? {})) { // Effekt-Ebene über einem Kampfblatt (Seb 15.12.)
+      pruefeBild(k.datei);
+      assert.ok(e.kampf?.[key] || BATTLE_SHEETS[key], `${key}: Effekt-Ebene ohne Kampfblatt`);
+      assert.ok([128, 192, 256, 384].includes(k.zelle), `${key}: Effekt-zelle`);
+      const r = CODEX_RASTER[k.raster ?? 'fx12'];
+      assert.ok(r, `${key}: raster ${k.raster} unbekannt`);
+      assert.deepEqual(pngGroesse(new URL(k.datei, SPRITES)), [r.columns * k.zelle, r.rows * k.zelle], `${key}: Effekt-Bildgröße passt nicht zum Raster`);
     }
     for (const [enc, key] of Object.entries(e.begegnungen ?? {})) {
       assert.ok(e.kampf?.[key] || BATTLE_SHEETS[key], `${enc}: Kampfblatt ${key} unbekannt`);
