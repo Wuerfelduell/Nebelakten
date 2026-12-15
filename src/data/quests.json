@@ -367,7 +367,21 @@
           ]
         }
       }
-    ]
+    ],
+    "lead": {
+      "requires_flags": [
+        "case_02_closed"
+      ],
+      "hide_if_quests": [
+        "case_03"
+      ],
+      "text": "Inspektorin Marlowe hat einen neuen Fall für dich. Sprich sie im Revier an.",
+      "target": {
+        "map": "revier",
+        "id": "marlowe",
+        "label": "Inspektorin Marlowe"
+      }
+    }
   },
   "lost_watch": {
     "title": "Die Uhr ohne Besitzer",
@@ -747,7 +761,21 @@
           ]
         }
       }
-    ]
+    ],
+    "lead": {
+      "requires_flags": [
+        "case_03_closed"
+      ],
+      "hide_if_quests": [
+        "case_04"
+      ],
+      "text": "Inspektorin Marlowe hat einen neuen Fall für dich. Sprich sie im Revier an.",
+      "target": {
+        "map": "revier",
+        "id": "marlowe",
+        "label": "Inspektorin Marlowe"
+      }
+    }
   },
   "toad": {
     "title": "Die Kröte im Kanal",
@@ -998,7 +1026,21 @@
           ]
         }
       }
-    ]
+    ],
+    "lead": {
+      "requires_flags": [
+        "case_04_closed"
+      ],
+      "hide_if_quests": [
+        "case_05"
+      ],
+      "text": "Inspektorin Marlowe hat einen neuen Fall für dich. Sprich sie im Revier an.",
+      "target": {
+        "map": "revier",
+        "id": "marlowe",
+        "label": "Inspektorin Marlowe"
+      }
+    }
   },
   "case_06": {
     "title": "Fall 6: Der dreizehnte Gast",
@@ -1073,7 +1115,21 @@
           ]
         }
       }
-    ]
+    ],
+    "lead": {
+      "requires_flags": [
+        "case_05_closed"
+      ],
+      "hide_if_quests": [
+        "case_06"
+      ],
+      "text": "Inspektorin Marlowe hat einen neuen Fall für dich. Sprich sie im Revier an.",
+      "target": {
+        "map": "revier",
+        "id": "marlowe",
+        "label": "Inspektorin Marlowe"
+      }
+    }
   },
   "wundertonikum": {
     "title": "Das Wundertonikum",
@@ -1164,7 +1220,7 @@
     ],
     "lead": {
       "requires_flags": [
-        "epilogue6_seen"
+        "case_06_closed"
       ],
       "hide_if_quests": [
         "case_07"
