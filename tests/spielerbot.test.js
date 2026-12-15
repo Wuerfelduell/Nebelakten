@@ -2235,3 +2235,46 @@ test('Auch bei verdeckter Überschrift einmal blättern und den verfolgten Fall 
   assert.deepEqual(tasten, ['j', 'PageDown', 'j']);
   assert.equal(ui.nebenziel(), 'Pult · Kontor');
 });
+
+test('Den im Geld-Tipp genannten Markt erst auf der Karte suchen, dann die Fahrt bestätigen', async () => {
+  const handel = neuerHandelsSpieler(), wege = [], tasten = [];
+  const page = { evaluate: async () => null, keyboard: { down: async k => tasten.push(k), up: async () => {} },
+    waitForTimeout: async () => {} };
+  const nav = { schritt: async name => wege.push(name) };
+  const revier = { karte: 'Revier', geld: 60, ziele: [{ art: 'travel', x: 24, y: 106, name: 'Stadtkarte öffnen' }] };
+  const ziel = 'Felix Dunmore stellen · Uhrturm am Nordtor';
+  await handel.schritt(page, { art: 'text', text: 'Damit kaufst du Heilmittel und Ausrüstung, zum Beispiel auf dem Wochenmarkt.' }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, revier, nav, ziel);
+  assert.deepEqual(wege, ['Stadtkarte öffnen']);
+  await handel.schritt(page, { art: 'karte', knoepfe: [
+    { reiseziel: true, text: 'Nordtor', taste: '2', zielmarke: 'Ziel' },
+    { reiseziel: true, text: 'Wochenmarkt', taste: '6' }] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'karte', titel: 'Altmarkt', knoepfe: [{ modus: true, taste: '1' }] }, null, nav, ziel);
+  assert.deepEqual(tasten.slice(-2), ['6', 'Escape']);
+});
+
+test('Am empfohlenen Markt auch jenseits der Haltestelle nach fehlenden Vorräten fragen', async () => {
+  const handel = neuerHandelsSpieler(), orte = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async (_, __, option) => orte.push(option.gemerkt.x) };
+  const halt = { art: 'travel', name: 'Stadtkarte öffnen', x: 24, y: 106 };
+  const welt = { karte: 'Revier', geld: 60, ziele: [halt] };
+  const markt = { karte: 'Nachtmarkt unter der Krähenbrücke', fuss: halt, ziele: [halt,
+    { art: 'npc', name: 'Person', x: 56, y: 57 }, { art: 'npc', name: 'Person', x: 120, y: 82 }] };
+  const ziel = 'Den bronzenen Engel stellen · Gießerei';
+  await handel.schritt(page, { art: 'text', text: 'Damit kaufst du Heilmittel und Ausrüstung, zum Beispiel auf dem Nachtmarkt.' }, null, nav, '');
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: 'Nachtmarkt' }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  for (const z of markt.ziele.slice(1)) {
+    await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel);
+    nav.letzterKontakt = { ...z, karte: markt.karte };
+    await handel.schritt(page, { art: 'dialog', name: 'Zeuge ' + z.x, knoepfe: [] }, null, nav, ziel);
+  }
+  assert.deepEqual(orte, [24, 56, 120]);
+  await handel.schritt(page, { art: 'welt', ziel }, markt, nav, ziel);
+  assert.doesNotMatch(handel.bericht.vorBossen[0].grund, /ausgeschöpft/);
+});

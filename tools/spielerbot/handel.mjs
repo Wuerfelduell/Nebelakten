@@ -172,9 +172,11 @@ export function neuerHandelsSpieler() {
   // für alle Anwesenden. An derselben Stelle kann später ein Name stehen.
   const befragt = new Set();
   const platz = p => [p.karte, Math.floor(p.x / 16), Math.floor(p.y / 16)].join('/');
-  // Ohne Ladenschild kommen für einen Abstecher die Personen infrage,
-  // die direkt am Kutschenhalt zu sehen waren (eine Gehstrecke).
-  const amHalt = (p, halt) => Math.hypot(p.x - halt.x, p.y - halt.y) <= 5 * 16;
+  // Ohne konkreten Tipp nur am Halt nachfragen. Wo der Geld-Tipp
+  // Heilmittel nennt, können auch die anderen sichtbaren Stände helfen.
+  const empfohlen = new Set();
+  const inReichweite = (p, halt) => Math.hypot(p.x - halt.x, p.y - halt.y) <= 5 * 16 ||
+    [...empfohlen].some(karte => amMarkt({ karte, markt: true }));
   function marktMitAussicht(p) {
     const dort = [...besucht.keys()].find(o => amMarkt(p, o));
     return !dort || dort === ort || besucht.get(dort).some(k => !befragt.has(k));
@@ -214,6 +216,11 @@ export function neuerHandelsSpieler() {
     bericht,
     async schritt(page, s, welt, nav, ziel) {
       if (s.art !== 'karte') stadtkarte.schliessen();
+      const tipp = s.art === 'text' && s.text?.match(/\bkaufst du Heilmittel\b[^.!?]*?auf dem (\p{L}+markt)\b/iu);
+      if (tipp) {
+        empfohlen.add(tipp[1]);
+        maerkte.add(tipp[1]);
+      }
       const kontakt = nav.letzterKontakt;
       if (welt) {
         if (ort && ort !== welt.karte && kontakt?.karte === ort && kontakt.art === 'door') {
@@ -225,7 +232,7 @@ export function neuerHandelsSpieler() {
         for (const p of welt.ziele) {
           if (p.art === 'travel' || /stadtkarte/i.test(p.prompt)) {
             ausgaenge.set(ort, { ...p, karte: ort });
-            besucht.set(ort, welt.ziele.filter(z => z.art === 'npc' && amHalt(z, p))
+            besucht.set(ort, welt.ziele.filter(z => z.art === 'npc' && inReichweite(z, p))
               .map(z => platz({ ...z, karte: ort })));
           }
           // Auch ein Kessel oder eine Drehorgel kann aus der Ferne wie
@@ -376,7 +383,7 @@ export function neuerHandelsSpieler() {
       if (amMarkt(vorhaben.laden) && welt) {
         const abstand = p => Math.hypot(p.x - welt.fuss.x, p.y - welt.fuss.y);
         const halt = ausgaenge.get(ort);
-        const kandidat = welt.ziele.filter(p => p.art === 'npc' && (!halt || ort === vorhaben.zurueck || amHalt(p, halt)) &&
+        const kandidat = welt.ziele.filter(p => p.art === 'npc' && (!halt || ort === vorhaben.zurueck || inReichweite(p, halt)) &&
             !befragt.has(platz({ ...p, karte: ort })) &&
             !vorhaben.versucht.has(ladenKey({ ...p, karte: ort })))
           .sort((a, b) => Number(!!b.prompt) - Number(!!a.prompt) || abstand(a) - abstand(b))[0];
@@ -389,7 +396,7 @@ export function neuerHandelsSpieler() {
       const weiter = welt && s.ziel?.split('·')[0].trim() === vorhaben.ziel.split('·')[0].trim()
         && /\s·\s(?!hier\b|…)/iu.test(s.ziel);
       if (vorhaben.rueckweg && (ort === vorhaben.zurueck || weiter)) {
-        beende(vorhaben.grund ?? (vorhaben.versucht.size ? 'Erreichbare Angebote für die fehlenden Vorräte ausgeschöpft.'
+        beende(vorhaben.grund ?? (vorhaben.versucht.size ? 'Bei den geprüften Angeboten blieben Vorräte offen.'
           : 'Vor dem Kampf war noch kein erreichbarer Händler bekannt.'));
         return null;
       }
