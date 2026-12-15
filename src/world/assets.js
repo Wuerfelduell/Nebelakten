@@ -3984,6 +3984,9 @@ export const CODEX_RASTER = {
   boss12: { columns: 12, rows: 6, reihen: [['idle', 4, -1, 6, [['idle_p1', 0, 4, -1, 6], ['idle_p2', 4, 4, -1, 6], ['idle_p3', 8, 4, -1, 6]]], ['attack1', 12, 0, 14], ['attack2', 12, 0, 14], ['special', 12, 0, 14], ['hurt', 6, 0, 12], ['defeated', 12, 0, 12]] },
   // Effekt-Ebene eines Bosses (kampfEffekte): 12x3 große Zellen über der Figur, gleicher Takt wie die Körperreihen von boss12.
   fx12: { columns: 12, rows: 3, reihen: [['attack1', 12, 0, 14], ['attack2', 12, 0, 14], ['special', 12, 0, 14]] },
+  // Seb 15.12.: große Effektzellen (384) wären als 12x3 über 4096 px breit (Handy-Grafikkarten). fx6 = dieselben drei Reihen
+  // auf 6 Spalten umgebrochen: je Animation zwei Bildzeilen (attack1 Zeilen 0–1, attack2 2–3, special 4–5), 6x384 = 2304 px.
+  fx6: { columns: 6, rows: 6, schritt: 12, reihen: [['attack1', 12, 0, 14], ['attack2', 12, 0, 14], ['special', 12, 0, 14]] },
 };
 /** Kampfblatt → Animationsdefinition (für Blätter aus dem Codex-Eingang, die kein Manifest haben). */
 export const CODEX_ANIM = {};
@@ -3991,9 +3994,10 @@ export function codexRasterDef(raster) {
   const r = CODEX_RASTER[raster];
   if (!r) return null;
   const animations = {};
+  const schritt = r.schritt ?? r.columns; // Bilder je Reihe (fx6: eine Reihe = zwei Bildzeilen)
   r.reihen.forEach(([name, n, repeat = 0, fps = 8, teile = []], reihe) => {
-    animations[name] = { frames: Array.from({ length: n }, (_, i) => reihe * r.columns + i), frameRate: fps, repeat };
-    for (const [teil, start, len, rep = 0, f = fps] of teile) animations[teil] = { frames: Array.from({ length: len }, (_, i) => reihe * r.columns + start + i), frameRate: f, repeat: rep };
+    animations[name] = { frames: Array.from({ length: n }, (_, i) => reihe * schritt + i), frameRate: fps, repeat };
+    for (const [teil, start, len, rep = 0, f = fps] of teile) animations[teil] = { frames: Array.from({ length: len }, (_, i) => reihe * schritt + start + i), frameRate: f, repeat: rep };
   });
   return { columns: r.columns, rows: r.rows, animations };
 }
