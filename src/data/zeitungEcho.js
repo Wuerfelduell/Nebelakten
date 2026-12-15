@@ -133,9 +133,13 @@ const BOSSE = [
     ['Pegel unverändert. Auf der Leuchtbank hat zum ersten Mal seit vierzig Jahren jemand die Glocke geläutet. Der Wächter aus Messing und Glas, der sie hütete, steht still. Das Pegelblatt hat lange keinen Satz gedruckt, der mit „zum ersten Mal“ beginnt. Wir drucken ihn jetzt.',
       'Level unchanged. On the Lightbank, someone has rung the bell for the first time in forty years. The guardian of brass and glass who kept it stands still. The Tide Sheet has not printed a sentence beginning with "for the first time" in a long while. We print it now.']],
 ];
-/** Fehler 10 (Seb 07.12.): „Leuchtturm dunkel“ stimmt nur bei den Enden rein und moor; Lichtmeister und Meer bekommen eigene Meldungen. */
-const NICHT_DUNKEL = { leuchtfeuer: ['k2_end_lichtmeister', 'k2_end_meer'] };
-for (const [enc, blatt, titel, text] of BOSSE) meldung(`boss_${enc}`, blatt, { requires_flags: [`won_${enc}`], ...(NICHT_DUNKEL[enc] ? { hide_if_flags: NICHT_DUNKEL[enc] } : {}) }, titel, text);
+/**
+ * Fehler 10 (Seb 07.12.): „Leuchtturm dunkel“ stimmt nur bei den Enden rein und moor; Lichtmeister und Meer bekommen eigene Meldungen.
+ * Prüfung NY (15.12.): Der Sieg über das Leuchtfeuer kommt VOR Brandts Wahl. Die Dunkel-Meldung wartet deshalb auf das gewählte Ende,
+ * sonst stand sie im Archiv neben „brennt weiter“.
+ */
+const NUR_BEI_ENDE = { leuchtfeuer: { requires_n_flags: { n: 1, of: ['k2_end_rein', 'k2_end_moor'] } } };
+for (const [enc, blatt, titel, text] of BOSSE) meldung(`boss_${enc}`, blatt, { requires_flags: [`won_${enc}`], ...(NUR_BEI_ENDE[enc] ?? {}) }, titel, text);
 meldung('k2_lichtmeister', 'bote', { requires_flags: ['k2_end_lichtmeister'] }, ['Der Leuchtturm brennt weiter, ein neuer Wärter', 'The lighthouse burns on, a new keeper'],
   ['Das Licht im Leuchtturm brennt, ruhiger als zuvor. Das Lichtamt meldet einen Wechsel im Amt und nennt einen Namen, den in Wexmoor bis vor Kurzem niemand kannte. Magistra Brandt sei „aus gesundheitlichen Gründen“ zurückgetreten. Der Bote hat nachgezählt: Vermisst wird weiter. Nur fragt jetzt keiner mehr, wohin.',
     'The light in the lighthouse burns, calmer than before. The Lamp Office reports a change in office and gives a name that nobody in Wexmoor knew until recently. Magistra Brandt is said to have stepped down "for reasons of health". The Messenger has counted: people still go missing. Only now nobody asks where.']);

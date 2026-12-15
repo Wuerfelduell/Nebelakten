@@ -20,6 +20,16 @@ export function guideIndex(content) {
     for (const f of e.sets_flags ?? []) add('flag', f, src);
     for (const i of Object.keys(e.gives_items ?? {})) add('item', i, src);
   };
+  // Ein Kampf gibt seinen Sieg und dessen Effekte; eine zweite Phase (`on_win.combat`, Starling → Sternengestalt) zählt
+  // zur selben Quelle, ebenso ein Kampf, den ein Gesprächsknoten startet (Rook im Lagerhaus). Prüfung NY S1/S2.
+  const addCombat = (encId, src, depth = 0) => {
+    const enc = content.encounters?.[encId];
+    if (!encId || depth > 4) return;
+    add('flag', `won_${encId}`, src);
+    addEffects(enc?.on_win, src);
+    addEffects(enc?.first_win, src);
+    if (enc?.on_win?.combat) addCombat(enc.on_win.combat, src, depth + 1);
+  };
   // Gesprächsknoten merken sich, über welchen Knoten sie etwas geben (für die Erklärung, warum eine Figur blockiert);
   // ein Ende wirkt wie ein Knoten mit den Effekten des Endes.
   const walkDialogue = (dlgId, src) => {
@@ -28,6 +38,7 @@ export function guideIndex(content) {
     for (const [nodeId, node] of Object.entries(tree.nodes ?? {})) {
       const at = { ...src, dialogue: dlgId, node: nodeId };
       addEffects(node, at);
+      if (typeof node.combat === 'string') addCombat(node.combat, at);
       if (node.ending) addEffects(content.endings?.[node.ending], at);
     }
   };
@@ -43,12 +54,7 @@ export function guideIndex(content) {
       if (def.done_flag) add('flag', def.done_flag, src);
       addEffects(def.effects, src);
       if (def.kind === 'dialogue') walkDialogue(def.dialogue, src);
-      if (def.kind === 'combat') {
-        const enc = content.encounters[def.encounter];
-        add('flag', `won_${def.encounter}`, src);
-        addEffects(enc?.on_win, src);
-        addEffects(enc?.first_win, src);
-      }
+      if (def.kind === 'combat') addCombat(def.encounter, src);
     }
     // Gegner auf der Karte (Gefahrengebiete, Stadtgegner, Kopfgeld-Ziele)
     for (const def of map.roamers ?? []) {

@@ -186,11 +186,10 @@ export const RUNDEN = [
     ['zunder', 'Die versiegelte Abschrift liegt unter meiner Kiste. Ich hab sie nicht aufgemacht. Ich hab dran gedacht, dreimal.', 'The sealed copy is under my crate. I have not opened it. I thought about it, three times.'],
     ['zunder', 'Wer seine Geheimnisse bei mir lässt, kriegt sie heil zurück. Das ist das Einzige, was meine Familie je gut konnte.', 'Whoever leaves their secrets with me gets them back in one piece. It is the only thing my family was ever good at.'],
   ] },
-  { id: 'k2_abschied', karte: 'wx_kahn', wer: ['zunder'], ende: ['k2_rein', 'k2_moor', 'k2_lichtmeister', 'k2_meer'], prio: 8, zeilen: [
+  { id: 'k2_abschied', karte: 'wx_kahn', wer: ['zunder'], ende: ['k2_rein', 'k2_moor', 'k2_meer'], prio: 8, zeilen: [ // Prüfung NY: nach dem Ring kommt Zunder nicht mehr zum Kahn
     ['zunder', 'Also gehst du. Nach oben, in die Berge, wo die Züge in den Fels fahren.', 'So you are going. Up into the mountains, where the trains run into the rock.'],
     ['zunder', 'Brandt vor Gericht. Ich hätte nie gedacht, dass ich mal einem Richter applaudiere.', 'Brandt in court. I never thought I would applaud a judge.', { ende: 'k2_rein' }],
     ['zunder', 'Der Turm ist aus. Zum ersten Mal in meinem Leben ist es nachts dunkel über dem Moor. Ich weiß noch nicht, ob ich das mag.', 'The tower is out. For the first time in my life it is dark over the bog at night. I do not know yet whether I like it.', { ende: 'k2_moor' }],
-    ['zunder', 'Du trägst jetzt seinen Ring. Pass auf, dass er nicht irgendwann dich trägt.', 'You wear his ring now. Make sure it does not end up wearing you.', { ende: 'k2_lichtmeister' }],
     ['zunder', 'Wir sind dem Licht davongerudert. Kit erzählt es schon jedem, und jedes Mal wird das Boot kleiner und die Wellen größer.', 'We rowed away from the light. Kit is already telling everyone, and every time the boat gets smaller and the waves get bigger.', { ende: 'k2_meer' }],
     ['', 'Sie drückt dir einen ihrer Becher in die Hand.', 'She presses one of her mugs into your hand.'],
     ['zunder', 'Der ist nicht geschenkt, der ist geliehen. Heißt, du musst ihn zurückbringen.', 'That is not a present, it is a loan. Which means you have to bring it back.'],

@@ -7,6 +7,7 @@ import { fmtDigest } from '../core/Pathways.js';
 import { fmtSec } from '../core/Talents.js';
 import { p2HeadUrl, ZIRKEL_URL } from '../world/assets.js';
 import { aktuellesZiel } from '../core/Guide.js';
+import { tr } from '../core/I18n.js';
 import { ptmAn } from '../core/PlaytestModus.js';
 import { faelligerTipp, tippGezeigt, tippNochPassend } from '../core/Einstiegstipps.js';
 import { einstiegsTippsAn, lesedauer, setZugang } from '../core/Zugang.js';
@@ -278,7 +279,8 @@ export class UiHud {
     if (st && st.dataset.z !== (zustand ?? '')) { st.dataset.z = zustand ?? ''; st.innerHTML = zustand ? uiSprite('koop2', `p2_${zustand}`, 1 / 12, 'p2sym', zustand.replace('_', ' ')) : ''; }
 
     // Seb 2026-11-28: beide Spieler zeigen dieselben Zeilen im selben Stil (Name mit Sequenz, Leben, Nerven, Verdaut, Unruhe, Überladen)
-    const seqText = (pw) => (pw ? `<span style="color:${pw.color}">Seq ${pw.seq} ${esc(pw.seqName)}</span>` : '');
+    // Prüfung NY: der Sequenzname wird vor dem Einsetzen übersetzt (EN-Koop-HUD zeigte „Seq 4 Rückstandsbrauer“)
+    const seqText = (pw) => (pw ? `<span style="color:${pw.color}">Seq ${pw.seq} ${esc(tr(pw.seqName))}</span>` : '');
     const p1 = this.$('.p1name');
     p1.classList.remove('hidden');
     const v1 = this.state.playerView(1);
