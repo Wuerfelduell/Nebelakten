@@ -2497,3 +2497,43 @@ test('Nach Auffüllen beim passenden Händler vor der Abfahrt keine unbeschrifte
   assert.deepEqual(handel.bericht.vorBossen[0].bestand, { Heiltrank: 10, Ruhetee: 1 });
   assert.match(handel.bericht.vorBossen[0].grund, /offen/);
 });
+
+test('Bleibt die Auslage nach Bild↓ stehen, führt der sichtbare Fokus zum weiteren Vorrat', async () => {
+  const handel = neuerHandelsSpieler(), tasten = [];
+  let tiefer = false, tee = 9, geld = 35;
+  const page = { evaluate: async () => ({ laden: true, titel: 'Pfandleiher', oben: !tiefer, unten: tiefer, geld,
+    zeilen: tiefer ? [{ name: 'Ruhetee', bestand: tee, aktiv: true, taste: '5', preis: 10, fokus: true }] :
+      [{ name: 'Fenwicks Tonikum', bestand: 10, beschreibung: 'Stellt Leben wieder her.', aktiv: true, taste: '2', preis: 18 }] }),
+    keyboard: { up: async () => {}, down: async k => {
+      tasten.push(k);
+      if (k === 'ArrowDown') tiefer = true;
+      if (k === 'PageUp') tiefer = false;
+      if (k === '5' && tiefer) { tee++; geld -= 10; }
+    } } };
+  const welt = { karte: 'Markt', ziele: [] }, ziel = 'Gegner stellen · hier';
+  await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+  await handel.schritt(page, { art: 'handel' }, null, {}, ziel);
+  await handel.schritt(page, { art: 'welt' }, welt, {}, ziel);
+  assert.deepEqual(handel.bericht.kaeufe.map(k => [k.ware, k.restgeld]), [['Ruhetee', 25]]);
+  assert.ok(tasten.indexOf('PageDown') < tasten.indexOf('ArrowDown'));
+  assert.deepEqual(handel.bericht.vorBossen[0].bestand, { Heiltrank: 10, Ruhetee: 10 });
+});
+
+test('Bei zehn bestätigten Heiltränken und unbekanntem Teeangebot den Auftrag direkt fortsetzen', async () => {
+  const handel = neuerHandelsSpieler(), orte = [];
+  const page = { evaluate: async () => null, keyboard: { down: async () => {}, up: async () => {} } };
+  const nav = { schritt: async name => orte.push(name) };
+  const ziel = 'Gegner stellen · Uhrturm';
+  const welt = { karte: 'Nachtmarkt', geld: 370, fuss: { x: 360, y: 54 }, ziele: [
+    { art: 'npc', name: 'Pfandleiher', x: 376, y: 57 }, { art: 'npc', name: 'Person', x: 584, y: 105 }] };
+  await handel.schritt(page, { art: 'karte', knoepfe: [{ reiseziel: true, text: welt.karte }] }, null, nav, '');
+  await handel.schritt(page, { art: 'welt' }, welt, nav, ziel);
+  await handel.schritt(page, { art: 'buch', knoepfe: [] }, null, nav, ziel);
+  await handel.schritt(page, { art: 'welt', ziel }, welt, nav, ziel);
+  const laden = { laden: true, oben: true, unten: true, geld: 208,
+    zeilen: [{ name: 'Heiltrank', bestand: 10, preis: 18, aktiv: true }] };
+  await handel.schritt({ ...page, evaluate: async () => laden }, { art: 'handel' }, null, nav, ziel);
+  assert.equal(await handel.schritt(page, { art: 'welt', ziel }, welt, nav, ziel), null);
+  assert.deepEqual(orte, ['Pfandleiher']);
+  assert.deepEqual(handel.bericht.vorBossen[0].bestand, { Heiltrank: 10, Ruhetee: null });
+});

@@ -86,24 +86,41 @@ function auslage(umgebung = globalThis) {
   };
 }
 
+const ausschnitt = s => JSON.stringify(s.zeilen.map(z => [z.name, z.preis]));
+
+async function blaettere(page, s, oben) {
+  const zuvor = ausschnitt(s);
+  await taste(page, oben ? 'PageUp' : 'PageDown');
+  let neu = await page.evaluate(auslage);
+  // Bei einem Laden mit Reitern bleibt Bild↓ mitunter auf „Kaufen“.
+  // Mit dem Fokus über die sichtbaren Zeilen gehen, bis sich der
+  // Ausschnitt ändert. Bei ausbleibender Bewegung nicht weiterblättern.
+  for (let i = 0; i < s.zeilen.length + 2 && neu?.laden && !neu[oben ? 'oben' : 'unten'] &&
+       ausschnitt(neu) === zuvor; i++) {
+    await taste(page, oben ? 'ArrowUp' : 'ArrowDown');
+    neu = await page.evaluate(auslage);
+  }
+  return neu;
+}
+
 async function suche(page, pruefe) {
   // Das Spiel setzt die Scrolldistanz für Bild↑/Bild↓ selbst.
   let s = await page.evaluate(auslage);
   if (!s) return null;
   for (let i = 0; !s.oben && i < 30; i++) {
-    await taste(page, 'PageUp');
-    s = await page.evaluate(auslage);
+    const zuvor = ausschnitt(s);
+    s = await blaettere(page, s, true);
     if (!s) return null;
+    if (s.laden && ausschnitt(s) === zuvor) break;
   }
   const bekannt = new Set();
   for (let i = 0; i < 40; i++) {
     const treffer = s.zeilen.find(pruefe);
     if (treffer) return treffer;
-    const ausschnitt = s.zeilen.map(z => z.name).join('|');
-    if (s.unten || bekannt.has(ausschnitt)) return null;
-    bekannt.add(ausschnitt);
-    await taste(page, 'PageDown');
-    s = await page.evaluate(auslage);
+    const bild = ausschnitt(s);
+    if (s.unten || bekannt.has(bild)) return null;
+    bekannt.add(bild);
+    s = await blaettere(page, s, false);
     if (!s) return null;
   }
   return null;
@@ -294,9 +311,11 @@ export function neuerHandelsSpieler() {
           if (vorhaben.laden) vorhaben.versucht.add(ladenKey(vorhaben.laden));
           if (person) vorhaben.versucht.add(ladenKey(person));
           Object.assign(vorhaben.bestand, kauf.stand);
-          // Sind beide Waren im Laden geprüft, vor dem Kampf nur noch
-          // zu einem konkreten Anbieter gehen. Den offenen Bestand melden.
-          if (Number.isInteger(kauf.stand?.Heiltrank) && Number.isInteger(kauf.stand.Ruhetee)) vorhaben.beideGeprueft = true;
+          // Nach dem Auffüllen der Heiltränke oder der Prüfung beider
+          // Waren nur noch konkrete Anbieter aufsuchen. Ob Tee fehlt
+          // oder seine Menge unbekannt ist, steht weiterhin im Bericht.
+          if (kauf.stand?.Heiltrank >= 10 || (Number.isInteger(kauf.stand?.Heiltrank) &&
+              Number.isInteger(kauf.stand.Ruhetee))) vorhaben.nurBekannte = true;
           vorhaben.laden = null;
           if (kauf.restgeld <= 0) vorhaben.grund = 'Alle verfügbaren Schilling ausgegeben.';
           if (['Heiltrank','Ruhetee'].every(n => vorhaben.bestand[n] >= 10)) vorhaben.grund = 'Mindestens zehn Heiltränke und zehn Ruhetee bestätigt.';
@@ -392,7 +411,7 @@ export function neuerHandelsSpieler() {
         // braucht es einen Anhaltspunkt für einen Laden, nicht nur „Markt“
         // im Ortsnamen oder die Aufschrift „Laternenöl-Händler“.
         vorhaben.laden = anbieter();
-        if (!vorhaben.laden && !vorhaben.beideGeprueft) {
+        if (!vorhaben.laden && !vorhaben.nurBekannte) {
           vorhaben.laden = [...maerkte].map(karte => ({ name: 'Markt', karte, markt: true }))
             .find(p => !vorhaben.versucht.has(ladenKey(p)) && marktMitAussicht(p));
         }
