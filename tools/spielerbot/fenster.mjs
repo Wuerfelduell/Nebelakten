@@ -800,7 +800,10 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           await taste(page, 'a');
           return `Auto-Verknüpfen in der Fallakte · ${await kontrolliereVerbindung(page, ziel)}`;
         }
-        const id = (paar) => JSON.stringify([akte, ...paar.map((b) => b.aussage).sort()]);
+        // Am Rand ist nur die Position bekannt. Die letzte von sieben
+        // Karten ist nicht die letzte von acht oder die eines anderen Falls.
+        const karte = b => JSON.stringify([akte, b.angeschnitten ? umfang : b.aussage]);
+        const id = paar => JSON.stringify(paar.map(karte).sort());
         const versuche = (automatischVerknuepft.has(akte) ? [] : alle).flatMap((a, i) => alle.slice(i + 1).map((b) => [a, b]))
           .filter((p) => !paare.has(id(p)));
         const thema = ziel + ' ' + aktiverAuftrag;
@@ -811,7 +814,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
         const nennt = (b, text) => (b.aussage.match(/\p{Lu}\p{L}{4,}/gu) ?? []).some(w => text.includes(w));
         const verbindet = (a, b) => nennt(a, letzterSchluss) && nennt(b, letzterHinweis);
         const bewertePaar = ([a, b]) => paarWert(a, b, thema)
-          + (!verknuepft.has(a.aussage) && !verknuepft.has(b.aussage) ? 4 : 0)
+          + (!verknuepft.has(karte(a)) && !verknuepft.has(karte(b)) ? 4 : 0)
           + (verbindet(a, b) || verbindet(b, a) ? 6 : 0);
         const paar = versuche.map(p => ({ p, wert: bewertePaar(p) })).sort((a, b) => b.wert - a.wert)[0]?.p;
         if (paar) {
@@ -835,7 +838,7 @@ export function neuerFensterSpieler(seed = 1, { bis = 'fall1' } = {}) {
           }
           await taste(page, 'v');
           paare.add(id(paar));
-          const rueckmeldung = await kontrolliereVerbindung(page, ziel, paar.map(b => b.aussage));
+          const rueckmeldung = await kontrolliereVerbindung(page, ziel, paar.map(karte));
           return `Verknüpfen: „${paar[0].aussage || paar[0].text}“ + „${paar[1].aussage || paar[1].text}“${rueckmeldung ? ' · ' + rueckmeldung : ''}`;
         }
         erschoepfteAkten.add(akte);

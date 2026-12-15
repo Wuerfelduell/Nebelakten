@@ -2391,3 +2391,28 @@ test('Bei der Suche nach einem unbekannten Stand am Markt bleibt Zeit für den R
   assert.equal(wege.length, 22);
   assert.match(handel.bericht.vorBossen[0].grund, /Rückweg/);
 });
+
+test('Nach sichtbarem Zuwachs der Fallakte ist der neue untere Kartenrand nicht das alte Paar', async () => {
+  const ui = neuerFensterSpieler(1), markiert = new Set(), paare = [];
+  let art = 'welt', fokus = 0, zahl = 2;
+  const bild = () => ({ art, ziel: art === 'welt' ? 'Im Notizbuch zwei Informationen verknüpfen (J)' : '',
+    knoepfe: [{ text: '7 Fall 2', reiter: true, aktiv: true },
+      { text: 'Das Lied.', aussage: 'Das Lied.', fakt: true, aktiv: markiert.has(0), fokus: fokus === 0 },
+      ...(zahl === 3 ? [{ text: 'Eine Kiste.', aussage: 'Eine Kiste.', fakt: true, widerlegt: true }] : []),
+      { text: 'Karte am unteren Rand', aussage: '', fakt: true, angeschnitten: true,
+        aktiv: markiert.has(zahl - 1), fokus: fokus === zahl - 1 }], notizen: [], anzahlFakten: zahl });
+  const page = { evaluate: async () => bild(), waitForTimeout: async () => {},
+    keyboard: { up: async () => {}, down: async k => {
+      if (k === 'j') art = art === 'welt' ? 'buch' : 'welt';
+      if (k.startsWith('Arrow')) fokus = (fokus + zahl - 1) % zahl;
+      if (k === 'Enter') markiert.add(fokus);
+      if (k === 'v') { paare.push([...markiert].sort()); markiert.clear(); fokus = 0; }
+    } } };
+  await ui.schritt(page, bild());
+  await ui.schritt(page, bild());
+  zahl = 3;
+  await ui.schritt(page, bild());
+  await ui.schritt(page, bild());
+  assert.deepEqual(paare, [[0, 1], [0, 2]]);
+  assert.deepEqual(ui.liesNeueNotizen(), ['Das Lied.', 'Eine Kiste.']);
+});
