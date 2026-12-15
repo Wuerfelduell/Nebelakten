@@ -44,6 +44,21 @@ test('Codex-Eingang: boss12 + Effekt-Ebene über die Zelle hinaus (Seb 15.12.)',
   delete GEGNER_KAMPF_FX.enemy_fx_test;
 });
 
+test('Codex-Eingang: Effekt-Ebene fx6 (384er-Zellen, 6 Spalten, Versatz nach vorn) bleibt unter 4096 px', () => {
+  codexEintragen([{
+    kampf: { enemy_fx6_test: { datei: 'x.png', zelle: 128, raster: 'boss12' } },
+    kampfEffekte: { enemy_fx6_test: { datei: 'y.png', zelle: 384, raster: 'fx6', versatz: [192, 224] } },
+  }]);
+  const fx = CODEX_ANIM.enemy_fx6_test__fx;
+  assert.equal(fx.columns * 384, 2304);
+  assert.deepEqual(fx.animations.attack1.frames, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.equal(fx.animations.attack2.frames[0], 12);
+  assert.equal(fx.animations.special.frames.at(-1), 35);
+  assert.deepEqual(GEGNER_KAMPF_FX.enemy_fx6_test, { key: 'enemy_fx6_test__fx', versatz: [192, 224] });
+  for (const k of ['enemy_fx6_test', 'enemy_fx6_test__fx']) { delete BATTLE_SHEETS[k]; delete CODEX_ANIM[k]; }
+  delete GEGNER_KAMPF_FX.enemy_fx6_test;
+});
+
 for (const f of dateien) {
   test(`Codex-Eingang ${f}`, async () => {
     const e = (await import(new URL(f, ORDNER))).default;

@@ -22,6 +22,9 @@ export default {
     // raster 'fx12' (Standard): 12x3 = attack1, attack2, special, Bild für Bild synchron zur Körperreihe gleichen Namens.
     // Die Figurenzelle (z. B. 128) liegt in der Effektzelle bei versatz (Standard: x = (256-128)/2 = 64, y = (256-128)*3/4 = 96),
     // also 64 px Platz links/rechts, 96 oben, 32 unten. Effekt-Pixel nur außerhalb/über der Figur, die Figur selbst NICHT mitzeichnen.
+    // GROSSE Effekte (Seb 15.12., nichts darf an der Zellkante abreißen): zelle 384, raster 'fx6', versatz [192, 224]
+    // = 6 Spalten x 6 Zeilen (2304x2304, je Animation zwei Bildzeilen: attack1 0–1, attack2 2–3, special 4–5),
+    // Körperzelle 128 bei x 192–319 / y 224–351 → 192 px Platz nach VORN (links, Richtung Ermittler), 64 hinten, 224 oben, 32 unten.
   },
   begegnungen: { wx_brandt_rein: 'enemy_wx_brandt' },          // Begegnungs-Id → Kampfblatt
   kartenfiguren: { neue_begegnung: 'characters/x.png' },        // Kartengegner 16x32
