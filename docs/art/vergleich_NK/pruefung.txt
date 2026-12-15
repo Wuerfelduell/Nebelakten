@@ -1,0 +1,35 @@
+Prüfung NK gegen origin/main
+
+public/sprites/battle/enemy_m200_004_irrlichtqualle.png  [überschrieben]  528x360, 191 Farben; 52 % Pixel geändert
+public/sprites/battle/enemy_m200_006_moorglocke.png  [überschrieben]  528x360, 181 Farben; 50 % Pixel geändert
+public/sprites/battle/enemy_m200_035_sturmkrake.png  [überschrieben]  720x520, 177 Farben; 42 % Pixel geändert
+public/sprites/battle/enemy_m200_038_nahtspinne.png  [überschrieben]  528x360, 201 Farben; 45 % Pixel geändert
+public/sprites/battle/enemy_m200_047_kokonwandler.png  [überschrieben]  528x360, 205 Farben; 44 % Pixel geändert
+public/sprites/battle/enemy_m200_048_schleimspindel.png  [überschrieben]  528x360, 194 Farben; 45 % Pixel geändert
+public/sprites/battle/enemy_m200_049_russruessler.png  [überschrieben]  528x360, 186 Farben; 45 % Pixel geändert
+public/sprites/battle/enemy_m200_052_falltuerwitwe.png  [überschrieben]  720x520, 197 Farben; 45 % Pixel geändert
+public/sprites/battle/enemy_m200_054_seidenschnitter.png  [überschrieben]  720x520, 195 Farben; 46 % Pixel geändert
+public/sprites/battle/enemy_m200_055_harzkoloss.png  [überschrieben]  720x520, 212 Farben; 44 % Pixel geändert
+public/sprites/battle/enemy_m200_063_bohrmaul.png  [überschrieben]  528x360, 198 Farben; 47 % Pixel geändert
+public/sprites/battle/enemy_m200_065_sporenbalg.png  [überschrieben]  528x360, 190 Farben; 43 % Pixel geändert
+public/sprites/battle/enemy_m200_080_myzelhirte.png  [überschrieben]  720x520, 201 Farben; 46 % Pixel geändert
+public/sprites/battle/enemy_m200_081_nachtbluetenrufer.png  [überschrieben]  720x520, 214 Farben; 47 % Pixel geändert
+public/sprites/battle/enemy_m200_084_kerzenkriecher.png  [überschrieben]  528x360, 204 Farben; 46 % Pixel geändert
+public/sprites/battle/enemy_m200_087_glockengaenger.png  [überschrieben]  528x360, 183 Farben; 54 % Pixel geändert
+public/sprites/battle/enemy_m200_090_dochtwaechter.png  [überschrieben]  528x360, 208 Farben; 41 % Pixel geändert
+public/sprites/battle/enemy_m200_092_pergamentfalte.png  [überschrieben]  528x360, 176 Farben; 48 % Pixel geändert
+public/sprites/battle/enemy_m200_093_maskenknaeuel.png  [überschrieben]  528x360, 195 Farben; 42 % Pixel geändert
+public/sprites/battle/enemy_m200_094_gebetsknoten.png  [überschrieben]  528x360, 173 Farben; 47 % Pixel geändert
+public/sprites/battle/enemy_m200_095_opferschale.png  [überschrieben]  528x360, 185 Farben; 46 % Pixel geändert
+public/sprites/battle/enemy_m200_096_zirkelzunge.png  [überschrieben]  528x360, 176 Farben; 46 % Pixel geändert
+public/sprites/battle/enemy_m200_097_wachssammler.png  [überschrieben]  528x360, 198 Farben; 45 % Pixel geändert
+public/sprites/battle/enemy_m200_099_neunfacher_seher.png  [überschrieben]  720x520, 193 Farben; 42 % Pixel geändert
+public/sprites/battle/enemy_m200_101_ascheorakel.png  [überschrieben]  720x520, 205 Farben; 46 % Pixel geändert
+public/sprites/battle/enemy_m200_110_doppelmaul.png  [überschrieben]  528x360, 199 Farben; 51 % Pixel geändert
+public/sprites/battle/enemy_m200_112_schattenrichter.png  [überschrieben]  720x520, 191 Farben; 43 % Pixel geändert
+public/sprites/battle/enemy_m200_114_fensterjaeger.png  [überschrieben]  720x520, 198 Farben; 49 % Pixel geändert
+public/sprites/battle/enemy_m200_122_rinnenkriecher.png  [überschrieben]  528x360, 202 Farben; 53 % Pixel geändert
+public/sprites/battle/enemy_m200_127_fensterkauz.png  [überschrieben]  528x360, 204 Farben; 44 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

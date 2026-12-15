@@ -390,7 +390,7 @@ export class CombatSceneAblauf {
       return 900;
     }
     const sheet = BOSS_FORMS[this.encounterId];
-    if (!sheet || this.transformed || !this.combat.enraged() || !this.textures.exists(sheet) || !this.enemySheet) return 0;
+    if (!sheet || this.transformed || !(this.combat.verwandelt || this.combat.enraged()) || !this.textures.exists(sheet) || !this.enemySheet) return 0;
     this.transformed = true;
     // mitSzene: die Zwischenszene hatte schon Blitz und Ruck und blendet gerade über; dann kein zweiter Blitz und keine Büste
     const anwenden = (mitSzene = false) => {
