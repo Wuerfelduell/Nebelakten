@@ -1,0 +1,26 @@
+Prüfung NZ gegen origin/main
+
+docs/art/nz_tafel.png  [neu]  1904x6716, 194 Farben
+public/sprites/battle/hg_grenzwaechter__wt_echo_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_echo_ns_fx.png  [neu]  2304x2304, 13 Farben
+public/sprites/battle/hg_grenzwaechter__wt_eisen_ns.png  [neu]  1536x768, 19 Farben
+public/sprites/battle/hg_grenzwaechter__wt_eisen_ns_fx.png  [neu]  2304x2304, 12 Farben
+public/sprites/battle/hg_grenzwaechter__wt_faden_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_faden_ns_fx.png  [neu]  2304x2304, 10 Farben
+public/sprites/battle/hg_grenzwaechter__wt_kessel_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_kessel_ns_fx.png  [neu]  2304x2304, 10 Farben
+public/sprites/battle/hg_grenzwaechter__wt_laterne_ns.png  [neu]  1536x768, 26 Farben
+public/sprites/battle/hg_grenzwaechter__wt_laterne_ns_fx.png  [neu]  2304x2304, 11 Farben
+public/sprites/battle/hg_grenzwaechter__wt_maske_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_maske_ns_fx.png  [neu]  2304x2304, 13 Farben
+public/sprites/battle/hg_grenzwaechter__wt_schluessel_ns.png  [neu]  1536x768, 23 Farben
+public/sprites/battle/hg_grenzwaechter__wt_schluessel_ns_fx.png  [neu]  2304x2304, 12 Farben
+public/sprites/battle/hg_grenzwaechter__wt_sq_moor_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_sq_moor_ns_fx.png  [neu]  2304x2304, 11 Farben
+public/sprites/battle/hg_grenzwaechter__wt_sq_uhr_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_sq_uhr_ns_fx.png  [neu]  2304x2304, 12 Farben
+public/sprites/battle/hg_grenzwaechter__wt_sq_waage_ns.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__wt_sq_waage_ns_fx.png  [neu]  2304x2304, 11 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
