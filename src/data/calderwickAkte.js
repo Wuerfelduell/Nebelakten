@@ -85,7 +85,9 @@ export function applyCalderwickAkte(content) {
   // Start bei Noel: Ida ist wieder weg
   const noel = hubOf(content, 'cw_noel_bellcross');
   if (noel) {
-    vorne(noel, { text: 'Wo ist Ida?', next: 'cwa_neben_start', requires_flags: ['k4s_ida'], hide_if_flags: [AKTE_OFFEN] });
+    // Codex OA S7: erst nach Noels Dank und nicht im selben Atemzug (Ruths erstes Gespräch liegt dazwischen), sonst zahlte er
+    // für eine Ida, die laut Akte schon wieder verschwunden war
+    vorne(noel, { text: 'Wo ist Ida?', next: 'cwa_neben_start', requires_flags: ['k4s_noel_dank', 'k4s_malliver'], hide_if_flags: [AKTE_OFFEN] });
     noel.nodes.cwa_neben_start = { text: START_TEXT, scene: 'cw_zwei_teller', sets_flags: [AKTE_OFFEN, IDA_FORT], start_quests: ['cwa_akt1'],
       choices: [{ text: 'Ich finde sie. Noch einmal.', next: 'hub' }] };
     noel.nodes.hub.choices.push(...nachherChoices());

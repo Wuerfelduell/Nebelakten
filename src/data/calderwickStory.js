@@ -145,15 +145,19 @@ const STORY_NODES = {
     },
   },
   cw_hesk: {
-    choices: [{ text: 'Wohin bringst du die Verschwundenen?', next: 'k4s_hesk', hide_if_flags: ['k4s_hesk'] }],
+    choices: [{ text: 'Wohin bringst du die Verschwundenen?', next: 'k4s_hesk', hide_if_flags: ['k4s_hesk', 'k4s_ida'] },
+      // Codex OA S7: Wer die Kiste schon geöffnet hat, hört nicht mehr, sie stehe noch in der Sortiergrube
+      { text: 'Wohin bringst du die Verschwundenen?', next: 'k4s_hesk_nach', requires_flags: ['k4s_ida'], hide_if_flags: ['k4s_hesk'] }],
     nodes: {
       k4s_hesk: { text: 'Hesk setzt den Riemen ab. „Ich trag sie zweimal. Einmal vom Krater ins Bett. Und später, wenn sie stark geworden sind, holt sie jemand ab. Dann trag ich eine Kiste. Sie atmet. Ich bring sie zum Kronenarchiv, an das Gleis hinter dem Archivsaal. Von dort geht sie die Linie hinunter.“\n\nEr sieht dich nicht an. „Letzte Woche war es eine Halbengel. Noel Bellcross’ Frau. Die Kiste ist nicht angekommen. Der Zug war voll, sie steht noch in der Sortiergrube. Ich hab nichts gesagt. Ich sag es jetzt.“',
         sets_flags: ['k4s_hesk'], choices: [{ text: 'Ich hole sie da raus.', next: 'hub' }] },
+      k4s_hesk_nach: { text: 'Hesk setzt den Riemen ab. „Ich trag sie zweimal. Einmal vom Krater ins Bett. Und später, wenn sie stark geworden sind, holt sie jemand ab. Dann trag ich eine Kiste. Sie atmet. Ich bring sie zum Kronenarchiv, an das Gleis hinter dem Archivsaal. Von dort geht sie die Linie hinunter.“\n\nEr sieht dich nicht an. „Letzte Woche war es eine Halbengel. Noel Bellcross’ Frau. Die Kiste stand in der Sortiergrube, weil der Zug voll war.“ Er sieht auf deine Hände. „Stand. Du warst schon da. Gut. Ich hab nichts gesagt, und du hast trotzdem aufgemacht.“',
+        sets_flags: ['k4s_hesk'], choices: [{ text: 'Jemand musste es tun.', next: 'hub' }] },
     },
   },
   cw_noel_bellcross: {
     choices: [{ text: 'Ich weiß, wo Ida ist.', next: 'k4s_noel', requires_flags: ['k4s_hesk'], hide_if_flags: ['k4s_noel', 'k4s_ida'] },
-      { text: 'Ida ist frei.', next: 'k4s_noel_dank', requires_flags: ['k4s_ida'], hide_if_flags: ['k4s_noel_dank'] }],
+      { text: 'Ida ist frei.', next: 'k4s_noel_dank', requires_flags: ['k4s_ida'], hide_if_flags: ['k4s_noel_dank', 'cwa_ida_fort'] }],
     nodes: {
       k4s_noel: { text: 'Noel lässt den Löffel fallen. „In der Sortiergrube? In einer Kiste?“ Er nimmt die Schürze ab, legt sie wieder an. „Ich kann nicht kämpfen. Ich war oben ein Halbgott des Kessels und jetzt koche ich Suppe. Bitte. Bring sie zurück.“',
         sets_flags: ['k4s_noel'], choices: [{ text: 'Ich bringe sie zurück.', next: 'hub' }] },

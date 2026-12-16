@@ -31,7 +31,7 @@ export const verdauProbeMethods = {
     if (!p || p.id !== pid || p.seq > 4) return 'Der Prüfstein schweigt. Er antwortet nur Pfadgängern dieses Pfades ab der vierten Sequenz.';
     if (p.seq < 4) return 'Der Prüfstein schweigt. Ab der dritten Sequenz hat er dir nichts mehr zu geben.'; // Seb 2026-11-27: nur Seq 4
     if (p.digestion >= 100) return 'Dein Trank ist schon vollständig verdaut. Der Prüfstein hat dir nichts mehr zu geben.';
-    if (this.dailyDone(tagId(this.acting === 2, pid))) return `Der Prüfstein ist noch kalt von deinem letzten Versuch. Morgen wieder, in etwa ${this.verdauRestMinuten()} Minuten.`; // Seb 07.12. (Entscheidung 23)
+    if (this.dailyDone(tagId(this.acting === 2, pid))) { const min = this.verdauRestMinuten(); return min === 1 ? 'Der Prüfstein ist noch kalt von deinem letzten Versuch. Wieder in etwa einer Minute.' : `Der Prüfstein ist noch kalt von deinem letzten Versuch. Wieder in etwa ${min} Minuten.`; } // Codex OA L12: Restzeit statt „Morgen“ (die Sperre läuft länger als ein Spieltag) // Seb 07.12. (Entscheidung 23)
     return null;
   },
 

@@ -386,6 +386,17 @@
       ]
      },
      {
+      "text": "Warum hält der Schluss noch nicht?",
+      "next": "bha_14_wartet",
+      "requires_conclusions": [
+       "bha_14_d"
+      ],
+      "hide_if_flags": [
+       "bha_ventil_hof_behaelter",
+       "bha_14_geschlossen"
+      ]
+     },
+     {
       "text": "Später weiterprüfen."
      }
     ]
@@ -398,6 +409,15 @@
     "choices": [
      {
       "text": "Für jetzt genug."
+     }
+    ]
+   },
+   "bha_14_wartet": {
+    "text": "Der Schluss steht, aber der Rücklauf ist erst sicher, wenn die belasteten Reste getrennt bleiben. Bestätige am Hofventil im Kutschenhof den Behälter, dann halte den Schluss fest.",
+    "choices": [
+     {
+      "text": "Weiter prüfen.",
+      "next": "bha_14_start"
      }
     ]
    }
@@ -1541,7 +1561,7 @@
     ]
    },
    "bha_44_lesen3": {
-    "text": "Der reparierte Reservebogen hält seinen Druck. Wohnräume erhalten weiter Grundwärme.",
+    "text": "Ist der Reservebogen repariert, hält er seinen Druck. Die Wohnräume erhalten dann weiter Grundwärme.",
     "gives_clues": [
      "bha_44_c3"
     ],
@@ -1597,6 +1617,17 @@
       ]
      },
      {
+      "text": "Warum hält der Schluss noch nicht?",
+      "next": "bha_44_wartet",
+      "requires_conclusions": [
+       "bha_44_d"
+      ],
+      "hide_if_flags": [
+       "bha_reserve_repariert",
+       "bha_44_geschlossen"
+      ]
+     },
+     {
       "text": "Später weiterprüfen."
      }
     ]
@@ -1609,6 +1640,15 @@
     "choices": [
      {
       "text": "Für jetzt genug."
+     }
+    ]
+   },
+   "bha_44_wartet": {
+    "text": "Der Schluss steht nur, wenn die Wohnräume beim Schließen warm bleiben. Wärme den Reservebogen im Kesselgrund und lass ihn bei Frost reparieren, dann halte den Schluss fest.",
+    "choices": [
+     {
+      "text": "Weiter prüfen.",
+      "next": "bha_44_start"
      }
     ]
    }

@@ -132,7 +132,7 @@ export const LEXIKON = [
   },
   {
     id: 'heimkehr', gruppe: 'pfad', name: 'Rückkehr in alte Städte',
-    text: 'Eine Reise zurück gibt es lange nicht. Erst nach der Ankunft in Calderwick und sobald jemand Sequenz 3 erreicht hat, führt der Weg wieder nach Kettlegate, Wexmoor und Dunscar. Dort hat sich einiges verändert, und dein Nachhall in den alten Städten hilft beim Verdauen.',
+    text: 'Eine Reise zurück gibt es lange nicht. Nur der Pendelzug am Gleisfuß fährt von Calderwick nach Dunscar und zurück. Erst sobald jemand Sequenz 3 erreicht hat, führt der Weg auch wieder nach Kettlegate und Wexmoor. Dort hat sich einiges verändert, und dein Nachhall in den alten Städten hilft beim Verdauen.',
     frei: (s) => !!s.heimkehr?.(),
   },
 

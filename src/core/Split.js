@@ -115,9 +115,14 @@ export const splitMethods = {
  */
 export function p2View(state) {
   const keys = new Set([...PERSONAL, ...SPLIT_KEYS]);
-  const own = (t, k) => keys.has(k) && t.acting === 1 && t.p2;
+  // Codex OA S9: Gemeinsame Aktionen (Verdauung beider Tränke, Geben, Heilung) laufen über withPartner/withPlayer(1).
+  // Im Blick von Spieler 2 lief „Spieler 1“ früher wieder auf Spieler 2 (doppelte Verdauung rechts, Geben ohne Wirkung).
+  // `t.p1Durchgriff` > 0: der Blick ist kurz durchsichtig, alles liest und schreibt die Werte von Spieler 1.
+  const own = (t, k) => keys.has(k) && t.acting === 1 && t.p2 && !t.p1Durchgriff;
   return new Proxy(state, {
     get(t, k, r) {
+      if (k === 'rohZustand') return t;
+      if (t.p1Durchgriff) return k === 'isP2View' ? false : Reflect.get(t, k, r);
       if (k === 'acting') return 2;
       if (k === 'combatBy') return 2; // Splitscreen: Kämpfe dieser Sicht führt immer Spieler 2 (der Kampf links bleibt bei 1)
       if (k === 'isP2View') return true;
@@ -125,6 +130,7 @@ export function p2View(state) {
       return Reflect.get(t, k, r);
     },
     set(t, k, v) {
+      if (t.p1Durchgriff) { t[k] = v; return true; }
       if (k === 'combatBy') return true;
       if (own(t, k)) t.p2[k] = v;
       else t[k] = v;
