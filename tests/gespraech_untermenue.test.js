@@ -108,3 +108,18 @@ test('Neue Texte sind übersetzt', () => {
   for (const t of [WEITERE_FRAGEN, VORIGE_FRAGEN, 'Ich hab ein paar Fragen zu Wexmoor.', 'Was weißt du über die anderen Akten hier?',
     content.dialogues.zunder.nodes.fragen.text, content.dialogues.zunder.nodes.akten.text, 'Das war\'s fürs Erste.', 'Zurück.']) assert.ok(EN[t], t);
 });
+
+test('Hedda: eigener Pfad oben, alle zehn Pfade im Untermenü', () => {
+  const s = new GameState(content);
+  s.flags.add('k3_arrived');
+  const h = gespraech(s, { ...content.npcs.k3_weichenstellerin, id: 'k3_weichenstellerin' });
+  const oben = h.antworten();
+  assert.ok(oben.length <= MAX_ANTWORTEN, oben.join(' | '));
+  assert.ok(!oben.some((t) => t.startsWith('Über den Pfad')), 'ohne Pfad keine Pfadfrage oben');
+  h.waehle('Erzähl mir von den anderen Pfaden.');
+  const pfade = new Set(h.antworten().filter((t) => t.startsWith('Über den Pfad')));
+  h.waehle(WEITERE_FRAGEN);
+  h.antworten().filter((t) => t.startsWith('Über den Pfad')).forEach((t) => pfade.add(t));
+  assert.equal(pfade.size, 10);
+  assert.ok(EN['Erzähl mir von den anderen Pfaden.'] && EN[content.dialogues.k3p_hedda.nodes.k3p_pfade.text]);
+});

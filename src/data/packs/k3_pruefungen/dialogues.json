@@ -970,8 +970,16 @@
             "next": "k3p_vergangenheit"
           },
           {
+            "text": "Erzähl mir von den anderen Pfaden.",
+            "next": "k3p_pfade",
+            "untermenue": true
+          },
+          {
             "text": "Über den Pfad Laterne.",
-            "next": "k3p_laterne_pfad"
+            "next": "k3p_laterne_pfad",
+            "requires_einer_pfad": [
+              "laterne"
+            ]
           },
           {
             "text": "Die Prüfung Das Licht unter dem Lack ist bewältigt.",
@@ -1023,7 +1031,10 @@
           },
           {
             "text": "Über den Pfad Faden.",
-            "next": "k3p_faden_pfad"
+            "next": "k3p_faden_pfad",
+            "requires_einer_pfad": [
+              "faden"
+            ]
           },
           {
             "text": "Die Prüfung Die Naht zwischen zwei Zeiten ist bewältigt.",
@@ -1075,7 +1086,10 @@
           },
           {
             "text": "Über den Pfad Maske.",
-            "next": "k3p_maske_pfad"
+            "next": "k3p_maske_pfad",
+            "requires_einer_pfad": [
+              "maske"
+            ]
           },
           {
             "text": "Die Prüfung Der Mantel des Widerspruchs ist bewältigt.",
@@ -1127,7 +1141,10 @@
           },
           {
             "text": "Über den Pfad Echo.",
-            "next": "k3p_echo_pfad"
+            "next": "k3p_echo_pfad",
+            "requires_einer_pfad": [
+              "echo"
+            ]
           },
           {
             "text": "Die Prüfung Der Satz, der fehlen darf ist bewältigt.",
@@ -1179,7 +1196,10 @@
           },
           {
             "text": "Über den Pfad Kessel.",
-            "next": "k3p_kessel_pfad"
+            "next": "k3p_kessel_pfad",
+            "requires_einer_pfad": [
+              "kessel"
+            ]
           },
           {
             "text": "Die Prüfung Die saubere Rückstandsprobe ist bewältigt.",
@@ -1231,7 +1251,10 @@
           },
           {
             "text": "Über den Pfad Eisen.",
-            "next": "k3p_eisen_pfad"
+            "next": "k3p_eisen_pfad",
+            "requires_einer_pfad": [
+              "eisen"
+            ]
           },
           {
             "text": "Die Prüfung Die Last mit zwei Schultern ist bewältigt.",
@@ -1283,7 +1306,10 @@
           },
           {
             "text": "Über den Pfad Schlüssel.",
-            "next": "k3p_schluessel_pfad"
+            "next": "k3p_schluessel_pfad",
+            "requires_einer_pfad": [
+              "schluessel"
+            ]
           },
           {
             "text": "Die Prüfung Die Tür ohne Pfand ist bewältigt.",
@@ -1335,7 +1361,10 @@
           },
           {
             "text": "Über den Pfad Waage.",
-            "next": "k3p_waage_pfad"
+            "next": "k3p_waage_pfad",
+            "requires_einer_pfad": [
+              "sq_waage"
+            ]
           },
           {
             "text": "Die Prüfung Die doppelte Forderung ist bewältigt.",
@@ -1387,7 +1416,10 @@
           },
           {
             "text": "Über den Pfad Moor.",
-            "next": "k3p_moor_pfad"
+            "next": "k3p_moor_pfad",
+            "requires_einer_pfad": [
+              "sq_moor"
+            ]
           },
           {
             "text": "Die Prüfung Der Name im falschen Torf ist bewältigt.",
@@ -1439,7 +1471,10 @@
           },
           {
             "text": "Über den Pfad Uhr.",
-            "next": "k3p_uhr_pfad"
+            "next": "k3p_uhr_pfad",
+            "requires_einer_pfad": [
+              "sq_uhr"
+            ]
           },
           {
             "text": "Die Prüfung Die Pause im Gangrad ist bewältigt.",
@@ -2300,6 +2335,57 @@
           {
             "text": "Ich behalte das im Kopf.",
             "next": "k3p_start"
+          }
+        ]
+      },
+      "k3p_pfade": {
+        "text": "Hedda klopft mit dem Knöchel auf die stillgelegte Weiche. „Zehn Pfade, zehn Arten, sich zu verlaufen. Welcher?“",
+        "text_erneut": "„Welcher noch?“",
+        "choices": [
+          {
+            "text": "Über den Pfad Laterne.",
+            "next": "k3p_laterne_pfad"
+          },
+          {
+            "text": "Über den Pfad Faden.",
+            "next": "k3p_faden_pfad"
+          },
+          {
+            "text": "Über den Pfad Maske.",
+            "next": "k3p_maske_pfad"
+          },
+          {
+            "text": "Über den Pfad Echo.",
+            "next": "k3p_echo_pfad"
+          },
+          {
+            "text": "Über den Pfad Kessel.",
+            "next": "k3p_kessel_pfad"
+          },
+          {
+            "text": "Über den Pfad Eisen.",
+            "next": "k3p_eisen_pfad"
+          },
+          {
+            "text": "Über den Pfad Schlüssel.",
+            "next": "k3p_schluessel_pfad"
+          },
+          {
+            "text": "Über den Pfad Waage.",
+            "next": "k3p_waage_pfad"
+          },
+          {
+            "text": "Über den Pfad Moor.",
+            "next": "k3p_moor_pfad"
+          },
+          {
+            "text": "Über den Pfad Uhr.",
+            "next": "k3p_uhr_pfad"
+          },
+          {
+            "text": "Zurück.",
+            "next": "k3p_start",
+            "zurueck": true
           }
         ]
       }
