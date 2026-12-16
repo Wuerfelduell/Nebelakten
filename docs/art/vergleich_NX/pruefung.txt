@@ -1,0 +1,22 @@
+Prüfung NX gegen origin/main
+
+docs/art/nx_tafel.png  [neu]  1024x1206, 103 Farben
+public/sprites/battle/enemy_k4s_kg_aschmann_nx.png  [neu]  1152x576, 23 Farben; Figur 73–74 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_aschmann_nx_fx.png  [neu]  2304x576, 13 Farben; Figur 5–5 px in 192er-Zelle
+public/sprites/battle/enemy_k4s_kg_dorn_nx.png  [neu]  1152x576, 23 Farben; Figur 74–75 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_dorn_nx_fx.png  [neu]  2304x576, 15 Farben; Figur 5–5 px in 192er-Zelle
+public/sprites/battle/enemy_k4s_kg_hollin_nx.png  [neu]  1152x576, 19 Farben; Figur 75–77 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_hollin_nx_fx.png  [neu]  2304x576, 14 Farben; Figur 5–5 px in 192er-Zelle
+public/sprites/battle/enemy_k4s_kg_vell_nx.png  [neu]  1152x576, 17 Farben; Figur 69–70 px in 96er-Zelle
+public/sprites/battle/enemy_k4s_kg_vell_nx_fx.png  [neu]  2304x576, 14 Farben; Figur 7–7 px in 192er-Zelle
+public/sprites/ui/FD_boss_k4s_kg_aschmann.png  [überschrieben]  160x160, 31 Farben; 91 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_dorn.png  [überschrieben]  160x160, 31 Farben; 93 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_hollin.png  [überschrieben]  160x160, 31 Farben; 87 % Pixel geändert
+public/sprites/ui/FD_boss_k4s_kg_vell.png  [überschrieben]  160x160, 31 Farben; 79 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_aschmann.png  [überschrieben]  96x128, 28 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_dorn.png  [überschrieben]  96x128, 27 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_hollin.png  [überschrieben]  96x128, 23 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_k4s_kg_vell.png  [überschrieben]  96x128, 23 Farben; 94 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
