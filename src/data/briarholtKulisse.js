@@ -27,7 +27,25 @@ const zelle = (set, name) => {
 };
 
 /** Thema der Karte → Tileset (Labor und Mutterhaus liegen auf dem Klinik-Blatt). */
-const SET_OF = { bh_promenade: 'promenade', bh_kessel: 'kessel', bh_glas: 'glas', bh_stille: 'stille', bh_klinik: 'klinik', bh_labor: 'klinik', bh_mutterhaus: 'klinik', bh_wurzel: 'wurzel' };
+const SET_OF = { bh_promenade: 'promenade', bh_kessel: 'kessel', bh_glas: 'glas', bh_stille: 'stille', bh_klinik: 'klinik', bh_labor: 'klinik', bh_mutterhaus: 'klinik', bh_wurzel: 'wurzel',
+  bh_kesselinnen: 'kessel', bh_promenadeinnen: 'promenade', bh_stilleinnen: 'stille' };
+
+/**
+ * Seb 16.12. Kulissen-Logik: Die Innenräume liefen durch dieselbe Kulisse wie die Straßen (Kopfstein, Dach und Fenster auf
+ * Trennwänden, Kanaldeckel, Gaslaternen). Innenräume bekommen ein Innen-Thema (assets.js), keine Dächer, keine Straßenstücke,
+ * Fenster nur in der Außenwand; Trennwände, die höher als zwei Reihen sind, tragen oben die Wandkappe statt eines Dachs.
+ */
+export const BH_INNEN = {
+  bh_buegelraum: 'bh_kesselinnen', bh_kutschenhalle: 'bh_promenadeinnen', bh_pavillon: 'bh_promenadeinnen', bh_speisesaal: 'bh_stilleinnen',
+  bh_aktenraum: 'bh_stilleinnen', bh_verkaufshalle: null, bh_labor: null, bh_mutterhaus: null, bh_verteilanlage: null,
+};
+/** Wandkappe (Zelle) je Thema für die Oberseite von Trennwänden. */
+const KAPPE = { bh_kesselinnen: 'waescherei_traufe', bh_promenadeinnen: 'kurhaus_gesims', bh_stilleinnen: 'wand_oben', bh_glas: 'glaswand_traufe',
+  bh_labor: 'fliesenwand_oben', bh_mutterhaus: 'tapete_oben', bh_klinik: 'gusswand_oben' };
+/** Streustücke, die auch drinnen Sinn ergeben (Rest: Straße). */
+const INNEN_STREU = { kessel: ['gitterrost', 'abflussgitter', 'kondensat_pfuetze'], promenade: [], stille: [], klinik: [] }; // Fleck und Teppich sind Fliesenzellen und wirkten auf Dielen wie graue Quadrate
+/** Wandmöbel, die drinnen nicht passen. */
+const INNEN_OHNE_WAND = new Set(['beet', 'kohlenhaufen', 'kohlenrutsche']);
 /** Dachkacheln aus dem Vorrat future200 (Textur-Keys, in assets.js als 16er-Blätter registriert). */
 export const BH_DACH_TEXTUREN = {
   bhd_kupfer: 'future200/tiles/future200_196_copper_patina_roofing.png',
@@ -106,8 +124,8 @@ const REQ = {
   bh_wurzelkranz: [['bhp_wurzelkranz_pumpenrad', 2, { fest: true }], ['bhp_wurzelkranz_sudkessel', 1, { fest: true, licht: GLUT }], ['bhp_promenade_gaslaterne', 3, { licht: LAMPE }],
     ['bhp_kesselgrund_kiste', 3, { fest: true }]],
   bh_buegelraum: [['bhp_kesselgrund_kiste', 2, { fest: true }]],
-  bh_kutschenhalle: [['bhp_kesselgrund_kiste', 3, { fest: true }], ['bhp_promenade_gaslaterne', 1, { licht: LAMPE }]],
-  bh_pavillon: [['bhp_promenade_kurgaeste_bank', 1, { fest: true }], ['bhp_promenade_gaslaterne', 2, { licht: LAMPE }]],
+  bh_kutschenhalle: [['bhp_kesselgrund_kiste', 3, { fest: true }]], // keine Straßenlaternen drinnen (16.12.)
+  bh_pavillon: [['bhp_promenade_kurgaeste_bank', 1, { fest: true }], [pal, 2, { fest: true }]],
   bh_verkaufshalle: [['bhp_glasgaerten_kapselhalter_leer', 2, { fest: true }], ['bhp_glasgaerten_sprechende_pflanze', 1, { nurWarm: true, licht: '#c8ff9a' }]],
   bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, {}]],
   bh_labor: [['bhp_wurzelkranz_pumpenrad', 1, { fest: true }]],
@@ -134,9 +152,11 @@ export function applyBriarholtKulisse(content) {
   for (const m of Object.values(content.maps)) {
     if (!m.id?.startsWith('bh_') || !m.tiles?.startsWith('bh_')) continue;
     const warm = m.tiles.endsWith('_warm');
+    const base = m.id.replace(/__warm$/, '');
+    if (BH_INNEN[base]) m.tiles = `${BH_INNEN[base]}_${warm ? 'warm' : 'kalt'}`;
     const set = SET_OF[m.tiles.replace(/_(kalt|warm)$/, '')];
     if (!set) continue;
-    kulisse(m, set, warm, m.id.replace(/__warm$/, ''));
+    kulisse(m, set, warm, base);
   }
 }
 
@@ -152,7 +172,10 @@ function kulisse(m, set, warm, base) {
   const H = rows.length;
   const W = rows[0].length;
   const blatt = `bht_${set}_${warm ? 'warm' : 'kalt'}`;
-  const stil = STIL[set];
+  const innen = base in BH_INNEN;
+  const thema = m.tiles.replace(/_(kalt|warm)$/, '');
+  const stil = innen ? { ...STIL[set], streu: STIL[set].streu.filter(([n]) => !INNEN_STREU[set] || INNEN_STREU[set].includes(n)),
+    wand: STIL[set].wand.filter((st) => !st.some((n) => INNEN_OHNE_WAND.has(n))) } : STIL[set];
   const at = (x, y) => rows[y]?.[x];
   const wand = (x, y) => { const c = at(x, y); return c === undefined || c === 'I'; };
   const boden = (x, y) => '.swg'.includes(at(x, y) ?? 'I');
@@ -178,6 +201,10 @@ function kulisse(m, set, warm, base) {
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     if (!wand(x, y) || !wand(x, y + 1) || !wand(x, y + 2) || randHaus(x, y + 2)) continue;
     const oben = !wand(x, y - 1);
+    if (innen) { // drinnen kein Dach: Trennwand mit Kappe, darüber nichts
+      if (KAPPE[thema]) m.decor.push({ sprite: blatt, frame: zelle(set, KAPPE[thema]), tile: [x, y], alpha: 1, depth: 40 });
+      continue;
+    }
     if (Array.isArray(stil.dach)) m.decor.push({ sprite: blatt, frame: zelle(set, stil.dach[oben ? 0 : 1]), tile: [x, y], alpha: 1, depth: 40 });
     else m.decor.push({ sprite: stil.dach, frame: 0, tile: [x, y], alpha: oben ? 0.82 : 1, depth: 40 });
   }
@@ -186,6 +213,7 @@ function kulisse(m, set, warm, base) {
   const fenster = [];
   for (let y = 0; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     if (!wand(x, y) || !boden(x, y + 1)) continue;
+    if (innen && y > 0) continue; // Trennwände drinnen ohne Fenster und Fassadenstücke
     if (hash2(x, y, 82) > 0.8) { fenster.push([x, y]); continue; } // Fenster des Kachel-Layers (dsTheme accent)
     const r = hash2(x, y, 401);
     if (r > 0.3) continue;

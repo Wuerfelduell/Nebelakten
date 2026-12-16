@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { SHEETS, THEME_TILES, THEME_TILE_LIST, BH_THEME_KEYS, BH_MAP_THEMES, BH_MAP_IDS, BH_MAP_MARKERS_URL, mapMarkerOf, BATTLE_BACKGROUNDS, REGION_SHEETS,
   CHAPTER_CARDS, BH_SCENES, ANIM_SHEETS, sceneUrl, endingImageUrl, ENDING_SCENE_IMAGES } from '../src/world/assets.js';
 import { loadContent } from './helpers.js';
+import { BH_INNEN } from '../src/data/briarholtKulisse.js';
 
 // Paket CI „Briarholt als Grafik, kalt und warm“ (Batch briarholt1, von Grok geliefert): Tilesets, Props, Kulissen, Stadtkarte, Szenen
 const content = loadContent();
@@ -24,8 +25,8 @@ test('CI: alle 41 Dateien des Manifests liegen vor, Tilesets kalt/warm im gleich
   }
 });
 
-test('CI: 16 Themen (8 je kalt/warm) zeigen auf die Briarholt-Blätter, Zellen liegen im Raster und Labor/Mutterhaus teilen das Klinik-Blatt', () => {
-  assert.equal(BH_THEME_KEYS.length, 16);
+test('CI: 22 Themen (8 Briarholt-Blätter + 3 Innen-Themen je kalt/warm) zeigen auf die Briarholt-Blätter, Zellen liegen im Raster und Labor/Mutterhaus teilen das Klinik-Blatt', () => {
+  assert.equal(BH_THEME_KEYS.length, 22); // seit 16.12. drei Innen-Themen (Bügelraum, Kutschenhalle/Pavillon, Speisesaal/Aktenraum)
   for (const key of BH_THEME_KEYS) {
     const spec = THEME_TILES[key];
     const variant = key.endsWith('_warm') ? 'warm' : 'kalt';
@@ -46,9 +47,11 @@ test('CI: jede Briarholter Karte nutzt ihr Thema, warm auf der Zwillingskarte, d
   for (const id of BH_MAPS) {
     const base = id.replace(/__warm$/, '');
     const warm = id.endsWith('__warm') || base === 'bh_buegelraum';
-    assert.equal(content.maps[id].tiles, `${BH_MAP_THEMES[base]}_${warm ? 'warm' : 'kalt'}`, id);
+    // Innenräume tragen seit 16.12. ein eigenes Innen-Thema statt des Straßenthemas (briarholtKulisse.js BH_INNEN)
+    assert.equal(content.maps[id].tiles, `${BH_INNEN[base] ?? BH_MAP_THEMES[base]}_${warm ? 'warm' : 'kalt'}`, id);
   }
   assert.equal(content.maps.bh_labor.tiles, 'bh_labor_kalt');
+  assert.equal(content.maps.bh_speisesaal.tiles, 'bh_stilleinnen_kalt');
   assert.equal(content.maps.bh_wurzelkammer__warm.tiles, 'bh_wurzel_warm');
 });
 

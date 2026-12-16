@@ -103,7 +103,7 @@ function tavernExtra(ch, at, x, y) {
  * Paket AV (Dunscar): Boden mit seltenen Varianten, Wände mit Front über dem Boden, Kante darüber,
  * das Innere dunkel. `walls` kann die Wände aus einem anderen Blatt nehmen (Bahn nutzt die Kalksteinhäuser).
  */
-function dsTheme(theme, { floorChars = '.sgw', walls = theme, mix = [], accent = null, cap = false } = {}) {
+function dsTheme(theme, { floorChars = '.sgw', walls = theme, mix = [], accent = null, cap = false, accentNurAussen = false } = {}) {
   return (ch, at, v, x, y) => {
     const k = (t, g, seed = 0) => pickKey(themeKeys(t, g), x, y, seed);
     if (floorChars.includes(ch)) {
@@ -115,7 +115,8 @@ function dsTheme(theme, { floorChars = '.sgw', walls = theme, mix = [], accent =
     if (ch === 'Y' && themeKeys(theme, 'kulisse').length) return themeKeys(theme, 'kulisse')[0]; // Calderwick: fester Boden unter Requisiten
     if (ch !== 'I') return null;
     const wall = (c) => c === undefined || c === 'I';
-    if (!wall(at(0, 1))) return accent && hash2(x, y, 82) > 0.8 ? k(walls, accent, 3) : k(walls, 'wallFace', 3);
+    // Innenräume: Fenster nur in der Außenwand (oberste Reihe), nie in Trennwänden mitten im Raum
+    if (!wall(at(0, 1))) return accent && (!accentNurAussen || y === 0) && hash2(x, y, 82) > 0.8 ? k(walls, accent, 3) : k(walls, 'wallFace', 3);
     if (!wall(at(0, 2))) return k(walls, 'wallTop', 4);
     // CE1 (Calderwick): die oberste Reihe freistehender Häuserblöcke bekommt ebenfalls ein Dach statt Schwarz
     if (cap && !wall(at(0, -1))) return k(walls, 'wallTop', 5);
@@ -165,7 +166,7 @@ const THEMES = {
   ds_bahn: dsTheme('ds_bahn', { walls: 'ds_stadt', mix: [['debris', 0.03]] }),
   ds_bruch: dsTheme('ds_bruch', { mix: [['debris', 0.05], ['wet', 0.03]] }),
   ds_schlucht: dsTheme('ds_schlucht', { mix: [['debris', 0.025]], accent: 'grooves' }),
-  ds_innen: dsTheme('ds_innen', { mix: [['wear', 0.05]] }),
+  ds_innen: dsTheme('ds_innen'), // ohne helle Flecken (Seb 16.12.: wirkten wie aufgeklebte Quadrate)
   ds_teesaal: dsTheme('ds_teesaal', { mix: [['carpet', 0.3]] }),
   ds_zug: dsTheme('ds_zug', { accent: 'window' }),
   // Paket CI (Briarholt): wie Dunscar, je kalt und warm dasselbe Zellenraster; seltene Bodenvarianten je Thema
@@ -173,6 +174,7 @@ const THEMES = {
     mix: { bh_promenade: [['stain', 0.04], ['wet', 0.05]], bh_kessel: [['wet', 0.06]], bh_glas: [['debris', 0.06]], bh_stille: [['wear', 0.05]], bh_klinik: [['wear', 0.06]],
       bh_labor: [['wear', 0.05]], bh_mutterhaus: [['wear', 0.05]], bh_wurzel: [['debris', 0.06], ['wet', 0.04]] }[t.replace(/_(kalt|warm)$/, '')],
     accent: 'window',
+    accentNurAussen: /innen|labor|mutterhaus/.test(t),
   })])),
   // Paket CE1 (Calderwick): Terrassenpflaster mit Gully und trockenem Beet, Druckerei mit verstreuten Lettern, Amt, Blechgang, Teppich, Küche, Nullfundament
   // Seb 16.12. Kulissen-Logik: im Archivsaal keine gestreuten Kantenkacheln mehr (wirkten wie Wandstummel im Boden), Küchenboden einheitlich statt Flickenmuster (assets.js)
