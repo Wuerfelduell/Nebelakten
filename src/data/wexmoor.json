@@ -11646,16 +11646,11 @@
               ]
             },
             {
-              "text": "Erzähl mir von Wexmoor.",
-              "next": "stadt"
-            },
-            {
               "text": "Was ist mit dem Leuchtturm?",
-              "next": "turm"
-            },
-            {
-              "text": "Die Grauspäher. Worauf muss ich achten?",
-              "next": "wache"
+              "next": "turm",
+              "hide_if_clues": [
+                "wx_zunder_oil"
+              ]
             },
             {
               "text": "Wie sieht dein Steckbrief-Papier nochmal aus?",
@@ -11669,6 +11664,9 @@
               "next": "einzel",
               "requires_flags": [
                 "k2_hideout"
+              ],
+              "hide_if_gesehen": [
+                "zunder.einzel"
               ]
             },
             {
@@ -11685,11 +11683,22 @@
               "text": "Hast du Tee für unterwegs?",
               "next": "tee1",
               "requires_flags": [
-                "k2_akt3_done"
+                "k2_akt3_done",
+                "k2_tee_1"
               ],
               "hide_if_flags": [
                 "k2_tee_2"
               ]
+            },
+            {
+              "text": "Ich hab noch ein paar Fragen zu Wexmoor.",
+              "next": "fragen",
+              "untermenue": true
+            },
+            {
+              "text": "Was weißt du über die anderen Akten hier?",
+              "next": "akten",
+              "untermenue": true
             },
             {
               "text": "Bis später."
@@ -11701,7 +11710,7 @@
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ]
         },
@@ -11710,7 +11719,7 @@
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ],
           "gives_clues": [
@@ -11722,7 +11731,7 @@
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ]
         },
@@ -11903,6 +11912,53 @@
             {
               "text": "Danke, Zunder.",
               "next": "start"
+            }
+          ]
+        },
+        "fragen": {
+          "text": "Zunder legt den Kanister zur Seite. „Frag. Solange keiner von der Wache vorbeikommt.“",
+          "text_erneut": "„Noch was?“",
+          "choices": [
+            {
+              "text": "Erzähl mir von Wexmoor.",
+              "next": "stadt"
+            },
+            {
+              "text": "Was ist mit dem Leuchtturm?",
+              "next": "turm",
+              "requires_clues": [
+                "wx_zunder_oil"
+              ]
+            },
+            {
+              "text": "Die Grauspäher. Worauf muss ich achten?",
+              "next": "wache"
+            },
+            {
+              "text": "Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?",
+              "next": "einzel",
+              "requires_flags": [
+                "k2_hideout"
+              ],
+              "requires_gesehen": [
+                "zunder.einzel"
+              ]
+            },
+            {
+              "text": "Das war's erstmal.",
+              "next": "start",
+              "zurueck": true
+            }
+          ]
+        },
+        "akten": {
+          "text": "„Die Leute hier reden mit mir eher als mit dir. Um welche Akte geht's?“",
+          "text_erneut": "„Welche noch?“",
+          "choices": [
+            {
+              "text": "Zurück.",
+              "next": "start",
+              "zurueck": true
             }
           ]
         }
@@ -13535,7 +13591,18 @@
       "nodes": {
         "start": {
           "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Ich müsste dich festnehmen.“ Pause. „Sag mir, warum ich es nicht tue.“",
-          "texte": [{"requires_n_flags": {"n": 1, "of": ["k2_end_rein", "k2_end_moor"]}, "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Festnehmen muss ich dich nicht mehr.“ Pause. „Aber reden will ich trotzdem mit dir.“"}],
+          "texte": [
+            {
+              "requires_n_flags": {
+                "n": 1,
+                "of": [
+                  "k2_end_rein",
+                  "k2_end_moor"
+                ]
+              },
+              "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Festnehmen muss ich dich nicht mehr.“ Pause. „Aber reden will ich trotzdem mit dir.“"
+            }
+          ],
           "choices": [
             {
               "text": "Die Ablieferliste aus dem Turm.",
