@@ -1,0 +1,7 @@
+Prüfung ST1 gegen origin/main
+
+stiltest/ST1/hg_grenzwaechter__wt_faden.png  [neu]  2304x2304, 62 Farben
+stiltest/ST1/hg_grenzwaechter__wt_faden_fx.png  [neu]  2304x2304, 57 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
