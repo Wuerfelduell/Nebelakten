@@ -12,6 +12,7 @@ import { BH_DACH_TEXTUREN } from '../data/briarholtKulisse.js';
 import { CW_KULISSEN_SPRITES } from '../data/calderwickKlotze.js';
 import { DS_BH_SPRITES } from '../data/dsbhKulissen.js';
 import { INNEN2_SPRITES } from '../data/innen2.js';
+import { VM_TAG_KULISSEN } from '../data/vmTage.js';
 import { KG_MAERKTE_SPRITES } from '../data/kettlegateMaerkte.js';
 import { KAMPF_EIGEN } from '../data/kampfEigen.js';
 import { WX_KULISSEN_SPRITES } from '../data/wexmoorKulissen.js';
@@ -1375,7 +1376,7 @@ export function preloadSprites(scene) {
     else scene.load.image(key, BASE + path);
   };
   for (const [key, [path, w, h = w]] of Object.entries(BATTLE_SHEETS)) kampfBild(key, path, { frameWidth: w, frameHeight: h });
-  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(BATTLE_BACKGROUNDS_FLUT), ...Object.values(ENCOUNTER_BACKGROUNDS)])) kampfBild(key, `battle/${key}.png`, null);
+  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(BATTLE_BACKGROUNDS_FLUT), ...Object.values(ENCOUNTER_BACKGROUNDS), ...Object.values(VM_TAG_KULISSEN).flat().filter(Boolean)])) kampfBild(key, `battle/${key}.png`, null);
   for (const [key, [path, w, h]] of Object.entries(ANIM_SHEETS)) {
     if (!scene.textures.exists(key)) scene.load.spritesheet(key, BASE + path, { frameWidth: w, frameHeight: h });
   }

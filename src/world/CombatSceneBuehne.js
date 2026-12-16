@@ -13,6 +13,7 @@ import { KampfFx } from './KampfFx.js';
 import { fussOrigin } from './Fusslinie.js';
 import { GESTALT_ANKER } from '../data/gestaltAnker.js';
 import { EIGENE_BLAETTER } from '../data/skriptSheets.js';
+import { vmTagKulisse } from '../data/vmTage.js';
 import { speechBubble } from './WexmoorLife.js';
 import { lesedauer, farbhilfe } from '../core/Zugang.js';
 
@@ -171,8 +172,8 @@ export class CombatSceneBuehne {
 
   buildStage() {
     const map = this.state.content.maps[this.state.map];
-    // Paket BU: vier Kulissen haben eine Nachtfassung
-    const bg = [ritualBackground(this, this.combat), ENCOUNTER_BACKGROUNDS[this.encounterId], battleBackgroundFor(map.id, this.state.isNight?.() ?? false, !!this.state.flags?.has('gezeit_flut')), BATTLE_BACKGROUNDS[map.id]].find((k) => k && this.textures.exists(k));
+    // Paket BU: vier Kulissen haben eine Nachtfassung; K7: die drei Tage vor dem Duell haben eigene Kulissen (data/vmTage.js)
+    const bg = [ritualBackground(this, this.combat), ENCOUNTER_BACKGROUNDS[this.encounterId], vmTagKulisse(map.id, this.state.flags), battleBackgroundFor(map.id, this.state.isNight?.() ?? false, !!this.state.flags?.has('gezeit_flut')), BATTLE_BACKGROUNDS[map.id]].find((k) => k && this.textures.exists(k));
     this.bgImage = null;
     if (bg && this.textures.exists(bg)) {
       this.add.rectangle(0, VIEW_H - STAGE_LIFT - 2, VIEW_W, STAGE_LIFT + 2, 0x0b0a0c).setOrigin(0);
