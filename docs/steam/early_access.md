@@ -16,7 +16,7 @@ Wir möchten die Geschichte nach Dunscar fortsetzen und den Aufstieg der Pfadgä
 
 ### Wie ist der aktuelle Stand des Spiels?
 
-Du spielst Kapitel 1 bis 3 in Kettlegate, Wexmoor und Dunscar. In rund 20 Spielstunden verknüpfst du Hinweise, braust Tränke und kämpfst rundenbasiert. Nach dem Kampf gegen Starling am Endbahnhof von Dunscar siehst du den Hinweis „Early-Access-Inhalt endet hier“.
+Du spielst Kapitel 1 bis 3 in Kettlegate, Wexmoor und Dunscar. In rund 20 Spielstunden verknüpfst du Hinweise, braust Tränke und kämpfst rundenbasiert. Nach dem Kampf gegen Starling am Endbahnhof von Dunscar siehst du den Hinweis „Early-Access-Inhalt endet hier“. Danach kannst du in Kapitel 4 weiterspielen. Es ist noch unfertig und gehört nicht zum versprochenen Umfang.
 
 Du kannst auf Deutsch oder Englisch spielen, allein, lokal zu zweit oder im eigenen Online-Koop per Raumcode. Lokal spielt ihr auf einem gemeinsamen Bildschirm. Zum Teilen einer lokalen Partie über Steam empfehlen wir zusätzlich Remote Play Together.
 
@@ -46,7 +46,7 @@ We want to continue the story beyond Dunscar and develop the Pathwalker’s asce
 
 ### What is the current state of the Early Access version?
 
-You play Chapters 1 to 3 in Kettlegate, Wexmoor and Dunscar. In around 20 hours, you connect clues, brew potions and fight turn-based battles. After the fight against Starling at the Dunscar terminus, you see the message “Early Access content ends here”.
+You play Chapters 1 to 3 in Kettlegate, Wexmoor and Dunscar. In around 20 hours, you connect clues, brew potions and fight turn-based battles. After the fight against Starling at the Dunscar terminus, you see the message “Early Access content ends here”. After that you can continue into Chapter 4. It is unfinished and not part of the promised scope.
 
 You can play in German or English, alone, with a partner on one device or via the game’s own online co-op using a room code. Local co-op shares one screen. To share a local game through Steam, we also recommend Remote Play Together.
 
