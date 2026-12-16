@@ -55,6 +55,7 @@ export class CombatScene extends Phaser.Scene {
   }
 
   create() {
+    this.bossBand = null; // Szene wird wiederverwendet: altes Namensband nicht mitnehmen
     this.realState = this.registry.get('state');
     // Splitscreen: Spieler 2 kämpft auf seiner eigenen Sicht (kein Tausch), damit Spieler 1 links weiterspielen kann
     this.state = this.splitHalf === 2 ? p2View(this.realState) : this.realState;

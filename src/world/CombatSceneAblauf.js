@@ -170,6 +170,7 @@ export class CombatSceneAblauf {
 
   // Angriff im Takt: ein Zeiger läuft über die Leiste, im goldenen Bereich drücken.
   startQte(skillId) {
+    this.bossBandWeg?.(); // Namensband darf nicht über dem Taktbalken liegen
     const sk = this.combat.skillDef(skillId);
     const bars = skillBars(sk);
     if (!bars) { this.qte = { skillId, grades: [] }; this.phase = 'anim'; this.resolveSkill(); return; }
@@ -420,6 +421,7 @@ export class CombatSceneAblauf {
 
   // Gegnerzug: Ankündigung, dann ein Ring pro Schlag. Leertaste weicht aus, F pariert.
   enemyTurn() {
+    this.bossBandWeg?.();
     this.ui.combatTurn?.('enemy');
     const c = this.combat;
     const atk = c.nextEnemyAttack();
