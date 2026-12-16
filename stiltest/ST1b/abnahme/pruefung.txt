@@ -1,0 +1,17 @@
+Prüfung ST1b gegen origin/main
+
+stiltest/ST1b/angriff.png  [neu]  2304x1920, 60 Farben
+stiltest/ST1b/angriff_fx.png  [neu]  2304x1920, 33101 Farben; HALBTRANSPARENT 541318 px
+stiltest/ST1b/idle.png  [neu]  2304x1920, 58 Farben
+stiltest/ST1b/idle_fx.png  [neu]  2304x1920, 20085 Farben; HALBTRANSPARENT 353033 px
+stiltest/ST1b/niederlage.png  [neu]  2304x1920, 59 Farben
+stiltest/ST1b/niederlage_fx.png  [neu]  2304x1920, 23343 Farben; HALBTRANSPARENT 380161 px
+stiltest/ST1b/sieg.png  [neu]  2304x1920, 59 Farben
+stiltest/ST1b/sieg_fx.png  [neu]  2304x1920, 32448 Farben; HALBTRANSPARENT 809078 px
+stiltest/ST1b/treffer.png  [neu]  2304x1920, 59 Farben
+stiltest/ST1b/treffer_fx.png  [neu]  2304x1920, 24047 Farben; HALBTRANSPARENT 365094 px
+stiltest/ST1b/zauber.png  [neu]  2304x1920, 58 Farben
+stiltest/ST1b/zauber_fx.png  [neu]  2304x1920, 85965 Farben; HALBTRANSPARENT 2031622 px
+
+Auffälligkeiten: 6
+ERGEBNIS: NACHBESSERN
