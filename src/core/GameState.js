@@ -51,6 +51,7 @@ import { mackenMethods } from './Macken.js';
 import { launenMethods } from './Launen.js';
 import { rivaleMethods } from './Rivale.js';
 import { kopfgeldjaegerMethods } from './Kopfgeldjaeger.js';
+import { geruechtMethods, paktMethods } from './Geruechte.js';
 import { lexikonMethods } from './Lexikon.js';
 import { kartennotizenMethods } from './Kartennotizen.js';
 import { statistikMethods } from './Statistik.js';
@@ -1316,4 +1317,4 @@ export class GameState {
 /** Fortschrittsflags der verlängerten Akt-V-Fassung (AP), in Spielreihenfolge. */
 export const K2_AKT5_STEPS = ['k2v_boot_bereit', 'k2v_keller_passiert', 'k2v_aufstieg_passiert', 'k2v_abschied_done'];
 
-Object.assign(GameState.prototype, chiffreMethods, starlingBogenMethods, bestiarMethods, partyMethods, gearMethods, vergleichMethods, corruptionMethods, pathwayMethods, artifactMethods, gatheringMethods, wantedMethods, bondMethods, relationMethods, auctionMethods, probeMethods, artisanMethods, kahnMethods, newspaperMethods, signalMethods, clockMethods, claimMethods, claimEinbauMethods, signalRouteMethods, talentMethods, sektenMethods, sudeMethods, seq5Methods, seq4Methods, seqHochMethods, bedarfMethods, invKomfortMethods, splitMethods, pfadHandelMethods, erfolgeMethods, postMethods, benannteMethods, tiereMethods, fahrendeAuktionMethods, hausMethods, nebelseiteMethods, testmodusMethods, schwierigkeitMethods, mackenMethods, launenMethods, kopfgeldjaegerMethods, wetterMethods, lagerfeuerMethods, rivaleMethods, verdauProbeMethods, heimkehrMethods, lexikonMethods, kartennotizenMethods, statistikMethods, formelHerkunftMethods);
+Object.assign(GameState.prototype, chiffreMethods, starlingBogenMethods, bestiarMethods, partyMethods, gearMethods, vergleichMethods, corruptionMethods, pathwayMethods, artifactMethods, gatheringMethods, wantedMethods, bondMethods, relationMethods, auctionMethods, probeMethods, artisanMethods, kahnMethods, newspaperMethods, signalMethods, clockMethods, claimMethods, claimEinbauMethods, signalRouteMethods, talentMethods, sektenMethods, sudeMethods, seq5Methods, seq4Methods, seqHochMethods, bedarfMethods, invKomfortMethods, splitMethods, pfadHandelMethods, erfolgeMethods, postMethods, benannteMethods, tiereMethods, fahrendeAuktionMethods, hausMethods, nebelseiteMethods, testmodusMethods, schwierigkeitMethods, mackenMethods, launenMethods, kopfgeldjaegerMethods, wetterMethods, lagerfeuerMethods, rivaleMethods, verdauProbeMethods, heimkehrMethods, lexikonMethods, kartennotizenMethods, statistikMethods, formelHerkunftMethods, geruechtMethods, paktMethods);

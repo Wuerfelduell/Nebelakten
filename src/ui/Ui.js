@@ -1108,6 +1108,8 @@ export class Ui {
     else if (this.modal === 'rivale' && num >= 0) this.rivalePick(num);
     else if (this.modal === 'rivale' && k === 'escape') { this.rivaleUi = null; this.close(); }
     else if (this.modal === 'moor' && (k === 'escape' || k === 'e')) this.closeGift();
+    else if (this.modal === 'pakt' && num >= 0 && this.paktIds?.[num]) this.paktPick(this.paktIds[num]); // Koop-Pakt beim Wirt
+    else if (this.modal === 'pakt' && (k === 'escape' || k === 'e')) this.closeGift();
     else if (this.modal === 'maske' && num >= 0 && this.maskeOptions?.[num] !== undefined) this.maskePick(num);
     else if (this.modal === 'maske' && (k === 'escape' || k === 'e')) this.cancelMaske();
     else if (this.modal === 'dialogue' && confirm && this.dialogue?.keyMap.length === 1) this.choose(this.dialogue.keyMap[0]);

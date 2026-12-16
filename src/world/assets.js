@@ -193,6 +193,11 @@ const BH_THEME_SPECS = {
   bh_labor: { sheet: 'bh_klinik', fallback: 'stone', floor: [2], wear: [3], wallTop: [21], wallFace: [22], window: [23] },
   bh_mutterhaus: { sheet: 'bh_klinik', fallback: 'wood0', floor: [4, 5], wear: [35], wallTop: [27], wallFace: [28], window: [29] },
   bh_wurzel: { fallback: 'stone', floor: [0, 1, 31], debris: [2], wet: [5], wallTop: [8], wallFace: [9, 37], window: [10, 11] },
+  // Seb 16.12. Kulissen-Logik: Innenräume bekamen Straßenpflaster und Hausfronten. Eigene Innen-Themen auf denselben Blättern:
+  // Bügelraum Werkstattboden mit Wäschereiwand, Kutschenhalle/Pavillon Pavillonboden mit Kurhauswand, Speisesaal/Aktenraum Dielen.
+  bh_kesselinnen: { sheet: 'bh_kessel', fallback: 'wood0', floor: [0], wet: [3], wallTop: [24], wallFace: [25], window: [26] },
+  bh_promenadeinnen: { sheet: 'bh_promenade', fallback: 'stone', floor: [5], wallTop: [8], wallFace: [9], window: [12] },
+  bh_stilleinnen: { sheet: 'bh_stille', fallback: 'wood0', floor: [2], wear: [3], wallTop: [8], wallFace: [9], window: [12, 13] },
 };
 export const BH_THEME_KEYS = Object.keys(BH_THEME_SPECS).flatMap((t) => [`${t}_kalt`, `${t}_warm`]);
 const BH_THEME_TILES = Object.fromEntries(Object.entries(BH_THEME_SPECS).flatMap(([t, { sheet = t, ...spec }]) => ['kalt', 'warm'].map((v) => [`${t}_${v}`, { ...spec, sheet: `${sheet}_${v}` }])));
@@ -284,7 +289,7 @@ export const THEME_TILES = {
   ds_bahn: { sheet: 'ds_bahn', fallback: 'stone', floor: [9, 45], debris: [31, 46, 47], rails: [0] },
   ds_bruch: { sheet: 'ds_bruch', fallback: 'stone', floor: [0, 1, 2, 3], debris: [4, 5], wet: [6, 7], wallTop: [8], wallFace: [9], kulisse: [0] }, // kulisse: fester Boden unter Kalkbrechern (Y)
   ds_schlucht: { sheet: 'ds_schlucht', fallback: 'stone', floor: [16, 17, 18, 19], debris: [22], wallTop: [20], wallFace: [0, 1], grooves: [2, 3] },
-  ds_innen: { sheet: 'ds_innen', fallback: 'wood0', floor: [0, 1, 2, 3], wear: [4, 5], wallTop: [8], wallFace: [9] },
+  ds_innen: { sheet: 'ds_innen', fallback: 'wood0', floor: [0, 1, 3], wear: [4, 5], wallTop: [8], wallFace: [9] }, // Zelle 2 und wear (helle Kalkflecken) wirkten wie aufgeklebte Quadrate, 16.12.
   ds_teesaal: { sheet: 'ds_innen', fallback: 'wood0', floor: [0, 1, 2, 3], carpet: [6, 7], wallTop: [12], wallFace: [13] },
   ds_zug: { sheet: 'ds_zug', fallback: 'wood0', floor: [0, 1], wallTop: [31], wallFace: [11], window: [12, 13, 14, 15] },
   warehouse: {

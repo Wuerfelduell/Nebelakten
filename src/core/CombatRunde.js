@@ -271,6 +271,8 @@ export class CombatRunde {
     const ph = s.pfadCombatEnd?.(this); // Pfadgänger (core/PfadHandel.js)
     if (ph) text += `\n\n${ph}`;
     if (this.swapped) { s.swapPersonal(); this.swapped = false; }
+    const pakt = s.paktCombatEnd?.(this); // Koop-Pakt beim Wirt (core/Geruechte.js), nach dem Zurücktauschen: beide Spieler einzeln
+    if (pakt) text += `\n\n${pakt}`;
     if (this.permatod) {
       text += this.duo ? '\n\nAlbtraum: Ihr seid beide gefallen. Der gemeinsame Spielstand ist gelöscht.' : '\n\nAlbtraum: Dieser Sturz ist endgültig. Dein Spielstand ist gelöscht.';
       s.emit('permatod', { id: this.id }); // main.js: Platz, Sicherung, Autospeicher und Cloud-Stand löschen (vor 'changed': nichts darf mehr speichern)
