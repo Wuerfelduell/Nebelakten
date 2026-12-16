@@ -1310,10 +1310,22 @@ export class GameState {
     // (nur im Bügelraum, wo die Abfahrt steht, und solange in Varrowmouth noch nichts geschehen ist)
     if (this.flags.has('k6_arrived') && !this.flags.has('k6_akt1_done') && this.content.maps.vm_zollhafen
       && (this.map === 'bh_buegelraum' || this.map === 'bh_buegelraum__warm')) { this.map = 'vm_zollhafen'; this.spawn = 'default'; this.position = null; }
+    // Codex OE S9: Altstand mit K7-Ende, aber ohne Abspann-Besetzung: beim ersten Laden festhalten, wer gerade dabei ist
+    if (this.endings?.kapitel6 && !this.flags.has('abspann_zu_zweit') && !this.flags.has('abspann_allein')) this.flags.add(this.hasP2?.() ? 'abspann_zu_zweit' : 'abspann_allein');
+    // Codex OE S4: Altstände mit Nells Antwort, die nicht zur Lesung passt (Antwort nach der Enthüllung gewechselt): die Lesung gilt
+    const nellNach = { k6_lesen_ja: 'k6_nell_stimmt_zu', k6_lesen_nein: 'k6_nell_lehnt_ab', k6_lesen_ohne: null };
+    for (const [gelesen, nell] of Object.entries(nellNach)) {
+      if (!this.flags.has(gelesen)) continue;
+      for (const f of ['k6_nell_stimmt_zu', 'k6_nell_lehnt_ab']) if (f !== nell) this.flags.delete(f);
+      if (nell) this.flags.add(nell);
+      break;
+    }
     // Codex OB B2: Kapitel 5 beendet, aber die Endmarke fehlt (Abfahrt am Bügelraum hängt daran) → aus dem gespeicherten Ende
     const k5ende = this.endings?.kapitel5;
     if (this.flags.has('kapitel5_done') && !['wahl', 'winter', 'verwahrt', 'schmerzlos'].some((e) => this.flags.has(`bha_end_${e}`))) {
-      const e = typeof k5ende === 'string' && k5ende.startsWith('bha_') ? k5ende.slice(4) : null;
+      // Codex OE NS5: ohne gespeichertes Ende die schon erschienene Briarholt-Zeitung als Beleg nehmen, sonst schriebe die Abfahrt ein zweites Ende
+      const ausZeitung = (this.papers ?? []).find((id) => /^bha_zeitung_(wahl|winter|verwahrt|schmerzlos)$/.test(id))?.slice(12);
+      const e = typeof k5ende === 'string' && k5ende.startsWith('bha_') ? k5ende.slice(4) : ausZeitung ?? null;
       this.flags.add(`bha_end_${['wahl', 'winter', 'verwahrt', 'schmerzlos'].includes(e) ? e : 'wahl'}`);
     }
     this.dunscarOffen(); // Seb 2026-11-12: Hör-Fährte gestrichen, Schichtbund offen

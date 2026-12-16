@@ -4054,7 +4054,7 @@
     ]
    },
    "cwa_rest_kampf": {
-    "text": "Du wendest dich nur dem losen Registerrest zu. Wetherby bleibt ein Verhörter und wird nicht zum Kampfboss.",
+    "text": "Du wendest dich nur dem losen Registerrest zu. Nur der Registerrest greift an, Wetherby bleibt sitzen und sieht zu.",
     "combat": "cwa_registerleib_rest",
     "choices": []
    }

@@ -112,7 +112,7 @@ export const ABSPANN_DU = {
 
 export const ABSPANN_KOOP = {
   titel: ['Zu zweit', 'Together'],
-  text: ['Ihr seid zu zweit losgegangen und zu zweit angekommen. Geld, Ansehen und Fälle habt ihr geteilt, die Pfade nicht. Was einer von euch nicht tragen konnte, hat der andere gehalten.', 'You set out as two and arrived as two. You shared money, reputation and cases, but not your paths. What one of you could not carry, the other held.'],
+  text: ['Am Ende wart ihr zu zweit. Geld, Ansehen und Fälle habt ihr geteilt, die Pfade nicht. Was einer von euch nicht tragen konnte, hat der andere gehalten.', 'At the end there were two of you. You shared money, reputation and cases, but not your paths. What one of you could not carry, the other held.'],
 };
 
 /**

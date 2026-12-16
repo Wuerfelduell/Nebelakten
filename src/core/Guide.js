@@ -6,6 +6,7 @@ import { journalQuestVisible } from './journal.js';
 
 import { knowledgeGaps, gapText, onlyKnowledgeMissing, nextDeduction, factGap } from './hints.js';
 import { verdauText } from '../data/aufstiegHinweise.js';
+import { travelDestinations } from './Travel.js';
 
 const indexCache = new WeakMap();
 
@@ -93,8 +94,9 @@ function buildGraph(content) {
 }
 
 /** Erster Schritt von `from` nach `to`: { via, travel } oder null. */
-export function nextHop(content, from, to, { ohneReise = false } = {}) {
+export function nextHop(content, from, to, { ohneReise = false, state = null } = {}) {
   if (from === to) return null;
+  if (state) return nextHopIm(state, from, to, { ohneReise });
   const g = graph(content);
   const prev = { [from]: null };
   const queue = [from];
@@ -112,6 +114,51 @@ export function nextHop(content, from, to, { ohneReise = false } = {}) {
     }
   }
   return null;
+}
+
+/**
+ * Codex OD NS3/NS4 (16.12.): Weg im aktuellen Spielzustand. Nur sichtbare Türen, Türziele in der passenden Fassung
+ * (Briarholt warm/kalt), auf der Stadtkarte nur die angebotenen Bezirke, und Züge (Objekte mit `effects.travel`)
+ * als eigene Kanten in andere Städte. Vorher führte der Pfeil im Kreis (warme Tür → kalte Karte) oder zur Stadtkarte,
+ * die nur die eigene Stadt anbietet.
+ */
+function nextHopIm(state, from, to, { ohneReise = false } = {}) {
+  const c = state.content;
+  const v = (m) => state.variantOf?.(m) ?? m;
+  const nachbarn = (mid) => {
+    const out = [];
+    for (const def of c.maps[mid]?.interactables ?? []) {
+      if (def.visible_if && !state.meets(def.visible_if)) continue;
+      if ((def.kind === 'door' || def.kind === 'nebel') && def.to) out.push({ to: v(def.to), via: def.id });
+      else if (def.kind === 'travel' && !ohneReise) for (const t of travelDestinations(state, mid)) out.push({ to: v(t.map), via: def.id, travel: true });
+      const zug = def.effects?.travel?.map;
+      if (zug && !ohneReise && (!def.lock || state.meetsLock?.(def.lock))) out.push({ to: v(zug), via: def.id, zug: true });
+      // Außenwege in Briarholt und Zugfahrten per Gespräch: Knoten mit `travel`, die gerade erreichbar sind
+      const tree = def.kind === 'dialogue' ? c.dialogues[def.dialogue] : null;
+      if (tree) for (const [nid, node] of Object.entries(tree.nodes ?? {})) {
+        if (node.travel?.map && dialogueGate(state, def.dialogue, nid).length === 0) out.push({ to: v(node.travel.map), via: def.id, zug: true });
+      }
+    }
+    return out;
+  };
+  const ziel = v(to);
+  const prev = { [from]: null };
+  const queue = [from];
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const e of nachbarn(cur)) {
+      if (e.to in prev || !c.maps[e.to]) continue;
+      prev[e.to] = { from: cur, edge: e };
+      if (e.to === ziel) {
+        let step = prev[ziel];
+        while (step.from !== from) step = prev[step.from];
+        return step.edge;
+      }
+      queue.push(e.to);
+    }
+  }
+  // Nichts gefunden (z. B. Ziel noch verborgen): wie bisher auf dem festen Netz
+  return nextHop(c, from, to, { ohneReise });
 }
 
 /** Anzahl Türen von `from` nach `to` ohne Stadtkarte, null = nicht erreichbar. */
@@ -313,13 +360,36 @@ function needs(state, done) {
 function finishTarget(state, base, src) {
   const c = state.content;
   // Codex OA S4: Briarholt hat warme Zwillingskarten. Steht man im warmen Palmhaus, ist das Ziel dort und nicht auf der kalten Karte
-  const map = state.variantOf?.(src.map) ?? src.map;
+  let map = state.variantOf?.(src.map) ?? src.map;
+  // Codex OD S4: Am Handrad umgeschaltet, die Karte ist noch die alte Fassung (die Temperaturanzeige gleicht sie an). Der Zwilling
+  // hat dieselben Kacheln und Objekte, also bleibt das Ziel hier im Raum statt am Ausgang.
+  const basis = (m) => (m?.endsWith('__warm') ? m.slice(0, -6) : m);
+  if (state.map && state.map !== map && basis(state.map) === basis(map)) map = state.map;
+  // Codex OD NS6: Personen wechseln mit Tageszeit und Akt den Ort. Steht die Figur am festen Ziel gerade nicht,
+  // aber woanders, führt der Wegweiser dorthin (Hanna nachts in der Küche, Felix nach Akt I in der Halle).
+  if (src.id && c.npcs[src.id]) {
+    const da = (m) => (c.maps[m]?.npcs ?? []).some((n) => n.id === src.id && state.meets(n.visible_if));
+    if (!da(map)) {
+      const sonst = Object.keys(c.maps).find((m) => (state.variantOf?.(m) ?? m) === m && da(m));
+      if (sonst) map = sonst;
+    }
+  }
   const district = districtOf(c, map, state);
   const locked = district && district !== state.map ? lockedDistrict(state, district) : null;
   return {
     ...base, map, id: src.id, name: src.label ?? src.name,
     mapName: c.maps[map]?.name ?? map, district, ...(locked ? { locked } : {}),
   };
+}
+
+/** Festes Ziel eines Schritts: aus `ziele` das erste, dessen Objekt oder Figur gerade sichtbar ist, sonst `target`. */
+function zielWahl(state, step) {
+  for (const z of step.ziele ?? []) {
+    const m = state.content.maps[z.map];
+    const def = [...(m?.interactables ?? []), ...(m?.npcs ?? [])].find((x) => x.id === z.id);
+    if (def && state.meets(def.visible_if)) return z;
+  }
+  return step.target ?? null;
 }
 
 /** Festes Ziel ({ map, id, label? }) um den sichtbaren Namen ergänzen. */
@@ -383,7 +453,7 @@ export function questTarget(state, questId) {
   // Gäste ihre Schatten zurück?“ statt „Stell den dreizehnten Gast im Spiegelkabinett“ (ebenso Fall 2, 4 und 5).
   const steps = q.steps ?? [];
   const vorbei = (s, i) => /^Optional/i.test(s.text ?? '') && steps.slice(i + 1).some((l) => state.meets(l.done));
-  const open = steps.filter((s, i) => !state.meets(s.done) && !(s.skip_if && state.meets(s.skip_if)) && !vorbei(s, i));
+  const open = steps.filter((s, i) => !state.meets(s.done) && !(s.skip_if && [s.skip_if].flat().some((b) => state.meets(b))) && !vorbei(s, i));
   // Ein optionaler Schritt, dessen Quellen gerade alle gesperrt sind (Rang, unsichtbar, Gesprächsbedingung), soll den
   // Wegweiser nicht festhalten: dann zeigt er auf den nächsten Schritt (z. B. „Berichte Marlowe“). Spielerbot 06.12.:
   // Fall 2 zeigte nach dem Kampf in der Krypta auf den verschlossenen Aktenschrank (Ansehen 35) statt auf Marlowe.
@@ -401,11 +471,13 @@ export function questTarget(state, questId) {
   // Festes Ziel, solange es noch etwas hergibt. Tester 14.12. (Bojenhafen): Nach dem Pegelpfahl stand „· hier“ fest,
   // obwohl die Rechnung noch die zweite Information (Lichter) oder das Verknüpfen brauchte. Ist das Ziel ausgeschöpft,
   // sucht der Wegweiser wie bei Schritten ohne festes Ziel; findet er nichts, bleibt das feste Ziel.
-  const fixed = step.target && !targetSpent(state, step.target) ? step.target : null;
-  if (fixed) return finish(namedTarget(c, fixed));
+  // Codex OE NS4: `ziele` = mehrere mögliche feste Ziele (je nach Ende eine andere Station); das erste sichtbare gewinnt
+  const ziel = zielWahl(state, step);
+  const fixed = ziel && !targetSpent(state, ziel) ? ziel : null;
   const idx = guideIndex(c);
+  if (fixed) return finish(flagGateVia(state, idx, step.done, fixed) ?? namedTarget(c, fixed));
   const n = needs(state, step.done);
-  const fallback = () => (step.target ? finish(namedTarget(c, step.target)) : null);
+  const fallback = () => (ziel ? finish(namedTarget(c, ziel)) : null);
   const allSrcs = [
     ...n.clues.flatMap((id) => idx.clue[id] ?? []),
     ...n.flags.flatMap((id) => idx.flag[id] ?? []),
@@ -476,6 +548,37 @@ export function questTarget(state, questId) {
 }
 
 /**
+ * Codex OD NS1 (16.12.): Ein festes Ziel (Fallstation), dessen Abschluss nur noch an einem Merker hängt, den eine andere
+ * Figur setzt (Verhör: „Die Belege vorlegen“ bei Felix), führt zu dieser Figur, statt an der Station stehen zu bleiben.
+ * Nur wenn sonst nichts fehlt (Wissenslücken zeigt die Station selbst) und die Figur gerade erreichbar ist.
+ */
+function flagGateVia(state, idx, done, fixed) {
+  const c = state.content;
+  const flags = (done?.requires_flags ?? []).filter((f) => !state.flags.has(f));
+  const hier = flags.flatMap((f) => idx.flag[f] ?? []).filter((x) => x.map === fixed.map && x.id === fixed.id && x.dialogue && x.node);
+  // Mehrere Wege am selben Ziel (Enden zur Wahl) sind eine Entscheidung des Spielers; dann lenkt der Pfeil nicht auf eine Vorbedingung
+  if (new Set(hier.map((x) => x.node)).size > 1) return null;
+  for (const src of hier) {
+    const gate = dialogueGate(state, src.dialogue, src.node);
+    if (!gate.length) return null;
+    // Bedingungen außer fehlenden Merkern schon erfüllt?
+    const fehlend = [];
+    for (const cond of gate) {
+      const rest = { ...cond, requires_flags: undefined, next: undefined, node: undefined, text: undefined };
+      if (!state.meets(rest)) return null;
+      fehlend.push(...(cond.requires_flags ?? []).filter((f) => !state.flags.has(f)));
+    }
+    for (const f of fehlend) {
+      const via = (idx.flag[f] ?? []).filter((x) => !(x.map === fixed.map && x.id === fixed.id) && state.meets(x.def?.visible_if)
+        && !sourceClosed(state, x) && (!x.dialogue || !x.node || dialogueGate(state, x.dialogue, x.node).length === 0));
+      const ziel = via.find((x) => x.kind === 'npc') ?? via[0];
+      if (ziel) return { map: ziel.map, id: ziel.id, name: ziel.name };
+    }
+  }
+  return null;
+}
+
+/**
  * Hat ein festes Ziel ({ map, id }) schon alles hergegeben? Nur Gegenstände in der Welt (keine Figuren, Gespräche,
  * Türen, Reisepunkte): ausgeschöpft, wenn sie Spuren/Flags geben und der Spieler alle davon schon hat.
  */
@@ -513,7 +616,8 @@ export function advice(state, speaker = null) {
   const goTo = (t) => {
     // Spielerbot NB 14.12.: feste Ziele trugen kein `hidden`, Marlowe verschwieg dann die Geistsicht (Ballsaal-Kronleuchter)
     const hiddenDef = !!t.id && (c.maps[t.map]?.interactables ?? []).some((d) => d.id === t.id && d.hidden);
-    const e = t.exact ?? { name: t.name, npc: !!c.npcs[t.id], hidden: !!t.hidden || hiddenDef };
+    // Codex OD NL3: bei Personen den Namen der Person, nicht das Ortslabel des Ziels („sprich mit Gepäckhalle“)
+    const e = t.exact ?? { name: c.npcs[t.id]?.name ?? t.name, npc: !!c.npcs[t.id], hidden: !!t.hidden || hiddenDef };
     const where = t.map === state.map ? null : `zum Ort „${t.mapName}“${t.district && t.map !== t.district ? ` (${c.maps[t.district]?.name ?? t.district})` : ''}`;
     const lock = t.locked ? ` ${t.locked.name} ist noch gesperrt: ${t.locked.how}` : '';
     const go = where ? `Geh ${where} und ` : '';

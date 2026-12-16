@@ -910,7 +910,33 @@
     }
    },
    {
-    "text": "Reserveblatt lesen, Befunde verbinden und Frosts Quittung holen.",
+    "text": "„Vier Bedarfe“ in den Stillenhäusern lesen.",
+    "done": {
+     "requires_flags": [
+      "bhn_wintervorrat_gelesen1"
+     ]
+    },
+    "target": {
+     "map": "bh_stillenhaeuser",
+     "id": "bhn_wintervorrat_fund1",
+     "label": "Vier Bedarfe"
+    }
+   },
+   {
+    "text": "„Reserve ohne Aussaat“ im Kesselgrund lesen.",
+    "done": {
+     "requires_flags": [
+      "bhn_wintervorrat_gelesen2"
+     ]
+    },
+    "target": {
+     "map": "bh_kesselgrund",
+     "id": "bhn_wintervorrat_fund2",
+     "label": "Reserve ohne Aussaat"
+    }
+   },
+   {
+    "text": "Befunde verbinden und Frosts Quittung holen.",
     "done": {
      "requires_flags": [
       "bhn_reserve_geprueft"

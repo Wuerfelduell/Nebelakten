@@ -129,9 +129,9 @@ const BOSSE = [
   ['wrackmutter', PEGELBLATT, ['Wrackfeld: Rumpf atmet nicht mehr', 'Wreck field: hull breathes no more'],
     ['Pegel bei Ebbe: niedrig. Im Wrackfeld atmet der große Rumpf nicht mehr. Die Gestalt aus Netzen, Tauen und den Namen alter Planken hat ihre Seite losgelassen. Der Kielraum ist wieder zugänglich. Wer dort einen Namen auf einer Planke wiedererkennt, melde ihn nicht beim Pegelrat, sondern bei Dessa Orren.',
       'Level at low tide: low. In the wreck field, the great hull breathes no more. The figure made of nets, ropes and the names on old planks has let go of its page. The Keel Room is accessible again. Anyone who recognises a name on a plank there should report it not to the Tide Council but to Dessa Orren.']],
-  ['leuchtfeuerwaechter', PEGELBLATT, ['Glocke nach vierzig Jahren geläutet', 'Bell rung after forty years'],
-    ['Pegel unverändert. Auf der Leuchtbank hat zum ersten Mal seit vierzig Jahren jemand die Glocke geläutet. Der Wächter aus Messing und Glas, der sie hütete, steht still. Das Pegelblatt hat lange keinen Satz gedruckt, der mit „zum ersten Mal“ beginnt. Wir drucken ihn jetzt.',
-      'Level unchanged. On the Lightbank, someone has rung the bell for the first time in forty years. The guardian of brass and glass who kept it stands still. The Tide Sheet has not printed a sentence beginning with "for the first time" in a long while. We print it now.']],
+  ['leuchtfeuerwaechter', PEGELBLATT, ['Glockenseil nach vierzig Jahren bewegt', 'Bell rope moved after forty years'],
+    ['Pegel unverändert. Auf der Leuchtbank hat zum ersten Mal seit vierzig Jahren jemand am Glockenseil gezogen, nur am Prüfseil, sagt der Pater. Der eigentliche Schlag komme nach dem letzten Namen. Der Wächter aus Messing und Glas, der sie hütete, steht still. Das Pegelblatt hat lange keinen Satz gedruckt, der mit „zum ersten Mal“ beginnt. Wir drucken ihn jetzt.',
+      'Level unchanged. On the Lightbank, someone has pulled the bell rope for the first time in forty years, only the test rope, says the priest. The real stroke will come after the last name. The guardian of brass and glass who kept it stands still. The Tide Sheet has not printed a sentence beginning with "for the first time" in a long while. We print it now.']],
 ];
 /**
  * Fehler 10 (Seb 07.12.): „Leuchtturm dunkel“ stimmt nur bei den Enden rein und moor; Lichtmeister und Meer bekommen eigene Meldungen.

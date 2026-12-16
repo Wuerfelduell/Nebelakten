@@ -1428,7 +1428,7 @@
         ]
       },
       "k6_rat_2_antwort3": {
-        "text": "„Das ist doch nur die Lampe.“ Der Zollherr dreht die Hand und kehrt zur geglätteten Kurve zurück.",
+        "text": "„Das ist doch nur die Lampe.“ Die Zollherrin dreht die Hand und kehrt zur geglätteten Kurve zurück.",
         "choices": [
           {
             "text": "Eine weitere Frage.",
@@ -2232,6 +2232,10 @@
             "next": "k6_osric_vorlesen",
             "requires_flags": [
               "k6_akt4_done"
+            ],
+            "hide_if_flags": [
+              "won_pegelherrin_register",
+              "k6_pegelherrin_friedlich"
             ]
           },
           {
@@ -2591,7 +2595,10 @@
             ],
             "requires_relation": {
               "vmn_osric_dale": 3
-            }
+            },
+            "hide_if_flags": [
+              "won_pegelherrin_register"
+            ]
           },
           {
             "text": "Den zweiten Abschnitt beginnen.",

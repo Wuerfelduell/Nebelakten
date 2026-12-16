@@ -115,6 +115,7 @@ export const BUERGEN = {
     fehlt: '„Ich unterschreibe nur, was gebunden ist. Lose Blätter fliegen weg. Lass dir von Klammer eine Akte binden, dann weiß ich, dass du sorgfältig bist.“',
     unterschrift: 'Berta pustet den Staub vom Bürgschein und unterschreibt in der Handschrift einer Archivarin. „Ordentlich. Das mögen sie oben.“' },
 };
+const BUERGEN_GENUG = '„Fünf Namen hast du schon. Mehr braucht der Schaffner nicht, und für nichts nehme ich kein Geld.“ Sie schiebt dir den Schein zurück.';
 export const BUERGEN_FLAGS = Object.keys(BUERGEN).map((id) => `k6_buerge_${id}`);
 
 function buergenEinbauen(content) {
@@ -133,7 +134,13 @@ function buergenEinbauen(content) {
       k6_oben: { text: b.oben, choices: zurueck },
       k6_buerge: { text: b.unterschrift, sets_flags: [flag], ...(b.kosten ? { takes_money: b.kosten } : {}), choices: zurueck },
       k6_buerge_fehlt: { text: b.fehlt, choices: zurueck },
-      ...(b.fehlt_zu ? { k6_buerge_zu: { text: b.fehlt_zu, choices: zurueck } } : {}),
+      // Codex OE S1: Silas' Absage ist endgültig; der Merker schließt seinen Bürgenweg auch für den Wegweiser
+      ...(b.fehlt_zu ? { k6_buerge_zu: { text: b.fehlt_zu, sets_flags: [`${flag}_abgelehnt`], choices: zurueck } } : {}),
+      // Codex OE NS1: Wer Geld nimmt, nennt den Preis vorher und lässt dich bestätigen. Mit fünf Bürgen ist keine sechste mehr nötig.
+      ...(b.kosten ? {
+        k6_buerge_preis: { text: b.fehlt, choices: [{ text: `Bezahlen (${b.kosten.toLocaleString('de-DE')} Schilling).`, next: 'k6_buerge' }, { text: 'Lieber nicht.', next: startId }] },
+        k6_buerge_genug: { text: BUERGEN_GENUG, choices: zurueck },
+      } : {}),
     });
     // Arbeit/Ort/Aushang der Codex-Fassung raus; das Zeugnis nur noch, solange Noels Nebenaufträge laufen (Codex CN);
     // Silas' Nebenauftrag und der Abschied bleiben
@@ -144,7 +151,7 @@ function buergenEinbauen(content) {
       { text: 'Was tust du hier?', next: 'k6_arbeit' },
       { text: 'Was weißt du von oben?', next: 'k6_oben' },
       // Bürgen erst, wenn man den Bürgschein vom Schaffner hat; ob sie unterschreiben, hängt an dem, was sie gesehen haben
-      { text: 'Würdest du für mich bürgen?', next: [{ node: 'k6_buerge', ...b.bedingung }, ...(b.zu ? [{ node: 'k6_buerge_zu', ...b.zu }] : []), { node: 'k6_buerge_fehlt' }], requires_flags: ['auf_zug2_gesehen'], hide_if_flags: [flag] },
+      { text: 'Würdest du für mich bürgen?', next: [...(b.kosten ? [{ node: 'k6_buerge_genug', requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS } }, { node: 'k6_buerge_preis', ...b.bedingung }] : [{ node: 'k6_buerge', ...b.bedingung, ...(b.zu ? { hide_if_flags: [`${flag}_abgelehnt`] } : {}) }]), ...(b.zu ? [{ node: 'k6_buerge_zu', ...b.zu }] : []), { node: 'k6_buerge_fehlt' }], requires_flags: ['auf_zug2_gesehen'], hide_if_flags: [flag] },
       ...alt.filter((c) => !ende.includes(c)), ...ende];
   }
   // Sie bleiben nach Kapitel 4 in der Stadt (Bürgen für den zweiten Zug)
@@ -160,7 +167,7 @@ function buergenEinbauen(content) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Gegner
 
-const FALL_TEXT = 'Diesmal verbrennst du nicht. Du wirst nur zu leicht. Der weiße Stein lässt dich los, und du fällst, durch die Wolken, die du schon kennst, bis Calderwick dich wieder auffängt.\n\nVera trägt dich ein zweites Mal ins Fallbuch ein. Unter „Ursache“ schreibt sie diesmal: zu früh.';
+const FALL_TEXT = 'Diesmal verbrennst du nicht. Du wirst nur zu leicht. Der weiße Stein lässt dich los, und du fällst, durch die Wolken, die du schon kennst, bis Calderwick dich wieder auffängt.\n\nVera trägt dich erneut ins Fallbuch ein. Unter „Ursache“ schreibt sie: zu früh.';
 const FALL = { lose_to: STURZ_ZIEL, lose_money: 0, lose_text: FALL_TEXT, flee_text: 'Du ziehst dich zum Bahnsteig zurück. Hier oben folgt dir keiner. Sie haben Zeit.' };
 
 /** Gegner des zweiten Aufstiegs: echte Werte, sie fallen, du auch. Narbe wirkt über `himmel`. */
@@ -237,7 +244,7 @@ function schaffner2Kampf() {
       schlag('Lochzange', 62, [600, 900, 1200, 1500]), { name: 'Nachzahlung', action: 'guard', value: 10, text: 'Er bucht nach: +10 Abwehr.' }, schlag('Letzter Pfiff', 140, [2200], { nerves: 18 })] },
     on_win: {}, lose_money: 0, lose_to: { map: 'cw_kronenarchiv', spawn: 'default' },
     win_text: 'Der Schaffner locht den Bürgschein, einmal für jede Unterschrift. „Wer noch steht, fährt. Wer am Boden liegt, hat gute Bürgen und zu wenig Gewicht.“',
-    lose_text: 'Der Schaffner legt dir den Bürgschein auf die Brust, ordentlich gefaltet. „Gute Bürgen“, sagt er. „Zu wenig Gewicht. Komm als Heiliger wieder.“',
+    lose_text: 'Der Schaffner legt dir den Bürgschein auf die Brust, ordentlich gefaltet. „Gute Bürgen“, sagt er. „Zu wenig Gewicht. Komm schwerer wieder.“',
     flee_text: 'Du trittst vom Gleis zurück. Der Schaffner wartet. Er wartet seit Jahren.',
   };
 }
@@ -277,6 +284,8 @@ const ZUG2_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Ein Schaf
 // Starlings Frieren am Thron („Du hast die Leitung abgedreht“) wahr.
 export const LEITUNG_KALT = 'k5s_leitung_kalt';
 export const ZUG2_WARM_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Der Schaffner ohne Gesicht steht daneben und hat die Hand an einem Rohr, das neben dem Gleis in die Wolken steigt. Es ist warm wie ein Körper.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Aber nicht heute. Solange unten noch geliefert wird, hält oben keiner die Tür auf.“\n\nEr hält dir trotzdem einen leeren Bürgschein hin. „Fünf aus Calderwick müssen für dich unterschreiben. Und dieses Rohr muss kalt sein. Dann prüfe ich dein Gewicht.“';
+// Prüfung OD NL13: Fünf Bürgen, aber das Rohr ist noch warm. Der Schaffner sagt, woran es jetzt noch hängt.
+export const ZUG2_BUERGEN_WARM_TEXT = 'Der Schaffner ohne Gesicht liest deinen Bürgschein. Fünf Namen, fünf Handschriften. Er nickt, dann legt er die Hand wieder an das warme Rohr neben dem Gleis.\n\n„Die Bürgen sind gut. Aber dieses Rohr kommt aus Briarholt, und es ist noch warm. Solange dort unten geliefert wird, fährt hier keiner hinauf. Dreh die Leitung ab, dann prüfe ich dein Gewicht.“';
 const TUER_TEXT = 'Der Schaffner ohne Gesicht nimmt den Bürgschein entgegen. Fünf Namen, fünf Handschriften. Er nickt und tritt vor die Tür des Waggons.\n\n„Die Bürgen sind gut. Jetzt dein Gewicht.“';
 // Prüfbericht HR: je Briarholt-Ende eine Zeile vor dem gemeinsamen Aufstiegstext
 const HOCH_ABSCHIED = [
@@ -293,7 +302,10 @@ function zugAmArchiv(content) {
   const zug2 = archiv.interactables.find((i) => i.id === 'auf_cw_zug2');
   // Prüfung K4–K7 (16.12.): Das Gleis liegt schon in Kapitel 4 am Weg. Es startet Kapitel 6 nicht mehr, sonst übernahm K6 nach dem
   // K4-Ende den Wegweiser und schickte aus Briarholt zurück zu den Bürgen. K6 beginnt an der kalten Leitung (k5s_zug2), am Schein oder am Zug.
-  if (zug2) Object.assign(zug2, { text: ZUG2_TEXT, texte: [{ requires_flags: ['kapitel5_done'], hide_if_flags: [LEITUNG_KALT], text: ZUG2_WARM_TEXT }] });
+  if (zug2) Object.assign(zug2, { text: ZUG2_TEXT, texte: [
+    { requires_flags: ['kapitel4_done'], requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS }, hide_if_flags: [LEITUNG_KALT], text: ZUG2_BUERGEN_WARM_TEXT },
+    { requires_flags: ['kapitel5_done'], hide_if_flags: [LEITUNG_KALT], text: ZUG2_WARM_TEXT },
+  ] });
   const near = zug2?.tile ?? archiv.spawns?.oben ?? archiv.spawns?.default;
   const t1 = freieKachel(archiv, { near: [near[0] + 2, near[1]], seed: 'k6_tuer' });
   archiv.interactables.push({ id: 'k6_schaffner2_tuer', kind: 'read', tile: t1, prompt: 'Den Bürgschein vorzeigen', title: 'Der Schaffner ohne Gesicht', marker: true,
@@ -331,15 +343,17 @@ export function applyZweiterAufstieg(content) {
   for (const mid of ['bh_verteilanlage', 'bh_verteilanlage__warm']) {
     const it = content.maps[mid]?.interactables.find((i) => i.id === 'k5s_zug2');
     if (!it) continue;
-    it.text = it.text.replace('\n\n(Der zweite Aufstieg ist noch nicht gebaut.)', '\n\nÜber dem Kronenarchiv in Calderwick wartet ein Schaffner ohne Gesicht auf Leute, für die Gefallene bürgen.');
+    it.text = it.text.replace('\n\n(Der zweite Aufstieg ist noch nicht gebaut.)', '\n\nÜber dem Kronenarchiv in Calderwick wartet ein Schaffner ohne Gesicht auf Leute, für die Leute aus Calderwick bürgen.');
     it.effects = { ...(it.effects ?? {}), start_quests: [K6_QUEST] };
   }
 
   const heiligeOben = [...new Set((content.maps[HIMMEL2]?.roamers ?? []).map((r) => r.encounter).filter((e) => e?.startsWith('hs2_heiliger_')))];
   content.cases = [...(content.cases ?? []).filter((c) => c.id !== 'kapitel6_aufstieg2'), { id: 'kapitel6_aufstieg2', title: 'Kapitel 6: Der zweite Aufstieg' }];
+  // Codex OE NS11: Nach Starlings Tod (im Koop reicht ein Engel) zählen die Vorbereitungen nicht mehr, der Thron hat Vorrang.
+  const NACH_STARLING_ODER_SEQ2 = [{ requires_seq: 2 }, { requires_flags: [`won_${K6_STARLING}`] }];
   content.quests[K6_QUEST] = {
     title: 'Kapitel 6: Der zweite Aufstieg', kind: 'main', case: 'kapitel6_aufstieg2',
-    summary: 'Starling sitzt oben vor dem Thron und kommt nicht mehr herunter. Was ihn dort oben warm hält, kommt durch die Leitung aus Briarholt. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Gefallene bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
+    summary: 'Starling sitzt oben vor dem Thron und kommt nicht mehr herunter. Was ihn dort oben warm hält, kommt durch die Leitung aus Briarholt. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Leute aus Calderwick bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
     steps: [
       { text: 'Finde den zweiten Zug über dem Kronenarchiv', done: { requires_flags: ['auf_zug2_gesehen'] }, target: { map: 'cw_kronenarchiv', id: 'auf_cw_zug2', label: 'Kronenarchiv' } },
       { text: `Sammle ${K6_BUERGEN_NOETIG} Bürgschaften in Calderwick`, done: { requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS } } },
@@ -347,11 +361,11 @@ export function applyZweiterAufstieg(content) {
       { text: 'Besiege den Schaffner ohne Gesicht', done: { requires_alle_flag: SCHAFFNER2 }, target: { map: 'cw_kronenarchiv', id: 'k6_schaffner2_tuer', label: 'Kronenarchiv' } },
       { text: 'Fahr mit dem zweiten Zug hinauf', done: { requires_flags: ['k6_oben'] }, target: { map: 'cw_kronenarchiv', id: 'k6_zug_hoch', label: 'Kronenarchiv' } },
       // Seb 07.12. (Entscheidung 22): Der Weg zu Seq 2 als sichtbare Schritte statt Farmen
-      { text: 'Stell dich den Heiligen der Höfe: Jeder erste Sieg bringt dich dem Engel näher', done: { requires_n_flags: { n: heiligeOben.length, of: heiligeOben.map((id) => `won_${id}`) } }, skip_if: { requires_seq: 2 }, target: { map: HIMMEL2, id: heiligeOben[0] ?? null, label: 'Himmelsstadt' } },
+      { text: 'Stell dich den Heiligen der Höfe: Jeder erste Sieg bringt dich dem Engel näher', done: { requires_n_flags: { n: heiligeOben.length, of: heiligeOben.map((id) => `won_${id}`) } }, skip_if: NACH_STARLING_ODER_SEQ2, target: { map: HIMMEL2, id: heiligeOben[0] ?? null, label: 'Himmelsstadt' } },
       // Prüfung K4–K7 (16.12.): ohne festes Ziel (der Fahrplan verschwindet nach dem Lesen, der Wegweiser blieb darauf stehen);
       // der Wegweiser sucht den nächsten Nachhall-Ort. Mit Sequenz 2 ist der Schritt vorbei, sonst verdeckte er Starling.
-      { text: 'Heimkehr: Hol dir den Nachhall in Kettlegate, Wexmoor und Dunscar (Fahrplan am Gleisfuß)', heimkehr: true, skip_if: { requires_seq: 2 }, done: { requires_flags: ['hk_nachhall_alle'] } /* data/heimkehr.js setzt die echte Bedingung */ },
-      { text: 'Werde ein Engel: Sequenz 2', done: { requires_seq: 2 } },
+      { text: 'Heimkehr: Hol dir den Nachhall in Kettlegate, Wexmoor und Dunscar (Fahrplan am Gleisfuß)', heimkehr: true, skip_if: NACH_STARLING_ODER_SEQ2, done: { requires_flags: ['hk_nachhall_alle'] } /* data/heimkehr.js setzt die echte Bedingung */ },
+      { text: 'Werde ein Engel: Sequenz 2', done: { requires_seq: 2 }, skip_if: { requires_flags: [`won_${K6_STARLING}`] } },
       { text: 'Stelle Starling vor dem Thron', done: { requires_flags: [`won_${K6_STARLING}`] }, target: { map: HIMMEL2, id: K6_STARLING, label: 'Himmelsstadt' } },
       { text: 'Tritt vor den Thron des Alten', done: { requires_flags: [K6_ENDE_FLAG] }, target: { map: HIMMEL2, id: 'hs2_thron', label: 'Himmelsstadt' } },
     ],
@@ -361,7 +375,9 @@ export function applyZweiterAufstieg(content) {
     summary: 'Der Thron hat dich entlassen. Drei Reste von Erzengeln gibt es, einen trägst du. Wo die anderen liegen, sagt er nicht. Vera führt in Calderwick das Fallbuch der Gefallenen, und Starling ist dort inzwischen aufgeschlagen.',
     steps: [
       { text: 'Frag Vera in der Gepäckhalle, ob Starling unten angekommen ist', done: { requires_n_flags: { n: 1, of: [K7_VERA, 'k6_arrived'] } }, target: { map: 'cw_gepaeckhalle', id: 'cw_darnell', label: 'Gepäckhalle' } },
-      { text: 'Nimm die Linie nach Briarholt und dort in Frosts Bügelraum die Küstenbahn nach Varrowmouth', done: { requires_flags: ['k6_arrived'] }, target: { map: 'bh_buegelraum', id: 'bh_bellweather', label: 'Frosts Bügelraum' } },
+      { text: 'Nimm die Linie nach Briarholt und dort in Frosts Bügelraum die Küstenbahn nach Varrowmouth', done: { requires_flags: ['k6_arrived'] }, target: { map: 'bh_buegelraum', id: 'bh_bellweather', label: 'Frosts Bügelraum' },
+        // Codex OE NS4: Der Pfeil endete bei Frost; die Abfahrt ist je nach Briarholt-Ende eine andere Station
+        ziele: ['wahl', 'winter', 'verwahrt', 'schmerzlos'].map((e) => ({ map: 'bh_buegelraum', id: `k6_anreise_${e}_station`, label: 'Küstenbahn' })) },
     ],
   };
   const gossip = content.gossip?.calderwick;

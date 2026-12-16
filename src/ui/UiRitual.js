@@ -1,6 +1,6 @@
 // Teil der HTML-Oberfläche (Klasse Ui, src/ui/Ui.js): Rituale, Aufstieg (Seq 3–1), Proben, Tränke, Brauen und Sude.
 // Die Methoden werden per mixin() auf Ui.prototype übertragen; „this“ ist immer die Ui.
-import { HOCH_SEQ1_VERSIEGELT, SEQ1_VERZICHT_TEXT } from '../data/seqHoch.js';
+import { HOCH_SEQ1_VERSIEGELT, SEQ1_VERZICHT_TEXT, HOCH_FAIL_PCT, HOCH_FAIL_UNRUHE } from '../data/seqHoch.js';
 import { uiSound, worldSound, sudZutatVariant, sudSounds } from '../core/sounds.js';
 import { buffLabel } from '../core/Talents.js';
 import { PROBE_FAIL } from '../core/Proben.js';
@@ -35,9 +35,16 @@ export class UiRitual {
       ${this.seq5Html(r)}
       ${this.seq4Html(r)}
       ${this.hochHtml(r)}
-      ${probe ? `<p><button class="small primary" data-probe="1">${esc(probe.name)} antreten</button> <span class="muted">Eine zufällige Prüfung, überall ablegbar. Misslingt sie, kostet das ${PROBE_FAIL.nerves} Nerven und bringt ${PROBE_FAIL.unruhe} Unruhe; dann kannst du es gleich noch einmal versuchen.</span></p>` : ''}
+      ${probe && !probe.hoch ? `<p><button class="small primary" data-probe="1">${esc(probe.name)} antreten</button> <span class="muted">Eine zufällige Prüfung, überall ablegbar. Misslingt sie, kostet das ${PROBE_FAIL.nerves} Nerven und bringt ${PROBE_FAIL.unruhe} Unruhe; dann kannst du es gleich noch einmal versuchen.</span></p>` : ''}
+      ${probe?.hoch ? `<p><button class="small primary" data-probe="1">${esc(probe.name)} antreten</button></p>` : ''}
       ${steps.some((x) => x.fraud && !x.done) ? '<p class="muted">Auf jedem geheimen Treffen ist ein Los überteuert: Bei jedem Los siehst du den Schätzwert neben dem Ausruf. Ruft ein Anbieter weit über Wert aus, „Betrug anprangern“.</p>' : ''}
       <button class="small ${ready ? 'primary' : ''}" data-ritual="1" ${ready ? '' : 'disabled'}>${ready && r.ordeal && !s.ordealDone(s.pathway.id, seq) ? 'Schwellenwächter rufen' : 'Ritual vollziehen'}</button> <span class="muted">Kostet 20 Nerven und bringt 20 Unruhe.${r.ordeal ? ' Ein schweres Ritual: Wenn alles andere steht, tritt der Schwellenwächter deines Pfades an.' : ''}</span></div>`;
+  }
+
+  /** Codex OE NS3: eine Kostenzeile aus den Werten, die hochFail wirklich anwendet (Unruhe-Anstieg ab Seq 5 halbiert). */
+  hochKostenText() {
+    const u = Math.round(HOCH_FAIL_UNRUHE * (this.state.unruheGainMult?.() ?? 1) * 10) / 10;
+    return `Gescheitert: −${HOCH_FAIL_PCT} % Verdauung, +${u} Unruhe.`;
   }
 
   /** Seq 3 bis 1 im Ritualblock: Spuren zum Ort, Start, Opfer, Weltwandel, Grenzwächter (core/SeqHoch.js). */
@@ -46,7 +53,7 @@ export class UiRitual {
     const h = r?.hoch;
     if (!h) return '';
     const g = h.seq === 3 ? s.gildeStand(h.pid) : null;
-    const spurHtml = g ? `<p class="muted"><strong>${esc(g.gilde)}:</strong> ${g.mitglied ? 'Du bist Mitglied.' : g.bekannt ? `Noch nicht beigetreten. Sitz: ${esc(g.ort)} (Stadtkarte).` : 'Ab Dunscar meldet sich die Gilde deines Pfades bei dir.'} ${g.kern ? `Kernzutat 3 erhalten (${g.kern === 'chef' ? 'du bist jetzt Oberhaupt' : 'Oberhaupt getötet'}).` : `Die Kernzutat 3 gibt es sicher nur hier: ${esc(g.chefAkk ?? g.chef)} besiegen, dann töten oder selbst Oberhaupt werden.`} Die Formel 3 ist selten: Zirkel-Lose und sehr seltene Monster-Beute.</p>` : '';
+    const spurHtml = g ? `<p class="muted"><strong>${esc(g.gilde)}:</strong> ${g.mitglied ? 'Du bist Mitglied.' : g.bekannt ? `Noch nicht beigetreten. Sitz: ${esc(g.ort)} (Stadtkarte).` : 'In Calderwick meldet sich die Gilde deines Pfades bei dir, sobald du ihr Viertel betrittst.'} ${g.kern ? `Kernzutat 3 erhalten (${g.kern === 'chef' ? 'du bist jetzt Oberhaupt' : 'Oberhaupt getötet'}).` : `Die Kernzutat 3 gibt es sicher nur hier: ${esc(g.chefAkk ?? g.chef)} besiegen, dann töten oder selbst Oberhaupt werden.`} Die Formel 3 verkauft der Gildenkrämer in deinem Pfadviertel (30.000 Schilling), sonst Zirkel-Lose und sehr seltene Monster-Beute.</p>` : '';
     if (h.seq === 1 && s.seq1Verschlossen()) return `${spurHtml}<p class="muted"><strong>Für immer verschlossen.</strong> ${esc(SEQ1_VERZICHT_TEXT)}</p>`;
     if (s.hochPassed(h.pid, h.seq)) return spurHtml;
     const st = s.hochState();
@@ -64,7 +71,7 @@ export class UiRitual {
     if (step?.type === 'waechter') acts.push(btn('waechter', `Den ${s.hochWaechter()?.titel ?? 'Grenzwächter'} rufen`));
     if (st.active) acts.push('<button class="small" data-hoch="abbrechen">Prüfung abbrechen</button>');
     const welt = h.welt ? `<p class="muted"><strong>Weltwandel „${esc(h.welt.titel)}“:</strong> ${esc(h.welt.text)} Er bleibt für immer und macht alle Gegner der Welt stärker.</p>` : '';
-    return `<div class="seq5 seq4">${spurHtml}${welt}${more}<p>${acts.join(' ')} <span class="muted">Solo: Spieler 2 kann nicht helfen. Kämpfe zählen nur in Folge, verlieren oder fliehen heißt scheitern. Gescheitert: −17 % Verdauung, +10 Unruhe.</span></p></div>`;
+    return `<div class="seq5 seq4">${spurHtml}${welt}${more}<p>${acts.join(' ')} <span class="muted">Solo: Spieler 2 kann nicht helfen. Kämpfe zählen nur in Folge, verlieren oder fliehen heißt scheitern. ${this.hochKostenText()}</span></p></div>`;
   }
 
   /** Seq-4-Prüfung im Ritualblock: Regel, Knöpfe, Essenzen, Zersetzen (core/Seq4.js). */

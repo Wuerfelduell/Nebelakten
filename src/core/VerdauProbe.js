@@ -35,6 +35,12 @@ export const verdauProbeMethods = {
     return null;
   },
 
+  /** Prüfung OD L12: Restzeit auch beim Trostpreis nennen (die Sperre läuft bis zum nächsten Spieltag, nicht bis „morgen“). */
+  verdauWiederText() {
+    const min = this.verdauRestMinuten();
+    return min === 1 ? 'Wieder versuchen kannst du es in etwa einer Minute.' : `Wieder versuchen kannst du es in etwa ${min} Minuten.`;
+  },
+
   /** Echte Minuten bis zum nächsten Spieltag (Abklingzeit des Prüfsteins), mindestens 1. */
   verdauRestMinuten() {
     return Math.max(1, Math.ceil((TAKT_SECONDS - ((this.playTime ?? 0) % TAKT_SECONDS)) / 60));
@@ -96,7 +102,7 @@ export const verdauProbeMethods = {
     const trost = 1 + Math.floor(rng() * 5);
     this.addDigestion(trost, 'verdau_trost');
     this.sfx?.('probe_fehlversuch');
-    return `${def?.name ?? 'Prüfstein'}: misslungen. ${fail} Trostpreis: +${trost} % Verdauung. Morgen darfst du es wieder versuchen.`;
+    return `${def?.name ?? 'Prüfstein'}: misslungen. ${fail} Trostpreis: +${trost} % Verdauung. ${this.verdauWiederText()}`;
   },
 };
 

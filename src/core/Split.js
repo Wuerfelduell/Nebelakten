@@ -64,8 +64,12 @@ export const splitMethods = {
    * Seb 2026-11-26: Nie getrennt in zwei Städten. Reist einer im Splitscreen in eine andere Stadt (Pendelzug, Lastenzug),
    * fahren beide: Spieler 1 bekommt das Ziel, Spieler 2 kommt mit, das Bild wird eins. Der Aufrufer (WorldScene.travelTo) meldet 'split'.
    */
+  splitWechseltStadt(mapId) {
+    return !!this.splitOn && !(cityOf(this, mapId) === cityOf(this, this.map) && cityOf(this, mapId) === cityOf(this, this.p2?.map ?? this.map));
+  },
+
   splitStadtwechsel(mapId, spawn) {
-    if (!this.splitOn || cityOf(this, mapId) === cityOf(this, this.map) && cityOf(this, mapId) === cityOf(this, this.p2?.map ?? this.map)) return false;
+    if (!this.splitWechseltStadt(mapId)) return false;
     Object.assign(this, { map: mapId, spawn: spawn ?? 'default', position: null });
     this.splitOn = false;
     for (const k of SPLIT_KEYS) delete this.p2?.[k];

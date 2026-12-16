@@ -19,7 +19,7 @@ test('Calderwick: Figuren haben neue Rollen, keine Akte-Zweige mehr, alle Sprün
     assert.ok(!d.nodes.hub.choices.some((c) => /^(thema_|bitte)/.test(c.next ?? '')), `${id}: alte Zweige`);
     // Nebenakte (Seb 2026-11-27): ihre Zweige bleiben, sind aber nach dem Sturz noch zu
     assert.ok(!d.nodes.hub.choices.some((c) => /^cwa_/.test(c.next ?? '') && gestuerzt().meets(c)), `${id}: Akte-Zweig schon offen`);
-    for (const [k, n] of Object.entries(d.nodes)) for (const c of n.choices ?? []) if (c.next) assert.ok(d.nodes[c.next], `${id}.${k} → ${c.next}`);
+    for (const [k, n] of Object.entries(d.nodes)) for (const c of n.choices ?? []) for (const z of [c.next ?? []].flat()) assert.ok(d.nodes[z?.node ?? z], `${id}.${k} → ${z?.node ?? z}`); // next darf eine Variantenliste sein
   }
   const frei = gestuerzt(); frei.flags.add('k4s_ida');
   assert.equal(content.dialogues.k4s_ida.nodes.start.choices.filter((c) => frei.meets(c)).length, 3);

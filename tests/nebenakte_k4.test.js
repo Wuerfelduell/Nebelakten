@@ -63,6 +63,9 @@ function starten({ wetherbyZuerst = false } = {}) {
   assert.ok(!choice(s, 'cw_noel_bellcross', 'Wo ist Ida?'), 'nicht vor Noels Dank');
   for (const f of ['k4s_noel_dank', 'k4s_malliver']) s.flags.add(f);
   if (wetherbyZuerst) s.flags.add(`won_${K4S_WETHERBY}`);
+  // Codex OD S7: im selben Besuch steht Ida noch neben ihm; erst nach dem Verlassen der Küche (Kartenwechsel) fragt er
+  assert.ok(!choice(s, 'cw_noel_bellcross', 'Wo ist Ida?'), 'nicht im selben Besuch');
+  for (const r of content.kartenwechsel ?? []) if (s.meets(r.wenn)) for (const f of r.sets_flags) s.flags.add(f);
   assert.ok(choice(s, 'cw_noel_bellcross', 'Wo ist Ida?'));
   const k = addon(s, dlg('cw_noel_bellcross'), 'cwa_neben_start');
   assert.equal(k, 'cwa_neben_start');
@@ -137,7 +140,7 @@ test('Nebenakte: alle vier Enden vollständig spielbar, mit Folgen, ohne Kapitel
     assert.equal(s.quests.cwa_akt5, 'done');
     assert.ok(s.money - geld >= 18000, `${ende}: Belohnungen auf Calderwick-Niveau (${s.money - geld})`);
     assert.ok(s.epilogue(`cwa_${ende}`).length >= 3);
-    for (const npc of ['cw_noel_bellcross', 'cw_crayford', 'cw_wetherby']) assert.ok(node(npc, 'hub').choices.some((c) => c.next === `cwa_nachher_${ende}` && s.meets(c)), `${npc} nach ${ende}`);
+    for (const npc of ['cw_noel_bellcross', 'cw_crayford', 'cw_wetherby']) assert.ok(node(npc, 'hub').choices.some((c) => [c.next].flat().some((z) => (z?.node ?? z) === `cwa_nachher_${ende}`) && s.meets(c)), `${npc} nach ${ende}`); // Wetherby: Variante je nach Bürgschaft (Codex OD NS9)
     assert.ok(content.dialogues.k4s_ida.nodes.start.choices.some((c) => c.next === `cwa_nachher_${ende}` && s.meets(c)));
     assert.ok(Object.values(content.gossip.calderwick).flat().some((g) => g.requires_flags?.includes(`cwa_end_${ende}`)));
     runs++;

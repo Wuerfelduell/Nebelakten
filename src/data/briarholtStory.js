@@ -121,7 +121,9 @@ export function applyBriarholtStory(content) {
 
   // Anreise: Platzhalter-Beschriftungen der Codex-Stationen
   for (const m of Object.values(content.maps)) for (const it of m.interactables ?? []) {
-    if (it.id === 'bha_ankunft_station') Object.assign(it, { prompt: 'Der Heizer am Dampfrohr', marker: true });
+    // Codex OD NL11: Frost steht sichtbar am Rohr (vorher nur ein Glanzpunkt)
+    if (it.id === 'bha_ankunft_station') Object.assign(it, { prompt: 'Der Heizer am Dampfrohr', marker: true, sprite: 'npc:bh_bellweather' });
+    if (it.id === 'bho_postkartenschreiber_station') it.marker = true;
     if (it.id === 'bha_reise_station') it.prompt = 'Die Kutsche nach Briarholt';
   }
 
@@ -191,6 +193,22 @@ export function applyBriarholtStory(content) {
     { text: 'Aus Calderwick kommen sie in Kisten und gehen in Kapseln. Dazwischen nennt man es Kur.', requires_flags: ['k5_arrived'] },
     { text: 'Hinter der Verteilanlage geht ein Rohr nach oben. Im Winter wärmen sich die Kutscher daran. Keiner fragt, warum es warm ist.', requires_flags: ['k5_arrived'] }];
   bossAbschnitte(content);
+  // Codex OD NS12: Ist der Fall geschlossen, bietet die Verhörperson das Verhör nicht mehr an (Felix sagte sonst nach
+  // Orlas Abreise noch „Orla ist noch hier.“)
+  for (const d of Object.values(content.dialogues)) for (const n of Object.values(d?.nodes ?? {})) for (const c of n.choices ?? []) {
+    const m = typeof c.next === 'string' && c.next.match(/^bha_verhoer_(\d\d)$/);
+    if (m) c.hide_if_flags = [...new Set([...(c.hide_if_flags ?? []), `bha_${m[1]}_geschlossen`])];
+  }
+  // Codex OD NS2: Die zwölf Befragungen in den Stillenhäusern lagen auf leeren Bodenfeldern. Jetzt glänzt jeder Platz
+  // und trägt den Namen, bis die Person gefragt ist.
+  for (const mid of ['bh_stillenhaeuser', 'bh_stillenhaeuser__warm']) {
+    for (const it of content.maps[mid]?.interactables ?? []) {
+      const m = it.id?.match(/^bha_patient_([a-z]+)_station$/);
+      if (!m || it.sprite) continue;
+      it.marker = true;
+      it.label ??= it.prompt?.replace(/^Mit (.+) sprechen$/, '$1');
+    }
+  }
   return content;
 }
 
@@ -228,5 +246,16 @@ function bossAbschnitte(content) {
     ziele.push({ node: `${b.akte}_warm`, requires_flags: [`${b.boss}_phase1_done`] }, { node: `${b.akte}_kampf` });
     kampf.next = ziele;
     kampf.hide_if_flags = [...new Set([...(kampf.hide_if_flags ?? []), geloest, `${b.akte}_geloest`])];
+    // Codex OD (OA S6 Rest): Akte, Ort und Ablauf-Tafel teilen einen Abschluss. Nach dem Sieg kein Frieden mehr,
+    // der friedliche Weg löst auch den Ort, und das Anerkennen an der Tafel schließt die Akte.
+    const frieden = start.choices.find((c) => c.next === `${b.akte}_frieden`);
+    if (frieden) frieden.hide_if_flags = [...new Set([...(frieden.hide_if_flags ?? []), geloest, `${b.akte}_geloest`])];
+    const frNode = d.nodes[`${b.akte}_frieden`];
+    if (frNode) frNode.sets_flags = [...new Set([...(frNode.sets_flags ?? []), geloest])];
+    const sieg = start.choices.find((c) => c.next === `${b.akte}_sieg`);
+    if (sieg) sieg.hide_if_flags = [...new Set([...(sieg.hide_if_flags ?? []), `${b.akte}_geloest`])];
+    const tafel = b.akte.replace(/^bha_/, 'bho_');
+    const fertig = content.dialogues[`${tafel}_ablauf`]?.nodes?.[`${tafel}_ablauf_fertig`];
+    if (fertig) fertig.sets_flags = [...new Set([...(fertig.sets_flags ?? []), `${b.akte}_geloest`])];
   }
 }

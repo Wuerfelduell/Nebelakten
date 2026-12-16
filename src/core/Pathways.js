@@ -781,6 +781,14 @@ export const pathwayMethods = {
     if (this.unruhe >= UNRUHE_MAX && before < UNRUHE_MAX) this.loseControl('Die Stimmen werden zu laut.');
   },
 
+  /** Prüfung OD NL14: Wer kann hier noch reinigen? Ohne Heimkehr kommt niemand mehr zu Varga oder Nell nach Kettlegate. */
+  reinigenHinweis() {
+    const f = this.flags;
+    if (f?.has('k4_arrived') && !this.heimkehr?.()) return 'Reinigen kann Hanne Saum, die Flickerin bei den Treffen in Dunscar. Der Pendelzug aus Calderwick fährt dorthin. Oder Läutersalz, falls du noch welches hast.';
+    if (f?.has('k3_arrived') && !f?.has('k4_arrived')) return 'Reinigen kann Hanne Saum, die Flickerin bei den Treffen in Dunscar. Oder Läutersalz, falls du noch welches hast.';
+    return 'Reinigen kann Dr. Varga im Revier, oder Läutersalz von Nell Rauhfuß.';
+  },
+
   /** Kontrollverlust: Ohnmacht, Verlust von Leben, Schilling und Verdauung, und alles am Leib wird korrumpiert (Corruption.js). Nie Game Over. */
   loseControl(cause) {
     const lostMoney = Math.floor(this.money * 0.2);
@@ -797,7 +805,7 @@ export const pathwayMethods = {
     const hit = this.corruptEquipment();
     const names = hit.map((id) => this.item(id).name);
     const tentacles = hit.length
-      ? `\n\nDann reißt etwas in dir auf. Aus deinen Schultern, deinem Rücken, deinen Handgelenken wachsen nasse, dunkle Tentakel, tasten über dich hinweg und finden alles, was du am Leib trägst: ${names.join(', ')}. Sie saugen sich fest. Als sie sich zurückziehen, bleibt in jedem Stück ein schwarzer Faden, der pulsiert wie ein Herz.\n\n${names.length === 1 ? 'Dieses Stück ist' : 'Diese Stücke sind'} jetzt korrumpiert: ${names.length === 1 ? 'Es zehrt' : 'Sie zehren'} an Leben und Nerven, solange du ${names.length === 1 ? 'es' : 'sie'} trägst. Ablegen geht im Inventar, bei korrumpierten Artefakten ausnahmsweise auch. Reinigen kann Dr. Varga im Revier, oder Läutersalz von Nell Rauhfuß.`
+      ? `\n\nDann reißt etwas in dir auf. Aus deinen Schultern, deinem Rücken, deinen Handgelenken wachsen nasse, dunkle Tentakel, tasten über dich hinweg und finden alles, was du am Leib trägst: ${names.join(', ')}. Sie saugen sich fest. Als sie sich zurückziehen, bleibt in jedem Stück ein schwarzer Faden, der pulsiert wie ein Herz.\n\n${names.length === 1 ? 'Dieses Stück ist' : 'Diese Stücke sind'} jetzt korrumpiert: ${names.length === 1 ? 'Es zehrt' : 'Sie zehren'} an Leben und Nerven, solange du ${names.length === 1 ? 'es' : 'sie'} trägst. Ablegen geht im Inventar, bei korrumpierten Artefakten ausnahmsweise auch. ${this.reinigenHinweis()}`
       : '\n\nAus deinen Schultern wachsen nasse, dunkle Tentakel, tasten über dich hinweg und finden nichts, in das sie sich fressen könnten. Diesmal.';
     const text = `${cause}\n\nDie Welt kippt zur Seite. Du siehst Dinge, die nicht da sind, und hörst deinen Namen in fremden Stimmen.${tentacles}\n\nAls du wieder zu dir kommst, liegst du auf kaltem Pflaster, die Hände zerkratzt. Du hast ${lostMoney} Schilling verloren${this.pathway ? ' und ein Stück deines Fortschritts beim Verdauen' : ''}.${shame}`;
     this.emit('vision', false);

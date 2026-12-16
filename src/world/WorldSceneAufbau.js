@@ -490,7 +490,7 @@ export class WorldSceneAufbau {
     // Ein laufendes geheimes Treffen hat Vorrang (es dauert nur ein paar Minuten)
     const t = s.gatheringTarget?.() ?? aktuellesZiel(s);
     if (!t || !t.map) return null;
-    const id = t.map === s.map ? t.id : nextHop(s.content, s.map, t.map)?.via;
+    const id = t.map === s.map ? t.id : nextHop(s.content, s.map, t.map, { state: s.realState ?? s })?.via;
     if (!id) return null;
     const it = this.interactables.find((x) => x.def.id === id && x.active);
     if (!it) {
