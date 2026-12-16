@@ -768,8 +768,8 @@ export const pathwayMethods = {
   },
 
   // --- Unruhe ------------------------------------------------------------------------
-  /** Ab Sequenz 5 steigt die Unruhe nur noch halb so stark (je Spieler, alle Pfade). Dazu der Schwierigkeitsgrad (core/Schwierigkeit.js). */
-  unruheGainMult() { const q = this.pathway?.seq; return (q != null && q <= 5 ? UNRUHE_GAIN_HOCH : 1) * (this.gradWert?.('unruhe') ?? 1) * [...(this.activeBuffs?.() ?? []), ...(this.gearEffects?.() ?? []).flat(), ...(this.artifactEffects?.() ?? []).flat()].filter((b) => b.key === 'unruhe_gain').reduce((m, b) => m * b.value, 1); }, // unruhe_gain: Geisterlaterne (0 = eine Minute keine neue Unruhe)
+  /** Ab Sequenz 5 steigt die Unruhe nur noch halb so stark (je Spieler, alle Pfade). Dazu der Schwierigkeitsgrad (core/Schwierigkeit.js) und die Übermüdung (core/Wetter.js, Seb 16.12.). */
+  unruheGainMult() { const q = this.pathway?.seq; return (q != null && q <= 5 ? UNRUHE_GAIN_HOCH : 1) * (this.gradWert?.('unruhe') ?? 1) * (this.muedigkeit?.().gain ?? 1) * [...(this.activeBuffs?.() ?? []), ...(this.gearEffects?.() ?? []).flat(), ...(this.artifactEffects?.() ?? []).flat()].filter((b) => b.key === 'unruhe_gain').reduce((m, b) => m * b.value, 1); }, // unruhe_gain: Geisterlaterne (0 = eine Minute keine neue Unruhe)
 
   setUnruhe(v) {
     const before = this.unruhe;
@@ -822,7 +822,7 @@ export const pathwayMethods = {
       u += UNRUHE_VISION_PER_SEC * dt;
       this.act('vision', dt);
     } else if (!this.pathway?.form) {
-      u -= UNRUHE_DECAY_PER_SEC * this.passive('calm_decay') * dt; // in der Gestalt klingt nichts ab
+      u -= UNRUHE_DECAY_PER_SEC * this.passive('calm_decay') * (this.muedigkeit?.().decay ?? 1) * dt; // in der Gestalt klingt nichts ab; Übermüdung (core/Wetter.js) bremst das Abklingen
     }
     this.setUnruhe(u);
     if (this.pathway?.formUnruhe) this.pathway.formUnruhe = Math.min(this.pathway.formUnruhe, this.unruhe); // natürliches Abklingen nimmt auch die Gestalt-Unruhe mit

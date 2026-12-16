@@ -55,6 +55,7 @@ const K1K2 = {
     },
     fahrt_schlaf: {
       heal: 'full',
+      schlaf: true,
       text: 'Du lehnst den Kopf an die kalte Scheibe. Das Rattern der Räder wird zu einem Herzschlag, und zum ersten Mal seit Tagen träumst du nichts.\n\nAls du aufwachst, liegt eine Decke über dir, die vorher nicht da war. Die Torfstecherin tut, als hätte sie nichts gesehen.',
       choices: [{ text: 'Aus dem Fenster sehen.', next: 'einfahrt' }],
     },
@@ -132,6 +133,7 @@ const k3Anreise = (k) => ({
     },
     [`k3a_anreise_${k}_schlaf`]: {
       heal: 'full',
+      schlaf: true,
       text: 'Das Rattern der Räder wiegt dich in den Schlaf. Du träumst von einem Fels, der atmet, und wachst auf, weil der Zug in eine Kurve geht. Deine Wunden haben sich geschlossen, als hätte die Nacht sie zugenäht.',
       choices: [{ text: 'Weiter.', next: `k3a_anreise_${k}_ankunft` }],
     },

@@ -143,6 +143,7 @@ export class WorldSceneAktion {
         const nap = st.kind === 'nickerchen';
         this.playPlayerAction('rest');
         this.sfx(worldSound('rest'));
+        const muedeVorher = !nap && (this.state.pathway || this.state.p2?.pathway) ? this.state.muedigkeit?.().stufe ?? 0 : 0; // Übermüdung (core/Wetter.js)
         this.state.schlafMerken(st.kind);
         const healed = this.state.heal(Math.round(this.state.maxHp * (nap ? NAP_HEAL : 1)));
         this.state.setComposure(nap ? Math.max(this.state.composure, 60) : 100);
@@ -158,7 +159,7 @@ export class WorldSceneAktion {
         if (traum) this.state.emit('traum', { kind: traum.kind, partner: partner?.kind ?? null });
         for (const t of [traum, partner]) if (t?.text) galerieMerke('traeume', null, { titel: t.titel ?? (t.kind === 'albtraum' ? 'Albtraum' : ''), text: t.text, tafel: t.tafel }); // Galerie: Traumbild
         const text = [nap ? 'Du döst eine Weile, richtig schlafen kannst du erst nachts.' : def.text, dream, traum?.text].filter(Boolean).join('\n\n');
-        const footer = (healed > 0 ? `+${healed} Leben, Nerven beruhigt.` : 'Du bist ausgeruht.') + (calm ? ` Am Waschtisch: -${calm} Unruhe.` : '');
+        const footer = (healed > 0 ? `+${healed} Leben, Nerven beruhigt.` : 'Du bist ausgeruht.') + (calm ? ` Am Waschtisch: -${calm} Unruhe.` : '') + (muedeVorher >= 2 ? ' Die Übermüdung fällt von dir ab.' : '');
         const titel = traum && traum.kind !== 'ruhig' ? traum.titel ?? (traum.kind === 'albtraum' ? 'Albtraum' : 'Ein Traum') : traum?.titel ?? def.title;
         const schlaf = () => {
           this.ui.showMessage(titel, text, { footer, ...(traum ? { aside: traumTafelHtml(traum.tafel), extra: partner ? traumPartnerHtml(partner) : '' } : {}) });

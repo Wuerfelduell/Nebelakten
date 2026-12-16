@@ -1,0 +1,18 @@
+{
+  "Müde": "Tired",
+  "Übernächtigt": "Sleepless",
+  "Übermüdet": "Overtired",
+  "Am Ende": "Spent",
+  "Müde: Du hast letzte Nacht nicht geschlafen. Schlaf nachts in einem Bett, sonst wird die Unruhe bald schneller steigen.": "Tired: You didn't sleep last night. Sleep in a bed at night, or your unrest will soon rise faster.",
+  "Übernächtigt: {0} Nächte ohne Schlaf. Unruhe steigt um {1} % schneller, klingt nur zu {2} % ab. Schlaf nachts in einem Bett.": "Sleepless: {0} nights without sleep. Unrest rises {1} % faster and fades at only {2} %. Sleep in a bed at night.",
+  "Übermüdet: {0} Nächte ohne Schlaf. Unruhe steigt um {1} % schneller, klingt nur zu {2} % ab. Schlaf nachts in einem Bett.": "Overtired: {0} nights without sleep. Unrest rises {1} % faster and fades at only {2} %. Sleep in a bed at night.",
+  "Erschöpft: {0} Nächte ohne Schlaf. Unruhe steigt um {1} % schneller, klingt nur zu {2} % ab. Schlaf nachts in einem Bett.": "Exhausted: {0} nights without sleep. Unrest rises {1} % faster and fades at only {2} %. Sleep in a bed at night.",
+  "Am Ende: {0} Nächte ohne Schlaf. Unruhe steigt um {1} % schneller und klingt nicht mehr von selbst ab. Schlaf nachts in einem Bett.": "Spent: {0} nights without sleep. Unrest rises {1} % faster and no longer fades on its own. Sleep in a bed at night.",
+  "Du bist todmüde, aber am hellen Tag findest du keinen richtigen Schlaf.": "You're dead tired, but in broad daylight you can't get any real sleep.",
+  "Die Übermüdung fällt von dir ab.": "The exhaustion falls away from you.",
+  "Unruhe +{0} %": "Unrest +{0} %",
+  "Du bist todmüde, aber am hellen Tag findest du keinen richtigen Schlaf. Ein Nickerchen geht in {0} Min, richtig schlafen kannst du nachts (in {1} Min).": "You're dead tired, but in broad daylight you can't get any real sleep. You can nap in {0} min; you can sleep properly at night (in {1} min).",
+  "+{0} Leben, Nerven beruhigt. Die Übermüdung fällt von dir ab.": "+{0} health, nerves calmed. The exhaustion falls away from you.",
+  "Du bist ausgeruht. Die Übermüdung fällt von dir ab.": "You are rested. The exhaustion falls away from you.",
+  "+{0} Leben, Nerven beruhigt.": "+{0} health, nerves calmed."
+}

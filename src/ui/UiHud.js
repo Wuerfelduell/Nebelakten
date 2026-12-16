@@ -27,10 +27,13 @@ export class UiHud {
     const { h, m } = s.uhrzeit();
     const nn = s.nebelnacht();
     const w = WETTER[nn ? 'nebel' : s.wetter()];
-    const html = `<span class="zeit">${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</span> <span>${w.icon}</span> <div class="sub"><span>${SEASON_NAMES[s.season()] ?? ''}</span> · <span>Tag ${s.seasonDay()}</span></div>`;
+    const muede = (s.pathway || s.p2?.pathway) && s.muedigkeit ? s.muedigkeit() : { stufe: 0 }; // Übermüdung trifft nur Pfadgänger (Seb 16.12.): sichtbar unter der Uhr, Wirkung im Tooltip
+    const mz = muede.stufe ? `<div class="muede muede-${muede.stufe}">${muede.name}${muede.gain > 1 ? ` · Unruhe +${Math.round((muede.gain - 1) * 100)} %` : ''}</div>` : '';
+    const html = `<span class="zeit">${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</span> <span>${w.icon}</span> <div class="sub"><span>${SEASON_NAMES[s.season()] ?? ''}</span> · <span>Tag ${s.seasonDay()}</span></div>${mz}`;
     if (html !== this.uhrHtml) { this.uhrHtml = html; el.innerHTML = html; }
     el.classList.toggle('nacht', s.isNight());
     el.classList.toggle('nebelnacht', nn);
+    if (muede.stufe !== this.uhrMuede) { this.uhrMuede = muede.stufe; this.updateWetter(); } // Tooltip mit der Wirkung nachziehen
   }
 
   /** Tag/Nacht und Wetter (core/Wetter.js) unter dem Ortsnamen; Wirkung im Kampf als Tooltip. */
@@ -41,7 +44,8 @@ export class UiHud {
     if (!el || !s.wetterHud) return;
     const nn = s.nebelnacht();
     const w = WETTER[nn ? 'nebel' : s.wetter()];
-    el.title = `${nn ? 'Nebelnacht' : w.name}: ${nn ? NEBELNACHT.wirkung : w.wirkung}`;
+    const muede = (s.pathway || s.p2?.pathway) ? s.muedeText?.() ?? '' : '';
+    el.title = `${nn ? 'Nebelnacht' : w.name}: ${nn ? NEBELNACHT.wirkung : w.wirkung}${muede ? `\n${muede}` : ''}`;
   }
 
   onSceneReady(scene) {
