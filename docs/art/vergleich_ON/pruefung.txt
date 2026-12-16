@@ -1,0 +1,30 @@
+Prüfung ON gegen origin/main
+
+docs/art/on/tafel.png  [neu]  2184x2940, 48 Farben
+public/sprites/ui/bestiary/F_geruestklang.png  [überschrieben]  96x128, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_kalkstaubgeist.png  [überschrieben]  96x128, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_lohnlistenmotte.png  [überschrieben]  96x128, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_schichtgaenger.png  [überschrieben]  96x128, 25 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_schwellenhund.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_signalkraehe.png  [überschrieben]  96x128, 28 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_unterschicht.png  [überschrieben]  96x128, 24 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_kutschengeist.png  [überschrieben]  96x128, 22 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_nebelkraehe.png  [überschrieben]  96x128, 22 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_wegelagerer.png  [überschrieben]  96x128, 21 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_zollhund.png  [überschrieben]  96x128, 23 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_bleisammler.png  [überschrieben]  96x128, 25 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_blinder_zusteller.png  [überschrieben]  96x128, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_nullfundament.png  [überschrieben]  96x128, 21 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_durchschlag.png  [überschrieben]  96x128, 21 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_leerfracht.png  [überschrieben]  96x128, 19 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_letternlaeufer.png  [überschrieben]  96x128, 22 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_registerratte.png  [überschrieben]  96x128, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_rohrpostwespe.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_seilbahnwaechter.png  [überschrieben]  96x128, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_stempelhand.png  [überschrieben]  96x128, 22 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_tintenschatten.png  [überschrieben]  96x128, 17 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/F_vielrufer.png  [überschrieben]  96x128, 22 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_vorhauer.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
