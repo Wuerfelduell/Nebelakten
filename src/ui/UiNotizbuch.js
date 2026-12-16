@@ -8,7 +8,7 @@ import { uiSound, worldSound } from '../core/sounds.js';
 import { RARITY_NAMES, lootPreview, chanceWord } from '../core/Loot.js';
 import { BESTIARY, bestiaryUrl, ritualCardUrl } from '../world/assets.js';
 import { fallSichtbar, isSolved, knownPeople, journalQuestVisible } from '../core/journal.js';
-import { beastPlaces, beastSchwaechen, beastBase, BEAST_STUFEN, stadtVon } from '../core/Bestiar.js';
+import { beastPlaces, beastSchwaechen, beastBase, BEAST_STUFEN, stadtVon, beastGruppieren, beastBeuteVereint } from '../core/Bestiar.js';
 import { questTarget, leadTarget, personPlaces } from '../core/Guide.js';
 import { questUebersicht, questZusammenfassung, gruppeTitel, QUEST_FILTER } from '../core/QuestBuch.js';
 import { erfolgeSeite } from './ErfolgeUi.js';
@@ -265,14 +265,24 @@ export class UiNotizbuch {
     });
   }
 
-  /** Bekannte Gegner: schon begegnet (Kampf begonnen) oder besiegt, mit Bestiariumsseite, Beute oder Beschreibung. Elite und Phasen zählen zum Grundgegner. */
-  knownBeasts() {
+  /**
+   * Bekannte Gegner: schon begegnet (Kampf begonnen) oder besiegt, mit Bestiariumsseite, Beute oder Beschreibung. Elite und Phasen zählen zum Grundgegner.
+   * Seb 16.12.: eine Karte je Wesen. Fassungen desselben Wesens (Rivale je Stufe, hs/hs2, Rangprüfung 1–5, Wächter …) stehen als Gruppe
+   * zusammen; nur begegnete Fassungen zählen (keine Spoiler). [[repräsentant, …weitere], …]
+   */
+  knownBeastGruppen() {
     const { encounters, loot } = this.state.content;
     const hasLoot = (id) => (loot?.[id]?.drops ?? []).length || Object.keys(loot?.[id]?.items ?? {}).length || loot?.[id]?.money;
     const lore = this.state.content.bestiaryTexts ?? {};
     const known = (id) => this.state.testmodus || this.state.bestiarEintrag(id).seen; // Testmodus: alle Gegner
     const extra = Object.keys(encounters).filter((id) => beastBase(id) === id && !encounters[id].practice && !BESTIARY.includes(id) && (hasLoot(id) || lore[id] || hasLoot(`${id}_elite`)));
-    return [...BESTIARY, ...extra].filter((id) => encounters[id] && !encounters[id].practice && known(id));
+    const alle = [...BESTIARY, ...extra].filter((id) => encounters[id] && !encounters[id].practice);
+    return beastGruppieren(this.state.content, alle).map((g) => g.filter(known)).filter((g) => g.length);
+  }
+
+  /** Eine Id je bekannter Karte (der erste begegnete Vertreter des Wesens). */
+  knownBeasts() {
+    return this.knownBeastGruppen().map((g) => g[0]);
   }
 
   /** Codex DI: Postfach – links die Briefe (neueste oben), rechts der geöffnete mit Antworten und Beilage. */
@@ -461,21 +471,30 @@ export class UiNotizbuch {
   bestiaryHtml(ids) {
     const { encounters: encs, loot, items } = this.state.content;
     const teilName = { info: 'Beschreibung', beute: 'Beute', schwaechen: 'Schwächen' };
+    const gruppen = new Map(this.knownBeastGruppen().map((g) => [g[0], g]));
     const card = (id) => {
+      const ids = gruppen.get(id) ?? [id];
       const e = encs[id];
-      const st = this.state.bestiarStufe(id);
-      const eliteWon = this.state.flags.has(`won_${id}_elite`);
-      const lootTable = loot?.[id], eliteTable = eliteWon ? loot?.[`${id}_elite`] : null;
+      const st = this.state.bestiarGruppenStufe(ids);
+      const eliteIds = ids.filter((x) => this.state.flags.has(`won_${x}_elite`));
+      const eliteWon = eliteIds.length > 0;
+      // Beute aller begegneten Fassungen zusammen (nichts geht verloren), Elite nur, wenn besiegt
+      const lootTable = beastBeuteVereint(ids.map((x) => loot?.[x])), eliteTable = eliteWon ? beastBeuteVereint(eliteIds.map((x) => loot?.[`${x}_elite`])) : null;
+      const hps = [...new Set(ids.map((x) => encs[x].hp))].sort((a, b) => a - b);
+      const hp = hps.length > 1 ? `${hps[0]}–${hps.at(-1)} Leben` : `${hps[0]} Leben`;
+      const occult = ids.some((x) => encs[x].occult);
       // Suchbar ist nur, was schon erforscht ist: Name immer, Beute erst mit der Beute-Stufe
       const next = st.next ? `<p class="beast-next">${uiSprite('icons', 'schluessel', 1 / 16, 'lockico')}${esc(teilName[st.next.teil])}: ${Math.min(st.wins, st.next.wins)}/${st.next.wins} Siege</p>` : '';
       const wins = st.wins ? `${st.wins} ${st.wins === 1 ? 'Sieg' : 'Siege'}` : 'noch nicht besiegt';
-      return `<li data-beast="${esc(e.name.toLowerCase())}" class="${st.info ? '' : 'beast-unbekannt'}"><img src="${bestiaryUrl(id)}" alt="" onerror="this.remove()"><div class="beast-info">
-        <strong>${esc(e.name)}</strong><span class="muted">${e.occult ? 'Okkult · ' : ''}${st.info ? `${e.hp} Leben · ` : ''}${wins}${eliteWon ? ' · Elite besiegt' : ''}</span>
-        ${this.beastPlacesHtml(id)}
-        ${st.info ? this.beastLoreHtml(id, false) + this.beastAttacksHtml(e) : ''}
+      const namen = [...new Set(ids.map((x) => encs[x].name.toLowerCase()))].join(' | ');
+      return `<li data-beast="${esc(namen)}" class="${st.info ? '' : 'beast-unbekannt'}"><img src="${bestiaryUrl(id)}" alt="" onerror="this.remove()"><div class="beast-info">
+        <strong>${esc(e.name)}</strong><span class="muted">${occult ? 'Okkult · ' : ''}${st.info ? `${hp} · ` : ''}${wins}${eliteWon ? ' · Elite besiegt' : ''}</span>
+        ${this.beastPlacesHtml(ids)}
+        ${this.beastFassungenHtml(ids, st.info)}
+        ${st.info ? this.beastLoreHtml(ids.find((x) => this.state.content.bestiaryTexts?.[x]) ?? id, false) + this.beastAttacksHtml(ids.map((x) => encs[x])) : ''}
         ${st.beute ? this.beastLootHtml(lootTable, items, eliteTable) : ''}
-        ${st.schwaechen ? this.beastWeakHtml(id) : ''}
-        ${this.beastRufHtml(id)}
+        ${st.schwaechen ? this.beastWeakHtml(ids) : ''}
+        ${this.beastRufHtml(ids)}
         ${next}</div></li>`;
     };
     const q = this.beastQuery ?? '';
@@ -487,7 +506,12 @@ export class UiNotizbuch {
 
   /** Fundorte eines Gegners: Karten, nach Stadt gruppiert. */
   beastPlacesHtml(id) {
-    const places = beastPlaces(this.state.content, id);
+    const ids = Array.isArray(id) ? id : [id];
+    const seen = new Set();
+    const places = ids.flatMap((x) => beastPlaces(this.state.content, x)).filter((p) => {
+      const k = `${p.map}|${p.name}|${p.city}`;
+      return !seen.has(k) && seen.add(k);
+    });
     if (!places.length) return '<p class="beast-orte muted">Fundort unbekannt.</p>';
     const byCity = new Map();
     for (const p of places) {
@@ -502,9 +526,25 @@ export class UiNotizbuch {
     return `<p class="beast-orte">${uiSprite('icons', 'karte', 1 / 16, 'lockico')}${parts.join(' · ')}</p>`;
   }
 
-  /** Angriffe eines Gegners (Namen, Mehrfachtreffer). */
+  /** Fassungen eines Wesens (nur begegnete): Name, falls er abweicht, sonst „Fassung n“; Leben erst mit der Beschreibung. */
+  beastFassungenHtml(ids, info) {
+    if (ids.length <= 1) return '';
+    const encs = this.state.content.encounters;
+    const haupt = encs[ids[0]].name;
+    const rows = ids.map((x, i) => {
+      const { wins } = this.state.bestiarEintrag(x);
+      const name = encs[x].name !== haupt || i === 0 ? encs[x].name : `Fassung ${i + 1}`;
+      const w = wins ? `${wins} ${wins === 1 ? 'Sieg' : 'Siege'}` : 'noch nicht besiegt';
+      return `<li><span>${esc(name)}</span> <span class="muted">${info ? `${encs[x].hp} Leben · ` : ''}${w}</span></li>`;
+    });
+    return `<h5>Fassungen</h5><ul class="beast-fassungen">${rows.join('')}</ul>`;
+  }
+
+  /** Angriffe eines Gegners (Namen, Mehrfachtreffer); bei mehreren Fassungen jeder Angriff einmal. */
   beastAttacksHtml(enc) {
-    const list = (enc.attacks ?? []).filter((a) => !a.action && a.name);
+    const encs = Array.isArray(enc) ? enc : [enc];
+    const list = encs.flatMap((x) => x.attacks ?? []).filter((a) => !a.action && a.name)
+      .filter((a, i, all) => all.findIndex((b) => b.name === a.name) === i);
     if (!list.length) return '';
     return `<p class="beast-angriffe"><b>Angriffe:</b> ${list.map((a) => `${esc(a.name)}${(a.hits?.length ?? 1) > 1 ? ` ×${a.hits.length}` : ''}`).join(', ')}</p>`;
   }
@@ -512,8 +552,9 @@ export class UiNotizbuch {
   /** Gegner lernen dich kennen (core/Gewoehnung.js): Lieblingszug, auf den diese Gegnerart vorbereitet ist. */
   beastRufHtml(id) {
     const s = this.state;
+    const ids = Array.isArray(id) ? id : [id];
     const zeilen = [1, 2].filter((n) => n === 1 || s.hasP2?.()).map((n) => {
-      const fav = s.withPlayer(n, () => s.bestiarRuf?.(id), { quiet: true });
+      const fav = s.withPlayer(n, () => ids.map((x) => s.bestiarRuf?.(x)).find(Boolean) ?? null, { quiet: true });
       if (!fav) return '';
       const name = s.withPlayer(n, () => s.pathwaySkills?.()[fav]?.name, { quiet: true }) ?? fav;
       return `<li>${s.hasP2?.() ? `Spieler ${n}: ` : ''}vorbereitet auf „${esc(name)}“</li>`;
@@ -523,8 +564,9 @@ export class UiNotizbuch {
 
   /** Schwächen aus den Kampfdaten plus Kampftipp (Paket AD). */
   beastWeakHtml(id) {
-    const list = beastSchwaechen(this.state.content, id);
-    const tip = this.state.content.bestiaryTexts?.[id]?.hinweis;
+    const ids = Array.isArray(id) ? id : [id];
+    const list = [...new Set(ids.flatMap((x) => beastSchwaechen(this.state.content, x)))];
+    const tip = ids.map((x) => this.state.content.bestiaryTexts?.[x]?.hinweis).find(Boolean);
     if (!list.length && !tip) return '';
     return `<h5>Schwächen</h5><ul class="beast-weak">${list.map((t) => `<li>${esc(t)}</li>`).join('')}${tip ? `<li class="beast-tip"><b>Tipp:</b> ${esc(tip)}</li>` : ''}</ul>`;
   }

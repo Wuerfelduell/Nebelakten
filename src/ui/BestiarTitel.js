@@ -61,26 +61,38 @@ export function gegnerAssets(content, id) {
   return out;
 }
 
-function detailHtml(content, id, pos = '') {
+/** Großansicht: alle Grafiken aller Fassungen des Wesens (Seb 16.12.: eine Karte je Wesen), gleiche Bilder nur einmal. */
+function detailHtml(content, ids, pos = '') {
+  ids = Array.isArray(ids) ? ids : [ids];
+  const id = ids[0];
   const name = content.encounters[id]?.name ?? id;
-  const teile = gegnerAssets(content, id).map(([t, u, h]) => `<figure><figcaption><b>${esc(t)}</b>${h ? ` <span class="muted">${esc(h)}</span>` : ''}</figcaption>${u ? `<img src="${esc(u)}" alt="">` : '<span class="bt-fehlt">Kein Bild</span>'}</figure>`);
-  return `<div class="bt-kopf"><button type="button" class="bt-zurueck">← Zurück</button><strong>${esc(name)}</strong><span class="muted">${esc(id)}</span>
+  const urls = new Set();
+  const teile = ids.flatMap((x) => gegnerAssets(content, x).filter(([, u]) => !u || !urls.has(u) && urls.add(u)).map(([t, u, h]) => {
+    const fassung = ids.length > 1 ? ` <span class="muted">${esc(x)}</span>` : '';
+    return `<figure><figcaption><b>${esc(t)}</b>${fassung}${h ? ` <span class="muted">${esc(h)}</span>` : ''}</figcaption>${u ? `<img src="${esc(u)}" alt="">` : '<span class="bt-fehlt">Kein Bild</span>'}</figure>`;
+  }));
+  return `<div class="bt-kopf"><button type="button" class="bt-zurueck">← Zurück</button><strong>${esc(name)}</strong><span class="muted">${esc(ids.join(', '))}</span>
     <span class="bt-blaettern"><button type="button" class="bt-vor" data-dir="-1">‹ Vorheriger</button><span class="muted">${esc(pos)}</span><button type="button" class="bt-vor" data-dir="1">Nächster ›</button></span>
     <span class="bt-zoom"><button type="button" class="bt-zoomknopf" data-z="-1" aria-label="Verkleinern">−</button><span class="bt-zoomwert"></span><button type="button" class="bt-zoomknopf" data-z="1" aria-label="Vergrößern">+</button></span></div>${teile.join('')}`;
 }
 
-/** Seite rechts: Bildergalerie der bekannten Gegner mit Namenssuche. */
+/** Seite rechts: Bildergalerie der bekannten Gegner mit Namenssuche. Eine Karte je Wesen, Fassungen in der Großansicht. */
 export function bestiarTitelHtml(ui, slots) {
   const v = leihUi(ui, bestiarTitelStand(ui, slots));
-  const ids = v.knownBeasts();
-  if (!ids.length) return '<aside class="pm-side wide notebook bestiarside"><p class="muted">Noch keinem Gegner begegnet.</p></aside>';
+  const gruppen = v.knownBeastGruppen();
+  if (!gruppen.length) return '<aside class="pm-side wide notebook bestiarside"><p class="muted">Noch keinem Gegner begegnet.</p></aside>';
   const encs = v.state.content.encounters;
-  const card = (id) => {
+  const card = (ids) => {
+    const id = ids[0];
     const name = encs[id]?.name ?? id;
     const kampf = kampfBlatt(id, encs[id]);
-    const umg = kampf && umgefaerbt(id, kampf) ? ' bt-umgefaerbt' : '';
-    return `<li data-beast="${esc(name.toLowerCase())} ${esc(id.toLowerCase())}" data-id="${esc(id)}" class="${umg}" title="${esc(id)}" tabindex="0"><img src="${bestiaryUrl(id)}" alt=""><strong>${esc(name)}</strong>${!kampf ? '<span class="bt-marke">kein Kampfbild</span>' : umg ? '<span class="bt-marke">umgefärbt</span>' : ''}</li>`;
+    const ohneKampf = ids.some((x) => !kampfBlatt(x, encs[x]));
+    const umg = ids.some((x) => { const k = kampfBlatt(x, encs[x]); return k && umgefaerbt(x, k); }) ? ' bt-umgefaerbt' : '';
+    const such = ids.map((x) => `${encs[x]?.name ?? x} ${x}`).join(' ').toLowerCase();
+    const mehr = ids.length > 1 ? `<span class="bt-marke bt-fassungen">${ids.length} Fassungen</span>` : '';
+    return `<li data-beast="${esc(such)}" data-id="${esc(id)}" data-ids="${esc(ids.join(' '))}" class="${umg}" title="${esc(ids.join(', '))}" tabindex="0"><img src="${bestiaryUrl(id)}" alt=""><strong>${esc(name)}</strong>${!kampf || ohneKampf ? '<span class="bt-marke">kein Kampfbild</span>' : umg ? '<span class="bt-marke">umgefärbt</span>' : ''}${mehr}</li>`;
   };
+  const ids = gruppen;
   return `<aside class="pm-side wide notebook bestiarside"><div class="beast-searchbar"><input type="search" class="beast-search" placeholder="Gegner suchen …" value="${esc(ui.beastQuery ?? '')}" aria-label="Bestiarium durchsuchen">
     <span class="muted beast-count"></span></div><ul class="bestiar-bilder">${ids.map(card).join('')}</ul><p class="empty beast-none" hidden>Kein Gegner gefunden.</p><div class="bt-detail" hidden></div></aside>`;
 }
@@ -124,7 +136,7 @@ export function bindBestiarTitel(ui, el) {
   const auf = (li) => {
     offen = li;
     const r = reihe(), i = r.indexOf(li);
-    detail.innerHTML = detailHtml(ui.state.content, li.dataset.id, `${i + 1} / ${r.length}`);
+    detail.innerHTML = detailHtml(ui.state.content, (li.dataset.ids ?? li.dataset.id).split(' '), `${i + 1} / ${r.length}`);
     detail.hidden = false; grid.hidden = true; side.querySelector('.beast-searchbar').hidden = true;
     detail.querySelector('.bt-zurueck').onclick = (e) => { e.stopPropagation(); zu(); };
     detail.querySelectorAll('.bt-vor').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); blaettern(Number(b.dataset.dir)); }; });
