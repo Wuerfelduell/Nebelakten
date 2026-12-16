@@ -218,7 +218,8 @@ export class CombatRunde {
       // Seb 07.12.: Wer im Kampf fällt (zaehltAlsTod), dem sitzen die Stimmen im Nacken, nie bis zum Kontrollverlust; ohne
       // Pfad kostet es Nerven. Auf Albtraum stattdessen: Spielstand weg (albtraumTod, Text und Meldung am Ende von finish).
       this.permatod = albtraumTod(s, enc, this);
-      if (zaehltAlsTod(enc, this) && s.grad?.() !== 'albtraum') {
+      // Seb 16.12.: Story-Niederlagen (Starling K1/K3, Ismay) sind der normale Weg der Geschichte und kosten keine Unruhe
+      if (zaehltAlsTod(enc, this) && s.grad?.() !== 'albtraum' && !enc.story_niederlage) {
         const zeilen = [];
         each((f, n) => {
           const wer = this.duo || this.alsP2 ? `Spieler ${this.alsP2 ? 2 : n}: ` : '';

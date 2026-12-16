@@ -56,3 +56,8 @@ test('In Varrowmouth zeigen Aufträge aus Calderwick, Briarholt und Dunscar nich
   s.quests.pvg_eisen = 'active';
   if (content.quests.pvg_eisen) assert.equal(journalQuestVisible(s, 'pvg_eisen'), false);
 });
+
+test('Seb 16.12.: Tiere, Dinge und Tote in Varrowmouth sind keine Pfadgänger, die Pegelknechte schon', () => {
+  for (const id of ['vme_hafenkraehe_elite', 'vme_tauwerk_elite', 'vme_gezeitenlaeufer_elite', 'vme_zollgeist_elite', 'vme_salzkruste_elite']) assert.ok(!content.encounters[id].beyonder, id);
+  assert.ok(content.encounters.vme_pegelknecht_elite.beyonder);
+});
