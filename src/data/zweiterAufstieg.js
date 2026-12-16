@@ -28,6 +28,9 @@ export const K6_QUEST = 'k6_aufstieg2';
 export const SCHAFFNER2 = 'k6_schaffner2';
 export const K6_STARLING = 'hs2_starling';
 export const K6_ENDE_FLAG = 'kapitel6_done';
+/** Prüfung K4–K7 (16.12.): Nach dem Thron führte kein Auftrag nach Varrowmouth. Die Küstenbahn fährt aus Frosts Bügelraum in Briarholt. */
+export const K7_ANREISE = 'k7_kuestenbahn';
+const K7_VERA = 'k7_vera_fallbuch';
 export const K6_BUERGEN_NOETIG = 5;
 
 const PFADE = ['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'];
@@ -258,7 +261,7 @@ function himmelsKarte2(content) {
     { id: 'hs2_thron', kind: 'read', tile: [28, 3], prompt: 'Vor den Thron des Alten treten', title: 'Der Thron des Alten', marker: true, scene: 'hs_szene_rezept',
       visible_if: { requires_flags: [`won_${K6_STARLING}`], hide_if_flags: [K6_ENDE_FLAG] },
       text: 'Auf dem Thron sitzt niemand, und doch ist er voll. Diesmal brennst du nicht. Der Alte sieht dich an, lange, so wie man ein Werkstück ansieht, das noch nicht fertig ist.\n\nDann spricht er, ohne Mund, ohne Laut. Es ist nur ein Gewicht, das sich auf dich legt, und du verstehst es trotzdem: Eine Hand hat er verloren. Er braucht keine neue. Er braucht keinen Diener und keinen Nachfolger. Er braucht jemanden, der ihm gegenübersitzt. Starling sollte es werden, aber Starling wurde nur von fremdem Gewicht schwer.\n\nMit dir geht es schneller.\n\nDann kennst du eine Formel, als hätte sie immer in dir gelegen. Sequenz 0. Die Hauptzutat: drei Reste von Erzengeln. Einen trägst du schon. Wo die anderen liegen, sagt er nicht. Wie das Ritual geht, auch nicht.\n\nDer Boden lässt dich los, sanft diesmal. Du fällst nicht. Du wirst hinuntergeschickt.',
-      effects: { sets_flags: [K6_ENDE_FLAG, 'k6_thron'], complete_quests: [K6_QUEST], travel: STURZ_ZIEL } },
+      effects: { sets_flags: [K6_ENDE_FLAG, 'k6_thron'], complete_quests: [K6_QUEST], start_quests: [K7_ANREISE], travel: STURZ_ZIEL } },
   ];
   return { ...alt, id: HIMMEL2, name: 'Die Himmelsstadt', roamers, interactables };
 }
@@ -284,7 +287,9 @@ function zugAmArchiv(content) {
   const archiv = content.maps.cw_kronenarchiv;
   if (!archiv) return;
   const zug2 = archiv.interactables.find((i) => i.id === 'auf_cw_zug2');
-  if (zug2) Object.assign(zug2, { text: ZUG2_TEXT, texte: [{ requires_flags: ['kapitel5_done'], hide_if_flags: [LEITUNG_KALT], text: ZUG2_WARM_TEXT }], effects: { ...(zug2.effects ?? {}), start_quests: [K6_QUEST] } });
+  // Prüfung K4–K7 (16.12.): Das Gleis liegt schon in Kapitel 4 am Weg. Es startet Kapitel 6 nicht mehr, sonst übernahm K6 nach dem
+  // K4-Ende den Wegweiser und schickte aus Briarholt zurück zu den Bürgen. K6 beginnt an der kalten Leitung (k5s_zug2), am Schein oder am Zug.
+  if (zug2) Object.assign(zug2, { text: ZUG2_TEXT, texte: [{ requires_flags: ['kapitel5_done'], hide_if_flags: [LEITUNG_KALT], text: ZUG2_WARM_TEXT }] });
   const near = zug2?.tile ?? archiv.spawns?.oben ?? archiv.spawns?.default;
   const t1 = freieKachel(archiv, { near: [near[0] + 2, near[1]], seed: 'k6_tuer' });
   archiv.interactables.push({ id: 'k6_schaffner2_tuer', kind: 'read', tile: t1, prompt: 'Den Bürgschein vorzeigen', title: 'Der Schaffner ohne Gesicht', marker: true,
@@ -301,7 +306,7 @@ function fallbuchNachtrag(content) {
   const d = npc && content.dialogues[npc.dialogue];
   if (!d?.nodes?.hub) return;
   d.nodes.k6_starling_eintrag = { scene: 'hs_lese_vera_verstorben', text: 'Vera schlägt das Fallbuch auf, ganz hinten. Der letzte Eintrag ist frisch.\n\n„Lucius Starling. Gefallen heute früh. Pfad: unleserlich. Sequenz 1. Ursache: verbrannt. Verstorben nach Ankunft.“ Darunter hat sie mit Lineal einen Strich gezogen, nicht nach oben, sondern quer.\n\n„Ich habe ihn an der Aufschlagstelle gefunden“, sagt sie. „Er hat noch gelebt, lange genug, um nach der Uhrzeit zu fragen. Dann nicht mehr.“ Sie streicht über die Zeile. „Den Namen kannte meine Hand schon. Ruths wiederhergestellte Seite habe ich selbst ins Fallbuch übertragen. Zum ersten Mal seit einundvierzig Jahren kommt kein Zug, der ihn wieder hinaufbringt.“\n\nDann blättert sie weit zurück, zu dem Eintrag ohne Aufschlag. Sequenz 1, vor vierzig Jahren, nicht angekommen. „Wer nicht ankommt, ist nicht hier gefallen“, sagt sie. „Die Suchzettel von damals enden alle an derselben Stelle. An der Küste, in Varrowmouth.“',
-    choices: [{ text: 'Zurück.', next: 'hub' }] };
+    choices: [{ text: 'Zurück.', next: 'hub' }], sets_flags: [K7_VERA] };
   d.nodes.hub.choices = [{ text: 'Ist Starling unten angekommen?', next: 'k6_starling_eintrag', requires_flags: [`won_${K6_STARLING}`] }, ...d.nodes.hub.choices];
 }
 
@@ -338,11 +343,21 @@ export function applyZweiterAufstieg(content) {
       { text: 'Besiege den Schaffner ohne Gesicht', done: { requires_alle_flag: SCHAFFNER2 }, target: { map: 'cw_kronenarchiv', id: 'k6_schaffner2_tuer', label: 'Kronenarchiv' } },
       { text: 'Fahr mit dem zweiten Zug hinauf', done: { requires_flags: ['k6_oben'] }, target: { map: 'cw_kronenarchiv', id: 'k6_zug_hoch', label: 'Kronenarchiv' } },
       // Seb 07.12. (Entscheidung 22): Der Weg zu Seq 2 als sichtbare Schritte statt Farmen
-      { text: 'Stell dich den Heiligen der Höfe: Jeder erste Sieg bringt dich dem Engel näher', done: { requires_n_flags: { n: heiligeOben.length, of: heiligeOben.map((id) => `won_${id}`) } }, target: { map: HIMMEL2, id: heiligeOben[0] ?? null, label: 'Himmelsstadt' } },
-      { text: 'Heimkehr: Hol dir den Nachhall in Kettlegate, Wexmoor und Dunscar', heimkehr: true, done: { requires_flags: ['hk_nachhall_alle'] } /* data/heimkehr.js setzt die echte Bedingung */, target: { map: 'cw_gleisfuss', id: 'hk_fahrplan', label: 'Gleisfuß' } },
+      { text: 'Stell dich den Heiligen der Höfe: Jeder erste Sieg bringt dich dem Engel näher', done: { requires_n_flags: { n: heiligeOben.length, of: heiligeOben.map((id) => `won_${id}`) } }, skip_if: { requires_seq: 2 }, target: { map: HIMMEL2, id: heiligeOben[0] ?? null, label: 'Himmelsstadt' } },
+      // Prüfung K4–K7 (16.12.): ohne festes Ziel (der Fahrplan verschwindet nach dem Lesen, der Wegweiser blieb darauf stehen);
+      // der Wegweiser sucht den nächsten Nachhall-Ort. Mit Sequenz 2 ist der Schritt vorbei, sonst verdeckte er Starling.
+      { text: 'Heimkehr: Hol dir den Nachhall in Kettlegate, Wexmoor und Dunscar (Fahrplan am Gleisfuß)', heimkehr: true, skip_if: { requires_seq: 2 }, done: { requires_flags: ['hk_nachhall_alle'] } /* data/heimkehr.js setzt die echte Bedingung */ },
       { text: 'Werde ein Engel: Sequenz 2', done: { requires_seq: 2 } },
       { text: 'Stelle Starling vor dem Thron', done: { requires_flags: [`won_${K6_STARLING}`] }, target: { map: HIMMEL2, id: K6_STARLING, label: 'Himmelsstadt' } },
       { text: 'Tritt vor den Thron des Alten', done: { requires_flags: [K6_ENDE_FLAG] }, target: { map: HIMMEL2, id: 'hs2_thron', label: 'Himmelsstadt' } },
+    ],
+  };
+  content.quests[K7_ANREISE] = {
+    title: 'Kapitel 7: Die Küstenbahn', kind: 'main', case: 'kapitel6', verfolgen: true, ende_bei_schritten: true, // Fallakte Varrowmouth (interne Id kapitel6)
+    summary: 'Der Thron hat dich entlassen. Drei Reste von Erzengeln gibt es, einen trägst du. Wo die anderen liegen, sagt er nicht. Vera führt in Calderwick das Fallbuch der Gefallenen, und Starling ist heute früh dort aufgeschlagen.',
+    steps: [
+      { text: 'Frag Vera in der Gepäckhalle, ob Starling unten angekommen ist', done: { requires_n_flags: { n: 1, of: [K7_VERA, 'k6_arrived'] } }, target: { map: 'cw_gepaeckhalle', id: 'cw_darnell', label: 'Gepäckhalle' } },
+      { text: 'Nimm die Linie nach Briarholt und dort in Frosts Bügelraum die Küstenbahn nach Varrowmouth', done: { requires_flags: ['k6_arrived'] }, target: { map: 'bh_buegelraum', id: 'bh_bellweather', label: 'Frosts Bügelraum' } },
     ],
   };
   const gossip = content.gossip?.calderwick;

@@ -249,6 +249,9 @@ export class WorldSceneAufbau {
   buildNpcs() {
     this.roamingNpcs = [];
     this.npcsWithExtras = [];
+    const zahl = {};
+    for (const def of this.mapDef.npcs ?? []) zahl[def.id] = (zahl[def.id] ?? 0) + 1;
+    const doppelt = new Set(Object.keys(zahl).filter((id) => zahl[id] > 1));
     for (const def of this.mapDef.npcs ?? []) {
       const npc = this.state.content.npcs[def.id];
       if (!npc) throw new Error(`Unbekannte Figur: ${def.id}`);
@@ -284,7 +287,9 @@ export class WorldSceneAufbau {
         this.roamingNpcs.push(item);
       }
       this.interactables.push(item);
-      this.registerVisibility(item, def, item.parts);
+      // Dieselbe Figur steht teils mehrfach in der Karte (Stellen aus mehreren Paketen): auch Einträge ohne visible_if prüfen,
+      // damit refreshVisibility je Figur nur einen Eintrag zeigt (Prüfung K4–K7, 16.12.: Klammer, Vera, Frost … doppelt im Raum).
+      if (def.visible_if || doppelt.has(def.id)) this.conditional.push({ obj: item, def, parts: item.parts });
     }
   }
 

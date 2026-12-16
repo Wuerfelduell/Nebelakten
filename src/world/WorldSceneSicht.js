@@ -41,8 +41,10 @@ export class WorldSceneSicht {
       l.lit.setVisible(on);
       l.frost.setVisible(!on);
     }
+    const gezeigt = new Set(); // je Figur nur ein sichtbarer Eintrag (der erste in der Karte)
     for (const c of this.conditional) {
-      const on = this.state.sichtbar(c.def);
+      let on = this.state.sichtbar(c.def);
+      if (on && c.obj?.kind === 'npc') { if (gezeigt.has(c.def.id)) on = false; else gezeigt.add(c.def.id); }
       if (c.obj) c.obj.active = on;
       for (const p of c.parts) {
         if (!p.active) continue;

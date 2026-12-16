@@ -3097,7 +3097,7 @@
     "start": "k6_szene_nach_der_wahl",
     "nodes": {
       "k6_szene_nach_der_wahl": {
-        "text": "Das Kapitel ist entschieden.\nDie Menschen sprechen noch nicht alle darüber.\nEine Hand prüft die nächste Stufe des Stegs.\nEine andere deckt ein Namensblatt zu.\nDu hörst Wasser, Holz und eine entfernte Glocke.\nDer Abspann nimmt ihnen diese Arbeit nicht ab.",
+        "text": "Das Kapitel ist entschieden.\nDie Menschen sprechen noch nicht alle darüber.\nEine Hand prüft die nächste Stufe des Stegs.\nEine andere deckt ein Namensblatt zu.\nDu hörst Wasser, Holz und eine entfernte Glocke.\nKein Schlusswort nimmt ihnen diese Arbeit ab.",
         "choices": [
           {
             "text": "Für jetzt genug."

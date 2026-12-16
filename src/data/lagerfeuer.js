@@ -287,7 +287,7 @@ export const RUNDEN = [
     ['cw_crayford', 'Du sitzt auf der anderen Seite vom Ofen. Das ist in Ordnung. Leim braucht auch Abstand, sonst klebt er an der falschen Stelle.', 'You are sitting on the other side of the stove. That is all right. Glue needs distance too, or it sticks in the wrong place.'],
     ['cw_crayford', 'Ich frage nicht, ob du mir wieder vertraust. Ich arbeite einfach weiter, bis die Frage sich selbst beantwortet.', 'I will not ask whether you trust me again. I will just keep working until the question answers itself.'],
   ] },
-  { id: 'k4_freie_fahrt', karte: 'cw_buchbinderei', wer: ['cw_crayford'], wenn: { requires_flags: ['kapitel3_done', 'k4_arrived'] }, prio: 1, zeilen: [
+  { id: 'k4_freie_fahrt', karte: 'cw_buchbinderei', wer: ['cw_crayford'], wenn: { requires_flags: ['kapitel3_done', 'k4_arrived'], hide_if_flags: ['k3a_end_vollzaehlig'] }, prio: 1, zeilen: [
     ['cw_crayford', 'Mit der Rohrpost kam heute ein Telegramm für dich, aus Dunscar. Nur Zahlen und ein Wort.', 'A telegram came for you by tube today, from Dunscar. Only numbers and one word.'],
     ['', 'Auf dem Streifen steht eine Signalfolge, darunter: „Freie Fahrt.“', 'The strip shows a sequence of signals, and beneath it: “Line clear.”'],
     ['ich', 'Pfiff. Ein alter Signalwart.', 'Whistle. An old signalman.'],
@@ -342,7 +342,7 @@ export const RUNDEN = [
     ['bh_bellweather', 'Wenn ich über ihn rede, dann weil ich will. Nicht weil jemand drückt. Gerade du solltest das wissen.', 'If I talk about him, it is because I want to. Not because someone pushes. You of all people should know that.'],
   ] },
   { id: 'k5_paket', karte: 'bh_buegelraum', wer: ['bh_bellweather'], wenn: { requires_flags: ['kapitel4_done'] }, prio: 1, zeilen: [
-    ['bh_bellweather', 'Ein Paket aus Calderwick, mit der Linie gekommen. Gebunden, nicht verschnürt. Wer verschickt Pakete mit Buchrücken?', 'A parcel from Calderwick, come up the line. Bound, not tied. Who sends parcels with a spine?'],
+    ['bh_bellweather', 'Ein Paket aus Calderwick, mit der Linie gekommen. Gebunden, nicht verschnürt. Wer verschickt Pakete mit Buchrücken?', 'A parcel from Calderwick, come down the line. Bound, not tied. Who sends parcels with a spine?'],
     ['ich', 'Eine Buchbinderin.', 'A bookbinder.'],
     ['', 'Darin liegen ein leeres Notizbuch und ein Zettel: „Für die Seiten, die man in Briarholt vergisst. Schreib sie auf. K.“', 'Inside are an empty notebook and a note: “For the pages people forget in Briarholt. Write them down. K.”'],
     ['bh_bellweather', 'Kluge Frau. Ich lege dir das Buch neben die Liege, warm, damit der Leim nicht reißt.', 'Clever woman. I will put the book beside your cot, somewhere warm, so the glue does not crack.'],

@@ -173,7 +173,7 @@ export const ZWISCHENSZENEN = [
       { bild: BILD.hsThronsaal, ort: 'Vor dem Thron des Alten', fx: ['licht'],
         zeilen: [du('Diesmal brenne ich nicht. Ich werde hinuntergeschickt.'), ...(l.koop ? [p2('„Er hat uns angesehen wie ein Werkstück, das noch nicht fertig ist.“')] : [])] },
       { bild: BILD.cwStube, ort: 'Calderwick', zeit: 'Nacht', fx: ['staub'],
-        zeilen: [du('Drei Reste von Erzengeln. Einen trage ich schon. Ein zweiter Erzengel fiel vor vierzig Jahren und schlug nirgends auf. Die Spur endet an der Küste.')] },
+        zeilen: [du('Drei Reste von Erzengeln. Einen trage ich schon. Wo die anderen liegen, hat der Thron nicht gesagt. Vera führt das Fallbuch, vielleicht steht es dort.')] },
     ],
   },
   {

@@ -108,7 +108,7 @@ const FIGUREN = {
   cw_darnell: { role: 'Schreiberin des Fallbuchs am Gleisfuß. Fiel vor neun Jahren als Halbgott.', gruss: '„Name, Pfad, Sequenz, Uhrzeit des Aufschlags. Hinter die Linie, bitte. Auch Gefallene stehen in einer Schlange.“',
     themen: [['Was ist das Fallbuch?', '„Jeder, der von oben fällt, steht hier drin. Seit zweihundert Jahren. Wer gestorben ist, bekommt ein Kreuz. Wer wieder hinaufkam, einen Strich nach oben. Das sind sehr wenige Striche.“ Sie blättert weit zurück. „Ein Eintrag ist anders. Sequenz 1, vor vierzig Jahren. Ort des Aufschlags: keiner. Daneben steht nur: nicht angekommen.“'],
       ['Warum bist du noch hier?', '„Weil ich schreiben kann und kämpfen nicht mehr will. Calderwick braucht beides. Die Monster lesen nicht.“']] },
-  cw_hesk: { role: 'Träger am Röhrenhof. Trägt die Gefallenen vom Krater weg.', gruss: '„Du bist der Krater von letzter Woche. Ich hab dich getragen. Du warst schwerer, als du aussiehst.“',
+  cw_hesk: { role: 'Träger am Röhrenhof. Trägt die Gefallenen vom Krater weg.', gruss: '„Du bist der Krater von heute früh. Ich hab dich getragen. Du warst schwerer, als du aussiehst.“',
     themen: [['Was trägst du sonst?', '„Gefallene, meistens. Monsterreste. Manchmal Kisten, die atmen. Die trag ich nicht gern.“'],
       ['Wie ist es, ein Halbgott zu sein, der Kisten trägt?', '„Ehrlich. Oben hab ich gebetet. Hier trag ich. Ich weiß nicht, was mehr wiegt.“']] },
   cw_noel_bellcross: { role: 'Koch in der Gemeinschaftsküche. Sucht seine Frau Ida.', gruss: '„Setz dich. Der kleine Topf ist für Neue, der große für alle anderen. Hast du meine Frau gesehen? Nein. Natürlich nicht.“',
@@ -141,7 +141,7 @@ const STORY_NODES = {
     nodes: {
       k4s_fallbuch: { scene: 'cw_lese_fallbuch_koenig', text: 'Vera schlägt ein Buch auf, so dick wie eine Tür. Sie schreibt deinen Namen, deinen Pfad, deine Sequenz. Unter „Ursache“ schreibt sie, ohne zu fragen: verbrannt.\n\nDann blättert sie zurück, ohne es zu wollen, und du siehst es auch: Zwölf Einträge dieses Jahres sind gestrichen. Alle mit derselben Tinte, alle mit demselben geraden Strich. Kein Kreuz, kein Strich nach oben. Einfach weg.\n\n„Das war ich nicht“, sagt Vera leise. „Das Buch liegt nachts im Kronenarchiv. Frag Hesk. Er trägt die, die fallen. Er weiß, wohin.“',
         sets_flags: ['k4s_fallbuch'], choices: [{ text: 'Ich frage Hesk.', next: 'hub' }] },
-      k4s_fallbuch_gestrichen: { text: '„Zwölf in einem Jahr. Früher war es einer alle paar Jahre. Und immer Halbgötter, die gerade schwer genug für die Gilden geworden waren. Als hätte jemand gewartet, bis sie reif sind.“', choices: [{ text: 'Zurück.', next: 'hub' }] },
+      k4s_fallbuch_gestrichen: { text: '„Zwölf in einem Jahr. Früher war es einer alle paar Jahre. Und immer Halbgötter oder Halbengel, die gerade schwer genug für die Gilden geworden waren. Als hätte jemand gewartet, bis sie reif sind.“', choices: [{ text: 'Zurück.', next: 'hub' }] },
     },
   },
   cw_hesk: {
