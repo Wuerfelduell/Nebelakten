@@ -2,7 +2,7 @@
 
 Alles für einen Playtest der Nebelakten in einem Ordner.
 
-Stand 06.12.2026 (EA-Plan Woche 2/3): Getestet wird der **Early-Access-Umfang, Kapitel 1 bis 3**, und der **Übergang in Kapitel 4**. Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit PR #869 nicht mehr). Pflicht ist nur Fall 1, alles danach ist freiwillig. Die zwei Fragen der Runde:
+Stand 16.12.2026 (EA-Plan Woche 2/3, Neuerungen seit 06.12. in [checkliste-seb.md](checkliste-seb.md#neu-seit-der-letzten-runde-stand-1612)): Getestet wird der **Early-Access-Umfang, Kapitel 1 bis 3**, und der **Übergang in Kapitel 4**. Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit PR #869 nicht mehr). Pflicht ist nur Fall 1, alles danach ist freiwillig. Die zwei Fragen der Runde:
 
 1. **Kommen Fremde ohne Hilfe durch K1–K3?** (Notizen „Blocker:“ und „Verwirrt:“, Fragebogen je Kapitel)
 2. **Wirkt das Ende nach K3 bewusst, und macht der K4-Einstieg Lust auf mehr?** (Fragebogen „Kapitel 3 bis zum Ende“)
