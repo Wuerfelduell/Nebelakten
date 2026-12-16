@@ -6,7 +6,7 @@
  *   Abend bleibt die Stadt bis zum Duell im Zustand von Tag 3; mit k6_done (Ende des Duells) gilt wieder das normale Bild.
  * - Stadtkarte: Tag 1 = vm_stadtkarte_tag1, Tag 2 = die alte FN-Tag-3-Karte (Seb-Wahl), Tag 3 = vm_stadtkarte_tag3_no.
  * - Kulissen: Nicht jeder Ort hat zu jedem Tag ein Bild. Es gilt das neueste Bild bis zu diesem Tag; ohne eines bleibt die
- *   normale Kulisse (Ebbe/Flut). Die alten FN-Bilder bg_vm_tag2_* / bg_vm_tag3_* ohne _no passen nicht zu Tag 1 und bleiben
+ *   normale Kulisse (Ebbe/Flut). Die alten FN-Bilder bg_vm_tag2_* / bg_vm_tag3_* ohne _no passten nicht zu Tag 1 und sind
  *   ungenutzt. Ismays Duell behält bg_vm_duell (ENCOUNTER_BACKGROUNDS geht vor).
  */
 
