@@ -164,6 +164,8 @@ export function applyGegnerBeyonder(content) {
  * Pfadgänger ohne Zirkel: fester Pfad je Gegnerart, Sequenz nach Kapitel. Keine Formel als Beute (Seb: Formeln nur
  * über Zirkel/Kopfgeld), der Pfadgänger-Rest nur selten.
  */
+/** Seb 16.12. (Prüfung K4–K7): Tiere, Dinge und Tote trinken keine Tränke. Diese Eliten bleiben Monster, keine Pfadgänger ohne Zirkel. */
+export const KEINE_PFADGAENGER = new Set(['vme_hafenkraehe_elite', 'vme_tauwerk_elite', 'vme_gezeitenlaeufer_elite', 'vme_zollgeist_elite', 'vme_salzkruste_elite']);
 export const WILDE_SEQ = { 3: 5, 4: 4, 5: 3, 6: 3 };
 export const WILDE_REST_CHANCE = { 5: 0.02, 4: 0.01, 3: 0.01 };
 const PFAD_REIHE = ['laterne', 'faden', 'maske', 'echo', 'kessel', 'eisen', 'schluessel', 'sq_waage', 'sq_moor', 'sq_uhr'];
@@ -178,7 +180,7 @@ export function wilderPfad(id) {
 export function applyWildeBeyonder(content) {
   const out = [];
   for (const [id, enc] of Object.entries(content.encounters)) {
-    if (!id.endsWith('_elite') || enc.beyonder || enc.boss || enc.practice) continue;
+    if (!id.endsWith('_elite') || enc.beyonder || enc.boss || enc.practice || KEINE_PFADGAENGER.has(id)) continue;
     const base = id.slice(0, -'_elite'.length);
     const ch = enc.chapter ?? content.encounters[base]?.chapter;
     const seq = WILDE_SEQ[ch];

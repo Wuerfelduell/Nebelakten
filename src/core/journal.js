@@ -43,7 +43,8 @@ function questCities(content) {
 
 /**
  * Städte, in die man nie mehr zurückkommt (keine Rückreise): Kettlegate ab Wexmoor, Wexmoor ab Dunscar,
- * Dunscar und die Himmelsstadt ab dem Sturz nach Calderwick (außer auf dem Lastenzug-Rückweg, data/aufstieg.js).
+ * Dunscar und die Himmelsstadt ab dem Sturz nach Calderwick (außer auf dem Lastenzug-Rückweg, data/aufstieg.js),
+ * Dunscar, Calderwick (mit Pfadvierteln) und Briarholt ab der Ankunft in Varrowmouth.
  */
 export function leftCities(state) {
   const f = state.flags;
@@ -51,6 +52,8 @@ export function leftCities(state) {
     ...(leftKettlegate(state) ? ['kettlegate'] : []),
     ...(f?.has('k3_arrived') ? ['wexmoor'] : []),
     ...(f?.has('k4_arrived') && !f?.has('auf_rueckweg') ? ['himmel'] : []), // Dunscar per Bahn erreichbar (Seb 2026-11-26)
+    // Prüfung K4–K7 (16.12.): Varrowmouth hat keine Rückfahrt (Anreise, keine Fernzüge ab der Küste)
+    ...(f?.has('k6_arrived') ? ['dunscar', 'calderwick', 'briarholt'] : []),
   ];
 }
 

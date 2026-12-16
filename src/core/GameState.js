@@ -1300,6 +1300,9 @@ export class GameState {
     if (this.flags.has('won_hs2_starling') && !this.flags.has('k6_enthuellt') && this.item('rest_koenig_starling')
       && !this.itemCount('rest_koenig_starling') && !this.p2?.inventory?.rest_koenig_starling) this.inventory.rest_koenig_starling = 1;
     this.startBonusakteK2(); // alte Stände: Kapitel 2 fertig, aber noch kein Wegweiser nach Dunscar
+    // Prüfung K4–K7 (16.12.): alte Stände nach dem Thron bzw. nach Bilanz V bekommen die neuen Wegweiser-Aufträge nachgereicht
+    for (const [id, schon, noch] of [['k7_kuestenbahn', 'kapitel6_done', 'k6_arrived'], ['k7_schlusszeile', 'k6_akt5_done', 'k6_done']])
+      if (this.flags.has(schon) && !this.flags.has(noch) && this.quest(id) && this.quests[id] === undefined) this.startQuest(id);
     this.dunscarOffen(); // Seb 2026-11-12: Hör-Fährte gestrichen, Schichtbund offen
     this.questsAusSchritten(); // Altstände: schon erfüllte Aufträge (Kasse, Heimkehr, Alte Feinde) schließen
     this.calderwickOffen(); // Kapitel 4: Calderwick ohne Akte, alle Viertel offen

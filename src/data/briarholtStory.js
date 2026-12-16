@@ -146,7 +146,7 @@ export function applyBriarholtStory(content) {
     if (!m) continue;
     const t1 = freieKachel(m, { seed: 'k5s_leitung', minDist: 4 });
     m.interactables.push({ id: 'k5s_leitung', kind: 'read', tile: t1, prompt: 'Ein Rohr, das nach oben führt', title: 'Die Leitung nach oben', marker: true, scene: 'bh_lese_ventilschilder',
-      visible_if: { requires_flags: ['k5_arrived'] }, done_flag: 'k5s_leitung', text: LEITUNG_TEXT });
+      visible_if: { requires_flags: ['k5_arrived', 'bha_akt3_done'] }, done_flag: 'k5s_leitung', text: LEITUNG_TEXT }); // Prüfung K4–K7 (16.12.): erst nach Akt 3, sonst verrät das Merkblatt Akt 2 und 3 (Gewicht, Orla)
     const t2 = freieKachel(m, { near: t1 });
     m.interactables.push({ id: 'k5s_sammler', kind: 'combat', encounter: K5S_SAMMLER, tile: t2, prompt: 'Der Sammler der Linie', marker: true,
       visible_if: { requires_flags: ['k5s_leitung', 'kapitel5_done'], hide_if_flags: [`won_${K5S_SAMMLER}`] } });
@@ -171,10 +171,11 @@ export function applyBriarholtStory(content) {
     if (ch.next === 'bhn_brief_dunscar' && ch.hide_if_flags) ch.hide_if_flags = ch.hide_if_flags.filter((f) => f !== 'kapitel4_done');
   content.cases = [...(content.cases ?? []).filter((c) => c.id !== 'kapitel5_kur'), { id: 'kapitel5_kur', title: 'Kapitel 5: Die Kur der Gefallenen' }];
   content.quests.k5_kur = {
-    title: 'Kapitel 5: Die Kur der Gefallenen', kind: 'main', case: 'kapitel5_kur',
+    title: 'Kapitel 5: Die Kur der Gefallenen', kind: 'main', case: 'kapitel5_kur', verfolgen: true, // übernimmt den Wegweiser bei der Ankunft
     summary: 'Wetherbys Kisten gingen die Linie hinunter nach Briarholt, in die Kur. Dort wird den Gefallenen etwas entnommen, und es geht wieder hinauf, zu Starling. Finde heraus, was, und dreh es ab.',
     steps: [
       { text: 'Folge dem Heizer Frost am Kutschenhof', done: { requires_flags: ['k5_arrived'] }, target: { map: 'bh_kutschenhof', id: 'bha_ankunft_station', label: 'Kutschenhof' } },
+      { text: 'Geh mit Frost den Akten von Briarholt nach, bis du Orla gefunden hast', done: { requires_flags: ['bha_akt3_done'] }, target: { map: 'bh_buegelraum', id: 'bh_bellweather', label: 'Frosts Bügelraum' } },
       { text: 'Finde heraus, wohin die Kur das Entnommene schickt', done: { requires_flags: ['k5s_leitung'] }, target: { map: 'bh_verteilanlage', id: 'k5s_leitung', label: 'Verteilanlage' } },
       { text: 'Entscheide, was aus der Klinik wird (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] } },
       { text: 'Halte den Sammler der Linie auf', done: { requires_flags: [`won_${K5S_SAMMLER}`] }, target: { map: 'bh_verteilanlage', id: 'k5s_sammler', label: 'Verteilanlage' } },

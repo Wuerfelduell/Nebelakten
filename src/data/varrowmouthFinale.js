@@ -39,6 +39,8 @@ export const ROMANZE = 'k6_romanze';
 /** Nach so vielen vollen Runden ohne Abwehr hält Ismay inne. */
 export const WUERDIG_RUNDEN = 3;
 export const ENTHUELLT = 'k6_enthuellt';
+/** Auftrag fürs Finale nach Bilanz V (Prüfung K4–K7, 16.12.). */
+export const K7_FINALE = 'k7_schlusszeile';
 export const TAGE = ['k6_tag1_done', 'k6_tag2_done', 'k6_tag3_done'];
 const HALB = 'k6_tag_halb';
 /** Wie am Pult gelesen wurde: mit Nell, gegen ihr Nein oder ohne sie gefragt zu haben. */
@@ -390,6 +392,16 @@ const ISMAY_TEXT = L('Du liegst auf den Stufen des alten Leuchtfeuers, und das W
 const WUERDIG_TEXT = L('Du hast nicht zugeschlagen. Du hast nicht pariert. Du bist nicht ausgewichen. Jeden ihrer Schläge hast du genommen, und du stehst noch.\n\nIsmay lässt die Hand sinken. Die stehende Welle über dem Steg hält den Atem an. „Du hättest dich wehren können“, sagt sie. „Du hast mich gelassen.“ Sie berührt dein Gesicht mit nasser Hand. „Du bist einer Göttlichkeit würdig. Ich war es nie. Ich habe nur vierzig Jahre gewartet.“\n\n„Eine Krone fragt nicht“, sagt sie. „Aber ich habe sie schon einmal abgelegt, für Leute auf Dächern, die ich nicht kannte. Dich kenne ich.“ Sie nimmt die Krone vom Kopf und legt sie ins Wasser, wie man etwas zurückgibt. Bevor du sie aufhalten kannst, ruft sie ihren eigenen Namen hinterher, und das Wasser nimmt ihn.\n\nIhren Rest musst du ihr nicht abnehmen. Sie hat ihn dir in die Hände gelegt und deine Finger darum geschlossen, kalt und schwer. Ihr letzter Satz: „Der Alte hat dir das Ritual verschwiegen. Es steht unter dem Fels, wo er es selbst gelernt hat. Geh nicht allein hin.“',
   'You did not strike. You did not parry. You did not dodge. You took every one of her blows, and you are still standing.\n\nIsmay lowers her hand. The standing wave above the pier holds its breath. “You could have defended yourself,” she says. “You let me.” She touches your face with a wet hand. “You are worthy of divinity. I never was. I only waited forty years.”\n\n“A crown does not ask,” she says. “But I laid it down once before, for people on roofs whom I did not know. You I know.” She takes the crown from her head and lays it in the water, the way one gives something back. Before you can stop her, she calls her own name after it, and the water takes it.\n\nYou do not have to take her remnant from her. She has laid it in your hands and closed your fingers around it, cold and heavy. Her last sentence: “The Old One kept the ritual from you. It lies beneath the rock, where he learned it himself. Do not go there alone.”');
 
+/** Auftrag fürs Finale (K7_FINALE): Texte auf Modulebene, damit VM_FINALE_EN sie beim Laden kennt. */
+const FT = {
+  titel: L('Kapitel 7: Die Schlusszeile', 'Chapter 7: The Closing Line'),
+  text: L('Die Zeile im Register steht offen. Nur wer sie zu Ende liest, erfährt, wessen Name sie schließt. Danach bleiben drei Tage bis zum Duell.',
+    'The line in the register stands open. Only whoever reads it to the end learns whose name closes it. After that, three days remain until the duel.'),
+  s1: L('Lies im Registerkeller die Schlusszeile zu Ende', 'Read the closing line to the end in the register cellar'),
+  s2: L('Nutze die drei Tage bis zum Duell', 'Use the three days until the duel'),
+  s3: L('Stell dich Ismay am alten Leuchtfeuer', 'Face Ismay at the old lighthouse'),
+};
+
 export const VM_FINALE_ENDEN = {
   [ENDE_WUERDIG]: { case: 'kapitel6', title: L('Würdig', 'Worthy'), text: WUERDIG_TEXT, honor: 6,
     sets_flags: ['k6_done', ENDE_WUERDIG],
@@ -627,6 +639,21 @@ export function applyVmFinale(content) {
   // Enden: wie die übrigen Varrowmouth-Enden mit Spielende und Abspann
   for (const [id, e] of Object.entries(VM_FINALE_ENDEN)) content.endings[id] = { ...e, sets_flags: [...e.sets_flags, 'kapitel7_done', ABSPANN_OFFEN] };
   content.epiloge = [...(content.epiloge ?? []), ...epiloge()];
+
+  // Prüfung K4–K7 (16.12.): Nach Bilanz V lief kein Auftrag mehr, der Wegweiser zeigte auf Pfiff in Dunscar und die Akte lag schon
+  // im Archiv. Das Finale (Schlusszeile, drei Tage, Duell) ist jetzt ein eigener Auftrag der Akte; jedes Ende schließt ihn.
+  content.quests[K7_FINALE] = {
+    title: FT.titel, kind: 'main', case: 'kapitel6', verfolgen: true,
+    summary: FT.text,
+    steps: [
+      { text: FT.s1, done: { requires_flags: [ENTHUELLT] }, target: { map: 'vm_registerkeller', id: 'k6_ende_station', label: 'Registerkeller' } },
+      { text: FT.s2, done: { requires_flags: [TAGE[2]] }, target: { map: 'vm_stegviertel', id: 'k6_tage_station', label: 'Stegviertel' } },
+      { text: FT.s3, done: { requires_flags: ['k6_done'] }, target: { map: 'vm_leuchtbank', id: 'k6_duell_station', label: 'Leuchtbank' } },
+    ],
+  };
+  const bilanz = content.dialogues.k6_bilanz5?.nodes?.k6_bilanz5_ja ?? Object.values(content.dialogues).find((d) => d.nodes?.k6_bilanz5_ja)?.nodes.k6_bilanz5_ja;
+  if (bilanz) bilanz.start_quests = [...new Set([...(bilanz.start_quests ?? []), K7_FINALE])];
+  for (const id of Object.keys(VM_FINALE_ENDEN)) content.endings[id].complete_quests = [...new Set([...(content.endings[id].complete_quests ?? []), K7_FINALE])];
 
 }
 

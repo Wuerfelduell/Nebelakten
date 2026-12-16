@@ -185,6 +185,11 @@ function reisen(ctx) {
     else s.map = m;
     s.pendingTravel = null;
   }
+  // Wie die UI: Nach dem Starling-Kampf in Dunscar stürzt man nach Calderwick (Sturzszene, GameState.sturzOffen)
+  const sturz = sicher(ctx, 'Sturz nach Calderwick', () => s.sturzOffen?.());
+  if (sturz?.map && s.content.maps[sturz.map]) s.map = sturz.map;
+  // Wie die UI: Die K3-Kapitelende-Karte wird in Calderwick weggeklickt, erst dann beginnt Kapitel 4 (GameState.kapitelendeGesehen)
+  if (s.kapitelendeWartet?.() && s.content.maps[s.map]?.city === 'calderwick') sicher(ctx, 'Kapitelende-Karte K3', () => s.kapitelendeGesehen());
 }
 
 function kampf(ctx, id, quelle) {

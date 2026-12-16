@@ -138,6 +138,12 @@ export function applyCalderwickAkte(content) {
   for (const i of content.maps.cw_buchbinderei?.interactables ?? []) if (/^bha_anreise_\w+_brief$/.test(i.id)) {
     i.visible_if = { ...(i.visible_if ?? {}), requires_flags: [...new Set([...(i.visible_if?.requires_flags ?? []), 'kapitel4_done'])] };
   }
+  // Prüfung K4–K7 (16.12.): Derselbe Brief lag ab dem K3-Ende auch im Speisewagen in Dunscar (Pendelzug) und schickte einen an
+  // Kapitel 4 vorbei nach Briarholt. Dort gibt es ihn erst nach dem Kapitelende, wie in der Buchbinderei.
+  for (const i of content.maps.ds_speisewagen?.interactables ?? []) if (i.id === 'bha_anreise_dunscar_brief') {
+    const hide = (i.visible_if?.hide_if_flags ?? []).filter((f) => f !== 'kapitel4_done');
+    i.visible_if = { ...(i.visible_if ?? {}), requires_flags: [...new Set([...(i.visible_if?.requires_flags ?? []), 'kapitel4_done'])], hide_if_flags: hide };
+  }
 
   // Das Finale der Nebenakte verschwand mit dem Ende von Kapitel 4 (alte Hauptakte). Wer Wetherby zuerst stellte, konnte die Akte
   // nie abschließen; cwa_akt5 und Frosts Paketbrief in Briarholt (cwa_end_*) hingen dann für immer (tools/k456/durchspiel.mjs).
