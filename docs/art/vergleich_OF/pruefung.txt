@@ -1,0 +1,16 @@
+Prüfung OF gegen origin/main
+
+docs/art/of/tafel.png  [neu]  1392x3472, 1562 Farben
+public/sprites/battle/enemy_o3_verdau_echo_of.png  [neu]  576x576, 13 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_eisen_of.png  [neu]  576x576, 20 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_faden_of.png  [neu]  576x576, 21 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_kessel_of.png  [neu]  576x576, 26 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_laterne_of.png  [neu]  576x576, 22 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_maske_of.png  [neu]  576x576, 24 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_schluessel_of.png  [neu]  576x576, 19 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_sq_moor_of.png  [neu]  576x576, 18 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_sq_uhr_of.png  [neu]  576x576, 22 Farben; Figur 86–90 px in 96er-Zelle
+public/sprites/battle/enemy_o3_verdau_sq_waage_of.png  [neu]  576x576, 18 Farben; Figur 86–90 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
