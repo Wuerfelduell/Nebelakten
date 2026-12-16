@@ -90,5 +90,53 @@ export function geruechteWoerterbuch() {
   const out = {};
   for (const [de, en] of Object.values(GER_TEXT)) out[de] = en;
   for (const liste of Object.values(GER_STADT)) for (const g of liste) out[g.t[0]] = g.t[1];
+  return { ...out, ...paktWoerterbuch() };
+}
+
+/**
+ * Koop-Pakt (Ideensammlung, Seb 16.12.): Zu zweit schließt man beim Wirt einen Schwur für den nächsten Elite- oder Bosskampf,
+ * den beide gemeinsam bestreiten. Freiwillige Härte statt eines Buffs: gewinnt ihr ihn und haltet die Bedingung, gibt es
+ * Schilling (gemeinsamer Geldbeutel, nach Stadt) und Ruhe; verliert ihr, flieht ihr oder brecht die Bedingung, steigt bei beiden die Unruhe
+ * (wer noch keinen Pfad hat, verliert Nerven). Regeln in core/Geruechte.js (paktMethods).
+ */
+export const PAKTE = {
+  keiner_weicht: {
+    name: ['Keiner weicht', 'No one yields'],
+    bedingung: ['Den nächsten Elite- oder Bosskampf gewinnen, ohne an Flucht auch nur zu denken.', 'Win the next elite or boss fight without so much as thinking of running.'],
+    schwur: ['Ihr stoßt die Gläser an. „Wer zurückweicht, zahlt.“ Der Wirt sieht weg, als hätte er das schon zu oft gehört.', 'You clink glasses. "Whoever backs off, pays." The landlord looks away as if he has heard it too often.'],
+  },
+  ohne_flaschen: {
+    name: ['Ohne Flaschen', 'No bottles'],
+    bedingung: ['Den nächsten Elite- oder Bosskampf gewinnen, ohne einen einzigen Gegenstand zu benutzen.', 'Win the next elite or boss fight without using a single item.'],
+    schwur: ['Ihr stellt eure Flaschen auf den Tresen und schiebt sie weg. „Nur wir zwei.“', 'You set your bottles on the counter and push them away. "Just the two of us."'],
+  },
+  seite_an_seite: {
+    name: ['Seite an Seite', 'Side by side'],
+    bedingung: ['Den nächsten Elite- oder Bosskampf gewinnen, ohne dass einer von euch zu Boden geht.', 'Win the next elite or boss fight without either of you going down.'],
+    schwur: ['Ihr legt die Hände übereinander auf das nasse Holz. „Keiner bleibt liegen.“', 'You lay your hands on top of each other on the wet wood. "Nobody stays down."'],
+  },
+};
+
+/** Belohnung in Schilling nach Stadt (der Geldbeutel ist gemeinsam), Ruhe und Strafe (Unruhe bzw. Nerven) für beide. */
+export const PAKT_GELD = { kettlegate: 300, wexmoor: 800, dunscar: 2000, calderwick: 4000, briarholt: 4000, varrowmouth: 6000 };
+export const PAKT_RUHE = 20;
+export const PAKT_STRAFE = 25;
+
+export const PAKT_TEXT = {
+  frage: ['Einen Pakt schließen …', 'Make a pact …'],
+  aktiv: ['Euer Pakt …', 'Your pact …'],
+  titel: ['Einen Pakt schließen', 'Make a pact'],
+  erklaerung: ['Ein Schwur für den nächsten Elite- oder Bosskampf, den ihr zu zweit bestreitet. Haltet ihr ihn, gibt es Schilling und für beide etwas Ruhe. Brecht ihr ihn, verliert ihr oder flieht ihr, werden die Stimmen bei euch beiden lauter.', 'An oath for the next elite or boss fight you take on together. Keep it, and you get shillings and some calm for both. Break it, lose or run, and the voices grow louder for both of you.'],
+  zurueck: ['Doch nicht', 'Never mind'],
+  steht: ['Euer Pakt steht noch:', 'Your pact still stands:'],
+  gehalten: ['Pakt gehalten. Ihr seht euch kurz an und nickt. Ihr bekommt {0} Schilling, und die Stimmen werden leiser.', 'Pact kept. You glance at each other and nod. You get {0} shillings, and the voices grow quieter.'],
+  gebrochen: ['Pakt gebrochen. Der Schwur hängt noch zwischen euch, schwer wie nasse Wolle. Die Stimmen werden bei euch beiden lauter.', 'Pact broken. The oath still hangs between you, heavy as wet wool. The voices grow louder for both of you.'],
+};
+
+/** Wörterbuch des Pakts (tools/i18n-geruechte.mjs schreibt beides in eine Datei). */
+export function paktWoerterbuch() {
+  const out = {};
+  for (const p of Object.values(PAKTE)) for (const k of ['name', 'bedingung', 'schwur']) out[p[k][0]] = p[k][1];
+  for (const [de, en] of Object.values(PAKT_TEXT)) out[de] = en;
   return out;
 }

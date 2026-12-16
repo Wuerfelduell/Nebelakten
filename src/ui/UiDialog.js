@@ -7,6 +7,7 @@ import { guessMood } from '../core/Moods.js';
 import { GIFT_KINDS } from '../core/Relations.js';
 import { galerieMerke } from '../core/Galerie.js';
 import { advice } from '../core/Guide.js';
+import { PAKT_TEXT } from '../data/geruechte.js';
 import {
   itemIcon, lonerBar, lonerMood, relationMood, relationBadge, portrait, wantedImg, sceneImg, riskIcon, RISK_TITLES, uiSprite, esc, paragraphs,
 } from './uiShared.js';
@@ -76,6 +77,8 @@ export class UiDialog {
       // Gerüchte beim Wirt (core/Geruechte.js): ein Getränk, ein Gerücht je Versorgungstakt
       const ger = this.as(() => s.gerFrage?.(npc.id));
       if (ger) choices.splice(Math.max(0, choices.length - 1), 0, { text: ger, geruecht: true });
+      const pakt = this.as(() => s.paktFrage?.(npc.id)); // Koop-Pakt: nur zu zweit
+      if (pakt) choices.splice(Math.max(0, choices.length - 1), 0, { text: pakt, pakt: true });
       if (this.as(() => s.canImpersonate(npc.id))) choices.splice(Math.max(0, choices.length - 1), 0, { text: `Als ${this.as(() => s.maskeIdentity())?.name ?? '…'} auftreten …`, maske: true });
       this.dialogue.menuNode = nodeId;
     }
@@ -111,6 +114,11 @@ export class UiDialog {
       if (!r.repeat) this.sfx(uiSound('dialogue', r.ok ? 'ok' : 'error'), { volume: 0.6 });
       this.dialogue.prefix = r.text;
       this.showNode(this.dialogue.menuNode);
+      return;
+    }
+    if (choice.pakt) {
+      const stand = this.as(() => this.state.paktStand());
+      if (stand) { this.dialogue.prefix = stand; this.showNode(this.dialogue.menuNode); } else this.openPakt();
       return;
     }
     if (choice.pfad) {
@@ -172,6 +180,29 @@ export class UiDialog {
 
   /** Zurück ins Menü der Figur (ohne neue Begrüßung). */
   closeGift() {
+    this.showNode(this.dialogue.menuNode);
+  }
+
+  /** Koop-Pakt beim Wirt (core/Geruechte.js): drei Schwüre für den nächsten Elite- oder Bosskampf zu zweit. */
+  openPakt() {
+    const s = this.state;
+    const { npc } = this.dialogue;
+    const liste = s.paktListe();
+    const el = this.open('pakt', `${portrait(npc.id, relationMood(s, npc.id))}
+      <div class="speaker">${esc(npc.name)} <span class="role">${esc(npc.role ?? '')}</span>${relationBadge(s, npc.id)}</div>
+      <h3>${esc(PAKT_TEXT.titel[0])}</h3>
+      <p class="tastes">${esc(PAKT_TEXT.erklaerung[0])}</p>
+      <ul class="choices giftlist">${liste.map((p, i) => `<li><button data-pakt="${p.id}"><span class="key">${i + 1}</span> <b>${esc(p.name)}</b><br><span class="muted">${esc(p.bedingung)}</span></button></li>`).join('')}</ul>
+      <div class="actions"><button data-act="back">${esc(PAKT_TEXT.zurueck[0])} <span class="key">Esc</span></button></div>`, 'dialogue with-portrait gift');
+    this.paktIds = liste.map((p) => p.id);
+    el.querySelectorAll('[data-pakt]').forEach((b) => { b.onclick = () => this.paktPick(b.dataset.pakt); });
+    el.querySelector('[data-act=back]').onclick = () => this.closeGift();
+  }
+
+  paktPick(id) {
+    const r = this.as(() => this.state.paktSchliessen(id));
+    this.sfx(uiSound('dialogue', r.ok ? 'ok' : 'error'), { volume: 0.6 });
+    this.dialogue.prefix = r.text || null;
     this.showNode(this.dialogue.menuNode);
   }
 

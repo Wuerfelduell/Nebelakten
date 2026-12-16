@@ -2,7 +2,7 @@
 // Weltgerüchte stimmen immer (sie lesen denselben Würfel wie Kopfgeldjäger, benannte Gegner und Auktionswagen), Stadtgerede
 // ist Stimmung. Flags: `ger_t_<npc>_<takt>_<schlüssel>` (welches Gerücht in diesem Takt, ältere werden gelöscht) und
 // `ger_h_<id>` (Stadtgerede schon gehört, damit es sich erst wiederholt, wenn alles erzählt ist). Kein neues Spielstandfeld.
-import { GER_WIRTE, GER_TEXT, GER_STADT, GER_WELT_ANTEIL } from '../data/geruechte.js';
+import { GER_WIRTE, GER_TEXT, GER_STADT, GER_WELT_ANTEIL, PAKTE, PAKT_GELD, PAKT_RUHE, PAKT_STRAFE, PAKT_TEXT } from '../data/geruechte.js';
 import { TAKT_SECONDS } from './Clock.js';
 import { seeded } from './Gatherings.js';
 import { KGJ_GRUPPEN } from '../data/kopfgeldjaeger.js';
@@ -135,5 +135,61 @@ export const geruechtMethods = {
     if (key) this.flags.add(`ger_t_${npcId}_${this.gerTakt()}_${key}`);
     this.emit('changed');
     return { ok: true, key, text: `${de(GER_TEXT.einschenken)}\n\n${(key && this.gerWeltText(key)) ?? de(GER_TEXT.leer)}` };
+  },
+};
+
+// Koop-Pakt (data/geruechte.js PAKTE): beim Wirt, nur zu zweit. Flag `pakt_<id>` = laufender Schwur (höchstens einer).
+// Entschieden wird im nächsten Elite- oder Bosskampf, den beide bestreiten (CombatRunde.finish → paktCombatEnd).
+export const paktMethods = {
+  paktAktiv() {
+    for (const id of Object.keys(PAKTE)) if (this.flags.has(`pakt_${id}`)) return id;
+    return null;
+  },
+
+  /** Option im Gespräch beim Wirt, oder null (nur im Koop). */
+  paktFrage(npcId) {
+    if (!this.gerWirt(npcId) || !this.hasP2?.()) return null;
+    return de(this.paktAktiv() ? PAKT_TEXT.aktiv : PAKT_TEXT.frage);
+  },
+
+  /** Wählbare Pakte: [{ id, name, bedingung }]. */
+  paktListe() {
+    return Object.entries(PAKTE).map(([id, p]) => ({ id, name: de(p.name), bedingung: de(p.bedingung) }));
+  },
+
+  /** Stand des laufenden Pakts als Text, oder null. */
+  paktStand() {
+    const id = this.paktAktiv();
+    return id ? `${de(PAKT_TEXT.steht)}\n\n${de(PAKTE[id].name)}\n\n${de(PAKTE[id].bedingung)}` : null;
+  },
+
+  paktSchliessen(id) {
+    if (!PAKTE[id] || !this.hasP2?.() || this.paktAktiv()) return { ok: false, text: '' };
+    this.flags.add(`pakt_${id}`);
+    this.emit('changed');
+    return { ok: true, text: `${de(PAKTE[id].schwur)}\n\n${de(PAKTE[id].name)}\n\n${de(PAKTE[id].bedingung)}` };
+  },
+
+  /** Kampfende: entscheidet den Pakt, wenn es ein Elite- oder Bosskampf zu zweit war. Gibt den Text fürs Ergebnis zurück. */
+  paktCombatEnd(c) {
+    const id = this.paktAktiv();
+    const enc = c?.enc ?? {};
+    if (!id || enc.practice || !(enc.boss || enc.elite) || !c.fighters?.[1] || !c.fighters?.[2] || !c.outcome) return null;
+    const won = c.outcome === 'won';
+    const gehalten = won && (id !== 'keiner_weicht' || !c.paktFlucht)
+      && (id !== 'ohne_flaschen' || !c.itemsUsedTotal)
+      && (id !== 'seite_an_seite' || ![1, 2].some((n) => c.fighters[n].down));
+    this.flags.delete(`pakt_${id}`);
+    const beide = (fn) => { for (const n of [1, 2]) this.withPlayer(n, fn, { quiet: true }); };
+    if (gehalten) {
+      const geld = PAKT_GELD[this.gerStadt()] ?? PAKT_GELD.kettlegate;
+      this.addMoney(geld, { reason: de(PAKTE[id].name) }); // gemeinsamer Geldbeutel (core/Party.js)
+      beide(() => { if (this.isBeyonder()) this.calmUnruhe(PAKT_RUHE); else this.setComposure(this.composure + PAKT_RUHE); });
+      this.emit('changed');
+      return de(PAKT_TEXT.gehalten).replace('{0}', geld);
+    }
+    beide(() => { if (this.isBeyonder()) this.setUnruhe(this.unruhe + PAKT_STRAFE); else this.setComposure(this.composure - PAKT_STRAFE); });
+    this.emit('changed');
+    return de(PAKT_TEXT.gebrochen);
   },
 };

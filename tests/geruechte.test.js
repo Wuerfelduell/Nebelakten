@@ -94,3 +94,52 @@ test('Gerüchte: englisches Wörterbuch ist aktuell, alle Namen in Gerüchten ü
     assert.ok(!/\bIhnen\b|\b(haben|sind|können|sollten|wollen|müssen) Sie\b|\bSie (sich|mir|uns)\b/.test(de), `duzen: ${de}`);
   }
 });
+
+// --- Koop-Pakt ---------------------------------------------------------------------------------------------------
+const koop = () => { const s = fresh('maud'); s.addP2(); return s; };
+const kampf = (o = {}) => ({ enc: { elite: true }, fighters: { 1: { down: false }, 2: { down: false } }, outcome: 'won', itemsUsedTotal: 0, ...o });
+
+test('Koop-Pakt: nur zu zweit beim Wirt, höchstens einer', () => {
+  assert.equal(fresh('maud').paktFrage('maud'), null, 'allein kein Pakt');
+  const s = koop();
+  assert.equal(s.paktFrage('maud'), 'Einen Pakt schließen …');
+  assert.equal(s.paktFrage('kittering'), null);
+  assert.ok(s.paktSchliessen('ohne_flaschen').ok);
+  assert.equal(s.paktFrage('maud'), 'Euer Pakt …');
+  assert.ok(!s.paktSchliessen('keiner_weicht').ok);
+  assert.ok(s.paktStand().includes('Ohne Flaschen'));
+});
+
+test('Koop-Pakt: zählt nur im nächsten Elite- oder Bosskampf zu zweit', () => {
+  const s = koop();
+  s.paktSchliessen('seite_an_seite');
+  assert.equal(s.paktCombatEnd(kampf({ enc: {} })), null, 'normaler Gegner');
+  assert.equal(s.paktCombatEnd(kampf({ enc: { boss: true, practice: true } })), null, 'Übung');
+  assert.equal(s.paktCombatEnd(kampf({ fighters: { 1: { down: false } } })), null, 'allein');
+  assert.equal(s.paktAktiv(), 'seite_an_seite');
+});
+
+test('Koop-Pakt: gehalten gibt Schilling und Ruhe, gebrochen Unruhe für beide', () => {
+  const s = koop();
+  const geld = s.money;
+  s.paktSchliessen('ohne_flaschen');
+  assert.match(s.paktCombatEnd(kampf()), /^Pakt gehalten/);
+  assert.equal(s.money, geld + 300);
+  assert.equal(s.paktAktiv(), null);
+  for (const [id, o] of [['ohne_flaschen', { itemsUsedTotal: 1 }], ['keiner_weicht', { paktFlucht: true }], ['seite_an_seite', { fighters: { 1: { down: false }, 2: { down: true } } }], ['keiner_weicht', { outcome: 'lost' }], ['ohne_flaschen', { outcome: 'fled' }]]) {
+    s.paktSchliessen(id);
+    s.pathway = { id: 'eisen', seq: 7, digestion: 0 };
+    s.unruhe = 0;
+    s.withPlayer(2, () => { s.pathway = { id: 'faden', seq: 7, digestion: 0 }; s.unruhe = 0; });
+    assert.match(s.paktCombatEnd(kampf(o)), /^Pakt gebrochen/, `${id} ${JSON.stringify(o)}`);
+    assert.ok(s.unruhe > 0, id);
+    assert.ok(s.withPlayer(2, () => s.unruhe) > 0, `${id}: Spieler 2 zahlt mit`);
+    assert.equal(s.paktAktiv(), null);
+  }
+});
+
+test('Koop-Pakt: Kampfende ruft den Pakt auf, Flucht wird gemerkt', () => {
+  const runde = readFileSync(new URL('../src/core/CombatRunde.js', import.meta.url), 'utf8');
+  assert.match(runde, /s\.paktCombatEnd\?\.\(this\)/);
+  assert.match(readFileSync(new URL('../src/core/CombatFertigkeit.js', import.meta.url), 'utf8'), /this\.paktFlucht = true/);
+});
