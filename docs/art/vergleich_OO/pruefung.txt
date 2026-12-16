@@ -1,0 +1,39 @@
+Nebelakten • OO – Pergament-Karten statt Freisteller Teil 2 (23)
+Bezugsstand main fd61d08aef8bc1b27e44e8624dc7b1bc6e03b07a
+
+Unabhängige Prüfung der exportierten PNGs
+Die lokale Ausführung von tools/codex/pruefen.py war nicht möglich.
+Die folgende Auswertung vergleicht die dekodierten RGBA-Pixel mit dem Bezugsstand.
+Für die Motivhöhe zählt der Umriss vor dem Auftragen auf das Pergament mit.
+Die letzte Spalte gibt den Anteil geänderter Pixel an allen 12.288 deckenden
+Pixeln der neuen Karte an. Transparenz im alten Bild gilt als Änderung.
+
+Datei unter public/sprites/ui/bestiary/         Format    Farben  Alpha  Höhe  Geändert
+F_vg_all_marktschreier.png                     96×128       23    255  76 px  98,24 %
+F_vg_all_grenzstein.png                        96×128       25    255  74 px  97,56 %
+F_vg_all_fuhrmannsschatten.png                 96×128       23    255  75 px  96,43 %
+F_vg_all_brueckenzoll.png                      96×128       23    255  73 px  98,54 %
+F_vg_all_boss_landvermesser.png                96×128       27    255  77 px  97,40 %
+F_vg_all_boss_schlafkutsche.png                96×128       30    255  75 px  98,20 %
+F_vg_bh_glasmotte.png                          96×128       28    255  75 px  99,75 %
+F_vg_bh_bluetenkopf.png                        96×128       23    255  76 px  98,58 %
+F_vg_bh_wurzelgaenger.png                      96×128       27    255  75 px  97,59 %
+F_vg_bh_boss_glasgaertner.png                  96×128       28    255  77 px  98,50 %
+F_vg_bh_rohrwurm.png                           96×128       25    255  70 px  99,96 %
+F_vg_bh_waeschegeist.png                       96×128       25    255  74 px  97,87 %
+F_vg_bh_dampfschwester.png                     96×128       25    255  75 px  98,06 %
+F_vg_bh_boss_waescherei.png                    96×128       25    255  78 px  97,68 %
+F_vg_bh_sudtraeger.png                         96×128       26    255  76 px  97,66 %
+F_vg_bh_boss_mutterwurzel.png                  96×128       31    255  76 px  97,84 %
+F_k3k_kupferdieb.png                           96×128       29    255  77 px  97,84 %
+F_k3k_schienenlaeufer.png                      96×128       30    255  74 px  98,17 %
+F_k3k_lohnfaelscher.png                        96×128       27    255  76 px  97,74 %
+F_k3k_staubschmuggler.png                      96×128       30    255  75 px  98,01 %
+F_k3k_walzenhehler.png                         96×128       28    255  77 px  98,72 %
+F_k3k_signalbrecher.png                        96×128       27    255  77 px  97,44 %
+F_k3p_lampengutachter.png                      96×128       27    255  76 px  97,63 %
+
+23 verschiedene Karten geprüft. Alle sind vollständig deckend.
+Jedes Motiv bildet eine zusammenhängende Gruppe bei Prüfung mit acht Nachbarn.
+Der Vergleich mit dem ersten Kampfbild steht in docs/art/oo/tafel.png.
+Bei der Mutterwurzel endet Bild 0 vor der nächsten Reihe ab Zeile 112.
