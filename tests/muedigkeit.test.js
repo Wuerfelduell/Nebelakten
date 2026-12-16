@@ -100,3 +100,43 @@ test('Testmodus: keine Übermüdung', () => {
   s.playTime = 20 * N;
   assert.equal(s.muedigkeit().stufe, 0);
 });
+
+test('Koop: Zähler gemeinsam, Faktor und Abbau für beide, auch nach Speichern und Laden', () => {
+  const s = pfad(new GameState(content));
+  s.addP2();
+  s.p2.pathway = { id: 'eisen', seq: 7, digestion: 0 };
+  s.playTime = 8 * N + 5; // 4 Nächte: ×2, Abbau 25 %
+  assert.equal(s.muedigkeit().stufe, 4);
+  // Zuwachs bei Spieler 2
+  s.withPlayer(2, () => { s.unruhe = 0; s.setUnruhe(10); });
+  assert.equal(s.p2.unruhe, 20);
+  // Abbau bei Spieler 2 über tickParty
+  s.p2.unruhe = 40;
+  s.tickParty(4);
+  assert.ok(Math.abs(s.p2.unruhe - (40 - 0.25 * 0.25 * 4)) < 1e-6, `P2 baut gebremst ab (${s.p2.unruhe})`);
+  // Speichern/Laden: Stufe und Wirkung für P2 bleiben
+  const t = new GameState(content);
+  t.load(s.serialize());
+  assert.equal(t.muedigkeit().stufe, 4);
+  t.withPlayer(2, () => { t.unruhe = 0; t.setUnruhe(10); });
+  assert.equal(t.p2.unruhe, 20);
+  // ein Schlaf setzt beide zurück
+  t.playTime = 9 * N + 5;
+  t.schlafMerken('nacht');
+  t.withPlayer(2, () => { t.unruhe = 0; t.setUnruhe(10); });
+  assert.equal(t.p2.unruhe, 10);
+  t.unruhe = 0; t.setUnruhe(10);
+  assert.equal(t.unruhe, 10);
+});
+
+test('Koop: nur Spieler 2 hat einen Pfad → Anzeige und Hinweis trotzdem', () => {
+  const s = new GameState(content);
+  s.addP2();
+  s.p2.pathway = { id: 'eisen', seq: 7, digestion: 0 };
+  const notes = [];
+  s.on?.('notice', (t) => notes.push(t));
+  s.wetterTick();
+  s.playTime = 6 * N + 5;
+  s.wetterTick();
+  assert.ok(notes.some((t) => /Übermüdet/.test(t)), 'Hinweis bei Stufenaufstieg, auch wenn nur P2 Pfadgänger ist');
+});
