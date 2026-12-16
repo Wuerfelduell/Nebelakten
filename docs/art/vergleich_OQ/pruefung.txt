@@ -1,0 +1,26 @@
+Prüfung OQ gegen origin/main
+
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_echo.png  [überschrieben]  96x128, 27 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_eisen.png  [überschrieben]  96x128, 24 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_faden.png  [überschrieben]  96x128, 26 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_kessel.png  [überschrieben]  96x128, 28 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_laterne.png  [überschrieben]  96x128, 23 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_maske.png  [überschrieben]  96x128, 28 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_schluessel.png  [überschrieben]  96x128, 26 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_sq_moor.png  [überschrieben]  96x128, 26 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_sq_uhr.png  [überschrieben]  96x128, 25 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_heiligenwaechter_sq_waage.png  [überschrieben]  96x128, 22 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_echo.png  [überschrieben]  96x128, 24 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_eisen.png  [überschrieben]  96x128, 23 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_faden.png  [überschrieben]  96x128, 21 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_kessel.png  [überschrieben]  96x128, 26 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_laterne.png  [überschrieben]  96x128, 27 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_maske.png  [überschrieben]  96x128, 31 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_schluessel.png  [überschrieben]  96x128, 24 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_sq_moor.png  [überschrieben]  96x128, 21 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_sq_uhr.png  [überschrieben]  96x128, 25 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/gx_hg_schwellenwaechter_sq_waage.png  [überschrieben]  96x128, 25 Farben; 95 % Pixel geändert
+docs/art/oq/tafel.png  [neu]  1464x3668, 1038 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
