@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | 1 | Kettlegate | Der Fall des verschwundenen Lampenanzünders führt zu Ermittlungen rund um das Polizeirevier. |
 | 2 | Wexmoor | In der Moorstadt liegen neue Akten. |
-| 3 | Dunscar | Die Bahnlinie endet in der Bergbaustadt. Am Endbahnhof stellt sich der Pfadgänger Professor Starling. |
+| 3 | Dunscar | Die Bahnlinie endet in der Bergbaustadt. Am Endbahnhof wartet der letzte Kampf. |
 
-Zusammen umfassen die drei Kapitel rund 20 Spielstunden. Nach dem Starling-Kampf erscheint ein sichtbarer Abschlusshinweis. Für den Shop gilt die Formulierung „Early-Access-Inhalt endet hier“ / “Early Access content ends here”.
+Zusammen umfassen die drei Kapitel rund 20 Spielstunden. Nach dem letzten Kampf erscheint ein sichtbarer Abschlusshinweis. Wer dort wartet, nennt der Shop nicht (Seb 16.12.: Spoiler; keine Starling-Bilder, kein Name). Für den Shop gilt die Formulierung „Early-Access-Inhalt endet hier“ / “Early Access content ends here”.
 
 **Abgleich mit dem Spiel (16.12.):** `K3_ENDE_FOOTER` in `src/data/aufstieg.js` sagt „Hier endet der Early-Access-Inhalt. … Du kannst weiterspielen: Kapitel 4 beginnt an der Aufschlagstelle in Calderwick und ist noch in Arbeit.“ Der Shop sagt deshalb offen, dass man Kapitel 4 betreten kann, es aber unfertig ist und nicht zum versprochenen Umfang gehört. Er bewirbt es nicht als Feature.
 

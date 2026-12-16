@@ -16,14 +16,14 @@ PLAN = [
     ('fallwand', 0.0, 6.0, 'voll', '', ''),
     ('altmarkt', 0.5, 4.0, 'lb', 'Befrage die Stadt. Zieh deine eigenen Schlüsse.', 'Question the city. Draw your own conclusions.'),
     ('aufstieg', 0.0, 4.0, 'zoom3:340:280', 'Trink den Trank. Werde Pfadgänger.', 'Drink the potion. Become a Pathwalker.'),
-    ('chorfanatiker', 0.5, 7.0, 'kampf', 'Rundenkämpfe mit Taktgefühl.', 'Turn-based fights with timing.'),
+    ('chorfanatiker', 0.5, 3.5, 'kampf', 'Rundenkämpfe mit Taktgefühl.', 'Turn-based fights with timing.'),
     ('wexmoor', 0.3, 4.5, 'lb', 'Drei Städte. Jede verbirgt etwas.', 'Three cities. Each one hiding something.'),
     ('bahnhof', 0.3, 3.5, 'lb', '', ''),
     ('kalkmarkt', 0.3, 4.5, 'lb', '', ''),
     ('koop', 0.3, 4.5, 'lb', 'Allein oder zu zweit – lokal und online.', 'Solo or co-op – local and online.'),
-    # 16.12.: Seb will ein gefährliches Spiel, der Trailer sagt es offen.
-    # Ab 2,3 s: vorher liegt das Boss-Namensband noch über dem ersten Taktbalken (der Take greift sofort an).
-    ('starling', 2.3, 5.7, 'kampf', 'Wer unvorbereitet kämpft, verliert.', 'Fight unprepared and you will lose.'),
+    # 16.12.: Seb will ein gefährliches Spiel, der Trailer sagt es offen. Zweite Hälfte des Lagerhaus-Kampfes als Schlussbild.
+    ('chorfanatiker', 4.0, 3.5, 'kampf', 'Wer unvorbereitet kämpft, verliert.', 'Fight unprepared and you will lose.'),
+    # Kein Starling im Trailer (Seb 16.12.: Spoiler). Der Take bleibt in szenen.mjs, kommt aber nicht in den Schnitt.
 ]
 SCHWARZ, LOGO_DAUER = 1.0, 6.5
 ENDE = {
