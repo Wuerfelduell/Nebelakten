@@ -3100,7 +3100,7 @@ const CW_THEME_SPECS = {
   cw_amt: { fallback: 'stone', floor: [0, 1], wear: [2], wallTop: [4], wallFace: [5], window: [8, 9], tube: [8, 9, 10, 11] },
   cw_sortierhalle: { sheet: 'cw_amt', fallback: 'stone', floor: [16, 17], debris: [18], wear: [19], wallTop: [20], wallFace: [21], window: [8, 10] },
   cw_archivsaal: { sheet: 'cw_amt', fallback: 'wood0', floor: [12], edge: [13, 15], wallTop: [4], wallFace: [5], window: [8, 11] },
-  cw_kueche: { fallback: 'stone', floor: [0, 1], wear: [2], wallTop: [12], wallFace: [13], window: [14, 15], stove: [4, 5, 6, 7], table: [8, 9, 10, 11] },
+  cw_kueche: { fallback: 'stone', floor: [0], wear: [2], wallTop: [12], wallFace: [13], window: [14, 15], stove: [4, 5, 6, 7], table: [8, 9, 10, 11] },
   cw_fundament: { fallback: 'stone', floor: [0, 1], debris: [2, 3], wallTop: [4], wallFace: [5], window: [8, 9], niche: [8, 9, 10, 11, 12, 13], shelf: [16, 17, 18, 19], column: [20, 21, 22, 23] },
 };
 export const CW_THEME_KEYS = Object.keys(CW_THEME_SPECS);
