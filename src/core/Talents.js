@@ -74,6 +74,9 @@ export const buffLabel = (b) => (Object.hasOwn(BUFF_LABELS, b.key) ? BUFF_LABELS
 /** Ab dieser Verdauung der Sequenz gilt `talent_50` statt `talent`. */
 export const TALENT_UPGRADE_DIGEST = 50;
 
+/** Plätze für Tränke in der Schnellleiste je Spieler. */
+export const QUICK_ITEM_MAX = 3;
+
 export const fmtSec = (s) => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.ceil(s % 60)).padStart(2, '0')} min` : `${Math.ceil(s)} s`);
 
 export const talentMethods = {
@@ -82,6 +85,7 @@ export const talentMethods = {
     this.talentCd = {}; // id -> talentTime, ab dem die Fähigkeit wieder bereit ist
     this.buffs = []; // [{key, value, until, source}]
     this.skillHidden = []; // Kampffertigkeiten, die im Kampfmenü ausgeblendet sind (je Spieler, Pfad-Tab)
+    this.quickItems = []; // Tränke in der Schnellleiste (je Spieler, Seb 16.12.)
     this.revealUntil = 0;
     this.scareUntil = 0;
     this.clockFrozen = 0; // Sekunden, die die Uhr der Stadt noch steht
@@ -271,8 +275,41 @@ export const talentMethods = {
     return { ok: true, hidden: hide };
   },
 
+  /**
+   * Tränke in der Schnellleiste (Seb 16.12.): bis zu QUICK_ITEM_MAX Verbrauchsgüter je Spieler, die außerhalb des Kampfes wirken.
+   * Sie stehen hinter den Welt-Fähigkeiten und vor der Gestalt; ein leerer Platz bleibt liegen, damit Nachkaufen ihn wieder füllt.
+   * Im Kampf stehen sie im Gegenstände-Menü vorn (gleiche Regeln: ein Gegenstand je Zug, Pakt „Ohne Flaschen“ zählt weiter).
+   */
+  quickItemOk(id) {
+    const it = this.content?.items?.[id];
+    return !!it && it.kind === 'consumable' && !it.combat_only && !it.cleanse;
+  },
+
+  quickItemList() {
+    this.quickItems = (this.quickItems ?? []).filter((id) => this.quickItemOk(id)).slice(0, QUICK_ITEM_MAX);
+    return this.quickItems;
+  },
+
+  isQuickItem(id) {
+    return (this.quickItems ?? []).includes(id);
+  },
+
+  toggleQuickItem(id) {
+    const list = this.quickItemList();
+    if (list.includes(id)) {
+      this.quickItems = list.filter((x) => x !== id);
+      this.emit('changed');
+      return { ok: true, on: false };
+    }
+    if (!this.quickItemOk(id)) return { ok: false, on: false, text: 'Das passt nicht in die Schnellleiste.' };
+    if (list.length >= QUICK_ITEM_MAX) return { ok: false, on: false, text: `In der Schnellleiste ist Platz für ${QUICK_ITEM_MAX} Tränke. Nimm erst einen heraus.` };
+    this.quickItems = [...list, id];
+    this.emit('changed');
+    return { ok: true, on: true };
+  },
+
   serializeTalents() {
-    return { talentTime: Math.round(this.talentTime), talentCd: this.talentCd, buffs: this.buffs, revealUntil: Math.round(this.revealUntil), scareUntil: Math.round(this.scareUntil), clockFrozen: Math.round(this.clockFrozen), skillHidden: this.skillHidden ?? [] };
+    return { talentTime: Math.round(this.talentTime), talentCd: this.talentCd, buffs: this.buffs, revealUntil: Math.round(this.revealUntil), scareUntil: Math.round(this.scareUntil), clockFrozen: Math.round(this.clockFrozen), skillHidden: this.skillHidden ?? [], quickItems: this.quickItems ?? [] };
   },
 
   loadTalents(data) {
@@ -280,6 +317,7 @@ export const talentMethods = {
     this.talentCd = { ...(data.talentCd ?? {}) };
     this.buffs = cleanBuffs(data.buffs);
     this.skillHidden = texte(data.skillHidden);
+    this.quickItems = texte(data.quickItems).slice(0, QUICK_ITEM_MAX);
     this.revealUntil = data.revealUntil ?? 0;
     this.scareUntil = data.scareUntil ?? 0;
     this.clockFrozen = data.clockFrozen ?? 0;

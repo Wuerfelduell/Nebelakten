@@ -402,7 +402,11 @@ export class UiKampf {
       ];
       this.layer.querySelector('.cb-text').innerHTML = `<p>${esc(sk.name)}</p><p>Wen willst du heilen?</p>`;
     } else {
-      entries = mine(() => this.state.items()).filter((i) => i.kind === 'consumable' && !i.cleanse).map((i) => ({ text: `${i.name} ×${i.count}`, icon: i.id, desc: i.desc, act: { type: 'item', id: i.id }, disabled: !c.itemAllowed?.(i.id) }));
+      // Tränke aus der Schnellleiste stehen vorn (Seb 16.12.), damit sie auf den ersten Tasten liegen; die Regeln bleiben dieselben
+      const quick = mine(() => this.state.quickItemList?.() ?? []);
+      const list = mine(() => this.state.items()).filter((i) => i.kind === 'consumable' && !i.cleanse);
+      const rank = (i) => { const q = quick.indexOf(i.id); return q < 0 ? quick.length : q; };
+      entries = list.map((i, k) => ({ i, k })).sort((a, b) => rank(a.i) - rank(b.i) || a.k - b.k).map(({ i }) => ({ text: `${quick.includes(i.id) ? '★ ' : ''}${i.name} ×${i.count}`, icon: i.id, desc: i.desc, act: { type: 'item', id: i.id }, disabled: !c.itemAllowed?.(i.id) }));
       if (!entries.length) entries = [{ text: 'Keine Gegenstände', disabled: true }];
     }
     if (sub !== 'main') entries.push({ text: 'Zurück', back: sub === 'target' ? 'skills' : true });

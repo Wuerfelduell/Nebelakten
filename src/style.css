@@ -1251,6 +1251,13 @@ img.scene.koop2trennung { display: block; width: 15em; height: auto; margin: 0 a
 .talentbar .tcd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--ink); font-size: 0.8em; line-height: 1; text-shadow: 0 0.125em 0 #000, 0 0 0.3em #000; }
 .talentbar .tslot .key { position: absolute; right: -0.3em; bottom: -0.3em; font-size: 0.65em; line-height: 1; padding: 0.05em 0.25em; }
 .talentbar.p2 .tslot .key::before { content: 'N'; opacity: 0.7; }
+/* Tränke in der Schnellleiste (Seb 16.12.): Vorrat unten links, leer bleibt der Platz grau liegen */
+.talentbar .tslot.quick .item-icon.big { width: 1.75em; height: 1.75em; image-rendering: pixelated; margin: 0; }
+.talentbar .tslot.quick .tcount { position: absolute; left: 0.15em; top: 0.1em; font-size: 0.6em; line-height: 1; color: var(--ink); text-shadow: 0 0.125em 0 #000, 0 0 0.3em #000; }
+.talentbar .tslot.quick.empty { border-color: #4a4050; }
+.talentbar .tslot.quick.empty .item-icon { filter: grayscale(1) brightness(0.5); }
+.talentbar .tslot.quick.empty .tcount { color: #c86a5a; }
+.quickpin.on { color: var(--gold); border-color: var(--gold); }
 html.touch .talentbar { bottom: 0.6em; gap: 0.4em; }
 html.touch .talentbar .tslot { width: 3.2em; height: 3.2em; }
 
