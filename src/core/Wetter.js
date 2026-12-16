@@ -95,6 +95,25 @@ export function wetterAt(playTime, city = 'kettlegate') {
 /** Nickerchen frühestens so lange nach der letzten Rast (15 Minuten, unabhängig von der Tageslänge). */
 export const NAP_COOLDOWN = 15 * 60;
 export const NAP_HEAL = 0.5;
+
+/**
+ * Übermüdung (Seb 16.12.): Wer Nacht um Nacht nicht schläft, dem steigt die Unruhe schneller und sie klingt schlechter ab.
+ * Index = verpasste Nächte seit dem letzten richtigen Schlaf (Bett nachts oder Schlaf auf der Reise); ab 5 bleibt es bei der letzten Stufe.
+ * Nickerchen zählen nicht. Gemeinsam im Koop (beide schlafen im selben Bett), wirkt auf die Unruhe beider Spieler.
+ */
+export const MUEDE_STUFEN = [
+  { name: null, gain: 1, decay: 1 },
+  { name: 'Müde', gain: 1, decay: 1 },
+  { name: 'Übernächtigt', gain: 1.25, decay: 0.75 },
+  { name: 'Übermüdet', gain: 1.5, decay: 0.5 },
+  { name: 'Erschöpft', gain: 2, decay: 0.25 },
+  { name: 'Am Ende', gain: 2.5, decay: 0 },
+];
+/** Wie viele Nächte (ungerade Phasen) liegen ganz zwischen Phase `ruhe` und Phase `jetzt`? */
+export const verpassteNaechte = (ruhe, jetzt) => {
+  const ungeradeBis = (x) => Math.max(0, Math.floor((x + 1) / 2)); // ungerade Zahlen in [0, x]
+  return Math.max(0, ungeradeBis(jetzt - 1) - ungeradeBis(ruhe));
+};
 /** Chance auf einen Traum beim Schlafen in der Nacht. */
 export const TRAUM_CHANCE = 0.6;
 
@@ -188,6 +207,7 @@ export const wetterMethods = {
     if (changed && this.wetterGesehen) this.emit('wetter', { art, nebelnacht: nn });
     if (changed) this.emit('changed');
     this.wetterGesehen = true;
+    this.muedeMelden();
   },
 
   // --- Schlafen ------------------------------------------------------------------------
@@ -209,13 +229,54 @@ export const wetterMethods = {
       return { kind: null, text: `Du hast diese Nacht schon geschlafen. Der Morgen kommt in ${min(toNext)}.` };
     }
     if (waitNap <= 0) return { kind: 'nickerchen' };
-    return { kind: null, text: `Du bist nicht müde. Ein Nickerchen geht in ${min(waitNap)}, richtig schlafen kannst du nachts (in ${min(toNext)}).` };
+    const muede = this.pathway && this.muedeNaechte() > 0; // Übermüdung: „nicht müde“ wäre gelogen
+    return { kind: null, text: `${muede ? 'Du bist todmüde, aber am hellen Tag findest du keinen richtigen Schlaf.' : 'Du bist nicht müde.'} Ein Nickerchen geht in ${min(waitNap)}, richtig schlafen kannst du nachts (in ${min(toNext)}).` };
   },
 
   /** Merkt sich die Rast (für Abklingzeit und „einmal je Nacht“). */
   schlafMerken(kind) {
     const t = this.playTime ?? 0;
-    this.schlaf = { ...(this.schlaf ?? {}), rast: t, ...(kind === 'nacht' ? { nacht: phaseAt(t) } : {}) };
+    this.schlaf = { ...(this.schlaf ?? {}), rast: t, ...(kind === 'nacht' ? { nacht: phaseAt(t), ruhe: phaseAt(t) } : {}) };
+    if (kind === 'nacht') this.muedeMelden();
+  },
+
+  /** Richtig ausgeschlafen ohne Bett (Schlaf im Zug, Effekt `schlaf` in Gesprächen/Übergängen): setzt die Übermüdung zurück. */
+  ausschlafen() {
+    this.schlaf = { ...(this.schlaf ?? {}), ruhe: phaseAt(this.playTime ?? 0) };
+    this.muedeMelden();
+  },
+
+  /** Verpasste Nächte seit dem letzten richtigen Schlaf (0 im Testmodus). */
+  muedeNaechte() {
+    if (this.testmodus) return 0;
+    const jetzt = phaseAt(this.playTime ?? 0);
+    return verpassteNaechte(this.schlaf?.ruhe ?? jetzt, jetzt);
+  },
+
+  /** Aktuelle Übermüdungsstufe { stufe, name, gain, decay, naechte }. */
+  muedigkeit() {
+    const naechte = this.muedeNaechte();
+    const stufe = Math.min(MUEDE_STUFEN.length - 1, naechte);
+    return { stufe, naechte, ...MUEDE_STUFEN[stufe] };
+  },
+
+  /** Text für Tooltip/Hinweis: Stufe und Wirkung. */
+  muedeText(m = this.muedigkeit()) {
+    if (!m.stufe) return '';
+    if (m.gain === 1) return `${m.name}: Du hast letzte Nacht nicht geschlafen. Schlaf nachts in einem Bett, sonst wird die Unruhe bald schneller steigen.`;
+    const pct = (x) => `${Math.round(x * 100)} %`;
+    return `${m.name}: ${m.naechte} Nächte ohne Schlaf. Unruhe steigt um ${pct(m.gain - 1)} schneller${m.decay < 1 ? (m.decay > 0 ? `, klingt nur zu ${pct(m.decay)} ab` : ' und klingt nicht mehr von selbst ab') : ''}. Schlaf nachts in einem Bett.`;
+  },
+
+  /** Meldet einen Stufenwechsel einmal (aus wetterTick und nach dem Schlafen). */
+  muedeMelden() {
+    const m = this.muedigkeit();
+    const vorher = this.muedeGemeldet;
+    this.muedeGemeldet = m.stufe;
+    if (vorher == null || vorher === m.stufe) return;
+    if (m.stufe > vorher && (this.pathway || this.p2?.pathway)) this.emit('notice', this.muedeText(m));
+    this.emit('muede', m);
+    this.emit('changed');
   },
 
   /**
@@ -366,7 +427,10 @@ export const wetterMethods = {
   },
   loadWetter(data) {
     const s = data?.schlaf;
-    this.schlaf = s && typeof s === 'object' ? { ...(Number.isFinite(s.rast) ? { rast: s.rast } : {}), ...(Number.isFinite(s.nacht) ? { nacht: s.nacht } : {}), ...(Number.isFinite(s.traum) ? { traum: s.traum } : {}), ...(Array.isArray(s.gesehen) ? { gesehen: s.gesehen.filter((x) => typeof x === 'string').slice(-200) } : {}) } : null;
+    this.schlaf = s && typeof s === 'object' ? { ...(Number.isFinite(s.rast) ? { rast: s.rast } : {}), ...(Number.isFinite(s.nacht) ? { nacht: s.nacht } : {}), ...(Number.isFinite(s.traum) ? { traum: s.traum } : {}), ...(Number.isFinite(s.ruhe) ? { ruhe: s.ruhe } : {}), ...(Array.isArray(s.gesehen) ? { gesehen: s.gesehen.filter((x) => typeof x === 'string').slice(-200) } : {}) } : null;
+    // Alte Stände und neues Spiel: die Übermüdung zählt ab jetzt (kein Rückwirken über die ganze bisherige Spielzeit)
+    if (!Number.isFinite(this.schlaf?.ruhe)) this.schlaf = { ...(this.schlaf ?? {}), ruhe: phaseAt(this.playTime ?? 0) };
+    this.muedeGemeldet = null;
     this.wetterGesehen = false;
   },
 };

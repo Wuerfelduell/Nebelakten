@@ -595,6 +595,7 @@ export class GameState {
     if (e.claim || e.replacement) this.applyClaims(e, { commandId }); // BG: persönliche Abholung bzw. Ersatzprobe (nur mit bestätigtem Befehl)
     for (const [id, n] of Object.entries(e.takes_items ?? {})) this.removeItem(id, n);
     if (e.heal) { this.heal(e.heal === 'full' ? this.maxHp : e.heal); this.healPartner(e.heal); }
+    if (e.schlaf) this.ausschlafen?.(); // richtiger Schlaf außerhalb des Betts (Nachtzug): Übermüdung weg (core/Wetter.js)
     if (e.gives_money) this.addMoney(e.gives_money, { loot: true, reason: e.honor_reason ?? '' });
     if (e.takes_money) this.addMoney(-e.takes_money);
     if (e.ending) this.setEnding(e.ending);

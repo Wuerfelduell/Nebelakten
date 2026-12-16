@@ -173,6 +173,9 @@ html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 .uhr .zeit { font-weight: bold; letter-spacing: 0.05em; }
 .uhr .sub { color: var(--muted); font-size: 0.75em; }
 .uhr.nacht .zeit { color: #9ab8ff; }
+.uhr .muede { font-size: 0.7em; color: #c9b27a; } /* Übermüdung (core/Wetter.js) */
+.uhr .muede-3, .uhr .muede-4 { color: #e08a5a; }
+.uhr .muede-5 { color: #ff5a5a; }
 .uhr.nebelnacht .zeit { color: #9fd0b0; }
 .toast.honor { border-color: var(--gold); }
 .toast.quest { border-color: #8aa6b8; }
