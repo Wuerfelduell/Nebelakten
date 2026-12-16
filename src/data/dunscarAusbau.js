@@ -139,8 +139,9 @@ function moeblieren(content) {
     M('dsp_schwellenring_mechanic_workbench', 10, 8), M('dsp_schwellenring_locomotive_wheel', 15, 8), M('dsp_schwellenring_coal_heap', 20, 8),
     M('dsp_schwellenring_water_crane', 16, 12), M('o_russ_props_coal_cart', 11, 12),
   ]);
+  // Gepäcknetz an die Wand über die Polsterbank (stand vorher mitten im Wagen auf dem Boden, Seb 16.12.)
   add('ds_nachtzug_wagen', [M(`${SW}bunk`, 9, 8), M(`${SW}bunk`, 14, 8), M(`${SW}table_soup_bowl`, 19, 8),
-    M(`${SW}bunk`, 19, 12, { half: true }), M('i2_speisewagen_gepaecknetz', 12, 12, { small: true, half: true }), M('i2_speisewagen_klapptisch', 15, 12, { small: true, half: true })],
+    M(`${SW}bunk`, 19, 12, { half: true }), M('i2_speisewagen_gepaecknetz', 9, 1, { small: true, half: true, solid: false }), M('i2_speisewagen_klapptisch', 15, 12, { small: true, half: true })],
   [{ tile: [14, 6], radius: 60, intensity: 0.5, color: '#ffc782', flicker: 0.06 }]);
   // Lok: war bis auf Pfeiler leer – Feuerbüchse mit Glut, Kohle, Lorenwagen und Werkbank des Heizers
   add('ds_nachtzug_lok', [M(`${SW}stove`, 7, 8, { light: ofenLicht }), M('dsp_schwellenring_coal_heap', 12, 8), M('o_russ_props_coal_cart', 17, 8),
