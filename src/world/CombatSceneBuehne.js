@@ -56,7 +56,19 @@ export class CombatSceneBuehne {
     }).setOrigin(0, 0.5).setDepth(92);
     this.tweens.add({ targets: name, x: 40, duration: 380, delay: 250, ease: 'Cubic.out' });
     parts.push(name);
-    this.tweens.add({ targets: parts, alpha: 0, delay: 1900, duration: 400, onComplete: () => parts.forEach((o) => o.destroy()) });
+    const fade = this.tweens.add({ targets: parts, alpha: 0, delay: 1900, duration: 400, onComplete: () => { parts.forEach((o) => o.destroy()); this.bossBand = null; } });
+    this.bossBand = { parts, fade };
+  }
+
+  /** Boss-Band sofort wegblenden, sobald gehandelt wird: sonst liegt es über dem Taktbalken (Fund 16.12., Steam-Screenshots). */
+  bossBandWeg() {
+    const bb = this.bossBand;
+    if (!bb) return;
+    this.bossBand = null;
+    bb.fade?.remove();
+    this.tweens.killTweensOf(bb.parts);
+    const reste = bb.parts.filter((o) => o.active);
+    if (reste.length) this.tweens.add({ targets: reste, alpha: 0, duration: 120, onComplete: () => reste.forEach((o) => o.destroy()) });
   }
 
   /** Vollbild-Übergang (Paket B). Liefert false, wenn das Sheet fehlt. */
