@@ -215,7 +215,7 @@ function zweiterAufstiegGegner(content) {
     phase2: { meldung: 'Starling steht auf. Ohne die Leitung aus Briarholt ist er leichter geworden, und er weiß es. Er greift nach dem Thron hinter sich, und der Thron lässt ihn.', attacks: [schlag('Zwölf Namen', 72, [400, 650, 900, 1150, 1400, 1650], { nerves: 12 }),
       schlag('Brennglas des Alten', 150, [800, 1200]), schlag('Die letzte Ernte', 260, [2300], { unparryable: true })] },
     intro: 'Starling sitzt auf der untersten Stufe des Thrones und friert. Er trägt zwei Mäntel übereinander. „Du hast die Leitung abgedreht“, sagt er. „Natürlich. Mein bester Ermittler.“\n\nEr steht auf, langsam, wie ein alter Mann. Dann nicht mehr langsam. „Hier oben ist man so schwer, wie man geerntet hat. Ich habe viel geerntet.“',
-    win_text: 'Starling fällt auf die Stufen. Der Stein unter ihm wird weich, und er sinkt hinein, wie in Wasser. „Einundvierzig Jahre“, sagt er, und es klingt fast erleichtert. „Ich hatte vergessen, wie es ist, zu fallen.“\n\nDann ist er weg. Irgendwo unter den Wolken wird Vera Darnell morgen früh einen Namen ins Fallbuch schreiben, den sie schon einmal abgeschrieben hat.',
+    win_text: 'Starling fällt auf die Stufen. Der Stein unter ihm wird weich, und er sinkt hinein, wie in Wasser. „Einundvierzig Jahre“, sagt er, und es klingt fast erleichtert. „Ich hatte vergessen, wie es ist, zu fallen.“\n\nDann ist er weg. Irgendwo unter den Wolken wird Vera Darnell bald einen Namen ins Fallbuch schreiben, den sie schon einmal abgeschrieben hat.',
     lose_text: `Starling sieht dir nach, wie du fällst. „Wiedervorlage“, sagt er, wie Wetherby es gesagt hätte.\n\n${FALL_TEXT}`,
   });
   return out;
@@ -229,7 +229,7 @@ function schaffner2Kampf() {
     intro: 'Der Schaffner ohne Gesicht nimmt den Bürgschein, liest jede Unterschrift und gibt ihn zurück. „Bürgen hast du. Jetzt zeig mir, was du wiegst. Halbgötter verbrennen schon auf der Fahrt. Heilige erst oben.“',
     attacks: [schlag('Lochzange', 72, [1000, 1600]), schlag('Pfiff zur Abfahrt', 48, [700, 1100, 1500], { nerves: 12 }),
       { name: 'Fahrplan', action: 'guard', value: 8, text: 'Er schlägt im Fahrplan nach. Seine Uniform wird schwer wie Gusseisen: +8 Abwehr.' }, schlag('Türen schließen', 108, [1900], { unparryable: true })],
-    phase2: { meldung: 'Der Schaffner reißt die Uniform auf. Darunter ist kein Licht mehr wie beim ersten Mal, sondern ein Gleis, das nach oben führt.', attacks: [schlag('Licht aus dem Waggon', 92, [1000, 1700], { unparryable: true }),
+    phase2: { meldung: 'Der Schaffner reißt die Uniform auf. Darunter ist kein Licht, sondern ein Gleis, das nach oben führt.', attacks: [schlag('Licht aus dem Waggon', 92, [1000, 1700], { unparryable: true }),
       schlag('Lochzange', 62, [600, 900, 1200, 1500]), { name: 'Nachzahlung', action: 'guard', value: 10, text: 'Er bucht nach: +10 Abwehr.' }, schlag('Letzter Pfiff', 140, [2200], { nerves: 18 })] },
     on_win: {}, lose_money: 0, lose_to: { map: 'cw_kronenarchiv', spawn: 'default' },
     win_text: 'Der Schaffner locht den Bürgschein, einmal für jede Unterschrift. „Wer noch steht, fährt. Wer am Boden liegt, hat gute Bürgen und zu wenig Gewicht.“',
@@ -305,7 +305,7 @@ function fallbuchNachtrag(content) {
   const npc = content.npcs.cw_darnell;
   const d = npc && content.dialogues[npc.dialogue];
   if (!d?.nodes?.hub) return;
-  d.nodes.k6_starling_eintrag = { scene: 'hs_lese_vera_verstorben', text: 'Vera schlägt das Fallbuch auf, ganz hinten. Der letzte Eintrag ist frisch.\n\n„Lucius Starling. Gefallen heute früh. Pfad: unleserlich. Sequenz 1. Ursache: verbrannt. Verstorben nach Ankunft.“ Darunter hat sie mit Lineal einen Strich gezogen, nicht nach oben, sondern quer.\n\n„Ich habe ihn an der Aufschlagstelle gefunden“, sagt sie. „Er hat noch gelebt, lange genug, um nach der Uhrzeit zu fragen. Dann nicht mehr.“ Sie streicht über die Zeile. „Den Namen kannte meine Hand schon. Ruths wiederhergestellte Seite habe ich selbst ins Fallbuch übertragen. Zum ersten Mal seit einundvierzig Jahren kommt kein Zug, der ihn wieder hinaufbringt.“\n\nDann blättert sie weit zurück, zu dem Eintrag ohne Aufschlag. Sequenz 1, vor vierzig Jahren, nicht angekommen. „Wer nicht ankommt, ist nicht hier gefallen“, sagt sie. „Die Suchzettel von damals enden alle an derselben Stelle. An der Küste, in Varrowmouth.“',
+  d.nodes.k6_starling_eintrag = { scene: 'hs_lese_vera_verstorben', text: 'Vera schlägt das Fallbuch auf, ganz hinten. Der letzte Eintrag ist frisch.\n\n„Lucius Starling. Gefallen, frisch eingetragen. Pfad: unleserlich. Sequenz 1. Ursache: verbrannt. Verstorben nach Ankunft.“ Darunter hat sie mit Lineal einen Strich gezogen, nicht nach oben, sondern quer.\n\n„Ich habe ihn an der Aufschlagstelle gefunden“, sagt sie. „Er hat noch gelebt, lange genug, um nach der Uhrzeit zu fragen. Dann nicht mehr.“ Sie streicht über die Zeile. „Den Namen kannte meine Hand schon. Ruths wiederhergestellte Seite habe ich selbst ins Fallbuch übertragen. Zum ersten Mal seit einundvierzig Jahren kommt kein Zug, der ihn wieder hinaufbringt.“\n\nDann blättert sie weit zurück, zu dem Eintrag ohne Aufschlag. Sequenz 1, vor vierzig Jahren, nicht angekommen. „Wer nicht ankommt, ist nicht hier gefallen“, sagt sie. „Die Suchzettel von damals enden alle an derselben Stelle. An der Küste, in Varrowmouth.“',
     choices: [{ text: 'Zurück.', next: 'hub' }], sets_flags: [K7_VERA] };
   d.nodes.hub.choices = [{ text: 'Ist Starling unten angekommen?', next: 'k6_starling_eintrag', requires_flags: [`won_${K6_STARLING}`] }, ...d.nodes.hub.choices];
 }
@@ -354,7 +354,7 @@ export function applyZweiterAufstieg(content) {
   };
   content.quests[K7_ANREISE] = {
     title: 'Kapitel 7: Die Küstenbahn', kind: 'main', case: 'kapitel6', verfolgen: true, ende_bei_schritten: true, // Fallakte Varrowmouth (interne Id kapitel6)
-    summary: 'Der Thron hat dich entlassen. Drei Reste von Erzengeln gibt es, einen trägst du. Wo die anderen liegen, sagt er nicht. Vera führt in Calderwick das Fallbuch der Gefallenen, und Starling ist heute früh dort aufgeschlagen.',
+    summary: 'Der Thron hat dich entlassen. Drei Reste von Erzengeln gibt es, einen trägst du. Wo die anderen liegen, sagt er nicht. Vera führt in Calderwick das Fallbuch der Gefallenen, und Starling ist dort inzwischen aufgeschlagen.',
     steps: [
       { text: 'Frag Vera in der Gepäckhalle, ob Starling unten angekommen ist', done: { requires_n_flags: { n: 1, of: [K7_VERA, 'k6_arrived'] } }, target: { map: 'cw_gepaeckhalle', id: 'cw_darnell', label: 'Gepäckhalle' } },
       { text: 'Nimm die Linie nach Briarholt und dort in Frosts Bügelraum die Küstenbahn nach Varrowmouth', done: { requires_flags: ['k6_arrived'] }, target: { map: 'bh_buegelraum', id: 'bh_bellweather', label: 'Frosts Bügelraum' } },
