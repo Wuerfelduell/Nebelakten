@@ -73,6 +73,9 @@ export class UiDialog {
       if (this.as(() => s.canTakeMemory(npc.id))) choices.splice(Math.max(0, choices.length - 1), 0, { text: 'Eine Erinnerung nehmen …', moor: true });
       // Geistsicht (Seb 2026-11-27): wer die Aura sieht, kann nach dem Pfad fragen
       if (this.as(() => s.canAskPfad?.(npc.id))) choices.splice(Math.max(0, choices.length - 1), 0, { text: 'Nach dem Pfad fragen …', pfad: true });
+      // Gerüchte beim Wirt (core/Geruechte.js): ein Getränk, ein Gerücht je Versorgungstakt
+      const ger = this.as(() => s.gerFrage?.(npc.id));
+      if (ger) choices.splice(Math.max(0, choices.length - 1), 0, { text: ger, geruecht: true });
       if (this.as(() => s.canImpersonate(npc.id))) choices.splice(Math.max(0, choices.length - 1), 0, { text: `Als ${this.as(() => s.maskeIdentity())?.name ?? '…'} auftreten …`, maske: true });
       this.dialogue.menuNode = nodeId;
     }
@@ -103,6 +106,13 @@ export class UiDialog {
     if (choice.gift) { this.openGift(); return; }
     if (choice.moor) { this.openMoor(); return; }
     if (choice.maske) { this.openMaske(); return; }
+    if (choice.geruecht) {
+      const r = this.as(() => this.state.hoereGeruecht(this.dialogue.npc.id));
+      if (!r.repeat) this.sfx(uiSound('dialogue', r.ok ? 'ok' : 'error'), { volume: 0.6 });
+      this.dialogue.prefix = r.text;
+      this.showNode(this.dialogue.menuNode);
+      return;
+    }
     if (choice.pfad) {
       const r = this.as(() => this.state.askPfad(this.dialogue.npc.id));
       this.dialogue.prefix = r.text;
