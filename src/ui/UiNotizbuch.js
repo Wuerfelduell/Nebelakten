@@ -132,7 +132,8 @@ export class UiNotizbuch {
     el.querySelectorAll('[data-tier-lesen]').forEach((b) => { b.onclick = () => { const l = this.state.tierDaten().lesestuecke.find((x) => x.id === b.dataset.tierLesen); this.renderNotebook(`<b>${esc(l.title)}</b><br>${esc(l.text)}`); }; });
     el.querySelector('[data-act=combine]')?.addEventListener('click', () => this.combine());
     el.querySelector('[data-act=autocombine]')?.addEventListener('click', () => this.autoCombine());
-    const inv = (fn) => this.as(fn, this.tab === 'items' || this.tab === 'pfad' ? this.invPlayer : 1);
+    // Codex OD NS13: Reiter „Spieler 1/2“ meint den echten Spieler, auch im rechten Bild (sonst gab „an Spieler 1“ an Spieler 2)
+    const inv = (fn) => (this.tab === 'items' || this.tab === 'pfad' ? this.state.fuerSpieler(this.invPlayer, fn) : this.as(fn, 1));
     el.querySelectorAll('[data-use]').forEach((b) => { b.onclick = () => { this.renderNotebook(esc(inv(() => this.state.useItem(b.dataset.use)) ?? '')); }; });
     // Seb 16.12.: Trank in die Schnellleiste legen oder herausnehmen
     el.querySelectorAll('[data-quick]').forEach((b) => { b.onclick = () => { const id = b.dataset.quick; const r = inv(() => this.state.toggleQuickItem(id)); const name = this.state.item(id)?.name ?? id; this.renderNotebook(esc(r.ok ? (r.on ? `${name} liegt jetzt in der Schnellleiste.` : `${name} ist aus der Schnellleiste genommen.`) : r.text)); this.updateTalentBar?.(); }; });
@@ -430,14 +431,14 @@ export class UiNotizbuch {
       const st = s.factStatus(f);
       const open = cases.some((c) => c.id === fact.case);
       const src = s.factSources(f).map((c) => s.clue(c)).find((c) => c && hit(c.source, c.text) && !hit(fact.text));
-      const body = `${this.badge(st)} ${esc(fact.text)}<br><span class="muted">${esc(caseTitle(fact.case))}${src ? ` · ${esc(src.source)}: „${esc(src.text)}“` : ''}</span>`;
+      const body = `${this.badge(st)} ${esc(fact.text)}<br><span class="muted">${esc(caseTitle(fact.case))}${src ? ` · ${esc(s.content.maps[src.source]?.name ?? src.source)}: „${esc(src.text)}“` : ''}</span>`;
       return `<li>${open ? `<button class="nb-hit" data-hit="fact|${f}"><div>${body}</div></button>` : `<div class="nb-hit">${body}</div>`}</li>`;
     });
     // Gegenstände: was man trägt (beide Spieler) und was im Büro liegt
     const owners = s.hasP2() ? [1, 2] : [1];
     const items = [];
     for (const n of owners) {
-      const list = s.withPlayer(n, () => s.items(), { quiet: true });
+      const list = s.fuerSpieler(n, () => s.items(), { quiet: true });
       for (const it of list) {
         if (!hit(it.name, it.desc)) continue;
         const who = s.hasP2() ? `Spieler ${n}` : 'bei dir';
@@ -554,9 +555,9 @@ export class UiNotizbuch {
     const s = this.state;
     const ids = Array.isArray(id) ? id : [id];
     const zeilen = [1, 2].filter((n) => n === 1 || s.hasP2?.()).map((n) => {
-      const fav = s.withPlayer(n, () => ids.map((x) => s.bestiarRuf?.(x)).find(Boolean) ?? null, { quiet: true });
+      const fav = s.fuerSpieler(n, () => ids.map((x) => s.bestiarRuf?.(x)).find(Boolean) ?? null, { quiet: true });
       if (!fav) return '';
-      const name = s.withPlayer(n, () => s.pathwaySkills?.()[fav]?.name, { quiet: true }) ?? fav;
+      const name = s.fuerSpieler(n, () => s.pathwaySkills?.()[fav]?.name, { quiet: true }) ?? fav;
       return `<li>${s.hasP2?.() ? `Spieler ${n}: ` : ''}vorbereitet auf „${esc(name)}“</li>`;
     }).filter(Boolean);
     return zeilen.length ? `<h5>Kennt dich</h5><ul class="beast-weak">${zeilen.join('')}<li class="muted">Dieser Zug wird schon beim dritten Einsatz in Folge schwächer. Abwechseln hilft.</li></ul>` : '';
@@ -808,13 +809,13 @@ export class UiNotizbuch {
   itemsHtml() {
     const s = this.state;
     if (!s.hasP2()) { this.invPlayer = 1; return this.itemsListHtml(); }
-    return this.playerTabsHtml() + s.withPlayer(this.invPlayer, () => this.itemsListHtml(), { quiet: true });
+    return this.playerTabsHtml() + s.fuerSpieler(this.invPlayer, () => this.itemsListHtml(), { quiet: true });
   }
 
   /** Pfad-Reiter: jeder Spieler hat seinen eigenen Pfad (G wechselt). */
   pathwayTabHtml() {
     const s = this.state;
     if (!s.hasP2()) { this.invPlayer = 1; return this.pathwayHtml() + this.claimsHtml(1); }
-    return this.playerTabsHtml() + s.withPlayer(this.invPlayer, () => this.pathwayHtml(), { quiet: true }) + this.claimsHtml(this.invPlayer);
+    return this.playerTabsHtml() + s.fuerSpieler(this.invPlayer, () => this.pathwayHtml(), { quiet: true }) + this.claimsHtml(this.invPlayer);
   }
 }

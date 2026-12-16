@@ -118,7 +118,7 @@
     },
     "k6_32_f3": {
       "case": "kapitel6",
-      "text": "Der Pegelrat nennt die Glättung schließlich Schutzrechnung. In seinen Fingern zieht sich eine Wasserlinie hoch, ohne dass er es bemerkt."
+      "text": "Die Zollherrin nennt die Glättung schließlich Schutzrechnung. In ihren Fingern zieht sich eine Wasserlinie hoch, ohne dass sie es bemerkt."
     },
     "k6_33_f1": {
       "case": "kapitel6",
@@ -214,7 +214,7 @@
     },
     "k6_52_f3": {
       "case": "kapitel6",
-      "text": "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit festhalten will. Die Sperre besteht kürzer, nicht gar nicht."
+      "text": "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit eintragen will. Jemand hat gesehen, was sie tut, und kann es bezeugen."
     },
     "k6_53_f1": {
       "case": "kapitel6",
@@ -420,7 +420,7 @@
       "fact": "k6_32_f3",
       "name": "Die glatte Pegelkurve: Beleg 3",
       "source": "vm_oberstrasse",
-      "text": "Der Pegelrat nennt die Glättung schließlich Schutzrechnung. In seinen Fingern zieht sich eine Wasserlinie hoch, ohne dass er es bemerkt."
+      "text": "Die Zollherrin nennt die Glättung schließlich Schutzrechnung. In ihren Fingern zieht sich eine Wasserlinie hoch, ohne dass sie es bemerkt."
     },
     "k6_33_c1": {
       "fact": "k6_33_f1",
@@ -564,7 +564,7 @@
       "fact": "k6_52_f3",
       "name": "Der Zeuge an der Schwelle: Beleg 3",
       "source": "vm_registerkeller",
-      "text": "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit festhalten will. Die Sperre besteht kürzer, nicht gar nicht."
+      "text": "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit eintragen will. Jemand hat gesehen, was sie tut, und kann es bezeugen."
     },
     "k6_53_c1": {
       "fact": "k6_53_f1",
@@ -1349,7 +1349,7 @@
             },
             {
               "id": "k6_32_c3",
-              "text": "Der Pegelrat nennt die Glättung schließlich Schutzrechnung. In seinen Fingern zieht sich eine Wasserlinie hoch, ohne dass er es bemerkt.",
+              "text": "Die Zollherrin nennt die Glättung schließlich Schutzrechnung. In ihren Fingern zieht sich eine Wasserlinie hoch, ohne dass sie es bemerkt.",
               "fundort": "vm_oberstrasse",
               "requires_flags": [
                 "k6_akt2_done",
@@ -1656,7 +1656,7 @@
             },
             {
               "id": "k6_52_c3",
-              "text": "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit festhalten will. Die Sperre besteht kürzer, nicht gar nicht.",
+              "text": "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit eintragen will. Jemand hat gesehen, was sie tut, und kann es bezeugen.",
               "fundort": "vm_registerkeller",
               "requires_flags": [
                 "k6_akt4_done",

@@ -1,3 +1,4 @@
+import { NIGHT_FLAG } from '../core/Clock.js';
 /**
  * Seb 2026-11-27: „Die Kapitel-4-Akte als große Nebenquest wieder einbauen.“
  *
@@ -22,6 +23,10 @@ import { AKTE_OFFEN } from './nebenakteCw.js';
 import { K4S_WETHERBY } from './calderwickStory.js';
 
 export const IDA_FORT = 'cwa_ida_fort';
+/** Codex OD S7: Noel merkt Idas zweites Verschwinden erst beim nächsten Besuch (gesetzt beim Kartenwechsel nach seinem Dank). */
+export const NACHBESUCH = 'cwa_noel_nachbesuch';
+const NOEL_GRUSS_DAHEIM = 'Noel rührt im großen Topf und summt dabei. Ida sitzt am Tisch hinter ihm, eine Decke um die Schultern. „Setz dich. Heute gibt es zwei Teller, und beide werden leer.“';
+const NOEL_GRUSS_FORT = 'Noel steht am Herd und rührt nicht. Auf dem Tisch stehen zwei Teller, einer ist unberührt. „Setz dich“, sagt er, ohne aufzusehen.';
 export const ENDEN = ['widerspruch', 'amtsinhaber', 'buecher', 'ordnung'];
 
 const START_TEXT = 'Noel hat zwei Teller gedeckt. Der zweite ist voll und kalt.\n\n„Sie wollte nur weg“, sagt er. „Nach der Kiste. Mit dem Pendelzug nach Dunscar, heute früh. Sie ist am Bahnhof nie angekommen.“ Er schiebt dir drei Papiere hin: Mietvertrag, Lohnbuch, Heiratsurkunde. Auf allen dreien ist eine Zeile leer, als hätte es dort nie einen Namen gegeben.\n\n„Das Archiv sagt, ich war nie verheiratet. Ich habe trotzdem für zwei gekocht.“ Er sieht auf den Teller. „Klammer kennt sie länger als ich. Frag Klammer.“';
@@ -60,6 +65,8 @@ const NACHHER = {
   },
 };
 
+const WETHERBY_OHNE_BUERGE = '„Festgesetzt, in meiner eigenen Druckkammer.“ Wetherby legt den Federhalter weg, als wäre er schwer. „Niemand hat für mich gebürgt. Ordentlich. Ich hätte es auch nicht getan.“';
+
 const hubOf = (content, npcId) => {
   const npc = content.npcs[npcId];
   const d = npc && content.dialogues[npc.dialogue];
@@ -79,15 +86,44 @@ function idaZurueck(content) {
   for (const e of Object.values(content.endings ?? {})) fix(e);
 }
 
+export const AKTE_ORT_SCHON = 'Hier hast du schon eingegriffen, als du durch den Ort kamst. Der Bereich ist still, das Herkunftssiegel liegt unversehrt an der Seite.';
+
 export function applyCalderwickAkte(content) {
   if (!content.quests.cwa_akt1) return content;
+
+  // Codex OD NS8: Aktenzugang und Ortszugang zu denselben drei Bossen kannten den friedlichen Abschluss des anderen nicht.
+  // Ein Eingriff gilt jetzt für beide Zugänge.
+  for (const n of ['bleisammler', 'blinder_zusteller', 'nullfundament']) {
+    const akte = content.dialogues[`cwa_${n}_dialog`];
+    const ort = content.dialogues[`vg_cw_boss_${n}_dialog`];
+    if (!akte?.nodes?.[`cwa_${n}_friedlich`] || !ort) continue;
+    const geloest = `vg_cw_boss_${n}_geloest`;
+    const fr = akte.nodes[`cwa_${n}_friedlich`];
+    fr.sets_flags = [...new Set([...(fr.sets_flags ?? []), geloest])];
+    akte.nodes[`cwa_${n}_ort_schon`] = { ...fr, text: AKTE_ORT_SCHON, sets_flags: [...new Set([...(fr.sets_flags ?? []).filter((f) => f !== `cwa_${n}_friedlich`)])] };
+    const start = Array.isArray(akte.start) ? akte.start : [{ node: akte.start }];
+    // nach „schon quittiert“ und „Kampf gewonnen“, vor den Zwischenständen
+    const i = start.findIndex((v) => (v.requires_flags ?? []).some((f) => f.startsWith('won_')));
+    start.splice(i + 1, 0, { node: `cwa_${n}_ort_schon`, requires_flags: [geloest] });
+    akte.start = start;
+  }
 
   // Start bei Noel: Ida ist wieder weg
   const noel = hubOf(content, 'cw_noel_bellcross');
   if (noel) {
     // Codex OA S7: erst nach Noels Dank und nicht im selben Atemzug (Ruths erstes Gespräch liegt dazwischen), sonst zahlte er
     // für eine Ida, die laut Akte schon wieder verschwunden war
-    vorne(noel, { text: 'Wo ist Ida?', next: 'cwa_neben_start', requires_flags: ['k4s_noel_dank', 'k4s_malliver'], hide_if_flags: [AKTE_OFFEN] });
+    // Codex OD S7: … und erst beim nächsten Besuch. Eben stand Ida noch neben ihm. NACHBESUCH setzt der Kartenwechsel (content.kartenwechsel).
+    vorne(noel, { text: 'Wo ist Ida?', next: 'cwa_neben_start', requires_flags: ['k4s_noel_dank', 'k4s_malliver', NACHBESUCH], hide_if_flags: [AKTE_OFFEN] });
+    content.kartenwechsel = [...(content.kartenwechsel ?? []), { wenn: { requires_flags: ['k4s_noel_dank'] }, sets_flags: ['cwa_noel_nachbesuch'] }];
+    // Gruß je nach Anwesenheit: Ist Ida daheim, fragt Noel nicht mehr nach seiner Frau.
+    const g = noel.nodes.gruss_niedrig;
+    if (g) {
+      noel.nodes.cwa_gruss_daheim = { ...g, text: NOEL_GRUSS_DAHEIM };
+      noel.nodes.cwa_gruss_fort = { ...g, text: NOEL_GRUSS_FORT };
+      const st = Array.isArray(noel.start) ? noel.start : [{ node: noel.start }];
+      noel.start = [{ node: 'cwa_gruss_fort', requires_flags: [IDA_FORT] }, { node: 'cwa_gruss_daheim', requires_flags: ['k4s_noel_dank'] }, ...st];
+    }
     noel.nodes.cwa_neben_start = { text: START_TEXT, scene: 'cw_zwei_teller', sets_flags: [AKTE_OFFEN, IDA_FORT], start_quests: ['cwa_akt1'],
       choices: [{ text: 'Ich finde sie. Noch einmal.', next: 'hub' }] };
     noel.nodes.hub.choices.push(...nachherChoices());
@@ -128,11 +164,37 @@ export function applyCalderwickAkte(content) {
     n.visible_if.hide_if_flags = n.visible_if.hide_if_flags.filter((f) => f !== `won_${K4S_WETHERBY}`);
     if (!n.visible_if.hide_if_flags.length) delete n.visible_if.hide_if_flags;
   }
+  // Codex OD NL1: Während Akt III steht Wetherby in der Villa, nicht zugleich in der Druckkammer
+  const dk = content.maps.cw_druckkammer;
+  const basis = dk?.npcs.find((n) => n.id === 'cw_wetherby' && (n.visible_if?.requires_flags ?? []).includes('k4_arrived'));
+  if (basis && content.maps.cw_villa?.npcs.some((n) => n.id === 'cw_wetherby')) {
+    basis.visible_if = { ...basis.visible_if, hide_if_flags: [...new Set([...(basis.visible_if.hide_if_flags ?? []), 'cwa_akt2_done'])] };
+    dk.npcs.push({ ...basis, visible_if: { requires_flags: ['k4_arrived', 'won_k4s_wetherby'] } });
+    dk.npcs.push({ ...basis, visible_if: { requires_flags: ['k4_arrived', 'cwa_akt4_done'] } });
+  }
+  // Hesk trägt tagsüber am Röhrenhof und sitzt nachts am Gleisfuß; Bexley ist tagsüber im Archivsaal, nachts im eigenen Haus
+  const tagNacht = (id, tagMap, nachtMap) => {
+    for (const n of content.maps[tagMap]?.npcs ?? []) if (n.id === id) n.visible_if = { ...n.visible_if, hide_if_flags: [...new Set([...(n.visible_if?.hide_if_flags ?? []), NIGHT_FLAG])] };
+    for (const n of content.maps[nachtMap]?.npcs ?? []) if (n.id === id) n.visible_if = { ...n.visible_if, requires_flags: [...new Set([...(n.visible_if?.requires_flags ?? []), NIGHT_FLAG])] };
+  };
+  tagNacht('cw_hesk', 'cw_roehrenhof', 'cw_gleisfuss');
+  // Bexley: ab dem Sturz tagsüber im Archivsaal (Hauptstory-Ort), nachts als Hauswart in der Witwenterrasse
+  for (const n of content.maps.cw_archivsaal?.npcs ?? []) if (n.id === 'cw_bexley') n.visible_if = { ...n.visible_if, hide_if_flags: [...new Set([...(n.visible_if?.hide_if_flags ?? []), NIGHT_FLAG])] };
+  for (const n of content.maps.cw_witwenterrasse?.npcs ?? []) if (n.id === 'cw_bexley' && content.maps.cw_archivsaal?.npcs.some((x) => x.id === 'cw_bexley')) {
+    n.visible_if = { ...n.visible_if, requires_flags: [...new Set([...(n.visible_if?.requires_flags ?? []), NIGHT_FLAG])] };
+    break;
+  }
+
   const wetherby = hubOf(content, 'cw_wetherby');
   if (wetherby) {
-    wetherby.nodes.hub.choices.splice(1, 0, { text: 'Bist du noch hier?', next: 'cwa_wetherby_titel', requires_flags: [`won_${K4S_WETHERBY}`] }, ...nachherChoices());
+    // Codex OD L6: nach der Amtsübernahme ist er nicht mehr Direktor, die Titel-Antwort entfällt
+    const nach = nachherChoices().map((c) => (c.next === 'cwa_nachher_widerspruch'
+      ? { ...c, next: [{ node: 'cwa_nachher_widerspruch', requires_flags: ['cwa_wetherby_buerge'] }, { node: 'cwa_nachher_widerspruch_ohne' }] } : c));
+    wetherby.nodes.hub.choices.splice(1, 0, { text: 'Bist du noch hier?', next: 'cwa_wetherby_titel', requires_flags: [`won_${K4S_WETHERBY}`], hide_if_flags: ['cwa_end_amtsinhaber'] }, ...nach);
     wetherby.nodes.cwa_wetherby_titel = { text: 'Wetherby sortiert einen Stapel, den du ihm vor die Füße geschlagen hast. „Der Engel ist besiegt“, sagt er. „Der Direktor nicht. Ein Amt fällt nicht, nur weil sein Inhaber verliert. Frag deine Buchbinderin, was mich noch zusammenhält. Sie wird es dir nicht gern erklären.“', choices: zurueck };
     Object.assign(wetherby.nodes, nachherNodes('wetherby'));
+    // Codex OD NS9: ohne Bürgschaft (Aussage vertraulich, Zustimmungen ausgelassen) hat niemand für ihn gebürgt
+    wetherby.nodes.cwa_nachher_widerspruch_ohne = { text: WETHERBY_OHNE_BUERGE, choices: zurueck };
   }
 
   // Briarholts Briefe zu den Enden (k5_akte) bieten eine eigene Reise nach Briarholt an. Die gehört der Hauptstory (Linie nach unten):

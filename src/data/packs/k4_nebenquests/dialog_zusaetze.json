@@ -1981,7 +1981,7 @@
     ]
    },
    {
-    "text": "Wer liest die Revierakten?.",
+    "text": "Wer liest die Revierakten?",
     "next": "cwn_telegramm_kettlegate_angebot",
     "requires_flags": [
      "k4_arrived",
@@ -1995,7 +1995,7 @@
     ]
    },
    {
-    "text": "Wer liest die Revierakten?: Stand.",
+    "text": "Wer liest die Revierakten? Stand.",
     "next": "cwn_telegramm_kettlegate_stand",
     "requires_quests_active": [
      "cwn_telegramm_kettlegate"
@@ -2005,7 +2005,7 @@
     ]
    },
    {
-    "text": "Wer liest die Revierakten?: Danach.",
+    "text": "Wer liest die Revierakten? Danach.",
     "next": "cwn_telegramm_kettlegate_danach",
     "requires_quests_done": [
      "cwn_telegramm_kettlegate"

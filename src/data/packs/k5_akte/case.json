@@ -854,7 +854,7 @@
     ]
    ],
    "name": "Der sichere Rücklauf",
-   "text": "Im Kesselgrund suchst du den Weg aus Orlas Zimmer. Ein Stoffstreifen am Wartungsrohr und frische Ventilmarken zeigen ihre Route zum Kalten Palmhaus. Du öffnest einen sicheren Kreislauf; Frost belohnt die Reparatur mit Vorräten und einer unabhängigen Wärmequelle im Unterschlupf."
+   "text": "Im Kesselgrund suchst du den Weg aus Orlas Zimmer. Ein Stoffstreifen am Wartungsrohr und frische Ventilmarken zeigen ihre Route zum Kalten Palmhaus. Der Rücklauf lässt sich sicher schließen, wenn jemand den Kreislauf repariert."
   },
   {
    "id": "bha_21_d",
@@ -906,7 +906,7 @@
     ]
    ],
    "name": "Schnittstelle",
-   "text": "Nach dem Glasgärtner sicherst du Orlas versteckten Probenhalter. Kerben an der leeren Halterung zeigen, dass sie die Kapsel nicht zerstören konnte, ohne ihre Zuordnungen zu verlieren. Du folgerst, dass sie einen kühlen Ort sucht, und folgst der Leitung zur stillgelegten Wäscherei."
+   "text": "Hinter dem Glasgärtner liegt Orlas versteckter Probenhalter. Kerben an der leeren Halterung zeigen, dass sie die Kapsel nicht zerstören konnte, ohne ihre Zuordnungen zu verlieren. Sie sucht einen kühlen Ort, und die Leitung führt zur stillgelegten Wäscherei."
   },
   {
    "id": "bha_31_d",

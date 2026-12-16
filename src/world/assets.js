@@ -3142,6 +3142,8 @@ Object.assign(BATTLE_BACKGROUNDS, { cw_gleisfuss: 'bg_cw_gleisfuss', cw_gepaeckh
   cw_witwenterrasse: 'bg_cw_witwenterrasse', cw_kueche: 'bg_cw_witwenterrasse', cw_kronenarchiv: 'bg_cw_kronenarchiv', cw_archivsaal: 'bg_cw_kronenarchiv', cw_villa: 'bg_cw_kronenarchiv',
   cw_druckkammer: 'bg_cw_druckkammer', reise_landstrasse: 'bg_cw_landstrasse_tag' });
 BATTLE_BACKGROUNDS_NIGHT.reise_landstrasse = 'bg_cw_landstrasse_nacht';
+// Codex OD NL12: die Calderwicker Zirkeltreffen kämpften vor grauen Rechtecken; sie nehmen die Kulisse ihres Viertels
+Object.assign(BATTLE_BACKGROUNDS, { treffen_cw_pfandrunde: 'bg_cw_quittungsmarkt', treffen_cw_bleisatz: 'bg_cw_setzergasse' });
 /** CE2: Abgleich-Atlas (fx/cw_abgleich.png): Straßenmarken, gefährdeter Kontakt, stabile Verbindung, Nebel-Rückweg – Regionen → [x, y, w, h, Frames, fps]. */
 export const CW_ABGLEICH = { strasse_gerade: [0, 0, 16, 16, 4, 4], strasse_kurve: [0, 16, 16, 16, 4, 4], strasse_ende: [0, 32, 16, 16, 4, 4], kontakt_gefaehrdet: [0, 48, 16, 16, 4, 4],
   verbindung_stabil: [0, 64, 16, 16, 2, 4], nebel_rueckweg: [0, 80, 48, 48, 6, 8] };

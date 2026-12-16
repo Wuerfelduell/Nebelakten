@@ -20,10 +20,12 @@ export const BEGLEITER = {
   holt: { kurz: ['Holt', 'Holt'] },
   zunder: {
     kurz: ['Zunder', 'Tinder'],
-    da: (s) => s.flags.has('k2_met_zunder') && !(s.flags.has('k2_zunder_gone') && !s.flags.has('k2_zunder_free')),
+    // Codex OD NS11: nach dem Lichtmeister-Ende kommt sie nicht mehr in den Kahn (der Nachhall sagt das auch)
+    da: (s) => s.flags.has('k2_met_zunder') && !(s.flags.has('k2_zunder_gone') && !s.flags.has('k2_zunder_free')) && !s.flags.has('k2_end_lichtmeister'),
     getroffen: (s) => s.flags.has('k2_met_zunder'),
   },
-  k3_pfiff: { kurz: ['Pfiff', 'Whistle'], getroffen: (s) => s.flags.has('k3a_akt1_done') || s.flags.has('kapitel3_done') },
+  // Codex OD NS11: nach „Die Schicht ist vollzählig“ und dem Sturz bleibt Pfiffs Tür zu (so steht es auf ihrem Zettel)
+  k3_pfiff: { kurz: ['Pfiff', 'Whistle'], da: (s) => !(s.flags.has('k3a_end_vollzaehlig') && s.flags.has('kapitel3_done')), getroffen: (s) => s.flags.has('k3a_akt1_done') || s.flags.has('kapitel3_done') },
   cw_crayford: { kurz: ['Klammer', 'Klammer'], getroffen: (s) => s.flags.has('k4_arrived') || s.flags.has('kapitel4_done') },
   cw_ida_bellcross: { kurz: ['Ida', 'Ida'], da: (s) => s.flags.has('k4s_ida') && !s.flags.has('cwa_ida_fort') },
   bh_bellweather: { kurz: ['Frost', 'Frost'], getroffen: (s) => s.flags.has('bha_akt1_done') || s.flags.has('kapitel5_done') },
@@ -349,7 +351,7 @@ export const RUNDEN = [
   ] },
   { id: 'k5_ende', karte: 'bh_buegelraum', wer: ['bh_bellweather'], ende: ['bha_wahl', 'bha_winter', 'bha_verwahrt', 'bha_schmerzlos'], prio: 8, zeilen: [
     // Codex OA S10: Das Wahl-Ende verspricht „ohne neue Entnahmen“. Frost erzählt von der Rückgabe, nicht von neuen Tagen
-    ['bh_bellweather', 'Sie geben jetzt zurück, was noch in den Kapseln liegt. Jeder bekommt gefragt, ob er seinen Tag wiederhaben will. Und man darf Nein sagen. Heute hab ich zum ersten Mal einen Gast Nein sagen hören, und er hat dabei gelacht.', 'They are giving back what is still in the capsules now. Everyone gets asked whether they want their day back. And you are allowed to say no. Today, for the first time, I heard a guest say no, and he laughed as he said it.', { ende: 'bha_wahl' }],
+    ['bh_bellweather', 'Sie geben jetzt zurück, was noch in den Kapseln liegt. Jeder wird gefragt, ob er seinen Tag wiederhaben will. Und man darf Nein sagen. Heute hab ich zum ersten Mal einen Gast Nein sagen hören, und er hat dabei gelacht.', 'They are giving back what is still in the capsules now. Everyone gets asked whether they want their day back. And you are allowed to say no. Today, for the first time, I heard a guest say no, and he laughed as he said it.', { ende: 'bha_wahl' }],
     ['bh_bellweather', 'Der Garten ist stillgelegt. Die Klinik ist kalt bis auf ein Fenster. Ich heize jetzt nur noch für die, die bleiben wollen. Weniger Arbeit, mehr Sinn.', 'The garden is shut down. The clinic is cold except for one window. I heat only for those who want to stay now. Less work, more sense.', { ende: 'bha_winter' }],
     ['bh_bellweather', 'Die Tage liegen gekühlt hinter der Klappe, jeder mit Unterschrift. Ordentlich. Ich prüfe die Kühlung jeden Abend, als wären es Kinder.', 'The days lie chilled behind the hatch, each one signed for. Orderly. I check the cooling every evening, as if they were children.', { ende: 'bha_verwahrt' }],
     ['bh_bellweather', 'Niemand weint mehr in Briarholt. Ich dachte, es würde leiser. Es ist nur leerer.', 'Nobody cries in Briarholt any more. I thought it would be quieter. It is only emptier.', { ende: 'bha_schmerzlos' }],

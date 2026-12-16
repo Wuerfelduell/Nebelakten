@@ -55,7 +55,9 @@ test('Bürgschaft: erst nach dem Bürgschein, Unterschrift hängt an dem, was si
   s.flags.add('k4s_kg_dorn_bezahlt');
   assert.equal(s.pick(buergeWahl(s, 'cwn_e_marktfrau').next), 'k6_buerge');
   s.money = 3000;
-  assert.equal(s.pick(buergeWahl(s, 'cwn_e_griffmacherin').next), 'k6_buerge');
+  // Codex OE NS1: Hanna nennt erst den Preis, bezahlt wird über die Bestätigung
+  assert.equal(s.pick(buergeWahl(s, 'cwn_e_griffmacherin').next), 'k6_buerge_preis');
+  assert.equal(dlg('cwn_e_griffmacherin').nodes.k6_buerge_preis.choices[0].next, 'k6_buerge');
   s.applyEffects(dlg('cwn_e_griffmacherin').nodes.k6_buerge);
   assert.equal(s.money, 500);
   assert.ok(s.flags.has('k6_buerge_cwn_e_griffmacherin') && !buergeWahl(s, 'cwn_e_griffmacherin'), 'unterschreibt nur einmal');

@@ -93,7 +93,7 @@
   ],
   "nodes_add": {
    "bho_aussaat_warnung": {
-    "text": "Die Gewalt trifft nur die Aussaatleitung, nicht die Wohnwärme. Ein Restschwarm kann entweichen; der gewöhnliche Enddialog braucht diesen Kampf nicht.",
+    "text": "Die Gewalt trifft nur die Aussaatleitung, nicht die Wohnwärme. Ein Restschwarm kann entweichen. Du kannst auch ohne diesen Kampf entscheiden.",
     "choices": [
      {
       "text": "Gewaltsames Schließen ausdrücklich bestätigen.",
