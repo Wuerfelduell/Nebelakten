@@ -15,7 +15,8 @@ test('Dunscar-Ausbau: Speisewagen hat sichtbares Bett, Spind und Braukessel mit 
   }
   assert.ok(m.decor.some((d) => d.sprite === 'dspi_speisewagen_bunk'));
   assert.ok(m.decor.some((d) => d.sprite === 'locker'));
-  assert.ok(!m.rows.slice(1, -1).some((r) => r.slice(1, -1).includes('I')), 'keine Pfeiler mehr');
+  // Reihe 1 ist seit 16.12. Rückwand (wandObjekte.js), Pfeiler wären einzelne I mitten im Boden
+  assert.ok(!m.rows.slice(1, -1).some((r) => { const innen = r.slice(1, -1); return innen.includes('I') && !/^I+$/.test(innen); }), 'keine Pfeiler mehr');
 });
 
 test('Dunscar-Ausbau: Gasthaus und Kalkapotheke hängen mit Tür an ihrem Viertel, Läden führen die neuen Mittel', () => {
