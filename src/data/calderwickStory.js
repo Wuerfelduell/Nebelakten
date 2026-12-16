@@ -56,7 +56,7 @@ function wetherbyKampf() {
       schlag('Die Ernte', 62, [600, 900, 1200, 1500]), { name: 'Nachtrag', action: 'guard', value: 10, text: 'Er trägt sich selbst nach. Neue Seiten legen sich über ihn: +10 Abwehr.' }, schlag('Letzter Vermerk', 150, [2200], { nerves: 20 })] },
     on_win: {}, lose_money: 0, lose_to: { map: 'cw_archivsaal', spawn: 'default' },
     win_text: 'Wetherby sinkt zwischen die Akten. „Er hat mir versprochen, mich mitzunehmen“, sagt er. „Beim nächsten Zug. Seit einundvierzig Jahren beim nächsten Zug.“ Er schiebt dir einen Frachtbrief hin. „Briarholt. Die Kur. Dort geht hin, was ich hier ernte.“',
-    lose_text: 'Wetherby trägt dich eigenhändig in den Archivsaal und legt dich auf einen Tisch, zwischen zwei Stapel. „Noch zu leicht“, notiert er. „Wiedervorlage, wenn du ein Heiliger bist.“',
+    lose_text: 'Wetherby trägt dich eigenhändig in den Archivsaal und legt dich auf einen Tisch, zwischen zwei Stapel. „Noch zu leicht“, notiert er. „Wiedervorlage, wenn du schwerer bist.“',
     flee_text: 'Du ziehst dich zwischen die Regale zurück. Wetherby schreibt weiter.',
   };
 }
@@ -167,9 +167,13 @@ const STORY_NODES = {
   },
   cw_malliver: {
     choices: [{ text: 'Kannst du gestrichene Seiten lesen?', next: 'k4s_malliver', hide_if_flags: ['k4s_malliver'] },
+      { text: 'Wo lagen die verbrannten Seiten noch mal?', next: 'k4s_malliver_nochmal', requires_flags: ['k4s_malliver'], hide_if_flags: ['k4s_seite'] },
       { text: 'Hier sind die drei verbrannten Seiten.', next: 'k4s_seite', requires_flags: ['k4s_malliver', 'k4s_brand1', 'k4s_brand2', 'k4s_brand3'], hide_if_flags: ['k4s_seite'] },
       { text: 'Starlings Eintrag, noch einmal.', next: 'k4s_seite_wieder', requires_flags: ['k4s_seite'] }],
     nodes: {
+      // Codex OA L4: Wer die Orte vergessen hat, kann noch einmal fragen
+      k4s_malliver_nochmal: { text: '„Asche fliegt in die Gruben“, wiederholt Ruth. „In die Alte Setzerei, in die Sortiergrube, ins Nullfundament. Drei verkohlte Seiten aus dem Fallbuch, dann lese ich dir vor, wer zuerst gestrichen hat.“',
+        choices: [{ text: 'Ich suche weiter.', next: 'hub' }] },
       k4s_malliver: { text: '„Gestrichen? Nein. Verbrannt, ja.“ Ruth zeigt auf eine Wand voller Glasrahmen mit Asche darin. „Wer Einträge streicht, verbrennt meistens auch die alten Seiten, aus denen man sie zurückverfolgen könnte. Aber Asche fliegt. In Calderwick fliegt sie in die Gruben: in die Alte Setzerei, in die Sortiergrube, ins Nullfundament.“\n\n„Bring mir drei verkohlte Seiten aus dem Fallbuch. Dann lese ich dir vor, wer hier zuerst gestrichen hat.“',
         sets_flags: ['k4s_malliver'], choices: [{ text: 'Ich suche sie.', next: 'hub' }] },
       k4s_seite: { text: 'Ruth legt die drei Seiten unter Glas und atmet nicht. Nach einer Stunde liest sie vor:\n\n„Lucius Starling. Gefallen vor einundvierzig Jahren. Pfad: unleserlich. Sequenz 4. Ursache: verbrannt.“ Darunter, in einer anderen Hand: „Ausgereist mit dem zweiten Zug. Bürge: O. Wetherby.“ Und darunter zwölf Namen, alle gestrichen, mit demselben geraden Strich.\n\nRuth legt die Lupe weg. „Er war einer von uns. Als Halbgott hätte ihn der zweite Zug nie genommen, der nimmt nur Heilige. Also hat Wetherby für ihn gewogen, und Starling hat bezahlt: zwölf Gefallene, geerntet, bis er schwer genug war, vorgelassen zu werden. Der Rest ging an den Alten.“ Sie sieht dich an. „Das Kronenarchiv erntet immer noch. Für ihn.“\n\nDu denkst an Kettlegate. An alles, was Starling dort „Ernte“ nannte. Er hat damit nicht in Kettlegate angefangen. Angefangen hat er hier unten.',

@@ -64,8 +64,8 @@ const STADT_V = [
     L('Tam legt drei Boote an den Oststeg und eins hinter das Wrackfeld, wo keiner hinsieht. „Wenn das Meer aufsteht, fahren wir quer, nicht weg“, sagt sie.',
       'Tam moors three boats at the East Pier and one behind the wreck field, where nobody looks. “When the sea stands up, we sail across it, not away,” she says.')],
   ['retten', L('Gefährdete Einwohner retten', 'Rescue residents in danger'),
-    L('Den ganzen Tag trägst du Leute aus Häusern, die das Wasser schon kennt: die Taucherin, den alten Zollknecht, Kinder aus den tiefsten Gassen. Abends sind die Häuser leer, und das Wasser steht in den Fenstern.',
-      'All day you carry people out of houses the water already knows: the diver, the old customs hand, children from the deepest lanes. By evening the houses are empty, and the water stands in the windows.')],
+    L('Stundenlang trägst du Leute aus Häusern, die das Wasser schon kennt: die Taucherin, den alten Zollknecht, Kinder aus den tiefsten Gassen. Danach sind die Häuser leer, und das Wasser steht in den Fenstern.',
+      'For hours you carry people out of houses the water already knows: the diver, the old customs hand, children from the deepest lanes. Afterwards the houses are empty, and the water stands in the windows.')],
   ['wracks', L('Die Namen der Wracks rekonstruieren', 'Reconstruct the names of the wrecks'),
     L('Mit Dessa Orren gehst du die Rümpfe ab und schreibst jedem Schiff seinen Namen zurück an den Bug. Das Wrackfeld bleibt, wo es ist. Was einen Namen hat, wandert nicht.',
       'With Dessa Orren you walk the hulls and write each ship\'s name back onto its bow. The wreck field stays where it is. What has a name does not wander.')],
@@ -405,18 +405,28 @@ const FT = {
   z3: L('Ismay am alten Leuchtfeuer', 'Ismay at the old lighthouse'),
 };
 
+// Codex OB L10: Die Kapitelkarte wiederholte das Schlussbild wortgleich. Jetzt zeigt sie die Stadt am Morgen danach.
+const STADT_DANACH = {
+  sieg: L('Am Morgen nach dem Duell läuft das Wasser wieder. Die Uhren in Varrowmouth gehen nach, und niemand stellt sie. Im Hafenregister steht eine Zeile mehr, und keiner liest sie laut.',
+    'On the morning after the duel the water runs again. The clocks in Varrowmouth are slow, and nobody sets them. The harbour register has one line more, and nobody reads it aloud.'),
+  wuerdig: L('Am Morgen nach dem Duell liegt vor dem alten Leuchtfeuer ein Name im Schlick. Die Stadt geht daran vorbei, ohne ihn auszusprechen. Wer dabei war, erzählt von Schlägen, die niemand abwehrte.',
+    'On the morning after the duel a name lies in the mud before the old lighthouse. The town walks past it without saying it. Those who were there speak of blows nobody blocked.'),
+  ismay: L('Am Morgen nach dem Duell ist die Krone über der Stadt fort, und mit ihr Ismay. Die Gezeiten laufen wieder, nur anders als früher. Am Leuchtfeuer findet man dich, lebend und leichter als zuvor.',
+    'On the morning after the duel the crown over the town is gone, and Ismay with it. The tides run again, only differently than before. At the lighthouse they find you, alive and lighter than before.'),
+};
+
 export const VM_FINALE_ENDEN = {
   [ENDE_WUERDIG]: { case: 'kapitel6', title: L('Würdig', 'Worthy'), text: WUERDIG_TEXT, honor: 6,
     sets_flags: ['k6_done', ENDE_WUERDIG],
-    chapter: { title: L('Ende von Kapitel 7: Würdig', 'End of Chapter 7: Worthy'), text: WUERDIG_TEXT,
+    chapter: { title: L('Ende von Kapitel 7: Würdig', 'End of Chapter 7: Worthy'), text: STADT_DANACH.wuerdig,
       footer: L('Ein geheimes Ende. Zwei Reste von dreien, einer davon geschenkt. Das Ritual der Sequenz 0 fehlt dir noch.', 'A secret ending. Two remnants of three, one of them a gift. You still lack the ritual of Sequence 0.') } },
   [ENDE_SIEG]: { case: 'kapitel6', title: L('Der Letzte von uns', 'The Last of Our Kind'), text: SIEG_TEXT, honor: 6,
     sets_flags: ['k6_done', ENDE_SIEG],
-    chapter: { title: L('Ende von Kapitel 7: Der Letzte von uns', 'End of Chapter 7: The Last of Our Kind'), text: SIEG_TEXT,
+    chapter: { title: L('Ende von Kapitel 7: Der Letzte von uns', 'End of Chapter 7: The Last of Our Kind'), text: STADT_DANACH.sieg,
       footer: L('Zwei Reste von dreien. Das Ritual der Sequenz 0 hat dir niemand gegeben.', 'Two remnants of three. Nobody has given you the ritual of Sequence 0.') } },
   [ENDE_ISMAY]: { case: 'kapitel6', title: L('Ismay siegt', 'Ismay Wins'), text: ISMAY_TEXT, honor: 0,
     sets_flags: ['k6_done', ENDE_ISMAY], takes_items: { rest_koenig_starling: 1 },
-    chapter: { title: L('Ende von Kapitel 7: Ismay siegt', 'End of Chapter 7: Ismay Wins'), text: ISMAY_TEXT,
+    chapter: { title: L('Ende von Kapitel 7: Ismay siegt', 'End of Chapter 7: Ismay Wins'), text: STADT_DANACH.ismay,
       footer: L('Ismay ist auf dem Weg zum Thron. Dieses Ende bleibt bestehen.', 'Ismay is on her way to the throne. This ending stands.') } },
 };
 
@@ -530,7 +540,7 @@ function nellWuerdigDialog() {
     nodes: {
       k6_nw_start: {
         text: NELL_W_BASIS,
-        texte: Object.entries(NELL_W_START).map(([k, text]) => ({ requires_flags: [LESEN[k]], text })),
+        texte: Object.entries(NELL_W_START).map(([k, text]) => ({ requires_flags: [LESEN[k]], frueher: false, text })), // Codex OB L7: nur beim ersten Gespräch
         text_wieder: L('Nell sitzt noch auf der Stufe und zählt die Wellen. Sie sieht kurz auf, dann wieder aufs Wasser.', 'Nell is still sitting on the step, counting the waves. She looks up briefly, then back at the water.'),
         choices: [
           { text: L('„Ich weiß.“', '“I know.”'), next: 'k6_nw_weiss', requires_flags: [LESEN.nein] },
@@ -554,6 +564,8 @@ function nellWuerdigDialog() {
 
 /** In buildContent nach dem Varrowmouth-Paket und seinen Einwohnern. */
 const T_VORLESEN = L('Die Schlusszeile vorlesen', 'Read the closing line aloud');
+const FLUT_GERAEUMT = L('Die Leiter endet im Wasser. Unten treiben Kisten durch die leeren Gassen, auf den Dächern sitzen nur Möwen. Bei Ebbe geht es wieder hinab.',
+  'The ladder ends in the water. Below, crates drift through the empty lanes; only gulls sit on the roofs. At low tide the way leads down again.');
 const T_TAGE = L('Die drei Tage', 'The three days');
 const T_TAGE_P = L('Die drei Tage planen', 'Plan the three days');
 const T_DUELL = L('Das alte Leuchtfeuer', 'The old lighthouse');
@@ -618,6 +630,29 @@ export function applyVmFinale(content) {
     if (!alltag.length) continue;
     const danach = alltag.map((e) => ({ ...e, hide_if_flags: e.hide_if_flags.filter((f) => f !== 'k6_done'), ...neuesEnde }));
     d.start = [...(d.nodes.k6_tam_start ? [{ node: 'k6_tam_start', ...neuesEnde }] : []), ...d.start, ...danach, { node: alltag[0].node, ...neuesEnde }];
+  }
+
+  // Codex OB S6: Nach der Räumung („wer bleiben will, bekommt ein Bett in der Oberstraße“) stehen Nell und ihre Mutter nicht
+  // mehr in den Schlickgassen, sondern in der Oberstraße. Nach „Würdig“ steht Nell nur noch an der Leuchtbank.
+  const schlick = content.maps.vm_schlickgassen;
+  const ober = content.maps.vm_oberstrasse;
+  if (schlick && ober) {
+    for (const n of schlick.npcs.filter((x) => ['vmn_mutter', 'vmn_nell_quarrie'].includes(x.id))) {
+      const nell = n.id === 'vmn_nell_quarrie';
+      const weg = [vflag('raeumen'), ...(nell ? [ENDE_WUERDIG] : [])];
+      const req = n.visible_if?.requires_flags ?? [];
+      n.visible_if = { ...n.visible_if, hide_if_flags: [...new Set([...(n.visible_if?.hide_if_flags ?? []), ...weg])] };
+      const tile = freieKachel(ober, { seed: `k6_raeumung_${n.id}`, minDist: 6 });
+      if (tile) ober.npcs.push({ ...n, tile, visible_if: { requires_flags: [...new Set([...req, vflag('raeumen')])], ...(nell ? { hide_if_flags: [ENDE_WUERDIG] } : {}) } });
+    }
+  }
+
+  // Die Flut-Leiter erzählt nach der Räumung nicht mehr von Leuten auf den Dächern
+  for (const m of Object.values(content.maps)) for (const i of [...(m.interactables ?? [])]) {
+    if (!i.id?.endsWith('_flut') || !i.text?.includes('auf den Dächern')) continue;
+    i.visible_if = { ...i.visible_if, hide_if_flags: [...new Set([...(i.visible_if?.hide_if_flags ?? []), vflag('raeumen')])] };
+    m.interactables.push({ ...i, id: `${i.id}_geraeumt`, visible_if: { requires_flags: [...(i.visible_if?.requires_flags ?? []), vflag('raeumen')], hide_if_flags: ['gezeit_ebbe'] },
+      text: FLUT_GERAEUMT });
   }
 
   content.dialogues.k6_tage = tageDialog();
