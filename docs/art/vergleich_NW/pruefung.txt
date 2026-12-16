@@ -1,0 +1,21 @@
+Prüfung NW gegen origin/main
+
+public/sprites/battle/enemy_vg_all_boss_landvermesser_nw.png  [neu]  1152x576, 19 Farben; Figur 84–86 px in 96er-Zelle
+public/sprites/battle/enemy_vg_all_boss_landvermesser_nw_fx.png  [neu]  2304x576, 11 Farben; Figur 5–5 px in 192er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_bleisammler_nw.png  [neu]  1152x576, 17 Farben; Figur 80–82 px in 96er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_bleisammler_nw_fx.png  [neu]  2304x576, 14 Farben; Figur 5–5 px in 192er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_blinder_zusteller_nw.png  [neu]  1152x576, 18 Farben; Figur 84–87 px in 96er-Zelle
+public/sprites/battle/enemy_vg_cw_boss_blinder_zusteller_nw_fx.png  [neu]  2304x576, 12 Farben; Figur 5–5 px in 192er-Zelle
+public/sprites/characters/F_ow_vg_all_boss_landvermesser.png  [überschrieben]  64x128, 16 Farben; 91 % Pixel geändert
+public/sprites/characters/F_ow_vg_cw_boss_bleisammler.png  [überschrieben]  64x128, 14 Farben; 93 % Pixel geändert
+public/sprites/characters/F_ow_vg_cw_boss_blinder_zusteller.png  [überschrieben]  64x128, 15 Farben; 93 % Pixel geändert
+public/sprites/ui/BI_boss_vg_all_boss_landvermesser.png  [überschrieben]  160x160, 27 Farben; 94 % Pixel geändert
+public/sprites/ui/BI_boss_vg_cw_boss_bleisammler.png  [überschrieben]  160x160, 27 Farben; 93 % Pixel geändert
+public/sprites/ui/BI_boss_vg_cw_boss_blinder_zusteller.png  [überschrieben]  160x160, 28 Farben; 93 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_all_boss_landvermesser.png  [überschrieben]  96x128, 19 Farben; 90 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_bleisammler.png  [überschrieben]  96x128, 18 Farben; 87 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_cw_boss_blinder_zusteller.png  [überschrieben]  96x128, 18 Farben; 93 % Pixel geändert
+docs/art/nw_tafel.png  [neu]  1140x952, 1056 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
