@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameState } from '../src/core/GameState.js';
 import { DAY_NIGHT_SECONDS } from '../src/core/Clock.js';
-import { MUEDE_STUFEN, verpassteNaechte } from '../src/core/Wetter.js';
+import { MUEDE_STUFEN, verpassteNaechte, muedeAnstieg, MUEDE_ANSTIEG_PRO_NACHT } from '../src/core/Wetter.js';
 import fs from 'node:fs';
 import { loadContent } from './helpers.js';
 
@@ -58,7 +58,7 @@ test('Nickerchen zählt nicht, Abklingen wird gebremst', () => {
   assert.equal(s.muedigkeit().decay, 0);
   s.unruhe = 30;
   s.tickPathway(10);
-  assert.equal(s.unruhe, 30, 'am Ende klingt nichts von selbst ab');
+  assert.ok(s.unruhe > 30, 'am Ende klingt nichts ab, sondern steigt');
   assert.match(s.schlafStatus().text, /todmüde/);
 });
 
@@ -105,23 +105,23 @@ test('Koop: Zähler gemeinsam, Faktor und Abbau für beide, auch nach Speichern 
   const s = pfad(new GameState(content));
   s.addP2();
   s.p2.pathway = { id: 'eisen', seq: 7, digestion: 0 };
-  s.playTime = 8 * N + 5; // 4 Nächte: ×2, Abbau 25 %
-  assert.equal(s.muedigkeit().stufe, 4);
+  s.playTime = 4 * N + 5; // 2 Nächte: ×1,25, Abbau 75 %
+  assert.equal(s.muedigkeit().stufe, 2);
   // Zuwachs bei Spieler 2
   s.withPlayer(2, () => { s.unruhe = 0; s.setUnruhe(10); });
-  assert.equal(s.p2.unruhe, 20);
+  assert.equal(s.p2.unruhe, 12.5);
   // Abbau bei Spieler 2 über tickParty
   s.p2.unruhe = 40;
   s.tickParty(4);
-  assert.ok(Math.abs(s.p2.unruhe - (40 - 0.25 * 0.25 * 4)) < 1e-6, `P2 baut gebremst ab (${s.p2.unruhe})`);
+  assert.ok(Math.abs(s.p2.unruhe - (40 - 0.25 * 0.75 * 4)) < 1e-6, `P2 baut gebremst ab (${s.p2.unruhe})`);
   // Speichern/Laden: Stufe und Wirkung für P2 bleiben
   const t = new GameState(content);
   t.load(s.serialize());
-  assert.equal(t.muedigkeit().stufe, 4);
+  assert.equal(t.muedigkeit().stufe, 2);
   t.withPlayer(2, () => { t.unruhe = 0; t.setUnruhe(10); });
-  assert.equal(t.p2.unruhe, 20);
+  assert.equal(t.p2.unruhe, 12.5);
   // ein Schlaf setzt beide zurück
-  t.playTime = 9 * N + 5;
+  t.playTime = 5 * N + 5;
   t.schlafMerken('nacht');
   t.withPlayer(2, () => { t.unruhe = 0; t.setUnruhe(10); });
   assert.equal(t.p2.unruhe, 10);
@@ -139,4 +139,58 @@ test('Koop: nur Spieler 2 hat einen Pfad → Anzeige und Hinweis trotzdem', () =
   s.playTime = 6 * N + 5;
   s.wetterTick();
   assert.ok(notes.some((t) => /Übermüdet/.test(t)), 'Hinweis bei Stufenaufstieg, auch wenn nur P2 Pfadgänger ist');
+});
+
+test('Ab 3 Nächten steigt die Unruhe von selbst, mit jeder Nacht mehr (Seb 16.12.)', () => {
+  assert.equal(muedeAnstieg(2), 0);
+  assert.ok(muedeAnstieg(3) > 0);
+  for (let n = 3; n < 10; n++) assert.ok(muedeAnstieg(n + 1) > muedeAnstieg(n), `Nacht ${n + 1} mehr als ${n}`);
+  assert.equal(muedeAnstieg(30), muedeAnstieg(10), 'ab 10 Nächten fest');
+  const s = pfad(new GameState(content));
+  s.playTime = 4 * N + 5; // 2 Nächte: kein Anstieg, nur gebremstes Abklingen
+  s.unruhe = 20; s.tickPathway(60);
+  assert.ok(s.unruhe < 20);
+  s.playTime = 6 * N + 5; // 3 Nächte: leicht von selbst, ×1,5
+  s.unruhe = 20; s.tickPathway(60);
+  assert.ok(Math.abs(s.unruhe - (20 + 60 * MUEDE_ANSTIEG_PRO_NACHT * 1.5)) < 1e-6, `3 Nächte: ${s.unruhe}`);
+  assert.match(s.muedeText(), /steigt von selbst/);
+  // Seq 5 halbiert auch den Anstieg
+  const h = new GameState(content);
+  h.pathway = { id: 'laterne', seq: 5, digestion: 0 };
+  h.playTime = 6 * N + 5;
+  h.unruhe = 20; h.tickPathway(60);
+  assert.ok(Math.abs(h.unruhe - (20 + 60 * MUEDE_ANSTIEG_PRO_NACHT * 1.5 * 0.5)) < 1e-6, `Seq 5: ${h.unruhe}`);
+  // ohne Pfad nichts
+  const o = new GameState(content);
+  o.playTime = 20 * N + 5; o.unruhe = 0; o.tickPathway(60);
+  assert.equal(o.unruhe, 0);
+});
+
+test('Koop: Anstieg von selbst auch bei Spieler 2, nach Laden weiter', () => {
+  const s = pfad(new GameState(content));
+  s.addP2();
+  s.p2.pathway = { id: 'eisen', seq: 7, digestion: 0 };
+  s.playTime = 10 * N + 5; // 5 Nächte
+  s.p2.unruhe = 10;
+  s.tickParty(60);
+  assert.ok(Math.abs(s.p2.unruhe - (10 + 60 * muedeAnstieg(5) * 2.5)) < 1e-6, `P2: ${s.p2.unruhe}`);
+  const t = new GameState(content);
+  t.load(s.serialize());
+  const vor = t.p2.unruhe;
+  t.tickParty(60);
+  assert.ok(t.p2.unruhe > vor);
+  t.playTime = 11 * N + 5; t.schlafMerken('nacht');
+  const nach = t.p2.unruhe;
+  t.tickParty(60);
+  assert.ok(t.p2.unruhe < nach, 'nach dem Schlaf klingt es bei P2 wieder ab');
+});
+
+test('Hinweis auch für jede weitere Nacht nach Stufe 5', () => {
+  const s = pfad(new GameState(content));
+  const notes = [];
+  s.on('notice', (t) => notes.push(t));
+  s.playTime = 10 * N + 5; s.wetterTick();
+  s.playTime = 12 * N + 5; s.wetterTick();
+  s.playTime = 14 * N + 5; s.wetterTick();
+  assert.ok(notes.filter((t) => /Am Ende/.test(t)).length >= 2);
 });

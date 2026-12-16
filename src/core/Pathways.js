@@ -818,11 +818,13 @@ export const pathwayMethods = {
     const pull = this.artifactUnruhe();
     if (!this.pathway && this.unruhe <= 0 && !pull) return;
     let u = this.unruhe + pull * dt;
+    const muede = this.pathway ? this.muedigkeit?.() : null; // Übermüdung (core/Wetter.js): ab 3 Nächten steigt sie von selbst
+    if (muede?.anstieg) u += muede.anstieg * dt;
     if (this.spiritVision && this.pathway) {
       u += UNRUHE_VISION_PER_SEC * dt;
       this.act('vision', dt);
     } else if (!this.pathway?.form) {
-      u -= UNRUHE_DECAY_PER_SEC * this.passive('calm_decay') * (this.muedigkeit?.().decay ?? 1) * dt; // in der Gestalt klingt nichts ab; Übermüdung (core/Wetter.js) bremst das Abklingen
+      u -= UNRUHE_DECAY_PER_SEC * this.passive('calm_decay') * (muede?.decay ?? 1) * dt; // in der Gestalt klingt nichts ab; Übermüdung (core/Wetter.js) bremst das Abklingen
     }
     this.setUnruhe(u);
     if (this.pathway?.formUnruhe) this.pathway.formUnruhe = Math.min(this.pathway.formUnruhe, this.unruhe); // natürliches Abklingen nimmt auch die Gestalt-Unruhe mit

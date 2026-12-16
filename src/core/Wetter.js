@@ -109,6 +109,15 @@ export const MUEDE_STUFEN = [
   { name: 'Erschöpft', gain: 2, decay: 0.25 },
   { name: 'Am Ende', gain: 2.5, decay: 0 },
 ];
+/**
+ * Seb 16.12. abends: ab 3 verpassten Nächten steigt die Unruhe auch von selbst, leicht, und mit jeder weiteren Nacht mehr.
+ * Roh je Sekunde (vor Zuwachs-Faktor, Seq-5-Halbierung und Grad): 0,5 je Minute für jede Nacht ab der dritten, ab 10 Nächten fest.
+ * Solange sie von selbst steigt, klingt sie nicht mehr ab.
+ */
+export const MUEDE_ANSTIEG_AB = 3;
+export const MUEDE_ANSTIEG_PRO_NACHT = 0.5 / 60;
+export const MUEDE_ANSTIEG_MAX_NAECHTE = 10;
+export const muedeAnstieg = (naechte) => (naechte >= MUEDE_ANSTIEG_AB ? (Math.min(naechte, MUEDE_ANSTIEG_MAX_NAECHTE) - MUEDE_ANSTIEG_AB + 1) * MUEDE_ANSTIEG_PRO_NACHT : 0);
 /** Wie viele Nächte (ungerade Phasen) liegen ganz zwischen Phase `ruhe` und Phase `jetzt`? */
 export const verpassteNaechte = (ruhe, jetzt) => {
   const ungeradeBis = (x) => Math.max(0, Math.floor((x + 1) / 2)); // ungerade Zahlen in [0, x]
@@ -257,7 +266,8 @@ export const wetterMethods = {
   muedigkeit() {
     const naechte = this.muedeNaechte();
     const stufe = Math.min(MUEDE_STUFEN.length - 1, naechte);
-    return { stufe, naechte, ...MUEDE_STUFEN[stufe] };
+    const anstieg = muedeAnstieg(naechte);
+    return { stufe, naechte, ...MUEDE_STUFEN[stufe], ...(anstieg ? { decay: 0 } : {}), anstieg };
   },
 
   /** Text für Tooltip/Hinweis: Stufe und Wirkung. */
@@ -265,6 +275,7 @@ export const wetterMethods = {
     if (!m.stufe) return '';
     if (m.gain === 1) return `${m.name}: Du hast letzte Nacht nicht geschlafen. Schlaf nachts in einem Bett, sonst wird die Unruhe bald schneller steigen.`;
     const pct = (x) => `${Math.round(x * 100)} %`;
+    if (m.anstieg) return `${m.name}: ${m.naechte} Nächte ohne Schlaf. Unruhe steigt um ${pct(m.gain - 1)} schneller und steigt von selbst, mit jeder Nacht mehr. Schlaf nachts in einem Bett.`;
     return `${m.name}: ${m.naechte} Nächte ohne Schlaf. Unruhe steigt um ${pct(m.gain - 1)} schneller${m.decay < 1 ? (m.decay > 0 ? `, klingt nur zu ${pct(m.decay)} ab` : ' und klingt nicht mehr von selbst ab') : ''}. Schlaf nachts in einem Bett.`;
   },
 
@@ -272,9 +283,10 @@ export const wetterMethods = {
   muedeMelden() {
     const m = this.muedigkeit();
     const vorher = this.muedeGemeldet;
-    this.muedeGemeldet = m.stufe;
-    if (vorher == null || vorher === m.stufe) return;
-    if (m.stufe > vorher && (this.pathway || this.p2?.pathway)) this.emit('notice', this.muedeText(m));
+    const jetzt = Math.min(m.naechte, MUEDE_ANSTIEG_MAX_NAECHTE); // auch nach Stufe 5 wird jede weitere Nacht gemeldet (der Anstieg wächst weiter)
+    this.muedeGemeldet = jetzt;
+    if (vorher == null || vorher === jetzt) return;
+    if (jetzt > vorher && (this.pathway || this.p2?.pathway)) this.emit('notice', this.muedeText(m));
     this.emit('muede', m);
     this.emit('changed');
   },
