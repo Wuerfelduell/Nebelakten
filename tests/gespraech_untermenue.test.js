@@ -40,17 +40,17 @@ test('Zunder: Akten-Hinweise und Wissensfragen liegen in Untermenüs, neue Spure
   z.waehle('Was weißt du über die anderen Akten hier?');
   assert.equal(z.antworten().filter((t) => t.startsWith('Was steckt hinter')).length, 4);
   z.waehle('Zurück.');
-  z.waehle('Ich hab noch ein paar Fragen zu Wexmoor.');
+  z.waehle('Ich hab ein paar Fragen zu Wexmoor.');
   assert.ok(!z.antworten().includes('Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?'), 'noch nicht gefragt: nur oben');
   z.waehle('Erzähl mir von Wexmoor.');
   z.waehle('Noch was anderes.');
   assert.ok(z.antworten().includes('Die Grauspäher. Worauf muss ich achten?'), 'zurück ins Untermenü');
   assert.ok(z.antworten().includes('Was ist mit dem Leuchtturm?'), 'Leuchtturm-Frage nach der Spur im Untermenü');
-  z.waehle("Das war's erstmal.");
+  z.waehle("Das war's fürs Erste.");
   z.waehle('Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?');
   z.waehle('Danke.');
   assert.ok(!z.antworten().includes('Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?'), 'gefragt: wandert ins Untermenü');
-  z.waehle('Ich hab noch ein paar Fragen zu Wexmoor.');
+  z.waehle('Ich hab ein paar Fragen zu Wexmoor.');
   assert.ok(z.antworten().includes('Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?'));
 });
 
@@ -105,6 +105,6 @@ test('Mehr als neun Antworten: Seiten mit „Weitere Fragen …“, keine Antwor
 });
 
 test('Neue Texte sind übersetzt', () => {
-  for (const t of [WEITERE_FRAGEN, VORIGE_FRAGEN, 'Ich hab noch ein paar Fragen zu Wexmoor.', 'Was weißt du über die anderen Akten hier?',
-    content.dialogues.zunder.nodes.fragen.text, content.dialogues.zunder.nodes.akten.text, 'Das war\'s erstmal.', 'Zurück.']) assert.ok(EN[t], t);
+  for (const t of [WEITERE_FRAGEN, VORIGE_FRAGEN, 'Ich hab ein paar Fragen zu Wexmoor.', 'Was weißt du über die anderen Akten hier?',
+    content.dialogues.zunder.nodes.fragen.text, content.dialogues.zunder.nodes.akten.text, 'Das war\'s fürs Erste.', 'Zurück.']) assert.ok(EN[t], t);
 });

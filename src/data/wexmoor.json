@@ -11691,7 +11691,7 @@
               ]
             },
             {
-              "text": "Ich hab noch ein paar Fragen zu Wexmoor.",
+              "text": "Ich hab ein paar Fragen zu Wexmoor.",
               "next": "fragen",
               "untermenue": true
             },
@@ -11916,7 +11916,7 @@
           ]
         },
         "fragen": {
-          "text": "Zunder legt den Kanister zur Seite. „Frag. Solange keiner von der Wache vorbeikommt.“",
+          "text": "Zunder legt den Kanister beiseite und wischt sich die Finger an der Hose ab. „Frag. Aber schnell, das Öl wird kalt.“",
           "text_erneut": "„Noch was?“",
           "choices": [
             {
@@ -11945,7 +11945,7 @@
               ]
             },
             {
-              "text": "Das war's erstmal.",
+              "text": "Das war's fürs Erste.",
               "next": "start",
               "zurueck": true
             }

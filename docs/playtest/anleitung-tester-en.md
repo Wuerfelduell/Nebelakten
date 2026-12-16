@@ -6,7 +6,7 @@ German version: [anleitung-tester.md](anleitung-tester.md).
 
 ## What this test is about
 
-We are testing exactly what will be released in Early Access on Steam: **Chapters 1 to 3** (Kettlegate, Wexmoor, Dunscar), around 12 hours or more in total. Two questions matter most: **Can you get through without outside help?** And: **Does the ending after Chapter 3 feel deliberate, and does it make you want more?**
+We are testing exactly what will be released in Early Access on Steam: **Chapters 1 to 3** (Kettlegate, Wexmoor, Dunscar), around 12 to 20 hours in total. Two questions matter most: **Can you get through without outside help?** And: **Does the ending after Chapter 3 feel deliberate, and does it make you want more?**
 
 1. Start a **new game** and play until the **first case is solved** (about 30–45 minutes). That part is the only must.
 2. After that it's up to you: **keep playing as long as you enjoy it**, over several evenings if you like, up to the end of Chapter 3. When and why you stop is one of our most important results, so please don't keep playing out of politeness.
@@ -22,7 +22,7 @@ Please don't look anything up, watch videos or ask anyone. If you get stuck, tha
 - Best on a computer with Chrome, Edge or Firefox, window large or fullscreen (F11, or Options → Fullscreen). Phone and gamepad work too.
 - **Language:** in the main menu, click the bottom item **Sprache: Deutsch · English** to switch to English.
 - The first load can take a few seconds. When you enter the world, "Playtest mode on" appears briefly, and the **N Note** button sits at the top right.
-- Main menu → **New Game** → difficulty **Normal** (unless Seb tells you otherwise).
+- Main menu → **New Game** → difficulty **Normal** (unless Seb tells you otherwise). Please **not Nightmare**: there a single defeat deletes your save, and your test would be over.
 - Two players at one computer: main menu → **Play Together**. Online co-op only if Seb asks you to.
 
 The game saves automatically in the browser. Please **don't** play in a private window, always use the same browser and don't clear browser data during the test, or your save, notes and combat log will be gone. Saves can't be exported or imported as files, so there is no prepared save: everyone starts from the beginning.
@@ -43,6 +43,12 @@ The game saves automatically in the browser. Please **don't** play in a private 
 | Esc | menu (pause) |
 
 **In combat:** E at the right moment = beat, Space = dodge, F = parry, 1–9 = skill. A short combat training teaches you this. The game doesn't save in the middle of a fight: if you close the browser during one, you'll be back just before it.
+
+The game is **hard on purpose**. Defeats are part of it (they raise your Unrest but never cost your save). Do note every defeat that felt **unfair**, and why.
+
+**In conversations:** number keys pick an answer; mouse and gamepad work too. Long answer lists can be scrolled.
+
+**One in-game day** lasts about 10 minutes (5 day, 5 night). You can sleep once per night.
 
 **Phone:** tap the ground to walk, tap people to talk, buttons top right (pencil = note). **Gamepad:** stick to walk, A action, B Spirit Sight, Y Notebook, Start menu.
 

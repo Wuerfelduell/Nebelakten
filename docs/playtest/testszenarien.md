@@ -32,10 +32,11 @@ Ziel: der Sprung in eine deutlich härtere Stadt.
 | # | Szenario | Worauf achten |
 | --- | --- | --- |
 | 2.1 | Ankunft, erste Kämpfe | Ist der Härtesprung spürbar, aber machbar? Wann musstest du zurück und heilen? |
+| 2.1b | Mit Zunder reden (Unterschlupf) | Findest du die Fragen zur Stadt (Unterpunkt „Ich hab ein paar Fragen zu Wexmoor“)? Ist die Antwortliste übersichtlich? |
 | 2.2 | Zum Zirkel kommen (über Einzelgänger und Beziehungen) | Ist erkennbar, wie man hineinkommt? |
 | 2.3 | Gefangennahme / Zelle, falls es passiert | Ausbruch verständlich? Fühlt es sich nach Strafe oder nach Geschichte an? |
 | 2.4 | Seq-6-Ritual | Anforderungen klar? Fehlschlag nachvollziehbar? |
-| 2.5 | Kapitelende | Fair? Was war unklar? |
+| 2.5 | Kapitelende (je nach Wahl, z. B. „Hinaus aufs Moor“ mit Kit und Zunder) | Fair? Wirkt das Ende rund? Ist klar, dass es danach nach Dunscar geht? |
 
 ## Kapitel 3 · Dunscar
 
@@ -63,7 +64,7 @@ Kapitel 4 bis 7 (Halbgott, Pfadgestalt, Briarholt, Varrowmouth) prüfen Seb und 
 
 | # | Szenario | Worauf achten |
 | --- | --- | --- |
-| Q1 | **Schwierigkeitsgrade:** gleicher Abschnitt auf Leicht und auf Schwer | Spürbarer Unterschied? Albtraum nur für Mutige. |
+| Q1 | **Schwierigkeitsgrade:** gleicher Abschnitt auf Leicht und auf Schwer | Spürbarer Unterschied? Albtraum nur in einem eigenen Spielstand: Eine Niederlage löscht ihn. |
 | Q2 | **Lokal zu zweit** (Hauptmenü → Zu zweit spielen), Spieler 2 mit Gamepad oder Pfeilen | Kamera, eigenes Inventar, Kampf zu zweit, getrennte Pfade |
 | Q3 | **Online zu zweit** (Esc → Online zu zweit, Raumcode) | Verbindung, Verzögerung, Abbrüche. Notizen schreibt nur der Host. |
 | Q4 | **Handy** (quer halten) | Tippsteuerung, Knöpfe, Lesbarkeit, Bildrate |
