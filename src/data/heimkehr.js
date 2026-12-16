@@ -71,8 +71,9 @@ export const NACHHALL = {
       // Varianten nach dem Ende von Kapitel 2 (tools/schicksale.mjs): erstes passendes Flag gewinnt
       [{ flag: 'k2_end_lichtmeister', text: L('Im Kahn ist deine Pritsche abgezogen, die Decke liegt gefaltet am Fußende. Zunder war seit deinem Amtsantritt nicht mehr hier. Auf dem Tisch liegt ein Zettel in ihrer Schrift, schon vergilbt: „Ich verkauf dir immer noch kein Öl.“ Darunter, mit anderer Tinte und später dazugeschrieben: „Der Kessel ist trotzdem warm.“',
         'In the barge your bunk has been stripped, the blanket folded at its foot. Tinder hasn\'t been here since you took office. On the table lies a note in her hand, already yellowed: "I still won\'t sell you oil." Below it, in different ink and added later: "The kettle is warm anyway."') },
-      { flag: 'k2_end_meer', text: L('Der Kahn liegt verlassen am Kai. Seit du mit Kit und Zunder ins Moor geflohen bist, hat ihn niemand betreten. Deine Decke hängt noch über der Pritsche, steif vom Salz. Auf dem Tisch steht ein leerer Ölkanister mit einem Zettel in Zunders Schrift: „Falls du zurückkommst: Wir sind draußen im Moor. Falls nicht: auch.“',
-        'The barge lies abandoned at the quay. Since you fled into the moor with Kit and Tinder, no one has set foot in it. Your blanket still hangs over the bunk, stiff with salt. On the table stands an empty oil can with a note in Tinder\'s hand: "If you come back: we\'re out on the moor. If you don\'t: same."') }]],
+      // Codex OA S8: Zunder steht nach „Hinaus aufs Moor“ selbst im Kahn und grüßt, der Nachhall nennt sie nicht mehr verschollen
+      { flag: 'k2_end_meer', text: L('Der Kahn liegt wieder am Kai. Nach eurer Flucht ins Moor stand er lange leer, inzwischen ist Zunder zurück, die Grauspäher suchen hier keinen mehr. Deine Decke hängt noch über der Pritsche, klamm vom Moor. Auf dem Tisch steht ein leerer Ölkanister mit einem Zettel in Zunders Schrift, aus der Zeit draußen: „Falls du zurückkommst: Wir sind draußen im Moor. Falls nicht: auch.“ Sie hat ihn nicht weggeworfen.',
+        'The barge lies at the quay again. After you fled into the moor it stood empty for a long time; Tinder is back now, the Grey Scouts no longer search here. Your blanket still hangs over the bunk, damp from the moor. On the table stands an empty oil can with a note in Tinder\'s hand, from the time out there: "If you come back: we\'re out on the moor. If you don\'t: same." She never threw it away.') }]],
     ['wx_salzmarkt', 'wx_salzmarkt', L('Der Stand, an dem man dich verraten hat', 'The stall where you were betrayed'),
       L('An diesem Stand hat dich jemand an die Grauspäher verkauft, für einen Sack Salz. Der Stand ist leer, das Schild abgeschraubt. Die Leute machen einen Bogen darum, als wäre der Boden heiß.',
         'At this stall someone sold you to the Grey Scouts for a sack of salt. The stall is empty, the sign unscrewed. People give it a wide berth, as if the ground were hot.')],
@@ -92,8 +93,8 @@ export const NACHHALL = {
   ],
   dunscar: [
     ['ds_endbahnhof', 'ds_endbahnhof', L('Der Bahnsteig nach oben', 'The platform going up'),
-      L('Am Endbahnhof steht der Bahnsteig, an dem du Starling in den Zug nach oben folgtest. Die Gleise enden jetzt in einer Mauer aus Kalk. Kinder haben darauf gemalt: einen Zug, eine Figur aus Licht, die nach unten fällt, und dieselbe Figur, die wieder aufsteht.',
-        'At the terminus is the platform where you followed Starling onto the train going up. The rails now end in a wall of lime. Children have painted on it: a train, a figure of light falling down, and the same figure getting up again.')],
+      L('Am Endbahnhof steht der Bahnsteig, von dem dich der Zug nach oben brachte, Starling voraus. Die Gleise enden jetzt in einer Mauer aus Kalk. Kinder haben darauf gemalt: einen Zug, eine Figur aus Licht, die nach unten fällt, und dieselbe Figur, die wieder aufsteht.',
+        'At the terminus is the platform from which the train took you up, Starling ahead of you. The rails now end in a wall of lime. Children have painted on it: a train, a figure of light falling down, and the same figure getting up again.')],
     ['ds_speisewagen', 'ds_speisewagen', L('Pfiffs Becher', 'Whistle\'s mug'),
       L('Im Speisewagen steht dein Becher noch im Regal, mit einem Kreidestrich für jeden Tag, den du fort warst. Pfiff hat irgendwann aufgehört zu zählen und stattdessen einen Kreis gemalt.',
         'In the dining car your mug still stands on the shelf, with a chalk mark for every day you were gone. At some point Whistle stopped counting and drew a circle instead.')],
@@ -101,8 +102,8 @@ export const NACHHALL = {
       L('Die Drehscheibe im Runddepot dreht sich, wenn du darauf trittst, ganz ohne Dampf, einmal im Kreis, und bleibt mit dem Gleis nach oben stehen. Die Arbeiter nehmen die Mützen ab.',
         'When you step onto it, the turntable in the roundhouse turns, without any steam, once around, and stops with its rail pointing upward. The workers take off their caps.')],
     ['ds_letzter_bahnsteig', 'ds_letzter_bahnsteig', L('Der letzte Bahnsteig', 'The last platform'),
-      L('Am letzten Bahnsteig hast du zum ersten Mal vom Alten gehört. Die Stimme, die damals aus den Schienen kam, ist still. Vielleicht hat sie Angst vor dir. Vielleicht wartet sie nur.',
-        'On the last platform you first heard of the Old One. The voice that came from the rails back then is silent. Perhaps it is afraid of you. Perhaps it is only waiting.')],
+      L('Am letzten Bahnsteig hast du die Stimme des Alten in den Schienen gehört. Die Stimme ist jetzt still. Vielleicht hat sie Angst vor dir. Vielleicht wartet sie nur.',
+        'On the last platform you heard the Old One\'s voice in the rails. The voice is silent now. Perhaps it is afraid of you. Perhaps it is only waiting.')],
     ['ds_kalkmarkt', 'ds_kalkmarkt', L('Der Kalkmarkt', 'The lime market'),
       L('Auf dem Kalkmarkt verkauft jemand kleine Figuren aus Kalk: eine Gestalt mit deinem Mantel und einem Heiligenschein aus Ruß. „Glücksbringer“, sagt die Händlerin, ohne dich anzusehen. „Gegen Aufseher.“',
         'At the lime market someone is selling little lime figures: a shape in your coat with a halo of soot. "Lucky charms," says the trader without looking at you. "Against overseers."')],

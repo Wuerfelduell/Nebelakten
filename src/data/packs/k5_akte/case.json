@@ -250,7 +250,7 @@
   },
   "bha_44_f3": {
    "case": "kapitel5",
-   "text": "Der reparierte Reservebogen hält seinen Druck. Wohnräume erhalten weiter Grundwärme."
+   "text": "Ist der Reservebogen repariert, hält er seinen Druck. Die Wohnräume erhalten dann weiter Grundwärme."
   },
   "bha_44_f4": {
    "case": "kapitel5",
@@ -698,7 +698,7 @@
    "fact": "bha_44_f3",
    "source": "Reserveprüfung",
    "name": "Reserveprüfung",
-   "text": "Der reparierte Reservebogen hält seinen Druck. Wohnräume erhalten weiter Grundwärme."
+   "text": "Ist der Reservebogen repariert, hält er seinen Druck. Die Wohnräume erhalten dann weiter Grundwärme."
   },
   "bha_44_c4": {
    "fact": "bha_44_f4",

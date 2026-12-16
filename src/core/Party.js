@@ -124,9 +124,30 @@ export const partyMethods = {
     this.acting = this.acting === 1 ? 2 : 1;
   },
 
+  /**
+   * Wie withPlayer, aber n ist immer der echte Spieler, auch im Blick von Spieler 2 (Splitscreen rechts). withPlayer(1)
+   * bleibt dort „wer gerade handelt“, weil der Kampf rechts seinen einzigen Kämpfer als 1 führt.
+   */
+  fuerSpieler(n, fn, opts) {
+    return n === 1 && this.isP2View ? this.alsSpieler1(fn) : this.withPlayer(n, fn, opts);
+  },
+
+  /** Im Blick von Spieler 2 (core/Split.js p2View): fn sieht und ändert die Werte von Spieler 1. */
+  alsSpieler1(fn) {
+    const roh = this.rohZustand ?? this;
+    roh.p1Durchgriff = (roh.p1Durchgriff ?? 0) + 1;
+    try {
+      return fn();
+    } finally {
+      roh.p1Durchgriff -= 1;
+      if (!roh.p1Durchgriff) delete roh.p1Durchgriff;
+    }
+  },
+
   /** Führt fn mit den Werten des gerade nicht handelnden Spielers aus (egal ob das 1 oder 2 ist). */
   withPartner(fn) {
     if (!this.p2) return undefined;
+    if (this.isP2View) return this.alsSpieler1(fn); // Splitscreen rechts: der Partner ist Spieler 1
     this.swapPersonal();
     try {
       return fn();
@@ -182,14 +203,14 @@ export const partyMethods = {
     if (!it) return { ok: false, text: 'Unbekannter Gegenstand.' };
     if (it.kind === 'key') return { ok: false, text: 'Beweisstücke behält der Ermittler.' };
     const to = from === 1 ? 2 : 1;
-    const have = this.withPlayer(from, () => this.itemCount(id));
+    const have = this.fuerSpieler(from, () => this.itemCount(id));
     n = Math.min(n, have);
     if (n <= 0) return { ok: false, text: 'Davon ist nichts mehr da.' };
-    const tainted = this.withPlayer(from, () => this.corrupted?.[id] ?? 0);
-    this.withPlayer(from, () => this.removeItem(id, n));
-    this.withPlayer(to, () => this.addItem(id, n));
+    const tainted = this.fuerSpieler(from, () => this.corrupted?.[id] ?? 0);
+    this.fuerSpieler(from, () => this.removeItem(id, n));
+    this.fuerSpieler(to, () => this.addItem(id, n));
     // Die Korruption haftet am Stück und wandert mit
-    if (tainted) this.withPlayer(to, () => { this.corrupted[id] = Math.max(this.corrupted[id] ?? 0, tainted); });
+    if (tainted) this.fuerSpieler(to, () => { this.corrupted[id] = Math.max(this.corrupted[id] ?? 0, tainted); });
     this.emit('changed');
     return { ok: true, text: `${it.name}${n > 1 ? ` ×${n}` : ''} an Spieler ${to} gegeben.` };
   },
@@ -202,7 +223,7 @@ export const partyMethods = {
    */
   healPartner(amount, { pct = null } = {}) {
     if (!this.hasP2()) return 0;
-    const o = this.p2;
+    const o = this.isP2View ? this.rohZustand : this.p2; // Splitscreen rechts: der Partner ist Spieler 1 (Codex OA S9)
     const add = amount === 'full' ? o.maxHp : pct !== null ? Math.max(1, Math.round(o.maxHp * pct)) : amount;
     const before = o.hp;
     o.hp = Math.min(o.maxHp, o.hp + Math.max(0, add));

@@ -93,7 +93,7 @@ function buildGraph(content) {
 }
 
 /** Erster Schritt von `from` nach `to`: { via, travel } oder null. */
-export function nextHop(content, from, to) {
+export function nextHop(content, from, to, { ohneReise = false } = {}) {
   if (from === to) return null;
   const g = graph(content);
   const prev = { [from]: null };
@@ -101,7 +101,7 @@ export function nextHop(content, from, to) {
   while (queue.length) {
     const cur = queue.shift();
     for (const e of g[cur] ?? []) {
-      if (e.to in prev || !content.maps[e.to]) continue;
+      if (e.to in prev || !content.maps[e.to] || (ohneReise && e.travel)) continue;
       prev[e.to] = { from: cur, edge: e };
       if (e.to === to) {
         let step = prev[to];
@@ -114,12 +114,33 @@ export function nextHop(content, from, to) {
   return null;
 }
 
+/** Anzahl Türen von `from` nach `to` ohne Stadtkarte, null = nicht erreichbar. */
+function tuerWeite(content, from, to) {
+  if (from === to) return 0;
+  const g = graph(content);
+  const tiefe = { [from]: 0 };
+  const queue = [from];
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const e of g[cur] ?? []) {
+      if (e.travel || e.to in tiefe || !content.maps[e.to]) continue;
+      tiefe[e.to] = tiefe[cur] + 1;
+      if (e.to === to) return tiefe[e.to];
+      queue.push(e.to);
+    }
+  }
+  return null;
+}
+
 /** Ziel auf der Stadtkarte: der Ort selbst oder der Bezirk, über dessen Tür man hineinkommt. */
 export function districtOf(content, mapId, state = null) {
   const travelMaps = [...new Set(content.travel.map((t) => t.map))];
   if (travelMaps.includes(mapId)) return mapId;
   const stadt = (m) => content.maps[m]?.city ?? 'kettlegate';
-  const alle = travelMaps.filter((t) => { const hop = nextHop(content, t, mapId); return hop && !hop.travel; });
+  // Codex OA S1: nur Bezirke, von denen man ohne weitere Stadtkarte hinkommt (sonst Alte Setzerei → Setzergasse → Stadtkarte → Setzergasse …)
+  // und unter ihnen der mit dem kürzesten Weg durch Türen (Gepäckhalle: Gleisfuß, nicht die Alte Setzerei am anderen Ende)
+  const weite = new Map(travelMaps.map((t) => [t, tuerWeite(content, t, mapId)]));
+  const alle = travelMaps.filter((t) => weite.get(t) != null).sort((a, b) => weite.get(a) - weite.get(b));
   // Bezirke derselben Stadt zuerst (Türen können über Bahnhöfe in andere Städte weiterführen)
   const kandidaten = [...alle.filter((t) => stadt(t) === stadt(mapId)), ...alle.filter((t) => stadt(t) !== stadt(mapId))];
   // Mit Spielstand: ein schon offener Bezirk vor einem gesperrten (Kahn: Torfstich statt gesperrter Torfbrüche, JF 08.12.)
@@ -291,11 +312,13 @@ function needs(state, done) {
 /** Ziel mit Ort, Ortsname, Bezirk und Sperrhinweis anreichern. */
 function finishTarget(state, base, src) {
   const c = state.content;
-  const district = districtOf(c, src.map, state);
+  // Codex OA S4: Briarholt hat warme Zwillingskarten. Steht man im warmen Palmhaus, ist das Ziel dort und nicht auf der kalten Karte
+  const map = state.variantOf?.(src.map) ?? src.map;
+  const district = districtOf(c, map, state);
   const locked = district && district !== state.map ? lockedDistrict(state, district) : null;
   return {
-    ...base, map: src.map, id: src.id, name: src.label ?? src.name,
-    mapName: c.maps[src.map]?.name ?? src.map, district, ...(locked ? { locked } : {}),
+    ...base, map, id: src.id, name: src.label ?? src.name,
+    mapName: c.maps[map]?.name ?? map, district, ...(locked ? { locked } : {}),
   };
 }
 
@@ -368,6 +391,13 @@ export function questTarget(state, questId) {
   if (!step) return null;
   const base = { quest: questId, step: step.text };
   const finish = (src) => finishTarget(state, base, src);
+  // Codex OA S2: Ein Kapitelschritt, der über Einzelaufträge läuft (Briarholt: „Geh mit Frost den Akten nach“), zeigt auf
+  // das Ziel des ersten laufenden Einzelauftrags. Vorher blieb Frost markiert, obwohl er erst nach vier Fährten etwas sagt.
+  for (const sub of step.ziel_aus_quests ?? []) {
+    if (sub === questId || state.quests[sub] !== 'active') continue;
+    const t = questTarget(state, sub);
+    if (t) return { ...t, quest: questId, step: step.text };
+  }
   // Festes Ziel, solange es noch etwas hergibt. Tester 14.12. (Bojenhafen): Nach dem Pegelpfahl stand „· hier“ fest,
   // obwohl die Rechnung noch die zweite Information (Lichter) oder das Verknüpfen brauchte. Ist das Ziel ausgeschöpft,
   // sucht der Wegweiser wie bei Schritten ohne festes Ziel; findet er nichts, bleibt das feste Ziel.
