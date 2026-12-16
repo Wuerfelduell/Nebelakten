@@ -26,7 +26,9 @@ Across the three chapters you rise from Sequence 9 to Sequence 5. Rituals and tr
 
 ### Combat with timing
 
-Each turn, you choose attacks, skills and items. Striking, dodging or parrying at the right moment is part of the fight. Enemies appear in groups, elites and bosses demand different answers, and some enemies learn how you fight. Four difficulty levels let you find your own approach.
+Each turn, you choose attacks, skills and items. Striking, dodging or parrying at the right moment is part of the fight. Enemies appear in groups, elites and bosses demand different answers, and some enemies learn how you fight.
+
+The world is dangerous. Walk into a fight unprepared and you will lose it, and defeat has consequences. Four difficulty levels let you find your own approach. On Nightmare, a defeat costs you your save.
 
 ### A world between cases
 
@@ -42,7 +44,7 @@ Switch between German and English in the menu. Rebindable keys and gamepad contr
 
 ### What Early Access means here
 
-At the end of your journey through Dunscar, you face Professor Starling at the terminus. After the fight, a message marks the end of Chapter 3: “Early Access content ends here”.
+At the end of your journey through Dunscar, you face Professor Starling at the terminus. After the fight, a message marks the end of Chapter 3: “Early Access content ends here”. You can keep playing and enter Chapter 4. It is still a work in progress and is not part of what we promise for the Early Access launch.
 
 Chapters 4 and 5 come first on the roadmap, followed by Chapters 6 and 7. The higher Sequences and Sequence 0 are also planned for later development.
 
@@ -51,7 +53,7 @@ Chapters 4 and 5 come first on the roadmap, followed by Chapters 6 and 7. The hi
 - Three chapters at launch: Kettlegate, Wexmoor and Dunscar, around 20 hours of play.
 - Investigations with source checks, connected clues and secured conclusions.
 - Ten occult paths with potions, digestion, rituals and ascension from Sequence 9 to 5.
-- Turn-based combat with timing, dodging, parrying and four difficulty levels.
+- Tough turn-based combat with timing, dodging and parrying, four difficulty levels up to Nightmare.
 - Day and night, seasons and changing weather. Outdoors, the weather also affects combat.
 - Relationships, side quests, bounties, secret circles and auctions.
 - Local co-op for two on one screen and built-in online co-op via room code.

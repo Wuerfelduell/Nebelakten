@@ -10,14 +10,14 @@
 
 Zusammen umfassen die drei Kapitel rund 20 Spielstunden. Nach dem Starling-Kampf erscheint ein sichtbarer Abschlusshinweis. Für den Shop gilt die Formulierung „Early-Access-Inhalt endet hier“ / “Early Access content ends here”.
 
-**Abgleich mit dem Spiel:** `K3_ENDE_FOOTER` in `src/data/aufstieg.js` beginnt derzeit mit „Hier endet der Early-Access-Inhalt.“ und verweist noch auf Calderwick. Der Shop bewirbt keine spielbare Vorschau auf Kapitel 4.
+**Abgleich mit dem Spiel (16.12.):** `K3_ENDE_FOOTER` in `src/data/aufstieg.js` sagt „Hier endet der Early-Access-Inhalt. … Du kannst weiterspielen: Kapitel 4 beginnt an der Aufschlagstelle in Calderwick und ist noch in Arbeit.“ Der Shop sagt deshalb offen, dass man Kapitel 4 betreten kann, es aber unfertig ist und nicht zum versprochenen Umfang gehört. Er bewirbt es nicht als Feature.
 
 ## Ermittlungen, Pfade und Kämpfe
 
 - Hinweise stammen aus Gesprächen, Akten und der Umgebung. Eine Quelle begründet eine Vermutung, zwei unabhängige Quellen erhärten sie. Im Notizbuch lassen sich Hinweise zu Schlussfolgerungen verknüpfen.
 - Polizeiansehen öffnet Akten und Gesprächsmöglichkeiten. Gespräche, Aufträge und Geschenke verändern Beziehungen. Zu den Nebeninhalten gehören Kopfgelder, Geheimschriften und Zirkeltreffen.
 - Als Pfadgänger (EN: Pathwalker) wählst du einen von zehn okkulten Pfaden. Du sammelst Formeln und Zutaten, braust Tränke und verdaust sie durch Handlungen, die deinem Pfad entsprechen. Der Aufstieg in den ersten drei Kapiteln reicht von Sequenz 9 bis 5.
-- Im rundenbasierten Kampf wählst du Angriffe, Fertigkeiten und Gegenstände. Beim Zuschlagen, Ausweichen und Parieren zählt der Zeitpunkt. Es gibt vier Schwierigkeitsgrade. Auf Albtraum kostet eine Niederlage den Spielstand.
+- Im rundenbasierten Kampf wählst du Angriffe, Fertigkeiten und Gegenstände. Beim Zuschlagen, Ausweichen und Parieren zählt der Zeitpunkt. Es gibt vier Schwierigkeitsgrade (Leicht, Normal, Schwer, Albtraum). Auf Albtraum kostet eine Niederlage den Spielstand. Die Kämpfe sind bewusst hart (Seb 08.12.), der Shop sagt das offen.
 - Tageszeit, Wetter und Jahreszeiten prägen die Stadt. Einwohner folgen ihrem Tagesablauf, Zeitungen greifen deine Taten auf. Du kannst auf dem Nachtmarkt handeln und bei Auktionen mitbieten.
 
 ## Koop, Sprache und Bedienung
@@ -37,3 +37,5 @@ Zuerst sind Kapitel 4 und 5 in Calderwick und Briarholt geplant, danach Kapitel 
 Steam-Errungenschaften, Steam Cloud und Steam-Deck-Kompatibilität haben keine bestätigte Freigabe für diese Shoptexte. Den technischen Projektstand dokumentiert die [Feature-Übersicht](../FEATURES.md).
 
 Die Shopfassungen stehen in [Deutsch](shop_de.md) und [Englisch](shop_en.md). Die [Early-Access-Fragen](early_access.md) enthalten die Roadmap für beide Sprachen.
+
+Stand 16.12.: [Screenshots DE/EN](screenshots/LIESMICH.md), [Trailer-Skizze und Rohschnitt](trailer.md), [KI-Angabe für den Inhaltsfragebogen](ki_angabe.md).
