@@ -1,5 +1,6 @@
 // Steam-Screenshots aus K1–K3: dieselben Szenen wie der Trailer (tools/trailer/szenen.mjs),
 // aber als Bild des ganzen Fensters mit HUD und Menüs in 1920 × 1080.
+// Standard Englisch: Auf Steam nur Bilder mit englischer Oberfläche, kein Starling (Seb 16.12.: Spoiler).
 // Pro Szene entstehen mehrere Kandidaten (<id>_<n>.png); die Auswahl für den Shop liegt in docs/steam/screenshots/.
 import { chromium } from 'playwright';
 import { preview } from 'vite';
@@ -10,7 +11,7 @@ import { beobachte, spielStarten } from '../trailer/start.mjs';
 import { szenen } from '../trailer/szenen.mjs';
 
 const { values } = parseArgs({ options: {
-  nur: { type: 'string' }, sprache: { type: 'string', default: 'de' }, bilder: { type: 'string', default: '6' },
+  nur: { type: 'string' }, sprache: { type: 'string', default: 'en' }, bilder: { type: 'string', default: '6' },
 } });
 if (!['de', 'en'].includes(values.sprache)) throw new Error('--sprache erwartet de oder en');
 const anzahl = Number(values.bilder);

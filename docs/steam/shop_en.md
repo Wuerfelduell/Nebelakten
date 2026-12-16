@@ -10,7 +10,7 @@ A lamplighter vanishes in Kettlegate. As a Pathwalker, you weigh sources, connec
 
 A lamplighter disappears. Voices are stolen. In Kettlegate, your work begins with cases around the police station, and it draws you deeper into a Victorian occult world of fog, case files and hidden traces.
 
-Nebelakten is a top-down 2D pixel mystery. In Early Access you play the first three chapters: the gas-lit city of Kettlegate, the marsh town of Wexmoor and the mining and railway town of Dunscar at the end of the line. There you face Professor Starling on his own platform. The three chapters offer around 20 hours of play.
+Nebelakten is a top-down 2D pixel mystery. In Early Access you play the first three chapters: the gas-lit city of Kettlegate, the marsh town of Wexmoor and the mining and railway town of Dunscar at the end of the line. There, at the terminus, a final fight awaits. The three chapters offer around 20 hours of play.
 
 ### A statement is not yet proof
 
@@ -44,7 +44,7 @@ Switch between German and English in the menu. Rebindable keys and gamepad contr
 
 ### What Early Access means here
 
-At the end of your journey through Dunscar, you face Professor Starling at the terminus. After the fight, a message marks the end of Chapter 3: “Early Access content ends here”. You can keep playing and enter Chapter 4. It is still a work in progress and is not part of what we promise for the Early Access launch.
+At the end of your journey through Dunscar, a final fight awaits you at the terminus. After the fight, a message marks the end of Chapter 3: “Early Access content ends here”. You can keep playing and enter Chapter 4. It is still a work in progress and is not part of what we promise for the Early Access launch.
 
 Chapters 4 and 5 come first on the roadmap, followed by Chapters 6 and 7. The higher Sequences and Sequence 0 are also planned for later development.
 
