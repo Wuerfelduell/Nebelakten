@@ -1,0 +1,26 @@
+Prüfung NV gegen origin/main
+
+docs/art/nv_tafel.png  [neu]  2148x4162, 157 Farben
+public/sprites/battle/hg_grenzwaechter__w_echo_nt.png  [neu]  1536x768, 28 Farben
+public/sprites/battle/hg_grenzwaechter__w_echo_nt_fx.png  [neu]  2304x2304, 10 Farben
+public/sprites/battle/hg_grenzwaechter__w_eisen_nt.png  [neu]  1536x768, 19 Farben
+public/sprites/battle/hg_grenzwaechter__w_eisen_nt_fx.png  [neu]  2304x2304, 9 Farben
+public/sprites/battle/hg_grenzwaechter__w_faden_nt.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__w_faden_nt_fx.png  [neu]  2304x2304, 9 Farben
+public/sprites/battle/hg_grenzwaechter__w_kessel_nt.png  [neu]  1536x768, 28 Farben
+public/sprites/battle/hg_grenzwaechter__w_kessel_nt_fx.png  [neu]  2304x2304, 12 Farben
+public/sprites/battle/hg_grenzwaechter__w_laterne_nt.png  [neu]  1536x768, 25 Farben
+public/sprites/battle/hg_grenzwaechter__w_laterne_nt_fx.png  [neu]  2304x2304, 7 Farben
+public/sprites/battle/hg_grenzwaechter__w_maske_nt.png  [neu]  1536x768, 28 Farben
+public/sprites/battle/hg_grenzwaechter__w_maske_nt_fx.png  [neu]  2304x2304, 10 Farben
+public/sprites/battle/hg_grenzwaechter__w_schluessel_nt.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__w_schluessel_nt_fx.png  [neu]  2304x2304, 10 Farben
+public/sprites/battle/hg_grenzwaechter__w_sq_moor_nt.png  [neu]  1536x768, 27 Farben
+public/sprites/battle/hg_grenzwaechter__w_sq_moor_nt_fx.png  [neu]  2304x2304, 11 Farben
+public/sprites/battle/hg_grenzwaechter__w_sq_uhr_nt.png  [neu]  1536x768, 28 Farben
+public/sprites/battle/hg_grenzwaechter__w_sq_uhr_nt_fx.png  [neu]  2304x2304, 9 Farben
+public/sprites/battle/hg_grenzwaechter__w_sq_waage_nt.png  [neu]  1536x768, 25 Farben
+public/sprites/battle/hg_grenzwaechter__w_sq_waage_nt_fx.png  [neu]  2304x2304, 8 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
