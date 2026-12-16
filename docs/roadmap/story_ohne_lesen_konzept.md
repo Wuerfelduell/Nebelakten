@@ -5,7 +5,7 @@ Gilt zuerst für den Early-Access-Umfang (K1–K3 plus Einstieg K4). K4–K7 fol
 
 **Kurzfassung.** Wer Texte wegklickt, sieht heute an jedem Fallende ein Schlussbild mit Titel und Stempel, bei Bossen eine Bildszene und beim Stadtwechsel eine Reiseszene. Was er nicht mitbekommt, ist das **Warum**: worum es im neuen Fall geht, wer hinter wem steckt und warum er am Ende von Kapitel 3 vor einem Thron verbrennt. Das steckt fast nur in Dialogen (60 von 6.933 Gesprächsknoten haben ein Bild). Vorschlag in fünf Bausteinen, ohne einen Satz Story zu streichen:
 
-1. **Kernszenen**: 5–10 s lange Bildszenen mit einem großen Untertitel an 22 Stellen (Fallauftakt, Aktwechsel, die großen Enthüllungen). Technik gibt es schon (Zwischenszene.js). Von 30 Bildern sind 16 schon im Spiel, 14 fehlen und kommen über **Paket OS** (Astra).
+1. **Kernszenen**: 6–12 s kurze Cutscenes mit einem großen Untertitel an 22 Stellen (Fallauftakt, Aktwechsel, die großen Enthüllungen). **Jede Szene ist eine Bildfolge, kein Standbild** (Seb 16.12.): Schlüsselbild → vier echte Zwischenbilder → Schlüsselbild, dazu je nach Szene ein Eröffnungsbild. Technik: Zwischenszene.js plus Bildfolge wie in BossSzene.js. 23 Bildfolgen à 6 Bilder (138 Bilder) kommen über **Paket OS (K1)** und **Paket OT (K2–K4)** von Astra.
 2. **Kernsatz am Fallende**: Ein fetter Satz über dem langen Schlusstext sagt, was die Entscheidung bewirkt hat.
 3. **„Bisher in den Nebelakten“**: Ein Rückblick aus Bildern beim Weiterspielen und im Pausenmenü, nur aus dem, was dieser Spielstand schon gesehen hat. Dafür braucht es keine neuen Bilder.
 4. **Aktenvermerke**: Die etwa 30 Enthüllungssätze in Gesprächen werden als goldener Vermerk hervorgehoben und landen im Notizbuch als Kapitelfaden.
@@ -104,7 +104,7 @@ Legende Bild: ✓ es gibt ein Bild, das den Beat zeigt · ~ es gibt ein Bild, ab
 - Fehlt ein Bild noch (OS nicht geliefert), nimmt die Einstellung das Kapitelkarten-Bild. So kann das Gerüst vor Astra live gehen.
 - EN: `src/i18n/en/kernszenen.json`, der Test prüft wie bei den Zwischenszenen jede Zeile.
 
-**Die 22 Kernszenen** (✓ vorhandenes Bild, **OS** = neues Bild aus Paket OS). Zeilen jeweils DE / EN:
+**Die 22 Kernszenen** (✓ vorhandenes Bild, **OS** = neues Bild). Zeilen jeweils DE / EN. *Nachtrag Seb 16.12.: Die Bildspalte ist durch die Bildfolgen in Abschnitt 3.1b und 7 ersetzt; Auslöser und Zeilen gelten weiter.*
 
 | id | Auslöser | Einstellungen (Bild → Zeile) |
 | --- | --- | --- |
@@ -132,7 +132,33 @@ Legende Bild: ✓ es gibt ein Bild, das den Beat zeigt · ~ es gibt ein Bild, ab
 
 Danach läuft wie bisher die Zwischenszene „Sturz“. `k3_thron_*` muss **vor** ihr laufen und ihre erste Zeile darf nichts doppeln. Die Sturz-Zeile („Zu leicht für diesen Ort …“) passt als Anschluss, ich würde sie behalten.
 
-Bilanz: 30 Einstellungen, 16 mit vorhandenen Bildern, 14 neu (Paket OS). Pro K1-Fall eine Szene von etwa 5 s, insgesamt im EA-Umfang etwa 22 Szenen auf rund 20 Spielstunden, also grob eine Unterbrechung pro Stunde.
+Bilanz: 22 Szenen im EA-Umfang auf rund 20 Spielstunden, grob eine Unterbrechung pro Stunde. Die Zeilen oben bleiben. Die Bilder werden nach 3.1b zu Bildfolgen.
+
+### 3.1b Bildfolgen statt Standbilder (Seb 16.12.: „nicht ein Bild einer Szene“)
+
+**Aufbau jeder Kernszene:**
+1. **Eröffnung** (optional, 1 Bild): ein Ortsbild, das sagt, wo wir sind. Wo es ein passendes Szenenbild schon gibt (E_szene_chor, R_szene_lucent, hs_szene_thron_knarrt, Kapitelkarten …), nehmen wir das. Kamerafahrt, 2–3 s.
+2. **Bildfolge** (6 Bilder, Pflicht): das, was passiert. Bild 1 = Schlüsselbild A (Ausgangslage), Bild 2–5 = echte Zwischenstellungen in gleichmäßigen Schritten, Bild 6 = Schlüsselbild B (Ergebnis). Beispiel F1: Die Flamme flackert, wird klein, erlischt, Reif kriecht übers Glas.
+3. **Halten**: Bild 6 bleibt stehen, bis die Zeile gelesen ist (Lesedauer wie heute).
+
+**Warum 6 Bilder:** Das reicht für eine flüssige Bewegung bei 140–220 ms je Zwischenbild (die Bewegung selbst dauert 0,6–0,9 s), und Astra kann es sauber liefern. Mehr Bilder lohnen sich nur bei großen Bewegungen (Zug fährt durchs Bild): Dort gibt es 8 Bilder (`ot_k3_geisterzug`, `ot_k3_zug_himmel`). Weniger als 6 wirkt ruckelig, genau das war Sebs Kritik an den alten Boss-Szenen („abgehackt, Frame by Frame“).
+
+**Animation:**
+- Harte Bildwechsel, keine Überblendung, keine Halbtransparenz. Ablauf: Bild 1 hält 1,0–1,4 s, Bild 2–5 je 140–220 ms (Licht und Flammen langsamer, Mechanik schneller), Bild 6 hält bis zum Ende.
+- **Keine Hin-und-her-Schleife**, kein A-B-A-B, kein Bild doppelt. Die Folge läuft einmal vorwärts und bleibt am Ende stehen.
+- Die langsame Kamerafahrt (`zw-kamera`) läuft über die ganze Folge weiter. Alle 6 Bilder haben deshalb denselben Bildausschnitt: Hintergrund pixelgleich, nur das bewegte Element ändert sich.
+- Partikel (Regen, Nebel, Glut) aus Zwischenszene.js kommen obendrauf, wie heute.
+- Technik (Claude): Einstellung bekommt `folge: { bilder: ['os_f1_laterne_1', …], takt: [1200, 180, 180, 180, 180] }`. Der Abspieler tauscht das `src` des Bildes im laufenden Kamera-Element (so springt die Kamerafahrt nicht). Alle Bilder einer Folge werden vor dem Start geladen, damit beim ersten Wechsel nichts aufblitzt.
+
+**Lehren aus KR und GJ, darum im Prompt Pflicht:**
+- Jedes Zwischenbild muss sichtbar anders sein als das vorige. KR scheiterte an „unterscheiden sich kaum“. Prüfgrenze: Zwischen aufeinanderfolgenden Bildern ändern sich mindestens 1,5 % der Pixel, zwischen Bild 1 und Bild 6 mindestens 6 %. Außerhalb des bewegten Bereichs ändert sich nichts.
+- Keine Ermittlerfigur, keine bekannten Gesichter. Bewegt werden Licht, Feuer, Wasser, Papier, Tinte, Signale, Züge, Staub. Das sind Dinge, die Astra zuverlässig konsistent zeichnet.
+- Neue Bilder 480×270 im 1-px-Raster. Die alten K1-Szenen (240×135) erscheinen nur als Eröffnung, nie in einer Folge.
+
+**Umfang:** 23 Bildfolgen (138 Bilder, davon 2 Folgen mit 8 Bildern = 142) plus 3 neue Eröffnungsbilder, also **145 Bilder**. Aufgeteilt in zwei parallele Pakete:
+- **OS – K1** (10 Folgen, 60 Bilder): F1–F9 und die Flucht.
+- **OT – K2 bis K4-Einstieg** (13 Folgen, 82 Bilder + 3 Eröffnungen = 85 Bilder).
+Die genaue Liste steht in Abschnitt 7.
 
 ### 3.2 Kernsatz am Fallende
 
@@ -175,10 +201,12 @@ Die Zeitungsausgaben zu Fallenden und Kapitelenden (Pakete AD, zeitungEcho) ersc
 
 - **Story kürzen:** Seb-Regel, außerdem unnötig. Alles oben kommt *zum* Text hinzu.
 - **Unüberspringbare Szenen:** Sie ärgern Wiederholungsspieler und Leser. Die 1-s-Sperre und „E = eine Einstellung weiter“ reichen.
-- **Animierte Figuren in Kernszenen:** Die Boss-Szenen und Paket KR sind an genau diesem Punkt gescheitert (Figuren sahen nicht aus wie im Spiel, zu kleine Unterschiede zwischen den Bildern). Kernszenen bekommen deshalb Standbilder mit Kamerafahrt und Partikeln. Bekannte Figuren erscheinen nur, wo es das Bild schon gibt (Lucent, Brandt) oder als ferne Silhouette.
+- **Animierte Figuren in Kernszenen:** Die Boss-Szenen und Paket KR sind an genau diesem Punkt gescheitert (Figuren sahen nicht aus wie im Spiel). Die Bildfolgen bewegen deshalb Dinge (Licht, Feuer, Papier, Züge), keine Menschen. Bekannte Figuren erscheinen nur in vorhandenen Eröffnungsbildern (Lucent, Brandt) oder als reglose ferne Silhouette.
 - **Sprachausgabe:** zu teuer, und für DE und EN doppelt.
 
 ## 5. Was das Spiel unrund machen könnte (Prüfregel)
+
+0. **Bildfolgen sind teurer und fehleranfälliger als Standbilder.** 145 statt 14 Bilder, und eine einzige verrutschte Hintergrundzeile flackert bei jedem Wechsel. Darum prüft Claude jede Folge maschinell (Hintergrund pixelgleich, Mindestdifferenz je Bildpaar) und zeigt Seb je Szene ein Video, bevor etwas eingebaut wird. Fällt eine Folge durch, läuft die Szene mit dem Schlüsselbild B als Standbild weiter, bis die Nachlieferung da ist.
 
 1. **Zu viele Unterbrechungen.** Redleng fand ständige Bildschirmeffekte nervig. Deshalb: jede Szene nur beim ersten Mal, 5–10 s, etwa eine pro Spielstunde, und eine Option zum Abschalten. Wenn Playtester trotzdem stöhnen, als Erstes die Fallauftakte F3–F8 auf „nur Kapitelwechsel“ stellen.
 2. **Doppelt für Leser.** Der Fallauftakt erzählt in einem Satz, was Marlowe danach ausführlich sagt. Er läuft deshalb **vor** Marlowes Dialog als Aufmacher, nicht danach als Wiederholung.
@@ -194,11 +222,11 @@ Die Zeitungsausgaben zu Fallenden und Kapitelenden (Pakete AD, zeitungEcho) ersc
 
 | Schritt | Was | Wer | Aufwand | Abhängig von |
 | --- | --- | --- | --- | --- |
-| 1 | Paket OS verschicken (14 Bilder) | Seb → Astra | 1 Lauf | Seb-OK zu diesem Konzept |
-| 2 | Kernszenen-Gerüst + 22 Szenen mit vorhandenen Bildern und Platzhaltern, Option, Galerie, EN, Test | Claude | ca. ½ Tag | – |
+| 1 | Pakete OS (K1, 60 Bilder) und OT (K2–K4, 85 Bilder) verschicken, parallel | Seb → Astra | 2 Läufe | Seb-OK zu diesem Konzept |
+| 2 | Kernszenen-Gerüst mit Bildfolgen-Abspieler (`folge`, Vorladen, harte Wechsel) + 22 Szenen mit vorhandenen Bildern und Platzhaltern, Option, Galerie, EN, Test | Claude | ca. 1 Tag | – |
 | 3 | Kernsatz am Fallende (41 Sätze DE/EN) | Claude | ca. ½ Tag | – |
 | 4 | „Bisher in den Nebelakten“ (Laden + Pausenmenü, Spoilertest) | Claude | ca. ½ Tag | 3 (nutzt die Kernsätze) |
-| 5 | OS-Bilder prüfen (Tafel + Video, Szenen sind Story, also Seb zeigen), einbauen | Claude, Seb | 1–2 h | 1 |
+| 5 | OS/OT prüfen (Pixeldifferenz je Bildpaar, Tafel + Video jeder Szene, Story also Seb zeigen), einbauen | Claude, Seb | ca. ½ Tag | 1 |
 | 6 | Aktenvermerke (Auswahl ~30 Knoten, unabhängige Prüfung, Notizbuch „Was du weißt“) | Claude + Prüf-Thread | ca. 1 Tag | 2 |
 | 7 | Schlagzeile groß (optional) | Claude | 1–2 h | – |
 | 8 | Playtest-Messung: Skip-Zähler auswerten, Fallauftakte ggf. ausdünnen | Claude | 1 h | Playtest |
@@ -206,23 +234,43 @@ Die Zeitungsausgaben zu Fallenden und Kapitelenden (Pakete AD, zeitungEcho) ersc
 
 Schritte 2–4 brauchen keine neuen Bilder und können vor Astra live gehen. Die Platzhalter (Kapitelkarte) tauschen sich beim Einbau von OS aus.
 
-## 7. Paket OS (Astra)
+## 7. Pakete OS und OT (Astra)
 
-Prompt: `codex-grok-prompts/jetzt-schicken/03_OS_kernszenen_k1_k4.md` (Projektordner). 14 Standbilder 480×270 nach `public/sprites/ui/scenes/os_*.png`, kein Code. Pflichtvorlagen für den Stil sind vorhandene Szenen (R_szene_lichter, ds_nachtzug, zw_sturz, hs_szene_thron_knarrt, kapitel3_karte, lese_sternkarte). Keine Ermittler-Figur, keine Schrift, bekannte Figuren höchstens als ferne Silhouette.
+Prompts im Projektordner: `codex-grok-prompts/jetzt-schicken/03_OS_kernszenen_k1.md` und `04_OT_kernszenen_k2_k4.md`. Beide warten auf Sebs OK und können dann gleichzeitig raus. Ablage `public/sprites/ui/scenes/kernszenen/<folge>_<n>.png`, kein Code. Je Folge ein GIF in die Tafel (`docs/art/os_kernszenen/<folge>.gif`, Takt wie oben), damit Seb die Bewegung ohne Spiel sieht.
 
-| Bild | Motiv |
-| --- | --- |
-| os_f1_laterne | Ashgrove Lane, Kanalbrücke bei Nacht, Gaslaterne erloschen mit Reif am Glas, die anderen brennen, eine Leiter lehnt verlassen am Pfahl |
-| os_f2_kindergrab | Friedhof St. Ebba im Morgengrauen, kleines Kindergrab offen, Erde aufgeworfen, ein Haarband im Gras, Ruine der Kirche im Hintergrund |
-| os_f7_kontor | verschlossenes Bankkontor am Altmarkt, Schreibtisch, Wasserlache um einen umgekippten Stuhl, Fenster und Tür von innen verriegelt, ein trockener Gehrock über der Lehne |
-| os_f9_neuer_stern | Dächer von Kettlegate, darüber ein einzelner zu heller Stern, fern die Kuppel einer Sternwarte auf dem Kraterrand |
-| os_k2_steckbrief | Güterbahnhof Wexmoor im Nebel, nasse Bretterwand mit frischem Steckbrief (nur Hut-und-Mantel-Silhouette, keine Schrift), Dampf |
-| os_k2_lichtamt | Fassade des Lichtamts in der Oberstadt, Leuchtturm-Siegel über dem Tor, zwei graue Wachen als Silhouetten im Nebel |
-| os_k2_taefelchen | Leuchtturmlinse von innen, davor Reihen kleiner Holztäfelchen mit unlesbaren Kerben, einige glimmen und verbrennen im Licht |
-| os_k3_prellbock | Endbahnhof Dunscar, Gleis endet am Prellbock, Kalkstaub, frische Fußspuren führen den Bahnsteig entlang ins Dunkel |
-| os_k3_signale | Signalhang über Dunscar bei Nacht, ein ganzer Hang Formsignale, alle springen auf Grün, Kalkberge |
-| os_k3_geisterzug | tote Gleise im Kalk, ein Zug ohne Lok gleitet vorbei, Fenster hell, kein Rauch, Nebelfetzen |
-| os_k3_bahnsteig | versteckter Bahnsteig, halb aus Staub und Licht gebaut, Laterne, Gleis führt nach oben ins Dunkel |
-| os_k3_zug_himmel | Zug steigt schräg durch Rauch und Wolken in ein helles Licht, Dunscar klein darunter |
-| os_k3_licht_wiegt | Boden vor den Thronstufen, ein senkrechter Lichtstrahl, darin ein glimmender leerer Mantel, der zu Funken zerfällt (keine Figur, kein Gesicht) |
-| os_k4_fallbuch | aufgeschlagenes Fallbuch auf einem Pult, zwölf Zeilen mit demselben dunklen Strich durchgestrichen (unlesbar), Fenster mit Calderwick und der Lichtnarbe am Himmel |
+**OS – Kapitel 1 (10 Folgen à 6 Bilder):**
+
+| Folge | Eröffnung | Bild 1 → Bild 6 |
+| --- | --- | --- |
+| os_f1_laterne | – (Bild 1 zeigt Brücke + Gasse) | Brückenlaterne brennt flackernd → Flamme wird klein → erlischt, Reif kriecht übers Glas, die anderen Laternen brennen weiter |
+| os_f2_kindergrab | – | Totengräberlaterne am Boden, Lichtkegel auf Grabsteinen → Kegel wandert über die aufgeworfene Erde → bleibt am offenen Kindergrab und dem Haarband im Gras stehen |
+| os_f3_spind | ✓ E_szene_chor | Revierflur bei Nacht, Spindtür geschlossen → Tür schwingt von selbst auf → Notenblätter rutschen heraus und fächern sich auf dem Boden auf |
+| os_f4_turmuhr | ✓ E_szene_turmuhr | Uhrwerk von innen, Zeiger kurz vor der Stelle → Zeiger springt, Hammer hebt sich → Hammer schlägt, drei Klangringe laufen über das Zifferblatt (ohne Ziffern) |
+| os_f5_glocke | ✓ J_szene_giessgrube | leere Glockenstube, Seil hängt still → Seil spannt sich ohne Hand, Staub rieselt → Glocke schwingt aus, sieben kleine Lichtpunkte zittern im Bronzeguss |
+| os_f6_fotoplatte | ✓ K_szene_abzuege | Entwicklerschale, leere Platte → Ballgäste erscheinen langsam als Abbild → zwischen ihnen taucht eine fremde dunkle Silhouette auf, die Gäste haben keinen Schatten |
+| os_f7_kontor | – | verriegeltes Kontor, trockene Dielen → Wasser quillt aus den Fugen → Lache unter dem gekippten Stuhl, Gehrock trocken, Riegel innen gut sichtbar |
+| os_f8_schlafsaal | ✓ M_szene_schlafsaal | leeres Bett, Decke glatt → Decke wird zurückgezogen, ein heller Faden spannt sich → Faden läuft über den Boden zur offenen Tür |
+| os_f9_stern | – | Dächer von Kettlegate, Himmel leer → ein Stern flammt auf → aus Schornsteinen steigen kleine Lichter zu ihm, Sternwartenkuppel am Kraterrand |
+| os_k1_flucht | ✓ lese_brief | Schreibtisch im Revier mit einem Brief → weitere anonyme Briefe rutschen unter der Tür durch und stapeln sich → zuletzt rutscht eine Fahrkarte auf den Stapel |
+
+**OT – Kapitel 2 bis Einstieg Kapitel 4 (13 Folgen + 3 neue Eröffnungen):**
+
+| Folge | Eröffnung | Bild 1 → Bild 6 (bzw. 8) |
+| --- | --- | --- |
+| ot_k2_steckbrief | ✓ R_szene_ankunft | nasse Bretterwand, alter Zettel → Wind reißt ihn weg → darunter der frische Steckbrief (Hut-und-Mantel-Silhouette, keine Schrift), Regen läuft darüber |
+| ot_k2_kahn | ✓ R_szene_ueberfahrt | Torfkahn im Nebel, Luke zu → Luke hebt sich, Lampenlicht → Licht fällt auf eine Koje mit Decke: dein Versteck |
+| ot_k2_sternkarte | ✓ lese_sternkarte | Karte dunkel → eine Linie glimmt auf: Stern → Leuchtturm → Wexmoor → alle drei Punkte leuchten, die Lupe fängt das Licht |
+| ot_k2_oel | ✓ R_szene_lucent | Glaskugel mit schwachem Licht, Ölkanne daneben → Öl fließt in die Kugel → Kugel strahlt hell, Schatten an der Wand wird groß |
+| ot_k2_lichtamt | **neu** ot_k2_lichtamt_eroeffnung (Fassade, Tor, Siegel) | Siegel über dem Tor dunkel → glimmt auf → die Laternen der beiden grauen Wachen-Silhouetten gehen nacheinander an |
+| ot_k2_taefelchen | ✓ R_szene_brandt | Reihe Holztäfelchen vor der Linse → eins nach dem anderen glimmt und zerfällt zu Funken, die in die Linse ziehen → nur noch ein leeres Täfelchen ganz rechts, im Lichtkegel |
+| ot_k3_prellbock | ✓ kapitel3_karte | Prellbock, unberührter Kalkstaub → Fußspuren erscheinen Schritt für Schritt (unsichtbar Gehender) → Spuren enden im Dunkel unter dem Bahnsteigdach |
+| ot_k3_signale | **neu** ot_k3_signalhang_eroeffnung (Hang bei Nacht, alles dunkel) | ganzer Hang Formsignale auf Halt → Flügel springen von unten nach oben auf Fahrt → alle Lichter grün |
+| ot_k3_geisterzug (8) | – | tote Gleise leer → Zug ohne Lok gleitet von rechts ins Bild → durch → hinaus nach links, Nebel wirbelt nach |
+| ot_k3_bahnsteig | – | Kalkschlucht leer → Staub und Licht formen Bahnsteigkante und Laterne → Bahnsteig steht, Gleis führt steil nach oben |
+| ot_k3_zug_himmel (8) | – | Zug unten im Rauch → steigt schräg durch Wolkenschichten → verschwindet im weißgoldenen Licht |
+| ot_k3_mantel | ✓ hs_szene_thron_knarrt | Lichtstrahl vor den Thronstufen, darin ein leerer Mantel → Mantel glimmt an den Rändern → zerfällt zu Funken und Asche, die aufsteigen |
+| ot_k4_fallbuch | ✓ kapitel4_karte | aufgeschlagenes Fallbuch, zwölf Zeilen → ein Tintenstrich zieht sich Zeile für Zeile durch → alle zwölf gestrichen, im Fenster die Lichtnarbe über Calderwick |
+
+Die dritte neue Eröffnung ist **ot_k2_moor_eroeffnung** (Leuchtturmstrahl über dem Moor, für die zweite Zeile von `k2_a2`). R_szene_lichter läuft schon in der Reiseszene K1→K2 und käme sonst doppelt.
+
+Szenen mit zwei Folgen: `k3_nacht` = ot_k3_signale + ot_k3_geisterzug, `k3_thron_n`/`k3_thron_s` = ot_k3_zug_himmel + Eröffnung Thron + ot_k3_mantel (Sieg und Niederlage teilen die Bilder, nur die Zeilen unterscheiden sich).
