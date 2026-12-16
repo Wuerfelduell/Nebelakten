@@ -175,9 +175,10 @@ const THEMES = {
     accent: 'window',
   })])),
   // Paket CE1 (Calderwick): Terrassenpflaster mit Gully und trockenem Beet, Druckerei mit verstreuten Lettern, Amt, Blechgang, Teppich, Küche, Nullfundament
+  // Seb 16.12. Kulissen-Logik: im Archivsaal keine gestreuten Kantenkacheln mehr (wirkten wie Wandstummel im Boden), Küchenboden einheitlich statt Flickenmuster (assets.js)
   ...Object.fromEntries(CW_THEME_KEYS.map((t) => [t, dsTheme(t, {
     mix: { cw_terrasse: [['wet', 0.006], ['debris', 0.01]], cw_gleis: [], cw_druckerei: [['debris', 0.08]], cw_amt: [['wear', 0.05]], cw_sortierhalle: [['debris', 0.08], ['wear', 0.03]],
-      cw_archivsaal: [['edge', 0.1]], cw_kueche: [['wear', 0.08]], cw_fundament: [['debris', 0.1]] }[t],
+      cw_archivsaal: [], cw_kueche: [], cw_fundament: [['debris', 0.1]] }[t],
     accent: 'window',
     cap: true,
   })])),
