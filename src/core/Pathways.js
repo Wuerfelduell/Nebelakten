@@ -298,6 +298,11 @@ export const UNRUHE_MAX = 100;
 export const UNRUHE_DECAY_PER_SEC = 0.25;
 export const UNRUHE_VISION_PER_SEC = 0.35;
 export const VISION_DIGEST_CAP = 25; // pro Kartenbesuch
+
+/** Geistsicht-Verdauung des aktuellen Kartenbesuchs aus einem Spielstand. */
+export function cleanVisionDigest(v) {
+  return v && typeof v.map === 'string' && Number.isFinite(v.total) && v.total > 0 ? { map: v.map, total: Math.min(VISION_DIGEST_CAP, v.total) } : { map: null, total: 0 };
+}
 // Nervenkosten der Fertigkeiten (Kampf): Wer keine eigenen `composure`-Kosten hat, zahlt nach Konzentration.
 // Dicke Fähigkeiten (4–5 K) reißen ein tiefes Loch in die Nerven; wer sie spammt, steht bald ohne da.
 export const SKILL_COMPOSURE_BY_COST = { 0: 0, 1: 4, 2: 6, 3: 10, 4: 16, 5: 22, 6: 30 };
@@ -1399,7 +1404,7 @@ export const pathwayMethods = {
   },
 
   serializePathway() {
-    return { money: this.money, pathway: this.pathway, unruhe: Math.round(this.unruhe * 1000) / 1000, seenNodes: [...this.seenNodes], wins: this.wins, picks: this.picks ?? 0, pickedLocks: [...(this.pickedLocks ?? [])], formShown: this.formShown ?? 0, macken: cleanMacken(this.macken), launen: cleanLaunen(this.launen), ...this.serializeArtifacts() };
+    return { money: this.money, pathway: this.pathway, unruhe: Math.round(this.unruhe * 1000) / 1000, seenNodes: [...this.seenNodes], wins: this.wins, picks: this.picks ?? 0, pickedLocks: [...(this.pickedLocks ?? [])], formShown: this.formShown ?? 0, macken: cleanMacken(this.macken), launen: cleanLaunen(this.launen), ...(this.visionDigest?.total > 0 ? { visionDigest: this.visionDigest } : {}), ...this.serializeArtifacts() };
   },
 
   /** Dieselben persönlichen Felder für Ermittler und Begleiter, auch bei älteren Ständen. */
@@ -1431,6 +1436,7 @@ export const pathwayMethods = {
     this.formShown = data.formShown ?? 0;
     this.macken = cleanMacken(data.macken); // alte Stände: keine Macken
     this.launen = cleanLaunen(data.launen); // alte Stände: keine Bindungen
+    this.visionDigest = cleanVisionDigest(data.visionDigest); // sonst setzt Speichern/Laden die Geistsicht-Grenze je Karte zurück
     this.loadArtifacts(data);
     this.maxHp = this.calcMaxHp();
     this.hp = zahl(data.hp, 1, this.maxHp, this.maxHp);

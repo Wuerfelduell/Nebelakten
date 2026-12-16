@@ -216,12 +216,17 @@ export const corruptionMethods = {
   },
 
   serializeCorruption() {
-    return { corrupted: this.corrupted, setAside: this.setAside };
+    return { corrupted: this.corrupted, setAside: this.setAside, ...(this.corruptionAcc > 0 ? { corruptionAcc: this.corruptionAcc } : {}) };
   },
 
   loadCorruption(data) {
     this.corrupted = Object.fromEntries(Object.entries(data?.corrupted ?? {}).filter(([id, n]) => this.item(id) && n > 0));
     this.setAside = (Array.isArray(data?.setAside) ? data?.setAside : []).filter((id) => this.isCorrupted(id) && this.item(id)?.kind === 'artifact');
-    this.corruptionAcc = 0;
+    this.corruptionAcc = restLast(data?.corruptionAcc);
   },
 };
+
+/** Angesammelter Lebensverlust unter einem ganzen Punkt aus einem Spielstand (0 ≤ x < 1, sonst 0). */
+export function restLast(v) {
+  return Number.isFinite(v) && v >= 0 && v < 1 ? v : 0;
+}
