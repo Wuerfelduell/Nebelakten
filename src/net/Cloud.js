@@ -87,6 +87,7 @@ export function authErrorText(err) {
   if (code === 'email_not_confirmed' || m.includes('not confirmed')) return 'Bitte bestätige zuerst deine E-Mail (Link in der Mail anklicken).';
   if (code === 'user_already_exists' || m.includes('already registered')) return 'Zu dieser E-Mail gibt es schon ein Konto. Melde dich an.';
   if (code === 'weak_password' || m.includes('password should')) return 'Das Passwort ist zu kurz (mindestens 6 Zeichen).';
+  if (code === 'email_address_not_authorized' || m.includes('not authorized')) return 'Der Mailversand klappt gerade nicht. Versuche es später nochmal.';
   if (code.includes('rate_limit') || m.includes('rate limit') || m.includes('security purposes')) return 'Zu viele Versuche. Warte ein paar Minuten.';
   if (code === 'validation_failed' || m.includes('invalid email') || m.includes('unable to validate email')) return 'Diese E-Mail-Adresse ist ungültig.';
   if (m.includes('fetch') || m.includes('network') || m.includes('timeout')) return 'Keine Verbindung zum Server.';

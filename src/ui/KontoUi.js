@@ -51,7 +51,7 @@ export function kontoBody(ui, notice, item, back) {
       </div>
       <nav class="tm-menu">
         ${item('kanmelden', 'Anmelden', { cls: 'tm-primary' })}
-        ${item('kneu', 'Konto erstellen', { sub: 'Du bekommst eine Mail zum Bestätigen' })}
+        ${item('kneu', 'Konto erstellen', { sub: 'Mit E-Mail und Passwort, gleich danach angemeldet' })}
         ${item('kvergessen', 'Passwort vergessen')}
         ${back()}
       </nav>`;
