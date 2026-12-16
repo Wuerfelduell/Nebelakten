@@ -16,6 +16,8 @@ import { cleanLaunen } from '../data/launen.js';
 import { cleanName, setPlayerNames } from './I18n.js';
 import { emptyGearSets } from './Gear.js';
 import { emptyInvNeu, cleanInvNeu } from './InvKomfort.js';
+import { restLast } from './Corruption.js';
+import { cleanVisionDigest } from './Pathways.js';
 
 /** Persönliche Werte, die zwischen den Spielern getauscht werden. */
 /** Flüchtige Platz-Flags der Koop-Rätsel (Paket AI). */
@@ -243,9 +245,9 @@ export const partyMethods = {
       active: !!p.active, hp: Math.max(1, Number.isFinite(p.hp) ? p.hp : P2_START.hp), maxHp: p.maxHp ?? 40, inventory,
       weapon: inventory[p.weapon] ? p.weapon : null, gear: this.cleanGear(p.gear, inventory), gearSets: this.cleanGearSets(p.gearSets), invNeu: cleanInvNeu(p.invNeu, inventory), composure: Number.isFinite(p.composure) ? p.composure : 100,
       pathway: this.readSavedPathway(p.pathway),
-      unruhe: Math.max(0, Math.min(99, Number.isFinite(unruhe) ? unruhe : 0)), spiritVision: false, visionDigest: { map: null, total: 0 },
+      unruhe: Math.max(0, Math.min(99, Number.isFinite(unruhe) ? unruhe : 0)), spiritVision: false, visionDigest: cleanVisionDigest(p.visionDigest),
       look: p.look === 'p2b' ? 'p2b' : 'p2a',
-      corrupted: Object.fromEntries(Object.entries(p.corrupted ?? {}).filter(([i, n]) => inventory[i] && n > 0)), setAside: [], corruptionAcc: 0,
+      corrupted: Object.fromEntries(Object.entries(p.corrupted ?? {}).filter(([i, n]) => inventory[i] && n > 0)), setAside: [], corruptionAcc: restLast(p.corruptionAcc), // Nachtlauf 16.12.: ging beim Laden verloren
       talentCd: { ...(p.talentCd ?? {}) }, buffs: cleanBuffs(p.buffs), skillHidden: texte(p.skillHidden), macken: cleanMacken(p.macken), launen: cleanLaunen(p.launen),
       ...(hatId(this.content.maps, p.map) ? { map: p.map, spawn: hatId(this.content.maps[p.map].spawns, p.spawn) ? p.spawn : 'default', position: standPosition(p.position) } : {}), // Kapitel 4: Splitscreen
     };
