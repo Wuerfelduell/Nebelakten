@@ -1,0 +1,28 @@
+Prüfung OP gegen origin/main
+
+public/sprites/ui/bestiary/F_gallowmere.png  [überschrieben]  96x128, 25 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_brueckenpresser.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_chargenpruefer.png  [überschrieben]  96x128, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_fristpfaender.png  [überschrieben]  96x128, 22 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_gangaufseher.png  [überschrieben]  96x128, 22 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_garderobenpfaender.png  [überschrieben]  96x128, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_gegenzeugenknuepfer.png  [überschrieben]  96x128, 27 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_pausenfischer.png  [überschrieben]  96x128, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_schichtsammler.png  [überschrieben]  96x128, 25 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_k3p_zollriegel.png  [überschrieben]  96x128, 22 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_vg_bh_postkartenschreiber.png  [überschrieben]  96x128, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_asche_hand.png  [überschrieben]  96x128, 22 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_asche_haupt.png  [überschrieben]  96x128, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_asche_novize.png  [überschrieben]  96x128, 22 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_asche_sprecher.png  [überschrieben]  96x128, 17 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_chor_hand.png  [überschrieben]  96x128, 25 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_chor_haupt.png  [überschrieben]  96x128, 24 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_chor_novize.png  [überschrieben]  96x128, 16 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_chor_sprecher.png  [überschrieben]  96x128, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_flut_hand.png  [überschrieben]  96x128, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_flut_haupt.png  [überschrieben]  96x128, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_flut_novize.png  [überschrieben]  96x128, 18 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/enemy_sk_flut_sprecher.png  [überschrieben]  96x128, 25 Farben; 97 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
