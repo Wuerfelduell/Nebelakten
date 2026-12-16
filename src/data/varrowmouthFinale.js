@@ -630,8 +630,8 @@ export function applyVmFinale(content) {
 
   // Szenenbilder (Codex FM2, 02.12.): Enthüllung, drei Tage, Treffen, Duell
   const szenen = { k6_ende: { k6_vorlesen_2: 'vm_szene_ismay_erwacht', k6_vorlesen_3: 'k7_szene_starlings_rest', k6_vorlesen_4: 'k7_szene_drei_tage' },
-    k6_tage: { k6_tage_start: 'vm_szene_vorbereitung', k6_v_treffen1: 'vm_szene_ismay_treffen', k6_v_treffen2: 'vm_szene_ismay_treffen' },
-    // Treffen 3 spielt in Tams Kammer, das Kai-Bild passte nicht (Story-Review 03.12.): ohne Bild, bis es ein eigenes gibt
+    k6_tage: { k6_tage_start: 'vm_szene_vorbereitung', k6_v_treffen1: 'vm_szene_ismay_treffen', k6_v_treffen2: 'vm_szene_ismay_treffen', k6_v_treffen3: 'vm_szene_ismay_letzter_abend' },
+    // Treffen 3 spielt in Tams Kammer (Story-Review 03.12.): eigenes Bild aus Codex OC (Seb 16.12.)
     k6_duell: { k6_duell_gut: 'vm_szene_ismay_wartet', k6_duell_mittel: 'vm_szene_ismay_wartet', k6_duell_schlecht: 'vm_szene_ismay_wartet' } };
   for (const [d, m] of Object.entries(szenen)) for (const [n, sc] of Object.entries(m)) if (content.dialogues[d]?.nodes?.[n]) content.dialogues[d].nodes[n].scene = sc;
   content.encounters[ISMAY].scene = 'k7_szene_duell_beginn';

@@ -2305,7 +2305,7 @@ export const STORY_UMBAU_SCENES = [
   'zw_moor_zug', 'zw_sturz', 'zw_linie_unten', // Codex IK: Reisebilder der Zwischenszenen
   'k7_szene_abschied_stadt', 'k7_szene_drei_tage', 'k7_szene_du_nimmst', 'k7_szene_duell_beginn', 'k7_szene_ismay_nimmt', 'k7_szene_koop_rettung',
   'k7_szene_leeres_ritual', 'k7_szene_starlings_rest', 'k7_szene_zustimmung', 'seq0_szene_gewicht', 'seq0_szene_kreis_fremd', 'seq0_szene_kreis_nah',
-  'vm_szene_ismay_treffen',
+  'vm_szene_ismay_treffen', 'vm_szene_ismay_letzter_abend', // Codex OC (16.12.): drittes Treffen in Tams Kammer
 ];
 FX_SCENES.push(...STORY_UMBAU_SCENES);
 const LESE_RULES = [
