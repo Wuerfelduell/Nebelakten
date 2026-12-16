@@ -223,8 +223,8 @@ const VORLESEN = {
 const TAG_ENDE = [
   L('Der erste Tag geht zu Ende. Das Meer erinnert sich.\n\nIm Schlick stehen Namen, die vierzig Jahre gelöscht waren. Bei Ebbe liegen Schiffe im Hafen, die niemand hat einlaufen sehen. Das Hafenregister schreibt in der Nacht von selbst weiter, und die Möwen rufen Namen. Die Flut steigt höher als sonst.',
     'The first day ends. The sea remembers.\n\nIn the mud stand names that were erased for forty years. At low tide ships lie in the harbour that nobody saw come in. At night the harbour register keeps writing by itself, and the gulls call out names. The tide rises higher than usual.'),
-  L('Der zweite Tag geht zu Ende. Die Stadt wird zu ihrem Körper.\n\nDie Straßen verschieben sich mit den Gezeiten. Die Abflüsse atmen. Ankerketten ziehen sich wie Adern durch die Gassen, und die Fenster zeigen Erinnerungen, die nicht ihren Bewohnern gehören. Das Wrackfeld ist ein Stück näher an die Stadt gerückt. Das alte Leuchtfeuer brennt, ohne dass jemand Öl nachgießt.',
-    'The second day ends. The town becomes her body.\n\nThe streets shift with the tides. The drains breathe. Anchor chains run through the lanes like veins, and the windows show memories that do not belong to the people inside. The wreck field has crept a little closer to the town. The old lighthouse burns without anyone pouring oil.'),
+  L('Der zweite Tag geht zu Ende. Die Stadt wird zu ihrem Körper.\n\nDie Straßen verschieben sich mit den Gezeiten. Die Abflüsse atmen. Ankerketten ziehen sich wie Adern durch die Gassen, und die Fenster zeigen Erinnerungen, die nicht ihren Bewohnern gehören. Die namenlosen Trümmer am Rand des Wrackfelds sind ein Stück näher an die Stadt gerückt. Das alte Leuchtfeuer brennt, ohne dass jemand Öl nachgießt.',
+    'The second day ends. The town becomes her body.\n\nThe streets shift with the tides. The drains breathe. Anchor chains run through the lanes like veins, and the windows show memories that do not belong to the people inside. The nameless debris at the edge of the wreck field has crept a little closer to the town. The old lighthouse burns without anyone pouring oil.'),
   L('Der dritte Tag geht zu Ende. Die Krone kehrt zurück.\n\nEbbe und Flut stehen gleichzeitig. Über der Stadt hängt eine Krone aus Wolken und Wrackholz. Alle Uhren zeigen dieselbe Stunde. Wer einen Namen ausspricht, sieht ihn auf dem Wasser stehen. Am Horizont steht das Meer wie eine Wand.\n\nIsmay spricht nicht mehr mit ihrer eigenen Stimme. Es regnet, und der Regen sagt: das alte Leuchtfeuer. Jetzt.',
     'The third day ends. The crown returns.\n\nEbb and flood stand at the same time. Above the town hangs a crown of clouds and wreck timber. Every clock shows the same hour. Whoever speaks a name sees it standing on the water. On the horizon the sea stands like a wall.\n\nIsmay no longer speaks with her own voice. It rains, and the rain says: the old lighthouse. Now.'),
 ];
@@ -400,6 +400,9 @@ const FT = {
   s1: L('Lies im Registerkeller die Schlusszeile zu Ende', 'Read the closing line to the end in the register cellar'),
   s2: L('Nutze die drei Tage bis zum Duell', 'Use the three days until the duel'),
   s3: L('Stell dich Ismay am alten Leuchtfeuer', 'Face Ismay at the old lighthouse'),
+  z1: L('Das Pult mit der Schlusszeile', 'The desk with the closing line'),
+  z2: L('Tams Kammer', 'Tam\'s chamber'),
+  z3: L('Ismay am alten Leuchtfeuer', 'Ismay at the old lighthouse'),
 };
 
 export const VM_FINALE_ENDEN = {
@@ -461,7 +464,7 @@ function epiloge() {
   const S = ENDE_SIEG;
   out.push(
     ep('koenig_register', S, [S], L('Das Register', 'The register'), L('Das Hafenregister ist geschlossen und bleibt es. Neue Namen schreibt der Zollschreiber wieder mit Tinte, und Tinte verläuft, wenn es regnet. Niemand beschwert sich darüber.', 'The harbour register is closed and stays closed. The customs clerk writes new names in ink again, and ink runs when it rains. Nobody complains.')),
-    ep('koenig_osric', S, [S], L('Osric Dale', 'Osric Dale'), L('Osric läutet die Glocke des alten Leuchtfeuers einmal am Tag, zur Stunde, auf der die Uhren drei Tage lang standen. Er sagt, er habe vierzig Jahre lang einen Namen verschwiegen. Jetzt sagt er ihn jeden Tag laut.', 'Osric rings the bell of the old lighthouse once a day, at the hour the clocks stood still for three days. He says he kept a name silent for forty years. Now he says it aloud every day.')),
+    ep('koenig_osric', S, [S], L('Osric Dale', 'Osric Dale'), L('Osric läutet die Glocke des alten Leuchtfeuers einmal am Tag, zur Stunde, auf der die Uhren am Duellabend stehen blieben. Er sagt, er habe vierzig Jahre lang einen Namen verschwiegen. Jetzt sagt er ihn jeden Tag laut.', 'Osric rings the bell of the old lighthouse once a day, at the hour the clocks stopped on the night of the duel. He says he kept a name silent for forty years. Now he says it aloud every day.')),
     ep('koenig_tam', S, [S], L('Tam Verrin', 'Tam Verrin'), L('Tam zeichnet die Küste neu. Die Karte stimmt zum ersten Mal mit dem Wasser überein. „Sie hat ihr Wort gehalten“, sagt Tam. „Drei Tage. Keinen mehr, keinen weniger.“', 'Tam draws the coast anew. For the first time the chart matches the water. “She kept her word,” says Tam. “Three days. Not one more, not one less.”')),
     ep('koenig_nell', S, [S], L('Nell Quarrie', 'Nell Quarrie'), L('Nell vergisst wieder Dinge, wie Kinder Dinge vergessen: Schals, Schlüssel, die Zeit. Niemand vergisst mehr sie.', 'Nell forgets things again, the way children forget things: scarves, keys, the time. Nobody forgets her any more.')),
     ep('koenig_rat', S, [S], L('Der Pegelrat', 'The Tide Council'), L('Die sieben Ämter haben ihre Vollmachten zurückgegeben. Der Pegelrat entscheidet wieder selbst, und er entscheidet langsamer. Das Pegelblatt findet das beruhigend.', 'The seven offices have returned their authority. The Tide Council decides for itself again, and it decides more slowly. The Tide Sheet finds that reassuring.')),
@@ -582,6 +585,16 @@ export function applyVmFinale(content) {
   const harrow = keller.npcs.find((n) => n.id === 'vmn_pegelherrin');
   if (harrow) harrow.visible_if = { ...harrow.visible_if, hide_if_flags: [...(harrow.visible_if?.hide_if_flags ?? []), ENTHUELLT] };
 
+  // Codex OB S5: Nach dem Vorlesen bot das Pult nur „Noch nicht.“, und die beiden Harrow-Szenen im Keller liefen noch einmal
+  // (mit einer Harrow, die längst fort ist). Alle drei Stationen sind danach weg.
+  for (const id of ['k6_ende_station', 'k6_szene_erster_widerstand_station', 'k6_szene_stille_zeile_station']) {
+    const i = keller.interactables.find((x) => x.id === id);
+    if (i) i.visible_if = { ...i.visible_if, hide_if_flags: [...new Set([...(i.visible_if?.hide_if_flags ?? []), ENTHUELLT])] };
+  }
+  // Codex OB S4: Nells Ja oder Nein gilt ab dem Vorlesen; danach fragt man sie nicht mehr um (sonst galten beide zugleich)
+  for (const d of Object.values(content.dialogues)) for (const n of Object.values(d?.nodes ?? {})) for (const c of n.choices ?? [])
+    if (c.next === 'k6_nell_folgen' || c.next === 'k6_nell_nein' || c.next === 'k6_nell_ja') c.hide_if_flags = [...new Set([...(c.hide_if_flags ?? []), ENTHUELLT])];
+
   // Tam kennt das Ende: eigene Begrüßung, und die Vorbereitungen aus der Akte sind nach dem Vorlesen vorbei
   // (Tams Knoten stehen im Akten-Dialog und im Figuren-Dialog; den Startknoten teilen sich beide.)
   const gepatcht = new Set();
@@ -646,9 +659,9 @@ export function applyVmFinale(content) {
     title: FT.titel, kind: 'main', case: 'kapitel6', verfolgen: true,
     summary: FT.text,
     steps: [
-      { text: FT.s1, done: { requires_flags: [ENTHUELLT] }, target: { map: 'vm_registerkeller', id: 'k6_ende_station', label: 'Registerkeller' } },
-      { text: FT.s2, done: { requires_flags: [TAGE[2]] }, target: { map: 'vm_stegviertel', id: 'k6_tage_station', label: 'Stegviertel' } },
-      { text: FT.s3, done: { requires_flags: ['k6_done'] }, target: { map: 'vm_leuchtbank', id: 'k6_duell_station', label: 'Leuchtbank' } },
+      { text: FT.s1, done: { requires_flags: [ENTHUELLT] }, target: { map: 'vm_registerkeller', id: 'k6_ende_station', label: FT.z1 } },
+      { text: FT.s2, done: { requires_flags: [TAGE[2]] }, target: { map: 'vm_stegviertel', id: 'k6_tage_station', label: FT.z2 } },
+      { text: FT.s3, done: { requires_flags: ['k6_done'] }, target: { map: 'vm_leuchtbank', id: 'k6_duell_station', label: FT.z3 } }, // Codex OB L12: Zielname statt „Leuchtbank · Leuchtbank“
     ],
   };
   const bilanz = content.dialogues.k6_bilanz5?.nodes?.k6_bilanz5_ja ?? Object.values(content.dialogues).find((d) => d.nodes?.k6_bilanz5_ja)?.nodes.k6_bilanz5_ja;

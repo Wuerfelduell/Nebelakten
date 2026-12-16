@@ -225,7 +225,7 @@ export const thronSieg = (vorbei, gesagt) => [
   ...(vorbei ? ['„Nein“, sagst du. „Ich bin an dir vorbei.“'] : []),
   `„Steig. Werd schwer“, sagt er, und es klingt fast erleichtert. ${THRON_GESAGT[gesagt]}`,
   '„Einundvierzig Jahre. Ich hatte vergessen, wie es ist, zu fallen.“ Er sinkt, aber nicht ganz. Was er hier oben war, bleibt auf den Stufen liegen: kein Körper, ein Gewicht, kalt und schwer wie ein Stein aus Licht. Der Rest eines Erzengels. Der Mensch fällt allein.',
-  'Irgendwo unter den Wolken wird Vera Darnell morgen früh einen Namen ins Fallbuch schreiben, den sie schon einmal abgeschrieben hat. Diesmal mit einer zweiten Zeile.',
+  'Irgendwo unter den Wolken wird Vera Darnell bald einen Namen ins Fallbuch schreiben, den sie schon einmal abgeschrieben hat. Diesmal mit einer zweiten Zeile.',
 ].join('\n\n');
 
 function applyThron(content) {

@@ -1303,6 +1303,16 @@ export class GameState {
     // Prüfung K4–K7 (16.12.): alte Stände nach dem Thron bzw. nach Bilanz V bekommen die neuen Wegweiser-Aufträge nachgereicht
     for (const [id, schon, noch] of [['k7_kuestenbahn', 'kapitel6_done', 'k6_arrived'], ['k7_schlusszeile', 'k6_akt5_done', 'k6_done']])
       if (this.flags.has(schon) && !this.flags.has(noch) && this.quest(id) && this.quests[id] === undefined) this.startQuest(id);
+    // Codex OB B1: Gespeichert mitten in der Zollkontrolle (Ankunft gesetzt, Ortswechsel noch offen) → Fahrt beim Laden abschließen
+    // (nur im Bügelraum, wo die Abfahrt steht, und solange in Varrowmouth noch nichts geschehen ist)
+    if (this.flags.has('k6_arrived') && !this.flags.has('k6_akt1_done') && this.content.maps.vm_zollhafen
+      && (this.map === 'bh_buegelraum' || this.map === 'bh_buegelraum__warm')) { this.map = 'vm_zollhafen'; this.spawn = 'default'; this.position = null; }
+    // Codex OB B2: Kapitel 5 beendet, aber die Endmarke fehlt (Abfahrt am Bügelraum hängt daran) → aus dem gespeicherten Ende
+    const k5ende = this.endings?.kapitel5;
+    if (this.flags.has('kapitel5_done') && !['wahl', 'winter', 'verwahrt', 'schmerzlos'].some((e) => this.flags.has(`bha_end_${e}`))) {
+      const e = typeof k5ende === 'string' && k5ende.startsWith('bha_') ? k5ende.slice(4) : null;
+      this.flags.add(`bha_end_${['wahl', 'winter', 'verwahrt', 'schmerzlos'].includes(e) ? e : 'wahl'}`);
+    }
     this.dunscarOffen(); // Seb 2026-11-12: Hör-Fährte gestrichen, Schichtbund offen
     this.questsAusSchritten(); // Altstände: schon erfüllte Aufträge (Kasse, Heimkehr, Alte Feinde) schließen
     this.calderwickOffen(); // Kapitel 4: Calderwick ohne Akte, alle Viertel offen

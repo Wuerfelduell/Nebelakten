@@ -83,14 +83,17 @@ const FIGUREN = [
   ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`vmn_rat_${n}`, 'vm_oberstrasse', n < 4 ? 'rat_west' : n === 4 ? 'rat' : 'rat_ost', { requires_flags: ['k6_akt2_done'] }]), // der Pegelrat tagt erst ab Akt III
 ];
 
-/** Läden (CU city.json), Preise auf Kapitel-7-Niveau. */
+/**
+ * Läden (CU city.json), Preise auf Kapitel-7-Niveau. Codex OB S10: Gezeitenkalender, Salzlaterne, Pegelglocke, Lotsenmarke und
+ * Schlicksohlen versprachen Wirkungen, die es nicht gibt, und blieben als Schlüsselgegenstand für immer im Gepäck: nicht mehr im Angebot.
+ */
 export const VM_LAEDEN = {
   vm_fischerin: { npc: 'vmn_fischerin', title: 'Sennicks Stegmarkt', greeting: 'Was das Wasser hergibt, solange es das noch tut.',
-    stock: [['vmi_trockenfisch', 180], ['vmi_schlicksohlen', 1400], ['vmi_lotsenmarke', 300], ['verband', 260]] },
+    stock: [['vmi_trockenfisch', 180], ['verband', 260]] },
   vm_kantine: { npc: 'vmn_kantinenwirt', title: 'Zollhaus-Kantine', greeting: 'Tee gibt es immer. Den Rest nur, wenn der Zug Kohlen gebracht hat.',
-    stock: [['vmi_zollkantinen_tee', 240], ['vmi_gezeitenkalender', 250], ['riechsalz', 520], ['tonikum', 600]] },
+    stock: [['vmi_zollkantinen_tee', 240], ['riechsalz', 520], ['tonikum', 600]] },
   vm_apotheke: { npc: 'vmn_apothekerin', title: 'Reederei-Apotheke', greeting: 'Die Reeder zahlen für das Beste. Sie zahlen heute auch dafür.',
-    stock: [['vmi_reeder_tinktur', 650], ['vmi_salzlaterne', 1000], ['vmi_pegelglocke', 900], ['laeutersalz', 1100]] },
+    stock: [['vmi_reeder_tinktur', 650], ['laeutersalz', 1100]] },
 };
 /** Wirkungen der Codex-Vorschläge (CU items.json): Essen und Tee heilen auf Kapitel-7-Niveau. */
 const ITEM_WIRKUNG = {
