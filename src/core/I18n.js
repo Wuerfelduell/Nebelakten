@@ -185,6 +185,10 @@ const FRAMES = [
     (a, m) => { const b = lookup(m[2]); return b == null ? null : `${a}: passed. ${b} The ritual can be performed (Path tab).`; }],
   [/^(.+?): misslungen\. ([\s\S]+) \(−(\d+) Nerven, \+(\d+) Unruhe\.\) Du kannst es gleich noch einmal versuchen, die Probe fällt dann anders aus\.$/,
     (a, m) => { const b = lookup(m[2]); return b == null ? null : `${a}: failed. ${b} (−${m[3]} nerves, +${m[4]} unrest.) You can try again right away; the trial will be different next time.`; }],
+  // Prüfung OA L14/OB L9 (16.12.): Ritualschritt mit Zähler (core/SeqHoch.js hochSteps) und Folgeschritt (hochAdvance)
+  [/^(.+?) \((\d+)\/(\d+)( s)?(?:, (\d+)\/(\d+) Gebiete)?(, steht gerade still)?\)$/,
+    (a, m) => `${a} (${m[2]}/${m[3]}${m[4] ?? ''}${m[5] ? `, ${m[5]}/${m[6]} areas` : ''}${m[7] ? ', currently paused' : ''})`],
+  [/^Weiter: (.+)\.$/, (a) => `Next: ${a}.`],
   [/^„(.+)“ lesen$/, (a) => `Read “${a}”`],
   [/^(.+) lesen$/, (a) => `Read ${a}`],
   [/^(.+) ansehen$/, (a) => `Look at ${a}`],
@@ -288,6 +292,12 @@ function templates() {
   TPL.sort((a, b) => b[3].length - a[3].length);
   return TPL;
 }
+const ARTIKEL = /^(?:der|die|das|den|dem|des) (.+)$/;
+function hitArtikel(x) {
+  const m = x.match(ARTIKEL);
+  const a = m ? lookup(m[1]) : null;
+  return a == null ? null : `the ${a}`;
+}
 function fillTemplate(s) {
   for (const [re, slots, en, anchor] of templates()) {
     if (anchor && !s.includes(anchor)) continue;
@@ -301,7 +311,11 @@ function fillTemplate(s) {
       const x = m[i + 1];
       if (/\d/.test(k)) { val[k] = enZahl(x); return; }
       if (k === 'wunsch') { val[k] = x.split(' oder ').map((w) => (lookup(w) ?? w).toLowerCase()).join(' or '); return; }
-      const hit = lookup(x);
+      // Prüfung OA L14/OB L8 (16.12.): „der Grenzwächter des Fadens“ (mitArtikel) – Artikel abtrennen, Namen nachschlagen
+      const art = hitArtikel(x);
+      const hit = lookup(x) ?? art;
+      // Eine Lücke über eine Satzgrenze hinweg („{name} besiegt“ fraß „25 Proben ohne Fehler. Weiter: … besiegt“)
+      if (hit == null && /(?:[.!?]|^Weiter:) +[\p{Lu}„]/u.test(x)) gefressen = true;
       // Auch: Lücke beginnt mit einem Aufzählungszeichen („○ Mit dem Schatten 2 Gegner besiegt“ frisst sonst „{name} besiegt“)
       if (hit == null && (/[;„“]/.test(x) || /^[○●◦•✓✔✗✘★☆]\s/u.test(x))) gefressen = true;
       val[k] = hit ?? (x.includes(', ') ? x.split(', ').map((w) => lookup(w) ?? w).join(', ') : x);

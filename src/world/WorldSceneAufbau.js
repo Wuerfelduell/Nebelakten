@@ -493,7 +493,11 @@ export class WorldSceneAufbau {
     const id = t.map === s.map ? t.id : nextHop(s.content, s.map, t.map)?.via;
     if (!id) return null;
     const it = this.interactables.find((x) => x.def.id === id && x.active);
-    if (!it) return null;
+    if (!it) {
+      // Prüfung OB L11 (16.12.): Ziel ist ein Gegner auf der Karte (Heilige der Höfe heißen hs2_hoefe_N, das Ziel nennt den Kampf)
+      const r = t.map === s.map ? (this.roamers?.list ?? []).find((x) => x.alive && (x.id === id || x.def?.encounter === id)) : null;
+      return r ? this.goalUeberBruecke({ x: r.body.x, y: r.body.y - 20 }) : null;
+    }
     return this.goalUeberBruecke({ x: it.x, y: it.y - (it.kind === 'npc' ? 26 : 12) });
   }
 

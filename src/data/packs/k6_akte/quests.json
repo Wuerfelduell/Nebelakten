@@ -118,6 +118,19 @@
         }
       },
       {
+        "text": "Bring Nell an einen trockenen Platz.",
+        "done": {
+          "requires_flags": [
+            "k6_nell_gerettet"
+          ]
+        },
+        "target": {
+          "map": "vm_schlickgassen",
+          "id": "vmn_nell_quarrie",
+          "label": "Nell"
+        }
+      },
+      {
         "text": "Die Wrackmutter",
         "done": {
           "requires_flags": [
@@ -204,6 +217,19 @@
         }
       },
       {
+        "text": "Wähle in der Oberstraße einen Ratszeugen.",
+        "done": {
+          "requires_flags": [
+            "k6_vertrauen_gewaehlt"
+          ]
+        },
+        "target": {
+          "map": "vm_oberstrasse",
+          "id": "k6_vertrauen_station",
+          "label": "Ratszeuge"
+        }
+      },
+      {
         "text": "Den Akt gemeinsam bilanzieren.",
         "done": {
           "requires_flags": [
@@ -264,6 +290,19 @@
         }
       },
       {
+        "text": "Bereite mit Osric den Schlussklang vor.",
+        "done": {
+          "requires_flags": [
+            "k6_glocke_vorbereitet"
+          ]
+        },
+        "target": {
+          "map": "vm_leuchtbank",
+          "id": "vmn_osric_dale",
+          "label": "Osric"
+        }
+      },
+      {
         "text": "Kommt die Flut?",
         "done": {
           "requires_flags": [
@@ -321,6 +360,19 @@
           "map": "vm_registerkeller",
           "id": "k6_52_station",
           "label": "Der Zeuge an der Schwelle"
+        }
+      },
+      {
+        "text": "Frag Nell bei Ebbe nach der letzten Zeile.",
+        "done": {
+          "requires_flags": [
+            "k6_nell_gefragt"
+          ]
+        },
+        "target": {
+          "map": "vm_schlickgassen",
+          "id": "vmn_nell_quarrie",
+          "label": "Nell"
         }
       },
       {

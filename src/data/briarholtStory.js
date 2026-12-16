@@ -190,5 +190,43 @@ export function applyBriarholtStory(content) {
   if (gossip) for (const map of Object.keys(gossip)) gossip[map] = [...gossip[map],
     { text: 'Aus Calderwick kommen sie in Kisten und gehen in Kapseln. Dazwischen nennt man es Kur.', requires_flags: ['k5_arrived'] },
     { text: 'Hinter der Verteilanlage geht ein Rohr nach oben. Im Winter wärmen sich die Kutscher daran. Keiner fragt, warum es warm ist.', requires_flags: ['k5_arrived'] }];
+  bossAbschnitte(content);
   return content;
+}
+
+// Codex OA S6: Die Briarholter Bosse (Glasgärtner, Atemkessel, Blütenmund) haben zwei bzw. drei Abschnitte. Der Akten-Zugang
+// startete aber immer Abschnitt 1 neu, und schon nach Abschnitt 1 hieß es „Du sicherst die Proben“. Jetzt führt derselbe
+// Zugang zum nächsten offenen Abschnitt (wenn der Raum dafür warm ist), und erst der letzte Abschnitt meldet den Erfolg.
+const BOSS_ABSCHNITTE = [
+  { akte: 'bha_glasgaertner', boss: 'vg_bh_boss_glasgaertner', ventil: 'bha_ventil_palm_offen', raum: 'Palmhaus', phasen: 2 },
+  { akte: 'bha_atemkessel', boss: 'vg_bh_boss_waescherei', ventil: 'bha_ventil_waesche_offen', raum: 'Wäscherei', phasen: 2 },
+  { akte: 'bha_bluetenmund', boss: 'vg_bh_boss_mutterwurzel', ventil: 'bha_ventil_wurzel_offen', raum: 'Wurzelkammer', phasen: 3 },
+];
+const ABSCHNITT_SIEG = 'Der erste Abschnitt ist gebrochen. Dahinter rührt sich der Rest. Gesichert ist noch nichts.';
+const ABSCHNITT_WARM = 'Der erste Abschnitt ist gebrochen, der Rest sitzt tiefer im Raum. Dorthin kommst du erst, wenn das Ventil den Raum wärmt. Dreh es im Ventilkreis auf, dann geht es hier weiter.';
+export const BOSS_ABSCHNITT_TEXTE = [ABSCHNITT_SIEG, ABSCHNITT_WARM];
+
+function bossAbschnitte(content) {
+  for (const b of BOSS_ABSCHNITTE) {
+    const d = content.dialogues[b.akte];
+    const start = d?.nodes?.[d.start];
+    if (!start || !content.encounters[b.boss]) continue;
+    const geloest = `${b.boss}_geloest`;
+    // Abschnitt 1 meldet keinen Erfolg mehr (Abschnitt 2 von 3 beim Blütenmund ebenso)
+    content.encounters[b.boss].win_text = ABSCHNITT_SIEG;
+    const kampf = start.choices.find((c) => c.next === `${b.akte}_kampf`);
+    if (!kampf) continue;
+    const ziele = [];
+    for (let n = b.phasen; n >= 2; n--) {
+      const enc = `${b.boss}_phase${n}`;
+      if (!content.encounters[enc]) continue;
+      const node = `${b.akte}_kampf${n}`;
+      d.nodes[node] = { ...d.nodes[`${b.akte}_kampf`], combat: enc, encounter: undefined };
+      ziele.push({ node, requires_flags: [b.ventil, `${b.boss}_phase${n - 1}_done`] });
+    }
+    d.nodes[`${b.akte}_warm`] = { text: ABSCHNITT_WARM, choices: [{ text: 'Für jetzt genug.' }] };
+    ziele.push({ node: `${b.akte}_warm`, requires_flags: [`${b.boss}_phase1_done`] }, { node: `${b.akte}_kampf` });
+    kampf.next = ziele;
+    kampf.hide_if_flags = [...new Set([...(kampf.hide_if_flags ?? []), geloest, `${b.akte}_geloest`])];
+  }
 }

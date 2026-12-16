@@ -482,6 +482,10 @@ export function questTarget(state, questId) {
 function targetSpent(state, target) {
   const c = state.content;
   if (c.npcs[target.id]) return false;
+  // Prüfung OB L11 (16.12.): Gegner auf der Karte (Heilige der Höfe) sind nach dem ersten Sieg ausgeschöpft,
+  // dann sucht der Wegweiser den nächsten offenen Gegner, statt beim besiegten stehen zu bleiben.
+  const roamer = (c.maps[target.map]?.roamers ?? []).some((r) => r.encounter === target.id);
+  if (roamer && !(c.maps[target.map]?.interactables ?? []).some((x) => x.id === target.id)) return state.flags.has(`won_${target.id}`);
   const def = (c.maps[target.map]?.interactables ?? []).find((x) => x.id === target.id);
   if (!def || ['dialogue', 'travel', 'door'].includes(def.kind) || Object.keys(def.effects?.gives_items ?? {}).length) return false;
   const clues = [def.clue, ...(def.effects?.gives_clues ?? [])].filter(Boolean);

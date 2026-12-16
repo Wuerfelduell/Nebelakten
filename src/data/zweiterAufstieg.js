@@ -54,9 +54,12 @@ export const BUERGEN = {
     oben: '„Oben vergeht die Zeit nicht. Sie wird verwaltet. Ich habe einmal gefragt, wem sie gehört. Danach war ich hier.“',
     bedingung: { requires_n_flags: { n: 1, of: ['cwn_seilbahn_abkuerzung', 'cwn_seilbahn_reserve'] } },
     fehlt: '„Bürgen? Für jemanden, der mir noch nicht einmal mit der Bahn geholfen hat? Kümmer dich um die siebte Haltestelle, dann reden wir.“',
+    // Codex OB S1: Nach dem Ende der Nebenakte gibt es die siebte Haltestelle nicht mehr; dann verweist Silas auf die anderen
+    zu: { requires_flags: [AKTE_FERTIG], hide_if_quests: ['cwn_seilbahn'] },
+    fehlt_zu: '„Die siebte Haltestelle? Die ist zu, seit das Archiv wieder ordentlich unterschreibt. Für die Bahn hast du nichts getan, also unterschreibe ich nicht.“ Er dreht an der Kurbel. „Frag die anderen. Die Stadt ist voller Leute, die oben waren oder jemanden kennen, der oben war.“',
     unterschrift: 'Silas zieht die Bremse an, bis der Aufzug knirscht, und unterschreibt auf dem Kurbelgehäuse. „Du hast die Bahn ehrlich gemacht. Oben zählt das nicht. Hier schon.“' },
   cwn_e_bote: { role: 'Rohrpostbote. Kind zweier Gefallener, in Calderwick geboren.',
-    gruss: '„Ich bin der Einzige hier, der nie oben war. Meine Eltern sind beide gefallen. Ich bin, was dabei herauskam.“',
+    gruss: '„Ich war nie oben. Meine Eltern sind beide gefallen. Ich bin, was dabei herauskam.“',
     arbeit: '„Ich bringe Kapseln. Die meisten sind leer, weil die Leute vergessen, was sie schreiben wollten. Das Verbrennen nimmt einem die Sätze mit.“',
     oben: '„Meine Mutter sagt, oben riecht es nach nichts. Mein Vater sagt, nach Brot. Ich glaube, sie waren an verschiedenen Tagen oben.“',
     bedingung: { requires_flags: ['k4s_ida'] },
@@ -130,6 +133,7 @@ function buergenEinbauen(content) {
       k6_oben: { text: b.oben, choices: zurueck },
       k6_buerge: { text: b.unterschrift, sets_flags: [flag], ...(b.kosten ? { takes_money: b.kosten } : {}), choices: zurueck },
       k6_buerge_fehlt: { text: b.fehlt, choices: zurueck },
+      ...(b.fehlt_zu ? { k6_buerge_zu: { text: b.fehlt_zu, choices: zurueck } } : {}),
     });
     // Arbeit/Ort/Aushang der Codex-Fassung raus; das Zeugnis nur noch, solange Noels Nebenaufträge laufen (Codex CN);
     // Silas' Nebenauftrag und der Abschied bleiben
@@ -140,7 +144,7 @@ function buergenEinbauen(content) {
       { text: 'Was tust du hier?', next: 'k6_arbeit' },
       { text: 'Was weißt du von oben?', next: 'k6_oben' },
       // Bürgen erst, wenn man den Bürgschein vom Schaffner hat; ob sie unterschreiben, hängt an dem, was sie gesehen haben
-      { text: 'Würdest du für mich bürgen?', next: [{ node: 'k6_buerge', ...b.bedingung }, { node: 'k6_buerge_fehlt' }], requires_flags: ['auf_zug2_gesehen'], hide_if_flags: [flag] },
+      { text: 'Würdest du für mich bürgen?', next: [{ node: 'k6_buerge', ...b.bedingung }, ...(b.zu ? [{ node: 'k6_buerge_zu', ...b.zu }] : []), { node: 'k6_buerge_fehlt' }], requires_flags: ['auf_zug2_gesehen'], hide_if_flags: [flag] },
       ...alt.filter((c) => !ende.includes(c)), ...ende];
   }
   // Sie bleiben nach Kapitel 4 in der Stadt (Bürgen für den zweiten Zug)
@@ -268,11 +272,11 @@ function himmelsKarte2(content) {
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-const ZUG2_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Ein Schaffner ohne Gesicht wartet daneben, seit Jahren, sagen die Leute.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Nicht für jeden. Wer oben bestehen will, kommt als Heiliger, und selbst Heilige verbrennen dort ohne Bürgen.“\n\nEr hält dir einen leeren Bürgschein hin. „Fünf Gefallene müssen für dich unterschreiben. Leute, die hier unten leben und wissen, was oben geschieht. Dann prüfe ich dein Gewicht.“';
+const ZUG2_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Ein Schaffner ohne Gesicht wartet daneben, seit Jahren, sagen die Leute.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Nicht für jeden. Wer oben bestehen will, kommt als Heiliger, und selbst Heilige verbrennen dort ohne Bürgen.“\n\nEr hält dir einen leeren Bürgschein hin. „Fünf aus Calderwick müssen für dich unterschreiben. Leute, die hier unten leben und wissen, was oben geschieht. Dann prüfe ich dein Gewicht.“';
 // Storybericht 02.12.: Solange die Leitung aus Briarholt warm ist, fährt niemand hinauf. Erst die kalte Leitung macht
 // Starlings Frieren am Thron („Du hast die Leitung abgedreht“) wahr.
 export const LEITUNG_KALT = 'k5s_leitung_kalt';
-export const ZUG2_WARM_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Der Schaffner ohne Gesicht steht daneben und hat die Hand an einem Rohr, das neben dem Gleis in die Wolken steigt. Es ist warm wie ein Körper.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Aber nicht heute. Solange unten noch geliefert wird, hält oben keiner die Tür auf.“\n\nEr hält dir trotzdem einen leeren Bürgschein hin. „Fünf Gefallene müssen für dich unterschreiben. Und dieses Rohr muss kalt sein. Dann prüfe ich dein Gewicht.“';
+export const ZUG2_WARM_TEXT = 'Über dem Kronenarchiv endet ein Gleis in der Luft. Der Schaffner ohne Gesicht steht daneben und hat die Hand an einem Rohr, das neben dem Gleis in die Wolken steigt. Es ist warm wie ein Körper.\n\n„Der Zug nach oben fährt wieder“, sagt er. „Aber nicht heute. Solange unten noch geliefert wird, hält oben keiner die Tür auf.“\n\nEr hält dir trotzdem einen leeren Bürgschein hin. „Fünf aus Calderwick müssen für dich unterschreiben. Und dieses Rohr muss kalt sein. Dann prüfe ich dein Gewicht.“';
 const TUER_TEXT = 'Der Schaffner ohne Gesicht nimmt den Bürgschein entgegen. Fünf Namen, fünf Handschriften. Er nickt und tritt vor die Tür des Waggons.\n\n„Die Bürgen sind gut. Jetzt dein Gewicht.“';
 // Prüfbericht HR: je Briarholt-Ende eine Zeile vor dem gemeinsamen Aufstiegstext
 const HOCH_ABSCHIED = [
@@ -338,7 +342,7 @@ export function applyZweiterAufstieg(content) {
     summary: 'Starling sitzt oben vor dem Thron und kommt nicht mehr herunter. Was ihn dort oben warm hält, kommt durch die Leitung aus Briarholt. Über dem Kronenarchiv fährt der zweite Zug, aber nur für Heilige, für die Gefallene bürgen. Diesmal fällt oben jeder, der verliert. Auch du.',
     steps: [
       { text: 'Finde den zweiten Zug über dem Kronenarchiv', done: { requires_flags: ['auf_zug2_gesehen'] }, target: { map: 'cw_kronenarchiv', id: 'auf_cw_zug2', label: 'Kronenarchiv' } },
-      { text: `Sammle ${K6_BUERGEN_NOETIG} Bürgschaften von Gefallenen in Calderwick`, done: { requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS } } },
+      { text: `Sammle ${K6_BUERGEN_NOETIG} Bürgschaften in Calderwick`, done: { requires_n_flags: { n: K6_BUERGEN_NOETIG, of: BUERGEN_FLAGS } } },
       { text: 'Werde ein Heiliger: Sequenz 3', done: { requires_seq: 3 } },
       { text: 'Besiege den Schaffner ohne Gesicht', done: { requires_alle_flag: SCHAFFNER2 }, target: { map: 'cw_kronenarchiv', id: 'k6_schaffner2_tuer', label: 'Kronenarchiv' } },
       { text: 'Fahr mit dem zweiten Zug hinauf', done: { requires_flags: ['k6_oben'] }, target: { map: 'cw_kronenarchiv', id: 'k6_zug_hoch', label: 'Kronenarchiv' } },

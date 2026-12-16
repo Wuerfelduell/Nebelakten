@@ -1109,7 +1109,7 @@
   ],
   "visible_if": {
    "requires_flags": [
-    "k5_arrived"
+    "bha_akt1_done"
    ]
   }
  },
@@ -1122,7 +1122,10 @@
   ],
   "visible_if": {
    "requires_flags": [
-    "k5_arrived"
+    "bha_akt2_done"
+   ],
+   "hide_if_flags": [
+    "bha_akt4_done"
    ]
   }
  },

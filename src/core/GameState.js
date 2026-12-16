@@ -1064,6 +1064,8 @@ export class GameState {
     if (!end) throw new Error(`Unbekanntes Ende: ${id}`);
     if (this.endings[end.case] === id) return; // Wiederholte Bestätigung löst Lohn und Endbild nur einmal aus.
     this.endings[end.case] = id;
+    // Codex OB S9: Wer beim Spielende dabei war, bleibt im Abspann so (ein später dazugeholter Spieler 2 schreibt ihn nicht um)
+    if (end.case === 'kapitel6') this.flags.add(this.hasP2?.() ? 'abspann_zu_zweit' : 'abspann_allein');
     this.emit('ending', id);
     const before = this.honor;
     this.applyEffects({ ...end, ending: undefined, honor_reason: end.title });
