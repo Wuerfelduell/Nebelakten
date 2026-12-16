@@ -1,0 +1,40 @@
+# OL: Boss-Zuordnungen warten auf Sebs Abnahme
+
+Nach OK diese Zeilen in src/data/codex/OL.js unter begegnungen wieder eintragen (und 'enc:<id>' in ersetzt):
+
+```
+o3_kessel_vize: 'hg_battle_kessel__vz_ol',
+o3_kessel_tiefe: 'enemy_o3_oberhaupt_kessel_ol',
+rivale2_maske_1: 'hg_battle_maske__rv2_ol',
+rivale2_maske_2: 'hg_battle_maske__rv2_ol',
+rivale2_maske_3: 'hg_battle_maske__rv2_ol',
+rivale2_maske_4: 'hg_battle_maske__rv2_ol',
+rivale2_schluessel_1: 'hg_battle_schluessel__rv2_ol',
+rivale2_schluessel_2: 'hg_battle_schluessel__rv2_ol',
+rivale2_schluessel_3: 'hg_battle_schluessel__rv2_ol',
+rivale2_schluessel_4: 'hg_battle_schluessel__rv2_ol',
+rivale_schluessel_1: 'hg_battle_schluessel__rv_ol',
+rivale_schluessel_2: 'hg_battle_schluessel__rv_ol',
+rivale_schluessel_3: 'hg_battle_schluessel__rv_ol',
+rivale_schluessel_4: 'hg_battle_schluessel__rv_ol',
+rivale2_kessel_1: 'hg_battle_kessel__rv2_ol',
+rivale2_kessel_2: 'hg_battle_kessel__rv2_ol',
+rivale2_kessel_3: 'hg_battle_kessel__rv2_ol',
+rivale2_kessel_4: 'hg_battle_kessel__rv2_ol',
+rivale2_sq_uhr_1: 'hg_battle_sq_uhr__rv2_ol',
+rivale2_sq_uhr_2: 'hg_battle_sq_uhr__rv2_ol',
+rivale2_sq_uhr_3: 'hg_battle_sq_uhr__rv2_ol',
+rivale2_sq_uhr_4: 'hg_battle_sq_uhr__rv2_ol',
+rivale2_eisen_1: 'hg_battle_eisen__rv2_ol',
+rivale2_eisen_2: 'hg_battle_eisen__rv2_ol',
+rivale2_eisen_3: 'hg_battle_eisen__rv2_ol',
+rivale2_eisen_4: 'hg_battle_eisen__rv2_ol',
+rivale2_echo_1: 'hg_battle_echo__rv2_ol',
+rivale2_echo_2: 'hg_battle_echo__rv2_ol',
+rivale2_echo_3: 'hg_battle_echo__rv2_ol',
+rivale2_echo_4: 'hg_battle_echo__rv2_ol',
+rivale2_faden_1: 'hg_battle_faden__rv2_ol',
+rivale2_faden_2: 'hg_battle_faden__rv2_ol',
+rivale2_faden_3: 'hg_battle_faden__rv2_ol',
+rivale2_faden_4: 'hg_battle_faden__rv2_ol'
+```
