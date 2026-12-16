@@ -15,7 +15,7 @@ import { isSolved } from '../core/journal.js';
 import { WETTER, NEBELNACHT, SEASON_NAMES } from '../core/Wetter.js';
 import { wegbeschreibung, zielName } from '../data/aufstiegHinweise.js';
 import {
-  atlasIcon, TILE_ICON_EM, FORM_BAR_ID, barHideId, formFaceIcon, talentIconHud, dangerIcon, coin, uiSprite, setHudBar, setIf, esc,
+  atlasIcon, itemIconBig, TILE_ICON_EM, FORM_BAR_ID, barHideId, formFaceIcon, talentIconHud, dangerIcon, coin, uiSprite, setHudBar, setIf, esc,
 } from './uiShared.js';
 
 export class UiHud {
@@ -319,6 +319,7 @@ export class UiHud {
     // Ereignisse kommen oft mitten aus withPlayer(2): erst danach zeichnen, sonst stünden die Werte vertauscht
     const later = () => { if (!this.talentBarTimer) this.talentBarTimer = setTimeout(() => { this.talentBarTimer = null; this.updateTalentBar(); }, 0); };
     ['talent', 'composure', 'party', 'ascend', 'changed', 'digested'].forEach((ev) => this.state.on(ev, later));
+    this.state.on('item', later); // Trank-Plätze zeigen ihren Vorrat
     // Abklingzeiten zählen sichtbar herunter (gezeichnet wird nur, wenn sich etwas ändert)
     // … und Spieler 2 holt dabei seine Werte nach (Nerven erholen sich still in tickParty, ohne Meldung)
     setInterval(() => { this.updateTalentBar(); if (this.state.hasP2?.()) this.updateP2Soon(); }, 500);
@@ -329,6 +330,20 @@ export class UiHud {
   talentSlots(n) {
     if (n === 2 && !this.state.hasP2()) return [];
     return this.asQuiet(() => (this.state.talents?.() ?? []).filter((t) => !this.state.skillHiddenInCombat(barHideId(t.id))), n);
+  }
+
+  /** Tränke in der Schnellleiste (Seb 16.12.): [{ id, name, count, desc }], hinter den Welt-Fähigkeiten. */
+  quickSlots(n) {
+    if (n === 2 && !this.state.hasP2()) return [];
+    return this.asQuiet(() => (this.state.quickItemList?.() ?? []).map((id) => {
+      const it = this.state.item(id);
+      return { id, name: it?.name ?? id, desc: it?.desc ?? '', count: this.state.itemCount(id) };
+    }), n);
+  }
+
+  /** Alle Plätze der Leiste ohne die Gestalt: erst Welt-Fähigkeiten, dann Tränke. */
+  barLen(n) {
+    return this.talentSlots(n).length + this.quickSlots(n).length;
   }
 
   /**
@@ -350,14 +365,18 @@ export class UiHud {
       const el = this.$(`[data-tbar="${n}"]`);
       if (!el) continue;
       const list = this.talentSlots(n);
+      const quick = this.quickSlots(n);
       const form = this.formSlot(n);
-      if (n === 2 && this.talentSel2 >= list.length + (form ? 1 : 0)) this.talentSel2 = 0;
-      if (n === 1 && (this.talentSel1 ?? 0) >= list.length + (form ? 1 : 0)) this.talentSel1 = 0;
-      const html = list.map((t, i) => this.talentSlotHtml(t, i, n)).join('') + (form ? this.formSlotHtml(form, list.length, n) : '');
+      const len = list.length + quick.length + (form ? 1 : 0);
+      if (n === 2 && this.talentSel2 >= len) this.talentSel2 = 0;
+      if (n === 1 && (this.talentSel1 ?? 0) >= len) this.talentSel1 = 0;
+      const html = list.map((t, i) => this.talentSlotHtml(t, i, n)).join('')
+        + quick.map((q, i) => this.quickSlotHtml(q, list.length + i, n)).join('')
+        + (form ? this.formSlotHtml(form, list.length + quick.length, n) : '');
       if (el.dataset.html === html) continue;
       el.dataset.html = html;
       el.innerHTML = html;
-      el.classList.toggle('hidden', !list.length && !form);
+      el.classList.toggle('hidden', !len);
     }
   }
 
@@ -368,6 +387,14 @@ export class UiHud {
     const sel = this.talentSelOf(n) === i ? ' sel' : '';
     const icon = formFaceIcon(f.pid, 2.1 / 32, 'ticon formface', f.seq) || uiSprite('hghud32', f.active ? 'form_an' : f.block ? 'verdauung_gesperrt' : 'form_aus', TILE_ICON_EM / 32, 'ticon');
     return `<button class="tslot form ${state}${sel}" data-tslot="form" data-tplayer="${n}" title="${esc(title)}">${icon}<span class="key" data-kshort>${n === 2 ? ',' : '0'}</span></button>`;
+  }
+
+  /** Trank-Platz: Bild, Vorrat, Taste (nur bis 9). Leer bleibt er grau liegen, bis Nachschub da ist. */
+  quickSlotHtml(q, i, n) {
+    const key = i < 9 ? (n === 2 ? `Num ${i + 1}` : `${i + 1}`) : '';
+    const title = `${q.name}${key ? ` (Taste ${key})` : ''}: ${q.desc} – ${q.count ? `noch ${q.count}` : 'keiner mehr da'}`;
+    const sel = this.talentSelOf(n) === i ? ' sel' : '';
+    return `<button class="tslot quick ${q.count ? 'ready' : 'empty'}${sel}" data-tslot="${i}" data-tplayer="${n}" title="${esc(title)}">${itemIconBig(q.id)}<span class="tcount">${q.count}</span>${key ? `<span class="key">${i + 1}</span>` : ''}</button>`;
   }
 
   talentSlotHtml(t, i, n) {
@@ -391,7 +418,7 @@ export class UiHud {
 
   /** Am Gamepad: Auswahl in der Leiste verschieben (LB/RB); allein spielend für Spieler 1, sonst Spieler 2. */
   moveTalentSel(n, d) {
-    const len = this.talentSlots(n).length + (this.formSlot(n) ? 1 : 0);
+    const len = this.barLen(n) + (this.formSlot(n) ? 1 : 0);
     if (!len) return;
     const key = n === 2 ? 'talentSel2' : 'talentSel1';
     this[key] = ((this[key] ?? 0) + d + len) % len;
@@ -409,7 +436,9 @@ export class UiHud {
     if (idx === 'sel') idx = (n === 2 ? this.talentSel2 : this.talentSel1) ?? 0;
     const list = this.talentSlots(n);
     const who = n === 2 ? 'Spieler 2: ' : '';
-    if (idx === 'form' || (idx === list.length && this.formSlot(n))) return this.useFormSlot(n, who);
+    const quick = this.quickSlots(n);
+    if (idx === 'form' || (idx === list.length + quick.length && this.formSlot(n))) return this.useFormSlot(n, who);
+    if (idx >= list.length && quick[idx - list.length]) return this.useQuickSlot(n, quick[idx - list.length], who);
     const t = list[idx];
     if (!t) {
       if (n === 2 && !this.state.hasP2()) return null;
@@ -422,6 +451,20 @@ export class UiHud {
     this.toast(`${who}${r.text}`, r.ok ? 'good' : 'warn');
     this.updateTalentBar();
     return r;
+  }
+
+  /** Trank aus der Schnellleiste trinken (wie „Benutzen“ im Inventar, gleiche Sperren). */
+  useQuickSlot(n, q, who = n === 2 ? 'Spieler 2: ' : '') {
+    if (!q.count) {
+      this.toast(`${who}${q.name}: keiner mehr da.`, 'warn');
+      return null;
+    }
+    // useItem meldet auch Ablehnungen als Text („Du bist unverletzt.“): ob getrunken wurde, sagt der Vorrat
+    const r = this.as(() => { const vor = this.state.itemCount(q.id); const text = this.state.useItem(q.id); return { text, ok: this.state.itemCount(q.id) < vor }; }, n);
+    if (r.text) this.toast(`${who}${r.text}`, r.ok ? 'good' : 'warn');
+    const text = r.ok ? r.text : null;
+    this.updateTalentBar();
+    return text;
   }
 
   /** Seb: Taste R (Spieler 2: Ziffernblock + / Gamepad Select) wechselt zwischen den gespeicherten Ausrüstungs-Sets. */

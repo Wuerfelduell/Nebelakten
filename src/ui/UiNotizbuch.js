@@ -134,6 +134,8 @@ export class UiNotizbuch {
     el.querySelector('[data-act=autocombine]')?.addEventListener('click', () => this.autoCombine());
     const inv = (fn) => this.as(fn, this.tab === 'items' || this.tab === 'pfad' ? this.invPlayer : 1);
     el.querySelectorAll('[data-use]').forEach((b) => { b.onclick = () => { this.renderNotebook(esc(inv(() => this.state.useItem(b.dataset.use)) ?? '')); }; });
+    // Seb 16.12.: Trank in die Schnellleiste legen oder herausnehmen
+    el.querySelectorAll('[data-quick]').forEach((b) => { b.onclick = () => { const id = b.dataset.quick; const r = inv(() => this.state.toggleQuickItem(id)); const name = this.state.item(id)?.name ?? id; this.renderNotebook(esc(r.ok ? (r.on ? `${name} liegt jetzt in der Schnellleiste.` : `${name} ist aus der Schnellleiste genommen.`) : r.text)); this.updateTalentBar?.(); }; });
     el.querySelectorAll('[data-equip]').forEach((b) => { b.onclick = () => { if (inv(() => this.state.equip(b.dataset.equip))) this.sfx(worldSound('equip')); this.renderNotebook(''); }; });
     el.querySelectorAll('[data-unequip]').forEach((b) => { b.onclick = () => { inv(() => this.state.unequipWeapon()); this.renderNotebook('Du kämpfst jetzt mit bloßen Fäusten. Die Korruption ruht.'); }; });
     el.querySelectorAll('[data-aside]').forEach((b) => { b.onclick = () => this.renderNotebook(esc(inv(() => this.state.setAsideArtifact(b.dataset.aside)).text)); });
