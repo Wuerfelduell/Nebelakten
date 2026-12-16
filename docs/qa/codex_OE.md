@@ -214,3 +214,118 @@ Separat vom Spielstand unmittelbar vor dem Duell im Browser dreimal ausgesetzt �
 ### 9 · Figuren, Gegner, Kulissen und Szenen
 
 Keine bestätigte Platzhalter- oder Fremdgrafik. Geprüft wurden Laufbilder und Porträts von neun Bürgen und 33 Einwohnern, 51 Begegnungs-IDs mit 52 Kampfbildern einschließlich Phasen, 27 Kulissen, 26 Starling-Szenenebenen, 14 Reise- und Lesebilder, fünf Karten und 15 Kachelsätze. Dateidekodierung, Transparenz, Bildvergleiche und Browserstichproben. Ergänzend in `fd61d08a` mit `beastGruppieren` 70 Varianten einschließlich K3 und erstem Aufstieg auf 42 Gruppen verteilt, alle 70 IDs erhalten. `D/zweiterAufstieg.js:185–216`, `D/varrowmouth.js:181–187`, `D/vmTage.js:21–32`, `D/bossSzenen.js:32–33,96–97`.
+
+## OE – Nachprüfung K6 + K7 · ergänzende Spielproben
+
+Eigenständiger Prüflauf am 16./17.12.2026 auf `fd61d08ae` und nach Abgleich mit `972be22a4` (unveränderte Spiel- und Prüfdateien). Bis `31b0dba5c` kamen in den abgeglichenen Quellbereichen drei Grafikregistrierungen hinzu, ohne Änderungen an der geprüften Kapitellogik. Diese Zählung gilt für den unabhängigen Lauf. Neue Befunde tragen IDs ab 101. Für Teil A diente nur OB als Liste der nachzustellenden Fälle. Alle Pfade in der Tabelle sind relativ zu `src/`. Die Zustandsproben verwenden das fertig aufgebaute Spiel aus `tests/helpers.js` und echte Methoden von `GameState`. „Laden“ bedeutet, sofern nicht anders angegeben, `serialize → JSON → load`.
+
+### 0 · Teil A
+
+**24 geprüft · 19 BEHOBEN · 4 TEILWEISE · 0 OFFEN · 0 VERSCHLIMMERT · 1 BEWUSST SO.**
+
+| OB | Status | Nachweis auf main |
+|---|---|---|
+| B1 | BEHOBEN | `core/GameState.js:1311–1312`. Nach „Zur Zollkontrolle“ vor „Für jetzt genug“ im Bügelraum speichern. In 8/8 Proben (vier Enden × solo/Koop) nach Laden `vm_zollhafen`, Position zurückgesetzt, Küstenbahn erledigt. |
+| B2 | BEHOBEN | `core/GameState.js:1315–1318`. OB-Befehl mit `2026-12-05-4734a8c.json`, `k6_bot_solo` ergibt 1 → 1 → 1 sichtbare Stationen. Ohne Marke wird Verwahrung aus dem Ende rekonstruiert, ohne beides greift Wahl. Alle 14 mitgelieferten Stände mit K6-Abschluss geladen. |
+| S1 | TEILWEISE | `data/zweiterAufstieg.js:58–59,147,275,334,342`, `core/Guide.js:415–422`. Bei abgeschlossener Nebenakte ohne Seilbahn sagt Silas „Frag die anderen“. Vor und nach der Absage zeigt `aktuellesZiel` am Gleisfuß auf `cwn_aufzugswaerter`. Der Bürgschein verlangt fünf aus Calderwick, Ventil und Zusammenfassung weiter „Gefallene“. **A empfohlen** Nicht erfüllbare Quellen überspringen und „aus Calderwick“ durchziehen. **B** Silas nach der Absage einen konkreten Ersatz nennen lassen. |
+| S2 | BEHOBEN | `data/starlingBogen.js:157–159`, `data/heimkehr.js:96`, `data/zweiterAufstieg.js:233,288`. Auch nach „Er trägt dich in den Zug“ passt „von dem dich der Zug nach oben brachte“. Kein vorausgesetzter Schaffnerkampf im zweiten Intro. Die Verbrennung erlebt man auch bei Niederlage. |
+| S3 | BEHOBEN | `data/packs/k6_akte/quests.json:124,223,296,369`. Nach 21–23, 31–34, 41–43 und 51–52 liefert `questTarget` jeweils Nell, Zeugenwahl, Osric und Nell vor dem gesperrten Schritt. |
+| S4 | BEHOBEN | `data/varrowmouthFinale.js:128,214,607–608`. Nach Vorlesen 4 scheiden bei Nell Frage und beide Antworten aus. Im Osric-Knoten bleibt beim Filter `meets` nur „Noch keine Antwort verlangen.“ Das Ja bleibt erhalten. |
+| S5 | BEHOBEN | `data/varrowmouthFinale.js:598–605`. Spielstand nach Bilanz V, Ebbe. Pult, erster Widerstand und stille Zeile vor dem Lesen 3/3 sichtbar, danach 0/3. Nach Laden auf Seite 1–3 bleibt das Pult erreichbar, nach Seite 4 führt das Ziel zu Tam. |
+| S6 | TEILWEISE | `data/varrowmouthFinale.js:640–655`, `data/nebenaufgaben.js:693–696`. Nach Räumung Mutter [9,10] und Nell [15,24] oben, bei Flut Möwen, nach „Würdig“ Nell nur an der Leuchtbank. Nim bleibt unten [31,16] als `nba_botschaften_geber` oder nach Abschluss als `vme_schlicklaeuferin`. **A empfohlen** Auch Nim samt Abgabe umziehen lassen. **B** Ihren Verbleib als Botengang erklären. |
+| S7 | BEHOBEN | `data/varrowmouthFinale.js:224–228,477`, `data/zeitungEcho.js:215`. Tag 3 „Alle Uhren zeigen dieselbe Stunde“, Osric „am Duellabend“, Blatt „Eine Nacht lang“. |
+| S8 | BEHOBEN | `data/varrowmouthFinale.js:69–70,226,275`. Wracks benennen, dann Tag 2 beenden. Nur „die namenlosen Trümmer am Rand“ rücken näher. |
+| S9 | TEILWEISE | `core/GameState.js:1068`, `core/Abspann.js:14–17,60–74`, `data/abspann.js:31,115`. Soloende → P2 dazu → laden → P2 weg ergibt 7/7/7 Tafeln, jeweils „allein“. Umgekehrt 9/9/9 und „zu zweit“. Steigt P2 erst **vor** dem Duell ein, steht dort dennoch „Ihr seid zu zweit losgegangen“. **A empfohlen** Nur die gemeinsame Ankunft nennen. **B** Den gemeinsamen Start separat speichern. |
+| S10 | TEILWEISE | `data/varrowmouth.js:90–96`, `core/GameState.js:881–892,922–942`. Zwei Kaufversuche je Artikel ergeben 0 Stück, Tee als Kontrolle 2. Simulierter Altbesitz mit je zwei Exemplaren aller fünf Artikel bleibt nach Laden erhalten, zusammen 4,0 Gewicht. Jeweils `canStore=false`, `canDrop=false`, `sellPrice=null`. Beim Laden Gewicht auf null setzen oder Rückgabe anbieten. |
+| L1 | BEHOBEN | `data/starlingBogen.js:228`, `data/zweiterAufstieg.js:312`. Zur unmittelbaren Rückfahrt passt „bald“ → „frisch eingetragen“, unabhängig von der Uhrzeit. |
+| L2 | BEHOBEN | `core/CombatRunde.js:164`, `data/zweiterAufstieg.js:299–304`, `data/zeitungEcho.js:181`. Simulierter Sieg mit P2 am Boden ergibt nur P1-Marke und Tür. Nach gemeinsamem Sieg Zug, erst beim Einsteigen das für die Meldung nötige `k6_oben`. |
+| L3 | BEHOBEN | `ui/UiRitual.js:49`, `data/aufstiegHinweise.js:72,78`, `data/pfadviertel.js:108–109,130–134`. „sicher nur hier“ passt zu 1 % bei `o3_laterne_g1`. Die Bezugsquellen nennen den Krämer, beide Laternenformeln im geladenen Angebot zu je 30.000. |
+| L4 | BEHOBEN | `data/varrowmouthFinale.js:66–67,240,252`. Retten zuerst ergibt „Danach sind die Häuser leer“ → „Der Tag ist halb vorbei.“ |
+| L5 | BEWUSST SO | `core/CombatRunde.js:14–18,46–48`, `data/varrowmouthFinale.js:367–373`. Die Reaktionen in Runde 2/3 setzen die Romanze und Verzicht auf Gegenwehr voraus. Rückmeldung laut Vorgabe beibehalten. |
+| L6 | BEHOBEN | `data/zeitungEcho.js:221`, `data/varrowmouthFinale.js:491–495,557`. Laut Blatt bringt jede Ebbe den Namen wieder. Bei Nell nimmt die Flut ihn mit. |
+| L7 | BEHOBEN | `data/varrowmouthFinale.js:541–544`, `core/GameState.js:557–566`. Mit Lese-Ja liefert `nodeText` zuerst „Ich hab jeden Namen mitgelesen“, mit `frueher:true` „Nell sitzt noch auf der Stufe“. |
+| L8 | BEHOBEN | `core/Pathways.js:904–908`, `core/SeqHoch.js:223`, `core/I18n.js:313–321`. Voller Rangabsatz ergibt „Sequence 2: Soot Horizon. This stage is called angel.“ Bei 10/10 Pfaden englische Wächterzeilen aus `hochGuardian()`, u. a. „the Border Warden of the Thread“. |
+| L9 | BEHOBEN | `core/SeqHoch.js:65,109`, `core/I18n.js:189–191`. Laufzeittexte über `lookup` ergeben „Next: Defeat eight occult groups of three …“ und „○ 600 seconds of Spirit Sight in monster areas (10/600 s, currently paused)“. |
+| L10 | BEHOBEN | `data/varrowmouthFinale.js:418–430`, `ui/Ui.js:710–727`. Im fertigen Inhalt bei allen drei Enden `text !== chapter.text`. Alle Kapitelkarten beginnen am Morgen danach. |
+| L11 | BEHOBEN | `core/Guide.js:404–405,615–617`, `world/WorldSceneAufbau.js:495–499`. Bei Sequenz 3 nach jeder Siegmarke springt das Ziel weiter über Laterne → Faden → Maske → Echo → Kessel → Nachhall. Der Pfeil akzeptiert die Kampf-ID des lebenden Streuners. |
+| L12 | BEHOBEN | `data/varrowmouthFinale.js:699`, `ui/UiHud.js:82–85`. Nach Tag 3 liefert `aktuellesZiel` im Registerkeller „Ismay am alten Leuchtfeuer“ als Namen vor dem Ort. |
+
+### 1 · Note
+
+**8/10.** Die geprüften Wege führen bis zu allen drei Schlüssen, doch die begehbare Stadt widerspricht nach dem Duell stellenweise dem Epilog.
+
+### 2 · Neue Befunde aus den Spielproben
+
+**0 BLOCKER · 1 STARK · 2 KLEIN**
+
+**STARK · NS101 · Auch ohne Räumungsbefehl verspricht der Epilog eine leere Stadt**
+
+`src/data/varrowmouthFinale.js:294,322–324,340–343,449,640–655`, `src/data/varrowmouth.js:77–79,281–283`. Anders als bei OB S6 **keine** Räumung wählen. Tag 1 gefährdete Einwohner retten und Nell schützen, Tag 2 Tam und die Wracks, Tag 3 Schutzzeichen und Behältnis. Ohne vorherige Boote ergibt das `k6_duell_gut`. „Hinter dir ist Varrowmouth leer und trocken.“ Nach dem Sieg „Die Schlickgassen sind fort, aber ihre Leute nicht.“ Nach Laden bei Ebbe stehen dort Mutter [24,7] und Nell [24,5]. Bei Flut sitzen wieder Leute auf den Dächern. Bei der Verlegung in die Oberstraße zählt nur `k6_v_raeumen`. In 24 von 127 guten Abschlusszuständen ohne vorbereitete Boote fehlt diese Marke, mit Booten in 198 von 649. Das sind Zustände, keine Spielwahrscheinlichkeiten.
+
+**A empfohlen** Bei gutem Ausgang auch nach Einzelrettung die Überlebenden und ihre offenen Aufträge in die Oberstraße verlegen und den Text an der Leiter anpassen. **B** Eine teilweise Rückkehr auf begehbare Reste der Gassen im Epilog erklären.
+
+**KLEIN · NL101 · Vera zählt jeden weiteren Sturz als zweiten**
+
+`src/data/zweiterAufstieg.js:163–164,223`, `src/core/CombatRunde.js:207–217`. Auf Normal zweimal gegen Starling in der zweiten Himmelsstadt verlieren, zwischendurch wieder hinauffahren. In der Zustandsprobe zweimal `new Combat(s,'hs2_starling')`, jeweils `outcome='lost'` und `finish()`, dazwischen laden. Beide Male Rückkehr nach `cw_gleisfuss` und „Vera trägt dich ein zweites Mal ins Fallbuch ein.“ Spätestens beim zweiten verlorenen Versuch ist es der dritte Eintrag. **A empfohlen** „Vera trägt dich erneut ins Fallbuch ein.“ **B** Die Stürze mitzählen und Vera darauf reagieren lassen.
+
+**KLEIN · NL102 · Ismay kündigt das Duell für morgen an, die Uhren stehen schon heute still**
+
+`src/data/varrowmouthFinale.js:110–115,228,235,254–255,275,477,668–669`. Tag 3 beginnt mit „Morgen steht am alten Leuchtfeuer das Wasser still.“ Beim letzten Treffen fragt Ismay „Wenn ich morgen die Hand hebe“. Sie bleibt, bis die Uhren stehen bleiben. Nach „Schlafen“ endet derselbe dritte Tag mit „das alte Leuchtfeuer. Jetzt.“ Osric datiert den Stillstand auf den Duellabend. **A empfohlen** Im Tagesauftakt und im Gespräch „heute Abend“ bzw. „wenn ich dort die Hand hebe“, als Abschluss „Zum Abend“ statt „Schlafen“. **B** Den folgenden Abend als Duelltermin wählen und den Tageswechsel aussprechen.
+
+### 3 · Werkzeugläufe
+
+| Befehl | Ergebnis |
+|---|---|
+| `npm ci && npm test` | 27 Pakete installiert. Testsuite läuft, Ergebnis folgt. |
+| `node tools/sackgassen.mjs` | 163/174 Orte, 305/326 Aufträge, 0 hängende Schritte. Die sechs statisch verfehlten Enden sind die vier alten sowie „Ismay siegt“ und „Würdig“. |
+| `node tools/verweise.mjs` | 0 kaputte Verweise, 26 Datenvorräte übersprungen. |
+| `node tools/vm/durchspiel.mjs` | 4/4 bis König bzw. Ismay, solo/Koop 405/408 Knoten und 11/12 Epiloge. Das Werkzeug setzt die Niederlage direkt. Die tatsächliche Niederlage wurde separat erspielt. |
+| `npm run durchspiel:node -- --seeds 1,2 --pfad eisen,kessel --bis kapitel7_done` | 4/4 bis König (Exit 0). Eisen 149/149, Kessel 153/149 Runden. Kessel 1 stieg nach Niederlage bei Starling automatisch auf Sequenz 1. Das belegt den Weg nach dem Aufstieg, nicht die selbstständige Beschaffung der Zutaten. |
+| `npm run build` | Erfolgreich, 1.131 Module und 1.981 Bilder in acht Paketen. Warnungen zu CSS-Bildpfaden und großen Chunks. |
+| `node tools/durchspiel/browser.mjs --seed 2 --pfad laterne --bis kapitel7_done --en` | Zeitlimit 90 s am Titel, mit `--ohne-karten` vor dem Training (`modal=null`). |
+| `node tools/durchspiel/browser.mjs --seed 3 --pfad schluessel --koop --bis kapitel7_done` | Zeitlimit vor dem Training (`modal=null`), mit `--ohne-karten` am Titel. |
+| `npm run speichertest -- --bis kapitel7_done` | Lauf gestartet, Ergebnis folgt. |
+
+Windows, Node 24.24.0, npm 10.9.4. Nach fehlendem `node-gyp` im lokalen npm mit vollständigem npm neu installiert. Die drei direkten Aufrufe von Sackgassen, Verweisen und VM blieben wegen der Pfadvergleiche stumm (`tools/sackgassen.mjs:130–133`, `tools/verweise.mjs:90`, `tools/vm/durchspiel.mjs:242`). Ergebnisse über dieselben Funktionen mit `analyse(loadContent(), {codeFlags: codeFlags('src')})`, `pruefeVerweise(loadContent())` und dem VM-Einstieg mit Schrägstrichen. Chromium nutzte die lokale Vite-Vorschau als URL. Beide vollständigen Browserläufe blieben vor K6 stehen (`tools/durchspiel/browser.mjs:80–88,152–156`). Kein Nachweis eines K6-/K7-Absturzes oder einer durch Ehrfurcht übersprungenen Kampfszene. Die gezielten Browserproben liefen ohne Seitenfehler und ohne lokale HTTP-Fehler.
+
+### 4 · Geprüft, kein Fehler
+
+#### 1 · Briarholt → Calderwick
+
+In allen vier geladenen Varianten nach dem Sammler führte das Ventil von `k5s_zug2` zu `auf_cw_zug2`. Der zweite Zug unterscheidet Selbstbestimmung, Winter, Abschrift und laufende Klinik. Frost nennt die Linie ans Meer erst nach dem Thron (`src/data/briarholtStory.js:155–160`, `src/data/zweiterAufstieg.js:282–288,304,334–345`, `src/data/lagerfeuer.js:364–369`).
+
+#### 2 · Zweiter Aufstieg
+
+Auch ohne Silas waren bei den K4-Nachweisen des Altstands sieben kostenlose Unterschriften möglich. Bei Sequenz 4 sowie nach allen fünf Heiligen und 18 Nachhall-Marken auf Sequenz 3 verwies der Wegweiser auf „Notizbuch → Pfad“. Dazwischen zeigte er auf `hk_kg_revier`, ab Sequenz 2 auf Starling. Sein Sieg öffnet den Thron, dessen Effekt beendet K6 und startet die Küstenbahn (`src/core/Guide.js:615–627`, `src/data/zweiterAufstieg.js:264–268,344–354`).
+
+#### 3 · Küstenbahn und Altstände
+
+Die Rückfahrt und die Überfahrt haben eigene Bedingungen. Die Überfahrt greift das K5-Ende auf (`src/data/zwischenszenen.js:170–190`). Im Browser den Verwahrungsstand im Bügelraum geladen, Abfahrtsdialog mit `openDialogue` geöffnet, beide Antworten angeklickt und bei Tam über sieben Sekunden gewartet. Der Hauptstand enthielt noch `bh_buegelraum`, aber schon `k6_arrived` und Akt I aktiv. Neu laden → Fortsetzen → Zollhafen. Fehlt neben der Endmarke auch `kapitel5_done`, bleibt der Einstieg gesperrt. Die Reparatur von B2 gilt für abgeschlossenes K5.
+
+#### 4 · Tam, Akte, Gezeiten, Vorlesen und Tage
+
+Tam öffnet das Drehkreuz, Akt I plus Ebbe das Wrackfeld. Die Zeugenwahl liegt vor Bilanz III, Osrics Schlussklang vor Fall 44, Nells Gespräch vor Fall 53. Flut führt aus Wrackfeld und Schlickgassen ins Stegviertel, aus dem Keller zur Oberstraße. Im Kampf pausiert die Welt. Erzwungener Wechsel von 359,9 auf 360,1 Sekunden plus `endRound()` ergab bei Wrackmutter und beiden Harrow-Phasen jeweils `fled` ohne Siegmarke. Bei 720,1 Sekunden ließ sich der Kampf wieder starten (`src/data/varrowmouth.js:23–28,122–130,280`, `src/world/WorldSceneAktion.js:208–217`, `src/core/CombatRunde.js:49–51`).
+
+Nach Bilanz V → Pult → Tam → Leuchtbank. Für `k6_tage` alle erlaubten Folgeknoten mit `pick` und `meets` durchlaufen, gesetzte und gelöschte Marken übernommen und nach jeder Handlung wieder am Einstieg begonnen. Mit und ohne `k6_raeumung_bereit` jeweils 7.833 unterscheidbare Zustände, 2.514 Abschlüsse mit genau sechs Handlungen, davon 960 mit Romanze, keine Sackgasse. Die Zählung betrifft die drei Tage, nicht jede Reihenfolge sämtlicher Fälle (`src/data/varrowmouthFinale.js:245–287`).
+
+#### 5 · Enden, Epiloge und Abspann
+
+**Der Letzte von uns** durch Sieg. **Ismay siegt** mit Laterne 2 und verfehlter Abwehr in Runde 3. **Würdig** mit Laterne 1 und Seed 1. Erst Räumen, Nell und Tam, jeweils als zweite Handlung Ismay treffen und die zweite Antwort geben. Drei Runden aussetzen, nichts abwehren. Solo blieben 95 LP, im Koop 176/148 LP. Ohne Romanze oder mit Ausweichen nur durch P2 kein Sonderende. Nach Laden in allen drei regulären Enden `k7_schlusszeile=done`. In gesonderten Schlussproben mit Starlings Rest blieben bei Sieg und „Würdig“ beide Reste, nach Niederlage keiner (`src/data/varrowmouthFinale.js:367–376,418–430,665`, `src/core/CombatRunde.js:46–48,163–172`).
+
+Die vier alten Enden Schließen, Verbrennen, Übergeben und Teilen sind keine Wahl am neuen Pult. Über `setEnding → serialize → load` behielten sie ihre IDs, 10/10/10/12 Epiloge und 7/7/7/9 Tafeln, Teilen im Koop. Gezielte Chromium-Probe mit vorbereitetem Duellstand und direkt ausgelöstem Siegeffekt. Schlussbild → zwölf Epiloge → Kapitelkarte → Rückblick → sieben Tafeln → Credits → Hauptmenü → „Weiterspielen nach dem Ende“. Leuchtbank wieder steuerbar, Königsende und `abspann_gesehen` erhalten (`src/ui/Ui.js:710–734`, `src/ui/AbspannUi.js:28–31,55–81`).
+
+#### 6 · Personen und Zeit
+
+Vera trennt Starlings Tod nach Ankunft vom älteren Eintrag ohne Aufschlag. Sein erster Fall liegt 41 Jahre zurück, die Spur zur Küste 40. Harrows Enthüllung nennt Erzengel und Sequenz 1 (`src/data/starlingBogen.js:227–228`, `src/data/zweiterAufstieg.js:312`, `src/data/varrowmouthFinale.js:202,356–357`).
+
+#### 7 · Deutsch und Englisch
+
+1.544 unterschiedliche Zeichenketten aus den geladenen K6-/K7-Dialogen, Orten, Figuren, Aufträgen, Kämpfen, Epilogen und Enden gegen `lookup` mit allen EN-JSONs geprüft. Keine unaufgelöste Zeichenkette in dieser Auswahl, kein „Beyonder“ oder „Pathway“. Die geprüften Höflichkeitsformen bezogen sich auf Dritte. Laufzeitproben siehe L8/L9. Die Stichprobe deckt nicht alle möglichen Kombinationen dynamischer Texte im Browser ab.
+
+#### 8 · Speichern und lokaler Koop
+
+An den Kapitelgrenzen, nach den Leseseiten sowie auf der Leuchtbank vor und nach dem Duell geladen. Die Leserwahl wechselt korrekt zwischen P1 und P2, auch Ismays erster Blick folgt ihr (`src/data/varrowmouthFinale.js:148–165,198,208`). Die Sequenzangabe im gemeinsamen Wegweiser folgt P1. Mit 3/4 zeigte er auf den Schaffner, die Abfahrtsprüfung brauchte beide persönlichen Siege (`src/core/GameState.js:512–517`, `src/core/CombatRunde.js:164`). Browsergrenzen siehe Abschnitt 3.
+
+#### 9 · Grafik
+
+57 von 59 geprüften Schlüsseln hatten eine gleichnamige PNG unter `public/sprites`. Die übrigen Motive fand ich unter `characters/cwn_aufzugswaerter_walk.png` und `battle/starling_s1.png`. Silas, Tam, Schaffner, Starlings Gestalt, Wrackmutter und Ismay visuell kontrolliert. Alle 271 PNG-Verweise aus den vier Varrowmouth-Manifesten und den Manifesten für Einwohner, Kampf und Kulissen waren vorhanden (je Manifest einzeln gezählt). Ebenso die elf Tageskulissen aus `src/data/vmTage.js:22–28`. Bei den gesichteten Motiven kein eindeutiger Platzhalter und kein fremdes Leihbild. Die zwölf `k6_szene_*`-Textstationen aus `src/data/packs/k6_akte/dialogues.json:2920–3110` haben im geladenen Dialog kein eigenes `scene`-Feld. Das allein belegt keinen Bildfehler. Keine vollständige Sichtprüfung aller Karten im Spiel.
