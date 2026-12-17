@@ -4009,6 +4009,23 @@ export function codexRasterDef(raster) {
   });
   return { columns: r.columns, rows: r.rows, animations };
 }
+/**
+ * Fund 17.12. (Boss-Video, Seb: „Was passiert hier xD“): Codex HF zeichnete die Phasenblätter von Unterschicht, Mutterwurzel und
+ * Nullfundament auf ein 96er-Raster mit 8 Spalten, die Basisblätter haben 128x96 mit 6 Spalten. Mit dem geliehenen Raster schnitt
+ * der Kampf jede Zelle quer durch zwei Figuren (Teile der Nachbarbilder standen mit im Bild). Eigenes Raster, Reihen wie im Basisblatt,
+ * nur mit so vielen Bildern, wie Codex gezeichnet hat.
+ */
+export const HF_RASTER_96 = ['enemy_unterschicht__k3o_unterschicht_phase2', 'enemy_unterschicht__k3o_unterschicht_phase3',
+  'enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase2', 'enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase3',
+  'enemy_vg_cw_boss_nullfundament__vg_cw_boss_nullfundament_phase2', 'enemy_vg_cw_boss_nullfundament__vg_cw_boss_nullfundament_phase3'];
+const HF_REIHEN = [['idle', 6, -1, 6], ['attack', 8], ['hurt', 4], ['defeated', 6], ['phase1', 8], ['phase2', 8], ['phase3', 8]];
+for (const key of HF_RASTER_96) {
+  const datei = `battle/${key}.png`;
+  BATTLE_SHEETS[key] = [datei, 96, 96];
+  const animations = Object.fromEntries(HF_REIHEN.map(([name, n, repeat = 0, frameRate = 8], r) => [name, { frames: Array.from({ length: n }, (_, i) => r * 8 + i), frameRate, repeat }]));
+  CODEX_ANIM[key] = { id: key, file: datei, frameWidth: 96, frameHeight: 96, columns: 8, rows: 7, baseline: 94, facing: 'left', animations };
+  delete GEGNER_VARIANTEN[key]; // eigenes Raster statt Umfärbung des Basisblatts
+}
 /** Kampfblatt → Effekt-Ebene { key, versatz: [x, y] } (Codex `kampfEffekte`): große Zellen, die über die Figurenzelle hinausragen. */
 export const GEGNER_KAMPF_FX = {};
 /** Welche Effekt-Reihe gehört zu einer Kampfanimation der Figur? (Aliasse des Körperblatts zählen.) */
@@ -4016,7 +4033,8 @@ export function gegnerFxReihe(sheet, name) {
   const fx = GEGNER_KAMPF_FX[sheet];
   const anims = fx && CODEX_ANIM[fx.key]?.animations;
   if (!anims) return null;
-  return [name, ANIM_ALIASES[sheet]?.[name]].find((n) => n && anims[n]) ?? null;
+  // Ältere Körperblätter heißen attack/cast, die Effekt-Ebene attack1/attack2 (z. B. Starling s3, Astra OU)
+  return [name, ANIM_ALIASES[sheet]?.[name], { attack: 'attack1', cast: 'attack2' }[name]].find((n) => n && anims[n]) ?? null;
 }
 /** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
 export const CODEX_BEGEGNUNGEN = {};

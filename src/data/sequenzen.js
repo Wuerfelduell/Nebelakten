@@ -77,7 +77,7 @@ const hochSeqs = (pid, seqs) => Object.fromEntries(Object.entries(seqs).map(([n,
 export const SCHWELLE = {
   4: { waechter: 'hg_schwellenwaechter', sheet: 'hg_schwellenwaechter', hp: 2500, armor: 3, dmg: [16, 20, 14], titel: 'Schwellenwächter', chapter: 3,
     schlag: 'Signalschlag', welle: 'Kalkstaub-Welle', welle_dmg: 12, nerves: 8, phase_text: '„Du hast die Prüfung bewegt. Nun trägt sie zurück.“',
-    bild: 'Kalk und alte Bahnsignale bilden einen Körper ohne Gesicht. Vor der Brust hängt dein Pfadsiegel.' },
+    bild: 'Kalk und alte Bahnsignale bilden einen Körper ohne Gesicht.' },
   2: { waechter: 'hg_grenzwaechter', sheet: 'hg_grenzwaechter', hp: 1850, // 1400 → 1850: Halbgott-Schaden +110 % statt +60 % (Seb 2026-11-12)
      armor: 4, dmg: [26, 32, 23], titel: 'Grenzwächter', chapter: 4,
     schlag: 'Grenzschlag', welle: 'Grenznebel', welle_dmg: 20, nerves: 12, phase_text: '„Die Grenze antwortet jetzt mit deiner eigenen Haltung.“',

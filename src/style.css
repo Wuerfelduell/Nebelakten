@@ -2212,13 +2212,14 @@ html.fx-aus .zw-bild { animation: none !important; transform: scale(1.04); }
 .bs-vorhang .bs-fig, .bs-vorhang .bs-bg { transition: transform 0.52s ease-in-out, opacity var(--bs-blend, 140ms) linear; }
 .bs-vorhang.landet .zw-balken { opacity: 0; }
 .bs-vorhang.weg { opacity: 0; }
-.bs-fig.an { opacity: 1; }
-.bs-fx { opacity: 0; transition: opacity 0.4s ease-in; }
+.bs-fig.an { opacity: 1; z-index: 2; }
+.bs-fig.war { opacity: 1; z-index: 1; transition: none; } /* altes Bild bleibt deckend unter dem neuen (17.12.) */
+.bs-fx { opacity: 0; transition: opacity 0.4s ease-in; z-index: 3; }
 .bs-fx.an { animation: bs-fx-ein 0.3s ease-out both, bs-flackern 0.5s steps(2) 0.3s infinite alternate; opacity: 1; }
 .bs-fxs { transition: opacity 0.12s linear; }
 .bs-fxs.an { animation: none; }
 @keyframes bs-fx-ein { from { opacity: 0; } to { opacity: 1; } }
-.bs-blitz { position: absolute; inset: 0; background: #f4ecff; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.bs-blitz { position: absolute; inset: 0; background: #f4ecff; opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: 4; }
 .bs-blitz.an { animation: bs-blitz 0.45s ease-out both; }
 .bs-nah { opacity: 0; z-index: 1; }
 .bs-nah.an { opacity: 1; animation: bs-nah 1.4s linear both; }

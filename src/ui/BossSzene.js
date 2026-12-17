@@ -69,7 +69,17 @@ function starten(ui, bs, el, a) {
   const figs = [...el.querySelectorAll('.bs-fig')];
   const fxs = [...el.querySelectorAll('.bs-fx')];
   const nach = (ms, fn) => bs.timer.push(setTimeout(() => { if (!bs.fertig) fn(); }, ms));
-  const zeige = (n) => figs.forEach((f, i) => f.classList.toggle('an', i === n));
+  // Fund 17.12. (Boss-Video): Beim Überblenden waren beide Bilder halb durchsichtig, die Figur wirkte wie hinter dem Hintergrund.
+  // Jetzt bleibt das alte Bild voll deckend darunter stehen, bis das neue ganz da ist, und geht erst danach weg.
+  const zeige = (n) => figs.forEach((f, i) => {
+    const an = i === n;
+    if (!an && f.classList.contains('an')) {
+      f.classList.add('war');
+      nach(a.ueberblenden + 40, () => f.classList.remove('war'));
+    }
+    if (an) f.classList.remove('war');
+    f.classList.toggle('an', an);
+  });
   requestAnimationFrame(() => el.querySelector('.bs-kamera')?.classList.add('faehrt'));
   a.frames.forEach((f, n) => nach(f.t, () => zeige(n)));
   for (const s of a.schleife) nach(s.t, () => zeige(s.n));

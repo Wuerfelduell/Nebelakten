@@ -19,7 +19,7 @@
  */
 export const BOSS_SZENEN = {
   'k1_starling/auftritt': { zwischen: 'dicht', fxStufen: 4, bg: 'bg_sternwarte', art: 'auftritt' },
-  'k1_starling/verwandlung': { zwischen: 'dicht', fxStufen: true, bg: 'bg_sternwarte', art: 'verwandlung', schleife: true }, // Nahaufnahme zu grob (06.12.), weggelassen
+  'k1_starling/verwandlung': { zwischen: 'dicht', fxStufen: true, bg: 'bg_sternwarte', art: 'verwandlung' }, // Nahaufnahme zu grob (06.12.), weggelassen; 05/06-Hin-und-her raus (Seb 06.12./17.12.: „wacky“, echte Zwischenbilder kommen mit Astra OU)
   'k2_brandt/auftritt': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'verwandlung' },
   'k2_brandt/niederlage': { zwischen: true, faktor: 3, bg: 'bg_leuchtturm_oben', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   // Astra LY (13.12., Seb-OK): Brandt komplett neu, ersetzt k2_brandt
