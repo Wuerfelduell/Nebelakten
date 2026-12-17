@@ -4033,7 +4033,8 @@ export function gegnerFxReihe(sheet, name) {
   const fx = GEGNER_KAMPF_FX[sheet];
   const anims = fx && CODEX_ANIM[fx.key]?.animations;
   if (!anims) return null;
-  return [name, ANIM_ALIASES[sheet]?.[name]].find((n) => n && anims[n]) ?? null;
+  // Ältere Körperblätter heißen attack/cast, die Effekt-Ebene attack1/attack2 (z. B. Starling s3, Astra OU)
+  return [name, ANIM_ALIASES[sheet]?.[name], { attack: 'attack1', cast: 'attack2' }[name]].find((n) => n && anims[n]) ?? null;
 }
 /** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
 export const CODEX_BEGEGNUNGEN = {};
