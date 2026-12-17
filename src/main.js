@@ -1,5 +1,6 @@
 // Freie Tastenbelegung: muss als erster Tastatur-Lauscher auf window hängen (vor Phaser und der Oberfläche)
 import { installKeymap, installTextFieldGuard, watchKeyHints } from './core/Keymap.js';
+import { kernszeneBauen, thronShots } from './data/kernszenen.js';
 import Phaser from 'phaser';
 import './style.css';
 import { bildFaktor, fitHoehe, istTextfeld } from './core/Bildgroesse.js';
@@ -786,4 +787,4 @@ Cloud.onAuthChange((u) => {
 });
 
 // Für Tests und Debugging in der Browser-Konsole.
-if (testzugang()) window.__nebel = { get game() { return game; }, state, ui, content, audio, music, scene: () => game?.scene.getScene('world'), nachladen: nachladeInfo, pakete: paketeInfo };
+if (testzugang()) window.__nebel = { get game() { return game; }, state, ui, content, audio, music, scene: () => game?.scene.getScene('world'), nachladen: nachladeInfo, pakete: paketeInfo, kernszene: (id) => (id.startsWith('k3_thron') ? { id, kern: true, shots: thronShots(id === 'k3_thron_s', state.hasP2?.()) } : kernszeneBauen(id)) };
