@@ -1,0 +1,65 @@
+Prüfung OS gegen origin/main
+
+public/sprites/ui/scenes/kernszenen/os_f1_laterne_1.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/os_f1_laterne_2.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/os_f1_laterne_3.png  [neu]  480x270, 43 Farben
+public/sprites/ui/scenes/kernszenen/os_f1_laterne_4.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/os_f1_laterne_5.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/os_f1_laterne_6.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/os_f2_kindergrab_1.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/os_f2_kindergrab_2.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/os_f2_kindergrab_3.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/os_f2_kindergrab_4.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f2_kindergrab_5.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f2_kindergrab_6.png  [neu]  480x270, 45 Farben
+public/sprites/ui/scenes/kernszenen/os_f3_spind_1.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f3_spind_2.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f3_spind_3.png  [neu]  480x270, 38 Farben
+public/sprites/ui/scenes/kernszenen/os_f3_spind_4.png  [neu]  480x270, 38 Farben
+public/sprites/ui/scenes/kernszenen/os_f3_spind_5.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/os_f3_spind_6.png  [neu]  480x270, 38 Farben
+public/sprites/ui/scenes/kernszenen/os_f4_turmuhr_1.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f4_turmuhr_2.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f4_turmuhr_3.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f4_turmuhr_4.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f4_turmuhr_5.png  [neu]  480x270, 36 Farben
+public/sprites/ui/scenes/kernszenen/os_f4_turmuhr_6.png  [neu]  480x270, 38 Farben
+public/sprites/ui/scenes/kernszenen/os_f5_glocke_1.png  [neu]  480x270, 40 Farben
+public/sprites/ui/scenes/kernszenen/os_f5_glocke_2.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f5_glocke_3.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f5_glocke_4.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f5_glocke_5.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f5_glocke_6.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/os_f6_fotoplatte_1.png  [neu]  480x270, 44 Farben
+public/sprites/ui/scenes/kernszenen/os_f6_fotoplatte_2.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_f6_fotoplatte_3.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_f6_fotoplatte_4.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_f6_fotoplatte_5.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_f6_fotoplatte_6.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_f7_kontor_1.png  [neu]  480x270, 35 Farben
+public/sprites/ui/scenes/kernszenen/os_f7_kontor_2.png  [neu]  480x270, 37 Farben
+public/sprites/ui/scenes/kernszenen/os_f7_kontor_3.png  [neu]  480x270, 37 Farben
+public/sprites/ui/scenes/kernszenen/os_f7_kontor_4.png  [neu]  480x270, 37 Farben
+public/sprites/ui/scenes/kernszenen/os_f7_kontor_5.png  [neu]  480x270, 37 Farben
+public/sprites/ui/scenes/kernszenen/os_f7_kontor_6.png  [neu]  480x270, 37 Farben
+public/sprites/ui/scenes/kernszenen/os_f8_schlafsaal_1.png  [neu]  480x270, 33 Farben
+public/sprites/ui/scenes/kernszenen/os_f8_schlafsaal_2.png  [neu]  480x270, 35 Farben
+public/sprites/ui/scenes/kernszenen/os_f8_schlafsaal_3.png  [neu]  480x270, 35 Farben
+public/sprites/ui/scenes/kernszenen/os_f8_schlafsaal_4.png  [neu]  480x270, 35 Farben
+public/sprites/ui/scenes/kernszenen/os_f8_schlafsaal_5.png  [neu]  480x270, 35 Farben
+public/sprites/ui/scenes/kernszenen/os_f8_schlafsaal_6.png  [neu]  480x270, 35 Farben
+public/sprites/ui/scenes/kernszenen/os_f9_stern_1.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/os_f9_stern_2.png  [neu]  480x270, 43 Farben
+public/sprites/ui/scenes/kernszenen/os_f9_stern_3.png  [neu]  480x270, 43 Farben
+public/sprites/ui/scenes/kernszenen/os_f9_stern_4.png  [neu]  480x270, 43 Farben
+public/sprites/ui/scenes/kernszenen/os_f9_stern_5.png  [neu]  480x270, 43 Farben
+public/sprites/ui/scenes/kernszenen/os_f9_stern_6.png  [neu]  480x270, 43 Farben
+public/sprites/ui/scenes/kernszenen/os_k1_flucht_1.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_k1_flucht_2.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_k1_flucht_3.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_k1_flucht_4.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_k1_flucht_5.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/os_k1_flucht_6.png  [neu]  480x270, 46 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
