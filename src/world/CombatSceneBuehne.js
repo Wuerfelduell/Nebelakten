@@ -5,7 +5,7 @@ import { combatSound, trefferKlang } from '../core/sounds.js';
 import { VIEW_W, VIEW_H, PLAYER_PALETTE } from './WorldScene.js';
 import { skillVariant, PFAD_STIL, SkillFx } from './SkillFx.js';
 import { ritualBackground, ritualLook, RitualCombat } from './RitualCombat.js';
-import { STAGE_LIFT, GROUND_Y, DUO_HOMES, PLAYER_X, P2_TINT, FOE_SLOTS, ENEMY_X, BAR, KAMPF_SKALA } from './kampfSzeneWerte.js';
+import { STAGE_LIFT, GROUND_Y, DUO_HOMES, PLAYER_X, P2_TINT, FOE_SLOTS, BOSS_FOE_SLOTS, ENEMY_X, BAR, KAMPF_SKALA } from './kampfSzeneWerte.js';
 import Phaser from 'phaser';
 import { formStageKeys } from '../core/Pathways.js';
 import { createCharacterSheet } from './textures.js';
@@ -298,7 +298,7 @@ export class CombatSceneBuehne {
 
     // Gegner: einer oder eine Gruppe (Anführer vorn, Begleiter dahinter)
     const c = this.combat;
-    const slots = FOE_SLOTS[c.foes.length] ?? FOE_SLOTS[1];
+    const slots = (c.foes[0]?.enc?.boss && BOSS_FOE_SLOTS[c.foes.length]) || FOE_SLOTS[c.foes.length] || FOE_SLOTS[1];
     this.enemies = c.foes.map((f, i) => this.buildFoe(f.enc, i ? f.id : this.encounterId, ENEMY_X + slots[i].dx, GROUND_Y + 14 + slots[i].dy, i));
     this.ritualArt = new RitualCombat(this);
     this.skillArt = new SkillFx(this); // Pfad-Signaturen zu jeder Fertigkeit
