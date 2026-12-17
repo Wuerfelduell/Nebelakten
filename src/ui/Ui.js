@@ -170,6 +170,7 @@ export class Ui {
     state.on('conclusion', (id) => { this.toast(`Schlussfolgerung: ${state.deduction(id).name}`, 'gold'); richtigeSpurMelden(this, id); });
     state.on('honor', ({ delta, reason }) => { this.toast(`${delta > 0 ? '+' : ''}${delta} Ansehen${reason ? `: ${reason}` : ''}`, delta > 0 ? 'honor' : 'warn'); this.updateHonor(); });
     state.on('rank', ({ rank, up }) => this.toast(`${up ? 'Neuer Rang' : 'Rang verloren'}: ${rank.name}`, up ? 'gold' : 'warn'));
+    state.on('conclusion', (id) => this.kernszene(kernszeneFuer(state, { schluss: id }))); // Enthüllungs-Szene (data/kernszenen.js)
     state.on('quest', ({ id, status }) => {
       const q = state.quest(id);
       if (status === 'active') this.toast(`Neuer Auftrag: ${q.title}`, 'quest', QUEST_BANNERS.active);

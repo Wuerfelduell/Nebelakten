@@ -13,9 +13,11 @@
  */
 
 /** Bildfolge aus Paket OT/OS: <name>_1 … _n, Takt: Bild 1 hält, Zwischenbilder kurz (das letzte Bild hält bis zum Ende). */
-export function folge(name, n = 6, { halten = 1200, schritt = 180 } = {}) {
-  const bilder = Array.from({ length: n }, (_, i) => ({ kern: `${name}_${i + 1}` }));
-  return { bilder, takt: [halten, ...Array(n - 2).fill(schritt)] };
+export function folge(name, n = 6, { halten = 1200, schritt = 180, takt = null } = {}) {
+  const nr = (i) => (n >= 10 ? String(i + 1).padStart(2, '0') : String(i + 1)); // ab 10 Bildern zweistellig (Pakete OV–OY: _01…_40)
+  const bilder = Array.from({ length: n }, (_, i) => ({ kern: `${name}_${nr(i)}` }));
+  // takt: feste Liste je Bild aus der Lieferung (takt.json, n Werte; der letzte Wert hält nur, er wird nicht gebraucht)
+  return { bilder, takt: takt ? takt.slice(0, n - 1) : [halten, ...Array(n - 2).fill(schritt)] };
 }
 
 const z = (text) => ({ wer: '', text });
@@ -49,7 +51,7 @@ function thronRoh(sieg, koop) {
 }
 
 /**
- * Die Szenen. `quest`: startet mit diesem Auftrag; `flag`: sobald die Flagge gesetzt ist. `wann(f)`: richtiges Kapitel.
+ * Die Szenen. `quest`: startet mit diesem Auftrag; `flag`: sobald die Flagge gesetzt ist; `schluss`: Liste von Schlussfolgerungen (Enthüllung, die erste gezogene löst aus). `wann(f)`: richtiges Kapitel.
  */
 export const KERNSZENEN = [
   // Kapitel 1 (Paket OS): Fallauftakt je Fall, dann die Flucht
@@ -151,11 +153,11 @@ export const KERNSZENEN = [
 const flagsOf = (state) => (state?.flags instanceof Set ? state.flags : new Set(state?.flags ?? []));
 
 /** Szene für einen Auslöser ({ quest } oder { flag }) oder null: richtiges Kapitel, noch nicht gesehen. */
-export function kernszeneFuer(state, { quest = null, flag = null } = {}) {
+export function kernszeneFuer(state, { quest = null, flag = null, schluss = null } = {}) {
   if (!state) return null;
   const fl = flagsOf(state);
   const f = (x) => fl.has(x);
-  const def = KERNSZENEN.find((k) => ((quest && k.quest === quest) || (flag && k.flag === flag)) && !f(KS_FLAG(k.id)) && k.wann(f));
+  const def = KERNSZENEN.find((k) => ((quest && k.quest === quest) || (flag && k.flag === flag) || (schluss && k.schluss?.includes(schluss))) && !f(KS_FLAG(k.id)) && k.wann(f));
   return def ? { id: def.id, kern: true, shots: def.shots() } : null;
 }
 

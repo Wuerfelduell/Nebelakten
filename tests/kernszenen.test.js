@@ -22,6 +22,14 @@ test('Kernszenen laufen einmal, nur im richtigen Kapitel', () => {
   assert.equal(kernszeneFuer(st(['kapitel1_done', 'k2_arrived']), { quest: 'k1_abreise' }), null);
 });
 
+test('Lange Folgen: zweistellige Namen und fester Takt aus der Lieferung', async () => {
+  const { folge } = await import('../src/data/kernszenen.js');
+  const f = folge('ov_x', 40, { takt: Array(40).fill(100) });
+  assert.equal(f.bilder[0].kern, 'ov_x_01');
+  assert.equal(f.bilder[39].kern, 'ov_x_40');
+  assert.equal(f.takt.length, 39);
+});
+
 test('Jede Kernszene: Bilder vorhanden, Folgen mit Takt, lesbare Dauer', () => {
   const alle = [...KERNSZENEN.map((k) => kernszeneBauen(k.id).shots), thronShots(true), thronShots(false), thronShots(true, true)];
   for (const shots of alle) {
