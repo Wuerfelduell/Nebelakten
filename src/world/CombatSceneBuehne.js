@@ -17,6 +17,59 @@ import { vmTagKulisse } from '../data/vmTage.js';
 import { speechBubble } from './WexmoorLife.js';
 import { lesedauer, farbhilfe } from '../core/Zugang.js';
 
+/**
+ * Fund 17.12. (Boss-Video, „brutaler Rand“, „alle abgeschnitten“): viele Büsten (160x160) sind unten gerade abgeschnitten,
+ * manche haben einen deckenden Kasten. Über dem Boss-Band stand dann eine harte Kante. Seiten, an denen das Bild deckend
+ * am Rand endet, laufen jetzt auf den letzten Pixeln weich aus (einmal je Büste, als eigene Textur `<key>__weich`).
+ */
+/** Paket CO: Pfad-Siegel vor der Brust der Schwellen-/Grenzwächter. Aus seit 17.12. (Seb). */
+export const SIEGEL_VOR_WAECHTERN = false;
+const BUESTE_AUSLAUF = 22; // px im Büstenbild
+export function weicheBueste(scene, key) {
+  const neu = `${key}__weich`;
+  if (scene.textures.exists(neu)) return neu;
+  const src = scene.textures.get(key).getSourceImage();
+  const w = src?.width ?? 0;
+  const h = src?.height ?? 0;
+  if (!w || !h || typeof document === 'undefined') return key;
+  const tex = scene.textures.createCanvas(neu, w, h);
+  if (!tex) return key;
+  const ctx = tex.getContext();
+  ctx.drawImage(src, 0, 0);
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const deckend = (x, y) => d[(y * w + x) * 4 + 3] > 8;
+  const zaehle = (fn, n) => { let c = 0; for (let i = 0; i < n; i++) if (fn(i)) c++; return c; };
+  // Seite gilt als hart, wenn eine der äußersten Zeilen/Spalten (bis 4 px Rand, viele Büsten enden 2–3 px vorher) breit deckend ist
+  const R = 4;
+  const zeile = (y) => zaehle((x) => deckend(x, y), w) > w * 0.12;
+  const spalte = (x) => zaehle((y) => deckend(x, y), h) > h * 0.12;
+  const irgend = (fn, von, bis) => { for (let i = von; i <= bis; i++) if (fn(i)) return true; return false; };
+  const hart = { unten: irgend(zeile, h - R, h - 1), oben: irgend(zeile, 0, R - 1), links: irgend(spalte, 0, R - 1), rechts: irgend(spalte, w - R, w - 1) };
+  // Auslauf zählt ab der letzten deckenden Zeile/Spalte, nicht ab dem Bildrand
+  const rand = { unten: 0, oben: 0, links: 0, rechts: 0 };
+  while (rand.unten < R && !zeile(h - 1 - rand.unten)) rand.unten++;
+  while (rand.oben < R && !zeile(rand.oben)) rand.oben++;
+  while (rand.links < R && !spalte(rand.links)) rand.links++;
+  while (rand.rechts < R && !spalte(w - 1 - rand.rechts)) rand.rechts++;
+  if (!Object.values(hart).some(Boolean)) { scene.textures.remove(neu); return key; }
+  const L = Math.min(BUESTE_AUSLAUF, Math.floor(Math.min(w, h) / 3));
+  const rampe = (abstand) => (abstand >= L ? 1 : Math.max(0, abstand / L) ** 1.5);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let f = 1;
+      if (hart.unten) f *= rampe(h - 1 - rand.unten - y);
+      if (hart.oben) f *= rampe(y - rand.oben);
+      if (hart.links) f *= rampe(x - rand.links);
+      if (hart.rechts) f *= rampe(w - 1 - rand.rechts - x);
+      if (f < 1) d[(y * w + x) * 4 + 3] = Math.round(d[(y * w + x) * 4 + 3] * f);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  tex.refresh();
+  return neu;
+}
+
 /** Teil von CombatScene: die Methoden landen per mixin() auf CombatScene.prototype (siehe CombatScene.js). */
 export class CombatSceneBuehne {
   /** Paket F: Boss-Band schiebt sich ins Bild, Büste und Name, dann wieder weg. */
@@ -47,7 +100,7 @@ export class CombatSceneBuehne {
       this.tweens.add({ targets: img, alpha: 1, duration: 300 });
       parts.push(img);
     } else if (this.textures.exists(bustKey)) {
-      const img = this.add.image(VIEW_W + 80, 135, bustKey).setDepth(91).setScale(0.75);
+      const img = this.add.image(VIEW_W + 80, 135, weicheBueste(this, bustKey)).setDepth(91).setScale(0.75);
       this.tweens.add({ targets: img, x: VIEW_W - 90, duration: 380, delay: 200, ease: 'Cubic.out' });
       parts.push(img);
     }
@@ -273,7 +326,8 @@ export class CombatSceneBuehne {
     if (i === 0) {
       // Paket CO: der Schwellen-/Grenzwächter trägt das Siegel des geprüften Pfades vor der Brust (eigenes Overlay, 32x32)
       this.siegel = null;
-      if (enc.waechter && this.textures.exists('hg_siegel') && HG_PATHS.includes(enc.pathway)) {
+      // Seb 17.12. (Boss-Video): das Siegel schwebte bei jedem Wächter als rundes Icon vor dem Kopf und wirkte wie ein Fehler → aus.
+      if (SIEGEL_VOR_WAECHTERN && enc.waechter && this.textures.exists('hg_siegel') && HG_PATHS.includes(enc.pathway)) {
         this.siegel = this.add.image(e.x, e.y, 'hg_siegel', HG_PATHS.indexOf(enc.pathway)).setDepth(11).setScale(0.75);
         this.siegelOffset = -Math.round(e.displayHeight * 0.55);
       }
@@ -570,6 +624,12 @@ export class CombatSceneBuehne {
   flash(target) {
     if (this.phase !== 'over' && !target.downed) this.anim(target, 'hurt');
     target.setTintFill(0xffffff);
+    // Fund 17.12. (Boss-Video, Schmugglerkönigin): bei großen, starren Blättern sah man vom Treffer fast nichts.
+    // Kurzes Zurückzucken vom Angreifer weg, danach wieder genau auf dem Platz (nur wenn die Figur gerade steht).
+    if (!target.downed && target.homeX !== undefined && !this.tweens.isTweening(target)) {
+      const weg = target.homeX >= VIEW_W / 2 ? 1 : -1;
+      this.tweens.add({ targets: target, x: target.homeX + weg * 4, duration: 50, yoyo: true, repeat: 1, ease: 'Sine.out', onComplete: () => { target.x = target.homeX; } });
+    }
     this.time.delayedCall(80, () => {
       if (target.foeTint !== undefined && target.foeTint !== null) target.setTint(target.foeTint);
       else if (target.baseTint) target.setTint(target.baseTint);
