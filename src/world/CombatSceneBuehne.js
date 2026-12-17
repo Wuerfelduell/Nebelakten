@@ -25,6 +25,13 @@ import { lesedauer, farbhilfe } from '../core/Zugang.js';
 /** Paket CO: Pfad-Siegel vor der Brust der Schwellen-/Grenzwächter. Aus seit 17.12. (Seb). */
 export const SIEGEL_VOR_WAECHTERN = false;
 const BUESTE_AUSLAUF = 22; // px im Büstenbild
+/** Seb 17.12.: auf den Kulissenatlas-Bildern (bg_ka_*, tiefe Kamera, Möbel im Vordergrund) standen die Figuren halb in der Luft
+ * oder mitten im Mobiliar. Diese Kulissen rutschen um so viele Pixel nach oben, dass die Füße auf dem vorderen freien Boden stehen. */
+export const KULISSEN_STAND = {};
+export function kulissenStand(bg) {
+  return KULISSEN_STAND[bg] ?? (String(bg).startsWith('bg_ka_') ? 30 : 0);
+}
+
 export function weicheBueste(scene, key) {
   const neu = `${key}__weich`;
   if (scene.textures.exists(neu)) return neu;
@@ -241,8 +248,13 @@ export class CombatSceneBuehne {
     const bg = [ritualBackground(this, this.combat), ENCOUNTER_BACKGROUNDS[this.encounterId], vmTagKulisse(map.id, this.state.flags), battleBackgroundFor(map.id, this.state.isNight?.() ?? false, !!this.state.flags?.has('gezeit_flut')), BATTLE_BACKGROUNDS[map.id]].find((k) => k && this.textures.exists(k));
     this.bgImage = null;
     if (bg && this.textures.exists(bg)) {
-      this.add.rectangle(0, VIEW_H - STAGE_LIFT - 2, VIEW_W, STAGE_LIFT + 2, 0x0b0a0c).setOrigin(0);
-      this.bgImage = this.add.image(0, -STAGE_LIFT, bg).setOrigin(0);
+      const dy = kulissenStand(bg);
+      this.add.rectangle(0, VIEW_H - STAGE_LIFT - 2 - dy, VIEW_W, STAGE_LIFT + 2 + dy, 0x0b0a0c).setOrigin(0);
+      this.bgImage = this.add.image(0, -STAGE_LIFT - dy, bg).setOrigin(0);
+      if (dy) { // weicher Übergang statt harter Unterkante der hochgerückten Kulisse
+        const unten = VIEW_H - STAGE_LIFT - dy;
+        this.add.graphics().fillGradientStyle(0x0b0a0c, 0x0b0a0c, 0x0b0a0c, 0x0b0a0c, 0, 0, 1, 1).fillRect(0, unten - 26, VIEW_W, 28);
+      }
     } else {
       const ground = { revier: 0x3a2e24, crypt: 0x2e2e36, ebba: 0x26301e }[map.id] ?? 0x343744;
       this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x080a12).setOrigin(0);
