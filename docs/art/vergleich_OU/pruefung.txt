@@ -1,0 +1,58 @@
+Prüfung OU gegen origin/main
+
+public/sprites/battle/enemy_k4s_kg_aschmann_nx.png  [überschrieben]  1152x576, 23 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_k4s_kg_dorn_nx.png  [überschrieben]  1152x576, 23 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_k4s_kg_hollin_nx.png  [überschrieben]  1152x576, 19 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_k4s_kg_vell_nx.png  [überschrieben]  1152x576, 17 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_ke_kopfgeldrotte.png  [überschrieben]  288x240, 28 Farben; 96 % Pixel geändert
+public/sprites/battle/enemy_ke_rostbrueder.png  [überschrieben]  288x240, 25 Farben; 97 % Pixel geändert
+public/sprites/battle/enemy_leuchtfeuer.png  [überschrieben]  576x672, 21 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_miss_wren.png  [überschrieben]  576x672, 31 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_miss_wren_netz.png  [überschrieben]  576x672, 30 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_moorbraut.png  [überschrieben]  576x576, 30 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_namenlose.png  [überschrieben]  576x672, 30 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_vg_all_boss_landvermesser_nw.png  [überschrieben]  1152x576, 19 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_vg_bh_boss_mutterwurzel.png  [überschrieben]  768x672, 31 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase2.png  [überschrieben]  768x672, 31 Farben; 99 % Pixel geändert
+public/sprites/battle/enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase3.png  [überschrieben]  768x672, 30 Farben; 98 % Pixel geändert
+public/sprites/battle/enemy_vg_cw_boss_blinder_zusteller_nw.png  [überschrieben]  1152x576, 18 Farben; 18 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_vorhauer_ks.png  [überschrieben]  576x576, 27 Farben; 98 % Pixel geändert
+public/sprites/battle/bg_kb_kartensaal_unter_glas.png  [neu]  480x270, 26 Farben
+public/sprites/battle/bg_kb_kommissionszimmer.png  [neu]  480x270, 30 Farben
+public/sprites/battle/bg_kb_kurhalle_im_morgenlicht.png  [neu]  480x270, 30 Farben
+public/sprites/battle/bg_kb_liegewiese_im_raureif.png  [neu]  480x270, 30 Farben
+public/sprites/battle/bg_kb_musikpavillon_im_regen.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_kb_regenstube_der_faehre.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_kb_saal_der_stadtvermessung.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_kb_schleusenwaerterkueche.png  [neu]  480x270, 31 Farben
+public/sprites/battle/bg_kb_speisesaal_nach_der_kur.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_kb_uhrenhof_der_pfandleihe.png  [neu]  480x270, 29 Farben
+public/sprites/battle/bg_kb_wurzelkeller_der_apotheke.png  [neu]  480x270, 27 Farben
+public/sprites/battle/enemy_hs_engel_1_ou.png  [neu]  1536x768, 30 Farben; Figur 106–108 px in 128er-Zelle
+public/sprites/battle/enemy_hs_engel_2_ou.png  [neu]  1536x768, 29 Farben; Figur 108–109 px in 128er-Zelle
+public/sprites/battle/enemy_hs_engel_3_ou.png  [neu]  1536x768, 30 Farben; Figur 103–107 px in 128er-Zelle
+public/sprites/battle/enemy_schmugglerkoenigin_ou.png  [neu]  768x768, 31 Farben; Figur 100–106 px in 128er-Zelle
+public/sprites/battle/starling_s3_fx.png  [neu]  2304x2304, 14 Farben; Figur 39–176 px in 384er-Zelle
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_01a.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_01c.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_02a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_02c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_03a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_03c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_04a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_04c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_05a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_05c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_01a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_01c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_02a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_02c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_03a.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_03c.png  [neu]  480x270, 32 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_04a.png  [neu]  480x270, 27 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_04c.png  [neu]  480x270, 26 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_05a.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_niederlage_05c.png  [neu]  480x270, 28 Farben
+
+Auffälligkeiten: 6
+ERGEBNIS: NACHBESSERN
