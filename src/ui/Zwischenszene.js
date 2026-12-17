@@ -40,6 +40,9 @@ export function folgeDauer(f) {
   return (f?.takt ?? []).reduce((a, b) => a + b, 0);
 }
 
+/** Frühester Wechsel nach einer Bildfolge: alle Bilder gezeigt, das letzte steht noch kurz (Kettlegate-Folgen sind länger als ihre Zeile). */
+const folgeEnde = (shot) => (shot?.folge ? folgeDauer(shot.folge) + 1500 : 0);
+
 /** Kernszenen: Überspringen erst nach dieser Zeit (Dauerdrücker klicken die Szene nicht ungesehen weg). */
 export const KS_SKIP_SPERRE = 1000;
 
@@ -537,7 +540,7 @@ function zeitplan(ui, zw, now) {
     zw.zeile += 1;
     zeigeZeile(zw, zw.zeile);
     zw.zeileBis = now + zeilenDauer(zeilen[zw.zeile].text);
-  } else if (zeilen.length || now >= zw.start + zw.dauer) naechsteEinstellung(ui); // letzte Zeile gelesen (ohne Zeilen: Dauer um)
+  } else if ((zeilen.length || now >= zw.start + zw.dauer) && now >= zw.start + folgeEnde(zw.shot)) naechsteEinstellung(ui); // letzte Zeile gelesen (ohne Zeilen: Dauer um), Bildfolge durch
 }
 
 function malen(zw, now, dt) {

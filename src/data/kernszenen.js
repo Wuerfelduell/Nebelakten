@@ -11,6 +11,7 @@
  * - Bilder der Folgen: Paket OT (K2–K4) unter ui/scenes/kernszenen/. K1 folgt mit Paket OS.
  * - Die Thron-Szene am Ende von Kapitel 3 hängt vorn an der Reiseszene „Sturz“ (data/zwischenszenen.js, thronShots).
  */
+import { KS_TAKT } from './kernszenenTakt.js';
 
 /** Bildfolge aus Paket OT/OS: <name>_1 … _n, Takt: Bild 1 hält, Zwischenbilder kurz (das letzte Bild hält bis zum Ende). */
 export function folge(name, n = 6, { halten = 1200, schritt = 180, takt = null } = {}) {
@@ -21,6 +22,8 @@ export function folge(name, n = 6, { halten = 1200, schritt = 180, takt = null }
 }
 
 const z = (text) => ({ wer: '', text });
+/** Kettlegate-Cutscene (OV–OY): 40 Bilder, Takt je Bild aus der Lieferung. */
+const k1 = (name) => folge(name, 40, { takt: KS_TAKT[name] });
 
 export const KS_FLAG = (id) => `ks_${id}`;
 
@@ -54,7 +57,40 @@ function thronRoh(sieg, koop) {
  * Die Szenen. `quest`: startet mit diesem Auftrag; `flag`: sobald die Flagge gesetzt ist; `schluss`: Liste von Schlussfolgerungen (Enthüllung, die erste gezogene löst aus). `wann(f)`: richtiges Kapitel.
  */
 export const KERNSZENEN = [
-  // Kapitel 1 folgt mit den Paketen OV–OY (40 Bilder je Szene, Seb 17.12.); OS (#410) hatte Logikfehler.
+  // Kapitel 1 (Pakete OV–OY, Seb 17.12.: je Szene 40 Bilder, Logik gegen die Falltexte geprüft)
+  ...[
+    ['f1', 'case_01', 'ov_f1_laterne', 'Kettlegate, an der Brücke', ['nebel'], 'Der Lampenanzünder Elias Thorne ist verschwunden. Seine Laterne an der Brücke ist erloschen.'],
+    ['f2', 'case_02', 'ov_f2_kindergrab', 'Friedhof von St. Ebba', [], 'Hester Marsh, vierzehn, ist verschwunden. Auf dem Friedhof von St. Ebba liegt ein offenes Kindergrab.'],
+    ['f3', 'case_03', 'ov_f3_spur_revier', 'Revier, nachts', [], 'Die Spur aus der Krypta führt ins Revier. Jemand dort arbeitet für Miriam Vey.'],
+    ['f4', 'case_04', 'ov_f4_turmuhr', 'Lumen-Theater', [], 'Die Diva des Lumen-Theaters ist verstummt. Seitdem schlägt die Turmuhr um 3:33 falsch.'],
+    ['f5', 'case_05', 'ov_f5_glocke', 'Kanalhafen', ['nebel'], 'Sieben Frauen aus Veys altem Chor sind fort. Unter der Stadt summt eine Glocke, die noch niemand geschlagen hat.'],
+    ['f6', 'case_06', 'ow_f6_fotoplatte', 'Villa Ashcombe', [], 'Auf jeder Fotoplatte vom Ball steht ein Fremder. Die Abgelichteten werfen keinen Schatten mehr.'],
+    ['f7', 'case_07', 'ow_f7_kontor', 'Bankkontor', [], 'Ein Bankier ist in seinem verschlossenen Kontor ertrunken. Seine Kleidung ist trocken.'],
+    ['f8', 'case_08', 'ow_f8_schlafsaal', 'Waisenhaus St. Brigid', [], 'Die Waisenkinder von St. Brigid wandeln nachts. Ein Junge namens Benji ist verschwunden.'],
+    ['f9', 'case_09', 'ow_f9_stern', 'Kettlegate', [], 'Über Kettlegate steht ein neuer Stern. Professor Starling ist verschwunden.'],
+  ].map(([id, quest, name, ort, fx, zeile]) => ({
+    id, quest, wann: (f) => !f('kapitel1_done'),
+    shots: () => [{ folge: k1(name), ort, fx, zeilen: [z(zeile)] }],
+  })),
+  {
+    id: 'k1_flucht', quest: 'k1_abreise', wann: (f) => !f('k2_arrived'),
+    shots: () => [{ folge: k1('ow_k1_flucht'), ort: 'Kettlegate, nachts', zeilen: [z('Die Briefe haben gewirkt. Kettlegate sucht jetzt dich.'), z('Marlowe deckt dich ein letztes Mal. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }],
+  },
+  // Enthüllungen: sobald die passende Schlussfolgerung gezogen ist (die erste der Liste, die fällt)
+  ...[
+    ['e1', ['elias_alive'], 'ox_e1_elias', 'Elias hat sich aus dem Kanal gezogen. Nasse Spuren führen zum Pfandhaus.'],
+    ['e2', ['lured_by_vey', 'vey_motive'], 'ox_e2_wiegenlied', 'Miriam Vey singt für ihre tote Tochter Lilian. Ihr Wiegenlied hat Hester in die Ruine gelockt.'],
+    ['e3', ['rook_mole'], 'ox_e3_rook', 'Constable Rook sang als Junge in Veys Chor. Er trug Hester in die Krypta.'],
+    ['e4', ['felix_thief', 'tower_lair'], 'ox_e4_phiolen', 'Der Souffleur Felix sammelt Stimmen in Sternglas. Die Turmuhr soll sie alle zugleich singen lassen.'],
+    ['e5', ['voice_bell', 'veiled_vey'], 'ox_e5_schleier', 'Die Stimmen der sieben Sängerinnen stecken in der neuen Glocke. Unter dem Schleier trägt Vey ein geliehenes Gesicht.'],
+    ['e6', ['thirteenth', 'shadow_man'], 'oy_e6_schattenmann', 'Der dreizehnte Gast hat keinen eigenen Schatten. Er setzt sich aus den Schatten der Gäste zusammen.'],
+    ['e7', ['d7_child', 'd7_canal'], 'oy_e7_kohlenschacht', 'Ein Kind kam durch den Kohlenschacht. Das Wasser in Thornes Lunge stammt aus dem Kanal von Ashgrove.'],
+    ['e8', ['d8_thread', 'd8_tea'], 'oy_e8_traumfaden', 'Miss Wren gibt den Kindern Traumfaden in den Tee. Jeder Faden führt in den Keller.'],
+    ['e9', ['d9_ernte'], 'oy_e9_ernte', 'Jeder deiner Fälle war eine Ernte. Alles, was du befreit hast, stieg zu einem neuen Stern auf.'],
+  ].map(([id, schluss, name, zeile]) => ({
+    id, schluss, wann: (f) => !f('kapitel1_done'),
+    shots: () => [{ folge: k1(name), zeilen: [z(zeile)] }],
+  })),
   {
     id: 'k2_a1', quest: 'k2_akt1', wann: (f) => !f('kapitel2_done'),
     shots: () => [
