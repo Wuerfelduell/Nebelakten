@@ -14,7 +14,7 @@ export default {
     enemy_ke_thorne_oh: { datei: 'battle/enemy_ke_thorne_oh.png', zelle: 48, raster: 'standard' },
     enemy_ke_lerch_oh: { datei: 'battle/enemy_ke_lerch_oh.png', zelle: 48, raster: 'standard' },
     enemy_ke_dunmore_oh: { datei: 'battle/enemy_ke_dunmore_oh.png', zelle: 48, raster: 'standard' },
-    enemy_kgj_sq_waage_oh: { datei: 'battle/enemy_kgj_sq_waage_oh.png', zelle: 48, raster: 'standard' },
+    enemy_kgj_sq_waage_oh: { datei: 'battle/enemy_kgj_sq_waage_oh.png', zelle: 48, raster: 'standard' }
   },
   begegnungen: {
     kgj_ds_harrow: 'enemy_kgj_eisen_mx_oh',
@@ -29,6 +29,6 @@ export default {
     kgj_bh_thorne: 'enemy_ke_thorne_oh',
     kgj_bh_lerch: 'enemy_ke_lerch_oh',
     kgj_bh_dunmore: 'enemy_ke_dunmore_oh',
-    kgj_bh_wilk: 'enemy_kgj_sq_waage_oh',
+    kgj_bh_wilk: 'enemy_kgj_sq_waage_oh'
   },
 };

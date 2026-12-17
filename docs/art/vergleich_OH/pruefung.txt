@@ -1,19 +1,19 @@
 Prüfung OH gegen origin/main
 
-docs/art/oh/tafel.png  [neu]  956x4194, 604 Farben
-public/sprites/battle/enemy_ke_dunmore_oh.png  [neu]  288x240, 23 Farben; Figur 42–44 px in 48er-Zelle
-public/sprites/battle/enemy_ke_lerch_oh.png  [neu]  288x240, 26 Farben; Figur 42–44 px in 48er-Zelle
-public/sprites/battle/enemy_ke_thorne_oh.png  [neu]  288x240, 25 Farben; Figur 42–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_echo_nh_oh.png  [neu]  288x288, 28 Farben; Figur 43–44 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_eisen_mx_oh.png  [neu]  288x288, 24 Farben; Figur 42–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_faden_ng_oh.png  [neu]  288x288, 28 Farben; Figur 43–44 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_kessel_mx_oh.png  [neu]  288x288, 27 Farben; Figur 41–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_laterne_mx_oh.png  [neu]  288x288, 23 Farben; Figur 42–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_maske_mx_oh.png  [neu]  288x288, 24 Farben; Figur 42–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_schluessel_nh_oh.png  [neu]  288x288, 28 Farben; Figur 42–44 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_sq_moor_ng_oh.png  [neu]  288x288, 22 Farben; Figur 41–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_sq_uhr_mx_oh.png  [neu]  288x288, 21 Farben; Figur 41–43 px in 48er-Zelle
-public/sprites/battle/enemy_kgj_sq_waage_oh.png  [neu]  288x240, 23 Farben; Figur 41–43 px in 48er-Zelle
+docs/art/oh/tafel.png  [neu]  976x4332, 593 Farben
+public/sprites/battle/enemy_ke_dunmore_oh.png  [neu]  288x240, 24 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_ke_lerch_oh.png  [neu]  288x240, 24 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_ke_thorne_oh.png  [neu]  288x240, 26 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_echo_nh_oh.png  [neu]  288x288, 24 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_eisen_mx_oh.png  [neu]  288x288, 26 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_faden_ng_oh.png  [neu]  288x288, 24 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_kessel_mx_oh.png  [neu]  288x288, 27 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_laterne_mx_oh.png  [neu]  288x288, 27 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_maske_mx_oh.png  [neu]  288x288, 25 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_schluessel_nh_oh.png  [neu]  288x288, 24 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_sq_moor_ng_oh.png  [neu]  288x288, 23 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_sq_uhr_mx_oh.png  [neu]  288x288, 23 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_kgj_sq_waage_oh.png  [neu]  288x240, 25 Farben; Figur 42–43 px in 48er-Zelle
 
 Auffälligkeiten: 0
 ERGEBNIS: OK
