@@ -29,8 +29,8 @@ export const BOSS_SZENEN = {
   'k3_starling/sieg': { zwischen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' }, // Nahaufnahme zu grob (06.12.), weggelassen
   // Astra LZ + MA (13.12., Seb-OK): Starlings Niederlage in Dunscar neu, ersetzt k3_starling/sieg
   'k3_starling_neu/sieg': { zwischen: 'dicht', fx3: true, fxStufen: true, bg: 'bg_ds_endbahnhof', art: 'niederlage' },
-  'k6_starling/auftritt': { zwischen: true, bg: 'bg_hs_thron', art: 'verwandlung' },
-  'k6_starling/niederlage': { zwischen: true, bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
+  'k6_starling/auftritt': { zwischen: 'dicht', bg: 'bg_hs_thron', art: 'verwandlung' },
+  'k6_starling/niederlage': { zwischen: 'dicht', bg: 'bg_hs_thron', art: 'niederlage' }, // Nahaufnahme zu grob, weggelassen
   // Astra KU/KV (12.12., Seb: „pixeltreu und hübsch“): K1-Fallbosse, Verwandlung läuft mitten im Kampf (Zuordnung `form`)
   // Codex GM2 (PR #214, gemergt 09.12., Seb 14.12.: eintragen): Wetherby in der Druckkammer, Kapitel 4
   'k4_wetherby/auftritt': { bg: 'bg_cw_druckkammer', art: 'auftritt' },
