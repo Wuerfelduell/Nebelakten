@@ -52,6 +52,37 @@ function thronRoh(sieg, koop) {
  * Die Szenen. `quest`: startet mit diesem Auftrag; `flag`: sobald die Flagge gesetzt ist. `wann(f)`: richtiges Kapitel.
  */
 export const KERNSZENEN = [
+  // Kapitel 1 (Paket OS): Fallauftakt je Fall, dann die Flucht
+  ...[
+    ['f1', 'case_01', null, 'os_f1_laterne', 'Kettlegate, an der Brücke', 'Der Lampenanzünder Elias Thorne ist verschwunden. Seine Laterne an der Brücke ist erloschen.', ['nebel']],
+    ['f2', 'case_02', null, 'os_f2_kindergrab', 'Friedhof von St. Ebba', 'Hester Marsh, vierzehn, ist verschwunden. Auf dem Friedhof von St. Ebba liegt ein offenes Kindergrab.', ['nebel']],
+    ['f3', 'case_03', 'chor', 'os_f3_spind', 'Revier, nachts', 'Die Spur aus der Krypta führt ins Revier. Jemand dort arbeitet für Miriam Vey.', []],
+    ['f4', 'case_04', 'turmuhr', 'os_f4_turmuhr', 'Lumen-Theater', 'Die Diva des Lumen-Theaters ist verstummt. Seitdem schlägt die Turmuhr um 3:33 falsch.', []],
+    ['f5', 'case_05', 'giessgrube', 'os_f5_glocke', 'Glockenstube', 'Sieben Frauen aus Veys altem Chor sind fort. Nachts läutet eine Glocke, die es nicht gibt.', []],
+    ['f6', 'case_06', 'abzuege', 'os_f6_fotoplatte', 'Dunkelkammer', 'Auf jeder Fotoplatte vom Ball steht ein Fremder. Die Abgelichteten werfen keinen Schatten mehr.', []],
+    ['f7', 'case_07', null, 'os_f7_kontor', 'Bankkontor', 'Ein Bankier ist in seinem verschlossenen Kontor ertrunken. Seine Kleidung ist trocken.', []],
+    ['f8', 'case_08', 'schlafsaal', 'os_f8_schlafsaal', 'Waisenhaus St. Brigid', 'Die Waisenkinder von St. Brigid wandeln nachts. Ein Junge namens Benji ist verschwunden.', []],
+  ].map(([id, quest, auf, f, ort, zeile, fx]) => ({
+    id, quest, wann: (fl) => !fl('kapitel1_done'),
+    shots: () => [
+      ...(auf ? [{ bild: { szene: auf }, ort }] : []),
+      { folge: folge(f, 6, { schritt: 200 }), ...(auf ? {} : { ort }), fx, zeilen: [z(zeile)] },
+    ],
+  })),
+  {
+    id: 'f9', quest: 'case_09', wann: (f) => !f('kapitel1_done'),
+    shots: () => [
+      { folge: folge('os_f9_stern', 6, { schritt: 220 }), ort: 'Kettlegate', zeit: 'Nacht', zeilen: [z('Über Kettlegate steht ein neuer Stern. Professor Starling ist verschwunden.')] },
+      { bild: { szene: 'lese_brief' }, zeilen: [z('Und im Revier gehen anonyme Briefe über dich ein.')] },
+    ],
+  },
+  {
+    id: 'k1_flucht', quest: 'k1_abreise', wann: (f) => !f('k2_arrived'),
+    shots: () => [
+      { folge: folge('os_k1_flucht', 6, { schritt: 200 }), ort: 'Revier, nachts', zeilen: [z('Die Briefe haben gewirkt. Kettlegate sucht jetzt dich.')] },
+      { bild: { szene: 'marlowe' }, zeilen: [z('Marlowe deckt dich ein letztes Mal. Der Nachtzug nach Wexmoor ist dein Ausweg.')] },
+    ],
+  },
   {
     id: 'k2_a1', quest: 'k2_akt1', wann: (f) => !f('kapitel2_done'),
     shots: () => [
