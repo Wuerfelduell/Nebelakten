@@ -1,0 +1,16 @@
+Prüfung OI gegen origin/main
+
+docs/art/oi/tafel.png  [neu]  1352x3494, 1074 Farben
+public/sprites/battle/hg_battle_echo__s1_oi.png  [neu]  576x576, 22 Farben; Figur 85–87 px in 96er-Zelle
+public/sprites/battle/hg_battle_eisen__s1_oi.png  [neu]  576x576, 27 Farben; Figur 87–88 px in 96er-Zelle
+public/sprites/battle/hg_battle_faden__s1_oi.png  [neu]  576x576, 21 Farben; Figur 88–90 px in 96er-Zelle
+public/sprites/battle/hg_battle_kessel__s1_oi.png  [neu]  576x576, 29 Farben; Figur 87–88 px in 96er-Zelle
+public/sprites/battle/hg_battle_laterne__s1_oi.png  [neu]  576x576, 25 Farben; Figur 86–89 px in 96er-Zelle
+public/sprites/battle/hg_battle_maske__s1_oi.png  [neu]  576x576, 26 Farben; Figur 88–90 px in 96er-Zelle
+public/sprites/battle/hg_battle_schluessel__s1_oi.png  [neu]  576x576, 21 Farben; Figur 88–90 px in 96er-Zelle
+public/sprites/battle/hg_battle_sq_moor__s1_oi.png  [neu]  576x576, 20 Farben; Figur 89–89 px in 96er-Zelle
+public/sprites/battle/hg_battle_sq_uhr__s1_oi.png  [neu]  576x576, 31 Farben; Figur 87–89 px in 96er-Zelle
+public/sprites/battle/hg_battle_sq_waage__s1_oi.png  [neu]  576x576, 27 Farben; Figur 88–90 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
