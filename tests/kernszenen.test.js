@@ -16,10 +16,7 @@ test('Kernszenen laufen einmal, nur im richtigen Kapitel', () => {
   assert.equal(kernszeneNachFlagge(st(['k3r_spuren_meldung']))?.id, 'k3_bahnsteig');
   assert.equal(kernszeneNachFlagge(st(['k3r_spuren_meldung', 'auf_starling_gesehen'])), null);
   assert.equal(kernszeneFuer(null, { quest: 'k2_akt1' }), null);
-  for (let i = 1; i <= 9; i++) assert.equal(kernszeneFuer(st([]), { quest: `case_0${i}` })?.id, `f${i}`);
-  assert.equal(kernszeneFuer(st(['kapitel1_done']), { quest: 'case_09' }), null);
-  assert.equal(kernszeneFuer(st(['kapitel1_done']), { quest: 'k1_abreise' })?.id, 'k1_flucht');
-  assert.equal(kernszeneFuer(st(['kapitel1_done', 'k2_arrived']), { quest: 'k1_abreise' }), null);
+  assert.equal(kernszeneFuer(st([]), { quest: 'case_01' }), null); // K1 kommt mit OV–OY
 });
 
 test('Lange Folgen: zweistellige Namen und fester Takt aus der Lieferung', async () => {
