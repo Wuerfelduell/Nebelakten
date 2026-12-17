@@ -901,17 +901,20 @@ html.touch .cb-menu.tiles .choices { grid-template-columns: repeat(auto-fill, mi
   image-rendering: pixelated; animation: routeflag 0.5s steps(2) infinite; }
 @keyframes routeflag { to { background-position-x: -2em; } }
 /* Grundpaket: Kapitelende auf dem aufgeschlagenen Notizbuch (07_02_notebook.png, 480x270) */
-.panel.message.chapterbook { position: relative; max-width: none; width: 52em; height: 29.25em; border: none; box-shadow: none; padding: 3em 9em 4em 12.5em;
+.panel.message.chapterbook { position: relative; max-width: none; width: 52em; height: 29.25em; border: none; box-shadow: none; padding: 3em 8.5em 4em 9em;
   background: var(--notebook_bg) center / 100% 100% no-repeat; image-rendering: pixelated; color: #2a2018; text-shadow: none; overflow: hidden; }
 .panel.message.chapterbook h3 { color: #5a2a18; }
-.panel.message.chapterbook .text { column-count: 2; column-gap: 7em; font-size: 0.85em; height: 17em; overflow: hidden; }
-/* Mit Kapitelbild: linke Seite Bild, Titel, Hinweis und Knopf; rechte Seite der Text (vorher lief der Text unter den Buchrand) */
-.panel.message.chapterbook:has(img.scene) { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 5.5em; padding: 2.8em 8.5em 3.2em 11.5em; }
-.panel.message.chapterbook:has(img.scene) img.scene, .panel.message.chapterbook:has(img.scene) .chaptercard { grid-column: 1; grid-row: 1; width: 100%; height: auto; margin: 0 0 0.5em; }
-.panel.message.chapterbook:has(img.scene) h3 { grid-column: 1; grid-row: 2; margin: 0 0 0.4em; font-size: 1.05em; }
-.panel.message.chapterbook:has(img.scene) .footer { grid-column: 1; grid-row: 3; align-self: start; margin: 0; font-size: 0.75em; line-height: 1.35; }
-.panel.message.chapterbook:has(img.scene) .next { position: static; grid-column: 1; grid-row: 4; justify-self: start; align-self: end; margin-top: 0.5em; }
-.panel.message.chapterbook:has(img.scene) .text { grid-column: 2; grid-row: 1 / span 4; column-count: auto; height: auto; max-height: 100%; overflow: auto; margin: 0; }
+.panel.message.chapterbook .text { column-count: 2; column-gap: 9.4em; font-size: 0.85em; height: 17em; overflow: hidden; } /* rechte Spalte beginnt erst rechts vom Lesezeichenband (x≈30em) */
+/* Mit Kapitelbild: linke Seite Bild, Titel, Hinweis und Knopf; rechte Seite der Text (vorher lief der Text unter den Buchrand).
+   Spalten sitzen mittig auf den Papierseiten (07_02: links x≈72–230 rechts der Fotos, rechts x≈279–402 neben dem Lesezeichenband, 1 px = 0,108em);
+   Bild+Titel stehen senkrecht mittig über dem Knopf (1fr-Zeilen oben und unten) statt oben angeklebt. */
+.panel.message.chapterbook:has(img.scene) { display: grid; grid-template-columns: 14.6em 13.25em; grid-template-rows: 1fr auto auto auto 1fr auto; column-gap: 6.65em; padding: 2.8em 8.5em 3.2em 9em; }
+.panel.message.chapterbook:has(img.scene) img.scene, .panel.message.chapterbook:has(img.scene) .chaptercard { grid-column: 1; grid-row: 2; width: 100%; height: auto; margin: 0 0 0.5em; }
+.panel.message.chapterbook:has(img.scene) .chaptercard img.scene { grid-row: auto; }
+.panel.message.chapterbook:has(img.scene) h3 { grid-column: 1; grid-row: 3; margin: 0 0 0.4em; font-size: 1.05em; }
+.panel.message.chapterbook:has(img.scene) .footer { grid-column: 1; grid-row: 4; margin: 0; font-size: 0.75em; line-height: 1.35; }
+.panel.message.chapterbook:has(img.scene) .next { position: static; grid-column: 1; grid-row: 6; justify-self: center; align-self: end; margin-top: 0.5em; }
+.panel.message.chapterbook:has(img.scene) .text { grid-column: 2; grid-row: 1 / -1; column-count: auto; height: auto; max-height: 100%; overflow: auto; margin: 0; }
 .panel.message.chapterbook .footer { color: #5a4a38; }
 .panel.message.chapterbook .next { position: absolute; right: 9em; bottom: 3.2em; }
 .layer:has(.chapterbook) { align-items: center; }
@@ -1953,13 +1956,15 @@ html.hk .badge.refuted { color: #ff9c86; }
 .ab-punkte span.an { background: #7a4a20; }
 .ab-meta { font-size: 0.7em; color: #6a5440; margin-bottom: 0.5em; }
 .ab-meta i { font-style: normal; opacity: 0.6; }
-.panel.message.chapterbook.abspann-tafel, .panel.message.chapterbook.abspann-ende { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto 1fr; column-gap: 5.5em; padding: 2.8em 8.5em 3.2em 11.5em; }
-.abspann-tafel .ab-bild, .abspann-ende .ab-bild { grid-column: 1; grid-row: 1; width: 100%; height: auto; margin: 0 0 0.4em; image-rendering: pixelated; box-shadow: 0 0 0 0.125em rgba(90, 42, 24, 0.35); }
-.abspann-tafel .ab-kopf, .abspann-ende h3 { grid-column: 1; grid-row: 2; }
-.abspann-tafel h3 { grid-column: 1; grid-row: 3; }
-.abspann-tafel .ab-meta { grid-column: 1; grid-row: 4; }
-.panel.message.chapterbook.abspann-tafel .text, .panel.message.chapterbook.abspann-ende .text { grid-column: 2; grid-row: 1 / span 5; column-count: auto; height: auto; max-height: 100%; overflow: auto; margin: 0; font-size: 0.9em; }
-.ab-knoepfe { position: absolute; left: 11.5em; bottom: 3.2em; display: flex; gap: 0.6em; align-items: center; }
+/* Wie die Kapitelkarte: Spalten mittig auf den Papierseiten, Bild+Titel senkrecht mittig über den Knöpfen (letzte Zeile hält ihnen Platz frei) */
+.panel.message.chapterbook.abspann-tafel, .panel.message.chapterbook.abspann-ende { display: grid; grid-template-columns: 14.6em 13.25em; grid-template-rows: 1fr auto auto auto auto 1fr 2.6em; column-gap: 6.65em; padding: 2.8em 8.5em 3.2em 9em; }
+.panel.message.chapterbook.abspann-ende { grid-template-rows: 1fr auto auto auto auto 1fr 4.6em; }
+.abspann-tafel .ab-bild, .abspann-ende .ab-bild { grid-column: 1; grid-row: 2; width: 100%; height: auto; margin: 0 0 0.4em; image-rendering: pixelated; box-shadow: 0 0 0 0.125em rgba(90, 42, 24, 0.35); }
+.abspann-tafel .ab-kopf, .abspann-ende h3 { grid-column: 1; grid-row: 3; }
+.abspann-tafel h3 { grid-column: 1; grid-row: 4; }
+.abspann-tafel .ab-meta { grid-column: 1; grid-row: 5; }
+.panel.message.chapterbook.abspann-tafel .text, .panel.message.chapterbook.abspann-ende .text { grid-column: 2; grid-row: 1 / -1; column-count: auto; height: auto; max-height: 100%; overflow: auto; margin: 0; font-size: 0.9em; }
+.ab-knoepfe { position: absolute; left: 9em; width: 14.6em; bottom: 3.2em; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4em 0.6em; align-items: center; }
 .ab-knoepfe button { font-size: 0.72em; }
 .ab-skip { opacity: 0.75; }
 .ab-danke { margin-top: 1em; color: #7a4a20; }
