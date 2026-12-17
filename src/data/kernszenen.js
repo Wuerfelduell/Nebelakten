@@ -74,7 +74,7 @@ export const KERNSZENEN = [
   })),
   {
     id: 'k1_flucht', quest: 'k1_abreise', wann: (f) => !f('k2_arrived'),
-    shots: () => [{ folge: k1('ow_k1_flucht'), ort: 'Kettlegate, nachts', zeilen: [z('Die Briefe haben gewirkt. Kettlegate sucht jetzt dich.'), z('Marlowe deckt dich ein letztes Mal. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }],
+    shots: () => [{ folge: k1('ow_k1_flucht'), ort: 'Kettlegate, nachts', zeilen: [z('Starlings anonyme Briefe haben gewirkt. Kettlegate sucht jetzt dich.'), z('Marlowe deckt dich ein letztes Mal. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }],
   },
   // Enthüllungen: sobald die passende Schlussfolgerung gezogen ist (die erste der Liste, die fällt)
   ...[
