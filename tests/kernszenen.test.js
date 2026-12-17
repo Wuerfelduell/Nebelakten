@@ -16,7 +16,17 @@ test('Kernszenen laufen einmal, nur im richtigen Kapitel', () => {
   assert.equal(kernszeneNachFlagge(st(['k3r_spuren_meldung']))?.id, 'k3_bahnsteig');
   assert.equal(kernszeneNachFlagge(st(['k3r_spuren_meldung', 'auf_starling_gesehen'])), null);
   assert.equal(kernszeneFuer(null, { quest: 'k2_akt1' }), null);
-  assert.equal(kernszeneFuer(st([]), { quest: 'case_01' }), null); // K1 kommt mit OV–OY
+  for (let i = 1; i <= 9; i++) assert.equal(kernszeneFuer(st([]), { quest: `case_0${i}` })?.id, `f${i}`);
+  assert.equal(kernszeneFuer(st(['kapitel1_done']), { quest: 'case_09' }), null);
+  assert.equal(kernszeneFuer(st(['kapitel1_done']), { quest: 'k1_abreise' })?.id, 'k1_flucht');
+  assert.equal(kernszeneFuer(st(['kapitel1_done', 'k2_arrived']), { quest: 'k1_abreise' }), null);
+  // Enthüllungen hängen an Schlussfolgerungen, die es wirklich gibt
+  assert.equal(kernszeneFuer(st([]), { schluss: 'rook_mole' })?.id, 'e3');
+  assert.equal(kernszeneFuer(st([KS_FLAG('e2')]), { schluss: 'vey_motive' }), null);
+  const ded = new Set();
+  for (let i = 1; i <= 9; i++) for (const d of JSON.parse(fs.readFileSync(new URL(`../src/data/case_0${i}.json`, import.meta.url))).deductions) ded.add(d.id);
+  for (const k of KERNSZENEN) for (const s of k.schluss ?? []) assert.ok(ded.has(s), `${k.id}: Schlussfolgerung ${s} gibt es nicht`);
+  for (const k of KERNSZENEN.filter((x) => x.schluss || /^f\d/.test(x.id))) for (const s of k.shots()) if (s.folge) assert.equal(s.folge.bilder.length, 40, k.id);
 });
 
 test('Lange Folgen: zweistellige Namen und fester Takt aus der Lieferung', async () => {
