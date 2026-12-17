@@ -2881,8 +2881,8 @@
         }
       },
       "gameId": "namenlose",
-      "frameWidth": 96,
-      "frameHeight": 96,
+      "frameWidth": 128,
+      "frameHeight": 128,
       "columns": 6,
       "rows": 7,
       "occupiedCounts": [
@@ -2894,14 +2894,14 @@
         3,
         6
       ],
-      "baseline": 94,
+      "baseline": 110,
       "heldRows": [
         1,
         2
       ],
       "facing": "left",
-      "width": 576,
-      "height": 672
+      "width": 768,
+      "height": 896
     },
     {
       "id": "R_08_boss_namenlose",
@@ -3003,8 +3003,8 @@
         }
       },
       "gameId": "leuchtfeuer",
-      "frameWidth": 96,
-      "frameHeight": 96,
+      "frameWidth": 128,
+      "frameHeight": 128,
       "columns": 6,
       "rows": 7,
       "occupiedCounts": [
@@ -3016,14 +3016,14 @@
         3,
         6
       ],
-      "baseline": 94,
+      "baseline": 110,
       "heldRows": [
         1,
         2
       ],
       "facing": "left",
-      "width": 576,
-      "height": 672
+      "width": 768,
+      "height": 896
     },
     {
       "id": "R_08_boss_leuchtfeuer",
