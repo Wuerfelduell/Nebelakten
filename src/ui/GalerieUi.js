@@ -87,6 +87,9 @@ export function alleTraeume() {
   return [...out.values()];
 }
 
+// Vorschau: erstes Standbild oder erstes Bild einer Bildfolge (Kernszenen-Folgen vor dem Sturz)
+const vorschauBild = (sz) => { const s = sz?.shots?.find((x) => x.bild || x.folge); return s?.bild ?? s?.folge?.bilder?.[0]; };
+
 function galerieListeRoh(bereich, { content = null, p = galerieProfil() } = {}) {
   if (bereich === 'bilder') {
     const frei = new Set(p.bilder);
@@ -98,7 +101,7 @@ function galerieListeRoh(bereich, { content = null, p = galerieProfil() } = {}) 
     const frei = new Set(p.szenen);
     return ZWISCHENSZENEN.map((z) => {
       const sz = zwischenszeneBauen(null, z.id);
-      return { id: z.id, titel: SZENEN_TITEL[z.id] ?? z.id, gruppe: '', url: zwBildUrl(sz?.shots?.[0]?.bild), frei: frei.has(z.id) };
+      return { id: z.id, titel: SZENEN_TITEL[z.id] ?? z.id, gruppe: '', url: zwBildUrl(vorschauBild(sz)), frei: frei.has(z.id) };
     });
   }
   if (bereich === 'traeume') {

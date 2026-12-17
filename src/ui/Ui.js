@@ -41,7 +41,8 @@ import { UiNotizbuchReiter } from './UiNotizbuchReiter.js';
 import { UiRitual } from './UiRitual.js';
 import { UiHandel } from './UiHandel.js';
 import { UiKampf } from './UiKampf.js';
-import { zeigeLadebild, ladeKontext, stadtName, LADE_TEXTE } from './Ladebildschirm.js';
+import { zeigeLadebild, ladeKontext, stadtName, LADE_TEXTE, ladebildAktiv } from './Ladebildschirm.js';
+import { kernszeneFuer, kernszeneNachFlagge, KS_FLAG } from '../data/kernszenen.js';
 import { LADE_STAEDTE } from '../data/ladetexte.js';
 import { meldungenDrosseln, istFallEinstieg } from '../core/Einstieg.js';
 
@@ -172,6 +173,7 @@ export class Ui {
     state.on('quest', ({ id, status }) => {
       const q = state.quest(id);
       if (status === 'active') this.toast(`Neuer Auftrag: ${q.title}`, 'quest', QUEST_BANNERS.active);
+      if (status === 'active') this.kernszene(kernszeneFuer(state, { quest: id })); // Kernszene zum Auftakt (data/kernszenen.js)
       if (status === 'done') this.toast(`Auftrag erledigt: ${q.title}`, 'quest', QUEST_BANNERS.done);
       if (status === 'done' && (id === 'case_01' || id === 'report_01') && istFallEinstieg(state)) setTimeout(() => this.lexikonSammelMeldung(), 0);
     });
@@ -747,6 +749,22 @@ export class Ui {
       this.afterClose = null;
       after();
     }
+    if (!this.isHalf && !this.netGuest) this.kernszene(kernszeneNachFlagge(this.state)); // Kernszenen, die an einer Flagge hängen
+  }
+
+  /**
+   * Kernszene (data/kernszenen.js): gilt sofort als gesehen und wartet, bis kein Fenster, keine Reiseszene und kein
+   * Ladebild mehr steht. Nur Spieler 1 bzw. der Gastgeber, im Splitscreen über die volle Fläche.
+   */
+  kernszene(szene) {
+    if (!szene || this.netGuest) return;
+    const base = this.isHalf ? this.base : this;
+    base.state.flags.add(KS_FLAG(szene.id));
+    const zeigen = () => {
+      if (base.modal || base.booting || base.zw || ladebildAktiv()) { setTimeout(zeigen, 300); return; }
+      zeigeZwischenszene(base, szene, () => {});
+    };
+    setTimeout(zeigen, 0);
   }
 
   /**
