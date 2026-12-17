@@ -24,9 +24,20 @@ test('Kernszenen laufen einmal, nur im richtigen Kapitel', () => {
   assert.equal(kernszeneFuer(st([]), { schluss: 'rook_mole' })?.id, 'e3');
   assert.equal(kernszeneFuer(st([KS_FLAG('e2')]), { schluss: 'vey_motive' }), null);
   const ded = new Set();
-  for (let i = 1; i <= 9; i++) for (const d of JSON.parse(fs.readFileSync(new URL(`../src/data/case_0${i}.json`, import.meta.url))).deductions) ded.add(d.id);
+  const lies = (pfad) => JSON.parse(fs.readFileSync(new URL(`../src/data/${pfad}`, import.meta.url)));
+  for (let i = 1; i <= 9; i++) for (const d of lies(`case_0${i}.json`).deductions) ded.add(d.id);
+  for (const d of [...lies('wexmoor.json').case.deductions, ...lies('packs/k3_akte/case.json').deductions]) ded.add(d.id);
   for (const k of KERNSZENEN) for (const s of k.schluss ?? []) assert.ok(ded.has(s), `${k.id}: Schlussfolgerung ${s} gibt es nicht`);
-  for (const k of KERNSZENEN.filter((x) => x.schluss || /^f\d/.test(x.id))) for (const s of k.shots()) if (s.folge) assert.equal(s.folge.bilder.length, 40, k.id);
+  // Kapitel 2 und 3: Auftakte, Enthüllungen, Bahnsteig, K4
+  assert.equal(kernszeneFuer(st([]), { schluss: 'd9_falle' })?.id, 'e10');
+  assert.equal(kernszeneFuer(st([]), { schluss: 'dk2_brandt' })?.id, 'k2e_brandt');
+  assert.equal(kernszeneFuer(st(['kapitel2_done']), { schluss: 'dk2_brandt' }), null);
+  assert.equal(kernszeneFuer(st(['kapitel2_done']), { schluss: 'k3a_33_d' })?.id, 'k3e_vorhauer');
+  for (let i = 1; i <= 5; i++) assert.equal(kernszeneFuer(st(['kapitel2_done']), { quest: `k3z_akt${i}` })?.id, `k3z_${i}`);
+  assert.equal(kernszeneFuer(st(['kapitel3_done']), { quest: 'k4_aufstieg' })?.id, 'k4_auftakt');
+  // Alle Szenen sind jetzt lange Folgen mit 40 Bildern (keine kurzen OT-Folgen mehr)
+  for (const k of KERNSZENEN) for (const s of k.shots()) if (s.folge) assert.equal(s.folge.bilder.length, 40, k.id);
+  for (const s of [...thronShots(true), ...thronShots(false, true)]) assert.equal(s.folge?.bilder.length, 40, 'Thron');
 });
 
 test('Lange Folgen: zweistellige Namen und fester Takt aus der Lieferung', async () => {
