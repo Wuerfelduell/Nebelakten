@@ -34,7 +34,7 @@ public/sprites/battle/enemy_hs_engel_3_ou.png  [neu]  1536x768, 30 Farben; Figur
 public/sprites/battle/enemy_schmugglerkoenigin_ou.png  [neu]  768x768, 31 Farben; Figur 100–106 px in 128er-Zelle
 public/sprites/battle/starling_s3_fx.png  [neu]  2304x2304, 14 Farben; Figur 39–176 px in 384er-Zelle
 public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_01a.png  [neu]  480x270, 30 Farben
-public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_01c.png  [neu]  480x270, 30 Farben
+public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_01c.png  [neu]  480x270, 29 Farben
 public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_02a.png  [neu]  480x270, 32 Farben
 public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_02c.png  [neu]  480x270, 32 Farben
 public/sprites/ui/zwischenszenen/k6_starling/cs_k6_starling_auftritt_03a.png  [neu]  480x270, 32 Farben
