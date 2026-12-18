@@ -4,7 +4,7 @@ Danke, dass du mitspielst! Die Nebelakten sind ein 2D-Pixel-Mystery im viktorian
 
 ## Worum es in diesem Test geht
 
-Getestet wird genau das, was zum Start im Early Access auf Steam erscheint: **Kapitel 1 bis 3** (Kettlegate, Wexmoor, Dunscar), zusammen rund 12 Stunden oder mehr. Uns interessieren zwei Fragen: **Kommst du ohne fremde Hilfe durch?** Und: **Wirkt das Ende nach Kapitel 3 bewusst, und macht es Lust auf mehr?**
+Getestet wird genau das, was zum Start im Early Access auf Steam erscheint: **Kapitel 1 bis 3** (Kettlegate, Wexmoor, Dunscar), zusammen rund 12 bis 20 Stunden. Uns interessieren zwei Fragen: **Kommst du ohne fremde Hilfe durch?** Und: **Wirkt das Ende nach Kapitel 3 bewusst, und macht es Lust auf mehr?**
 
 1. Starte ein **neues Spiel** und spiel, bis der **erste Fall gelöst** ist (etwa 30–45 Minuten). Das ist der Pflichtteil.
 2. Danach entscheidest du selbst: **Spiel weiter, solange du Lust hast**, gern über mehrere Abende bis zum Ende von Kapitel 3. Wann und warum du aufhörst, ist für uns eines der wichtigsten Ergebnisse, also bitte nicht aus Höflichkeit weiterspielen.
@@ -19,7 +19,7 @@ Bitte nichts nachlesen, keine Videos ansehen und niemanden fragen. Wenn du festh
 - Öffne **den Link, den du von Seb bekommen hast** (er sieht aus wie `https://wuerfelduell.github.io/Nebelakten/?playtest=1&…`). Bitte genau diesen Link nehmen, nicht die Startseite ohne Zusatz.
 - Am besten am Rechner mit Chrome, Edge oder Firefox, Fenster groß oder Vollbild (F11 bzw. Optionen → Vollbild). Handy und Gamepad gehen auch.
 - Das erste Laden kann ein paar Sekunden dauern. Oben in der Welt erscheint kurz „Playtest-Modus an“, oben rechts steht der Knopf **N Notiz**.
-- Hauptmenü → **Neues Spiel** → Schwierigkeit **Normal** (außer Seb sagt dir etwas anderes).
+- Hauptmenü → **Neues Spiel** → Schwierigkeit **Normal** (außer Seb sagt dir etwas anderes). Bitte **nicht Albtraum**: Dort löscht eine einzige Niederlage den Spielstand, und dein Test wäre vorbei.
 - Zu zweit an einem Rechner: Hauptmenü → **Zu zweit spielen**. Online zu zweit nur, wenn Seb dich darum bittet.
 
 Gespeichert wird automatisch im Browser. Bitte **nicht** im privaten Fenster spielen, immer denselben Browser nehmen und die Browserdaten während des Tests nicht löschen, sonst sind Spielstand, Notizen und Kampfprotokoll weg. Spielstände lassen sich nicht als Datei mitnehmen oder einspielen, darum gibt es auch keinen vorbereiteten Stand: alle spielen von vorne.
@@ -40,6 +40,12 @@ Gespeichert wird automatisch im Browser. Bitte **nicht** im privaten Fenster spi
 | Esc | Menü (Pause) |
 
 **Im Kampf:** E im richtigen Moment = Takt, Leertaste = ausweichen, F = parieren, 1–9 = Fertigkeit. Das Spiel bringt dir das in einem kurzen Kampftraining bei. Mitten im Kampf wird nicht gespeichert: Wer den Browser im Kampf schließt, steht danach vor dem Kampf.
+
+Das Spiel ist **absichtlich hart**. Niederlagen gehören dazu (sie erhöhen die Unruhe, kosten aber keinen Spielstand). Notiere aber jede Niederlage, die sich **unfair** anfühlte, und warum.
+
+**In Gesprächen:** Zifferntasten wählen die Antwort, Maus und Gamepad gehen auch. Bei langen Antwortlisten lässt sich die Liste scrollen.
+
+**Ein Spieltag** dauert rund 10 Minuten (5 Tag, 5 Nacht). Schlafen geht einmal pro Nacht.
 
 **Handy:** auf den Boden tippen zum Laufen, Personen antippen zum Sprechen, Knöpfe oben rechts (Stift = Notiz). **Gamepad:** Stick laufen, A Aktion, B Geistsicht, Y Notizbuch, Start Menü.
 

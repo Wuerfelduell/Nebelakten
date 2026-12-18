@@ -1,8 +1,22 @@
 # Checkliste für Seb
 
-Stand 06.12.2026 (EA-Plan Woche 2/3). Getestet wird der **Early-Access-Umfang K1–K3 und der Übergang nach K4**. Gespielt wird **von vorne**: Spielstand-Dateien lassen sich nicht mehr ein- oder ausspielen (PR #869). Pflicht ist Fall 1, alles danach freiwillig. Erfolg heißt: **Fremde kommen ohne Hilfe durch K1–K3, und das Ende wirkt bewusst.** Weiter gemessen wird auch: **Wer spielt nach Fall 1 freiwillig weiter?**
+Stand 16.12.2026 (EA-Plan Woche 2/3). Die erste Runde mit Fremden läuft seit 07.12. Getestet wird der **Early-Access-Umfang K1–K3 und der Übergang nach K4**. Gespielt wird **von vorne**: Spielstand-Dateien lassen sich nicht mehr ein- oder ausspielen (PR #869). Pflicht ist Fall 1, alles danach freiwillig. Erfolg heißt: **Fremde kommen ohne Hilfe durch K1–K3, und das Ende wirkt bewusst.** Weiter gemessen wird auch: **Wer spielt nach Fall 1 freiwillig weiter?**
 
-## Neu seit der letzten Runde (worauf du beim Probedurchlauf achtest)
+## Neu seit der letzten Runde (Stand 16.12.)
+
+Was sich seit dem Paket vom 06.12. für Tester sichtbar geändert hat. Wer schon vor dem 10.12. angefangen hat, sieht einiges davon mitten im Spiel.
+
+- **Härte gewollt** (Seb 08.12.): Gegner deutlich gefährlicher, kein Schadensdeckel mehr. Notizen „zu schwer“ erst gegen Ausrüstung und Schwierigkeit prüfen, nicht sofort abschwächen.
+- **Albtraum** löscht bei einer Niederlage den Spielstand (Grad fest ab Spielstart). Tester darum ausdrücklich auf Normal lassen (steht in der Anleitung).
+- **Spieltag 10 Minuten** (5 Tag + 5 Nacht), Schlafen einmal je Nacht.
+- **Pfad früher erklärt** (Marlowe-Frage zu Pfaden und Tränken, Lexikon früher frei), **Wetter standardmäßig sparsam** (Befunde Koby/Redleng, PR #229/#230).
+- **Lösen fühlt sich belohnender an:** Stempel „Spur bestätigt“, Aktenstempel GELÖST, Marlowe-Karte (PR #235). **Hinweis-Netz:** zweite Spuren, offene Befunde mit Label „Offen“ (PR #238).
+- **Wegweiser:** keine Sackgasse mehr in Fall 8 und beim Brenngeld-Auftrag, nach dem Bericht zum Showdown statt zu Marlowe, Geistsicht-Hinweis im Ballsaal, Pegelpfahl hält den Marker nicht mehr fest (PR #293, #330, #338, #354).
+- **Bosse:** neue Auftritte und Zwischenbilder für alle K1–K3-Bosse, Bosse heilen sich bei der Verwandlung (PR #336), alle Kampffiguren in einheitlicher Größe und auf ihren Füßen.
+- **K2-Ende:** Wexmoor liegt im Binnenland, das alte Meer-Ende heißt jetzt „Hinaus aufs Moor“ (PR #348). Kapitel 3 heißt auf den K2-Endkarten nicht mehr „Bonusakte“ (PR #344).
+- **Gespräche:** lange Antwortlisten scrollen statt oben aus dem Bild zu laufen (PR #353), „Etwas schenken“ nur, wenn ein Geschenk noch wirkt (PR #351). Bei **Zunder** stehen die Fragen zur Stadt (Wexmoor, Leuchtturm, Grauspäher, Steckbrief, Einzelgänger) jetzt in einem Unterpunkt „Ich hab ein paar Fragen zu Wexmoor“.
+
+### Davor (Paket 06.12.)
 
 - Begriffe: **Pfadgänger** / EN *Pathwalker* (statt Beyonder), **Pfadgestalt** / EN *Path Form*, **Erzengel** / EN *Archangel* (PR #77).
 - Starling ist in Dunscar auch in Menschenform **kein Okkulter** mehr.
@@ -33,7 +47,7 @@ Stand 06.12.2026 (EA-Plan Woche 2/3). Getestet wird der **Early-Access-Umfang K1
   | 8 | B | | |
 
 - [ ] Einladung verschicken: Vorlage in [einladung.md](einladung.md) (DE und EN), mit dem passenden Link je Tester. Anhang oder Link: [anleitung-tester.md](anleitung-tester.md) und [fragebogen.md](fragebogen.md).
-- [ ] Termin und Dauer absprechen: rund 60 Minuten für den Pflichtteil (der erste Fall dauert 30–45), K1–K3 komplett dauert rund 12 Stunden und mehr, also über mehrere Abende. Kanal für die Paket-Dateien festlegen (Mail, Messenger, geteilter Ordner).
+- [ ] Termin und Dauer absprechen: rund 60 Minuten für den Pflichtteil (der erste Fall dauert 30–45), K1–K3 komplett dauert rund 12 bis 20 Stunden, also über mehrere Abende. Kanal für die Paket-Dateien festlegen (Mail, Messenger, geteilter Ordner).
 - [ ] Mindestens **zwei Tester bitten, bis zum EA-Ende** zu spielen (am besten jemand, der K1–K3 ohnehin durchspielen will). Sonst sieht das Ende nach K3 niemand Fremdes.
 - [ ] Englischsprachigen Testern die [englische Anleitung](anleitung-tester-en.md) und den Fragebogen mit `?lang=en` geben.
 - [x] Supabase-Tabelle für Notizen samt Grenze 500 je Konto ist angelegt (geprüft 01.12.: Tabelle, 3 Regeln, Grenz-Trigger; Probe-Eintrag als angemeldeter Nutzer klappt).

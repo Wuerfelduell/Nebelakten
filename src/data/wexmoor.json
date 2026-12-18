@@ -11646,30 +11646,8 @@
               ]
             },
             {
-              "text": "Erzähl mir von Wexmoor.",
-              "next": "stadt"
-            },
-            {
-              "text": "Was ist mit dem Leuchtturm?",
-              "next": "turm"
-            },
-            {
-              "text": "Die Grauspäher. Worauf muss ich achten?",
-              "next": "wache"
-            },
-            {
-              "text": "Wie sieht dein Steckbrief-Papier nochmal aus?",
-              "next": "papier",
-              "hide_if_clues": [
-                "wx_zunder_paper"
-              ]
-            },
-            {
-              "text": "Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?",
-              "next": "einzel",
-              "requires_flags": [
-                "k2_hideout"
-              ]
+              "text": "Ich hab ein paar Fragen zu Wexmoor.",
+              "next": "fragen"
             },
             {
               "text": "Hast du Tee für unterwegs?",
@@ -11696,12 +11674,47 @@
             }
           ]
         },
+        "fragen": {
+          "text": "Zunder legt den Kanister beiseite und wischt sich die Finger an der Hose ab. „Frag. Aber schnell, das Öl wird kalt.“",
+          "choices": [
+            {
+              "text": "Erzähl mir von Wexmoor.",
+              "next": "stadt"
+            },
+            {
+              "text": "Was ist mit dem Leuchtturm?",
+              "next": "turm"
+            },
+            {
+              "text": "Die Grauspäher. Worauf muss ich achten?",
+              "next": "wache"
+            },
+            {
+              "text": "Wie sieht dein Steckbrief-Papier nochmal aus?",
+              "next": "papier",
+              "hide_if_clues": [
+                "wx_zunder_paper"
+              ]
+            },
+            {
+              "text": "Gibt es hier Leute wie mich? Pfadgänger ohne Zirkel?",
+              "next": "einzel",
+              "requires_flags": [
+                "k2_hideout"
+              ]
+            },
+            {
+              "text": "Das war's fürs Erste.",
+              "next": "start"
+            }
+          ]
+        },
         "stadt": {
           "text": "„Wexmoor steht auf Torf. Bis vor dreißig Jahren sank es jedes Jahr ein bisschen, dann kam das Licht. Unten am Güterbahnhof die Schleusen, im Salzmarkt die Händler, am Bojenhafen die Fischer und Schmuggler. Oben in der Oberstadt das Lichtamt und die Akademie, da wohnen die, die nicht nasse Füße kriegen. Und draußen das Pfahldorf, da gehst du nur hin, wenn die Alten dich lassen.“\n\n„Wenn du hier was finden willst, musst du die Stadt erst kennen. Alle sechs Ecken.“",
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ]
         },
@@ -11710,7 +11723,7 @@
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ],
           "gives_clues": [
@@ -11722,7 +11735,7 @@
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ]
         },
@@ -11734,7 +11747,7 @@
           "choices": [
             {
               "text": "Noch was anderes.",
-              "next": "start"
+              "next": "fragen"
             }
           ]
         },
@@ -11840,7 +11853,7 @@
           "choices": [
             {
               "text": "Danke.",
-              "next": "start"
+              "next": "fragen"
             }
           ]
         },
