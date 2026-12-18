@@ -6,9 +6,13 @@ import { canHurry, hurryCost, travelSafe, travelFast, afterHurryFight, travelDes
 import { personPlaces, aktuellesZiel, questTarget } from '../core/Guide.js';
 import { KARTEN_SYMBOLE, KARTEN_NOTIZ_LAENGE, KARTEN_NOTIZ_MAX, symbolSvg } from '../core/Kartennotizen.js';
 import { openPadKeyboard } from './PadKeyboard.js';
+import { vmTagKarte, VM_TAG_STADT } from '../data/vmTage.js';
 import {
   questUi, headFace, modeIcon, uiSprite, esc,
 } from './uiShared.js';
+
+/** K7: Varrowmouth hat an den drei Tagen vor dem Duell je eine eigene Stadtkarte (data/vmTage.js). */
+const tagesKarte = (s, city, rules) => (city === VM_TAG_STADT && vmTagKarte(s.flags)) || rules.map_image;
 
 export class UiReise {
   // --- Stadtkarte ----------------------------------------------------------------
@@ -19,7 +23,7 @@ export class UiReise {
     const all = s.content.travelRules;
     // Kapitel 2: Jede Stadt hat ihre eigene Karte (Wexmoor vorerst ohne gemaltes Bild, nur Ziele als Liste).
     const cityRules = all.cities?.[cityOf(s, current)];
-    const rules = cityRules ? { ...cityRules, pins: cityRules.pins ?? {} } : all;
+    const rules = cityRules ? { ...cityRules, pins: cityRules.pins ?? {}, map_image: tagesKarte(s, cityOf(s, current), cityRules) } : all;
     const dests = travelDestinations(s, current);
     this.travelDests = dests;
     this.travelPick = null;
@@ -103,7 +107,7 @@ export class UiReise {
     const ownCity = cityOf(s, s.map);
     const city = places.some((p) => p.city === ownCity) ? ownCity : places[0].city;
     const cityRules = all.cities?.[city];
-    const rules = cityRules ? { ...cityRules, pins: cityRules.pins ?? {} } : all;
+    const rules = cityRules ? { ...cityRules, pins: cityRules.pins ?? {}, map_image: tagesKarte(s, city, cityRules) } : all;
     const pins = rules.pins ?? {};
     this.travelDests = [];
     this.travelPick = null;
@@ -172,7 +176,7 @@ export class UiReise {
     const ownCity = cityOf(s, s.map);
     const city = cityOf(s, t.map);
     const cityRules = all.cities?.[city];
-    const rules = cityRules ? { ...cityRules, pins: cityRules.pins ?? {} } : all;
+    const rules = cityRules ? { ...cityRules, pins: cityRules.pins ?? {}, map_image: tagesKarte(s, city, cityRules) } : all;
     const pins = rules.pins ?? {};
     this.travelDests = [];
     this.travelPick = null;

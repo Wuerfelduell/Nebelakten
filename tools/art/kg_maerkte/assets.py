@@ -348,15 +348,23 @@ ALLE = {
     'kgm_kerzenstand': (kerzenstand, 'Kerzenstand mit brennenden Kerzen', 'nachtmarkt'),
 }
 
+# 16.12.: Der Schmugglerkarren sah wie ein Platzhalter aus; die Datei ist jetzt der Kistenkarren aus dem Codex-Vorrat und wird nicht überschrieben.
+ERSETZT = {'kgm_schmugglerkarren': 'Kistenkarren mit Deichsel (Codex-Vorrat nb2_railway_parcel_cart, 16.12. statt Skript-Platzhalter)'}
+
 if __name__ == '__main__':
     od = os.path.join(ROOT, 'public', 'sprites', 'props')
     pal = set(PAL)
     assets = []
     for name, (fn, zweck, orte) in ALLE.items():
+        p = os.path.join(od, name + '.png')
+        if name in ERSETZT:                                              # Datei kommt nicht mehr aus diesem Skript
+            from PIL import Image
+            im = Image.open(p)
+            assets.append({'id': name, 'file': f'props/{name}.png', 'width': im.width, 'height': im.height, 'zweck': ERSETZT[name], 'orte': orte, 'sha256': hashlib.sha256(open(p, 'rb').read()).hexdigest()})
+            continue
         im = fn().image()
         data = im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata()
         assert all(px[3] in (0, 255) and (px[3] == 0 or px[:3] in pal) for px in data), name
-        p = os.path.join(od, name + '.png')
         im.save(p)
         assets.append({'id': name, 'file': f'props/{name}.png', 'width': im.width, 'height': im.height, 'zweck': zweck, 'orte': orte, 'sha256': hashlib.sha256(open(p, 'rb').read()).hexdigest()})
         print(name, im.size)

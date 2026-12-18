@@ -3,6 +3,7 @@
 // Ist er an, öffnet dieselbe Tastenfolge die Testreise zu allen Karten.
 import { TEST_SETS, testCodeOk, testmodusOffen, watchUmlautCombo } from '../core/Testmodus.js';
 import { ZWISCHENSZENEN, zwischenszeneBauen } from '../data/zwischenszenen.js';
+import { KERNSZENEN, kernszeneBauen, thronShots } from '../data/kernszenen.js';
 import { BOSS_SZENEN } from '../data/bossSzenen.js';
 import { marathonKnopfText, openMarathon } from './TestMarathonUi.js';
 
@@ -46,11 +47,17 @@ function openTestReise(ui) {
   const groups = Object.entries(ui.state.testKarten()).map(([city, maps]) => `<h4>${esc(names[city] ?? city)}</h4>
     <div class="testreise">${maps.map((m) => `<button data-map="${esc(m.id)}" style="margin:1px">${esc(m.name)}</button>`).join('')}</div>`).join('');
   const zw = `<h4>Zwischenszenen ansehen</h4><div class="testreise">${ZWISCHENSZENEN.map((z) => `<button data-zw="${esc(z.id)}" style="margin:1px">${esc(z.id)}</button>`).join('')}</div>`;
+  const ks = `<h4>Kernszenen ansehen</h4><div class="testreise">${[...KERNSZENEN.map((k) => k.id), 'k3_thron_s', 'k3_thron_n'].map((k) => `<button data-ks="${esc(k)}" style="margin:1px">${esc(k)}</button>`).join('')}</div>`;
   const bs = `<h4>Boss-Zwischenszenen ansehen</h4><div class="testreise">${Object.keys(BOSS_SZENEN).map((k) => `<button data-bs="${esc(k)}" style="margin:1px">${esc(k)}</button>`).join('')}</div>`;
-  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${marathonHtml()}${ausruestungHtml(ui)}${bosseHtml(ui)}${zw}${bs}${groups}</div>
+  const el = ui.open('testreise', `<div data-no-tr><h3>Testmodus</h3><div style="max-height:60vh;overflow:auto">${marathonHtml()}${ausruestungHtml(ui)}${bosseHtml(ui)}${zw}${ks}${bs}${groups}</div>
     <div class="actions center"><button data-act="x">Schließen <span class="key">Esc</span></button></div></div>`);
   el.querySelectorAll('[data-map]').forEach((b) => { b.onclick = () => { ui.testRebuild = false; ui.close(); ui.scene?.travelTo?.(b.dataset.map, 'default'); }; });
   el.querySelectorAll('[data-bs]').forEach((b) => { b.onclick = () => { ui.close(); ui.bossSzene(b.dataset.bs, () => {}); }; });
+  el.querySelectorAll('[data-ks]').forEach((b) => { b.onclick = () => {
+    const id = b.dataset.ks;
+    const sz = id.startsWith('k3_thron') ? { id, kern: true, shots: thronShots(id === 'k3_thron_s', ui.state.hasP2?.()) } : kernszeneBauen(id);
+    ui.close(); ui.zwischenszene(sz, () => {});
+  }; });
   el.querySelectorAll('[data-zw]').forEach((b) => { b.onclick = () => { ui.close(); ui.zwischenszene(zwischenszeneBauen(ui.state, b.dataset.zw), () => {}); }; });
   el.querySelector('[data-act=x]').onclick = () => closeTestReise(ui);
   el.querySelector('[data-act=marathon]').onclick = () => { ui.testRebuild = false; openMarathon(ui); };

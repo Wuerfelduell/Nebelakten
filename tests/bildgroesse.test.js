@@ -41,3 +41,18 @@ test('Deck-Vorgaben ergänzen ein Profil und überleben den Start ohne Steam', t
   assert.equal(zugang().pad, 'aus');
   assert.equal(zugang().bild, 'scharf');
 });
+
+test('Handy: Bildschirmtastatur verkleinert das Bild nicht (Knöpfe bleiben unter dem Finger)', async () => {
+  const { fitHoehe, istTextfeld } = await import('../src/core/Bildgroesse.js');
+  const merk = {};
+  assert.equal(fitHoehe(360, { touch: true, tippt: false }, merk), 360);
+  assert.equal(fitHoehe(150, { touch: true, tippt: true }, merk), 360, 'Tastatur offen: alte Höhe bleiben');
+  assert.equal(bildFaktor(863, fitHoehe(150, { touch: true, tippt: true }, merk), 'auto', true), bildFaktor(863, 360, 'auto', true));
+  assert.equal(fitHoehe(360, { touch: true, tippt: false }, merk), 360, 'Tastatur zu');
+  assert.equal(fitHoehe(300, { touch: true, tippt: false }, merk), 300, 'echte Größenänderung ohne Textfeld gilt');
+  assert.equal(fitHoehe(150, { touch: false, tippt: true }, {} ), 150, 'Desktop unverändert');
+  assert.equal(istTextfeld({ tagName: 'INPUT', type: 'email' }), true);
+  assert.equal(istTextfeld({ tagName: 'INPUT', type: 'range' }), false);
+  assert.equal(istTextfeld({ tagName: 'BUTTON' }), false);
+  assert.equal(istTextfeld(null), false);
+});

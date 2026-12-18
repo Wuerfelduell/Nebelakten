@@ -16,11 +16,13 @@ import { cleanLaunen } from '../data/launen.js';
 import { cleanName, setPlayerNames } from './I18n.js';
 import { emptyGearSets } from './Gear.js';
 import { emptyInvNeu, cleanInvNeu } from './InvKomfort.js';
+import { restLast } from './Corruption.js';
+import { cleanVisionDigest } from './Pathways.js';
 
 /** Persönliche Werte, die zwischen den Spielern getauscht werden. */
 /** Flüchtige Platz-Flags der Koop-Rätsel (Paket AI). */
 export const KOOP_ROLE_FLAG = /^koop_[a-z_]+_p[12]$/;
-export const PERSONAL = ['hp', 'maxHp', 'inventory', 'weapon', 'gear', 'gearSets', 'invNeu', 'composure', 'pathway', 'unruhe', 'spiritVision', 'visionDigest', 'corrupted', 'setAside', 'corruptionAcc', 'talentCd', 'buffs', 'skillHidden', 'macken', 'launen'];
+export const PERSONAL = ['hp', 'maxHp', 'inventory', 'weapon', 'gear', 'gearSets', 'invNeu', 'composure', 'pathway', 'unruhe', 'spiritVision', 'visionDigest', 'corrupted', 'setAside', 'corruptionAcc', 'talentCd', 'buffs', 'skillHidden', 'quickItems', 'macken', 'launen'];
 
 export const P2_COMPOSURE_REGEN = 6; // pro Sekunde
 /** Seb 07.12. (Entscheidung 5): Hinweis statt Sperre, wenn Spieler 2 unter Sequenz 4 zur Starling-Suche dazukommt. */
@@ -75,7 +77,7 @@ export const partyMethods = {
         active: true, hp, maxHp: hp, inventory: items,
         weapon: this.content.party?.weapon ?? (items[P2_START.weapon] ? P2_START.weapon : null), gear: { hut: null, mantel: null, amulett: null }, gearSets: emptyGearSets(), invNeu: emptyInvNeu(),
         composure: 100, pathway: null, unruhe: 0, spiritVision: false, visionDigest: { map: null, total: 0 }, look: 'p2a',
-        corrupted: {}, setAside: [], corruptionAcc: 0, talentCd: {}, buffs: [], skillHidden: [], macken: cleanMacken(null), launen: cleanLaunen(null),
+        corrupted: {}, setAside: [], corruptionAcc: 0, talentCd: {}, buffs: [], skillHidden: [], quickItems: [], macken: cleanMacken(null), launen: cleanLaunen(null),
       };
     }
     this.p2.active = true;
@@ -122,9 +124,30 @@ export const partyMethods = {
     this.acting = this.acting === 1 ? 2 : 1;
   },
 
+  /**
+   * Wie withPlayer, aber n ist immer der echte Spieler, auch im Blick von Spieler 2 (Splitscreen rechts). withPlayer(1)
+   * bleibt dort „wer gerade handelt“, weil der Kampf rechts seinen einzigen Kämpfer als 1 führt.
+   */
+  fuerSpieler(n, fn, opts) {
+    return n === 1 && this.isP2View ? this.alsSpieler1(fn) : this.withPlayer(n, fn, opts);
+  },
+
+  /** Im Blick von Spieler 2 (core/Split.js p2View): fn sieht und ändert die Werte von Spieler 1. */
+  alsSpieler1(fn) {
+    const roh = this.rohZustand ?? this;
+    roh.p1Durchgriff = (roh.p1Durchgriff ?? 0) + 1;
+    try {
+      return fn();
+    } finally {
+      roh.p1Durchgriff -= 1;
+      if (!roh.p1Durchgriff) delete roh.p1Durchgriff;
+    }
+  },
+
   /** Führt fn mit den Werten des gerade nicht handelnden Spielers aus (egal ob das 1 oder 2 ist). */
   withPartner(fn) {
     if (!this.p2) return undefined;
+    if (this.isP2View) return this.alsSpieler1(fn); // Splitscreen rechts: der Partner ist Spieler 1
     this.swapPersonal();
     try {
       return fn();
@@ -180,14 +203,14 @@ export const partyMethods = {
     if (!it) return { ok: false, text: 'Unbekannter Gegenstand.' };
     if (it.kind === 'key') return { ok: false, text: 'Beweisstücke behält der Ermittler.' };
     const to = from === 1 ? 2 : 1;
-    const have = this.withPlayer(from, () => this.itemCount(id));
+    const have = this.fuerSpieler(from, () => this.itemCount(id));
     n = Math.min(n, have);
     if (n <= 0) return { ok: false, text: 'Davon ist nichts mehr da.' };
-    const tainted = this.withPlayer(from, () => this.corrupted?.[id] ?? 0);
-    this.withPlayer(from, () => this.removeItem(id, n));
-    this.withPlayer(to, () => this.addItem(id, n));
+    const tainted = this.fuerSpieler(from, () => this.corrupted?.[id] ?? 0);
+    this.fuerSpieler(from, () => this.removeItem(id, n));
+    this.fuerSpieler(to, () => this.addItem(id, n));
     // Die Korruption haftet am Stück und wandert mit
-    if (tainted) this.withPlayer(to, () => { this.corrupted[id] = Math.max(this.corrupted[id] ?? 0, tainted); });
+    if (tainted) this.fuerSpieler(to, () => { this.corrupted[id] = Math.max(this.corrupted[id] ?? 0, tainted); });
     this.emit('changed');
     return { ok: true, text: `${it.name}${n > 1 ? ` ×${n}` : ''} an Spieler ${to} gegeben.` };
   },
@@ -200,7 +223,7 @@ export const partyMethods = {
    */
   healPartner(amount, { pct = null } = {}) {
     if (!this.hasP2()) return 0;
-    const o = this.p2;
+    const o = this.isP2View ? this.rohZustand : this.p2; // Splitscreen rechts: der Partner ist Spieler 1 (Codex OA S9)
     const add = amount === 'full' ? o.maxHp : pct !== null ? Math.max(1, Math.round(o.maxHp * pct)) : amount;
     const before = o.hp;
     o.hp = Math.min(o.maxHp, o.hp + Math.max(0, add));
@@ -243,10 +266,10 @@ export const partyMethods = {
       active: !!p.active, hp: Math.max(1, Number.isFinite(p.hp) ? p.hp : P2_START.hp), maxHp: p.maxHp ?? 40, inventory,
       weapon: inventory[p.weapon] ? p.weapon : null, gear: this.cleanGear(p.gear, inventory), gearSets: this.cleanGearSets(p.gearSets), invNeu: cleanInvNeu(p.invNeu, inventory), composure: Number.isFinite(p.composure) ? p.composure : 100,
       pathway: this.readSavedPathway(p.pathway),
-      unruhe: Math.max(0, Math.min(99, Number.isFinite(unruhe) ? unruhe : 0)), spiritVision: false, visionDigest: { map: null, total: 0 },
+      unruhe: Math.max(0, Math.min(99, Number.isFinite(unruhe) ? unruhe : 0)), spiritVision: false, visionDigest: cleanVisionDigest(p.visionDigest),
       look: p.look === 'p2b' ? 'p2b' : 'p2a',
-      corrupted: Object.fromEntries(Object.entries(p.corrupted ?? {}).filter(([i, n]) => inventory[i] && n > 0)), setAside: [], corruptionAcc: 0,
-      talentCd: { ...(p.talentCd ?? {}) }, buffs: cleanBuffs(p.buffs), skillHidden: texte(p.skillHidden), macken: cleanMacken(p.macken), launen: cleanLaunen(p.launen),
+      corrupted: Object.fromEntries(Object.entries(p.corrupted ?? {}).filter(([i, n]) => inventory[i] && n > 0)), setAside: [], corruptionAcc: restLast(p.corruptionAcc), // Nachtlauf 16.12.: ging beim Laden verloren
+      talentCd: { ...(p.talentCd ?? {}) }, buffs: cleanBuffs(p.buffs), skillHidden: texte(p.skillHidden), quickItems: texte(p.quickItems).slice(0, 3), macken: cleanMacken(p.macken), launen: cleanLaunen(p.launen),
       ...(hatId(this.content.maps, p.map) ? { map: p.map, spawn: hatId(this.content.maps[p.map].spawns, p.spawn) ? p.spawn : 'default', position: standPosition(p.position) } : {}), // Kapitel 4: Splitscreen
     };
     this.splitOn = !!this.p2.map;

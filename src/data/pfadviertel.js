@@ -22,6 +22,12 @@ import { freieKachel, schlag } from './calderwickStory.js';
 import { kernzutat, ritualformel } from './seqHoch.js';
 import { herdSheet } from './monster200.js';
 
+const KRAEMER_FARBEN = [
+  { coat: '#5d5246', hat: '#3b3630', skin: '#c4a288', hair: '#4f4236', legs: '#38352f' },
+  { coat: '#4a5560', hat: '#30353b', skin: '#b8957a', hair: '#5a4a3c', legs: '#33363b' },
+  { coat: '#6a5a48', hat: '#42382e', skin: '#cfae92', hair: '#6b5a48', legs: '#3c3a35' },
+];
+
 export const FORMEL3_PREIS = 30000; // Seb 2026-11-26: 30.000 statt 15.000, dafür ab Seq 4 eine zufällige Seq-3-Formel je Zirkeltreffen
 // Geisteressenz bleibt marktfrei (tests/treffen.test.js: ab Seq 7 nur Treffen/Beute), sie fällt bei Viertel-Monstern und Herden
 const GRUNDZUTATEN = [['nebeltau', 30], ['silberstaub', 90]];
@@ -144,7 +150,10 @@ export function applyPfadviertel(content) {
     // Karte: Krämer am Eingang, Spuren und Herde quer durchs Viertel, das Herz in der Tiefe
     const near = map.spawns.default;
     const it = [];
-    it.push({ id: kraemerId(pid), kind: 'dialogue', dialogue: kraemerId(pid), tile: freieKachel(map, { near: [near[0] + 3, near[1] + 2] }), prompt: 'Der Krämer der Gilde', marker: true, visible_if: { requires_flags: ['k4_arrived'] } });
+    // Codex OD NL11: der Krämer steht als Figur hinter seinem Stand (vorher nur ein Glanzpunkt)
+    const figur = `${kraemerId(pid)}_figur`;
+    content.npcs[figur] ??= { name: 'Gildenkrämer', role: 'Krämer der Gilde', palette: KRAEMER_FARBEN[Object.keys(content.npcs).length % KRAEMER_FARBEN.length] };
+    it.push({ id: kraemerId(pid), kind: 'dialogue', dialogue: kraemerId(pid), sprite: `npc:${figur}`, tile: freieKachel(map, { near: [near[0] + 3, near[1] + 2] }), prompt: 'Der Krämer der Gilde', marker: true, visible_if: { requires_flags: ['k4_arrived'] } });
     map.interactables.push(it[0]);
     for (let i = 1; i <= HERDE.length; i++) {
       const vor = i === 1 ? ['k4_arrived'] : [`won_${herdId(pid, i - 1)}`];

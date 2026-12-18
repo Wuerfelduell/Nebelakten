@@ -126,7 +126,13 @@ export class WorldSceneAktion {
         this.ui.showCaseWall();
         break;
       case 'rivale_viertel': // Pfadviertel-Geschichte: der eigene Rivale hält das letzte Stück (data/pfadviertelGeschichte.js)
-        this.ui.openRivaleViertel?.(this.splitRole === 2 ? 2 : 1, def);
+        { // Codex OD NS14: der Rivale gehört zum Pfad des Viertels, nicht zu dem, der gerade drückt
+          const rs = this.realState ?? this.state;
+          const pid1 = rs.pathway?.id;
+          const pid2 = rs.p2?.pathway?.id;
+          const nr = pid1 === def.viertel && pid2 !== def.viertel ? 1 : pid2 === def.viertel && pid1 !== def.viertel ? 2 : (this.splitRole === 2 ? 2 : (rs.acting ?? 1));
+          this.ui.openRivaleViertel?.(nr, def);
+        }
         break;
       case 'combat':
         this.startCombat(def.encounter, def.after ?? null, { noLoot: !!def.no_loot }); // BQ: Schreinwachen ohne Beute, mit Folge
@@ -143,6 +149,7 @@ export class WorldSceneAktion {
         const nap = st.kind === 'nickerchen';
         this.playPlayerAction('rest');
         this.sfx(worldSound('rest'));
+        const muedeVorher = !nap && (this.state.pathway || this.state.p2?.pathway) ? this.state.muedigkeit?.().stufe ?? 0 : 0; // Übermüdung (core/Wetter.js)
         this.state.schlafMerken(st.kind);
         const healed = this.state.heal(Math.round(this.state.maxHp * (nap ? NAP_HEAL : 1)));
         this.state.setComposure(nap ? Math.max(this.state.composure, 60) : 100);
@@ -158,7 +165,7 @@ export class WorldSceneAktion {
         if (traum) this.state.emit('traum', { kind: traum.kind, partner: partner?.kind ?? null });
         for (const t of [traum, partner]) if (t?.text) galerieMerke('traeume', null, { titel: t.titel ?? (t.kind === 'albtraum' ? 'Albtraum' : ''), text: t.text, tafel: t.tafel }); // Galerie: Traumbild
         const text = [nap ? 'Du döst eine Weile, richtig schlafen kannst du erst nachts.' : def.text, dream, traum?.text].filter(Boolean).join('\n\n');
-        const footer = (healed > 0 ? `+${healed} Leben, Nerven beruhigt.` : 'Du bist ausgeruht.') + (calm ? ` Am Waschtisch: -${calm} Unruhe.` : '');
+        const footer = (healed > 0 ? `+${healed} Leben, Nerven beruhigt.` : 'Du bist ausgeruht.') + (calm ? ` Am Waschtisch: -${calm} Unruhe.` : '') + (muedeVorher >= 2 ? ' Die Übermüdung fällt von dir ab.' : '');
         const titel = traum && traum.kind !== 'ruhig' ? traum.titel ?? (traum.kind === 'albtraum' ? 'Albtraum' : 'Ein Traum') : traum?.titel ?? def.title;
         const schlaf = () => {
           this.ui.showMessage(titel, text, { footer, ...(traum ? { aside: traumTafelHtml(traum.tafel), extra: partner ? traumPartnerHtml(partner) : '' } : {}) });
@@ -236,6 +243,11 @@ export class WorldSceneAktion {
     if (hold && !this.state.pendingTravel) { this.ui.toast?.(hold, 'warn'); return; }
     if (!this.state.content.maps[mapId]) throw new Error(`Unbekannter Ort: ${mapId}`);
     mapId = this.state.variantOf?.(mapId) ?? mapId; // CH: Briarholt kalt oder warm
+    // Codex OD NB1: Kämpft die andere Hälfte gerade, wartet die Fahrt in eine andere Stadt (sonst hing deren Kampf fest)
+    if (this.realState.splitOn && this.realState.splitKampf && this.realState.splitWechseltStadt?.(mapId)) {
+      this.ui.toast?.('Warte, bis dein Mitspieler seinen Kampf beendet hat. Ohne ihn fährt der Zug nicht.', 'warn');
+      return;
+    }
     // Kapitelwechsel: erst die Reise als Zwischenszene (data/zwischenszenen.js), einmal je Wechsel; danach geht es hier weiter
     const zwState = this.realState ?? this.state;
     const zw = !reiseszene && this.ui?.zwischenszene ? zwischenszeneFuer(zwState, this.state.content.maps[this.state.map]?.city ?? 'kettlegate', this.state.content.maps[mapId]?.city ?? 'kettlegate') : null;
@@ -283,6 +295,8 @@ export class WorldSceneAktion {
         const wer3 = this.realState.splitOn ? [this.state.isP2View ? 2 : 1] : [1, 2];
         for (const n of wer3) rueckSetzen(this.state.flags, n, this.state.map);
       }
+      // Codex OD S7: Flags, die erst nach dem Verlassen eines Ortes gelten (z. B. Noel merkt Idas Verschwinden beim nächsten Besuch)
+      for (const r of this.state.content.kartenwechsel ?? []) if (this.realState.meets(r.wenn)) for (const f of r.sets_flags ?? []) this.realState.flags.add(f);
       this.state.map = mapId;
       if (reiseszene) zwState.flags.add(ZW_FLAG(reiseszene));
       this.state.spawn = spawn ?? 'default';

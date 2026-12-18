@@ -1,0 +1,22 @@
+Prüfung OL gegen origin/main
+
+docs/art/ol/tafel.png  [neu]  2512x3028, 804 Farben
+public/sprites/battle/enemy_fadenspinne__kokonspinne_ol.png  [neu]  384x320, 23 Farben; Figur 53–56 px in 64er-Zelle
+public/sprites/battle/enemy_o3_oberhaupt_kessel_ol.png  [neu]  576x576, 22 Farben; Figur 86–87 px in 96er-Zelle
+public/sprites/battle/enemy_schlachtergehilfe_me_ol.png  [neu]  288x240, 19 Farben; Figur 40–42 px in 48er-Zelle
+public/sprites/battle/enemy_vg_all_marktschreier_ne_ol.png  [neu]  288x240, 24 Farben; Figur 41–42 px in 48er-Zelle
+public/sprites/battle/enemy_vg_bh_bluetenkopf_ol.png  [neu]  288x240, 25 Farben; Figur 40–43 px in 48er-Zelle
+public/sprites/battle/enemy_vg_cw_rohrpostwespe__k4s_erntehelfer_ne_ol.png  [neu]  288x240, 19 Farben; Figur 40–42 px in 48er-Zelle
+public/sprites/battle/enemy_wx_pfandleiherin_mu_ol.png  [neu]  288x240, 28 Farben; Figur 40–42 px in 48er-Zelle
+public/sprites/battle/hg_battle_echo__rv2_ol.png  [neu]  576x576, 27 Farben; Figur 84–87 px in 96er-Zelle
+public/sprites/battle/hg_battle_eisen__rv2_ol.png  [neu]  576x576, 24 Farben; Figur 84–87 px in 96er-Zelle
+public/sprites/battle/hg_battle_faden__rv2_ol.png  [neu]  576x576, 28 Farben; Figur 84–87 px in 96er-Zelle
+public/sprites/battle/hg_battle_kessel__rv2_ol.png  [neu]  576x576, 29 Farben; Figur 89–90 px in 96er-Zelle
+public/sprites/battle/hg_battle_kessel__vz_ol.png  [neu]  576x576, 27 Farben; Figur 87–89 px in 96er-Zelle
+public/sprites/battle/hg_battle_maske__rv2_ol.png  [neu]  576x576, 28 Farben; Figur 86–89 px in 96er-Zelle
+public/sprites/battle/hg_battle_schluessel__rv2_ol.png  [neu]  576x576, 24 Farben; Figur 84–87 px in 96er-Zelle
+public/sprites/battle/hg_battle_schluessel__rv_ol.png  [neu]  576x576, 27 Farben; Figur 85–88 px in 96er-Zelle
+public/sprites/battle/hg_battle_sq_uhr__rv2_ol.png  [neu]  576x576, 29 Farben; Figur 83–86 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

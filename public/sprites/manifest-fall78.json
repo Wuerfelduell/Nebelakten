@@ -400,11 +400,11 @@
     {
       "id": "enemy_miss_wren",
       "file": "battle/enemy_miss_wren.png",
-      "width": 576,
-      "height": 672,
+      "width": 768,
+      "height": 896,
       "transparent": true,
-      "frameWidth": 96,
-      "frameHeight": 96,
+      "frameWidth": 128,
+      "frameHeight": 128,
       "columns": 6,
       "rows": 7,
       "animations": {
@@ -488,18 +488,18 @@
           "repeat": 0
         }
       },
-      "baseline": 94,
+      "baseline": 110,
       "facing": "left",
       "windupHoldFrames": 2
     },
     {
       "id": "enemy_miss_wren_netz",
       "file": "battle/enemy_miss_wren_netz.png",
-      "width": 576,
-      "height": 672,
+      "width": 768,
+      "height": 896,
       "transparent": true,
-      "frameWidth": 96,
-      "frameHeight": 96,
+      "frameWidth": 128,
+      "frameHeight": 128,
       "columns": 6,
       "rows": 7,
       "animations": {
@@ -581,7 +581,7 @@
           "repeat": 0
         }
       },
-      "baseline": 94,
+      "baseline": 110,
       "facing": "left",
       "windupHoldFrames": 2
     },

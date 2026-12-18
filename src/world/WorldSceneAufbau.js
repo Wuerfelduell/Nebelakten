@@ -249,6 +249,9 @@ export class WorldSceneAufbau {
   buildNpcs() {
     this.roamingNpcs = [];
     this.npcsWithExtras = [];
+    const zahl = {};
+    for (const def of this.mapDef.npcs ?? []) zahl[def.id] = (zahl[def.id] ?? 0) + 1;
+    const doppelt = new Set(Object.keys(zahl).filter((id) => zahl[id] > 1));
     for (const def of this.mapDef.npcs ?? []) {
       const npc = this.state.content.npcs[def.id];
       if (!npc) throw new Error(`Unbekannte Figur: ${def.id}`);
@@ -284,7 +287,9 @@ export class WorldSceneAufbau {
         this.roamingNpcs.push(item);
       }
       this.interactables.push(item);
-      this.registerVisibility(item, def, item.parts);
+      // Dieselbe Figur steht teils mehrfach in der Karte (Stellen aus mehreren Paketen): auch Einträge ohne visible_if prüfen,
+      // damit refreshVisibility je Figur nur einen Eintrag zeigt (Prüfung K4–K7, 16.12.: Klammer, Vera, Frost … doppelt im Raum).
+      if (def.visible_if || doppelt.has(def.id)) this.conditional.push({ obj: item, def, parts: item.parts });
     }
   }
 
@@ -485,10 +490,14 @@ export class WorldSceneAufbau {
     // Ein laufendes geheimes Treffen hat Vorrang (es dauert nur ein paar Minuten)
     const t = s.gatheringTarget?.() ?? aktuellesZiel(s);
     if (!t || !t.map) return null;
-    const id = t.map === s.map ? t.id : nextHop(s.content, s.map, t.map)?.via;
+    const id = t.map === s.map ? t.id : nextHop(s.content, s.map, t.map, { state: s.realState ?? s })?.via;
     if (!id) return null;
     const it = this.interactables.find((x) => x.def.id === id && x.active);
-    if (!it) return null;
+    if (!it) {
+      // Prüfung OB L11 (16.12.): Ziel ist ein Gegner auf der Karte (Heilige der Höfe heißen hs2_hoefe_N, das Ziel nennt den Kampf)
+      const r = t.map === s.map ? (this.roamers?.list ?? []).find((x) => x.alive && (x.id === id || x.def?.encounter === id)) : null;
+      return r ? this.goalUeberBruecke({ x: r.body.x, y: r.body.y - 20 }) : null;
+    }
     return this.goalUeberBruecke({ x: it.x, y: it.y - (it.kind === 'npc' ? 26 : 12) });
   }
 

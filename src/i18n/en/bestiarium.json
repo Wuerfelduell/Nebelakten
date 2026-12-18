@@ -63,5 +63,9 @@
  "Nächster ›": "Next ›",
  "Einpassen": "Fit",
  "Verkleinern": "Zoom out",
- "Vergrößern": "Zoom in"
+ "Vergrößern": "Zoom in",
+ "Fassungen": "Versions",
+ "Fassung {0}": "Version {0}",
+ "{0} Fassungen": "{0} versions",
+ "{0}–{1} Leben": "{0}–{1} health"
 }

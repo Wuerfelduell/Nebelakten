@@ -10,10 +10,17 @@ function endeVon(state, fall) {
 }
 
 /** Tafel einer Stadt: Grundtext und/oder Text zum Ende; ohne beides keine Tafel. */
+/** Besetzung des Abspanns: wie beim Spielende (Flag aus setEnding), bei älteren Ständen wie gerade. */
+export function abspannZuZweit(state) {
+  if (state.flags?.has('abspann_zu_zweit')) return !!state.p2;
+  if (state.flags?.has('abspann_allein')) return false;
+  return !!state.hasP2?.();
+}
+
 function stadtTafel(state, key, fall) {
   const t = ABSPANN_TAFELN[key];
   const id = fall ? endeVon(state, fall) : null;
-  const zumEnde = (id && state.hasP2?.() ? t.text[`${id}__koop`] : null) ?? t.text[id] ?? (t.grund ? null : t.text._); // Koop-Lesart, falls vorhanden
+  const zumEnde = (id && abspannZuZweit(state) ? t.text[`${id}__koop`] : null) ?? t.text[id] ?? (t.grund ? null : t.text._); // Koop-Lesart, falls vorhanden
   const grund = (t.grund_wenn ?? []).find(([f]) => state.flags?.has(f))?.[1] ?? t.grund; // je Ausgang (z. B. Dunscar: getragen oder nachgestiegen)
   const teile = [grund, zumEnde, t.schluss].filter(Boolean).map(de);
   if (!teile.length) return null;
@@ -51,7 +58,7 @@ function rivaleTafel(state, n) {
  * Spieler 2) wurde und im Koop eine gemeinsame Tafel. { id, titel, meta: [Text], text, spieler? }
  */
 export function abspannTafeln(state) {
-  const koop = !!state.hasP2?.();
+  const koop = abspannZuZweit(state);
   const out = [
     stadtTafel(state, 'reise', ABSPANN_FAELLE.varrowmouth),
     stadtTafel(state, 'kettlegate', ABSPANN_FAELLE.kettlegate),

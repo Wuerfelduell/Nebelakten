@@ -121,7 +121,9 @@ export function applyBriarholtStory(content) {
 
   // Anreise: Platzhalter-Beschriftungen der Codex-Stationen
   for (const m of Object.values(content.maps)) for (const it of m.interactables ?? []) {
-    if (it.id === 'bha_ankunft_station') Object.assign(it, { prompt: 'Der Heizer am Dampfrohr', marker: true });
+    // Codex OD NL11: Frost steht sichtbar am Rohr (vorher nur ein Glanzpunkt)
+    if (it.id === 'bha_ankunft_station') Object.assign(it, { prompt: 'Der Heizer am Dampfrohr', marker: true, sprite: 'npc:bh_bellweather' });
+    if (it.id === 'bho_postkartenschreiber_station') it.marker = true;
     if (it.id === 'bha_reise_station') it.prompt = 'Die Kutsche nach Briarholt';
   }
 
@@ -146,7 +148,11 @@ export function applyBriarholtStory(content) {
     if (!m) continue;
     const t1 = freieKachel(m, { seed: 'k5s_leitung', minDist: 4 });
     m.interactables.push({ id: 'k5s_leitung', kind: 'read', tile: t1, prompt: 'Ein Rohr, das nach oben führt', title: 'Die Leitung nach oben', marker: true, scene: 'bh_lese_ventilschilder',
-      visible_if: { requires_flags: ['k5_arrived'] }, done_flag: 'k5s_leitung', text: LEITUNG_TEXT });
+      visible_if: { requires_flags: ['k5_arrived', 'bha_akt3_done'], hide_if_flags: ['k5s_leitung_kalt'] }, done_flag: 'k5s_leitung', text: LEITUNG_TEXT }); // Prüfung K4–K7 (16.12.): erst nach Akt 3, sonst verrät das Merkblatt Akt 2 und 3 (Gewicht, Orla)
+    // Codex OA L10: Nach dem Abdrehen ist das Rohr kalt, der alte Lesetext („warm wie ein Körper“) passt dann nicht mehr
+    m.interactables.push({ id: 'k5s_leitung_kalt_lesen', kind: 'read', tile: t1, prompt: 'Das kalte Rohr', title: 'Die Leitung nach oben',
+      visible_if: { requires_flags: ['k5s_leitung_kalt'] },
+      text: 'Das Rohr ist kalt. Auf dem Messing hat sich Reif gebildet, unter KUR und KRONENARCHIV ist er schon wieder weggetaut, unter OBEN nicht.\n\nDas Merkblatt der Klinik hängt noch daneben. Jemand hat die Bleistiftzeile über Orla durchgestrichen.' });
     const t2 = freieKachel(m, { near: t1 });
     m.interactables.push({ id: 'k5s_sammler', kind: 'combat', encounter: K5S_SAMMLER, tile: t2, prompt: 'Der Sammler der Linie', marker: true,
       visible_if: { requires_flags: ['k5s_leitung', 'kapitel5_done'], hide_if_flags: [`won_${K5S_SAMMLER}`] } });
@@ -171,12 +177,13 @@ export function applyBriarholtStory(content) {
     if (ch.next === 'bhn_brief_dunscar' && ch.hide_if_flags) ch.hide_if_flags = ch.hide_if_flags.filter((f) => f !== 'kapitel4_done');
   content.cases = [...(content.cases ?? []).filter((c) => c.id !== 'kapitel5_kur'), { id: 'kapitel5_kur', title: 'Kapitel 5: Die Kur der Gefallenen' }];
   content.quests.k5_kur = {
-    title: 'Kapitel 5: Die Kur der Gefallenen', kind: 'main', case: 'kapitel5_kur',
+    title: 'Kapitel 5: Die Kur der Gefallenen', kind: 'main', case: 'kapitel5_kur', verfolgen: true, // übernimmt den Wegweiser bei der Ankunft
     summary: 'Wetherbys Kisten gingen die Linie hinunter nach Briarholt, in die Kur. Dort wird den Gefallenen etwas entnommen, und es geht wieder hinauf, zu Starling. Finde heraus, was, und dreh es ab.',
     steps: [
-      { text: 'Folge dem Heizer Frost am Kutschenhof', done: { requires_flags: ['k5_arrived'] }, target: { map: 'bh_kutschenhof', id: 'bha_ankunft_station', label: 'Kutschenhof' } },
+      { text: 'Folge dem Heizer Frost zum Dampfrohr am Kutschenhof', done: { requires_flags: ['k5_arrived'] }, target: { map: 'bh_kutschenhof', id: 'bha_ankunft_station', label: 'Kutschenhof' } },
+      { text: 'Geh mit Frost den Akten von Briarholt nach, bis du Orla gefunden hast', done: { requires_flags: ['bha_akt3_done'] }, ziel_aus_quests: ['bha_akt1', 'bha_akt2', 'bha_akt3'], target: { map: 'bh_buegelraum', id: 'bh_bellweather', label: 'Frosts Bügelraum' } },
       { text: 'Finde heraus, wohin die Kur das Entnommene schickt', done: { requires_flags: ['k5s_leitung'] }, target: { map: 'bh_verteilanlage', id: 'k5s_leitung', label: 'Verteilanlage' } },
-      { text: 'Entscheide, was aus der Klinik wird (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] } },
+      { text: 'Entscheide, was aus der Klinik wird (Akten von Briarholt)', done: { requires_flags: ['kapitel5_done'] }, ziel_aus_quests: ['bha_akt4', 'bha_akt5'] },
       { text: 'Halte den Sammler der Linie auf', done: { requires_flags: [`won_${K5S_SAMMLER}`] }, target: { map: 'bh_verteilanlage', id: 'k5s_sammler', label: 'Verteilanlage' } },
       { text: 'Dreh die Leitung nach oben ab', done: { requires_flags: ['k5s_leitung_kalt'] }, target: { map: 'bh_verteilanlage', id: 'k5s_zug2', label: 'Verteilanlage' } },
     ],
@@ -185,5 +192,70 @@ export function applyBriarholtStory(content) {
   if (gossip) for (const map of Object.keys(gossip)) gossip[map] = [...gossip[map],
     { text: 'Aus Calderwick kommen sie in Kisten und gehen in Kapseln. Dazwischen nennt man es Kur.', requires_flags: ['k5_arrived'] },
     { text: 'Hinter der Verteilanlage geht ein Rohr nach oben. Im Winter wärmen sich die Kutscher daran. Keiner fragt, warum es warm ist.', requires_flags: ['k5_arrived'] }];
+  bossAbschnitte(content);
+  // Codex OD NS12: Ist der Fall geschlossen, bietet die Verhörperson das Verhör nicht mehr an (Felix sagte sonst nach
+  // Orlas Abreise noch „Orla ist noch hier.“)
+  for (const d of Object.values(content.dialogues)) for (const n of Object.values(d?.nodes ?? {})) for (const c of n.choices ?? []) {
+    const m = typeof c.next === 'string' && c.next.match(/^bha_verhoer_(\d\d)$/);
+    if (m) c.hide_if_flags = [...new Set([...(c.hide_if_flags ?? []), `bha_${m[1]}_geschlossen`])];
+  }
+  // Codex OD NS2: Die zwölf Befragungen in den Stillenhäusern lagen auf leeren Bodenfeldern. Jetzt glänzt jeder Platz
+  // und trägt den Namen, bis die Person gefragt ist.
+  for (const mid of ['bh_stillenhaeuser', 'bh_stillenhaeuser__warm']) {
+    for (const it of content.maps[mid]?.interactables ?? []) {
+      const m = it.id?.match(/^bha_patient_([a-z]+)_station$/);
+      if (!m || it.sprite) continue;
+      it.marker = true;
+      it.label ??= it.prompt?.replace(/^Mit (.+) sprechen$/, '$1');
+    }
+  }
   return content;
+}
+
+// Codex OA S6: Die Briarholter Bosse (Glasgärtner, Atemkessel, Blütenmund) haben zwei bzw. drei Abschnitte. Der Akten-Zugang
+// startete aber immer Abschnitt 1 neu, und schon nach Abschnitt 1 hieß es „Du sicherst die Proben“. Jetzt führt derselbe
+// Zugang zum nächsten offenen Abschnitt (wenn der Raum dafür warm ist), und erst der letzte Abschnitt meldet den Erfolg.
+const BOSS_ABSCHNITTE = [
+  { akte: 'bha_glasgaertner', boss: 'vg_bh_boss_glasgaertner', ventil: 'bha_ventil_palm_offen', raum: 'Palmhaus', phasen: 2 },
+  { akte: 'bha_atemkessel', boss: 'vg_bh_boss_waescherei', ventil: 'bha_ventil_waesche_offen', raum: 'Wäscherei', phasen: 2 },
+  { akte: 'bha_bluetenmund', boss: 'vg_bh_boss_mutterwurzel', ventil: 'bha_ventil_wurzel_offen', raum: 'Wurzelkammer', phasen: 3 },
+];
+const ABSCHNITT_SIEG = 'Der erste Abschnitt ist gebrochen. Dahinter rührt sich der Rest. Gesichert ist noch nichts.';
+const ABSCHNITT_WARM = 'Der erste Abschnitt ist gebrochen, der Rest sitzt tiefer im Raum. Dorthin kommst du erst, wenn das Ventil den Raum wärmt. Dreh es im Ventilkreis auf, dann geht es hier weiter.';
+export const BOSS_ABSCHNITT_TEXTE = [ABSCHNITT_SIEG, ABSCHNITT_WARM];
+
+function bossAbschnitte(content) {
+  for (const b of BOSS_ABSCHNITTE) {
+    const d = content.dialogues[b.akte];
+    const start = d?.nodes?.[d.start];
+    if (!start || !content.encounters[b.boss]) continue;
+    const geloest = `${b.boss}_geloest`;
+    // Abschnitt 1 meldet keinen Erfolg mehr (Abschnitt 2 von 3 beim Blütenmund ebenso)
+    content.encounters[b.boss].win_text = ABSCHNITT_SIEG;
+    const kampf = start.choices.find((c) => c.next === `${b.akte}_kampf`);
+    if (!kampf) continue;
+    const ziele = [];
+    for (let n = b.phasen; n >= 2; n--) {
+      const enc = `${b.boss}_phase${n}`;
+      if (!content.encounters[enc]) continue;
+      const node = `${b.akte}_kampf${n}`;
+      d.nodes[node] = { ...d.nodes[`${b.akte}_kampf`], combat: enc, encounter: undefined };
+      ziele.push({ node, requires_flags: [b.ventil, `${b.boss}_phase${n - 1}_done`] });
+    }
+    d.nodes[`${b.akte}_warm`] = { text: ABSCHNITT_WARM, choices: [{ text: 'Für jetzt genug.' }] };
+    ziele.push({ node: `${b.akte}_warm`, requires_flags: [`${b.boss}_phase1_done`] }, { node: `${b.akte}_kampf` });
+    kampf.next = ziele;
+    kampf.hide_if_flags = [...new Set([...(kampf.hide_if_flags ?? []), geloest, `${b.akte}_geloest`])];
+    // Codex OD (OA S6 Rest): Akte, Ort und Ablauf-Tafel teilen einen Abschluss. Nach dem Sieg kein Frieden mehr,
+    // der friedliche Weg löst auch den Ort, und das Anerkennen an der Tafel schließt die Akte.
+    const frieden = start.choices.find((c) => c.next === `${b.akte}_frieden`);
+    if (frieden) frieden.hide_if_flags = [...new Set([...(frieden.hide_if_flags ?? []), geloest, `${b.akte}_geloest`])];
+    const frNode = d.nodes[`${b.akte}_frieden`];
+    if (frNode) frNode.sets_flags = [...new Set([...(frNode.sets_flags ?? []), geloest])];
+    const sieg = start.choices.find((c) => c.next === `${b.akte}_sieg`);
+    if (sieg) sieg.hide_if_flags = [...new Set([...(sieg.hide_if_flags ?? []), `${b.akte}_geloest`])];
+    const tafel = b.akte.replace(/^bha_/, 'bho_');
+    const fertig = content.dialogues[`${tafel}_ablauf`]?.nodes?.[`${tafel}_ablauf_fertig`];
+    if (fertig) fertig.sets_flags = [...new Set([...(fertig.sets_flags ?? []), `${b.akte}_geloest`])];
+  }
 }

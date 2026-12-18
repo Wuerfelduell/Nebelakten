@@ -51,6 +51,7 @@ import { mackenMethods } from './Macken.js';
 import { launenMethods } from './Launen.js';
 import { rivaleMethods } from './Rivale.js';
 import { kopfgeldjaegerMethods } from './Kopfgeldjaeger.js';
+import { geruechtMethods, paktMethods } from './Geruechte.js';
 import { lexikonMethods } from './Lexikon.js';
 import { kartennotizenMethods } from './Kartennotizen.js';
 import { statistikMethods } from './Statistik.js';
@@ -594,6 +595,7 @@ export class GameState {
     if (e.claim || e.replacement) this.applyClaims(e, { commandId }); // BG: persönliche Abholung bzw. Ersatzprobe (nur mit bestätigtem Befehl)
     for (const [id, n] of Object.entries(e.takes_items ?? {})) this.removeItem(id, n);
     if (e.heal) { this.heal(e.heal === 'full' ? this.maxHp : e.heal); this.healPartner(e.heal); }
+    if (e.schlaf) this.ausschlafen?.(); // richtiger Schlaf außerhalb des Betts (Nachtzug): Übermüdung weg (core/Wetter.js)
     if (e.gives_money) this.addMoney(e.gives_money, { loot: true, reason: e.honor_reason ?? '' });
     if (e.takes_money) this.addMoney(-e.takes_money);
     if (e.ending) this.setEnding(e.ending);
@@ -1062,6 +1064,8 @@ export class GameState {
     if (!end) throw new Error(`Unbekanntes Ende: ${id}`);
     if (this.endings[end.case] === id) return; // Wiederholte Bestätigung löst Lohn und Endbild nur einmal aus.
     this.endings[end.case] = id;
+    // Codex OB S9: Wer beim Spielende dabei war, bleibt im Abspann so (ein später dazugeholter Spieler 2 schreibt ihn nicht um)
+    if (end.case === 'kapitel6') this.flags.add(this.hasP2?.() ? 'abspann_zu_zweit' : 'abspann_allein');
     this.emit('ending', id);
     const before = this.honor;
     this.applyEffects({ ...end, ending: undefined, honor_reason: end.title });
@@ -1299,6 +1303,31 @@ export class GameState {
     if (this.flags.has('won_hs2_starling') && !this.flags.has('k6_enthuellt') && this.item('rest_koenig_starling')
       && !this.itemCount('rest_koenig_starling') && !this.p2?.inventory?.rest_koenig_starling) this.inventory.rest_koenig_starling = 1;
     this.startBonusakteK2(); // alte Stände: Kapitel 2 fertig, aber noch kein Wegweiser nach Dunscar
+    // Prüfung K4–K7 (16.12.): alte Stände nach dem Thron bzw. nach Bilanz V bekommen die neuen Wegweiser-Aufträge nachgereicht
+    for (const [id, schon, noch] of [['k7_kuestenbahn', 'kapitel6_done', 'k6_arrived'], ['k7_schlusszeile', 'k6_akt5_done', 'k6_done']])
+      if (this.flags.has(schon) && !this.flags.has(noch) && this.quest(id) && this.quests[id] === undefined) this.startQuest(id);
+    // Codex OB B1: Gespeichert mitten in der Zollkontrolle (Ankunft gesetzt, Ortswechsel noch offen) → Fahrt beim Laden abschließen
+    // (nur im Bügelraum, wo die Abfahrt steht, und solange in Varrowmouth noch nichts geschehen ist)
+    if (this.flags.has('k6_arrived') && !this.flags.has('k6_akt1_done') && this.content.maps.vm_zollhafen
+      && (this.map === 'bh_buegelraum' || this.map === 'bh_buegelraum__warm')) { this.map = 'vm_zollhafen'; this.spawn = 'default'; this.position = null; }
+    // Codex OE S9: Altstand mit K7-Ende, aber ohne Abspann-Besetzung: beim ersten Laden festhalten, wer gerade dabei ist
+    if (this.endings?.kapitel6 && !this.flags.has('abspann_zu_zweit') && !this.flags.has('abspann_allein')) this.flags.add(this.hasP2?.() ? 'abspann_zu_zweit' : 'abspann_allein');
+    // Codex OE S4: Altstände mit Nells Antwort, die nicht zur Lesung passt (Antwort nach der Enthüllung gewechselt): die Lesung gilt
+    const nellNach = { k6_lesen_ja: 'k6_nell_stimmt_zu', k6_lesen_nein: 'k6_nell_lehnt_ab', k6_lesen_ohne: null };
+    for (const [gelesen, nell] of Object.entries(nellNach)) {
+      if (!this.flags.has(gelesen)) continue;
+      for (const f of ['k6_nell_stimmt_zu', 'k6_nell_lehnt_ab']) if (f !== nell) this.flags.delete(f);
+      if (nell) this.flags.add(nell);
+      break;
+    }
+    // Codex OB B2: Kapitel 5 beendet, aber die Endmarke fehlt (Abfahrt am Bügelraum hängt daran) → aus dem gespeicherten Ende
+    const k5ende = this.endings?.kapitel5;
+    if (this.flags.has('kapitel5_done') && !['wahl', 'winter', 'verwahrt', 'schmerzlos'].some((e) => this.flags.has(`bha_end_${e}`))) {
+      // Codex OE NS5: ohne gespeichertes Ende die schon erschienene Briarholt-Zeitung als Beleg nehmen, sonst schriebe die Abfahrt ein zweites Ende
+      const ausZeitung = (this.papers ?? []).find((id) => /^bha_zeitung_(wahl|winter|verwahrt|schmerzlos)$/.test(id))?.slice(12);
+      const e = typeof k5ende === 'string' && k5ende.startsWith('bha_') ? k5ende.slice(4) : ausZeitung ?? null;
+      this.flags.add(`bha_end_${['wahl', 'winter', 'verwahrt', 'schmerzlos'].includes(e) ? e : 'wahl'}`);
+    }
     this.dunscarOffen(); // Seb 2026-11-12: Hör-Fährte gestrichen, Schichtbund offen
     this.questsAusSchritten(); // Altstände: schon erfüllte Aufträge (Kasse, Heimkehr, Alte Feinde) schließen
     this.calderwickOffen(); // Kapitel 4: Calderwick ohne Akte, alle Viertel offen
@@ -1313,4 +1342,4 @@ export class GameState {
 /** Fortschrittsflags der verlängerten Akt-V-Fassung (AP), in Spielreihenfolge. */
 export const K2_AKT5_STEPS = ['k2v_boot_bereit', 'k2v_keller_passiert', 'k2v_aufstieg_passiert', 'k2v_abschied_done'];
 
-Object.assign(GameState.prototype, chiffreMethods, starlingBogenMethods, bestiarMethods, partyMethods, gearMethods, vergleichMethods, corruptionMethods, pathwayMethods, artifactMethods, gatheringMethods, wantedMethods, bondMethods, relationMethods, auctionMethods, probeMethods, artisanMethods, kahnMethods, newspaperMethods, signalMethods, clockMethods, claimMethods, claimEinbauMethods, signalRouteMethods, talentMethods, sektenMethods, sudeMethods, seq5Methods, seq4Methods, seqHochMethods, bedarfMethods, invKomfortMethods, splitMethods, pfadHandelMethods, erfolgeMethods, postMethods, benannteMethods, tiereMethods, fahrendeAuktionMethods, hausMethods, nebelseiteMethods, testmodusMethods, schwierigkeitMethods, mackenMethods, launenMethods, kopfgeldjaegerMethods, wetterMethods, lagerfeuerMethods, rivaleMethods, verdauProbeMethods, heimkehrMethods, lexikonMethods, kartennotizenMethods, statistikMethods, formelHerkunftMethods);
+Object.assign(GameState.prototype, chiffreMethods, starlingBogenMethods, bestiarMethods, partyMethods, gearMethods, vergleichMethods, corruptionMethods, pathwayMethods, artifactMethods, gatheringMethods, wantedMethods, bondMethods, relationMethods, auctionMethods, probeMethods, artisanMethods, kahnMethods, newspaperMethods, signalMethods, clockMethods, claimMethods, claimEinbauMethods, signalRouteMethods, talentMethods, sektenMethods, sudeMethods, seq5Methods, seq4Methods, seqHochMethods, bedarfMethods, invKomfortMethods, splitMethods, pfadHandelMethods, erfolgeMethods, postMethods, benannteMethods, tiereMethods, fahrendeAuktionMethods, hausMethods, nebelseiteMethods, testmodusMethods, schwierigkeitMethods, mackenMethods, launenMethods, kopfgeldjaegerMethods, wetterMethods, lagerfeuerMethods, rivaleMethods, verdauProbeMethods, heimkehrMethods, lexikonMethods, kartennotizenMethods, statistikMethods, formelHerkunftMethods, geruechtMethods, paktMethods);

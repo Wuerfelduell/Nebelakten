@@ -162,6 +162,7 @@ export function wichtigeOrte(state) {
     ['Pendelzug nach Dunscar', 'cw_gleisfuss', 'auf_pendel_ds'],
     ['Der nächste Zug nach oben', 'cw_kronenarchiv', 'auf_cw_zug2'],
     ['Linie nach Briarholt', 'cw_kronenarchiv', 'k4s_linie'],
+    ['Linie nach Briarholt', 'cw_kronenarchiv', 'k5s_linie_runter'], // Codex OA L1: nach der ersten Fahrt steht hier die Rückfahrlinie
   ];
   const out = [];
   for (const [name, map, id] of liste) {

@@ -190,16 +190,11 @@ PNG zeichnet `textures.js` prozedural.
 | `audio/` | Musik- und Klangdaten |
 | `packs/` | Abgleich von Inhaltspaketen |
 
-## Alter Stand
-
-Vor dem Umbau war dieses Repository ein 3D-RPG in Godot („Baldur's Gate“-inspiriert). Es steckt vollständig
-in der Git-Historie (letzter Commit davor: `673ace7`).
-
 ---
 
 ## English
 
-**Nebelakten** (“Fog Files”) is a 2D pixel-art mystery game that runs in the browser: top-down, foggy, gaslit, a
+**Nebelakten** is a 2D pixel-art mystery game that runs in the browser: top-down, foggy, gaslit, a
 Victorian-occult world of its own. You investigate cases, weigh sources, link clues into conclusions, and follow one
 of ten occult paths as a Pathwalker.
 

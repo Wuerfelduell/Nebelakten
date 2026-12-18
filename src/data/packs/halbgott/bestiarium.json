@@ -2,7 +2,7 @@
   "hg_schwellenwaechter": {
     "name": "Schwellenwächter",
     "text": "Kalk und alte Bahnsignale bilden einen Körper ohne Gesicht. Vor der Brust hängt das Zeichen dessen, der sich prüfen lässt. Nach der Niederlage bleibt Kalk zurück, aus dem die Gestalt beim nächsten Besuch wieder aufsteht.",
-    "schwaeche": "In der ersten Phase schlägt er nur zurück; in der letzten trifft dein Pfadsiegel die offene Brust, bevor sie heilt."
+    "schwaeche": "In der ersten Phase schlägt er nur zurück; in der letzten trifft dein Schlag die offene Brust, bevor sie heilt."
   },
   "hg_grenzwaechter": {
     "name": "Grenzwächter",

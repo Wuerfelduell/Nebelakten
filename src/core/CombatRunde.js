@@ -218,7 +218,8 @@ export class CombatRunde {
       // Seb 07.12.: Wer im Kampf fällt (zaehltAlsTod), dem sitzen die Stimmen im Nacken, nie bis zum Kontrollverlust; ohne
       // Pfad kostet es Nerven. Auf Albtraum stattdessen: Spielstand weg (albtraumTod, Text und Meldung am Ende von finish).
       this.permatod = albtraumTod(s, enc, this);
-      if (zaehltAlsTod(enc, this) && s.grad?.() !== 'albtraum') {
+      // Seb 16.12.: Story-Niederlagen (Starling K1/K3, Ismay) sind der normale Weg der Geschichte und kosten keine Unruhe
+      if (zaehltAlsTod(enc, this) && s.grad?.() !== 'albtraum' && !enc.story_niederlage) {
         const zeilen = [];
         each((f, n) => {
           const wer = this.duo || this.alsP2 ? `Spieler ${this.alsP2 ? 2 : n}: ` : '';
@@ -271,6 +272,8 @@ export class CombatRunde {
     const ph = s.pfadCombatEnd?.(this); // Pfadgänger (core/PfadHandel.js)
     if (ph) text += `\n\n${ph}`;
     if (this.swapped) { s.swapPersonal(); this.swapped = false; }
+    const pakt = s.paktCombatEnd?.(this); // Koop-Pakt beim Wirt (core/Geruechte.js), nach dem Zurücktauschen: beide Spieler einzeln
+    if (pakt) text += `\n\n${pakt}`;
     if (this.permatod) {
       text += this.duo ? '\n\nAlbtraum: Ihr seid beide gefallen. Der gemeinsame Spielstand ist gelöscht.' : '\n\nAlbtraum: Dieser Sturz ist endgültig. Dein Spielstand ist gelöscht.';
       s.emit('permatod', { id: this.id }); // main.js: Platz, Sicherung, Autospeicher und Cloud-Stand löschen (vor 'changed': nichts darf mehr speichern)

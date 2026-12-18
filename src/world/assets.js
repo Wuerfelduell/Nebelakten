@@ -12,6 +12,7 @@ import { BH_DACH_TEXTUREN } from '../data/briarholtKulisse.js';
 import { CW_KULISSEN_SPRITES } from '../data/calderwickKlotze.js';
 import { DS_BH_SPRITES } from '../data/dsbhKulissen.js';
 import { INNEN2_SPRITES } from '../data/innen2.js';
+import { VM_TAG_KULISSEN } from '../data/vmTage.js';
 import { KG_MAERKTE_SPRITES } from '../data/kettlegateMaerkte.js';
 import { KAMPF_EIGEN } from '../data/kampfEigen.js';
 import { WX_KULISSEN_SPRITES } from '../data/wexmoorKulissen.js';
@@ -192,6 +193,11 @@ const BH_THEME_SPECS = {
   bh_labor: { sheet: 'bh_klinik', fallback: 'stone', floor: [2], wear: [3], wallTop: [21], wallFace: [22], window: [23] },
   bh_mutterhaus: { sheet: 'bh_klinik', fallback: 'wood0', floor: [4, 5], wear: [35], wallTop: [27], wallFace: [28], window: [29] },
   bh_wurzel: { fallback: 'stone', floor: [0, 1, 31], debris: [2], wet: [5], wallTop: [8], wallFace: [9, 37], window: [10, 11] },
+  // Seb 16.12. Kulissen-Logik: Innenräume bekamen Straßenpflaster und Hausfronten. Eigene Innen-Themen auf denselben Blättern:
+  // Bügelraum Werkstattboden mit Wäschereiwand, Kutschenhalle/Pavillon Pavillonboden mit Kurhauswand, Speisesaal/Aktenraum Dielen.
+  bh_kesselinnen: { sheet: 'bh_kessel', fallback: 'wood0', floor: [0], wet: [3], wallTop: [24], wallFace: [25], window: [26] },
+  bh_promenadeinnen: { sheet: 'bh_promenade', fallback: 'stone', floor: [5], wallTop: [8], wallFace: [9], window: [12] },
+  bh_stilleinnen: { sheet: 'bh_stille', fallback: 'wood0', floor: [2], wear: [3], wallTop: [8], wallFace: [9], window: [12, 13] },
 };
 export const BH_THEME_KEYS = Object.keys(BH_THEME_SPECS).flatMap((t) => [`${t}_kalt`, `${t}_warm`]);
 const BH_THEME_TILES = Object.fromEntries(Object.entries(BH_THEME_SPECS).flatMap(([t, { sheet = t, ...spec }]) => ['kalt', 'warm'].map((v) => [`${t}_${v}`, { ...spec, sheet: `${sheet}_${v}` }])));
@@ -283,7 +289,7 @@ export const THEME_TILES = {
   ds_bahn: { sheet: 'ds_bahn', fallback: 'stone', floor: [9, 45], debris: [31, 46, 47], rails: [0] },
   ds_bruch: { sheet: 'ds_bruch', fallback: 'stone', floor: [0, 1, 2, 3], debris: [4, 5], wet: [6, 7], wallTop: [8], wallFace: [9], kulisse: [0] }, // kulisse: fester Boden unter Kalkbrechern (Y)
   ds_schlucht: { sheet: 'ds_schlucht', fallback: 'stone', floor: [16, 17, 18, 19], debris: [22], wallTop: [20], wallFace: [0, 1], grooves: [2, 3] },
-  ds_innen: { sheet: 'ds_innen', fallback: 'wood0', floor: [0, 1, 2, 3], wear: [4, 5], wallTop: [8], wallFace: [9] },
+  ds_innen: { sheet: 'ds_innen', fallback: 'wood0', floor: [0, 1, 3], wear: [4, 5], wallTop: [8], wallFace: [9] }, // Zelle 2 und wear (helle Kalkflecken) wirkten wie aufgeklebte Quadrate, 16.12.
   ds_teesaal: { sheet: 'ds_innen', fallback: 'wood0', floor: [0, 1, 2, 3], carpet: [6, 7], wallTop: [12], wallFace: [13] },
   ds_zug: { sheet: 'ds_zug', fallback: 'wood0', floor: [0, 1], wallTop: [31], wallFace: [11], window: [12, 13, 14, 15] },
   warehouse: {
@@ -1375,7 +1381,7 @@ export function preloadSprites(scene) {
     else scene.load.image(key, BASE + path);
   };
   for (const [key, [path, w, h = w]] of Object.entries(BATTLE_SHEETS)) kampfBild(key, path, { frameWidth: w, frameHeight: h });
-  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(BATTLE_BACKGROUNDS_FLUT), ...Object.values(ENCOUNTER_BACKGROUNDS)])) kampfBild(key, `battle/${key}.png`, null);
+  for (const key of new Set([...Object.values(BATTLE_BACKGROUNDS), ...Object.values(BATTLE_BACKGROUNDS_NIGHT), ...Object.values(BATTLE_BACKGROUNDS_FLUT), ...Object.values(ENCOUNTER_BACKGROUNDS), ...Object.values(VM_TAG_KULISSEN).flat().filter(Boolean)])) kampfBild(key, `battle/${key}.png`, null);
   for (const [key, [path, w, h]] of Object.entries(ANIM_SHEETS)) {
     if (!scene.textures.exists(key)) scene.load.spritesheet(key, BASE + path, { frameWidth: w, frameHeight: h });
   }
@@ -1888,7 +1894,7 @@ for (const id of ['c6_perfect', 'c6_good', 'c6_early', 'c6_seer']) ENDING_IMAGES
 // --- Paket M: Fall 7 und 8, Miss Wren (manifest-fall78.json) ---------------------------------------
 
 /** Gegner aus Fall 7/8: [Kampf-Frame, Karten-Frame-Breite]. Miss Wren ist der Boss (zwei Sheets). */
-export const M_ENEMIES = { ertrunkener: [64, 16], pfandeintreiber: [48, 16], traumfaden: [64, 16], miss_wren: [96, 0] };
+export const M_ENEMIES = { ertrunkener: [64, 16], pfandeintreiber: [48, 16], traumfaden: [64, 16], miss_wren: [128, 0] };
 Object.keys(M_ENEMIES).forEach((id, i) => {
   const [w, ow] = M_ENEMIES[id];
   BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, w];
@@ -1904,7 +1910,7 @@ Object.keys(M_ENEMIES).forEach((id, i) => {
   if (!BESTIARY.includes(id)) BESTIARY.push(id);
 });
 /** Miss Wren: Gouvernante, in Rage das Netz aus Schuldfäden; der Keller reißt auf. */
-BATTLE_SHEETS.enemy_miss_wren_netz = ['battle/enemy_miss_wren_netz.png', 96];
+BATTLE_SHEETS.enemy_miss_wren_netz = ['battle/enemy_miss_wren_netz.png', 128]; // 128er-Zellen: tools/art/zellen_neu_schneiden.py (17.12.)
 ANIM_ALIASES.enemy_miss_wren = { attack: 'zurechtstutzen', special: 'strafe', cast: 'bettruhe', defeated: 'phase_transition' };
 ANIM_ALIASES.enemy_miss_wren_netz = { attack: 'schere', special: 'schuldnetz', cast: 'albtraum', phase2: 'weak_point' };
 BOSS_FORMS.miss_wren = 'enemy_miss_wren_netz';
@@ -2077,13 +2083,15 @@ for (const [id, key] of Object.entries(DISGUISE_SHEETS)) {
 ICON32.push(...Object.keys(DISGUISE_SHEETS));
 /** Bosse: die Namenlose (Vergessmoor) und das Leuchtfeuer (Finale, in Rage zweite Phase im selben Sheet). */
 for (const id of ['namenlose', 'leuchtfeuer']) {
-  BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 96];
+  BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 128]; // 17.12.: in 128er-Zellen umgepackt (Pfütze/Lichtstrahl rissen an der 96er-Kante ab)
   ENCOUNTER_SHEETS[id] = `enemy_${id}`;
   ANIM_ALIASES[`enemy_${id}`] = { attack: 'attack_a', special: 'attack_b', cast: 'skill' };
   BOSS_INTROS[id] = `${id}_r`;
   BOSS_INTRO_IMAGES[`${id}_r`] = [`R_08_boss_${id}`, `ui/R_08_boss_${id}.png`];
 }
 ANIM_ALIASES.enemy_namenlose.phase2 = 'summon';
+// 18.12. (Seb): Lichtstrahl läuft bis vor den Ermittler weiter -> breitere Zellen 320x128 (tools/art/boss_nachbesserung.py strahl)
+BATTLE_SHEETS.enemy_leuchtfeuer = ['battle/enemy_leuchtfeuer.png', 320, 128];
 BOSS_FORMS.leuchtfeuer = 'enemy_leuchtfeuer';
 BOSS_FORM_BACKGROUNDS.leuchtfeuer = 'bg_leuchtturm_oben';
 const R_FX = { namenstafel: [32], moor_steigt: [96, 48], leuchtstrahl: [96, 32], ernte: [64], blendung: [96], lichter_frei: [96] };
@@ -2299,7 +2307,7 @@ export const STORY_UMBAU_SCENES = [
   'zw_moor_zug', 'zw_sturz', 'zw_linie_unten', // Codex IK: Reisebilder der Zwischenszenen
   'k7_szene_abschied_stadt', 'k7_szene_drei_tage', 'k7_szene_du_nimmst', 'k7_szene_duell_beginn', 'k7_szene_ismay_nimmt', 'k7_szene_koop_rettung',
   'k7_szene_leeres_ritual', 'k7_szene_starlings_rest', 'k7_szene_zustimmung', 'seq0_szene_gewicht', 'seq0_szene_kreis_fremd', 'seq0_szene_kreis_nah',
-  'vm_szene_ismay_treffen',
+  'vm_szene_ismay_treffen', 'vm_szene_ismay_letzter_abend', // Codex OC (16.12.): drittes Treffen in Tams Kammer
 ];
 FX_SCENES.push(...STORY_UMBAU_SCENES);
 const LESE_RULES = [
@@ -2542,7 +2550,7 @@ Object.assign(ITEM_ICON_ALIASES, { k2g_kerbstaub: 'torfasche', k2g_moorharz: 'sa
 
 // --- Paket AN: Torfbrüche, Floßfriedhof, Lichtamt (manifest-wexmoor6.json) ----------------------------
 /** Monster der Torfbrüche: [Kampf-Frame, Karten-Frame-Breite]. Kartenfiguren haben nur eine Laufreihe. */
-export const AN_ENEMIES = { torfleiche: [64, 16], grubenlicht: [64, 32], torfwurm: [64, 32], schlickhund: [48, 32], moorbraut: [96, 32] };
+export const AN_ENEMIES = { torfleiche: [64, 16], grubenlicht: [64, 32], torfwurm: [64, 32], schlickhund: [48, 32], moorbraut: [128, 32] };
 for (const [id, [w, ow]] of Object.entries(AN_ENEMIES)) {
   BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, w];
   ENCOUNTER_SHEETS[id] = `enemy_${id}`;
@@ -3099,7 +3107,7 @@ const CW_THEME_SPECS = {
   cw_amt: { fallback: 'stone', floor: [0, 1], wear: [2], wallTop: [4], wallFace: [5], window: [8, 9], tube: [8, 9, 10, 11] },
   cw_sortierhalle: { sheet: 'cw_amt', fallback: 'stone', floor: [16, 17], debris: [18], wear: [19], wallTop: [20], wallFace: [21], window: [8, 10] },
   cw_archivsaal: { sheet: 'cw_amt', fallback: 'wood0', floor: [12], edge: [13, 15], wallTop: [4], wallFace: [5], window: [8, 11] },
-  cw_kueche: { fallback: 'stone', floor: [0, 1], wear: [2], wallTop: [12], wallFace: [13], window: [14, 15], stove: [4, 5, 6, 7], table: [8, 9, 10, 11] },
+  cw_kueche: { fallback: 'stone', floor: [0], wear: [2], wallTop: [12], wallFace: [13], window: [14, 15], stove: [4, 5, 6, 7], table: [8, 9, 10, 11] },
   cw_fundament: { fallback: 'stone', floor: [0, 1], debris: [2, 3], wallTop: [4], wallFace: [5], window: [8, 9], niche: [8, 9, 10, 11, 12, 13], shelf: [16, 17, 18, 19], column: [20, 21, 22, 23] },
 };
 export const CW_THEME_KEYS = Object.keys(CW_THEME_SPECS);
@@ -3136,6 +3144,8 @@ Object.assign(BATTLE_BACKGROUNDS, { cw_gleisfuss: 'bg_cw_gleisfuss', cw_gepaeckh
   cw_witwenterrasse: 'bg_cw_witwenterrasse', cw_kueche: 'bg_cw_witwenterrasse', cw_kronenarchiv: 'bg_cw_kronenarchiv', cw_archivsaal: 'bg_cw_kronenarchiv', cw_villa: 'bg_cw_kronenarchiv',
   cw_druckkammer: 'bg_cw_druckkammer', reise_landstrasse: 'bg_cw_landstrasse_tag' });
 BATTLE_BACKGROUNDS_NIGHT.reise_landstrasse = 'bg_cw_landstrasse_nacht';
+// Codex OD NL12: die Calderwicker Zirkeltreffen kämpften vor grauen Rechtecken; sie nehmen die Kulisse ihres Viertels
+Object.assign(BATTLE_BACKGROUNDS, { treffen_cw_pfandrunde: 'bg_cw_quittungsmarkt', treffen_cw_bleisatz: 'bg_cw_setzergasse' });
 /** CE2: Abgleich-Atlas (fx/cw_abgleich.png): Straßenmarken, gefährdeter Kontakt, stabile Verbindung, Nebel-Rückweg – Regionen → [x, y, w, h, Frames, fps]. */
 export const CW_ABGLEICH = { strasse_gerade: [0, 0, 16, 16, 4, 4], strasse_kurve: [0, 16, 16, 16, 4, 4], strasse_ende: [0, 32, 16, 16, 4, 4], kontakt_gefaehrdet: [0, 48, 16, 16, 4, 4],
   verbindung_stabil: [0, 64, 16, 16, 2, 4], nebel_rueckweg: [0, 80, 48, 48, 6, 8] };
@@ -4001,6 +4011,23 @@ export function codexRasterDef(raster) {
   });
   return { columns: r.columns, rows: r.rows, animations };
 }
+/**
+ * Fund 17.12. (Boss-Video, Seb: „Was passiert hier xD“): Codex HF zeichnete die Phasenblätter von Unterschicht, Mutterwurzel und
+ * Nullfundament auf ein 96er-Raster mit 8 Spalten, die Basisblätter haben 128x96 mit 6 Spalten. Mit dem geliehenen Raster schnitt
+ * der Kampf jede Zelle quer durch zwei Figuren (Teile der Nachbarbilder standen mit im Bild). Eigenes Raster, Reihen wie im Basisblatt,
+ * nur mit so vielen Bildern, wie Codex gezeichnet hat.
+ */
+export const HF_RASTER_96 = ['enemy_unterschicht__k3o_unterschicht_phase2', 'enemy_unterschicht__k3o_unterschicht_phase3',
+  'enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase2', 'enemy_vg_bh_boss_mutterwurzel__vg_bh_boss_mutterwurzel_phase3',
+  'enemy_vg_cw_boss_nullfundament__vg_cw_boss_nullfundament_phase2', 'enemy_vg_cw_boss_nullfundament__vg_cw_boss_nullfundament_phase3'];
+const HF_REIHEN = [['idle', 6, -1, 6], ['attack', 8], ['hurt', 4], ['defeated', 6], ['phase1', 8], ['phase2', 8], ['phase3', 8]];
+for (const key of HF_RASTER_96) {
+  const datei = `battle/${key}.png`;
+  BATTLE_SHEETS[key] = [datei, 96, 96];
+  const animations = Object.fromEntries(HF_REIHEN.map(([name, n, repeat = 0, frameRate = 8], r) => [name, { frames: Array.from({ length: n }, (_, i) => r * 8 + i), frameRate, repeat }]));
+  CODEX_ANIM[key] = { id: key, file: datei, frameWidth: 96, frameHeight: 96, columns: 8, rows: 7, baseline: 94, facing: 'left', animations };
+  delete GEGNER_VARIANTEN[key]; // eigenes Raster statt Umfärbung des Basisblatts
+}
 /** Kampfblatt → Effekt-Ebene { key, versatz: [x, y] } (Codex `kampfEffekte`): große Zellen, die über die Figurenzelle hinausragen. */
 export const GEGNER_KAMPF_FX = {};
 /** Welche Effekt-Reihe gehört zu einer Kampfanimation der Figur? (Aliasse des Körperblatts zählen.) */
@@ -4008,7 +4035,8 @@ export function gegnerFxReihe(sheet, name) {
   const fx = GEGNER_KAMPF_FX[sheet];
   const anims = fx && CODEX_ANIM[fx.key]?.animations;
   if (!anims) return null;
-  return [name, ANIM_ALIASES[sheet]?.[name]].find((n) => n && anims[n]) ?? null;
+  // Ältere Körperblätter heißen attack/cast, die Effekt-Ebene attack1/attack2 (z. B. Starling s3, Astra OU)
+  return [name, ANIM_ALIASES[sheet]?.[name], { attack: 'attack1', cast: 'attack2' }[name]].find((n) => n && anims[n]) ?? null;
 }
 /** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
 export const CODEX_BEGEGNUNGEN = {};

@@ -80,11 +80,11 @@
   {
    "id": "kgm_schmugglerkarren",
    "file": "props/kgm_schmugglerkarren.png",
-   "width": 48,
-   "height": 32,
-   "zweck": "Karren unter Plane, ein Fass schaut heraus",
+   "width": 56,
+   "height": 54,
+   "zweck": "Kistenkarren mit Deichsel (Codex-Vorrat nb2_railway_parcel_cart, 16.12. statt Skript-Platzhalter)",
    "orte": "nachtmarkt",
-   "sha256": "2b054bd82dafdb92949c3e9a183ca142739ff0a13c2fbb88915a93f450d14c51"
+   "sha256": "6552aa60dc5f52a9193c79cbd77eac099a913ea274aac96d00db03d7b4fbbefb"
   },
   {
    "id": "kgm_kerzenstand",

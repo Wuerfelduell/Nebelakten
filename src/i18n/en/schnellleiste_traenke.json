@@ -1,0 +1,16 @@
+{
+ "Das passt nicht in die Schnellleiste.": "That doesn't fit in the quick bar.",
+ "In der Schnellleiste ist Platz für {0} Tränke. Nimm erst einen heraus.": "The quick bar has room for {0} potions. Take one out first.",
+ "{0} liegt jetzt in der Schnellleiste.": "{0} is now in the quick bar.",
+ "{0} ist aus der Schnellleiste genommen.": "{0} has been taken out of the quick bar.",
+ "★ in der Leiste": "★ in quick bar",
+ "☆ in die Leiste": "☆ to quick bar",
+ "Aus der Schnellleiste nehmen": "Take out of the quick bar",
+ "In die Schnellleiste legen (Tasten nach den Welt-Fähigkeiten)": "Put in the quick bar (keys after the world abilities)",
+ "{0}: keiner mehr da.": "{0}: none left.",
+ "Spieler {0}: {1}: keiner mehr da.": "Player {0}: {1}: none left.",
+ "{0} (Taste {1}): {2} – noch {3}": "{0} (key {1}): {2} – {3} left",
+ "{0} (Taste {1}): {2} – keiner mehr da": "{0} (key {1}): {2} – none left",
+ "{0}: {1} – noch {2}": "{0}: {1} – {2} left",
+ "{0}: {1} – keiner mehr da": "{0}: {1} – none left"
+}

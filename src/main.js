@@ -1,8 +1,9 @@
 // Freie Tastenbelegung: muss als erster Tastatur-Lauscher auf window hängen (vor Phaser und der Oberfläche)
 import { installKeymap, installTextFieldGuard, watchKeyHints } from './core/Keymap.js';
+import { kernszeneBauen, thronShots } from './data/kernszenen.js';
 import Phaser from 'phaser';
 import './style.css';
-import { bildFaktor } from './core/Bildgroesse.js';
+import { bildFaktor, fitHoehe, istTextfeld } from './core/Bildgroesse.js';
 import { content } from './data/index.js';
 import { GameState, SAVE_REV } from './core/GameState.js';
 import { ALBTRAUM_FEST } from './core/Schwierigkeit.js';
@@ -435,10 +436,12 @@ const starteSpiel = () => { game = new Phaser.Game({
 const wbBereit = woerterbuchBereit().then(() => document.getElementById('boot')?.classList.remove('wb-wartet'));
 Promise.all([swBereit(), wbBereit]).then(starteSpiel);
 
+const fitMerk = {}; // letzte Höhe ohne Bildschirmtastatur (core/Bildgroesse.js fitHoehe)
 function fit() {
+  const touch = document.documentElement.classList.contains('touch');
   const w = window.visualViewport?.width ?? window.innerWidth;
-  const h = window.visualViewport?.height ?? window.innerHeight;
-  const k = bildFaktor(w, h, zugang().bild, document.documentElement.classList.contains('touch'));
+  const h = fitHoehe(window.visualViewport?.height ?? window.innerHeight, { touch, tippt: istTextfeld(document.activeElement) }, fitMerk);
+  const k = bildFaktor(w, h, zugang().bild, touch);
   frame.style.width = `${VIEW_W * k}px`;
   frame.style.height = `${VIEW_H * k}px`;
   frame.style.setProperty('--k', k);
@@ -448,6 +451,7 @@ onZugang(k => { if (k === 'bild') fit(); });
 window.addEventListener('resize', fit);
 window.visualViewport?.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+document.addEventListener('focusout', () => setTimeout(fit, 300)); // Tastatur zu: Bild wieder an den freien Platz anpassen
 document.addEventListener('fullscreenchange', () => setTimeout(fit, 100));
 const rotateBtn = document.querySelector('[data-rotate-fullscreen]');
 if (ui.canFullscreen()) rotateBtn?.addEventListener('click', () => ui.toggleFullscreen());
@@ -783,4 +787,4 @@ Cloud.onAuthChange((u) => {
 });
 
 // Für Tests und Debugging in der Browser-Konsole.
-if (testzugang()) window.__nebel = { get game() { return game; }, state, ui, content, audio, music, scene: () => game?.scene.getScene('world'), nachladen: nachladeInfo, pakete: paketeInfo };
+if (testzugang()) window.__nebel = { get game() { return game; }, state, ui, content, audio, music, scene: () => game?.scene.getScene('world'), nachladen: nachladeInfo, pakete: paketeInfo, kernszene: (id) => (id.startsWith('k3_thron') ? { id, kern: true, shots: thronShots(id === 'k3_thron_s', state.hasP2?.()) } : kernszeneBauen(id)) };

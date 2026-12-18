@@ -61,7 +61,7 @@ test('Jede Szene hat Einstellungen mit Bild oder Fahrt und lesbaren Dauern', () 
     const sz = zwischenszeneBauen(st([]), z.id);
     assert.ok(sz.shots.length >= 2, z.id);
     for (const s of sz.shots) {
-      assert.ok(s.bild || s.welt, `${z.id}: Bild oder Fahrt`);
+      assert.ok(s.bild || s.welt || s.folge, `${z.id}: Bild, Fahrt oder Bildfolge`);
       if (s.welt) assert.ok(s.bild, `${z.id}: Fahrt mit Rückfall-Bild (Online-Gast)`);
       assert.ok(s.zeilen.length >= 1 && s.zeilen.length <= 3, `${z.id}: ein bis drei Zeilen`);
       assert.ok(shotDauer(s) < 16000, `${z.id}: Einstellung nicht zu lang`);

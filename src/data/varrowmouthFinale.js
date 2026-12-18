@@ -39,6 +39,8 @@ export const ROMANZE = 'k6_romanze';
 /** Nach so vielen vollen Runden ohne Abwehr hält Ismay inne. */
 export const WUERDIG_RUNDEN = 3;
 export const ENTHUELLT = 'k6_enthuellt';
+/** Auftrag fürs Finale nach Bilanz V (Prüfung K4–K7, 16.12.). */
+export const K7_FINALE = 'k7_schlusszeile';
 export const TAGE = ['k6_tag1_done', 'k6_tag2_done', 'k6_tag3_done'];
 const HALB = 'k6_tag_halb';
 /** Wie am Pult gelesen wurde: mit Nell, gegen ihr Nein oder ohne sie gefragt zu haben. */
@@ -53,8 +55,8 @@ export const ANTWORT = (n, x) => `k6_ismay${n}_${x}`;
 /** Vorbereitungen: [id, Wahl, Text]. STADT rettet Leben, KAMPF hilft im Duell. */
 const STADT_V = [
   ['raeumen', L('Das Küstenviertel räumen lassen', 'Have the coastal quarter evacuated'),
-    L('Der Pegelrat zögert, bis du die Aussagen der sieben Ämter auf den Tisch legst. Dann läuten sie die Glocke. Bis zum Abend leeren sich die Schlickgassen; wer bleiben will, bekommt ein Bett in der Oberstraße.',
-      'The Tide Council hesitates until you lay the statements of the seven offices on the table. Then they ring the bell. By evening the Mud Lanes are empty; whoever wants to stay gets a bed on the High Street.')],
+    L('Der Pegelrat zögert, bis du die Aussagen aus dem Pegelrat auf den Tisch legst. Dann läuten sie die Glocke. Bis zum Abend leeren sich die Schlickgassen; wer bleiben will, bekommt ein Bett in der Oberstraße.',
+      'The Tide Council hesitates until you lay the statements from the Tide Council on the table. Then they ring the bell. By evening the Silt Lanes are empty; whoever wants to stay gets a bed on the High Street.')],
   ['nell', L('Nells Namen und Sprache schützen', 'Protect Nell\'s name and voice'),
     L('Du schreibst Nells Namen auf ein Blatt, das in keinem Register steht, und Osric segnet es. Nell hält es mit beiden Händen fest. „Wenn sie mich sucht, findet sie nur Papier“, sagt sie.',
       'You write Nell\'s name on a sheet that stands in no register, and Osric blesses it. Nell holds it tight with both hands. “If she looks for me, she will only find paper,” she says.')],
@@ -62,25 +64,25 @@ const STADT_V = [
     L('Tam legt drei Boote an den Oststeg und eins hinter das Wrackfeld, wo keiner hinsieht. „Wenn das Meer aufsteht, fahren wir quer, nicht weg“, sagt sie.',
       'Tam moors three boats at the East Pier and one behind the wreck field, where nobody looks. “When the sea stands up, we sail across it, not away,” she says.')],
   ['retten', L('Gefährdete Einwohner retten', 'Rescue residents in danger'),
-    L('Den ganzen Tag trägst du Leute aus Häusern, die das Wasser schon kennt: die Taucherin, den alten Zollknecht, Kinder aus den tiefsten Gassen. Abends sind die Häuser leer, und das Wasser steht in den Fenstern.',
-      'All day you carry people out of houses the water already knows: the diver, the old customs hand, children from the deepest lanes. By evening the houses are empty, and the water stands in the windows.')],
+    L('Stundenlang trägst du Leute aus Häusern, die das Wasser schon kennt: die Taucherin, den alten Zollknecht, Kinder aus den tiefsten Gassen. Danach sind die Häuser leer, und das Wasser steht in den Fenstern.',
+      'For hours you carry people out of houses the water already knows: the diver, the old customs hand, children from the deepest lanes. Afterwards the houses are empty, and the water stands in the windows.')],
   ['wracks', L('Die Namen der Wracks rekonstruieren', 'Reconstruct the names of the wrecks'),
     L('Mit Dessa Orren gehst du die Rümpfe ab und schreibst jedem Schiff seinen Namen zurück an den Bug. Das Wrackfeld bleibt, wo es ist. Was einen Namen hat, wandert nicht.',
       'With Dessa Orren you walk the hulls and write each ship\'s name back onto its bow. The wreck field stays where it is. What has a name does not wander.')],
 ];
 const KAMPF_V = [
   ['eintrag', L('Den eigenen Eintrag aus dem Register lösen', 'Remove your own entry from the register'),
-    L('Im Registerkeller kratzt du deinen Namen aus der Zeile, die Starling aus Kettlegate hergeschickt hat. Es tut weh wie ein gezogener Zahn. Über deinen Eintrag findet Ismay dich jetzt nicht mehr.',
-      'In the register cellar you scrape your name out of the line Starling sent here from Kettlegate. It hurts like a pulled tooth. Ismay can no longer find you through your entry.')],
+    L('Im Registerkeller kratzt du deinen Namen aus der Zeile, die mit dem Brief aus Kettlegate kam. Es tut weh wie ein gezogener Zahn. Über deinen Eintrag findet Ismay dich jetzt nicht mehr.',
+      'In the register cellar you scrape your name out of the line that came with the letter from Kettlegate. It hurts like a pulled tooth. Ismay can no longer find you through your entry.')],
   ['untersuchen', L('Ismays zurückgekehrte Fähigkeiten untersuchen', 'Study Ismay\'s returning powers'),
     L('Du folgst Ismay einen halben Tag lang. Sie weiß, dass du da bist, und lässt dich trotzdem zusehen: wie sie Wasser beim Namen ruft, wie die Flut ihr kurz gehorcht und dann wieder nicht. Du lernst, wo die Krone noch nicht sitzt.',
       'You follow Ismay for half a day. She knows you are there and lets you watch anyway: how she calls water by its name, how the tide obeys her for a moment and then does not. You learn where the crown does not sit yet.')],
   ['zeichen', L('Schutzzeichen am Leuchtfeuer anbringen', 'Paint wards at the lighthouse'),
     L('Osric gibt dir Kreide, Salz und die Zeichen, die er vor vierzig Jahren auf die Liste schrieb. Du malst sie auf die Stufen des alten Leuchtfeuers. Sie halten keine Königin auf. Aber sie bremsen das Meer, das ihr folgt.',
       'Osric gives you chalk, salt and the signs he wrote on the list forty years ago. You paint them on the steps of the old lighthouse. They will not stop a queen. But they slow the sea that follows her.')],
-  ['starling', L('Starlings Rest für einen einmaligen Vorteil öffnen', 'Open Starling\'s remnant for a one-time edge'),
-    L('Du öffnest Starlings Rest einen Spalt. Kaltes Licht läuft dir in die Hände, genug für einen Kampf. Der Rest bleibt, aber er hat jetzt einen Riss. Für den Trank wird er schwerer zu tragen sein.',
-      'You open Starling\'s remnant a crack. Cold light runs into your hands, enough for one fight. The remnant remains, but it is cracked now. It will be harder to carry into the potion.')],
+  ['starling', L('Starlings Rest für den Kampf öffnen', 'Open Starling\'s remnant for the fight'),
+    L('Du öffnest Starlings Rest einen Spalt. Kaltes Licht läuft dir in die Hände, genug für einen Kampf. Zusammen mit einer zweiten Vorbereitung zeigt es dir im Duell, wo Ismay offen ist. Der Rest bleibt, aber er hat jetzt einen Riss. Für den Trank wird er schwerer zu tragen sein.',
+      'You open Starling\'s remnant a crack. Cold light runs into your hands, enough for one fight. Together with a second preparation it shows you in the duel where Ismay is open. The remnant remains, but it is cracked now. It will be harder to carry into the potion.')],
   ['behaelter', L('Ein Behältnis für Ismays Rest vorbereiten', 'Prepare a vessel for Ismay\'s remnant'),
     L('Die Apothekerin der Oberstraße gießt dir ein Gefäß aus Bleiglas und Pegelsalz. „Für etwas, das schwer ist und fließt“, sagt sie und fragt nicht weiter. Was Ismay hinterlässt, wird nicht ins Meer zurücklaufen.',
       'The apothecary on the High Street casts you a vessel of lead glass and tide salt. “For something heavy that flows,” she says, and asks nothing more. What Ismay leaves behind will not run back into the sea.')],
@@ -175,8 +177,8 @@ const VORLESEN = {
   start: 'k6_ende_start',
   nodes: {
     k6_ende_start: {
-      text: L('Die Schlusszeile ist offen. Auf dem trockenen Rand liegt, was du in Varrowmouth zusammengetragen hast: das Kronenband aus dem Wrackfeld, die Aussagen der sieben Ämter, die Stimme aus dem Leuchtfeuer, Osrics verbrannte Liste. Es sind keine getrennten Rätsel. Es ist eine einzige Zeile.',
-        'The closing line is open. On the dry edge lies what you have gathered in Varrowmouth: the crown band from the wreck field, the statements of the seven offices, the voice from the lighthouse, Osric\'s burned list. They are not separate riddles. They are a single line.'),
+      text: L('Die Schlusszeile ist offen. Auf dem trockenen Rand liegt, was du in Varrowmouth zusammengetragen hast: das Kronenband aus dem Wrackfeld, die Aussagen aus dem Pegelrat, die Stimme aus dem Leuchtfeuer, Osrics verbrannte Liste. Es sind keine getrennten Rätsel. Es ist eine einzige Zeile.',
+        'The closing line is open. On the dry edge lies what you have gathered in Varrowmouth: the crown band from the wreck field, the statements from the Tide Council, the voice from the lighthouse, Osric\'s burned list. They are not separate riddles. They are a single line.'),
       // Nells Antwort aus Akt V (k6_nell) entscheidet, wie du am Pult stehst. Lesen kannst du in jedem Fall.
       choices: [
         { text: L('Mit Nell neben dir vorlesen.', 'Read aloud with Nell beside you.'), next: 'k6_lesen_ja', requires_flags: [...LESEBEREIT, NELL_JA], hide_if_flags: GELESEN },
@@ -189,16 +191,19 @@ const VORLESEN = {
       'Nell steps up beside the lectern, so close that her cap brushes your sleeve. “Every name,” she says. “You promised.” You nod and begin at the top.')),
     k6_lesen_nein: lesen('nein', L('Nell bleibt an der Treppe stehen und kommt nicht näher. „Ich habe Nein gesagt“, sagt sie, nicht laut. Du schlägst die Zeile trotzdem auf.',
       'Nell stops at the stairs and comes no closer. “I said no,” she says, not loudly. You open the line anyway.')),
-    k6_lesen_ohne: lesen('ohne', L('Niemand hat Nell gefragt. Sie steht an der Treppe und sieht dir zu, wie Kinder Erwachsenen zusehen, die schon wissen werden, was sie tun.',
+    k6_lesen_ohne: { ...lesen('ohne', L('Niemand hat Nell gefragt. Sie steht an der Treppe und sieht dir zu, wie Kinder Erwachsenen zusehen, die schon wissen werden, was sie tun.',
       'Nobody has asked Nell. She stands at the stairs and watches you the way children watch grown-ups who surely know what they are doing.')),
+      // Codex OE NL9: gefragt, aber keine Antwort verlangt
+      texte: [{ requires_flags: ['k6_nell_gefragt'], text: L('Nell hat dir noch keine Antwort gegeben, und du hast keine verlangt. Sie steht an der Treppe und sieht dir zu, wie Kinder Erwachsenen zusehen, die schon wissen werden, was sie tun.',
+        'Nell has not given you an answer yet, and you did not ask for one. She stands at the stairs and watches you the way children watch grown-ups who surely know what they are doing.') }] },
     k6_vorlesen_1: {
       text: VORLESEN_1,
       texte: mitLeser(KOOP_LIEST, VORLESEN_1, [{ requires_flags: [LESEN.ja], text: VORLESEN_1_JA }]),
       choices: [{ text: L('Weiterlesen.', 'Read on.'), next: 'k6_vorlesen_2' }],
     },
     k6_vorlesen_2: {
-      text: L('Trägerin des versunkenen Hafens.\n\nErzengel.\n\nSequenz 1.\n\nDas Register schließt sich mit einem Laut wie eine Tür unter Wasser. In den Fugen bleibt das Wasser stehen.',
-        'Bearer of the Sunken Harbour.\n\nArchangel.\n\nSequence 1.\n\nThe register closes with a sound like a door under water. In the joints the water stands still.'),
+      text: L('Trägerin des versunkenen Hafens.\n\nErzengel.\n\nSequenz 1.\n\nVon der Leuchtbank herunter kommt ein einzelner Glockenschlag. Osric hat gewartet, bis der letzte Name gefallen war.\n\nDas Register schließt sich mit einem Laut wie eine Tür unter Wasser. In den Fugen bleibt das Wasser stehen.',
+        'Bearer of the Sunken Harbour.\n\nArchangel.\n\nSequence 1.\n\nFrom the Lightbank comes a single stroke of the bell. Osric waited until the last name had fallen.\n\nThe register closes with a sound like a door under water. In the joints the water stands still.'),
       choices: [{ text: L('Zu Harrow sehen.', 'Look at Harrow.'), next: 'k6_vorlesen_3' }],
     },
     k6_vorlesen_3: {
@@ -221,8 +226,8 @@ const VORLESEN = {
 const TAG_ENDE = [
   L('Der erste Tag geht zu Ende. Das Meer erinnert sich.\n\nIm Schlick stehen Namen, die vierzig Jahre gelöscht waren. Bei Ebbe liegen Schiffe im Hafen, die niemand hat einlaufen sehen. Das Hafenregister schreibt in der Nacht von selbst weiter, und die Möwen rufen Namen. Die Flut steigt höher als sonst.',
     'The first day ends. The sea remembers.\n\nIn the mud stand names that were erased for forty years. At low tide ships lie in the harbour that nobody saw come in. At night the harbour register keeps writing by itself, and the gulls call out names. The tide rises higher than usual.'),
-  L('Der zweite Tag geht zu Ende. Die Stadt wird zu ihrem Körper.\n\nDie Straßen verschieben sich mit den Gezeiten. Die Abflüsse atmen. Ankerketten ziehen sich wie Adern durch die Gassen, und die Fenster zeigen Erinnerungen, die nicht ihren Bewohnern gehören. Das Wrackfeld ist ein Stück näher an die Stadt gerückt. Das alte Leuchtfeuer brennt, ohne dass jemand Öl nachgießt.',
-    'The second day ends. The town becomes her body.\n\nThe streets shift with the tides. The drains breathe. Anchor chains run through the lanes like veins, and the windows show memories that do not belong to the people inside. The wreck field has crept a little closer to the town. The old lighthouse burns without anyone pouring oil.'),
+  L('Der zweite Tag geht zu Ende. Die Stadt wird zu ihrem Körper.\n\nDie Straßen verschieben sich mit den Gezeiten. Die Abflüsse atmen. Ankerketten ziehen sich wie Adern durch die Gassen, und die Fenster zeigen Erinnerungen, die nicht ihren Bewohnern gehören. Die namenlosen Trümmer am Rand des Wrackfelds sind ein Stück näher an die Stadt gerückt. Das alte Leuchtfeuer brennt, ohne dass jemand Öl nachgießt.',
+    'The second day ends. The town becomes her body.\n\nThe streets shift with the tides. The drains breathe. Anchor chains run through the lanes like veins, and the windows show memories that do not belong to the people inside. The nameless debris at the edge of the wreck field has crept a little closer to the town. The old lighthouse burns without anyone pouring oil.'),
   L('Der dritte Tag geht zu Ende. Die Krone kehrt zurück.\n\nEbbe und Flut stehen gleichzeitig. Über der Stadt hängt eine Krone aus Wolken und Wrackholz. Alle Uhren zeigen dieselbe Stunde. Wer einen Namen ausspricht, sieht ihn auf dem Wasser stehen. Am Horizont steht das Meer wie eine Wand.\n\nIsmay spricht nicht mehr mit ihrer eigenen Stimme. Es regnet, und der Regen sagt: das alte Leuchtfeuer. Jetzt.',
     'The third day ends. The crown returns.\n\nEbb and flood stand at the same time. Above the town hangs a crown of clouds and wreck timber. Every clock shows the same hour. Whoever speaks a name sees it standing on the water. On the horizon the sea stands like a wall.\n\nIsmay no longer speaks with her own voice. It rains, and the rain says: the old lighthouse. Now.'),
 ];
@@ -270,7 +275,8 @@ function tageDialog() {
       nodes[`k6_v_${id}_${'ab'[k]}`] = { text: antwort, sets_flags: [vflag(id), ...(i === 2 ? [ROMANZE] : []), ANTWORT(i + 1, 'ab'[k])], clears_flags: [ANTWORT(i + 1, 'ba'[k])], choices: weiter };
     });
   });
-  TAGE.forEach((f, i) => { nodes[`k6_tag${i + 1}_ende`] = { text: TAG_ENDE[i], sets_flags: [f], choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }] }; });
+  TAGE.forEach((f, i) => { nodes[`k6_tag${i + 1}_ende`] = { text: TAG_ENDE[i], sets_flags: [f], schlaf: true, // Codex OE NS10: echter Schlaf, die Übermüdung geht weg
+    choices: [{ text: L('Für jetzt genug.', 'Enough for now.') }] }; });
   nodes.k6_tag1_ende.texte = [{ requires_flags: [vflag('treffen1')], text: LJ(TAG_ENDE[0], TAM_ABEND) }];
   // Story-Review 03.12.2026: Neuladen gab neue Handlungen (die Abend-Seite löschte HALB, der Tag war aber noch nicht vorbei).
   // Der Einstieg zählt jetzt die erledigten Handlungen aller Tage: Tag i hat 2i hinter sich; eine mehr = Mittag, zwei mehr = Abend.
@@ -307,7 +313,7 @@ const DUELL_ANTWORT = {
  * Schlickgassen bleiben leer, auch wenn sonst nichts geschah. Die erste passende Fassung gilt.
  */
 const GRUSS_SCHLECHT = [
-  [[vflag('raeumen')], L('Hinter dir sind die Schlickgassen leer und dunkel. Der Rest von Varrowmouth schläft. Für mehr hat die Zeit nicht gereicht.', 'Behind you the Mud Lanes are empty and dark. The rest of Varrowmouth is asleep. There was no time for more.')],
+  [[vflag('raeumen')], L('Hinter dir sind die Schlickgassen leer und dunkel. Der Rest von Varrowmouth schläft. Für mehr hat die Zeit nicht gereicht.', 'Behind you the Silt Lanes are empty and dark. The rest of Varrowmouth is asleep. There was no time for more.')],
   [[vflag('retten')], L('Hinter dir stehen die tiefsten Häuser leer. Der Rest von Varrowmouth schläft. Für mehr hat die Zeit nicht gereicht.', 'Behind you the lowest houses stand empty. The rest of Varrowmouth is asleep. There was no time for more.')],
   [[vflag('tam')], L('Hinter dir schläft Varrowmouth. Tams Boote liegen bereit, und niemand sitzt darin. Du hattest andere Dinge zu tun.', 'Behind you Varrowmouth is asleep. Tam\'s boats lie ready, and nobody sits in them. You had other things to do.')],
 ];
@@ -390,18 +396,41 @@ const ISMAY_TEXT = L('Du liegst auf den Stufen des alten Leuchtfeuers, und das W
 const WUERDIG_TEXT = L('Du hast nicht zugeschlagen. Du hast nicht pariert. Du bist nicht ausgewichen. Jeden ihrer Schläge hast du genommen, und du stehst noch.\n\nIsmay lässt die Hand sinken. Die stehende Welle über dem Steg hält den Atem an. „Du hättest dich wehren können“, sagt sie. „Du hast mich gelassen.“ Sie berührt dein Gesicht mit nasser Hand. „Du bist einer Göttlichkeit würdig. Ich war es nie. Ich habe nur vierzig Jahre gewartet.“\n\n„Eine Krone fragt nicht“, sagt sie. „Aber ich habe sie schon einmal abgelegt, für Leute auf Dächern, die ich nicht kannte. Dich kenne ich.“ Sie nimmt die Krone vom Kopf und legt sie ins Wasser, wie man etwas zurückgibt. Bevor du sie aufhalten kannst, ruft sie ihren eigenen Namen hinterher, und das Wasser nimmt ihn.\n\nIhren Rest musst du ihr nicht abnehmen. Sie hat ihn dir in die Hände gelegt und deine Finger darum geschlossen, kalt und schwer. Ihr letzter Satz: „Der Alte hat dir das Ritual verschwiegen. Es steht unter dem Fels, wo er es selbst gelernt hat. Geh nicht allein hin.“',
   'You did not strike. You did not parry. You did not dodge. You took every one of her blows, and you are still standing.\n\nIsmay lowers her hand. The standing wave above the pier holds its breath. “You could have defended yourself,” she says. “You let me.” She touches your face with a wet hand. “You are worthy of divinity. I never was. I only waited forty years.”\n\n“A crown does not ask,” she says. “But I laid it down once before, for people on roofs whom I did not know. You I know.” She takes the crown from her head and lays it in the water, the way one gives something back. Before you can stop her, she calls her own name after it, and the water takes it.\n\nYou do not have to take her remnant from her. She has laid it in your hands and closed your fingers around it, cold and heavy. Her last sentence: “The Old One kept the ritual from you. It lies beneath the rock, where he learned it himself. Do not go there alone.”');
 
+/** Auftrag fürs Finale (K7_FINALE): Texte auf Modulebene, damit VM_FINALE_EN sie beim Laden kennt. */
+const FT = {
+  titel: L('Kapitel 7: Die Schlusszeile', 'Chapter 7: The Closing Line'),
+  text: L('Die Zeile im Register steht offen. Nur wer sie zu Ende liest, erfährt, wessen Name sie schließt. Danach bleiben drei Tage bis zum Duell.',
+    'The line in the register stands open. Only whoever reads it to the end learns whose name closes it. After that, three days remain until the duel.'),
+  s1: L('Lies im Registerkeller die Schlusszeile zu Ende', 'Read the closing line to the end in the register cellar'),
+  s2: L('Nutze die drei Tage bis zum Duell', 'Use the three days until the duel'),
+  s3: L('Stell dich Ismay am alten Leuchtfeuer', 'Face Ismay at the old lighthouse'),
+  z1: L('Das Pult mit der Schlusszeile', 'The desk with the closing line'),
+  z2: L('Tams Kammer', 'Tam\'s chamber'),
+  z3: L('Ismay am alten Leuchtfeuer', 'Ismay at the old lighthouse'),
+};
+
+// Codex OB L10: Die Kapitelkarte wiederholte das Schlussbild wortgleich. Jetzt zeigt sie die Stadt am Morgen danach.
+const STADT_DANACH = {
+  sieg: L('Am Morgen nach dem Duell läuft das Wasser wieder. Die Uhren in Varrowmouth gehen nach, und niemand stellt sie. Im Hafenregister steht eine Zeile mehr, und keiner liest sie laut.',
+    'On the morning after the duel the water runs again. The clocks in Varrowmouth are slow, and nobody sets them. The harbour register has one line more, and nobody reads it aloud.'),
+  wuerdig: L('Am Morgen nach dem Duell liegt vor dem alten Leuchtfeuer ein Name im Schlick. Die Stadt geht daran vorbei, ohne ihn auszusprechen. Wer dabei war, erzählt von Schlägen, die niemand abwehrte.',
+    'On the morning after the duel a name lies in the mud before the old lighthouse. The town walks past it without saying it. Those who were there speak of blows nobody blocked.'),
+  ismay: L('Am Morgen nach dem Duell ist die Krone über der Stadt fort, und mit ihr Ismay. Die Gezeiten laufen wieder, nur anders als früher. Am Leuchtfeuer findet man dich, lebend und leichter als zuvor.',
+    'On the morning after the duel the crown over the town is gone, and Ismay with it. The tides run again, only differently than before. At the lighthouse they find you, alive and lighter than before.'),
+};
+
 export const VM_FINALE_ENDEN = {
   [ENDE_WUERDIG]: { case: 'kapitel6', title: L('Würdig', 'Worthy'), text: WUERDIG_TEXT, honor: 6,
     sets_flags: ['k6_done', ENDE_WUERDIG],
-    chapter: { title: L('Ende von Kapitel 7: Würdig', 'End of Chapter 7: Worthy'), text: WUERDIG_TEXT,
+    chapter: { title: L('Ende von Kapitel 7: Würdig', 'End of Chapter 7: Worthy'), text: STADT_DANACH.wuerdig,
       footer: L('Ein geheimes Ende. Zwei Reste von dreien, einer davon geschenkt. Das Ritual der Sequenz 0 fehlt dir noch.', 'A secret ending. Two remnants of three, one of them a gift. You still lack the ritual of Sequence 0.') } },
   [ENDE_SIEG]: { case: 'kapitel6', title: L('Der Letzte von uns', 'The Last of Our Kind'), text: SIEG_TEXT, honor: 6,
     sets_flags: ['k6_done', ENDE_SIEG],
-    chapter: { title: L('Ende von Kapitel 7: Der Letzte von uns', 'End of Chapter 7: The Last of Our Kind'), text: SIEG_TEXT,
+    chapter: { title: L('Ende von Kapitel 7: Der Letzte von uns', 'End of Chapter 7: The Last of Our Kind'), text: STADT_DANACH.sieg,
       footer: L('Zwei Reste von dreien. Das Ritual der Sequenz 0 hat dir niemand gegeben.', 'Two remnants of three. Nobody has given you the ritual of Sequence 0.') } },
   [ENDE_ISMAY]: { case: 'kapitel6', title: L('Ismay siegt', 'Ismay Wins'), text: ISMAY_TEXT, honor: 0,
     sets_flags: ['k6_done', ENDE_ISMAY], takes_items: { rest_koenig_starling: 1 },
-    chapter: { title: L('Ende von Kapitel 7: Ismay siegt', 'End of Chapter 7: Ismay Wins'), text: ISMAY_TEXT,
+    chapter: { title: L('Ende von Kapitel 7: Ismay siegt', 'End of Chapter 7: Ismay Wins'), text: STADT_DANACH.ismay,
       footer: L('Ismay ist auf dem Weg zum Thron. Dieses Ende bleibt bestehen.', 'Ismay is on her way to the throne. This ending stands.') } },
 };
 
@@ -418,18 +447,20 @@ const TREFFEN_NACHKLANG = [
     'You told Ismay you did not know whether you would have laid the crown down. Since Varrowmouth you think about it more often than you would like. The answer has not come yet.')],
 ];
 const ep = (id, ending, flags, title, text, hide = []) => ({ id: `k6_epilog_${id}`, ending, requires_flags: flags, hide_if_flags: hide, title, text });
+const GUT_UNGERAEUMT = L('Als das Meer sich wieder bewegt, liegen alle Boote voll und trocken draußen auf der Reede. Niemand ist ertrunken. Die Schlickgassen stehen noch, nass bis an die Fensterbänke, und ihre Leute wohnen weiter darin.',
+  'When the sea moves again, every boat lies full and dry out in the roads. Nobody drowned. The Silt Lanes still stand, wet up to the windowsills, and their people still live in them.');
 function epiloge() {
   const out = [];
   const stadt = {
-    gut: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, liegen alle Boote voll und trocken draußen auf der Reede. Niemand ist ertrunken. Die Schlickgassen sind fort, aber ihre Leute nicht.', 'When the sea moves again, every boat lies full and dry out in the roads. Nobody has drowned. The Mud Lanes are gone, but not their people.')],
+    gut: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, liegen alle Boote voll und trocken draußen auf der Reede. Niemand ist ertrunken. Die Schlickgassen sind fort, aber ihre Leute nicht.', 'When the sea moves again, every boat lies full and dry out in the roads. Nobody has drowned. The Silt Lanes are gone, but not their people.')],
     mittel: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, nimmt es drei Gassen mit. Die meisten waren leer. In der Oberstraße liest der Pegelrat am Abend die Namen derer, die es nicht waren.', 'When the sea moves again, it takes three lanes with it. Most were empty. In the evening the Tide Council on the High Street reads out the names of those who were not.')],
-    schlecht: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, nimmt es die Schlickgassen mit, und niemand hatte sie geräumt. Varrowmouth wird lange brauchen, um dir das zu verzeihen.', 'When the sea moves again, it takes the Mud Lanes with it, and nobody had evacuated them. Varrowmouth will need a long time to forgive you for that.')],
+    schlecht: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, nimmt es die Schlickgassen mit, und niemand hatte sie geräumt. Varrowmouth wird lange brauchen, um dir das zu verzeihen.', 'When the sea moves again, it takes the Silt Lanes with it, and nobody had evacuated them. Varrowmouth will need a long time to forgive you for that.')],
   };
   // Unterste Stufe nach der einzelnen Handlung: was du geräumt oder gerettet hast, bleibt geräumt und gerettet
   const geraeumt = L('Als das Meer sich wieder bewegt, findet es die Schlickgassen leer und nimmt sich die Gassen daneben. Dort hatte niemand geläutet. Varrowmouth wird lange brauchen, um dir zu verzeihen, dass es bei einer Glocke blieb.',
-    'When the sea moves again, it finds the Mud Lanes empty and takes the lanes beside them. Nobody had rung the bell there. Varrowmouth will need a long time to forgive you for leaving it at one bell.');
+    'When the sea moves again, it finds the Silt Lanes empty and takes the lanes beside them. Nobody had rung the bell there. Varrowmouth will need a long time to forgive you for leaving it at one bell.');
   const gerettet = L('Als das Meer sich wieder bewegt, nimmt es die Schlickgassen mit. Die tiefsten Häuser standen leer, weil du ihre Leute hinausgetragen hast. Die Reihen dahinter hatte niemand gewarnt. Varrowmouth zählt beides.',
-    'When the sea moves again, it takes the Mud Lanes with it. The lowest houses stood empty because you carried their people out. Nobody had warned the rows behind them. Varrowmouth counts both.');
+    'When the sea moves again, it takes the Silt Lanes with it. The lowest houses stood empty because you carried their people out. Nobody had warned the rows behind them. Varrowmouth counts both.');
   // Nells Antwort am Pult, am Morgen danach
   const nellNein = [L('Nells Nein', 'Nell\'s no'), L('Nell redet wieder mit dir, aber sie fragt dich nichts mehr. Tam sagt, das gehe vorbei. Dann sagt sie: „Ein Kind hat Nein gesagt, und du hast gelesen. Ich hätte es auch getan. Deshalb sage ich es dir.“',
     'Nell talks to you again, but she no longer asks you anything. Tam says it will pass. Then she says: “A child said no, and you read. I would have done the same. That is why I am telling you.”')];
@@ -438,7 +469,9 @@ function epiloge() {
   for (const e of [ENDE_SIEG, ENDE_ISMAY, ENDE_WUERDIG]) {
     const kurz = { [ENDE_SIEG]: 'koenig', [ENDE_ISMAY]: 'ismay', [ENDE_WUERDIG]: 'wuerdig' }[e];
     const eigen = [vflag('raeumen'), vflag('retten')];
-    for (const [k, [t, x]] of Object.entries(stadt)) out.push(ep(`${kurz}_stadt_${k}`, e, [e, STADT_STUFE[k]], t, x, k === 'schlecht' ? eigen : []));
+    for (const [k, [t, x]] of Object.entries(stadt)) out.push(ep(`${kurz}_stadt_${k}`, e, [e, STADT_STUFE[k], ...(k === 'gut' ? [eigen[0]] : [])], t, x, k === 'schlecht' ? eigen : []));
+    // Codex OE S6: gutes Ende ohne Räumung: die Gassen stehen noch, ihre Leute wohnen weiter dort
+    out.push(ep(`${kurz}_stadt_gut_ungeraeumt`, e, [e, STADT_STUFE.gut], stadt.gut[0], GUT_UNGERAEUMT, [eigen[0]]));
     out.push(ep(`${kurz}_stadt_geraeumt`, e, [e, STADT_STUFE.schlecht, eigen[0]], stadt.schlecht[0], geraeumt));
     out.push(ep(`${kurz}_stadt_gerettet`, e, [e, STADT_STUFE.schlecht, eigen[1]], stadt.schlecht[0], gerettet, [eigen[0]]));
     out.push(ep(`${kurz}_nell_nein`, e, [e, LESEN.nein], ...nellNein));
@@ -449,7 +482,7 @@ function epiloge() {
   const S = ENDE_SIEG;
   out.push(
     ep('koenig_register', S, [S], L('Das Register', 'The register'), L('Das Hafenregister ist geschlossen und bleibt es. Neue Namen schreibt der Zollschreiber wieder mit Tinte, und Tinte verläuft, wenn es regnet. Niemand beschwert sich darüber.', 'The harbour register is closed and stays closed. The customs clerk writes new names in ink again, and ink runs when it rains. Nobody complains.')),
-    ep('koenig_osric', S, [S], L('Osric Dale', 'Osric Dale'), L('Osric läutet die Glocke des alten Leuchtfeuers einmal am Tag, zur Stunde, auf der die Uhren drei Tage lang standen. Er sagt, er habe vierzig Jahre lang einen Namen verschwiegen. Jetzt sagt er ihn jeden Tag laut.', 'Osric rings the bell of the old lighthouse once a day, at the hour the clocks stood still for three days. He says he kept a name silent for forty years. Now he says it aloud every day.')),
+    ep('koenig_osric', S, [S], L('Osric Dale', 'Osric Dale'), L('Osric läutet die Glocke des alten Leuchtfeuers einmal am Tag, zur Stunde, auf der die Uhren am Duellabend stehen blieben. Er sagt, er habe vierzig Jahre lang einen Namen verschwiegen. Jetzt sagt er ihn jeden Tag laut.', 'Osric rings the bell of the old lighthouse once a day, at the hour the clocks stopped on the night of the duel. He says he kept a name silent for forty years. Now he says it aloud every day.')),
     ep('koenig_tam', S, [S], L('Tam Verrin', 'Tam Verrin'), L('Tam zeichnet die Küste neu. Die Karte stimmt zum ersten Mal mit dem Wasser überein. „Sie hat ihr Wort gehalten“, sagt Tam. „Drei Tage. Keinen mehr, keinen weniger.“', 'Tam draws the coast anew. For the first time the chart matches the water. “She kept her word,” says Tam. “Three days. Not one more, not one less.”')),
     ep('koenig_nell', S, [S], L('Nell Quarrie', 'Nell Quarrie'), L('Nell vergisst wieder Dinge, wie Kinder Dinge vergessen: Schals, Schlüssel, die Zeit. Niemand vergisst mehr sie.', 'Nell forgets things again, the way children forget things: scarves, keys, the time. Nobody forgets her any more.')),
     ep('koenig_rat', S, [S], L('Der Pegelrat', 'The Tide Council'), L('Die sieben Ämter haben ihre Vollmachten zurückgegeben. Der Pegelrat entscheidet wieder selbst, und er entscheidet langsamer. Das Pegelblatt findet das beruhigend.', 'The seven offices have returned their authority. The Tide Council decides for itself again, and it decides more slowly. The Tide Sheet finds that reassuring.')),
@@ -515,7 +548,7 @@ function nellWuerdigDialog() {
     nodes: {
       k6_nw_start: {
         text: NELL_W_BASIS,
-        texte: Object.entries(NELL_W_START).map(([k, text]) => ({ requires_flags: [LESEN[k]], text })),
+        texte: Object.entries(NELL_W_START).map(([k, text]) => ({ requires_flags: [LESEN[k]], frueher: false, text })), // Codex OB L7: nur beim ersten Gespräch
         text_wieder: L('Nell sitzt noch auf der Stufe und zählt die Wellen. Sie sieht kurz auf, dann wieder aufs Wasser.', 'Nell is still sitting on the step, counting the waves. She looks up briefly, then back at the water.'),
         choices: [
           { text: L('„Ich weiß.“', '“I know.”'), next: 'k6_nw_weiss', requires_flags: [LESEN.nein] },
@@ -539,6 +572,8 @@ function nellWuerdigDialog() {
 
 /** In buildContent nach dem Varrowmouth-Paket und seinen Einwohnern. */
 const T_VORLESEN = L('Die Schlusszeile vorlesen', 'Read the closing line aloud');
+const FLUT_GERAEUMT = L('Die Leiter endet im Wasser. Unten treiben Kisten durch die leeren Gassen, auf den Dächern sitzen nur Möwen. Bei Ebbe geht es wieder hinab.',
+  'The ladder ends in the water. Below, crates drift through the empty lanes; only gulls sit on the roofs. At low tide the way leads down again.');
 const T_TAGE = L('Die drei Tage', 'The three days');
 const T_TAGE_P = L('Die drei Tage planen', 'Plan the three days');
 const T_DUELL = L('Das alte Leuchtfeuer', 'The old lighthouse');
@@ -570,6 +605,16 @@ export function applyVmFinale(content) {
   const harrow = keller.npcs.find((n) => n.id === 'vmn_pegelherrin');
   if (harrow) harrow.visible_if = { ...harrow.visible_if, hide_if_flags: [...(harrow.visible_if?.hide_if_flags ?? []), ENTHUELLT] };
 
+  // Codex OB S5: Nach dem Vorlesen bot das Pult nur „Noch nicht.“, und die beiden Harrow-Szenen im Keller liefen noch einmal
+  // (mit einer Harrow, die längst fort ist). Alle drei Stationen sind danach weg.
+  for (const id of ['k6_ende_station', 'k6_szene_erster_widerstand_station', 'k6_szene_stille_zeile_station']) {
+    const i = keller.interactables.find((x) => x.id === id);
+    if (i) i.visible_if = { ...i.visible_if, hide_if_flags: [...new Set([...(i.visible_if?.hide_if_flags ?? []), ENTHUELLT])] };
+  }
+  // Codex OB S4: Nells Ja oder Nein gilt ab dem Vorlesen; danach fragt man sie nicht mehr um (sonst galten beide zugleich)
+  for (const d of Object.values(content.dialogues)) for (const n of Object.values(d?.nodes ?? {})) for (const c of n.choices ?? [])
+    if (c.next === 'k6_nell_folgen' || c.next === 'k6_nell_nein' || c.next === 'k6_nell_ja') c.hide_if_flags = [...new Set([...(c.hide_if_flags ?? []), ENTHUELLT])];
+
   // Tam kennt das Ende: eigene Begrüßung, und die Vorbereitungen aus der Akte sind nach dem Vorlesen vorbei
   // (Tams Knoten stehen im Akten-Dialog und im Figuren-Dialog; den Startknoten teilen sich beide.)
   const gepatcht = new Set();
@@ -595,6 +640,41 @@ export function applyVmFinale(content) {
     d.start = [...(d.nodes.k6_tam_start ? [{ node: 'k6_tam_start', ...neuesEnde }] : []), ...d.start, ...danach, { node: alltag[0].node, ...neuesEnde }];
   }
 
+  // Codex OB S6: Nach der Räumung („wer bleiben will, bekommt ein Bett in der Oberstraße“) stehen Nell und ihre Mutter nicht
+  // mehr in den Schlickgassen, sondern in der Oberstraße. Nach „Würdig“ steht Nell nur noch an der Leuchtbank.
+  const schlick = content.maps.vm_schlickgassen;
+  const ober = content.maps.vm_oberstrasse;
+  if (schlick && ober) {
+    for (const n of schlick.npcs.filter((x) => ['vmn_mutter', 'vmn_nell_quarrie'].includes(x.id))) {
+      const nell = n.id === 'vmn_nell_quarrie';
+      const weg = [vflag('raeumen'), ...(nell ? [ENDE_WUERDIG] : [])];
+      const req = n.visible_if?.requires_flags ?? [];
+      n.visible_if = { ...n.visible_if, hide_if_flags: [...new Set([...(n.visible_if?.hide_if_flags ?? []), ...weg])] };
+      const tile = freieKachel(ober, { seed: `k6_raeumung_${n.id}`, minDist: 6 });
+      if (tile) ober.npcs.push({ ...n, tile, visible_if: { requires_flags: [...new Set([...req, vflag('raeumen')])], ...(nell ? { hide_if_flags: [ENDE_WUERDIG] } : {}) } });
+    }
+  }
+
+  // Codex OE NL7: Der Schlussklang fällt beim letzten Namen (k6_vorlesen_2); danach erzählt das Glockenseil nicht mehr, er stehe aus
+  for (const m of Object.values(content.maps)) for (const i of m.interactables ?? []) {
+    if (i.id !== 'k6_szene_glockenseil_station') continue;
+    i.visible_if = { ...i.visible_if, hide_if_flags: [...new Set([...(i.visible_if?.hide_if_flags ?? []), ...Object.values(LESEN)])] };
+  }
+
+  // Codex OE S6: Nach der Räumung wohnt Nell in der Oberstraße; die Szene am Küchenfenster der Schlickgassen gibt es dann nicht mehr
+  for (const m of Object.values(content.maps)) for (const i of m.interactables ?? []) {
+    if (i.dialogue !== 'k6_szene_portion') continue;
+    i.visible_if = { ...i.visible_if, hide_if_flags: [...new Set([...(i.visible_if?.hide_if_flags ?? []), vflag('raeumen')])] };
+  }
+
+  // Die Flut-Leiter erzählt nach der Räumung nicht mehr von Leuten auf den Dächern
+  for (const m of Object.values(content.maps)) for (const i of [...(m.interactables ?? [])]) {
+    if (!i.id?.endsWith('_flut') || !i.text?.includes('auf den Dächern')) continue;
+    i.visible_if = { ...i.visible_if, hide_if_flags: [...new Set([...(i.visible_if?.hide_if_flags ?? []), vflag('raeumen')])] };
+    m.interactables.push({ ...i, id: `${i.id}_geraeumt`, visible_if: { requires_flags: [...(i.visible_if?.requires_flags ?? []), vflag('raeumen')], hide_if_flags: ['gezeit_ebbe'] },
+      text: FLUT_GERAEUMT });
+  }
+
   content.dialogues.k6_tage = tageDialog();
   const koje = steg.interactables.find((i) => i.id === 'vm_koje');
   steg.interactables.push({ id: 'k6_tage_station', kind: 'dialogue', dialogue: 'k6_tage', title: T_TAGE, prompt: T_TAGE_P, marker: true,
@@ -618,8 +698,8 @@ export function applyVmFinale(content) {
 
   // Szenenbilder (Codex FM2, 02.12.): Enthüllung, drei Tage, Treffen, Duell
   const szenen = { k6_ende: { k6_vorlesen_2: 'vm_szene_ismay_erwacht', k6_vorlesen_3: 'k7_szene_starlings_rest', k6_vorlesen_4: 'k7_szene_drei_tage' },
-    k6_tage: { k6_tage_start: 'vm_szene_vorbereitung', k6_v_treffen1: 'vm_szene_ismay_treffen', k6_v_treffen2: 'vm_szene_ismay_treffen' },
-    // Treffen 3 spielt in Tams Kammer, das Kai-Bild passte nicht (Story-Review 03.12.): ohne Bild, bis es ein eigenes gibt
+    k6_tage: { k6_tage_start: 'vm_szene_vorbereitung', k6_v_treffen1: 'vm_szene_ismay_treffen', k6_v_treffen2: 'vm_szene_ismay_treffen', k6_v_treffen3: 'vm_szene_ismay_letzter_abend' },
+    // Treffen 3 spielt in Tams Kammer (Story-Review 03.12.): eigenes Bild aus Codex OC (Seb 16.12.)
     k6_duell: { k6_duell_gut: 'vm_szene_ismay_wartet', k6_duell_mittel: 'vm_szene_ismay_wartet', k6_duell_schlecht: 'vm_szene_ismay_wartet' } };
   for (const [d, m] of Object.entries(szenen)) for (const [n, sc] of Object.entries(m)) if (content.dialogues[d]?.nodes?.[n]) content.dialogues[d].nodes[n].scene = sc;
   content.encounters[ISMAY].scene = 'k7_szene_duell_beginn';
@@ -627,6 +707,21 @@ export function applyVmFinale(content) {
   // Enden: wie die übrigen Varrowmouth-Enden mit Spielende und Abspann
   for (const [id, e] of Object.entries(VM_FINALE_ENDEN)) content.endings[id] = { ...e, sets_flags: [...e.sets_flags, 'kapitel7_done', ABSPANN_OFFEN] };
   content.epiloge = [...(content.epiloge ?? []), ...epiloge()];
+
+  // Prüfung K4–K7 (16.12.): Nach Bilanz V lief kein Auftrag mehr, der Wegweiser zeigte auf Pfiff in Dunscar und die Akte lag schon
+  // im Archiv. Das Finale (Schlusszeile, drei Tage, Duell) ist jetzt ein eigener Auftrag der Akte; jedes Ende schließt ihn.
+  content.quests[K7_FINALE] = {
+    title: FT.titel, kind: 'main', case: 'kapitel6', verfolgen: true,
+    summary: FT.text,
+    steps: [
+      { text: FT.s1, done: { requires_flags: [ENTHUELLT] }, target: { map: 'vm_registerkeller', id: 'k6_ende_station', label: FT.z1 } },
+      { text: FT.s2, done: { requires_flags: [TAGE[2]] }, target: { map: 'vm_stegviertel', id: 'k6_tage_station', label: FT.z2 } },
+      { text: FT.s3, done: { requires_flags: ['k6_done'] }, target: { map: 'vm_leuchtbank', id: 'k6_duell_station', label: FT.z3 } }, // Codex OB L12: Zielname statt „Leuchtbank · Leuchtbank“
+    ],
+  };
+  const bilanz = content.dialogues.k6_bilanz5?.nodes?.k6_bilanz5_ja ?? Object.values(content.dialogues).find((d) => d.nodes?.k6_bilanz5_ja)?.nodes.k6_bilanz5_ja;
+  if (bilanz) bilanz.start_quests = [...new Set([...(bilanz.start_quests ?? []), K7_FINALE])];
+  for (const id of Object.keys(VM_FINALE_ENDEN)) content.endings[id].complete_quests = [...new Set([...(content.endings[id].complete_quests ?? []), K7_FINALE])];
 
 }
 

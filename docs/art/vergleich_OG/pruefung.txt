@@ -1,0 +1,24 @@
+Prüfung OG gegen origin/main
+
+public/sprites/battle/enemy_ez_baender_mt_og.png  [neu]  288x240, 20 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_brennerin_mt_og.png  [neu]  288x240, 24 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_kalkbrennerin_lt_og.png  [neu]  288x240, 21 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_rangierer_lt_og.png  [neu]  288x240, 22 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_schrankenkind_lt_og.png  [neu]  288x240, 21 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_streckenlaeufer_lt_og.png  [neu]  288x240, 19 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_ds_walzenstimme_lt_og.png  [neu]  288x240, 19 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_glockenfischer_mt_og.png  [neu]  288x240, 23 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_maskenwirt_mt_og.png  [neu]  288x240, 22 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_reetkoenig_mt_og.png  [neu]  288x240, 23 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_schleusendieb_mt_og.png  [neu]  288x240, 21 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_schleusenuhr_mf_og.png  [neu]  288x240, 21 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_spinnerin_mu_og.png  [neu]  288x240, 24 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/battle/enemy_ez_torfmutter_mf_og.png  [neu]  288x240, 25 Farben; Figur 43–44 px in 48er-Zelle
+public/sprites/ui/bestiary/F_ez_ds_kalkbrennerin.png  [überschrieben]  96x128, 29 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_rangierer.png  [überschrieben]  96x128, 28 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_schrankenkind.png  [überschrieben]  96x128, 27 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_streckenlaeufer.png  [überschrieben]  96x128, 27 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_walzenstimme.png  [überschrieben]  96x128, 25 Farben; 99 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

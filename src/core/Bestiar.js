@@ -23,6 +23,42 @@ const KAPITEL_STADT = { 1: 'kettlegate', 2: 'wexmoor', 3: 'dunscar', 4: 'calderw
 export const stadtVon = (mapId, map) => map?.city ?? (/^wx_/.test(mapId) ? 'wexmoor' : /^ds_/.test(mapId) ? 'dunscar' : /^(cw_|o3_)/.test(mapId) ? 'calderwick'
   : /^bh_/.test(mapId) ? 'briarholt' : /^(vm_|vw_)/.test(mapId) ? 'varrowmouth' : 'kettlegate');
 
+/**
+ * Doppelte Karten zusammenfassen (Seb 16.12.: „einiges doppelt und dreifach“): Ein Wesen hat oft mehrere Kampf-Ids
+ * (Rivale je Stufe, hs/hs2-Ritualfassungen, Brandt-Fassungen, Rangprüfung 1–5, Wächter-Fassung, Starling über die Kapitel).
+ * Gruppenschlüssel = Name ohne Rangnummer, ohne „(Wächter)“ und ohne Zusatz nach dem Komma. Gespeichert wird weiter je
+ * Grundgegner (state.bestiar[id]), zusammengefasst wird nur in der Anzeige: alte Spielstände passen unverändert.
+ */
+export const beastGruppenSchluessel = (name) => String(name ?? '').replace(/^\d+\.\s+/, '').replace(/\s*\(Wächter\)\s*$/, '').replace(/,.*$/, '').trim().toLowerCase();
+
+/** Ids in Gruppen ordnen: [[id, …], …] in der Reihenfolge der ersten Id je Gruppe. */
+export function beastGruppieren(content, ids) {
+  const groups = new Map();
+  for (const id of ids) {
+    const k = beastGruppenSchluessel(content.encounters?.[id]?.name ?? id) || id;
+    if (!groups.has(k)) groups.set(k, []);
+    if (!groups.get(k).includes(id)) groups.get(k).push(id);
+  }
+  return [...groups.values()];
+}
+
+/** Beute mehrerer Fassungen zu einer Tabelle vereinen (höchste Chance je Stück, Geldspanne über alle). */
+export function beastBeuteVereint(tables) {
+  const list = tables.filter(Boolean);
+  if (list.length <= 1) return list[0] ?? null;
+  const drops = new Map(), items = {};
+  let lo = Infinity, hi = 0, repeat = false, alt = null;
+  for (const t of list) {
+    for (const d of t.drops ?? []) drops.set(d.item, { ...d, chance: Math.max(drops.get(d.item)?.chance ?? 0, d.chance ?? 1) });
+    Object.assign(items, t.items ?? {});
+    const m = Array.isArray(t.money) ? t.money : [t.money ?? 0, t.money ?? 0];
+    if (m[1]) { lo = Math.min(lo, m[0]); hi = Math.max(hi, m[1]); }
+    repeat ||= !!t.repeat;
+    alt ??= t.alt ?? null;
+  }
+  return { drops: [...drops.values()], items, money: hi ? [lo, hi] : 0, repeat, ...(alt ? { alt } : {}) };
+}
+
 const placeCache = new WeakMap();
 /**
  * Fundorte aller Gegner: Grundgegner → { maps: Set(mapId), roam: bool }. `roam` = streift über eine Karte (kommt also wieder).
@@ -191,6 +227,23 @@ export const bestiarMethods = {
   },
 
   /**
+   * Stufe einer zusammengefassten Karte: begegnet, sobald eine Fassung begegnet ist; Siege zählen über alle Fassungen.
+   * Nur wenn jede Fassung einmalig ist, reicht ein Sieg für die ganze Seite.
+   */
+  bestiarGruppenStufe(ids) {
+    if (ids.length <= 1) return this.bestiarStufe(ids[0]);
+    const st = ids.map((id) => this.bestiarStufe(id));
+    const wins = st.reduce((n, s) => n + s.wins, 0);
+    const einmalig = st.every((s) => s.einmalig);
+    const need = (k) => (einmalig ? 1 : BEAST_STUFEN[k]);
+    const alles = !!this.testmodus;
+    const res = { seen: st.some((s) => s.seen), wins, einmalig, info: alles || wins >= need('info'), beute: alles || wins >= need('beute'), schwaechen: alles || wins >= need('schwaechen') };
+    const next = ['info', 'beute', 'schwaechen'].find((k) => !res[k]);
+    res.next = next ? { teil: next, wins: need(next) } : null;
+    return res;
+  },
+
+  /**
    * Wegweiser „Für deinen Pfad gesucht“: noch fehlende Pfad-Stücke (Bedarf.js), die ein Gegner fallen lässt.
    * [{ player, item, name, have, need, seq, kind, main, sources: [{ id, name, known, seen, wins, needWins, chance, elite, first, places }] }]
    * `known` = Beute dieses Gegners ist erforscht; sonst nur Stadt-Ahnung (bzw. Name, wenn schon begegnet).
@@ -211,7 +264,8 @@ export const bestiarMethods = {
           return { ...s, name: this.content.encounters[s.id].name, known: st.beute, seen: st.seen, wins: st.wins,
             needWins: st.einmalig ? 1 : BEAST_STUFEN.beute, places: beastPlaces(this.content, s.id) };
         }).filter((s) => s.places.length || s.known)
-          .sort((a, b) => Number(b.known) - Number(a.known) || Number(b.seen) - Number(a.seen) || hier(b) - hier(a) || b.chance - a.chance);
+          .sort((a, b) => Number(b.known) - Number(a.known) || Number(b.seen) - Number(a.seen) || hier(b) - hier(a) || b.chance - a.chance)
+          .filter((s, i, all) => all.findIndex((o) => beastGruppenSchluessel(o.name) === beastGruppenSchluessel(s.name)) === i); // ein Wesen nur einmal (Rivale je Stufe u. a.)
         if (!sources.length) continue;
         const seq = Math.max(...e.reasons.map((r) => r.seq));
         out.push({ player: n, item, name: this.item(item)?.name ?? item, have: have(item), need: e.need, seq,

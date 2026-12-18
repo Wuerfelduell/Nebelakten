@@ -9,7 +9,7 @@
     "chapter": 3,
     "sprite": "wild",
     "sheet": "hg_schwellenwaechter",
-    "intro": "Der Wächter trägt dein Pfadsiegel vor der Brust. Er wartet auf deinen ersten Angriff.",
+    "intro": "Der Wächter steht reglos vor dir. Er wartet auf deinen ersten Angriff.",
     "attacks": [
       {
         "name": "Signalschlag",
@@ -270,7 +270,7 @@
     "chapter": 4,
     "sprite": "wild",
     "sheet": "hg_grenzwaechter",
-    "intro": "Der Wächter trägt dein Pfadsiegel vor der Brust. Er wartet auf deinen ersten Angriff.",
+    "intro": "Der Wächter steht reglos vor dir. Er wartet auf deinen ersten Angriff.",
     "attacks": [
       {
         "name": "Grenzschlag",

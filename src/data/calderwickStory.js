@@ -56,7 +56,7 @@ function wetherbyKampf() {
       schlag('Die Ernte', 62, [600, 900, 1200, 1500]), { name: 'Nachtrag', action: 'guard', value: 10, text: 'Er trägt sich selbst nach. Neue Seiten legen sich über ihn: +10 Abwehr.' }, schlag('Letzter Vermerk', 150, [2200], { nerves: 20 })] },
     on_win: {}, lose_money: 0, lose_to: { map: 'cw_archivsaal', spawn: 'default' },
     win_text: 'Wetherby sinkt zwischen die Akten. „Er hat mir versprochen, mich mitzunehmen“, sagt er. „Beim nächsten Zug. Seit einundvierzig Jahren beim nächsten Zug.“ Er schiebt dir einen Frachtbrief hin. „Briarholt. Die Kur. Dort geht hin, was ich hier ernte.“',
-    lose_text: 'Wetherby trägt dich eigenhändig in den Archivsaal und legt dich auf einen Tisch, zwischen zwei Stapel. „Noch zu leicht“, notiert er. „Wiedervorlage, wenn du ein Heiliger bist.“',
+    lose_text: 'Wetherby trägt dich eigenhändig in den Archivsaal und legt dich auf einen Tisch, zwischen zwei Stapel. „Noch zu leicht“, notiert er. „Wiedervorlage, wenn du schwerer bist.“',
     flee_text: 'Du ziehst dich zwischen die Regale zurück. Wetherby schreibt weiter.',
   };
 }
@@ -108,7 +108,7 @@ const FIGUREN = {
   cw_darnell: { role: 'Schreiberin des Fallbuchs am Gleisfuß. Fiel vor neun Jahren als Halbgott.', gruss: '„Name, Pfad, Sequenz, Uhrzeit des Aufschlags. Hinter die Linie, bitte. Auch Gefallene stehen in einer Schlange.“',
     themen: [['Was ist das Fallbuch?', '„Jeder, der von oben fällt, steht hier drin. Seit zweihundert Jahren. Wer gestorben ist, bekommt ein Kreuz. Wer wieder hinaufkam, einen Strich nach oben. Das sind sehr wenige Striche.“ Sie blättert weit zurück. „Ein Eintrag ist anders. Sequenz 1, vor vierzig Jahren. Ort des Aufschlags: keiner. Daneben steht nur: nicht angekommen.“'],
       ['Warum bist du noch hier?', '„Weil ich schreiben kann und kämpfen nicht mehr will. Calderwick braucht beides. Die Monster lesen nicht.“']] },
-  cw_hesk: { role: 'Träger am Röhrenhof. Trägt die Gefallenen vom Krater weg.', gruss: '„Du bist der Krater von letzter Woche. Ich hab dich getragen. Du warst schwerer, als du aussiehst.“',
+  cw_hesk: { role: 'Träger am Röhrenhof. Trägt die Gefallenen vom Krater weg.', gruss: '„Du bist der Krater von heute früh. Ich hab dich getragen. Du warst schwerer, als du aussiehst.“',
     themen: [['Was trägst du sonst?', '„Gefallene, meistens. Monsterreste. Manchmal Kisten, die atmen. Die trag ich nicht gern.“'],
       ['Wie ist es, ein Halbgott zu sein, der Kisten trägt?', '„Ehrlich. Oben hab ich gebetet. Hier trag ich. Ich weiß nicht, was mehr wiegt.“']] },
   cw_noel_bellcross: { role: 'Koch in der Gemeinschaftsküche. Sucht seine Frau Ida.', gruss: '„Setz dich. Der kleine Topf ist für Neue, der große für alle anderen. Hast du meine Frau gesehen? Nein. Natürlich nicht.“',
@@ -141,19 +141,23 @@ const STORY_NODES = {
     nodes: {
       k4s_fallbuch: { scene: 'cw_lese_fallbuch_koenig', text: 'Vera schlägt ein Buch auf, so dick wie eine Tür. Sie schreibt deinen Namen, deinen Pfad, deine Sequenz. Unter „Ursache“ schreibt sie, ohne zu fragen: verbrannt.\n\nDann blättert sie zurück, ohne es zu wollen, und du siehst es auch: Zwölf Einträge dieses Jahres sind gestrichen. Alle mit derselben Tinte, alle mit demselben geraden Strich. Kein Kreuz, kein Strich nach oben. Einfach weg.\n\n„Das war ich nicht“, sagt Vera leise. „Das Buch liegt nachts im Kronenarchiv. Frag Hesk. Er trägt die, die fallen. Er weiß, wohin.“',
         sets_flags: ['k4s_fallbuch'], choices: [{ text: 'Ich frage Hesk.', next: 'hub' }] },
-      k4s_fallbuch_gestrichen: { text: '„Zwölf in einem Jahr. Früher war es einer alle paar Jahre. Und immer Halbgötter, die gerade schwer genug für die Gilden geworden waren. Als hätte jemand gewartet, bis sie reif sind.“', choices: [{ text: 'Zurück.', next: 'hub' }] },
+      k4s_fallbuch_gestrichen: { text: '„Zwölf in einem Jahr. Früher war es einer alle paar Jahre. Und immer Halbgötter oder Halbengel, die gerade schwer genug für die Gilden geworden waren. Als hätte jemand gewartet, bis sie reif sind.“', choices: [{ text: 'Zurück.', next: 'hub' }] },
     },
   },
   cw_hesk: {
-    choices: [{ text: 'Wohin bringst du die Verschwundenen?', next: 'k4s_hesk', hide_if_flags: ['k4s_hesk'] }],
+    choices: [{ text: 'Wohin bringst du die Verschwundenen?', next: 'k4s_hesk', hide_if_flags: ['k4s_hesk', 'k4s_ida'] },
+      // Codex OA S7: Wer die Kiste schon geöffnet hat, hört nicht mehr, sie stehe noch in der Sortiergrube
+      { text: 'Wohin bringst du die Verschwundenen?', next: 'k4s_hesk_nach', requires_flags: ['k4s_ida'], hide_if_flags: ['k4s_hesk'] }],
     nodes: {
       k4s_hesk: { text: 'Hesk setzt den Riemen ab. „Ich trag sie zweimal. Einmal vom Krater ins Bett. Und später, wenn sie stark geworden sind, holt sie jemand ab. Dann trag ich eine Kiste. Sie atmet. Ich bring sie zum Kronenarchiv, an das Gleis hinter dem Archivsaal. Von dort geht sie die Linie hinunter.“\n\nEr sieht dich nicht an. „Letzte Woche war es eine Halbengel. Noel Bellcross’ Frau. Die Kiste ist nicht angekommen. Der Zug war voll, sie steht noch in der Sortiergrube. Ich hab nichts gesagt. Ich sag es jetzt.“',
         sets_flags: ['k4s_hesk'], choices: [{ text: 'Ich hole sie da raus.', next: 'hub' }] },
+      k4s_hesk_nach: { text: 'Hesk setzt den Riemen ab. „Ich trag sie zweimal. Einmal vom Krater ins Bett. Und später, wenn sie stark geworden sind, holt sie jemand ab. Dann trag ich eine Kiste. Sie atmet. Ich bring sie zum Kronenarchiv, an das Gleis hinter dem Archivsaal. Von dort geht sie die Linie hinunter.“\n\nEr sieht dich nicht an. „Letzte Woche war es eine Halbengel. Noel Bellcross’ Frau. Die Kiste stand in der Sortiergrube, weil der Zug voll war.“ Er sieht auf deine Hände. „Stand. Du warst schon da. Gut. Ich hab nichts gesagt, und du hast trotzdem aufgemacht.“',
+        sets_flags: ['k4s_hesk'], choices: [{ text: 'Jemand musste es tun.', next: 'hub' }] },
     },
   },
   cw_noel_bellcross: {
     choices: [{ text: 'Ich weiß, wo Ida ist.', next: 'k4s_noel', requires_flags: ['k4s_hesk'], hide_if_flags: ['k4s_noel', 'k4s_ida'] },
-      { text: 'Ida ist frei.', next: 'k4s_noel_dank', requires_flags: ['k4s_ida'], hide_if_flags: ['k4s_noel_dank'] }],
+      { text: 'Ida ist frei.', next: 'k4s_noel_dank', requires_flags: ['k4s_ida'], hide_if_flags: ['k4s_noel_dank', 'cwa_ida_fort'] }],
     nodes: {
       k4s_noel: { text: 'Noel lässt den Löffel fallen. „In der Sortiergrube? In einer Kiste?“ Er nimmt die Schürze ab, legt sie wieder an. „Ich kann nicht kämpfen. Ich war oben ein Halbgott des Kessels und jetzt koche ich Suppe. Bitte. Bring sie zurück.“',
         sets_flags: ['k4s_noel'], choices: [{ text: 'Ich bringe sie zurück.', next: 'hub' }] },
@@ -163,9 +167,13 @@ const STORY_NODES = {
   },
   cw_malliver: {
     choices: [{ text: 'Kannst du gestrichene Seiten lesen?', next: 'k4s_malliver', hide_if_flags: ['k4s_malliver'] },
+      { text: 'Wo lagen die verbrannten Seiten noch mal?', next: 'k4s_malliver_nochmal', requires_flags: ['k4s_malliver'], hide_if_flags: ['k4s_seite'] },
       { text: 'Hier sind die drei verbrannten Seiten.', next: 'k4s_seite', requires_flags: ['k4s_malliver', 'k4s_brand1', 'k4s_brand2', 'k4s_brand3'], hide_if_flags: ['k4s_seite'] },
       { text: 'Starlings Eintrag, noch einmal.', next: 'k4s_seite_wieder', requires_flags: ['k4s_seite'] }],
     nodes: {
+      // Codex OA L4: Wer die Orte vergessen hat, kann noch einmal fragen
+      k4s_malliver_nochmal: { text: '„Asche fliegt in die Gruben“, wiederholt Ruth. „In die Alte Setzerei, in die Sortiergrube, ins Nullfundament. Drei verkohlte Seiten aus dem Fallbuch, dann lese ich dir vor, wer zuerst gestrichen hat.“',
+        choices: [{ text: 'Ich suche weiter.', next: 'hub' }] },
       k4s_malliver: { text: '„Gestrichen? Nein. Verbrannt, ja.“ Ruth zeigt auf eine Wand voller Glasrahmen mit Asche darin. „Wer Einträge streicht, verbrennt meistens auch die alten Seiten, aus denen man sie zurückverfolgen könnte. Aber Asche fliegt. In Calderwick fliegt sie in die Gruben: in die Alte Setzerei, in die Sortiergrube, ins Nullfundament.“\n\n„Bring mir drei verkohlte Seiten aus dem Fallbuch. Dann lese ich dir vor, wer hier zuerst gestrichen hat.“',
         sets_flags: ['k4s_malliver'], choices: [{ text: 'Ich suche sie.', next: 'hub' }] },
       k4s_seite: { text: 'Ruth legt die drei Seiten unter Glas und atmet nicht. Nach einer Stunde liest sie vor:\n\n„Lucius Starling. Gefallen vor einundvierzig Jahren. Pfad: unleserlich. Sequenz 4. Ursache: verbrannt.“ Darunter, in einer anderen Hand: „Ausgereist mit dem zweiten Zug. Bürge: O. Wetherby.“ Und darunter zwölf Namen, alle gestrichen, mit demselben geraden Strich.\n\nRuth legt die Lupe weg. „Er war einer von uns. Als Halbgott hätte ihn der zweite Zug nie genommen, der nimmt nur Heilige. Also hat Wetherby für ihn gewogen, und Starling hat bezahlt: zwölf Gefallene, geerntet, bis er schwer genug war, vorgelassen zu werden. Der Rest ging an den Alten.“ Sie sieht dich an. „Das Kronenarchiv erntet immer noch. Für ihn.“\n\nDu denkst an Kettlegate. An alles, was Starling dort „Ernte“ nannte. Er hat damit nicht in Kettlegate angefangen. Angefangen hat er hier unten.',

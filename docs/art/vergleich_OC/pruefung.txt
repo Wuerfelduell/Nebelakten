@@ -1,0 +1,7 @@
+Prüfung OC gegen origin/main
+
+docs/art/oc_ismay.png  [neu]  960x270, 64 Farben
+public/sprites/ui/scenes/vm_szene_ismay_letzter_abend.png  [neu]  480x270, 48 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
