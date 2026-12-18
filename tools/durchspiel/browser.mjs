@@ -179,7 +179,16 @@ try {
         if (!d) return false;
         // Antwort, die zu diesem Knoten führen kann (bei Zufallszielen [{node, chance}] eine der Möglichkeiten)
         const fuehrt = (n) => (typeof n === 'string' ? n === knoten : Array.isArray(n) && n.some((v) => v.node === knoten));
-        const i = d.choices.findIndex((c) => !c.locked && !c.gift && !c.moor && !c.maske && !c.pfad && fuehrt(c.next));
+        const passt = (c) => !c.locked && !c.gift && !c.moor && !c.maske && !c.pfad && fuehrt(c.next);
+        // Mehr als 9 Antworten (16.12.): wie ein Spieler mit „Weitere Fragen …“ zur richtigen Seite blättern
+        const ziel = (d.alle ?? d.choices).find(passt);
+        if (!ziel) return false;
+        for (let n = 0; n < 20 && !d.choices.includes(ziel); n++) {
+          const b = d.choices.findIndex((c) => c.blaettern === 1);
+          if (b < 0) break;
+          N.ui.choose(b);
+        }
+        const i = d.choices.indexOf(ziel);
         if (i < 0) return false;
         // Zufallsziel: der Bot hat sich für einen Ausgang entschieden, die Oberfläche soll denselben zeigen
         const spec = d.choices[i].next;

@@ -235,7 +235,7 @@ test('Akt I komplett: sechs Viertel, Lichter und Öl, Abschluss bei Zunder', () 
   talk(s, 'brack', ['Bojen']);
   talk(s, 'pedell', ['Starling']);
   talk(s, 'sedge', ['setze', 'Lichter']);
-  talk(s, 'zunder', ['Fragen zu Wexmoor', 'Leuchtturm']);
+  talk(s, 'zunder', ['Leuchtturm']);
   use(s, 'wx_oberstadt', 'lichtamt_tafel');
   assert.equal(s.factStatus('wx_lights'), 'likely');
   assert.equal(s.factStatus('wx_no_oil'), 'likely');
@@ -281,7 +281,7 @@ function afterAct1() {
   talk(s, 'brack', ['Bojen']);
   talk(s, 'pedell', ['Lichtamt']);
   talk(s, 'sedge', ['setze', 'Lichter']);
-  talk(s, 'zunder', ['Fragen zu Wexmoor', 'Leuchtturm']);
+  talk(s, 'zunder', ['Leuchtturm']);
   use(s, 'wx_oberstadt', 'lichtamt_tafel');
   s.combine('wx_lights', 'wx_no_oil');
   talk(s, 'druce', ['Nachtzug']);

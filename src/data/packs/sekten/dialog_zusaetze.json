@@ -159,6 +159,20 @@
     "next": "sk_zusatz_zunder",
     "requires_flags": [
      "sk_freigegeben"
+    ],
+    "hide_if_gesehen": [
+     "zunder.sk_zusatz_zunder"
+    ]
+   },
+   {
+    "text": "Die wandernden Kulte.",
+    "next": "sk_zusatz_zunder",
+    "requires_flags": [
+     "sk_freigegeben"
+    ],
+    "unter": "fragen",
+    "requires_gesehen": [
+     "zunder.sk_zusatz_zunder"
     ]
    }
   ],

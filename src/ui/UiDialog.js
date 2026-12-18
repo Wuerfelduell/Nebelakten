@@ -12,6 +12,12 @@ import {
   itemIcon, lonerBar, lonerMood, relationMood, relationBadge, portrait, wantedImg, sceneImg, riskIcon, RISK_TITLES, uiSprite, esc, paragraphs,
 } from './uiShared.js';
 
+/** Höchstens so viele Antworten auf einmal (Tasten 1–9), sonst Seiten mit je PRO_SEITE Fragen. */
+export const MAX_ANTWORTEN = 9;
+export const PRO_SEITE = 7;
+export const WEITERE_FRAGEN = 'Weitere Fragen …';
+export const VORIGE_FRAGEN = 'Zurück zu den ersten Fragen …';
+
 /** Menüknoten eines Gesprächs (Start- oder Hub-Knoten): dorthin führen die Fragen zurück. */
 export function dialogMenu(tree) {
   return tree.nodes.start ? 'start' : typeof tree.start === 'string' && tree.nodes[tree.start] ? tree.start : 'hub';
@@ -65,7 +71,9 @@ export class UiDialog {
     if (node.hint) text += `\n\n${advice(s, npc.id).map((l) => `„${l}“`).join('\n\n')}`;
     // Nur offene Optionen (Seb 2026-11-13): gesperrte Fragen samt Erklärung nehmen zu viel Platz weg, Tipps gibt Marlowe
     const choices = [];
-    this.as(() => { for (const c of node.choices ?? []) if (s.meets(c)) choices.push({ ...c }); }); // Bedingungen gelten für den Spieler, der das Gespräch führt
+    // Untermenü (Seb 16.12.): eine Sammelfrage erscheint nur, wenn darin gerade etwas zu fragen ist (`zurueck` zählt nicht)
+    const offen = (c) => s.meets(c) && (!c.untermenue || (tree.nodes[c.next]?.choices ?? []).some((u) => !u.zurueck && s.meets(u)));
+    this.as(() => { for (const c of node.choices ?? []) if (offen(c)) choices.push({ ...c }); }); // Bedingungen gelten für den Spieler, der das Gespräch führt
     // Beziehung: Geschenke im Menü einer Figur (Start- oder Hub-Knoten), vor der letzten Option
     const menu = nodeId === dialogMenu(tree);
     if (menu && npc.id && !npc.item && s.content.npcs[npc.id] && !node.ending && !node.combat && (node.choices ?? []).length) {
@@ -83,8 +91,8 @@ export class UiDialog {
       this.dialogue.menuNode = nodeId;
     }
     if (choices.filter((c) => !c.locked).length === 0) choices.push({ text: node.ending ? 'Weiter' : 'Ende' });
-    this.dialogue.choices = choices;
-    let n = 0;
+    this.dialogue.alle = choices;
+    this.dialogue.seite = 0;
     const face = portrait(npc.id, node.mood ?? lonerMood(this.state, npc.id) ?? relationMood(this.state, npc.id) ?? (AK_FIGURES.has(npc.id) || VM_FIGUREN_8.includes(npc.id) ? guessMood(node.text) : undefined));
     if (face && npc.id && !npc.item) galerieMerke('figuren', npc.id, { name: npc.name, role: npc.role }); // Galerie: Figur getroffen
     // Paket H: Nahansicht beim Untersuchen, verflucht bei Schaden oder Kampf; Risiko-Effekt über dem Bild
@@ -93,12 +101,36 @@ export class UiDialog {
       ? `<img class="scene inspect" src="${inspectUrl(npc.item, risk === 'curse' || risk === 'ambush')}" alt="" onerror="this.remove()">` : '';
     if (risk) this.scene?.playRiskFx?.(risk);
     if (npc.item && nodeId !== tree.start) this.scene?.playInspect?.(risk === 'curse' || risk === 'ambush' ? 'flinch' : risk === 'bonus_clue' ? 'note' : risk === 'unrest' ? 'clutch_head' : 'read');
-    const el = this.open('dialogue', `${closeup || sceneImg(node.scene)}${wantedImg(node.wanted, node.wanted_caught)}<div class="dlg-kopf">${face}
+    this.dialogue.kopf = `${closeup || sceneImg(node.scene)}${wantedImg(node.wanted, node.wanted_caught)}<div class="dlg-kopf">${face}
       <div class="speaker">${esc(npc.name)} <span class="role">${esc(npc.role ?? '')}</span>${relationBadge(this.state, npc.id)}</div>${lonerBar(this.state, npc.id)}
-      <div class="text">${paragraphs(text)}</div></div>
+      <div class="text">${paragraphs(text)}</div></div>`;
+    this.dialogue.klasse = `dialogue gespraech${face ? ' with-portrait' : ''}`; // gespraech: Fenster bleibt im Bild (Text und Antworten scrollen)
+    this.zeigeAntworten();
+  }
+
+  /**
+   * Sicherheitsnetz (Seb 16.12.): Mehr als 9 Antworten passen nicht auf die Tasten 1–9 und lassen die Liste scrollen.
+   * Dann zeigt eine Seite höchstens 7 Fragen, „Weitere Fragen …“ und den Abschied bzw. „Zurück …“.
+   */
+  zeigeAntworten() {
+    const d = this.dialogue;
+    const alle = d.alle;
+    let choices = alle;
+    if (alle.length > MAX_ANTWORTEN) {
+      const abschied = alle[alle.length - 1];
+      const mitte = alle.slice(0, -1);
+      const seiten = Math.ceil(mitte.length / PRO_SEITE);
+      d.seite = Math.min(d.seite, seiten - 1);
+      choices = mitte.slice(d.seite * PRO_SEITE, (d.seite + 1) * PRO_SEITE);
+      if (d.seite < seiten - 1) choices.push({ text: WEITERE_FRAGEN, blaettern: 1 });
+      choices.push(d.seite > 0 ? { text: VORIGE_FRAGEN, blaettern: -1 } : abschied);
+    }
+    d.choices = choices;
+    let n = 0;
+    const el = this.open('dialogue', `${d.kopf}
       <ol class="choices">${choices.map((c, i) => (c.locked
         ? `<li><button disabled class="locked">${uiSprite('locked', /^Rang/.test(c.locked) ? 'schloss' : 'gespraech', 1 / 16, 'lockico')}${esc(c.text)} <span class="lockinfo">${esc(c.locked)}</span></button></li>`
-        : `<li><button data-i="${i}"><span class="key">${++n}</span> ${choiceRisk(c.text) ? riskIcon(choiceRisk(c.text), RISK_TITLES[choiceRisk(c.text)]) : ''}${esc(c.text)}${c.note ? `<span class="lockinfo note">${esc(c.note)}</span>` : ''}</button></li>`)).join('')}</ol>`, `dialogue gespraech${face ? ' with-portrait' : ''}`); // gespraech: Fenster bleibt im Bild (Text und Antworten scrollen)
+        : `<li><button data-i="${i}"><span class="key">${++n}</span> ${choiceRisk(c.text) ? riskIcon(choiceRisk(c.text), RISK_TITLES[choiceRisk(c.text)]) : ''}${esc(c.text)}${c.note ? `<span class="lockinfo note">${esc(c.note)}</span>` : ''}</button></li>`)).join('')}</ol>`, d.klasse);
     this.dialogue.keyMap = choices.map((c, i) => (c.locked ? null : i)).filter((i) => i !== null);
     el.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => this.choose(Number(b.dataset.i)); });
   }
@@ -106,6 +138,7 @@ export class UiDialog {
   choose(i) {
     const choice = this.dialogue?.choices[i];
     if (!choice || choice.locked) return;
+    if (choice.blaettern) { this.dialogue.seite += choice.blaettern; this.sfx(uiSound('dialogue', 'dialog'), { volume: 0.5 }); this.zeigeAntworten(); return; }
     if (choice.gift) { this.openGift(); return; }
     if (choice.moor) { this.openMoor(); return; }
     if (choice.maske) { this.openMaske(); return; }

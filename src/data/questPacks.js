@@ -51,10 +51,18 @@ export function applyQuestPack(content, pack) {
     const key = d.nodes.start ? 'start' : d.start && d.nodes[d.start] ? d.start : 'hub';
     const start = d.nodes[key];
     if (!start) throw new Error(`Dialog ${id} hat weder start noch hub`);
-    const choices = [...(start.choices ?? [])];
-    choices.splice(Math.max(0, choices.length - 1), 0, ...(a.choices_add ?? []));
+    // Seb 16.12.: `unter` legt eine Option in ein Untermenü der Figur (z. B. Zunders „akten“), auch dort vor die letzte Option
+    const nodes = { ...d.nodes };
+    for (const c of a.choices_add ?? []) {
+      const ziel = c.unter ?? key;
+      if (!nodes[ziel]) throw new Error(`Zusatz für unbekannten Knoten ${id}/${ziel}`);
+      const choices = [...(nodes[ziel].choices ?? [])];
+      const { unter, ...option } = c;
+      choices.splice(Math.max(0, choices.length - 1), 0, option);
+      nodes[ziel] = { ...nodes[ziel], choices };
+    }
     for (const n of Object.keys(a.nodes_add ?? {})) if (d.nodes[n]) throw new Error(`Paket überschreibt Knoten ${id}/${n}`);
-    content.dialogues[id] = { ...d, nodes: { ...d.nodes, [key]: { ...start, choices }, ...(a.nodes_add ?? {}) } };
+    content.dialogues[id] = { ...d, nodes: { ...nodes, ...(a.nodes_add ?? {}) } };
   }
   // Figuren, die verhaftet werden können, verschwinden von ihrem alten Platz (Besuch dann im Revier)
   const touched = new Set();

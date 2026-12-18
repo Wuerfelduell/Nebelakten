@@ -318,6 +318,9 @@
         ],
         "hide_if_flags": [
           "kapitel2_done"
+        ],
+        "hide_if_gesehen": [
+          "zunder.koop_reaktion_zunder"
         ]
       }
     ],

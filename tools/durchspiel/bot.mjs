@@ -259,6 +259,8 @@ export function rede(ctx, dlgId, wo = dlgId, sichtbar = null, wer = null) {
     for (let step = 0; step < 60 && s.map === startMap; step++) {
       const erlaubt = (id) => (tree.nodes[id]?.choices ?? []).filter((ch) => {
         if (!ch.next || !sicher(ctx, `${dlgId}.${id}: Bedingung`, () => s.meets(ch))) return false;
+        // Untermenü (16.12.): die Sammelfrage zeigt die Oberfläche nur, wenn darin etwas offen ist
+        if (ch.untermenue && !(tree.nodes[ch.next]?.choices ?? []).some((u) => !u.zurueck && sicher(ctx, `${dlgId}.${ch.next}: Bedingung`, () => s.meets(u)))) return false;
         const nid = s.pick(ch.next);
         if (!nid) return false;
         const t = tree.nodes[nid];
