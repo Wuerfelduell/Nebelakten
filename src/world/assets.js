@@ -1894,7 +1894,7 @@ for (const id of ['c6_perfect', 'c6_good', 'c6_early', 'c6_seer']) ENDING_IMAGES
 // --- Paket M: Fall 7 und 8, Miss Wren (manifest-fall78.json) ---------------------------------------
 
 /** Gegner aus Fall 7/8: [Kampf-Frame, Karten-Frame-Breite]. Miss Wren ist der Boss (zwei Sheets). */
-export const M_ENEMIES = { ertrunkener: [64, 16], pfandeintreiber: [48, 16], traumfaden: [64, 16], miss_wren: [96, 0] };
+export const M_ENEMIES = { ertrunkener: [64, 16], pfandeintreiber: [48, 16], traumfaden: [64, 16], miss_wren: [128, 0] };
 Object.keys(M_ENEMIES).forEach((id, i) => {
   const [w, ow] = M_ENEMIES[id];
   BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, w];
@@ -1910,7 +1910,7 @@ Object.keys(M_ENEMIES).forEach((id, i) => {
   if (!BESTIARY.includes(id)) BESTIARY.push(id);
 });
 /** Miss Wren: Gouvernante, in Rage das Netz aus Schuldfäden; der Keller reißt auf. */
-BATTLE_SHEETS.enemy_miss_wren_netz = ['battle/enemy_miss_wren_netz.png', 96];
+BATTLE_SHEETS.enemy_miss_wren_netz = ['battle/enemy_miss_wren_netz.png', 128]; // 128er-Zellen: tools/art/zellen_neu_schneiden.py (17.12.)
 ANIM_ALIASES.enemy_miss_wren = { attack: 'zurechtstutzen', special: 'strafe', cast: 'bettruhe', defeated: 'phase_transition' };
 ANIM_ALIASES.enemy_miss_wren_netz = { attack: 'schere', special: 'schuldnetz', cast: 'albtraum', phase2: 'weak_point' };
 BOSS_FORMS.miss_wren = 'enemy_miss_wren_netz';
@@ -2083,13 +2083,15 @@ for (const [id, key] of Object.entries(DISGUISE_SHEETS)) {
 ICON32.push(...Object.keys(DISGUISE_SHEETS));
 /** Bosse: die Namenlose (Vergessmoor) und das Leuchtfeuer (Finale, in Rage zweite Phase im selben Sheet). */
 for (const id of ['namenlose', 'leuchtfeuer']) {
-  BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 96];
+  BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 128]; // 17.12.: in 128er-Zellen umgepackt (Pfütze/Lichtstrahl rissen an der 96er-Kante ab)
   ENCOUNTER_SHEETS[id] = `enemy_${id}`;
   ANIM_ALIASES[`enemy_${id}`] = { attack: 'attack_a', special: 'attack_b', cast: 'skill' };
   BOSS_INTROS[id] = `${id}_r`;
   BOSS_INTRO_IMAGES[`${id}_r`] = [`R_08_boss_${id}`, `ui/R_08_boss_${id}.png`];
 }
 ANIM_ALIASES.enemy_namenlose.phase2 = 'summon';
+// 18.12. (Seb): Lichtstrahl läuft bis vor den Ermittler weiter -> breitere Zellen 320x128 (tools/art/boss_nachbesserung.py strahl)
+BATTLE_SHEETS.enemy_leuchtfeuer = ['battle/enemy_leuchtfeuer.png', 320, 128];
 BOSS_FORMS.leuchtfeuer = 'enemy_leuchtfeuer';
 BOSS_FORM_BACKGROUNDS.leuchtfeuer = 'bg_leuchtturm_oben';
 const R_FX = { namenstafel: [32], moor_steigt: [96, 48], leuchtstrahl: [96, 32], ernte: [64], blendung: [96], lichter_frei: [96] };
@@ -2548,7 +2550,7 @@ Object.assign(ITEM_ICON_ALIASES, { k2g_kerbstaub: 'torfasche', k2g_moorharz: 'sa
 
 // --- Paket AN: Torfbrüche, Floßfriedhof, Lichtamt (manifest-wexmoor6.json) ----------------------------
 /** Monster der Torfbrüche: [Kampf-Frame, Karten-Frame-Breite]. Kartenfiguren haben nur eine Laufreihe. */
-export const AN_ENEMIES = { torfleiche: [64, 16], grubenlicht: [64, 32], torfwurm: [64, 32], schlickhund: [48, 32], moorbraut: [96, 32] };
+export const AN_ENEMIES = { torfleiche: [64, 16], grubenlicht: [64, 32], torfwurm: [64, 32], schlickhund: [48, 32], moorbraut: [128, 32] };
 for (const [id, [w, ow]] of Object.entries(AN_ENEMIES)) {
   BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, w];
   ENCOUNTER_SHEETS[id] = `enemy_${id}`;

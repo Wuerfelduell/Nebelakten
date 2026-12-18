@@ -1195,11 +1195,11 @@
         ],
         "frameRate": 4
       },
-      "frameWidth": 96,
-      "frameHeight": 96,
+      "frameWidth": 128,
+      "frameHeight": 128,
       "columns": 6,
       "rows": 6,
-      "baseline": 94,
+      "baseline": 110,
       "occupiedCounts": [
         4,
         6,
@@ -1277,8 +1277,8 @@
           "repeat": 0
         }
       },
-      "width": 576,
-      "height": 576
+      "width": 768,
+      "height": 768
     },
     {
       "id": "F_ow_moorbraut",
