@@ -36,3 +36,10 @@ export const FOE_SLOTS = {
   2: [{ dx: -18, dy: 4 }, { dx: 62, dy: -8 }],
   3: [{ dx: -28, dy: 6 }, { dx: 38, dy: -10 }, { dx: 92, dy: 8 }],
 };
+
+/** Seb 17.12. (Boss-Video): Begleiter standen halb hinter dem großen Boss („steht irgendwo herum“). Bei einem Boss rückt der Boss
+ * nach hinten rechts, die Begleiter stehen frei davor, Richtung Ermittler. */
+export const BOSS_FOE_SLOTS = {
+  2: [{ dx: 40, dy: -6 }, { dx: -72, dy: 8 }],
+  3: [{ dx: 46, dy: -8 }, { dx: -64, dy: 10 }, { dx: -120, dy: 0 }],
+};

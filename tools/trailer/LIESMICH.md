@@ -39,3 +39,7 @@ In `szenen.mjs` einen Eintrag mit `szene(id, titel, map, tile, dauer, extra)` an
 ## Musik für den Schnitt
 
 `npm run trailer:musik` spielt Stücke aus K1–K3 über die Galerie-Wahl des Hauptmenüs und legt sie als WAV (48 kHz) unter `trailer-aufnahmen/musik/` ab: titel 90 s, ermittlung 45 s, geistsicht 30 s, kampf_okkult 40 s, boss 45 s, wexmoor_nacht 30 s, ds_ankunft 30 s, fall_geloest 30 s. Ein einzelnes Stück: `npm run trailer:musik -- --nur titel --sekunden 120`. Das Skript prüft, dass wirklich das gewählte Stück läuft.
+
+## Rohschnitt und Screenshots
+
+`python3 tools/trailer/rohschnitt.py trailer-aufnahmen de rohschnitt_de.mp4` (bzw. `en`) baut aus den Takes und der Musik den Rohschnitt nach dem Plan oben in der Datei (ffmpeg nötig). Steam-Screenshots aus denselben Szenen, aber mit HUD: `node tools/steam/screenshots.mjs` (siehe `docs/steam/screenshots/LIESMICH.md`). Der Spielstart für beide liegt in `start.mjs`.

@@ -319,3 +319,6 @@ export function ladeFertig() {
   const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16);
   raf(() => raf(() => a.weg()));
 }
+
+/** Kernszenen (data/kernszenen.js) warten, solange ein Ladebild steht. */
+export function ladebildAktiv() { return !!aktiv; }

@@ -310,7 +310,7 @@
  "Das Verhör unterbrechen.": "Break off the questioning.",
  "„Seit vierzig Jahren nicht einen. Die Linie zeigt, was war.“": "“Not one in forty years. The line shows what was.”",
  "„Die Ausschläge. Ich nenne sie Rechenfehler, weil ich sonst jeden Tag neu erklären müsste, was uns hält.“": "“The spikes. I call them calculation errors, because otherwise I would have to explain every day what holds us up.”",
- "„Das ist doch nur die Lampe.“ Der Zollherr dreht die Hand und kehrt zur geglätteten Kurve zurück.": "“That's only the lamp.” The official turns his hand over and returns to the smoothed curve.",
+ "„Das ist doch nur die Lampe.“ Die Zollherrin dreht die Hand und kehrt zur geglätteten Kurve zurück.": "“That's only the lamp.” The official turns her hand over and returns to the smoothed curve.",
  "Du sprichst mit dem Mitglied des Pegelrats aus dem Pegelamt. Du hältst Antworten und Belege getrennt.": "You speak with the Tide Council member from the gauge office. You keep answers and evidence apart.",
  "Gab es seit der Sturmflut Ausschläge?": "Have there been spikes since the storm surge?",
  "Was liegt unter der Reinschrift?": "What lies beneath the fair copy?",
@@ -392,7 +392,7 @@
  "Die glatte Pegelkurve: Beleg 1": "The Smooth Tide Curve: Evidence 1",
  "Die glatte Pegelkurve: Beleg 2": "The Smooth Tide Curve: Evidence 2",
  "Die glatte Pegelkurve: Beleg 3": "The Smooth Tide Curve: Evidence 3",
- "Der Pegelrat nennt die Glättung schließlich Schutzrechnung. In seinen Fingern zieht sich eine Wasserlinie hoch, ohne dass er es bemerkt.": "The gauge councillor finally calls the smoothing a protective calculation. A waterline creeps up his fingers without his noticing.",
+ "Die Zollherrin nennt die Glättung schließlich Schutzrechnung. In ihren Fingern zieht sich eine Wasserlinie hoch, ohne dass sie es bemerkt.": "The customs lady finally calls the smoothing a protective calculation. A waterline creeps up her fingers without her noticing.",
  "Ein Amt ohne Puls: Beleg 1": "An Office Without a Pulse: Evidence 1",
  "Ein Amt ohne Puls: Beleg 2": "An Office Without a Pulse: Evidence 2",
  "Ein Amt ohne Puls: Beleg 3": "An Office Without a Pulse: Evidence 3",
@@ -479,7 +479,6 @@
  "Hinter dem Zollzaun beginnt der Grenzbezirk.\nDie Pfosten tragen gewöhnliche Nummern.\nDas Ritual verspricht keinen Ersatz für deine Entscheidung.\nDu prüfst den eigenen Pfad und die vorhandenen Voraussetzungen.\nVom Hafen kommt ein Pegelschlag.\nDie letzte Strecke bleibt in dieser Stadt.": "Beyond the customs fence the border district begins.\nThe posts bear ordinary numbers.\nThe ritual promises no substitute for your decision.\nYou check your own path and the requirements at hand.\nA tide stroke comes from the harbour.\nThe last stretch stays in this city.",
  "Die erste Schicht der Schrift löst sich vom Wasser.\nDarunter liegen keine leeren Seiten.\nHarrow sieht auf deine Hände.\nOsric wartet auf deine Bitte, nicht auf ihr Zeichen.\nDer Zeuge hält seinen Abdruck trocken.\nDer nächste Handgriff gehört wieder dir.": "The first layer of writing comes loose from the water.\nBeneath it there are no blank pages.\nHarrow looks at your hands.\nOsric waits for your request, not for her sign.\nThe witness keeps his imprint dry.\nThe next move belongs to you again.",
  "Die Uhr schlägt oben weiter.\nHier unten verlangt keine Zeile einen neuen Eingang.\nHarrow atmet, ohne eine Abschrift zu erzeugen.\nNell bleibt auf dem trockenen Rand.\nTam hat die Ausgänge vor der Entscheidung geprüft.\nDu lässt die letzte Zeile noch offen.": "The clock keeps striking above.\nDown here no line demands a new entry.\nHarrow breathes without producing a copy.\nNell stays on the dry edge.\nTam checked the exits before the decision.\nYou leave the last line open a while longer.",
- "Das Kapitel ist entschieden.\nDie Menschen sprechen noch nicht alle darüber.\nEine Hand prüft die nächste Stufe des Stegs.\nEine andere deckt ein Namensblatt zu.\nDu hörst Wasser, Holz und eine entfernte Glocke.\nDer Abspann nimmt ihnen diese Arbeit nicht ab.": "The chapter is decided.\nNot everyone talks about it yet.\nOne hand tests the next step of the pier.\nAnother covers a sheet of names.\nYou hear water, wood and a distant bell.\nThe end credits do not take this work from them.",
  "Mit Tams Boot zur Leuchtbank": "Take Tam's boat to the Lightbank",
  "Bilanz: Das alte Leuchtfeuer": "Summary: The Old Beacon",
  "Nach der Wahl": "After the Choice",
@@ -533,7 +532,7 @@
  "Der Zeuge an der Schwelle · 2": "The Witness at the Threshold · 2",
  "Der gewählte Zollherr legt seinen Amtsstempel außerhalb des Wasserzeichens ab. Er muss jeden Eintrag einzeln bezeugen; ein Titel allein genügt nicht.": "The chosen customs lord sets his official stamp outside the watermark. He must witness each entry individually; a title alone is not enough.",
  "Der Zeuge an der Schwelle · 3": "The Witness at the Threshold · 3",
- "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit festhalten will. Die Sperre besteht kürzer, nicht gar nicht.": "The witness line stays legible when Harrow tries to seize one of your abilities. She can still block it, but the effect wears off sooner.",
+ "Die Zeugenzeile bleibt lesbar, wenn Harrow eine Fähigkeit eintragen will. Jemand hat gesehen, was sie tut, und kann es bezeugen.": "The witness line stays legible when Harrow tries to enter one of your abilities. Someone has seen what she does and can testify to it.",
  "Der Zeuge an der Schwelle": "The Witness at the Threshold",
  "Nells Antwort · 1": "Nell's Answer · 1",
  "Nell hält Abstand vom offenen Wasserzeichen. Sie kann einzelne Zugriffe lösen. Die letzte Zeile löst alle auf einmal, ihren eigenen eingeschlossen.": "Nell keeps her distance from the open watermark. She can release single grasps. The last line releases all of them at once, her own included.",
@@ -709,5 +708,6 @@
  "Die stille Zeile": "The Silent Line",
  "Wer liest die Schlusszeile?": "Who reads the closing line?",
  "Spieler 1 liest; gemeinsam bestätigen.": "Player 1 reads; confirm together.",
- "Spieler 2 liest; gemeinsam bestätigen.": "Player 2 reads; confirm together."
+ "Spieler 2 liest; gemeinsam bestätigen.": "Player 2 reads; confirm together.",
+ "Das Kapitel ist entschieden.\nDie Menschen sprechen noch nicht alle darüber.\nEine Hand prüft die nächste Stufe des Stegs.\nEine andere deckt ein Namensblatt zu.\nDu hörst Wasser, Holz und eine entfernte Glocke.\nKein Schlusswort nimmt ihnen diese Arbeit ab.": "The chapter is decided.\nNot everyone talks about it yet.\nOne hand tests the next step of the pier.\nAnother covers a sheet of names.\nYou hear water, wood and a distant bell.\nNo closing word takes this work from them."
 }

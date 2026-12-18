@@ -14,7 +14,8 @@ export const heimkehrMethods = {
    */
   heimkehr() {
     if (!this.flags?.has('k4_arrived')) return false;
-    const seqs = [this.pathway, ...(this.hasP2?.() ? [this.p2?.pathway] : [])].map((p) => p?.seq ?? 9);
+    const roh = this.rohZustand ?? this; // Splitscreen rechts (p2View): sonst stünde Spieler 2 hier zweimal (Codex OA S9)
+    const seqs = [roh.pathway, ...(roh.hasP2?.() ? [roh.p2?.pathway] : [])].map((p) => p?.seq ?? 9);
     // withPlayer tauscht Pfade aus, darum beide Seiten ansehen (this.pathway ist immer der handelnde Spieler)
     return seqs.some((q) => q <= HEIMKEHR_SEQ);
   },

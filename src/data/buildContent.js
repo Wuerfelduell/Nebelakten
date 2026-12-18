@@ -83,6 +83,8 @@ import { applyPreisAbgleich } from './preisAbgleich.js';
 import { applyRitual6Vorrat } from './ritual6Vorrat.js';
 import { applyRitual4Vorrat } from './ritual4Vorrat.js';
 import { applyWexmoorOrdnung } from './wexmoorOrdnung.js';
+import { applyWandObjekte } from './wandObjekte.js';
+import { applyKachelKonflikte } from './kachelKonflikte.js';
 import { applyNebenaufgaben, applyNebenaufgabenVarrowmouth, applyNebenaufgabenCalderwick } from './nebenaufgaben.js';
 import { applyChiffren } from './chiffren.js';
 import { zeitungEcho } from './zeitungEcho.js';
@@ -259,6 +261,8 @@ export function buildContent({ campaign, quests, cases, maps, dialogues, items =
   applyKampfEigen(content); // zehn eigene Kampffiguren für Gegner, die das Bild eines anderen Gegners trugen (zuletzt)
   dialogKaempfe(content); // Kampfknoten der Codex-Pakete (`encounter`) starten den Kampf wie `combat`
   content.newspapers = [...(content.newspapers ?? []), ...zeitungEcho()]; // Zeitungs-Echo: Bosse, Ruf, Sequenz, Ankunft, Pegelblatt
+  applyWandObjekte(content); // Seb 16.12.: Fenster, Bilder, Spiegel, Aushänge hängen an der Wand statt auf dem Boden (nach allen Kulissen)
+  applyKachelKonflikte(content); // Codex OA 16.12.: zwei gleichzeitig sichtbare Objekte nie auf derselben Kachel (ganz zuletzt)
   return content;
 }
 

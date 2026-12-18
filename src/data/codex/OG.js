@@ -1,0 +1,36 @@
+export default {
+  id: 'OG', auftrag: 'Einzelgänger K2+K3 neu (14 Kampfblätter)',
+  ersetzt: ['enc:ez_reetkoenig', 'enc:ez_brennerin', 'enc:ez_spinnerin', 'enc:ez_baender', 'enc:ez_maskenwirt', 'enc:ez_glockenfischer', 'enc:ez_schleusendieb', 'enc:ez_ds_rangierer', 'enc:ez_ds_kalkbrennerin', 'enc:ez_ds_streckenlaeufer', 'enc:ez_ds_walzenstimme', 'enc:ez_ds_schrankenkind', 'enc:ez_torfmutter', 'enc:ez_schleusenuhr'],
+  kampf: {
+    enemy_ez_reetkoenig_mt_og: { datei: 'battle/enemy_ez_reetkoenig_mt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_brennerin_mt_og: { datei: 'battle/enemy_ez_brennerin_mt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_spinnerin_mu_og: { datei: 'battle/enemy_ez_spinnerin_mu_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_baender_mt_og: { datei: 'battle/enemy_ez_baender_mt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_maskenwirt_mt_og: { datei: 'battle/enemy_ez_maskenwirt_mt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_glockenfischer_mt_og: { datei: 'battle/enemy_ez_glockenfischer_mt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_schleusendieb_mt_og: { datei: 'battle/enemy_ez_schleusendieb_mt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_ds_rangierer_lt_og: { datei: 'battle/enemy_ez_ds_rangierer_lt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_ds_kalkbrennerin_lt_og: { datei: 'battle/enemy_ez_ds_kalkbrennerin_lt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_ds_streckenlaeufer_lt_og: { datei: 'battle/enemy_ez_ds_streckenlaeufer_lt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_ds_walzenstimme_lt_og: { datei: 'battle/enemy_ez_ds_walzenstimme_lt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_ds_schrankenkind_lt_og: { datei: 'battle/enemy_ez_ds_schrankenkind_lt_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_torfmutter_mf_og: { datei: 'battle/enemy_ez_torfmutter_mf_og.png', zelle: 48, raster: 'standard' },
+    enemy_ez_schleusenuhr_mf_og: { datei: 'battle/enemy_ez_schleusenuhr_mf_og.png', zelle: 48, raster: 'standard' }
+  },
+  begegnungen: {
+    ez_reetkoenig: 'enemy_ez_reetkoenig_mt_og',
+    ez_brennerin: 'enemy_ez_brennerin_mt_og',
+    ez_spinnerin: 'enemy_ez_spinnerin_mu_og',
+    ez_baender: 'enemy_ez_baender_mt_og',
+    ez_maskenwirt: 'enemy_ez_maskenwirt_mt_og',
+    ez_glockenfischer: 'enemy_ez_glockenfischer_mt_og',
+    ez_schleusendieb: 'enemy_ez_schleusendieb_mt_og',
+    ez_ds_rangierer: 'enemy_ez_ds_rangierer_lt_og',
+    ez_ds_kalkbrennerin: 'enemy_ez_ds_kalkbrennerin_lt_og',
+    ez_ds_streckenlaeufer: 'enemy_ez_ds_streckenlaeufer_lt_og',
+    ez_ds_walzenstimme: 'enemy_ez_ds_walzenstimme_lt_og',
+    ez_ds_schrankenkind: 'enemy_ez_ds_schrankenkind_lt_og',
+    ez_torfmutter: 'enemy_ez_torfmutter_mf_og',
+    ez_schleusenuhr: 'enemy_ez_schleusenuhr_mf_og'
+  },
+};

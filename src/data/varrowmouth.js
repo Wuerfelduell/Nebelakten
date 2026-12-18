@@ -83,14 +83,25 @@ const FIGUREN = [
   ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`vmn_rat_${n}`, 'vm_oberstrasse', n < 4 ? 'rat_west' : n === 4 ? 'rat' : 'rat_ost', { requires_flags: ['k6_akt2_done'] }]), // der Pegelrat tagt erst ab Akt III
 ];
 
-/** Läden (CU city.json), Preise auf Kapitel-7-Niveau. */
+/**
+ * Läden (CU city.json), Preise auf Kapitel-7-Niveau. Codex OB S10: Gezeitenkalender, Salzlaterne, Pegelglocke, Lotsenmarke und
+ * Schlicksohlen versprachen Wirkungen, die es nicht gibt, und blieben als Schlüsselgegenstand für immer im Gepäck: nicht mehr im Angebot.
+ */
 export const VM_LAEDEN = {
   vm_fischerin: { npc: 'vmn_fischerin', title: 'Sennicks Stegmarkt', greeting: 'Was das Wasser hergibt, solange es das noch tut.',
-    stock: [['vmi_trockenfisch', 180], ['vmi_schlicksohlen', 1400], ['vmi_lotsenmarke', 300], ['verband', 260]] },
+    stock: [['vmi_trockenfisch', 180], ['verband', 260]] },
   vm_kantine: { npc: 'vmn_kantinenwirt', title: 'Zollhaus-Kantine', greeting: 'Tee gibt es immer. Den Rest nur, wenn der Zug Kohlen gebracht hat.',
-    stock: [['vmi_zollkantinen_tee', 240], ['vmi_gezeitenkalender', 250], ['riechsalz', 520], ['tonikum', 600]] },
+    stock: [['vmi_zollkantinen_tee', 240], ['riechsalz', 520], ['tonikum', 600]] },
   vm_apotheke: { npc: 'vmn_apothekerin', title: 'Reederei-Apotheke', greeting: 'Die Reeder zahlen für das Beste. Sie zahlen heute auch dafür.',
-    stock: [['vmi_reeder_tinktur', 650], ['vmi_salzlaterne', 1000], ['vmi_pegelglocke', 900], ['laeutersalz', 1100]] },
+    stock: [['vmi_reeder_tinktur', 650], ['laeutersalz', 1100]] },
+};
+const VM_ATTRAPPEN = {
+  vmi_zollsiegel: 'Ein Siegel des Zollamts, noch mit Wachsresten. Die Grenzwachen lassen sich davon nicht beeindrucken, ein Pfandleiher zahlt ein paar Schilling.',
+  vmi_lotsenmarke: 'Eine Messingmarke der Lotsen. Andenken an eine bezahlte Bootsfahrt, sonst nichts.',
+  vmi_pegelglocke: 'Eine kleine Glocke vom Pegelamt. Sie klingt hübsch, warnt aber vor nichts.',
+  vmi_salzlaterne: 'Eine Laterne mit Salzkruste am Glas. Sie gibt kaum Licht, die Händler zahlen trotzdem etwas dafür.',
+  vmi_schlicksohlen: 'Breite Sohlen zum Unterschnallen. Im Schlick sinkst du damit genauso ein wie ohne.',
+  vmi_gezeitenkalender: 'Ein gedruckter Gezeitenkalender vom letzten Jahr. Die Tiden stimmen nicht mehr, das Papier ist gut.',
 };
 /** Wirkungen der Codex-Vorschläge (CU items.json): Essen und Tee heilen auf Kapitel-7-Niveau. */
 const ITEM_WIRKUNG = {
@@ -399,6 +410,9 @@ export function varrowmouthPack(f) {
     const { wirkungsvorschlag: _w, ...rest } = it;
     items[id] = { ...rest, kind: rest.kind === 'quest' || rest.kind === 'misc' ? 'key' : rest.kind, ...(ITEM_WIRKUNG[id] ?? {}) };
   }
+  // Codex OE S10/NL6: Die fünf früheren Ladenartikel und das Zollsiegel versprachen Wirkungen, die es nicht gibt, und blieben als
+  // Schlüsselgegenstand für immer im Gepäck. Jetzt ehrliche Beutestücke: verkäuflich, ablegbar, ohne Versprechen.
+  for (const [id, desc] of Object.entries(VM_ATTRAPPEN)) if (items[id]) Object.assign(items[id], { kind: 'trophy', price: 60, desc });
   // Gegner und ihre Streifgebiete
   const { gegner, loot } = vmGegner(f.k6_gegner);
   for (const [m, list] of Object.entries(STREIFEN)) {

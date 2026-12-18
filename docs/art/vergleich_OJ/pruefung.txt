@@ -1,0 +1,22 @@
+Prüfung OJ gegen origin/main
+
+docs/art/oj/tafel.png  [neu]  2588x2552, 688 Farben
+public/sprites/battle/enemy_bn_der_bremser_von_sechs_oj.png  [neu]  384x320, 18 Farben; Figur 56–56 px in 64er-Zelle
+public/sprites/battle/enemy_bn_der_zweite_vorhauer__sg_schlackenvorhauer_oj.png  [neu]  576x480, 17 Farben; Figur 87–89 px in 96er-Zelle
+public/sprites/battle/enemy_bn_kalkbraut__sg_schlackenbraut_oj.png  [neu]  384x320, 13 Farben; Figur 55–57 px in 64er-Zelle
+public/sprites/battle/enemy_bn_schaffner_ohne_zug__auf_schaffner_oj.png  [neu]  288x240, 17 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_bn_schaffner_ohne_zug__k6_schaffner2_oj.png  [neu]  288x240, 21 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_bn_schaffner_ohne_zug__sg_glutschaffner_oj.png  [neu]  288x240, 21 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_dan_hueter_oj.png  [neu]  576x480, 17 Farben; Figur 87–89 px in 96er-Zelle
+public/sprites/battle/enemy_ds_gb_bruchmeister_lh_oj.png  [neu]  576x576, 10 Farben; Figur 87–89 px in 96er-Zelle
+public/sprites/battle/enemy_ds_gb_schluchtrufer_lh_oj.png  [neu]  576x576, 22 Farben; Figur 88–88 px in 96er-Zelle
+public/sprites/battle/enemy_geruestklang__sg_ofenpanzer_my_oj.png  [neu]  384x384, 21 Farben; Figur 55–57 px in 64er-Zelle
+public/sprites/battle/enemy_k5s_sammler_oj.png  [neu]  576x576, 20 Farben; Figur 87–88 px in 96er-Zelle
+public/sprites/battle/enemy_kalkstaubgeist__sg_glutstaub_my_oj.png  [neu]  384x320, 21 Farben; Figur 54–56 px in 64er-Zelle
+public/sprites/battle/enemy_ke_aschenweberin_mf_oj.png  [neu]  288x288, 21 Farben; Figur 42–43 px in 48er-Zelle
+public/sprites/battle/enemy_nachhall__sg_kesselbrecher_my_oj.png  [neu]  384x384, 22 Farben; Figur 55–57 px in 64er-Zelle
+public/sprites/battle/enemy_schichtgaenger__sg_schlackenlaeufer_my_oj.png  [neu]  288x240, 14 Farben; Figur 43–43 px in 48er-Zelle
+public/sprites/battle/enemy_signalkraehe__sg_aschenkraehe_mz_oj.png  [neu]  288x240, 10 Farben; Figur 43–43 px in 48er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

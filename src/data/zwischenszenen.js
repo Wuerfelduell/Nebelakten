@@ -13,6 +13,7 @@
  * Namen (Marlowe, Hale, Zunder, Kit, Noel, Rivalen) sind Eigennamen und werden nicht übersetzt (`name: true`).
  */
 import { rivaleName } from './rivale.js';
+import { thronShots } from './kernszenen.js';
 
 /** Bilder: `laden` = Ladebild ui/laden_<n>.png (19 Bahnhof bei Nacht, 20 Kahn im Moor, 21 Küstenbahn, 22 Dampfer), `szene` = sceneUrl. */
 const BILD = {
@@ -140,6 +141,8 @@ export const ZWISCHENSZENEN = [
     id: 'sturz', von: ['himmel', 'dunscar'], nach: 'calderwick',
     wann: (f, von) => f('auf_verbrannt') && !f('kapitel4_done') && (von !== 'dunscar' || f('k3_ende_karte')),
     shots: (l) => [
+      // Kernszene (Paket OT, 17.12.): erst der Zug nach oben, der Thron und das Verbrennen, dann der Sturz
+      ...thronShots(l.f('starling_k3_sieg'), l.koop),
       // Codex IK: echtes Sturzbild (vorher der Thron mit dem gesprungenen Boden)
       { bild: BILD.sturz, ort: 'Die Himmelsstadt', fx: ['glut'],
         zeilen: [du('Zu leicht für diesen Ort. Der Boden lässt mich los.'), ...(l.koop ? [p2('„Halt dich fest! Nein … hier gibt es nichts zum Festhalten!“')] : [])] },
@@ -173,7 +176,7 @@ export const ZWISCHENSZENEN = [
       { bild: BILD.hsThronsaal, ort: 'Vor dem Thron des Alten', fx: ['licht'],
         zeilen: [du('Diesmal brenne ich nicht. Ich werde hinuntergeschickt.'), ...(l.koop ? [p2('„Er hat uns angesehen wie ein Werkstück, das noch nicht fertig ist.“')] : [])] },
       { bild: BILD.cwStube, ort: 'Calderwick', zeit: 'Nacht', fx: ['staub'],
-        zeilen: [du('Drei Reste von Erzengeln. Einen trage ich schon. Ein zweiter Erzengel fiel vor vierzig Jahren und schlug nirgends auf. Die Spur endet an der Küste.')] },
+        zeilen: [du('Drei Reste von Erzengeln. Einen trage ich schon. Wo die anderen liegen, hat der Thron nicht gesagt. Vera führt das Fallbuch, vielleicht steht es dort.')] },
     ],
   },
   {
@@ -221,6 +224,7 @@ export function zwAlleTexte() {
   for (const fl of [[], ...alleFlags.map((x) => [x])]) for (const koop of [false, true]) varianten.push({ f: (x) => fl.includes(x), koop, rivalen: [] });
   for (const status of ['rivale', 'verbuendet']) varianten.push({ f: () => false, koop: false, rivalen: [{ nr: 1, status, name: 'X' }] });
   for (const z of ZWISCHENSZENEN) for (const l of varianten) for (const s of z.shots(l)) {
+    if (s.kern) continue; // Kernszenen-Einstellungen: Wörterbuch kernszenen.json
     for (const k of ['ort', 'zeit']) if (s[k]) out.add(s[k]);
     for (const zl of s.zeilen) { out.add(zl.text); if (!zl.name) out.add(zl.wer); }
   }

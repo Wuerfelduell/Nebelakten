@@ -350,16 +350,29 @@
     }
    },
    {
-    "text": "Mit Frost den nächsten Schritt bestätigen.",
+    "text": "Die vier Fährten mit Frost besprechen.",
     "done": {
      "requires_flags": [
-      "bha_akt5_done"
+      "bha_bilanz5"
      ]
     },
     "target": {
      "map": "bh_buegelraum",
      "id": "bh_bellweather",
      "label": "Frost"
+    }
+   },
+   {
+    "text": "An der Verteilanlage entscheiden, was aus der Klinik wird.",
+    "done": {
+     "requires_flags": [
+      "bha_akt5_done"
+     ]
+    },
+    "target": {
+     "map": "bh_verteilanlage",
+     "id": "bha_finale_station",
+     "label": "Verteilanlage"
     }
    }
   ]

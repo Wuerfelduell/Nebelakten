@@ -41,7 +41,7 @@ const ZUSAETZE = [
   ['k6_31_c3', 'Der Zollrat räumt ein, die Vorladung zurückdatiert zu haben. So erscheint dein Zutritt als Befehl des Rats und nicht als Tams Verstoß.',
     'Im Siegelbuch des Zollamts liegt eine Unterschrift, die keinem Ratsmitglied gehört. Sie hat vierzig Jahre lang jede Ausnahme gedeckt.',
     'In the customs office\'s seal book lies a signature that belongs to no council member. For forty years it has covered every exception.'],
-  ['k6_32_c3', 'Der Pegelrat nennt die Glättung schließlich Schutzrechnung. In seinen Fingern zieht sich eine Wasserlinie hoch, ohne dass er es bemerkt.',
+  ['k6_32_c3', 'Die Zollherrin nennt die Glättung schließlich Schutzrechnung. In ihren Fingern zieht sich eine Wasserlinie hoch, ohne dass sie es bemerkt.',
     'Die Rechnung folgt Befehlen, deren Urheber im Protokoll fehlt. Als Harrow die Rohstreifen ansieht, steht die Flut vor dem Fenster einige Atemzüge lang still.',
     'The calculation follows orders whose author is missing from the minutes. When Harrow looks at the raw strips, the tide outside the window stands still for a few breaths.'],
   ['k6_33_c3', 'Der Registerrat kann seine letzte Mahlzeit nicht nennen. Er spricht weiter über Pensionen, als beträfe ihn diese Lücke nicht.',

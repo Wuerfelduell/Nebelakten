@@ -11,7 +11,9 @@ export const starlingBogenMethods = {
     const spieler = this.hasP2?.() ? [1, 2] : [1];
     for (const n of spieler) {
       const gib = () => {
-        if (b.item && this.content.items[b.item]) this.addItem(b.item, 1);
+        // Codex OD NL5: ein Beweisstück (der eine Fahrschein) gibt es nur einmal, beim Ermittler; den Pfad-Rest bekommt jeder
+        const einmalig = this.content.items[b.item]?.kind === 'key';
+        if (b.item && this.content.items[b.item] && !(einmalig && n === 2)) this.addItem(b.item, 1);
         const pid = this.pathway?.id;
         const rest = pid && b.rest ? restId(pid, b.rest) : null;
         if (rest && this.content.items[rest]) this.addItem(rest, 1);

@@ -517,6 +517,7 @@ export class CombatFertigkeit {
    */
   flee() {
     if (!this.canFlee()) return false;
+    this.paktFlucht = true; // Koop-Pakt „Keiner weicht“ (core/Geruechte.js)
     if (this.fleeRounds <= 0) { this.outcome = 'fled'; return true; }
     this.fleeing = { left: this.fleeRounds, by: this.actor };
     this.actions += 1;

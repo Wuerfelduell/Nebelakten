@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadContent } from './helpers.js';
 import { beyonderInfo, pfadZeile } from '../src/core/Combat.js';
-import { WILDE_SEQ } from '../src/data/gegnerBeyonder.js';
+import { WILDE_SEQ, KEINE_PFADGAENGER } from '../src/data/gegnerBeyonder.js';
 
 const c = loadContent();
 const en = JSON.parse(readFileSync(new URL('../src/i18n/en/gegner_beyonder.json', import.meta.url), 'utf8'));
 
 test('Wilde Pfadgänger: ab Dunscar ist jede Elite-Spielart ein Pfadgänger mit Pfad-Fertigkeiten, ohne Formel', () => {
-  const elites = Object.entries(c.encounters).filter(([id, e]) => id.endsWith('_elite') && !e.boss && WILDE_SEQ[e.chapter]);
+  // Seb 16.12.: Tiere, Dinge und Tote in Varrowmouth (KEINE_PFADGAENGER) bleiben Monster
+  const elites = Object.entries(c.encounters).filter(([id, e]) => id.endsWith('_elite') && !e.boss && WILDE_SEQ[e.chapter] && !KEINE_PFADGAENGER.has(id));
   assert.ok(elites.length >= 30);
   for (const [id, e] of elites) {
     assert.ok(e.beyonder && e.beyonder_pfad, id);

@@ -314,6 +314,7 @@ test('Ab Sequenz 6 braucht jeder Trank ein Ritual: Ort, Zutaten, Bedingung', () 
   assert.match(fail.text, /Verwundet/);
   s.map = 'wx_zelle';
   s.hp = Math.floor(s.maxHp / 2);
+  s.ausschlafen(); // die vorgespulte Spielzeit beim Aufsteigen zählt sonst als Nächte ohne Schlaf (Übermüdung, core/Wetter.js) und kippt in den Kontrollverlust
   const unruhe = s.unruhe;
   assert.equal(s.performRitual().ok, true);
   assert.equal(s.itemCount('ochsenblut'), 0, 'Zutaten verbraucht');

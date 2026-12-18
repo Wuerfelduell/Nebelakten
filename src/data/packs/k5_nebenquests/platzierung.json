@@ -16,7 +16,7 @@
    "sprite": "paper",
    "prompt": "Doppelter Gepäckschein lesen",
    "title": "Doppelter Gepäckschein",
-   "text": "Am leeren Fach hängt ein Schein für Morton Rill. Die Abholerlaubnis nennt eine blaue Naht und einen fehlenden Messingfuß, erlaubt aber kein Öffnen. Der Schichtstempel bestätigt seine Ankunft, nicht seine Aufnahme in die Klinik.",
+   "text": "Am leeren Fach hängt ein Schein für Edmund Rill. Die Abholerlaubnis nennt eine blaue Naht und einen fehlenden Messingfuß, erlaubt aber kein Öffnen. Der Schichtstempel bestätigt seine Ankunft, nicht seine Aufnahme in die Klinik.",
    "footer": "Du kannst den Befund später erneut lesen.",
    "done_flag": "bhn_gepaeckschein_gelesen1",
    "effects": {
@@ -717,110 +717,6 @@
      "bhn_wintervorrat_c2"
     ]
    }
-  }
- },
- {
-  "map": "bh_stillenhaeuser",
-  "npc": "bhn_e_patientin",
-  "tile": [
-   3,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_pavillon",
-  "npc": "bhn_e_kapellmeister",
-  "tile": [
-   4,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_pavillon",
-  "npc": "bhn_e_kiosk",
-  "tile": [
-   5,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_winterpromenade",
-  "npc": "bhn_e_lehrer",
-  "tile": [
-   6,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_kesselgrund",
-  "npc": "bhn_e_naeherin",
-  "tile": [
-   7,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_speisesaal",
-  "npc": "bhn_e_koechin",
-  "tile": [
-   8,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_kutschenhof",
-  "npc": "bhn_e_bote",
-  "tile": [
-   9,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
-  }
- },
- {
-  "map": "bh_glasgaerten",
-  "npc": "bhn_e_wart",
-  "tile": [
-   10,
-   10
-  ],
-  "visible_if": {
-   "requires_flags": [
-    "k5_arrived"
-   ]
   }
  }
 ]

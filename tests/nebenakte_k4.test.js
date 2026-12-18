@@ -59,7 +59,13 @@ const ABGLEICH = { 14: 1, 22: 2, 33: 3, 42: 4, 51: 5, 54: 6 };
 function starten({ wetherbyZuerst = false } = {}) {
   const s = gestuerzt();
   for (const f of ['k4s_fallbuch', 'k4s_hesk', 'k4s_noel', 'won_k4s_erntehelfer', 'k4s_ida']) s.flags.add(f);
+  // Codex OA S7: erst Noels Dank, dann (nach Ruths erstem Gespräch) verschwindet Ida noch einmal
+  assert.ok(!choice(s, 'cw_noel_bellcross', 'Wo ist Ida?'), 'nicht vor Noels Dank');
+  for (const f of ['k4s_noel_dank', 'k4s_malliver']) s.flags.add(f);
   if (wetherbyZuerst) s.flags.add(`won_${K4S_WETHERBY}`);
+  // Codex OD S7: im selben Besuch steht Ida noch neben ihm; erst nach dem Verlassen der Küche (Kartenwechsel) fragt er
+  assert.ok(!choice(s, 'cw_noel_bellcross', 'Wo ist Ida?'), 'nicht im selben Besuch');
+  for (const r of content.kartenwechsel ?? []) if (s.meets(r.wenn)) for (const f of r.sets_flags) s.flags.add(f);
   assert.ok(choice(s, 'cw_noel_bellcross', 'Wo ist Ida?'));
   const k = addon(s, dlg('cw_noel_bellcross'), 'cwa_neben_start');
   assert.equal(k, 'cwa_neben_start');
@@ -134,7 +140,7 @@ test('Nebenakte: alle vier Enden vollständig spielbar, mit Folgen, ohne Kapitel
     assert.equal(s.quests.cwa_akt5, 'done');
     assert.ok(s.money - geld >= 18000, `${ende}: Belohnungen auf Calderwick-Niveau (${s.money - geld})`);
     assert.ok(s.epilogue(`cwa_${ende}`).length >= 3);
-    for (const npc of ['cw_noel_bellcross', 'cw_crayford', 'cw_wetherby']) assert.ok(node(npc, 'hub').choices.some((c) => c.next === `cwa_nachher_${ende}` && s.meets(c)), `${npc} nach ${ende}`);
+    for (const npc of ['cw_noel_bellcross', 'cw_crayford', 'cw_wetherby']) assert.ok(node(npc, 'hub').choices.some((c) => [c.next].flat().some((z) => (z?.node ?? z) === `cwa_nachher_${ende}`) && s.meets(c)), `${npc} nach ${ende}`); // Wetherby: Variante je nach Bürgschaft (Codex OD NS9)
     assert.ok(content.dialogues.k4s_ida.nodes.start.choices.some((c) => c.next === `cwa_nachher_${ende}` && s.meets(c)));
     assert.ok(Object.values(content.gossip.calderwick).flat().some((g) => g.requires_flags?.includes(`cwa_end_${ende}`)));
     runs++;
@@ -170,4 +176,12 @@ test('Nebenakte: Stationen und Spuren stehen begehbar, alle Sprünge führen zu 
   alt.flags.add('cwa_akte_offen'); alt.flags.add('cwa_akt1_done'); alt.quests.cwa_akt2 = 'active';
   alt.calderwickOffen();
   assert.ok(alt.flags.has('cwa_akt1_done')); assert.equal(alt.quests.cwa_akt2, 'active');
+});
+
+test('Codex OA S7: Noel zahlt nicht für eine Ida, die laut Akte fort ist; Hesk weiß, dass die Kiste offen ist', () => {
+  const s = gestuerzt();
+  for (const f of ['k4s_fallbuch', 'won_k4s_erntehelfer', 'k4s_ida']) s.flags.add(f);
+  assert.ok(!choice(s, 'cw_hesk', 'Wohin bringst du die Verschwundenen?') || node('cw_hesk', 'hub').choices.filter((c) => c.text === 'Wohin bringst du die Verschwundenen?' && s.meets(c)).every((c) => c.next === 'k4s_hesk_nach'));
+  s.flags.add('cwa_ida_fort');
+  assert.ok(!choice(s, 'cw_noel_bellcross', 'Ida ist frei.'));
 });

@@ -104,7 +104,7 @@ export const SPAET_ARTEFAKTE = {
   },
   vi_art_der_falsche_fahrplan: {
     price: 5000, desc: 'Fahrplan mit Personen als Fracht. Man reist leichter, aber jemand anderes bekommt deinen Anteil.',
-    boons: [['carry', 40, '+40 Pfund Tragkraft.'], ['max_hp', 60, '+60 maximales Leben.']], curses: [['money_bonus', 0.8, '20 % weniger Geld aus Kämpfen.']],
+    boons: [['carry', 40, '+40 Pfund Tragkraft.'], ['max_hp', 60, '+60 maximales Leben.']], curses: [['money_bonus', 0.8, '20 % weniger Geld aus Kämpfen und Belohnungen.']],
   },
   vi_art_die_gaertnerschnur: {
     price: 6000, desc: 'Grüne Schnur mit Knoten. Wunden schließen sich schneller, aber die Haut wird dünn.',

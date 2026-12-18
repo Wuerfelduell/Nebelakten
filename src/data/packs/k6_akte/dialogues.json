@@ -1428,7 +1428,7 @@
         ]
       },
       "k6_rat_2_antwort3": {
-        "text": "„Das ist doch nur die Lampe.“ Der Zollherr dreht die Hand und kehrt zur geglätteten Kurve zurück.",
+        "text": "„Das ist doch nur die Lampe.“ Die Zollherrin dreht die Hand und kehrt zur geglätteten Kurve zurück.",
         "choices": [
           {
             "text": "Eine weitere Frage.",
@@ -2232,6 +2232,10 @@
             "next": "k6_osric_vorlesen",
             "requires_flags": [
               "k6_akt4_done"
+            ],
+            "hide_if_flags": [
+              "won_pegelherrin_register",
+              "k6_pegelherrin_friedlich"
             ]
           },
           {
@@ -2591,7 +2595,10 @@
             ],
             "requires_relation": {
               "vmn_osric_dale": 3
-            }
+            },
+            "hide_if_flags": [
+              "won_pegelherrin_register"
+            ]
           },
           {
             "text": "Den zweiten Abschnitt beginnen.",
@@ -3097,7 +3104,7 @@
     "start": "k6_szene_nach_der_wahl",
     "nodes": {
       "k6_szene_nach_der_wahl": {
-        "text": "Das Kapitel ist entschieden.\nDie Menschen sprechen noch nicht alle darüber.\nEine Hand prüft die nächste Stufe des Stegs.\nEine andere deckt ein Namensblatt zu.\nDu hörst Wasser, Holz und eine entfernte Glocke.\nDer Abspann nimmt ihnen diese Arbeit nicht ab.",
+        "text": "Das Kapitel ist entschieden.\nDie Menschen sprechen noch nicht alle darüber.\nEine Hand prüft die nächste Stufe des Stegs.\nEine andere deckt ein Namensblatt zu.\nDu hörst Wasser, Holz und eine entfernte Glocke.\nKein Schlusswort nimmt ihnen diese Arbeit ab.",
         "choices": [
           {
             "text": "Für jetzt genug."

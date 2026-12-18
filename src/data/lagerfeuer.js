@@ -20,10 +20,12 @@ export const BEGLEITER = {
   holt: { kurz: ['Holt', 'Holt'] },
   zunder: {
     kurz: ['Zunder', 'Tinder'],
-    da: (s) => s.flags.has('k2_met_zunder') && !(s.flags.has('k2_zunder_gone') && !s.flags.has('k2_zunder_free')),
+    // Codex OD NS11: nach dem Lichtmeister-Ende kommt sie nicht mehr in den Kahn (der Nachhall sagt das auch)
+    da: (s) => s.flags.has('k2_met_zunder') && !(s.flags.has('k2_zunder_gone') && !s.flags.has('k2_zunder_free')) && !s.flags.has('k2_end_lichtmeister'),
     getroffen: (s) => s.flags.has('k2_met_zunder'),
   },
-  k3_pfiff: { kurz: ['Pfiff', 'Whistle'], getroffen: (s) => s.flags.has('k3a_akt1_done') || s.flags.has('kapitel3_done') },
+  // Codex OD NS11: nach „Die Schicht ist vollzählig“ und dem Sturz bleibt Pfiffs Tür zu (so steht es auf ihrem Zettel)
+  k3_pfiff: { kurz: ['Pfiff', 'Whistle'], da: (s) => !(s.flags.has('k3a_end_vollzaehlig') && s.flags.has('kapitel3_done')), getroffen: (s) => s.flags.has('k3a_akt1_done') || s.flags.has('kapitel3_done') },
   cw_crayford: { kurz: ['Klammer', 'Klammer'], getroffen: (s) => s.flags.has('k4_arrived') || s.flags.has('kapitel4_done') },
   cw_ida_bellcross: { kurz: ['Ida', 'Ida'], da: (s) => s.flags.has('k4s_ida') && !s.flags.has('cwa_ida_fort') },
   bh_bellweather: { kurz: ['Frost', 'Frost'], getroffen: (s) => s.flags.has('bha_akt1_done') || s.flags.has('kapitel5_done') },
@@ -287,7 +289,7 @@ export const RUNDEN = [
     ['cw_crayford', 'Du sitzt auf der anderen Seite vom Ofen. Das ist in Ordnung. Leim braucht auch Abstand, sonst klebt er an der falschen Stelle.', 'You are sitting on the other side of the stove. That is all right. Glue needs distance too, or it sticks in the wrong place.'],
     ['cw_crayford', 'Ich frage nicht, ob du mir wieder vertraust. Ich arbeite einfach weiter, bis die Frage sich selbst beantwortet.', 'I will not ask whether you trust me again. I will just keep working until the question answers itself.'],
   ] },
-  { id: 'k4_freie_fahrt', karte: 'cw_buchbinderei', wer: ['cw_crayford'], wenn: { requires_flags: ['kapitel3_done', 'k4_arrived'] }, prio: 1, zeilen: [
+  { id: 'k4_freie_fahrt', karte: 'cw_buchbinderei', wer: ['cw_crayford'], wenn: { requires_flags: ['kapitel3_done', 'k4_arrived'], hide_if_flags: ['k3a_end_vollzaehlig'] }, prio: 1, zeilen: [
     ['cw_crayford', 'Mit der Rohrpost kam heute ein Telegramm für dich, aus Dunscar. Nur Zahlen und ein Wort.', 'A telegram came for you by tube today, from Dunscar. Only numbers and one word.'],
     ['', 'Auf dem Streifen steht eine Signalfolge, darunter: „Freie Fahrt.“', 'The strip shows a sequence of signals, and beneath it: “Line clear.”'],
     ['ich', 'Pfiff. Ein alter Signalwart.', 'Whistle. An old signalman.'],
@@ -330,7 +332,7 @@ export const RUNDEN = [
     ['', 'Ihr sitzt. Frost legt ein zweites Scheit nach, ausnahmsweise.', 'You sit. Frost puts on a second log, just this once.'],
   ] },
   { id: 'k5_bild_abstand', karte: 'bh_buegelraum', wer: ['bh_bellweather'], wenn: { requires_flags: ['bha_bruder_abstand'] }, prio: 3, zeilen: [
-    ['bh_bellweather', 'Du hast nicht nach dem Bild gefragt. Danke.', 'You did not ask about the picture. Thank you.'],
+    ['bh_bellweather', 'Du hast nicht nachgebohrt. Danke.', 'You did not push. Thank you.'], // Codex OA L9: die Frage war gestellt, nur nicht vertieft
     ['bh_bellweather', 'Er hat mir den Schlüssel geschenkt, mit dem ich hier jeden Ofen aufkriege. Den guten. Mehr erzähle ich nicht. Noch nicht.', 'He gave me the key that opens every stove in here. The good one. I will not say more. Not yet.'],
   ] },
   { id: 'k5_bild_spaeter', karte: 'bh_buegelraum', wer: ['bh_bellweather'], wenn: { requires_flags: ['bha_bruder_spaeter'] }, prio: 3, zeilen: [
@@ -342,13 +344,14 @@ export const RUNDEN = [
     ['bh_bellweather', 'Wenn ich über ihn rede, dann weil ich will. Nicht weil jemand drückt. Gerade du solltest das wissen.', 'If I talk about him, it is because I want to. Not because someone pushes. You of all people should know that.'],
   ] },
   { id: 'k5_paket', karte: 'bh_buegelraum', wer: ['bh_bellweather'], wenn: { requires_flags: ['kapitel4_done'] }, prio: 1, zeilen: [
-    ['bh_bellweather', 'Ein Paket aus Calderwick, mit der Linie gekommen. Gebunden, nicht verschnürt. Wer verschickt Pakete mit Buchrücken?', 'A parcel from Calderwick, come up the line. Bound, not tied. Who sends parcels with a spine?'],
+    ['bh_bellweather', 'Ein Paket aus Calderwick, mit der Linie gekommen. Gebunden, nicht verschnürt. Wer verschickt Pakete mit Buchrücken?', 'A parcel from Calderwick, come down the line. Bound, not tied. Who sends parcels with a spine?'],
     ['ich', 'Eine Buchbinderin.', 'A bookbinder.'],
     ['', 'Darin liegen ein leeres Notizbuch und ein Zettel: „Für die Seiten, die man in Briarholt vergisst. Schreib sie auf. K.“', 'Inside are an empty notebook and a note: “For the pages people forget in Briarholt. Write them down. K.”'],
     ['bh_bellweather', 'Kluge Frau. Ich lege dir das Buch neben die Liege, warm, damit der Leim nicht reißt.', 'Clever woman. I will put the book beside your cot, somewhere warm, so the glue does not crack.'],
   ] },
   { id: 'k5_ende', karte: 'bh_buegelraum', wer: ['bh_bellweather'], ende: ['bha_wahl', 'bha_winter', 'bha_verwahrt', 'bha_schmerzlos'], prio: 8, zeilen: [
-    ['bh_bellweather', 'Sie fragen jetzt, bevor sie einen Tag nehmen. Und man darf Nein sagen. Heute hab ich zum ersten Mal einen Gast Nein sagen hören, und er hat dabei gelacht.', 'They ask now before they take a day. And you are allowed to say no. Today, for the first time, I heard a guest say no, and he laughed as he said it.', { ende: 'bha_wahl' }],
+    // Codex OA S10: Das Wahl-Ende verspricht „ohne neue Entnahmen“. Frost erzählt von der Rückgabe, nicht von neuen Tagen
+    ['bh_bellweather', 'Sie geben jetzt zurück, was noch in den Kapseln liegt. Jeder wird gefragt, ob er seinen Tag wiederhaben will. Und man darf Nein sagen. Heute hab ich zum ersten Mal einen Gast Nein sagen hören, und er hat dabei gelacht.', 'They are giving back what is still in the capsules now. Everyone gets asked whether they want their day back. And you are allowed to say no. Today, for the first time, I heard a guest say no, and he laughed as he said it.', { ende: 'bha_wahl' }],
     ['bh_bellweather', 'Der Garten ist stillgelegt. Die Klinik ist kalt bis auf ein Fenster. Ich heize jetzt nur noch für die, die bleiben wollen. Weniger Arbeit, mehr Sinn.', 'The garden is shut down. The clinic is cold except for one window. I heat only for those who want to stay now. Less work, more sense.', { ende: 'bha_winter' }],
     ['bh_bellweather', 'Die Tage liegen gekühlt hinter der Klappe, jeder mit Unterschrift. Ordentlich. Ich prüfe die Kühlung jeden Abend, als wären es Kinder.', 'The days lie chilled behind the hatch, each one signed for. Orderly. I check the cooling every evening, as if they were children.', { ende: 'bha_verwahrt' }],
     ['bh_bellweather', 'Niemand weint mehr in Briarholt. Ich dachte, es würde leiser. Es ist nur leerer.', 'Nobody cries in Briarholt any more. I thought it would be quieter. It is only emptier.', { ende: 'bha_schmerzlos' }],

@@ -21,6 +21,7 @@ const H = 135;
 export function zwBildUrl(b) {
   if (!b) return null;
   if (b.laden) return `${SPRITE_BASE}ui/laden_${b.laden}.png`;
+  if (b.kern) return `${SPRITE_BASE}ui/scenes/kernszenen/${b.kern}.png`; // Kernszenen (data/kernszenen.js), Pakete OS/OT
   return b.szene ? sceneUrl(b.szene) : null;
 }
 
@@ -30,8 +31,20 @@ export const zeilenDauer = (text) => lesedauer(Math.min(7000, Math.max(2600, 160
 /** Dauer einer Einstellung: Vorlauf, alle Zeilen, Nachlauf. */
 export function shotDauer(shot) {
   const z = shot.zeilen ?? [];
-  return z.length ? 1000 + z.reduce((s, l) => s + zeilenDauer(l.text), 0) + 700 : 3200;
+  const basis = z.length ? 1000 + z.reduce((s, l) => s + zeilenDauer(l.text), 0) + 700 : 3200;
+  return shot.folge ? Math.max(basis, folgeDauer(shot.folge) + 1800) : basis; // Bildfolge: das letzte Bild steht noch eine Weile
 }
+
+/** Dauer einer Bildfolge bis zum letzten Bild (Takt = Haltezeit jedes Bildes außer dem letzten). */
+export function folgeDauer(f) {
+  return (f?.takt ?? []).reduce((a, b) => a + b, 0);
+}
+
+/** Frühester Wechsel nach einer Bildfolge: alle Bilder gezeigt, das letzte steht noch kurz (Kettlegate-Folgen sind länger als ihre Zeile). */
+const folgeEnde = (shot) => (shot?.folge ? folgeDauer(shot.folge) + 1500 : 0);
+
+/** Kernszenen: Überspringen erst nach dieser Zeit (Dauerdrücker klicken die Szene nicht ungesehen weg). */
+export const KS_SKIP_SPERRE = 1000;
 
 // --- kleine Helfer -------------------------------------------------------------------------------------------------
 
@@ -420,7 +433,7 @@ function sturzMalen(g, vorrat, sanft, t, p) {
 
 /** Startet die Szene. onDone wird genau einmal gerufen (fertig, übersprungen oder Fenster weg). */
 export function zeigeZwischenszene(ui, szene, onDone) {
-  const zw = { szene, i: -1, zeile: -1, onDone, fertig: false, raf: 0 };
+  const zw = { szene, i: -1, zeile: -1, onDone, fertig: false, raf: 0, timer: [], skipAb: szene.kern ? performance.now() + KS_SKIP_SPERRE : 0 };
   galerieMerke('szenen', szene.id); // Galerie: Szene und ihre Kapitelbilder
   for (const s of szene.shots ?? []) if (s.bild?.szene) galerieMerke('bilder', s.bild.szene);
   ui.zw = zw;
@@ -433,7 +446,7 @@ export function zeigeZwischenszene(ui, szene, onDone) {
       <div class="zw-zeile"><span class="zw-wer"></span><span class="zw-text"></span></div>
       <div class="zw-punkte" aria-hidden="true">${szene.shots.map(() => '<i></i>').join('')}</div>
       <div class="zw-knoepfe">
-        <button class="zw-skip" data-act="skip">${esc(ZW_TEXTE.ueberspringen)} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>
+        <button class="zw-skip${szene.kern ? ' gesperrt' : ''}" data-act="skip">${esc(ZW_TEXTE.ueberspringen)} <span class="key">Esc</span><span class="key pad-only" data-pad="B" data-pad-fest>B</span></button>
         <button class="zw-weiter" data-act="weiter">${esc(ZW_TEXTE.weiter)} <span class="key">E</span><span class="key pad-only" data-pad="A" data-pad-fest>A</span></button>
       </div>
     </div>`, 'zw');
@@ -445,6 +458,9 @@ export function zeigeZwischenszene(ui, szene, onDone) {
   el.querySelector('[data-act=skip]').onclick = (e) => { e.stopPropagation(); zwUeberspringen(ui); };
   el.querySelector('[data-act=weiter]').onclick = (e) => { e.stopPropagation(); zwWeiter(ui); };
   el.querySelector('.zw-buehne').onclick = () => zwWeiter(ui);
+  // Bildfolgen vorladen, damit beim ersten Wechsel nichts aufblitzt
+  for (const s of szene.shots ?? []) for (const b of s.folge?.bilder ?? []) { const v = new Image(); v.src = zwBildUrl(b); }
+  if (szene.kern) zw.timer.push(setTimeout(() => el.querySelector('.zw-skip')?.classList.remove('gesperrt'), KS_SKIP_SPERRE));
   naechsteEinstellung(ui);
   let last = performance.now();
   const tick = (now) => {
@@ -475,7 +491,16 @@ function naechsteEinstellung(ui) {
   zw.partikel = partikelNeu(shot.fx ?? [], zw.r);
   zw.vorrat = { r: rng(99 + zw.i), welt: shot.welt && shot.welt !== 'himmel' ? weltVorbereiten(shot.welt) : null };
   const img = el.querySelector('.zw-bild');
-  const url = zwBildUrl(shot.bild);
+  for (const t of zw.folgeTimer ?? []) clearTimeout(t);
+  zw.folgeTimer = [];
+  const url = zwBildUrl(shot.folge ? shot.folge.bilder[0] : shot.bild);
+  if (shot.folge) { // Bildfolge: harte Wechsel im selben Bild-Element, die Kamerafahrt läuft weiter (keine Überblendung, keine Schleife)
+    let t = 0;
+    shot.folge.bilder.slice(1).forEach((b, k) => {
+      t += shot.folge.takt[k] ?? 180;
+      zw.folgeTimer.push(setTimeout(() => { if (!zw.fertig && zw.shot === shot) img.src = zwBildUrl(b); }, t));
+    });
+  }
   img.style.visibility = url ? '' : 'hidden';
   if (url) img.src = url;
   img.classList.toggle('fahrt', !!shot.welt);
@@ -515,7 +540,7 @@ function zeitplan(ui, zw, now) {
     zw.zeile += 1;
     zeigeZeile(zw, zw.zeile);
     zw.zeileBis = now + zeilenDauer(zeilen[zw.zeile].text);
-  } else if (zeilen.length || now >= zw.start + zw.dauer) naechsteEinstellung(ui); // letzte Zeile gelesen (ohne Zeilen: Dauer um)
+  } else if ((zeilen.length || now >= zw.start + zw.dauer) && now >= zw.start + folgeEnde(zw.shot)) naechsteEinstellung(ui); // letzte Zeile gelesen (ohne Zeilen: Dauer um), Bildfolge durch
 }
 
 function malen(zw, now, dt) {
@@ -538,6 +563,7 @@ function malen(zw, now, dt) {
 export function zwWeiter(ui) {
   const zw = ui.zw;
   if (!zw || zw.fertig) return;
+  if (zw.shot?.folge && performance.now() < zw.start + folgeDauer(zw.shot.folge)) return; // Bildfolge erst zu Ende laufen lassen
   const zeilen = zw.shot?.zeilen ?? [];
   if (zw.zeile + 1 < zeilen.length) {
     zw.zeile += 1;
@@ -547,13 +573,15 @@ export function zwWeiter(ui) {
 }
 
 export function zwUeberspringen(ui) {
-  if (ui.zw) abschluss(ui, ui.zw, true);
+  if (!ui.zw || performance.now() < ui.zw.skipAb) return; // Kernszenen: erst nach 1 s
+  abschluss(ui, ui.zw, true);
 }
 
 function abschluss(ui, zw, schliessen) {
   if (zw.fertig) return;
   zw.fertig = true;
   cancelAnimationFrame(zw.raf);
+  for (const t of [...zw.timer, ...(zw.folgeTimer ?? [])]) clearTimeout(t);
   if (ui.zw === zw) ui.zw = null;
   if (schliessen && ui.modal === 'zwischenszene') ui.close();
   try { zw.onDone?.(); } catch (e) { console.warn('Zwischenszene:', e); }

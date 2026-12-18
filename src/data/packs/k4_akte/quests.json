@@ -374,16 +374,29 @@
     }
    },
    {
-    "text": "Die letzte Bilanz bei Klammer prüfen und an der Presse ausdrücklich entscheiden.",
+    "text": "Die letzte Bilanz bei Klammer prüfen.",
     "done": {
      "requires_flags": [
-      "cwa_akt5_done"
+      "cwa_abschlussbereitschaft"
      ]
     },
     "target": {
      "map": "cw_buchbinderei",
      "id": "cw_crayford",
      "label": "Klammer"
+    }
+   },
+   {
+    "text": "An der Hauptpresse ausdrücklich entscheiden.",
+    "done": {
+     "requires_flags": [
+      "cwa_akt5_done"
+     ]
+    },
+    "target": {
+     "map": "cw_druckkammer",
+     "id": "cwa_finale_station",
+     "label": "Hauptpresse"
     }
    }
   ],

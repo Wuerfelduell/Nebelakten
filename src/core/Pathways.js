@@ -298,6 +298,11 @@ export const UNRUHE_MAX = 100;
 export const UNRUHE_DECAY_PER_SEC = 0.25;
 export const UNRUHE_VISION_PER_SEC = 0.35;
 export const VISION_DIGEST_CAP = 25; // pro Kartenbesuch
+
+/** Geistsicht-Verdauung des aktuellen Kartenbesuchs aus einem Spielstand. */
+export function cleanVisionDigest(v) {
+  return v && typeof v.map === 'string' && Number.isFinite(v.total) && v.total > 0 ? { map: v.map, total: Math.min(VISION_DIGEST_CAP, v.total) } : { map: null, total: 0 };
+}
 // Nervenkosten der Fertigkeiten (Kampf): Wer keine eigenen `composure`-Kosten hat, zahlt nach Konzentration.
 // Dicke Fähigkeiten (4–5 K) reißen ein tiefes Loch in die Nerven; wer sie spammt, steht bald ohne da.
 export const SKILL_COMPOSURE_BY_COST = { 0: 0, 1: 4, 2: 6, 3: 10, 4: 16, 5: 22, 6: 30 };
@@ -763,8 +768,8 @@ export const pathwayMethods = {
   },
 
   // --- Unruhe ------------------------------------------------------------------------
-  /** Ab Sequenz 5 steigt die Unruhe nur noch halb so stark (je Spieler, alle Pfade). Dazu der Schwierigkeitsgrad (core/Schwierigkeit.js). */
-  unruheGainMult() { const q = this.pathway?.seq; return (q != null && q <= 5 ? UNRUHE_GAIN_HOCH : 1) * (this.gradWert?.('unruhe') ?? 1) * [...(this.activeBuffs?.() ?? []), ...(this.gearEffects?.() ?? []).flat(), ...(this.artifactEffects?.() ?? []).flat()].filter((b) => b.key === 'unruhe_gain').reduce((m, b) => m * b.value, 1); }, // unruhe_gain: Geisterlaterne (0 = eine Minute keine neue Unruhe)
+  /** Ab Sequenz 5 steigt die Unruhe nur noch halb so stark (je Spieler, alle Pfade). Dazu der Schwierigkeitsgrad (core/Schwierigkeit.js) und die Übermüdung (core/Wetter.js, Seb 16.12.). */
+  unruheGainMult() { const q = this.pathway?.seq; return (q != null && q <= 5 ? UNRUHE_GAIN_HOCH : 1) * (this.gradWert?.('unruhe') ?? 1) * (this.muedigkeit?.().gain ?? 1) * [...(this.activeBuffs?.() ?? []), ...(this.gearEffects?.() ?? []).flat(), ...(this.artifactEffects?.() ?? []).flat()].filter((b) => b.key === 'unruhe_gain').reduce((m, b) => m * b.value, 1); }, // unruhe_gain: Geisterlaterne (0 = eine Minute keine neue Unruhe)
 
   setUnruhe(v) {
     const before = this.unruhe;
@@ -774,6 +779,14 @@ export const pathwayMethods = {
     if (Math.round(this.unruhe) !== Math.round(before)) this.emit('unruhe', this.unruhe);
     this.mackenUnruhe?.(before, this.unruhe); // Bleibende Macken: knapp vorbei?
     if (this.unruhe >= UNRUHE_MAX && before < UNRUHE_MAX) this.loseControl('Die Stimmen werden zu laut.');
+  },
+
+  /** Prüfung OD NL14: Wer kann hier noch reinigen? Ohne Heimkehr kommt niemand mehr zu Varga oder Nell nach Kettlegate. */
+  reinigenHinweis() {
+    const f = this.flags;
+    if (f?.has('k4_arrived') && !this.heimkehr?.()) return 'Reinigen kann Hanne Saum, die Flickerin bei den Treffen in Dunscar. Der Pendelzug aus Calderwick fährt dorthin. Oder Läutersalz, falls du noch welches hast.';
+    if (f?.has('k3_arrived') && !f?.has('k4_arrived')) return 'Reinigen kann Hanne Saum, die Flickerin bei den Treffen in Dunscar. Oder Läutersalz, falls du noch welches hast.';
+    return 'Reinigen kann Dr. Varga im Revier, oder Läutersalz von Nell Rauhfuß.';
   },
 
   /** Kontrollverlust: Ohnmacht, Verlust von Leben, Schilling und Verdauung, und alles am Leib wird korrumpiert (Corruption.js). Nie Game Over. */
@@ -792,7 +805,7 @@ export const pathwayMethods = {
     const hit = this.corruptEquipment();
     const names = hit.map((id) => this.item(id).name);
     const tentacles = hit.length
-      ? `\n\nDann reißt etwas in dir auf. Aus deinen Schultern, deinem Rücken, deinen Handgelenken wachsen nasse, dunkle Tentakel, tasten über dich hinweg und finden alles, was du am Leib trägst: ${names.join(', ')}. Sie saugen sich fest. Als sie sich zurückziehen, bleibt in jedem Stück ein schwarzer Faden, der pulsiert wie ein Herz.\n\n${names.length === 1 ? 'Dieses Stück ist' : 'Diese Stücke sind'} jetzt korrumpiert: ${names.length === 1 ? 'Es zehrt' : 'Sie zehren'} an Leben und Nerven, solange du ${names.length === 1 ? 'es' : 'sie'} trägst. Ablegen geht im Inventar, bei korrumpierten Artefakten ausnahmsweise auch. Reinigen kann Dr. Varga im Revier, oder Läutersalz von Nell Rauhfuß.`
+      ? `\n\nDann reißt etwas in dir auf. Aus deinen Schultern, deinem Rücken, deinen Handgelenken wachsen nasse, dunkle Tentakel, tasten über dich hinweg und finden alles, was du am Leib trägst: ${names.join(', ')}. Sie saugen sich fest. Als sie sich zurückziehen, bleibt in jedem Stück ein schwarzer Faden, der pulsiert wie ein Herz.\n\n${names.length === 1 ? 'Dieses Stück ist' : 'Diese Stücke sind'} jetzt korrumpiert: ${names.length === 1 ? 'Es zehrt' : 'Sie zehren'} an Leben und Nerven, solange du ${names.length === 1 ? 'es' : 'sie'} trägst. Ablegen geht im Inventar, bei korrumpierten Artefakten ausnahmsweise auch. ${this.reinigenHinweis()}`
       : '\n\nAus deinen Schultern wachsen nasse, dunkle Tentakel, tasten über dich hinweg und finden nichts, in das sie sich fressen könnten. Diesmal.';
     const text = `${cause}\n\nDie Welt kippt zur Seite. Du siehst Dinge, die nicht da sind, und hörst deinen Namen in fremden Stimmen.${tentacles}\n\nAls du wieder zu dir kommst, liegst du auf kaltem Pflaster, die Hände zerkratzt. Du hast ${lostMoney} Schilling verloren${this.pathway ? ' und ein Stück deines Fortschritts beim Verdauen' : ''}.${shame}`;
     this.emit('vision', false);
@@ -813,11 +826,13 @@ export const pathwayMethods = {
     const pull = this.artifactUnruhe();
     if (!this.pathway && this.unruhe <= 0 && !pull) return;
     let u = this.unruhe + pull * dt;
+    const muede = this.pathway ? this.muedigkeit?.() : null; // Übermüdung (core/Wetter.js): ab 3 Nächten steigt sie von selbst
+    if (muede?.anstieg) u += muede.anstieg * dt;
     if (this.spiritVision && this.pathway) {
       u += UNRUHE_VISION_PER_SEC * dt;
       this.act('vision', dt);
     } else if (!this.pathway?.form) {
-      u -= UNRUHE_DECAY_PER_SEC * this.passive('calm_decay') * dt; // in der Gestalt klingt nichts ab
+      u -= UNRUHE_DECAY_PER_SEC * this.passive('calm_decay') * (muede?.decay ?? 1) * dt; // in der Gestalt klingt nichts ab; Übermüdung (core/Wetter.js) bremst das Abklingen
     }
     this.setUnruhe(u);
     if (this.pathway?.formUnruhe) this.pathway.formUnruhe = Math.min(this.pathway.formUnruhe, this.unruhe); // natürliches Abklingen nimmt auch die Gestalt-Unruhe mit
@@ -1399,7 +1414,7 @@ export const pathwayMethods = {
   },
 
   serializePathway() {
-    return { money: this.money, pathway: this.pathway, unruhe: Math.round(this.unruhe * 1000) / 1000, seenNodes: [...this.seenNodes], wins: this.wins, picks: this.picks ?? 0, pickedLocks: [...(this.pickedLocks ?? [])], formShown: this.formShown ?? 0, macken: cleanMacken(this.macken), launen: cleanLaunen(this.launen), ...this.serializeArtifacts() };
+    return { money: this.money, pathway: this.pathway, unruhe: Math.round(this.unruhe * 1000) / 1000, seenNodes: [...this.seenNodes], wins: this.wins, picks: this.picks ?? 0, pickedLocks: [...(this.pickedLocks ?? [])], formShown: this.formShown ?? 0, macken: cleanMacken(this.macken), launen: cleanLaunen(this.launen), ...(this.visionDigest?.total > 0 ? { visionDigest: this.visionDigest } : {}), ...this.serializeArtifacts() };
   },
 
   /** Dieselben persönlichen Felder für Ermittler und Begleiter, auch bei älteren Ständen. */
@@ -1431,6 +1446,7 @@ export const pathwayMethods = {
     this.formShown = data.formShown ?? 0;
     this.macken = cleanMacken(data.macken); // alte Stände: keine Macken
     this.launen = cleanLaunen(data.launen); // alte Stände: keine Bindungen
+    this.visionDigest = cleanVisionDigest(data.visionDigest); // sonst setzt Speichern/Laden die Geistsicht-Grenze je Karte zurück
     this.loadArtifacts(data);
     this.maxHp = this.calcMaxHp();
     this.hp = zahl(data.hp, 1, this.maxHp, this.maxHp);
