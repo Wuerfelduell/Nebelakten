@@ -14,6 +14,8 @@ Kleine abgetrennte Stücke nah an einer Zellkante (Pfützenrand, Karten, Blätte
 dessen Pixel näher liegen als die übrigen Pixel des eigenen Frames.
 
 Aufruf: python3 tools/art/zellen_neu_schneiden.py <ein.png> <aus.png> [alt=96] [neu=128] [--nach-links]
+--schatten-weg: flache Schattenstriche, die im Frame darunter lagen, fallen weg statt unter die Füße zu wandern.
+--ohne-ausduennen: gerade Kanten bleiben (wenn danach z. B. ein Strahl verlängert wird).
 --nach-links: abgetrennte Stücke am rechten Zellrand gehören zum rechten Nachbarn (Effekt flog über dessen linke Kante).
 """
 import sys
@@ -23,7 +25,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 
-def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False):
+def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False, schatten_weg=False, ausduennen=True):
     im = np.array(Image.open(ein).convert('RGBA'))
     H, W = im.shape[:2]
     rows, cols = H // alt, W // alt
@@ -65,6 +67,9 @@ def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False):
         if (c + 1) * alt - x0 <= band and c < cols - 1: nach.append(f + 1)
         # Flacher breiter Streifen oben in der Zelle (Pfützen-/Bodenrand): gehört zu den Füßen des Frames darüber
         flach = (y1 - y0) <= 12 and (x1 - x0) >= 16 and y1 - r * alt <= band and r > 0
+        if schatten_weg and (y1 - y0) <= 6 and (x1 - x0) >= 6 and (r + 1) * alt - y0 <= band:
+            ziel[sl][m] = -1  # Schattenstrich unten in der eigenen Zelle, mit Lücke unter den Füßen
+            continue
         if nach: kand.append((i, sl, m, f, nach, flach))
     # a) flache Streifen zuerst, b) dann Abstände gegen alle Pixel der Frames (nur das Stück selbst ausgenommen)
     rest = []
@@ -72,7 +77,9 @@ def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False):
         oben = f - cols
         ro, co = divmod(oben, cols) if oben >= 0 else (0, 0)
         if flach and (ziel[ro * alt + alt - band:ro * alt + alt, co * alt:co * alt + alt] == oben).any():
-            ziel[sl][m] = oben
+            # schatten_weg: der Schattenstrich lag 8 px unter den Füßen und ließe die Figur schweben (Fusslinie misst ihn mit);
+            # die Bühne zeichnet ohnehin einen eigenen Schatten
+            ziel[sl][m] = -1 if schatten_weg else oben
             verschoben += int(m.sum())
         else:
             rest.append((i, sl, m, f, nach))
@@ -125,6 +132,7 @@ def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False):
                     dx[y0:y0 + alt, x0 + xe + 1:x0 + alt][teil] = schub
     out = np.zeros((rows * neu, cols * neu, 4), np.uint8)
     abgeschnitten = 0
+    weg = int((deck & (ziel < 0)).sum())
     ys, xs = np.nonzero(ziel >= 0)
     for y, x in zip(ys, xs):
         f = ziel[y, x]
@@ -138,7 +146,7 @@ def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False):
     # per Bayer-Muster aus, statt senkrecht abzureißen (wie tools/art/rand_ausduennen.py). Nur gerade Läufe ab 6 px.
     ausgeduennt = 0
     bay = [[0, 2], [3, 1]]
-    lauf_min, tiefe = 6, 6
+    lauf_min, tiefe = 6, (6 if ausduennen else 0)
     for r in range(rows):
         for c in range(cols):
             z = out[r * neu:(r + 1) * neu, c * neu:(c + 1) * neu]
@@ -175,10 +183,11 @@ def umpacken(ein, aus, alt=96, neu=128, alpha_min=1, nach_links=False):
                                     z[yy, xx] = 0; ausgeduennt += 1
                     i = j
     Image.fromarray(out).save(aus, optimize=True)
-    return {'gruppen': n, 'verschobene_pixel': verschoben, 'geteilt': geteilt, 'abgeschnitten': abgeschnitten, 'ausgeduennt': ausgeduennt,
+    return {'gruppen': n, 'verschobene_pixel': verschoben, 'geteilt': geteilt, 'abgeschnitten': abgeschnitten, 'ausgeduennt': ausgeduennt, 'schatten_weg': weg,
             'groesse': f'{cols * neu}x{rows * neu}'}
 
 
 if __name__ == '__main__':
     a = [v for v in sys.argv[1:] if not v.startswith('--')]
-    print(umpacken(a[0], a[1], *(int(v) for v in a[2:4]), nach_links='--nach-links' in sys.argv))
+    print(umpacken(a[0], a[1], *(int(v) for v in a[2:4]), nach_links='--nach-links' in sys.argv,
+                   schatten_weg='--schatten-weg' in sys.argv, ausduennen='--ohne-ausduennen' not in sys.argv))

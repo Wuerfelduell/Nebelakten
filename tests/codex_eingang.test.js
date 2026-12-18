@@ -73,7 +73,7 @@ for (const f of dateien) {
     }
     for (const [key, k] of Object.entries(e.kampf ?? {})) {
       pruefeBild(k.datei);
-      assert.ok([32, 48, 64, 96, 128].includes(k.zelle), `${key}: zelle`);
+      assert.ok([32, 48, 64, 96, 128, 192].includes(k.zelle), `${key}: zelle`);
       assert.ok(!BATTLE_SHEETS[key] || ersetzt.has(key), `${key} gibt es schon (in ersetzt eintragen, wenn gewollt)`);
       if (k.raster) {
         const r = CODEX_RASTER[k.raster];

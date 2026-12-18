@@ -3003,7 +3003,7 @@
         }
       },
       "gameId": "leuchtfeuer",
-      "frameWidth": 128,
+      "frameWidth": 320,
       "frameHeight": 128,
       "columns": 6,
       "rows": 7,
@@ -3022,7 +3022,7 @@
         2
       ],
       "facing": "left",
-      "width": 768,
+      "width": 1920,
       "height": 896
     },
     {

@@ -2090,6 +2090,8 @@ for (const id of ['namenlose', 'leuchtfeuer']) {
   BOSS_INTRO_IMAGES[`${id}_r`] = [`R_08_boss_${id}`, `ui/R_08_boss_${id}.png`];
 }
 ANIM_ALIASES.enemy_namenlose.phase2 = 'summon';
+// 18.12. (Seb): Lichtstrahl läuft bis vor den Ermittler weiter -> breitere Zellen 320x128 (tools/art/boss_nachbesserung.py strahl)
+BATTLE_SHEETS.enemy_leuchtfeuer = ['battle/enemy_leuchtfeuer.png', 320, 128];
 BOSS_FORMS.leuchtfeuer = 'enemy_leuchtfeuer';
 BOSS_FORM_BACKGROUNDS.leuchtfeuer = 'bg_leuchtturm_oben';
 const R_FX = { namenstafel: [32], moor_steigt: [96, 48], leuchtstrahl: [96, 32], ernte: [64], blendung: [96], lichter_frei: [96] };
