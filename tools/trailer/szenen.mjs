@@ -1,7 +1,7 @@
 // aufbau läuft per JSHandle im Spiel, ablauf steuert die fertige Szene über Playwright.
 import { DAY_NIGHT_SECONDS } from '../../src/core/Clock.js';
 
-export async function karte(nebel, szene) {
+async function karte(nebel, szene) {
   const { map, tile, wetter = 'klar', nacht = false, koop = false, pfad, kapitel = 1 } = szene;
   await nebel.evaluate(async ({ state, scene, ui }, d) => {
     ui.close();
@@ -49,7 +49,7 @@ export async function karte(nebel, szene) {
   }, { map, tile, wetter, nacht, koop, pfad, kapitel, halbtag: DAY_NIGHT_SECONDS });
 }
 
-export async function laufen(page, ms, tasten = ['d']) {
+async function laufen(page, ms, tasten = ['d']) {
   const positionen = () => page.evaluate(() => {
     const welt = window.__nebel.scene();
     return [welt.player, welt.p2].filter(Boolean).map(p => p.x);
@@ -74,7 +74,7 @@ function szene(id, titel, map, tile, dauer, extra = {}) {
     ablauf: (_, page) => laufen(page, 2800), ...extra };
 }
 
-export function kampf(encounter) {
+function kampf(encounter) {
   return {
     encounter, pfad: 'eisen',
     async aufbau(nebel, page) {

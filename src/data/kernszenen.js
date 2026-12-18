@@ -8,7 +8,7 @@
  * - Jede Szene läuft einmal je Spielstand (Flagge `ks_<id>`), nur im richtigen Kapitel.
  * - Zeilen ohne Sprecher (Untertitel), höchstens ~14 Wörter. Englisch über src/i18n/en/kernszenen.json.
  * - Überspringen erst nach 1 s (Dauerdrücker klicken die Szene nicht ungesehen weg), E nimmt die nächste Einstellung.
- * - Bilder der Folgen: Paket OT (K2–K4) unter ui/scenes/kernszenen/. K1 folgt mit Paket OS.
+ * - Bilder der Folgen: ui/scenes/kernszenen/, je 40 Bilder (K1: OV–OZ, K2–K4: PA–PC).
  * - Die Thron-Szene am Ende von Kapitel 3 hängt vorn an der Reiseszene „Sturz“ (data/zwischenszenen.js, thronShots).
  */
 import { KS_TAKT } from './kernszenenTakt.js';
@@ -34,22 +34,18 @@ export function thronShots(sieg, koop = false) {
 
 function thronRoh(sieg, koop) {
   if (koop) return sieg ? [
-    { folge: folge('ot_k3_zug_himmel', 8, { schritt: 200 }), ort: 'Über Dunscar', zeilen: [z('Ihr fahrt Starling nach, hinauf, durch Rauch und Wolken.')] },
-    { bild: { szene: 'hs_szene_thron_knarrt' }, fx: ['licht'], zeilen: [z('Ein Thron, auf dem niemand sitzt. Hier wiegt man, was man geerntet hat.')] },
-    { folge: folge('ot_k3_mantel', 6, { schritt: 220 }), fx: ['glut'], zeilen: [z('Ihr habt nur gewonnen, nicht geerntet. Ihr seid zu leicht, und ihr brennt.')] },
+    { folge: k1('pc_k3_zug_himmel'), ort: 'Über Dunscar', zeilen: [z('Ihr fahrt Starling nach, hinauf, durch Rauch und Wolken.')] },
+    { folge: k1('pc_k3_thron'), fx: ['licht'], zeilen: [z('Ein Thron, auf dem niemand sitzt. Hier wiegt man, was man geerntet hat.'), z('Ihr habt nur gewonnen, nicht geerntet. Ihr seid zu leicht, und ihr brennt.')] },
   ] : [
-    { folge: folge('ot_k3_zug_himmel', 8, { schritt: 200 }), ort: 'Über Dunscar', zeilen: [z('Starling trägt euch in den Zug. Er durfte euch nicht töten, ihr solltet wachsen.')] },
-    { bild: { szene: 'hs_szene_thron_knarrt' }, fx: ['licht'], zeilen: [z('Oben steht ein Thron, auf dem niemand sitzt. Jemand wollte euch als Halbgötter sehen.')] },
-    { folge: folge('ot_k3_mantel', 6, { schritt: 220 }), fx: ['glut'], zeilen: [z('Das Licht wiegt euch. Ihr seid zu leicht, und ihr brennt.')] },
+    { folge: k1('pc_k3_zug_himmel'), ort: 'Über Dunscar', zeilen: [z('Starling trägt euch in den Zug. Er durfte euch nicht töten, ihr solltet wachsen.')] },
+    { folge: k1('pc_k3_thron'), fx: ['licht'], zeilen: [z('Oben steht ein Thron, auf dem niemand sitzt. Jemand wollte euch als Halbgötter sehen.'), z('Das Licht wiegt euch. Ihr seid zu leicht, und ihr brennt.')] },
   ];
   return sieg ? [
-    { folge: folge('ot_k3_zug_himmel', 8, { schritt: 200 }), ort: 'Über Dunscar', zeilen: [z('Du fährst Starling nach, hinauf, durch Rauch und Wolken.')] },
-    { bild: { szene: 'hs_szene_thron_knarrt' }, fx: ['licht'], zeilen: [z('Ein Thron, auf dem niemand sitzt. Hier wiegt man, was man geerntet hat.')] },
-    { folge: folge('ot_k3_mantel', 6, { schritt: 220 }), fx: ['glut'], zeilen: [z('Du hast nur gewonnen, nicht geerntet. Du bist zu leicht, und du brennst.')] },
+    { folge: k1('pc_k3_zug_himmel'), ort: 'Über Dunscar', zeilen: [z('Du fährst Starling nach, hinauf, durch Rauch und Wolken.')] },
+    { folge: k1('pc_k3_thron'), fx: ['licht'], zeilen: [z('Ein Thron, auf dem niemand sitzt. Hier wiegt man, was man geerntet hat.'), z('Du hast nur gewonnen, nicht geerntet. Du bist zu leicht, und du brennst.')] },
   ] : [
-    { folge: folge('ot_k3_zug_himmel', 8, { schritt: 200 }), ort: 'Über Dunscar', zeilen: [z('Starling trägt dich in den Zug. Er durfte dich nicht töten, du solltest wachsen.')] },
-    { bild: { szene: 'hs_szene_thron_knarrt' }, fx: ['licht'], zeilen: [z('Oben steht ein Thron, auf dem niemand sitzt. Jemand wollte dich als Halbgott sehen.')] },
-    { folge: folge('ot_k3_mantel', 6, { schritt: 220 }), fx: ['glut'], zeilen: [z('Das Licht wiegt dich. Du bist zu leicht, und du brennst.')] },
+    { folge: k1('pc_k3_zug_himmel'), ort: 'Über Dunscar', zeilen: [z('Starling trägt dich in den Zug. Er durfte dich nicht töten, du solltest wachsen.')] },
+    { folge: k1('pc_k3_thron'), fx: ['licht'], zeilen: [z('Oben steht ein Thron, auf dem niemand sitzt. Jemand wollte dich als Halbgott sehen.'), z('Das Licht wiegt dich. Du bist zu leicht, und du brennst.')] },
   ];
 }
 
@@ -87,73 +83,49 @@ export const KERNSZENEN = [
     ['e7', ['d7_child', 'd7_canal'], 'oy_e7_kohlenschacht', 'Ein Kind kam durch den Kohlenschacht. Das Wasser in Thornes Lunge stammt aus dem Kanal von Ashgrove.'],
     ['e8', ['d8_thread', 'd8_tea'], 'oy_e8_traumfaden', 'Miss Wren gibt den Kindern Traumfaden in den Tee. Jeder Faden führt in den Keller.'],
     ['e9', ['d9_ernte'], 'oy_e9_ernte', 'Jeder deiner Fälle war eine Ernte. Alles, was du befreit hast, stieg zu einem neuen Stern auf.'],
+    ['e10', ['d9_falle'], 'oz_e10_briefe', 'Starling selbst hat die anonymen Briefe geschrieben. Sein Stern steckt im Papier.'],
   ].map(([id, schluss, name, zeile]) => ({
     id, schluss, wann: (f) => !f('kapitel1_done'),
     shots: () => [{ folge: k1(name), zeilen: [z(zeile)] }],
   })),
-  {
-    id: 'k2_a1', quest: 'k2_akt1', wann: (f) => !f('kapitel2_done'),
-    shots: () => [
-      { folge: folge('ot_k2_steckbrief'), ort: 'Wexmoor, Güterbahnhof', zeit: 'Morgengrauen', fx: ['regen'], zeilen: [z('Wexmoor. Dein Steckbrief war schneller als du.')] },
-      { folge: folge('ot_k2_kahn'), ort: 'Torfstich', fx: ['nebel'], zeilen: [z('Zunder von der Rußgesellschaft versteckt dich auf ihrem Torfkahn.')] },
-    ],
-  },
-  {
-    id: 'k2_a2', quest: 'k2_akt2', wann: (f) => !f('kapitel2_done'),
-    shots: () => [
-      { folge: folge('ot_k2_sternkarte', 6, { schritt: 220 }), zeilen: [z('Die Briefe, der Stern, der Leuchtturm: Alles führt zu Starling.')] },
-      { bild: { kern: 'ot_k2_moor_eroeffnung' }, ort: 'Wexmoor', fx: ['nebel'], zeilen: [z('Starling hat einmal hier in Wexmoor studiert.')] },
-    ],
-  },
-  {
-    id: 'k2_a3', quest: 'k2_akt3', wann: (f) => !f('kapitel2_done'),
-    shots: () => [
-      { bild: { szene: 'r_lucent' }, ort: 'Wexmoor, Oberstadt', zeilen: [z('Mr. Lucent lebt in der Oberstadt.')] },
-      { folge: folge('ot_k2_oel', 6, { schritt: 200 }), zeilen: [z('Halb Licht, halb Mensch, und er braucht Öl.')] },
-    ],
-  },
-  {
-    id: 'k2_a4', quest: 'k2_akt4', wann: (f) => !f('kapitel2_done'),
-    shots: () => [
-      { bild: { kern: 'ot_k2_lichtamt_eroeffnung' }, ort: 'Wexmoor, Lichtamt', fx: ['nebel'], zeilen: [z('Lucent hat nur gezählt. Gebrannt hat jemand im Lichtamt.')] },
-      { folge: folge('ot_k2_lichtamt', 6, { schritt: 220 }), zeilen: [z('Und dem Lichtamt gehört die Wache.')] },
-    ],
-  },
-  {
-    id: 'k2_a5', quest: 'k2_akt5', wann: (f) => !f('kapitel2_done'),
-    shots: () => [
-      { bild: { szene: 'r_brandt' }, ort: 'Der Leuchtturm', zeilen: [z('L. ist Ilse Brandt, die Lichtmeisterin.')] },
-      { folge: folge('ot_k2_taefelchen', 6, { schritt: 220 }), fx: ['funken'], zeilen: [z('Ihr Leuchtturm brennt mit den Namen von Fremden. Deiner ist der nächste.')] },
-    ],
-  },
-  {
-    id: 'k3_auftakt', quest: 'k3_rache', wann: (f) => !f('kapitel3_done'),
-    shots: () => [
-      { folge: folge('ot_k3_prellbock', 6, { schritt: 220 }), ort: 'Dunscar, Endbahnhof', fx: ['staub'], zeilen: [z('Dunscar, Endstation. Starling ist dir entkommen.')] },
-      { bild: { szene: 'kapitel3_karte' }, fx: ['staub'], zeilen: [z('So wie du bist, kommst du nicht an ihn heran. Werde ein Halbgott.')] },
-    ],
-  },
-  {
-    id: 'k3_nacht', quest: 'k3_starling', wann: (f) => !f('kapitel3_done'),
-    shots: () => [
-      { bild: { kern: 'ot_k3_signalhang_eroeffnung' }, ort: 'Dunscar, Signalhang', zeit: 'Die Nacht deines Aufstiegs' },
-      { folge: folge('ot_k3_signale'), zeilen: [z('In der Nacht deines Aufstiegs springen alle Signale auf Grün.')] },
-      { folge: folge('ot_k3_geisterzug', 8, { schritt: 160 }), fx: ['nebel'], zeilen: [z('Ein Zug ohne Lok ruft zum ersten Mal deinen echten Namen. Starling weiß es.')] },
-    ],
-  },
+  // Kapitel 2–4 (Pakete PA–PC, Seb 17.12.: je Szene 40 Bilder, ersetzen die kurzen OT-Folgen)
+  ...[
+    ['k2_a1', 'k2_akt1', 'pa_k2_ankunft', 'Wexmoor, Güterbahnhof', ['regen'], ['Wexmoor. Dein Steckbrief war schneller als du.', 'Zunder von der Rußgesellschaft versteckt dich auf ihrem Torfkahn.']],
+    ['k2_a2', 'k2_akt2', 'pa_k2_schueler', 'Wexmoor', ['nebel'], ['Alles führt zu Starling.', 'Er hat hier bei Magistra Brandt studiert und wurde hinausgeworfen.']],
+    ['k2_a3', 'k2_akt3', 'pa_k2_lichtmann', 'Wexmoor, Oberstadt', [], ['Starling lebt als Mr. Lucent in der Oberstadt.', 'Er ist halb Licht und braucht Öl.']],
+    ['k2_a4', 'k2_akt4', 'pa_k2_wache', 'Wexmoor, Lichtamt', ['nebel'], ['Lucent hat nur gezählt. Gebrannt hat jemand im Lichtamt.', 'Und dem Lichtamt gehört die Wache.']],
+    ['k2_a5', 'k2_akt5', 'pb_k2_leuchtfeuer', 'Der Leuchtturm', [], ['L. ist Ilse Brandt, und das Feuer gehorcht ihr.', 'Ihr Leuchtturm brennt mit Fremden, und du bist der nächste.']],
+    ['k3_auftakt', 'k3_rache', 'pb_k3_auftakt', 'Dunscar, Endbahnhof', ['staub'], ['Dunscar, Endstation. Starling ist dir entkommen.', 'So wie du bist, kommst du nicht an ihn heran. Werde ein Halbgott.'], 'kapitel3_done'],
+    ['k3z_1', 'k3z_akt1', 'pb_k3z_billett', 'Dunscar, Endbahnhof', [], ['Der Schalter gibt ein Billett auf deinen Namen aus.', 'Für eine Strecke, die seit siebzig Jahren stillliegt.'], 'kapitel3_done'],
+    ['k3z_2', 'k3z_akt2', 'pb_k3z_schicht', 'Dunscar', ['staub'], ['Der Nachtzug fährt, weil Lebende ihn am Laufen halten.', 'Er sucht Antworten für eine Schicht, die nie zu Ende ging.'], 'kapitel3_done'],
+    ['k3z_3', 'k3z_akt3', 'pc_k3z_stimmen', 'Im Nachtzug', [], ['Im Zug antworten vertraute Stimmen, aber nur mit alten Sätzen.', 'Und der Fahrmeister weiß nicht, dass er tot ist.'], 'kapitel3_done'],
+    ['k3z_4', 'k3z_akt4', 'pc_k3z_rundruf', 'Dunscar', ['staub'], ['Die alte Leitung hat die Verschollenen vertuscht.', 'Und mit jedem Ruf wächst die Schlucht unter der Stadt.'], 'kapitel3_done'],
+    ['k3z_5', 'k3z_akt5', 'pc_k3z_feierabend', 'Dunscar', [], ['Hol die Lebenden heraus.', 'Am letzten Bahnsteig entscheidest du über den Nachtzug.'], 'kapitel3_done'],
+    ['k3_nacht', 'k3_starling', 'pc_k3_nacht', 'Dunscar, Signalhang', [], ['In der Nacht deines Aufstiegs springen alle Signale auf Grün.', 'Ein Zug ohne Lok ruft zum ersten Mal deinen echten Namen. Starling weiß es.'], 'kapitel3_done'],
+    ['k4_auftakt', 'k4_aufstieg', 'pc_k4_auftakt', 'Calderwick', ['staub'], ['Calderwick, die Stadt der Gefallenen.', 'Zwölf sind dieses Jahr verschwunden, gestrichen mit derselben Tinte. Die Spur führt zu Starling.'], 'kapitel4_done'],
+  ].map(([id, quest, name, ort, fx, zeilen, bis = 'kapitel2_done']) => ({
+    id, quest, wann: (f) => !f(bis),
+    shots: () => [{ folge: k1(name), ort, fx, zeilen: zeilen.map(z) }],
+  })),
   {
     id: 'k3_bahnsteig', flag: 'k3r_spuren_meldung', wann: (f) => !f('kapitel3_done') && !f('auf_starling_gesehen'),
-    shots: () => [
-      { folge: folge('ot_k3_bahnsteig', 6, { schritt: 220 }), ort: 'Dunscar', fx: ['staub'], zeilen: [z('Drei Spuren, ein Bahnsteig, den es gestern noch nicht gab. Dort wartet Starling.')] },
-    ],
+    shots: () => [{ folge: k1('pc_k3_bahnsteig'), ort: 'Dunscar', fx: ['staub'], zeilen: [z('Drei Spuren, ein Gleis. Der helle Mantel ist wieder da.'), z('Endbahnhof, letztes Gleis. Dort wartet Starling.')] }],
   },
-  {
-    id: 'k4_auftakt', quest: 'k4_aufstieg', wann: (f) => !f('kapitel4_done'),
-    shots: () => [
-      { bild: { szene: 'kapitel4_karte' }, ort: 'Calderwick', fx: ['glut', 'staub'], zeilen: [z('Calderwick, die Stadt der Gefallenen.')] },
-      { folge: folge('ot_k4_fallbuch'), zeilen: [z('Zwölf sind dieses Jahr verschwunden, gestrichen mit derselben Tinte. Die Spur führt zu Starling.')] },
-    ],
-  },
+  // Enthüllungen Kapitel 2 und 3: sobald die Schlussfolgerung gezogen ist
+  ...[
+    ['k2e_erwartet', 'dk2_erwartet', 'pa_k2e_erwartet', ['Dein Steckbrief und die Briefe aus Kettlegate tragen dasselbe Stern-Wasserzeichen.', 'Deine Fahrkarte war eine Einladung.']],
+    ['k2e_turm', 'dk2_turm', 'pa_k2e_turm', ['Die Lichter aus deinen Fällen sind nicht verloschen.', 'Sie brennen jetzt im Leuchtturm von Wexmoor.']],
+    ['k2e_rechnung', 'dk2_rechnung', 'pa_k2e_rechnung', ['Wexmoor sank jedes Jahr einen Zoll, bis das Licht kam.', 'Jemand hat die Rechnung bezahlt, mit Licht.']],
+    ['k2e_jagd', 'dk2_jagd', 'pa_k2e_jagd', ['Ohne Öl verblasst Starling. Er ist mit einem Boot ins Vergessmoor geflohen.', 'Jetzt oder nie.']],
+    ['k2e_brandt', 'dk2_brandt', 'pb_k2e_brandt', ['L. ist Ilse Brandt, Lichtmeisterin und Starlings alte Lehrerin.', 'Starling gibt die Anweisungen, sie liefert.']],
+    ['k2e_ausgeliefert', 'dk2_ausgeliefert', 'pb_k2e_ausgeliefert', ['Der Nachtzug bringt sie, der Steckbrief macht sie bekannt.', 'Die Wache fängt sie, das Lichtamt holt sie ab. Danach brennt der Turm heller.']],
+    ['k2e_fremde', 'dk2_fremde', 'pb_k2e_fremde', ['Du bist nicht der erste Fremde, der in Wexmoor erwartet wurde.', 'Und keiner fuhr zurück.']],
+    ['k2e_warum', 'dk2_warum', 'pb_k2e_warum', ['Dich soll Brandt nicht verbrennen, sondern reif brennen.', 'Du bist der hellste Fremde, den Starling je gefunden hat.']],
+    ['k3e_vorhauer', 'k3a_33_d', 'pc_k3e_vorhauer', ['Die Verschollenen warteten noch auf Hilfe.', 'Dann hat jemand den Ausgang absichtlich verschlossen.'], 'kapitel3_done'],
+  ].map(([id, schluss, name, zeilen, bis = 'kapitel2_done']) => ({
+    id, schluss: [schluss], wann: (f) => !f(bis),
+    shots: () => [{ folge: k1(name), zeilen: zeilen.map(z) }],
+  })),
 ];
 
 const flagsOf = (state) => (state?.flags instanceof Set ? state.flags : new Set(state?.flags ?? []));

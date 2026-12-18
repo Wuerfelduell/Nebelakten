@@ -1,0 +1,287 @@
+OZ – Prüfung gegen origin/main (0ba2f31496c01cf3a76160cf23a76f9e90d216e1)
+
+Ersatzmessung in JavaScript anhand der PNG-Daten auf GitHub.
+Der Ausfall der Ausführungsumgebung verhinderte den Lauf von python3 tools/codex/pruefen.py OZ.
+Gemessen wurden Abmessungen, tatsächlich vorkommende RGB-Farben und der Anteil abweichender Pixel gegenüber der Basis.
+Alle PNGs in der Liste sind vollständig deckend. Kein Bild hat einen Alphakanal oder eine Transparenzmarkierung.
+Die Vergleichstafel zeigt in Dateireihenfolge alle 219 Spielbilder in vier Paaren je Reihe, links vorher und rechts nachher.
+Die Darstellungsgröße je Bild beträgt 240 × 135 mit nächstem Nachbarn. Bei neuen Bildern bleibt die linke Seite frei.
+Die 20 Kontaktbögen stehen separat im Ordner OZ_kernszenen.
+
+Geänderte und neue PNGs
+
+docs/art/OZ_kernszenen/ov_f1_laterne_bogen.png  [neu]  1920x750, 47 Farben
+docs/art/OZ_kernszenen/ov_f2_kindergrab_bogen.png  [neu]  1920x750, 45 Farben
+docs/art/OZ_kernszenen/ov_f3_spur_revier_bogen.png  [neu]  1920x750, 48 Farben
+docs/art/OZ_kernszenen/ov_f4_turmuhr_bogen.png  [neu]  1920x750, 48 Farben
+docs/art/OZ_kernszenen/ov_f5_glocke_bogen.png  [neu]  1920x750, 48 Farben
+docs/art/OZ_kernszenen/ow_f6_fotoplatte_bogen.png  [neu]  1920x750, 47 Farben
+docs/art/OZ_kernszenen/ow_f7_kontor_bogen.png  [neu]  1920x750, 46 Farben
+docs/art/OZ_kernszenen/ow_f8_schlafsaal_bogen.png  [neu]  1920x750, 39 Farben
+docs/art/OZ_kernszenen/ow_f9_stern_bogen.png  [neu]  1920x750, 46 Farben
+docs/art/OZ_kernszenen/ow_k1_flucht_bogen.png  [neu]  1920x750, 48 Farben
+docs/art/OZ_kernszenen/ox_e1_elias_bogen.png  [neu]  1920x750, 41 Farben
+docs/art/OZ_kernszenen/ox_e2_wiegenlied_bogen.png  [neu]  1920x750, 39 Farben
+docs/art/OZ_kernszenen/ox_e3_rook_bogen.png  [neu]  1920x750, 38 Farben
+docs/art/OZ_kernszenen/ox_e4_phiolen_bogen.png  [neu]  1920x750, 38 Farben
+docs/art/OZ_kernszenen/ox_e5_schleier_bogen.png  [neu]  1920x750, 38 Farben
+docs/art/OZ_kernszenen/oy_e6_schattenmann_bogen.png  [neu]  1920x750, 46 Farben
+docs/art/OZ_kernszenen/oy_e7_kohlenschacht_bogen.png  [neu]  1920x750, 43 Farben
+docs/art/OZ_kernszenen/oy_e8_traumfaden_bogen.png  [neu]  1920x750, 41 Farben
+docs/art/OZ_kernszenen/oy_e9_ernte_bogen.png  [neu]  1920x750, 37 Farben
+docs/art/OZ_kernszenen/oz_e10_briefe_bogen.png  [neu]  1920x750, 47 Farben
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_17.png  [überschrieben]  480x270, 43 Farben  |  92.03549 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_18.png  [überschrieben]  480x270, 46 Farben  |  92.25231 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_19.png  [überschrieben]  480x270, 46 Farben  |  92.32485 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_20.png  [überschrieben]  480x270, 46 Farben  |  92.40046 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_21.png  [überschrieben]  480x270, 46 Farben  |  92.46065 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_22.png  [überschrieben]  480x270, 46 Farben  |  92.50463 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_23.png  [überschrieben]  480x270, 46 Farben  |  92.56481 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_24.png  [überschrieben]  480x270, 46 Farben  |  92.63735 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_25.png  [überschrieben]  480x270, 46 Farben  |  92.69907 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_26.png  [überschrieben]  480x270, 46 Farben  |  92.75772 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_27.png  [überschrieben]  480x270, 47 Farben  |  92.79012 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_28.png  [überschrieben]  480x270, 47 Farben  |  92.84336 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_29.png  [überschrieben]  480x270, 47 Farben  |  92.86343 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_30.png  [überschrieben]  480x270, 47 Farben  |  92.89275 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_31.png  [überschrieben]  480x270, 47 Farben  |  92.90818 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_32.png  [überschrieben]  480x270, 47 Farben  |  92.91512 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_33.png  [überschrieben]  480x270, 47 Farben  |  92.92130 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_34.png  [überschrieben]  480x270, 47 Farben  |  92.90432 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_35.png  [überschrieben]  480x270, 47 Farben  |  92.92670 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_36.png  [überschrieben]  480x270, 47 Farben  |  92.91667 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_37.png  [überschrieben]  480x270, 47 Farben  |  92.88735 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_38.png  [überschrieben]  480x270, 47 Farben  |  92.84954 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_39.png  [überschrieben]  480x270, 47 Farben  |  92.76466 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f1_laterne_40.png  [überschrieben]  480x270, 47 Farben  |  92.68441 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_07.png  [überschrieben]  480x270, 18 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_15.png  [überschrieben]  480x270, 44 Farben  |  31.99923 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_16.png  [überschrieben]  480x270, 44 Farben  |  33.01312 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_17.png  [überschrieben]  480x270, 45 Farben  |  33.60340 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_18.png  [überschrieben]  480x270, 45 Farben  |  33.98380 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_19.png  [überschrieben]  480x270, 44 Farben  |  34.03009 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_20.png  [überschrieben]  480x270, 44 Farben  |  33.94830 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_21.png  [überschrieben]  480x270, 44 Farben  |  33.72840 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_22.png  [überschrieben]  480x270, 44 Farben  |  33.11111 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_23.png  [überschrieben]  480x270, 44 Farben  |  32.77546 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_24.png  [überschrieben]  480x270, 44 Farben  |  32.29630 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_25.png  [überschrieben]  480x270, 44 Farben  |  32.18596 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_26.png  [überschrieben]  480x270, 44 Farben  |  32.14660 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_27.png  [überschrieben]  480x270, 44 Farben  |  31.86651 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_28.png  [überschrieben]  480x270, 44 Farben  |  31.77392 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_29.png  [überschrieben]  480x270, 45 Farben  |  32.00694 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_30.png  [überschrieben]  480x270, 45 Farben  |  32.47222 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_31.png  [überschrieben]  480x270, 45 Farben  |  33.41435 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_32.png  [überschrieben]  480x270, 45 Farben  |  33.08873 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_33.png  [überschrieben]  480x270, 45 Farben  |  32.72994 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_34.png  [überschrieben]  480x270, 45 Farben  |  32.45216 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_35.png  [überschrieben]  480x270, 45 Farben  |  31.91512 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_36.png  [überschrieben]  480x270, 45 Farben  |  31.19444 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_37.png  [überschrieben]  480x270, 45 Farben  |  30.69676 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_38.png  [überschrieben]  480x270, 44 Farben  |  30.76080 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_39.png  [überschrieben]  480x270, 45 Farben  |  30.89506 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_40.png  [überschrieben]  480x270, 44 Farben  |  30.74769 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_01.png  [überschrieben]  480x270, 47 Farben  |  0.00463 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_03.png  [überschrieben]  480x270, 47 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_04.png  [überschrieben]  480x270, 47 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_08.png  [überschrieben]  480x270, 47 Farben  |  0.00154 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_09.png  [überschrieben]  480x270, 47 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_13.png  [überschrieben]  480x270, 47 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_14.png  [überschrieben]  480x270, 47 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_28.png  [überschrieben]  480x270, 40 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_06.png  [überschrieben]  480x270, 44 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_07.png  [überschrieben]  480x270, 44 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_11.png  [überschrieben]  480x270, 44 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_39.png  [überschrieben]  480x270, 43 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_01.png  [überschrieben]  480x270, 29 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_05.png  [überschrieben]  480x270, 29 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_12.png  [überschrieben]  480x270, 29 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_16.png  [überschrieben]  480x270, 29 Farben  |  0.00231 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_17.png  [überschrieben]  480x270, 44 Farben  |  6.05556 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_18.png  [überschrieben]  480x270, 43 Farben  |  6.64738 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_19.png  [überschrieben]  480x270, 45 Farben  |  9.14969 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_20.png  [überschrieben]  480x270, 45 Farben  |  12.37963 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_21.png  [überschrieben]  480x270, 46 Farben  |  14.83025 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_22.png  [überschrieben]  480x270, 46 Farben  |  17.97222 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_23.png  [überschrieben]  480x270, 46 Farben  |  20.89352 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_24.png  [überschrieben]  480x270, 46 Farben  |  24.34105 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_25.png  [überschrieben]  480x270, 46 Farben  |  28.14892 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_26.png  [überschrieben]  480x270, 46 Farben  |  31.38349 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_27.png  [überschrieben]  480x270, 46 Farben  |  31.26466 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_28.png  [überschrieben]  480x270, 46 Farben  |  30.86883 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_29.png  [überschrieben]  480x270, 46 Farben  |  30.56713 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_30.png  [überschrieben]  480x270, 46 Farben  |  29.99151 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_31.png  [überschrieben]  480x270, 46 Farben  |  28.99769 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_32.png  [überschrieben]  480x270, 45 Farben  |  28.41204 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_33.png  [überschrieben]  480x270, 45 Farben  |  28.22608 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_34.png  [überschrieben]  480x270, 45 Farben  |  28.17593 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_35.png  [überschrieben]  480x270, 46 Farben  |  28.27006 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_36.png  [überschrieben]  480x270, 46 Farben  |  28.37346 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_37.png  [überschrieben]  480x270, 46 Farben  |  28.29321 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_38.png  [überschrieben]  480x270, 46 Farben  |  28.37114 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_39.png  [überschrieben]  480x270, 46 Farben  |  28.35494 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_40.png  [überschrieben]  480x270, 46 Farben  |  28.13272 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_06.png  [überschrieben]  480x270, 33 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_24.png  [überschrieben]  480x270, 38 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_25.png  [überschrieben]  480x270, 38 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_27.png  [überschrieben]  480x270, 35 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_28.png  [überschrieben]  480x270, 35 Farben  |  1.51620 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_29.png  [überschrieben]  480x270, 35 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_30.png  [überschrieben]  480x270, 36 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_31.png  [überschrieben]  480x270, 37 Farben  |  1.51852 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_32.png  [überschrieben]  480x270, 37 Farben  |  1.52238 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_33.png  [überschrieben]  480x270, 33 Farben  |  1.53935 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_34.png  [überschrieben]  480x270, 33 Farben  |  1.55093 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_35.png  [überschrieben]  480x270, 33 Farben  |  1.55633 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_36.png  [überschrieben]  480x270, 36 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_37.png  [überschrieben]  480x270, 37 Farben  |  1.51620 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_38.png  [überschrieben]  480x270, 37 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_39.png  [überschrieben]  480x270, 37 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_k1_flucht_40.png  [überschrieben]  480x270, 35 Farben  |  1.51543 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e1_elias_40.png  [überschrieben]  480x270, 25 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_01.png  [überschrieben]  480x270, 31 Farben  |  5.79167 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_02.png  [überschrieben]  480x270, 31 Farben  |  5.58719 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_03.png  [überschrieben]  480x270, 31 Farben  |  5.42747 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_04.png  [überschrieben]  480x270, 31 Farben  |  5.48765 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_05.png  [überschrieben]  480x270, 31 Farben  |  5.62731 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_06.png  [überschrieben]  480x270, 31 Farben  |  5.64892 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_07.png  [überschrieben]  480x270, 31 Farben  |  5.62577 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_08.png  [überschrieben]  480x270, 31 Farben  |  5.43750 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_09.png  [überschrieben]  480x270, 31 Farben  |  5.29475 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_10.png  [überschrieben]  480x270, 31 Farben  |  5.06404 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_11.png  [überschrieben]  480x270, 31 Farben  |  4.99151 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_12.png  [überschrieben]  480x270, 31 Farben  |  4.81173 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_13.png  [überschrieben]  480x270, 31 Farben  |  4.50231 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_14.png  [überschrieben]  480x270, 31 Farben  |  4.38580 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_15.png  [überschrieben]  480x270, 31 Farben  |  4.37963 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_16.png  [überschrieben]  480x270, 31 Farben  |  4.39352 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_17.png  [überschrieben]  480x270, 31 Farben  |  4.38966 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e2_wiegenlied_18.png  [überschrieben]  480x270, 31 Farben  |  4.22762 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_01.png  [überschrieben]  480x270, 31 Farben  |  10.93441 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_02.png  [überschrieben]  480x270, 31 Farben  |  10.72994 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_03.png  [überschrieben]  480x270, 31 Farben  |  9.93981 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_04.png  [überschrieben]  480x270, 31 Farben  |  9.96914 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_05.png  [überschrieben]  480x270, 31 Farben  |  10.11420 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_06.png  [überschrieben]  480x270, 31 Farben  |  9.43133 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_07.png  [überschrieben]  480x270, 31 Farben  |  8.90818 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_08.png  [überschrieben]  480x270, 31 Farben  |  9.07716 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_09.png  [überschrieben]  480x270, 31 Farben  |  9.22299 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_10.png  [überschrieben]  480x270, 31 Farben  |  9.06944 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_11.png  [überschrieben]  480x270, 31 Farben  |  8.81019 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_12.png  [überschrieben]  480x270, 31 Farben  |  8.63812 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_13.png  [überschrieben]  480x270, 31 Farben  |  8.03241 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_14.png  [überschrieben]  480x270, 31 Farben  |  7.87731 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_15.png  [überschrieben]  480x270, 31 Farben  |  7.46991 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_16.png  [überschrieben]  480x270, 31 Farben  |  7.48688 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_17.png  [überschrieben]  480x270, 31 Farben  |  7.12577 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_18.png  [überschrieben]  480x270, 31 Farben  |  6.87577 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_19.png  [überschrieben]  480x270, 31 Farben  |  6.76003 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_20.png  [überschrieben]  480x270, 31 Farben  |  7.08256 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_21.png  [überschrieben]  480x270, 31 Farben  |  6.85031 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_22.png  [überschrieben]  480x270, 31 Farben  |  6.39660 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e4_phiolen_14.png  [überschrieben]  480x270, 28 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e4_phiolen_39.png  [überschrieben]  480x270, 32 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_06.png  [überschrieben]  480x270, 37 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_17.png  [überschrieben]  480x270, 25 Farben  |  32.86651 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_18.png  [überschrieben]  480x270, 26 Farben  |  33.53009 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_19.png  [überschrieben]  480x270, 28 Farben  |  34.11883 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_20.png  [überschrieben]  480x270, 28 Farben  |  34.88966 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_21.png  [überschrieben]  480x270, 28 Farben  |  35.05247 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_22.png  [überschrieben]  480x270, 28 Farben  |  34.55864 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_23.png  [überschrieben]  480x270, 28 Farben  |  34.59877 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_24.png  [überschrieben]  480x270, 28 Farben  |  34.79784 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_25.png  [überschrieben]  480x270, 28 Farben  |  35.08719 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_26.png  [überschrieben]  480x270, 28 Farben  |  35.68904 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_27.png  [überschrieben]  480x270, 28 Farben  |  36.02932 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_28.png  [überschrieben]  480x270, 30 Farben  |  36.52315 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_29.png  [überschrieben]  480x270, 31 Farben  |  1.55247 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_30.png  [überschrieben]  480x270, 31 Farben  |  1.58102 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_31.png  [überschrieben]  480x270, 31 Farben  |  1.60571 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_32.png  [überschrieben]  480x270, 31 Farben  |  1.60571 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_33.png  [überschrieben]  480x270, 31 Farben  |  1.57176 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_34.png  [überschrieben]  480x270, 31 Farben  |  1.56867 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_35.png  [überschrieben]  480x270, 31 Farben  |  1.53549 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_36.png  [überschrieben]  480x270, 31 Farben  |  1.52469 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_37.png  [überschrieben]  480x270, 31 Farben  |  1.53318 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_38.png  [überschrieben]  480x270, 31 Farben  |  1.51698 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_39.png  [überschrieben]  480x270, 31 Farben  |  1.49691 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_40.png  [überschrieben]  480x270, 31 Farben  |  1.51157 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_17.png  [überschrieben]  480x270, 23 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_20.png  [überschrieben]  480x270, 25 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_36.png  [überschrieben]  480x270, 25 Farben  |  0.00077 % Pixel geändert  |  UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_01.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_02.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_03.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_04.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_05.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_06.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_07.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_08.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_09.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_10.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_11.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_12.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_13.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_14.png  [neu]  480x270, 46 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_15.png  [neu]  480x270, 38 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_16.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_17.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_18.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_19.png  [neu]  480x270, 41 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_20.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_21.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_22.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_23.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_24.png  [neu]  480x270, 42 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_25.png  [neu]  480x270, 44 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_26.png  [neu]  480x270, 44 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_27.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_28.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_29.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_30.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_31.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_32.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_33.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_34.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_35.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_36.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_37.png  [neu]  480x270, 39 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_38.png  [neu]  480x270, 40 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_39.png  [neu]  480x270, 40 Farben
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_40.png  [neu]  480x270, 40 Farben
+
+Szenenprüfung – 800 Bilder, 780 Folgebildpaare, 20 dekodierte GIFs
+
+Pro Szene sind die Bildnummern der Einstellungen, die Laufzeit und die Palette angegeben.
+Die erste Prozentangabe vergleicht alle Folgebildpaare einschließlich der Schnitte.
+Die zweite Angabe erfasst nur Paare innerhalb einer Einstellung. Danach folgt der Vergleich von erstem und letztem Bild je Einstellung.
+
+ov_f1_laterne   1–16 | 17–40   7320 ms   48 Palettenplätze   1.461–19.516 %   1.461–13.093 %   11.063 % / 9.847 %
+ov_f2_kindergrab   1–14 | 15–40   7220 ms   47 Palettenplätze   1.347–91.757 %   1.347–10.042 %   9.621 % / 19.330 %
+ov_f3_spur_revier   1–14 | 15–28 | 29–40   7620 ms   48 Palettenplätze   3.001–96.683 %   3.001–21.870 %   7.556 % / 38.449 % / 32.964 %
+ov_f4_turmuhr   1–12 | 13–24 | 25–40   7760 ms   48 Palettenplätze   1.123–98.367 %   1.123–13.737 %   19.484 % / 20.921 % / 16.116 %
+ov_f5_glocke   1–16 | 17–26 | 27–40   7770 ms   48 Palettenplätze   2.221–96.657 %   2.221–19.489 %   26.858 % / 12.038 % / 9.339 %
+ow_f6_fotoplatte   1–16 | 17–40   7100 ms   47 Palettenplätze   1.386–96.351 %   1.386–13.739 %   29.876 % / 30.407 %
+ow_f7_kontor   1–12 | 13–40   6780 ms   47 Palettenplätze   1.755–92.316 %   1.755–25.464 %   42.704 % / 31.239 %
+ow_f8_schlafsaal   1–22 | 23–40   7360 ms   40 Palettenplätze   1.383–86.702 %   1.383–15.419 %   14.783 % / 22.410 %
+ow_f9_stern   1–14 | 15–26 | 27–40   7400 ms   46 Palettenplätze   2.349–91.643 %   2.349–8.826 %   17.286 % / 14.691 % / 19.043 %
+ow_k1_flucht   1–12 | 13–26 | 27–40   7600 ms   48 Palettenplätze   0.898–96.410 %   0.898–26.069 %   9.623 % / 43.540 % / 30.596 %
+ox_e1_elias   1–14 | 15–26 | 27–40   7570 ms   48 Palettenplätze   2.745–88.439 %   2.745–10.289 %   15.647 % / 38.738 % / 10.466 %
+ox_e2_wiegenlied   1–18 | 19–28 | 29–40   7390 ms   48 Palettenplätze   2.263–88.229 %   2.263–13.694 %   7.079 % / 11.407 % / 13.802 %
+ox_e3_rook   1–22 | 23–40   7550 ms   48 Palettenplätze   3.552–95.009 %   3.552–16.559 %   14.877 % / 48.922 %
+ox_e4_phiolen   1–14 | 15–40   7360 ms   48 Palettenplätze   2.163–90.393 %   2.163–13.018 %   14.638 % / 14.168 %
+ox_e5_schleier   1–18 | 19–26 | 27–40   7660 ms   48 Palettenplätze   2.862–98.098 %   2.862–40.258 %   15.450 % / 34.708 % / 21.779 %
+oy_e6_schattenmann   1–16 | 17–28 | 29–40   7800 ms   46 Palettenplätze   1.579–95.621 %   1.579–8.564 %   12.063 % / 29.826 % / 16.775 %
+oy_e7_kohlenschacht   1–16 | 17–26 | 27–40   7860 ms   43 Palettenplätze   1.006–97.234 %   1.006–13.972 %   17.064 % / 6.230 % / 13.495 %
+oy_e8_traumfaden   1–16 | 17–40   7960 ms   41 Palettenplätze   2.770–95.718 %   2.770–14.685 %   22.782 % / 11.660 %
+oy_e9_ernte   1–12 | 13–26 | 27–40   7920 ms   37 Palettenplätze   1.756–97.890 %   1.756–23.853 %   27.883 % / 7.340 % / 6.310 %
+oz_e10_briefe   1–14 | 15–26 | 27–40   7880 ms   48 Palettenplätze   4.107–96.498 %   4.107–11.853 %   10.637 % / 32.620 % / 24.052 %
+
+Alle 20 Folgen enthalten je 40 vollständige Bilder mit 480 × 270 Pixeln und einer festen Palette je Szene.
+Die GIFs entsprechen nach dem Dekodieren den Spielbildern und ihren Anzeigedauern. Nur im GIF folgen 1000 ms Schwarz.
+Alle Bildpaare erfüllen die Vorgabe von 0,8 %. Alle Einstellungen erfüllen die Vorgabe von 6 % zwischen Anfang und Ende.
+
+155 von 179 überschriebenen Bildern liegen unter der allgemeinen Schwelle von 40 % gegenüber main.
+OZ verlangt lokale Korrekturen und unveränderte Hintergründe. Darum wurden keine Flächen allein für die Quote umgefärbt.
+Auffälligkeiten: 155
+ERGEBNIS: NACHBESSERN (allgemeine 40-%-Regel)
