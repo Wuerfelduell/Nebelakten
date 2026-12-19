@@ -183,7 +183,8 @@ async function spieleGeschichte(url) {
     if (b.fotos.length === 1 && (aktuell?.karte || b.schritte === 25)) {
       await foto(1, 'Unterwegs · ' + (welt?.karte ?? s.art));
     }
-    const grund = stillstand.pruefe(b.schritte, aktuell ? s.uhr : null);
+    const grund = stillstand.pruefe(b.schritte, aktuell ? s.uhr : null, !!s.ueberladen);
+    if (s.ueberladen && !b.ueberladenAb) { b.ueberladenAb = b.schritte; aktion('HUD: Überladen, die Figur läuft langsamer'); }
     if (grund) {
       festgefahren(grund);
       const ort = b.sackgasse;
