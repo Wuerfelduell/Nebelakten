@@ -9,7 +9,7 @@
 // Bedienung: E/Leertaste/Enter, Klick, Gamepad A = weiter; Esc, Gamepad B oder „Überspringen“ = ganze Einführung
 // überspringen. Fenstertyp 'introtour': die Welt steht still (Marlowes Gespräch startet erst danach), MenuPad behandelt
 // ihn wie eine Meldung. Texte über das Wörterbuch (src/i18n/en/intro_tour.json).
-import { esc, paragraphs, sceneHtml } from './uiShared.js';
+import { esc, paragraphs, sceneHtml, werteIcon } from './uiShared.js';
 
 /** Die Erklär-Schritte nach dem Text. sel: Teile des HUD; p2: zusätzlich bei Spieler 2. */
 export const TOUR_SCHRITTE = [
@@ -27,6 +27,8 @@ export const TRANK_SCHRITTE = [
   { id: 'unruhe', sel: ['.p1uf'], p2: ['.p2uf'], titel: 'Unruhe', text: 'Deine Unruhe. Fähigkeiten, Geistsicht und Tränke treiben sie hoch, Ruhetee und Handeln nach deinem Pfad senken sie. Bei 100 verlierst du die Kontrolle.' },
   { id: 'faehigkeiten', sel: ['[data-tbar="1"]'], p2: ['[data-tbar="2"]'], titel: 'Fähigkeiten', text: 'Deine Fähigkeiten. Mit 1 bis 9 oder einem Klick setzt du sie ein, P zeigt im Pfad, was sie können.', touch: 'Deine Fähigkeiten. Tippe auf eine, um sie einzusetzen. Im Notizbuch unter Pfad steht, was sie können.', koop: 'Spieler 2: Ziffernblock 1 bis 9. Am Gamepad wählen LB und RB, X setzt ein.' },
 ];
+/** Paket PI: Tour-Schritt → Werte-Symbol. */
+const TOUR_ICONS = { leben: 'leben', ansehen: 'ansehen', nerven: 'nerven', verdauung: 'verdaut', unruhe: 'unruhe' };
 export const TRANK_TOUR_FLAG = 'tour_trank';
 export const HUD_TOUR_FLAG = 'tour_hud';
 /** Einführung beendet, bevor die Tippleiste erklärt war. */
@@ -128,7 +130,8 @@ function zeigeSchritt(ui) {
   // Hervorhebung: dunkle Fläche mit Löchern über Marlowe bzw. den Leisten, Karte daneben
   const ziele = s.marlowe ? marloweRect(ui) : hudRects(ui, s);
   const koop = ui.state?.hasP2?.();
-  const kopf = esc(s.titel ?? '');
+  const ico = TOUR_ICONS[s.id]; // Paket PI: dasselbe Symbol wie vor der Leiste
+  const kopf = (ico ? werteIcon(ico, 1 / 8, true) : '') + esc(s.titel ?? '');
   // Neue-Spieler-Prüfung 06.12.: Allein am Gamepad stand nur „Q“ bzw. „J“ da
   const zusatz = koop && s.koop ? `<p class="it-koop">${esc(s.koop)}</p>`
     : s.pad ? `<p class="it-koop pad-only"><span>${esc(s.pad[0])}</span> <span class="key" data-pad="${s.pad[1]}">${s.pad[1]}</span></p>` : '';

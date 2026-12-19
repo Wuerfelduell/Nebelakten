@@ -643,6 +643,8 @@ export const UI_SKINS = {
 /** Bögen für Symbole aus Regionen: Name → [Pfad, Breite, Höhe]. Regionen [x, y, w, h] in UI_REGIONS. */
 export const UI_SHEETS = {
   hud: ['ui/battle_hud.png', 384, 144],
+  werte10: ['ui/werte_icons_10.png', 80, 10], // Paket PI (19.12.): Werte-Symbole vor den HUD-Leisten
+  werte16: ['ui/werte_icons_16.png', 128, 16],
   bmenu: ['ui/battle_menu.png', 128, 96],
   bresult: ['ui/battle_result.png', 192, 144],
   dmg: ['ui/damage_font.png', 96, 50],
@@ -669,11 +671,15 @@ export const UI_SHEETS = {
   bpkorr: ['ui/BP_korruption.png', 96, 16],
 };
 const cell = (i, size = 16, cols = 8) => [(i % cols) * size, Math.floor(i / cols) * size, size, size];
+/** Paket PI: Zellreihenfolge von werte_icons_10/16.png. */
+export const WERTE_ICONS = ['leben', 'nerven', 'ansehen', 'verdaut', 'unruhe', 'konzentration', 'ueberladen', 'muede'];
 const steps = (prefix, x0, y, w, h, n, dx) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${prefix}${i}`, [x0 + i * dx, y, w, h]]));
 /** Paket AE: Namen der Einstellungs-Symbole (8 Spalten) und Touch-Knöpfe (10 Spalten, Reihe 2 gedrückt). */
 const AE_SET = ['lautstaerke', 'stumm', 'musik', 'effekte', 'vollbild', 'fenster', 'steuerung', 'speichern', 'laden', 'zurueck', 'zahnrad', 'info', 'beenden', 'pause', 'weiter', 'handy'];
 const AE_TOUCH = ['aktion', 'geistsicht', 'notizbuch', 'inventar', 'karte', 'angriff', 'ausweichen', 'parieren', 'faehigkeit', 'gegenstand'];
 export const UI_REGIONS = {
+  werte10: Object.fromEntries(WERTE_ICONS.map((n, i) => [n, [i * 10, 0, 10, 10]])),
+  werte16: Object.fromEntries(WERTE_ICONS.map((n, i) => [n, [i * 16, 0, 16, 16]])),
   bpkorr: { corrupted: [0, 0, 16, 16], pulse1: [16, 0, 16, 16], pulse2: [32, 0, 16, 16], pulse3: [48, 0, 16, 16], cleansed: [64, 0, 16, 16], set_aside: [80, 0, 16, 16] },
   aeset: Object.fromEntries(AE_SET.map((n, i) => [n, cell(i)])),
   aetouch: Object.fromEntries(AE_TOUCH.flatMap((n, i) => [[n, [i * 32, 0, 32, 32]], [`${n}_down`, [i * 32, 32, 32, 32]]])),
