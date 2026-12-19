@@ -460,13 +460,18 @@ export class Navigation {
     // dem früheren Bild ist ein Anlaufpunkt, kein E-Hinweis.
     const lupe = ziele.find(z => z.art === 'marke');
     if (hier && lupe && /untersuchen|ansehen|betrachten|lesen|nachsehen/iu.test(teile[0])) {
-      this.offeneLupe.set(s.karte, { x: lupe.x, y: lupe.y, name: teile[0].trim(), art: 'erinnerung' });
+      // Mehrere Stellen je Raum merken (Kontor Thorne, Fall 7: Kohlenschacht markiert, dann Schreibtisch und Briefe;
+      // eine einzelne Merkstelle vergaß den Schacht, und „Genauer umsehen“ fand ihn nicht wieder)
+      const liste = this.offeneLupe.get(s.karte) ?? [];
+      const name = teile[0].trim();
+      if (!liste.some(l => l.name === name)) liste.push({ x: lupe.x, y: lupe.y, name, art: 'erinnerung' });
+      this.offeneLupe.set(s.karte, liste);
     }
-    const offen = this.offeneLupe.get(s.karte);
-    if (umschauen && offen) {
-      if (abstand(s.fuss, offen) < 14 && !s.prompt) this.offeneLupe.delete(s.karte);
-      else ziele.push(offen);
-    }
+    const lupen = this.offeneLupe.get(s.karte) ?? [];
+    const lupeWeg = l => { const i = lupen.indexOf(l); if (i >= 0) lupen.splice(i, 1); };
+    for (const l of [...lupen]) if (umschauen && abstand(s.fuss, l) < 14 && !s.prompt) lupeWeg(l);
+    const offen = umschauen ? [...lupen].sort((p, q) => abstand(s.fuss, p) - abstand(s.fuss, q))[0] : lupen.at(-1);
+    if (umschauen && offen) ziele.push(offen);
     const ersichtlich = ziele.find(z => z.markiert && !['marke', 'richtung'].includes(z.art));
     if (ersichtlich) this.markenziel = ersichtlich;
     const protokoll = z => z.art === 'npc' ? this.gespraeche : this.besuche;
@@ -562,7 +567,7 @@ export class Navigation {
     const passenderFokus = fokus && (!fernziel || durchgang(fokus)) && abstand(fokus, ziel) <= 10;
     const passt = ziel.prompt || (ziel.art === 'marke' && passenderFokus && abstand(s.fuss, ziel) < 20);
     if (passt) {
-      if (offen && abstand(s.fuss, offen) <= 25 && treffer(offen.name, s.prompt)) this.offeneLupe.delete(s.karte);
+      for (const l of [...lupen]) if (abstand(s.fuss, l) <= 25 && treffer(l.name, s.prompt)) lupeWeg(l);
       this.letzterKontakt = { karte: s.karte, kennung: kennung(ziel), art: ziel.art, name: ziel.name, x: ziel.x, y: ziel.y, prompt: s.prompt };
       // Nach einer Ohnmacht kann man vor dem Haus aufwachen. Eine Tür
       // auf dem Rückweg ist noch kein neuer Versuch bei der Person drinnen.
