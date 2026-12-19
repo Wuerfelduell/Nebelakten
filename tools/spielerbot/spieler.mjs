@@ -48,6 +48,10 @@ let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
 const stillstand = neuerStillstand();
 const journal = neuesReisejournal();
 const wegweiser = new Set();
+// Rückkehr zu einem älteren Wegweiser-Ziel: Der Weg quer durch die Stadt ist kein Stillstand, das Ankommen
+// („· hier“) zählt als Fortschritt, je Aufgabe aber höchstens zweimal, damit Hin-und-her-Schleifen auffallen.
+const angekommen = new Map();
+let angekommenBei = null;
 const letzte = [];
 const sperren = new Set();
 const kampf = erstelleKampfspieler({ profil: b.profil, seed: b.seed, aktion,
@@ -154,6 +158,12 @@ async function spieleGeschichte(url) {
     if (starlingBeleg && bis === 'kapitel3_done' && s.art !== 'kampf') {
       b.ergebnis = 'Starling am Ende von Kapitel 3 besiegt'; b.beleg = starlingBeleg; break;
     }
+    if (s.ziel && /·\s*hier$/u.test(s.ziel) && s.ziel !== angekommenBei) {
+      angekommenBei = s.ziel;
+      const n = angekommen.get(aufgabe(s.ziel)) ?? 0;
+      angekommen.set(aufgabe(s.ziel), n + 1);
+      if (n > 0 && n < 3) fortschritt();
+    } else if (!s.ziel || !/·\s*hier$/u.test(s.ziel)) angekommenBei = null;
     if (aktuell) {
       welt = aktuell;
       if (aktuell.karte && !b.orte.includes(aktuell.karte)) {
