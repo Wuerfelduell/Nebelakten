@@ -1488,8 +1488,14 @@ const ANIM_FALLBACK = { hurt: 'hit', defeated: 'death' };
 /** Animationsdefinition aus manifest-14b.json oder manifest-kampf.json. */
 function battleAnimDef(scene, sheet, name) {
   const def = battleSheetDef(scene, sheet);
-  for (const n of [name, ANIM_ALIASES[sheet]?.[name], ANIM_FALLBACK[name]].filter(Boolean)) if (def?.animations?.[n]) return def.animations[n];
-  return null;
+  const n = kampfReihe(def, sheet, name);
+  return n ? def.animations[n] : null;
+}
+/** Aliasse eines Kampfblatts; Skript-Varianten (z. B. Wächter __w_/__wt_) erben die Aliasse ihres Basisblatts. */
+const animAliase = (sheet) => ANIM_ALIASES[sheet] ?? (GEGNER_VARIANTEN[sheet] ? animAliase(GEGNER_VARIANTEN[sheet]) : null);
+/** Welche Reihe des Blatts spielt der Kampf für `name` (attack, special, hurt …)? null = keine. */
+export function kampfReihe(def, sheet, name) {
+  return [name, animAliase(sheet)?.[name], ANIM_FALLBACK[name]].find((n) => n && def?.animations?.[n]) ?? null;
 }
 /** Manifeste mit Kampf-Sheets; spätere Pakete nennen ihre Einträge nicht nach dem Sheet, darum auch über die Datei. */
 export const BATTLE_MANIFESTS = ['manifest14b', 'manifestKampf', 'manifestKampf2', 'manifestReise', 'manifestWildnis', 'manifestGegner3', 'manifestFall5', 'manifestFall6', 'manifestFall78', 'manifestSequenzen2', 'manifestWexmoor2', 'manifestWexmoor3', 'manifestWexmoor4', 'manifestWexmoor5', 'manifestPlatzhalter', 'manifestSpieler2', 'manifestNebenquests', 'manifestWexmoor7', 'manifestWexmoor6', 'manifestSequenzen3', 'manifestDunscar3', 'manifestGebietsbosse', 'manifestPfadbeyonder', 'manifestEngel', 'manifestSeq31a', 'manifestHeilige', 'manifestDunscar5', 'manifestStarling2', 'manifestSekten', 'manifestVorrat1', 'manifestVorrat2', 'manifestHalbgott', 'manifestFasserin2', 'manifestFigurenNachzuegler', 'manifestSeq4rit1', 'manifestSchatten', 'manifestRituale56', 'manifestBenannte', 'manifestNebelseite', 'manifestAnschlag', 'manifestVarrowmouth4', 'manifestVarrowmouth3'];
@@ -3367,8 +3373,9 @@ BATTLE_SHEETS.hg_grenzwaechter = ['battle/hg_grenzwaechter.png', 128, 128];
 ANIM_SHEETS.hg_schwellenwaechter_karte = ['characters/hg_schwellenwaechter_karte.png', 32, 48];
 ANIM_SHEETS.hg_grenzwaechter_karte = ['characters/hg_grenzwaechter_karte.png', 32, 48];
 ANIM_SHEETS.hg_siegel = ['battle/hg_siegel.png', 32, 32];
-ANIM_ALIASES.hg_schwellenwaechter = { phase2: 'idle_p2', cast: 'special' };
-ANIM_ALIASES.hg_grenzwaechter = { phase2: 'idle_p2', cast: 'special' };
+// Normaler Schlag attack1, schwerer attack2 (vorher fehlte attack: die Figur blieb beim normalen Angriff in Ruhe, Boss-Video 16.12.)
+ANIM_ALIASES.hg_schwellenwaechter = { attack: 'attack1', heavy: 'attack2', phase2: 'idle_p2', cast: 'special' };
+ANIM_ALIASES.hg_grenzwaechter = { attack: 'attack1', heavy: 'attack2', phase2: 'idle_p2', cast: 'special' };
 /** Grok GA Teil 3 (manifest-engel.json): drei Engel der Himmelsstadt und Wetherby als gefallener Engel, Raster wie der Grenzwächter. */
 for (const id of ['hs_engel_1', 'hs_engel_2', 'hs_engel_3', 'k4s_wetherby']) {
   BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 128, 128];
@@ -4036,7 +4043,7 @@ export function gegnerFxReihe(sheet, name) {
   const anims = fx && CODEX_ANIM[fx.key]?.animations;
   if (!anims) return null;
   // Ältere Körperblätter heißen attack/cast, die Effekt-Ebene attack1/attack2 (z. B. Starling s3, Astra OU)
-  return [name, ANIM_ALIASES[sheet]?.[name], { attack: 'attack1', cast: 'attack2' }[name]].find((n) => n && anims[n]) ?? null;
+  return [name, animAliase(sheet)?.[name], { attack: 'attack1', cast: 'attack2' }[name]].find((n) => n && anims[n]) ?? null;
 }
 /** Begegnung → Kampfblatt aus dem Codex-Eingang; schlägt enc.sheet (sonst blieben Umfärbungen/Leihblätter aus content sichtbar). */
 export const CODEX_BEGEGNUNGEN = {};
