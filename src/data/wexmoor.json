@@ -1892,7 +1892,7 @@
             ]
           },
           "title": "Kapitel 2: Die Moorstadt",
-          "text": "Der Zug hält mit einem langen Seufzer. Kein Bahnsteig aus Stein, nur Bretter auf Pfählen, und darunter das Glucksen von Wasser.\n\nWexmoor riecht nach Torfrauch und Salz. Über den Dächern, weit draußen im Moor, kreist das Licht eines Leuchtturms, obwohl hier kein Meer zu sehen ist.\n\nAn der Wand des Lagerhauses klebt ein frischer Zettel. Darauf ist ein Gesicht, das du jeden Morgen im Spiegel siehst.",
+          "text": "Der Zug hält mit einem langen Seufzer. Kein Bahnsteig aus Stein, nur Bretter auf Pfählen, und darunter das Glucksen von Wasser.\n\nWexmoor riecht nach Torfrauch und Salz. Über den Dächern, weit draußen im Moor, kreist das Licht eines Leuchtturms, obwohl hier kein Meer zu sehen ist. Unter den Brettern zieht sich das Wasser gerade ein Stück zurück: Auch das Moor hat hier eine kleine Ebbe und Flut.\n\nAn der Wand des Lagerhauses klebt ein frischer Zettel. Darauf ist ein Gesicht, das du jeden Morgen im Spiegel siehst.",
           "footer": "Neuer Auftrag: Akt I – Ankunft im Moor",
           "done_flag": "k2_arrived",
           "effects": {
@@ -17117,7 +17117,7 @@
       "tier": 3,
       "travel": {
         "name": "Das Salzwatt",
-        "desc": "Gefahr Stufe 3. Bei Ebbe läuft man vom Bojenhafen hinaus aufs Watt. Bei Flut läuft das Watt hinter dir her.",
+        "desc": "Gefahr Stufe 3. Bei Ebbe, wenn das Moor kurz zurückweicht, läuft man vom Bojenhafen hinaus aufs Watt. Bei Flut läuft das Watt hinter dir her.",
         "requires_flags": [
           "k2_known_hafen"
         ],
