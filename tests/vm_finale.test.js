@@ -290,3 +290,34 @@ test('Koop: Wer im Registerkeller als Leser gewählt wurde, liest am Pult, und I
   }
   assert.doesNotMatch(text(n.k6_vorlesen_1, 'k6_schliessender_p1'), /Spieler/, 'allein kein Koop-Satz');
 });
+
+test('Seb 19.12. (OE NS102): schlechter Ausgang ohne Räumung und Rettung: Nell, Mutter und Nim sterben und sind weg', () => {
+  const npcs = (s, map) => content.maps[map].npcs.filter((n) => s.meets(n.visible_if ?? {})).map((n) => n.id);
+  const leute = ['vmn_mutter', 'vmn_nell_quarrie', 'vme_schlicklaeuferin', 'nba_botschaften_geber'];
+  const ende = (...flags) => { const s = stand('k6_arrived', 'k6_akt1_done', 'k6_stadt_schlecht', 'gezeit_ebbe', ...flags); s.setEnding(ENDE_SIEG); return s; };
+  const tot = ende();
+  assert.ok(tot.flags.has('k6_schlick_tot'));
+  assert.deepEqual(npcs(tot, 'vm_schlickgassen').filter((id) => leute.includes(id)), []);
+  assert.deepEqual(npcs(tot, 'vm_oberstrasse').filter((id) => leute.includes(id)), []);
+  assert.match(tot.epilogue(ENDE_SIEG).find((e) => e.id.includes('_stadt_')).text, /Nell, ihre Mutter und Nim Corrow/);
+  const flut = (s) => content.maps.vm_stegviertel.interactables.filter((i) => i.id.startsWith('vm_stegviertel_tuer_schlickgassen_flut') && s.meets(i.visible_if ?? {}));
+  tot.flags.delete('gezeit_ebbe');
+  assert.deepEqual(flut(tot).map((i) => i.id), ['vm_stegviertel_tuer_schlickgassen_flut_tot']);
+  // Würdig: Nell auch nicht an der Leuchtbank; Nells Epiloge fallen weg
+  const w = stand('k6_arrived', 'k6_akt1_done', 'k6_stadt_schlecht', 'k6_lesen_ja'); w.setEnding(ENDE_WUERDIG);
+  assert.deepEqual(npcs(w, 'vm_leuchtbank').filter((id) => id === 'vmn_nell_quarrie'), []);
+  assert.ok(!w.epilogue(ENDE_WUERDIG).some((e) => e.id.includes('_nell_')));
+  // Gerettet oder geräumt: sie leben
+  for (const f of ['k6_v_retten', 'k6_v_raeumen']) {
+    const s = ende(f);
+    assert.ok(!s.flags.has('k6_schlick_tot'), f);
+    assert.ok([...npcs(s, 'vm_schlickgassen'), ...npcs(s, 'vm_oberstrasse')].includes('vmn_mutter'), f);
+  }
+  // mittlerer Ausgang: niemand stirbt aus den Schlickgassen
+  const m = stand('k6_stadt_mittel', 'k6_v_retten'); m.setEnding(ENDE_SIEG);
+  assert.ok(!m.flags.has('k6_schlick_tot'));
+  // Altstand nach dem schlechten Ende ohne Marke: beim Laden nachgetragen
+  const alt = ende(); alt.flags.delete('k6_schlick_tot');
+  const neu = new GameState(content); neu.load(JSON.parse(JSON.stringify(alt.serialize())));
+  assert.ok(neu.flags.has('k6_schlick_tot'));
+});

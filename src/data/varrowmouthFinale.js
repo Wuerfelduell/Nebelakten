@@ -119,6 +119,10 @@ export const STADT = STADT_V.map(([id]) => vflag(id));
 /** Zwei davon geben im Duell die Schwachstelle (das Gefäß zählt nicht, es hilft erst danach). */
 export const KAMPF = KAMPF_V.filter(([id]) => id !== 'behaelter').map(([id]) => vflag(id));
 export const STADT_STUFE = { gut: 'k6_stadt_gut', mittel: 'k6_stadt_mittel', schlecht: 'k6_stadt_schlecht' };
+/** Seb 19.12. (Codex OE NS102): Schlechter Ausgang ohne Räumung und ohne Rettung: Das Meer nimmt die Schlickgassen mit ihren Leuten.
+ * Nell, ihre Mutter und Nim Corrow sterben und sind danach weg. Gesetzt in GameState.setEnding (und beim Laden für Altstände). */
+export const SCHLICK_TOT = 'k6_schlick_tot';
+export const SCHLICK_TOT_BEDINGUNG = { requires_flags: ['k6_stadt_schlecht'], hide_if_flags: ['k6_v_raeumen', 'k6_v_retten'] };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Akt V: das Vorlesen
@@ -454,7 +458,7 @@ function epiloge() {
   const stadt = {
     gut: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, liegen alle Boote voll und trocken draußen auf der Reede. Niemand ist ertrunken. Die Schlickgassen sind fort, aber ihre Leute nicht.', 'When the sea moves again, every boat lies full and dry out in the roads. Nobody has drowned. The Silt Lanes are gone, but not their people.')],
     mittel: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, nimmt es drei Gassen mit. Die meisten waren leer. In der Oberstraße liest der Pegelrat am Abend die Namen derer, die es nicht waren.', 'When the sea moves again, it takes three lanes with it. Most were empty. In the evening the Tide Council on the High Street reads out the names of those who were not.')],
-    schlecht: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, nimmt es die Schlickgassen mit, und niemand hatte sie geräumt. Varrowmouth wird lange brauchen, um dir das zu verzeihen.', 'When the sea moves again, it takes the Silt Lanes with it, and nobody had evacuated them. Varrowmouth will need a long time to forgive you for that.')],
+    schlecht: [L('Die Stadt danach', 'The town afterwards'), L('Als das Meer sich wieder bewegt, nimmt es die Schlickgassen mit, und niemand hatte sie geräumt. Unter denen, die es mitnahm, waren Nell, ihre Mutter und Nim Corrow, die schneller als jedes Boot über den Schlick lief. Varrowmouth wird lange brauchen, um dir das zu verzeihen.', 'When the sea moves again, it takes the Silt Lanes with it, and nobody had evacuated them. Among those it took were Nell, her mother, and Nim Corrow, who ran across the mud faster than any boat. Varrowmouth will need a long time to forgive you for that.')],
   };
   // Unterste Stufe nach der einzelnen Handlung: was du geräumt oder gerettet hast, bleibt geräumt und gerettet
   const geraeumt = L('Als das Meer sich wieder bewegt, findet es die Schlickgassen leer und nimmt sich die Gassen daneben. Dort hatte niemand geläutet. Varrowmouth wird lange brauchen, um dir zu verzeihen, dass es bei einer Glocke blieb.',
@@ -474,8 +478,8 @@ function epiloge() {
     out.push(ep(`${kurz}_stadt_gut_ungeraeumt`, e, [e, STADT_STUFE.gut], stadt.gut[0], GUT_UNGERAEUMT, [eigen[0]]));
     out.push(ep(`${kurz}_stadt_geraeumt`, e, [e, STADT_STUFE.schlecht, eigen[0]], stadt.schlecht[0], geraeumt));
     out.push(ep(`${kurz}_stadt_gerettet`, e, [e, STADT_STUFE.schlecht, eigen[1]], stadt.schlecht[0], gerettet, [eigen[0]]));
-    out.push(ep(`${kurz}_nell_nein`, e, [e, LESEN.nein], ...nellNein));
-    out.push(ep(`${kurz}_nell_ja`, e, [e, LESEN.ja], ...nellJa));
+    out.push(ep(`${kurz}_nell_nein`, e, [e, LESEN.nein], ...nellNein, [SCHLICK_TOT]));
+    out.push(ep(`${kurz}_nell_ja`, e, [e, LESEN.ja], ...nellJa, [SCHLICK_TOT]));
     // Seb 03.12.2026: die Antworten aus Treffen 1 und 2 klingen im Epilog nach (die dritte zitiert schon das Duell)
     for (const [n, x, t, text] of TREFFEN_NACHKLANG) out.push(ep(`${kurz}_treffen${n}_${x}`, e, [e, ANTWORT(n, x)], t, text));
   }
@@ -574,6 +578,8 @@ function nellWuerdigDialog() {
 const T_VORLESEN = L('Die Schlusszeile vorlesen', 'Read the closing line aloud');
 const FLUT_GERAEUMT = L('Die Leiter endet im Wasser. Unten treiben Kisten durch die leeren Gassen, auf den Dächern sitzen nur Möwen. Bei Ebbe geht es wieder hinab.',
   'The ladder ends in the water. Below, crates drift through the empty lanes; only gulls sit on the roofs. At low tide the way leads down again.');
+const FLUT_TOT = L('Die Leiter endet im Wasser. Unten treiben Kisten durch die Gassen. Auf den Dächern sitzt niemand mehr. Bei Ebbe geht es wieder hinab.',
+  'The ladder ends in the water. Below, crates drift through the lanes. Nobody sits on the roofs any more. At low tide the way leads down again.');
 const T_TAGE = L('Die drei Tage', 'The three days');
 const T_TAGE_P = L('Die drei Tage planen', 'Plan the three days');
 const T_DUELL = L('Das alte Leuchtfeuer', 'The old lighthouse');
@@ -675,6 +681,20 @@ export function applyVmFinale(content) {
       text: FLUT_GERAEUMT });
   }
 
+  // Seb 19.12. (Codex OE NS102): Nach dem schlechten Ausgang ohne Räumung und Rettung sind Nell, ihre Mutter und Nim tot und weg,
+  // auch Nell an der Leuchtbank („Würdig“), die Szene am Küchenfenster, und auf den Dächern sitzt niemand mehr
+  const ausblenden = (o) => { o.visible_if = { ...o.visible_if, hide_if_flags: [...new Set([...(o.visible_if?.hide_if_flags ?? []), SCHLICK_TOT])] }; };
+  for (const m of Object.values(content.maps)) {
+    for (const n of m.npcs ?? []) if (['vmn_mutter', 'vmn_nell_quarrie', 'vme_schlicklaeuferin', 'nba_botschaften_geber'].includes(n.id) || n.einwohner === 'vme_schlicklaeuferin') ausblenden(n);
+    for (const i of [...(m.interactables ?? [])]) {
+      if (i.dialogue === 'k6_szene_portion') ausblenden(i);
+      if (i.id?.endsWith('_flut') && i.text?.includes('auf den Dächern')) {
+        ausblenden(i);
+        m.interactables.push({ ...i, id: `${i.id}_tot`, visible_if: { requires_flags: [SCHLICK_TOT], hide_if_flags: ['gezeit_ebbe'] }, text: FLUT_TOT });
+      }
+    }
+  }
+
   content.dialogues.k6_tage = tageDialog();
   const koje = steg.interactables.find((i) => i.id === 'vm_koje');
   steg.interactables.push({ id: 'k6_tage_station', kind: 'dialogue', dialogue: 'k6_tage', title: T_TAGE, prompt: T_TAGE_P, marker: true,
@@ -694,7 +714,7 @@ export function applyVmFinale(content) {
   bank.npcs = bank.npcs ?? [];
   bank.npcs.push({ id: 'vmn_nell_quarrie', dialogue: NELL_WUERDIG, facing: 'down',
     tile: freieKachel(bank, { near: duellPlatz ?? bank.spawns.default, seed: 'k6_nell_wuerdig' }) ?? bank.spawns.default,
-    visible_if: { requires_flags: [ENDE_WUERDIG] } });
+    visible_if: { requires_flags: [ENDE_WUERDIG], hide_if_flags: [SCHLICK_TOT] } });
 
   // Szenenbilder (Codex FM2, 02.12.): Enthüllung, drei Tage, Treffen, Duell
   const szenen = { k6_ende: { k6_vorlesen_2: 'vm_szene_ismay_erwacht', k6_vorlesen_3: 'k7_szene_starlings_rest', k6_vorlesen_4: 'k7_szene_drei_tage' },

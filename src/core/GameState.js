@@ -1066,11 +1066,18 @@ export class GameState {
     this.endings[end.case] = id;
     // Codex OB S9: Wer beim Spielende dabei war, bleibt im Abspann so (ein später dazugeholter Spieler 2 schreibt ihn nicht um)
     if (end.case === 'kapitel6') this.flags.add(this.hasP2?.() ? 'abspann_zu_zweit' : 'abspann_allein');
+    if (end.case === 'kapitel6') this.schlickTotPruefen();
     this.emit('ending', id);
     const before = this.honor;
     this.applyEffects({ ...end, ending: undefined, honor_reason: end.title });
     this.lastEndingHonor = this.honor - before; // fürs Endbild: tatsächlich gewonnenes Ansehen
     if (end.honor > 0) this.addMoney(end.honor * 2, { loot: true, reason: end.title });
+  }
+
+  /** Seb 19.12. (Codex OE NS102): schlechter Ausgang in Varrowmouth ohne Räumung und Rettung → die Leute der Schlickgassen sind tot. */
+  schlickTotPruefen() {
+    // wie SCHLICK_TOT_BEDINGUNG in data/varrowmouthFinale.js (hier ohne Import, GameState lädt keine Inhaltsmodule)
+    if (this.endings?.kapitel6 && this.flags.has('k6_stadt_schlecht') && !this.flags.has('k6_v_raeumen') && !this.flags.has('k6_v_retten')) this.flags.add('k6_schlick_tot');
   }
 
   /** AP/AR: Epilogszenen zum Ende, deren Bedingungen erfüllt sind, in Dateireihenfolge. */
@@ -1312,6 +1319,7 @@ export class GameState {
       && (this.map === 'bh_buegelraum' || this.map === 'bh_buegelraum__warm')) { this.map = 'vm_zollhafen'; this.spawn = 'default'; this.position = null; }
     // Codex OE S9: Altstand mit K7-Ende, aber ohne Abspann-Besetzung: beim ersten Laden festhalten, wer gerade dabei ist
     if (this.endings?.kapitel6 && !this.flags.has('abspann_zu_zweit') && !this.flags.has('abspann_allein')) this.flags.add(this.hasP2?.() ? 'abspann_zu_zweit' : 'abspann_allein');
+    this.schlickTotPruefen(); // Seb 19.12.: Altstände nach dem schlechten Ausgang
     // Codex OE S4: Altstände mit Nells Antwort, die nicht zur Lesung passt (Antwort nach der Enthüllung gewechselt): die Lesung gilt
     const nellNach = { k6_lesen_ja: 'k6_nell_stimmt_zu', k6_lesen_nein: 'k6_nell_lehnt_ab', k6_lesen_ohne: null };
     for (const [gelesen, nell] of Object.entries(nellNach)) {
