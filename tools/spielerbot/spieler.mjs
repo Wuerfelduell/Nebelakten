@@ -165,6 +165,14 @@ async function spieleGeschichte(url) {
       if (n > 0 && n < 3) fortschritt();
     } else if (!s.ziel || !/·\s*hier$/u.test(s.ziel)) angekommenBei = null;
     if (aktuell) {
+      // Kartenwechsel auf dem Weg zum Ziel (Revier → Stadtkarte → Nordtor …) ist Bewegung, kein Stillstand:
+      // je Wegweiser-Aufgabe höchstens dreimal, damit ein Pendeln zwischen zwei Karten trotzdem auffällt.
+      if (aktuell.karte && welt?.karte && aktuell.karte !== welt.karte && s.ziel) {
+        const k = 'karte:' + aufgabe(s.ziel);
+        const n = angekommen.get(k) ?? 0;
+        angekommen.set(k, n + 1);
+        if (n < 3) fortschritt();
+      }
       welt = aktuell;
       if (aktuell.karte && !b.orte.includes(aktuell.karte)) {
         b.orte.push(aktuell.karte);
