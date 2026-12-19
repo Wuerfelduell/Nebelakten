@@ -413,17 +413,24 @@ export function leadTarget(state, lead) {
  */
 function doorGate(state, mapId) {
   const c = state.content;
-  const doors = Object.values(c.maps).flatMap((m) => (m.interactables ?? []).filter((x) => x.kind === 'door' && x.to === mapId));
+  const doorsTo = (ziel) => Object.entries(c.maps).flatMap(([von, m]) => (m.interactables ?? []).filter((x) => x.kind === 'door' && x.to === ziel).map((d) => ({ ...d, von })));
+  // Türen aus Räumen, die man nur durch das Ziel selbst erreicht (Traumkeller unter dem Waisenhaus), öffnen keinen Zugang
+  const nurDurchZiel = (von) => { if (districtOf(c, von) === von) return false; const rein = doorsTo(von); return rein.length > 0 && rein.every((d) => d.von === mapId); };
+  const doors = doorsTo(mapId).filter((d) => !nurDurchZiel(d.von));
   if (!doors.length || doors.some((d) => state.meets(d.visible_if))) return null;
   const v = doors[0].visible_if ?? {};
   const known = (f) => !['unknown', 'refuted'].includes(state.factStatus(f));
   const facts = (v.requires_facts ?? []).filter((f) => !known(f));
   const clues = [...(v.requires_clues ?? []).filter((x) => !state.hasClue(x)),
     ...(v.requires_any_clues && !v.requires_any_clues.some((x) => state.hasClue(x)) ? v.requires_any_clues : [])];
-  if (!facts.length && !clues.length) return null;
+  // Auch Türen, die erst ein Merker öffnet (Waisenhaus St. Brigid erst mit Nan Kettles Fall, briefed_08; frischer Spielerbot
+  // 19.12.: Fall 7 schickte „Genauer umsehen · Waisenhaus St. Brigid“ zu einer Tür, die es noch nicht gab)
+  const flags = (v.requires_flags ?? []).filter((f) => !state.flags.has(f));
+  if (!facts.length && !clues.length && !flags.length) return null;
   const idx = guideIndex(c);
   const factClues = facts.flatMap((f) => Object.entries(c.clues).filter(([, cl]) => cl.fact === f).map(([id]) => id));
-  const srcs = [...factClues, ...clues].flatMap((id) => idx.clue[id] ?? []);
+  const flagSrcs = flags.flatMap((f) => idx.flag[f] ?? []).filter((x) => x.map !== mapId);
+  const srcs = [...[...factClues, ...clues].flatMap((id) => idx.clue[id] ?? []), ...flagSrcs];
   const text = facts.map((f) => c.facts?.[f]?.text ?? f).concat(clues.map((x) => c.clues[x]?.name ?? x)).join(' ');
   return { text, srcs };
 }
@@ -520,6 +527,15 @@ export function questTarget(state, questId) {
       const clueSrcs = blockers.flatMap((b) => b.clues).flatMap((id) => idx.clue[id] ?? []).filter((x) => !(x.map === best.map && x.id === best.id));
       const sub = [...clueSrcs].sort((a, b) => rank(a) - rank(b))[0];
       // Nur das Gebiet verraten, nicht den Fleck: ohne `id` gibt es in der Welt keine Markierung, nur den Weg zum Ort
+      // Liegt die Quelle hinter einer Tür, die es noch nicht gibt, zeigt der Wegweiser erst auf das, was sie öffnet
+      const subGate = sub && sub.map !== state.map ? doorGate(state, sub.map) : null;
+      const subVia = subGate && [...subGate.srcs].filter((x) => state.meets(x.def?.visible_if) && (!x.def?.lock || state.meetsLock(x.def.lock))
+        && (!x.dialogue || !x.node || dialogueGate(state, x.dialogue, x.node).length === 0)).sort((a, b) => rank(a) - rank(b))[0];
+      if (subVia) {
+        const t = finish(subVia);
+        return { ...t, because, via: best.name,
+          exact: { name: t.name, npc: !!c.npcs[subVia.id], hidden: !!subVia.def?.hidden } };
+      }
       if (sub) {
         const t = finish(sub);
         // Marlowe nennt den genauen Fleck (exact), der Wegweiser nur das Gebiet

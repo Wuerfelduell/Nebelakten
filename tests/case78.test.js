@@ -306,7 +306,7 @@ test('Fall 8: Solange die Fäden nur eine Quelle haben, zeigt der Wegweiser nich
 test('Licht für einen Schuldner: Wegweiser folgt Edmund ins Revier und schickt fürs Verknüpfen ins Notizbuch', () => {
   for (const haft of [false, true]) {
     const s = new GameState(content);
-    ['case_07_closed', 'case_08_closed', 'wren_arrested', 'case_78_showdown'].forEach((f) => s.flags.add(f));
+    ['briefed_07', 'case_07_closed', 'case_08_closed', 'wren_arrested', 'case_78_showdown'].forEach((f) => s.flags.add(f));
     if (haft) s.flags.add('edmund_arrested');
     Object.assign(s.quests, { case_07: 'done', case_08: 'done', kg_kodizill: 'active' });
     s.flags.add('kg_kodizill_original_gelesen'); s.addClue('kg_kodizill_fonds');
