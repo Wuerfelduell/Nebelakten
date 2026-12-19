@@ -135,6 +135,9 @@
       "visible_if": {
         "requires_flags": [
           "case_03_raid"
+        ],
+        "hide_if_flags": [
+          "case_03_closed"
         ]
       }
     },

@@ -227,6 +227,9 @@
       "visible_if": {
         "requires_flags": [
           "zealots_defeated"
+        ],
+        "hide_if_flags": [
+          "case_03_closed"
         ]
       }
     },
