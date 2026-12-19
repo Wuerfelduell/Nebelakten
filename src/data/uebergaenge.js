@@ -22,7 +22,7 @@ const K1K2 = {
   nodes: {
     abschied_marlowe: {
       scene: 'marlowe',
-      text: 'Der Bahnhof von Kettlegate riecht nach nassem Ruß. Auf dem Bahnsteig steht Marlowe, den Kragen hochgeschlagen, als wäre sie zufällig hier.\n\n„Price lässt die Halle in einer Stunde absperren“, sagt sie, ohne dich anzusehen. „Bis dahin bin ich nur eine Frau, die auf einen Zug wartet.“ Sie steckt dir ein Päckchen Zwieback in die Tasche. „Iss was. Und wenn du schreibst, dann ohne Absender. Ich finde dich, wenn es so weit ist.“\n\nEin Junge vom Kohlenhof drückt sich an euch vorbei und lässt einen Zettel fallen: „Von Jem. In Wexmoor frag nach Zunder. Sie schuldet mir was.“',
+      text: 'Der Bahnhof von Kettlegate riecht nach nassem Ruß. Auf dem Bahnsteig steht Marlowe, den Kragen hochgeschlagen, als wäre sie zufällig hier.\n\n„Price lässt die Halle in einer Stunde absperren“, sagt sie, ohne dich anzusehen. „Bis dahin bin ich nur eine Frau, die auf einen Zug wartet.“ Sie steckt dir ein Päckchen Zwieback in die Tasche, dazu einen dicken Umschlag: Abschriften von Starlings vier Briefen, in ihrer Handschrift. „Iss was. Und wenn du schreibst, dann ohne Absender. Ich finde dich, wenn es so weit ist.“\n\nEin Junge vom Kohlenhof drückt sich an euch vorbei und lässt einen Zettel fallen: „Von Jem. In Wexmoor frag nach Zunder. Sie schuldet mir was.“',
       choices: [
         { text: 'Einsteigen. (Danach gibt es kein Zurück nach Kettlegate.)', next: 'fahrt' },
         { text: 'Noch nicht. Ich habe hier noch etwas zu erledigen.' },
