@@ -196,7 +196,7 @@ export class MusicDirector {
     const main = synth.current && !synth.current.retired && synth.current.data?.score?.id === this.current ? synth.current : null;
     const regler = this.regler;
     // Schichten nur über Stadt- und Kampfmusik; Geistsicht, Horchen, Treffen, Feste, Rituale und Ereignisstücke (Träume, Sieg) bleiben rein
-    const frei = main && regler > 0 && (art === 'kampf' || (art === 'erkundung' && !ctx.vision && (!ctx.mode || ctx.mode === 'streife')));
+    const frei = main && !main.data.score.datei && regler > 0 && (art === 'kampf' || (art === 'erkundung' && !ctx.vision && (!ctx.mode || ctx.mode === 'streife')));
     if (!frei) {
       synth.schicht('stadt', null); synth.schicht('puls', null);
       this.faerben(1, 20000);

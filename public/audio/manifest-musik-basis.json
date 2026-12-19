@@ -31,7 +31,8 @@
       "mood": "titel",
       "volume": 0.15,
       "dauer": 166.8,
-      "pause": 2
+      "pause": 2,
+      "fortsetzen": false
     }
   },
   "zuordnung": {
