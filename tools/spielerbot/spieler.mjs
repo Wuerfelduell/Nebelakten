@@ -48,6 +48,19 @@ let dunscarBetreten = false, starlingBeleg = '', starlingAusgang = '';
 const stillstand = neuerStillstand();
 const journal = neuesReisejournal();
 const wegweiser = new Set();
+// Rückkehr zu einem älteren Wegweiser-Ziel (Marlowe, Atelier …): Der Weg quer durch die Stadt ist kein Stillstand.
+// Ankommen („· hier“) und Kartenwechsel zählen als Fortschritt, je Wegweiser-Phase begrenzt (Pendeln fällt weiter
+// auf) und je Aufgabe über den ganzen Lauf höchstens 60-mal (Marlowe kommt nach jedem Fall wieder).
+const bewegung = { phase: '', hier: 0, karten: 0, angekommenBei: null, gesamt: new Map() };
+function bewegungZaehlt(art, ziel) {
+  const a = aufgabe(ziel);
+  if (bewegung.phase !== a) Object.assign(bewegung, { phase: a, hier: 0, karten: 0 });
+  const g = bewegung.gesamt.get(a) ?? 0;
+  if (g >= 60 || (art === 'hier' ? bewegung.hier >= 1 : bewegung.karten >= 3)) return false;
+  bewegung[art === 'hier' ? 'hier' : 'karten']++;
+  bewegung.gesamt.set(a, g + 1);
+  return true;
+}
 const letzte = [];
 const sperren = new Set();
 const kampf = erstelleKampfspieler({ profil: b.profil, seed: b.seed, aktion,
@@ -113,9 +126,11 @@ async function spieleGeschichte(url) {
   while (b.schritte < schrittgrenze) {
     const { s, aktuell } = await liesSpielbild(page, nav, stillstand);
     b.schritte++;
+    const warBekannt = !!s.ziel && wegweiser.has(aufgabe(s.ziel));
     if (/\bDunscar\b/i.test([s.ort, s.kapitelText].filter(Boolean).join(' '))) dunscarBetreten = true;
     if ((s.ziel || (s.art === 'welt' && s.ort)) && s.ziel !== b.wegweiser) {
       b.wegweiser = s.ziel;
+      if (aufgabe(s.ziel ?? '') !== bewegung.phase) bewegung.phase = ''; // neue Wegweiser-Phase
       aktion(s.ziel ? 'Wegweiser „' + s.ziel + '“' : 'Kein Wegweiser im HUD');
       if (s.ziel && !wegweiser.has(aufgabe(s.ziel))) {
         wegweiser.add(aufgabe(s.ziel));
@@ -154,7 +169,14 @@ async function spieleGeschichte(url) {
     if (starlingBeleg && bis === 'kapitel3_done' && s.art !== 'kampf') {
       b.ergebnis = 'Starling am Ende von Kapitel 3 besiegt'; b.beleg = starlingBeleg; break;
     }
+    if (s.ziel && /·\s*hier$/u.test(s.ziel) && s.ziel !== bewegung.angekommenBei) {
+      bewegung.angekommenBei = s.ziel;
+      // Das erste Ankommen bei einer neuen Aufgabe zählt schon über den neuen Wegweiser
+      if (warBekannt && bewegungZaehlt('hier', s.ziel)) fortschritt();
+    } else if (!s.ziel || !/·\s*hier$/u.test(s.ziel)) bewegung.angekommenBei = null;
     if (aktuell) {
+      // Kartenwechsel auf dem Weg zum Ziel (Revier → Stadtkarte → Nordtor …) ist Bewegung, kein Stillstand
+      if (aktuell.karte && welt?.karte && aktuell.karte !== welt.karte && s.ziel && bewegungZaehlt('karte', s.ziel)) fortschritt();
       welt = aktuell;
       if (aktuell.karte && !b.orte.includes(aktuell.karte)) {
         b.orte.push(aktuell.karte);
@@ -165,7 +187,8 @@ async function spieleGeschichte(url) {
     if (b.fotos.length === 1 && (aktuell?.karte || b.schritte === 25)) {
       await foto(1, 'Unterwegs · ' + (welt?.karte ?? s.art));
     }
-    const grund = stillstand.pruefe(b.schritte, aktuell ? s.uhr : null);
+    const grund = stillstand.pruefe(b.schritte, aktuell ? s.uhr : null, !!s.ueberladen);
+    if (s.ueberladen && !b.ueberladenAb) { b.ueberladenAb = b.schritte; aktion('HUD: Überladen, die Figur läuft langsamer'); }
     if (grund) {
       festgefahren(grund);
       const ort = b.sackgasse;

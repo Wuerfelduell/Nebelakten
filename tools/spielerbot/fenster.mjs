@@ -162,7 +162,7 @@ export async function liesFenster(page) {
       }), seq: Number(suche(zeile, '.muted').match(/Seq\.\s*(\d+)/)?.[1]) || null }];
     });
     return {
-      art, ziel, toasts, notizen, letzterSchluss: schluesse.at(-1), fallBeleg, fall1Beleg, sprecher, name, knoepfe, uhr: hud('.hud .uhr'),
+      art, ziel, toasts, notizen, letzterSchluss: schluesse.at(-1), fallBeleg, fall1Beleg, sprecher, name, knoepfe, uhr: hud('.hud .uhr'), ueberladen: !!hud('.hud .overload:not(.hidden)'),
       prompt: hud('.prompt:not(.prompt2)'),
       ort: hud('.hud .place'), titel: kopf, kapitelText, kapitel1Beleg, kapitel3Beleg, rezepte,
       pfad: suche(panel, '.pathhead'), hilfe: suche(panel, '.nb-body .lead'), text: lesetext, rueckmeldung: suche(panel, '.feedback'),
