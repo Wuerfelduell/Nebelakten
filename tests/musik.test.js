@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { pickTrack, MUSIC_MANIFESTS, DAY_NIGHT_SECONDS } from '../src/core/MusicDirector.js';
 import { loadContent } from './helpers.js';
 
@@ -21,7 +21,7 @@ test('Musik: jede Zuordnung zeigt auf ein geladenes Stück und eine echte Karte'
 });
 
 test('Musik: Titel, Karte mit Tag und Nacht, Stadt, Geistsicht und Kampf', () => {
-  assert.equal(pickTrack(z, { title: true }), 'titel');
+  assert.equal(pickTrack(z, { title: true }), 'foggy_midnight'); // Seb 19.12.: Titelstück als MP3
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0 }), 'kettlegate_tag');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: NIGHT }), 'kettlegate_nacht');
   assert.equal(pickTrack(z, { map: 'revier', city: 'kettlegate' }), 'revier');
@@ -69,7 +69,7 @@ import { MusicDirector } from '../src/core/MusicDirector.js';
 test('Musik: Stinger schlägt alles außer dem Titel, Lagen schlagen die Karte', () => {
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'fall_geloest' }), 'fall_geloest');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'sieg', combat: { id: 'x', enc: {} } }), 'sieg');
-  assert.equal(pickTrack(z, { title: true, stinger: 'sieg' }), 'titel');
+  assert.equal(pickTrack(z, { title: true, stinger: 'sieg' }), 'foggy_midnight');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'gibt_es_nicht' }), 'kettlegate_tag');
   assert.equal(pickTrack(z, { map: 'ds_kalkmarkt', city: 'dunscar', playTime: 0, mode: 'horchen' }), 'ds_horchen');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, mode: 'treffen' }), 'treffen');
@@ -215,4 +215,17 @@ test('DA: Enden, Aufstieg, Szenen und die Register-Spuren je Pfad', () => {
   assert.deepEqual(registerSpuren('sq_uhr'), { licht: 0, faden: 0, stein: 0, takt: 1, pegel: 1 });
   const reg = JSON.parse(readFileSync(new URL('../public/audio/musik/finale_register.json', import.meta.url), 'utf8'));
   for (const k of ['licht', 'faden', 'stein', 'takt', 'pegel']) assert.ok(reg.spuren[k], k);
+});
+
+test('Titelstück „Foggy Midnight“: MP3 im Basis-Manifest, klein genug fürs Handy, läuft über den Musikbus', () => {
+  const m = JSON.parse(readFileSync(new URL('../public/audio/manifest-musik-basis.json', import.meta.url), 'utf8'));
+  const t = m.tracks.foggy_midnight;
+  assert.equal(t.datei, true);
+  assert.equal(m.zuordnung.titel, 'foggy_midnight');
+  assert.equal(m.zuordnung.ereignisse.titel, 'foggy_midnight');
+  const groesse = statSync(new URL(`../public/audio/musik/${t.file}`, import.meta.url)).size;
+  assert.ok(groesse < 3_000_000, `MP3 ${groesse} Bytes`);
+  const synth = readFileSync(new URL('../src/core/MusicSynth.js', import.meta.url), 'utf8');
+  assert.match(synth, /createMediaElementSource/); // Lautstärke über den Bus, nicht element.volume (iOS)
+  assert.match(readFileSync(new URL('../src/core/MusicDirector.js', import.meta.url), 'utf8'), /synth\.entsperren\(\)/); // Autoplay: Freischaltung in der ersten Geste
 });

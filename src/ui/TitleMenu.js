@@ -230,7 +230,7 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
     startTitelFx(ui.titleSceneOn, st, fx);
     ui.titleFxKey = fxKey;
   }
-  ui.titleMusic = city === 'varrowmouth' ? 'titel_k6' : null;
+  ui.titleMusic = null; // Seb 19.12.: im Hauptmenü immer sein Titelstück „Foggy Midnight“ (MP3); die Varrowmouth-Titelfassung bleibt in der Galerie
   ui.layer.classList.add('tm-layer');
   if (ui.titleFirst !== false && !ui.booting) { ui.layer.classList.add('tm-intro'); ui.titleFirst = false; setTimeout(() => ui.layer.classList.remove('tm-intro'), 2600); }
 

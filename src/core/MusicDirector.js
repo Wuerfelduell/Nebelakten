@@ -128,6 +128,7 @@ export class MusicDirector {
     try {
       this.synth = new MusicSynth();
       this.applyVolume();
+      this.synth.entsperren(); // noch in der Geste: Audio-Element für Aufnahmen (Titelstück als MP3) freischalten
       this.ready = Promise.all(MUSIC_MANIFESTS.map((m) => this.synth.ladeManifest(`${this.base}${m}`))).catch((e) => {
         this.failed = true;
         console.warn('Musik nicht verfügbar', e);
