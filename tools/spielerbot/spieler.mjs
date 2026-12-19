@@ -50,13 +50,13 @@ const journal = neuesReisejournal();
 const wegweiser = new Set();
 // Rückkehr zu einem älteren Wegweiser-Ziel (Marlowe, Atelier …): Der Weg quer durch die Stadt ist kein Stillstand.
 // Ankommen („· hier“) und Kartenwechsel zählen als Fortschritt, je Wegweiser-Phase begrenzt (Pendeln fällt weiter
-// auf) und je Aufgabe über den ganzen Lauf höchstens zwölfmal (lange Schleifen fallen weiter auf).
+// auf) und je Aufgabe über den ganzen Lauf höchstens 60-mal (Marlowe kommt nach jedem Fall wieder).
 const bewegung = { phase: '', hier: 0, karten: 0, angekommenBei: null, gesamt: new Map() };
 function bewegungZaehlt(art, ziel) {
   const a = aufgabe(ziel);
   if (bewegung.phase !== a) Object.assign(bewegung, { phase: a, hier: 0, karten: 0 });
   const g = bewegung.gesamt.get(a) ?? 0;
-  if (g >= 12 || (art === 'hier' ? bewegung.hier >= 1 : bewegung.karten >= 3)) return false;
+  if (g >= 60 || (art === 'hier' ? bewegung.hier >= 1 : bewegung.karten >= 3)) return false;
   bewegung[art === 'hier' ? 'hier' : 'karten']++;
   bewegung.gesamt.set(a, g + 1);
   return true;
