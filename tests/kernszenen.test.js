@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { KERNSZENEN, kernszeneFuer, kernszeneNachFlagge, kernszeneBauen, ksAlleTexte, KS_FLAG, thronShots } from '../src/data/kernszenen.js';
+import { KERNSZENEN, kernszeneFuer, kernszeneNachFlagge, kernszeneBauen, ksAlleTexte, ksAlleIds, KS_FLAG, thronShots } from '../src/data/kernszenen.js';
 import { shotDauer } from '../src/ui/Zwischenszene.js';
 
 const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/en/kernszenen.json', import.meta.url)));
@@ -49,7 +49,7 @@ test('Lange Folgen: zweistellige Namen und fester Takt aus der Lieferung', async
 });
 
 test('Jede Kernszene: Bilder vorhanden, Folgen mit Takt, lesbare Dauer', () => {
-  const alle = [...KERNSZENEN.map((k) => kernszeneBauen(k.id).shots), thronShots(true), thronShots(false), thronShots(true, true)];
+  const alle = [...ksAlleIds().map((id) => kernszeneBauen(id).shots), ...KERNSZENEN.flatMap((k) => k.varianten?.() ?? []), thronShots(true), thronShots(false), thronShots(true, true)];
   for (const shots of alle) {
     assert.ok(shots.length >= 1);
     for (const s of shots) {
@@ -67,4 +67,57 @@ test('Jede Kernszene: Bilder vorhanden, Folgen mit Takt, lesbare Dauer', () => {
 test('Alle Kernszenen-Texte stehen im englischen Wörterbuch', () => {
   const fehlt = [...ksAlleTexte()].filter((s) => !(s in en));
   assert.deepEqual(fehlt, []);
+});
+
+// Seb 18./19.12.: Enthüllungen mit zwei Schlussfolgerungen verraten nach der ersten nicht die zweite (beide Reihenfolgen)
+const mitSchluss = (flags, schluesse) => ({ flags: new Set(flags), conclusions: [...schluesse] });
+const texte = (sz) => sz.shots.flatMap((s) => (s.zeilen ?? []).map((z) => z.text)).join(' ');
+
+test('Doppel-Enthüllungen: erst Teil, gemeinsame Szene erst mit beiden Schlüssen', () => {
+  const faelle = {
+    e5: [['voice_bell', 'veiled_vey'], /Schleier|Vey/, /Glocke|Stimmen der sieben/],
+    e7: [['d7_child', 'd7_canal'], /Kanal|Ashgrove|Wasser/, /Kind|Kohlenschacht/],
+    e8: [['d8_tea', 'd8_thread'], /Keller/, /Tee/],
+    e2: [['lured_by_vey', 'vey_motive'], /zurückholen|bezahlen/, /gelockt/],
+    e4: [['felix_thief', 'tower_lair'], /Uhrturm|Gaskanal/, /Felix|Chor/],
+    e6: [['thirteenth', 'shadow_man'], /zusammen/, /Lucan|keinen eigenen Schatten/],
+  };
+  for (const [id, [[a, b], verraetB, verraetA]] of Object.entries(faelle)) {
+    for (const [erst, dann, verraetDann] of [[a, b, verraetB], [b, a, verraetA]]) {
+      // erster Schluss: nur sein Teil, kürzer als die volle Folge, ohne den anderen Schluss
+      const teil = kernszeneFuer(mitSchluss([], [erst]), { schluss: erst });
+      assert.equal(teil?.id, `${id}__${erst}`, `${id}: ${erst} zuerst`);
+      assert.ok(teil.shots[0].folge.bilder.length < 40);
+      assert.equal(teil.shots[0].folge.bilder.length, teil.shots[0].folge.takt.length + 1);
+      assert.doesNotMatch(texte(teil), verraetDann, `${id}: ${erst} verrät ${dann}`);
+      // derselbe Teil läuft nur einmal
+      assert.equal(kernszeneFuer(mitSchluss([KS_FLAG(teil.id)], [erst]), { schluss: erst }), null);
+      // zweiter Schluss: die gemeinsame Szene, auch wenn der Teil schon lief
+      const voll = kernszeneFuer(mitSchluss([KS_FLAG(teil.id)], [erst, dann]), { schluss: dann });
+      assert.equal(voll?.id, id);
+      assert.equal(voll.shots[0].folge.bilder.length, 40);
+    }
+  }
+  // Fall 8 aus Sebs Beispiel: Tee mit Schlafwandeln verbunden, vom Keller noch keine Rede
+  assert.doesNotMatch(texte(kernszeneFuer(mitSchluss([], ['d8_tea']), { schluss: 'd8_tea' })), /Keller/);
+  // Fall 4: die volle Szene verrät nicht die freiwillige dritte Schlussfolgerung (alle zugleich singen lassen)
+  assert.doesNotMatch(texte(kernszeneBauen('e4')), /zugleich/);
+  // Einzel-Enthüllungen bleiben sofort
+  assert.equal(kernszeneFuer(mitSchluss([], ['rook_mole']), { schluss: 'rook_mole' })?.id, 'e3');
+});
+
+test('Flucht aus Kettlegate: Untertitel verraten nicht, was das Ende offenlässt', () => {
+  const flucht = (flags, schluesse = []) => kernszeneFuer(mitSchluss(['kapitel1_done', ...flags], schluesse), { quest: 'k1_abreise' });
+  // falsche Anklage (Vey): kein Starling, keine Marlowe, Bahnsteig mit Marlowe (Bilder 27–40) bleibt weg
+  const vey = flucht(['star_fallen', 'c9_wrong']);
+  assert.doesNotMatch(texte(vey), /Starling|Marlowe/);
+  assert.equal(vey.shots[0].folge.bilder.length, 26);
+  // Kit hilft im Ende „Scherben am Himmel“, nicht Marlowe
+  const kit = flucht(['star_shattered']);
+  assert.match(texte(kit), /Kit/);
+  assert.doesNotMatch(texte(kit), /Marlowe/);
+  // Starling nur, wenn der Spieler es herausgefunden hat oder Marlowe es ihm gibt
+  assert.doesNotMatch(texte(flucht(['star_fallen'])), /Starling/);
+  assert.match(texte(flucht(['star_fallen'], ['d9_falle'])), /Starlings/);
+  assert.match(texte(flucht(['star_gone', 'marlowe_trusts'])), /Starlings.*Marlowe/);
 });
