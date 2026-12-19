@@ -186,6 +186,8 @@ function impulse(ctx) {
   } return buffer;
 }
 
+// 0,05 s Stille als WAV, zum Entsperren des Audio-Elements in der ersten Geste
+const STILLE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 export class MusicSynth {
   constructor({ context, destination, instrumente = {}, maxVoices = 32 } = {}) {
     this.context = context || null; this.ownsContext = !context; this.destination = destination;
@@ -248,7 +250,9 @@ export class MusicSynth {
   async spiele(id, { blende = 1.5, position = 0 } = {}) {
     number(blende, 'blende', 0, 30); const token = ++this.request; this._ensure();
     // Must be invoked by a user gesture. Call resume before the network await.
-    await this.context.resume(); const data = await this.lade(id);
+    await this.context.resume();
+    if (this.tracks.get(id)?.datei) { if (token === this.request && !this.destroyed) { this.paused = null; this._startDatei(id, position, blende); } return; }
+    const data = await this.lade(id);
     if (token !== this.request || this.destroyed) return;
     this.paused = null; this._start(data, position, blende);
   }
@@ -266,6 +270,48 @@ export class MusicSynth {
     if (position > 0) for (const e of data.events) {
       if (e.at < position && e.at + e.duration > position) this._voice(layer, { ...e, duration: e.at + e.duration - position }, now + .03);
     }
+    this._tick(); if (!this.timer) this.timer = setInterval(() => this._tick(), 25);
+  }
+  /**
+   * Aufnahme statt Notendaten (Manifest-Eintrag mit `datei: true`, z. B. Sebs Titelstück als MP3): ein <audio>-Element streamt
+   * die Datei (spielt schon, während sie noch lädt; wichtig am Handy) und läuft über eine eigene Ebene in den Musikbus, damit
+   * Regler, Blenden, Limiter und Pause genauso greifen wie bei den Notenstücken. iOS ignoriert element.volume, darum der Bus.
+   * Schleife: Das Stück klingt aus; nach `pause` Sekunden Stille (Manifest, Vorgabe 2) beginnt es von vorn.
+   */
+  /**
+   * Mit der ersten Eingabe aufrufen (im Ereignis selbst): legt das eine <audio>-Element an und spielt kurz Stille darauf.
+   * Safari/iOS erlauben play() ohne Geste nur auf einem Element, das schon einmal in einer Geste gestartet wurde.
+   */
+  entsperren() {
+    if (this.destroyed || this.dateiEl || typeof Audio === 'undefined') return;
+    try {
+      this._ensure(); this.context.resume?.().catch(() => {});
+      const el = new Audio(); el.preload = 'auto'; el.playsInline = true; el.setAttribute('playsinline', '');
+      el.src = STILLE; el.play()?.catch?.(() => {});
+      this.dateiEl = el; this.dateiSource = this.context.createMediaElementSource(el);
+    } catch (e) { console.warn('Musikdatei: kein Audio-Element', e?.message ?? e); }
+  }
+  _startDatei(id, position, fade) {
+    const entry = this.tracks.get(id), c = this.context, now = c.currentTime;
+    if (!this.dateiEl) this.entsperren();
+    const el = this.dateiEl, source = this.dateiSource; if (!el || !source) return;
+    for (const layer of [...this.layers]) { if (layer.el) this._dispose(layer); else this._fade(layer, fade); } // ein Element: alte Aufnahme sofort weg
+    this.schichten.clear();
+    el.loop = false; if (el.src !== entry.url) el.src = entry.url; else el.currentTime = 0;
+    const gain = c.createGain();
+    source.connect(gain); gain.connect(this.bus);
+    const data = { score: { id, loop: true, datei: true }, duration: entry.dauer ?? 0, events: [], sections: [], loopStart: 0, loopDuration: entry.dauer ?? 0 };
+    const pauseMs = Math.max(0, (entry.pause ?? 2) * 1000);
+    const layer = { data, gain, input: gain, nodes: [gain], voices: [], retired: false, killAt: Infinity, origin: now, scheduledUntil: Infinity, el, timer: null };
+    const onEnded = () => { if (layer.retired || this.current !== layer) return; layer.timer = setTimeout(() => { if (!layer.retired && this.current === layer) { el.currentTime = 0; el.play().catch(() => {}); } }, pauseMs); };
+    layer.ab = () => el.removeEventListener('ended', onEnded); el.addEventListener('ended', onEnded);
+    const amount = entry.volume ?? .7;
+    gain.gain.setValueAtTime(fade ? 0 : amount, now);
+    if (fade) gain.gain.linearRampToValueAtTime(amount, now + fade);
+    const seek = () => { if (Number.isFinite(el.duration)) data.duration = data.loopDuration = el.duration; if (position > 0 && position < (el.duration || Infinity)) el.currentTime = position; };
+    if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
+    el.play().catch((e) => console.warn('Musikdatei', id, e?.message ?? e));
+    this.current = layer; this.layers.add(layer);
     this._tick(); if (!this.timer) this.timer = setInterval(() => this._tick(), 25);
   }
   _layer(data, { geteilterHall = false } = {}) {
@@ -298,6 +344,7 @@ export class MusicSynth {
   }
   _dispose(layer) {
     for (const v of [...layer.voices]) v.stop(this.context.currentTime);
+    if (layer.el) { clearTimeout(layer.timer); layer.ab?.(); if (this.current === layer || ![...this.layers].some((l) => l !== layer && l.el)) layer.el.pause(); }
     for (const node of layer.nodes) node.disconnect(); this.layers.delete(layer);
     if (this.current === layer) this.current = null;
     for (const [name, l] of this.schichten) if (l === layer) this.schichten.delete(name);
@@ -307,7 +354,7 @@ export class MusicSynth {
     const now = this.context.currentTime;
     for (const layer of [...this.layers]) {
       if (now >= layer.killAt) { this._dispose(layer); continue; }
-      if (layer.retired) continue;
+      if (layer.retired || layer.el) continue; // Aufnahmen laufen von selbst
       const data = layer.data, end = now + .12 - layer.origin;
       // A throttled/background timer skips missed notes instead of bursting them.
       const from = Math.max(layer.scheduledUntil, now - layer.origin);
@@ -470,7 +517,9 @@ export class MusicSynth {
   }
   get status() {
     if (!this.current) return this.paused ? { id: this.paused.data.score.id, pausiert: true, position: this.paused.position } : null;
-    const d = this.current.data; let position = Math.max(0, this.context.currentTime - this.current.origin);
+    const d = this.current.data;
+    if (this.current.el) return { id: d.score.id, position: this.current.el.currentTime || 0, dauer: d.duration, loopStart: 0, datei: true };
+    let position = Math.max(0, this.context.currentTime - this.current.origin);
     if (d.score.loop && position >= d.duration) position = d.loopStart + (position - d.loopStart) % d.loopDuration;
     return { id: d.score.id, position, abschnitt: d.sections.findLast(s => s.start <= position)?.name, dauer: d.duration, loopStart: d.loopStart };
   }
@@ -480,7 +529,7 @@ export class MusicSynth {
   }
   async weiter() {
     if (!this.paused) return; const saved = this.paused; this.paused = null; const token = ++this.request;
-    this._ensure(); await this.context.resume(); if (token !== this.request || this.destroyed) return; this._start(saved.data, saved.position, .05);
+    this._ensure(); await this.context.resume(); if (token !== this.request || this.destroyed) return; if (saved.data.score.datei) this._startDatei(saved.data.score.id, saved.position, .3); else this._start(saved.data, saved.position, .05);
   }
   async renderOffline(id, sekunden) {
     number(sekunden, 'sekunden', .05, 600); const data = await this.lade(id);

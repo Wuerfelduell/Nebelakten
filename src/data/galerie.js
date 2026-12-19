@@ -52,6 +52,7 @@ export const MUSIK_GRUPPEN = {
 
 /** Alle Musikstücke: [Id aus den Musik-Manifesten, Titel, Gruppe]. Test prüft, dass jedes Manifest-Stück hier steht. */
 export const MUSIK = [
+  ["foggy_midnight", "Foggy Midnight", "titel"],
   ["titel", "Nebelakten", "titel"],
   ["titel_k6", "Nebelakten – Das letzte Register", "titel"],
   ["sieg", "Ein Atemzug Licht", "titel"],

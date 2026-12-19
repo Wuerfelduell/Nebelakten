@@ -24,6 +24,14 @@
       "file": "titel_k6.json",
       "mood": "titel",
       "volume": 0.7
+    },
+    "foggy_midnight": {
+      "file": "foggy_midnight.mp3",
+      "datei": true,
+      "mood": "titel",
+      "volume": 0.15,
+      "dauer": 166.8,
+      "pause": 2
     }
   },
   "zuordnung": {
@@ -37,8 +45,8 @@
       "standard": "kampf"
     },
     "ereignisse": {
-      "titel": "titel"
+      "titel": "foggy_midnight"
     },
-    "titel": "titel"
+    "titel": "foggy_midnight"
   }
 }
