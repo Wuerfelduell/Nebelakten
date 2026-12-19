@@ -1,0 +1,12 @@
+Prüfung PF gegen origin/main
+
+public/sprites/battle/enemy_k5s_sammler_pf.png  [neu]  576x576, 26 Farben; Figur 83–88 px in 96er-Zelle
+public/sprites/battle/enemy_k6_schaffner2_pf.png  [neu]  288x240, 25 Farben; Figur 36–39 px in 48er-Zelle
+public/sprites/battle/enemy_ke_dunmore_pf.png  [neu]  288x240, 26 Farben; Figur 40–44 px in 48er-Zelle
+public/sprites/battle/enemy_ke_lerch_pf.png  [neu]  288x240, 27 Farben; Figur 40–44 px in 48er-Zelle
+public/sprites/ui/bestiary/gr_ke_dunmore.png  [überschrieben]  96x128, 27 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gr_ke_lerch.png  [überschrieben]  96x128, 31 Farben; 95 % Pixel geändert
+docs/art/pf/tafel.png  [neu]  1568x1324, 194 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
