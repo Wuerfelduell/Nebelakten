@@ -1,0 +1,7 @@
+Prüfung PI gegen origin/main
+
+public/sprites/ui/werte_icons_10.png  [neu]  80x10, 42 Farben
+public/sprites/ui/werte_icons_16.png  [neu]  128x16, 67 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
