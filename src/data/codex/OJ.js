@@ -1,7 +1,7 @@
 // Boss-Zuordnungen bis zu Sebs Abnahme zurückgehalten (Claude 17.12.): docs/art/oj/boss_wartet.md
 export default {
   id: 'OJ', auftrag: 'Fehlblätter nach Bestiar-Karten neu gezeichnet (16)',
-  ersetzt: [ 'enc:auf_schaffner', 'enc:sg_glutstaub', 'enc:sg_aschenweberin', 'enc:sg_kesselbrecher', 'enc:sg_schlackenlaeufer', 'enc:sg_aschenkraehe', 'enc:sg_schlackenbraut', 'enc:sg_glutschaffner', 'enc:sg_ofenpanzer', 'enc:bn_der_bremser_von_sechs'],
+  ersetzt: [ 'enc:auf_schaffner', 'enc:sg_glutstaub', 'enc:sg_aschenweberin', 'enc:sg_kesselbrecher', 'enc:sg_schlackenlaeufer', 'enc:sg_aschenkraehe', 'enc:sg_schlackenbraut', 'enc:sg_glutschaffner', 'enc:sg_ofenpanzer', 'enc:bn_der_bremser_von_sechs', 'enc:dan_hueter_boss'],
   kampf: {
     enemy_k5s_sammler_oj: { datei: 'battle/enemy_k5s_sammler_oj.png', zelle: 96, raster: 'boss' },
     enemy_dan_hueter_oj: { datei: 'battle/enemy_dan_hueter_oj.png', zelle: 96, raster: 'standard' },
@@ -30,6 +30,7 @@ export default {
     sg_schlackenbraut: 'enemy_bn_kalkbraut__sg_schlackenbraut_oj',
     sg_glutschaffner: 'enemy_bn_schaffner_ohne_zug__sg_glutschaffner_oj',
     sg_ofenpanzer: 'enemy_geruestklang__sg_ofenpanzer_my_oj',
-    bn_der_bremser_von_sechs: 'enemy_bn_der_bremser_von_sechs_oj'
+    bn_der_bremser_von_sechs: 'enemy_bn_der_bremser_von_sechs_oj',
+    dan_hueter_boss: 'enemy_dan_hueter_oj', // Seb 19.12. abgenommen
   },
 };

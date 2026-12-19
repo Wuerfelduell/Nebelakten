@@ -1,12 +1,6 @@
-# OJ: Boss-Zuordnungen warten auf Sebs Abnahme
+# OJ: Boss-Entscheidung (Seb 19.12.)
 
-Nach OK diese Zeilen in src/data/codex/OJ.js unter begegnungen wieder eintragen (und 'enc:<id>' in ersetzt):
-
-```
-k5s_sammler: 'enemy_k5s_sammler_oj',
-dan_hueter_boss: 'enemy_dan_hueter_oj',
-sg_schlackenvorhauer: 'enemy_bn_der_zweite_vorhauer__sg_schlackenvorhauer_oj',
-ds_gb_bruchmeister: 'enemy_ds_gb_bruchmeister_lh_oj',
-ds_gb_schluchtrufer: 'enemy_ds_gb_schluchtrufer_lh_oj',
-k6_schaffner2: 'enemy_bn_schaffner_ohne_zug__k6_schaffner2_oj',
-```
+- dan_hueter_boss (Hüter der Opfergrube): ABGENOMMEN, in OJ.js eingetragen.
+- k5s_sammler: abgelehnt („aus dem Stil“) → neu in Paket PF.
+- k6_schaffner2: altes Design bleibt, neue Animation → Paket PF.
+- sg_schlackenvorhauer, ds_gb_bruchmeister, ds_gb_schluchtrufer: verworfen, alte Blätter bleiben.
