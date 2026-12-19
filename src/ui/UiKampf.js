@@ -11,6 +11,7 @@ import { itemRarity, hiddenLoot } from '../core/Loot.js';
 import { factionEmblemUrl } from '../world/assets.js';
 import {
   AOE_NOTE, itemIcon, itemIconBig, artIcon, formFaceIcon, turnFace, skillIconBig, statusIcon, sceneImg, uiSprite, touchIcon, damageDigits, hudMeter, lootHtml, esc, paragraphs, LOOT_ICONS,
+  werteIcon,
 } from './uiShared.js';
 import { fotoStart } from './Fotomodus.js';
 import { BOSS_SZENEN_KAEMPFE, bossSzeneFlag } from '../data/bossSzenen.js';
@@ -59,9 +60,9 @@ export class UiKampf {
           <div class="cb-players">${Object.keys(scene.combat.fighters).map((n) => `
           <div class="cb-player" data-p="${n}">
             <div class="cb-name">${turnFace(n === '2' ? this.state.p2Look() : 'player')}${scene.combat.duo ? `Spieler ${n}` : 'Du'} <span class="cb-status"></span></div>
-            <div class="meter"><span>Leben</span><div class="bar"><div class="pfill"></div></div><span class="hudbar hp"></span><em class="cb-hp"></em></div>
-            <div class="meter"><span>Nerven</span><div class="bar"><div class="nfill"></div></div><span class="hudbar nerves"></span></div>
-            <div class="cb-ap"><span>Konzentration</span> <span class="pips"></span></div>
+            <div class="meter">${werteIcon('leben', 1 / 6)}<span>Leben</span><div class="bar"><div class="pfill"></div></div><span class="hudbar hp"></span><em class="cb-hp"></em></div>
+            <div class="meter">${werteIcon('nerven', 1 / 6)}<span>Nerven</span><div class="bar"><div class="nfill"></div></div><span class="hudbar nerves"></span></div>
+            <div class="cb-ap">${werteIcon('konzentration', 1 / 6)}<span>Konzentration</span> <span class="pips"></span></div>
           </div>`).join('')}</div>
           <div class="cb-menu"></div>
         </div>

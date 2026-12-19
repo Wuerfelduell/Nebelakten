@@ -16,6 +16,7 @@ import { WETTER, NEBELNACHT, SEASON_NAMES } from '../core/Wetter.js';
 import { wegbeschreibung, zielName } from '../data/aufstiegHinweise.js';
 import {
   atlasIcon, itemIconBig, TILE_ICON_EM, FORM_BAR_ID, barHideId, formFaceIcon, talentIconHud, dangerIcon, coin, uiSprite, setHudBar, setIf, esc,
+  werteIcon,
 } from './uiShared.js';
 
 export class UiHud {
@@ -28,7 +29,7 @@ export class UiHud {
     const nn = s.nebelnacht();
     const w = WETTER[nn ? 'nebel' : s.wetter()];
     const muede = (s.pathway || s.p2?.pathway) && s.muedigkeit ? s.muedigkeit() : { stufe: 0 }; // Übermüdung trifft nur Pfadgänger (Seb 16.12.): sichtbar unter der Uhr, Wirkung im Tooltip
-    const mz = muede.stufe ? `<div class="muede muede-${muede.stufe}">${muede.name}${muede.gain > 1 ? ` · Unruhe +${Math.round((muede.gain - 1) * 100)} %` : ''}${muede.anstieg ? ' · steigt' : ''}</div>` : '';
+    const mz = muede.stufe ? `<div class="muede muede-${muede.stufe}">${werteIcon('muede')}${muede.name}${muede.gain > 1 ? ` · Unruhe +${Math.round((muede.gain - 1) * 100)} %` : ''}${muede.anstieg ? ' · steigt' : ''}</div>` : '';
     const html = `<span class="zeit">${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</span> <span>${w.icon}</span> <div class="sub"><span>${SEASON_NAMES[s.season()] ?? ''}</span> · <span>Tag ${s.seasonDay()}</span></div>${mz}`;
     if (html !== this.uhrHtml) { this.uhrHtml = html; el.innerHTML = html; }
     el.classList.toggle('nacht', s.isNight());
@@ -184,7 +185,7 @@ export class UiHud {
     if (!el || this.state.acting === 2) return;
     const heavy = this.state.isOverloaded();
     el.classList.toggle('hidden', !heavy);
-    if (heavy) el.innerHTML = `${uiSprite('loot', 'full', 1 / 16, 'toastico')}Überladen · ${esc(this.state.carryText())}`;
+    if (heavy) el.innerHTML = `${werteIcon('ueberladen')}Überladen · ${esc(this.state.carryText())}`;
   }
 
   /** Fahndungsstufe im HUD: in Wexmoor, und in Kettlegate, sobald Price nach dir suchen lässt (Ende Fall 9). */
@@ -303,7 +304,7 @@ export class UiHud {
     setHudBar(this.$('.p2uf'), 'nerves', v.unruhe / 100, `Unruhe ${Math.round(v.unruhe)}`, v.unruhe >= 60);
     const load = this.$('.p2load');
     load.classList.toggle('hidden', !v.overloaded);
-    if (v.overloaded) setIf(load, 'innerHTML', `${uiSprite('loot', 'full', 1 / 16, 'toastico')}Überladen · ${esc(v.carry)}`);
+    if (v.overloaded) setIf(load, 'innerHTML', `${werteIcon('ueberladen')}Überladen · ${esc(v.carry)}`);
   }
 
   // --- Schnellleiste der Welt-Fähigkeiten -------------------------------------------

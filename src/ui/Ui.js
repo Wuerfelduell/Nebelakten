@@ -32,6 +32,7 @@ import { notizStart, notizKey, NOTIZ_ICON } from './PlaytestUi.js';
 import { PT_KEY } from '../core/Playtest.js';
 import {
   itemIcon, fmtRate, atlasIcon, portrait, sceneHtml, questUi, sourceFace, uiSprite, korrIcon, LONG_PRESS_MS, FOTO_ICON, touchIcon, setIcon, cropSkins, lootHtml, esc, paragraphs, STATUS_LABEL, setIconState, mixin,
+  werteIcon,
 } from './uiShared.js';
 import { UiHud } from './UiHud.js';
 import { UiDialog } from './UiDialog.js';
@@ -100,11 +101,11 @@ export class Ui {
         <div class="hud-left">
           <div class="place"></div>
           <div class="pname p1name hidden"><img class="phead" alt="" width="12" height="12" src="${p2HeadUrl('player')}"><b>Spieler 1</b><span class="pseq"></span></div>
-          <div class="meter hbar"><span class="hudbar hp p1hp"></span></div>
-          <div class="meter hbar"><span class="hudbar nerves p1nv"></span></div>
-          <div class="meter hbar honor"><span class="hudbar honor p1hon"></span></div>
-          <div class="meter hbar digest hidden"><span class="hudbar digest p1dg"></span></div>
-          <div class="meter hbar unruhe hidden"><span class="hudbar unruhe p1uf"></span></div>
+          <div class="meter hbar">${werteIcon('leben')}<span class="hudbar hp p1hp"></span></div>
+          <div class="meter hbar">${werteIcon('nerven')}<span class="hudbar nerves p1nv"></span></div>
+          <div class="meter hbar honor">${werteIcon('ansehen')}<span class="hudbar honor p1hon"></span></div>
+          <div class="meter hbar digest hidden">${werteIcon('verdaut')}<span class="hudbar digest p1dg"></span></div>
+          <div class="meter hbar unruhe hidden">${werteIcon('unruhe')}<span class="hudbar unruhe p1uf"></span></div>
           <div class="money"></div>
           <div class="overload hidden"></div>
           <div class="fahndung hidden"></div>
@@ -124,10 +125,10 @@ export class Ui {
           </div>
           <div class="hud-p2 hidden">
             <div class="pname p2name"><img class="phead p2head" alt="" width="12" height="12"><b>Spieler 2</b><span class="p2state"></span><span class="pseq p2seq"></span></div>
-            <div class="meter hbar"><span class="hudbar hp p2hp"></span></div>
-            <div class="meter hbar"><span class="hudbar nerves p2nv"></span></div>
-            <div class="meter hbar digest p2digest hidden"><span class="hudbar digest p2dg"></span></div>
-            <div class="meter hbar unruhe p2unruhe hidden"><span class="hudbar unruhe p2uf"></span></div>
+            <div class="meter hbar">${werteIcon('leben')}<span class="hudbar hp p2hp"></span></div>
+            <div class="meter hbar">${werteIcon('nerven')}<span class="hudbar nerves p2nv"></span></div>
+            <div class="meter hbar digest p2digest hidden">${werteIcon('verdaut')}<span class="hudbar digest p2dg"></span></div>
+            <div class="meter hbar unruhe p2unruhe hidden">${werteIcon('unruhe')}<span class="hudbar unruhe p2uf"></span></div>
             <div class="overload p2load hidden"></div>
           </div>
         </div>

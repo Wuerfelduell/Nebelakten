@@ -2630,3 +2630,9 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .reise-stempel.ruhig { animation: none; }
 .reise-stempel-text { text-align: center; margin: 0.3em 0 0.6em; }
 @keyframes reisestempel { 0% { opacity: 0; transform: rotate(-6deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-6deg) scale(0.92); } 100% { opacity: 1; transform: rotate(-6deg) scale(1); } }
+/* Paket PI (19.12.): Werte-Symbole vor den Leisten, Überladen, Übermüdung, Kampfmenü und Einführungstour */
+.werteicon, .hud-left .meter > span.werteicon:first-child, .hud-p2 .meter > span.werteicon:first-child { display: inline-block; vertical-align: middle; flex: none; min-width: 0; }
+.hud .meter.hbar { gap: 0.3em; }
+.hud-left .werteicon, .hud-p2 .werteicon { filter: drop-shadow(0 0.1em 0 rgba(0, 0, 0, 0.7)); }
+.overload .werteicon, .uhr .muede .werteicon, .cb-ap .werteicon { margin-right: 0.3em; }
+.intro-karte h3 .werteicon { margin-right: 0.4em; vertical-align: -0.35em; }

@@ -319,6 +319,8 @@ export const uiSprite = (sheet, region, k = 1 / 8, cls = '', title = '') => {
   const [path, w, h] = UI_SHEETS[sheet];
   return regionIcon(SPRITE_BASE + path, r, w, h, `ui-${sheet} ${cls}`, k, title);
 };
+/** Paket PI: Werte-Symbol (leben, nerven, ansehen, verdaut, unruhe, konzentration, ueberladen, muede); 10 px an den Leisten, 16 px in Überschriften. */
+export const werteIcon = (name, k = 1 / 8, gross = false) => uiSprite(gross ? 'werte16' : 'werte10', name, k, 'werteicon');
 /** Paket BP: Korruptionsabzeichen (Knoten) bzw. gereinigt/beiseitegelegt aus ui/BP_korruption.png. */
 export const korrIcon = (name = 'corrupted', title = 'korrumpiert') => uiSprite('bpkorr', name, 1 / 6, 'korricon', title);
 /** Pfad-Bedarf (core/Bedarf.js): Marke „★ Seq 5 Hauptzutat / Trank / Ritual“ je Spieler, der das Stück noch braucht. */
