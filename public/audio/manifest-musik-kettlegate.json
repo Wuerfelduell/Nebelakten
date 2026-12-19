@@ -101,6 +101,78 @@
       "volume": 0.161,
       "dauer": 153.1,
       "pause": 2
+    },
+    "ort_ashgrove": {
+      "file": "ort_ashgrove.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 138.7,
+      "pause": 2
+    },
+    "ort_ebba": {
+      "file": "ort_ebba.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 232.5,
+      "pause": 2
+    },
+    "ort_kanalhafen": {
+      "file": "ort_kanalhafen.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 192.5,
+      "pause": 2
+    },
+    "ort_theater": {
+      "file": "ort_theater.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 186.3,
+      "pause": 2
+    },
+    "ort_giesserei": {
+      "file": "ort_giesserei.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 210.0,
+      "pause": 2
+    },
+    "ort_ashcombe": {
+      "file": "ort_ashcombe.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 202.5,
+      "pause": 2
+    },
+    "ort_thorne": {
+      "file": "ort_thorne.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.148,
+      "dauer": 119.3,
+      "pause": 2
+    },
+    "ort_waisenhaus": {
+      "file": "ort_waisenhaus.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 192.2,
+      "pause": 2
+    },
+    "ort_sternwarte": {
+      "file": "ort_sternwarte.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.15,
+      "dauer": 215.0,
+      "pause": 2
     }
   },
   "zuordnung": {
@@ -113,24 +185,18 @@
         "tag": "wet_cobblestone_streets",
         "nacht": "kettlegate_nacht"
       },
-      "ashgrove": {
-        "tag": "wet_cobblestone_streets",
-        "nacht": "kettlegate_nacht"
-      },
+      "ashgrove": "ort_ashgrove",
       "atelier": "ermittlung",
-      "ballsaal": "treffen",
+      "ballsaal": "ort_ashcombe",
       "crypt": "geistsicht",
-      "docks": {
-        "tag": "wet_cobblestone_streets",
-        "nacht": "kettlegate_nacht"
-      },
-      "ebba": "ritual",
+      "docks": "ort_kanalhafen",
+      "ebba": "ort_ebba",
       "gaskanaele": "ermittlung",
-      "giesserei": "ermittlung",
+      "giesserei": "ort_giesserei",
       "haus_morrow": "ermittlung",
       "haus_vey": "ermittlung",
       "katakomben": "geistsicht",
-      "kontor_thorne": "treffen",
+      "kontor_thorne": "ort_thorne",
       "kraterwald": "geistsicht",
       "marsch": "ermittlung",
       "nachtmarkt": "secrets_under_the_bridge",
@@ -145,13 +211,13 @@
       "schlachthof": "ermittlung",
       "schleierhaus": "treffen",
       "spiegelkabinett": "geistsicht",
-      "sternwarte": "treffen",
+      "sternwarte": "ort_sternwarte",
       "tavern": "candlelit_harbor_tales",
-      "theater": "treffen",
+      "theater": "ort_theater",
       "traumkeller": "geistsicht",
       "uhrturm": "kettlegate_nacht",
-      "waisenhaus": "ermittlung",
-      "warehouse": "ermittlung"
+      "waisenhaus": "ort_waisenhaus",
+      "warehouse": "ort_kanalhafen"
     },
     "zonen": {},
     "kampf": {

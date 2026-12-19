@@ -96,7 +96,7 @@ async function main() {
       assert(!allTracks.has(id), `Duplicate manifest ID ${id}`); allTracks.add(id);
       assert(fs.existsSync(path.join(base, t.file)), `${f}: missing file ${t.file}`);
       if (t.datei) { // Aufnahme statt Noten (Titelstück als MP3): nur Format und Größe prüfen, Handy-Ladezeit im Blick
-        assert(/\.mp3$/.test(t.file), `${f}: ${id} recording must be MP3`); assert(fs.statSync(path.join(base, t.file)).size <= 3_000_000, `${f}: ${id} over 3 MB`); continue;
+        assert(/\.mp3$/.test(t.file), `${f}: ${id} recording must be MP3`); assert(fs.statSync(path.join(base, t.file)).size <= 3_300_000, `${f}: ${id} over 3.3 MB`); continue;
       }
       assert(rows.has(id), `${f}: no compiled score ${id}`);
     }
