@@ -25,6 +25,8 @@ const schreibweisen = [
   [/\bneighbor(?:s|hoods?|ing|ly)?\b/gi, 'neighbour'],
 ];
 
+// Titel von Musikstücken sind Eigennamen und bleiben in der Schreibweise des Stücks (Sebs Aufnahmen).
+const werktitel = new Set(['Candlelit Harbor Tales']);
 const namen = new Set(['Rauhfuß', 'Schöpfer', 'Ruß', 'Mörser', 'Würfelduell', 'Lösch', 'Pölz', 'Käthe']);
 const deutscheWoerter = /^(?:und|der|die|das|Pfad|Pfadgänger|Pfadgestalt|Geistsicht|Nerven|Unruhe|Konzentration|Kopfgeld|Sequenz|Schwachstelle)$/iu;
 const platzhalter = /\$\{[^{}]+\}|\{(?:\d+|[\p{L}_][\p{L}\p{N}_]*)\}|%%|%s/gu;
@@ -74,6 +76,7 @@ export function pruefeGlossar(verzeichnis = en) {
   for (const datei of readdirSync(verzeichnis).filter(name => name.endsWith('.json')).sort()) {
     const woerterbuch = JSON.parse(readFileSync(join(verzeichnis, datei), 'utf8'));
     for (const [deutsch, englisch] of Object.entries(woerterbuch)) {
+      if (deutsch === englisch && werktitel.has(deutsch)) continue;
       for (const fund of pruefeEintrag(deutsch, englisch)) funde.push({ datei, deutsch, englisch, ...fund });
     }
   }

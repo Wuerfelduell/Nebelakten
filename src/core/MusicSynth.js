@@ -283,21 +283,31 @@ export class MusicSynth {
    * Safari/iOS erlauben play() ohne Geste nur auf einem Element, das schon einmal in einer Geste gestartet wurde.
    */
   entsperren() {
-    if (this.destroyed || this.dateiEl || typeof Audio === 'undefined') return;
+    if (this.destroyed || this.dateiEls || typeof Audio === 'undefined') return;
     try {
       this._ensure(); this.context.resume?.().catch(() => {});
-      const el = new Audio(); el.preload = 'auto'; el.playsInline = true; el.setAttribute('playsinline', '');
-      el.src = STILLE; el.play()?.catch?.(() => {});
-      this.dateiEl = el; this.dateiSource = this.context.createMediaElementSource(el);
+      // zwei Elemente: eine Aufnahme kann in die nächste überblenden (Taverne → Hafen)
+      this.dateiEls = [0, 1].map(() => {
+        const el = new Audio(); el.preload = 'auto'; el.playsInline = true; el.setAttribute('playsinline', '');
+        el.src = STILLE; el.play()?.catch?.(() => {});
+        return { el, source: this.context.createMediaElementSource(el) };
+      });
     } catch (e) { console.warn('Musikdatei: kein Audio-Element', e?.message ?? e); }
   }
   _startDatei(id, position, fade) {
     const entry = this.tracks.get(id), c = this.context, now = c.currentTime;
-    if (!this.dateiEl) this.entsperren();
-    const el = this.dateiEl, source = this.dateiSource; if (!el || !source) return;
-    for (const layer of [...this.layers]) { if (layer.el) this._dispose(layer); else this._fade(layer, fade); } // ein Element: alte Aufnahme sofort weg
+    if (!this.dateiEls) this.entsperren();
+    if (!this.dateiEls) return;
+    // freies Element suchen; sind beide belegt (schneller Wechsel), weicht die ältere, schon ausblendende Aufnahme sofort
+    const belegt = () => new Set([...this.layers].filter((l) => l.el).map((l) => l.el));
+    let frei = this.dateiEls.find((d) => !belegt().has(d.el));
+    if (!frei) { const alt = [...this.layers].find((l) => l.el && l.retired) ?? [...this.layers].find((l) => l.el); this._dispose(alt); frei = this.dateiEls.find((d) => !belegt().has(d.el)); }
+    const { el, source } = frei;
+    for (const layer of this.layers) if (!layer.retired) this._fade(layer, fade);
     this.schichten.clear();
-    el.loop = false; if (el.src !== entry.url) el.src = entry.url; else el.currentTime = 0;
+    // Ortsmusik läuft nach einem Kampf dort weiter, wo sie war (Titelstück: `fortsetzen: false`, immer von vorn)
+    if (!(position > 0) && entry.fortsetzen !== false) position = this.dateiPos?.get(id) ?? 0;
+    el.loop = false; if (el.src !== entry.url) el.src = entry.url;
     const gain = c.createGain();
     source.connect(gain); gain.connect(this.bus);
     const data = { score: { id, loop: true, datei: true }, duration: entry.dauer ?? 0, events: [], sections: [], loopStart: 0, loopDuration: entry.dauer ?? 0 };
@@ -308,7 +318,11 @@ export class MusicSynth {
     const amount = entry.volume ?? .7;
     gain.gain.setValueAtTime(fade ? 0 : amount, now);
     if (fade) gain.gain.linearRampToValueAtTime(amount, now + fade);
-    const seek = () => { if (Number.isFinite(el.duration)) data.duration = data.loopDuration = el.duration; if (position > 0 && position < (el.duration || Infinity)) el.currentTime = position; };
+    const seek = () => {
+      if (Number.isFinite(el.duration)) data.duration = data.loopDuration = el.duration;
+      const ziel = position > 0 && position < (el.duration || Infinity) - 3 ? position : 0; // kurz vor Schluss gemerkt: lieber von vorn
+      if (Math.abs((el.currentTime || 0) - ziel) > .05) el.currentTime = ziel;
+    };
     if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
     el.play().catch((e) => console.warn('Musikdatei', id, e?.message ?? e));
     this.current = layer; this.layers.add(layer);
@@ -337,6 +351,7 @@ export class MusicSynth {
   }
   _fade(layer, seconds) {
     const now = this.context.currentTime;
+    if (layer.el && !layer.retired && !layer.el.ended && layer.el.currentTime > 0) (this.dateiPos ??= new Map()).set(layer.data.score.id, layer.el.currentTime);
     layer.retired = true; layer.killAt = now + seconds + .01;
     const p = layer.gain.gain;
     if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(now); else { const value = p.value; p.cancelScheduledValues(now); p.setValueAtTime(value, now); }
@@ -344,7 +359,11 @@ export class MusicSynth {
   }
   _dispose(layer) {
     for (const v of [...layer.voices]) v.stop(this.context.currentTime);
-    if (layer.el) { clearTimeout(layer.timer); layer.ab?.(); if (this.current === layer || ![...this.layers].some((l) => l !== layer && l.el)) layer.el.pause(); }
+    if (layer.el) { // Aufnahme: Stelle merken, Element anhalten und freigeben
+      clearTimeout(layer.timer); layer.ab?.();
+      if (!layer.retired) { if (!layer.el.ended && layer.el.currentTime > 0) (this.dateiPos ??= new Map()).set(layer.data.score.id, layer.el.currentTime); else this.dateiPos?.delete(layer.data.score.id); }
+      layer.el.pause();
+    }
     for (const node of layer.nodes) node.disconnect(); this.layers.delete(layer);
     if (this.current === layer) this.current = null;
     for (const [name, l] of this.schichten) if (l === layer) this.schichten.delete(name);

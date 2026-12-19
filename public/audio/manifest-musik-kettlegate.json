@@ -69,27 +69,59 @@
       "file": "ende_dunkel.json",
       "mood": "ende_dunkel",
       "volume": 0.7
+    },
+    "wet_cobblestone_streets": {
+      "file": "wet_cobblestone_streets.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.163,
+      "dauer": 150.0,
+      "pause": 2
+    },
+    "candlelit_harbor_tales": {
+      "file": "candlelit_harbor_tales.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.142,
+      "dauer": 172.8,
+      "pause": 2
+    },
+    "secrets_under_the_bridge": {
+      "file": "secrets_under_the_bridge.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.153,
+      "dauer": 171.7,
+      "pause": 2
+    },
+    "the_typewriters_rhythm": {
+      "file": "the_typewriters_rhythm.mp3",
+      "datei": true,
+      "mood": "aufnahme",
+      "volume": 0.161,
+      "dauer": 153.1,
+      "pause": 2
     }
   },
   "zuordnung": {
     "maps": {
       "altmarkt": {
-        "tag": "kettlegate_tag",
+        "tag": "wet_cobblestone_streets",
         "nacht": "kettlegate_nacht"
       },
       "ankerhof": {
-        "tag": "kettlegate_tag",
+        "tag": "wet_cobblestone_streets",
         "nacht": "kettlegate_nacht"
       },
       "ashgrove": {
-        "tag": "kettlegate_tag",
+        "tag": "wet_cobblestone_streets",
         "nacht": "kettlegate_nacht"
       },
       "atelier": "ermittlung",
       "ballsaal": "treffen",
       "crypt": "geistsicht",
       "docks": {
-        "tag": "kettlegate_tag",
+        "tag": "wet_cobblestone_streets",
         "nacht": "kettlegate_nacht"
       },
       "ebba": "ritual",
@@ -101,20 +133,20 @@
       "kontor_thorne": "treffen",
       "kraterwald": "geistsicht",
       "marsch": "ermittlung",
-      "nachtmarkt": "nachtmarkt",
+      "nachtmarkt": "secrets_under_the_bridge",
       "nordtor": {
-        "tag": "kettlegate_tag",
+        "tag": "wet_cobblestone_streets",
         "nacht": "kettlegate_nacht"
       },
       "pestgassen": "ermittlung",
       "resonanzkammer": "ritual",
-      "revier": "revier",
+      "revier": "the_typewriters_rhythm",
       "rostkapelle": "ritual",
       "schlachthof": "ermittlung",
       "schleierhaus": "treffen",
       "spiegelkabinett": "geistsicht",
       "sternwarte": "treffen",
-      "tavern": "taverne",
+      "tavern": "candlelit_harbor_tales",
       "theater": "treffen",
       "traumkeller": "geistsicht",
       "uhrturm": "kettlegate_nacht",

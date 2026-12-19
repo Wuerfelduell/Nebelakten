@@ -22,9 +22,9 @@ test('Musik: jede Zuordnung zeigt auf ein geladenes Stück und eine echte Karte'
 
 test('Musik: Titel, Karte mit Tag und Nacht, Stadt, Geistsicht und Kampf', () => {
   assert.equal(pickTrack(z, { title: true }), 'foggy_midnight'); // Seb 19.12.: Titelstück als MP3
-  assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0 }), 'kettlegate_tag');
+  assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0 }), 'wet_cobblestone_streets');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: NIGHT }), 'kettlegate_nacht');
-  assert.equal(pickTrack(z, { map: 'revier', city: 'kettlegate' }), 'revier');
+  assert.equal(pickTrack(z, { map: 'revier', city: 'kettlegate' }), 'the_typewriters_rhythm');
   assert.equal(pickTrack(z, { map: 'wx_leuchtturm', city: 'wexmoor' }), 'leuchtturm');
   assert.ok(pickTrack(z, { map: 'ds_endbahnhof', city: 'dunscar' }).startsWith('ds_'));
   // Kapitel 3 (AY): Dunscar-Kämpfe, Bosse mit eigenem Stück auch in ihren Folgeabschnitten, Pfadprüfungen
@@ -56,8 +56,8 @@ test('CL: Calderwick, Briarholt (kalt/warm), Landstraße, Bosse, Feste und der K
   assert.equal(pickTrack(z, { map: 'reise_landstrasse', city: 'calderwick', combat: { id: 'vg_all_zollhund', enc: { chapter: 4 } } }), 'ls_ueberfall');
   assert.equal(pickTrack(z, { map: 'reise_landstrasse', city: 'calderwick', combat: { id: 'vg_all_boss_schlafkutsche_phase2', enc: { boss: true } } }), 'ls_schlafkutsche');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, fest: 'laternennacht' }), 'fest_laternennacht');
-  assert.equal(pickTrack(z, { map: 'ashgrove', city: 'kettlegate', playTime: 0, fest: 'laternennacht' }), 'kettlegate_tag', 'abseits der Festplätze die Stadt');
-  assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, season: 'winter' }), 'kettlegate_tag_winter');
+  assert.equal(pickTrack(z, { map: 'ashgrove', city: 'kettlegate', playTime: 0, fest: 'laternennacht' }), 'wet_cobblestone_streets', 'abseits der Festplätze die Stadt');
+  assert.equal(pickTrack(z, { map: 'ohne_eigenes', city: 'kettlegate', playTime: 0, season: 'winter' }), 'kettlegate_tag_winter'); // Sebs Aufnahme (Wet Cobblestone Streets) läuft auf ihren fünf Karten auch im Winter
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: NIGHT, season: 'winter' }), 'kettlegate_nacht');
   for (const id of ['fest_salzsegen', 'fest_schichtwechsel', 'saison_herbst', 'saison_winter', 'saison_fruehling', 'saison_sommer']) assert.ok(tracks.has(id), id);
 });
@@ -70,7 +70,7 @@ test('Musik: Stinger schlägt alles außer dem Titel, Lagen schlagen die Karte',
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'fall_geloest' }), 'fall_geloest');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'sieg', combat: { id: 'x', enc: {} } }), 'sieg');
   assert.equal(pickTrack(z, { title: true, stinger: 'sieg' }), 'foggy_midnight');
-  assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'gibt_es_nicht' }), 'kettlegate_tag');
+  assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, stinger: 'gibt_es_nicht' }), 'wet_cobblestone_streets');
   assert.equal(pickTrack(z, { map: 'ds_kalkmarkt', city: 'dunscar', playTime: 0, mode: 'horchen' }), 'ds_horchen');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, mode: 'treffen' }), 'treffen');
   assert.equal(pickTrack(z, { map: 'wx_altstadt', city: 'wexmoor', playTime: 0, mode: 'streife' }), 'wexmoor_streife');
@@ -118,9 +118,9 @@ test('Musik: MusicDirector.cue legt ein Stück für begrenzte Zeit vor die Lage'
   d.update(ctx);
   t += 5; d.update(ctx);
   t += 7; d.update(ctx);
-  assert.deepEqual(played, ['kettlegate_tag', 'sieg', 'kettlegate_tag']);
+  assert.deepEqual(played, ['wet_cobblestone_streets', 'sieg', 'wet_cobblestone_streets']);
   d.cue('cw_abgleich', 60); d.update(ctx); d.clearCue('cw_abgleich'); d.update(ctx);
-  assert.deepEqual(played.slice(3), ['cw_abgleich', 'kettlegate_tag']);
+  assert.deepEqual(played.slice(3), ['cw_abgleich', 'wet_cobblestone_streets']);
   // wireMusicCues: Ende, Ankunft, Flag, Ritual, Jahreszeit
   const handlers = {}; const cues = [];
   const state = { on: (ev, fn) => { handlers[ev] = fn; }, season: () => 'herbst', content: { endings: { c1_good: { honor: 20 }, bha_wahl: { honor: 3 } } } };
@@ -190,8 +190,8 @@ test('eigen: Nebelseite und Nebelnacht; Gezeitenwechsel spielt die Überleitung'
   const kg = { map: 'altmarkt', city: 'kettlegate', playTime: NIGHT };
   assert.equal(pickTrack(z, { ...kg, nebel: true, outdoor: true }), 'nebelnacht');
   assert.equal(pickTrack(z, { ...kg, nebel: true, outdoor: false }), 'kettlegate_nacht', 'drinnen keine Nebelmusik');
-  assert.equal(pickTrack(z, { ...kg, playTime: 0, nebel: true, outdoor: true }), 'kettlegate_tag', 'nur nachts');
-  assert.equal(pickTrack(z, { map: 'revier', city: 'kettlegate', playTime: NIGHT, nebel: true, outdoor: true }), 'revier', 'eigene Ortsmusik bleibt');
+  assert.equal(pickTrack(z, { ...kg, playTime: 0, nebel: true, outdoor: true }), 'wet_cobblestone_streets', 'nur nachts');
+  assert.equal(pickTrack(z, { map: 'revier', city: 'kettlegate', playTime: NIGHT, nebel: true, outdoor: true }), 'the_typewriters_rhythm', 'eigene Ortsmusik bleibt');
   const d = new MusicDirector({ audio: null, base: './' });
   let t = 0; d.now = () => t;
   const played = [];
@@ -228,4 +228,20 @@ test('Titelstück „Foggy Midnight“: MP3 im Basis-Manifest, klein genug fürs
   const synth = readFileSync(new URL('../src/core/MusicSynth.js', import.meta.url), 'utf8');
   assert.match(synth, /createMediaElementSource/); // Lautstärke über den Bus, nicht element.volume (iOS)
   assert.match(readFileSync(new URL('../src/core/MusicDirector.js', import.meta.url), 'utf8'), /synth\.entsperren\(\)/); // Autoplay: Freischaltung in der ersten Geste
+});
+
+test('Aufnahmen: jede MP3 der Manifeste liegt vor, bleibt unter 3 MB und ist einem Ort oder dem Titel zugeordnet', () => {
+  const benutzt = JSON.stringify(manifests.map((m) => m.zuordnung));
+  let n = 0;
+  for (const m of manifests) for (const [id, t] of Object.entries(m.tracks)) {
+    if (!t.datei) continue;
+    n += 1;
+    assert.match(t.file, /\.mp3$/, id);
+    assert.ok(statSync(new URL(`../public/audio/musik/${t.file}`, import.meta.url)).size < 3_000_000, `${id} über 3 MB`);
+    assert.ok(t.volume > 0.05 && t.volume < 0.3, `${id}: Pegel an die Notenmusik angleichen`);
+    assert.ok(benutzt.includes(`"${id}"`), `${id} ist nirgends zugeordnet`);
+  }
+  assert.ok(n >= 5);
+  // Aufnahmen haben kein Taktraster: keine adaptiven Schichten darüber
+  assert.match(readFileSync(new URL('../src/core/MusicDirector.js', import.meta.url), 'utf8'), /!main\.data\.score\.datei/);
 });
