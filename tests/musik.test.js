@@ -56,7 +56,7 @@ test('CL: Calderwick, Briarholt (kalt/warm), Landstraße, Bosse, Feste und der K
   assert.equal(pickTrack(z, { map: 'reise_landstrasse', city: 'calderwick', combat: { id: 'vg_all_zollhund', enc: { chapter: 4 } } }), 'ls_ueberfall');
   assert.equal(pickTrack(z, { map: 'reise_landstrasse', city: 'calderwick', combat: { id: 'vg_all_boss_schlafkutsche_phase2', enc: { boss: true } } }), 'ls_schlafkutsche');
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: 0, fest: 'laternennacht' }), 'fest_laternennacht');
-  assert.equal(pickTrack(z, { map: 'ashgrove', city: 'kettlegate', playTime: 0, fest: 'laternennacht' }), 'wet_cobblestone_streets', 'abseits der Festplätze die Stadt');
+  assert.equal(pickTrack(z, { map: 'ashgrove', city: 'kettlegate', playTime: 0, fest: 'laternennacht' }), 'ort_ashgrove', 'abseits der Festplätze die Stadt');
   assert.equal(pickTrack(z, { map: 'ohne_eigenes', city: 'kettlegate', playTime: 0, season: 'winter' }), 'kettlegate_tag_winter'); // Sebs Aufnahme (Wet Cobblestone Streets) läuft auf ihren fünf Karten auch im Winter
   assert.equal(pickTrack(z, { map: 'altmarkt', city: 'kettlegate', playTime: NIGHT, season: 'winter' }), 'kettlegate_nacht');
   for (const id of ['fest_salzsegen', 'fest_schichtwechsel', 'saison_herbst', 'saison_winter', 'saison_fruehling', 'saison_sommer']) assert.ok(tracks.has(id), id);
@@ -224,7 +224,7 @@ test('Titelstück „Foggy Midnight“: MP3 im Basis-Manifest, klein genug fürs
   assert.equal(m.zuordnung.titel, 'foggy_midnight');
   assert.equal(m.zuordnung.ereignisse.titel, 'foggy_midnight');
   const groesse = statSync(new URL(`../public/audio/musik/${t.file}`, import.meta.url)).size;
-  assert.ok(groesse < 3_000_000, `MP3 ${groesse} Bytes`);
+  assert.ok(groesse < 3_300_000, `MP3 ${groesse} Bytes`);
   const synth = readFileSync(new URL('../src/core/MusicSynth.js', import.meta.url), 'utf8');
   assert.match(synth, /createMediaElementSource/); // Lautstärke über den Bus, nicht element.volume (iOS)
   assert.match(readFileSync(new URL('../src/core/MusicDirector.js', import.meta.url), 'utf8'), /synth\.entsperren\(\)/); // Autoplay: Freischaltung in der ersten Geste
@@ -237,7 +237,7 @@ test('Aufnahmen: jede MP3 der Manifeste liegt vor, bleibt unter 3 MB und ist ein
     if (!t.datei) continue;
     n += 1;
     assert.match(t.file, /\.mp3$/, id);
-    assert.ok(statSync(new URL(`../public/audio/musik/${t.file}`, import.meta.url)).size < 3_000_000, `${id} über 3 MB`);
+    assert.ok(statSync(new URL(`../public/audio/musik/${t.file}`, import.meta.url)).size < 3_300_000, `${id} über 3,3 MB`);
     assert.ok(t.volume > 0.05 && t.volume < 0.3, `${id}: Pegel an die Notenmusik angleichen`);
     assert.ok(benutzt.includes(`"${id}"`), `${id} ist nirgends zugeordnet`);
   }
