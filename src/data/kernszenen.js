@@ -25,7 +25,14 @@ const z = (text) => ({ wer: '', text });
 /** Kettlegate-Cutscene (OV–OY): 40 Bilder, Takt je Bild aus der Lieferung. */
 const k1 = (name) => folge(name, 40, { takt: KS_TAKT[name] });
 
+/** Bilder von…bis (1-basiert, einschließlich) einer Folge, mit ihrem Takt. Für Teil-Enthüllungen, keine neuen Bilder. */
+export function ausschnitt(f, von, bis) {
+  return { bilder: f.bilder.slice(von - 1, bis), takt: f.takt.slice(von - 1, bis - 1) };
+}
+
 export const KS_FLAG = (id) => `ks_${id}`;
+/** Flagge eines gesehenen Teils (Enthüllung mit mehreren Schlussfolgerungen). */
+export const KS_TEIL = (id, schluss) => `${id}__${schluss}`;
 
 /** Die Thron-Einstellungen (Ende Kapitel 3), Sieg oder Niederlage gegen Starlings Gestalt. Vor dem Sturz. */
 export function thronShots(sieg, koop = false) {
@@ -69,24 +76,57 @@ export const KERNSZENEN = [
     shots: () => [{ folge: k1(name), ort, fx, zeilen: [z(zeile)] }],
   })),
   {
+    // Die Untertitel folgen dem Ende von Fall 9 (Seb 18.12.): Starling als Briefschreiber nur, wenn der Spieler es weiß
+    // (Schluss „Der Sündenbock“ oder Marlowes Abschriften im besten Ende). Bei falscher Anklage (c9_vey) lässt das Ende
+    // offen, wer die Kutschentür aufgelassen hat, und bei c9_good hilft Kit: dort fehlt Marlowe auf dem Bahnsteig (Bilder 27–40).
     id: 'k1_flucht', quest: 'k1_abreise', wann: (f) => !f('k2_arrived'),
-    shots: () => [{ folge: k1('ow_k1_flucht'), ort: 'Kettlegate, nachts', zeilen: [z('Starlings anonyme Briefe haben gewirkt. Kettlegate sucht jetzt dich.'), z('Marlowe deckt dich ein letztes Mal. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }],
+    shots: (f = () => false, hat = () => false) => {
+      const briefe = hat('d9_falle') || f('marlowe_trusts') ? 'Starlings anonyme Briefe haben gewirkt. Kettlegate sucht jetzt dich.' : 'Die anonymen Briefe haben gewirkt. Kettlegate sucht jetzt dich.';
+      const ort = 'Kettlegate, nachts';
+      if (f('c9_wrong')) return [{ folge: ausschnitt(k1('ow_k1_flucht'), 1, 26), ort, zeilen: [z(briefe), z('Jemand hat die Kutschentür offen gelassen. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }];
+      if (f('star_shattered')) return [{ folge: ausschnitt(k1('ow_k1_flucht'), 1, 26), ort, zeilen: [z(briefe), z('Kit schmuggelt dich zum Güterbahnhof. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }];
+      return [{ folge: k1('ow_k1_flucht'), ort, zeilen: [z(briefe), z('Marlowe deckt dich ein letztes Mal. Der Nachtzug nach Wexmoor ist dein Ausweg.')] }];
+    },
+    varianten: () => [[], ['c9_wrong'], ['star_shattered'], ['marlowe_trusts']].map((fl) => kernszeneBauen('k1_flucht', { flags: new Set(fl) }).shots),
   },
-  // Enthüllungen: sobald die passende Schlussfolgerung gezogen ist (die erste der Liste, die fällt)
+  // Enthüllungen: sobald die Schlussfolgerung gezogen ist. Hängt eine Szene an mehreren Schlussfolgerungen, läuft die
+  // gemeinsame Szene erst, wenn ALLE gezogen sind (Seb 18./19.12.: keine Lösung vorwegnehmen, beide Reihenfolgen).
+  // Bis dahin zeigt die erste nur ihren Teil (`teile`: Bildausschnitt der Folge + eigene Zeile), also nur das, was der
+  // Spieler wirklich herausgefunden hat. Fälle lassen sich auch mit einem Teil legitim lösen (z. B. Fall 7: Kind + Grund).
   ...[
     ['e1', ['elias_alive'], 'ox_e1_elias', 'Elias hat sich aus dem Kanal gezogen. Nasse Spuren führen zum Pfandhaus.'],
-    ['e2', ['lured_by_vey', 'vey_motive'], 'ox_e2_wiegenlied', 'Miriam Vey singt für ihre tote Tochter Lilian. Ihr Wiegenlied hat Hester in die Ruine gelockt.'],
+    ['e2', ['lured_by_vey', 'vey_motive'], 'ox_e2_wiegenlied', 'Miriam Vey singt für ihre tote Tochter Lilian. Ihr Wiegenlied hat Hester in die Ruine gelockt.', {
+      lured_by_vey: [1, 28, 'Hester ist nicht weggelaufen. Veys Wiegenlied für Lilian hat sie in die Ruine gelockt.'],
+      vey_motive: [29, 40, 'Miriam Vey will ihre tote Tochter Lilian zurückholen. Hester sollte dafür bezahlen.'],
+    }],
     ['e3', ['rook_mole'], 'ox_e3_rook', 'Constable Rook sang als Junge in Veys Chor. Er trug Hester in die Krypta.'],
-    ['e4', ['felix_thief', 'tower_lair'], 'ox_e4_phiolen', 'Der Souffleur Felix sammelt Stimmen in Sternglas. Die Turmuhr soll sie alle zugleich singen lassen.'],
-    ['e5', ['voice_bell', 'veiled_vey'], 'ox_e5_schleier', 'Die Stimmen der sieben Sängerinnen stecken in der neuen Glocke. Unter dem Schleier trägt Vey ein geliehenes Gesicht.'],
-    ['e6', ['thirteenth', 'shadow_man'], 'oy_e6_schattenmann', 'Der dreizehnte Gast hat keinen eigenen Schatten. Er setzt sich aus den Schatten der Gäste zusammen.'],
-    ['e7', ['d7_child', 'd7_canal'], 'oy_e7_kohlenschacht', 'Ein Kind kam durch den Kohlenschacht. Das Wasser in Thornes Lunge stammt aus dem Kanal von Ashgrove.'],
-    ['e8', ['d8_thread', 'd8_tea'], 'oy_e8_traumfaden', 'Miss Wren gibt den Kindern Traumfaden in den Tee. Jeder Faden führt in den Keller.'],
+    // Zeile 2 sagte früher „Die Turmuhr soll sie alle zugleich singen lassen“: das ist die dritte, freiwillige Schlussfolgerung (vials_choir)
+    ['e4', ['felix_thief', 'tower_lair'], 'ox_e4_phiolen', 'Der Souffleur Felix sammelt Stimmen in Sternglas. Durch den alten Gaskanal bringt er sie in den Uhrturm.', {
+      felix_thief: [1, 14, 'Der Souffleur Felix stiehlt die Stimmen. Als Junge sang er in Veys Chor.'],
+      tower_lair: [15, 40, 'Durch den alten Gaskanal wandern die Stimmen von der Bühne in den Uhrturm.'],
+    }],
+    ['e5', ['voice_bell', 'veiled_vey'], 'ox_e5_schleier', 'Die Stimmen der sieben Sängerinnen stecken in der neuen Glocke. Unter dem Schleier trägt Vey ein geliehenes Gesicht.', {
+      voice_bell: [1, 18, 'In der Gießerei wurde eine Glocke gegossen. Die Stimmen der sieben Sängerinnen stecken im Metall.'],
+      veiled_vey: [19, 40, 'Die verschleierte Mieterin der Gießerei ist Miriam Vey. Sie trägt ein geliehenes Gesicht.'],
+    }],
+    ['e6', ['thirteenth', 'shadow_man'], 'oy_e6_schattenmann', 'Der dreizehnte Gast hat keinen eigenen Schatten. Er setzt sich aus den Schatten der Gäste zusammen.', {
+      thirteenth: [29, 40, 'Der dreizehnte Gast ist Lucan Mews. Er wirft keinen eigenen Schatten.'],
+      shadow_man: [17, 28, 'Der dreizehnte Gast setzt sich aus den Schatten der Gäste zusammen.'],
+    }],
+    ['e7', ['d7_child', 'd7_canal'], 'oy_e7_kohlenschacht', 'Ein Kind kam durch den Kohlenschacht. Das Wasser in Thornes Lunge stammt aus dem Kanal von Ashgrove.', {
+      d7_child: [1, 16, 'Ein Kind kam durch den Kohlenschacht in das verschlossene Kontor.'],
+      d7_canal: [17, 40, 'Thorne ist nicht im Kontor ertrunken. Das Wasser stammt aus dem Kanal von Ashgrove.'],
+    }],
+    ['e8', ['d8_thread', 'd8_tea'], 'oy_e8_traumfaden', 'Miss Wren gibt den Kindern Traumfaden in den Tee. Jeder Faden führt in den Keller.', {
+      d8_tea: [1, 16, 'Miss Wren gibt den Kindern jeden Abend Tee mit Traumfaden. Danach wandeln sie.'],
+      d8_thread: [17, 40, 'Jemand führt die Schlafwandler an Fäden. Alle Fäden laufen zur Kellertür.'],
+    }],
     ['e9', ['d9_ernte'], 'oy_e9_ernte', 'Jeder deiner Fälle war eine Ernte. Alles, was du befreit hast, stieg zu einem neuen Stern auf.'],
     ['e10', ['d9_falle'], 'oz_e10_briefe', 'Starling selbst hat die anonymen Briefe geschrieben. Sein Stern steckt im Papier.'],
-  ].map(([id, schluss, name, zeile]) => ({
+  ].map(([id, schluss, name, zeile, teile = null]) => ({
     id, schluss, wann: (f) => !f('kapitel1_done'),
     shots: () => [{ folge: k1(name), zeilen: [z(zeile)] }],
+    ...(teile && { teile: Object.fromEntries(Object.entries(teile).map(([sch, [von, bis, zl]]) => [sch, () => [{ folge: ausschnitt(k1(name), von, bis), zeilen: [z(zl)] }]])) }),
   })),
   // Kapitel 2–4 (Pakete PA–PC, Seb 17.12.: je Szene 40 Bilder, ersetzen die kurzen OT-Folgen)
   ...[
@@ -130,13 +170,26 @@ export const KERNSZENEN = [
 
 const flagsOf = (state) => (state?.flags instanceof Set ? state.flags : new Set(state?.flags ?? []));
 
-/** Szene für einen Auslöser ({ quest } oder { flag }) oder null: richtiges Kapitel, noch nicht gesehen. */
+const hatSchluss = (state) => (id) => (state?.hasConclusion ? state.hasConclusion(id) : (state?.conclusions ?? []).includes(id));
+
+/**
+ * Szene für einen Auslöser ({ quest }, { flag } oder { schluss }) oder null: richtiges Kapitel, noch nicht gesehen.
+ * Enthüllung mit mehreren Schlussfolgerungen: gemeinsame Szene erst, wenn alle gezogen sind, sonst nur der Teil der
+ * gerade gezogenen (einmal je Teil). Die gemeinsame Szene läuft auch, wenn ihre Teile schon liefen.
+ */
 export function kernszeneFuer(state, { quest = null, flag = null, schluss = null } = {}) {
   if (!state) return null;
   const fl = flagsOf(state);
   const f = (x) => fl.has(x);
+  const hat = hatSchluss(state);
   const def = KERNSZENEN.find((k) => ((quest && k.quest === quest) || (flag && k.flag === flag) || (schluss && k.schluss?.includes(schluss))) && !f(KS_FLAG(k.id)) && k.wann(f));
-  return def ? { id: def.id, kern: true, shots: def.shots() } : null;
+  if (!def) return null;
+  if (schluss && def.schluss.length > 1 && !def.schluss.every((s) => s === schluss || hat(s))) {
+    const teil = def.teile?.[schluss];
+    const id = KS_TEIL(def.id, schluss);
+    return teil && !f(KS_FLAG(id)) ? { id, kern: true, shots: teil() } : null;
+  }
+  return { id: def.id, kern: true, shots: def.shots(f, hat) };
 }
 
 /** Alle offenen Flaggen-Szenen (nach Fenstern geprüft). */
@@ -146,16 +199,25 @@ export function kernszeneNachFlagge(state) {
   return null;
 }
 
-/** Szene nach Id (Testmodus). */
-export function kernszeneBauen(id) {
-  const def = KERNSZENEN.find((k) => k.id === id);
-  return def ? { id: def.id, kern: true, shots: def.shots() } : null;
+/** Szene nach Id (Testmodus); `id__schluss` baut einen Teil. Mit `state`: Varianten nach Flaggen/Schlüssen (k1_flucht). */
+export function kernszeneBauen(id, state = null) {
+  const [haupt, teil] = id.split('__');
+  const def = KERNSZENEN.find((k) => k.id === haupt);
+  if (!def) return null;
+  if (teil) return def.teile?.[teil] ? { id, kern: true, shots: def.teile[teil]() } : null;
+  const fl = flagsOf(state);
+  return { id: def.id, kern: true, shots: def.shots((x) => fl.has(x), hatSchluss(state)) };
+}
+
+/** Alle Ids inkl. Teile (Testmodus, Tests). */
+export function ksAlleIds() {
+  return KERNSZENEN.flatMap((k) => [k.id, ...Object.keys(k.teile ?? {}).map((s) => KS_TEIL(k.id, s))]);
 }
 
 /** Alle deutschen Texte (Wörterbuch-Test). */
 export function ksAlleTexte() {
   const out = new Set();
-  const shots = [...KERNSZENEN.flatMap((k) => k.shots()), ...thronShots(true), ...thronShots(false), ...thronShots(true, true), ...thronShots(false, true)];
+  const shots = [...KERNSZENEN.flatMap((k) => [...k.shots(), ...Object.values(k.teile ?? {}).flatMap((t) => t()), ...(k.varianten?.().flat() ?? [])]), ...thronShots(true), ...thronShots(false), ...thronShots(true, true), ...thronShots(false, true)];
   for (const s of shots) {
     for (const k of ['ort', 'zeit']) if (s[k]) out.add(s[k]);
     for (const zl of s.zeilen ?? []) out.add(zl.text);
