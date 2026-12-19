@@ -62,7 +62,7 @@ const K1K2 = {
     fahrt_torf: {
       nerves: 2,
       sets_flags: ['k2_reise_torf'],
-      text: '„Fremde erkennt man in Wexmoor an den Schuhen“, sagt sie. „Zu sauber. Die Grauspäher tragen Sturmlaternen, und was im Lichtkegel steht, gehört ihnen. Bleib im Schatten, dann bist du Nebel.“\n\nSie zeigt aus dem Fenster, wo über dem Moor ein Licht kreist. „Der Leuchtturm. Kein Meer weit und breit, und trotzdem brennt er jede Nacht. Frag nicht, wofür. Wer fragt, steht irgendwann selbst im Licht.“',
+      text: '„Fremde erkennt man in Wexmoor an den Schuhen“, sagt sie. „Zu sauber. Die Grauspäher tragen Sturmlaternen, und was im Lichtkegel steht, gehört ihnen. Bleib im Schatten, dann bist du Nebel.“\n\nSie zeigt aus dem Fenster, wo über dem Moor ein Licht kreist. „Der Leuchtturm. Kein Meer weit und breit, nur das Moor, das zweimal am Tag ein wenig steigt und fällt. Moorflut sagen wir dazu. Und trotzdem brennt er jede Nacht. Frag nicht, wofür. Wer fragt, steht irgendwann selbst im Licht.“',
       choices: [{ text: 'Aus dem Fenster sehen.', next: 'einfahrt' }],
     },
     fahrt_briefe: {

@@ -94,6 +94,26 @@
             ]
           },
           {
+            "text": "Thorne. Wie Elias Thorne, der Lampenanzünder?",
+            "next": "vetter",
+            "requires_flags": [
+              "elias_rescued"
+            ],
+            "hide_if_gesehen": [
+              "erbe.vetter"
+            ]
+          },
+          {
+            "text": "Thorne. Wie Elias Thorne, der Lampenanzünder?",
+            "next": "vetter_tot",
+            "requires_flags": [
+              "elias_dead"
+            ],
+            "hide_if_gesehen": [
+              "erbe.vetter_tot"
+            ]
+          },
+          {
             "text": "Was hast du mit dem Kontor vor?",
             "next": "plans",
             "requires_quests_active": [
@@ -120,6 +140,24 @@
       },
       "plans": {
         "text": "„Verkaufen, die Schulden bezahlen und nie wieder eine Zahl ansehen. Und die Räumung von diesem Waisenhaus, die mein Onkel durchziehen wollte ... ach, was weiß ich.“",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "vetter": {
+        "text": "Edmund verzieht den Mund. „Ein Vetter. Der Zweig der Familie, der Laternen anzündet, statt Zinsen zu zählen. Onkel Josiah hat ihn nie zum Essen eingeladen.“ Er reibt sich die Schläfe. „Ich hab gehört, du hast ihn aus dem Kanal geholt. Gut. Einer von uns sollte alt werden.“",
+        "choices": [
+          {
+            "text": "Danke.",
+            "next": "start"
+          }
+        ]
+      },
+      "vetter_tot": {
+        "text": "Edmund verzieht den Mund. „Ein Vetter. Der Zweig der Familie, der Laternen anzündet, statt Zinsen zu zählen. Onkel Josiah ist nicht einmal zu seiner Beerdigung gegangen.“ Er sieht auf seine Hände. „Jetzt sind beide fort, der Laternen-Thorne und der Zinsen-Thorne. Übrig bin nur ich, mit meinem Kater.“",
         "choices": [
           {
             "text": "Danke.",
