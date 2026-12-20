@@ -19,5 +19,27 @@ export function typoEn(s) {
   if (t.includes('the The ')) t = t.replace(/\bthe The /g, 'the ');
   // Prüfung NY: eingesetzte Zitate mit eigenem Satzzeichen („…cold.”.“) bekommen keinen zweiten Punkt
   if (t.includes('”')) t = t.replace(/([.!?])”\./g, '$1”');
+  if (t.includes('“')) t = nestQuotes(t);
   return t;
+}
+
+/**
+ * Zitat im Zitat (Marlowes Rat: “Case 1, next: “Travel to …”.”) bekommt innen einfache Anführungszeichen: “… ‘…’ …”.
+ * Nur bei sauber geschachtelten Paaren; offene Absatz-Zitate (englisch ohne schließendes ”) bleiben unberührt.
+ */
+export function nestQuotes(s) {
+  let tief = 0;
+  let max = 0;
+  for (const ch of s) {
+    if (ch === '“') max = Math.max(max, ++tief);
+    else if (ch === '”' && --tief < 0) return s;
+  }
+  if (tief !== 0 || max < 2) return s;
+  let out = '';
+  for (const ch of s) {
+    if (ch === '“') out += tief++ > 0 ? '‘' : '“';
+    else if (ch === '”') out += --tief > 0 ? '’' : '”';
+    else out += ch;
+  }
+  return out;
 }

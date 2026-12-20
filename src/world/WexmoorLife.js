@@ -54,6 +54,22 @@ export function preloadWexmoorLife(scene) {
 }
 
 /** Sprechblase für Gerede: 9-Slice-Blase mit Zipfel zur Figur, sonst schlichtes Papierschild. */
+/**
+ * Bereich der HUD-Leisten oben links (#ui .hud-left) in Weltkoordinaten der Kamera, oder null (Kampf, Tests ohne Seite).
+ */
+export function hudSperre(scene, view) {
+  if (typeof document === 'undefined' || !scene.mapDef) return null;
+  const el = document.querySelector('#ui .hud-left');
+  const canvas = scene.game?.canvas;
+  if (!el || !canvas) return null;
+  const r = el.getBoundingClientRect();
+  const c = canvas.getBoundingClientRect();
+  if (!r.width || !r.height || !c.width || !c.height) return null;
+  const sx = view.width / c.width;
+  const sy = view.height / c.height;
+  return { right: view.x + (r.right - c.left) * sx + 2, bottom: view.y + (r.bottom - c.top) * sy + 2 };
+}
+
 export function speechBubble(scene, text, who, view) {
   const label = scene.add.text(0, 0, text, { fontFamily: 'monospace', fontSize: '8px', color: '#1a1c2c', wordWrap: { width: 130 }, align: 'center' }).setOrigin(0.5);
   const w = Math.ceil(label.width) + 12;
@@ -63,9 +79,15 @@ export function speechBubble(scene, text, who, view) {
     : scene.add.rectangle(0, 0, w, h, 0xe9e0c8);
   const tail = art ? scene.add.image(0, h / 2 + 2, AE_BUBBLE_KEY, 'sprechzipfel_0') : null;
   let y = who.y - 34 - h / 2;
-  const above = y - h / 2 >= view.y + 2;
-  if (!above) { y = who.y + 4 + h / 2; tail?.setY(-h / 2 - 2).setFlipY(true); }
-  const x = Phaser.Math.Clamp(who.x, view.x + w / 2 + 2, view.right - w / 2 - 2);
+  let x = Phaser.Math.Clamp(who.x, view.x + w / 2 + 2, view.right - w / 2 - 2);
+  // Die Leisten oben links (Leben, Nerven, Geld, Tippleiste) liegen als HTML über dem Bild: Blasen dort machten beides unlesbar
+  const hud = hudSperre(scene, view);
+  const trifftHud = (yy) => hud && x - w / 2 < hud.right && yy - h / 2 < hud.bottom;
+  let above = y - h / 2 >= view.y + 2 && !trifftHud(y);
+  if (!above) {
+    y = who.y + 4 + h / 2; tail?.setY(-h / 2 - 2).setFlipY(true);
+    if (trifftHud(y)) x = Math.min(view.right - w / 2 - 2, hud.right + w / 2 + 2); // auch darunter zu hoch: neben die Leisten
+  }
   tail?.setX(Phaser.Math.Clamp(who.x - x, -w / 2 + 6, w / 2 - 6));
   return scene.add.container(x, y, [bg, ...(tail ? [tail] : []), label]).setDepth(9000).setAlpha(0);
 }

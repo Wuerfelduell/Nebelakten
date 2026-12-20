@@ -62,6 +62,8 @@ export class WorldSceneKlang {
    */
   updateGossip(delta, blocked) {
     this.gossipT = (this.gossipT ?? 6000) - delta;
+    // Gespräch, Karte oder Menü offen: eine laufende Blase verschwindet (sie lag sonst halb unter dem Dialogfenster)
+    if (blocked && this.gossipBubble?.active) { this.tweens.killTweensOf(this.gossipBubble); this.gossipBubble.destroy(); this.gossipBubble = null; }
     if (this.gossipT > 0 || blocked) return;
     this.gossipT = 9000 + Math.random() * 7000;
     const city = this.mapDef.city ?? 'kettlegate';

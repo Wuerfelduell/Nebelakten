@@ -67,9 +67,9 @@ const ALLE = [
 /** Sätze je Stadt. */
 const SAETZE = {
   kettlegate: [
-    { text: T('Die Gaslaternen in Ashgrove brennen wieder. Wer hätte das gedacht.', 'The gas lamps in Ashgrove are burning again. Who’d have thought.'), if: { requires_quests_done: ['case_01'] } },
+    { text: T('Die Gaslaternen in Ashgrove brennen wieder. Wer hätte das gedacht.', 'The gas lamps in Ashgrove are burning again. Who’d have thought.'), if: { requires_quests_done: ['case_01'], hide_if_flags: ['c1_wrong'] } }, // falsch gelöst: die zweite Laterne erlischt
     { text: T('Man redet vom neuen Gesicht im Revier. Bringt die Toten zum Reden, sagt man.', 'People talk about the new face at the station. Makes the dead talk, they say.'), if: { requires_quests_done: ['case_02'] } },
-    { text: T('Das Revier hat gründlich ausgemistet. Keiner singt mehr für Vey.', 'The station’s had a proper clear-out. Nobody sings for Vey anymore.'), if: { requires_quests_done: ['case_03'] } },
+    { text: T('Das Revier hat gründlich ausgemistet. Keiner singt mehr für Vey.', 'The station’s had a proper clear-out. Nobody sings for Vey anymore.'), if: { requires_quests_done: ['case_03'], hide_if_flags: ['c3_wrong'] } }, // falsch gelöst: Holt fliegt, Rook bleibt
     { text: T('Die Uhr am Nordtor schlägt wieder richtig. Um 3:33 schau ich trotzdem weg.', 'The North Gate clock strikes right again. At 3:33 I still look away.'), if: { requires_quests_done: ['case_04'] } },
     { text: T('Die Gießerei am Kanal ist kalt. Endlich schläft man wieder.', 'The foundry by the canal has gone cold. You can finally sleep again.'), if: { requires_quests_done: ['case_05'] } },
     { text: T('Die Ashcombes werfen wieder Schatten. Sagt das Dienstmädchen.', 'The Ashcombes cast shadows again. So the maid says.'), if: { requires_quests_done: ['case_06'] } },
@@ -196,7 +196,7 @@ const SAETZE = {
 /** Gespräche zweier Passanten je Stadt (zwei bis drei Zeilen, abwechselnd). */
 const GESPRAECHE = {
   kettlegate: [
-    { zeilen: [T('Hast du die Laterne an der Brücke gesehen?', 'Seen the lantern at the bridge?'), T('Brennt wieder. Elias hätte sich gefreut.', 'Burning again. Elias would have been pleased.')], if: { requires_quests_done: ['case_01'] } },
+    { zeilen: [T('Hast du die Laterne an der Brücke gesehen?', 'Seen the lantern at the bridge?'), T('Brennt wieder. Elias hätte sich gefreut.', 'Burning again. Elias would have been pleased.')], if: { requires_quests_done: ['case_01'], requires_flags: ['elias_dead'], hide_if_flags: ['c1_wrong'] } }, // „hätte sich gefreut“ passt nur, wenn Elias tot ist und die Laterne trotzdem wieder brennt
     { zeilen: [T('Price war heut wieder auf dem Markt.', 'Price was at the market again today.'), T('Hat er jemanden verhaftet?', 'Arrest anyone?'), T('Einen Apfel. Ohne zu zahlen.', 'An apple. Without paying.')], wann: TAG },
     { zeilen: [T('Hörst du das? Die Glocke, die es nicht gibt.', 'Hear that? The bell that doesn’t exist.'), T('Ich hör nichts. Ich hör schon lange nichts mehr.', 'I hear nothing. I haven’t heard anything for a long time.')], wann: NACHT, hide: { requires_quests_done: ['case_05'] } },
     { zeilen: [T('Marlowe hat heute ihre Tür offen gelassen.', 'Marlowe left her door open today.'), T('Für wen?', 'For whom?'), T('Für jemand Bestimmten. Hab ich noch nie erlebt.', 'For someone in particular. Never seen that before.')], if: { requires_honor: 35 } },
