@@ -268,7 +268,7 @@ export const SL_TRATSCH = {
   briarholt: [
     [T('Wie lange bist du schon zur Kur?', 'How long have you been taking the cure?'), T('Ich weiß es nicht mehr.', 'I don’t remember anymore.')],
     [T('Der Arzt sagt, es wird besser.', 'The doctor says it’s getting better.'), T('Das sagt er allen.', 'He says that to everyone.')],
-    [T('Hast du Frau Pell gesehen?', 'Have you seen Mrs Pell?'), T('Seit dem Tee nicht mehr.', 'Not since tea.')],
+    [T('Hast du Frau Pell gesehen?', 'Have you seen Mrs. Pell?'), T('Seit dem Tee nicht mehr.', 'Not since tea.')],
   ],
   varrowmouth: [
     [T('Die Flut war heut höher als im Register.', 'High tide was higher than the register says.'), T('Dann ändern sie das Register.', 'Then they’ll change the register.')],

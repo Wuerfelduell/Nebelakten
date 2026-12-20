@@ -254,7 +254,7 @@ const GESPRAECHE = {
     { zeilen: [T('Die Suppe im Palmhaus war warm.', 'The soup in the palm house was warm.'), T('Das einzige Warme hier.', 'The only warm thing here.')], ende: ['bha_winter'] },
     { zeilen: [T('Wo ist mein Mittwoch?', 'Where’s my Wednesday?'), T('In der Klappe. Mit deinem Namen dran.', 'In the hatch. With your name on it.')], ende: ['bha_verwahrt'] },
     { zeilen: [T('Wer geht da nachts über die Promenade?', 'Who walks the promenade at night?'), T('Die, die nicht schlafen dürfen.', 'The ones not allowed to sleep.')], wann: NACHT },
-    { zeilen: [T('Hast du Frau Pell gesehen?', 'Have you seen Mrs Pell?'), T('Beim Frühstück. Zweimal.', 'At breakfast. Twice.')], wann: MORGEN },
+    { zeilen: [T('Hast du Frau Pell gesehen?', 'Have you seen Mrs. Pell?'), T('Beim Frühstück. Zweimal.', 'At breakfast. Twice.')], wann: MORGEN },
   ],
   varrowmouth: [
     { zeilen: [T('Steht dein Name schon drin?', 'Is your name in it yet?'), T('Im Register? Hoffentlich nicht.', 'In the register? I hope not.'), T('Meiner schon. Seit gestern.', 'Mine is. Since yesterday.')] },

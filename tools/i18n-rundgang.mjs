@@ -11,7 +11,7 @@ const url = process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:
 const b = await chromium.launch(); const p = await b.newPage();
 p.on('pageerror', (e) => console.log('Seitenfehler:', e.message.slice(0, 200)));
 await p.goto(url); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('nebelakten-lang', 'en'); });
-await p.goto(url); await p.waitForTimeout(2500);
+await p.goto(url); await p.waitForFunction(() => window.__nebel?.ui && !window.__nebel.ui.booting && window.__i18nLookup?.("Ich mache mich auf den Weg.") != null, null, { timeout: 180000, polling: 500 }); // Wörterbuch geladen (fester Takt war auf kaltem Dev-Server zu kurz)
 const r = await p.evaluate(async () => {
   const { ui, state, content } = window.__nebel; const wait = (ms) => new Promise((res) => setTimeout(res, ms));
   const tm = await import('/src/ui/TitleMenu.js');
