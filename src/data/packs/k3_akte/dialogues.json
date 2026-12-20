@@ -559,11 +559,11 @@
             "next": "k3a_11_s1"
           },
           {
-            "text": "Gesperrter Fahrplan untersuchen.",
+            "text": "Gesperrten Fahrplan untersuchen.",
             "next": "k3a_11_s2"
           },
           {
-            "text": "Nasser Stempel untersuchen.",
+            "text": "Nassen Stempel untersuchen.",
             "next": "k3a_11_s3"
           },
           {
@@ -993,7 +993,7 @@
             ]
           },
           {
-            "text": "Trockener Übergang untersuchen.",
+            "text": "Trockenen Übergang untersuchen.",
             "next": "k3a_14_s4",
             "requires_flags": [
               "k3a_14_passage"
@@ -1760,7 +1760,7 @@
             ]
           },
           {
-            "text": "Nächster Halt untersuchen.",
+            "text": "Nächsten Halt untersuchen.",
             "next": "k3a_24_s4",
             "requires_flags": [
               "k3a_24_passage"
@@ -2502,7 +2502,7 @@
         "text": "Gallowmere tritt aus einem Schatten ohne Schritte. „Es fehlen noch Antworten“, sagt er. Sein Mantel endet dort, wo das alte Gleis endet.",
         "choices": [
           {
-            "text": "Eigener Listeneintrag untersuchen.",
+            "text": "Eigenen Listeneintrag untersuchen.",
             "next": "k3a_34_s1"
           },
           {
@@ -2822,7 +2822,7 @@
             "next": "k3a_42_s3"
           },
           {
-            "text": "Unterbrochener Test untersuchen.",
+            "text": "Unterbrochenen Test untersuchen.",
             "next": "k3a_42_s4"
           },
           {
@@ -2972,7 +2972,7 @@
             "next": "k3a_43_probe"
           },
           {
-            "text": "Leerer Trichter untersuchen.",
+            "text": "Leeren Trichter untersuchen.",
             "next": "k3a_43_s1"
           },
           {
@@ -3638,7 +3638,7 @@
             "next": "k3a_53_s3"
           },
           {
-            "text": "Zweiter Befehl untersuchen.",
+            "text": "Zweiten Befehl untersuchen.",
             "next": "k3a_53_s4"
           },
           {
@@ -3793,7 +3793,7 @@
             ]
           },
           {
-            "text": "Letzter Rundgang untersuchen.",
+            "text": "Letzten Rundgang untersuchen.",
             "next": "k3a_54_s4",
             "requires_flags": [
               "k3a_54_passage"
