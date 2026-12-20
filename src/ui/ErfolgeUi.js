@@ -1,3 +1,4 @@
+import { ladebildAktiv } from './Ladebildschirm.js';
 // Erfolge in der Oberfläche: Seite (Notizbuch, Pausen- und Hauptmenü) und Einblendung beim Freischalten.
 import { SPRITE_BASE } from '../world/assets.js';
 import { erfolgeInSave } from '../core/Erfolge.js';
@@ -78,7 +79,13 @@ export function erfolgBanner(ui, def) {
     if (!d) return;
     // Codex KD-V2 (09.12.): nicht über ein offenes Fenster (Epilog, Kapitelbuch, Dialog) legen, sondern warten, bis es zu ist (außer im Kampf)
     const layer = root.querySelector('.layer');
-    if (layer?.childElementCount && !root.classList.contains('in-combat')) { setTimeout(zeige, 600); return; }
+    // Prüfung EA-Ende 20.12.: auch nicht während einer Zwischenszene oder eines Ladebilds, sonst lag „Akte Dunscar“ (Sturz) über der Kapitelende-Karte
+    const base = ui.base ?? ui;
+    // Zwischen zwei Fenstern (Sturz-Szene → Reise → Pfiffs Zettel) ist kurz alles frei: erst zeigen, wenn es zwei Prüfungen in Folge frei bleibt
+    const belegt = (layer?.childElementCount && !root.classList.contains('in-combat')) || base.zw || ladebildAktiv();
+    if (belegt) { queue.frei = false; setTimeout(zeige, 600); return; }
+    if (!queue.frei && !root.classList.contains('in-combat')) { queue.frei = true; setTimeout(zeige, 600); return; }
+    queue.frei = false;
     const el = document.createElement('div');
     el.className = 'erfbanner';
     el.innerHTML = `${erfIcon(d.index, true, n, 1 / 4, 'erfbannerico')}<div><small>Erfolg freigeschaltet</small><b>${esc(d.name)}</b></div>`;

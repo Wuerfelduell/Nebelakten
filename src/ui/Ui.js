@@ -732,6 +732,7 @@ export class Ui {
       this.onDismiss = ch.done ?? null;
       this.sfx(uiSound('message', 'chapter'));
       this.layer.querySelector('.panel.message')?.classList.add('chapterbook'); // Grundpaket: aufgeschlagenes Notizbuch (07_02)
+      if (ch.ea) this.layer.querySelector('.panel.message')?.classList.add('ea-ende'); // EA-Ende nach Kapitel 3: Hinweis als eigener Zettel (Prüfung 20.12.)
     } else if (!this.isHalf && (this.state.checkStatistik?.(), this.state.statRueckblickOffen?.()) && !this.state.kapitelendeWartet?.() && this.showRueckblick()) {
       // Kapitelende: Rückblick nach Schlussbild und Kapitelkarte, vor Kampf oder Weiterreise (im Splitscreen erst, wenn beide Hälften frei sind)
     } else if (!this.isHalf && !this.netGuest && abspannOffen(this.state)) {
