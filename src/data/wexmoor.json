@@ -593,7 +593,7 @@
           }
         },
         {
-          "text": "Finde heraus, wer wusste, dass du kommst",
+          "text": "Optional: Wer wusste, dass du kommst?",
           "done": {
             "requires_conclusions": [
               "dk2_erwartet"

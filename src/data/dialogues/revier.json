@@ -537,7 +537,7 @@
         ]
       },
       "accuse": {
-        "text": "Ich höre.",
+        "text": "Ich höre. Was du jetzt sagst, kommt so in die Akte.",
         "choices": [
           {
             "text": "Hester ist weggelaufen, wie Constable Rook sagt.",
@@ -713,7 +713,7 @@
         ]
       },
       "accuse3": {
-        "text": "Wer?",
+        "text": "Wer? Was du jetzt sagst, kommt so in die Akte.",
         "choices": [
           {
             "text": "Sergeant Holt.",
@@ -851,7 +851,7 @@
         ]
       },
       "accuse4": {
-        "text": "Marlowe legt den Füller weg. „Wer?“",
+        "text": "Marlowe legt den Füller weg. „Wer? Was du jetzt sagst, kommt so in die Akte.“",
         "choices": [
           {
             "text": "Der Maskenmacher Jonas Pell.",
@@ -962,7 +962,7 @@
         ]
       },
       "accuse5": {
-        "text": "Marlowe dreht die Liste mit den sieben Namen um. „Wer, und wo?“",
+        "text": "Marlowe dreht die Liste mit den sieben Namen um. „Wer, und wo? Was du jetzt sagst, kommt so in die Akte.“",
         "choices": [
           {
             "text": "Die Rostbrüder. Price hat recht.",
@@ -1141,7 +1141,7 @@
         ]
       },
       "accuse6": {
-        "text": "„Wer ist der dreizehnte Gast?“",
+        "text": "„Wer ist der dreizehnte Gast? Was du jetzt sagst, kommt so in die Akte.“",
         "choices": [
           {
             "text": "Madame Orsolya. Sie hat die Gäste verflucht.",
@@ -1284,7 +1284,7 @@
         ]
       },
       "accuse7": {
-        "text": "„Wer hat Thorne ertränkt?“",
+        "text": "„Wer hat Thorne ertränkt? Was du jetzt sagst, kommt so in die Akte.“",
         "choices": [
           {
             "text": "Der Neffe, Edmund Thorne.",
@@ -1369,7 +1369,7 @@
         ]
       },
       "accuse78": {
-        "text": "Marlowe legt die Akte Thorne neben deine Notizen über St. Brigid. „Erklär mir das.“",
+        "text": "Marlowe legt die Akte Thorne neben deine Notizen über St. Brigid. „Erklär mir das. Was du jetzt sagst, kommt so in die Akte.“",
         "choices": [
           {
             "text": "Der Rattenfänger lockt die Kinder weg.",
@@ -1547,7 +1547,7 @@
         ]
       },
       "accuse9": {
-        "text": "Marlowe schließt die Tür. „Price hat heute einen Haftbefehl beantragt. Gegen dich. Ich habe ihn bis morgen früh liegen lassen.“ Sie setzt sich. „Also. Wer steckt hinter allem?“",
+        "text": "Marlowe schließt die Tür. „Price hat heute einen Haftbefehl beantragt. Gegen dich. Ich habe ihn bis morgen früh liegen lassen.“ Sie setzt sich. „Also. Wer steckt hinter allem? Was du jetzt sagst, kommt so in die Akte.“",
         "choices": [
           {
             "text": "Miriam Vey. Der Chor hat nie aufgehört.",

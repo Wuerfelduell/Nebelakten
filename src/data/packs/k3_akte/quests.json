@@ -159,7 +159,7 @@
     "title": "Der letzte Zug 3/5: Was antwortet",
     "kind": "side",
     "case": "k3_nachtzug",
-    "summary": "Vertraute Stimmen, gekaufte Stimmen, ein Fahrmeister, der nicht weiß, dass er tot ist. Finde heraus, was im Zug antwortet.",
+    "summary": "Vertraute Stimmen, gekaufte Stimmen, ein Fahrmeister, der seine Strecke nicht verlässt. Finde heraus, was im Zug antwortet.",
     "steps": [
       {
         "text": "Die Stimme der Mutter",
@@ -236,7 +236,7 @@
     "title": "Der letzte Zug 4/5: Eine Antwort zu viel",
     "kind": "side",
     "case": "k3_nachtzug",
-    "summary": "Die alte Leitung hat die Verschollenen vertuscht, und die Schlucht wächst mit jedem Ruf. Finde heraus, wie der Rundruf geschaltet ist.",
+    "summary": "Was hat die alte Leitung damals verschwiegen, und warum bebt die Schlucht bei jedem Ruf? Finde heraus, wie der Rundruf geschaltet ist.",
     "steps": [
       {
         "text": "Der unterzeichnete Verschluss",
