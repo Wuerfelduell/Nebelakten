@@ -90,6 +90,12 @@ export function fallStempel(ui, el, art) {
     st.setAttribute('aria-label', art.text);
     st.innerHTML = `<span>${esc(art.text)}</span>`;
     el.appendChild(st);
+    // Auf Höhe des Weiter-Knopfs rechts daneben: weiter unten verdeckte der Stempel die Zeile mit Ansehen und neuem Rang
+    const knopf = el.querySelector('[data-act=ok]');
+    if (knopf && knopf.offsetParent === st.offsetParent) {
+      st.style.bottom = 'auto';
+      st.style.top = `${Math.round(knopf.offsetTop + knopf.offsetHeight / 2 - st.offsetHeight / 2)}px`;
+    }
     ui.sfx?.(art.klang);
   }, 650);
 }

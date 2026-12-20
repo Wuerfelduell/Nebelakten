@@ -503,6 +503,13 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     }, { once: true });
   }
   const items = () => [...el.querySelectorAll(MENU_ITEMS)].filter((el) => !el.disabled && el.offsetParent !== null);
+  let mausBewegt = false;
+  let mausStart = null;
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || mausBewegt) return;
+    mausStart ??= [e.clientX, e.clientY];
+    if (Math.abs(e.clientX - mausStart[0]) + Math.abs(e.clientY - mausStart[1]) > 3) mausBewegt = true;
+  });
   el.addEventListener('focusin', (e) => {
     const i = items().indexOf(e.target);
     if (i >= 0) focusItem(ui, i, true);
@@ -595,7 +602,8 @@ function bind(ui, el, { slots = [], saved = null, active = 1, view, re = (v, opt
     const rail = btn.querySelector('.tm-rail');
     if (rail) ziehRegler(rail, VOL_STEPS, (v) => act(btn, { set: v }));
     btn.addEventListener('click', () => act(btn));
-    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') focusItem(ui, items().indexOf(btn), true); });
+    // Erst nach echter Mausbewegung: nach dem Klick auf „Neues Spiel“ lag der stehende Zeiger auf „Leicht“ und überschrieb die Vorauswahl „Normal“
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && mausBewegt) focusItem(ui, items().indexOf(btn), true); });
   };
   items().filter((b) => !b.matches('input')).forEach(wire); // Textfelder: eigene Lauscher (Konto, Freunde, Raumcode)
   ui.titleAct = act;
