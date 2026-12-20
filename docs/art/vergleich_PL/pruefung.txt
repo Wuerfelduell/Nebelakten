@@ -1,0 +1,47 @@
+Prüfung PL gegen origin/main
+
+public/sprites/battle/enemy_bn_holts_schatten_pl.png  [neu]  288x240, 30 Farben; Figur 38–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_aschenmutter_pl.png  [neu]  288x240, 36 Farben; Figur 38–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_bote_pl.png  [neu]  288x240, 33 Farben; Figur 39–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_falsches_signal_pl.png  [neu]  288x240, 36 Farben; Figur 34–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_listenfresserin_pl.png  [neu]  288x240, 35 Farben; Figur 29–34 px in 48er-Zelle
+public/sprites/battle/enemy_dan_lohnfresserin_pl.png  [neu]  288x240, 34 Farben; Figur 39–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_schichtbaron_pl.png  [neu]  288x240, 34 Farben; Figur 38–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_staubkoenig_pl.png  [neu]  288x240, 35 Farben; Figur 34–44 px in 48er-Zelle
+public/sprites/battle/enemy_dan_weisse_kraehe_pl.png  [neu]  288x240, 37 Farben; Figur 39–44 px in 48er-Zelle
+public/sprites/battle/enemy_kokonspinne_pl.png  [neu]  384x320, 37 Farben; Figur 42–51 px in 64er-Zelle
+public/sprites/battle/enemy_nba_glutnest_pl.png  [neu]  384x320, 36 Farben; Figur 44–53 px in 64er-Zelle
+public/sprites/battle/enemy_nba_hauer_pl.png  [neu]  384x320, 34 Farben; Figur 53–54 px in 64er-Zelle
+public/sprites/battle/enemy_nba_prediger_pl.png  [neu]  288x240, 36 Farben; Figur 40–44 px in 48er-Zelle
+public/sprites/battle/enemy_za_salzkraehe_pl.png  [neu]  288x240, 34 Farben; Figur 29–34 px in 48er-Zelle
+public/sprites/characters/F_ow_bn_holts_schatten_pl.png  [neu]  64x128, 17 Farben
+public/sprites/characters/F_ow_dan_aschenmutter_pl.png  [neu]  64x128, 30 Farben
+public/sprites/characters/F_ow_dan_bote_pl.png  [neu]  64x128, 20 Farben
+public/sprites/characters/F_ow_dan_falsches_signal_pl.png  [neu]  64x128, 28 Farben
+public/sprites/characters/F_ow_dan_listenfresserin_pl.png  [neu]  64x128, 26 Farben
+public/sprites/characters/F_ow_dan_lohnfresserin_pl.png  [neu]  64x128, 27 Farben
+public/sprites/characters/F_ow_dan_schichtbaron_pl.png  [neu]  64x128, 25 Farben
+public/sprites/characters/F_ow_dan_staubkoenig_pl.png  [neu]  64x128, 27 Farben
+public/sprites/characters/F_ow_dan_weisse_kraehe_pl.png  [neu]  64x128, 30 Farben
+public/sprites/characters/F_ow_kokonspinne_pl.png  [neu]  64x128, 24 Farben
+public/sprites/characters/F_ow_nba_glutnest_pl.png  [neu]  64x128, 27 Farben
+public/sprites/characters/F_ow_nba_hauer_pl.png  [neu]  64x128, 29 Farben
+public/sprites/characters/F_ow_nba_prediger_pl.png  [neu]  64x128, 24 Farben
+public/sprites/characters/F_ow_za_salzkraehe_pl.png  [neu]  64x128, 24 Farben
+public/sprites/ui/bestiary/F_bn_holts_schatten.png  [neu]  96x128, 31 Farben
+public/sprites/ui/bestiary/F_dan_aschenmutter_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_dan_bote_elite.png  [neu]  96x128, 36 Farben
+public/sprites/ui/bestiary/F_dan_falsches_signal_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_dan_listenfresserin_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_dan_lohnfresserin_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_dan_schichtbaron_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_dan_staubkoenig_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_dan_weisse_kraehe_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_kokonspinne.png  [überschrieben]  96x128, 38 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/F_nba_glutnest_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_nba_hauer_elite.png  [neu]  96x128, 38 Farben
+public/sprites/ui/bestiary/F_nba_prediger_elite.png  [neu]  96x128, 35 Farben
+public/sprites/ui/bestiary/gr_za_salzkraehe.png  [überschrieben]  96x128, 38 Farben; 97 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
