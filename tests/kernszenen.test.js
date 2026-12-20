@@ -121,3 +121,20 @@ test('Flucht aus Kettlegate: Untertitel verraten nicht, was das Ende offenlässt
   assert.match(texte(flucht(['star_fallen'], ['d9_falle'])), /Starlings/);
   assert.match(texte(flucht(['star_gone', 'marlowe_trusts'])), /Starlings.*Marlowe/);
 });
+
+test('Codex PH C1: Lange Lesezeit dehnt den Bildtakt (höchstens ×1,5), das Schlussbild steht nicht mehr sekundenlang allein', async () => {
+  const { folgeGedehnt, folgeDauer, zeilenDauer, FOLGE_DEHNUNG_MAX } = await import('../src/ui/Zwischenszene.js');
+  const lesen = (s) => 1000 + s.zeilen.reduce((a, l) => a + zeilenDauer(l.text), 0);
+  for (const sieg of [true, false]) {
+    const thron = thronShots(sieg)[1];
+    const neu = folgeGedehnt(thron);
+    assert.ok(folgeDauer(neu.folge) > folgeDauer(thron.folge), 'Thron-Folge wird gedehnt');
+    assert.ok(lesen(thron) - folgeDauer(neu.folge) < 2000, 'Rest nach der Waage unter 2 s');
+    assert.equal(neu.folge.bilder, thron.folge.bilder, 'gleiche Bilder, keine Schleife');
+    assert.ok(Math.max(...neu.folge.takt.map((t, i) => t / thron.folge.takt[i])) <= FOLGE_DEHNUNG_MAX + 0.01);
+    assert.ok(shotDauer(neu) <= shotDauer(thron) + 1, 'Szene wird nicht länger als die Lesezeit');
+  }
+  // Kurze Zeile zu langer Folge: bleibt unverändert
+  const kurz = thronShots(true)[0];
+  assert.equal(folgeGedehnt(kurz), kurz);
+});

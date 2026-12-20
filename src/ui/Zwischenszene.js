@@ -40,6 +40,24 @@ export function folgeDauer(f) {
   return (f?.takt ?? []).reduce((a, b) => a + b, 0);
 }
 
+/**
+ * Codex PH C1 (20.12.): Dauert das Lesen deutlich länger als die Bildfolge, stand das Schlussbild bis zu 4,5 s allein
+ * (z. B. Waage am Thron). Dann wird der Takt gleichmäßig gedehnt, höchstens ×1,5, so dass die Folge etwa mit der
+ * Lesezeit endet. Gleiche Lesezeit, gleiche Bilder, keine Schleife.
+ */
+export const FOLGE_REST_MAX = 2500;
+export const FOLGE_DEHNUNG_MAX = 1.5;
+export function folgeGedehnt(shot) {
+  const takt = shot?.folge?.takt;
+  const z = shot?.zeilen ?? [];
+  if (!takt?.length || !z.length) return shot;
+  const f = folgeDauer(shot.folge);
+  const lesen = 1000 + z.reduce((s, l) => s + zeilenDauer(l.text), 0);
+  if (!f || lesen - f <= FOLGE_REST_MAX) return shot;
+  const faktor = Math.min(FOLGE_DEHNUNG_MAX, (lesen - 1500) / f);
+  return { ...shot, folge: { ...shot.folge, takt: takt.map((t) => Math.round(t * faktor)) } };
+}
+
 /** Frühester Wechsel nach einer Bildfolge: alle Bilder gezeigt, das letzte steht noch kurz (Kettlegate-Folgen sind länger als ihre Zeile). */
 const folgeEnde = (shot) => (shot?.folge ? folgeDauer(shot.folge) + 1500 : 0);
 
@@ -479,7 +497,7 @@ export function zeigeZwischenszene(ui, szene, onDone) {
 function naechsteEinstellung(ui) {
   const zw = ui.zw;
   zw.i += 1;
-  const shot = zw.szene.shots[zw.i];
+  const shot = folgeGedehnt(zw.szene.shots[zw.i]);
   if (!shot) { abschluss(ui, zw, true); return; }
   const el = zw.el;
   zw.shot = shot;
