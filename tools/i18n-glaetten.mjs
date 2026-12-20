@@ -13,7 +13,7 @@ const dry = process.argv.includes('--dry');
 const dir = 'src/i18n/en';
 // Diese Wörterbücher erzeugen Skripte aus den Daten (Tests vergleichen sie): dort an der Quelle korrigieren.
 // Typografie (Prozent, Anführungszeichen, Apostroph) erledigt core/I18n.js beim Anzeigen für alle Texte.
-const ERZEUGT = new Set(['kapitel3_stimmen', 'erfolge', 'varrowmouth_gezeiten', 'heimkehr', 'nebenaufgaben', 'pfadviertel_geschichten', 'pfadviertel_leben', 'rivale', 'seq1_beyonder', 'stadt_leben', 'varrowmouth_einwohner', 'abspann', 'pfadviertel', 'relikt_namen', 'einwohner_geplauder', 'zeitung_echo']);
+const ERZEUGT = new Set(['kapitel3_stimmen', 'geruechte', 'chronik', 'vm_hinweise', 'lagerfeuer', 'erfolge', 'varrowmouth_gezeiten', 'heimkehr', 'nebenaufgaben', 'pfadviertel_geschichten', 'pfadviertel_leben', 'rivale', 'seq1_beyonder', 'stadt_leben', 'varrowmouth_einwohner', 'abspann', 'pfadviertel', 'relikt_namen', 'einwohner_geplauder', 'zeitung_echo']);
 
 // Glossar: feste Begriffe (Wert-Ersetzungen, überall)
 const RULES = [
@@ -28,10 +28,14 @@ const RULES = [
   // Artefakt = artefact (britische Schreibung wie harbour, colour)
   [/\b([Aa])rtifact(s?)\b/g, '$1rtefact$2'],
   // Nerven als Vorrat = nerves
-  [/(\b\d+|\{\d\}|\bless|\bmore|additional|max\.?|half|your) nerve\b(?! (?:recovery|cost|thread|coil|shock|abilit))/g, '$1 nerves'],
+  [/(\b\d+|\{\d\}|\bless|\bmore|additional|max\.?|half|your) nerve\b(?! (?:recovery|cost|thread|coil|shock|abilit|pool|reserve))/g, '$1 nerves'],
   [/\bcosts nerve\b/g, 'costs nerves'],
   [/\bhealth and nerve\b/g, 'health and nerves'],
   [/^Nerve pays for\b/g, 'Nerves pay for'],
+  // Einheitlich (EN-Prüfung 20.12.): Night Market als Ortsname, „Sequence 7“ groß, „Mr.“/„Mrs.“ mit Punkt
+  [/\b([Tt]he|[Aa]) night market\b/g, '$1 Night Market'],
+  [/(?<![A-Za-z])sequence (?=\d)/g, 'Sequence '],
+  [/\b(Mrs?) (?=[A-Z][a-z])/g, '$1. '],
   [/\s{2,}(?=\S)/g, (m) => (m.includes('\n') ? m : ' ')],
 ];
 

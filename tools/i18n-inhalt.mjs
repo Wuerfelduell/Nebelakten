@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const url = process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:5179/';
 const b = await chromium.launch(); const p = await b.newPage();
 await p.goto(url); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('nebelakten-lang', 'en'); });
-await p.goto(url); await p.waitForTimeout(4000);
+await p.goto(url); await p.waitForFunction(() => window.__nebel?.ui && !window.__nebel.ui.booting && window.__i18nLookup?.("Ich mache mich auf den Weg.") != null, null, { timeout: 180000, polling: 500 }); // Wörterbuch geladen (fester Takt war auf kaltem Dev-Server zu kurz)
 const r = await p.evaluate(() => {
   const { content } = window.__nebel; const L = window.__i18nLookup;
   const SKIP = /^(id|ids|icon|sprite|sheet|map|maps|flag|flags|scene|url|img|type|tile|texture|music|sound|portrait|next|item|items_req|requires_flags|sets_flags|requires_items|dialogue|npc|zone|key|palette|color|colour|tint|art|frame|anim|pose|kind|target|circle|host|stat|effect|rows|legend|bg|ambience|mood|weather|speaker|from|to|gate|clue|clues|deduction|quest|encounter|enemy|enemies|path|pathway|cond|requires|requires_clues|sets|spawns|exits|music_track|tags|sfx)$/;

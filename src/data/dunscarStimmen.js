@@ -180,7 +180,7 @@ const FIGUREN = {
     ],
     weiter: L('Noch ein Posten.', 'One more item.'),
     abschied: L('Ich halte dich nicht länger auf.', 'I won’t keep you any longer.'),
-    begleitung: L('„Wir sind zu zweit, Frau Brindle.“', '“There are two of us, Mrs Brindle.”'),
+    begleitung: L('„Wir sind zu zweit, Frau Brindle.“', '“There are two of us, Mrs. Brindle.”'),
     zeugnis: {},
   },
 
