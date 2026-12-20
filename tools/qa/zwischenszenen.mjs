@@ -3,8 +3,7 @@
 // ersetzt Fensterrahmen, Kamera-Blende und Karten-Neuaufbau. Die Bilder kommen aus dist/.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { preview } from 'vite';
-import { build, stop } from 'esbuild';
+import { createServer } from 'vite';
 import { loadContent } from '../../tests/helpers.js';
 
 const cases = [
@@ -61,7 +60,8 @@ async function runCase({ id, from, to, flags, coop, skip }) {
   scene.travelTo(to, 'default');
   const zw = ui.zw;
   require(zw?.szene.id === id && ui.modal === 'zwischenszene', 'Falsche Szene / Fenster: ' + ui.modal);
-  require(scene.leaving && !travels.length && state.flags.has(flag), 'Reise vor Szenenende oder fehlender Szenenmerker');
+  // Der Szenenmerker kommt erst mit der Reise danach (WorldSceneAktion.travelTo, reiseszene): bricht die Szene ab, läuft sie beim nächsten Mal wieder
+  require(scene.leaving && !travels.length && !state.flags.has(flag), 'Reise oder Szenenmerker vor Szenenende');
   const skipButton = zw.el.querySelector('[data-act=skip]');
   const frame = () => new Promise(requestAnimationFrame);
   for (let shot = 0; shot < zw.szene.shots.length; shot++) {
@@ -76,15 +76,17 @@ async function runCase({ id, from, to, flags, coop, skip }) {
       require(pixels.some((v, n) => n % 4 === 3 && v > 0), 'Gezeichnete Fahrt ist leer');
     }
     frames++;
-    if (skip) { skipButton.click(); break; }
+    // Kernszenen: Überspringen erst nach KS_SKIP_SPERRE, Bildfolgen nehmen „Weiter“ erst nach ihrem Ende an
+    const bis = async (ok, act, grund) => { for (let t = 0; !ok(); t++) { require(t < 400, grund); act(); if (!ok()) await new Promise(r => setTimeout(r, 25)); } };
+    if (skip) { await bis(() => zw.fertig, () => skipButton.click(), 'Überspringen greift nicht'); break; }
     for (let i = 0; i < zw.shot.zeilen.length; i++) {
-      if (zw.zeile < i) zw.el.querySelector('[data-act=weiter]').click();
+      if (zw.zeile < i) await bis(() => zw.zeile >= i, () => zw.el.querySelector('[data-act=weiter]').click(), 'Weiter greift nicht: ' + shot + '/' + i);
       const line = zw.shot.zeilen[i];
       require(zw.zeile === i && zw.el.querySelector('.zw-text').textContent === line.text, 'Text fehlt: ' + shot + '/' + i);
       lines++;
       if (line.p === 2) p2Lines++;
     }
-    zw.el.querySelector('[data-act=weiter]').click();
+    await bis(() => zw.fertig || zw.i > shot, () => zw.el.querySelector('[data-act=weiter]').click(), 'Nächste Einstellung fehlt: ' + shot);
   }
   require(zw.fertig && !ui.zw && ui.modal !== 'zwischenszene', 'Szene blieb offen');
   skipButton.click(); // bereits entfernter Knopf, kein zweiter Abschluss
@@ -107,34 +109,22 @@ async function runCase({ id, from, to, flags, coop, skip }) {
   return { frames, lines, p2Lines };
 }
 
-const modules = await build({
-  stdin: { contents: `
-    export { GameState } from './src/core/GameState.js';
-    export { zeigeZwischenszene } from './src/ui/Zwischenszene.js';
-    export { WorldSceneAktion } from './src/world/WorldSceneAktion.js';
-  `, resolveDir: process.cwd() },
-  bundle: true, minify: true, write: false, format: 'iife', globalName: 'Szenentest',
-  define: { 'import.meta.env': '{}' }, logLevel: 'silent',
-});
-await stop();
+// Vite-Entwicklungsserver statt esbuild-Bündel: Spielcode nutzt import.meta.glob (nur Vite kennt das)
 const data = JSON.stringify(loadContent());
 let browser;
-const server = await preview({
-  logLevel: 'error', preview: { host: '127.0.0.1', port: 0 },
+const server = await createServer({
+  logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false },
   plugins: [{
     name: 'szenenpruefstand',
-    configurePreviewServer(server) {
+    configureServer(server) {
       server.middlewares.use('/szenendaten.json', (_req, res) => {
         res.setHeader('Content-Type', 'application/json');
         res.end(data);
       });
-      server.middlewares.use('/szenentest.js', (_req, res) => {
-        res.setHeader('Content-Type', 'text/javascript');
-        res.end(modules.outputFiles[0].contents);
-      });
     },
   }],
 });
+await server.listen();
 try {
   browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -146,7 +136,12 @@ try {
     contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><main></main>',
   }));
   await page.goto(url + 'szenentest');
-  await page.addScriptTag({ url: url + 'szenentest.js' });
+  await page.evaluate(async () => {
+    const [{ GameState }, { zeigeZwischenszene }, { WorldSceneAktion }] = await Promise.all([
+      import('/src/core/GameState.js'), import('/src/ui/Zwischenszene.js'), import('/src/world/WorldSceneAktion.js')]);
+    window.Szenentest = { GameState, zeigeZwischenszene, WorldSceneAktion };
+  });
+  assert.ok(await page.evaluate(() => !!window.Szenentest), 'Prüfstand lädt nicht: ' + errors.join(' / '));
   await page.evaluate(async () => { window.spieldaten = await (await fetch('/szenendaten.json')).json(); });
   let runs = 0, frames = 0, lines = 0, p2Lines = 0;
   for (const [id, from, to, flags] of selected) for (const coop of [false, true]) for (const skip of [false, true]) {

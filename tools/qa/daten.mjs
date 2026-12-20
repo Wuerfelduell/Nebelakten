@@ -71,7 +71,9 @@ for (const encounterId of new Set([...Object.keys(BOSS_INTROS), ...Object.keys(B
     count('SpriteLoaderAufrufe');
     checkFile('CombatScene.preload ' + encounterId + '/' + key, file);
   };
-  CombatScene.prototype.preload.call({ encounterId, textures: { exists }, load: { image } });
+  // Form-Szene der Verwandlung (CombatSceneFormSzene.js) gehört mit dazu: frischer Stand, also noch nicht gesehen
+  const szene = Object.assign(Object.create(CombatScene.prototype), { encounterId, splitHalf: 0, textures: { exists }, load: { image }, registry: { get: () => ({ flags: new Set() }) } });
+  szene.preload();
 }
 for (const id of new Set([...Object.keys(ENDING_IMAGES), ...Object.keys(ENDING_SCENE_IMAGES)])) {
   count('EndbildVerweise');
@@ -85,6 +87,7 @@ for (const id of Object.keys(CASE_ENDING_IMAGES)) {
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 for (const [name, manifest] of manifests('sprites')) {
   count('SpriteManifeste');
+  if (!Array.isArray(manifest.assets)) { count("SpriteManifesteEigenesFormat"); continue; } // IH/II/IJ/JW: eigene Lader (Animationen, Handlung)
   for (const asset of manifest.assets) {
     count('SpriteEintraege');
     const source = name + '/' + asset.id;
@@ -156,6 +159,7 @@ for (const [name, m] of audio) {
   for (const [id, entry] of Object.entries(m.tracks ?? m.klaenge ?? {})) {
     const source = name + '/' + id, path = join(m.base, entry.file);
     if (!checkFile(source, path)) continue;
+    if (entry.datei) { count('MusikAufnahmen'); continue; } // Aufnahme (MP3, MusicSynth._startDatei), keine Notendaten
     const raw = json(path);
     const score = raw.art === 'sammlung' ? raw.stuecke[id] : raw;
     if (score?.id !== id) { report(source, 'Stück-ID fehlt in ' + path); continue; }

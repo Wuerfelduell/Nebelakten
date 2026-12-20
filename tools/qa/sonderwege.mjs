@@ -5,6 +5,8 @@ import { GameState, GESTRICHENE_AUFTRAEGE } from '../../src/core/GameState.js';
 import { DAY_NIGHT_SECONDS, DAY_SECONDS, FEST_DAY, FESTE, SEASONS, SEASON_SECONDS } from '../../src/core/Clock.js';
 import { loadContent, talk, use, seeded } from '../../tests/helpers.js';
 import { analyse, codeFlags } from '../sackgassen.mjs';
+import { K3_SIEG } from '../../src/data/starlingBogen.js';
+import { NS_UEBERGAENGE_AKTIV } from '../../src/data/nebelseite.js';
 
 const content = loadContent();
 const fresh = () => new GameState(content);
@@ -146,10 +148,13 @@ assert.equal(wx.pendingTravel?.map, 'wx_bahnhof');
 const zug = fresh();
 zug.flags.add('auf_starling_gesehen');
 zug.flags.add('auf_schaffner_p1');
+zug.flags.add(K3_SIEG); // seit dem K3-Bogen fährt nur der Sieger Starling nach (starlingBogen.js)
 assert.equal(use(zug, 'ds_endbahnhof', 'auf_zug_nach_oben'), 'ok');
 assert.equal(zug.pendingTravel?.map, 'cw_gleisfuss');
 zug.flags.add('k6_schaffner2_p1');
 assert.equal(use(zug, 'cw_kronenarchiv', 'k6_zug_hoch'), 'ok');
 assert.equal(zug.pendingTravel?.map, 'hs_himmelsstadt2');
-assert.deepEqual(Object.keys(content.maps).filter(id => !staticResult.R.map.has(id)).sort(), ['hs_himmelsstadt', 'wx_zelle']);
+// Nebelseite seit 07.12. abgeschaltet (NS_UEBERGAENGE_AKTIV): ihre Karten bleiben nur für alte Spielstände gebaut
+const nsKarten = NS_UEBERGAENGE_AKTIV ? [] : Object.keys(content.maps).filter(id => content.maps[id].nebelseite);
+assert.deepEqual(Object.keys(content.maps).filter(id => !staticResult.R.map.has(id)).sort(), ['hs_himmelsstadt', ...nsKarten, 'wx_zelle'].sort());
 console.log('Ortsabgleich: Zelle über Festnahme betreten und verlassen. Erster Zug stürzt nach Calderwick, zweiter erreicht hs_himmelsstadt2. hs_himmelsstadt bleibt die Karte des Teststarts ?aufstieg=himmel.');
