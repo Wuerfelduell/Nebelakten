@@ -131,18 +131,18 @@ export const KERNSZENEN = [
   // Kapitel 2–4 (Pakete PA–PC, Seb 17.12.: je Szene 40 Bilder, ersetzen die kurzen OT-Folgen)
   ...[
     ['k2_a1', 'k2_akt1', 'pa_k2_ankunft', 'Wexmoor, Güterbahnhof', ['regen'], ['Wexmoor. Dein Steckbrief war schneller als du.', 'Zunder von der Rußgesellschaft versteckt dich auf ihrem Torfkahn.']],
-    ['k2_a2', 'k2_akt2', 'pa_k2_schueler', 'Wexmoor', ['nebel'], ['Alles führt zu Starling.', 'Er hat hier bei Magistra Brandt studiert und wurde hinausgeworfen.']],
+    ['k2_a2', 'k2_akt2', 'pa_k2_schueler', 'Wexmoor', ['nebel'], ['Alles führt zu Starling.', 'Er hat hier an der Akademie studiert. Wer kannte ihn damals?']],
     ['k2_a3', 'k2_akt3', 'pa_k2_lichtmann', 'Wexmoor, Oberstadt', [], ['Starling lebt als Mr. Lucent in der Oberstadt.', 'Er ist halb Licht und braucht Öl.']],
     ['k2_a4', 'k2_akt4', 'pa_k2_wache', 'Wexmoor, Lichtamt', ['nebel'], ['Lucent hat nur gezählt. Gebrannt hat jemand im Lichtamt.', 'Und dem Lichtamt gehört die Wache.']],
     ['k2_a5', 'k2_akt5', 'pb_k2_leuchtfeuer', 'Der Leuchtturm', [], ['L. ist Ilse Brandt, und das Feuer gehorcht ihr.', 'Ihr Leuchtturm brennt mit Fremden, und du bist der nächste.']],
     ['k3_auftakt', 'k3_rache', 'pb_k3_auftakt', 'Dunscar, Endbahnhof', ['staub'], ['Dunscar, Endstation. Starling ist dir entkommen.', 'So wie du bist, kommst du nicht an ihn heran. Werde ein Halbgott.'], 'kapitel3_done'],
     ['k3z_1', 'k3z_akt1', 'pb_k3z_billett', 'Dunscar, Endbahnhof', [], ['Der Schalter gibt ein Billett auf deinen Namen aus.', 'Für eine Strecke, die seit siebzig Jahren stillliegt.'], 'kapitel3_done'],
     ['k3z_2', 'k3z_akt2', 'pb_k3z_schicht', 'Dunscar', ['staub'], ['Der Nachtzug fährt, weil Lebende ihn am Laufen halten.', 'Er sucht Antworten für eine Schicht, die nie zu Ende ging.'], 'kapitel3_done'],
-    ['k3z_3', 'k3z_akt3', 'pc_k3z_stimmen', 'Im Nachtzug', [], ['Im Zug antworten vertraute Stimmen, aber nur mit alten Sätzen.', 'Und der Fahrmeister weiß nicht, dass er tot ist.'], 'kapitel3_done'],
-    ['k3z_4', 'k3z_akt4', 'pc_k3z_rundruf', 'Dunscar', ['staub'], ['Die alte Leitung hat die Verschollenen vertuscht.', 'Und mit jedem Ruf wächst die Schlucht unter der Stadt.'], 'kapitel3_done'],
+    ['k3z_3', 'k3z_akt3', 'pc_k3z_stimmen', 'Im Nachtzug', [], ['Im Zug antworten vertraute Stimmen, aber nur mit alten Sätzen.', 'Und wer ist der Fahrmeister, der die Strecke noch abläuft?'], 'kapitel3_done'],
+    ['k3z_4', 'k3z_akt4', 'pc_k3z_rundruf', 'Dunscar', ['staub'], ['Was hat die alte Leitung über die Verschollenen verschwiegen?', 'Und warum bebt die Schlucht unter der Stadt bei jedem Ruf?'], 'kapitel3_done'],
     ['k3z_5', 'k3z_akt5', 'pc_k3z_feierabend', 'Dunscar', [], ['Hol die Lebenden heraus.', 'Am letzten Bahnsteig entscheidest du über den Nachtzug.'], 'kapitel3_done'],
     ['k3_nacht', 'k3_starling', 'pc_k3_nacht', 'Dunscar, Signalhang', [], ['In der Nacht deines Aufstiegs springen alle Signale auf Grün.', 'Ein Zug ohne Lok ruft zum ersten Mal deinen echten Namen. Starling weiß es.'], 'kapitel3_done'],
-    ['k4_auftakt', 'k4_aufstieg', 'pc_k4_auftakt', 'Calderwick', ['staub'], ['Calderwick, die Stadt der Gefallenen.', 'Zwölf sind dieses Jahr verschwunden, gestrichen mit derselben Tinte. Die Spur führt zu Starling.'], 'kapitel4_done'],
+    ['k4_auftakt', 'k4_aufstieg', 'pc_k4_auftakt', 'Calderwick', ['staub'], ['Calderwick, die Stadt der Gefallenen.', 'Hier unten verschwinden Gefallene, und die Spur führt zu Starling.'], 'kapitel4_done'],
   ].map(([id, quest, name, ort, fx, zeilen, bis = 'kapitel2_done']) => ({
     id, quest, wann: (f) => !f(bis),
     shots: () => [{ folge: k1(name), ort, fx, zeilen: zeilen.map(z) }],

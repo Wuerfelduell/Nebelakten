@@ -785,7 +785,11 @@ export class GameState {
   }
 
   questSteps(id) {
-    return (this.quest(id).steps ?? []).map((s) => ({ text: s.text, done: this.meets(s.done) }));
+    // Codex PH B1 (Seb 20.12.): Künftige Schritte mit `text_vorher` bleiben neutral, bis `konkret_ab` erfüllt ist (kein Täter/Ort vor dem Beleg)
+    return (this.quest(id).steps ?? []).map((s) => {
+      const done = this.meets(s.done);
+      return { text: s.text_vorher && !done && !this.meets(s.konkret_ab) ? s.text_vorher : s.text, done };
+    });
   }
 
   /**

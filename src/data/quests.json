@@ -361,6 +361,8 @@
       },
       {
         "text": "Stürme das Lagerhaus 7 am Kanalhafen",
+        "text_vorher": "Stürme das Versteck des Chors",
+        "konkret_ab": {"requires_conclusions": ["choir_docks"]},
         "done": {
           "requires_flags": [
             "case_03_closed"
@@ -755,6 +757,8 @@
       },
       {
         "text": "Stell den Täter im Uhrturm",
+        "text_vorher": "Stell den Täter",
+        "konkret_ab": {"requires_conclusions": ["tower_lair"]},
         "done": {
           "requires_flags": [
             "case_04_closed"
@@ -1020,6 +1024,8 @@
       },
       {
         "text": "Stell Miriam Vey in der Resonanzkammer",
+        "text_vorher": "Stell die Verschleierte",
+        "konkret_ab": {"requires_conclusions": ["veiled_vey"]},
         "done": {
           "requires_flags": [
             "case_05_closed"
@@ -1291,6 +1297,8 @@
       },
       {
         "text": "Finde Miss Wrens Grund: Was hat St. Brigid mit Thorne zu tun?",
+        "text_vorher": "Finde den Grund: Was hat St. Brigid mit Thorne zu tun?",
+        "konkret_ab": {"requires_conclusions": ["d8_tea"]},
         "done": {
           "requires_certain": [
             "link_motive"
@@ -1307,6 +1315,8 @@
       },
       {
         "text": "Steig in den Keller von St. Brigid und stell Miss Wren",
+        "text_vorher": "Stell, wer die Kinder führt",
+        "konkret_ab": {"requires_conclusions": ["d8_thread", "d8_tea"]},
         "done": {
           "requires_flags": [
             "traumfaden_defeated",

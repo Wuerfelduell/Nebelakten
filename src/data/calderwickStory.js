@@ -340,7 +340,7 @@ export function applyCalderwickStory(content) {
   const q = content.quests.k4_aufstieg;
   if (q) {
     q.title = 'Kapitel 4: Die Ernte der Gefallenen';
-    q.summary = 'Oben wurdest du verbrannt. Jetzt liegst du in Calderwick, der Stadt der Gefallenen. Zwölf von ihnen sind dieses Jahr verschwunden, gestrichen mit derselben Tinte. Jemand erntet hier, und die Spur führt zu Starling.';
+    q.summary = 'Oben wurdest du verbrannt. Jetzt liegst du in Calderwick, der Stadt der Gefallenen. Hier unten verschwinden Gefallene. Jemand erntet hier, und die Spur führt zu Starling.';
     const vorne = q.steps.filter((s) => ['auf_cw_aufgewacht', 'k4_telegramm', 'k4_bleibe'].some((f) => s.done?.requires_flags?.includes(f))); // Seb 07.12.: Telegramm und Bleibe gleich nach dem Aufschlag
     const hinten = q.steps.filter((s) => !vorne.includes(s));
     q.steps = [...vorne,

@@ -112,7 +112,7 @@ export const SPUR_ALT = 'k3r_spur_alt';
 export const spurFlag = (gespraech) => `k3r_spur_${gespraech}`;
 /** Seb 07.12. (Entscheidung 4): Meldung, sobald die dritte Spur da ist, damit der Weg zum Bahnsteig nicht nur am Marker hängt. */
 export const SPUREN_MELDUNG_FLAG = 'k3r_spuren_meldung';
-export const SPUREN_MELDUNG = 'Drei Spuren, drei Richtungen, und alle zeigen auf dasselbe Gleis. Ein Bremser ruft es dir im Vorbeigehen zu, als wäre es nichts: „Der helle Mantel ist wieder da. Endbahnhof, letztes Gleis.“';
+export const SPUREN_MELDUNG = 'Drei Spuren, drei Richtungen, und alle zeigen auf dasselbe Gleis.';
 export const SPUREN_SCHRITT = 'Trag drei Spuren zu Starling zusammen: Stimmen aus Dunscar oder die Opferstellen des Alten';
 
 /** Ganz am Ende des Aufbaus (nach Stimmen, Anschlag, Übergängen): keine Starling-Hinweise vor „Finde Starling“. */
