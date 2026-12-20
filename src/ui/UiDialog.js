@@ -7,6 +7,7 @@ import { guessMood } from '../core/Moods.js';
 import { GIFT_KINDS } from '../core/Relations.js';
 import { galerieMerke } from '../core/Galerie.js';
 import { advice } from '../core/Guide.js';
+import { getLang } from '../core/I18n.js';
 import { PAKT_TEXT } from '../data/geruechte.js';
 import {
   itemIcon, lonerBar, lonerMood, relationMood, relationBadge, portrait, wantedImg, sceneImg, riskIcon, RISK_TITLES, uiSprite, esc, paragraphs,
@@ -68,7 +69,10 @@ export class UiDialog {
       text += `\n\nRang: ${r.name} (Ansehen ${s.honor}). ${r.text}${next ? `\n\nNächster Rang: ${next.name} ab ${next.min}. ${next.text}` : ''}`;
     }
     // Rat der Inspektorin: konkrete Hinweise, wo man schauen und wen man fragen soll (Guide.advice)
-    if (node.hint) text += `\n\n${advice(s, npc.id).map((l) => `„${l}“`).join('\n\n')}`;
+    // Zitate im Rat stehen schon in „…“: auf Deutsch innen halbe Anführungszeichen (‚…‘), sonst las sich das als „Fall 1, als Nächstes: „Reise …“.“
+    // Englisch bleibt unberührt, das Wörterbuch kennt die Sätze mit „…“.
+    const innen = getLang() === 'de' ? (l) => l.replace(/„/g, '‚').replace(/“/g, '‘') : (l) => l;
+    if (node.hint) text += `\n\n${advice(s, npc.id).map((l) => `„${innen(l)}“`).join('\n\n')}`;
     // Nur offene Optionen (Seb 2026-11-13): gesperrte Fragen samt Erklärung nehmen zu viel Platz weg, Tipps gibt Marlowe
     const choices = [];
     // Untermenü (Seb 16.12.): eine Sammelfrage erscheint nur, wenn darin gerade etwas zu fragen ist (`zurueck` zählt nicht)

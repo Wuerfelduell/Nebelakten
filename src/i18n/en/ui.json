@@ -652,5 +652,8 @@
  "Noch keinem Gegner begegnet.": "No enemies encountered yet.",
  "Gegner aus allen Spielständen": "Enemies from all save slots",
  "(Geistsicht, Q)": "(Spirit Sight, Q)",
- "Hier verbirgt sich etwas. Schalte die Geistsicht ein.": "Something is hidden here. Turn on your Spirit Sight."
+ "Hier verbirgt sich etwas. Schalte die Geistsicht ein.": "Something is hidden here. Turn on your Spirit Sight.",
+ "Die Kutsche rumpelt über das Kopfsteinpflaster nach {ort}. Du lehnst dich zurück und schlägst dein Journal auf.": "The carriage rumbles over the cobblestones to {ort}. You lean back and open your journal.",
+ "Journal": "Journal",
+ "Monster": "Monsters"
 }

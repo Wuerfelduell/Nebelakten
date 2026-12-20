@@ -350,6 +350,8 @@ export class UiNotizbuchReiter {
     if (this.selected.includes(id)) this.selected = this.selected.filter((x) => x !== id);
     else this.selected = [...this.selected, id].slice(-2);
     this.renderNotebook('');
+    // Die Quellen stehen unter beiden Spalten: bei 1280×720 lagen sie nach dem Klick unter dem Rand, man sah nichts passieren
+    if (this.selected.includes(id)) this.layer?.querySelector?.('.panel .detail')?.scrollIntoView?.({ block: 'nearest' });
   }
 
   /** Der Fall, der gerade im Notizbuch offen ist (auch im Archiv), sonst null. */
