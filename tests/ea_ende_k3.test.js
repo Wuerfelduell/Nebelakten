@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import { GameState } from '../src/core/GameState.js';
 import { Combat } from '../src/core/Combat.js';
 import { DS_STARLING, DS_GESTALT, K1_SIEG, K3_SIEG, DS_ZUG_TEXT, DS_DAMALS } from '../src/data/starlingBogen.js';
-import { K3_ENDE_FLAG, K3_ENDE_GESEHEN, K3_ZETTEL_GELESEN, K3_ENDE_TITEL, K3_ENDE_FOOTER, K3_ENDE_AUSGANG, K3_ENDE_PFIFF, K3_ENDE_NARBE, K3_ENDE_ZETTEL, K3_ENDE_ZETTEL_TITEL, k3EndeKarte, STURZ_ZIEL } from '../src/data/aufstieg.js';
+import { K3_ENDE_FLAG, K3_ENDE_GESEHEN, K3_ZETTEL_GELESEN, K3_ENDE_TITEL, K3_ENDE_FOOTER, K3_ENDE_AUSGANG, K3_ENDE_PFIFF, K3_ENDE_NARBE, K3_ENDE_ZETTEL, K3_ENDE_ZETTEL_TITEL, K3_ENDE_KOOP, k3EndeKarte, STURZ_ZIEL } from '../src/data/aufstieg.js';
 import { zwischenszeneFuer } from '../src/data/zwischenszenen.js';
 import { setDict, setLang, lookup } from '../src/core/I18n.js';
 import { worldSource } from './quelltext.js';
@@ -135,6 +135,28 @@ test('Die Karte: Pfiffs Zettel antwortet auf die Nachtzugakte, die Narbe ist das
   for (const t of Object.values(K3_ENDE_PFIFF)) assert.match(t, /Pfiff“$/);
 });
 
+test('Zu zweit spricht die Karte von „euch“ (Prüfung 20.12.), EN hat jeden Satz', () => {
+  const karte = (...flags) => k3EndeKarte((f) => flags.includes(f), true);
+  const ich = /\b(du|dich|dir|dein|deine|deiner)\b/i;
+  for (const k of [karte(), karte('starling_k3_sieg', 'k3a_end_feierabend'), karte('k3a_end_gegenstimme'), karte('k3a_end_vollzaehlig'), karte('k3a_end_stilllegung')]) {
+    assert.ok(k.ea && k.text.length <= 520);
+    assert.doesNotMatch(`${k.text} ${k.footer} ${k.epilog.text}`, ich);
+    assert.doesNotMatch(`${k.text} ${k.footer} ${k.epilog.text}`, SPRACHE);
+    assert.match(k.footer, /Early-Access-Inhalt/);
+  }
+  assert.equal(new Set(Object.values(K3_ENDE_KOOP.pfiff)).size, 5);
+  assert.deepEqual(Object.keys(K3_ENDE_KOOP.pfiff).sort(), Object.keys(K3_ENDE_PFIFF).sort());
+  const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/en/ea_ende.json', import.meta.url), 'utf8'));
+  const saetze = [K3_ENDE_KOOP.footer, K3_ENDE_KOOP.wissen, K3_ENDE_KOOP.teaser, K3_ENDE_KOOP.narbe, K3_ENDE_KOOP.zettel, ...Object.values(K3_ENDE_KOOP.ausgang), ...Object.values(K3_ENDE_KOOP.pfiff)];
+  for (const t of saetze) assert.ok(en[t], `EN fehlt: ${t.slice(0, 50)}`);
+  const s = new GameState(content);
+  s.addP2();
+  assert.ok(s.hasP2());
+  for (const f of ['kapitel3_done', K3_ENDE_FLAG]) s.flags.add(f);
+  s.map = STURZ_ZIEL.map;
+  assert.equal(absaetze(s.kapitelendeNehmen().text)[0], K3_ENDE_KOOP.ausgang.niederlage);
+});
+
 test('Oberfläche: Karte vor dem Rückblick, in der Welt nach dem Aufprall, Sturz für neu Geladene', () => {
   const ui = fs.readFileSync(new URL('../src/ui/Ui.js', import.meta.url), 'utf8');
   assert.match(ui, /const ende = this\.state\.kapitelendeNehmen\?\.\(\);/);
@@ -232,4 +254,17 @@ test('Englisch: Karte, Szene des Siegers und alle Begrüßungen sind übersetzt'
   } finally {
     setLang('de');
   }
+});
+
+test('Nach dem Sturz kein Rivale am Gleisfuß, bis man an der Aufschlagstelle war (Prüfung 20.12.)', () => {
+  const s = new GameState(content);
+  s.pathway = { id: 'eisen', seq: 4, digestion: 0 };
+  s.flags.add('k2_arrived');
+  for (const f of ['kapitel3_done', 'k4_arrived', K3_ENDE_FLAG]) s.flags.add(f);
+  s.map = STURZ_ZIEL.map;
+  assert.equal(s.rivaleBegegnung(STURZ_ZIEL.map, () => 0), null, 'Karte steht aus');
+  s.kapitelendeGesehen();
+  assert.equal(s.rivaleBegegnung(STURZ_ZIEL.map, () => 0), null, 'noch nicht an der Aufschlagstelle');
+  s.flags.add('auf_cw_aufgewacht');
+  assert.equal(s.rivaleBegegnung(STURZ_ZIEL.map, () => 0)?.nr, 1, 'danach gelten die normalen Regeln');
 });

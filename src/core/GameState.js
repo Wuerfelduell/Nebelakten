@@ -729,7 +729,7 @@ export class GameState {
    */
   kapitelendeNehmen() {
     if (!this.kapitelendeWartet() || this.content.maps[this.map]?.city !== 'calderwick') return null;
-    const karte = k3EndeKarte((f) => this.flags.has(f));
+    const karte = k3EndeKarte((f) => this.flags.has(f), !!this.hasP2?.());
     if (this.flags.has(K3_ZETTEL_GELESEN)) delete karte.epilog;
     return karte;
   }

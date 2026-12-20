@@ -57,12 +57,39 @@ export const K3_ENDE_PFIFF = {
 /** Das letzte Bild: die Narbe über Calderwick. */
 export const K3_ENDE_NARBE = 'Du siehst nach oben. Über Calderwick, der Stadt derer, die oben zu leicht waren, hängt eine Narbe aus Licht, wo du durchgebrochen bist. Niemand hier sieht hin.';
 
-/** Kapitelende nach dem Aufprall. hat(flag): Merker des Spielstands. Erst die Tafel `epilog` { title, text }, dann die Karte { title, text, footer }. */
-export function k3EndeKarte(hat) {
+/**
+ * Prüfung EA-Ende 20.12.: Zu zweit sprach die Karte (und Pfiffs Zettel) nur von „dir“, obwohl beide gefallen sind; die Zugtexte
+ * davor haben längst Koop-Fassungen (starlingBogen.js). Gleicher Inhalt, nur „ihr“.
+ */
+export const K3_ENDE_KOOP = {
+  footer: 'Hier endet der Early-Access-Inhalt. Mehr kommt später. Ihr könnt weiterspielen: Kapitel 4 beginnt an der Aufschlagstelle in Calderwick und ist noch in Arbeit.',
+  ausgang: {
+    niederlage: 'Starling war euch wieder eine Stufe voraus. Er hat euch nach oben getragen, vor einen Thron, auf dem niemand sitzt, und das Licht hat euch gewogen und fallen lassen.',
+    sieg: 'Ihr habt Starlings Gestalt gebrochen, auf seinem eigenen Bahnsteig, und sein Fahrschein ist jetzt bei euch. Oben hat es trotzdem nicht gereicht: Das Licht hat euch gewogen und fallen lassen.',
+  },
+  wissen: 'Ihr wisst jetzt, für wen er erntet, und dass der Alte euch sehen wollte. Warum, weiß nicht einmal Starling.',
+  teaser: 'Oben wartet ein leerer Thron, und er wartet auf euch.',
+  narbe: 'Ihr seht nach oben. Über Calderwick, der Stadt derer, die oben zu leicht waren, hängt eine Narbe aus Licht, wo ihr durchgebrochen seid. Niemand hier sieht hin.',
+  zettel: 'Am Kraterrand hält der rußige Pendelzug aus Dunscar. Der Bremser reicht euch einen Zettel herunter, mit Kohle geschrieben.',
+  pfiff: {
+    offen: '„Sie sagen, ihr seid oben gewesen und wieder heruntergekommen. Hier fährt der Nachtzug weiter und ruft Namen, jede Nacht. Eure Betten im Speisewagen bleiben gemacht, und die Suppe auch. Pfiff“',
+    feierabend: '„Sie sagen, ihr seid gefallen. Der Zug steht still, wie ihr ihn gelassen habt, und gestern ist wieder einer an seiner Tafel vorbeigegangen und trotzdem heimgekommen. Ich stelle euch keinen Teller hin. Ich frage euch etwas Neues, wenn ihr kommt. Pfiff“',
+    stilllegung: '„Sie sagen, ihr seid gefallen. Hier ist es still geblieben. Manche danken euch dafür, manche zählen, was fehlt, und beide haben recht. Die Kohle reicht noch für eine Suppe. Pfiff“',
+    gegenstimme: '„Sie sagen, ihr seid gefallen. Die Anlage ist aus, der Schlüssel hängt neben meiner Tür. Solange ihr nicht selbst zurückkommt, bleibt das so. Dunscar wartet auf euch und setzt solange niemand anderen ein. Pfiff“',
+    vollzaehlig: '„Sie sagen, ihr seid gefallen. Eure Schicht geht trotzdem jeden Morgen in die Schlucht, vollzählig, wie ihr es wolltet. Meine Tür bleibt zu. Pfiff“',
+  },
+};
+
+/**
+ * Kapitelende nach dem Aufprall. hat(flag): Merker des Spielstands, koop: zu zweit gespielt. Erst die Tafel `epilog` { title, text },
+ * dann die Karte { title, text, footer, ea } (ea: die Karte trägt den Early-Access-Hinweis, Ui hebt ihn hervor).
+ */
+export function k3EndeKarte(hat, koop = false) {
   const ausgang = hat('starling_k3_sieg') ? 'sieg' : 'niederlage';
   const nachtzug = ['feierabend', 'stilllegung', 'gegenstimme', 'vollzaehlig'].find((e) => hat(`k3a_end_${e}`)) ?? 'offen';
-  return { title: K3_ENDE_TITEL, footer: K3_ENDE_FOOTER, text: [K3_ENDE_AUSGANG[ausgang], `${K3_ENDE_WISSEN} ${K3_ENDE_TEASER}`, K3_ENDE_NARBE].join('\n\n'),
-    epilog: { title: K3_ENDE_ZETTEL_TITEL, text: `${K3_ENDE_ZETTEL}\n\n${K3_ENDE_PFIFF[nachtzug]}` } };
+  const k = koop ? K3_ENDE_KOOP : { footer: K3_ENDE_FOOTER, ausgang: K3_ENDE_AUSGANG, wissen: K3_ENDE_WISSEN, teaser: K3_ENDE_TEASER, narbe: K3_ENDE_NARBE, zettel: K3_ENDE_ZETTEL, pfiff: K3_ENDE_PFIFF };
+  return { title: K3_ENDE_TITEL, footer: k.footer, ea: true, text: [k.ausgang[ausgang], `${k.wissen} ${k.teaser}`, k.narbe].join('\n\n'),
+    epilog: { title: K3_ENDE_ZETTEL_TITEL, text: `${k.zettel}\n\n${k.pfiff[nachtzug]}` } };
 }
 /**
  * Kapitel 3 in zwei Fällen (Seb 2026-11-18): Erst „Steige zum Halbgott auf“ (k3_rache, nur Sequenz 5 und 4, keine Hinweise,

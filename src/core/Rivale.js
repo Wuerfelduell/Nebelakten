@@ -195,6 +195,9 @@ export const rivaleMethods = {
   rivaleBegegnung(mapId, rng = Math.random) {
     const m = this.content.maps?.[mapId];
     if (!m?.city || m.city === 'kettlegate' || m.danger) return null;
+    // Prüfung EA-Ende 20.12.: Nach dem Sturz (Kapitelende-Karte, Rückblick) stand sofort der Rivale am Gleisfuß, oft halb tot aus
+    // dem Starling-Kampf. Die Landung bleibt ruhig, bis man sich an der Aufschlagstelle umgesehen hat.
+    if (this.kapitelendeWartet?.() || (this.flags?.has('k4_arrived') && !this.flags.has('auf_cw_aufgewacht'))) return null;
     const treffen = mapId.startsWith('treffen_');
     if (!treffen && !(m.patrols || m.passanten || m.facades || m.police)) return null;
     const tag = this.rivaleTagNr();
