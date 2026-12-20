@@ -57,9 +57,9 @@ export function preloadWexmoorLife(scene) {
 /**
  * Bereich der HUD-Leisten oben links (#ui .hud-left) in Weltkoordinaten der Kamera, oder null (Kampf, Tests ohne Seite).
  */
-export function hudSperre(scene, view) {
+export function hudSperre(scene, view, sel = '#ui .hud-left') {
   if (typeof document === 'undefined' || !scene.mapDef) return null;
-  const el = document.querySelector('#ui .hud-left');
+  const el = document.querySelector(sel);
   const canvas = scene.game?.canvas;
   if (!el || !canvas) return null;
   const r = el.getBoundingClientRect();
@@ -67,7 +67,7 @@ export function hudSperre(scene, view) {
   if (!r.width || !r.height || !c.width || !c.height) return null;
   const sx = view.width / c.width;
   const sy = view.height / c.height;
-  return { right: view.x + (r.right - c.left) * sx + 2, bottom: view.y + (r.bottom - c.top) * sy + 2 };
+  return { left: view.x + (r.left - c.left) * sx - 2, right: view.x + (r.right - c.left) * sx + 2, bottom: view.y + (r.bottom - c.top) * sy + 2 };
 }
 
 export function speechBubble(scene, text, who, view) {
@@ -82,11 +82,15 @@ export function speechBubble(scene, text, who, view) {
   let x = Phaser.Math.Clamp(who.x, view.x + w / 2 + 2, view.right - w / 2 - 2);
   // Die Leisten oben links (Leben, Nerven, Geld, Tippleiste) liegen als HTML über dem Bild: Blasen dort machten beides unlesbar
   const hud = hudSperre(scene, view);
+  // Neulings-Durchlauf Fall 2/3 (20.12.): oben rechts (Inventar, Geistsicht, Menü) genauso, dort lag Gerede im Revier über den Tasten
+  const hudR = hudSperre(scene, view, '#ui .hud-right');
   const trifftHud = (yy) => hud && x - w / 2 < hud.right && yy - h / 2 < hud.bottom;
-  let above = y - h / 2 >= view.y + 2 && !trifftHud(y);
+  const trifftHudR = (yy) => hudR && x + w / 2 > hudR.left && yy - h / 2 < hudR.bottom;
+  let above = y - h / 2 >= view.y + 2 && !trifftHud(y) && !trifftHudR(y);
   if (!above) {
     y = who.y + 4 + h / 2; tail?.setY(-h / 2 - 2).setFlipY(true);
     if (trifftHud(y)) x = Math.min(view.right - w / 2 - 2, hud.right + w / 2 + 2); // auch darunter zu hoch: neben die Leisten
+    else if (trifftHudR(y)) x = Math.max(view.x + w / 2 + 2, hudR.left - w / 2 - 2);
   }
   tail?.setX(Phaser.Math.Clamp(who.x - x, -w / 2 + 6, w / 2 - 6));
   return scene.add.container(x, y, [bg, ...(tail ? [tail] : []), label]).setDepth(9000).setAlpha(0);

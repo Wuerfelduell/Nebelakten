@@ -12,6 +12,7 @@
 import { esc } from './esc.js';
 import { headFace, uiSprite } from './uiShared.js';
 import { zugang, lesedauer } from '../core/Zugang.js';
+import { isSolved } from '../core/journal.js';
 
 const ruhig = () => zugang().ruhe === 'aus';
 
@@ -155,6 +156,9 @@ export function richtigeSpurMelden(ui, dedId) {
 function spurKarte(ui, caseId, stufe, versuch = 0) {
   const root = ui.root ?? document.getElementById('ui');
   if (!root) return;
+  // Neulings-Durchlauf 20.12.: wartet die Karte, bis der Fall schon abgeschlossen ist (letzter Schluss im Gespräch, gleich danach
+  // angeklagt), käme „bring es zu Ende“ erst im nächsten Fall. Dann lieber gar nicht.
+  if (isSolved(ui.state, caseId)) return;
   const frei = !ui.modal || ui.modal === 'notebook';
   if (!frei || root.querySelector('.spur-karte')) {
     if (versuch < 120) setTimeout(() => spurKarte(ui, caseId, stufe, versuch + 1), 500);
