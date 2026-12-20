@@ -2601,11 +2601,11 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
   75% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
 }
-.fall-stempel { position: absolute; right: 1em; bottom: 0.9em; z-index: 5; pointer-events: none; font-size: 1.9em; transform: rotate(-12deg); animation: fallstempel 0.5s cubic-bezier(.2, 1.4, .4, 1) both; opacity: 0.9; }
+.fall-stempel { position: absolute; right: 0.7em; bottom: 0.45em; z-index: 5; pointer-events: none; font-size: 1.05em; transform: rotate(-6deg); animation: fallstempel 0.5s cubic-bezier(.2, 1.4, .4, 1) both; opacity: 0.9; }
 .fall-stempel.geloest { color: #d0473a; }
 .fall-stempel.ungeloest { color: #8a8a92; }
 .fall-stempel.abgeschlossen { color: #a89a80; }
-@keyframes fallstempel { 0% { opacity: 0; transform: rotate(-12deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-12deg) scale(0.92); } 100% { opacity: 0.9; transform: rotate(-12deg) scale(1); } }
+@keyframes fallstempel { 0% { opacity: 0; transform: rotate(-6deg) scale(2.2); } 60% { opacity: 0.95; transform: rotate(-6deg) scale(0.92); } 100% { opacity: 0.9; transform: rotate(-6deg) scale(1); } }
 .spur-stempel.ruhig { animation: stempel-ruhig 1.7s linear forwards; }
 @keyframes stempel-ruhig { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 .fall-stempel.ruhig { animation: none; }
