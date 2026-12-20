@@ -64,6 +64,8 @@ export const BESTIAR_KARTEN = {
   gr_wxs_nachtkraemer: ['wxs_nachtkraemer'],
   gr_bn_der_zweite_vorhauer__sg_schlackenvorhauer: ['sg_schlackenvorhauer'],
   gr_bn_kalkbraut__sg_schlackenbraut: ['sg_schlackenbraut'],
+  gr_bn_kalkbraut_pk: ['bn_kalkbraut'], // Paket PK (20.12.)
+  F_bn_holts_schatten: ['bn_holts_schatten'], // Paket PL (20.12.)
   gr_bn_schaffner_ohne_zug__auf_schaffner: ['auf_schaffner'],
   gr_bn_schaffner_ohne_zug__hkr_dunscar_boss: ['hkr_dunscar_boss'],
   gr_bn_schaffner_ohne_zug__sg_glutschaffner: ['sg_glutschaffner'],
