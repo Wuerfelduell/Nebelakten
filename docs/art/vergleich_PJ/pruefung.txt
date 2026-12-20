@@ -1,0 +1,12 @@
+Prüfung PJ gegen origin/main
+
+docs/art/pj/tafel.png  [neu]  2064x1422, 76 Farben
+public/sprites/battle/enemy_k5s_sammler_pj.png  [neu]  576x576, 27 Farben; Figur 55–82 px in 96er-Zelle
+public/sprites/battle/enemy_ke_dunmore_pj.png  [neu]  288x240, 22 Farben; Figur 38–43 px in 48er-Zelle
+public/sprites/battle/enemy_ke_lerch_pj.png  [neu]  288x240, 28 Farben; Figur 37–43 px in 48er-Zelle
+public/sprites/ui/bestiary/gr_k5s_sammler.png  [überschrieben]  96x128, 34 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/gr_ke_dunmore.png  [überschrieben]  96x128, 30 Farben; 98 % Pixel geändert
+public/sprites/ui/bestiary/gr_ke_lerch.png  [überschrieben]  96x128, 36 Farben; 98 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
