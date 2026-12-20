@@ -519,6 +519,10 @@ function naechsteEinstellung(ui) {
       zw.folgeTimer.push(setTimeout(() => { if (!zw.fertig && zw.shot === shot) img.src = zwBildUrl(b); }, t));
     });
   }
+  // PH C2: Während einer Bildfolge nimmt „Weiter“ nichts an (zwWeiter); der Knopf zeigt das gedimmt, statt kaputt zu wirken
+  const weiterKnopf = el.querySelector('[data-act=weiter]');
+  weiterKnopf?.classList.toggle('wartet', !!shot.folge);
+  if (shot.folge) zw.folgeTimer.push(setTimeout(() => { if (zw.shot === shot) weiterKnopf?.classList.remove('wartet'); }, folgeDauer(shot.folge)));
   img.style.visibility = url ? '' : 'hidden';
   if (url) img.src = url;
   img.classList.toggle('fahrt', !!shot.welt);
