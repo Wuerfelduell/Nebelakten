@@ -78,7 +78,9 @@ export function showTitleMenu(ui, view = 'main', { sel = 0, focus = null, notice
       // Story-Einstieg (core/Einstieg.js): Marlowe wartet gleich, Holt kommt erst bei Gefahr, also nicht „erst auf die Matte“ ankündigen
       const intro = (istFallEinstieg(ui.state) || ui.state.flags.has('training_done')) ? (c.start.intro_fall ?? c.start.intro) : c.start.intro;
       // Seb 2026-12-04: Intro in drei Phasen, Marlowe hervorgehoben, danach die Leisten im HUD einzeln erklärt (ui/IntroTour.js)
-      startIntroTour(ui, { title: c.start.intro_title, text: intro, scene: 'kapitel1_karte', extra: ui.touch ? '' : tasten });
+      // Handy: vorher stand hier gar nichts, wer zum ersten Mal am Handy spielt, erfuhr nirgends, wie man läuft und spricht
+      const tippen = '<div class="footer intro-tasten">Tippe auf den Boden, um hinzulaufen · Tippe auf Leute und Dinge, um zu sprechen oder zu untersuchen · Zahnrad oben rechts: Menü und Steuerung</div>';
+      startIntroTour(ui, { title: c.start.intro_title, text: intro, scene: 'kapitel1_karte', extra: ui.touch ? (opts.koop ? '' : tippen) : tasten });
     });
   };
 
