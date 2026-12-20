@@ -1765,7 +1765,8 @@ html.touch.net-guest #ui .talentbar.p2 { bottom: 0.6em; left: 50%; right: auto; 
 .touch-only-inline { display: none; }
 html.touch .touch-only-inline { display: inline; }
 /* Handy: Erfolgs-Einblendung nicht über die Reiter eines offenen Fensters legen, sondern unten in die Mitte */
-html.touch #ui:has(.layer:not(:empty)) .erfbanner { top: auto; bottom: 3.4em; }
+/* 20.12. Neulings-Durchlauf Fall 2/3: auch am PC nicht über die Reiterleiste eines Fensters legen, das während des Banners aufgeht (z. B. Notizbuch direkt nach dem Lösen) */
+#ui:not(.in-combat):has(.layer:not(:empty)) .erfbanner, html.touch #ui:has(.layer:not(:empty)) .erfbanner { top: auto; bottom: 3.4em; }
 /* Codex KD-V2 (09.12.): offenes Fenster (Epilog, Kapitelbuch, Dialog) wird nicht von Erfolgs- oder Ortsmeldung verdeckt */
 #ui:has(.layer:not(:empty)) .zonebanner { display: none; }
 
