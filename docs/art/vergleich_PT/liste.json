@@ -32,14 +32,14 @@
         48
       ],
       "hell": 82.64,
-      "umgebung": 159.83,
-      "delta": -77.19,
+      "umgebung": 158.6,
+      "delta": -75.96,
       "hoehe": 48,
       "figur": 1.63,
       "soll": null,
-      "mangel": 7.51,
+      "mangel": 7.49,
       "haeufigkeit": 2.42,
-      "wert": 18.17
+      "wert": 18.13
     },
     "nachher": {
       "deck": 1573,
@@ -58,14 +58,14 @@
         48
       ],
       "hell": 76.8,
-      "umgebung": 160.38,
-      "delta": -83.58,
+      "umgebung": 156.2,
+      "delta": -79.4,
       "hoehe": 48,
       "figur": 1.63,
       "soll": null,
-      "mangel": 2.36,
+      "mangel": 2.27,
       "haeufigkeit": 2.42,
-      "wert": 5.71
+      "wert": 5.49
     }
   },
   {
@@ -101,8 +101,8 @@
         40
       ],
       "hell": 57.41,
-      "umgebung": 166.81,
-      "delta": -109.4,
+      "umgebung": 165.53,
+      "delta": -108.12,
       "hoehe": 40,
       "figur": 1.36,
       "soll": null,
@@ -127,8 +127,8 @@
         40
       ],
       "hell": 65.09,
-      "umgebung": 167.13,
-      "delta": -102.04,
+      "umgebung": 165.47,
+      "delta": -100.38,
       "hoehe": 40,
       "figur": 1.36,
       "soll": null,
@@ -172,8 +172,8 @@
         56
       ],
       "hell": 110.46,
-      "umgebung": 130.5,
-      "delta": -20.04,
+      "umgebung": 130.33,
+      "delta": -19.87,
       "hoehe": 56,
       "figur": 1.9,
       "soll": null,
@@ -198,8 +198,8 @@
         56
       ],
       "hell": 124.13,
-      "umgebung": 130.48,
-      "delta": -6.35,
+      "umgebung": 130.31,
+      "delta": -6.18,
       "hoehe": 56,
       "figur": 1.9,
       "soll": null,
@@ -209,7 +209,7 @@
     }
   },
   {
-    "rang": 9,
+    "rang": 7,
     "datei": "public/sprites/props/ds_endbahnhof.png",
     "rect": [
       192,
@@ -247,8 +247,8 @@
         53
       ],
       "hell": 61.04,
-      "umgebung": 88.5,
-      "delta": -27.46,
+      "umgebung": 87.56,
+      "delta": -26.52,
       "hoehe": 53,
       "figur": 1.8,
       "soll": null,
@@ -273,8 +273,8 @@
         53
       ],
       "hell": 71.76,
-      "umgebung": 88.57,
-      "delta": -16.81,
+      "umgebung": 87.48,
+      "delta": -15.72,
       "hoehe": 53,
       "figur": 1.8,
       "soll": null,
@@ -284,7 +284,99 @@
     }
   },
   {
-    "rang": 11,
+    "rang": 8,
+    "datei": "public/sprites/props/welt/gd_oellampe.png",
+    "rect": [
+      0,
+      0,
+      16,
+      32
+    ],
+    "namen": [
+      "oil_lamp"
+    ],
+    "karten": [
+      "atelier",
+      "ballsaal",
+      "buero",
+      "giesserei",
+      "hafenmeisterei",
+      "haus_vey",
+      "kontor_thorne",
+      "pfandhaus",
+      "resonanzkammer",
+      "revier_fluegel",
+      "schlachthof",
+      "schleierhaus",
+      "spiegelkabinett",
+      "sternwarte",
+      "tavern",
+      "theater",
+      "traumkeller",
+      "uhrturm",
+      "waisenhaus",
+      "wx_akademie",
+      "wx_glocke",
+      "wx_kahn",
+      "wx_wachhaus",
+      "wx_zelle"
+    ],
+    "anzahl": 65,
+    "vorher": {
+      "deck": 153,
+      "farben": 15,
+      "max": 35,
+      "anteil": 22.88,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 2,
+      "tuerkis": 0,
+      "box": [
+        4,
+        2,
+        8,
+        28
+      ],
+      "hell": 65.01,
+      "umgebung": 73.19,
+      "delta": -8.18,
+      "hoehe": 28,
+      "figur": 0.95,
+      "soll": null,
+      "mangel": 1.3,
+      "haeufigkeit": 6.38,
+      "wert": 8.29
+    },
+    "nachher": {
+      "deck": 112,
+      "farben": 17,
+      "max": 6,
+      "anteil": 5.36,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 6,
+      "tuerkis": 0,
+      "box": [
+        4,
+        2,
+        8,
+        28
+      ],
+      "hell": 84.16,
+      "umgebung": 76.42,
+      "delta": 7.74,
+      "hoehe": 28,
+      "figur": 0.95,
+      "soll": null,
+      "mangel": 0.91,
+      "haeufigkeit": 6.38,
+      "wert": 5.81
+    }
+  },
+  {
+    "rang": 10,
     "datei": "public/sprites/props/ds_speisewagen.png",
     "rect": [
       192,
@@ -319,8 +411,8 @@
         48
       ],
       "hell": 91.67,
-      "umgebung": 72.1,
-      "delta": 19.57,
+      "umgebung": 71.99,
+      "delta": 19.68,
       "hoehe": 48,
       "figur": 1.63,
       "soll": 0.5,
@@ -345,8 +437,8 @@
         48
       ],
       "hell": 87.44,
-      "umgebung": 72.08,
-      "delta": 15.36,
+      "umgebung": 71.27,
+      "delta": 16.17,
       "hoehe": 48,
       "figur": 1.63,
       "soll": 0.5,
@@ -356,7 +448,7 @@
     }
   },
   {
-    "rang": 13,
+    "rang": 11,
     "datei": "public/sprites/props/wxr_stuetzjoch.png",
     "rect": [
       0,
@@ -388,8 +480,8 @@
         38
       ],
       "hell": 84.82,
-      "umgebung": 70.48,
-      "delta": 14.34,
+      "umgebung": 70.21,
+      "delta": 14.61,
       "hoehe": 38,
       "figur": 1.29,
       "soll": null,
@@ -414,8 +506,8 @@
         38
       ],
       "hell": 75.05,
-      "umgebung": 70.48,
-      "delta": 4.57,
+      "umgebung": 69.58,
+      "delta": 5.47,
       "hoehe": 38,
       "figur": 1.29,
       "soll": null,
@@ -425,7 +517,7 @@
     }
   },
   {
-    "rang": 16,
+    "rang": 13,
     "datei": "public/sprites/props/ds_endbahnhof.png",
     "rect": [
       64,
@@ -459,8 +551,8 @@
         40
       ],
       "hell": 74.9,
-      "umgebung": 95.82,
-      "delta": -20.92,
+      "umgebung": 96.02,
+      "delta": -21.12,
       "hoehe": 40,
       "figur": 1.36,
       "soll": null,
@@ -485,8 +577,8 @@
         40
       ],
       "hell": 80.13,
-      "umgebung": 95.82,
-      "delta": -15.69,
+      "umgebung": 96.02,
+      "delta": -15.89,
       "hoehe": 40,
       "figur": 1.36,
       "soll": null,
@@ -496,7 +588,84 @@
     }
   },
   {
-    "rang": 19,
+    "rang": 15,
+    "datei": "public/sprites/props/12b_04_crypt_props.png",
+    "rect": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "namen": [
+      "candle"
+    ],
+    "karten": [
+      "bestatter",
+      "crypt",
+      "katakomben",
+      "mietskaserne",
+      "pfandhaus",
+      "rostkapelle",
+      "sternwarte",
+      "uhrturm",
+      "warehouse"
+    ],
+    "anzahl": 45,
+    "vorher": {
+      "deck": 141,
+      "farben": 14,
+      "max": 10,
+      "anteil": 7.09,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 3,
+      "tuerkis": 0,
+      "box": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "hell": 127.2,
+      "umgebung": 54.06,
+      "delta": 73.14,
+      "hoehe": 16,
+      "figur": 0.54,
+      "soll": null,
+      "mangel": 1.24,
+      "haeufigkeit": 5.45,
+      "wert": 6.76
+    },
+    "nachher": {
+      "deck": 168,
+      "farben": 13,
+      "max": 6,
+      "anteil": 3.57,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 0,
+      "tuerkis": 0,
+      "box": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "hell": 127.77,
+      "umgebung": 65.38,
+      "delta": 62.39,
+      "hoehe": 16,
+      "figur": 0.54,
+      "soll": null,
+      "mangel": 0.56,
+      "haeufigkeit": 5.45,
+      "wert": 3.05
+    }
+  },
+  {
+    "rang": 16,
     "datei": "public/sprites/props/R_innen_props.png",
     "rect": [
       32,
@@ -529,8 +698,8 @@
         24
       ],
       "hell": 81.05,
-      "umgebung": 109.83,
-      "delta": -28.78,
+      "umgebung": 109.75,
+      "delta": -28.7,
       "hoehe": 24,
       "figur": 0.81,
       "soll": null,
@@ -555,8 +724,8 @@
         24
       ],
       "hell": 79.11,
-      "umgebung": 109.83,
-      "delta": -30.72,
+      "umgebung": 109.75,
+      "delta": -30.64,
       "hoehe": 24,
       "figur": 0.81,
       "soll": null,
@@ -566,7 +735,7 @@
     }
   },
   {
-    "rang": 20,
+    "rang": 17,
     "datei": "public/sprites/props/ds_endbahnhof.png",
     "rect": [
       128,
@@ -608,8 +777,8 @@
         58
       ],
       "hell": 73.66,
-      "umgebung": 100.71,
-      "delta": -27.05,
+      "umgebung": 99.74,
+      "delta": -26.08,
       "hoehe": 58,
       "figur": 1.97,
       "soll": 1.6,
@@ -634,8 +803,8 @@
         58
       ],
       "hell": 79.83,
-      "umgebung": 100.9,
-      "delta": -21.07,
+      "umgebung": 99.95,
+      "delta": -20.12,
       "hoehe": 58,
       "figur": 1.97,
       "soll": 1.6,
@@ -645,7 +814,7 @@
     }
   },
   {
-    "rang": 21,
+    "rang": 18,
     "datei": "public/sprites/props/wexmoor_v2_props.png",
     "rect": [
       80,
@@ -679,8 +848,8 @@
         15
       ],
       "hell": 71.62,
-      "umgebung": 61.01,
-      "delta": 10.61,
+      "umgebung": 53.17,
+      "delta": 18.45,
       "hoehe": 15,
       "figur": 0.51,
       "soll": null,
@@ -705,8 +874,8 @@
         15
       ],
       "hell": 73.5,
-      "umgebung": 61.01,
-      "delta": 12.49,
+      "umgebung": 58.31,
+      "delta": 15.19,
       "hoehe": 15,
       "figur": 0.51,
       "soll": null,
@@ -716,7 +885,7 @@
     }
   },
   {
-    "rang": 25,
+    "rang": 21,
     "datei": "public/sprites/props/12b_02_st_ebba_cemetery_props.png",
     "rect": [
       16,
@@ -749,8 +918,8 @@
         16
       ],
       "hell": 89.01,
-      "umgebung": 72.52,
-      "delta": 16.49,
+      "umgebung": 73.06,
+      "delta": 15.95,
       "hoehe": 16,
       "figur": 0.54,
       "soll": null,
@@ -775,8 +944,8 @@
         16
       ],
       "hell": 94.84,
-      "umgebung": 72.54,
-      "delta": 22.3,
+      "umgebung": 72.4,
+      "delta": 22.44,
       "hoehe": 16,
       "figur": 0.54,
       "soll": null,
@@ -786,7 +955,7 @@
     }
   },
   {
-    "rang": 26,
+    "rang": 23,
     "datei": "public/sprites/props/ds_schwellenring.png",
     "rect": [
       64,
@@ -822,8 +991,8 @@
         54
       ],
       "hell": 72.69,
-      "umgebung": 107.45,
-      "delta": -34.76,
+      "umgebung": 106.87,
+      "delta": -34.18,
       "hoehe": 54,
       "figur": 1.83,
       "soll": null,
@@ -848,8 +1017,8 @@
         54
       ],
       "hell": 77.46,
-      "umgebung": 107.46,
-      "delta": -30,
+      "umgebung": 106.6,
+      "delta": -29.14,
       "hoehe": 54,
       "figur": 1.83,
       "soll": null,
@@ -859,7 +1028,7 @@
     }
   },
   {
-    "rang": 27,
+    "rang": 24,
     "datei": "public/sprites/props/dsk_laeutewerk.png",
     "rect": [
       0,
@@ -892,8 +1061,8 @@
         46
       ],
       "hell": 73.74,
-      "umgebung": 134.19,
-      "delta": -60.45,
+      "umgebung": 134.33,
+      "delta": -60.59,
       "hoehe": 46,
       "figur": 1.56,
       "soll": null,
@@ -918,18 +1087,18 @@
         46
       ],
       "hell": 67.7,
-      "umgebung": 134.19,
-      "delta": -66.49,
+      "umgebung": 133.79,
+      "delta": -66.09,
       "hoehe": 46,
       "figur": 1.56,
       "soll": null,
-      "mangel": 0.74,
+      "mangel": 0.73,
       "haeufigkeit": 2.73,
-      "wert": 2.02
+      "wert": 1.99
     }
   },
   {
-    "rang": 29,
+    "rang": 28,
     "datei": "public/sprites/props/ds_schwellenring.png",
     "rect": [
       128,
@@ -963,8 +1132,8 @@
         57
       ],
       "hell": 69.95,
-      "umgebung": 110.44,
-      "delta": -40.49,
+      "umgebung": 109.94,
+      "delta": -39.99,
       "hoehe": 57,
       "figur": 1.93,
       "soll": null,
@@ -989,8 +1158,8 @@
         57
       ],
       "hell": 72.73,
-      "umgebung": 110.49,
-      "delta": -37.76,
+      "umgebung": 109.77,
+      "delta": -37.04,
       "hoehe": 57,
       "figur": 1.93,
       "soll": null,
@@ -1000,7 +1169,7 @@
     }
   },
   {
-    "rang": 30,
+    "rang": 29,
     "datei": "public/sprites/props/M_waisenhaus_props.png",
     "rect": [
       0,
@@ -1032,8 +1201,8 @@
         24
       ],
       "hell": 111.72,
-      "umgebung": 87.97,
-      "delta": 23.75,
+      "umgebung": 87.94,
+      "delta": 23.78,
       "hoehe": 24,
       "figur": 0.81,
       "soll": null,
@@ -1058,8 +1227,8 @@
         24
       ],
       "hell": 90.79,
-      "umgebung": 86.23,
-      "delta": 4.56,
+      "umgebung": 86.21,
+      "delta": 4.58,
       "hoehe": 24,
       "figur": 0.81,
       "soll": null,
@@ -1069,7 +1238,7 @@
     }
   },
   {
-    "rang": 31,
+    "rang": 30,
     "datei": "public/sprites/props/innen2_moebel_laden.png",
     "rect": [
       0,
@@ -1103,8 +1272,8 @@
         26
       ],
       "hell": 72.56,
-      "umgebung": 71.86,
-      "delta": 0.7,
+      "umgebung": 73.07,
+      "delta": -0.51,
       "hoehe": 26,
       "figur": 0.88,
       "soll": null,
@@ -1129,8 +1298,8 @@
         26
       ],
       "hell": 73.44,
-      "umgebung": 71.86,
-      "delta": 1.58,
+      "umgebung": 73.07,
+      "delta": 0.37,
       "hoehe": 26,
       "figur": 0.88,
       "soll": null,
@@ -1140,76 +1309,7 @@
     }
   },
   {
-    "rang": 32,
-    "datei": "public/sprites/props/dsk_kalkkarren.png",
-    "rect": [
-      0,
-      0,
-      48,
-      32
-    ],
-    "namen": [
-      "dsk_kalkkarren"
-    ],
-    "karten": [
-      "ds_klopfbruch"
-    ],
-    "anzahl": 3,
-    "vorher": {
-      "deck": 828,
-      "farben": 13,
-      "max": 102,
-      "anteil": 12.32,
-      "gross": 5,
-      "block": 0,
-      "halb": 0,
-      "einzel": 1,
-      "tuerkis": 0,
-      "box": [
-        1,
-        5,
-        47,
-        27
-      ],
-      "hell": 86.99,
-      "umgebung": 168.21,
-      "delta": -81.22,
-      "hoehe": 27,
-      "figur": 0.92,
-      "soll": null,
-      "mangel": 2.86,
-      "haeufigkeit": 1.87,
-      "wert": 5.35
-    },
-    "nachher": {
-      "deck": 888,
-      "farben": 19,
-      "max": 45,
-      "anteil": 5.07,
-      "gross": 1,
-      "block": 0,
-      "halb": 0,
-      "einzel": 0,
-      "tuerkis": 0,
-      "box": [
-        1,
-        5,
-        47,
-        27
-      ],
-      "hell": 80.7,
-      "umgebung": 168.21,
-      "delta": -87.51,
-      "hoehe": 27,
-      "figur": 0.92,
-      "soll": null,
-      "mangel": 1.75,
-      "haeufigkeit": 1.87,
-      "wert": 3.27
-    }
-  },
-  {
-    "rang": 33,
+    "rang": 31,
     "datei": "public/sprites/props/D_05_gaswerk_props.png",
     "rect": [
       144,
@@ -1242,8 +1342,8 @@
         8
       ],
       "hell": 60.42,
-      "umgebung": 70.15,
-      "delta": -9.73,
+      "umgebung": 70.05,
+      "delta": -9.63,
       "hoehe": 8,
       "figur": 0.27,
       "soll": null,
@@ -1268,8 +1368,8 @@
         8
       ],
       "hell": 63.24,
-      "umgebung": 70.15,
-      "delta": -6.91,
+      "umgebung": 66.16,
+      "delta": -2.92,
       "hoehe": 8,
       "figur": 0.27,
       "soll": null,
@@ -1279,7 +1379,7 @@
     }
   },
   {
-    "rang": 34,
+    "rang": 32,
     "datei": "public/sprites/props/D_08_wohnung_props.png",
     "rect": [
       144,
@@ -1316,8 +1416,8 @@
         28
       ],
       "hell": 91.43,
-      "umgebung": 75.2,
-      "delta": 16.23,
+      "umgebung": 71.57,
+      "delta": 19.86,
       "hoehe": 28,
       "figur": 0.95,
       "soll": null,
@@ -1342,14 +1442,83 @@
         28
       ],
       "hell": 89.21,
-      "umgebung": 75.2,
-      "delta": 14.01,
+      "umgebung": 74.13,
+      "delta": 15.08,
       "hoehe": 28,
       "figur": 0.95,
       "soll": null,
       "mangel": 0.21,
       "haeufigkeit": 3.58,
       "wert": 0.75
+    }
+  },
+  {
+    "rang": 33,
+    "datei": "public/sprites/props/dsk_kalkkarren.png",
+    "rect": [
+      0,
+      0,
+      48,
+      32
+    ],
+    "namen": [
+      "dsk_kalkkarren"
+    ],
+    "karten": [
+      "ds_klopfbruch"
+    ],
+    "anzahl": 3,
+    "vorher": {
+      "deck": 828,
+      "farben": 13,
+      "max": 102,
+      "anteil": 12.32,
+      "gross": 5,
+      "block": 0,
+      "halb": 0,
+      "einzel": 1,
+      "tuerkis": 0,
+      "box": [
+        1,
+        5,
+        47,
+        27
+      ],
+      "hell": 86.99,
+      "umgebung": 164.56,
+      "delta": -77.57,
+      "hoehe": 27,
+      "figur": 0.92,
+      "soll": null,
+      "mangel": 2.78,
+      "haeufigkeit": 1.87,
+      "wert": 5.2
+    },
+    "nachher": {
+      "deck": 888,
+      "farben": 19,
+      "max": 45,
+      "anteil": 5.07,
+      "gross": 1,
+      "block": 0,
+      "halb": 0,
+      "einzel": 0,
+      "tuerkis": 0,
+      "box": [
+        1,
+        5,
+        47,
+        27
+      ],
+      "hell": 80.7,
+      "umgebung": 163.86,
+      "delta": -83.16,
+      "hoehe": 27,
+      "figur": 0.92,
+      "soll": null,
+      "mangel": 1.65,
+      "haeufigkeit": 1.87,
+      "wert": 3.09
     }
   },
   {
@@ -1390,14 +1559,14 @@
         14
       ],
       "hell": 56.45,
-      "umgebung": 139,
-      "delta": -82.55,
+      "umgebung": 138.72,
+      "delta": -82.27,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
-      "mangel": 1.16,
+      "mangel": 1.15,
       "haeufigkeit": 4.31,
-      "wert": 5
+      "wert": 4.96
     },
     "nachher": {
       "deck": 281,
@@ -1416,8 +1585,8 @@
         14
       ],
       "hell": 58.8,
-      "umgebung": 139.31,
-      "delta": -80.51,
+      "umgebung": 139.04,
+      "delta": -80.24,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -1427,7 +1596,7 @@
     }
   },
   {
-    "rang": 37,
+    "rang": 36,
     "datei": "public/sprites/props/G_01_marsch_props.png",
     "rect": [
       32,
@@ -1459,8 +1628,8 @@
         10
       ],
       "hell": 55.88,
-      "umgebung": 53.68,
-      "delta": 2.2,
+      "umgebung": 54.05,
+      "delta": 1.83,
       "hoehe": 10,
       "figur": 0.34,
       "soll": null,
@@ -1485,8 +1654,8 @@
         10
       ],
       "hell": 74.26,
-      "umgebung": 53.68,
-      "delta": 20.58,
+      "umgebung": 53.7,
+      "delta": 20.56,
       "hoehe": 10,
       "figur": 0.34,
       "soll": null,
@@ -1496,7 +1665,7 @@
     }
   },
   {
-    "rang": 38,
+    "rang": 37,
     "datei": "public/sprites/props/ds_speisewagen.png",
     "rect": [
       0,
@@ -1530,8 +1699,8 @@
         56
       ],
       "hell": 88.12,
-      "umgebung": 61.97,
-      "delta": 26.15,
+      "umgebung": 59.71,
+      "delta": 28.41,
       "hoehe": 56,
       "figur": 1.9,
       "soll": null,
@@ -1556,8 +1725,8 @@
         56
       ],
       "hell": 88.32,
-      "umgebung": 62.03,
-      "delta": 26.29,
+      "umgebung": 61.11,
+      "delta": 27.21,
       "hoehe": 56,
       "figur": 1.9,
       "soll": null,
@@ -1567,7 +1736,7 @@
     }
   },
   {
-    "rang": 40,
+    "rang": 39,
     "datei": "public/sprites/props/D_07_strassenmoebel.png",
     "rect": [
       96,
@@ -1602,8 +1771,8 @@
         14
       ],
       "hell": 100.32,
-      "umgebung": 86.62,
-      "delta": 13.7,
+      "umgebung": 86.12,
+      "delta": 14.2,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -1628,8 +1797,8 @@
         14
       ],
       "hell": 75.81,
-      "umgebung": 86.62,
-      "delta": -10.81,
+      "umgebung": 82.97,
+      "delta": -7.16,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -1639,7 +1808,7 @@
     }
   },
   {
-    "rang": 46,
+    "rang": 44,
     "datei": "public/sprites/props/J_giesserei_props.png",
     "rect": [
       48,
@@ -1708,7 +1877,7 @@
     }
   },
   {
-    "rang": 50,
+    "rang": 47,
     "datei": "public/sprites/props/E_01_turmuhr.png",
     "rect": [
       48,
@@ -1740,14 +1909,14 @@
         44
       ],
       "hell": 121.54,
-      "umgebung": 68.68,
-      "delta": 52.86,
+      "umgebung": 69.84,
+      "delta": 51.7,
       "hoehe": 44,
       "figur": 1.49,
       "soll": null,
-      "mangel": 4.53,
+      "mangel": 4.51,
       "haeufigkeit": 1,
-      "wert": 4.53
+      "wert": 4.51
     },
     "nachher": {
       "deck": 1107,
@@ -1766,18 +1935,18 @@
         44
       ],
       "hell": 119.54,
-      "umgebung": 68.68,
-      "delta": 50.86,
+      "umgebung": 69.84,
+      "delta": 49.7,
       "hoehe": 44,
       "figur": 1.49,
       "soll": null,
-      "mangel": 1.99,
+      "mangel": 1.96,
       "haeufigkeit": 1,
-      "wert": 1.99
+      "wert": 1.96
     }
   },
   {
-    "rang": 52,
+    "rang": 49,
     "datei": "public/sprites/props/ds_arbeiterbogen.png",
     "rect": [
       192,
@@ -1811,8 +1980,8 @@
         56
       ],
       "hell": 113.34,
-      "umgebung": 97.94,
-      "delta": 15.4,
+      "umgebung": 97.22,
+      "delta": 16.12,
       "hoehe": 56,
       "figur": 1.9,
       "soll": 1.3,
@@ -1837,8 +2006,8 @@
         56
       ],
       "hell": 111.73,
-      "umgebung": 97.94,
-      "delta": 13.79,
+      "umgebung": 97.4,
+      "delta": 14.33,
       "hoehe": 56,
       "figur": 1.9,
       "soll": 1.3,
@@ -1848,7 +2017,7 @@
     }
   },
   {
-    "rang": 55,
+    "rang": 52,
     "datei": "public/sprites/props/dsk_prellbock.png",
     "rect": [
       0,
@@ -1882,8 +2051,8 @@
         25
       ],
       "hell": 81.57,
-      "umgebung": 87.41,
-      "delta": -5.84,
+      "umgebung": 87.8,
+      "delta": -6.23,
       "hoehe": 25,
       "figur": 0.85,
       "soll": null,
@@ -1908,8 +2077,8 @@
         25
       ],
       "hell": 79.11,
-      "umgebung": 88.44,
-      "delta": -9.33,
+      "umgebung": 88.52,
+      "delta": -9.41,
       "hoehe": 25,
       "figur": 0.85,
       "soll": null,
@@ -1919,81 +2088,7 @@
     }
   },
   {
-    "rang": 56,
-    "datei": "public/sprites/props/ds_schwellenring.png",
-    "rect": [
-      192,
-      0,
-      64,
-      64
-    ],
-    "namen": [
-      "dsp_schwellenring_coal_heap"
-    ],
-    "karten": [
-      "ds_nachtzug_lok",
-      "ds_rangierwueste",
-      "ds_runddepot",
-      "ds_schlackengrube",
-      "ds_schwellenring",
-      "ds_unterschicht"
-    ],
-    "anzahl": 12,
-    "vorher": {
-      "deck": 1777,
-      "farben": 19,
-      "max": 68,
-      "anteil": 3.83,
-      "gross": 1,
-      "block": 0,
-      "halb": 0,
-      "einzel": 0,
-      "tuerkis": 0,
-      "box": [
-        3,
-        19,
-        58,
-        42
-      ],
-      "hell": 66.04,
-      "umgebung": 124.06,
-      "delta": -58.02,
-      "hoehe": 42,
-      "figur": 1.42,
-      "soll": null,
-      "mangel": 1.03,
-      "haeufigkeit": 4.13,
-      "wert": 4.25
-    },
-    "nachher": {
-      "deck": 1824,
-      "farben": 36,
-      "max": 151,
-      "anteil": 8.28,
-      "gross": 1,
-      "block": 0,
-      "halb": 0,
-      "einzel": 2,
-      "tuerkis": 0,
-      "box": [
-        3,
-        19,
-        58,
-        42
-      ],
-      "hell": 65.43,
-      "umgebung": 124.01,
-      "delta": -58.58,
-      "hoehe": 42,
-      "figur": 1.42,
-      "soll": null,
-      "mangel": 1.28,
-      "haeufigkeit": 4.13,
-      "wert": 5.29
-    }
-  },
-  {
-    "rang": 57,
+    "rang": 54,
     "datei": "public/sprites/props/R_innen_props.png",
     "rect": [
       48,
@@ -2063,7 +2158,7 @@
     }
   },
   {
-    "rang": 59,
+    "rang": 55,
     "datei": "public/sprites/props/M_waisenhaus_props.png",
     "rect": [
       64,
@@ -2095,8 +2190,8 @@
         24
       ],
       "hell": 112.06,
-      "umgebung": 88.13,
-      "delta": 23.93,
+      "umgebung": 88.1,
+      "delta": 23.96,
       "hoehe": 24,
       "figur": 0.81,
       "soll": null,
@@ -2121,8 +2216,8 @@
         24
       ],
       "hell": 96.55,
-      "umgebung": 85.35,
-      "delta": 11.2,
+      "umgebung": 85.29,
+      "delta": 11.26,
       "hoehe": 24,
       "figur": 0.81,
       "soll": null,
@@ -2132,7 +2227,81 @@
     }
   },
   {
-    "rang": 60,
+    "rang": 56,
+    "datei": "public/sprites/props/ds_schwellenring.png",
+    "rect": [
+      192,
+      0,
+      64,
+      64
+    ],
+    "namen": [
+      "dsp_schwellenring_coal_heap"
+    ],
+    "karten": [
+      "ds_nachtzug_lok",
+      "ds_rangierwueste",
+      "ds_runddepot",
+      "ds_schlackengrube",
+      "ds_schwellenring",
+      "ds_unterschicht"
+    ],
+    "anzahl": 12,
+    "vorher": {
+      "deck": 1777,
+      "farben": 19,
+      "max": 68,
+      "anteil": 3.83,
+      "gross": 1,
+      "block": 0,
+      "halb": 0,
+      "einzel": 0,
+      "tuerkis": 0,
+      "box": [
+        3,
+        19,
+        58,
+        42
+      ],
+      "hell": 66.04,
+      "umgebung": 122.78,
+      "delta": -56.74,
+      "hoehe": 42,
+      "figur": 1.42,
+      "soll": null,
+      "mangel": 1,
+      "haeufigkeit": 4.13,
+      "wert": 4.13
+    },
+    "nachher": {
+      "deck": 1824,
+      "farben": 36,
+      "max": 151,
+      "anteil": 8.28,
+      "gross": 1,
+      "block": 0,
+      "halb": 0,
+      "einzel": 2,
+      "tuerkis": 0,
+      "box": [
+        3,
+        19,
+        58,
+        42
+      ],
+      "hell": 65.43,
+      "umgebung": 122.51,
+      "delta": -57.08,
+      "hoehe": 42,
+      "figur": 1.42,
+      "soll": null,
+      "mangel": 1.25,
+      "haeufigkeit": 4.13,
+      "wert": 5.16
+    }
+  },
+  {
+    "rang": 57,
     "datei": "public/sprites/props/ds_pruefhaus.png",
     "rect": [
       64,
@@ -2202,7 +2371,7 @@
     }
   },
   {
-    "rang": 61,
+    "rang": 58,
     "datei": "public/sprites/props/ds_arbeiterbogen.png",
     "rect": [
       128,
@@ -2234,8 +2403,8 @@
         44
       ],
       "hell": 81.8,
-      "umgebung": 85.59,
-      "delta": -3.79,
+      "umgebung": 86.6,
+      "delta": -4.8,
       "hoehe": 44,
       "figur": 1.49,
       "soll": 0.5,
@@ -2260,8 +2429,8 @@
         44
       ],
       "hell": 84.15,
-      "umgebung": 85.59,
-      "delta": -1.44,
+      "umgebung": 86.6,
+      "delta": -2.45,
       "hoehe": 44,
       "figur": 1.49,
       "soll": 0.5,
@@ -2271,7 +2440,7 @@
     }
   },
   {
-    "rang": 62,
+    "rang": 59,
     "datei": "public/sprites/props/ds_endbahnhof.png",
     "rect": [
       64,
@@ -2304,8 +2473,8 @@
         56
       ],
       "hell": 75.04,
-      "umgebung": 113.29,
-      "delta": -38.25,
+      "umgebung": 114.25,
+      "delta": -39.21,
       "hoehe": 56,
       "figur": 1.9,
       "soll": null,
@@ -2330,8 +2499,8 @@
         56
       ],
       "hell": 72.67,
-      "umgebung": 113.29,
-      "delta": -40.62,
+      "umgebung": 114.3,
+      "delta": -41.63,
       "hoehe": 56,
       "figur": 1.9,
       "soll": null,
@@ -2341,7 +2510,7 @@
     }
   },
   {
-    "rang": 69,
+    "rang": 65,
     "datei": "public/sprites/props/A_08_nachtmarkt_props.png",
     "rect": [
       128,
@@ -2376,8 +2545,8 @@
         29
       ],
       "hell": 93.32,
-      "umgebung": 67.35,
-      "delta": 25.97,
+      "umgebung": 66.99,
+      "delta": 26.33,
       "hoehe": 29,
       "figur": 0.98,
       "soll": null,
@@ -2402,8 +2571,8 @@
         29
       ],
       "hell": 88.6,
-      "umgebung": 67.35,
-      "delta": 21.25,
+      "umgebung": 67.53,
+      "delta": 21.07,
       "hoehe": 29,
       "figur": 0.98,
       "soll": null,
@@ -2413,7 +2582,7 @@
     }
   },
   {
-    "rang": 70,
+    "rang": 66,
     "datei": "public/sprites/props/ds_endbahnhof.png",
     "rect": [
       0,
@@ -2447,8 +2616,8 @@
         41
       ],
       "hell": 69.57,
-      "umgebung": 93.96,
-      "delta": -24.39,
+      "umgebung": 93.61,
+      "delta": -24.04,
       "hoehe": 41,
       "figur": 1.39,
       "soll": null,
@@ -2473,8 +2642,8 @@
         41
       ],
       "hell": 70.72,
-      "umgebung": 93.99,
-      "delta": -23.27,
+      "umgebung": 93.61,
+      "delta": -22.89,
       "hoehe": 41,
       "figur": 1.39,
       "soll": null,
@@ -2484,7 +2653,7 @@
     }
   },
   {
-    "rang": 71,
+    "rang": 67,
     "datei": "public/sprites/props/wexmoor_v2_props.png",
     "rect": [
       112,
@@ -2518,8 +2687,8 @@
         15
       ],
       "hell": 99.05,
-      "umgebung": 69.36,
-      "delta": 29.69,
+      "umgebung": 64.09,
+      "delta": 34.96,
       "hoehe": 15,
       "figur": 0.51,
       "soll": null,
@@ -2544,8 +2713,8 @@
         15
       ],
       "hell": 89.82,
-      "umgebung": 69.36,
-      "delta": 20.46,
+      "umgebung": 70,
+      "delta": 19.82,
       "hoehe": 15,
       "figur": 0.51,
       "soll": null,
@@ -2555,7 +2724,7 @@
     }
   },
   {
-    "rang": 72,
+    "rang": 68,
     "datei": "public/sprites/props/ds_endbahnhof.png",
     "rect": [
       128,
@@ -2588,8 +2757,8 @@
         58
       ],
       "hell": 85.07,
-      "umgebung": 84.19,
-      "delta": 0.88,
+      "umgebung": 84.67,
+      "delta": 0.4,
       "hoehe": 58,
       "figur": 1.97,
       "soll": null,
@@ -2614,8 +2783,8 @@
         58
       ],
       "hell": 94.82,
-      "umgebung": 84.19,
-      "delta": 10.63,
+      "umgebung": 84.67,
+      "delta": 10.15,
       "hoehe": 58,
       "figur": 1.97,
       "soll": null,
@@ -2625,7 +2794,7 @@
     }
   },
   {
-    "rang": 76,
+    "rang": 72,
     "datei": "public/sprites/props/wxr_gradierwerk.png",
     "rect": [
       0,
@@ -2657,8 +2826,8 @@
         39
       ],
       "hell": 106.78,
-      "umgebung": 82.72,
-      "delta": 24.06,
+      "umgebung": 83.19,
+      "delta": 23.59,
       "hoehe": 39,
       "figur": 1.32,
       "soll": null,
@@ -2683,8 +2852,8 @@
         39
       ],
       "hell": 81.53,
-      "umgebung": 82.72,
-      "delta": -1.19,
+      "umgebung": 82.73,
+      "delta": -1.2,
       "hoehe": 39,
       "figur": 1.32,
       "soll": null,
@@ -2694,7 +2863,7 @@
     }
   },
   {
-    "rang": 78,
+    "rang": 74,
     "datei": "public/sprites/props/ds_schwellenring.png",
     "rect": [
       0,
@@ -2726,8 +2895,8 @@
         58
       ],
       "hell": 87.15,
-      "umgebung": 96.51,
-      "delta": -9.36,
+      "umgebung": 96.85,
+      "delta": -9.7,
       "hoehe": 58,
       "figur": 1.97,
       "soll": 1.3,
@@ -2752,8 +2921,8 @@
         58
       ],
       "hell": 82.35,
-      "umgebung": 96.51,
-      "delta": -14.16,
+      "umgebung": 96.85,
+      "delta": -14.5,
       "hoehe": 58,
       "figur": 1.97,
       "soll": 1.3,
@@ -2763,7 +2932,7 @@
     }
   },
   {
-    "rang": 82,
+    "rang": 77,
     "datei": "public/sprites/props/05_03_furniture.png",
     "rect": [
       192,
@@ -2795,8 +2964,8 @@
         32
       ],
       "hell": 76.48,
-      "umgebung": 104.11,
-      "delta": -27.63,
+      "umgebung": 103.49,
+      "delta": -27.01,
       "hoehe": 32,
       "figur": 1.08,
       "soll": 0.5,
@@ -2821,8 +2990,8 @@
         32
       ],
       "hell": 88.02,
-      "umgebung": 104.11,
-      "delta": -16.09,
+      "umgebung": 104.77,
+      "delta": -16.75,
       "hoehe": 32,
       "figur": 1.08,
       "soll": 0.5,
@@ -2832,7 +3001,7 @@
     }
   },
   {
-    "rang": 84,
+    "rang": 79,
     "datei": "public/sprites/props/S_salzwatt_props.png",
     "rect": [
       128,
@@ -2864,8 +3033,8 @@
         14
       ],
       "hell": 82.59,
-      "umgebung": 86.25,
-      "delta": -3.66,
+      "umgebung": 90.58,
+      "delta": -7.99,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -2890,8 +3059,8 @@
         14
       ],
       "hell": 64.04,
-      "umgebung": 86.25,
-      "delta": -22.21,
+      "umgebung": 90.39,
+      "delta": -26.35,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -2901,7 +3070,7 @@
     }
   },
   {
-    "rang": 86,
+    "rang": 83,
     "datei": "public/sprites/props/M_waisenhaus_props.png",
     "rect": [
       0,
@@ -2933,8 +3102,8 @@
         29
       ],
       "hell": 89.51,
-      "umgebung": 102.99,
-      "delta": -13.48,
+      "umgebung": 103.98,
+      "delta": -14.47,
       "hoehe": 29,
       "figur": 0.98,
       "soll": 0.5,
@@ -2959,8 +3128,8 @@
         29
       ],
       "hell": 75.09,
-      "umgebung": 102.99,
-      "delta": -27.9,
+      "umgebung": 103.98,
+      "delta": -28.89,
       "hoehe": 29,
       "figur": 0.98,
       "soll": 0.5,
@@ -2970,7 +3139,7 @@
     }
   },
   {
-    "rang": 87,
+    "rang": 84,
     "datei": "public/sprites/props/ds_kalkmarkt.png",
     "rect": [
       64,
@@ -3003,8 +3172,8 @@
         58
       ],
       "hell": 112.42,
-      "umgebung": 119.51,
-      "delta": -7.09,
+      "umgebung": 118.79,
+      "delta": -6.37,
       "hoehe": 58,
       "figur": 1.97,
       "soll": null,
@@ -3029,8 +3198,8 @@
         58
       ],
       "hell": 106.43,
-      "umgebung": 118.99,
-      "delta": -12.56,
+      "umgebung": 119.35,
+      "delta": -12.92,
       "hoehe": 58,
       "figur": 1.97,
       "soll": null,
@@ -3040,7 +3209,7 @@
     }
   },
   {
-    "rang": 89,
+    "rang": 85,
     "datei": "public/sprites/props/A_08_nachtmarkt_props.png",
     "rect": [
       112,
@@ -3073,8 +3242,8 @@
         30
       ],
       "hell": 74.81,
-      "umgebung": 57.59,
-      "delta": 17.22,
+      "umgebung": 57.19,
+      "delta": 17.62,
       "hoehe": 30,
       "figur": 1.02,
       "soll": 0.5,
@@ -3099,8 +3268,8 @@
         30
       ],
       "hell": 73.21,
-      "umgebung": 57.59,
-      "delta": 15.62,
+      "umgebung": 58.17,
+      "delta": 15.04,
       "hoehe": 30,
       "figur": 1.02,
       "soll": 0.5,
@@ -3110,7 +3279,7 @@
     }
   },
   {
-    "rang": 90,
+    "rang": 86,
     "datei": "public/sprites/props/G_06_rast.png",
     "rect": [
       96,
@@ -3145,8 +3314,8 @@
         12
       ],
       "hell": 87.05,
-      "umgebung": 67.54,
-      "delta": 19.51,
+      "umgebung": 61.67,
+      "delta": 25.38,
       "hoehe": 12,
       "figur": 0.41,
       "soll": null,
@@ -3171,8 +3340,8 @@
         12
       ],
       "hell": 74.01,
-      "umgebung": 67.54,
-      "delta": 6.47,
+      "umgebung": 68.04,
+      "delta": 5.97,
       "hoehe": 12,
       "figur": 0.41,
       "soll": null,
@@ -3182,7 +3351,7 @@
     }
   },
   {
-    "rang": 91,
+    "rang": 87,
     "datei": "public/sprites/props/wexmoor_v2_props.png",
     "rect": [
       112,
@@ -3216,8 +3385,8 @@
         14
       ],
       "hell": 70.26,
-      "umgebung": 70.94,
-      "delta": -0.68,
+      "umgebung": 57.31,
+      "delta": 12.95,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -3242,8 +3411,8 @@
         14
       ],
       "hell": 76.85,
-      "umgebung": 67.26,
-      "delta": 9.59,
+      "umgebung": 64.79,
+      "delta": 12.06,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -3253,7 +3422,7 @@
     }
   },
   {
-    "rang": 92,
+    "rang": 88,
     "datei": "public/sprites/props/12b_02_st_ebba_cemetery_props.png",
     "rect": [
       16,
@@ -3285,8 +3454,8 @@
         32
       ],
       "hell": 73.43,
-      "umgebung": 76.78,
-      "delta": -3.35,
+      "umgebung": 76.61,
+      "delta": -3.18,
       "hoehe": 32,
       "figur": 1.08,
       "soll": null,
@@ -3311,8 +3480,8 @@
         32
       ],
       "hell": 79.38,
-      "umgebung": 76.78,
-      "delta": 2.6,
+      "umgebung": 76.31,
+      "delta": 3.07,
       "hoehe": 32,
       "figur": 1.08,
       "soll": null,
@@ -3322,7 +3491,7 @@
     }
   },
   {
-    "rang": 94,
+    "rang": 92,
     "datei": "public/sprites/props/R_vergessmoor_props.png",
     "rect": [
       64,
@@ -3355,8 +3524,8 @@
         9
       ],
       "hell": 64.98,
-      "umgebung": 62.72,
-      "delta": 2.26,
+      "umgebung": 45.5,
+      "delta": 19.48,
       "hoehe": 9,
       "figur": 0.31,
       "soll": null,
@@ -3381,8 +3550,8 @@
         9
       ],
       "hell": 67.46,
-      "umgebung": 63.31,
-      "delta": 4.15,
+      "umgebung": 57.27,
+      "delta": 10.19,
       "hoehe": 9,
       "figur": 0.31,
       "soll": null,
@@ -3392,7 +3561,7 @@
     }
   },
   {
-    "rang": 101,
+    "rang": 95,
     "datei": "public/sprites/props/wexmoor_v2_props.png",
     "rect": [
       112,
@@ -3429,8 +3598,8 @@
         10
       ],
       "hell": 85.17,
-      "umgebung": 66,
-      "delta": 19.17,
+      "umgebung": 54.28,
+      "delta": 30.89,
       "hoehe": 10,
       "figur": 0.34,
       "soll": null,
@@ -3455,8 +3624,8 @@
         10
       ],
       "hell": 89.62,
-      "umgebung": 66,
-      "delta": 23.62,
+      "umgebung": 62.09,
+      "delta": 27.53,
       "hoehe": 10,
       "figur": 0.34,
       "soll": null,
@@ -3466,7 +3635,7 @@
     }
   },
   {
-    "rang": 104,
+    "rang": 102,
     "datei": "public/sprites/props/wxr_torfpresse.png",
     "rect": [
       0,
@@ -3498,8 +3667,8 @@
         32
       ],
       "hell": 74.07,
-      "umgebung": 73.35,
-      "delta": 0.72,
+      "umgebung": 71.76,
+      "delta": 2.31,
       "hoehe": 32,
       "figur": 1.08,
       "soll": null,
@@ -3524,8 +3693,8 @@
         32
       ],
       "hell": 64.1,
-      "umgebung": 73.35,
-      "delta": -9.25,
+      "umgebung": 71.94,
+      "delta": -7.84,
       "hoehe": 32,
       "figur": 1.08,
       "soll": null,
@@ -3535,7 +3704,7 @@
     }
   },
   {
-    "rang": 106,
+    "rang": 103,
     "datei": "public/sprites/props/05_03_furniture.png",
     "rect": [
       16,
@@ -3567,8 +3736,8 @@
         32
       ],
       "hell": 72.69,
-      "umgebung": 54.49,
-      "delta": 18.2,
+      "umgebung": 55.19,
+      "delta": 17.5,
       "hoehe": 32,
       "figur": 1.08,
       "soll": 0.5,
@@ -3593,8 +3762,8 @@
         32
       ],
       "hell": 73.07,
-      "umgebung": 54.49,
-      "delta": 18.58,
+      "umgebung": 55.1,
+      "delta": 17.97,
       "hoehe": 32,
       "figur": 1.08,
       "soll": 0.5,
@@ -3604,7 +3773,7 @@
     }
   },
   {
-    "rang": 109,
+    "rang": 106,
     "datei": "public/sprites/props/R_torfstich_props.png",
     "rect": [
       0,
@@ -3636,8 +3805,8 @@
         14
       ],
       "hell": 61.62,
-      "umgebung": 59.67,
-      "delta": 1.95,
+      "umgebung": 27.61,
+      "delta": 34.01,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -3662,8 +3831,8 @@
         14
       ],
       "hell": 61.12,
-      "umgebung": 59.61,
-      "delta": 1.51,
+      "umgebung": 55.37,
+      "delta": 5.75,
       "hoehe": 14,
       "figur": 0.47,
       "soll": null,
@@ -3673,7 +3842,7 @@
     }
   },
   {
-    "rang": 110,
+    "rang": 107,
     "datei": "public/sprites/props/ds_kalkmarkt.png",
     "rect": [
       0,
@@ -3706,8 +3875,8 @@
         58
       ],
       "hell": 104.37,
-      "umgebung": 130.21,
-      "delta": -25.84,
+      "umgebung": 128.62,
+      "delta": -24.25,
       "hoehe": 58,
       "figur": 1.97,
       "soll": null,
@@ -3732,8 +3901,8 @@
         58
       ],
       "hell": 104.31,
-      "umgebung": 130.17,
-      "delta": -25.86,
+      "umgebung": 128.58,
+      "delta": -24.27,
       "hoehe": 58,
       "figur": 1.97,
       "soll": null,
@@ -3743,7 +3912,7 @@
     }
   },
   {
-    "rang": 116,
+    "rang": 112,
     "datei": "public/sprites/props/K_atelier_props.png",
     "rect": [
       176,
@@ -3812,6 +3981,213 @@
     }
   },
   {
+    "rang": 115,
+    "datei": "public/sprites/props/R_oberstadt_props.png",
+    "rect": [
+      192,
+      64,
+      16,
+      16
+    ],
+    "namen": [
+      "r_oberstadt_hecke"
+    ],
+    "karten": [
+      "wx_oberstadt"
+    ],
+    "anzahl": 22,
+    "vorher": {
+      "deck": 153,
+      "farben": 12,
+      "max": 22,
+      "anteil": 14.38,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 1,
+      "tuerkis": 0,
+      "box": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "hell": 91.42,
+      "umgebung": 94.93,
+      "delta": -3.51,
+      "hoehe": 14,
+      "figur": 0.47,
+      "soll": null,
+      "mangel": 0.8,
+      "haeufigkeit": 3.45,
+      "wert": 2.76
+    },
+    "nachher": {
+      "deck": 157,
+      "farben": 14,
+      "max": 11,
+      "anteil": 7.01,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 1,
+      "tuerkis": 0,
+      "box": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "hell": 68.05,
+      "umgebung": 91.72,
+      "delta": -23.67,
+      "hoehe": 14,
+      "figur": 0.47,
+      "soll": null,
+      "mangel": 0.43,
+      "haeufigkeit": 3.45,
+      "wert": 1.48
+    }
+  },
+  {
+    "rang": 116,
+    "datei": "public/sprites/props/R_bahnhof_props.png",
+    "rect": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "namen": [
+      "r_bahnhof_gleis"
+    ],
+    "karten": [
+      "wx_bahnhof"
+    ],
+    "anzahl": 40,
+    "vorher": {
+      "deck": 106,
+      "farben": 11,
+      "max": 10,
+      "anteil": 9.43,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 2,
+      "tuerkis": 0,
+      "box": [
+        1,
+        7,
+        14,
+        8
+      ],
+      "hell": 68.26,
+      "umgebung": 82.89,
+      "delta": -14.63,
+      "hoehe": 8,
+      "figur": 0.27,
+      "soll": null,
+      "mangel": 0.7,
+      "haeufigkeit": 3.93,
+      "wert": 2.75
+    },
+    "nachher": {
+      "deck": 104,
+      "farben": 12,
+      "max": 24,
+      "anteil": 23.08,
+      "gross": 0,
+      "block": 0,
+      "halb": 0,
+      "einzel": 0,
+      "tuerkis": 0,
+      "box": [
+        1,
+        7,
+        14,
+        8
+      ],
+      "hell": 65.97,
+      "umgebung": 82.82,
+      "delta": -16.85,
+      "hoehe": 8,
+      "figur": 0.27,
+      "soll": null,
+      "mangel": 1.15,
+      "haeufigkeit": 3.93,
+      "wert": 4.52
+    }
+  },
+  {
+    "rang": 117,
+    "datei": "public/sprites/props/11_02_police_station_props.png",
+    "rect": [
+      80,
+      16,
+      32,
+      32
+    ],
+    "namen": [
+      "b_revier_schreibtisch"
+    ],
+    "karten": [
+      "revier"
+    ],
+    "anzahl": 1,
+    "vorher": {
+      "deck": 789,
+      "farben": 24,
+      "max": 54,
+      "anteil": 6.84,
+      "gross": 2,
+      "block": 0,
+      "halb": 0,
+      "einzel": 2,
+      "tuerkis": 0,
+      "box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "hell": 85.22,
+      "umgebung": 59.52,
+      "delta": 25.7,
+      "hoehe": 32,
+      "figur": 1.08,
+      "soll": 0.5,
+      "mangel": 2.74,
+      "haeufigkeit": 1,
+      "wert": 2.74
+    },
+    "nachher": {
+      "deck": 790,
+      "farben": 34,
+      "max": 49,
+      "anteil": 6.2,
+      "gross": 1,
+      "block": 0,
+      "halb": 0,
+      "einzel": 3,
+      "tuerkis": 0,
+      "box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "hell": 80.58,
+      "umgebung": 59.48,
+      "delta": 21.1,
+      "hoehe": 32,
+      "figur": 1.08,
+      "soll": 0.5,
+      "mangel": 2.41,
+      "haeufigkeit": 1,
+      "wert": 2.41
+    }
+  },
+  {
     "rang": 118,
     "datei": "public/sprites/props/Q_kajuete_props.png",
     "rect": [
@@ -3844,14 +4220,14 @@
         16
       ],
       "hell": 132.95,
-      "umgebung": 74.92,
-      "delta": 58.03,
+      "umgebung": 76.38,
+      "delta": 56.57,
       "hoehe": 16,
       "figur": 0.54,
       "soll": null,
-      "mangel": 2.77,
+      "mangel": 2.74,
       "haeufigkeit": 1,
-      "wert": 2.77
+      "wert": 2.74
     },
     "nachher": {
       "deck": 228,
@@ -3870,225 +4246,18 @@
         16
       ],
       "hell": 148.03,
-      "umgebung": 74.92,
-      "delta": 73.11,
+      "umgebung": 75.54,
+      "delta": 72.49,
       "hoehe": 16,
       "figur": 0.54,
       "soll": null,
-      "mangel": 1.03,
+      "mangel": 1.02,
       "haeufigkeit": 1,
-      "wert": 1.03
+      "wert": 1.02
     }
   },
   {
-    "rang": 120,
-    "datei": "public/sprites/props/R_oberstadt_props.png",
-    "rect": [
-      192,
-      64,
-      16,
-      16
-    ],
-    "namen": [
-      "r_oberstadt_hecke"
-    ],
-    "karten": [
-      "wx_oberstadt"
-    ],
-    "anzahl": 22,
-    "vorher": {
-      "deck": 153,
-      "farben": 12,
-      "max": 22,
-      "anteil": 14.38,
-      "gross": 0,
-      "block": 0,
-      "halb": 0,
-      "einzel": 1,
-      "tuerkis": 0,
-      "box": [
-        2,
-        1,
-        12,
-        14
-      ],
-      "hell": 91.42,
-      "umgebung": 96.22,
-      "delta": -4.8,
-      "hoehe": 14,
-      "figur": 0.47,
-      "soll": null,
-      "mangel": 0.8,
-      "haeufigkeit": 3.45,
-      "wert": 2.76
-    },
-    "nachher": {
-      "deck": 157,
-      "farben": 14,
-      "max": 11,
-      "anteil": 7.01,
-      "gross": 0,
-      "block": 0,
-      "halb": 0,
-      "einzel": 1,
-      "tuerkis": 0,
-      "box": [
-        2,
-        1,
-        12,
-        14
-      ],
-      "hell": 68.05,
-      "umgebung": 93.56,
-      "delta": -25.51,
-      "hoehe": 14,
-      "figur": 0.47,
-      "soll": null,
-      "mangel": 0.43,
-      "haeufigkeit": 3.45,
-      "wert": 1.48
-    }
-  },
-  {
-    "rang": 121,
-    "datei": "public/sprites/props/R_bahnhof_props.png",
-    "rect": [
-      0,
-      0,
-      16,
-      16
-    ],
-    "namen": [
-      "r_bahnhof_gleis"
-    ],
-    "karten": [
-      "wx_bahnhof"
-    ],
-    "anzahl": 40,
-    "vorher": {
-      "deck": 106,
-      "farben": 11,
-      "max": 10,
-      "anteil": 9.43,
-      "gross": 0,
-      "block": 0,
-      "halb": 0,
-      "einzel": 2,
-      "tuerkis": 0,
-      "box": [
-        1,
-        7,
-        14,
-        8
-      ],
-      "hell": 68.26,
-      "umgebung": 84.55,
-      "delta": -16.29,
-      "hoehe": 8,
-      "figur": 0.27,
-      "soll": null,
-      "mangel": 0.7,
-      "haeufigkeit": 3.93,
-      "wert": 2.75
-    },
-    "nachher": {
-      "deck": 104,
-      "farben": 12,
-      "max": 24,
-      "anteil": 23.08,
-      "gross": 0,
-      "block": 0,
-      "halb": 0,
-      "einzel": 0,
-      "tuerkis": 0,
-      "box": [
-        1,
-        7,
-        14,
-        8
-      ],
-      "hell": 65.97,
-      "umgebung": 84.14,
-      "delta": -18.17,
-      "hoehe": 8,
-      "figur": 0.27,
-      "soll": null,
-      "mangel": 1.15,
-      "haeufigkeit": 3.93,
-      "wert": 4.52
-    }
-  },
-  {
-    "rang": 122,
-    "datei": "public/sprites/props/11_02_police_station_props.png",
-    "rect": [
-      80,
-      16,
-      32,
-      32
-    ],
-    "namen": [
-      "b_revier_schreibtisch"
-    ],
-    "karten": [
-      "revier"
-    ],
-    "anzahl": 1,
-    "vorher": {
-      "deck": 789,
-      "farben": 24,
-      "max": 54,
-      "anteil": 6.84,
-      "gross": 2,
-      "block": 0,
-      "halb": 0,
-      "einzel": 2,
-      "tuerkis": 0,
-      "box": [
-        0,
-        0,
-        32,
-        32
-      ],
-      "hell": 85.22,
-      "umgebung": 59.88,
-      "delta": 25.34,
-      "hoehe": 32,
-      "figur": 1.08,
-      "soll": 0.5,
-      "mangel": 2.74,
-      "haeufigkeit": 1,
-      "wert": 2.74
-    },
-    "nachher": {
-      "deck": 790,
-      "farben": 34,
-      "max": 49,
-      "anteil": 6.2,
-      "gross": 1,
-      "block": 0,
-      "halb": 0,
-      "einzel": 3,
-      "tuerkis": 0,
-      "box": [
-        0,
-        0,
-        32,
-        32
-      ],
-      "hell": 80.58,
-      "umgebung": 59.88,
-      "delta": 20.7,
-      "hoehe": 32,
-      "figur": 1.08,
-      "soll": 0.5,
-      "mangel": 2.41,
-      "haeufigkeit": 1,
-      "wert": 2.41
-    }
-  },
-  {
-    "rang": 123,
+    "rang": 119,
     "datei": "public/sprites/props/R_innen_props.png",
     "rect": [
       240,
@@ -4121,8 +4290,8 @@
         10
       ],
       "hell": 81.86,
-      "umgebung": 82.15,
-      "delta": -0.29,
+      "umgebung": 82.09,
+      "delta": -0.23,
       "hoehe": 10,
       "figur": 0.34,
       "soll": null,
@@ -4147,8 +4316,8 @@
         10
       ],
       "hell": 65.88,
-      "umgebung": 82.15,
-      "delta": -16.27,
+      "umgebung": 82.23,
+      "delta": -16.35,
       "hoehe": 10,
       "figur": 0.34,
       "soll": null,
@@ -4158,7 +4327,7 @@
     }
   },
   {
-    "rang": 126,
+    "rang": 122,
     "datei": "public/sprites/props/K_atelier_props.png",
     "rect": [
       176,
@@ -4190,8 +4359,8 @@
         21
       ],
       "hell": 75.45,
-      "umgebung": 60.71,
-      "delta": 14.74,
+      "umgebung": 61.17,
+      "delta": 14.28,
       "hoehe": 21,
       "figur": 0.71,
       "soll": null,
@@ -4216,8 +4385,8 @@
         21
       ],
       "hell": 68.02,
-      "umgebung": 60.71,
-      "delta": 7.31,
+      "umgebung": 61.17,
+      "delta": 6.85,
       "hoehe": 21,
       "figur": 0.71,
       "soll": null,

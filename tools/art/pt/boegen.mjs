@@ -89,7 +89,7 @@ if (art === 'karten') {
       ww = s * a.w;
     const lab = [],
       img = blank(2 * ww + 72, a.h * s + 148, tone);
-    header(lab, id + '   /   ' + n + ' Platzierungen', 'KARTEN     ' + pad(i + 1) + '   /   12');
+    header(lab, id + '   /   ' + n + ' Platzierungen', 'KARTEN     ' + pad(i + 1) + '   /   12     BROWSER');
     lab.push([24, 109, 'ALT', 16, grey], [ww + 48, 109, 'NEU', 16, gold]);
     paste(img, a, 24, 124, s);
     paste(img, b, ww + 48, 124, s);

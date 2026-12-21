@@ -92,6 +92,89 @@ bericht.push(
     rest +
     ' übrige Pixel unverändert.',
 );
+// Eine teilweise Verdeckung durch Figuren ist zulässig. Für jedes Motiv
+// zählen nur zuvor und danach sichtbare Pixel, deren Farbe sich geändert hat.
+const lauf = process.argv[3];
+if (lauf) {
+  const key = (o) => o.datei + '@' + o.rect;
+  const index = (name) =>
+    new Map(JSON.parse(readFileSync(lauf + '/' + name + '.json')).map((o) => [key(o), o]));
+  const alt = index('alt'),
+    neu = index('neu');
+  const orte = new Map(),
+    treffer = new Map(),
+    raster = new Map();
+  for (const o of liste) {
+    const tag = key(o),
+      a = alt.get(tag),
+      b = neu.get(tag);
+    const ort = (p) => [p.id, p.x, p.y, p.w, p.h].join(',');
+    assert.deepEqual(a.orte.map(ort).sort(), b.orte.map(ort).sort(), tag);
+    assert.equal(a.n, o.anzahl);
+    const vor = crop(read(git('show', basis + ':' + o.datei)), o.rect);
+    const nach = crop(read(o.datei), o.rect);
+    raster.set(tag, { vor, nach });
+    for (const p of a.orte) {
+      if (!orte.has(p.id)) orte.set(p.id, []);
+      orte.get(p.id).push({ tag, p });
+    }
+  }
+  for (const [id, eintraege] of orte) {
+    const a = read(lauf + '/alt/' + id + '.png'),
+      b = read(lauf + '/neu/' + id + '.png');
+    assert(a.w === b.w && a.h === b.h, id);
+    for (const { tag, p } of eintraege) {
+      const { vor, nach } = raster.get(tag);
+      let n = 0,
+        wechselt = 0,
+        belegt = 0;
+      for (let y = 0; y < p.h; y++)
+        for (let x = 0; x < p.w; x++) {
+          if (p.x + x < 0 || p.y + y < 0 || p.x + x >= a.w || p.y + y >= a.h) continue;
+          const i = Math.floor(((y + 0.5) * vor.h) / p.h) * vor.w + Math.floor(((x + 0.5) * vor.w) / p.w);
+          const j = (p.y + y) * a.w + p.x + x;
+          if (vor.p[i] !== nach.p[i] && vor.p[i] >>> 24 && nach.p[i] >>> 24) {
+            belegt++;
+            if (a.p[j] !== b.p[j]) wechselt++;
+            if (a.p[j] === vor.p[i] && b.p[j] === nach.p[i]) n++;
+          }
+        }
+      if (n > (treffer.get(tag)?.n ?? -1)) treffer.set(tag, { n, id, belegt, wechselt });
+    }
+  }
+  bericht.push(
+    '',
+    'Browser · identische Positionen und Anzeigegrößen in ALT und NEU auf allen ' +
+      orte.size +
+      ' betroffenen Karten.',
+    'Je Motiv die Stelle mit den meisten direkt im Bild bestätigten Farbwechseln. Überdeckungen zählen nicht.',
+  );
+  for (const o of liste) {
+    const { n, id, belegt, wechselt } = treffer.get(key(o));
+    bericht.push(
+      '  ' +
+        o.namen.join(', ') +
+        ' · ' +
+        id +
+        ' · ' +
+        n +
+        ' exakte Farbwechsel' +
+        (n
+          ? ''
+          : ' · ' +
+            wechselt +
+            '/' +
+            belegt +
+            ' geänderte Bildpunkte im Ausschnitt, keine exakte Übereinstimmung mit den Blattfarben beider Stände'),
+    );
+  }
+  bericht.push(
+    [...treffer.values()].filter((o) => o.n > 0).length +
+      ' von ' +
+      liste.length +
+      ' Motiven mit direkt nachgewiesenem Farbwechsel im Browserbild.',
+  );
+}
 const file = dir + 'pruefung.txt',
   roh = readFileSync(file, 'utf8').split('\nPT · Prüfung')[0].trimEnd();
 writeFileSync(file, roh + '\n\n' + bericht.join('\n') + '\n');
