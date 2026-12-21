@@ -1,12 +1,29 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { round } from './messung.mjs';
-const [, , dir] = process.argv;
+const [, , dir, basis, sonde] = process.argv;
 const out = 'docs/art/vergleich_PT/';
 mkdirSync(out, { recursive: true });
 const load = (n) => JSON.parse(readFileSync(dir + '/' + n + '.json'));
 const key = (o) => o.datei + '@' + o.rect;
 const alt = load('alt'),
   neu = load('neu');
+const statisch = JSON.parse(readFileSync(basis + '/alt.json'));
+const haupt = new Map(alt.map((o) => [key(o), o.rang]));
+const erfasst = new Set([...haupt.keys(), ...statisch.map(key)]);
+const umfang = JSON.parse(readFileSync(sonde + '/umfang.json'));
+const zweit = JSON.parse(readFileSync(sonde + '/alt.json'));
+const zusaetzlich = zweit.filter((o) => !erfasst.has(key(o)));
+const vorherErfasst = new Set([...erfasst, ...zusaetzlich.map(key)]);
+const nurNeu = neu.filter((o) => !vorherErfasst.has(key(o)));
+const imBrowser = new Set([...alt, ...zweit, ...neu].map(key));
+const aufgenommen = [...new Set(alt.flatMap((o) => o.karten))].sort();
+if (
+  aufgenommen.length !== 80 ||
+  !aufgenommen.every((id) =>
+    ['alt', 'neu'].every((stand) => existsSync(dir + '/' + stand + '/' + id + '.png')),
+  )
+)
+  throw Error('Kartenpaare fehlen');
 const vorher = JSON.parse(readFileSync(out + 'liste.json'));
 const ersetzt = new Set(vorher.map(key)),
   auswahl = new Set(alt.filter((o) => ersetzt.has(key(o))).map((o) => o.rang));
@@ -64,11 +81,29 @@ const zeilen = [
   '',
   '## Umfang der Messung',
   '',
-  'Die Browserläufe von Sonde und Kulissenwerkzeug brachen beim Laden ab. Grundlage sind deshalb die statischen Kartendaten und Zeichenaufrufe der Welt. Die Tafeln zeigen diesen Kartenaufbau ohne Spielfiguren, Licht oder Kampf. Die Gegenüberstellung ist kein Nachweis eines vollständigen Browserdurchlaufs. Sichtbarkeitsbedingungen, wechselnde Animationsbilder und zusätzliche, erst im laufenden Spiel erzeugte Objekte können abweichen.',
+  'Die Sonde hat auf ' +
+    umfang.karten +
+    ' Karten insgesamt ' +
+    umfang.anzahl.toLocaleString('de-DE') +
+    ' Einträge aller Ebenen aufgezeichnet. Für die spätere Zuordnung der Rechtecke wurden die Texturen unmittelbar danach ein zweites Mal ausgelesen. Bei einem Bildwechsel gehen beide beobachteten Bilder getrennt in die Sondenmessung ein. Die Hauptrangliste verwendet pro Karte eine Originalaufnahme mit dem Kulissenwerkzeug und den sichtbaren Phaser-Objekten. Es gibt je eine alte und neue Aufnahme für alle 80 Karten. Die zwölf Vergleiche zeigen die Karten mit den meisten geänderten Platzierungen. Bei Gleichstand entscheidet die Kartenkennung. Die Kontaktbögen enthalten die ersten 120 Einträge der Hauptrangliste.',
   '',
-  'Die Zuordnung folgt dem Szenenlader, den Ausschnitten beim Texturaufbau, der Bodenebene und den Platzierungen von Dekoration und Interaktionen. Für bedingte Stücke zählt die definierte Platzierung. Bei Animationen ist nur das erfasste Bild gezählt. Fassadenzellen werden einzeln aufgeführt und für die Naht zu ihren Nachbarn beibehalten. Kacheln aus tilesets und Figuren aus characters sind ausgeschlossen.',
+  'Der lokale Browser verwendete einen in Teilschritten erstellten Build mit Phaser 3.90. Für die Aufnahmen wurden Ton und das Laden der Kampfbilder eingeschränkt. Die Weltgrafiken blieben unverändert eingebunden. Kameragröße und Abschalten der Beleuchtung bestimmt das Kulissenwerkzeug. Figuren, Beute und Animationsphasen können zwischen Aufnahmen abweichen.',
   '',
-  'Die Auswahl folgt der Rangfolge der statischen Requisiten. Helle Hinweise, Leseobjekte, animierte Serien, bedingte Hausausstattung und zusammenhängende Fassadenteile blieben erhalten. Ein besserer Maßstab bei besonders hohen Tischgruppen und Toren würde das Neusetzen von Platzierungen oder Blockern erfordern. Die Fußlinien bleiben unverändert.',
+  'Die Zuordnung verfolgt die geladenen Bilder über Canvas-Kopien zum Bildrechteck der Textur. Gezählt sind sichtbare Einträge und belegte Fassadenzellen der Bodenebene. Bei Animationen zählt das beobachtete Bild. Ausgeschlossen sind Kacheln aus tilesets, Figuren aus characters, Effekte und Bedienelemente.',
+  '',
+  'Die [statische Gegenprobe](#statische-gegenprobe) enthält auch bedingte Einträge und andere Fassadenvarianten. ' +
+    (erfasst.size - alt.length) +
+    ' ihrer Rechtecke fehlen in der Hauptaufnahme. Die Listen werden für die Häufigkeit getrennt ausgewertet. Bei der Sonde wurden ' +
+    zweit.length +
+    ' Rechtecke erfasst, bei der neuen Aufnahme ' +
+    neu.length +
+    '. Alle Browserläufe zusammen belegen ' +
+    imBrowser.size +
+    ' unterschiedliche Rechtecke. Einschließlich der statischen Gegenprobe sind es ' +
+    (vorherErfasst.size + nurNeu.length) +
+    ' unterschiedliche Bildrechtecke.',
+  '',
+  'Die Auswahl der ersten 60 Requisiten folgt der statischen Rangliste. Die Browseraufnahmen ergänzen die Öllampe mit 65 und die Kerzengruppe mit 45 Platzierungen. Helle Hinweise, Leseobjekte, animierte Serien, bedingte Hausausstattung und zusammenhängende Fassadenteile blieben erhalten. Ein besserer Maßstab bei besonders hohen Tischgruppen und Toren würde das Neusetzen von Platzierungen oder Blockern erfordern. Die Fußlinien bleiben unverändert.',
   '',
   '## Leseschlüssel',
   '',
@@ -84,7 +119,7 @@ const zeilen = [
   '| Rang | Blatt und Rechteck | Textur | K/V | F | Max % | >36 | 7×7 | A | E | T | H/Fig. | Y/Δ | Wert | Neu |',
   '|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
 ];
-for (const o of alt) {
+function zeile(o, vergleich) {
   const m = o.m;
   zeilen.push(
     '| ' +
@@ -103,10 +138,44 @@ for (const o of alt) {
         m.hoehe + '/' + m.figur,
         m.hell + '/' + (m.delta ?? '–'),
         m.wert,
-        auswahl.has(o.rang) ? map.get(key(o)).m.wert : '–',
+        vergleich,
       ].join(' | ') +
       ' |',
   );
 }
+for (const o of alt) zeile(o, auswahl.has(o.rang) ? map.get(key(o)).m.wert : '–');
+function tabelle(titel, text, daten) {
+  zeilen.push(
+    '',
+    '## ' + titel,
+    '',
+    text,
+    '',
+    '| Rang | Blatt und Rechteck | Textur | K/V | F | Max % | >36 | 7×7 | A | E | T | H/Fig. | Y/Δ | Wert | Hauptrang |',
+    '|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+  );
+  for (const o of daten) zeile(o, haupt.get(key(o)) ?? 'Zusatz');
+}
+tabelle(
+  'Statische Gegenprobe',
+  'Die erste Messung im Kartenaufbau ergab ' +
+    statisch.length +
+    ' unterschiedliche Rechtecke und ' +
+    sum(statisch.map((o) => o.n)) +
+    ' Platzierungen. Nach dieser Rangliste wurden die Motive ausgewählt. Die Spalte Hauptrang verweist auf dasselbe Bildrechteck der Browseraufnahme. Zusatz bezeichnet dort nicht beobachtete Bildrechtecke. Die Häufigkeit umfasst hier auch bedingt sichtbare Objekte und das beim Aufbau gesetzte Bild einer Animation.',
+  statisch,
+);
+if (zusaetzlich.length)
+  tabelle(
+    'Zusätzliche Bilder der Sonde',
+    'Diese Rechtecke wurden beim zweiten Beobachtungszeitpunkt erfasst. Der Rang bezieht sich auf den vollständigen Sondenlauf. Die Helligkeitsumgebung stammt von der gleichen Position der unbeleuchteten Karte.',
+    zusaetzlich,
+  );
+if (nurNeu.length)
+  tabelle(
+    'Weitere Bilder im neuen Durchlauf',
+    'Diese Varianten waren nur zum Aufnahmezeitpunkt des neuen Durchlaufs zu sehen. Keine davon wurde überschrieben. Rang und Helligkeitsumgebung stammen aus dem neuen Durchlauf.',
+    nurNeu,
+  );
 writeFileSync(out + 'bestand.md', zeilen.join('\n') + '\n');
 console.log(zeilen[2], zeilen[4]);

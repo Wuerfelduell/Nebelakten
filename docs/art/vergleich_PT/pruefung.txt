@@ -3,6 +3,7 @@ Prüfung PT gegen origin/main
 public/sprites/props/05_03_furniture.png  [überschrieben]  256x192, 39 Farben; 19 % Pixel geändert; UNTER 40 %
 public/sprites/props/11_02_police_station_props.png  [überschrieben]  256x256, 39 Farben; 9 % Pixel geändert; UNTER 40 %
 public/sprites/props/12b_02_st_ebba_cemetery_props.png  [überschrieben]  256x256, 37 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/props/12b_04_crypt_props.png  [überschrieben]  144x48, 34 Farben; 11 % Pixel geändert; UNTER 40 %
 public/sprites/props/A_08_nachtmarkt_props.png  [überschrieben]  192x128, 40 Farben; 20 % Pixel geändert; UNTER 40 %
 public/sprites/props/D_05_gaswerk_props.png  [überschrieben]  192x144, 30 Farben; 5 % Pixel geändert; UNTER 40 %
 public/sprites/props/D_07_strassenmoebel.png  [überschrieben]  192x240, 33 Farben; 2 % Pixel geändert; UNTER 40 %
@@ -33,12 +34,13 @@ public/sprites/props/dsk_laeutewerk.png  [überschrieben]  24x48, 20 Farben; 93 
 public/sprites/props/dsk_prellbock.png  [überschrieben]  32x32, 20 Farben; 82 % Pixel geändert
 public/sprites/props/dsk_schlackenkuebel.png  [überschrieben]  48x40, 24 Farben; 92 % Pixel geändert
 public/sprites/props/innen2_moebel_laden.png  [überschrieben]  128x64, 39 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/props/welt/gd_oellampe.png  [überschrieben]  16x32, 17 Farben; 83 % Pixel geändert
 public/sprites/props/wexmoor_v2_props.png  [überschrieben]  128x96, 38 Farben; 7 % Pixel geändert; UNTER 40 %
 public/sprites/props/wxr_gradierwerk.png  [überschrieben]  48x40, 19 Farben; 93 % Pixel geändert
 public/sprites/props/wxr_stuetzjoch.png  [überschrieben]  32x40, 18 Farben; 91 % Pixel geändert
 public/sprites/props/wxr_torfpresse.png  [überschrieben]  32x32, 18 Farben; 87 % Pixel geändert
 
-Auffälligkeiten: 26
+Auffälligkeiten: 27
 ERGEBNIS: NACHBESSERN
 
 PT · Prüfung der Einzelrechtecke gegen e0721f195ea9cce12fe1aee59807a52ec8a15061
@@ -59,6 +61,10 @@ public/sprites/props/12b_02_st_ebba_cemetery_props.png  256×256 px unverändert
   [16,16,16,16] b_grab_grabstein  143/180 = 79.44 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
   [16,208,32,32] b_grab_gruft  668/879 = 76 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
   Außerhalb aller Ersetzungen 64256 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/12b_04_crypt_props.png  144×48 px unverändert, 34 Farben, Alpha 0/255
+  [16,16,16,16] candle  156/172 = 90.7 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 6656 Pixel geprüft, 0 abweichend.
 
 public/sprites/props/A_08_nachtmarkt_props.png  192×128 px unverändert, 40 Farben, Alpha 0/255
   [128,80,16,32] noticeboard  317/373 = 84.99 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
@@ -198,6 +204,10 @@ public/sprites/props/innen2_moebel_laden.png  128×64 px unverändert, 39 Farben
   [0,0,32,32] i2_laden_theke  503/605 = 83.14 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
   Außerhalb aller Ersetzungen 7168 Pixel geprüft, 0 abweichend.
 
+public/sprites/props/welt/gd_oellampe.png  16×32 px unverändert, 17 Farben, Alpha 0/255
+  [0,0,16,32] oil_lamp  128/155 = 82.58 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
 public/sprites/props/wexmoor_v2_props.png  128×96 px unverändert, 38 Farben, Alpha 0/255
   [80,16,16,16] wx2_pricke  43/46 = 93.48 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
   [112,48,16,16] wx2_pegelpfahl  64/76 = 84.21 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
@@ -217,4 +227,70 @@ public/sprites/props/wxr_torfpresse.png  32×32 px unverändert, 18 Farben, Alph
   [0,0,32,32] wxr_torfpresse  652/747 = 87.28 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
   Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
 
-PT bestanden · 60 Rechtecke, Minimum 71.04 %, 37 Blätter, 826368 übrige Pixel unverändert.
+PT bestanden · 62 Rechtecke, Minimum 71.04 %, 39 Blätter, 833024 übrige Pixel unverändert.
+
+Browser · identische Positionen und Anzeigegrößen in ALT und NEU auf allen 73 betroffenen Karten.
+Je Motiv die Stelle mit den meisten direkt im Bild bestätigten Farbwechseln. Überdeckungen zählen nicht.
+  dsk_kalkbrecher · ds_klopfbruch · 1291 exakte Farbwechsel
+  dsk_schlackenkuebel · ds_schlackengrube · 931 exakte Farbwechsel
+  dsp_kalkmarkt_blank_gravestone_square · ds_klopfbruch · 1832 exakte Farbwechsel
+  dsp_endbahnhof_blank_timetable_board · ds_kalkmarkt · 1831 exakte Farbwechsel
+  oil_lamp · atelier · 83 exakte Farbwechsel
+  dspi_speisewagen_table_soup_bowl · ds_gasthaus · 1508 exakte Farbwechsel
+  wxr_stuetzjoch · wx_torfbrueche · 999 exakte Farbwechsel
+  dsp_endbahnhof_waiting_bench · ds_endbahnhof · 1237 exakte Farbwechsel
+  candle · pfandhaus · 121 exakte Farbwechsel
+  r_innen_props_aktenschrank_0 · wx_wachhaus · 245 exakte Farbwechsel
+  dsp_endbahnhof_gas_lantern · ds_klopfbruch · 436 exakte Farbwechsel
+  wx2_pricke · wx_bojenhafen · 39 exakte Farbwechsel
+  b_grab_grabstein · ebba · 129 exakte Farbwechsel
+  dsp_schwellenring_mechanic_workbench · ds_schlackengrube · 2201 exakte Farbwechsel
+  dsk_laeutewerk · ds_rangierwueste · 418 exakte Farbwechsel
+  dsp_schwellenring_locomotive_wheel · ds_schwellenring · 1755 exakte Farbwechsel
+  m_waisenhaus_props_bed_made · waisenhaus · 227 exakte Farbwechsel
+  i2_laden_theke · schleierhaus · 472 exakte Farbwechsel
+  d_gaswerk_props_valve · gaskanaele · 54 exakte Farbwechsel
+  d_wohnung_rug · hafenmeisterei · 661 exakte Farbwechsel
+  dsk_kalkkarren · ds_klopfbruch · 759 exakte Farbwechsel
+  o_russ_props_coal_cart · ds_klopfbruch · 242 exakte Farbwechsel
+  g_marsch_props_cattails · marsch · 57 exakte Farbwechsel
+  dspi_speisewagen_bunk · ds_gasthaus · 2144 exakte Farbwechsel
+  d_strassenmoebel_bollard · altmarkt · 58 exakte Farbwechsel
+  j_giesserei_props_blackboard · giesserei · 542 exakte Farbwechsel
+  e_turmuhr · uhrturm · 1012 exakte Farbwechsel
+  dsp_arbeiterbogen_limestone_doorway · ds_arbeiterbogen · 2118 exakte Farbwechsel
+  dsk_prellbock · ds_endbahnhof · 129 exakte Farbwechsel
+  r_innen_props_aktenschrank_1 · wx_wachhaus · 258 exakte Farbwechsel
+  m_waisenhaus_props_bed_slept · waisenhaus · 225 exakte Farbwechsel
+  dsp_schwellenring_coal_heap · ds_schlackengrube · 1483 exakte Farbwechsel
+  dspi_pruefhaus_wax_cylinder_shelving · ds_apotheke · 1956 exakte Farbwechsel
+  dsp_arbeiterbogen_windblown_picnic_table · ds_arbeiterbogen · 1134 exakte Farbwechsel
+  dsp_endbahnhof_telegraph_desk · ds_endbahnhof · 1656 exakte Farbwechsel
+  noticeboard · buero · 304 exakte Farbwechsel
+  dsp_endbahnhof_luggage_trolley · ds_endbahnhof · 1221 exakte Farbwechsel
+  wx2_pegelpfahl · wx_salzwatt · 53 exakte Farbwechsel
+  dsp_endbahnhof_station_clock_without_numerals · ds_endbahnhof · 529 exakte Farbwechsel
+  wxr_gradierwerk · wx_salzwatt · 1625 exakte Farbwechsel
+  dsp_schwellenring_roundhouse_doors · ds_schwellenring · 2143 exakte Farbwechsel
+  b_moebel_esstisch · waisenhaus · 832 exakte Farbwechsel
+  s_salzwatt_props_seaweed · wx_salzwatt · 105 exakte Farbwechsel
+  m_waisenhaus_props_dining_table · waisenhaus · 748 exakte Farbwechsel
+  dsp_kalkmarkt_blank_gravestone_round · ds_kalkmarkt · 1661 exakte Farbwechsel
+  pawn_table · pfandhaus · 730 exakte Farbwechsel
+  g_rast_bedroll · marsch · 82 exakte Farbwechsel
+  wx2_moorpflanze · wx_oberstadt · 55 exakte Farbwechsel
+  b_grab_gruft · ebba · 625 exakte Farbwechsel
+  r_vergessmoor_props_namenstafel_0 · wx_flossfriedhof · 51 exakte Farbwechsel
+  wx2_treibholz · wx_salzwatt · 61 exakte Farbwechsel
+  wxr_torfpresse · wx_torfbrueche · 556 exakte Farbwechsel
+  b_moebel_schreibtisch · kontor_thorne · 525 exakte Farbwechsel
+  r_torfstich_graben_north · wx_torfstich · 0 exakte Farbwechsel · 169/169 geänderte Bildpunkte im Ausschnitt, keine exakte Übereinstimmung mit den Blattfarben beider Stände
+  dsp_kalkmarkt_blank_gravestone_cross · ds_kalkmarkt · 974 exakte Farbwechsel
+  k_atelier_props_reception · atelier · 200 exakte Farbwechsel
+  r_oberstadt_hecke · wx_oberstadt · 136 exakte Farbwechsel
+  r_bahnhof_gleis · wx_bahnhof · 93 exakte Farbwechsel
+  b_revier_schreibtisch · revier · 642 exakte Farbwechsel
+  q_kajuete_props_wanted_poster · wx_kahn · 179 exakte Farbwechsel
+  r_innen_props_buecher_1 · wx_akademie · 61 exakte Farbwechsel
+  k_atelier_props_cabinet_closed · atelier · 222 exakte Farbwechsel
+61 von 62 Motiven mit direkt nachgewiesenem Farbwechsel im Browserbild.
