@@ -155,7 +155,7 @@
       "kind": "clue",
       "clue": "bell_missing",
       "tile": [
-        25,
+        23,
         2
       ],
       "sprite": "bellmount",

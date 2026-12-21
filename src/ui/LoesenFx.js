@@ -175,9 +175,20 @@ function spurKarte(ui, caseId, stufe, versuch = 0) {
   el.innerHTML = `<div class="spk-kopf">${kopf}</div><div class="spk-text"><small>${wer === 'marlowe' ? 'Inspektorin Marlowe' : 'Dein Gedanke'}</small><span>„${esc(satz)}“</span></div>`;
   root.appendChild(el);
   ui.sfx?.('ui_richtige_spur');
-  const dauer = lesedauer(3600);
-  setTimeout(() => el.classList.add('out'), dauer);
-  setTimeout(() => el.remove(), dauer + 500);
+  // Neulings-Durchlauf Fall 3 (21.12.): Wer im Notizbuch den letzten Schluss zieht und es schließt, bekommt gleich die
+  // Enthüllungs-Szene. Die Karte lag dann über deren Untertiteln. Solange ein anderes Fenster offen ist, wartet sie unsichtbar
+  // und läuft danach weiter.
+  let rest = lesedauer(3600);
+  const takt = () => {
+    if (!el.isConnected) return;
+    const sichtbar = !ui.modal || ui.modal === 'notebook';
+    el.classList.toggle('wartet', !sichtbar);
+    if (sichtbar) rest -= 250;
+    if (rest > 0) { setTimeout(takt, 250); return; }
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 500);
+  };
+  setTimeout(takt, 250);
 }
 
 // --- Glimmen bestätigter Informationen -------------------------------------------------------------------

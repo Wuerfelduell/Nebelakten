@@ -915,6 +915,7 @@
       ],
       "facing": "down",
       "dialogue": "hester_awake",
+      "role": "Patientin",
       "static": true,
       "visible_if": {
         "requires_flags": [

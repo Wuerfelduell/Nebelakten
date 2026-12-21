@@ -64,7 +64,7 @@ export const KERNSZENEN = [
   ...[
     ['f1', 'case_01', 'ov_f1_laterne', 'Kettlegate, an der Brücke', ['nebel'], 'Der Lampenanzünder Elias Thorne ist verschwunden. Seine Laterne an der Brücke ist erloschen.'],
     ['f2', 'case_02', 'ov_f2_kindergrab', 'Friedhof von St. Ebba', [], 'Hester Marsh, vierzehn, ist verschwunden. Auf dem Friedhof von St. Ebba liegt ein offenes Kindergrab.'],
-    ['f3', 'case_03', 'ov_f3_spur_revier', 'Revier, nachts', [], 'Die Spur aus der Krypta führt ins Revier. Jemand dort arbeitet für Miriam Vey.'],
+    ['f3', 'case_03', 'ov_f3_spur_revier', 'Von der Krypta ins Revier', [], 'Die Spur aus der Krypta führt ins Revier. Jemand dort arbeitet für Miriam Vey.'],
     ['f4', 'case_04', 'ov_f4_turmuhr', 'Lumen-Theater', [], 'Die Diva des Lumen-Theaters ist verstummt. Seitdem schlägt die Turmuhr um 3:33 falsch.'],
     ['f5', 'case_05', 'ov_f5_glocke', 'Kanalhafen', ['nebel'], 'Sieben Frauen aus Veys altem Chor sind fort. Unter der Stadt summt eine Glocke, die noch niemand geschlagen hat.'],
     ['f6', 'case_06', 'ow_f6_fotoplatte', 'Villa Ashcombe', [], 'Auf jeder Fotoplatte vom Ball steht ein Fremder. Die Abgelichteten werfen keinen Schatten mehr.'],
