@@ -1,6 +1,7 @@
 // Seb 2026-11-27: Story-Widersprüche nach anderen Enden finden (tools/schicksale.mjs)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { GameState } from '../src/core/GameState.js';
 import { pruefeSchicksale, endenUebersicht } from '../tools/schicksale.mjs';
 import { RIVALEN } from '../src/data/rivale.js';
@@ -102,4 +103,30 @@ test('Varrowmouth: Verzicht auf Sequenz 1 ist ein harter Riegel (Seb 2026-11-27)
   zu.testmodus = true; // selbst wenn das Ritual als vollzogen gilt: kein Trank
   assert.match(zu.drinkCheck('trank_eisen_1').reason, /für immer verschlossen/);
   // Das Verzicht-Ende gibt es seit dem Varrowmouth-Umbau nicht mehr; alte Stände mit dem Flag bleiben verschlossen
+});
+
+test('Lichtmeister-Ende: Zunder steht nicht mehr am Kahn, ihr Zettel liegt lesbar auf der Kiste (PH A5)', () => {
+  const kahn = content.maps.wx_kahn;
+  const zettel = kahn.interactables.find((o) => o.id === 'zunder_zettel');
+  const kiste = kahn.decor.filter((d) => d.visible_if?.requires_flags?.includes('k2_end_lichtmeister'));
+  for (const fl of [['k2_zunder_free'], []]) { // vorher befreit oder nie gefangen
+    const s = stand('k2_met_zunder', 'kapitel2_done', 'k2_end_lichtmeister', ...fl);
+    assert.equal(s.meets(npc('wx_kahn', 'zunder').visible_if), false, 'Zunder ausgeblendet');
+    assert.ok(s.meets(zettel.visible_if), 'Zettel lesbar');
+    assert.ok(kiste.length === 1 && kiste.every((d) => s.meets(d.visible_if)), 'Kiste sichtbar');
+  }
+  for (const ende of ['k2_end_rein', 'k2_end_moor', 'k2_end_meer']) {
+    const s = stand('k2_met_zunder', 'kapitel2_done', ende, 'k2_zunder_free');
+    assert.ok(s.meets(npc('wx_kahn', 'zunder').visible_if), `${ende}: Zunder bleibt am Kahn`);
+    assert.equal(s.meets(zettel.visible_if), false, `${ende}: kein Zettel`);
+  }
+});
+
+test('Bestes K1-Ende: Marlowe gibt die Abschriften nur einmal (an der Kuppel), am Bahnsteig nur ein Verweis (doppelte Briefübergabe)', () => {
+  const kuppel = readFileSync(new URL('../src/data/case_09.json', import.meta.url), 'utf8');
+  assert.match(kuppel, /Abschriften von Starlings vier Briefen in ihrer eigenen Handschrift/);
+  const src = readFileSync(new URL('../src/data/uebergaenge.js', import.meta.url), 'utf8');
+  const bahnsteig = src.split('abschied_marlowe: {')[1].split('abschied_vey')[0];
+  assert.doesNotMatch(bahnsteig, /Umschlag: Abschriften/);
+  assert.match(bahnsteig, /den Umschlag, den sie dir an der Kuppel gegeben hat/);
 });
