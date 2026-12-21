@@ -3627,6 +3627,7 @@
      },
      {
       "text": "Wegzehrung kaufen …",
+      "requires_daily": "bj_vn_hausiererin",
       "next": "dienst"
      },
      {
@@ -3709,7 +3710,7 @@
     ]
    },
    "dienst": {
-    "text": "„Ein Bündel Wegzehrung für sechs Schilling. Schau vorher nach, ob du es tragen kannst.“",
+    "text": "„Ein Bündel Wegzehrung für sechs Schilling. Schau vorher nach, ob du es tragen kannst. Mehr als eins gebe ich nicht her, bis der nächste Wagen kommt.“",
     "choices": [
      {
       "text": "Für 6 Schilling annehmen.",
@@ -3728,6 +3729,7 @@
    },
    "dienst_geleistet": {
     "text": "Selma wickelt Brot, Speck und Zwiebel in ein Tuch und reicht dir das bezahlte Bündel.",
+    "daily": "bj_vn_hausiererin",
     "takes_money": 6,
     "gives_items": {
      "vi_v_wegzehrung": 1
@@ -4214,6 +4216,7 @@
      },
      {
       "text": "Wegskizze …",
+      "requires_daily": "bj_vn_kartenzeichnerin",
       "next": "dienst"
      },
      {
@@ -4296,7 +4299,7 @@
     ]
    },
    "dienst": {
-    "text": "„Vier Schilling für ein Kartenstück mit einer mündlichen Erklärung. Es schaltet keine unbekannten Reiseziele frei.“",
+    "text": "„Vier Schilling für ein Kartenstück mit einer mündlichen Erklärung. Es schaltet keine unbekannten Reiseziele frei. Das nächste muss ich erst zeichnen.“",
     "choices": [
      {
       "text": "Für 4 Schilling annehmen.",
@@ -4315,6 +4318,7 @@
    },
    "dienst_geleistet": {
     "text": "Nessa übergibt ein Kartenstück und erklärt den sichtbaren Abzweig. Private Türen bleiben darauf ausgespart.",
+    "daily": "bj_vn_kartenzeichnerin",
     "takes_money": 4,
     "gives_items": {
      "vi_m_landkarte_rest": 1

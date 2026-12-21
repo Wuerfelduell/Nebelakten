@@ -835,15 +835,15 @@
   "buero": [
     {
       "id": "post_buero_1",
-      "text": "Du hast Post im Büro. Die ungelesenen Briefe liegen im gemeinsamen Postfach."
+      "text": "Du hast Post. Die ungelesenen Briefe liegen im Notizbuch unter „Post“."
     },
     {
       "id": "post_buero_2",
-      "text": "Ein weiterer Brief liegt im Büro. Bereits abgeholte Sendungen werden nicht noch einmal ausgegeben."
+      "text": "Ein weiterer Brief ist da. Du findest ihn im Notizbuch unter „Post“."
     },
     {
       "id": "post_buero_3",
-      "text": "Im Büro wartet eine Beilage auf dich. Du kannst zuerst Platz im Gepäck schaffen."
+      "text": "Im Notizbuch wartet unter „Post“ eine Beilage auf dich. Du kannst zuerst Platz im Gepäck schaffen."
     }
   ],
   "koop": [

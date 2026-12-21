@@ -1,3 +1,4 @@
+import { journalQuestVisible } from '../core/journal.js';
 import { introTourKey } from './IntroTour.js';
 import { startMenuPad } from './MenuPad.js';
 import { menuFocusKey, isMenuField, menuFocusToken, restoreMenuFocus, menuControls, focusControl, scrollMenu } from './MenuFocus.js';
@@ -177,6 +178,7 @@ export class Ui {
       if (status === 'active') this.toast(`Neuer Auftrag: ${q.title}`, 'quest', QUEST_BANNERS.active);
       if (status === 'active') this.kernszene(kernszeneFuer(state, { quest: id })); // Kernszene zum Auftakt (data/kernszenen.js)
       if (status === 'done') this.toast(`Auftrag erledigt: ${q.title}`, 'quest', QUEST_BANNERS.done);
+      if (status === 'failed' && q.verfaellt_mit && journalQuestVisible(state, id)) this.toast(`Auftrag verfallen: ${q.title}`, 'quest'); // nicht für Aufträge längst verlassener Städte
       if (status === 'done' && (id === 'case_01' || id === 'report_01') && istFallEinstieg(state)) setTimeout(() => this.lexikonSammelMeldung(), 0);
     });
     state.on('ending', (id) => { this.pendingEnding = id; });
