@@ -1305,6 +1305,14 @@ export class GameState {
     this.loadLagerfeuer(data);
     this.syncClock(); // Tag/Nacht folgt der Spielzeit, nicht dem Spielstand
     if (this.flags.has('kapitel1_done') && !this.flags.has('k2_arrived') && this.quest('k1_abreise') && this.quests.k1_abreise === undefined) this.startQuest('k1_abreise'); // alte Stände: Wegweiser zum Zug
+    // Stände aus der Ankunftsszene eines Kapitelübergangs (vor dem Fix 21.12.): Auftrag schon erledigt, Reise nie angetreten →
+    // Wegweiser wieder öffnen, der Zug bzw. „Die Reise nach Dunscar“ steht ja noch bereit
+    // (nur, wenn die Karte noch in der Abfahrtsstadt liegt: wer schon ausgestiegen ist, aber die Ankunft noch nicht gelesen hat, ist richtig)
+    const stadt = this.content.maps[this.map]?.city ?? 'kettlegate';
+    if (this.flags.has('kapitel1_done') && !this.flags.has('k2_arrived') && stadt === 'kettlegate' && this.quests.k1_abreise === 'done') this.quests.k1_abreise = 'active';
+    if (this.flags.has('kapitel2_done') && !this.flags.has('k3_arrived') && stadt === 'wexmoor') {
+      for (const k of ['rein', 'moor', 'lichtmeister', 'meer']) if (this.flags.has(`k2_end_${k}`) && this.quests[`k2_weiter_${k}`] === 'done') this.quests[`k2_weiter_${k}`] = 'active';
+    }
     // alte Stände: Kapitel 1 vorbei, aber die Fahrkarte fehlt (z. B. bei Spieler 2 gelandet) → ohne sie gibt es keinen Zug nach Wexmoor
     if (this.flags.has('kapitel1_done') && !this.flags.has('k2_arrived') && this.item('fahrkarte_wexmoor') && !this.itemCount('fahrkarte_wexmoor')) {
       if (this.p2?.inventory?.fahrkarte_wexmoor) delete this.p2.inventory.fahrkarte_wexmoor;

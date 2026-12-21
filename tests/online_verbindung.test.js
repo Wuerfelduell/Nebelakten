@@ -305,7 +305,7 @@ test('Direktes Speichern, auch bei visibilitychange: Gast schreibt keinen eigene
   const fn = source.slice(source.indexOf('function writeSave()'), source.indexOf('/**', source.indexOf('function writeSave()')));
   let writes = 0;
   const context = { started: true, ui: { netGuest: true }, game: { scene: { getScene: () => null } }, state: { serialize: () => ({ p2: { inventory: { test: 7 } } }) }, slot: 1,
-    saves: { write: () => { writes++; return true; } }, setSaveOk() {}, maybeThumb() {},
+    saves: { write: () => { writes++; return true; } }, setSaveOk() {}, maybeThumb() {}, fensterOffen: () => false,
     speichereWeltstand: (saves, slot, state) => saves.write(slot, state.serialize(null)) };
   vm.createContext(context); vm.runInContext(fn, context);
   assert.equal(context.writeSave(), false); assert.equal(writes, 0);
