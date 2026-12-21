@@ -3987,6 +3987,30 @@
           "footer": "Das Wachhaus steht in der Oberstadt. Die Grauspäher sind jetzt doppelt wachsam."
         },
         {
+          "id": "zunder_zettel",
+          "kind": "read",
+          "tile": [
+            11,
+            6
+          ],
+          "sprite": "paper",
+          "sprite_scale": 0.5,
+          "marker": true,
+          "prompt": "Zunders Zettel auf der Kiste lesen",
+          "visible_if": {
+            "requires_flags": [
+              "k2_met_zunder",
+              "k2_end_lichtmeister"
+            ],
+            "hide_if_flags": [
+              "k2_zunder_gone"
+            ]
+          },
+          "title": "Zunders Zettel",
+          "text": "Zunders Platz ist leer. Auf der umgedrehten Kiste liegt nur ein Zettel, mit einem Ölkanister beschwert: „Ich hab dir Öl verkauft. Jetzt verkauf ich dir keins mehr.“",
+          "footer": ""
+        },
+        {
           "id": "paket",
           "kind": "read",
           "tile": [
@@ -4048,7 +4072,8 @@
               "k2_met_zunder"
             ],
             "hide_if_flags": [
-              "k2_zunder_gone"
+              "k2_zunder_gone",
+              "k2_end_lichtmeister"
             ]
           }
         },
@@ -4071,6 +4096,25 @@
         }
       ],
       "decor": [
+        {
+          "sprite": "q_kajuete_props_peat_crate",
+          "tile": [
+            11,
+            6
+          ],
+          "alpha": 1,
+          "flip": true,
+          "depth": 45,
+          "visible_if": {
+            "requires_flags": [
+              "k2_met_zunder",
+              "k2_end_lichtmeister"
+            ],
+            "hide_if_flags": [
+              "k2_zunder_gone"
+            ]
+          }
+        },
         {
           "sprite": "noticeboard",
           "tile": [

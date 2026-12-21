@@ -22,7 +22,7 @@ const K1K2 = {
   nodes: {
     abschied_marlowe: {
       scene: 'marlowe',
-      text: 'Der Bahnhof von Kettlegate riecht nach nassem Ruß. Auf dem Bahnsteig steht Marlowe, den Kragen hochgeschlagen, als wäre sie zufällig hier.\n\n„Price lässt die Halle in einer Stunde absperren“, sagt sie, ohne dich anzusehen. „Bis dahin bin ich nur eine Frau, die auf einen Zug wartet.“ Sie steckt dir ein Päckchen Zwieback in die Tasche, dazu einen dicken Umschlag: Abschriften von Starlings vier Briefen, in ihrer Handschrift. „Iss was. Und wenn du schreibst, dann ohne Absender. Ich finde dich, wenn es so weit ist.“\n\nEin Junge vom Kohlenhof drückt sich an euch vorbei und lässt einen Zettel fallen: „Von Jem. In Wexmoor frag nach Zunder. Sie schuldet mir was.“',
+      text: 'Der Bahnhof von Kettlegate riecht nach nassem Ruß. Auf dem Bahnsteig steht Marlowe, den Kragen hochgeschlagen, als wäre sie zufällig hier.\n\n„Price lässt die Halle in einer Stunde absperren“, sagt sie, ohne dich anzusehen. „Bis dahin bin ich nur eine Frau, die auf einen Zug wartet.“ Sie steckt dir ein Päckchen Zwieback in die Tasche und tippt auf den Umschlag, den sie dir an der Kuppel gegeben hat. „Die Abschriften liest du im Zug, nicht hier. Iss was. Und wenn du schreibst, dann ohne Absender. Ich finde dich, wenn es so weit ist.“\n\nEin Junge vom Kohlenhof drückt sich an euch vorbei und lässt einen Zettel fallen: „Von Jem. In Wexmoor frag nach Zunder. Sie schuldet mir was.“',
       choices: [
         { text: 'Einsteigen. (Danach gibt es kein Zurück nach Kettlegate.)', next: 'fahrt' },
         { text: 'Noch nicht. Ich habe hier noch etwas zu erledigen.' },
@@ -68,7 +68,7 @@ const K1K2 = {
     fahrt_briefe: {
       nerves: 1,
       sets_flags: ['k2_reise_briefe'],
-      text: 'Starlings Schrift ist eng und höflich. „Die Ernte aus Kettlegate wie besprochen. L. wird zufrieden sein.“ Und weiter unten: „Das Licht braucht Namen, nicht Körper.“\n\nL. Nicht Lucius. Jemand, der Starling zuliefert. Jemand, der in der Stadt wartet, in die dieser Zug fährt.\n\nDu faltest die Briefe zusammen und merkst erst jetzt, dass deine Hände zittern.',
+      text: 'Marlowe hat jedes Wort abgeschrieben, auch die Höflichkeiten. Starling schreibt, als würde er sich für eine Einladung bedanken. „Die Ernte aus Kettlegate wie besprochen. L. wird zufrieden sein.“ Und weiter unten: „Das Licht braucht Namen, nicht Körper.“\n\nL. Nicht Lucius. Jemand, der Starling zuliefert. Jemand, der in der Stadt wartet, in die dieser Zug fährt.\n\nDu faltest die Briefe zusammen und merkst erst jetzt, dass deine Hände zittern.',
       choices: [{ text: 'Aus dem Fenster sehen.', next: 'einfahrt' }],
     },
     einfahrt: {
