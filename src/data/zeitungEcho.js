@@ -20,6 +20,9 @@
  * Keine Spielwerte: Meldungen geben weder Geld noch Ansehen, sie erzählen nur.
  */
 
+/** Sieg über Starling in Kettlegate (wie K1_SIEG in starlingBogen.js; kein Import, sonst zieht die Zeitung die halbe Story nach). */
+const K1_SIEG = 'starling_k1_sieg';
+
 export const PEGELBLATT = 'varrowmouther_pegelblatt';
 
 /** Blatt je Stadt (Flag `hg_in_<stadt>` aus core/Newspapers.js syncCityFlags). */
@@ -138,8 +141,15 @@ const BOSSE = [
  * Prüfung NY (15.12.): Der Sieg über das Leuchtfeuer kommt VOR Brandts Wahl. Die Dunkel-Meldung wartet deshalb auf das gewählte Ende,
  * sonst stand sie im Archiv neben „brennt weiter“.
  */
-const NUR_BEI_ENDE = { leuchtfeuer: { requires_n_flags: { n: 1, of: ['k2_end_rein', 'k2_end_moor'] } } };
-for (const [enc, blatt, titel, text] of BOSSE) meldung(`boss_${enc}`, blatt, { requires_flags: [`won_${enc}`], ...(NUR_BEI_ENDE[enc] ?? {}) }, titel, text);
+// Codex PP S1 (21.12.): Beim Ende rein brennt der Turm mit Öl weiter (Hale), „dunkel“ gilt nur beim Moor-Ende; rein hat eine eigene Meldung.
+const NUR_BEI_ENDE = { leuchtfeuer: { requires_flags: ['k2_end_moor'] } };
+for (const [enc, blatt, titel, text] of BOSSE) {
+  const extra = NUR_BEI_ENDE[enc] ?? {};
+  meldung(`boss_${enc}`, blatt, { ...extra, requires_flags: [`won_${enc}`, ...(extra.requires_flags ?? [])] }, titel, text);
+}
+meldung('k2_rein', 'bote', { requires_flags: ['won_leuchtfeuer', 'k2_end_rein'] }, ['Leuchtturm brennt mit Öl, Stimmen still', 'Lighthouse burns on oil, voices silent'],
+  ['Das Licht im Leuchtturm brennt weiter, kleiner als früher und nur mit Öl. Das Lichtamt spricht von einer „Umstellung der Versorgung“. Fischer sprechen davon, dass die Stimmen im Licht endlich schweigen. Wer den Turm hinaufgestiegen ist, sagt keiner laut. Der Bote hat nachgezählt: Seit gestern Nacht wurde niemand mehr vermisst gemeldet.',
+    'The light in the lighthouse burns on, smaller than before and on oil alone. The Lamp Office speaks of a "change of supply". Fishermen speak of the voices in the light finally falling silent. Nobody says aloud who climbed the tower. The Messenger has counted: since last night, nobody else has been reported missing.']);
 meldung('k2_lichtmeister', 'bote', { requires_flags: ['k2_end_lichtmeister'] }, ['Der Leuchtturm brennt weiter, ein neuer Wärter', 'The lighthouse burns on, a new keeper'],
   ['Das Licht im Leuchtturm brennt, ruhiger als zuvor. Das Lichtamt meldet einen Wechsel im Amt und nennt einen Namen, den in Wexmoor bis vor Kurzem niemand kannte. Magistra Brandt sei „aus gesundheitlichen Gründen“ zurückgetreten. Der Bote hat nachgezählt: Vermisst wird weiter. Nur fragt jetzt keiner mehr, wohin.',
     'The light in the lighthouse burns, calmer than before. The Lamp Office reports a change in office and gives a name that nobody in Wexmoor knew until recently. Magistra Brandt is said to have stepped down "for reasons of health". The Messenger has counted: people still go missing. Only now nobody asks where.']);
@@ -342,16 +352,27 @@ for (const [n, blaetter] of Object.entries(SEQ)) {
 // [Stadt, Flag des vorigen Kapitels, Flag des eigenen Kapitels (danach kein Nachtrag mehr), berühmt, unbekannt]
 const ANKUNFT = [
   ['wexmoor', 'kapitel1_done', 'kapitel2_done',
-    [['Berühmter Ermittler in Wexmoor', 'Famous investigator in Wexmoor'],
+    [[{ requires_flags: [K1_SIEG] }, ['Berühmter Ermittler in Wexmoor', 'Famous investigator in Wexmoor'],
       ['Der Ermittler, der in Kettlegate Starling zu Fall brachte, ist mit dem Zug in Wexmoor angekommen. Das Lichtamt lässt ihn freundlich grüßen und genau beobachten. Der Bote hält das für die gewohnte Wexmoorer Gastfreundschaft.',
         'The investigator who brought Starling down in Kettlegate has arrived in Wexmoor by train. The Lamp Office sends its friendly greetings and watches the visitor closely. The Messenger considers this the customary Wexmoor hospitality.']],
+    // Codex PP S3: Ohne Sieg über Starling kein „zu Fall brachte“ (Niederlage, Razzia, Vey)
+    [{ hide_if_flags: [K1_SIEG] }, ['Berühmter Ermittler in Wexmoor', 'Famous investigator in Wexmoor'],
+      ['Der Ermittler, von dem in Kettlegate jede Schenke spricht, ist mit dem Zug in Wexmoor angekommen. Das Lichtamt lässt ihn freundlich grüßen und genau beobachten. Der Bote hält das für die gewohnte Wexmoorer Gastfreundschaft.',
+        'The investigator every tavern in Kettlegate is talking about has arrived in Wexmoor by train. The Lamp Office sends its friendly greetings and watches the visitor closely. The Messenger considers this the customary Wexmoor hospitality.']]],
     [['Ein Fremder mit dem Zug', 'A stranger by train'],
       ['Mit dem Zug kam ein Fremder aus Kettlegate. Niemand kennt seinen Namen, und er stellt Fragen, als hätte er ein Recht darauf. Der Bote empfiehlt, ihm freundlich zu antworten und nichts zu sagen.',
         'A stranger from Kettlegate came by train. Nobody knows the stranger\'s name, and the stranger asks questions as though entitled to answers. The Messenger recommends answering kindly and saying nothing.']]],
   ['dunscar', 'kapitel2_done', 'kapitel3_done',
-    [['Ein Name aus dem Norden', 'A name from the north'],
+    [[{ hide_if_flags: ['k2_end_lichtmeister', 'k2_end_meer'] }, ['Ein Name aus dem Norden', 'A name from the north'],
       ['Mit dem Zug kam heute ein Besucher, dessen Name sogar bis Dunscar gedrungen ist: der Ermittler aus Kettlegate, der in Wexmoor das Moor zum Schweigen brachte. Das Kalkblatt druckt den Namen nicht. Hier unten zählt, was einer tut, nicht was über ihn geschrieben steht. Das gilt auch für uns.',
         'A visitor came by train today whose name has reached even Dunscar: the investigator from Kettlegate who silenced the moor in Wexmoor. The Lime Sheet does not print the name. Down here, what counts is what someone does, not what is written about them. That goes for us too.']],
+    // Codex PP M4: Beim Ring und bei der Flucht schweigt das Moor nicht
+    [{ requires_flags: ['k2_end_lichtmeister'] }, ['Ein Name aus dem Norden', 'A name from the north'],
+      ['Mit dem Zug kam heute ein Besucher, dessen Name sogar bis Dunscar gedrungen ist: der Ermittler aus Kettlegate, der in Wexmoor das Lichtamt übernahm. Das Kalkblatt druckt den Namen nicht. Hier unten zählt, was einer tut, nicht welches Amt er trägt. Das gilt auch für uns.',
+        'A visitor came by train today whose name has reached even Dunscar: the investigator from Kettlegate who took over the Lamp Office in Wexmoor. The Lime Sheet does not print the name. Down here, what counts is what someone does, not which office they hold. That goes for us too.']],
+    [{ requires_flags: ['k2_end_meer'] }, ['Ein Name aus dem Norden', 'A name from the north'],
+      ['Mit dem Zug kam heute ein Besucher, dessen Name sogar bis Dunscar gedrungen ist: der Ermittler aus Kettlegate, der den Grauspähern in Wexmoor übers Moor entwischte. Das Kalkblatt druckt den Namen nicht. Hier unten zählt, was einer tut, nicht was über ihn geschrieben steht. Das gilt auch für uns.',
+        'A visitor came by train today whose name has reached even Dunscar: the investigator from Kettlegate who slipped away from the Grey Scouts across the moor in Wexmoor. The Lime Sheet does not print the name. Down here, what counts is what someone does, not what is written about them. That goes for us too.']]],
     [['Neuer Fahrgast ohne Schicht', 'New passenger without a shift'],
       ['Am Endbahnhof stieg ein Fahrgast aus, der keiner Schicht zugeteilt ist. Er kommt von oben, aus dem Norden, und sieht sich um wie jemand, der etwas sucht. Berichtigung vorab: Wir wissen nicht, was.',
         'At the terminus a passenger got off who is not assigned to any shift. The passenger comes from up north and looks around like someone searching for something. Correction in advance: we do not know what.']]],
@@ -380,7 +401,12 @@ const ANKUNFT = [
 for (const [stadt, vorher, eigen, beruehmt, unbekannt] of ANKUNFT) {
   const blatt = ECHO_BLATT[stadt];
   const b = (extra) => ({ requires_flags: [vorher, `hg_in_${stadt}`], hide_if_flags: [`ze_ankunft_${stadt}`, eigen], sets_flags: [`ze_ankunft_${stadt}`], ...extra });
-  meldung(`ankunft_${stadt}_beruehmt`, blatt, b({ requires_honor: 50 }), ...beruehmt);
+  // berühmt: [titel, text] oder Varianten [[bedingung, titel, text], …] (Codex PP 21.12.: Ruf passt zum tatsächlichen Ausgang)
+  const varianten = beruehmt[0]?.[0] && typeof beruehmt[0][0] === 'object' && !Array.isArray(beruehmt[0][0]) ? beruehmt : [[{}, ...beruehmt]];
+  varianten.forEach(([bed, titel, text], i) => {
+    const basis = b({ requires_honor: 50 });
+    meldung(`ankunft_${stadt}_beruehmt${i ? `_${i}` : ''}`, blatt, { ...basis, ...bed, requires_flags: [...basis.requires_flags, ...(bed.requires_flags ?? [])], hide_if_flags: [...basis.hide_if_flags, ...(bed.hide_if_flags ?? [])] }, titel, text);
+  });
   meldung(`ankunft_${stadt}`, blatt, b({ max_honor: 50 }), ...unbekannt);
 }
 
