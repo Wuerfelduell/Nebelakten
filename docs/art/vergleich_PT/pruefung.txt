@@ -1,0 +1,220 @@
+Prüfung PT gegen origin/main
+
+public/sprites/props/05_03_furniture.png  [überschrieben]  256x192, 39 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/props/11_02_police_station_props.png  [überschrieben]  256x256, 39 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/props/12b_02_st_ebba_cemetery_props.png  [überschrieben]  256x256, 37 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/props/A_08_nachtmarkt_props.png  [überschrieben]  192x128, 40 Farben; 20 % Pixel geändert; UNTER 40 %
+public/sprites/props/D_05_gaswerk_props.png  [überschrieben]  192x144, 30 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/props/D_07_strassenmoebel.png  [überschrieben]  192x240, 33 Farben; 2 % Pixel geändert; UNTER 40 %
+public/sprites/props/D_08_wohnung_props.png  [überschrieben]  192x192, 36 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/props/E_01_turmuhr.png  [überschrieben]  96x48, 39 Farben; 49 % Pixel geändert
+public/sprites/props/G_01_marsch_props.png  [überschrieben]  256x48, 26 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/props/G_06_rast.png  [überschrieben]  256x32, 27 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/props/J_giesserei_props.png  [überschrieben]  192x192, 37 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/props/K_atelier_props.png  [überschrieben]  256x80, 37 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/props/M_waisenhaus_props.png  [überschrieben]  256x240, 39 Farben; 26 % Pixel geändert; UNTER 40 %
+public/sprites/props/O_russ_props.png  [überschrieben]  192x192, 37 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/props/Q_kajuete_props.png  [überschrieben]  160x128, 29 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/props/R_bahnhof_props.png  [überschrieben]  256x112, 32 Farben; 1 % Pixel geändert; UNTER 40 %
+public/sprites/props/R_innen_props.png  [überschrieben]  256x96, 40 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/props/R_oberstadt_props.png  [überschrieben]  256x128, 31 Farben; 1 % Pixel geändert; UNTER 40 %
+public/sprites/props/R_torfstich_props.png  [überschrieben]  256x64, 32 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/props/R_vergessmoor_props.png  [überschrieben]  256x80, 25 Farben; 2 % Pixel geändert; UNTER 40 %
+public/sprites/props/S_salzwatt_props.png  [überschrieben]  256x256, 33 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/props/ds_arbeiterbogen.png  [überschrieben]  256x128, 39 Farben; 39 % Pixel geändert; UNTER 40 %
+public/sprites/props/ds_endbahnhof.png  [überschrieben]  256x128, 40 Farben; 66 % Pixel geändert
+public/sprites/props/ds_kalkmarkt.png  [überschrieben]  256x128, 40 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/props/ds_pruefhaus.png  [überschrieben]  256x64, 35 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/props/ds_schwellenring.png  [überschrieben]  256x128, 39 Farben; 70 % Pixel geändert
+public/sprites/props/ds_speisewagen.png  [überschrieben]  256x192, 39 Farben; 21 % Pixel geändert; UNTER 40 %
+public/sprites/props/dsk_kalkbrecher.png  [überschrieben]  48x48, 19 Farben; 95 % Pixel geändert
+public/sprites/props/dsk_kalkkarren.png  [überschrieben]  48x32, 19 Farben; 94 % Pixel geändert
+public/sprites/props/dsk_laeutewerk.png  [überschrieben]  24x48, 20 Farben; 93 % Pixel geändert
+public/sprites/props/dsk_prellbock.png  [überschrieben]  32x32, 20 Farben; 82 % Pixel geändert
+public/sprites/props/dsk_schlackenkuebel.png  [überschrieben]  48x40, 24 Farben; 92 % Pixel geändert
+public/sprites/props/innen2_moebel_laden.png  [überschrieben]  128x64, 39 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/props/wexmoor_v2_props.png  [überschrieben]  128x96, 38 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/props/wxr_gradierwerk.png  [überschrieben]  48x40, 19 Farben; 93 % Pixel geändert
+public/sprites/props/wxr_stuetzjoch.png  [überschrieben]  32x40, 18 Farben; 91 % Pixel geändert
+public/sprites/props/wxr_torfpresse.png  [überschrieben]  32x32, 18 Farben; 87 % Pixel geändert
+
+Auffälligkeiten: 26
+ERGEBNIS: NACHBESSERN
+
+PT · Prüfung der Einzelrechtecke gegen e0721f195ea9cce12fe1aee59807a52ec8a15061
+Alle Koordinaten in Pixeln ab links oben. Reihenfolge x, y, Breite, Höhe.
+Quote wie im Standardprüfer über die Vereinigung aller vorher oder nachher sichtbaren Pixel.
+Der Vergleich außerhalb der Masken schließt auch das RGB transparenter Pixel ein.
+
+public/sprites/props/05_03_furniture.png  256×192 px unverändert, 39 Farben, Alpha 0/255
+  [192,16,48,32] b_moebel_esstisch  941/1176 = 80.02 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [16,16,32,32] b_moebel_schreibtisch  602/741 = 81.24 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 46592 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/11_02_police_station_props.png  256×256 px unverändert, 39 Farben, Alpha 0/255
+  [80,16,32,32] b_revier_schreibtisch  683/810 = 84.32 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 64512 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/12b_02_st_ebba_cemetery_props.png  256×256 px unverändert, 37 Farben, Alpha 0/255
+  [16,16,16,16] b_grab_grabstein  143/180 = 79.44 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [16,208,32,32] b_grab_gruft  668/879 = 76 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 64256 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/A_08_nachtmarkt_props.png  192×128 px unverändert, 40 Farben, Alpha 0/255
+  [128,80,16,32] noticeboard  317/373 = 84.99 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [112,0,48,32] pawn_table  1017/1123 = 90.56 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 22528 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/D_05_gaswerk_props.png  192×144 px unverändert, 30 Farben, Alpha 0/255
+  [144,0,16,16] d_gaswerk_props_valve  61/75 = 81.33 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 27392 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/D_07_strassenmoebel.png  192×240 px unverändert, 33 Farben, Alpha 0/255
+  [96,144,16,16] d_strassenmoebel_bollard  65/74 = 87.84 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 45824 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/D_08_wohnung_props.png  192×192 px unverändert, 36 Farben, Alpha 0/255
+  [144,48,32,32] d_wohnung_rug  698/809 = 86.28 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 35840 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/E_01_turmuhr.png  96×48 px unverändert, 39 Farben, Alpha 0/255
+  [48,0,48,48] e_turmuhr  1087/1136 = 95.69 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 2304 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/G_01_marsch_props.png  256×48 px unverändert, 26 Farben, Alpha 0/255
+  [32,0,16,16] g_marsch_props_cattails  89/90 = 98.89 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 12032 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/G_06_rast.png  256×32 px unverändert, 27 Farben, Alpha 0/255
+  [96,0,16,32] g_rast_bedroll  94/104 = 90.38 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 7680 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/J_giesserei_props.png  192×192 px unverändert, 37 Farben, Alpha 0/255
+  [48,96,32,32] j_giesserei_props_blackboard  552/777 = 71.04 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 35840 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/K_atelier_props.png  256×80 px unverändert, 37 Farben, Alpha 0/255
+  [176,0,32,16] k_atelier_props_reception  223/235 = 94.89 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [176,32,16,32] k_atelier_props_cabinet_closed  226/257 = 87.94 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 19456 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/M_waisenhaus_props.png  256×240 px unverändert, 39 Farben, Alpha 0/255
+  [0,0,16,32] m_waisenhaus_props_bed_made  240/284 = 84.51 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [64,0,16,32] m_waisenhaus_props_bed_slept  237/284 = 83.45 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [0,48,64,32] m_waisenhaus_props_dining_table  964/1068 = 90.26 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 58368 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/O_russ_props.png  192×192 px unverändert, 37 Farben, Alpha 0/255
+  [144,0,32,16] o_russ_props_coal_cart  273/307 = 88.93 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 36352 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/Q_kajuete_props.png  160×128 px unverändert, 29 Farben, Alpha 0/255
+  [128,64,16,16] q_kajuete_props_wanted_poster  197/229 = 86.03 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 20224 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/R_bahnhof_props.png  256×112 px unverändert, 32 Farben, Alpha 0/255
+  [0,0,16,16] r_bahnhof_gleis  99/108 = 91.67 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 28416 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/R_innen_props.png  256×96 px unverändert, 40 Farben, Alpha 0/255
+  [32,64,16,32] r_innen_props_aktenschrank_0  255/283 = 90.11 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [48,64,16,32] r_innen_props_aktenschrank_1  276/308 = 89.61 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [240,0,16,16] r_innen_props_buecher_1  64/70 = 91.43 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 23296 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/R_oberstadt_props.png  256×128 px unverändert, 31 Farben, Alpha 0/255
+  [192,64,16,16] r_oberstadt_hecke  144/159 = 90.57 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 32512 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/R_torfstich_props.png  256×64 px unverändert, 32 Farben, Alpha 0/255
+  [0,0,16,16] r_torfstich_graben_north  169/196 = 86.22 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 16128 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/R_vergessmoor_props.png  256×80 px unverändert, 25 Farben, Alpha 0/255
+  [64,0,16,16] r_vergessmoor_props_namenstafel_0  70/73 = 95.89 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 20224 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/S_salzwatt_props.png  256×256 px unverändert, 33 Farben, Alpha 0/255
+  [128,128,16,16] s_salzwatt_props_seaweed  130/133 = 97.74 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 65280 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/ds_arbeiterbogen.png  256×128 px unverändert, 39 Farben, Alpha 0/255
+  [192,0,64,64] dsp_arbeiterbogen_limestone_doorway  2251/2722 = 82.7 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [128,0,64,64] dsp_arbeiterbogen_windblown_picnic_table  1422/1561 = 91.1 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 24576 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/ds_endbahnhof.png  256×128 px unverändert, 40 Farben, Alpha 0/255
+  [192,0,64,64] dsp_endbahnhof_blank_timetable_board  1998/2202 = 90.74 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [64,0,64,64] dsp_endbahnhof_waiting_bench  1379/1658 = 83.17 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [128,64,64,64] dsp_endbahnhof_gas_lantern  520/630 = 82.54 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [64,64,64,64] dsp_endbahnhof_telegraph_desk  1865/2312 = 80.67 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [0,64,64,64] dsp_endbahnhof_luggage_trolley  1460/1637 = 89.19 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [128,0,64,64] dsp_endbahnhof_station_clock_without_numerals  592/752 = 78.72 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 8192 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/ds_kalkmarkt.png  256×128 px unverändert, 40 Farben, Alpha 0/255
+  [192,0,64,64] dsp_kalkmarkt_blank_gravestone_square  1957/2426 = 80.67 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [64,0,64,64] dsp_kalkmarkt_blank_gravestone_round  1819/2325 = 78.24 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [0,64,64,64] dsp_kalkmarkt_blank_gravestone_cross  1166/1416 = 82.34 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 20480 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/ds_pruefhaus.png  256×64 px unverändert, 35 Farben, Alpha 0/255
+  [64,0,64,64] dspi_pruefhaus_wax_cylinder_shelving  2082/2311 = 90.09 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 12288 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/ds_schwellenring.png  256×128 px unverändert, 39 Farben, Alpha 0/255
+  [64,0,64,64] dsp_schwellenring_mechanic_workbench  2316/2713 = 85.37 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [128,0,64,64] dsp_schwellenring_locomotive_wheel  2224/2675 = 83.14 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [192,0,64,64] dsp_schwellenring_coal_heap  1592/1855 = 85.82 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [0,0,64,64] dsp_schwellenring_roundhouse_doors  2257/2574 = 87.68 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 16384 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/ds_speisewagen.png  256×192 px unverändert, 39 Farben, Alpha 0/255
+  [192,0,64,64] dspi_speisewagen_table_soup_bowl  1839/1939 = 94.84 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [0,0,64,64] dspi_speisewagen_bunk  2434/2707 = 89.92 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 40960 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/dsk_kalkbrecher.png  48×48 px unverändert, 19 Farben, Alpha 0/255
+  [0,0,48,48] dsk_kalkbrecher  1591/1680 = 94.7 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/dsk_kalkkarren.png  48×32 px unverändert, 19 Farben, Alpha 0/255
+  [0,0,48,32] dsk_kalkkarren  853/905 = 94.25 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/dsk_laeutewerk.png  24×48 px unverändert, 20 Farben, Alpha 0/255
+  [0,0,24,48] dsk_laeutewerk  599/647 = 92.58 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/dsk_prellbock.png  32×32 px unverändert, 20 Farben, Alpha 0/255
+  [0,0,32,32] dsk_prellbock  464/565 = 82.12 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/dsk_schlackenkuebel.png  48×40 px unverändert, 24 Farben, Alpha 0/255
+  [0,0,48,40] dsk_schlackenkuebel  1114/1216 = 91.61 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/innen2_moebel_laden.png  128×64 px unverändert, 39 Farben, Alpha 0/255
+  [0,0,32,32] i2_laden_theke  503/605 = 83.14 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 7168 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/wexmoor_v2_props.png  128×96 px unverändert, 38 Farben, Alpha 0/255
+  [80,16,16,16] wx2_pricke  43/46 = 93.48 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [112,48,16,16] wx2_pegelpfahl  64/76 = 84.21 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [112,80,16,16] wx2_moorpflanze  106/108 = 98.15 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  [112,32,16,16] wx2_treibholz  68/74 = 91.89 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 11264 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/wxr_gradierwerk.png  48×40 px unverändert, 19 Farben, Alpha 0/255
+  [0,0,48,40] wxr_gradierwerk  1681/1816 = 92.57 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/wxr_stuetzjoch.png  32×40 px unverändert, 18 Farben, Alpha 0/255
+  [0,0,32,40] wxr_stuetzjoch  1010/1105 = 91.4 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+public/sprites/props/wxr_torfpresse.png  32×32 px unverändert, 18 Farben, Alpha 0/255
+  [0,0,32,32] wxr_torfpresse  652/747 = 87.28 %  Fuß Δ 0 px, 7×7-Felder 0, Türkis am Rand 0
+  Außerhalb aller Ersetzungen 0 Pixel geprüft, 0 abweichend.
+
+PT bestanden · 60 Rechtecke, Minimum 71.04 %, 37 Blätter, 826368 übrige Pixel unverändert.
