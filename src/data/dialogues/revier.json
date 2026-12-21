@@ -1461,6 +1461,14 @@
         ]
       },
       "epilogue78": {
+        "texte": [
+          {
+            "requires_flags": [
+              "edmund_arrested"
+            ],
+            "text": "Miss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\nEdmund Thorne habe ich heute Morgen freigelassen, mit einer Entschuldigung des Reviers. Er hat sie nicht angenommen, und ich kann es ihm nicht verdenken. Seine drei Zeugen aus dem Ankerhof hatten recht.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)"
+          }
+        ],
         "text": "Zwei Akten, ein Deckel. So etwas hatte ich in zwanzig Jahren nicht. Price hat gefragt, wie du darauf gekommen bist. Ich habe gesagt: Er liest die Akten, die nicht zusammengehören.\n\nMiss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)",
         "sets_flags": [
           "epilogue78_seen"

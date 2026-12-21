@@ -54,9 +54,12 @@ export function zielName(content, mapId, id, fallback) {
 }
 
 /** Woher ein Stück kommt (für den Pfad pid). Ein kurzer Satz. frueh: vor Calderwick (Kapitel 1–3), dort gibt es keine Pfadviertel. */
-export function woher(content, pid, itemId, { frueh = false } = {}) {
+export function woher(content, pid, itemId, { frueh = false, dunscar = false } = {}) {
   const v = CW_GEBIETE[pid]?.viertel ?? 'deinem Pfadviertel';
   const im = `im ${v.replace(/^Das /, '')}`;
+  // Codex PO D1 (21.12.): Vor Calderwick auch die Kernzutat 4 des Nachbarpfads in Dunscar suchen lassen, nicht bei einer Calderwicker
+  // Stellvertretung, die erst hinter dem Aufstieg liegt
+  if (frueh && Object.keys(content.pathways ?? {}).some((p) => p !== pid && itemId === kernzutat(p, 4))) return 'Monster ab Dunscar (selten), Dunscarer Einzelgänger handeln sie';
   for (const n of [4, 3, 2, 1]) {
     if (itemId === kernzutat(pid, n)) {
       return {
@@ -79,7 +82,9 @@ export function woher(content, pid, itemId, { frueh = false } = {}) {
   if (!frueh && (itemId === 'nebeltau' || itemId === 'silberstaub')) return `Gildenkrämer ${im}; Monster in den Pfadvierteln`;
   if (itemId === 'geisteressenz') return frueh ? 'Beute: Elitegegner und Bosse, ab Dunscar alle Gegner' : 'Beute: alle Gegner ab Dunscar, Herde der Verderbnis immer';
   // Sonst: Händler, die es führen, und Gegner, die es fallen lassen
-  const laeden = Object.values(content.market?.merchants ?? {}).filter((mm) => (mm.stock ?? []).some((s) => s.item === itemId)).map((mm) => mm.name);
+  // In Dunscar zuerst die Händler vor Ort nennen (keine Rückreise nach Kettlegate, Codex PO D1)
+  const laeden = Object.entries(content.market?.merchants ?? {}).filter(([, mm]) => (mm.stock ?? []).some((s) => s.item === itemId))
+    .sort(([a], [b]) => (dunscar ? Number(b.startsWith('ds_')) - Number(a.startsWith('ds_')) : 0)).map(([, mm]) => mm.name);
   const beute = Object.entries(content.loot ?? {}).filter(([, l]) => (l.drops ?? []).some((d) => d.item === itemId)).map(([enc]) => content.encounters[enc]?.name).filter(Boolean);
   const teile = [];
   if (laeden.length) teile.push(`Händler: ${[...new Set(laeden)].slice(0, 2).join(', ')}`);
@@ -121,7 +126,7 @@ export function aufstiegHinweise(state) {
     const item = (id, n, prefix = '') => {
       if (!c.items[id]) return;
       const have = state.itemCount(id);
-      zeilen.push({ text: `${prefix}${c.items[id].name}${n > 1 ? ` ×${n}` : ''} (${Math.min(have, n)}/${n})`, ok: have >= n, wo: have >= n ? '' : woher(c, p.id, id, { frueh }) });
+      zeilen.push({ text: `${prefix}${c.items[id].name}${n > 1 ? ` ×${n}` : ''} (${Math.min(have, n)}/${n})`, ok: have >= n, wo: have >= n ? '' : woher(c, p.id, id, { frueh, dunscar: frueh && !!state.flags?.has?.('k3_arrived') }) });
     };
     if (seq === p.seq - 1) {
       const satt = (p.digestion ?? 0) >= 100;

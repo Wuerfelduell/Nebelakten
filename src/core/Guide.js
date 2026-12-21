@@ -743,6 +743,7 @@ export function aktuellesZiel(state) {
   const q = state.tracked && state.quests[state.tracked] === 'active' ? state.tracked
     : Object.keys(state.quests).find((id) => state.quests[id] === 'active' && state.content.quests[id]?.kind === 'main');
   const step = q ? (state.content.quests[q]?.steps ?? []).find((st) => !state.meets(st.done)) : null;
-  if (step?.done?.requires_seq) return { quest: q, step: step.text, notebook: 'Notizbuch → Pfad: Was du für den Aufstieg brauchst' };
+  // Codex PO D2: auch der Gruppenschritt „alle Seq 4“ (Koop, einer ist schon Halbgott) zeigt aufs Notizbuch statt auf die nächste Nebenspur
+  if (step?.done?.requires_seq || step?.done?.requires_alle_seq) return { quest: q, step: step.text, notebook: 'Notizbuch → Pfad: Was du für den Aufstieg brauchst' };
   return leadTarget(state, state.openLeads()[0]);
 }

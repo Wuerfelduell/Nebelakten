@@ -52,9 +52,18 @@ function spielerBlock(sp, icon) {
   return `<div class="rb-spieler${duo ? ' duo' : ''}">${ps.map((p) => spielerSpalte(sp[p], duo ? `Spieler ${p}` : 'Du', icon)).join('')}</div>`;
 }
 
-function entscheidungenHtml(st, ids) {
-  if (!ids?.length) return '<p class="dim rb-leer">In diesem Kapitel hast du keinen Fall abgeschlossen.</p>';
-  return `<ul class="rb-wahl">${ids.map((id) => {
+/** Codex PP M10 (21.12.): Kapitel 3 endet mit Starling am Endbahnhof, auch wenn die Nachtzugakte offen blieb. */
+function kapitelEreignisse(st, n) {
+  if (n !== 3 || !st.flags?.has) return [];
+  const aus = st.flags.has('starling_k3_sieg') ? 'Seine Gestalt zerschlagen' : st.flags.has('starling_k3_niederlage') ? 'Von ihm besiegt' : null;
+  return aus ? [`<li><span class="dim">${esc('Starling am Endbahnhof')}:</span> <b>${esc(aus)}</b></li>`] : [];
+}
+
+function entscheidungenHtml(st, ids, n) {
+  const extra = kapitelEreignisse(st, n);
+  if (!ids?.length && !extra.length) return '<p class="dim rb-leer">In diesem Kapitel hast du keinen Fall abgeschlossen.</p>';
+  if (!ids?.length) return `<ul class="rb-wahl">${extra.join('')}</ul><p class="dim rb-leer">Die Nachtzugakte blieb offen.</p>`;
+  return `<ul class="rb-wahl">${extra.join('')}${ids.map((id) => {
     const end = st.content.endings?.[id];
     if (!end) return '';
     const fall = st.content.cases?.find?.((c) => c.id === end.case)?.title ?? '';
@@ -75,7 +84,7 @@ export function rueckblickHtml(st, n, icon) {
     </div>
     ${spielerBlock(k.sp, icon)}
     <h4 class="rb-h">Deine Entscheidungen</h4>
-    ${entscheidungenHtml(st, k.entscheidungen)}
+    ${entscheidungenHtml(st, k.entscheidungen, n)}
   </div>`;
 }
 

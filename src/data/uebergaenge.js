@@ -118,7 +118,7 @@ const k3Anreise = (k) => ({
       scene: ABSCHIED[k].scene,
       text: ABSCHIED[k].text,
       choices: [
-        { text: 'Einsteigen. (Danach gibt es kein Zurück nach Wexmoor.)', next: `k3a_anreise_${k}_fahrt` },
+        { text: 'Einsteigen. (Lange gibt es kein Zurück nach Wexmoor.)', next: `k3a_anreise_${k}_fahrt` },
         { text: 'Noch nicht.' },
       ],
     },

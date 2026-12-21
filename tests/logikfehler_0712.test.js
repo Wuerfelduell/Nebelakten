@@ -68,8 +68,10 @@ test('6A–9B: Wexmoor sinkt nur bis vor dreißig Jahren, Meer-Ende kehrt zurüc
 test('10A: Jedes K2-Ende bekommt seine eigene Zeitung', () => {
   const z = zeitungEcho();
   const dunkel = z.find((m) => m.id === 'ze_boss_leuchtfeuer');
-  // Prüfung NY: statt Ring/Meer auszublenden, wartet die Meldung auf die Enden rein oder moor (Sieg kommt vor Brandts Wahl)
-  assert.deepEqual(dunkel.requires_n_flags, { n: 1, of: ['k2_end_rein', 'k2_end_moor'] });
+  // Prüfung NY: die Meldung wartet auf Brandts Wahl (Sieg kommt vorher). Codex PP S1 (21.12.): „dunkel“ nur beim Moor-Ende,
+  // beim Ende rein brennt der Turm mit Öl weiter (Hale) und bekommt eine eigene Meldung
+  assert.deepEqual(dunkel.requires_flags, ['won_leuchtfeuer', 'k2_end_moor']);
+  assert.ok(z.find((m) => m.id === 'ze_k2_rein').requires_flags.includes('k2_end_rein'));
   assert.ok(z.find((m) => m.id === 'ze_k2_lichtmeister').requires_flags.includes('k2_end_lichtmeister'));
   assert.ok(z.find((m) => m.id === 'ze_k2_meer').requires_flags.includes('k2_end_meer'));
 });

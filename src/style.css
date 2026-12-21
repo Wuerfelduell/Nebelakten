@@ -508,6 +508,8 @@ ul.loot .rar { margin-left: auto; font-size: 0.8em; }
 .quests li.quest[data-track]:hover { border-color: #4a4050; }
 .quests li.quest.tracked { border-color: var(--gold); background: rgba(232, 192, 112, 0.06); }
 .qgoal { font-size: 0.8em; color: var(--gold); margin-top: 0.15em; }
+/* Codex PO D5: am Handy multiplizierten sich Ziel, Liste und Zusatz auf ~6 px; Bezugsquellen behalten die Zielgröße */
+html.touch .qgoal .steps, html.touch .qgoal .steps .muted { font-size: 1em; }
 .badge.track { color: var(--gold); border-color: var(--gold); margin-left: 0.4em; }
 .citymap .pin.goal .mk { animation: goalpulse 1s ease-in-out infinite alternate; }
 @keyframes goalpulse { to { filter: drop-shadow(0 0 0.35em var(--gold)) drop-shadow(0 0.125em 0 #000); transform: translateY(-0.2em); } }
