@@ -54,6 +54,21 @@ export const K3_ENDE_PFIFF = {
   gegenstimme: '„Sie sagen, du bist gefallen. Die Anlage ist aus, der Schlüssel hängt neben meiner Tür. Solange du nicht selbst zurückkommst, bleibt das so. Dunscar wartet auf dich und setzt solange niemand anderen ein. Pfiff“',
   vollzaehlig: '„Sie sagen, du bist gefallen. Deine Schicht geht trotzdem jeden Morgen in die Schlucht, vollzählig, wie du es wolltest. Meine Tür bleibt zu. Pfiff“',
 };
+/** Aufschlag zu zweit (K4-Einstieg 21.12.): beide fallen, beide stehen auf. */
+export const AUFSCHLAG_KOOP = 'Zwei Krater im Kalk, dicht nebeneinander, noch warm. Ihr habt sie gemacht. Ringsum stehen Leute, die nicht erschrecken. Einer zuckt mit den Schultern: „Gleich zwei von oben. Sonst kommt einer die Woche.“\n\nCalderwick ist die Stadt der Gefallenen. Halbgötter, Halbengel, sogar Engel, die oben gescheitert sind, leben hier zwischen Monstern, die so stark sind wie sie selbst. Ihr wisst nicht, ob ihr die Prüfung bestanden habt oder ob sie gerade erst beginnt.\n\nNiemand hier hilft euch. Werdet stärker.';
+/**
+ * K4-Einstieg 21.12.: Klammer begrüßt beim ersten Besuch richtig. Vorher kam nur ein kühler Gruß, und niemand sagte, warum man als
+ * Nächstes zu Vera ins Fallbuch soll. Jetzt: Bett, Starlings Name, das Verschwinden, der nächste Schritt (oder Hesk, wenn das Fallbuch schon steht).
+ */
+const KLAMMER_BETT = '„Du bist also der Krater vom Gleisfuß. Hesk hat erzählt, dass wieder einer Kalk gemacht hat und von selbst aufgestanden ist. Das tun die wenigsten.“ Sie wischt sich Leim von den Fingern. „Hinten zwischen den Pressen steht ein Feldbett. Das ist deins, solange du es brauchst. Die Werkbank auch.“';
+const KLAMMER_BETT_KOOP = '„Ihr seid also die zwei Krater vom Gleisfuß. Hesk hat erzählt, dass gleich zwei auf einmal Kalk gemacht haben und von selbst aufgestanden sind. Das tun die wenigsten.“ Sie wischt sich Leim von den Fingern. „Hinten zwischen den Pressen stehen zwei Feldbetten. Die gehören euch, solange ihr sie braucht. Die Werkbank auch.“';
+export const K4_KLAMMER_WILLKOMMEN = {
+  solo: `${KLAMMER_BETT}\n\nDu erzählst ihr von Starling. Bei dem Namen hört sie auf zu wischen. „Den sagt man hier unten nicht laut“, sagt sie. „In Calderwick verschwinden Leute. Nicht die Schwachen, sondern die, die gerade schwer genug geworden sind. Geh zu Vera Darnell in die Gepäckhalle am Gleisfuß und lass dich ins Fallbuch eintragen. Das Buch kennt mehr Namen als ich. Und wer drinsteht, den vermisst wenigstens jemand.“`,
+  koop: `${KLAMMER_BETT_KOOP}\n\nIhr erzählt ihr von Starling. Bei dem Namen hört sie auf zu wischen. „Den sagt man hier unten nicht laut“, sagt sie. „In Calderwick verschwinden Leute. Nicht die Schwachen, sondern die, die gerade schwer genug geworden sind. Geht zu Vera Darnell in die Gepäckhalle am Gleisfuß und lasst euch ins Fallbuch eintragen. Das Buch kennt mehr Namen als ich. Und wer drinsteht, den vermisst wenigstens jemand.“`,
+  solo_fallbuch: `${KLAMMER_BETT}\n\nDu erzählst ihr von Starling und von den gestrichenen Namen im Fallbuch. Bei dem Namen hört sie auf zu wischen. „Den sagt man hier unten nicht laut“, sagt sie. „Wenn Vera dir die Striche gezeigt hat, weißt du schon mehr als die meisten hier. Frag Hesk am Röhrenhof. Er trägt die, die fallen.“`,
+  koop_fallbuch: `${KLAMMER_BETT_KOOP}\n\nIhr erzählt ihr von Starling und von den gestrichenen Namen im Fallbuch. Bei dem Namen hört sie auf zu wischen. „Den sagt man hier unten nicht laut“, sagt sie. „Wenn Vera euch die Striche gezeigt hat, wisst ihr schon mehr als die meisten hier. Fragt Hesk am Röhrenhof. Er trägt die, die fallen.“`,
+};
+
 /** Das letzte Bild: die Narbe über Calderwick. */
 export const K3_ENDE_NARBE = 'Du siehst nach oben. Über Calderwick, der Stadt derer, die oben zu leicht waren, hängt eine Narbe aus Licht, wo du durchgebrochen bist. Niemand hier sieht hin.';
 
@@ -358,7 +373,8 @@ export function applyAufstieg(content) {
   const fuss = content.maps[STURZ_ZIEL.map];
   if (fuss) {
     fuss.interactables = [...(fuss.interactables ?? []),
-      { id: 'auf_cw_aufschlag', kind: 'read', tile: [4, 18], prompt: 'Die Aufschlagstelle', title: 'Calderwick', marker: true, done_flag: 'auf_cw_aufgewacht',
+      // K4-Einstieg 21.12.: Titel = Ortsname, sonst zeigte die Tippleiste nur „➤ Calderwick“
+      { id: 'auf_cw_aufschlag', kind: 'read', tile: [4, 18], prompt: 'Die Aufschlagstelle', title: 'Die Aufschlagstelle', marker: true, done_flag: 'auf_cw_aufgewacht', text_koop: AUFSCHLAG_KOOP,
         visible_if: { requires_flags: ['auf_verbrannt'] }, effects: { start_quests: ['k4_aufstieg'] }, // Kapitel 4 beginnt hier, nicht schon im Sturz
         text: 'Ein Krater im Kalk, noch warm. Du hast ihn gemacht. Ringsum stehen Leute, die nicht erschrecken. Einer zuckt mit den Schultern: „Wieder einer von oben. Jede Woche einer.“\n\nCalderwick ist die Stadt der Gefallenen. Halbgötter, Halbengel, sogar Engel, die oben gescheitert sind, leben hier zwischen Monstern, die so stark sind wie sie selbst. Du weißt nicht, ob du die Prüfung bestanden hast oder ob sie gerade erst beginnt.\n\nNiemand hier hilft dir. Werde stärker.' },
       // Absicherung alter Spielstände: wer zu früh (unter Seq 4) gestürzt ist, käme hier nie zum Seq-3-Ritual. Ein Lastenzug fährt
@@ -528,6 +544,17 @@ export function applyK4Bleibe(content) {
   const starts = Array.isArray(d.start) ? d.start.map((x) => x.node) : [d.start];
   for (const id of starts) {
     const n = d.nodes[id];
-    if (n && !(n.sets_flags ?? []).includes(K4_BLEIBE)) n.sets_flags = [...(n.sets_flags ?? []), K4_BLEIBE];
+    if (!n) continue;
+    if (!(n.sets_flags ?? []).includes(K4_BLEIBE)) n.sets_flags = [...(n.sets_flags ?? []), K4_BLEIBE];
+    // Erster Besuch nach dem Sturz: Willkommen statt kühlem Gruß (Text wird vor den Effekten gewählt, k4_bleibe fehlt da noch)
+    const erst = { requires_flags: ['k4_arrived'], hide_if_flags: [K4_BLEIBE] };
+    const w = K4_KLAMMER_WILLKOMMEN;
+    n.texte = [
+      { ...erst, requires_flags: ['k4_arrived', 'koop_aktiv', 'k4s_fallbuch'], text: w.koop_fallbuch },
+      { ...erst, requires_flags: ['k4_arrived', 'k4s_fallbuch'], text: w.solo_fallbuch },
+      { ...erst, requires_flags: ['k4_arrived', 'koop_aktiv'], text: w.koop },
+      { ...erst, text: w.solo },
+      ...(n.texte ?? []).filter((v) => !Object.values(w).includes(v.text)),
+    ];
   }
 }
