@@ -75,13 +75,20 @@ function ladeEins(key) {
 }
 
 let vorrang = [];
+let suche = null;
 function naechster() {
   const tex = game.textures;
   while (vorrang.length) {
     const k = vorrang.shift();
     if (vorgemerkt.has(k) && !tex.exists(k) && !unterwegs.has(k) && !beiPhaser.has(k)) return k;
   }
-  for (const k of vorgemerkt.keys()) if (!tex.exists(k) && !unterwegs.has(k) && !beiPhaser.has(k)) return k;
+  // Im laufenden Durchgang hinter dem letzten Auftrag weitersuchen. Ein neuer
+  // Durchgang findet auch Texturen, die inzwischen wieder entfernt wurden.
+  const frei = k => !tex.exists(k) && !unterwegs.has(k) && !beiPhaser.has(k);
+  if (suche) for (const k of suche) if (frei(k)) return k;
+  suche = vorgemerkt.keys();
+  for (const k of suche) if (frei(k)) return k;
+  suche = null;
   return null;
 }
 
@@ -92,6 +99,9 @@ function pumpe() {
     if (!k) break;
     ladeEins(k);
   }
+  // Häufigster Fall: Mindestens ein laufender Auftrag fehlt noch. Dafür
+  // keine vollständige Liste aller noch fehlenden Bilder aufbauen.
+  for (const k of unterwegs.keys()) if (vorgemerkt.has(k) && !game.textures.exists(k)) return;
   if (offen(game.textures).length === 0) {
     fertigBei ??= performance.now();
     for (const w of warter) w();
@@ -140,7 +150,11 @@ export function inLoader(scene, keys) {
   }
   if (!neu.length) return;
   // fertig oder fehlgeschlagen: wieder dem Hintergrund überlassen (holt Fehlendes dann selbst nach)
-  scene.load.once('complete', () => { for (const k of neu) beiPhaser.delete(k); pumpe(); });
+  scene.load.once('complete', () => {
+    for (const k of neu) beiPhaser.delete(k);
+    suche = null;
+    pumpe();
+  });
 }
 
 /** Für Messungen und Tests. */

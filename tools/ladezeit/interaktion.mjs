@@ -18,7 +18,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const TEXT = new Set(['.html', '.js', '.css', '.json', '.webmanifest']);
 const gz = new Map();
 const server = createServer(async (req, res) => {
-  const p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^\/+/, '') || 'index.html';
+  const p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^[\\/]+/, '') || 'index.html';
   const f = join(ROOT, p);
   try { if (!(await stat(f)).isFile()) throw 0; } catch { res.writeHead(404); res.end(); return; }
   const ext = extname(f);

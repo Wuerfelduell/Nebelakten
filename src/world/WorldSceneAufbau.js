@@ -62,14 +62,18 @@ export class WorldSceneAufbau {
   animateKanal() {
     if (fxStufe() === 'aus' || !this.textures.exists('tiles')) return;
     const animOf = {};
-    for (const [k, a] of Object.entries(KG_TILE_ANIMS)) if (TILE_INDEX[k] !== undefined && TILE_INDEX[`kganim_${a}_0`] !== undefined) animOf[TILE_INDEX[k]] = a;
+    // Einmal je Kacheltyp auflösen, statt je Zelle alle 260 ms einen Schlüssel zu bauen.
+    for (const [k, a] of Object.entries(KG_TILE_ANIMS)) {
+      if (TILE_INDEX[k] === undefined || TILE_INDEX[`kganim_${a}_0`] === undefined) continue;
+      animOf[TILE_INDEX[k]] = [0, 1, 2, 3].map(i => TILE_INDEX[`kganim_${a}_${i}`]);
+    }
     const cells = [];
     this.groundLayer.forEachTile((tile) => { const a = animOf[tile.index]; if (a) cells.push([tile.x, tile.y, a]); });
     if (!cells.length) return;
     let phase = 0;
     const step = () => {
       phase = (phase + 1) % 4;
-      for (const [x, y, a] of cells) this.groundLayer.putTileAt(TILE_INDEX[`kganim_${a}_${(phase + x + y) % 4}`], x, y, false);
+      for (const [x, y, bilder] of cells) this.groundLayer.putTileAt(bilder[(phase + x + y) % 4], x, y, false);
     };
     step();
     this.time.addEvent({ delay: 260, loop: true, callback: step });
