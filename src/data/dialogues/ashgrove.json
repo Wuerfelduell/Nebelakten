@@ -521,6 +521,9 @@
             ],
             "hide_if_clues": [
               "elias_hidden"
+            ],
+            "hide_if_flags": [
+              "case_01_closed"
             ]
           },
           {

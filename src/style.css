@@ -1767,6 +1767,8 @@ html.touch .touch-only-inline { display: inline; }
 /* Handy: Erfolgs-Einblendung nicht über die Reiter eines offenen Fensters legen, sondern unten in die Mitte */
 /* 20.12. Neulings-Durchlauf Fall 2/3: auch am PC nicht über die Reiterleiste eines Fensters legen, das während des Banners aufgeht (z. B. Notizbuch direkt nach dem Lösen) */
 #ui:not(.in-combat):has(.layer:not(:empty)) .erfbanner, html.touch #ui:has(.layer:not(:empty)) .erfbanner { top: auto; bottom: 3.4em; }
+/* 21.12. Neulings-Durchlauf Fall 3: Gesprächsfenster stehen unten, dort lag das Banner über dem Text (Handy). Bei einem Gespräch bleibt es oben. */
+html #ui:not(.in-combat):has(.layer .panel.dialogue) .erfbanner { top: 2.6em; bottom: auto; }
 /* Codex KD-V2 (09.12.): offenes Fenster (Epilog, Kapitelbuch, Dialog) wird nicht von Erfolgs- oder Ortsmeldung verdeckt */
 #ui:has(.layer:not(:empty)) .zonebanner { display: none; }
 
@@ -2625,6 +2627,7 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .spur-karte .spk-kopf { flex: none; }
 .spur-karte.marlowe .spk-kopf { animation: nicken 0.9s ease-in-out 0.35s 1; }
 .spur-karte.out { opacity: 0; transform: translateY(0.5em); }
+.spur-karte.wartet { visibility: hidden; }
 .spur-karte.ruhig, .spur-karte.ruhig .spk-kopf { animation: none; }
 @keyframes spurkarte-in { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
 @keyframes nicken { 0%, 100% { transform: none; } 25% { transform: translateY(0.12em); } 50% { transform: none; } 75% { transform: translateY(0.12em); } }
