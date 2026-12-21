@@ -4,7 +4,6 @@ import { worldSound } from '../core/sounds.js';
 import { ritualFx } from './ritualArt.js';
 import { DEPTH } from './Lighting.js';
 import { DIRS } from './weltKonstanten.js';
-import { NAP_HEAL } from '../core/Wetter.js';
 import { questTarget } from '../core/Guide.js';
 import { galerieMerke } from '../core/Galerie.js';
 import { traumTafelHtml, traumPartnerHtml } from '../ui/TraumTafel.js';
@@ -151,8 +150,7 @@ export class WorldSceneAktion {
         this.sfx(worldSound('rest'));
         const muedeVorher = !nap && (this.state.pathway || this.state.p2?.pathway) ? this.state.muedigkeit?.().stufe ?? 0 : 0; // Übermüdung (core/Wetter.js)
         this.state.schlafMerken(st.kind);
-        const healed = this.state.heal(Math.round(this.state.maxHp * (nap ? NAP_HEAL : 1)));
-        this.state.setComposure(nap ? Math.max(this.state.composure, 60) : 100);
+        const healed = this.state.schlafErholung(st.kind);
         if (this.state.cityPolice()) this.state.restWanted(); // Untertauchen senkt die Fahndung (Wexmoor, nach Fall 9 auch Kettlegate)
         const calm = this.state.kahnRestBonus(); // Paket AB: Waschtisch im Kahn
         const dream = this.state.seq4Rest?.(); // Seq 4 (Faden): mit fünf Fäden zieht der Schlaf in den Traum

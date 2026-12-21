@@ -912,6 +912,7 @@
   "starglass": {
     "title": "Gestohlenes Sternglas",
     "kind": "side",
+    "verfaellt_mit": "briefed_09",
     "case": "side",
     "summary": "Aus Professor Starlings Gesteinsschrank fehlen Splitter aus dem Meteoritenkrater. Sein Teleskop zeigt nachts Lichter im Uhrturm.",
     "steps": [

@@ -249,6 +249,24 @@ export const wetterMethods = {
     if (kind === 'nacht') this.muedeMelden();
   },
 
+  /**
+   * Erholung durch Schlaf: nachts volles Leben und volle Nerven, beim Nickerchen die Hälfte und mindestens 60 Nerven.
+   * Zu zweit schlafen beide (die Nacht zählt gemeinsam), also erholen sich auch beide. Gibt das geheilte Leben zurück.
+   */
+  schlafErholung(kind) {
+    const nap = kind === 'nickerchen';
+    const nerven = () => this.setComposure(nap ? Math.max(this.composure, 60) : this.maxComposure());
+    const healed = this.heal(Math.round(this.maxHp * (nap ? NAP_HEAL : 1)));
+    nerven();
+    if (this.hasP2?.()) {
+      this.healPartner(0, { pct: nap ? NAP_HEAL : 1 });
+      this.withPartner(nerven);
+      this.emit('composure', this.composure); // der Tausch hat die Werte des Partners gemeldet
+      this.emit('party', { active: true });
+    }
+    return healed;
+  },
+
   /** Richtig ausgeschlafen ohne Bett (Schlaf im Zug, Effekt `schlaf` in Gesprächen/Übergängen): setzt die Übermüdung zurück. */
   ausschlafen() {
     this.schlaf = { ...(this.schlaf ?? {}), ruhe: phaseAt(this.playTime ?? 0) };
