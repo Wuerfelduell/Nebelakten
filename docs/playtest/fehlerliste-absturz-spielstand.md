@@ -18,6 +18,23 @@ soweit sie noch offen sind.
 Der Durchspiel-Bot meldet daneben verlorene Kämpfe als Balance-Hinweise (z. B. `pegelherrin_register`,
 `hs2_starling`, `o3_*_vize`). Die sind hier bewusst **nicht** als Fehler gelistet (Seb: keine voreiligen Balance-Änderungen).
 
+## Playtest-Absicherung 21.12.2026 (EA-Plan W2: Build stabil)
+
+| Prüfung | Umfang | Ergebnis |
+|---|---|---|
+| Speichertest | K1 bis Ende K3 (+K4-Einstieg), 9 Pfade solo, 6 Läufe im Koop, alle 1–3 Runden gespeichert und frisch geladen, über 600 Ladevorgänge | 0 Verluste, 0 Abstürze |
+| Alte Spielstände im Browser | 67 Stände aus 9 Fassungen (12.11. bis 21.12.), neue Fixture `2026-12-21-e0721f1` | alle laden, Fortsetzen + Speichern ok |
+| Browser-Durchspiel lokaler Koop | Laterne, Startwert 5, K1 bis Ende K3 im gebauten Spiel | bestanden, 0 Seiten-/Konsolenfehler |
+| Online-Koop Netztest (`tools/net/koop_netztest.mjs`, lokaler TURN, 3–16 % Verlust) | 17 Prüfungen | 17/17 |
+| Online-Koop Gast-Rückkehr (`tools/net/koop_rueckkehr.mjs`) | Gast lädt neu, kommt mit demselben Code zurück | ok |
+| `npm test` | 2.840 Tests | alle grün |
+
+| # | Fehler | Ort | Stand |
+|---|---|---|---|
+| B3 | **Speichern in der Ankunftsszene eines Kapitelübergangs.** „Aussteigen.“ (K1→K2) bzw. die Ankunft in Dunscar (K2→K3) erledigt den Wegweiser-Auftrag und setzt Merker, die Reise läuft aber erst nach dem Fenster. Der 5-s-Takt, das Autospeichern „Auftrag abgeschlossen“ oder ein Tabwechsel am Handy schrieben genau diesen Zwischenstand. Nach dem Neuladen stand man am Abfahrtsort mit leerem Wegweiser (im Browser nachgestellt). | `src/core/Spielstaende.js` `speichereWeltstand`, `src/main.js` `writeSave` | **behoben**: kein Speichern, solange ein Fenster mit ausstehendem Ortswechsel offen ist (ohne offenes Fenster wird immer gespeichert, ein hängender Ortswechsel sperrt also nie). Schon betroffene Stände bekommen beim Laden den Wegweiser zurück (nur in der Abfahrtsstadt). Test `tests/kapitel_uebergang_speichern.test.js`. |
+
+Nur notiert: Gesprächsknoten mit Kampf **und** Merker (13 Stück, z. B. `k2a_letztes_bild_falsch`, `cwa_*_kampf1`) speichern den Merker schon vor dem Kampf, weil „Vor dem Kampf“ beim Vormerken des Kampfs schreibt. Fast alle sind „versucht“-Merker, die das Gespräch nicht sperren; nicht geändert, sonst fehlte der Boss-Schnappschuss.
+
 ## Nachtprüfung 01.12.2026 (nach den Codex-Grafik-PRs EY–FD)
 
 | Prüfung | Umfang | Ergebnis |

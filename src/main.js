@@ -123,10 +123,12 @@ watchKeyHints(document.getElementById('frame') ?? uiRoot);
 
 // --- Spielstand (localStorage, Fehler werden still ignoriert) ---------------------
 const validSave = (n) => saves.valid(n);
+/** Irgendein Fenster offen (ganze Oberfläche oder eine Splitscreen-Hälfte)? */
+const fensterOffen = () => !!ui.modal || Object.values(ui.halves ?? {}).some((h) => !!h.modal);
 function writeSave() {
   if (!started || ui.netGuest) return false;
   let ok = false;
-  try { ok = speichereWeltstand(saves, slot, state, game.scene); } catch (e) { console.error('Spielstand ließ sich nicht schreiben', e); }
+  try { ok = speichereWeltstand(saves, slot, state, game.scene, { fensterOffen }); } catch (e) { console.error('Spielstand ließ sich nicht schreiben', e); }
   if (ok === null) return; // Kampfpause beim Speichern ist kein Speicherfehler
   setSaveOk(ok);
   if (ok) maybeThumb(game.scene.getScene('world'));
