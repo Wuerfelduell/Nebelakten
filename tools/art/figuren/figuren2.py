@@ -1,3 +1,4 @@
+# Bilder seit Paket PW von Hand, Skript nicht mehr ausführen
 """Zweite Runde eigener Laufblätter (16x32, 4 Richtungen x 4 Schritte wie die NPC-Blätter) für zehn Figuren mit geliehenem Bild:
 vier Calderwicker Zirkelfiguren (teilten Blätter mit Calderwicker Einwohnerinnen) und sechs Dunscarer Figuren (umgefärbte Figuren aus
 Calderwick, Briarholt und Kettlegate). python3 tools/art/figuren/figuren2.py -> characters/fig_<id>_walk.png, manifest-figuren-eigen2.json

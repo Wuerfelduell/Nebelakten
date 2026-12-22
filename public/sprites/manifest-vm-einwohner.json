@@ -2,7 +2,7 @@
  "version": 1,
  "batch": "vm-einwohner",
  "palette": "manifest-halbgott.json",
- "erzeugt": "python3 tools/art/figuren/vm_figuren.py",
+ "erzeugt": "Paket PW (Astra), von Hand",
  "layout": "64x128, Reihen unten/links/rechts/oben, je 4 Schritte, Fußlinie y=30",
  "assets": [
   {
@@ -23,7 +23,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "855717d2d5f7ff549a85385ddc56a2f95b1c3fb371722d5b76ff19c17c94e8c1"
+   "sha256": "cfbbba84f41efcb81a0358d32e1ee9f5d42f65978989e0279136bc43b77d8260"
   },
   {
    "id": "fig_vme_netzflickerin",
@@ -43,7 +43,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "3b3675f360b2d4d7af02ca7f417b2dc8f55da3ebd387856ec86bc5b7a1d42657"
+   "sha256": "7cf73ef48103a942351f39dd515523ac67073b2cfcf5777100c0bd575f8b3738"
   },
   {
    "id": "fig_vme_zoellnerin",
@@ -63,7 +63,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "e64eadd63101ae0e86134c9f46e3697460f74e150c15fbb5613481c08c2339fd"
+   "sha256": "ca44b8a6376747eb4ce8f1bc7d7324e8e0f3bee1fb3671b6d9e43baaf28fd4ef"
   },
   {
    "id": "fig_vme_schauermann",
@@ -83,7 +83,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "11ac10eda708a67bf1b1e6785e7ccc3b1f5454d9418a941df7cc876a806a94b6"
+   "sha256": "fa26946d63ca7abe16381d01db7b019e2f857c1b575fb8b078ca83c0ef90780a"
   },
   {
    "id": "fig_vme_pegelwaerter",
@@ -103,7 +103,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "a63d12fdf8f90138e44418a1170b396ed6bb0320dbe14d37721a14d54f95acea"
+   "sha256": "f22c64345a68199bfb3e5893f363593bb1f2926b7866845904cd322b0e4a6a5e"
   },
   {
    "id": "fig_vme_wrackgaenger",
@@ -123,7 +123,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "0fa0810843445afb16cf62093e2192c7f85a1a1dc97811dc821774043d9ddf6b"
+   "sha256": "d74872fec1ab8991e177104f4a2dca69c36ec49a4925e94d1dfe55b89ecd385b"
   },
   {
    "id": "fig_vme_muschelsammlerin",
@@ -143,7 +143,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "640d72bc0f14a46a73ffef2ab791aa7b330f0b8af6bd9da5c3110769f898fa61"
+   "sha256": "938fe6c91f77721da3ec20b8f43c404c0fa628bf13cf7c9175bb22a82db54170"
   },
   {
    "id": "fig_vme_registerschreiber",
@@ -163,7 +163,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "cdf67e02657fc4a8fbf8f4500272cafd94e82e88e72ed64e94704b2c783ac1d5"
+   "sha256": "e78ca24ac67a85d36f4471a4d326499ed6d951bbb592353232f71441d4dba1e4"
   },
   {
    "id": "fig_vme_zaunwaechter",
@@ -183,7 +183,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "18746b58cc970a48292f63e3238290ac1141ba3df8dda386c32b4311a5f5d811"
+   "sha256": "eb12046e1deeba65a822bcd603f65f030a657efdf90bb44f3ceba109afccaf94"
   },
   {
    "id": "fig_vme_schlicklaeuferin",
@@ -203,7 +203,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "a9b5c9faca805d7d4d36377398a6cffb20f998b6c4e842917e98aee2d9f0423a"
+   "sha256": "afe038d4a552afcf1665e458d10b31a75354fa5f7eedf8b6dc4e22cf232e4b0b"
   }
  ]
 }

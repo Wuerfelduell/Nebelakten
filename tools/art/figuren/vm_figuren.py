@@ -1,3 +1,4 @@
+# Bilder seit Paket PW von Hand, Skript nicht mehr ausführen
 """Zehn neue Einwohner für Varrowmouth (Kapitel 7): Laufblätter 16x32, 4 Richtungen x 4 Schritte wie die NPC-Blätter.
 python3 tools/art/figuren/vm_figuren.py -> characters/fig_vme_<id>_walk.png, manifest-vm-einwohner.json
 Schablonen und Ablauf aus tools/art/figuren/figuren.py; Palette aber wie die vorhandenen Varrowmouth-Figuren (vmn_*):
