@@ -395,7 +395,11 @@ function zielWahl(state, step) {
 /** Festes Ziel ({ map, id, label? }) um den sichtbaren Namen ergänzen. */
 function namedTarget(c, target) {
   const def = [...(c.maps[target.map]?.npcs ?? []), ...(c.maps[target.map]?.interactables ?? [])].find((x) => x.id === target.id);
-  return { ...target, name: target.label ?? c.npcs[target.id]?.name ?? def?.prompt ?? target.id };
+  // Neulings-Durchlauf K3 (22.12.): Ein Label, das nur den Ort nennt („Endbahnhof“, „Gleisfuß“), ergab im HUD „Endbahnhof · hier“.
+  // Dann zählt der Name der Person oder des Objekts; der Ort steht ohnehin dahinter.
+  const label = target.label && target.label !== c.maps[target.map]?.name ? target.label : null;
+  const name = label ?? c.npcs[target.id]?.name ?? def?.prompt ?? target.label ?? target.id;
+  return { ...target, label: label ?? undefined, name };
 }
 
 /**

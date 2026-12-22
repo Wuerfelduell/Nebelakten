@@ -800,7 +800,10 @@ export class GameState {
     // Codex PH B1 (Seb 20.12.): Künftige Schritte mit `text_vorher` bleiben neutral, bis `konkret_ab` erfüllt ist (kein Täter/Ort vor dem Beleg)
     return (this.quest(id).steps ?? []).map((s) => {
       const done = this.meets(s.done);
-      return { text: s.text_vorher && !done && !this.meets(s.konkret_ab) ? s.text_vorher : s.text, done };
+      // Neulings-Durchlauf K3 (22.12.): Schritte, die mehrere Spuren sammeln („Trag drei Spuren zusammen“), zeigen den Stand
+      const nf = s.done?.requires_n_flags;
+      const zaehler = !done && nf?.n > 1 ? `${Math.min(nf.n, nf.of.filter((f) => this.flags.has(f)).length)}/${nf.n}` : null;
+      return { text: s.text_vorher && !done && !this.meets(s.konkret_ab) ? s.text_vorher : s.text, done, ...(zaehler ? { zaehler } : {}) };
     });
   }
 

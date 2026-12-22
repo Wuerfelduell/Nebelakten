@@ -135,9 +135,9 @@ function applyStarlingSuche(content) {
     summary: 'Du bist ein Halbgott. Jetzt kannst du Starling suchen. Er ist in Dunscar, und etwas Uraltes hält die Hand über ihn. Hör dich um: bei Pfiff, bei den Ortskundigen, bei den Leuten auf der Straße. Eine Stimme allein reicht nicht, erst drei Spuren zeigen dir, wo er steht. Er weiß, dass du aufgestiegen bist: In der Nacht deines Aufstiegs sprangen alle Signale auf Grün, und auf den toten Gleisen fuhr ein Zug ohne Lok vorbei, der zum ersten Mal deinen echten Namen rief.',
     steps: [
       { text: 'Hör dich in Dunscar nach Starling um', done: { requires_flags: ['k3r_gott_gehoert'] } },
-      { text: 'Starling am Endbahnhof stellen', done: { requires_flags: ['auf_starling_gesehen'] }, target: { map: 'ds_endbahnhof', id: 'auf_starling_bahnsteig', label: 'Endbahnhof' } },
-      { text: 'Den Schaffner des Alten besiegen', done: { requires_alle_flag: 'auf_schaffner' }, target: { map: 'ds_endbahnhof', id: 'auf_schaffner_tuer', label: 'Endbahnhof' } },
-      { text: 'Ihm in den Zug nach oben folgen', done: { requires_flags: ['auf_verbrannt'] }, target: { map: 'ds_endbahnhof', id: 'auf_zug_nach_oben', label: 'Endbahnhof' } },
+      { text: 'Starling am Endbahnhof stellen', done: { requires_flags: ['auf_starling_gesehen'] }, target: { map: 'ds_endbahnhof', id: 'auf_starling_bahnsteig' } },
+      { text: 'Den Schaffner des Alten besiegen', done: { requires_alle_flag: 'auf_schaffner' }, target: { map: 'ds_endbahnhof', id: 'auf_schaffner_tuer' } },
+      { text: 'Ihm in den Zug nach oben folgen', done: { requires_flags: ['auf_verbrannt'] }, target: { map: 'ds_endbahnhof', id: 'auf_zug_nach_oben' } },
     ],
   };
 

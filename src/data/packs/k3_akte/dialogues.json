@@ -307,10 +307,10 @@
         ]
       },
       "k3r_starling": {
-        "text": "Pfiff senkt die Stimme. „Ein Mann in hellem Mantel war vor Wochen schon einmal hier, und vor ein paar Tagen wieder, mit dem letzten Zug. Beide Male hat er nichts bezahlt, und der Schalter hat ihn trotzdem durchgelassen. Die Alten unten im Bruch sagen, es gibt da einen, der war schon vor den Städten da. Der Alte unter dem Fels, sagen sie, und mehr Namen hat er nicht. Wer ihm dient, den rührt man nicht an. Wenn du deinen Starling willst, musst du stärker sein als das, was ihn trägt.“",
+        "text": "Pfiff senkt die Stimme. „Ein Mann in hellem Mantel war vor Wochen schon einmal hier, und vor ein paar Tagen wieder, mit dem letzten Zug. Beide Male hat er nichts bezahlt, und der Schalter hat ihn trotzdem durchgelassen. Die Alten unten im Bruch sagen, es gibt da einen, der war schon vor den Städten da. Der Alte unter dem Fels, sagen sie, und mehr Namen hat er nicht. Wer ihm dient, den rührt man nicht an. Du bist jetzt ein Halbgott, das spürt hier jeder. Ob das gegen das reicht, was ihn trägt, weiß keiner.“",
         "choices": [
           {
-            "text": "Dann werde ich stärker.",
+            "text": "Dann finde ich es heraus.",
             "next": "k3a_start"
           }
         ],
