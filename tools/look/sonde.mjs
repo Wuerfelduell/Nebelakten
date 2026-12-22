@@ -1,5 +1,6 @@
 // Grafik-Sonde: lädt jede Karte K1–K3, listet alle gezeichneten Texturen und macht eine Übersichtsaufnahme.
-// node tools/look/sonde.mjs [--nur map1,map2] [--aus ordner]
+// node tools/look/sonde.mjs [--nur map1,map2] [--aus ordner] [--alle] [--ohne-bilder]
+// --alle: alle Städte statt nur K1–K3; --ohne-bilder: nur objekte.json, keine Kachelaufnahmen
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -7,6 +8,7 @@ import { resolve } from 'node:path';
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const aus = resolve(arg('--aus', 'look-sonde')); mkdirSync(aus, { recursive: true });
 const nur = arg('--nur', '')?.split(',').filter(Boolean);
+const alle = process.argv.includes('--alle'); const ohneBilder = process.argv.includes('--ohne-bilder');
 const server = await preview({ preview: { port: 0 } });
 const origin = server.resolvedUrls.local[0].replace(/\/$/, '');
 const browser = await chromium.launch();
@@ -25,7 +27,7 @@ const karten = await page.evaluate(() => {
   return Object.entries(maps ?? {}).map(([id, m]) => ({ id, city: m.city ?? null, w: m.width, h: m.height }));
 });
 writeFileSync(resolve(aus, 'karten.json'), JSON.stringify(karten, null, 1));
-const liste = nur?.length ? karten.filter(k => nur.includes(k.id)) : karten.filter(k => [null, 'kettlegate', 'wexmoor', 'dunscar'].includes(k.city) && !/^(ns_|treffen_)/.test(k.id));
+const liste = nur?.length ? karten.filter(k => nur.includes(k.id)) : karten.filter(k => (alle || [null, 'kettlegate', 'wexmoor', 'dunscar'].includes(k.city)) && !/^(ns_|treffen_)/.test(k.id));
 const ergebnis = {};
 for (const k of liste) {
   try {
@@ -48,6 +50,7 @@ for (const k of liste) {
       return { objs, bw: b.width, bh: b.height };
     }, k.id);
     ergebnis[k.id] = daten;
+    if (ohneBilder) { console.log('ok', k.id, daten.objs.length); continue; }
     // Übersicht: ganze Karte in Kacheln von 480x270 aufnehmen
     const kacheln = await page.evaluate(({ bw, bh }) => {
       const w = window.__nebel.scene(); const cam = w.cameras.main; cam.stopFollow();
