@@ -91,7 +91,7 @@
       },
       "wx_tower_strangers": {
         "case": "kapitel2",
-        "text": "Seit dreihundert Jahren brennt der Leuchtturm mit dem Licht von Fremden. Wexmoor holt sie her, damit das Moor sie nicht nimmt."
+        "text": "Seit dreißig Jahren brennt der Leuchtturm mit dem Licht von Fremden. Wexmoor holt sie her, damit das Moor sie nicht nimmt."
       },
       "wx_fremde_zug": {
         "case": "kapitel2",
@@ -259,8 +259,8 @@
       "wx_sedge_fremde": {
         "fact": "wx_tower_strangers",
         "source": "Mutter Sedge",
-        "name": "Dreihundert Jahre",
-        "text": "„Der Turm brennt, seit meine Urgroßmutter ein Kind war, und ihre auch. Mit Öl? Hah. Mit Fremden. Alle paar Jahre kommt einer mit dem Zug, wird berühmt, wird verfolgt, und dann geht er zum Turm. Danach ist das Moor still.“ Sie legt ein frisches Täfelchen beiseite. „Das hier ist für dich. Ich hab nur noch keinen Namen draufgeschrieben.“ „Unsere eigenen Lichter füttern das Moor. Fremde Namen kriegt es nicht runter. Darum brennt der Turm mit Fremden.“"
+        "name": "Dreißig Jahre",
+        "text": "„Früher hat der Turm mit Öl gebrannt, sagt meine Großmutter, wie jeder Turm. Und seit dreißig Jahren? Hah. Mit Fremden. Alle paar Jahre kommt einer mit dem Zug, wird berühmt, wird verfolgt, und dann geht er zum Turm. Danach ist das Moor still.“ Sie legt ein frisches Täfelchen beiseite. „Das hier ist für dich. Ich hab nur noch keinen Namen draufgeschrieben.“ „Unsere eigenen Lichter füttern das Moor. Fremde Namen kriegt es nicht runter. Darum brennt der Turm mit Fremden.“"
       },
       "wx_schrein_chronik": {
         "fact": "wx_tower_strangers",
@@ -11798,7 +11798,7 @@
           ]
         },
         "turm": {
-          "text": "Zunder sieht aus dem Bullauge, dorthin, wo das Licht kreist. „Der brennt, seit es Wexmoor gibt. Ohne Öl, sagt man. Mein Onkel hat dreißig Jahre Lampenöl verkauft und nie einen Liter ans Lichtamt geliefert.“\n\n„Solange er brennt, bleibt das Moor draußen. Das sagen alle. Keiner fragt, womit.“",
+          "text": "Zunder sieht aus dem Bullauge, dorthin, wo das Licht kreist. „Früher hat er Öl gefressen. Seit dreißig Jahren brennt er ohne, sagt man. Mein Onkel hat dreißig Jahre Lampenöl verkauft und nie einen Liter ans Lichtamt geliefert.“\n\n„Solange er brennt, bleibt das Moor draußen. Das sagen alle. Keiner fragt, womit.“",
           "choices": [
             {
               "text": "Noch was anderes.",
@@ -16918,7 +16918,7 @@
           "sheet": "enemy_leuchtfeuer",
           "occult": true,
           "hp": 260,
-          "intro": "Das Feuer oben im Turm ist kein Feuer. Es ist ein Wesen aus dreihundert Jahren gestohlenem Licht, und es dreht sich zu dir um wie ein Leuchtfeuer zu einem Schiff.\n\nDu hörst Stimmen darin. Elias. Odile. Molly. Sie rufen nicht um Hilfe. Sie rufen deinen Namen.",
+          "intro": "Das Feuer oben im Turm ist kein Feuer. Es ist ein Wesen aus dreißig Jahren gestohlenem Licht, und es dreht sich zu dir um wie ein Leuchtfeuer zu einem Schiff.\n\nDu hörst Stimmen darin. Elias. Odile. Molly. Sie rufen nicht um Hilfe. Sie rufen deinen Namen.",
           "attacks": [
             {
               "name": "Geweihstoß",
