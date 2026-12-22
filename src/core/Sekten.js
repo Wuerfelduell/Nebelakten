@@ -1,7 +1,7 @@
 // BQ/BR: Sekten in drei Städten (Aschenbund, Flutkinder, Stummer Chor). Daten in data/packs/sekten (content.sekten),
 // Grafik in manifest-sekten.json, Kartenobjekte in world/SektenLife.js. Hier steht die reine Spiellogik:
 // - Umtriebe-Stufe je Kult als Zahl 0..3 (`sekten.stufe`), gespiegelt in genau ein Anzeigeflag sk_<kult>_anzeige_<n>
-//   für Zeitung und Gerede. Freigabe (`sk_freigegeben`) sobald Kapitel 3 begonnen hat und alle drei Städte offen sind.
+//   für Zeitung und Gerede. Freigabe (`sk_freigegeben`) sobald Kapitel 3 begonnen hat; die Ketten durch drei Städte erst mit der Heimkehr.
 // - Je echtem Kartenbesuch würfelt jeder Kult einmal gegen seine Ereignisrate; höchstens ein Ereignis je Besuch,
 //   höchstens ein laufendes je Karte, jede Ereignis-ID einmal je Spielstand.
 // - Ein laufendes Ereignis endet, wenn sein Dialog das Flag <id>_aktiv löscht (Ablehnen, Gegenmaßnahme, Abbauen,
@@ -41,7 +41,11 @@ export const sektenMethods = {
     return this.flags.has(SK_FREI);
   },
 
-  /** Freigabe: alle drei Städte und Rückreisen offen (Kapitel 3 begonnen). Setzt einmalig die Anzeigeflags der Stufe 0. */
+  /**
+   * Freigabe ab Kapitel 3. Setzt einmalig die Anzeigeflags der Stufe 0.
+   * Achtung (22.12.): Rückreisen nach Kettlegate und Wexmoor gibt es erst mit der Heimkehr (Seq 3, core/Heimkehr.js). Die drei
+   * Ermittlungsketten führen durch alle drei Städte und starten darum nur mit `requires_heimkehr` (dialog_zusaetze, Opfer-Gespräche).
+   */
   sektenUnlock() {
     if (!this.sektenData() || this.sektenFrei() || !this.flags.has('k3_arrived')) return false;
     this.flags.add(SK_FREI);

@@ -706,7 +706,7 @@ export class UiNotizbuch {
         body = `<div class="qdone-body">${q.summary ? `<div class="qsum">${esc(q.summary)}</div>` : ''}${ents}${ende}<div class="qbtns">${caseBtn(q)}</div></div>`;
       }
       return `<li class="quest done ${auf ? 'open' : ''} ${sel ? 'qsel' : ''}" data-qrow="${esc(id)}">
-        <button class="qhead" data-qopen="${esc(id)}" aria-expanded="${auf}">${uiSprite('qstatus', 'q1', 1 / 12, 'qico')}${kindLabel(q)} <span class="qname">${esc(q.title)}</span> <span class="badge likely">erledigt</span><span class="qfold">${auf ? '▾' : '▸'}</span></button>
+        <button class="qhead" data-qopen="${esc(id)}" aria-expanded="${auf}">${uiSprite('qstatus', 'q1', 1 / 12, 'qico')}${kindLabel(q)} <span class="qname">${esc(q.title)}</span> ${s.quests[id] === 'failed' ? '<span class="badge refuted">verfallen</span>' : '<span class="badge likely">erledigt</span>'}<span class="qfold">${auf ? '▾' : '▸'}</span></button>
         ${auf ? body : `<div class="qbtns">${caseBtn(q)}</div>`}</li>`;
     };
     const leadRow = (l) => {
