@@ -18,7 +18,7 @@ Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus 
 >
 > Anleitung und Fragebogen: [Anleitung](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester.md) · [Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)
 >
-> Falls wir online zu zweit spielen: Du bekommst von mir einen Code, gibst ihn im Hauptmenü unter **Zu zweit spielen → Online beitreten** ein, und ich nehme dich im Spiel an. Bitte beide am normalen Internet zu Hause, nicht über mobile Daten.
+> Falls wir online zu zweit spielen: Du bekommst von mir einen Code, gibst ihn im Hauptmenü unter **Zu zweit spielen → Online beitreten** ein, und ich nehme dich im Spiel an. Am besten beide mit normalem Internet zu Hause, nicht über mobile Daten.
 >
 > Bitte vorher nichts nachlesen und sei gern gnadenlos ehrlich. Danke dir!
 
@@ -38,7 +38,7 @@ Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus 
 >
 > Instructions and questionnaire: [Instructions](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester-en.md) · [Questionnaire](https://wuerfelduell.github.io/Nebelakten/fragebogen.html?lang=en)
 >
-> If we play online together: I'll send you a code, you enter it in the main menu under **Play Together → Join Online**, and I accept you in the game. Please both use normal home internet, not mobile data.
+> If we play online together: I'll send you a code, you enter it in the main menu under **Play Together → Join Online**, and I accept you in the game. Ideally both on normal home internet, not mobile data.
 >
 > Please don't look anything up beforehand, and feel free to be brutally honest. Thank you!
 

@@ -66,7 +66,7 @@ Kapitel 4 bis 7 (Halbgott, Pfadgestalt, Briarholt, Varrowmouth) prüfen Seb und 
 | --- | --- | --- |
 | Q1 | **Schwierigkeitsgrade:** gleicher Abschnitt auf Leicht und auf Schwer | Spürbarer Unterschied? Albtraum nur in einem eigenen Spielstand: Eine Niederlage löscht ihn. |
 | Q2 | **Lokal zu zweit** (Hauptmenü → Zu zweit spielen), Spieler 2 mit Gamepad oder Pfeilen | Kamera, eigenes Inventar, Kampf zu zweit, getrennte Pfade |
-| Q3 | **Online zu zweit** (Host: Esc → Online zu zweit → Raum öffnen; Gast: Hauptmenü → Zu zweit spielen → Online beitreten; Host: Beitritt annehmen, siehe [Anleitung Abschnitt 7](anleitung-tester.md#7-online-zu-zweit-nur-wenn-seb-dich-darum-bittet)). Vorerst nur im Heimnetz (direkte Verbindung) | Findet der Host die Beitrittsfrage? Was passiert, wenn sie im Kampf oder Gespräch kommt? Verbindung, Verzögerung, Abbrüche. Notizen schreibt nur der Host. |
+| Q3 | **Online zu zweit** (Host: Esc → Online zu zweit → Raum öffnen; Gast: Hauptmenü → Zu zweit spielen → Online beitreten; Host: Beitritt annehmen, siehe [Anleitung Abschnitt 7](anleitung-tester.md#7-online-zu-zweit-nur-wenn-seb-dich-darum-bittet)). Vorerst nur direkte Verbindung (normales Internet zu Hause, keine Handydaten) | Findet der Host die Beitrittsfrage? Was passiert, wenn sie im Kampf oder Gespräch kommt? Verbindung, Verzögerung, Abbrüche. Notizen schreibt nur der Host. |
 | Q4 | **Handy** (quer halten) | Tippsteuerung, Knöpfe, Lesbarkeit, Bildrate. Menü = Zahnrad oben rechts, Notiz = Stift, Paket über Zahnrad → Hilfe |
 | Q5 | **Gamepad allein** | Alle Menüs bedienbar? Kampf mit Pad? |
 | Q6 | **Speichern und Laden:** Spiel mitten in der Stadt schließen, wieder öffnen | Alles noch da? Autospeicher vor Bossen? |

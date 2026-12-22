@@ -109,7 +109,7 @@ Online spielt ihr zu zweit auf dem Spielstand des **Hosts**. Der **Gast** steuer
 
 Wichtig:
 
-- **Netz:** Im Moment klappt nur eine **direkte Verbindung**. Spielt beide am normalen Internet zu Hause (WLAN oder Kabel), nicht über mobile Daten, Hotspot, Firmen-, Schul- oder Uni-Netz. Kommt nach etwa 25 Sekunden keine Verbindung zustande, sagt das Spiel Bescheid. Dann bitte eine Notiz („Blocker: Online-Verbindung“) und lokal oder allein weiterspielen.
+- **Netz:** Im Moment klappt nur eine **direkte Verbindung** zwischen euren Geräten. Mit normalem Internet zu Hause (WLAN oder Kabel) geht das meist, auch wenn ihr in verschiedenen Wohnungen sitzt. Über mobile Daten, Hotspot, Firmen-, Schul- oder Uni-Netz scheitert es eher. Kommt nach etwa 25 Sekunden keine Verbindung zustande, sagt das Spiel Bescheid. Dann bitte eine Notiz („Blocker: Online-Verbindung“) und lokal oder allein weiterspielen.
 - **Host im Vordergrund lassen:** Wechselt der Host den Tab oder das Fenster, bleibt beim Gast das Bild stehen.
 - **Fliegt der Gast raus** (WLAN-Wackler), verbindet das Spiel bis zu einer Minute lang von selbst neu. Wer den Raum ganz verlassen hat, kommt mit demselben Code ohne neue Frage zurück, solange der Host den Raum offen hat.
 - **Notizen und Paket** gehen nur beim Host. Der Gast sagt seine Funde dem Host oder schreibt sie in den Fragebogen (dort „Zu zweit online“ wählen).

@@ -61,13 +61,14 @@ Was sich seit dem Paket vom 16.12. für Tester sichtbar geändert hat. Wer schon
 - [ ] Mindestens **zwei Tester bitten, bis zum EA-Ende** zu spielen (am besten jemand, der K1–K3 ohnehin durchspielen will). Sonst sieht das Ende nach K3 niemand Fremdes.
 - [ ] Englischsprachigen Testern die [englische Anleitung](anleitung-tester-en.md) und den Fragebogen mit `?lang=en` geben.
 - [x] Supabase-Tabelle für Notizen samt Grenze 500 je Konto ist angelegt (geprüft 01.12.: Tabelle, 3 Regeln, Grenz-Trigger; Probe-Eintrag als angemeldeter Nutzer klappt).
-- [ ] Wer online zu zweit testen soll: beide im Heimnetz (WLAN oder Kabel), bis die Umleitung eingerichtet ist (nächster Abschnitt). Dem Host sagen, dass er den Beitritt unter Esc → Online zu zweit annehmen muss.
+- [ ] Wer online zu zweit testen soll: beide mit normalem Internet zu Hause (WLAN oder Kabel, verschiedene Haushalte gehen meist), nicht über Handydaten oder Firmennetz, bis die Umleitung eingerichtet ist (nächster Abschnitt). Dem Host sagen, dass er den Beitritt unter Esc → Online zu zweit annehmen muss.
 
 ### Online-Koop: Umleitung einrichten
 
-Seit 22.12. (PR #495) holt das Spiel die Zugänge für die Umleitung (TURN) über die eigene Edge Function `nebelakten-turn`, nicht mehr mit einem Schlüssel im Spielcode. Bis die zwei Dashboard-Schritte erledigt sind, klappt Online-Koop **nur bei direkter Verbindung** (die meisten Heimnetze). Hinter Mobilfunk, Hotspot, Firmen- oder Schulnetz kommt nach etwa 25 s der Hinweis, dass keine Verbindung zustande kommt.
+Seit 22.12. (PR #495) holt das Spiel die Zugänge für die Umleitung (TURN) über die eigene Edge Function `nebelakten-turn`, nicht mehr mit einem Schlüssel im Spielcode. Die Funktion ist angelegt. Bis die Schritte unten erledigt sind, klappt Online-Koop **nur bei direkter Verbindung**: meist auch zwischen zwei Haushalten mit normalem Internet. Hinter Mobilfunk, Hotspot, Firmen- oder Schulnetz kommt eher nach etwa 25 s der Hinweis, dass keine Verbindung zustande kommt.
 
-- [ ] Supabase → Edge Functions → neue Funktion `nebelakten-turn` mit dem Code aus `supabase/functions/nebelakten-turn/index.ts`, **Verify JWT aus**.
+- [x] Supabase → Edge Functions → Funktion `nebelakten-turn` angelegt (22.12.).
+- [ ] SQL `docs/supabase/nebelakten_haertung2.sql` im SQL-Editor einspielen (am Ende steht „ok“).
 - [ ] Supabase → Edge Functions → Secrets: `METERED_SECRET_KEY` = Secret Key aus dem Metered-Dashboard (Developers).
 
 Einzelheiten: [docs/online-koop.md](../online-koop.md#umleitung-turn-einrichten).
@@ -77,7 +78,7 @@ Einzelheiten: [docs/online-koop.md](../online-koop.md#umleitung-turn-einrichten)
 - [ ] Prüfen, dass GitHub Pages den neuesten Stand ausliefert (Actions grün, Spiel unter https://wuerfelduell.github.io/Nebelakten/ lädt).
 - [ ] Beide Links selbst einmal in einem **eigenen Browserprofil** öffnen: A startet bei Marlowe ohne Kampf, B mit Holts „Übung 1/6“. Der Hinweis „Playtest-Modus an“ erscheint, oben rechts steht **N Notiz**.
 - [ ] Probedurchlauf: eine Notiz schreiben, Esc → Hilfe → **Playtest-Paket exportieren**, Datei öffnen, unter `zusammenfassung.einstieg` steht die Variante.
-- [ ] Online zu zweit mit zwei Geräten im Heimnetz: Raum öffnen, Gast tritt bei, beim Host kommt der Hinweis, Esc → Online zu zweit → **Beitritt annehmen**. Beim Gast steht unten rechts „direkt“.
+- [ ] Online zu zweit mit zwei Geräten: Raum öffnen, Gast tritt bei, beim Host kommt der Hinweis, Esc → Online zu zweit → **Beitritt annehmen**. Beim Gast steht unten rechts „direkt“.
 - [ ] Am Handy (quer): Stift oben rechts öffnet die Notiz, Zahnrad → Hilfe → Playtest-Paket exportieren lädt die Datei.
 - [ ] Mit Konto (Hauptmenü → Extras → Konto & Cloud): Notiz „Speichern und hochladen“, danach im Supabase-SQL-Editor nachsehen (Abfrage unten), ob sie ankommt.
 - [ ] Danach auf dem eigenen Gerät Notizen und Kampfprotokoll leeren (N → Alle Notizen → Alle löschen; Esc → Fortschritt → Statistik → Leeren) oder mit `?playtest=0` ausschalten, damit Testdaten nicht mit deinen eigenen gemischt werden. Achtung: Der Link merkt sich die Variante pro Browser. Für deinen eigenen Spielstand danach `?einstieg=fall` öffnen.
