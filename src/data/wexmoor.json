@@ -1058,7 +1058,20 @@
             "id": "zunder"
           }
         }
-      ]
+      ],
+      "abschluss_ohne_abgabe": {
+        "wenn": {
+          "requires_flags": [
+            "k2_fenn_found",
+            "k2_end_lichtmeister"
+          ],
+          "hide_if_flags": [
+            "k2_s_fenn_done"
+          ]
+        },
+        "title": "Gefunden, nicht erzählt",
+        "text": "Du hast Maren Fenns Namen an der Wand gefunden. Zunder erfährt es nicht von dir. Sie kommt nicht mehr zum Kahn, und an die Tür des neuen Lichtmeisters klopft sie nicht.\n\nIn deinem Notizbuch steht die Zeile jetzt zweimal: „Maren Fenn, Hutmacherin, aus Kettlegate.“ Einmal von der Wand abgeschrieben, einmal für Zunder. Die zweite wird niemand lesen."
+      }
     },
     "k2_s_druce": {
       "title": "Das siebte Tor",
@@ -9035,6 +9048,14 @@
             ]
           },
           "done_flag": "k2_fenn_found",
+          "texte": [
+            {
+              "requires_flags": [
+                "k2_end_lichtmeister"
+              ],
+              "text": "Zwischen Tausenden Namen, im Licht der Geistsicht: „Maren Fenn, Hutmacherin, aus Kettlegate.“\n\nDaneben brennt ein winziges Licht in einer Nische. Als du den Namen laut liest, flackert es, wird warm und fliegt die Treppe hinunter, hinaus, über das Moor.\n\nDu würdest es Zunder gern erzählen. Aber sie kommt nicht mehr zum Kahn, und zum Lichtmeister kommt sie erst recht nicht."
+            }
+          ],
           "title": "Maren Fenn, Hutmacherin",
           "text": "Zwischen Tausenden Namen, im Licht der Geistsicht: „Maren Fenn, Hutmacherin, aus Kettlegate.“\n\nDaneben brennt ein winziges Licht in einer Nische. Als du den Namen laut liest, flackert es, wird warm und fliegt die Treppe hinunter, hinaus, über das Moor."
         },

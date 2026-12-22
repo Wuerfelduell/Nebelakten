@@ -232,5 +232,7 @@ export function questZusammenfassung(state, id, { max = 5 } = {}) {
   const endId = q ? state.endings?.[q.case] : null;
   const end = endId ? state.content.endings?.[endId] : null;
   if (end && ((end.complete_quests ?? []).includes(id) || (!(end.complete_quests ?? []).length && q.kind === 'main'))) ende = { title: end.title, text: ersterAbsatz(end.text) };
+  const ohne = q?.abschluss_ohne_abgabe;
+  if (!ende && ohne && state.quests?.[id] === 'done' && state.meets(ohne.wenn)) ende = { title: ohne.title, text: ohne.text }; // Abschluss ohne Abgabe (Seb 22.12.)
   return { entscheidungen: entscheidungen.slice(0, max), mehr: Math.max(0, entscheidungen.length - max), ende };
 }
