@@ -314,7 +314,7 @@ export class MusicSynth {
     const pauseMs = Math.max(0, (entry.pause ?? 2) * 1000);
     const layer = { data, gain, input: gain, nodes: [gain], voices: [], retired: false, killAt: Infinity, origin: now, scheduledUntil: Infinity, el, timer: null };
     const onEnded = () => { if (layer.retired || this.current !== layer) return; layer.timer = setTimeout(() => { if (!layer.retired && this.current === layer) { el.currentTime = 0; el.play().catch(() => {}); } }, pauseMs); };
-    layer.ab = () => el.removeEventListener('ended', onEnded); el.addEventListener('ended', onEnded);
+    el.addEventListener('ended', onEnded);
     const amount = entry.volume ?? .7;
     gain.gain.setValueAtTime(fade ? 0 : amount, now);
     if (fade) gain.gain.linearRampToValueAtTime(amount, now + fade);
@@ -324,7 +324,15 @@ export class MusicSynth {
       if (Math.abs((el.currentTime || 0) - ziel) > .05) el.currentTime = ziel;
     };
     if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
-    el.play().catch((e) => console.warn('Musikdatei', id, e?.message ?? e));
+    layer.ab = () => {
+      el.removeEventListener('ended', onEnded);
+      el.removeEventListener('loadedmetadata', seek);
+    };
+    el.play().catch((e) => {
+      // _dispose pausiert das Element beim Ortswechsel auch während play() noch lädt.
+      if (e?.name === 'AbortError' && !this.layers.has(layer)) return;
+      console.warn('Musikdatei', id, e?.message ?? e);
+    });
     this.current = layer; this.layers.add(layer);
     this._tick(); if (!this.timer) this.timer = setInterval(() => this._tick(), 25);
   }
