@@ -108,7 +108,7 @@ body { display: grid; place-items: center; }
 .speichermarke.an:not(.fail) .sm-icon { animation: sm-schreiben 0.6s steps(3) 2; }
 .speichermarke.fail { color: #f0b0a0; border-color: #b85a4a; }
 @keyframes sm-schreiben { 50% { transform: translateY(-0.12em) rotate(-6deg); } }
-html.touch .speichermarke { right: auto; bottom: auto; left: 50%; top: 2.6em; transform: translateX(-50%); } /* unten rechts liegen am Handy die Knöpfe */
+html.touch .speichermarke { right: auto; bottom: auto; left: 50%; top: 4.2em; transform: translateX(-50%); } /* unten rechts liegen am Handy die Knöpfe */
 html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 
 /* Panels */
@@ -177,6 +177,8 @@ html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 .uhr .muede-3, .uhr .muede-4 { color: #e08a5a; }
 .uhr .muede-5 { color: #ff5a5a; }
 .uhr.nebelnacht .zeit { color: #9fd0b0; }
+html.touch .uhr { font-size: 0.95em; } /* Handy: Jahreszeit und Tag waren nur ~6 px hoch (PR-507-Prüfung 22.12.) */
+html.touch .uhr .sub, html.touch .uhr .muede { font-size: 0.9em; }
 .toast.honor { border-color: var(--gold); }
 .toast.quest { border-color: #8aa6b8; }
 .muted { color: var(--muted); font-size: 0.85em; }
