@@ -48,7 +48,7 @@ test('Frage läuft ab: Anfrage verfällt, Code bleibt', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { h, starts } = host();
   await h.onSignal({ type: 'join', to: 'host', from: 'g1', request: 'r1' });
-  t.mock.timers.tick(90000);
+  for (let i = 0; i < 90; i++) t.mock.timers.tick(1000);
   assert.equal(h.status, 'open');
   assert.equal(h.code, 'ABCDE');
   assert.equal(h.asking, null);
@@ -79,8 +79,40 @@ test('Gast: „warten“ und Ablehnung', async (t) => {
   g.leave = () => {};
   await g.onSignal({ type: 'wait', to: 'g', request: 'r' });
   assert.equal(g.status, 'waiting');
-  t.mock.timers.tick(20000); // die normale 15-s-Frist greift nicht mehr
+  t.mock.timers.tick(15000); // die normale 15-s-Frist greift nicht mehr
+  await g.onSignal({ type: 'wait', to: 'g', request: 'r' }); // Host wiederholt „warte“ bei jedem Anklopfen
+  t.mock.timers.tick(15000);
   assert.equal(g.status, 'waiting');
+  assert.equal(status.filter((s) => s === 'waiting').length, 1);
   await g.onSignal({ type: 'full', to: 'g', request: 'r' });
   assert.equal(status.at(-1), 'full:denied');
+  // Bleibt das „warte“ aus (Host weg), gibt der Gast nach 20 s auf
+  const g2 = new OnlineGuest({ ui: {} }, (s, i) => status.push(i ? `2${s}:${i}` : `2${s}`));
+  Object.assign(g2, { id: 'g', request: 'r', status: 'joining' });
+  g2.leave = () => {};
+  await g2.onSignal({ type: 'wait', to: 'g', request: 'r' });
+  t.mock.timers.tick(20000);
+  assert.equal(status.at(-1), '2full:denied');
+});
+
+test('Host im Kampf/Gespräch: Frist steht still, danach neuer Hinweis', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { h, starts, status } = host();
+  const ui = { combatScene: {} };
+  h.ctx.ui = ui;
+  await h.onSignal({ type: 'join', to: 'host', from: 'g1', request: 'r1' });
+  for (let i = 0; i < 300; i++) t.mock.timers.tick(1000); // fünf Minuten Kampf
+  assert.equal(h.status, 'ask');
+  assert.ok(h.hostBusy());
+  ui.combatScene = null; ui.modal = 'dialogue'; // gleich danach ein Gespräch: weiter beschäftigt
+  t.mock.timers.tick(1000);
+  assert.equal(status.filter((s) => s === 'ask').length, 1);
+  ui.modal = null;
+  t.mock.timers.tick(1000);
+  assert.equal(status.filter((s) => s === 'ask').length, 2); // Erinnerung, sobald Esc wieder geht
+  ui.modal = 'pause'; // im Pausemenü läuft die Frist
+  for (let i = 0; i < 89; i++) t.mock.timers.tick(1000);
+  assert.equal(h.status, 'open');
+  assert.deepEqual(starts, []);
+  h.close();
 });

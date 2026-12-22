@@ -56,6 +56,11 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
   beim Überfahren mit der Maus zeigt nur der Host.
 - **Splitscreen-Fenster:** Im geteilten Bild gehen beim Gast Zahlen, Enter und Esc an seine Hälfte; andere Buchstaben in Fenstern
   (z. B. `G`) landen in der Hälfte von Spieler 1.
+- **Beitritt bestätigen.** Ein neuer Gast wartet, bis der Host im Pausemenü (Esc → Online zu zweit) annimmt oder ablehnt; nach
+  einem Nein gilt ein neuer Code. Die Frage verfällt nach 90 s, die Frist läuft aber nur, solange der Host das Pausemenü öffnen
+  kann: Im Kampf, in Gesprächen und Szenen wartet sie, danach kommt ein Erinnerungshinweis. Der Gast wartet so lange mit.
+- **Klicks des Gastes** auf Knöpfe, die beim Host gerade außerhalb des sichtbaren Bereichs liegen (der Gast scrollt seine Kopie
+  selbst), scrollen beim Host erst dorthin. Verdeckte Knöpfe nimmt der Host weiterhin nicht an.
 - Ein Raum nimmt genau einen Gast. Trennt sich der Gast, bleibt Spieler 2 im Spiel und der Raum offen.
 - Supabase Free: Realtime-Kontingent wird nur beim Verbindungsaufbau genutzt (ein paar Dutzend Nachrichten je Sitzung).
 
