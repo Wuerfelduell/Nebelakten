@@ -636,6 +636,9 @@ export class GameState {
       for (const [id, st] of Object.entries(this.quests)) {
         const q = st === 'active' ? this.quest(id) : null;
         if (q?.ende_bei_schritten && q.steps?.length && q.steps.every((x) => this.meets(x.done))) this.finishQuest(id, 'done');
+        // Seb 22.12. (Zunders Mutter): `abschluss_ohne_abgabe` { wenn, title, text } schließt einen Auftrag ehrlich ab, wenn die Abgabe
+        // nicht mehr möglich ist, die Sache aber gefunden wurde. Der Text steht danach im Notizbuch unter „Ausgang“ (questZusammenfassung).
+        else if (q?.abschluss_ohne_abgabe && this.meets(q.abschluss_ohne_abgabe.wenn)) this.finishQuest(id, 'done');
         // Prüfung NY (15.12.): Nebenaufträge, deren Abgabestelle mit dem Kapitelende verschwindet, verfallen statt ewig offen zu bleiben
         else if (q?.verfaellt_mit && this.flags.has(q.verfaellt_mit)) this.finishQuest(id, 'failed');
       }

@@ -130,3 +130,27 @@ test('Bestes K1-Ende: Marlowe gibt die Abschriften nur einmal (an der Kuppel), a
   assert.doesNotMatch(bahnsteig, /Umschlag: Abschriften/);
   assert.match(bahnsteig, /den Umschlag, den sie dir an der Kuppel gegeben hat/);
 });
+
+test('Zunders Mutter: im Lichtmeister-Ende ehrlich abgeschlossen, egal in welcher Reihenfolge (Seb 22.12.)', async () => {
+  const { questZusammenfassung } = await import('../src/core/QuestBuch.js');
+  // Name gefunden, dann Lichtmeister
+  const a = new GameState(content);
+  a.applyEffects({ start_quests: ['k2_s_fenn'], sets_flags: ['k2_met_zunder', 'k2_fenn_found'] });
+  assert.equal(a.quests.k2_s_fenn, 'active', 'ohne Ende bleibt die Abgabe bei Zunder offen');
+  a.applyEffects({ sets_flags: ['kapitel2_done', 'k2_end_lichtmeister'] });
+  assert.equal(a.quests.k2_s_fenn, 'done');
+  assert.equal(a.flags.has('k2_s_fenn_done'), false, 'Zunder hat es nicht erfahren');
+  assert.match(questZusammenfassung(a, 'k2_s_fenn').ende?.text ?? '', /Zunder erfährt es nicht von dir/);
+  // Erst Lichtmeister, dann Name an der Wand
+  const b = new GameState(content);
+  b.applyEffects({ start_quests: ['k2_s_fenn'], sets_flags: ['k2_met_zunder', 'kapitel2_done', 'k2_end_lichtmeister'] });
+  assert.equal(b.quests.k2_s_fenn, 'active', 'vor dem Fund bleibt die Suche offen');
+  b.applyEffects({ sets_flags: ['k2_fenn_found'] });
+  assert.equal(b.quests.k2_s_fenn, 'done');
+  // Anderes Ende: weiter zu Zunder, normaler Abschluss ohne die Notiz
+  const c = new GameState(content);
+  c.applyEffects({ start_quests: ['k2_s_fenn'], sets_flags: ['k2_met_zunder', 'k2_fenn_found', 'kapitel2_done', 'k2_end_moor'] });
+  assert.equal(c.quests.k2_s_fenn, 'active');
+  c.applyEffects({ sets_flags: ['k2_s_fenn_done'], complete_quests: ['k2_s_fenn'] });
+  assert.equal(questZusammenfassung(c, 'k2_s_fenn').ende, null);
+});
