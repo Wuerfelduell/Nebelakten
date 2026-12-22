@@ -98,6 +98,12 @@ async function besuch(page, pr, { modus, offline = false, sw = true }) {
     netzMB: +(atMenu.bytes / 1e6).toFixed(1), anfragen: atMenu.files, fehler: errs.length ? errs : undefined };
 }
 
+// Gleiche Bedingung wie beim Titelmenü, auch wenn bereits andere Plätze belegt sind.
+function fortsetzenBereit() {
+  const ui = window.__nebel.ui;
+  return ui.slots().some(s => s.n === ui.activeSlot() && s.save);
+}
+
 // Spielstand für „Fortsetzen“: einmal neues Spiel starten, speichern, localStorage mitnehmen
 async function standHolen() {
   const ctx = await browser.newContext(PROFILE.desktop.ctx);
@@ -107,7 +113,7 @@ async function standHolen() {
   await page.click('#ui button[data-act="new"]');
   await page.click('#ui button[data-act="grad_normal"]');
   await page.waitForFunction(weltBereit, null, { timeout: 120000 });
-  await page.waitForTimeout(3000);
+  await page.waitForFunction(fortsetzenBereit, null, { polling: 500, timeout: 120000 });
   const ls = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
   await ctx.close();
   return ls;
