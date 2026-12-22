@@ -65,7 +65,7 @@ export class UiReise {
       </div>
       <div class="modes hidden"></div>
       <div class="mapbar">
-        <div class="info"><h3>${esc(rules.title ?? 'Stadtkarte von Kettlegate')}</h3><span class="muted">${goal?.map ? `Ziel: ${esc(this.goalText(goal))} · Zahl oder Klick: reisen` : 'Wähle ein Ziel mit Zahl oder Klick.'}</span></div>
+        <div class="info"><h3>${esc(rules.title ?? 'Stadtkarte von Kettlegate')}</h3><span class="muted no-touch">${goal?.map ? `Ziel: ${esc(this.goalText(goal))} · Zahl oder Klick: reisen` : 'Wähle ein Ziel mit Zahl oder Klick.'}</span><span class="muted touch-only-inline">${goal?.map ? `Ziel: ${esc(this.goalText(goal))} · Tippen: reisen` : 'Tippe auf ein Ziel.'}</span></div>
         <button data-act="mark"><span class="key">M</span> Markierung setzen</button>
         <button data-act="stay"><span class="key">Esc</span> Hierbleiben</button>
       </div>`, 'citymap');
