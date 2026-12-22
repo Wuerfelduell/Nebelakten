@@ -512,7 +512,11 @@ export function questTarget(state, questId) {
   const visible = (s) => state.meets(s.def.visible_if);
   // Ein Ende mit schlechtem Ausgang (negatives Ansehen) ist kein Ziel; das beste Ende steht vorn
   const honorOf = (s) => (s.node ? c.endings?.[c.dialogues[s.dialogue]?.nodes?.[s.node]?.ending]?.honor : undefined);
-  const rank = (s) => (visible(s) ? 0 : 2) + (s.map === state.map ? 0 : 1) + ((honorOf(s) ?? 0) < 0 ? 10 : 0) - Math.min(9, Math.max(0, honorOf(s) ?? 0)) / 10;
+  // Neulings-Durchlauf Enden 22.12. (Fall 9): Der Zellengang gibt die „Ernte“ nur her, wenn Felix, Mews, Wren oder Vey sitzen.
+  // Wer sie nicht verhaftet hat, stand vor einem Gang ohne Fragen, während die Briefentwürfe in der Sternwarte offen lagen.
+  // Hängt eine Gesprächsstelle an einem Merker, der fehlt, kommen offene Quellen zuerst.
+  const flagLocked = (s) => !!(s.dialogue && s.node && dialogueGate(state, s.dialogue, s.node).some((cond) => (cond.requires_flags ?? []).some((f) => !state.flags.has(f))));
+  const rank = (s) => (visible(s) ? 0 : 2) + (s.map === state.map ? 0 : 1) + (flagLocked(s) ? 3 : 0) + ((honorOf(s) ?? 0) < 0 ? 10 : 0) - Math.min(9, Math.max(0, honorOf(s) ?? 0)) / 10;
   const sorted = [...srcs].sort((a, b) => rank(a) - rank(b));
   const best = sorted[0];
   // Erscheint die beste Quelle erst nach etwas anderem (Phiolen im Uhrturm erst nach dem Kampf gegen Felix), zeigt der
