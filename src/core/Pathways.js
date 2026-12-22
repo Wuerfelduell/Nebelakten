@@ -785,6 +785,8 @@ export const pathwayMethods = {
   reinigenHinweis() {
     const f = this.flags;
     if (f?.has('k4_arrived') && !this.heimkehr?.()) return 'Reinigen kann Hanne Saum, die Flickerin bei den Treffen in Dunscar. Der Pendelzug aus Calderwick fährt dorthin. Oder Läutersalz, falls du noch welches hast.';
+    // Neulings-Durchlauf Enden 22.12.: In Wexmoor nannte der Hinweis Varga im Revier, und nach Kettlegate geht kein Zug zurück
+    if (f?.has('k2_arrived') && !f?.has('k3_arrived') && !this.heimkehr?.()) return 'Reinigen kann Maud Keel, die Pfandleiherin am Salzmarkt. Oder Läutersalz, falls du noch welches hast.';
     if (f?.has('k3_arrived') && !f?.has('k4_arrived')) return 'Reinigen kann Hanne Saum, die Flickerin bei den Treffen in Dunscar. Oder Läutersalz, falls du noch welches hast.';
     return 'Reinigen kann Dr. Varga im Revier, oder Läutersalz von Nell Rauhfuß.';
   },

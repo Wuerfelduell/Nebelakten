@@ -948,7 +948,7 @@ export class Ui {
       : '';
     const r = s.corruptionRules();
     const footer = hit.length
-      ? `Jedes korrumpierte Stück in Gebrauch kostet ${fmtRate(r.hp_per_sec)} Leben und ${fmtRate(r.nerves_per_sec)} Nerven pro Sekunde. Ablegen im Inventar (I), reinigen bei Dr. Varga oder mit Läutersalz.`
+      ? `Jedes korrumpierte Stück in Gebrauch kostet ${fmtRate(r.hp_per_sec)} Leben und ${fmtRate(r.nerves_per_sec)} Nerven pro Sekunde. Ablegen im Inventar (I). Wer hier reinigen kann, steht oben.`
       : '';
     this.showMessage(title, text, { scene: 'kontrollverlust', extra, footer });
     this.layer.querySelector('.panel.message')?.classList.add('corruption');

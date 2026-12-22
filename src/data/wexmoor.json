@@ -13441,6 +13441,12 @@
                 "kit_arrested"
               ],
               "text": "Auf einem Kohlekahn am Kai sitzt ein Junge mit zu großer Mütze und isst einen Hering wie einen Apfel. Kit. Aus Kettlegate.\n\n„Na, Berühmtheit? Price hat mich damals deinetwegen am Kragen gehabt. Zwei Wochen Zelle, dann war mir Kettlegate zu eng. Kein Groll. Fast keiner.“"
+            },
+            {
+              "requires_flags": [
+                "star_shattered"
+              ],
+              "text": "Auf einem Kohlekahn am Kai sitzt ein Junge mit zu großer Mütze und isst einen Hering wie einen Apfel. Kit. Aus Kettlegate.\n\n„Na, Berühmtheit? Die Fahrkarte hat also gehalten. Dachte mir, ich guck mal, wo du damit gelandet bist.“"
             }
           ],
           "choices": [
@@ -13684,6 +13690,12 @@
                 ]
               },
               "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Festnehmen muss ich dich nicht mehr.“ Pause. „Aber reden will ich trotzdem mit dir.“"
+            },
+            {
+              "requires_flags": [
+                "k2_end_lichtmeister"
+              ],
+              "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass. Als sie dich sieht, nimmt sie Haltung an, und man sieht ihr an, dass sie es nicht gern tut. „Lichtmeister.“ Sie sagt es wie eine Rechnung, die sie nicht bezahlen will. „Festnehmen darf ich dich jetzt nicht mehr.“ Pause. „Reden will ich trotzdem mit dir.“"
             }
           ],
           "choices": [
