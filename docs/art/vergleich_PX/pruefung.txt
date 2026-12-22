@@ -1,0 +1,7 @@
+Prüfung PX gegen origin/main
+
+public/sprites/props/ds_kalkmarkt.png  [überschrieben]  256x128, 25 Farben; 52 % Pixel geändert
+public/sprites/props/kgm_zeitungsstaender.png  [überschrieben]  16x32, 14 Farben; 88 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

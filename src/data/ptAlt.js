@@ -1,5 +1,6 @@
 // Paket PT: Lage der alten Requisiten im Sammelblatt public/sprites/props/pt_alt.png (aus dem Spiel vor PT ausgeschnitten, 21.12.).
 // Textur-Schlüssel → [x, y, Breite, Höhe]
+// Seb 22.12.: die alten Kalkmarkt-Grabsteine passten nicht zum Stil; seit PX gibt es nur noch die neue Fassung (Atlasfläche bleibt ungenutzt).
 export const PT_ALT = {
   dsp_arbeiterbogen_limestone_doorway: [0, 0, 64, 64],
   dsp_arbeiterbogen_windblown_picnic_table: [64, 0, 64, 64],
@@ -9,9 +10,6 @@ export const PT_ALT = {
   dsp_endbahnhof_station_clock_without_numerals: [320, 0, 64, 64],
   dsp_endbahnhof_telegraph_desk: [384, 0, 64, 64],
   dsp_endbahnhof_waiting_bench: [448, 0, 64, 64],
-  dsp_kalkmarkt_blank_gravestone_cross: [0, 64, 64, 64],
-  dsp_kalkmarkt_blank_gravestone_round: [64, 64, 64, 64],
-  dsp_kalkmarkt_blank_gravestone_square: [128, 64, 64, 64],
   dsp_schwellenring_coal_heap: [192, 64, 64, 64],
   dsp_schwellenring_locomotive_wheel: [256, 64, 64, 64],
   dsp_schwellenring_mechanic_workbench: [320, 64, 64, 64],
