@@ -51,7 +51,8 @@ function cBahnhof(theme, ch, at, v, x, y) {
   if (ch === 'P' && !water(at(0, 1)) && !water(at(0, -1))) return k('rails', 7);
   if (ch === '.' && at(0, 1) === 'P') return k('edge', 8);
   // Seb 2026-11-27: Wexmoor-Güterbahnhof ruhiger – die Bodenkacheln des Blatts zeigen Bänke, Kisten und Fassadenreste und wirkten wie Müll; ruhiges Pflaster statt dessen
-  if ((ch === '.' || ch === ',') && theme === 'c_bahnhof_wx') return pickKey(themeKeys('r_wexmoor', 'path'), x, y, 9);
+  // Seb 22.12.: Laternen stehen auf demselben Pflaster wie ihre Umgebung (vorher ein Plankenfeld unter jeder Laterne).
+  if ((ch === '.' || ch === ',' || ch === 'L') && theme === 'c_bahnhof_wx') return pickKey(themeKeys('r_wexmoor', 'path'), x, y, 9);
   if (ch === '.' || ch === ',') return k('floor', 9);
   return THEMES.r_wexmoor(ch, at, v, x, y);
 }
@@ -61,7 +62,9 @@ function rWexmoor(ground) {
   return (ch, at, v, x, y) => {
     const k = (g, seed = 0, theme = 'r_wexmoor') => pickKey(themeKeys(theme, g), x, y, seed);
     switch (ch) {
-      case '.': case ',': case 'L': return ground(ch, k, x, y);
+      // Laternen übernehmen den Boden der Nachbarn (Straße statt Planken, wenn sie auf der Straße stehen).
+      case 'L': return ground(at(-1, 0) === '.' || at(1, 0) === '.' ? '.' : ch, k, x, y);
+      case '.': case ',': return ground(ch, k, x, y);
       case 'P': {
         const run = at(-1, 0) === 'P' || at(1, 0) === 'P';
         return run ? k('floor', 1) : k('wood', 1);
@@ -169,6 +172,8 @@ const THEMES = {
   ds_innen: dsTheme('ds_innen'), // ohne helle Flecken (Seb 16.12.: wirkten wie aufgeklebte Quadrate)
   ds_teesaal: dsTheme('ds_teesaal', { mix: [['carpet', 0.3]] }),
   ds_zug: dsTheme('ds_zug', { accent: 'window' }),
+  // Seb 22.12.: im Speisewagen sind die Fenster Requisiten (Vorhänge); die zufälligen kleinen Fensterkacheln daneben wirkten wie alte Reste.
+  ds_zug_speisewagen: dsTheme('ds_zug'),
   // Paket CI (Briarholt): wie Dunscar, je kalt und warm dasselbe Zellenraster; seltene Bodenvarianten je Thema
   ...Object.fromEntries(BH_THEME_KEYS.map((t) => [t, dsTheme(t, {
     mix: { bh_promenade: [['stain', 0.04], ['wet', 0.05]], bh_kessel: [['wet', 0.06]], bh_glas: [['debris', 0.06]], bh_stille: [['wear', 0.05]], bh_klinik: [['wear', 0.06]],
