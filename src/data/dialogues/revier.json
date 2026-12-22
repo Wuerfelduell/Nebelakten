@@ -1343,6 +1343,9 @@
       },
       "wren7": {
         "text": "Marlowe sieht dich lange an. „Wenn das stimmt, ist das nicht nur Thornes Fall. Dann gehört Nans Fall dazu.“",
+        "sets_flags": [
+          "c7_zusammen"
+        ],
         "choices": [
           {
             "text": "Ja. Lösen wir beide zusammen.",

@@ -56,6 +56,8 @@ test('Fall 5: Verlangt Brannocks Frage das Auftragsbuch, zeigt der Wegweiser dor
 
 test('Fall 7 folgt Fall 8: Notizbuch-Ziel nennt Fall 8 und öffnet dessen Reiter; „Lösen wir beide zusammen“ führt zur Erklärung', () => {
   assert.deepEqual(content.quests.case_07.steps.at(-1).ziel_aus_quests, ['case_08']);
+  assert.deepEqual(content.quests.case_07.steps.at(-1).ziel_aus_quests_ab, { requires_flags: ['c7_zusammen'] });
+  assert.deepEqual(content.dialogues.marlowe.nodes.wren7.sets_flags, ['c7_zusammen']);
   const wren7 = content.dialogues.marlowe.nodes.wren7.choices.find((c) => /beide zusammen/.test(c.text));
   assert.equal(wren7.next, 'accuse78');
   // Notizbuch-Ziel aus einem anderen Fall: der Wegweiser nennt den Fall und J öffnet dessen Reiter (UiHud.zielReiter)

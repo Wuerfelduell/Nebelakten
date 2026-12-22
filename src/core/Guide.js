@@ -470,7 +470,8 @@ export function questTarget(state, questId) {
   const finish = (src) => finishTarget(state, base, src);
   // Codex OA S2: Ein Kapitelschritt, der über Einzelaufträge läuft (Briarholt: „Geh mit Frost den Akten nach“), zeigt auf
   // das Ziel des ersten laufenden Einzelauftrags. Vorher blieb Frost markiert, obwohl er erst nach vier Fährten etwas sagt.
-  for (const sub of step.ziel_aus_quests ?? []) {
+  // `ziel_aus_quests_ab`: erst ab dieser Bedingung (Fall 7 folgt Fall 8 erst, nachdem Marlowe beide Fälle zusammengelegt hat)
+  for (const sub of step.ziel_aus_quests_ab && !state.meets(step.ziel_aus_quests_ab) ? [] : step.ziel_aus_quests ?? []) {
     if (sub === questId || state.quests[sub] !== 'active') continue;
     const t = questTarget(state, sub);
     // Neulings-Durchlauf 22.12. (Fall 7 folgt Fall 8): Ist das Ziel des Einzelauftrags das Notizbuch, öffnet J dessen Fall

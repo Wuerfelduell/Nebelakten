@@ -1238,7 +1238,12 @@
         },
         "ziel_aus_quests": [
           "case_08"
-        ]
+        ],
+        "ziel_aus_quests_ab": {
+          "requires_flags": [
+            "c7_zusammen"
+          ]
+        }
       }
     ],
     "lead": {
