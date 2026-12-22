@@ -1,0 +1,1762 @@
+{
+  "sprache": "de",
+  "pc": "1280×720",
+  "faelle": [
+    {
+      "id": "dreizehnter_gast",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2957
+    },
+    {
+      "id": "miss_wren",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 4120
+    },
+    {
+      "id": "starling_stern",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1501
+    },
+    {
+      "id": "kerzenfresser_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1457
+    },
+    {
+      "id": "rattenkoenig",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1566
+    },
+    {
+      "id": "glaskraehe_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1224
+    },
+    {
+      "id": "torfgaenger",
+      "runden": 2,
+      "zuege": 1,
+      "ende": "abbruch",
+      "ms": 1182
+    },
+    {
+      "id": "torfgaenger_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1348
+    },
+    {
+      "id": "weisslicht",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2014
+    },
+    {
+      "id": "weisslicht_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1683
+    },
+    {
+      "id": "leuchtfeuer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1782
+    },
+    {
+      "id": "lichtbrut_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1147
+    },
+    {
+      "id": "linsensplitter_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1532
+    },
+    {
+      "id": "salzgeist_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1411
+    },
+    {
+      "id": "bojenglocke_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1995
+    },
+    {
+      "id": "schlickaal",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1310
+    },
+    {
+      "id": "glockenmutter",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1398
+    },
+    {
+      "id": "kellerkrebs",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1109
+    },
+    {
+      "id": "namensmade_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1282
+    },
+    {
+      "id": "torfleiche_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1298
+    },
+    {
+      "id": "grubenlicht",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1271
+    },
+    {
+      "id": "torfwurm",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1249
+    },
+    {
+      "id": "schlickhund",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1286
+    },
+    {
+      "id": "schichtgaenger_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1941
+    },
+    {
+      "id": "signalkraehe",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1532
+    },
+    {
+      "id": "signalkraehe_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1317
+    },
+    {
+      "id": "lohnlistenmotte",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1275
+    },
+    {
+      "id": "lohnlistenmotte_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2002
+    },
+    {
+      "id": "schwellenhund",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2813
+    },
+    {
+      "id": "kalkstaubgeist",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2219
+    },
+    {
+      "id": "kalkstaubgeist_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2784
+    },
+    {
+      "id": "geruestklang",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2480
+    },
+    {
+      "id": "geruestklang_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1755
+    },
+    {
+      "id": "vorhauer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 3618
+    },
+    {
+      "id": "nachhall",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1668
+    },
+    {
+      "id": "nachhall_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2077
+    },
+    {
+      "id": "vielrufer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2342
+    },
+    {
+      "id": "unterschicht",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2940
+    },
+    {
+      "id": "k3k_kupferdieb",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2242
+    },
+    {
+      "id": "k3k_lohnfaelscher",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1865
+    },
+    {
+      "id": "k3k_staubschmuggler",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1316
+    },
+    {
+      "id": "k3k_staubschmuggler_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1455
+    },
+    {
+      "id": "k3k_walzenhehler",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1375
+    },
+    {
+      "id": "k3k_signalbrecher",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2719
+    },
+    {
+      "id": "rost_vater",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1662
+    },
+    {
+      "id": "ez_brennerin",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1289
+    },
+    {
+      "id": "ez_spinnerin",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1528
+    },
+    {
+      "id": "ez_maskenwirt",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1442
+    },
+    {
+      "id": "ez_glockenfischer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1682
+    },
+    {
+      "id": "ez_schleusendieb",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1986
+    },
+    {
+      "id": "wx_grauspaeher_fight",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1921
+    },
+    {
+      "id": "k2a_letztes_bild_kampf",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2656
+    },
+    {
+      "id": "k3p_lampengutachter",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2372
+    },
+    {
+      "id": "k3p_gegenzeugenknuepfer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1425
+    },
+    {
+      "id": "k3p_brueckenpresser",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 3941
+    },
+    {
+      "id": "k3p_zollriegel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1418
+    },
+    {
+      "id": "ez_ds_rangierer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1873
+    },
+    {
+      "id": "ez_ds_kalkbrennerin",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1685
+    },
+    {
+      "id": "ez_ds_streckenlaeufer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1910
+    },
+    {
+      "id": "ez_ds_walzenstimme",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1842
+    },
+    {
+      "id": "nsw_umrissgaenger_wexmoor",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1448
+    },
+    {
+      "id": "nsw_lampenfresser_wexmoor",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1744
+    },
+    {
+      "id": "nsw_rueckwaertsgeher_wexmoor",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1899
+    },
+    {
+      "id": "nsw_lampenfresser_dunscar",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1159
+    },
+    {
+      "id": "nsw_rueckwaertsgeher_dunscar",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1163
+    },
+    {
+      "id": "enemy_sk_asche_hand",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1208
+    },
+    {
+      "id": "enemy_sk_asche_haupt",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1429
+    },
+    {
+      "id": "enemy_sk_flut_sprecher",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1533
+    },
+    {
+      "id": "enemy_sk_flut_hand",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1304
+    },
+    {
+      "id": "enemy_sk_flut_haupt",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1489
+    },
+    {
+      "id": "enemy_sk_chor_hand",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1988
+    },
+    {
+      "id": "enemy_sk_chor_haupt",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1845
+    },
+    {
+      "id": "gallowmere",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1701
+    },
+    {
+      "id": "k3o_gallowmere_phase2",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1507
+    },
+    {
+      "id": "k3o_unterschicht_phase2",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1426
+    },
+    {
+      "id": "k3o_unterschicht_phase3",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1296
+    },
+    {
+      "id": "k3k_signalbrecher_phase2",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1424
+    },
+    {
+      "id": "hg_schwellenwaechter_laterne",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1470
+    },
+    {
+      "id": "hg_schwellenwaechter_faden",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2262
+    },
+    {
+      "id": "hg_schwellenwaechter_maske",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1422
+    },
+    {
+      "id": "hg_schwellenwaechter_echo",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1411
+    },
+    {
+      "id": "hg_schwellenwaechter_kessel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1335
+    },
+    {
+      "id": "hg_schwellenwaechter_eisen",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1966
+    },
+    {
+      "id": "hg_schwellenwaechter_schluessel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1370
+    },
+    {
+      "id": "hg_schwellenwaechter_sq_waage",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1560
+    },
+    {
+      "id": "hg_schwellenwaechter_sq_moor",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1394
+    },
+    {
+      "id": "hg_schwellenwaechter_sq_uhr",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1313
+    },
+    {
+      "id": "wxk_gleispluenderer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1320
+    },
+    {
+      "id": "wxk_torfschneider",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1136
+    },
+    {
+      "id": "wxk_salzfaelscher",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 946
+    },
+    {
+      "id": "wxk_bojenbrecher",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1312
+    },
+    {
+      "id": "wxk_pfahlraeuber",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1261
+    },
+    {
+      "id": "wxk_moorhehler",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1027
+    },
+    {
+      "id": "wxk_linsendieb",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1180
+    },
+    {
+      "id": "wxs_laternendieb",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1070
+    },
+    {
+      "id": "hg_heiligenwaechter_laterne",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1328
+    },
+    {
+      "id": "hg_heiligenwaechter_maske",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1376
+    },
+    {
+      "id": "hg_heiligenwaechter_echo",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1408
+    },
+    {
+      "id": "hg_heiligenwaechter_eisen",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1322
+    },
+    {
+      "id": "hg_heiligenwaechter_schluessel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1320
+    },
+    {
+      "id": "hg_heiligenwaechter_sq_waage",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1651
+    },
+    {
+      "id": "hg_heiligenwaechter_sq_moor",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1382
+    },
+    {
+      "id": "hg_heiligenwaechter_sq_uhr",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1324
+    },
+    {
+      "id": "auf_schaffner",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1357
+    },
+    {
+      "id": "wx_pfandleiherin",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1065
+    },
+    {
+      "id": "ez_torfmutter",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1186
+    },
+    {
+      "id": "ez_schleusenuhr",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1057
+    },
+    {
+      "id": "ph_namenlose_echo",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1683
+    },
+    {
+      "id": "ph_leuchtfeuer_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1337
+    },
+    {
+      "id": "ph_buergermeister_echo",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1177
+    },
+    {
+      "id": "ph_ertrunkener_1",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1179
+    },
+    {
+      "id": "ph_ertrunkener_2",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1210
+    },
+    {
+      "id": "ph_ertrunkener_3",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1120
+    },
+    {
+      "id": "ph_ds_prellbock",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1422
+    },
+    {
+      "id": "ph_ds_kalklicht",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2156
+    },
+    {
+      "id": "ph_ds_bruchfaden",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1404
+    },
+    {
+      "id": "ph_ds_vielrufer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1305
+    },
+    {
+      "id": "ph_ds_grundwasser",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1606
+    },
+    {
+      "id": "bn_der_zehnte_rattenkoenig",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1270
+    },
+    {
+      "id": "bn_schwester_glas",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1125
+    },
+    {
+      "id": "bn_der_leise_waechter",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1227
+    },
+    {
+      "id": "bn_holts_schatten",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1151
+    },
+    {
+      "id": "bn_die_alte_torfleiche",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1090
+    },
+    {
+      "id": "bn_grubenlicht_mutter",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1103
+    },
+    {
+      "id": "bn_der_wurm_mit_namen",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1200
+    },
+    {
+      "id": "bn_schlickhund_koenig",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1175
+    },
+    {
+      "id": "bn_schaffner_ohne_zug",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1273
+    },
+    {
+      "id": "bn_schwellenhund_weiss",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1605
+    },
+    {
+      "id": "bn_der_zweite_vorhauer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1311
+    },
+    {
+      "id": "bn_kalkbraut",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1297
+    },
+    {
+      "id": "ds_gb_weichenfresser",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1481
+    },
+    {
+      "id": "ds_gb_bruchmeister",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1403
+    },
+    {
+      "id": "ds_gb_schluchtrufer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1449
+    },
+    {
+      "id": "ds_gb_tiefenvorarbeiter",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1556
+    },
+    {
+      "id": "sg_schlackenlaeufer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2350
+    },
+    {
+      "id": "sg_schlackenlaeufer_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1380
+    },
+    {
+      "id": "sg_aschenkraehe",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1081
+    },
+    {
+      "id": "sg_glutstaub",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1277
+    },
+    {
+      "id": "sg_glutstaub_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1358
+    },
+    {
+      "id": "sg_ofenpanzer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1132
+    },
+    {
+      "id": "sg_aschenweberin",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1043
+    },
+    {
+      "id": "sg_kesselbrecher",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1585
+    },
+    {
+      "id": "sg_schlackenbraut",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1158
+    },
+    {
+      "id": "sg_glutschaffner",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1410
+    },
+    {
+      "id": "sg_glutschwellenhund",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1244
+    },
+    {
+      "id": "sg_schlackenvorhauer",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1171
+    },
+    {
+      "id": "za_kalkfresser_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1601
+    },
+    {
+      "id": "za_brask_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1170
+    },
+    {
+      "id": "za_stieg_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1022
+    },
+    {
+      "id": "za_gerueststimme_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1259
+    },
+    {
+      "id": "za_kropp_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1365
+    },
+    {
+      "id": "za_salzkraehe_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1338
+    },
+    {
+      "id": "za_fehr_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1066
+    },
+    {
+      "id": "dan_weisse_kraehe_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1376
+    },
+    {
+      "id": "dan_staubkoenig_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1513
+    },
+    {
+      "id": "dan_falsches_signal_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1597
+    },
+    {
+      "id": "dan_lohnfresserin_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1406
+    },
+    {
+      "id": "dan_vorarbeiterin_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1664
+    },
+    {
+      "id": "dan_schichtbaron_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1877
+    },
+    {
+      "id": "dan_aschenmutter_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1537
+    },
+    {
+      "id": "dan_eiserner_kessel_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 3251
+    },
+    {
+      "id": "dan_bote_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1901
+    },
+    {
+      "id": "dan_hueter_boss",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2658
+    },
+    {
+      "id": "dan_listenfresserin_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2339
+    },
+    {
+      "id": "dan_zahlmeister_boss",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2240
+    },
+    {
+      "id": "kgj_ds_harrow",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2404
+    },
+    {
+      "id": "kgj_ds_quill",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2509
+    },
+    {
+      "id": "kgj_ds_brandt",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2951
+    },
+    {
+      "id": "kgj_ds_vos",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1749
+    },
+    {
+      "id": "kgj_ds_marr",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1468
+    },
+    {
+      "id": "rivale_laterne_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2175
+    },
+    {
+      "id": "rivale2_laterne_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2373
+    },
+    {
+      "id": "rivale_laterne_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1280
+    },
+    {
+      "id": "rivale2_laterne_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1312
+    },
+    {
+      "id": "rivale_laterne_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1445
+    },
+    {
+      "id": "rivale2_laterne_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1213
+    },
+    {
+      "id": "rivale2_laterne_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1267
+    },
+    {
+      "id": "rivale_laterne_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1247
+    },
+    {
+      "id": "rivale2_laterne_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1278
+    },
+    {
+      "id": "rivale_faden_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1369
+    },
+    {
+      "id": "rivale2_faden_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1333
+    },
+    {
+      "id": "rivale_faden_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1407
+    },
+    {
+      "id": "rivale2_faden_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1323
+    },
+    {
+      "id": "rivale_faden_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1252
+    },
+    {
+      "id": "rivale2_faden_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1199
+    },
+    {
+      "id": "rivale_faden_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1417
+    },
+    {
+      "id": "rivale_maske_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1315
+    },
+    {
+      "id": "rivale2_maske_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1234
+    },
+    {
+      "id": "rivale_maske_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1303
+    },
+    {
+      "id": "rivale2_maske_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1348
+    },
+    {
+      "id": "rivale2_maske_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1182
+    },
+    {
+      "id": "rivale_echo_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1037
+    },
+    {
+      "id": "rivale2_echo_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1139
+    },
+    {
+      "id": "rivale_echo_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1178
+    },
+    {
+      "id": "rivale_echo_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1879
+    },
+    {
+      "id": "rivale2_echo_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1352
+    },
+    {
+      "id": "rivale_echo_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1365
+    },
+    {
+      "id": "rivale2_echo_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1216
+    },
+    {
+      "id": "rivale_kessel_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1172
+    },
+    {
+      "id": "rivale2_kessel_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1102
+    },
+    {
+      "id": "rivale_kessel_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1313
+    },
+    {
+      "id": "rivale2_kessel_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1357
+    },
+    {
+      "id": "rivale_kessel_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1167
+    },
+    {
+      "id": "rivale_eisen_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1338
+    },
+    {
+      "id": "rivale2_eisen_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1348
+    },
+    {
+      "id": "rivale_eisen_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1342
+    },
+    {
+      "id": "rivale_eisen_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1175
+    },
+    {
+      "id": "rivale2_eisen_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1336
+    },
+    {
+      "id": "rivale_schluessel_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1421
+    },
+    {
+      "id": "rivale2_schluessel_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1243
+    },
+    {
+      "id": "rivale_schluessel_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1314
+    },
+    {
+      "id": "rivale2_schluessel_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1339
+    },
+    {
+      "id": "rivale_schluessel_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1213
+    },
+    {
+      "id": "rivale2_schluessel_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1228
+    },
+    {
+      "id": "rivale2_schluessel_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1429
+    },
+    {
+      "id": "rivale_sq_waage_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1368
+    },
+    {
+      "id": "rivale2_sq_waage_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1256
+    },
+    {
+      "id": "rivale_sq_waage_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1269
+    },
+    {
+      "id": "rivale2_sq_waage_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1291
+    },
+    {
+      "id": "rivale_sq_waage_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1083
+    },
+    {
+      "id": "rivale2_sq_waage_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1121
+    },
+    {
+      "id": "rivale2_sq_waage_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1003
+    },
+    {
+      "id": "rivale_sq_waage_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1282
+    },
+    {
+      "id": "rivale2_sq_waage_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1511
+    },
+    {
+      "id": "rivale_sq_moor_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1436
+    },
+    {
+      "id": "rivale2_sq_moor_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1445
+    },
+    {
+      "id": "rivale2_sq_moor_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1396
+    },
+    {
+      "id": "rivale_sq_moor_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1890
+    },
+    {
+      "id": "rivale_sq_uhr_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1902
+    },
+    {
+      "id": "rivale2_sq_uhr_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1428
+    },
+    {
+      "id": "rivale_sq_uhr_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1213
+    },
+    {
+      "id": "rivale2_sq_uhr_7",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1214
+    },
+    {
+      "id": "rivale_sq_uhr_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1365
+    },
+    {
+      "id": "rivale2_sq_uhr_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1482
+    },
+    {
+      "id": "rivale_jagd_5",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1248
+    },
+    {
+      "id": "rivale_jagd_6",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1543
+    },
+    {
+      "id": "rivale_jagd_8",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1325
+    },
+    {
+      "id": "rivale_jagd_9",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1198
+    },
+    {
+      "id": "nba_schreiber_ziel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1441
+    },
+    {
+      "id": "nba_salzkiste_ziel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1387
+    },
+    {
+      "id": "nba_hauer_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1420
+    },
+    {
+      "id": "nba_prediger_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1325
+    },
+    {
+      "id": "nba_glutnest_elite",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1214
+    },
+    {
+      "id": "nba_lockfeuer_ziel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1505
+    },
+    {
+      "id": "nba_kraehennest_ziel",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1630
+    },
+    {
+      "id": "ds_starling",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1269
+    },
+    {
+      "id": "ds_starling_gestalt",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 1650
+    },
+    {
+      "id": "wx_brandt_rein",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2329
+    },
+    {
+      "id": "wx_brandt_moor",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2937
+    },
+    {
+      "id": "wx_brandt_meister",
+      "runden": 2,
+      "zuege": 2,
+      "ende": "abbruch",
+      "ms": 2040
+    }
+  ],
+  "fehler": [],
+  "titelknopf": "Neues Spiel",
+  "startHp": 10000,
+  "soll": 250,
+  "tempo": 12,
+  "enFehlt": []
+}

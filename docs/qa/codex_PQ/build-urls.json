@@ -1,0 +1,51 @@
+[
+  {
+    "url": "fonts/pixelify-sans/pixelify-sans.css",
+    "http": 200,
+    "typ": "text/css",
+    "bytes": 904,
+    "identisch": true
+  },
+  {
+    "url": "sprites/ui/laden_1.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 12406,
+    "identisch": true
+  },
+  {
+    "url": "sprites/ui/titel/logo_2x.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 2850,
+    "identisch": true
+  },
+  {
+    "url": "sprites/ui/titel/logo_glimmen.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 744,
+    "identisch": true
+  },
+  {
+    "url": "sprites/ui/abspann_trenner.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 2279,
+    "identisch": true
+  },
+  {
+    "url": "sprites/ui/laden_rahmen.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 1141,
+    "identisch": true
+  },
+  {
+    "url": "sprites/ui/laden_punkte.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 364,
+    "identisch": true
+  }
+]

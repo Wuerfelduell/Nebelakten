@@ -1,0 +1,362 @@
+{
+  "sprache": "de",
+  "pc": "1280×720",
+  "faelle": [
+    {
+      "id": "f1",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7442
+    },
+    {
+      "id": "f2",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7327
+    },
+    {
+      "id": "f3",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7654
+    },
+    {
+      "id": "f4",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7923
+    },
+    {
+      "id": "f5",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7853
+    },
+    {
+      "id": "f6",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7188
+    },
+    {
+      "id": "f7",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 6827
+    },
+    {
+      "id": "f8",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7622
+    },
+    {
+      "id": "f9",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7602
+    },
+    {
+      "id": "k1_flucht",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 11935
+    },
+    {
+      "id": "e1",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7990
+    },
+    {
+      "id": "e2",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7615
+    },
+    {
+      "id": "e2__lured_by_vey",
+      "soll": 28,
+      "gesetzt": 28,
+      "geladen": 0,
+      "ms": 6451
+    },
+    {
+      "id": "e2__vey_motive",
+      "soll": 12,
+      "gesetzt": 12,
+      "geladen": 0,
+      "ms": 6270
+    },
+    {
+      "id": "e3",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7644
+    },
+    {
+      "id": "e4",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7917
+    },
+    {
+      "id": "e4__felix_thief",
+      "soll": 14,
+      "gesetzt": 14,
+      "geladen": 0,
+      "ms": 5993
+    },
+    {
+      "id": "e4__tower_lair",
+      "soll": 26,
+      "gesetzt": 26,
+      "geladen": 0,
+      "ms": 5814
+    },
+    {
+      "id": "e5",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7745
+    },
+    {
+      "id": "e5__voice_bell",
+      "soll": 18,
+      "gesetzt": 18,
+      "geladen": 0,
+      "ms": 6819
+    },
+    {
+      "id": "e5__veiled_vey",
+      "soll": 22,
+      "gesetzt": 22,
+      "geladen": 0,
+      "ms": 6432
+    },
+    {
+      "id": "e6",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7911
+    },
+    {
+      "id": "e6__thirteenth",
+      "soll": 12,
+      "gesetzt": 12,
+      "geladen": 0,
+      "ms": 5604
+    },
+    {
+      "id": "e6__shadow_man",
+      "soll": 12,
+      "gesetzt": 12,
+      "geladen": 0,
+      "ms": 5519
+    },
+    {
+      "id": "e7",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 7949
+    },
+    {
+      "id": "e7__d7_child",
+      "soll": 16,
+      "gesetzt": 16,
+      "geladen": 0,
+      "ms": 5462
+    },
+    {
+      "id": "e7__d7_canal",
+      "soll": 24,
+      "gesetzt": 24,
+      "geladen": 0,
+      "ms": 6169
+    },
+    {
+      "id": "e8",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 8474
+    },
+    {
+      "id": "e8__d8_tea",
+      "soll": 16,
+      "gesetzt": 16,
+      "geladen": 0,
+      "ms": 6598
+    },
+    {
+      "id": "e8__d8_thread",
+      "soll": 24,
+      "gesetzt": 24,
+      "geladen": 0,
+      "ms": 5762
+    },
+    {
+      "id": "e9",
+      "soll": 40,
+      "gesetzt": 40,
+      "geladen": 0,
+      "ms": 8553
+    }
+  ],
+  "fehler": [
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_13.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_14.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_15.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_16.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_17.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_18.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_19.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_20.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_21.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_22.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_23.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_24.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_25.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_26.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_27.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_28.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_29.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_30.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_31.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_32.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_33.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_34.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_35.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_36.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_37.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_38.png"
+    },
+    {
+      "ort": "szenen de f4",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_39.png"
+    }
+  ],
+  "titelknopf": "Neues Spiel",
+  "soll": 57
+}

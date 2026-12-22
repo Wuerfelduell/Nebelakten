@@ -1,0 +1,145 @@
+{
+  "id": "de-handy",
+  "viewport": {
+    "width": 667,
+    "height": 375
+  },
+  "touch": true,
+  "canvas": true,
+  "ansichten": [
+    "title-main",
+    "title-slots",
+    "title-backups",
+    "title-koop",
+    "title-join",
+    "title-hilfe",
+    "title-options",
+    "title-anzeige",
+    "title-zugang",
+    "title-keys",
+    "title-extras",
+    "title-credits",
+    "title-erfolge",
+    "title-bestiar",
+    "title-galerie",
+    "title-gal_bilder",
+    "title-gal_szenen",
+    "title-gal_traeume",
+    "title-gal_musik",
+    "title-gal_figuren",
+    "title-grad",
+    "pause-main",
+    "pause-fortschritt",
+    "pause-statistik",
+    "pause-erfolge",
+    "pause-hilfe",
+    "pause-controls",
+    "pause-options",
+    "pause-zugang",
+    "pause-keys",
+    "pause-anzeige",
+    "pause-keys-gamepad",
+    "chronik",
+    "foto",
+    "travel-karte",
+    "travel-mark",
+    "travel-editor",
+    "notebook-quests",
+    "notebook-case_01",
+    "notebook-quests",
+    "notebook-items",
+    "notebook-pfad",
+    "notebook-personen",
+    "notebook-kulte",
+    "notebook-bestiar",
+    "notebook-zeitung",
+    "notebook-archiv",
+    "notebook-post",
+    "notebook-tiere",
+    "notebook-erfolge",
+    "notebook-lexikon",
+    "travel-karte-kettlegate",
+    "travel-reise-kettlegate",
+    "travel-karte-wexmoor",
+    "travel-reise-wexmoor",
+    "travel-karte-dunscar",
+    "travel-reise-dunscar"
+  ],
+  "kandidaten": {
+    "title-credits": {
+      "h4 in div.tm-credits-win": {
+        "px": 598,
+        "achse": "y",
+        "text": "DANK"
+      },
+      "div in div.tm-credits-win": {
+        "px": 615,
+        "achse": "y",
+        "text": "an alle, die nachts noch eine Laterne anzünden"
+      },
+      "h4 in div.skin-ui_battle_menu_png.skin-ui_G_03_loot_ui_png.skin-ui_battle_result_png.skin-ui_C_07_log_strips_png.skin-ui_AE_zeitung_png.skin-ui_F_07_ausruestung_png.skin-ui_A_10_shop_png.skin-ui_spielstand_rahmen_png.skin-ui_AE_regler_png": {
+        "px": 547,
+        "achse": "y",
+        "text": "DANK"
+      },
+      "h4 in div": {
+        "px": 547,
+        "achse": "y",
+        "text": "DANK"
+      },
+      "div in div.skin-ui_battle_menu_png.skin-ui_G_03_loot_ui_png.skin-ui_battle_result_png.skin-ui_C_07_log_strips_png.skin-ui_AE_zeitung_png.skin-ui_F_07_ausruestung_png.skin-ui_A_10_shop_png.skin-ui_spielstand_rahmen_png.skin-ui_AE_regler_png": {
+        "px": 564,
+        "achse": "y",
+        "text": "an alle, die nachts noch eine Laterne anzünden"
+      },
+      "div in div": {
+        "px": 564,
+        "achse": "y",
+        "text": "an alle, die nachts noch eine Laterne anzünden"
+      },
+      "p.muted in div.tm-credits-win": {
+        "px": 668,
+        "achse": "y",
+        "text": "Danke fürs Spielen."
+      },
+      "p.muted in div.skin-ui_battle_menu_png.skin-ui_G_03_loot_ui_png.skin-ui_battle_result_png.skin-ui_C_07_log_strips_png.skin-ui_AE_zeitung_png.skin-ui_F_07_ausruestung_png.skin-ui_A_10_shop_png.skin-ui_spielstand_rahmen_png.skin-ui_AE_regler_png": {
+        "px": 617,
+        "achse": "y",
+        "text": "Danke fürs Spielen."
+      },
+      "p.muted in div": {
+        "px": 617,
+        "achse": "y",
+        "text": "Danke fürs Spielen."
+      }
+    }
+  },
+  "fehler": [
+    {
+      "ort": "de-handy/notebook-bestiar",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/14_05_quest_status_icons.png"
+    },
+    {
+      "ort": "de-handy/notebook-bestiar",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/erfolge2_icons.png"
+    },
+    {
+      "ort": "de-handy/notebook-bestiar",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/erfolge_symbole.png"
+    },
+    {
+      "ort": "de-handy/notebook-bestiar",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/erfolge2_icons_offen.png"
+    },
+    {
+      "ort": "de-handy/notebook-bestiar",
+      "art": "Netz",
+      "meldung": "net::ERR_ABORTED http://127.0.0.1:4287/sprites/ui/07_01_dialogue_frame.png"
+    }
+  ],
+  "testfehler": []
+}
