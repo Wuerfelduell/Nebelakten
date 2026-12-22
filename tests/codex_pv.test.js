@@ -133,8 +133,8 @@ test('PV – Waren, Standphasen, Lok und Zugvorhang', () => {
 });
 
 test('PV – Kalkmarkt, vier Richtungen mit je vier vollständigen 16×32-Phasen', () => {
-  for (const id of ['ds_waffenhaendlerin', 'ds_kleiderhaendlerin', 'ds_kraeuterfrau', 'ds_ok_kalkmarkt',
-    'nba_prediger_geber', 'rattenfaenger', 'k3_pelham', 'fa2_traeger']) {
+  // Seb 22.12.: Marktaufsicht (ds_einwohner_4), Träger und Pelham bleiben im alten Blatt.
+  for (const id of ['ds_waffenhaendlerin', 'ds_kleiderhaendlerin', 'ds_kraeuterfrau', 'nba_prediger_geber', 'rattenfaenger']) {
     const key = 'npc_' + id;
     const file = SHEETS[CHARACTER_SHEETS[key]];
     assert.ok(file, key);
