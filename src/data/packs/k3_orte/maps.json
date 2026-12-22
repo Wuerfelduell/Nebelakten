@@ -1366,7 +1366,7 @@
     "id": "ds_speisewagen",
     "name": "Pfiffs Speisewagen",
     "city": "dunscar",
-    "tiles": "ds_zug",
+    "tiles": "ds_zug_speisewagen",
     "tiles_wunsch": "ds_speisewagen",
     "rows": [
       "IIIIIIIIIIIIIIIIIIIIIIII",

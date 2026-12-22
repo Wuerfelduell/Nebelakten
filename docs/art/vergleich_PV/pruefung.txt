@@ -1,0 +1,28 @@
+Prüfung PV gegen origin/main
+
+public/sprites/characters/E_rattenfaenger_walk.png  [überschrieben]  64x128, 29 Farben; 95 % Pixel geändert
+public/sprites/characters/ds_einwohner_4.png  [überschrieben]  64x128, 27 Farben; 94 % Pixel geändert
+public/sprites/characters/ds_schichtgaenger_3.png  [überschrieben]  64x128, 28 Farben; 95 % Pixel geändert
+public/sprites/characters/fa2_traeger.png  [überschrieben]  64x128, 25 Farben; 91 % Pixel geändert
+public/sprites/characters/fig_ds_kleiderhaendlerin_walk.png  [überschrieben]  64x128, 31 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_ds_waffenhaendlerin_walk.png  [überschrieben]  64x128, 25 Farben; 98 % Pixel geändert
+public/sprites/characters/k3_pelham_walk.png  [überschrieben]  64x128, 28 Farben; 94 % Pixel geändert
+public/sprites/characters/ko_ds_kraeuterfrau_walk.png  [überschrieben]  64x128, 30 Farben; 96 % Pixel geändert
+public/sprites/props/C_04_altmarkt_props.png  [überschrieben]  128x64, 32 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/props/R_bahnhof_props.png  [überschrieben]  256x112, 40 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/props/ds_endbahnhof.png  [überschrieben]  256x128, 40 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/props/innen2_anim.png  [überschrieben]  128x608, 38 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/props/innen2_moebel_speisewagen.png  [überschrieben]  128x64, 40 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/props/kgl_staende.png  [überschrieben]  192x384, 38 Farben; 28 % Pixel geändert; UNTER 40 %
+public/sprites/props/kgm_blumenkarren.png  [überschrieben]  32x24, 34 Farben; 95 % Pixel geändert
+public/sprites/props/kgm_fischstand.png  [überschrieben]  32x32, 25 Farben; 91 % Pixel geändert
+public/sprites/props/kgm_gefluegel.png  [überschrieben]  32x32, 26 Farben; 97 % Pixel geändert
+public/sprites/props/kgm_gewuerzstand.png  [überschrieben]  32x32, 25 Farben; 93 % Pixel geändert
+public/sprites/props/kgm_kaesestand.png  [überschrieben]  32x32, 27 Farben; 92 % Pixel geändert
+public/sprites/props/wx_lok.png  [überschrieben]  192x56, 37 Farben; 93 % Pixel geändert
+public/sprites/tilesets/C_04_altmarkt_tiles.png  [überschrieben]  256x192, 39 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_bahnhof_wexmoor_v2.png  [überschrieben]  128x128, 39 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/D_05_uhrturm.png  [überschrieben]  128x96, 28 Farben; 3 % Pixel geändert; UNTER 40 %
+
+Auffälligkeiten: 9
+ERGEBNIS: NACHBESSERN
