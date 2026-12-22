@@ -871,6 +871,19 @@
     "reward": {
       "honor": 4,
       "honor_reason": "Den Maskenspieler enttarnt"
+    },
+    "abschluss_ohne_abgabe": {
+      "wenn": {
+        "requires_flags": [
+          "pell_arrested",
+          "crabb_caught"
+        ],
+        "hide_if_flags": [
+          "mask_returned"
+        ]
+      },
+      "title": "Die Maske ohne Besitzer",
+      "text": "Den Maskenspieler hast du gestellt, und Pells weiße Halbmaske liegt bei dir. Zurückgeben kannst du sie ihm nicht: Jonas Pell sitzt im Revier, weil du ihn angeklagt hast.\n\nIn seiner Werkstatt im Theater lehnt noch die Schiefertafel am Gipsgesicht. Was zuletzt darauf stand, hat niemand abgewischt."
     }
   },
   "empty_hooks": {

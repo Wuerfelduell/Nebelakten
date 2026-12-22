@@ -1025,7 +1025,20 @@
             "label": "Kit am Kai"
           }
         }
-      ]
+      ],
+      "abschluss_ohne_abgabe": {
+        "wenn": {
+          "requires_flags": [
+            "k2_end_meer"
+          ],
+          "hide_if_flags": [
+            "k2_s_kit_done"
+          ]
+        },
+        "status": "failed",
+        "title": "Ohne Ladung",
+        "text": "Die drei Salzkristalle hast du Kit nie gebracht. Gefragt hat er nicht mehr danach. Als du vom Leuchtturm gerannt bist, lag sein Kahn trotzdem am Fels, und er hat dich mitgenommen, ohne Ladung und ohne Rechnung.\n\nDie Kohle für seine Rückfahrt nach Kettlegate hat er nie zusammenbekommen. Dorthin fährt er jetzt ohnehin nicht mehr."
+      }
     },
     "k2_s_fenn": {
       "title": "Zunders Mutter",
@@ -1159,6 +1172,35 @@
             "label": "Mira"
           }
         }
+      ],
+      "abschluss_ohne_abgabe": [
+        {
+          "wenn": {
+            "requires_flags": [
+              "kapitel2_done",
+              "k2_stimmgabel"
+            ],
+            "hide_if_flags": [
+              "k2_s_vey_done"
+            ]
+          },
+          "title": "Ein Ton ohne Lied",
+          "text": "Die Stimmgabel aus der versunkenen Kapelle hast du geholt. Bringen kannst du sie Mira nicht mehr: Seit der Nacht am Turm findest du sie nicht mehr zwischen den Pfahlhäusern, und ihre Wäscheleine hängt leer.\n\nWenn du die Gabel anschlägst, ist der Ton klar und kalt wie Brunnenwasser. Gesungen wird dazu nicht."
+        },
+        {
+          "wenn": {
+            "requires_flags": [
+              "kapitel2_done"
+            ],
+            "hide_if_flags": [
+              "k2_stimmgabel",
+              "k2_s_vey_done"
+            ]
+          },
+          "status": "failed",
+          "title": "Kein Lied mehr",
+          "text": "Seit der Nacht am Turm findest du Mira nicht mehr zwischen den Pfahlhäusern. Ihre Wäscheleine hängt leer, und niemand fragt mehr nach einer Stimmgabel.\n\nOb sie ihren Ton anderswo wiedergefunden hat, erfährst du nicht."
+        }
       ]
     },
     "k2_s_marlowe": {
@@ -1207,7 +1249,20 @@
             "label": "Marlowe im Kahn"
           }
         }
-      ]
+      ],
+      "abschluss_ohne_abgabe": {
+        "wenn": {
+          "requires_flags": [
+            "kapitel2_done",
+            "k2_ratsbuch_found"
+          ],
+          "hide_if_flags": [
+            "k2_ratsbuch"
+          ]
+        },
+        "title": "Gefunden, nie vorgelegt",
+        "text": "Das Ratsbuch hast du aus dem versunkenen Rathaus geholt, aber nie zu Marlowe in den Kahn gebracht. Am Turm war alles entschieden, bevor sie es lesen konnte.\n\nDreihundert Jahre Verträge mit dem Lichtamt liegen jetzt bei dir. Vor Gericht hat sie niemand aufgeschlagen."
+      }
     },
     "k2_s_hale": {
       "title": "Zwölf Jahre",
