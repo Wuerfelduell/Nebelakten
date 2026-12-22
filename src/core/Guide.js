@@ -383,13 +383,20 @@ function finishTarget(state, base, src) {
 }
 
 /** Festes Ziel eines Schritts: aus `ziele` das erste, dessen Objekt oder Figur gerade sichtbar ist, sonst `target`. */
+// `bis` an einem festen Ziel: Bedingung, ab der es nichts mehr hergibt (Figuren gelten sonst nie als ausgeschöpft).
+// Neulings-Durchlauf K2 22.12.: „Lerne alle sechs Viertel kennen“ zeigte auch nach Zunders Antwort weiter auf Zunder,
+// der nur dieselben fünf Namen wiederholt. Mit `bis: { requires_gesehen: ["zunder.tipps"] }` sucht der Wegweiser
+// danach das nächste noch unbekannte Viertel.
+// `wenn`: das Ziel gilt nur, solange die Bedingung erfüllt ist (Akademie: erst Robe beim Pedell, dann am Kleiderhaken anziehen).
 function zielWahl(state, step) {
+  const offen = (z) => z && !(z.bis && state.meets(z.bis)) && (!z.wenn || state.meets(z.wenn));
   for (const z of step.ziele ?? []) {
+    if (!offen(z)) continue;
     const m = state.content.maps[z.map];
     const def = [...(m?.interactables ?? []), ...(m?.npcs ?? [])].find((x) => x.id === z.id);
     if (def && state.meets(def.visible_if)) return z;
   }
-  return step.target ?? null;
+  return offen(step.target) ? step.target : null;
 }
 
 /** Festes Ziel ({ map, id, label? }) um den sichtbaren Namen ergänzen. */
@@ -512,6 +519,11 @@ export function questTarget(state, questId) {
   };
   const pre = best && unlocker(best);
   if (pre) return finish(pre);
+  // Wie beim festen Ziel: Hängt die beste Gesprächsstelle nur noch an einem Merker, den etwas anderes setzt, dorthin.
+  // Neulings-Durchlauf K2 22.12.: Im Wachhaus zeigte der Pfeil auf Zunder in der Zelle („Ich hab den Schlüssel.“ fehlt
+  // noch), statt auf das Schlüsselbrett im Amtszimmer.
+  const gv = best && flagGateVia(state, idx, step.done, best);
+  if (gv) return finish(gv);
   if (best) {
     // Blockiert die Figur, weil Wissen fehlt (z. B. „zweite Quelle“)? Dann zeigt der Wegweiser auf die fehlende Quelle.
     const blockers = sourceBlockers(state, best);
@@ -606,6 +618,12 @@ function targetSpent(state, target) {
   const roamer = (c.maps[target.map]?.roamers ?? []).some((r) => r.encounter === target.id);
   if (roamer && !(c.maps[target.map]?.interactables ?? []).some((x) => x.id === target.id)) return state.flags.has(`won_${target.id}`);
   const def = (c.maps[target.map]?.interactables ?? []).find((x) => x.id === target.id);
+  // Neulings-Durchlauf K2 22.12.: Steht man schon hinter der Zieltür (im Haus von Mr. Lucent), zeigte der Wegweiser
+  // weiter nach draußen auf die Haustür. Drinnen sucht er jetzt die Spuren im Raum.
+  if (def?.kind === 'door' && def.to === state.map) return true;
+  // Ebenso im Gebiet selbst (Vergessmoor, Salzwatt, Leuchtturm): Das feste Ziel „Ausgang zur Stadtkarte“ führte drinnen
+  // wieder hinaus statt zum Gegner oder Fund, um den es geht.
+  if (def?.kind === 'travel' && target.map === state.map) return true;
   if (!def || ['dialogue', 'travel', 'door'].includes(def.kind) || Object.keys(def.effects?.gives_items ?? {}).length) return false;
   const clues = [def.clue, ...(def.effects?.gives_clues ?? [])].filter(Boolean);
   const flags = [def.done_flag, ...(def.effects?.sets_flags ?? []), ...(def.kind === 'combat' && def.encounter ? [`won_${def.encounter}`] : [])].filter(Boolean);

@@ -615,7 +615,12 @@
           "target": {
             "map": "wx_kahn",
             "id": "zunder",
-            "label": "Zunder fragen, wo du dich umsehen sollst"
+            "label": "Zunder fragen, wo du dich umsehen sollst",
+            "bis": {
+              "requires_gesehen": [
+                "zunder.tipps"
+              ]
+            }
           }
         },
         {
@@ -636,7 +641,12 @@
           "target": {
             "map": "wx_bahnhof",
             "id": "druce",
-            "label": "Druce am Güterbahnhof"
+            "label": "Druce am Güterbahnhof",
+            "bis": {
+              "requires_clues": [
+                "wx_frachtbuch"
+              ]
+            }
           }
         },
         {
@@ -662,6 +672,34 @@
               "k2_in_akademie"
             ]
           },
+          "ziele": [
+            {
+              "map": "wx_oberstadt",
+              "id": "pedell",
+              "label": "Akademie-Robe beim Pedell kaufen (25 Schilling)",
+              "wenn": {
+                "hide_if_items": [
+                  "akademierobe"
+                ],
+                "hide_if_flags": [
+                  "k2_wear_akademierobe"
+                ]
+              }
+            },
+            {
+              "map": "wx_kahn",
+              "id": "haken",
+              "label": "Akademie-Robe am Kleiderhaken anziehen",
+              "wenn": {
+                "requires_items": [
+                  "akademierobe"
+                ],
+                "hide_if_flags": [
+                  "k2_wear_akademierobe"
+                ]
+              }
+            }
+          ],
           "target": {
             "map": "wx_oberstadt",
             "id": "akademie",
@@ -842,7 +880,12 @@
           "target": {
             "map": "wx_pfahldorf",
             "id": "sedge",
-            "label": "Mutter Sedge"
+            "label": "Mutter Sedge",
+            "bis": {
+              "requires_clues": [
+                "wx_sedge_fremde"
+              ]
+            }
           }
         },
         {
@@ -855,7 +898,12 @@
           "target": {
             "map": "wx_oberstadt",
             "id": "wachhaus",
-            "label": "Haftregister im Wachhaus"
+            "label": "Haftregister im Wachhaus",
+            "bis": {
+              "requires_clues": [
+                "wx_haftregister"
+              ]
+            }
           }
         },
         {
