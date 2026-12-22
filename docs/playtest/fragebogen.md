@@ -114,4 +114,4 @@ Nur, wenn du bis zum Kampf gegen Starling am Endbahnhof von Dunscar gekommen bis
 - Würdest du das Spiel einem Freund empfehlen? Ja / Vielleicht / Nein, weil:
 - Sonst noch etwas?
 
-Danke! Bitte das **Playtest-Paket** (Esc → Hilfe → Playtest-Paket exportieren) zusammen mit dem Fragebogen schicken. Einen Spielstand brauchst du nicht mitzuschicken.
+Danke! Bitte das **Playtest-Paket** (Esc → Hilfe → Playtest-Paket exportieren, am Handy Zahnrad oben rechts → Hilfe) zusammen mit dem Fragebogen schicken. Einen Spielstand brauchst du nicht mitzuschicken.

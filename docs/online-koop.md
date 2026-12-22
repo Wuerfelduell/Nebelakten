@@ -47,7 +47,7 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
   sagt dann „Der Host ist nicht mehr erreichbar“.
 - **Hintergrund.** Wechselt der Host den Tab, sieht der Gast oben „Der Host hat das Spiel im Hintergrund“. Wechselt der Gast den Tab,
   steht im Online-Menü des Hosts „Spieler 2 hat das Spiel im Hintergrund“ (und kurz als Hinweis im Spiel).
-- **Verbindungsanzeige.** Beim Gast oben rechts: Ping, Weg (*direkt* oder *Umleitung*) und Bildverlust, grün/gelb/rot. Beim Host im
+- **Verbindungsanzeige.** Beim Gast unten rechts (am Handy oben in der Mitte): Ping, Weg (*direkt* oder *Umleitung*) und Bildverlust, grün/gelb/rot. Beim Host im
   Online-Menü (Esc → Online zu zweit). Ist die Leitung länger schlecht, bekommt der Host einen Hinweis.
 - **Bild des Hosts.** Der Gast sieht genau den Bildschirm des Hosts (wie bei „Remote Play Together“), auch Fenster, die der Host
   öffnet. Die Sprache der Oberfläche ist die des Hosts.
