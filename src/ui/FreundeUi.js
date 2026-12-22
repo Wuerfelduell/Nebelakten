@@ -140,7 +140,7 @@ export function freundeAct(ui, a, b, el, re, armed, join) {
 export function pauseInviteHtml(ui) {
   const fr = ui.friends;
   if (!fr) return '';
-  if (!fr.user()) return '<p class="pm-lead muted tm-small">Mit einem Konto lädst du Freunde direkt ein, ohne Code (Hauptmenü → Konto &amp; Cloud).</p>';
+  if (!fr.user()) return '<p class="pm-lead muted tm-small">Mit einem Konto lädst du Freunde direkt ein, ohne Code (Hauptmenü → Extras → Konto &amp; Cloud).</p>';
   const list = fr.list();
   if (!list) return '<p class="pm-lead muted tm-small">Lade deine Freunde …</p>';
   const { friends } = splitFriends(list);

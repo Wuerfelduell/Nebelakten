@@ -1,10 +1,20 @@
 # Checkliste für Seb
 
-Stand 16.12.2026 (EA-Plan Woche 2/3). Die erste Runde mit Fremden läuft seit 07.12. Getestet wird der **Early-Access-Umfang K1–K3 und der Übergang nach K4**. Gespielt wird **von vorne**: Spielstand-Dateien lassen sich nicht mehr ein- oder ausspielen (PR #869). Pflicht ist Fall 1, alles danach freiwillig. Erfolg heißt: **Fremde kommen ohne Hilfe durch K1–K3, und das Ende wirkt bewusst.** Weiter gemessen wird auch: **Wer spielt nach Fall 1 freiwillig weiter?**
+Stand 22.12.2026 (EA-Plan Woche 2/3). Die erste Runde mit Fremden läuft seit 07.12. Getestet wird der **Early-Access-Umfang K1–K3 und der Übergang nach K4**. Gespielt wird **von vorne**: Spielstand-Dateien lassen sich nicht mehr ein- oder ausspielen (PR #869). Pflicht ist Fall 1, alles danach freiwillig. Erfolg heißt: **Fremde kommen ohne Hilfe durch K1–K3, und das Ende wirkt bewusst.** Weiter gemessen wird auch: **Wer spielt nach Fall 1 freiwillig weiter?**
 
-## Neu seit der letzten Runde (Stand 16.12.)
+## Neu seit der letzten Runde (Stand 22.12.)
 
-Was sich seit dem Paket vom 06.12. für Tester sichtbar geändert hat. Wer schon vor dem 10.12. angefangen hat, sieht einiges davon mitten im Spiel.
+Was sich seit dem Paket vom 16.12. für Tester sichtbar geändert hat. Wer schon früher angefangen hat, sieht das mitten im Spiel (alte Spielstände laden weiter).
+
+- **Online zu zweit: Der Host muss den Beitritt annehmen** (PR #495, #498). Gast tippt den Code ein und wartet („Raum gefunden. Warte, bis der Host deinen Beitritt annimmt …“), der Host bekommt einen Hinweis und nimmt unter Esc → Online zu zweit → **Beitritt annehmen** an. Nach Ablehnen gilt ein neuer Code. Im Kampf, in Gesprächen und Szenen wartet die Frage. Schritte für Tester: Abschnitt 7 der Anleitung. **Vorerst nur direkte Verbindung**, siehe [Online-Koop: Umleitung einrichten](#online-koop-umleitung-einrichten).
+- **Wegweiser für Neulinge** in ganz K1 (Fall 1–9), Wexmoor und K3 bis zu Starling nachgeschärft (PR #460, #475, #479, #499, #501, #502). Notizen „wusste nicht wohin“ jetzt besonders ernst nehmen: Dort hat der Wegweiser noch eine Lücke.
+- **EA-Ende:** Der Hinweis „Hier endet der Early-Access-Inhalt“ kommt als Zettel, der Erfolgs-Banner verdeckt die Karte nicht mehr, eigene Koop-Karte (PR #473). **K4-Einstieg:** Klammer empfängt dich an der Aufschlagstelle mit Starlings Spur und schickt dich zu Vera, Marlowe nennt das Kapitelziel (PR #478).
+- **Kein Speichern in der Ankunftsszene** der Kapitelübergänge (PR #480); Schwierigkeitswahl startet sicher auf **Normal** (PR #469).
+- **Lexikon** erklärt die Folgen einer Niederlage und Kämpfe ohne Flucht (PR #477). **Schlaf und Nerven**, eine Geldquelle an der Landstraße, verfallende Wexmoor-Fährten (PR #489). Nebenaufträge, deren Abgabe nach einem Fall- oder Kapitelende verschwindet, enden jetzt ehrlich als gescheitert statt offen zu hängen (PR #493).
+- **Gespräche** zeigen höchstens 9 Antworten je Ebene (PR #358), Kernszenen verraten den zweiten Schluss nicht mehr vorab (PR #434).
+- **Grafik:** viele K1–K3-Figuren, Eliten, Bosse und Requisiten neu (Pakete PK–PX), neue Kettlegate-Musik und Titelmusik.
+
+### Davor (Paket 16.12.)
 
 - **Härte gewollt** (Seb 08.12.): Gegner deutlich gefährlicher, kein Schadensdeckel mehr. Notizen „zu schwer“ erst gegen Ausrüstung und Schwierigkeit prüfen, nicht sofort abschwächen.
 - **Albtraum** löscht bei einer Niederlage den Spielstand (Grad fest ab Spielstart). Tester darum ausdrücklich auf Normal lassen (steht in der Anleitung).
@@ -16,7 +26,7 @@ Was sich seit dem Paket vom 06.12. für Tester sichtbar geändert hat. Wer schon
 - **K2-Ende:** Wexmoor liegt im Binnenland, das alte Meer-Ende heißt jetzt „Hinaus aufs Moor“ (PR #348). Kapitel 3 heißt auf den K2-Endkarten nicht mehr „Bonusakte“ (PR #344).
 - **Gespräche:** lange Antwortlisten scrollen statt oben aus dem Bild zu laufen (PR #353), „Etwas schenken“ nur, wenn ein Geschenk noch wirkt (PR #351). Bei **Zunder** stehen die Fragen zur Stadt (Wexmoor, Leuchtturm, Grauspäher, Steckbrief, Einzelgänger) jetzt in einem Unterpunkt „Ich hab ein paar Fragen zu Wexmoor“.
 
-### Davor (Paket 06.12.)
+#### Noch davor (Paket 06.12.)
 
 - Begriffe: **Pfadgänger** / EN *Pathwalker* (statt Beyonder), **Pfadgestalt** / EN *Path Form*, **Erzengel** / EN *Archangel* (PR #77).
 - Starling ist in Dunscar auch in Menschenform **kein Okkulter** mehr.
@@ -51,13 +61,25 @@ Was sich seit dem Paket vom 06.12. für Tester sichtbar geändert hat. Wer schon
 - [ ] Mindestens **zwei Tester bitten, bis zum EA-Ende** zu spielen (am besten jemand, der K1–K3 ohnehin durchspielen will). Sonst sieht das Ende nach K3 niemand Fremdes.
 - [ ] Englischsprachigen Testern die [englische Anleitung](anleitung-tester-en.md) und den Fragebogen mit `?lang=en` geben.
 - [x] Supabase-Tabelle für Notizen samt Grenze 500 je Konto ist angelegt (geprüft 01.12.: Tabelle, 3 Regeln, Grenz-Trigger; Probe-Eintrag als angemeldeter Nutzer klappt).
+- [ ] Wer online zu zweit testen soll: beide im Heimnetz (WLAN oder Kabel), bis die Umleitung eingerichtet ist (nächster Abschnitt). Dem Host sagen, dass er den Beitritt unter Esc → Online zu zweit annehmen muss.
+
+### Online-Koop: Umleitung einrichten
+
+Seit 22.12. (PR #495) holt das Spiel die Zugänge für die Umleitung (TURN) über die eigene Edge Function `nebelakten-turn`, nicht mehr mit einem Schlüssel im Spielcode. Bis die zwei Dashboard-Schritte erledigt sind, klappt Online-Koop **nur bei direkter Verbindung** (die meisten Heimnetze). Hinter Mobilfunk, Hotspot, Firmen- oder Schulnetz kommt nach etwa 25 s der Hinweis, dass keine Verbindung zustande kommt.
+
+- [ ] Supabase → Edge Functions → neue Funktion `nebelakten-turn` mit dem Code aus `supabase/functions/nebelakten-turn/index.ts`, **Verify JWT aus**.
+- [ ] Supabase → Edge Functions → Secrets: `METERED_SECRET_KEY` = Secret Key aus dem Metered-Dashboard (Developers).
+
+Einzelheiten: [docs/online-koop.md](../online-koop.md#umleitung-turn-einrichten).
 
 ## Am Tag davor
 
 - [ ] Prüfen, dass GitHub Pages den neuesten Stand ausliefert (Actions grün, Spiel unter https://wuerfelduell.github.io/Nebelakten/ lädt).
 - [ ] Beide Links selbst einmal in einem **eigenen Browserprofil** öffnen: A startet bei Marlowe ohne Kampf, B mit Holts „Übung 1/6“. Der Hinweis „Playtest-Modus an“ erscheint, oben rechts steht **N Notiz**.
 - [ ] Probedurchlauf: eine Notiz schreiben, Esc → Hilfe → **Playtest-Paket exportieren**, Datei öffnen, unter `zusammenfassung.einstieg` steht die Variante.
-- [ ] Mit Konto: Notiz „Speichern und hochladen“, danach im Supabase-SQL-Editor nachsehen (Abfrage unten), ob sie ankommt.
+- [ ] Online zu zweit mit zwei Geräten im Heimnetz: Raum öffnen, Gast tritt bei, beim Host kommt der Hinweis, Esc → Online zu zweit → **Beitritt annehmen**. Beim Gast steht unten rechts „direkt“.
+- [ ] Am Handy (quer): Stift oben rechts öffnet die Notiz, Zahnrad → Hilfe → Playtest-Paket exportieren lädt die Datei.
+- [ ] Mit Konto (Hauptmenü → Extras → Konto & Cloud): Notiz „Speichern und hochladen“, danach im Supabase-SQL-Editor nachsehen (Abfrage unten), ob sie ankommt.
 - [ ] Danach auf dem eigenen Gerät Notizen und Kampfprotokoll leeren (N → Alle Notizen → Alle löschen; Esc → Fortschritt → Statistik → Leeren) oder mit `?playtest=0` ausschalten, damit Testdaten nicht mit deinen eigenen gemischt werden. Achtung: Der Link merkt sich die Variante pro Browser. Für deinen eigenen Spielstand danach `?einstieg=fall` öffnen.
 
 ## Am Testtag

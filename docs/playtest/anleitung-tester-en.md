@@ -23,7 +23,7 @@ Please don't look anything up, watch videos or ask anyone. If you get stuck, tha
 - **Language:** in the main menu, click the bottom item **Sprache: Deutsch · English** to switch to English.
 - The first load can take a few seconds. When you enter the world, "Playtest mode on" appears briefly, and the **N Note** button sits at the top right.
 - Main menu → **New Game** → difficulty **Normal** (unless Seb tells you otherwise). Please **not Nightmare**: there a single defeat deletes your save, and your test would be over.
-- Two players at one computer: main menu → **Play Together**. Online co-op only if Seb asks you to.
+- Two players at one computer: main menu → **Play Together** → **New Game Together**. Online co-op only if Seb asks you to (how it works: section 7).
 
 The game saves automatically in the browser. Please **don't** play in a private window, always use the same browser and don't clear browser data during the test, or your save, notes and combat log will be gone. Saves can't be exported or imported as files, so there is no prepared save: everyone starts from the beginning.
 
@@ -50,7 +50,9 @@ The game is **hard on purpose**. Defeats are part of it (they raise your Unrest 
 
 **One in-game day** lasts about 10 minutes (5 day, 5 night). You can sleep once per night.
 
-**Phone:** tap the ground to walk, tap people to talk, buttons top right (pencil = note). **Gamepad:** stick to walk, A action, B Spirit Sight, Y Notebook, Start menu.
+**Phone** (hold it sideways): tap the ground to walk, tap people to talk. At the top right are the buttons Notebook, Inventory, Path, Spirit Sight, **Photo**, **Note** (pencil) and the **gear**: the gear is your Esc, the menu with Help and the package export. In combat, tap anywhere = beat, buttons bottom right = dodge and parry.
+
+**Gamepad:** stick to walk, A action and beat, B Spirit Sight (parry in combat), X use ability (dodge in combat), Y Inventory, Start menu. With a gamepad you reach the notebook via Y (Inventory) and then LB/RB to the tab.
 
 All keys: Esc → Help → Controls. Your own keys: Esc → Options → Key bindings.
 
@@ -60,9 +62,9 @@ Press **N** (phone: pencil top right) whenever something stands out. Better too 
 
 1. Pick a category: **Bug**, **Balance**, **Text**, **Idea**
 2. Briefly write what happened and what you expected.
-3. **Ctrl+Enter** saves. Esc cancels.
+3. **Ctrl+Enter** saves (phone: tap **Save**). Esc cancels.
 
-Location, chapter, path, Sequence, difficulty, time, the last fight and a small screenshot are attached automatically. You don't need to write those. N doesn't work during combat: write the note right after (after hard fights the game reminds you).
+Location, chapter, path, Sequence, difficulty, time, the last fight and a small screenshot are attached automatically. You don't need to write those. N doesn't work during combat or while a conversation or window is open: write the note right after (after hard fights the game reminds you). Esc → Help → Playtest note works too.
 
 These three kinds are especially valuable. Feel free to start the note with them:
 
@@ -84,12 +86,12 @@ Chapter 3 ends with the fight against Starling at the Dunscar end station. Wheth
 
 ## 5. At the end: send the package
 
-1. **Esc → Help → Export playtest package**
-2. The browser downloads **one** file: `nebelakten-playtest-YYYYMMDD-hhmm.json` (usually in *Downloads*).
+1. **Esc → Help → Export playtest package** (phone: gear at the top right → Help → Export playtest package)
+2. The browser downloads **one** file: `nebelakten-playtest-YYYYMMDD-hhmm.json` (usually in *Downloads*, on an iPhone in the *Files* app).
 3. Send this file to Seb (as agreed). It contains your notes, the combat log and statistics. No personal data except what you write in notes yourself.
 4. After each chapter, fill out the [online questionnaire](https://wuerfelduell.github.io/Nebelakten/fragebogen.html?lang=en) while everything is fresh (2–3 minutes, works on a phone).
 
-**Optional, with an account:** if you sign in from the main menu under **Account & Cloud** (email and password), the note button reads "Save and upload", and your notes reach Seb right away. Notes you saved earlier can be sent from the note list (N → All notes) with **Upload**. Please still send the package at the end, because only it contains the combat log.
+**Optional, with an account:** if you sign in under main menu → **Extras** → **Account & Cloud** (email and password), the note button reads "Save and upload", and your notes reach Seb right away. Notes you saved earlier can be sent from the note list (N → All notes) with **Upload**. Please still send the package at the end, because only it contains the combat log.
 
 If the package export fails: N → **All notes** → *Export Markdown* and send that file.
 
@@ -98,3 +100,20 @@ If the package export fails: N → **All notes** → *Export Markdown* and send 
 - Game hangs or the screen stays black: reload the page (F5). Your save stays.
 - Something got lost: main menu → Saved Games → **Backups** (autosaves before bosses, rituals and after hard fights).
 - Then write a note starting with **Blocker**: what you did last, and whether it happens again.
+
+## 7. Online co-op (only if Seb asks you to)
+
+Online, you both play on the **host's** save. The **guest** controls Player 2 and sees the host's screen.
+
+1. **Host:** in the game, **Esc → Play Online Together → Open Room**. A five-character code appears (e.g. `K7QMR`). Send the code to the guest.
+2. **Guest:** main menu → **Play Together → Join Online** → type the code → **Join**. It then says "Room found. Waiting for the host to accept you …".
+3. **Host: accept the join.** The host sees the hint "Someone wants to play online with you". Then **Esc → Play Online Together → Accept join**. If you're in a fight, a conversation or a scene, the request waits until you're done; the game reminds you afterwards. Only accept if it really is your co-op partner. After **Decline**, the room gets a new code.
+4. Once connected, Player 2 is in the game. At the bottom right (on a phone: top centre) the guest sees ping and route (*direct*).
+
+Important:
+
+- **Network:** right now only a **direct connection** works. Both of you should play on normal home internet (Wi-Fi or cable), not on mobile data, a hotspot, or a company, school or university network. If no connection comes up after about 25 seconds, the game tells you. Then please write a note ("Blocker: online connection") and continue locally or solo.
+- **Host stays in the foreground:** if the host switches tabs or windows, the guest's picture freezes.
+- **If the guest drops out** (Wi-Fi hiccup), the game reconnects on its own for up to a minute. Someone who left the room comes back with the same code without a new question, as long as the host keeps the room open.
+- **Notes and the package** only work for the host. The guest tells the host what they found, or writes it into the questionnaire (pick "Two players, online" there).
+

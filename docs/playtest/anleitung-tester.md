@@ -20,7 +20,7 @@ Bitte nichts nachlesen, keine Videos ansehen und niemanden fragen. Wenn du festh
 - Am besten am Rechner mit Chrome, Edge oder Firefox, Fenster groß oder Vollbild (F11 bzw. Optionen → Vollbild). Handy und Gamepad gehen auch.
 - Das erste Laden kann ein paar Sekunden dauern. Oben in der Welt erscheint kurz „Playtest-Modus an“, oben rechts steht der Knopf **N Notiz**.
 - Hauptmenü → **Neues Spiel** → Schwierigkeit **Normal** (außer Seb sagt dir etwas anderes). Bitte **nicht Albtraum**: Dort löscht eine einzige Niederlage den Spielstand, und dein Test wäre vorbei.
-- Zu zweit an einem Rechner: Hauptmenü → **Zu zweit spielen**. Online zu zweit nur, wenn Seb dich darum bittet.
+- Zu zweit an einem Rechner: Hauptmenü → **Zu zweit spielen** → **Neues Spiel zu zweit**. Online zu zweit nur, wenn Seb dich darum bittet (so geht es: Abschnitt 7).
 
 Gespeichert wird automatisch im Browser. Bitte **nicht** im privaten Fenster spielen, immer denselben Browser nehmen und die Browserdaten während des Tests nicht löschen, sonst sind Spielstand, Notizen und Kampfprotokoll weg. Spielstände lassen sich nicht als Datei mitnehmen oder einspielen, darum gibt es auch keinen vorbereiteten Stand: alle spielen von vorne.
 
@@ -47,7 +47,9 @@ Das Spiel ist **absichtlich hart**. Niederlagen gehören dazu (sie erhöhen die 
 
 **Ein Spieltag** dauert rund 10 Minuten (5 Tag, 5 Nacht). Schlafen geht einmal pro Nacht.
 
-**Handy:** auf den Boden tippen zum Laufen, Personen antippen zum Sprechen, Knöpfe oben rechts (Stift = Notiz). **Gamepad:** Stick laufen, A Aktion, B Geistsicht, Y Notizbuch, Start Menü.
+**Handy** (quer halten): auf den Boden tippen zum Laufen, Personen antippen zum Sprechen. Oben rechts liegen die Knöpfe Notizbuch, Inventar, Pfad, Geistsicht, **Foto**, **Notiz** (Stift) und das **Zahnrad**: Das Zahnrad ist dein Esc, also das Menü mit Hilfe und Paket-Export. Im Kampf irgendwo tippen = Takt, Knöpfe unten rechts = Ausweichen und Parieren.
+
+**Gamepad:** Stick laufen, A Aktion und Takt, B Geistsicht (im Kampf parieren), X Fähigkeit einsetzen (im Kampf ausweichen), Y Inventar, Start Menü. Das Notizbuch erreichst du mit dem Gamepad über Y (Inventar) und dann LB/RB zum Reiter.
 
 Alle Tasten: Esc → Hilfe → Steuerung. Eigene Tasten: Esc → Optionen → Tastenbelegung.
 
@@ -57,9 +59,9 @@ Drück **N** (Handy: Stift oben rechts), sobald dir etwas auffällt. Lieber zu v
 
 1. Kategorie wählen: **Fehler**, **Balance**, **Text**, **Idee**
 2. Kurz schreiben, was passiert ist und was du erwartet hättest.
-3. **Strg+Enter** speichert. Esc bricht ab.
+3. **Strg+Enter** speichert (Handy: **Speichern** antippen). Esc bricht ab.
 
-Ort, Kapitel, Pfad, Sequenz, Schwierigkeit, Uhrzeit, der letzte Kampf und ein kleines Bildschirmfoto werden automatisch angehängt. Das musst du nicht dazuschreiben. Im Kampf geht N nicht: schreib die Notiz direkt danach (nach schweren Kämpfen erinnert dich das Spiel).
+Ort, Kapitel, Pfad, Sequenz, Schwierigkeit, Uhrzeit, der letzte Kampf und ein kleines Bildschirmfoto werden automatisch angehängt. Das musst du nicht dazuschreiben. Im Kampf und solange ein Gespräch oder Fenster offen ist, geht N nicht: schreib die Notiz direkt danach (nach schweren Kämpfen erinnert dich das Spiel). Über Esc → Hilfe → Playtest-Notiz geht es auch.
 
 Besonders wertvoll sind diese drei Sorten. Schreib sie gern so an den Anfang der Notiz:
 
@@ -81,12 +83,12 @@ Kapitel 3 endet mit dem Kampf gegen Starling am Endbahnhof von Dunscar. Ob du ge
 
 ## 5. Am Ende: Paket schicken
 
-1. **Esc → Hilfe → Playtest-Paket exportieren**
-2. Der Browser lädt **eine** Datei herunter: `nebelakten-playtest-JJJJMMTT-hhmm.json` (meist im Ordner *Downloads*).
+1. **Esc → Hilfe → Playtest-Paket exportieren** (Handy: Zahnrad oben rechts → Hilfe → Playtest-Paket exportieren)
+2. Der Browser lädt **eine** Datei herunter: `nebelakten-playtest-JJJJMMTT-hhmm.json` (meist im Ordner *Downloads*, am iPhone in der App *Dateien*).
 3. Schick diese Datei an Seb (so wie abgesprochen). Sie enthält deine Notizen, das Kampfprotokoll und die Statistik. Keine persönlichen Daten außer dem, was du selbst in Notizen schreibst.
 4. Fülle nach jedem Kapitel den [Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html) aus, solange alles frisch ist (2–3 Minuten, geht am Handy).
 
-**Optional, mit Konto:** Wenn du dich im Hauptmenü unter **Konto & Cloud** anmeldest (E-Mail und Passwort), heißt der Knopf in der Notiz „Speichern und hochladen“, und deine Notizen landen sofort bei Seb. Notizen, die du vorher nur gespeichert hast, schickst du in der Notizliste (N → Alle Notizen) mit **Hochladen** hinterher. Das Paket am Ende bitte trotzdem schicken, weil nur darin das Kampfprotokoll steckt.
+**Optional, mit Konto:** Wenn du dich unter Hauptmenü → **Extras** → **Konto & Cloud** anmeldest (E-Mail und Passwort), heißt der Knopf in der Notiz „Speichern und hochladen“, und deine Notizen landen sofort bei Seb. Notizen, die du vorher nur gespeichert hast, schickst du in der Notizliste (N → Alle Notizen) mit **Hochladen** hinterher. Das Paket am Ende bitte trotzdem schicken, weil nur darin das Kampfprotokoll steckt.
 
 Falls der Paket-Export nicht klappt: N → **Alle Notizen** → *Export Markdown* und die Datei schicken.
 
@@ -95,3 +97,20 @@ Falls der Paket-Export nicht klappt: N → **Alle Notizen** → *Export Markdown
 - Spiel hängt oder Bild bleibt schwarz: Seite neu laden (F5). Der Spielstand bleibt.
 - Etwas ging verloren: Hauptmenü → Spielstände → **Sicherungen** (Autospeicher vor Bossen, Ritualen und nach schweren Kämpfen).
 - Schreib danach eine Notiz mit **Blocker** am Anfang: was du zuletzt gemacht hast, und ob es wieder passiert.
+
+## 7. Online zu zweit (nur wenn Seb dich darum bittet)
+
+Online spielt ihr zu zweit auf dem Spielstand des **Hosts**. Der **Gast** steuert Spieler 2 und sieht das Bild des Hosts.
+
+1. **Host:** im Spiel **Esc → Online zu zweit → Raum öffnen**. Es erscheint ein Code aus fünf Zeichen (z. B. `K7QMR`). Den Code dem Gast schicken.
+2. **Gast:** Hauptmenü → **Zu zweit spielen → Online beitreten** → Code eintippen → **Beitreten**. Dort steht dann „Raum gefunden. Warte, bis der Host deinen Beitritt annimmt …“.
+3. **Host: Beitritt annehmen.** Beim Host erscheint der Hinweis „Jemand möchte online mitspielen“. Dann **Esc → Online zu zweit → Beitritt annehmen**. Bist du gerade im Kampf, im Gespräch oder in einer Szene, wartet die Anfrage, bis du fertig bist; danach erinnert dich das Spiel. Nimm nur an, wenn es wirklich dein Mitspieler ist. Nach **Ablehnen** bekommt der Raum einen neuen Code.
+4. Sobald die Verbindung steht, ist Spieler 2 im Spiel. Unten rechts (am Handy oben in der Mitte) sieht der Gast Ping und Weg (*direkt*).
+
+Wichtig:
+
+- **Netz:** Im Moment klappt nur eine **direkte Verbindung**. Spielt beide am normalen Internet zu Hause (WLAN oder Kabel), nicht über mobile Daten, Hotspot, Firmen-, Schul- oder Uni-Netz. Kommt nach etwa 25 Sekunden keine Verbindung zustande, sagt das Spiel Bescheid. Dann bitte eine Notiz („Blocker: Online-Verbindung“) und lokal oder allein weiterspielen.
+- **Host im Vordergrund lassen:** Wechselt der Host den Tab oder das Fenster, bleibt beim Gast das Bild stehen.
+- **Fliegt der Gast raus** (WLAN-Wackler), verbindet das Spiel bis zu einer Minute lang von selbst neu. Wer den Raum ganz verlassen hat, kommt mit demselben Code ohne neue Frage zurück, solange der Host den Raum offen hat.
+- **Notizen und Paket** gehen nur beim Host. Der Gast sagt seine Funde dem Host oder schreibt sie in den Fragebogen (dort „Zu zweit online“ wählen).
+
