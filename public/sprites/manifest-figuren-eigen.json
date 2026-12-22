@@ -2,7 +2,7 @@
  "version": 1,
  "batch": "figuren-eigen",
  "palette": "manifest-figuren_nachzuegler.json",
- "erzeugt": "python3 tools/art/figuren/figuren.py",
+ "erzeugt": "Paket PW (Astra), von Hand",
  "layout": "64x128, Reihen unten/links/rechts/oben, je 4 Schritte (Stand, Schritt, Stand, Schritt), Fußlinie y=30",
  "assets": [
   {
@@ -23,7 +23,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "6ceba10e85cd2f0e6613678cf0ff1ad952e64c099ceb266aaa4d4e10a22a741e"
+   "sha256": "a16054e38bacd8c5347471f6942c0e19e9ea0ea49bb5f8fbf2bb4249e6ea4354"
   },
   {
    "id": "fig_cwz_pfandmeister",
@@ -43,7 +43,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "1b44cb22e43971d16ab34e0d2a7154b201a5582811246684b60f40120161245c"
+   "sha256": "f13f73fcc4f5dbd044f0cf8f5f8f3e88447a0728fa281b0691a0b914fde594dc"
   },
   {
    "id": "fig_cwz_schneiderin",
@@ -63,7 +63,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "b75b9fc1f94aad44eb3f0db9da6c1240ec591865af704202afee09591161a0f7"
+   "sha256": "6bedad06496f66281bf70cab5e54e57d081d1466629666d4c698bd91e08ab764"
   },
   {
    "id": "fig_cwz_kassenwart",
@@ -83,7 +83,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "75b9e7c9f4c1ad17f7db56bd3dbf0a2fb6448e840337f8df3a78d1c1c4c79269"
+   "sha256": "55d0f89ae95389f0bcfc90d1e178eb81702cb74facc6573323c332b2f493098d"
   },
   {
    "id": "fig_cwz_kesselflicker",
@@ -103,7 +103,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "d6ae3b24662679bc5d0c711dd2ef6c9ca19268eb218e74de6530454e3255c9d8"
+   "sha256": "fcfd9b2426bd1ccfb1f8cdfb0b6dea17ab19d484f661b348904f8180a614b5d7"
   },
   {
    "id": "fig_cwz_aschehaendler",
@@ -123,7 +123,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "2fa182af3b5fbb2dd147479e3a20ddf4237670a7e75337af245ee06430d3d69c"
+   "sha256": "927bed3c0f29d22a1086ef40a98e466e15589d44628bc28c58e46f977e557ffe"
   },
   {
    "id": "fig_cwz_bleisetzer",
@@ -143,7 +143,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "5bd8dc275c5d2f4dba188842a21b559658930028e34efa876a1c17196121cce3"
+   "sha256": "86f3c517665171d0e6217c916927e449c5ed67d962097a0c7f53df928ac2df52"
   },
   {
    "id": "fig_cwz_schaetzerin",
@@ -163,7 +163,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "b1ce241592426a7dcf73c9791a1972ca20fe5620a42d3c1f69199ad2250fd96a"
+   "sha256": "f4f63b7835bebf4ca6fcb0fb0e4495a198006a1a53d9bb7f2c12bf0b74dcb501"
   },
   {
    "id": "fig_haus_maklerin",
@@ -183,7 +183,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "44843b6541ecf5f33ec6d0b61b456c5246fc77dd13394c4c1dcac57ccb0910d3"
+   "sha256": "2d1777e1485ec6b5234afbd1585650e98ff09845b0ca606853ab6cf8b132adbb"
   },
   {
    "id": "fig_nebel_kraemerin",
@@ -203,7 +203,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "eacd37ce0826b33cd2a726e5013c5e14e73fa4990c49ebbd3f65f2e7bb280588"
+   "sha256": "1f01d9cfdaa7b4662008a51497ded9210fa074aa42ad6034a7816682fc9a78d6"
   }
  ]
 }

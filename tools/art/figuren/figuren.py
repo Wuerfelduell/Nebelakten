@@ -1,3 +1,4 @@
+# Bilder seit Paket PW von Hand, Skript nicht mehr ausführen
 """Eigene Laufblätter (16x32, 4 Richtungen x 4 Schritte wie die NPC-Blätter) für zehn Figuren mit Leihbild.
 python3 tools/art/figuren/figuren.py -> public/sprites/characters/fig_<id>_walk.png, public/sprites/manifest-figuren-eigen.json
 Aufbau: handgezeichnete Silhouetten-Schablonen je Richtung (Stand, Schritt), Buchstaben = Körperteile; Kleidung, Haar, Hut und
