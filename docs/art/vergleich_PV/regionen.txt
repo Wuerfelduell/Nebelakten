@@ -1,0 +1,264 @@
+PV · Regionsvergleich mit main 807d7c31260946483e11602fb7d2d80b96c43099
+
+Ergebnis für 32 Schlüssel in 23 PNG-Dateien
+Alle 157 Einzelbilder erreichen mindestens 40 %. Niedrigster Wert 88,12 %.
+Davon 128 Figurenphasen in 16×32, Höhe 29–30 px, letzter deckender Pixel auf Zeile 30.
+Keine Bildwiederholung innerhalb eines Laufblatts oder einer Animation.
+Alpha auf allen Spielblättern ausschließlich 0 oder 255. Höchstens 40 deckende Farben je Blatt.
+Alle drei Außenbänke und beide Polsterbänke sind am Rand vollständig transparent.
+Keine Änderung außerhalb der unten genannten Ausschnitte. Blattmaße unverändert.
+
+Die Rohprüfung in pruefung.txt bezieht ihre 40 % auf ganze Dateien.
+PV wertet jede Phase und jede Richtung separat nach derselben Pixelformel aus.
+Nenner ist die Vereinigung aller vorher oder nachher sichtbaren Pixel.
+Zähler sind genau die darin geänderten RGBA-Werte. Ursprung oben links, Zählung ab 0.
+Alle übrigen Pixel wurden einschließlich RGB unter Alpha 0 direkt verglichen.
+
+BLÄTTER · Maße, Farben, Pixel in PV, übrige Pixel und Unterschiede im Rest
+Datei unter public/sprites/                            Maße  RGB       PV      Rest    Δ
+tilesets/C_04_altmarkt_tiles.png                    256×192   39     4096     45056      0
+props/kgl_staende.png                               192×384   38     5632     68096      0
+props/kgm_fischstand.png                              32×32   25     1024         0      0
+props/kgm_gewuerzstand.png                            32×32   25     1024         0      0
+props/kgm_kaesestand.png                              32×32   27     1024         0      0
+props/kgm_gefluegel.png                               32×32   26     1024         0      0
+props/kgm_blumenkarren.png                            32×24   34      768         0      0
+props/C_04_altmarkt_props.png                        128×64   32      512      7680      0
+tilesets/D_05_uhrturm.png                            128×96   28      512     11776      0
+tilesets/C_bahnhof_wexmoor_v2.png                   128×128   39     1536     14848      0
+props/ds_endbahnhof.png                             256×128   40     4096     28672      0
+props/wx_lok.png                                     192×56   37    10752         0      0
+props/R_bahnhof_props.png                           256×112   40     2560     26112      0
+props/innen2_anim.png                               128×608   38     4096     73728      0
+props/innen2_moebel_speisewagen.png                  128×64   40     3072      5120      0
+characters/fig_ds_waffenhaendlerin_walk.png          64×128   25     8192         0      0
+characters/fig_ds_kleiderhaendlerin_walk.png         64×128   31     8192         0      0
+characters/ko_ds_kraeuterfrau_walk.png               64×128   30     8192         0      0
+characters/ds_einwohner_4.png                        64×128   27     8192         0      0
+characters/ds_schichtgaenger_3.png                   64×128   28     8192         0      0
+characters/E_rattenfaenger_walk.png                  64×128   29     8192         0      0
+characters/k3_pelham_walk.png                        64×128   28     8192         0      0
+characters/fa2_traeger.png                           64×128   25     8192         0      0
+
+AUSSCHNITTE · Richtung und Phase, Position x,y, geändert/sichtbar, Anteil
+
+market_stall_0   tilesets/C_04_altmarkt_tiles.png   32×32 px
+  Einzelbild      48,48      905/964     93.88 %
+
+market_stall_1   tilesets/C_04_altmarkt_tiles.png   32×32 px
+  Einzelbild      80,48      864/938     92.11 %
+
+market_stall_2   tilesets/C_04_altmarkt_tiles.png   32×32 px
+  Einzelbild     112,48      865/956     90.48 %
+
+market_stall_3   tilesets/C_04_altmarkt_tiles.png   32×32 px
+  Einzelbild     144,48      850/940     90.43 %
+
+kgl_kastanien   props/kgl_staende.png   48×32 px
+  Phase 0           0,0    1041/1094     95.16 %
+  Phase 1          48,0    1044/1095     95.34 %
+
+kgl_zeitung   props/kgl_staende.png   32×32 px
+  Phase 0          0,32      820/878     93.39 %
+
+kgl_oel   props/kgl_staende.png   48×32 px
+  Phase 0         0,224    1074/1100     97.64 %
+
+kgm_fischstand   props/kgm_fischstand.png   32×32 px
+  Einzelbild        0,0      876/965     90.78 %
+
+kgm_gewuerzstand   props/kgm_gewuerzstand.png   32×32 px
+  Einzelbild        0,0      890/958     92.90 %
+
+kgm_kaesestand   props/kgm_kaesestand.png   32×32 px
+  Einzelbild        0,0      844/914     92.34 %
+
+kgm_gefluegel   props/kgm_gefluegel.png   32×32 px
+  Einzelbild        0,0      900/931     96.67 %
+
+kgm_blumenkarren   props/kgm_blumenkarren.png   32×24 px
+  Einzelbild        0,0      592/623     95.02 %
+
+fruit_cart   props/C_04_altmarkt_props.png   32×16 px
+  Einzelbild       96,0      368/389     94.60 %
+
+d_uhrturm_bench   tilesets/D_05_uhrturm.png   32×16 px
+  Einzelbild      96,48      314/329     95.44 %
+
+wx2_bahn_bank   tilesets/C_bahnhof_wexmoor_v2.png   32×16 px
+  Einzelbild       0,64      327/335     97.61 %
+
+wx2_bahn_kiosk   tilesets/C_bahnhof_wexmoor_v2.png   32×32 px
+  Einzelbild      64,64      721/797     90.46 %
+
+dsp_endbahnhof_waiting_bench   props/ds_endbahnhof.png   64×64 px
+  Einzelbild       64,0    1507/1698     88.75 %
+
+wx_lok   props/wx_lok.png   96×56 px
+  Phase 0           0,0    3417/3676     92.95 %
+  Phase 1          96,0    3448/3701     93.16 %
+
+r_bahnhof_gueterwagen   props/R_bahnhof_props.png   48×32 px
+  Einzelbild      192,0    1174/1224     95.92 %
+
+r_bahnhof_waerterhuette   props/R_bahnhof_props.png   32×32 px
+  Einzelbild     160,32      702/748     93.85 %
+
+i2_zugvorhang   props/innen2_anim.png   32×32 px
+  Phase 0         0,480      534/545     97.98 %
+  Phase 1        32,480      513/540     95.00 %
+  Phase 2        64,480      513/536     95.71 %
+  Phase 3        96,480      538/549     98.00 %
+
+i2_speisewagen_polsterbank   props/innen2_moebel_speisewagen.png   32×32 px
+  Einzelbild        0,0      729/737     98.91 %
+
+i2_speisewagen_polsterbank2   props/innen2_moebel_speisewagen.png   32×32 px
+  Einzelbild       32,0      715/738     96.88 %
+
+i2_speisewagen_gepaecknetz   props/innen2_moebel_speisewagen.png   32×32 px
+  Einzelbild       96,0      559/569     98.24 %
+
+npc_ds_waffenhaendlerin   characters/fig_ds_waffenhaendlerin_walk.png   16×32 px
+  unten 0           0,0      333/338     98.52 %
+  unten 1          16,0      327/331     98.79 %
+  unten 2          32,0      336/340     98.82 %
+  unten 3          48,0      330/333     99.10 %
+  links 0          0,32      271/281     96.44 %
+  links 1         16,32      314/319     98.43 %
+  links 2         32,32      277/286     96.85 %
+  links 3         48,32      320/326     98.16 %
+  rechts 0         0,64      273/283     96.47 %
+  rechts 1        16,64      317/322     98.45 %
+  rechts 2        32,64      279/288     96.88 %
+  rechts 3        48,64      323/329     98.18 %
+  oben 0           0,96      323/334     96.71 %
+  oben 1          16,96      323/332     97.29 %
+  oben 2          32,96      330/336     98.21 %
+  oben 3          48,96      324/328     98.78 %
+
+npc_ds_kleiderhaendlerin   characters/fig_ds_kleiderhaendlerin_walk.png   16×32 px
+  unten 0           0,0      361/361    100.00 %
+  unten 1          16,0      353/355     99.44 %
+  unten 2          32,0      363/363    100.00 %
+  unten 3          48,0      354/355     99.72 %
+  links 0          0,32      307/308     99.68 %
+  links 1         16,32      345/345    100.00 %
+  links 2         32,32      309/310     99.68 %
+  links 3         48,32      354/354    100.00 %
+  rechts 0         0,64      307/308     99.68 %
+  rechts 1        16,64      345/345    100.00 %
+  rechts 2        32,64      309/310     99.68 %
+  rechts 3        48,64      354/354    100.00 %
+  oben 0           0,96      333/334     99.70 %
+  oben 1          16,96      329/330     99.70 %
+  oben 2          32,96      337/338     99.70 %
+  oben 3          48,96      324/325     99.69 %
+
+npc_ds_kraeuterfrau   characters/ko_ds_kraeuterfrau_walk.png   16×32 px
+  unten 0           0,0      329/332     99.10 %
+  unten 1          16,0      317/325     97.54 %
+  unten 2          32,0      335/342     97.95 %
+  unten 3          48,0      309/317     97.48 %
+  links 0          0,32      305/318     95.91 %
+  links 1         16,32      318/330     96.36 %
+  links 2         32,32      314/325     96.62 %
+  links 3         48,32      317/331     95.77 %
+  rechts 0         0,64      305/318     95.91 %
+  rechts 1        16,64      318/330     96.36 %
+  rechts 2        32,64      314/325     96.62 %
+  rechts 3        48,64      317/331     95.77 %
+  oben 0           0,96      294/311     94.53 %
+  oben 1          16,96      280/300     93.33 %
+  oben 2          32,96      300/321     93.46 %
+  oben 3          48,96      283/300     94.33 %
+
+npc_ds_ok_kalkmarkt   characters/ds_einwohner_4.png   16×32 px
+  unten 0           0,0      303/328     92.38 %
+  unten 1          16,0      306/321     95.33 %
+  unten 2          32,0      309/328     94.21 %
+  unten 3          48,0      296/318     93.08 %
+  links 0          0,32      259/284     91.20 %
+  links 1         16,32      295/309     95.47 %
+  links 2         32,32      252/281     89.68 %
+  links 3         48,32      288/306     94.12 %
+  rechts 0         0,64      256/280     91.43 %
+  rechts 1        16,64      286/302     94.70 %
+  rechts 2        32,64      278/297     93.60 %
+  rechts 3        48,64      293/310     94.52 %
+  oben 0           0,96      300/322     93.17 %
+  oben 1          16,96      317/330     96.06 %
+  oben 2          32,96      318/335     94.93 %
+  oben 3          48,96      314/326     96.32 %
+
+npc_nba_prediger_geber   characters/ds_schichtgaenger_3.png   16×32 px
+  unten 0           0,0      318/341     93.26 %
+  unten 1          16,0      314/321     97.82 %
+  unten 2          32,0      323/345     93.62 %
+  unten 3          48,0      303/323     93.81 %
+  links 0          0,32      306/322     95.03 %
+  links 1         16,32      318/342     92.98 %
+  links 2         32,32      300/323     92.88 %
+  links 3         48,32      326/346     94.22 %
+  rechts 0         0,64      298/318     93.71 %
+  rechts 1        16,64      315/337     93.47 %
+  rechts 2        32,64      304/323     94.12 %
+  rechts 3        48,64      324/343     94.46 %
+  oben 0           0,96      321/334     96.11 %
+  oben 1          16,96      307/321     95.64 %
+  oben 2          32,96      326/339     96.17 %
+  oben 3          48,96      311/324     95.99 %
+
+npc_rattenfaenger   characters/E_rattenfaenger_walk.png   16×32 px
+  unten 0           0,0      317/331     95.77 %
+  unten 1          16,0      303/324     93.52 %
+  unten 2          32,0      320/340     94.12 %
+  unten 3          48,0      304/323     94.12 %
+  links 0          0,32      310/324     95.68 %
+  links 1         16,32      311/330     94.24 %
+  links 2         32,32      307/322     95.34 %
+  links 3         48,32      301/325     92.62 %
+  rechts 0         0,64      313/328     95.43 %
+  rechts 1        16,64      311/326     95.40 %
+  rechts 2        32,64      298/323     92.26 %
+  rechts 3        48,64      312/328     95.12 %
+  oben 0           0,96      346/360     96.11 %
+  oben 1          16,96      333/348     95.69 %
+  oben 2          32,96      346/365     94.79 %
+  oben 3          48,96      329/345     95.36 %
+
+npc_k3_pelham   characters/k3_pelham_walk.png   16×32 px
+  unten 0           0,0      315/330     95.45 %
+  unten 1          16,0      275/299     91.97 %
+  unten 2          32,0      292/312     93.59 %
+  unten 3          48,0      275/304     90.46 %
+  links 0          0,32      257/273     94.14 %
+  links 1         16,32      282/305     92.46 %
+  links 2         32,32      250/269     92.94 %
+  links 3         48,32      289/305     94.75 %
+  rechts 0         0,64      262/275     95.27 %
+  rechts 1        16,64      287/304     94.41 %
+  rechts 2        32,64      262/273     95.97 %
+  rechts 3        48,64      291/307     94.79 %
+  oben 0           0,96      296/311     95.18 %
+  oben 1          16,96      283/301     94.02 %
+  oben 2          32,96      298/313     95.21 %
+  oben 3          48,96      285/299     95.32 %
+
+npc_fa2_traeger   characters/fa2_traeger.png   16×32 px
+  unten 0           0,0      284/313     90.73 %
+  unten 1          16,0      276/299     92.31 %
+  unten 2          32,0      273/305     89.51 %
+  unten 3          48,0      267/292     91.44 %
+  links 0          0,32      265/295     89.83 %
+  links 1         16,32      262/295     88.81 %
+  links 2         32,32      271/300     90.33 %
+  links 3         48,32      267/303     88.12 %
+  rechts 0         0,64      273/301     90.70 %
+  rechts 1        16,64      254/288     88.19 %
+  rechts 2        32,64      269/300     89.67 %
+  rechts 3        48,64      267/297     89.90 %
+  oben 0           0,96      298/322     92.55 %
+  oben 1          16,96      291/316     92.09 %
+  oben 2          32,96      296/326     90.80 %
+  oben 3          48,96      295/316     93.35 %
