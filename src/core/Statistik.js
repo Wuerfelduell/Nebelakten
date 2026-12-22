@@ -135,7 +135,8 @@ export const statistikMethods = {
     return {
       zeit: Math.round(lauf.zeit),
       sp,
-      faelle: entscheidungen.length,
+      // Neulings-Durchlauf 22.12.: Ein Ende kann zwei Fälle schließen (Fall 7 und 8 gemeinsam), der Rückblick zählte dann 8 statt 9
+      faelle: entscheidungen.reduce((n, id) => n + Math.max(1, (this.content.endings[id].complete_quests ?? []).filter((q) => /^case_\d+$/.test(q)).length), 0),
       neben: Math.max(0, this.statNeben() - lauf.start.neben),
       entscheidungen,
       koop: !!sp[2],
