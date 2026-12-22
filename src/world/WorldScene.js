@@ -38,6 +38,7 @@ import { WorldSceneSicht } from './WorldSceneSicht.js';
 import { WorldSceneMacht } from './WorldSceneMacht.js';
 import { WorldSceneAktion } from './WorldSceneAktion.js';
 import { mixin } from '../core/mixin.js';
+import { ptMischung } from './PtMischung.js';
 export { VIEW_W, VIEW_H, PLAYER_PALETTE } from './weltKonstanten.js';
 export { tileIndexFor } from './weltThemen.js';
 export { MACHT, gefahrRand, machtOf } from './weltMacht.js';
@@ -143,6 +144,7 @@ export class WorldScene extends Phaser.Scene {
     this.buildLamps();
     this.buildWindows();
     this.buildObjects();
+    ptMischung(this); // Paket PT: alte und neue Requisiten gemischt (Seb 21.12.)
     this.startAmbience();
     this.beyAuras = new BeyonderAuras(this); // Geistsicht: Aura um alle Pfadgänger (Figuren und Gegner)
     this.buildNpcs();

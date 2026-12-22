@@ -2563,11 +2563,11 @@
         {
           "sprite": "wx_lok",
           "tile": [
-            6,
+            17,
             7
           ],
           "offset": [
-            0,
+            8,
             16
           ],
           "origin": [
@@ -2587,12 +2587,12 @@
         {
           "sprite": "r_bahnhof_gueterwagen",
           "tile": [
-            30,
+            22,
             7
           ],
           "offset": [
             0,
-            8
+            19
           ],
           "origin": [
             0.5,
@@ -2611,12 +2611,12 @@
         {
           "sprite": "r_bahnhof_gueterwagen",
           "tile": [
-            35,
+            25,
             7
           ],
           "offset": [
             0,
-            8
+            19
           ],
           "origin": [
             0.5,
@@ -2748,53 +2748,6 @@
           "solid": [
             12,
             8,
-            0,
-            -4
-          ],
-          "cover": true
-        },
-        {
-          "sprite": "r_bahnhof_kiste",
-          "tile": [
-            25,
-            15
-          ],
-          "offset": [
-            0,
-            8
-          ],
-          "origin": [
-            0.5,
-            1
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            12,
-            8,
-            0,
-            -4
-          ]
-        },
-        {
-          "sprite": "r_bahnhof_kohlehaufen",
-          "tile": [
-            12,
-            16
-          ],
-          "offset": [
-            0,
-            8
-          ],
-          "origin": [
-            0.5,
-            1
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            28,
-            10,
             0,
             -4
           ],
@@ -2963,29 +2916,6 @@
           ]
         },
         {
-          "sprite": "wx2_bahn_saeule",
-          "tile": [
-            12,
-            4
-          ],
-          "offset": [
-            0,
-            8
-          ],
-          "origin": [
-            0.5,
-            1
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            16,
-            8,
-            0,
-            -4
-          ]
-        },
-        {
           "sprite": "wx2_bahn_karren",
           "tile": [
             9,
@@ -3043,21 +2973,6 @@
           "tile": [
             20,
             4
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            12,
-            8,
-            0,
-            2
-          ]
-        },
-        {
-          "sprite": "wx2_salzfass",
-          "tile": [
-            13,
-            9
           ],
           "alpha": 1,
           "ysort": true,
