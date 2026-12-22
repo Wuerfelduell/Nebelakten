@@ -769,6 +769,14 @@
       },
       "barnaby": {
         "text": "Wieder Rook? ... Gut. Holt soll ihn rauslassen. Und Barnaby bekommt eine Entschuldigung vom Revier. Schriftlich.",
+        "texte": [
+          {
+            "requires_flags": [
+              "holt_suspended"
+            ],
+            "text": "Wieder Rook? ... Gut. Ich schließe ihm selbst auf, Holt ist ja nicht mehr da. Und Barnaby bekommt eine Entschuldigung vom Revier. Schriftlich."
+          }
+        ],
         "sets_flags": [
           "barnaby_free"
         ],
@@ -1338,7 +1346,7 @@
         "choices": [
           {
             "text": "Ja. Lösen wir beide zusammen.",
-            "next": "hub",
+            "next": "accuse78",
             "requires_quests_active": [
               "case_08"
             ]

@@ -1235,7 +1235,10 @@
           "requires_flags": [
             "case_07_closed"
           ]
-        }
+        },
+        "ziel_aus_quests": [
+          "case_08"
+        ]
       }
     ],
     "lead": {
@@ -1511,6 +1514,15 @@
         }
       },
       {
+        "text": "Sichere beides mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "d9_ernte",
+            "d9_stern"
+          ]
+        }
+      },
+      {
         "text": "Optional: Wer schreibt die Briefe über dich?",
         "done": {
           "requires_conclusions": [
@@ -1572,6 +1584,20 @@
           "case_09"
         ],
         "text": "Inspektorin Marlowe hat Post bekommen, die dich betrifft. Sprich sie im Revier an.",
+        "target": {
+          "map": "revier",
+          "id": "marlowe",
+          "label": "Inspektorin Marlowe"
+        }
+      },
+      {
+        "requires_flags": [
+          "case_08_closed"
+        ],
+        "hide_if_quests": [
+          "case_09"
+        ],
+        "text": "Inspektorin Marlowe wartet auf deinen Bericht. Sprich sie im Revier an.",
         "target": {
           "map": "revier",
           "id": "marlowe",
