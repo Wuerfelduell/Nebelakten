@@ -255,6 +255,25 @@ test('Host-Ende während Rejoin und freiwilliger Gast-Austritt räumen beide Sei
   h.close();
 });
 
+test('Gast-Klick auf einen Knopf, der beim Host weiter unten liegt: Host scrollt hin, verdeckte Knöpfe bleiben gesperrt', () => {
+  // Koop-Prüfung 22.12.: Der Gast scrollt seine Kopie selbst (Ritual im Pfad-Tab); beim Host lag der Knopf unter dem Rand.
+  const h = host(); let clicks = 0, top = 1800, deckel = false;
+  const button = {
+    closest: selector => selector.includes('.prompt2') ? button : null,
+    getBoundingClientRect: () => ({ left: 0, top, width: 10, height: 10 }),
+    scrollIntoView: () => { top = 300; },
+    ownerDocument: { elementFromPoint: (x, y) => (y < 720 && !deckel ? button : null) },
+    contains: el => el === button, dispatchEvent: () => clicks++,
+  };
+  h.ctx.ui.root.children = [button]; h.lastUi = { html: h.ctx.ui.root.innerHTML, cls: '', rev: 1 };
+  h.guestClick({ path: [0], rev: 1 });
+  assert.equal(clicks, 1);
+  assert.equal(top, 300);
+  top = 1800; deckel = true;
+  h.guestClick({ path: [0], rev: 1 });
+  assert.equal(clicks, 1, 'verdeckt: kein Klick');
+});
+
 test('Veraltete Menüklicks und Kampftasten lösen keine andere Aktion aus; keyup funktioniert nach Kontextwechsel', () => {
   const h = host(); let clicks = 0;
   const button = {
