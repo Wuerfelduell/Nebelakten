@@ -47,7 +47,7 @@ Das Kampfprotokoll läuft immer mit, auch ohne Playtest-Modus. Die Einzel-Export
 
 Seit 22.12. (PR #495, #498) muss der **Host jeden neuen Gast annehmen**: Esc → Online zu zweit → **Beitritt annehmen** (oder Ablehnen, dann gilt ein neuer Code). Im Kampf, in Gesprächen und Szenen wartet die Anfrage. Schritt für Schritt steht es in Abschnitt 7 der Anleitung ([DE](anleitung-tester.md#7-online-zu-zweit-nur-wenn-seb-dich-darum-bittet), [EN](anleitung-tester-en.md#7-online-co-op-only-if-seb-asks-you-to)).
 
-Die Umleitung (TURN) läuft seit 22.12. über die Edge Function `nebelakten-turn`. Solange sie im Supabase-Dashboard nicht angelegt ist (zwei Schritte, siehe [checkliste-seb.md](checkliste-seb.md#online-koop-umleitung-einrichten) und [docs/online-koop.md](../online-koop.md#umleitung-turn-einrichten)), klappt Online-Koop **nur bei direkter Verbindung**: beide im Heimnetz, nicht über Mobilfunk, Hotspot, Firmen- oder Schulnetz. Darum steht in der Anleitung „Online nur, wenn Seb darum bittet“.
+Die Umleitung (TURN) läuft seit 22.12. über die Edge Function `nebelakten-turn`. Die Funktion ist angelegt. Bis die restlichen Einrichtungsschritte erledigt sind (siehe [checkliste-seb.md](checkliste-seb.md#online-koop-umleitung-einrichten)), klappt Online-Koop **nur bei direkter Verbindung**. Das geht meist auch zwischen zwei Haushalten mit normalem Internet; über Mobilfunk, Hotspot, Firmen- oder Schulnetz scheitert es eher. Darum steht in der Anleitung „Online nur, wenn Seb darum bittet“.
 
 ## Zwei Einstiege vergleichen (A/B)
 

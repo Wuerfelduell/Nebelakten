@@ -112,7 +112,7 @@ Online, you both play on the **host's** save. The **guest** controls Player 2 an
 
 Important:
 
-- **Network:** right now only a **direct connection** works. Both of you should play on normal home internet (Wi-Fi or cable), not on mobile data, a hotspot, or a company, school or university network. If no connection comes up after about 25 seconds, the game tells you. Then please write a note ("Blocker: online connection") and continue locally or solo.
+- **Network:** right now only a **direct connection** between your devices works. With normal home internet (Wi-Fi or cable) that usually works, even from two different homes. On mobile data, a hotspot, or a company, school or university network it is more likely to fail. If no connection comes up after about 25 seconds, the game tells you. Then please write a note ("Blocker: online connection") and continue locally or solo.
 - **Host stays in the foreground:** if the host switches tabs or windows, the guest's picture freezes.
 - **If the guest drops out** (Wi-Fi hiccup), the game reconnects on its own for up to a minute. Someone who left the room comes back with the same code without a new question, as long as the host keeps the room open.
 - **Notes and the package** only work for the host. The guest tells the host what they found, or writes it into the questionnaire (pick "Two players, online" there).
