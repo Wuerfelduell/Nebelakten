@@ -30,6 +30,7 @@ import { registerServiceWorker, swBereit } from './core/ServiceWorker.js';
 import { skipTraining } from './core/Lehrstunde.js';
 import { einstiegAusUrl, einstiegWahl, einstiegVariante, einstiegSetzen } from './core/Einstieg.js';
 import { OnlineHost, OnlineGuest, leseRueckkehr } from './net/Online.js';
+import { localSignalRequested } from './net/Signal.js';
 import { cleanRoomCode, validRoomCode } from './net/keys.js';
 import { createSaves, speichereWeltstand } from './core/Spielstaende.js';
 import { grabThumb } from './core/Vorschaubild.js';
@@ -658,7 +659,8 @@ if (typeof RTCPeerConnection !== 'undefined' && typeof HTMLCanvasElement !== 'un
   ui.net = {
     cleanCode: cleanRoomCode,
     validCode: validRoomCode,
-    makeHost: (onStatus) => new OnlineHost({ game, ui, state, music }, onStatus),
+    // Fremde Beitritte bestätigt der Host; nur der lokale Testtreffpunkt (?netlocal, gleicher Browser) verzichtet darauf.
+    makeHost: (onStatus) => new OnlineHost({ game, ui, state, music, confirmJoin: !localSignalRequested(location.search) }, onStatus),
     makeGuest: (onStatus) => new OnlineGuest({ game, ui, music, frame }, onStatus),
   };
   window.addEventListener('beforeunload', () => { ui.netHost?.close(); ui.netGuestConn?.leave({ reload: true }); });

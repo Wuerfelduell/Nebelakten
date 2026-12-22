@@ -30,7 +30,7 @@ export function readSignal(raw) {
       if (raw.proof != null && !/^[0-9a-f]{32}$/.test(String(raw.proof))) return null;
       return shortId(from) ? (raw.proof != null ? { ...header, proof: raw.proof } : header) : null;
     case 'bye': return shortId(from) ? header : null;
-    case 'full': return shortId(to) ? header : null;
+    case 'full': case 'wait': return shortId(to) ? header : null;
     case 'closed': return to === '*' ? header : null;
     case 'offer': case 'answer':
       return (shortId(to) || shortId(from)) && typeof raw.sdp === 'string' && raw.sdp.length > 0 && raw.sdp.length <= 128 * 1024

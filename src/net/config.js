@@ -17,12 +17,12 @@ const STUN_SERVERS = [
  */
 const TURN_SERVERS = [];
 /**
- * Abruf-Adresse für TURN-Zugänge, die der Anbieter selbst ausstellt (empfohlen, siehe docs/online-koop.md):
- * Metered „Open Relay“, kostenlos 20 GB im Monat: 'https://<app>.metered.live/api/v1/turn/credentials?apiKey=<API-Key>'.
- * Der apiKey dort ist laut Metered für den Browser gedacht (nicht der „secretKey“!). Antwort: Liste von ICE-Servern.
- * Leer = keine Umleitung, nur direkte Verbindungen.
+ * Abruf-Adresse für TURN-Zugänge: eigene Edge Function im Supabase-Projekt (supabase/functions/nebelakten-turn). Sie hält
+ * den Anbieter-Schlüssel geheim, gibt kurzlebige Zugänge (24 h) aus und begrenzt Abrufe je Anschluss. Antwort: Liste von
+ * ICE-Servern. Ist sie nicht erreichbar, geht es ohne Umleitung weiter (direkte Verbindungen klappen trotzdem).
+ * Nie wieder einen Anbieter-Schlüssel (apiKey/secretKey) hier eintragen: Das Repo ist öffentlich.
  */
-export const TURN_CREDENTIALS_URL = 'https://wuerfelduell.metered.live/api/v1/turn/credentials?apiKey=4f1589e898194e39f08f6e2fa8529206b0b3';
+export const TURN_CREDENTIALS_URL = `${SUPABASE_URL}/functions/v1/nebelakten-turn`;
 
 const ls = (k) => { try { return globalThis.localStorage?.getItem(k) ?? null; } catch { return null; } };
 const listOf = (v) => (Array.isArray(v) ? v : [v]).filter((s) => s && s.urls);
