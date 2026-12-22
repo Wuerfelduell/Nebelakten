@@ -31,7 +31,8 @@ const UI_EVERY = 33; // ms: so oft höchstens ein Oberflächen-Update
 const JOIN_EVERY = 1500;
 const JOIN_TIMEOUT = 15000;
 const ASK_TIMEOUT = 90000; // so lange wartet eine Beitrittsanfrage auf das Ja des Hosts
-const WAIT_TIMEOUT = ASK_TIMEOUT + 15000; // so lange wartet der Gast darauf
+const WAIT_SILENCE = 20000; // Host meldet „warte“ bei jedem Anklopfen; bleibt das so lange aus, gibt der Gast auf
+const ASK_TICK = 1000;
 const REJOIN_TIMEOUT = 60000; // so lange versucht der Gast nach einem Abriss, wieder in den Raum zu kommen
 const STALL = 8000; // so lange darf die Verbindung „disconnected“ hängen, dann gilt sie als abgerissen
 const CONNECT_TIMEOUT = 25000; // so lange darf der Aufbau dauern (ohne direkten Weg hängt er sonst ewig)
@@ -295,8 +296,26 @@ export class OnlineHost {
     this.sig?.send({ type: 'wait', ...to });
     if (!first) return;
     clearTimeout(this.askTimer);
-    this.askTimer = setTimeout(() => this.rejectJoin({ renew: false }), ASK_TIMEOUT);
+    // Die Frist läuft nur, solange der Host das Pausemenü öffnen kann: Im Kampf, in Gesprächen und Szenen geht Esc nicht.
+    // Dort bleibt die Anfrage stehen; danach erinnert ein neuer Hinweis daran (Koop-Prüfung 22.12.).
+    let left = ASK_TIMEOUT, warBusy = false;
+    const tick = () => {
+      if (this.asking?.from !== from) return;
+      const busy = this.hostBusy();
+      if (warBusy && !busy && this.status === 'ask') this.setStatus('ask', 'again');
+      warBusy = busy;
+      if (!busy) left -= ASK_TICK;
+      if (left <= 0) { this.rejectJoin({ renew: false }); return; }
+      this.askTimer = setTimeout(tick, ASK_TICK);
+    };
+    this.askTimer = setTimeout(tick, ASK_TICK);
     this.setStatus('ask');
+  }
+
+  /** Host kann gerade nicht ins Pausemenü (Kampf, Gespräch, Szene): Beitrittsfrage wartet. */
+  hostBusy() {
+    const ui = this.ctx.ui;
+    return !!(ui?.combatScene || ui?.modal && ui.modal !== 'pause');
   }
 
   /** Host sagt Ja: Verbindung zu genau diesem Gast aufbauen. */
@@ -745,9 +764,19 @@ export class OnlineHost {
     if (!this.currentUi(rev) || !Array.isArray(path)) return;
     const el = this.guestTarget(path);
     if (!el) return;
-    const r = el.getBoundingClientRect();
-    const opts = { bubbles: true, cancelable: true, clientX: r.left + r.width * fx, clientY: r.top + r.height * fy, button: 0 };
-    if (!el.contains(el.ownerDocument.elementFromPoint(opts.clientX, opts.clientY))) return;
+    const punkt = () => {
+      const r = el.getBoundingClientRect();
+      return { bubbles: true, cancelable: true, clientX: r.left + r.width * fx, clientY: r.top + r.height * fy, button: 0 };
+    };
+    let opts = punkt();
+    const getroffen = () => el.contains(el.ownerDocument.elementFromPoint(opts.clientX, opts.clientY));
+    if (!getroffen()) {
+      // Der Gast scrollt seine Kopie selbst: Knöpfe weiter unten (Ritual im Pfad-Tab, lange Listen) liegen beim Host dann
+      // außerhalb des sichtbaren Bereichs. Erst dorthin scrollen; verdeckte Elemente bleiben weiter gesperrt (Koop-Prüfung 22.12.).
+      el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      opts = punkt();
+      if (!getroffen()) return;
+    }
     const event = new MouseEvent('click', opts);
     event.fromGuest = true;
     el.dispatchEvent(event);
@@ -952,10 +981,12 @@ export class OnlineGuest {
     if (m.to !== this.id || m.request !== this.request) return;
     if (m.type === 'wait') {
       // Host muss den Beitritt erst bestätigen: weiter anklopfen, aber länger Geduld haben.
-      if (this.peerToken || this.status !== 'joining') return;
+      // Der Host wiederholt „warte“ bei jedem Anklopfen, solange seine Frage offen ist (auch während er kämpft); erst wenn
+      // das ausbleibt, gibt der Gast auf.
+      if (this.peerToken || !['joining', 'waiting'].includes(this.status)) return;
       clearTimeout(this.giveUp);
-      this.giveUp = setTimeout(() => { if (this.status === 'waiting') { this.leave(); this.setStatus('full', 'denied'); } }, WAIT_TIMEOUT);
-      this.setStatus('waiting');
+      this.giveUp = setTimeout(() => { if (this.status === 'waiting') { this.leave(); this.setStatus('full', 'denied'); } }, WAIT_SILENCE);
+      if (this.status !== 'waiting') this.setStatus('waiting');
       return;
     }
     if (m.type === 'full') {

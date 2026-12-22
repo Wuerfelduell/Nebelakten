@@ -975,7 +975,11 @@ function netOpen(ui) {
     if (status === 'quality') { netQualityUpdate(ui, info); return; }
     const imMenue = ui.modal === 'pause' && ui.titleView === 'online';
     if (imMenue) showPauseMenu(ui, '', { view: 'online', focus: status === 'error' ? 'netopen' : status === 'ask' ? 'netaccept' : 'netclose' });
-    if (status === 'ask' && !imMenue) ui.toast?.('Jemand möchte online mitspielen. Esc → Online zu zweit: annehmen oder ablehnen.');
+    if (status === 'ask' && !imMenue) {
+      ui.toast?.(host.hostBusy?.() ? 'Jemand möchte online mitspielen. Die Anfrage wartet: Danach Esc → Online zu zweit, annehmen oder ablehnen.'
+        : info === 'again' ? 'Die Beitrittsanfrage wartet noch: Esc → Online zu zweit, annehmen oder ablehnen.'
+          : 'Jemand möchte online mitspielen. Esc → Online zu zweit: annehmen oder ablehnen.');
+    }
     if (status === 'connected') { ui.state.erfolgEreignis?.('online'); ui.state.checkErfolge?.(); }
     if (status === 'connected' && ui.modal !== 'pause') ui.toast?.('Spieler 2 ist online verbunden.');
     if (status === 'left' && ui.modal !== 'pause') ui.toast?.(info === 'lost' ? 'Verbindung zu Spieler 2 unterbrochen. Du kannst seine Figur weitersteuern; der Raum bleibt zum Wiederverbinden offen.' : 'Spieler 2 hat die Online-Verbindung beendet.');

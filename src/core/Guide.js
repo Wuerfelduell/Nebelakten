@@ -477,9 +477,14 @@ export function questTarget(state, questId) {
   const finish = (src) => finishTarget(state, base, src);
   // Codex OA S2: Ein Kapitelschritt, der über Einzelaufträge läuft (Briarholt: „Geh mit Frost den Akten nach“), zeigt auf
   // das Ziel des ersten laufenden Einzelauftrags. Vorher blieb Frost markiert, obwohl er erst nach vier Fährten etwas sagt.
-  for (const sub of step.ziel_aus_quests ?? []) {
+  // `ziel_aus_quests_ab`: erst ab dieser Bedingung (Fall 7 folgt Fall 8 erst, nachdem Marlowe beide Fälle zusammengelegt hat)
+  for (const sub of step.ziel_aus_quests_ab && !state.meets(step.ziel_aus_quests_ab) ? [] : step.ziel_aus_quests ?? []) {
     if (sub === questId || state.quests[sub] !== 'active') continue;
     const t = questTarget(state, sub);
+    // Neulings-Durchlauf 22.12. (Fall 7 folgt Fall 8): Ist das Ziel des Einzelauftrags das Notizbuch, öffnet J dessen Fall
+    const fall = t?.notebook && !t.reiter ? c.quests[sub]?.case : null;
+    const nr = fall && fall !== q.case && fall !== 'side' ? c.cases?.find((x) => x.id === fall)?.title?.split(':')[0] : null;
+    if (t && nr && t.notebook === 'Im Notizbuch zwei Informationen verknüpfen') return { ...t, quest: questId, step: step.text, notebook: `Im Notizbuch unter „${nr}“ zwei Informationen verknüpfen`, reiter: fall };
     if (t) return { ...t, quest: questId, step: step.text };
   }
   // Festes Ziel, solange es noch etwas hergibt. Tester 14.12. (Bojenhafen): Nach dem Pegelpfahl stand „· hier“ fest,
@@ -530,13 +535,21 @@ export function questTarget(state, questId) {
     // Fragenkette bei derselben Figur (Jasper Reed: erst „Miss Wren sagt …“, dann „Kanal“, dann „Wohin“): Die fehlenden
     // Bausteine gibt sie selbst her, also schlicht zu ihr, ohne „braucht erst: … 1 von 2 Quellen“ (Hoa-Playtest 09.12.)
     const fromBest = (id) => (idx.clue[id] ?? []).some((x) => x.map === best.map && x.id === best.id);
-    if (blockers.length && blockers.every((b) => !b.notebook && b.clues.length && b.clues.some(fromBest))) return finish(best);
+    // Neulings-Durchlauf 22.12. (Fall 5, Brannock): Verlangt die Frage einen bestimmten Fund („Hier steht „M. V.“ in deinem
+    // Auftragsbuch“), zählt nur dieser. Vorher reichte, dass die Figur irgendeinen Fund zur selben Information hergibt, und der
+    // Wegweiser blieb bei Brannock stehen, obwohl erst das Auftragsbuch daneben die Frage öffnet.
+    const gateClues = dialogueGate(state, best.dialogue, best.node).flatMap((cond) => [
+      ...(cond.requires_clues ?? []).filter((x) => !state.hasClue(x)),
+      ...(cond.requires_any_clues && !cond.requires_any_clues.some((x) => state.hasClue(x)) ? cond.requires_any_clues : []),
+    ]);
+    const direkt = gateClues.filter((id) => !fromBest(id));
+    if (blockers.length && !direkt.length && blockers.every((b) => !b.notebook && b.clues.length && b.clues.some(fromBest))) return finish(best);
     if (blockers.length) {
       // Geht es auch jetzt schon, nur mit schlechterem Ausgang? Dann sagt der Wegweiser das dazu.
       const easier = sorted.some((s) => s !== best && (honorOf(s) ?? 0) > 0 && !sourceBlockers(state, s).length);
       const shown = blockers.slice(0, 2).map((b) => b.text).join(' ');
       const because = `${best.name} braucht ${easier ? 'für den besten Ausgang ' : ''}erst: ${shown}${blockers.length > 2 ? ` (und ${blockers.length - 2} weitere Lücken, siehe Notizbuch)` : ''}`;
-      const clueSrcs = blockers.flatMap((b) => b.clues).flatMap((id) => idx.clue[id] ?? []).filter((x) => !(x.map === best.map && x.id === best.id));
+      const clueSrcs = (direkt.length ? direkt : blockers.flatMap((b) => b.clues)).flatMap((id) => idx.clue[id] ?? []).filter((x) => !(x.map === best.map && x.id === best.id));
       const sub = [...clueSrcs].sort((a, b) => rank(a) - rank(b))[0];
       // Nur das Gebiet verraten, nicht den Fleck: ohne `id` gibt es in der Welt keine Markierung, nur den Weg zum Ort
       // Liegt die Quelle hinter einer Tür, die es noch nicht gibt, zeigt der Wegweiser erst auf das, was sie öffnet
@@ -554,7 +567,14 @@ export function questTarget(state, questId) {
         return { ...t, id: c.npcs[sub.id] ? t.id : null, name: c.npcs[sub.id] ? t.name : 'Genauer umsehen', vague: !c.npcs[sub.id], because, via: best.name,
           exact: { name: t.name, npc: !!c.npcs[sub.id], hidden: !!sub.def?.hidden } };
       }
-      if (blockers.some((b) => b.notebook)) return { ...base, notebook: 'Im Notizbuch zwei Informationen verknüpfen', because };
+      if (blockers.some((b) => b.notebook)) {
+        // Neulings-Durchlauf 22.12. (Fall 7 → „Miss Wrens Grund“): Liegt das Paar in einem anderen Fall, öffnete J den Reiter des
+        // verfolgten Falls, und dort ließ sich nichts verknüpfen. Jetzt nennt der Wegweiser den Fall, und J öffnet dessen Reiter.
+        const fall = blockers.find((b) => b.notebook)?.gap?.deduction?.case;
+        const anders = fall && fall !== q.case && fall !== 'side' ? c.cases?.find((x) => x.id === fall) : null;
+        const nr = anders?.title?.split(':')[0];
+        return { ...base, notebook: nr ? `Im Notizbuch unter „${nr}“ zwei Informationen verknüpfen` : 'Im Notizbuch zwei Informationen verknüpfen', ...(nr ? { reiter: fall } : {}), because };
+      }
       return { ...finish(best), because };
     }
     // Liegt das Ziel hinter einer Tür, die erst mit Wissen erscheint (Krypta unter St. Ebba: Information „crypt“)?
@@ -706,7 +726,11 @@ export function advice(state, speaker = null) {
   // Offene Spuren (z. B. Nan Kettle am Nachtmarkt): wer hat nach einem gefragt, und wo steht er
   for (const lead of state.openLeads()) {
     const t = leadTarget(state, lead);
-    lines.push(t ? `Und ${t.name} hat nach dir gefragt, ${place(t)}. Es geht um ${q(c.quests[lead.quest].title.replace(/^Fall \d+: /, ''))}.` : `Und noch etwas: ${lead.text}`);
+    const titel = q(c.quests[lead.quest].title.replace(/^Fall \d+: /, ''));
+    // Neulings-Durchlauf 22.12.: Marlowes eigener Rat sagte „Und Inspektorin Marlowe hat nach dir gefragt, gleich hier“ über sie selbst.
+    // Der neue Fall kommt erst beim nächsten Ansprechen (Startknoten), also sagt sie das in der ersten Person.
+    if (t && speaker && t.id === speaker && t.map === state.map) lines.push(`Und ich habe einen neuen Fall für dich: ${titel}. Sprich mich gleich noch einmal an.`);
+    else lines.push(t ? `Und ${t.name} hat nach dir gefragt, ${place(t)}. Es geht um ${titel}.` : `Und noch etwas: ${lead.text}`);
   }
   if (!lines.length) {
     const side = active.find((id) => c.quests[id].kind !== 'main');
