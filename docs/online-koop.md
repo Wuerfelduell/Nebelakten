@@ -63,14 +63,20 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
 
 Eine Umleitung braucht es nur, wenn zwei Netze keinen direkten Weg finden (Mobilfunk, Firmen-/Schulnetz, manche Router). Das
 Spiel versucht immer zuerst den direkten Weg; die Umleitung ist nur der Rückfall. Empfohlen und kostenlos: **Metered Open Relay**
-(20 GB im Monat, Anmeldung nötig). **Eingerichtet seit 29.11.: App `wuerfelduell` (Seb), Adresse in `src/net/config.js`.**
+(20 GB im Monat, Anmeldung nötig). **Eingerichtet: App `wuerfelduell` (Seb).**
 
-1. Auf https://www.metered.ca/tools/openrelay/ ein kostenloses Konto anlegen. Dabei einen App-Namen wählen (z. B. `nebelakten`).
-2. Im Dashboard den **API-Key** kopieren (nicht den *Secret Key*; der API-Key ist laut Metered für den Browser gedacht).
-3. In `src/net/config.js` eintragen:
-   `export const TURN_CREDENTIALS_URL = 'https://nebelakten.metered.live/api/v1/turn/credentials?apiKey=<API-Key>';`
-4. Fertig. Das Spiel holt sich bei jedem Verbindungsaufbau frische Zugänge (zwischengespeichert 10 min). Ist der Abruf kaputt
-   oder das Kontingent leer, geht es ohne Umleitung weiter (direkte Verbindungen klappen dann trotzdem).
+Seit 22.12. holt das Spiel die Zugänge über die eigene Edge Function `nebelakten-turn` (Code in
+`supabase/functions/nebelakten-turn/index.ts`, Adresse in `src/net/config.js`). Sie hält den Metered-**Secret Key** als
+Supabase-Secret `METERED_SECRET_KEY`, legt Zugänge mit 24 Stunden Laufzeit an, erneuert sie rechtzeitig und lässt je Anschluss
+höchstens 20 Abrufe pro Stunde zu. Ein Anbieter-Schlüssel gehört nie in den Spielcode: Das Repo ist öffentlich.
+
+Einrichten (einmalig, Dashboard):
+1. Supabase → Edge Functions → neue Funktion `nebelakten-turn` mit dem Code aus dem Repo, **Verify JWT aus**.
+2. Supabase → Edge Functions → Secrets: `METERED_SECRET_KEY` = Secret Key aus dem Metered-Dashboard (Developers).
+3. Die SQL-Funktionen `nebelakten_turn_*` müssen angelegt sein (Datenbank-Härtung 2).
+4. Bei Metered alte, dauerhafte Zugänge löschen, deren Schlüssel früher im Code stand.
+
+Ist der Abruf kaputt oder das Kontingent leer, geht es ohne Umleitung weiter (direkte Verbindungen klappen dann trotzdem).
 
 Zum Ausprobieren ohne Code-Änderung (in der Browser-Konsole, bei beiden Spielern):
 `localStorage.nebelakten_turn_url = 'https://…/api/v1/turn/credentials?apiKey=…'` oder ein fester Eintrag
