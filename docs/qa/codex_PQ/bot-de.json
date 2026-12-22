@@ -1,0 +1,203 @@
+{
+ "bericht": {
+  "seed": 1,
+  "pfad": "eisen",
+  "koop": false,
+  "fertig": true,
+  "erreicht": [
+   "K1 Kettlegate",
+   "K2 Wexmoor",
+   "K3 Dunscar"
+  ],
+  "sackgasse": null,
+  "enden": {
+   "case_01": "c1_drowned",
+   "case_02": "c2_anselm",
+   "case_03": "c3_holt",
+   "case_04": "c4_mask",
+   "case_05": "c5_rust",
+   "case_06": "c6_seer",
+   "case_07": "c7_heir",
+   "case_08": "c8_early",
+   "case_09": "c9_vey",
+   "k2a_tinte": "k2a_tinte_ende_verkauft",
+   "k2a_bittere_mittel": "k2a_bittere_mittel_ende_vergleich",
+   "k2a_hafenrecht": "k2a_hafenrecht_ende_kasse",
+   "k2a_letztes_bild": "k2a_letztes_bild_ende_rueckgabe",
+   "kapitel2": "k2_lichtmeister",
+   "k3_nachtzug": "k3_vollzaehlig"
+  },
+  "runden": 50,
+  "knoten": 1850,
+  "karten": 83,
+  "aufstiege": [
+   {
+    "seq": 9,
+    "bei": "K1 Kettlegate",
+    "karte": "wx_bahnhof"
+   },
+   {
+    "seq": 8,
+    "bei": "K1 Kettlegate",
+    "karte": "wx_bahnhof"
+   },
+   {
+    "seq": 7,
+    "bei": "K1 Kettlegate",
+    "karte": "wx_bahnhof"
+   },
+   {
+    "seq": 6,
+    "bei": "K1 Kettlegate",
+    "karte": "wx_bahnhof"
+   },
+   {
+    "seq": 5,
+    "bei": "K1 Kettlegate",
+    "karte": "wx_bahnhof"
+   },
+   {
+    "seq": 4,
+    "bei": "K2 Wexmoor",
+    "karte": "ds_endbahnhof"
+   }
+  ],
+  "notaufstiege": [],
+  "kapitelZeit": [
+   {
+    "kapitel": "K1 Kettlegate",
+    "runde": 3
+   },
+   {
+    "kapitel": "K2 Wexmoor",
+    "runde": 36
+   },
+   {
+    "kapitel": "K3 Dunscar",
+    "runde": 50
+   }
+  ],
+  "entscheidungen": 657,
+  "kaempfe": 312,
+  "verloren": [
+   "nba_kraehennest_ziel",
+   "price_wx_fight",
+   "ds_starling_gestalt"
+  ],
+  "fehler": [],
+  "texte": [],
+  "abstuerze": []
+ },
+ "browserFehler": [],
+ "kartenGezeigt": [
+  "revier",
+  "revier_fluegel",
+  "ashgrove",
+  "tavern",
+  "bestatter",
+  "altmarkt",
+  "pfandhaus",
+  "nachtmarkt",
+  "marsch",
+  "haus_vey",
+  "ebba",
+  "crypt",
+  "docks",
+  "hafenmeisterei",
+  "atelier",
+  "kontor_thorne",
+  "nordtor",
+  "theater",
+  "uhrturm",
+  "schlachthof",
+  "gaskanaele",
+  "spiegelkabinett",
+  "sternwarte",
+  "giesserei",
+  "ballsaal",
+  "katakomben",
+  "pestgassen",
+  "mietskaserne",
+  "kraterwald",
+  "ankerhof",
+  "haus_morrow",
+  "waisenhaus",
+  "treffen_russ",
+  "rostkapelle",
+  "schleierhaus",
+  "treffen_waage",
+  "wx_bahnhof",
+  "wx_torfstich",
+  "wx_kahn",
+  "wx_salzmarkt",
+  "wx_glocke",
+  "treffen_lichtlose",
+  "wx_bojenhafen",
+  "wx_salzwatt",
+  "wx_oberstadt",
+  "wx_pfahldorf",
+  "wx_akademie",
+  "wx_altstadt",
+  "wx_vergessmoor",
+  "wx_lucent",
+  "treffen_namensgilde",
+  "wx_torfbrueche",
+  "wx_wachhaus",
+  "wx_flossfriedhof",
+  "wx_leuchtturm",
+  "wx_lichtamt",
+  "haus_wexmoor",
+  "ds_endbahnhof",
+  "ds_schwellenring",
+  "ds_arbeiterbogen",
+  "ds_kalkmarkt",
+  "ds_bruchstufen",
+  "ds_signalhang",
+  "ds_pruefhaus",
+  "ds_lohnbuero",
+  "ds_rufschlucht",
+  "ds_unterschicht",
+  "ds_rangierwueste",
+  "ds_speisewagen",
+  "ds_runddepot",
+  "ds_nachtzug_wagen",
+  "ds_nachtzug_lok",
+  "ds_klopfbruch",
+  "ds_letzter_bahnsteig",
+  "treffen_stellwerk",
+  "ds_schlackengrube",
+  "ds_apotheke",
+  "ds_teesaal",
+  "ds_gasthaus",
+  "haus_dunscar",
+  "treffen_kalkofen",
+  "treffen_salzds",
+  "treffen_schichtbund"
+ ],
+ "echteKaempfe": [
+  {
+   "kapitel": "K1-Anfang",
+   "id": "moorleiche",
+   "zuege": 3,
+   "ausgang": "won"
+  },
+  {
+   "kapitel": "K1 Kettlegate",
+   "id": "moorleiche",
+   "zuege": 3,
+   "ausgang": "won"
+  },
+  {
+   "kapitel": "K2 Wexmoor",
+   "id": "torfgaenger",
+   "zuege": 4,
+   "ausgang": "won"
+  },
+  {
+   "kapitel": "K3 Dunscar",
+   "id": "vg_cw_letternlaeufer",
+   "zuege": 12,
+   "ausgang": "won"
+  }
+ ]
+}

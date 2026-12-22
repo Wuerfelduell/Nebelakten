@@ -237,7 +237,8 @@ try {
         // Ein gewöhnlicher Streifgegner dieser Karte, sonst einer aus derselben Stadt
         const c = N.state.content;
         const stadt = c.maps[N.state.map]?.city;
-        const normal = (M) => (M?.roamers ?? []).filter((x) => !x.boss && !x.visible_if && !x.kgj).map((x) => x.encounter).filter((e) => c.encounters[e]);
+        // Benannte Gegner (bn, einmalig, selten, mehrfach Leben) zählen nicht als gewöhnlich: ein Bot ohne Fertigkeiten braucht dort oft länger als die Frist.
+        const normal = (M) => (M?.roamers ?? []).filter((x) => !x.boss && !x.visible_if && !x.kgj && !x.bn).map((x) => x.encounter).filter((e) => c.encounters[e] && !c.encounters[e].benannt);
         const enc = normal(c.maps[N.state.map])[0] ?? Object.values(c.maps).filter((M) => M.city === stadt).flatMap(normal)[0] ?? 'archive_rats';
         window.__kampfEnde = null;
         sc.startCombat(enc, (x) => { window.__kampfEnde = x?.outcome ?? x ?? 'fertig'; });

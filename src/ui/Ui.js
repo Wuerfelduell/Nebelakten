@@ -498,8 +498,11 @@ export class Ui {
   }
 
   setPrompt(text, key = 'E', kind = '') {
-    const el = this.$('.prompt:not(.prompt2)');
-    if (!text || this.modal) { el.classList.add('hidden'); return; }
+    // Der Hinweis gehört zum festen HUD. Nur die Fensterebene wird neu aufgebaut.
+    const el = this.promptEl ??= this.$('.prompt:not(.prompt2)');
+    const hidden = !text || !!this.modal;
+    el.classList.toggle('hidden', hidden);
+    if (hidden) return;
     if (el.dataset.text !== text || el.dataset.key !== key) {
       el.dataset.text = text;
       el.dataset.key = key;
@@ -509,7 +512,6 @@ export class Ui {
       const pad = key === 'E' && (!this.state.hasP2?.() || this.onlineP2) ? '<span class="key pad-only" data-pad="A">A</span>' : '';
       el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${pad} ${esc(text)}`;
     }
-    el.classList.remove('hidden');
   }
 
   /** Paket BV: Ankündigungsbanner eines Festes (ui/fest_<id>_banner.png, freie Mitte 96x16 für den Text). */
