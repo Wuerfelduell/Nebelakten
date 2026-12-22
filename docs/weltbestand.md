@@ -77,7 +77,7 @@ Fundstelle: `src/data/wexmoor.json` (`travel`, `case.facts`), `ladetexte.js` (`L
 - **Oberstadt** · [fest] · Lichtamt, Akademie der Sternkunde, Wachhaus. Fundstelle: `wexmoor.json`.
 - **Altes Pfahldorf** · [fest] · Gestelzte Hütten der Moorleute; darunter der trockene Schrein der Täfelchengilde.
   Fundstelle: `wexmoor.json`, `src/data/packs/k2_gilde/treffen_namensgilde.json`.
-- **Leuchtturm** · [fest] · Brennt ohne Öl, mit dem Licht von Fremden; oben ein Wesen aus gestohlenem Licht.
+- **Leuchtturm** · [fest] · Brennt seit dreißig Jahren ohne Öl, mit dem Licht von Fremden; oben ein Wesen aus gestohlenem Licht.
   Fundstelle: `wexmoor.json` (Fakten `wx_no_oil`, `wx_tower_strangers`, Kampf-Intro „Das Feuer oben im Turm ist kein Feuer“).
 - **Gefahrengebiete** · [fest] · Vergessmoor, Leuchtturm(insel), Salzwatt, Versunkene Altstadt; dazu Flößfriedhof und
   Torfbrüche. Fundstelle: `wexmoor.json` (`zones`), `src/data/packs/k2_orte/`.
@@ -460,10 +460,11 @@ Gesammelt aus den Quellen selbst. Keine davon ist hier entschieden.
 6. **Weltkarte:** Lage der Städte zueinander, Landesname, Hauptstadt und Zeitrechnung fehlen. Bekannt ist nur die
    Reihenfolge der Bahnstrecken (Abschnitt 1.1). Eine offene Geografie-Frage zum Meer in K2 ist in der Projektarbeit
    notiert, aber nicht im Repo beantwortet.
-7. **Wexmoor-Zeitachse:** Der Leuchtturm brennt „seit dreihundert Jahren“ mit dem Licht von Fremden, und Wexmoor sank,
-   „bis das Licht kam“ (`k2_s_druce`). Zugleich sank die Stadt „bis vor dreißig Jahren“ (`wx_sinking`), und Fremde kommen
-   „seit dreißig Jahren“ mit dem Nachtzug (`wx_fremde_zug`). Ob das ein Widerspruch oder eine gewollte zweite Phase ist
-   (etwa ab Starling), sagt der Text nicht. Fundstelle: `src/data/wexmoor.json`.
+7. **Wexmoor-Zeitachse:** Entschieden (Seb, 22.12.): Der Leuchtturm brennt seit **dreißig Jahren** mit dem Licht von
+   Fremden, vorher mit Öl wie jeder Turm. Davor sank Wexmoor drei Jahrhunderte lang einen Zoll im Jahr (Pegel, `k2_s_druce`),
+   bis das Licht kam. Dreihundert Jahre alt bleiben nur die Stadt, das Lichtamt und seine Verträge (Ratsbuch), die
+   versunkene Altstadt und ihr offenes siebtes Tor. Brandt ist seit vierzig Jahren Lichtmeisterin und hat das Licht
+   zehn Jahre später angefangen. Fundstelle: `src/data/wexmoor.json`.
 8. **Starlings Weg nach oben:** Rauswurf vor über fünfzig Jahren, erster Sturz vor 41 Jahren, Wiederaufstieg „mit dem
    zweiten Zug“ gegen zwölf Gefallene (`calderwickStory.js`, `zweiterAufstieg.js`). Was zwischen Rauswurf und Sternwarte
    geschah, ist nicht erzählt.
