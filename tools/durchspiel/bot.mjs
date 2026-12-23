@@ -43,7 +43,7 @@ export function seeded(seed) {
 const SKILLED = (i) => ['dodge', 'parry', 'miss'][i % 3];
 const SKILLED_HIT = (i, precise) => ((precise ? i % 6 === 5 : i % 3 === 2) ? 'perfect' : 'good');
 
-const offen = (s, o) => (!o.visible_if || s.meets(o.visible_if)) && (!o.lock || s.meets(o.lock));
+export const offen = (s, o) => (!o.visible_if || s.meets(o.visible_if)) && (!o.lock || s.meets(o.lock));
 const reiseNur = (i) => i.kind === 'read' && i.effects?.travel && !i.done_flag && Object.keys(i.effects).length === 1;
 
 /** Text eines Knotens/einer Lesestelle prüfen: leer, „undefined“, „[object“, „NaN“, offene {platzhalter}. */
@@ -192,7 +192,7 @@ function reisen(ctx) {
   if (s.kapitelendeWartet?.() && s.content.maps[s.map]?.city === 'calderwick') sicher(ctx, 'Kapitelende-Karte K3', () => s.kapitelendeGesehen());
 }
 
-function kampf(ctx, id, quelle) {
+export function kampf(ctx, id, quelle) {
   const s = ctx.s;
   if (ctx.verloren.get(id) === seqKey(s)) return false;
   if (!s.content.encounters[id]) { ctx.fehler.add(`${quelle}: Kampf ${id} fehlt`); return false; }
@@ -300,7 +300,7 @@ export function rede(ctx, dlgId, wo = dlgId, sichtbar = null, wer = null) {
 }
 
 /** Lesestelle, Fund, Kampf oder Gespräch auf der Karte, so wie WorldScene.interact sie auslöst. */
-function benutze(ctx, i, mapId) {
+export function benutze(ctx, i, mapId) {
   const s = ctx.s;
   const key = `${mapId}:${i.id}`;
   if (i.kind === 'read') {
@@ -398,7 +398,7 @@ function stadtReisen(s, from) {
   return out;
 }
 
-function schluesse(ctx) {
+export function schluesse(ctx) {
   const s = ctx.s;
   // Kombinationen hängen allein von den gesammelten Hinweisen und Schlüssen ab.
   // Beim Laden wechseln die Arrays, im laufenden Spiel wachsen sie nur (GameState.addClue/addConclusion).

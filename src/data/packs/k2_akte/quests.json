@@ -604,7 +604,13 @@
             "k2v_krabbe_gelesen4",
             "k2v_krabbe_gelesen5"
           ]
-        }
+        },
+        "ziele": [
+          { "map": "wx_bojenhafen", "id": "wxn_krabbe" },
+          { "map": "wx_salzwatt", "id": "wxn_krabbe" },
+          { "map": "wx_torfstich", "id": "wxn_krabbe" },
+          { "map": "wx_pfahldorf", "id": "wxn_krabbe" }
+        ]
       },
       {
         "text": "Vergleiche Brief, Holz und gemeinsame Erinnerungen mit Krabbe.",
@@ -612,7 +618,13 @@
           "requires_flags": [
             "k2v_krabbe_name"
           ]
-        }
+        },
+        "ziele": [
+          { "map": "wx_bojenhafen", "id": "wxn_krabbe" },
+          { "map": "wx_salzwatt", "id": "wxn_krabbe" },
+          { "map": "wx_torfstich", "id": "wxn_krabbe" },
+          { "map": "wx_pfahldorf", "id": "wxn_krabbe" }
+        ]
       },
       {
         "text": "Entscheide vor der Überfahrt mit Krabbe, wie Nelas Name bewahrt wird.",

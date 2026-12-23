@@ -380,6 +380,20 @@
             "kg_kartenlegerin_done"
           ]
         },
+        "ziele": [
+          {
+            "map": "nachtmarkt",
+            "id": "wahrsagerin"
+          },
+          {
+            "map": "spiegelkabinett",
+            "id": "wahrsagerin"
+          },
+          {
+            "map": "revier",
+            "id": "kg_orsolya_besuch"
+          }
+        ],
         "target": {
           "map": "nachtmarkt",
           "id": "wahrsagerin",
@@ -541,6 +555,16 @@
             "kg_rattenkoenig_done"
           ]
         },
+        "ziele": [
+          {
+            "map": "ashgrove",
+            "id": "rattenfaenger"
+          },
+          {
+            "map": "revier",
+            "id": "kg_jasper_besuch"
+          }
+        ],
         "target": {
           "map": "ashgrove",
           "id": "rattenfaenger",
