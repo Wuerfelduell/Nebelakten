@@ -279,7 +279,7 @@
     "summary": "Greta hört nachts ein Heulen aus dem Nebel am Kanal. Etwas hat den Hund des Bäckers geholt.",
     "steps": [
       {
-        "text": "Frag in Ashgrove herum, was im Nebel lauert (optional: Kit)",
+        "text": "Optional: Frag Kit in Ashgrove, was im Nebel lauert",
         "done": {
           "requires_flags": [
             "hound_lore"
