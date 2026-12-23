@@ -304,22 +304,18 @@ test('PU · bei abgeschalteten Effekten verteilen sich vier gesperrte Kanalbilde
   assert.equal(new Set(keys.map((k) => TILE_CELLS[k].slice(0, 2).join(':'))).size, 4);
 });
 
-test('PU · im Steg- und Pfahlschatten des Salzwatts laufen mindestens vier Wasserzeichnungen', () => {
-  const wasser = new Set(themeKeys('r_wexmoor', 'water'));
+// Seb 22.12.: das dunkle Moorwasser im Steg-/Pfahlschatten las sich als harte schwarze Quadrate → Salzwatt nur mit eigenem Wasser.
+test('PU · Salzwatt-Wasser nutzt kein dunkles Moorwasser im Steg- und Pfahlschatten', () => {
+  const moor = new Set(themeKeys('r_wexmoor', 'water'));
   for (const { m, nacht, indices } of kartenbilder()) {
     if (nacht || m.tiles !== 's_salzwatt') continue;
-    const zellen = new Set();
     const breite = m.rows[0].length;
     indices.forEach((i, pos) => {
       const x = pos % breite;
       const y = Math.floor(pos / breite);
       if (m.rows[y][x] !== '~') return;
-      const schatten = [m.rows[y - 1]?.[x], m.rows[y][x - 1]].some((c) => c === 'P' || c === 'Y');
-      const key = TILE_KEYS[i];
-      assert.equal(wasser.has(key), schatten, [m.id, x, y, key].join(' '));
-      if (schatten) zellen.add(TILE_CELLS[key].slice(0, 2).join(':'));
+      assert.equal(moor.has(TILE_KEYS[i]), false, [m.id, x, y, TILE_KEYS[i]].join(' '));
     });
-    assert.ok(zellen.size >= 4, m.id);
   }
 });
 

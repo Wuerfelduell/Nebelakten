@@ -58,6 +58,23 @@ function cBahnhof(theme, ch, at, v, x, y) {
   return THEMES.r_wexmoor(ch, at, v, x, y);
 }
 
+/**
+ * Steg über Wasser: Geländer an den Längsseiten, Planken in Laufrichtung. Läuft der Steg nach Norden/Süden
+ * (Nachbar oben/unten ist Steg oder Planke), bekommt die linke/rechte Spalte das Geländer, sonst die obere/untere Reihe.
+ */
+function steg(at, self = '=') {
+  const teil = (c) => c === '=' || c === self;
+  const ns = '=P'.includes(at(0, -1) ?? '') || '=P'.includes(at(0, 1) ?? '');
+  if (ns) {
+    const [l, m, r] = themeKeys('wx_steg_ns', 'bridge');
+    const links = !teil(at(-1, 0)); const rechts = !teil(at(1, 0));
+    return links ? l : rechts ? r : m;
+  }
+  const [o, m, u] = themeKeys('wx_steg_ew', 'bridge');
+  const oben = !teil(at(0, -1)); const unten = !teil(at(0, 1));
+  return oben ? o : unten ? u : m;
+}
+
 function rWexmoor(ground) {
   const deck = 'P.,L=CV';
   return (ch, at, v, x, y) => {
@@ -67,14 +84,16 @@ function rWexmoor(ground) {
       case 'L': return ground(at(-1, 0) === '.' || at(1, 0) === '.' ? '.' : ch, k, x, y);
       case '.': case ',': return ground(ch, k, x, y);
       case 'P': {
+        // Brückenkopf: Planken direkt am Steg gehören zur Brücke (gleiches Geländer statt Bodenplanken).
+        if (at(0, 1) === '=' || at(0, -1) === '=' || at(1, 0) === '=' || at(-1, 0) === '=') {
+          const nsKopf = at(0, 1) === '=' || at(0, -1) === '=';
+          if (nsKopf) return steg(at, 'P');
+        }
         const run = at(-1, 0) === 'P' || at(1, 0) === 'P';
         return run ? k('floor', 1) : k('wood', 1);
       }
       case 'p': return k('floor', 3, 'r_torf');
-      case '=': {
-        const [h, vert] = themeKeys('r_wexmoor', 'bridge');
-        return at(-1, 0) === '=' || at(1, 0) === '=' ? h : vert;
-      }
+      case '=': return steg(at);
       case 'Q': return k(at(0, 1) === '~' ? 'quayS' : at(0, -1) === '~' ? 'quayN' : at(-1, 0) === '~' ? 'quayW' : 'quayE', 4);
       case '~': {
         const near = (dx, dy) => deck.includes(at(dx, dy) ?? '~');
@@ -492,11 +511,8 @@ const THEMES = {
       case 'P': return k('path', 2);
       case 'Y': return k('stakes', 3);
       case '~': {
-        // Im Schatten von Steg oder Pfahl spiegelt sich das dunklere Moorwasser.
+        // Seb 22.12.: die dunklen Moorwasser-Felder im „Schatten“ von Steg und Pfahl wirkten wie harte schwarze Quadrate → raus.
         // Beide Wassergruppen laufen in animateTiles mit vier Phasen.
-        if ([at(0, -1), at(-1, 0)].some((c) => c === 'P' || c === 'Y')) {
-          return pickKey(themeKeys('r_wexmoor', 'water'), x, y, 163);
-        }
         const land = [at(0, -1), at(0, 1), at(-1, 0), at(1, 0)].filter((c) => c !== undefined && c !== '~').length;
         return land >= 1 ? k('water', 4) : k('deep', 4);
       }

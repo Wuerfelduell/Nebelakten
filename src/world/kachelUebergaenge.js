@@ -12,7 +12,7 @@ export function belag(k) {
   if (/wallFace|cryptFace|cellarFace|_window_|_niche_|_candle_|_picture_|_grooves_|_grate_|_porthole_|mirrorFace|curtainFace/.test(k)) return 'Wand';
   if (/^water\d|_(water|deep|ghost|gas|shore[NOSW]|edge[NESW])_|^r_wexmoor_reeds_/.test(k)) return 'Wasser';
   if (/^(quay|nmQuay)$|_quay[NESW]_/.test(k)) return 'Kai';
-  if (/^bridge|^planks|^r_wexmoor_(wood|floor|bridge)_|^r_vergessmoor_floor_|^g_marsch_wood_|^w_altstadt_(bridge|wood)_|^s_salzwatt_path_/.test(k)) return 'Steg';
+  if (/^bridge|^planks|^wx_steg_|^r_wexmoor_(wood|floor|bridge)_|^r_vergessmoor_floor_|^g_marsch_wood_|^w_altstadt_(bridge|wood)_|^s_salzwatt_path_/.test(k)) return 'Steg';
   if (/^walk/.test(k)) return 'Gehweg';
   if (/^grass|^g_marsch_floor_|^g_kraterwald_(floor|tufts)_/.test(k)) return 'Gras';
   if (/^path$|^g_kraterwald_path_/.test(k)) return 'Kies';
