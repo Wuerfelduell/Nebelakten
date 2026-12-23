@@ -2253,7 +2253,8 @@ export const W_ENEMIES = ['pfahlbohrer', 'ratsherr', 'kellerkrebs', 'namensmade'
 for (const id of W_ENEMIES) {
   BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 64];
   ENCOUNTER_SHEETS[id] = `enemy_${id}`;
-  OVERWORLD_SHEETS[id] = [`characters/W_ow_${id}.png`, 16, 32];
+  // Krebs und Made wurden später breiter neu gezeichnet (32x32 je Bild); mit 16 px Breite war nur ihre linke Hälfte zu sehen.
+  OVERWORLD_SHEETS[id] = [`characters/W_ow_${id}.png`, ...(['kellerkrebs', 'namensmade'].includes(id) ? [32, 32] : [16, 32])];
   PROP_ORIGINS[`ow_${id}`] = 0.85;
   ANIM_ALIASES[`enemy_${id}`] = { attack: 'attack_a', special: 'attack_b' };
 }
