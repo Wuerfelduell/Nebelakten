@@ -295,8 +295,8 @@ export class WorldSceneSpieler {
     if (action === 'interact' && (forced ?? this.focus)) this.interact(forced ?? this.focus);
     else if (action === 'vision') this.state.setSpiritVision(!this.state.spiritVision);
     else if (action === 'notebook') this.ui.openNotebook(this.ui.zielReiter?.() ?? null); // Ziel „verknüpfen“: gleich der Fall-Reiter
-    else if (action === 'inventory') this.ui.openNotebook('items');
-    else if (action === 'pathway') this.ui.openNotebook('pfad');
+    else if (action === 'inventory') this.ui.openNotebook('items', 1); // zu zweit: eigenes Inventar, nicht das zuletzt von P2 geöffnete
+    else if (action === 'pathway') this.ui.openNotebook('pfad', 1);
     else if (action === 'gearset') this.ui.cycleGearSet(1);
     else if (action.startsWith('talent:')) this.useTalentKey(1, action.slice(7));
   }

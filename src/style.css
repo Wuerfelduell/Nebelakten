@@ -2299,7 +2299,7 @@ html.fx-sanft .feuer-glut, html.fx-aus .feuer-glut { animation: none; }
 .questbook .qents .qq { color: var(--muted); }
 .questbook .qende { margin: 0.1em 0; font-size: 0.85em; }
 .questbook .qnone { font-size: 0.8em; margin: 0.3em 0; }
-html.touch .kbd-only { display: none; }
+html.touch .kbd-only, html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .kbd-only { display: none; }
 .citymap.questmap .pin.goal { z-index: 3; }
 .questbook li.quest.done:not(.open) { display: flex; align-items: center; gap: 0.4em; }
 .questbook li.quest.done:not(.open) .qhead { flex: 1; min-width: 0; }
