@@ -3,7 +3,6 @@
 // denselben Texture-Keys. Alles, was hier nicht zugeordnet ist (oder nicht lädt),
 // bleibt automatisch beim Platzhalter.
 import { BESTIAR_KARTEN } from './bestiarKarten.js';
-import { UFER_BLAETTER, UFER_TILE_CELLS } from './uferKanten.js';
 import { VM_GEGNER_NEU, VM_BOSSE_NEU } from '../data/vmBlaetter.js';
 import { SKRIPT_SHEETS, OBERHAUPT_PFADE } from '../data/skriptSheets.js';
 import { DSP_IDS } from '../data/dspIds.js';
@@ -361,9 +360,6 @@ export const THEME_TILE_LIST = Object.entries(THEME_TILES).flatMap(([theme, spec
 /** Tile-Keys einer Themen-Gruppe (für tileIndexFor). */
 export const themeKeys = (theme, group) => (THEME_TILES[theme]?.[group] ?? []).map((r) => `${theme}_${group}_${r}`);
 for (const t of THEME_TILE_LIST) TILE_CELLS[t.key] = [t.sheet, t.region, t.base];
-// Weiche Wasserränder (Decklage, siehe uferKanten.js).
-Object.assign(SHEETS, UFER_BLAETTER);
-Object.assign(TILE_CELLS, UFER_TILE_CELLS);
 
 /** Prop-Texture-Key → Ausschnitt [sheet, x, y, w, h, scale?]. Ausgabegröße = w x h (mal scale). */
 export const PROP_CELLS = {

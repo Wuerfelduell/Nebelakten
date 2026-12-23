@@ -1,8 +1,8 @@
 // Weltszene: Karte, Lampen, Objekte, Figuren, Spieler, Wetter und Zielmarker aufbauen.
 import { TILE, SOLID_KEYS, TILE_INDEX, hash2, createCharacterSheet } from './textures.js';
 import { buildingFacades, facadeAtNight, VM_FLUT, WX2_TILE_ANIMS, KG_TILE_ANIMS, themeKeys, PROP_ORIGINS, playSheetAnim, DISGUISE_SHEETS, P2_LOOKS, skinKeyOf, IDLE_SKINS, idleKeyOf, HG_PATHS, MAP_WEATHER } from './assets.js';
-import { tileIndexFor } from './weltThemen.js';
-import { uferKey } from './uferKanten.js';
+import { kartenIndizes } from './weltThemen.js';
+import { weicheKantenZeichnen } from './weicheKanten.js';
 import Phaser from 'phaser';
 import { dekoLicht } from './lichtPlan.js';
 import { INTERACT_RANGE, DIRS, PLAYER_PALETTE, VIEW_W, VIEW_H } from './weltKonstanten.js';
@@ -27,17 +27,15 @@ export class WorldSceneAufbau {
     // Kapitel 7: Varrowmouth zeigt bei Flut das Flut-Blatt (Schlick und Priele stehen unter Wasser)
     this.flutBild = this.mapDef.city === 'varrowmouth' && this.state.flags.has('gezeit_flut');
     const theme = this.flutBild ? VM_FLUT(this.mapDef.tiles) : this.mapDef.tiles;
-    const data = rows.map((row, y) => [...row].map((_, x) => tileIndexFor(rows, x, y, theme, facadeAt(x, y))));
+    const { data, plan } = kartenIndizes(rows, theme, facadeAt);
     const map = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
     const tileset = map.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0);
     this.groundLayer = map.createLayer(0, tileset, 0, 0).setDepth(0);
     this.groundLayer.setCollision(SOLID_KEYS.map((k) => TILE_INDEX[k]));
-    // Weiche Wasserränder: eigene Decklage, damit das Wasser darunter weiter animiert.
-    const ufer = rows.map((row, y) => [...row].map((_, x) => { const k = uferKey(rows, x, y, theme); return k ? TILE_INDEX[k] ?? -1 : -1; }));
-    if (ufer.some((r) => r.some((i) => i >= 0))) {
-      const uMap = this.make.tilemap({ data: ufer, tileWidth: TILE, tileHeight: TILE });
-      this.uferLayer = uMap.createLayer(0, uMap.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0), 0, 0).setDepth(0);
-    }
+    // Weiche Bodenkanten (Seb 23.12.): Decklage über dem Boden, das Wasser darunter animiert weiter.
+    // Flache Bodenflecken der Kulisse (Dunscar: Schutt, Schlacke, Kalkstaub) zeichnet sie gleich mit, ebenfalls mit runden Rändern.
+    const decals = (this.mapDef.decor ?? []).filter((d) => d.boden && !d.visible_if && this.textures.exists(d.sprite));
+    this.weicheKanten = weicheKantenZeichnen(this, plan, data, decals);
     this.physics.world.setBounds(0, 0, this.mapW, this.mapH);
     this.animateTiles();
   }
@@ -157,6 +155,7 @@ export class WorldSceneAufbau {
 
   buildObjects() {
     for (const def of this.mapDef.decor ?? []) {
+      if (def.boden && this.weicheKanten?.decals) continue; // schon in der Decklage gezeichnet
       const [tx, ty] = def.tile;
       if (!this.textures.exists(def.sprite)) continue; // nur PNG-Deko ohne Platzhalter
       const [ox, oy] = def.offset ?? [0, 0];

@@ -1,5 +1,4 @@
 import { fxStufe } from '../core/Grafik.js';
-import { UFER } from './uferKanten.js';
 
 // PU · Material des Grundbilds vor dem Auflegen der Kante.
 // Akzente (Pfützen, Moos, Kreide) gehören zur selben Fläche.
@@ -705,6 +704,32 @@ for (let i = 1; i < 256; i += 1) {
   }
 }
 
+// Weiche Kanten (weicheKanten.js): Ursprungsbild einer PU-Variante oder -Kante und die einseitige Kante eines Bodens.
+const ursprung = new Map();
+for (const [alt, neu] of boeden) for (const k of neu) ursprung.set(k, alt[0]);
+export function grundSchluessel(k) {
+  const m = /^pu_(.+)_(\d+)_([01])$/.exec(k ?? '');
+  const basis = m && formen.has(m[1]) ? m[1] : k;
+  return ursprung.get(basis) ?? basis;
+}
+/** Kantenbild von `basis` (PU-Variante oder Ursprungsbild) für genau eine Seite (Bit 0–3 = N, O, S, W), sonst null. */
+export function kantenBild(basis, seite) {
+  const codes = formen.get(basis);
+  const maske = 1 << seite;
+  if (!codes) return null;
+  if (codes.has(2 * maske)) return schluessel(basis, maske, 0);
+  return codes.has(2 * maske + 1) ? schluessel(basis, maske, 1) : null;
+}
+/** Zeichnet die PU-Kante von `basis` überhaupt gegen den Boden von `nachbarKey` (z. B. Binsen gegen Wasser, nicht gegen Wand)? */
+export function kanteGegen(basis, nachbarKey) {
+  return Boolean(profil.get(basis)?.includes(belag(grundSchluessel(nachbarKey))));
+}
+/** Grundbild einer PU-Kante (pu_<basis>_<maske>_<v>), sonst der Schlüssel selbst. */
+export function ohneKante(k) {
+  const m = /^pu_(.+)_(\d+)_([01])$/.exec(k ?? '');
+  return m && formen.has(m[1]) ? m[1] : k;
+}
+
 const kanalRuhe = ['water0', 'water1', 'pu_water_2', 'pu_water_3'];
 const material = new Map();
 export function mitUebergang(key, thema, zufall, nachbar) {
@@ -718,8 +743,6 @@ export function mitUebergang(key, thema, zufall, nachbar) {
   const basis = varianten.get(key)?.[zufall(4, key === 'o_russ_ash_6' ? 368 : 163)] ?? key;
   const ziel = profil.get(basis);
   if (!ziel) return basis;
-  // Wo die Ufer-Decklage das Wasser rundet, malt sie auch die Uferlinie; die Schlick-Kante käme doppelt.
-  if (UFER[thema]?.ohneKante.includes(belag(boeden.find(([, neu]) => neu.includes(basis))?.[0][0] ?? basis))) return basis;
   const maske = kantenMaske((dx, dy) => {
     const k = nachbar(dx, dy);
     if (!material.has(k)) material.set(k, belag(k));
