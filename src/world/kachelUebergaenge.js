@@ -1,4 +1,5 @@
 import { fxStufe } from '../core/Grafik.js';
+import { UFER } from './uferKanten.js';
 
 // PU · Material des Grundbilds vor dem Auflegen der Kante.
 // Akzente (Pfützen, Moos, Kreide) gehören zur selben Fläche.
@@ -717,6 +718,8 @@ export function mitUebergang(key, thema, zufall, nachbar) {
   const basis = varianten.get(key)?.[zufall(4, key === 'o_russ_ash_6' ? 368 : 163)] ?? key;
   const ziel = profil.get(basis);
   if (!ziel) return basis;
+  // Wo die Ufer-Decklage das Wasser rundet, malt sie auch die Uferlinie; die Schlick-Kante käme doppelt.
+  if (UFER[thema]?.ohneKante.includes(belag(boeden.find(([, neu]) => neu.includes(basis))?.[0][0] ?? basis))) return basis;
   const maske = kantenMaske((dx, dy) => {
     const k = nachbar(dx, dy);
     if (!material.has(k)) material.set(k, belag(k));

@@ -3,6 +3,7 @@
 // damit echte PNGs später 1:1 die Platzhalter ersetzen können (siehe README).
 
 import { createSpriteTextures, drawTileFromSheet, THEME_TILE_LIST, FACADE_TILE_LIST, WX2_TILE_ANIM_KEYS, WX2_TILE_ANIM_WALKABLE, GC_MOEBEL_KEYS, KG_TILE_ANIM_KEYS } from './assets.js';
+import { UFER_TILE_KEYS } from './uferKanten.js';
 
 export const TILE = 16;
 
@@ -34,6 +35,8 @@ export const TILE_KEYS = [
   ...GC_MOEBEL_KEYS,
   // Codex IJ-1: Kettlegater Kanalwasser in vier Phasen (hinten angehängt, damit alte Indizes bleiben)
   ...KG_TILE_ANIM_KEYS,
+  // Weiche Wasserränder (Decklage über dem Boden), ebenfalls hinten angehängt
+  ...UFER_TILE_KEYS,
 ];
 export const TILE_INDEX = Object.fromEntries(TILE_KEYS.map((k, i) => [k, i]));
 export const SOLID_KEYS = [

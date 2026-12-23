@@ -2,6 +2,7 @@
 import { TILE, SOLID_KEYS, TILE_INDEX, hash2, createCharacterSheet } from './textures.js';
 import { buildingFacades, facadeAtNight, VM_FLUT, WX2_TILE_ANIMS, KG_TILE_ANIMS, themeKeys, PROP_ORIGINS, playSheetAnim, DISGUISE_SHEETS, P2_LOOKS, skinKeyOf, IDLE_SKINS, idleKeyOf, HG_PATHS, MAP_WEATHER } from './assets.js';
 import { tileIndexFor } from './weltThemen.js';
+import { uferKey } from './uferKanten.js';
 import Phaser from 'phaser';
 import { dekoLicht } from './lichtPlan.js';
 import { INTERACT_RANGE, DIRS, PLAYER_PALETTE, VIEW_W, VIEW_H } from './weltKonstanten.js';
@@ -31,6 +32,12 @@ export class WorldSceneAufbau {
     const tileset = map.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0);
     this.groundLayer = map.createLayer(0, tileset, 0, 0).setDepth(0);
     this.groundLayer.setCollision(SOLID_KEYS.map((k) => TILE_INDEX[k]));
+    // Weiche Wasserränder: eigene Decklage, damit das Wasser darunter weiter animiert.
+    const ufer = rows.map((row, y) => [...row].map((_, x) => { const k = uferKey(rows, x, y, theme); return k ? TILE_INDEX[k] ?? -1 : -1; }));
+    if (ufer.some((r) => r.some((i) => i >= 0))) {
+      const uMap = this.make.tilemap({ data: ufer, tileWidth: TILE, tileHeight: TILE });
+      this.uferLayer = uMap.createLayer(0, uMap.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0), 0, 0).setDepth(0);
+    }
     this.physics.world.setBounds(0, 0, this.mapW, this.mapH);
     this.animateTiles();
   }
