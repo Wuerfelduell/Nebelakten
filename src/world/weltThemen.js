@@ -1,5 +1,6 @@
 // Kachel-Themen der Karten: welches Tile an welcher Stelle liegt (tileIndexFor).
 import { mitUebergang } from './kachelUebergaenge.js';
+import { weichPlan } from './weicheKanten.js';
 import { hash2, TILE_INDEX, TILE_KEYS } from './textures.js';
 import { themeKeys, BH_THEME_KEYS, CW_THEME_KEYS, VM_THEME_KEYS, VM_FLUT, facadeKeys } from './assets.js';
 
@@ -653,6 +654,27 @@ export function tileIndexFor(rows, x, y, theme = null, facade = null) {
   const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);
   const nachbar = (dx, dy) => rows[y + dy]?.[x + dx] === undefined ? null : bild(x + dx, y + dy);
   return TILE_INDEX[mitUebergang(bild(x, y), theme, v, nachbar)];
+}
+
+/**
+ * Ganze Karte auf einmal: wie tileIndexFor, dazu der Plan für weiche Bodenkanten (weicheKanten.js).
+ * Wo die Decklage eine Kante weich zeichnet, entfällt dort die PU-Kante beider Felder (sonst doppelte Linie).
+ */
+export function kartenIndizes(rows, theme = null, facadeAt = () => null) {
+  const grund = rows.map((row, y) => [...row].map((_, x) => TILE_KEYS[grundIndex(rows, x, y, theme, facadeAt(x, y))]));
+  const plan = weichPlan(grund);
+  const data = rows.map((row, y) => [...row].map((_, x) => {
+    const facade = facadeAt(x, y);
+    const bild = (i, j) => TILE_KEYS[grundIndex(rows, i, j, theme, facade)];
+    const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);
+    const eigen = bild(x, y);
+    const nachbar = (dx, dy) => {
+      if (rows[y + dy]?.[x + dx] === undefined) return null;
+      return plan.weich(x, y, dx, dy) ? eigen : bild(x + dx, y + dy);
+    };
+    return TILE_INDEX[mitUebergang(eigen, theme, v, nachbar)];
+  }));
+  return { data, plan };
 }
 
 // PU · Nur das Grundbild der Nachbarn lesen, ohne rekursive Kantenwahl.
