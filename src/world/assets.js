@@ -114,7 +114,7 @@ export const SHEETS = {
   k_spiegelkabinett: 'tilesets/K_spiegelkabinett_tiles.png',
   m_kontor: 'tilesets/M_kontor_tiles.png', m_waisenhaus: 'tilesets/M_waisenhaus_tiles.png', m_traumkeller: 'tilesets/M_traumkeller_tiles.png',
   q_kajuete: 'tilesets/Q_kajuete_tiles_v2.png',
-  r_wexmoor: 'tilesets/R_wexmoor_tiles_v2.png', r_innen: 'tilesets/R_innen_wexmoor_v2.png', r_vergessmoor: 'tilesets/R_vergessmoor_tiles_v2.png',
+  r_wexmoor: 'tilesets/R_wexmoor_tiles_v2.png', r_wexmoor_steg: 'tilesets/R_wexmoor_steg.png', r_innen: 'tilesets/R_innen_wexmoor_v2.png', r_vergessmoor: 'tilesets/R_vergessmoor_tiles_v2.png',
   // Paket BT: eigene Blätter für Oberstadt, Salzmarkt, Torfstich und den Güterbahnhof (nur Wexmoor), gleiches Zellenraster
   r_oberstadt_boden: 'tilesets/R_oberstadt_tiles_v2.png', r_salzmarkt_boden: 'tilesets/R_salzmarkt_tiles_v2.png', r_torf_boden: 'tilesets/R_torf_tiles_v2.png',
   c_bahnhof_wx: 'tilesets/C_bahnhof_wexmoor_v2.png',
@@ -255,6 +255,10 @@ export const THEME_TILES = {
   r_wexmoor: { sheet: 'r_wexmoor', fallback: 'wood0', floor: [0, 1, 2, 3], wood: [4, 5, 6, 7], edgeN: [8], edgeE: [9], edgeS: [10], edgeW: [11],
     water: [20, 22, 24, 26], reeds: [28, 29], mud: [42, 43, 44, 45], wet: [46, 47], path: [48, 49, 50, 51], bridge: [52, 53],
     sand: [56, 57], quayN: [58], quayE: [59], quayS: [60], quayW: [61] },
+  // Seb 22.12.: Kanalbrücke am Bahnhof Wexmoor wirkte „whacky“ (Wehr-Streifen quer zur Laufrichtung). Eigene Steg-Kacheln mit
+  // Geländer links/rechts; Nord-Süd-Steg (0–2) und gedreht für Ost-West (3–5).
+  wx_steg_ns: { sheet: 'r_wexmoor_steg', fallback: 'wood0', floor: [1], bridge: [0, 1, 2] },
+  wx_steg_ew: { sheet: 'r_wexmoor_steg', fallback: 'wood0', floor: [4], bridge: [3, 4, 5] },
   // Varianten auf demselben Blatt: Oberstadt-Pflaster, Salzkruste am Markt, Torfschlamm
   r_oberstadt: { sheet: 'r_oberstadt_boden', fallback: 'cobble0', floor: [48, 49, 50, 51] },
   r_salzmarkt: { sheet: 'r_salzmarkt_boden', fallback: 'wood0', floor: [0, 1, 2, 3], sand: [56, 57] },
@@ -3186,6 +3190,14 @@ for (const [theme, sheet] of VM_THEME_KEYS.flatMap((t) => [[t, `${t}_ebbe`], [VM
   })));
   THEME_TILE_LIST.push(...list);
   for (const t of list) TILE_CELLS[t.key] = [t.sheet, t.region, t.base];
+}
+
+// PU · K1–K3, zusätzliche Zellen und Kanten auf derselben Leinwand.
+import { puKacheln } from './kachelUebergaenge.js';
+for (const t of puKacheln(SHEETS)) {
+  TILE_CELLS[t.key] = [t.sheet, t.region, t.base];
+  // Die beiden bisherigen Platzhalter haben bereits feste Indizes.
+  if (t.key !== 'wallTop' && t.key !== 'cryptTop') THEME_TILE_LIST.push(t);
 }
 /**
  * Kulissen-Runde 1 (tools/art/vm_kulissen/assets.py, manifest-vm-kulissen.json): zehn skriptgezeichnete Requisiten für die

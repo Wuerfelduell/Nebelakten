@@ -1,0 +1,98 @@
+Prüfung PU gegen origin/main
+
+public/sprites/fx/kettlegate_tileanim.png  [überschrieben]  64x48, 15 Farben; 67 % Pixel geändert
+public/sprites/fx/wexmoor_v2_tileanim.png  [überschrieben]  64x144, 37 Farben; 68 % Pixel geändert
+public/sprites/tilesets/02_01_cobblestone.png  [überschrieben]  128x64, 24 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/02_02_sidewalk.png  [überschrieben]  128x48, 24 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/02_05_canal.png  [überschrieben]  128x64, 21 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/02_07_interiors.png  [überschrieben]  128x96, 35 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/02_08_occult_basement.png  [überschrieben]  128x80, 35 Farben; 28 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/11_01_police_station_tiles.png  [überschrieben]  128x96, 36 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/12b_01_st_ebba_cemetery_tiles.png  [überschrieben]  128x96, 29 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/12b_03_crypt_tiles.png  [überschrieben]  128x96, 34 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/13_01_docks_tiles.png  [überschrieben]  128x96, 37 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/13_02_auction_tiles.png  [überschrieben]  128x64, 30 Farben; 46 % Pixel geändert
+public/sprites/tilesets/13_03_sanatorium_tiles.png  [überschrieben]  128x64, 33 Farben; 38 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/A_07_nachtmarkt_tiles.png  [überschrieben]  128x128, 23 Farben; 2 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_03_lagerhaus_tiles.png  [überschrieben]  128x96, 29 Farben; 27 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_04_altmarkt_tiles.png  [überschrieben]  256x192, 39 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_05_taverne.png  [überschrieben]  256x128, 37 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_09_gaskanaele.png  [überschrieben]  384x192, 39 Farben; 18 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_09_schlachthof.png  [überschrieben]  384x192, 38 Farben; 21 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_09_sternwarte.png  [überschrieben]  384x192, 40 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_09_theater.png  [überschrieben]  384x192, 30 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_09_uhrturm.png  [überschrieben]  384x192, 38 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/C_bahnhof_wexmoor_v2.png  [überschrieben]  128x128, 40 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/D_01_nachtmarkt_boden.png  [überschrieben]  64x96, 19 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/D_02_gehweg_pflaster.png  [überschrieben]  64x64, 10 Farben; 94 % Pixel geändert
+public/sprites/tilesets/D_02_gras_matsch.png  [überschrieben]  64x64, 10 Farben; 94 % Pixel geändert
+public/sprites/tilesets/D_02_kies_gras.png  [überschrieben]  64x64, 7 Farben; 94 % Pixel geändert
+public/sprites/tilesets/D_02_pflaster_gras.png  [überschrieben]  64x64, 11 Farben; 94 % Pixel geändert
+public/sprites/tilesets/D_02_planken_wasser.png  [überschrieben]  64x64, 9 Farben; 94 % Pixel geändert
+public/sprites/tilesets/D_08_wohnung_tiles.png  [überschrieben]  128x128, 33 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/G_01_katakomben.png  [überschrieben]  128x128, 23 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/G_01_kraterwald.png  [überschrieben]  128x128, 32 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/G_01_marsch.png  [überschrieben]  128x128, 35 Farben; 44 % Pixel geändert
+public/sprites/tilesets/G_01_pestgassen.png  [überschrieben]  128x128, 24 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/J_giesserei_tiles.png  [überschrieben]  128x128, 30 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/J_haus_vey_tiles.png  [überschrieben]  128x128, 20 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/J_resonanzkammer_tiles.png  [überschrieben]  128x128, 35 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/K_atelier_tiles.png  [überschrieben]  128x128, 37 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/K_ballsaal_tiles.png  [überschrieben]  128x128, 32 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/K_spiegelkabinett_tiles.png  [überschrieben]  128x128, 32 Farben; 27 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/M_kontor_tiles.png  [überschrieben]  128x96, 34 Farben; 21 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/M_traumkeller_tiles.png  [überschrieben]  128x96, 37 Farben; 40 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/M_waisenhaus_tiles.png  [überschrieben]  128x96, 38 Farben; 42 % Pixel geändert
+public/sprites/tilesets/O_kreide_tiles.png  [überschrieben]  128x64, 34 Farben; 31 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/O_russ_tiles.png  [überschrieben]  128x64, 34 Farben; 31 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/O_waage_tiles.png  [überschrieben]  128x64, 40 Farben; 31 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/Q_kajuete_tiles_v2.png  [überschrieben]  128x48, 39 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/R_innen_wexmoor_v2.png  [überschrieben]  128x80, 40 Farben; 69 % Pixel geändert
+public/sprites/tilesets/R_leuchtturm_tiles_v2.png  [überschrieben]  128x64, 34 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/R_oberstadt_tiles_v2.png  [überschrieben]  128x128, 34 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/R_torf_tiles_v2.png  [überschrieben]  128x128, 32 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/R_vergessmoor_tiles_v2.png  [überschrieben]  128x96, 31 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/R_wexmoor_tiles_v2.png  [überschrieben]  128x128, 40 Farben; 30 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/S_lichtlose_tiles.png  [überschrieben]  128x64, 28 Farben; 50 % Pixel geändert
+public/sprites/tilesets/S_salz_tiles.png  [überschrieben]  128x64, 32 Farben; 37 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/S_salzwatt_tiles_v2.png  [überschrieben]  128x64, 40 Farben; 50 % Pixel geändert
+public/sprites/tilesets/V_01_glocke_tiles.png  [überschrieben]  128x48, 36 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/W_01_altstadt_tiles.png  [überschrieben]  128x64, 40 Farben; 41 % Pixel geändert
+public/sprites/tilesets/ds_bahn.png  [überschrieben]  128x96, 29 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/ds_bruch.png  [überschrieben]  128x64, 37 Farben; 31 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/ds_innen.png  [überschrieben]  128x64, 31 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/ds_schlucht.png  [überschrieben]  128x64, 37 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/ds_stadt.png  [überschrieben]  128x64, 36 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/ds_zug.png  [überschrieben]  128x64, 34 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/tilesets/gd_gras.png  [überschrieben]  32x16, 4 Farben; 100 % Pixel geändert
+public/sprites/tilesets/pu_binsen.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_brand.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_dielen_und_stein.png  [neu]  128x64, 36 Farben
+public/sprites/tilesets/pu_fuss.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_gassen_und_kanal.png  [neu]  128x64, 40 Farben
+public/sprites/tilesets/pu_gehweg_pflaster.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_gras_matsch.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_kai.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_kalk.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_kies.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_kies_gras.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_laibung.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_pflaster_gras.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_planken_wasser.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_salz.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_sims.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_sockel.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_staub.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_traufe.png  [neu]  256x64, 4 Farben
+public/sprites/tilesets/pu_winkel_0.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_1.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_2.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_3.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_4.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_5.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_6.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_7.png  [neu]  128x128, 8 Farben
+public/sprites/tilesets/pu_winkel_8.png  [neu]  128x128, 4 Farben
+
+Auffälligkeiten: 50
+ERGEBNIS: NACHBESSERN
