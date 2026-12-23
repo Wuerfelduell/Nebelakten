@@ -1,5 +1,6 @@
 // Kachel-Themen der Karten: welches Tile an welcher Stelle liegt (tileIndexFor).
-import { hash2, TILE_INDEX } from './textures.js';
+import { mitUebergang } from './kachelUebergaenge.js';
+import { hash2, TILE_INDEX, TILE_KEYS } from './textures.js';
 import { themeKeys, BH_THEME_KEYS, CW_THEME_KEYS, VM_THEME_KEYS, VM_FLUT, facadeKeys } from './assets.js';
 
 /** Wählt deterministisch eine Variante aus einer Liste von Tile-Keys. */
@@ -491,6 +492,11 @@ const THEMES = {
       case 'P': return k('path', 2);
       case 'Y': return k('stakes', 3);
       case '~': {
+        // Im Schatten von Steg oder Pfahl spiegelt sich das dunklere Moorwasser.
+        // Beide Wassergruppen laufen in animateTiles mit vier Phasen.
+        if ([at(0, -1), at(-1, 0)].some((c) => c === 'P' || c === 'Y')) {
+          return pickKey(themeKeys('r_wexmoor', 'water'), x, y, 163);
+        }
         const land = [at(0, -1), at(0, 1), at(-1, 0), at(1, 0)].filter((c) => c !== undefined && c !== '~').length;
         return land >= 1 ? k('water', 4) : k('deep', 4);
       }
@@ -627,6 +633,14 @@ function facadeTile(m, ch, at, x, y) {
 
 /** Wählt für ein Kartenzeichen den passenden Tile-Index (inkl. Variationen). */
 export function tileIndexFor(rows, x, y, theme = null, facade = null) {
+  const bild = (i, j) => TILE_KEYS[grundIndex(rows, i, j, theme, facade)];
+  const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);
+  const nachbar = (dx, dy) => rows[y + dy]?.[x + dx] === undefined ? null : bild(x + dx, y + dy);
+  return TILE_INDEX[mitUebergang(bild(x, y), theme, v, nachbar)];
+}
+
+// PU · Nur das Grundbild der Nachbarn lesen, ohne rekursive Kantenwahl.
+function grundIndex(rows, x, y, theme, facade) {
   const ch = rows[y][x];
   const at = (dx, dy) => rows[y + dy]?.[x + dx];
   const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);

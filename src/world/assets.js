@@ -3187,6 +3187,14 @@ for (const [theme, sheet] of VM_THEME_KEYS.flatMap((t) => [[t, `${t}_ebbe`], [VM
   THEME_TILE_LIST.push(...list);
   for (const t of list) TILE_CELLS[t.key] = [t.sheet, t.region, t.base];
 }
+
+// PU · K1–K3, zusätzliche Zellen und Kanten auf derselben Leinwand.
+import { puKacheln } from './kachelUebergaenge.js';
+for (const t of puKacheln(SHEETS)) {
+  TILE_CELLS[t.key] = [t.sheet, t.region, t.base];
+  // Die beiden bisherigen Platzhalter haben bereits feste Indizes.
+  if (t.key !== 'wallTop' && t.key !== 'cryptTop') THEME_TILE_LIST.push(t);
+}
 /**
  * Kulissen-Runde 1 (tools/art/vm_kulissen/assets.py, manifest-vm-kulissen.json): zehn skriptgezeichnete Requisiten für die
  * Platzhalter-Blöcke (Pegelzaun, Zolltor, Leuchtturmfuß, Wracks, Regale, Registerschrank, Nebel). Mehrere Frames = Varianten, keine Animation.
