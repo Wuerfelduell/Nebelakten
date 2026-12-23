@@ -3896,7 +3896,7 @@
     "start": "k3a_urteil_start",
     "nodes": {
       "k3a_urteil_start": {
-        "text": "Vor dir liegen vier Folgen, keine davon lässt sich als Versuch zurücknehmen. Du kannst den Bahnsteig noch verlassen, um Zustimmung oder Belege nachzuholen.",
+        "text": "Vor dir liegen die Folgen, die deine Belege tragen. Keine davon lässt sich als Versuch zurücknehmen. Du kannst den Bahnsteig noch verlassen, um Zustimmung oder Belege nachzuholen.",
         "choices": [
           {
             "text": "Feierabend für die Toten",
@@ -3943,6 +3943,22 @@
             ],
             "hide_if_flags": [
               "k3a_akt5_done"
+            ]
+          },
+          {
+            "text": "Eine freiwillige Gegenstimme (noch ohne deine Zustimmung)",
+            "next": "k3a_urteil_gegenstimme_fehlt",
+            "requires_flags": [
+              "k3a_lebende_draussen",
+              "k3z_akt4_done"
+            ],
+            "requires_conclusions": [
+              "k3a_43_d",
+              "k3a_52_d"
+            ],
+            "hide_if_flags": [
+              "k3a_akt5_done",
+              "k3a_anker_einwilligung"
             ]
           },
           {
@@ -4094,6 +4110,15 @@
           }
         ],
         "ending": "k3_vollzaehlig"
+      },
+      "k3a_urteil_gegenstimme_fehlt": {
+        "text": "Eine Gegenstimme trägt deinen eigenen Namen als örtlichen Anker. Dafür braucht es deine ausdrückliche, begrenzte Zustimmung, und die gibst du nicht hier am Bahnsteig im Vorbeigehen. Frag Pfiff im Speisewagen, was sie dich kostet.",
+        "choices": [
+          {
+            "text": "Zurück zur Entscheidung.",
+            "next": "k3a_urteil_start"
+          }
+        ]
       }
     }
   },

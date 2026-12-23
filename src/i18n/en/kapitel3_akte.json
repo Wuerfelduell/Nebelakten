@@ -567,7 +567,6 @@
  "Vertragsklausel untersuchen.": "Examine: Contract clause.",
  "Verwurfsdatum": "Discard date",
  "Verwurfsdatum untersuchen.": "Examine: Discard date.",
- "Vor dir liegen vier Folgen, keine davon lässt sich als Versuch zurücknehmen. Du kannst den Bahnsteig noch verlassen, um Zustimmung oder Belege nachzuholen.": "Four outcomes lie before you, none of which can be taken back as a test. You can still leave the platform to gather consent or evidence first.",
  "Vor dir zeigt eine Tafel Richtung und sichere Nische. Alle Zeichen werden als Form und Text angezeigt; bloßes Horchen kostet nichts. Du kannst jederzeit über den Fußweg zurück.": "A board in front of you shows the direction and a safe niche. All signs are shown as shape and text; simply listening costs nothing. You can go back along the footpath at any time.",
  "Vorerst weiter zuhören.": "Keep listening for now.",
  "Wachstafel": "Wax tablet",
@@ -655,5 +654,8 @@
  "Zu zweit: auch dein Mitspieler ist Halbgott": "As two: your partner is a demigod too",
  "Finde Starling": "Find Starling",
  "Du bist ein Halbgott. Jetzt kannst du Starling suchen. Er ist in Dunscar, und etwas Uraltes hält die Hand über ihn. Hör dich um: bei Pfiff, bei den Ortskundigen, bei den Leuten auf der Straße.": "You are a demigod. Now you can hunt for Starling. He is in Dunscar, and something ancient holds its hand over him. Ask around: Whistle, the locals who know the quarters, people on the street.",
- "Hör dich in Dunscar nach Starling um": "Ask around Dunscar about Starling"
+ "Hör dich in Dunscar nach Starling um": "Ask around Dunscar about Starling",
+ "Vor dir liegen die Folgen, die deine Belege tragen. Keine davon lässt sich als Versuch zurücknehmen. Du kannst den Bahnsteig noch verlassen, um Zustimmung oder Belege nachzuholen.": "The outcomes your evidence supports lie before you. None of them can be taken back as a test. You can still leave the platform to gather consent or evidence first.",
+ "Eine freiwillige Gegenstimme (noch ohne deine Zustimmung)": "A Voluntary Counter-Voice (your consent is still missing)",
+ "Eine Gegenstimme trägt deinen eigenen Namen als örtlichen Anker. Dafür braucht es deine ausdrückliche, begrenzte Zustimmung, und die gibst du nicht hier am Bahnsteig im Vorbeigehen. Frag Pfiff im Speisewagen, was sie dich kostet.": "A counter-voice carries your own name as a local anchor. That needs your explicit, limited consent, and you do not give it here on the platform in passing. Ask Whistle in the dining car what it will cost you."
 }
