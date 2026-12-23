@@ -26,6 +26,10 @@ const zelle = (set, name) => {
   return i;
 };
 
+/** Streu-Zellen, die nur Bodenflecken sind: sie werden in die weichen Bodenkanten eingerechnet. */
+const BODEN_FLECKEN = new Set(['pflaster_pfuetze', 'kondensat_pfuetze', 'kopfstein_kohlenstaub', 'kies_laub',
+  'dielen_fleck', 'geroell', 'boden_pfuetze']);
+
 /** Thema der Karte → Tileset (Labor und Mutterhaus liegen auf dem Klinik-Blatt). */
 const SET_OF = { bh_promenade: 'promenade', bh_kessel: 'kessel', bh_glas: 'glas', bh_stille: 'stille', bh_klinik: 'klinik', bh_labor: 'klinik', bh_mutterhaus: 'klinik', bh_wurzel: 'wurzel',
   bh_kesselinnen: 'kessel', bh_promenadeinnen: 'promenade', bh_stilleinnen: 'stille' };
@@ -193,7 +197,7 @@ function kulisse(m, set, warm, base) {
   const zell = (name, x, y, extra = {}) => {
     const anim = stil.anim?.[name];
     m.decor.push({ sprite: blatt, frame: zelle(set, name), tile: [x, y], alpha: 1, depth: extra.depth ?? 40, ...(anim ? { anim: [blatt, warm ? anim : `reif_${anim}`] } : {}),
-      ...(extra.solid ? { solid: [14, 12, 0, 0] } : {}) });
+      ...(extra.solid ? { solid: [14, 12, 0, 0] } : {}), ...(extra.boden ? { boden: true } : {}) });
   };
   const randHaus = (x, y) => x === 0 || y === 0 || x === W - 1 || y === H - 1;
 
@@ -252,7 +256,8 @@ function kulisse(m, set, warm, base) {
     let acc = 0;
     const r = hash2(x, y, 420);
     for (const [name, p] of stil.streu) {
-      if (r < (acc += p)) { zell(name, x, y, { depth: 39 }); flach.add(key(x, y)); break; }
+      // Bodenflecken (Pfützen, Staub, Laub, Geröll) laufen weich in den Boden aus, Deckel/Gitter bleiben scharf.
+      if (r < (acc += p)) { zell(name, x, y, { depth: 39, boden: BODEN_FLECKEN.has(name) && !stil.anim?.[name] }); flach.add(key(x, y)); break; }
     }
   }
 
