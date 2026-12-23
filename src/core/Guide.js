@@ -514,7 +514,13 @@ export function questTarget(state, questId) {
   if (fixed) {
     const fv = flagGateVia(state, idx, step.done, fixed);
     if (fv) return finish(fv);
-    return festGate(state, idx, step, fixed, base, finish) ?? finish(namedTarget(c, fixed));
+    const fg = festGate(state, idx, step, fixed, base, finish);
+    if (fg) return fg;
+    // Was festGate nicht abdeckt (mehrere Wege an derselben Station: Nellie, Gallowmere), klärt stationGate
+    const sg = stationGate(state, idx, step.done, fixed);
+    if (sg?.notebook) return { ...base, notebook: sg.notebook };
+    if (sg?.src) return { ...finish(sg.src), because: sg.because, via: namedTarget(c, fixed).name };
+    return finish(namedTarget(c, fixed));
   }
   const n = needs(state, step.done);
   const fallback = () => (ziel ? finish(namedTarget(c, ziel)) : null);
@@ -618,6 +624,48 @@ export function questTarget(state, questId) {
   }
   if (n.notebook) return { ...base, notebook: n.notebook };
   return fallback();
+}
+
+/**
+ * Neulings-Durchlauf Nachtzug 23.12.: Eine Fallstation, deren Abschluss nur noch an einer Verknüpfung hängt (alle Funde
+ * gelesen, „Die beiden Fakten verbinden“ erscheint erst mit dem Schluss), zeigte weiter „Das unmögliche Billett · hier“.
+ * Die Station selbst sagt nicht, dass das Notizbuch fehlt. Dann nennt der Wegweiser das Notizbuch.
+ * Ebenso, wenn der fehlende Fund nur noch woanders liegt (Lohnbüro: die Lagerabschrift im Schwellenring): dann dorthin.
+ * Ergebnis: { notebook } oder { src, because } oder null (Station zeigt selbst, was fehlt).
+ */
+function stationGate(state, idx, done, fixed) {
+  const c = state.content;
+  const flags = (done?.requires_flags ?? []).filter((f) => !state.flags.has(f));
+  // Knoten ohne Gesprächsweg (nur über einen Kampf, endgültig verschlossen) zählen nicht
+  const hier = flags.flatMap((f) => idx.flag[f] ?? []).filter((x) => x.map === fixed.map && x.id === fixed.id && x.dialogue && x.node
+    && dialogueGate(state, x.dialogue, x.node, { skipClosed: true }) !== null);
+  if (!hier.length) return null;
+  // Enden zur Wahl (Brandt im Leuchtturm) sind eine Entscheidung des Spielers; dort lenkt der Pfeil nicht auf eine Vorbedingung
+  if (hier.some((x) => c.dialogues[x.dialogue]?.nodes?.[x.node]?.ending)) return null;
+  // Ein Weg, der schon offen ist, gewinnt (die Station gibt es jetzt her)
+  if (hier.some((src) => dialogueGate(state, src.dialogue, src.node).length === 0)) return null;
+  // Wege, die an Merkern hängen (Gallowmere: „…_sieg“ erst nach dem Kampf), erklärt die Station selbst oder flagGateVia.
+  // Gezählt werden die Wege, denen bloß Wissen fehlt. Mehrere (Nellie: Kanal geheim halten oder warnen) zählen gemeinsam.
+  const nurWissen = (cond) => state.meets({ ...cond, requires_conclusions: undefined, requires_certain: undefined, requires_clues: undefined, requires_any_clues: undefined, requires_likely: undefined, next: undefined, node: undefined, text: undefined });
+  const wissensWege = hier.filter((src) => dialogueGate(state, src.dialogue, src.node).every(nurWissen));
+  const lücken = wissensWege.map((src) => sourceBlockers(state, src));
+  if (!lücken.length || lücken.some((b) => !b.length)) return null;
+  // Lässt sich für diese Station jetzt etwas verknüpfen, ist das der nächste Schritt (Gallowmere: der Schluss öffnet erst die Wahl
+  // zwischen Ausfahrtssignal und Kampf, auch wenn für das Signal noch ein Fund aus dem Klopfbruch fehlt)
+  if (lücken.some((bs) => bs.some((b) => b.notebook))) return { notebook: 'Im Notizbuch zwei Informationen verknüpfen' };
+  // Gibt es noch einen anderen Weg (Kampf statt Beleg), schickt der Pfeil nicht woandershin
+  if (wissensWege.length < hier.length) return null;
+  // Gibt die Station einen fehlenden Fund jetzt selbst her? Dann bleibt der Pfeil dort.
+  const fehlend = [...new Set(lücken.flat().flatMap((b) => b.clues))];
+  const amZiel = (x) => x.map === fixed.map && x.id === fixed.id;
+  const jetzt = (x) => state.meets(x.def?.visible_if) && (!x.def?.lock || state.meetsLock(x.def.lock))
+    && (!x.dialogue || !x.node || dialogueGate(state, x.dialogue, x.node).length === 0);
+  const quellen = fehlend.flatMap((id) => idx.clue[id] ?? []);
+  if (!quellen.length || quellen.some((x) => amZiel(x) && jetzt(x))) return null;
+  const draußen = quellen.filter((x) => !amZiel(x) && jetzt(x)).sort((a, b) => (a.map === state.map ? 0 : 1) - (b.map === state.map ? 0 : 1))[0];
+  if (!draußen) return null;
+  const was = lücken[0].map((b) => b.text).slice(0, 2).join(' ');
+  return { src: draußen, because: `${namedTarget(c, fixed).name} braucht erst: ${was}` };
 }
 
 /**
