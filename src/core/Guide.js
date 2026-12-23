@@ -63,6 +63,13 @@ export function guideIndex(content) {
       add('flag', `won_${def.encounter}`, { map: mapId, id: def.encounter, kind: 'combat', name: enc?.name ?? def.encounter, def });
     }
   }
+  // Fundstücke im Inventar untersuchen (Notizbuch → Gegenstände): eigener Teil, denn diese Quellen liegen auf keiner Karte
+  idx.inspect = {};
+  for (const [itemId, it] of Object.entries(content.items ?? {})) {
+    const tree = it?.inspect && content.dialogues[it.inspect];
+    if (!tree) continue;
+    for (const [nodeId, node] of Object.entries(tree.nodes ?? {})) for (const f of node.sets_flags ?? []) (idx.inspect[f] ??= []).push({ item: itemId, dialogue: it.inspect, node: nodeId });
+  }
   indexCache.set(content, idx);
   return idx;
 }
@@ -393,8 +400,8 @@ function zielWahl(state, step) {
   for (const z of step.ziele ?? []) {
     if (!offen(z)) continue;
     const m = state.content.maps[z.map];
-    const def = [...(m?.interactables ?? []), ...(m?.npcs ?? [])].find((x) => x.id === z.id);
-    if (def && state.meets(def.visible_if)) return z;
+    // Dieselbe Figur kann auf einer Karte mehrfach stehen (Krabbe in Akt I und Akt V im Bojenhafen): eine sichtbare reicht
+    if ([...(m?.interactables ?? []), ...(m?.npcs ?? [])].some((x) => x.id === z.id && state.meets(x.visible_if))) return z;
   }
   return offen(step.target) ? step.target : null;
 }
@@ -498,11 +505,22 @@ export function questTarget(state, questId) {
   const ziel = zielWahl(state, step);
   const fixed = ziel && !targetSpent(state, ziel) ? ziel : null;
   const idx = guideIndex(c);
+  // Neulings-Durchlauf Nebenaufträge 23.12. (Krabbe): Fehlt ein Merker, den das Untersuchen eines Fundstücks setzt, das man schon
+  // bei sich trägt, geht es im Notizbuch unter „Gegenstände“ weiter, nicht beim Händler, der es verkauft hat.
+  for (const f of (step.done?.requires_flags ?? []).filter((x) => !state.flags.has(x))) {
+    const u = (idx.inspect[f] ?? []).find((x) => state.itemCount(x.item) > 0);
+    if (u) return { ...base, notebook: 'Im Notizbuch unter „Inventar“ ein Fundstück untersuchen', reiter: 'items', because: `„${c.items[u.item]?.name ?? u.item}“ untersuchen` };
+  }
   if (fixed) {
+    const fv = flagGateVia(state, idx, step.done, fixed);
+    if (fv) return finish(fv);
+    const fg = festGate(state, idx, step, fixed, base, finish);
+    if (fg) return fg;
+    // Was festGate nicht abdeckt (mehrere Wege an derselben Station: Nellie, Gallowmere), klärt stationGate
     const sg = stationGate(state, idx, step.done, fixed);
     if (sg?.notebook) return { ...base, notebook: sg.notebook };
     if (sg?.src) return { ...finish(sg.src), because: sg.because, via: namedTarget(c, fixed).name };
-    return finish(flagGateVia(state, idx, step.done, fixed) ?? namedTarget(c, fixed));
+    return finish(namedTarget(c, fixed));
   }
   const n = needs(state, step.done);
   const fallback = () => (ziel ? finish(namedTarget(c, ziel)) : null);
@@ -679,6 +697,99 @@ function flagGateVia(state, idx, done, fixed) {
     }
   }
   return null;
+}
+
+/**
+ * Neulings-Durchlauf Nebenaufträge 23.12.: Ein festes Ziel (Auftraggeber, Verhörstation), an dem es gerade nicht weitergeht,
+ * weil etwas fehlt, das man woanders holt. Vorher blieb der Pfeil dort stehen:
+ *  - Liefern: „Bring Kit drei Salzkristalle aus dem Salzwatt“ zeigte auf Kit am Kai, auch mit leeren Taschen. Jetzt auf das
+ *    Gefahrengebiet, in dem Gegner das Fehlende fallen lassen (oder wo es sonst zu holen ist), bis man genug beisammen hat.
+ *  - Wissen: Die Akten in Wexmoor („Verbinde Tatablauf und Verantwortlichkeit“ bei Clem Noll) und der Nachtzug („Der
+ *    unterzeichnete Verschluss“ im Lohnbüro) brauchen Belege von anderen Schauplätzen, die kein Schritt nennt. Gibt das
+ *    feste Ziel selbst keinen der fehlenden Belege her, zeigt der Wegweiser wie bei Schritten ohne festes Ziel auf das
+ *    Gebiet der nächsten fehlenden Quelle (Fleck geheim) oder aufs Notizbuch, wenn sich schon etwas verknüpfen lässt.
+ * Gibt das feste Ziel noch etwas her oder geht es dort schon weiter, bleibt alles wie bisher.
+ */
+function festGate(state, idx, step, fixed, base, finish) {
+  const c = state.content;
+  const done = step.done ?? {};
+  const hierId = (x) => x.map === fixed.map && x.id === fixed.id;
+  // Nur Figuren und Gesprächsstellen: Türen und Ausgänge führen ja gerade zu dem, was fehlt
+  const def = (c.maps[fixed.map]?.interactables ?? []).find((x) => x.id === fixed.id);
+  if (!c.npcs[fixed.id] && def?.kind !== 'dialogue') return null;
+  const flags = (done.requires_flags ?? []).filter((f) => !state.flags.has(f));
+  const knoten = flags.flatMap((f) => idx.flag[f] ?? []).filter((x) => hierId(x) && x.dialogue && x.node);
+  // Geht es am festen Ziel über irgendeinen Knoten schon weiter, bleibt der Pfeil dort
+  if (knoten.some((x) => !dialogueGate(state, x.dialogue, x.node).length)) return null;
+  const gates = knoten.map((x) => ({ src: x, conds: dialogueGate(state, x.dialogue, x.node) }));
+  const lage = (x) => (state.meets(x.def?.visible_if) ? 0 : 4) + (x.map === state.map ? 0 : 1) + ((c.maps[x.map]?.city ?? 'kettlegate') === (c.maps[fixed.map]?.city ?? 'kettlegate') ? 0 : 3);
+  const zielName = namedTarget(c, fixed).name;
+
+  // 1) Gegenstände, die zum Abgeben fehlen
+  if (gates.length) {
+    const fehlt = {};
+    const ohneGegenstand = gates.some(({ conds }) => !conds.some((cond) => (cond.requires_items ?? []).some((i) => state.itemCount(i) < 1)
+      || Object.entries(cond.requires_item_counts ?? {}).some(([i, n]) => state.itemCount(i) < n)));
+    for (const { conds } of ohneGegenstand ? [] : gates) for (const cond of conds) {
+      const rest = { ...cond, requires_items: undefined, requires_item_counts: undefined, next: undefined, node: undefined, text: undefined };
+      if (!state.meets(rest)) { for (const k of Object.keys(fehlt)) delete fehlt[k]; break; }
+      for (const i of cond.requires_items ?? []) if (state.itemCount(i) < 1) fehlt[i] = Math.max(fehlt[i] ?? 0, 1);
+      for (const [i, n] of Object.entries(cond.requires_item_counts ?? {})) if (state.itemCount(i) < n) fehlt[i] = Math.max(fehlt[i] ?? 0, n);
+    }
+    for (const [item, n] of Object.entries(fehlt)) {
+      const name = c.items?.[item]?.name ?? item;
+      const because = `Für „${zielName}“ brauchst du ${n}× „${name}“, du hast ${state.itemCount(item)}.`;
+      // Beute aus einem Gefahrengebiet zuerst: Unter den übrigen Quellen sind oft Lohn anderer Aufträge oder Tauschgeschäfte
+      const gebiet = beuteGebiet(state, item, c.maps[fixed.map]?.city ?? 'kettlegate');
+      if (gebiet) return { ...base, map: gebiet, id: null, name: `${name} (${state.itemCount(item)}/${n})`, mapName: c.maps[gebiet]?.name ?? gebiet, district: districtOf(c, gebiet, state), vague: true, beute: item, because };
+      const quelle = (idx.item[item] ?? []).filter((x) => !hierId(x) && !sourceClosed(state, x) && state.meets(x.def?.visible_if)
+        && (!x.dialogue || !x.node || !dialogueGate(state, x.dialogue, x.node).length)).sort((a, b) => lage(a) - lage(b))[0];
+      if (quelle) return { ...finish(quelle), because };
+    }
+  }
+
+  // 2) Wissen, das das feste Ziel nicht selbst hergibt
+  let luecken = [];
+  let notizbuch = false;
+  if (gates.length) {
+    // Mehrere Wege am selben Ziel (Enden zur Wahl) sind eine Entscheidung des Spielers, wie in flagGateVia
+    if (new Set(gates.map(({ src }) => src.node)).size > 1) return null;
+    // Gespräche mit Enden (Brandt im Leuchtturm) schließen das Kapitel auch über Wege, die der Index nicht als Merker kennt
+    if (gates.some(({ src }) => Object.values(c.dialogues[src.dialogue]?.nodes ?? {}).some((n) => n.ending))) return null;
+    for (const { src } of gates) for (const b of sourceBlockers(state, src)) { if (b.notebook) notizbuch = true; luecken.push(...b.clues); }
+  } else if (!flags.length) {
+    const n = needs(state, done);
+    if (n.flags.length || n.items.length) return null;
+    luecken = n.clues;
+    notizbuch = !!n.notebook && !n.clues.length;
+  }
+  if (notizbuch && !luecken.length) return { ...base, notebook: 'Im Notizbuch zwei Informationen verknüpfen', because: `Für „${zielName}“ fehlt noch die Schlussfolgerung im Notizbuch.` };
+  luecken = [...new Set(luecken)].filter((id) => !state.hasClue(id));
+  // Gibt das feste Ziel einen fehlenden Beleg jetzt schon her, bleibt der Pfeil dort (Fragen, die selbst noch einen Beleg brauchen, zählen nicht)
+  const jetzt = (x) => !x.dialogue || !x.node || !dialogueGate(state, x.dialogue, x.node).length;
+  if (!luecken.length || luecken.some((id) => (idx.clue[id] ?? []).some((x) => hierId(x) && jetzt(x)))) return null;
+  const quelle = luecken.flatMap((id) => idx.clue[id] ?? []).filter((x) => !hierId(x) && !sourceClosed(state, x)).sort((a, b) => lage(a) - lage(b) + (jetzt(a) ? 0 : 2) - (jetzt(b) ? 0 : 2))[0];
+  if (!quelle) return null;
+  const t = finish(quelle);
+  const npc = !!c.npcs[quelle.id];
+  return { ...t, id: npc ? t.id : null, name: npc ? t.name : 'Genauer umsehen', vague: !npc, because: `Für „${zielName}“ fehlt noch ein Beleg von einem anderen Schauplatz.`, via: zielName,
+    exact: { name: t.name, npc, hidden: !!quelle.def?.hidden } };
+}
+
+/** Gefahrengebiet derselben Stadt, in dem gewöhnliche Gegner den Gegenstand am ehesten fallen lassen (für Liefergesuche). */
+function beuteGebiet(state, item, stadt) {
+  const c = state.content;
+  let best = null;
+  for (const [zid, z] of Object.entries(c.zones ?? {})) {
+    if (!c.maps[zid] || (c.maps[zid].city ?? 'kettlegate') !== stadt) continue;
+    for (const [eid, e] of Object.entries(z.encounters ?? {})) {
+      const d = (c.loot?.[eid]?.drops ?? []).find((x) => x.item === item);
+      if (!d) continue;
+      const wert = (d.chance ?? 1) * (e.boss ? 0.2 : 1);
+      if (!best || wert > best.wert) best = { zid, wert };
+    }
+  }
+  return best?.zid ?? null;
 }
 
 /**

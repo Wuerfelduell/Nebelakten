@@ -109,9 +109,51 @@
           }
         ]
       },
+      "returned_good": {
+        "text": "Ivy dreht das Medaillon in den Fingern. „Großmutters. Das will sie wiederhaben, sobald sie aufwacht.“ Sie drückt es an die Brust. „Ich bring es ihr rüber. Danke.“",
+        "sets_flags": [
+          "medallion_returned"
+        ],
+        "complete_quests": [
+          "medallion"
+        ],
+        "choices": [
+          {
+            "text": "Pass auf sie auf."
+          }
+        ],
+        "relation": {
+          "ivy": 1
+        }
+      },
+      "returned_bad": {
+        "text": "Ivy nimmt das Medaillon, ohne dich anzusehen. „Dann war sie wirklich dort.“ Sie schließt die Hand darum. „Danke. Jetzt geh.“",
+        "sets_flags": [
+          "medallion_returned"
+        ],
+        "complete_quests": [
+          "medallion"
+        ],
+        "choices": [
+          {
+            "text": "..."
+          }
+        ],
+        "mood": "sad"
+      },
       "after_good": {
         "text": "Hester liegt drüben im Krankenzimmer des Reviers. Sie erinnert sich nur langsam. Ich werde nie vergessen, was du getan hast.",
         "choices": [
+          {
+            "text": "Ich habe Hesters Medaillon gefunden. Es lag in der Ruine.",
+            "next": "returned_good",
+            "requires_clues": [
+              "medallion"
+            ],
+            "requires_quests_active": [
+              "medallion"
+            ]
+          },
           {
             "text": "Pass auf sie auf."
           }
@@ -120,6 +162,16 @@
       "after_bad": {
         "text": "Geh. Bitte. Geh einfach.",
         "choices": [
+          {
+            "text": "Ich habe Hesters Medaillon gefunden. Es lag in der Ruine.",
+            "next": "returned_bad",
+            "requires_clues": [
+              "medallion"
+            ],
+            "requires_quests_active": [
+              "medallion"
+            ]
+          },
           {
             "text": "..."
           }

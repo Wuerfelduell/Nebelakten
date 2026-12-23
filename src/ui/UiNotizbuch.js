@@ -736,7 +736,7 @@ export class UiNotizbuch {
     this.questOrder = order;
     const leer = !groups && !leads ? `<p class="empty">${this.questFilter === 'offen' ? 'Gerade keine offenen Aufträge.' : 'Keine Aufträge für diesen Filter.'}</p>` : '';
     return `<div class="questbook">${trackBox}${filters}${kapitel}
-      <p class="hintline"><span>Auftrag wählen: verfolgen (der Wegweiser zeigt hin). Erledigte klappen auf und zeigen deine Entscheidungen.</span> <span class="kbd-only"><span class="key">↑</span><span class="key">↓</span> <span>wählen</span> · <span class="key">Enter</span> <span>verfolgen/aufklappen</span> · <span class="key">M</span> <span>Karte</span></span></p>
+      <p class="hintline"><span>Auftrag wählen: verfolgen (der Wegweiser zeigt hin). Erledigte klappen auf und zeigen deine Entscheidungen.</span> <span class="kbd-only"><span class="key">↑</span><span class="key">↓</span> <span>wählen</span> · <span class="key">Enter</span> <span>verfolgen/aufklappen</span> · <span class="key">M</span> <span>Karte</span></span> <span class="pad-only"><span>Gamepad: Steuerkreuz wählen</span> · <span class="key" data-pad="A" data-pad-fest>A</span> <span>verfolgen/aufklappen</span> · <span class="key" data-k="-">←</span><span class="key" data-k="-">→</span> <span>Filter</span></span></p>
       ${leads ? `<ul class="quests">${leads}</ul>` : ''}${groups}${leer}</div>`;
   }
 

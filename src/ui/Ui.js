@@ -482,17 +482,28 @@ export class Ui {
     return n === 2 && this.scene2?.sys?.isActive() ? this.scene2 : this.scene;
   }
 
+  /**
+   * Gamepad-Knopf neben dem Aktionshinweis (E = Spieler 1, Enter = Spieler 2), nur wenn dieser Spieler ein Gamepad hat
+   * (ui/PadInput.js padOwner): allein jedes Gamepad; lokal zu zweit gehört ein einzelnes Gamepad Spieler 2, mit zweien hat jeder seins.
+   */
+  promptPad(key) {
+    const n = typeof navigator !== 'undefined' && navigator.getGamepads ? [...navigator.getGamepads()].filter((p) => p && p.connected !== false).length : 0;
+    const koop = !!this.state.hasP2?.() && !this.onlineP2;
+    if (key === 'E' && (!koop || n >= 2)) return '<span class="key pad-only" data-pad="A">A</span>';
+    if (key === 'Enter' && koop) return '<span class="key pad-only" data-pad="A" data-pp="2">A</span>';
+    return '';
+  }
+
   /** Hinweis der rechten Hälfte (Spieler 2 im Splitscreen). */
   setPrompt2(text, key = 'Enter', kind = '') {
     const el = this.$('.prompt2');
     if (!el) return;
     if (!text || this.modal) { el.classList.add('hidden'); return; }
-    if (el.dataset.text !== text) {
-      el.dataset.text = text;
+    const stamp = `${text}|${this.promptPad(key)}`;
+    if (el.dataset.text !== stamp) {
+      el.dataset.text = stamp;
       const icon = kind === 'npc' ? 'sprechen' : kind === 'loot' ? 'hand' : 'lupe';
-      // Allein spielend handelt auch das Gamepad mit A (zu zweit mit einem Gamepad gehört es Spieler 2, siehe ui/PadInput.js padOwner)
-      const pad = key === 'E' && (!this.state.hasP2?.() || this.onlineP2) ? '<span class="key pad-only" data-pad="A">A</span>' : '';
-      el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${pad} ${esc(text)}`;
+      el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${this.promptPad(key)} ${esc(text)}`;
     }
     el.classList.remove('hidden');
   }
@@ -503,13 +514,13 @@ export class Ui {
     const hidden = !text || !!this.modal;
     el.classList.toggle('hidden', hidden);
     if (hidden) return;
-    if (el.dataset.text !== text || el.dataset.key !== key) {
+    const pad = this.promptPad(key);
+    if (el.dataset.text !== text || el.dataset.key !== key || el.dataset.pad !== pad) {
       el.dataset.text = text;
       el.dataset.key = key;
+      el.dataset.pad = pad;
       // Grundpaket: animiertes Symbol (07_05) – sprechen, aufheben oder untersuchen
       const icon = kind === 'npc' ? 'sprechen' : kind === 'loot' || /aufheben|nehmen|einstecken|öffnen/i.test(text) ? 'hand' : 'lupe';
-      // Allein spielend handelt auch das Gamepad mit A (zu zweit mit einem Gamepad gehört es Spieler 2, siehe ui/PadInput.js padOwner)
-      const pad = key === 'E' && (!this.state.hasP2?.() || this.onlineP2) ? '<span class="key pad-only" data-pad="A">A</span>' : '';
       el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${pad} ${esc(text)}`;
     }
   }
