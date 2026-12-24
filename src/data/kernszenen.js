@@ -22,12 +22,36 @@ export function folge(name, n = 6, { halten = 1200, schritt = 180, takt = null }
 }
 
 const z = (text) => ({ wer: '', text });
-/** Kettlegate-Cutscene (OV–OY): 40 Bilder, Takt je Bild aus der Lieferung. */
-const k1 = (name) => folge(name, 40, { takt: KS_TAKT[name] });
 
-/** Bilder von…bis (1-basiert, einschließlich) einer Folge, mit ihrem Takt. Für Teil-Enthüllungen, keine neuen Bilder. */
+/**
+ * Bilder, die aus Logikgründen ausgelassen werden (Logikprüfung 24.12.): Bildnummern der jetzigen Lieferung (1-basiert).
+ * pb_k2e_warum 9–12: das schon gelandete Blatt hebt sich wieder und ein zweites Blatt schlägt um, ohne eine neue Seite
+ * aufzudecken. Ohne die vier Bilder landet das Blatt und die Sternzeile glänzt auf. Bei neuen Bildern (Astra-Paket) neu prüfen.
+ */
+export const KS_OHNE = {
+  pb_k2e_warum: [9, 10, 11, 12],
+};
+
+/** Kettlegate-Cutscene (OV–OY, PA–PC): 40 Bilder, Takt je Bild aus der Lieferung, ohne die Bilder aus KS_OHNE. */
+const k1 = (name) => ohneBilder(folge(name, 40, { takt: KS_TAKT[name] }), KS_OHNE[name]);
+
+/** Folge ohne die genannten Bildnummern (1-basiert); jedes Bild behält seine Nummer `nr` für Ausschnitte. */
+export function ohneBilder(f, ohne = []) {
+  const bilder = f.bilder.map((b, i) => ({ ...b, nr: i + 1 }));
+  const takt = [...f.takt, 0]; // Takt des letzten Bildes wird nicht gebraucht
+  const behalten = bilder.map((b) => !ohne?.includes(b.nr));
+  const b2 = bilder.filter((_, i) => behalten[i]);
+  const t2 = takt.filter((_, i) => behalten[i]).slice(0, b2.length - 1);
+  return { bilder: b2, takt: t2 };
+}
+
+/** Bilder von…bis (Bildnummern der Lieferung, 1-basiert, einschließlich) einer Folge, mit ihrem Takt. Für Teil-Szenen, keine neuen Bilder. */
 export function ausschnitt(f, von, bis) {
-  return { bilder: f.bilder.slice(von - 1, bis), takt: f.takt.slice(von - 1, bis - 1) };
+  const nr = (b, i) => b.nr ?? i + 1;
+  const a = f.bilder.findIndex((b, i) => nr(b, i) >= von);
+  let e = f.bilder.length - 1;
+  while (e >= 0 && nr(f.bilder[e], e) > bis) e--;
+  return { bilder: f.bilder.slice(a, e + 1), takt: f.takt.slice(a, e) };
 }
 
 export const KS_FLAG = (id) => `ks_${id}`;
@@ -133,7 +157,7 @@ export const KERNSZENEN = [
     ['k2_a1', 'k2_akt1', 'pa_k2_ankunft', 'Wexmoor, Güterbahnhof', ['regen'], ['Wexmoor. Dein Steckbrief war schneller als du.', 'Zunder von der Rußgesellschaft versteckt dich auf ihrem Torfkahn.']],
     ['k2_a2', 'k2_akt2', 'pa_k2_schueler', 'Wexmoor', ['nebel'], ['Alles führt zu Starling.', 'Er hat hier an der Akademie studiert. Wer kannte ihn damals?']],
     ['k2_a3', 'k2_akt3', 'pa_k2_lichtmann', 'Wexmoor, Oberstadt', [], ['Starling lebt als Mr. Lucent in der Oberstadt.', 'Er ist halb Licht und braucht Öl.']],
-    ['k2_a4', 'k2_akt4', 'pa_k2_wache', 'Wexmoor, Lichtamt', ['nebel'], ['Lucent hat nur gezählt. Gebrannt hat jemand im Lichtamt.', 'Und dem Lichtamt gehört die Wache.']],
+
     ['k2_a5', 'k2_akt5', 'pb_k2_leuchtfeuer', 'Der Leuchtturm', [], ['L. ist Ilse Brandt, und das Feuer gehorcht ihr.', 'Ihr Leuchtturm brennt mit Fremden, und du bist der nächste.']],
     ['k3_auftakt', 'k3_rache', 'pb_k3_auftakt', 'Dunscar, Endbahnhof', ['staub'], ['Dunscar, Endstation. Starling ist dir entkommen.', 'So wie du bist, kommst du nicht an ihn heran. Werde ein Halbgott.'], 'kapitel3_done'],
     ['k3z_1', 'k3z_akt1', 'pb_k3z_billett', 'Dunscar, Endbahnhof', [], ['Der Schalter gibt ein Billett auf deinen Namen aus.', 'Für eine Strecke, die seit siebzig Jahren stillliegt.'], 'kapitel3_done'],
@@ -147,6 +171,16 @@ export const KERNSZENEN = [
     id, quest, wann: (f) => !f(bis),
     shots: () => [{ folge: k1(name), ort, fx, zeilen: zeilen.map(z) }],
   })),
+  {
+    // Akt 4 beginnt mit dem Gespräch mit Zunder im Kahn: die Verhaftung (Bilder 15–40) darf da noch nicht laufen
+    // (Logikprüfung 24.12.). Zum Auftakt nur das Lichtamt, die Verhaftung erst, wenn du den leeren Kahn findest.
+    id: 'k2_a4', quest: 'k2_akt4', wann: (f) => !f('kapitel2_done'),
+    shots: () => [{ folge: ausschnitt(k1('pa_k2_wache'), 1, 14), ort: 'Wexmoor, Lichtamt', fx: ['nebel'], zeilen: [z('Lucent hat nur gezählt. Gebrannt hat jemand im Lichtamt.'), z('Und dem Lichtamt gehört die Wache.')] }],
+  },
+  {
+    id: 'k2_zunder', flag: 'k2_kahn_leer', wann: (f) => !f('kapitel2_done') && !f('k2_zunder_free'),
+    shots: () => [{ folge: ausschnitt(k1('pa_k2_wache'), 15, 40), ort: 'Wexmoor, nachts', fx: ['nebel'], zeilen: [z('Während niemand im Kahn war, haben die Grauspäher Zunder geholt.'), z('Sie sitzt im Wachhaus der Oberstadt.')] }],
+  },
   {
     id: 'k3_bahnsteig', flag: 'k3r_spuren_meldung', wann: (f) => !f('kapitel3_done') && !f('auf_starling_gesehen'),
     shots: () => [{ folge: k1('pc_k3_bahnsteig'), ort: 'Dunscar', fx: ['staub'], zeilen: [z('Drei Spuren, ein Gleis. Der helle Mantel ist wieder da.'), z('Endbahnhof, letztes Gleis. Dort wartet Starling.')] }],
