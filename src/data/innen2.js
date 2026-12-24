@@ -16,6 +16,11 @@ export const INNEN2_TAUSCH = {
   treffen_schichtbund: [['o_waage_props_cabinet', 'dsk_stempeluhr']],
   treffen_salzds: [['s_salz_props_table', 'dsk_siedepfanne']],
 };
+/** [Karte, Sprite, altes Feld, neues Feld] */
+export const INNEN2_VERSATZ = [
+  ['treffen_schichtbund', 'dsk_stempeluhr', [3, 2], [5, 2]], // Stempeluhr stand ganz im Aktenschrank
+  ['ds_teesaal', 'i2_speisewagen_polsterbank', [19, 5], [17, 5]], // Polsterbank lag auf dem Ofen
+];
 /** Mutterhaus und Labor (beide Fassungen): [Sprite, Wunschfeld x, y, { fest: [b, h], licht }]. */
 export const INNEN2_DAZU = {
   bh_mutterhaus: [['bhk_reissbrett', 19, 3, { fest: [22, 8], licht: { dy: -40, radius: 40, intensity: 0.6, color: '#ffcf8a' } }], ['bhk_fundamentmodell', 14, 9, { fest: [40, 8] }]],
@@ -31,6 +36,11 @@ export function applyInnen2(content) {
       Object.assign(d, { sprite: neu, frame: 0, origin: [0.5, 1], offset: [0, 8], ysort: true, alpha: 1, kulisse: 'innen2', getauscht: alt });
       delete d.anim;
     }
+  }
+  // Seb 24.12. (Logikprüfung, zweiter Durchgang): Stücke, die hinter oder in einem anderen standen, ein Stück zur Seite
+  for (const [id, sprite, alt, neu] of INNEN2_VERSATZ) {
+    const d = content.maps?.[id]?.decor?.find((o) => o.sprite === sprite && o.tile[0] === alt[0] && o.tile[1] === alt[1]);
+    if (d) d.tile = [...neu];
   }
   for (const [base, liste] of Object.entries(INNEN2_DAZU)) for (const id of [base, base + '__warm']) {
     const m = content.maps?.[id];

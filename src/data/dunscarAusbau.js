@@ -106,6 +106,7 @@ function speisewagen(content) {
     M('locker', 18, 8, { solid: [14, 8, 0, -4] }),
     M(`${SW}bunk`, 20, 8, { half: true }),
     M(`${SW}phonograph`, 11, 12),
+    M(`${SW}table_soup_bowl`, 16, 12), // Seb 24.12.: ein Speisewagen mit nur einem Tisch – zweiter Tisch hinten rechts
   );
   m.lights.push({ tile: [20, 8], radius: 50, intensity: 0.45, color: '#ffc782', flicker: 0.05 });
 }

@@ -58,7 +58,7 @@ const REQ_INNEN = {
   cw_pfandhaus: [['cwp_quittungsmarkt_herkunftskiste', 1, { fest: true }], ['oil_lamp', 1, { licht: LAMPE }]],
   cw_kueche: [['cwp_setzergasse_brotdose', 1, {}], ['oil_lamp', 1, { licht: LAMPE }]],
   cw_villa: [['cwp_kronenarchiv_rechenblatt', 1, {}], ['oil_lamp', 2, { licht: LAMPE }]],
-  cw_archivsaal: [['oil_lamp', 2, { licht: LAMPE }]],
+  cw_archivsaal: [['cwk_aktenturm', 2, { fest: true }], ['oil_lamp', 2, { licht: LAMPE }]], // ein Archivsaal mit einem einzigen Aktenturm war leer (24.12.)
   cw_gepaeckhalle: [['cwp_buchbinderei_kiste', 2, { fest: true }], ['oil_lamp', 1, { licht: LAMPE }]],
   cw_sortierhalle: [['oil_lamp', 1, { licht: LAMPE }]],
   cw_druckkammer: [['cwp_setzergasse_papierballen', 1, { fest: true }], ['oil_lamp', 1, { licht: LAMPE }]],
