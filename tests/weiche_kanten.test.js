@@ -61,3 +61,34 @@ test('Weiche Kanten: kartenIndizes ändert gegenüber tileIndexFor nur Kanten an
     assert.ok([[0, -1], [1, 0], [0, 1], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([dx, dy]) => plan.maske[y + dy]?.[x + dx]), `${x},${y} ${alt} → ${neu}`);
   }));
 });
+
+test('Weiche Kanten: Splitscreen – jede Weltszene hat ihre eigene Decklage (keine nimmt der anderen die Textur weg)', async () => {
+  const { weicheKantenZeichnen } = await import('../src/world/weicheKanten.js');
+  // Kleiner Ersatz für Phasers Texturverwaltung: beide Hälften teilen sie, wie im echten Spiel.
+  const leinwand = (w, h) => ({ width: w, height: h, getContext: () => ({
+    getImageData: (x, y, bw, bh) => ({ width: bw, height: bh, data: new Uint8ClampedArray(bw * bh * 4).fill(200) }),
+    createImageData: (bw, bh) => ({ width: bw, height: bh, data: new Uint8ClampedArray(bw * bh * 4) }),
+    putImageData: () => {},
+  }) });
+  const liste = { tiles: leinwand(16 * 64, 16 * 64) };
+  const entfernt = [];
+  const textures = {
+    exists: (k) => k in liste,
+    get: (k) => ({ getSourceImage: () => liste[k] }),
+    remove: (k) => { entfernt.push(k); delete liste[k]; },
+    createCanvas: (k, w, h) => { liste[k] = leinwand(w, h); return { getContext: () => liste[k].getContext(), refresh: () => {} }; },
+  };
+  const szene = (key) => ({ scene: { key }, textures, add: { image: (x, y, tex) => ({ tex, setOrigin() { return this; }, setDepth() { return this; } }) } });
+  const grund = [
+    ['s_salzwatt_floor_0', 's_salzwatt_floor_0', 's_salzwatt_floor_0'],
+    ['s_salzwatt_floor_0', 's_salzwatt_water_30', 's_salzwatt_floor_0'],
+    ['s_salzwatt_floor_0', 's_salzwatt_floor_0', 's_salzwatt_floor_0'],
+  ];
+  const plan = weichPlan(grund);
+  const data = grund.map((r) => r.map((k) => TILE_INDEX[k]));
+  const links = weicheKantenZeichnen(szene('world'), plan, data);
+  const rechts = weicheKantenZeichnen(szene('world2'), plan, data);
+  assert.notEqual(links.tex, rechts.tex);
+  assert.ok(textures.exists(links.tex) && textures.exists(rechts.tex), 'beide Decklagen bleiben bestehen');
+  assert.deepEqual(entfernt, []);
+});
