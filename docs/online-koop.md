@@ -47,7 +47,7 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
   sagt dann „Der Host ist nicht mehr erreichbar“.
 - **Hintergrund.** Wechselt der Host den Tab, sieht der Gast oben „Der Host hat das Spiel im Hintergrund“. Wechselt der Gast den Tab,
   steht im Online-Menü des Hosts „Spieler 2 hat das Spiel im Hintergrund“ (und kurz als Hinweis im Spiel).
-- **Verbindungsanzeige.** Beim Gast oben rechts: Ping, Weg (*direkt* oder *Umleitung*) und Bildverlust, grün/gelb/rot. Beim Host im
+- **Verbindungsanzeige.** Beim Gast unten rechts (am Handy oben in der Mitte): Ping, Weg (*direkt* oder *Umleitung*) und Bildverlust, grün/gelb/rot. Beim Host im
   Online-Menü (Esc → Online zu zweit). Ist die Leitung länger schlecht, bekommt der Host einen Hinweis.
 - **Bild des Hosts.** Der Gast sieht genau den Bildschirm des Hosts (wie bei „Remote Play Together“), auch Fenster, die der Host
   öffnet. Die Sprache der Oberfläche ist die des Hosts.
@@ -56,6 +56,11 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
   beim Überfahren mit der Maus zeigt nur der Host.
 - **Splitscreen-Fenster:** Im geteilten Bild gehen beim Gast Zahlen, Enter und Esc an seine Hälfte; andere Buchstaben in Fenstern
   (z. B. `G`) landen in der Hälfte von Spieler 1.
+- **Beitritt bestätigen.** Ein neuer Gast wartet, bis der Host im Pausemenü (Esc → Online zu zweit) annimmt oder ablehnt; nach
+  einem Nein gilt ein neuer Code. Die Frage verfällt nach 90 s, die Frist läuft aber nur, solange der Host das Pausemenü öffnen
+  kann: Im Kampf, in Gesprächen und Szenen wartet sie, danach kommt ein Erinnerungshinweis. Der Gast wartet so lange mit.
+- **Klicks des Gastes** auf Knöpfe, die beim Host gerade außerhalb des sichtbaren Bereichs liegen (der Gast scrollt seine Kopie
+  selbst), scrollen beim Host erst dorthin. Verdeckte Knöpfe nimmt der Host weiterhin nicht an.
 - Ein Raum nimmt genau einen Gast. Trennt sich der Gast, bleibt Spieler 2 im Spiel und der Raum offen.
 - Supabase Free: Realtime-Kontingent wird nur beim Verbindungsaufbau genutzt (ein paar Dutzend Nachrichten je Sitzung).
 
@@ -63,14 +68,20 @@ Steuerung des Gastes (wie Spieler 1): `WASD`/Pfeile laufen · `E` handeln · `Q`
 
 Eine Umleitung braucht es nur, wenn zwei Netze keinen direkten Weg finden (Mobilfunk, Firmen-/Schulnetz, manche Router). Das
 Spiel versucht immer zuerst den direkten Weg; die Umleitung ist nur der Rückfall. Empfohlen und kostenlos: **Metered Open Relay**
-(20 GB im Monat, Anmeldung nötig). **Eingerichtet seit 29.11.: App `wuerfelduell` (Seb), Adresse in `src/net/config.js`.**
+(20 GB im Monat, Anmeldung nötig). **Eingerichtet: App `wuerfelduell` (Seb).**
 
-1. Auf https://www.metered.ca/tools/openrelay/ ein kostenloses Konto anlegen. Dabei einen App-Namen wählen (z. B. `nebelakten`).
-2. Im Dashboard den **API-Key** kopieren (nicht den *Secret Key*; der API-Key ist laut Metered für den Browser gedacht).
-3. In `src/net/config.js` eintragen:
-   `export const TURN_CREDENTIALS_URL = 'https://nebelakten.metered.live/api/v1/turn/credentials?apiKey=<API-Key>';`
-4. Fertig. Das Spiel holt sich bei jedem Verbindungsaufbau frische Zugänge (zwischengespeichert 10 min). Ist der Abruf kaputt
-   oder das Kontingent leer, geht es ohne Umleitung weiter (direkte Verbindungen klappen dann trotzdem).
+Seit 22.12. holt das Spiel die Zugänge über die eigene Edge Function `nebelakten-turn` (Code in
+`supabase/functions/nebelakten-turn/index.ts`, Adresse in `src/net/config.js`). Sie hält den Metered-**Secret Key** als
+Supabase-Secret `METERED_SECRET_KEY`, legt Zugänge mit 24 Stunden Laufzeit an, erneuert sie rechtzeitig und lässt je Anschluss
+höchstens 20 Abrufe pro Stunde zu. Ein Anbieter-Schlüssel gehört nie in den Spielcode: Das Repo ist öffentlich.
+
+Einrichten (einmalig, Dashboard):
+1. Supabase → Edge Functions → neue Funktion `nebelakten-turn` mit dem Code aus dem Repo, **Verify JWT aus**.
+2. Supabase → Edge Functions → Secrets: `METERED_SECRET_KEY` = Secret Key aus dem Metered-Dashboard (Developers).
+3. Die SQL-Funktionen `nebelakten_turn_*` müssen angelegt sein (Datenbank-Härtung 2).
+4. Bei Metered alte, dauerhafte Zugänge löschen, deren Schlüssel früher im Code stand.
+
+Ist der Abruf kaputt oder das Kontingent leer, geht es ohne Umleitung weiter (direkte Verbindungen klappen dann trotzdem).
 
 Zum Ausprobieren ohne Code-Änderung (in der Browser-Konsole, bei beiden Spielern):
 `localStorage.nebelakten_turn_url = 'https://…/api/v1/turn/credentials?apiKey=…'` oder ein fester Eintrag

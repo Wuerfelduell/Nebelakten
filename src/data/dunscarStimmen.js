@@ -39,6 +39,10 @@ const FIGUREN = {
       '“Heard about the Old One again?” Whistle turns the mug in his hands. “People talk about him like the weather. So they don’t have to talk about him like a neighbour.”'),
     freundlich: L('Pfiff hat deinen Becher schon vorgewärmt. „Ich hab dich an den Schritten erkannt. Die Schwelle knarrt bei dir anders.“',
       'Whistle has already warmed your mug. “I knew you by your footsteps. The threshold creaks differently for you.”'),
+    // Neulings-Durchlauf Nachtzug-Enden 23.12.: Nach „Die Schicht ist vollzählig“ schließt Pfiff laut Epilog und Zettel seine Tür
+    // („Meine Tür bleibt zu“), begrüßte dich aber weiter mit frischem Tee. Jetzt eine eigene, kühle Begrüßung.
+    vollzaehlig: [L('Pfiff öffnet die Schallschleuse nur einen Spalt. Dahinter läuft leise die Familienwalze. „Bett und Kessel gehören dir, das hab ich versprochen. Befehle nimmt dieser Wagen keine an.“',
+      'Whistle opens the sound lock only a crack. Behind it the family cylinder plays quietly. “Bed and kettle are yours, I promised that. This carriage takes no orders.”')],
     feindselig: [L('Pfiff lässt die Kanne, wo sie ist. „Bett und Kessel gehören dir trotzdem. So weit reicht mein Groll nicht.“',
       'Whistle leaves the pot where it is. “Bed and kettle are still yours. My grudge doesn’t stretch that far.”')],
     alltag: [
@@ -405,6 +409,7 @@ const FIGUREN = {
 function varianten(f, flag) {
   const v = [{ erneut: true, zufall: f.erneut }];
   if (f.erstes) v.push({ hide_if_flags: [flag], text: f.erstes });
+  if (f.vollzaehlig) v.push({ requires_flags: ['k3a_end_vollzaehlig'], zufall: f.vollzaehlig });
   if (f.feindselig) v.push({ requires_mood: { [f.npc]: 'feindselig' }, zufall: f.feindselig });
   if (f.seq4) v.push({ requires_seq: 4, text: f.seq4, chance: 0.7 });
   if (f.fahndung) v.push({ requires_wanted: 2, text: f.fahndung, chance: 0.6 });

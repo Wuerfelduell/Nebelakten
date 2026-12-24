@@ -108,7 +108,8 @@ export class UiHud {
     const t = aktuellesZiel(s);
     if (!t?.notebook) return null;
     if (/^Notizbuch → Pfad/.test(t.notebook)) return 'pfad';
-    const c = s.content.quests?.[t.quest]?.case;
+    if (t.reiter === 'items') return 'items';
+    const c = t.reiter ?? s.content.quests?.[t.quest]?.case;
     return c && c !== 'side' && s.content.cases.some((x) => x.id === c) && !isSolved(s, c) ? c : null;
   }
 

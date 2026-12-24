@@ -2,7 +2,7 @@
  "version": 1,
  "batch": "figuren-eigen2",
  "palette": "manifest-figuren_nachzuegler.json",
- "erzeugt": "python3 tools/art/figuren/figuren2.py",
+ "erzeugt": "Paket PW (Astra), von Hand",
  "layout": "64x128, Reihen unten/links/rechts/oben, je 4 Schritte (Stand, Schritt, Stand, Schritt), Fußlinie y=30",
  "assets": [
   {
@@ -23,7 +23,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "43f16a98bf732aacf2c95498c5c0733b549f74c30bb0390fe22e893ab2f72435"
+   "sha256": "a475aee81aeeb85dfa1d06fc3862a4eeb6f6c872986bce184fb4f937a7232685"
   },
   {
    "id": "fig_cwz_tuersteherin",
@@ -43,7 +43,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "20b701fc5e97ea18ebddf25ec3ed4986ea1b01d40b7f824976ddf23cf88ece1b"
+   "sha256": "d76fba2be57f3ff80d09bf2a357ca6f311a63324d023f47a54e0607c54a3a0e9"
   },
   {
    "id": "fig_cwz_waffenwart",
@@ -63,7 +63,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "f1fe2962e0ffe768b93faf34a5309858e872f00132c1b1c9c0fcfdd13f5c32f1"
+   "sha256": "2353d652eac7b9fa0fcb47147581ceb075dee5e8131c993ef4a6e607ce71d9ef"
   },
   {
    "id": "fig_cwz_letternfrau",
@@ -83,7 +83,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "847903348059f300309602f6d80f48c5e226ae1b2486bf3adca2fec0c8d17819"
+   "sha256": "c1c6a12cb0382b9b38fcaaa24ae54d25a5c4a1d87cfa4f0e3c6d7822fdcc654c"
   },
   {
    "id": "fig_ds_waffenhaendlerin",
@@ -103,7 +103,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "020a19c8d1507bca31898d082f22adaf45d54d0fb91a8f452142a61f9635c0af"
+   "sha256": "a00d85c3d00d4126b9a86b65494daaef4c2b39588ecbb554f0c4b14dd570a636"
   },
   {
    "id": "fig_ds_kleiderhaendlerin",
@@ -123,7 +123,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "1f19b30431f97ad8611cd6e11ab8d76cb6255e11ee4613a6812e2acc2b07efe6"
+   "sha256": "2d2f5d358539cdf434bc4f4b2feea568fb147ad0cd3f950db06c7417a9520fe9"
   },
   {
    "id": "fig_ds_kraeuterfrau",
@@ -163,7 +163,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "0fdf731cd4cbc78a600fb80079a7ddff66e35218297199024d7072e3fc7a3fad"
+   "sha256": "a270005664e6f7734364197676dae45b2fa55815b1df858676952fbec829942e"
   },
   {
    "id": "fig_dsg_naeherin",
@@ -183,7 +183,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "a928007ac462c37f2b20b2069bbe953a6ce937692167161f65cfbef8ffe37bef"
+   "sha256": "9ab3984441c137092f7fe000ac41ec0dbb40548c20de70406fede199c43b2464"
   },
   {
    "id": "fig_dsg_heizer",
@@ -203,7 +203,7 @@
     "up"
    ],
    "framesPerRow": 4,
-   "sha256": "3864c72446b67c7a24c3ce18fca7a5f1208a7b000b683aa9517205d85cdf6010"
+   "sha256": "09009b4af83346d9940620050a91c367bb7b4fd5d998a015baa6b771368fc9a9"
   }
  ]
 }

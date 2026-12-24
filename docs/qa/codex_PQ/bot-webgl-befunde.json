@@ -1,0 +1,23 @@
+{
+  "de": {
+    "browserFehler": [
+      "[K3 Dunscar, echte Kampfszene] Karte cw_gleisfuss baut sich nicht auf"
+    ],
+    "abbruch": [
+      "✗ Abbruch bei K3 Dunscar, echte Kampfszene: page.evaluate: TypeError: Cannot read properties of undefined (reading 'setVelocity')",
+      "    at initialize.setVelocity (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:4337:54)",
+      "    at u2.startCombat (http://127.0.0.1:4287/assets/main-DjurvpUg.js:1468:2932)",
+      "    at eval (eval at evaluate (:311:30), <anonymous>:10:12)",
+      "    at UtilityScript.evaluate (<anonymous>:313:16)",
+      "    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "    at tools/durchspiel/browser.mjs:234:29"
+    ]
+  },
+  "en": {
+    "browserFehler": [
+      "[K1 Kettlegate, Karte wx_torfbrueche] Karte wx_torfbrueche baut sich nicht auf",
+      "[K1 Kettlegate, Karte wx_wachhaus] Konsole: Texture key already in use: gear_korruption_overlay \n[PQ Stack]\nError\n    at console.<computed> [as error] (<anonymous>:5:70)\n    at initialize.checkKey (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:5345:1312)\n    at initialize.addSpriteSheet (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:5345:5355)\n    at initialize.addToCache (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:3599:387)\n    at initialize.fileProcessComplete (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:3422:6140)\n    at initialize.onProcessComplete (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:3410:2616)\n    at initialize.onProcessImage (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:3553:1119)\n    at initialize.nextFile (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:3422:5708)\n    at data.onload (http://127.0.0.1:4287/assets/phaser-Czz4FBZH.js:3553:1375)"
+    ],
+    "abbruch": null
+  }
+}

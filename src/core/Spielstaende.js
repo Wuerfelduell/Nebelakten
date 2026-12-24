@@ -55,9 +55,16 @@ export const THUMB_MAX = 24000;
 export const AUTO_RING = 3;
 const autoKey = (i) => `nebelakten-auto-${i}`;
 
-/** null = Kampf läuft: Hauptstand und Autospeicher bleiben auf dem Stand vor dem Kampf. */
-export function speichereWeltstand(saves, slot, state, scenes) {
+/**
+ * null = Kampf läuft: Hauptstand und Autospeicher bleiben auf dem Stand vor dem Kampf.
+ * null auch, solange ein Fenster mit ausstehendem Ortswechsel offen ist (`state.pendingTravel`, z. B. „Aussteigen.“ am Ende
+ * eines Kapitelübergangs): Die Wirkungen der letzten Szene (Auftrag erledigt, Merker) sind dann schon gesetzt, die Karte ist
+ * aber noch die alte. Ein Stand von genau dort lädt am Abfahrtsort ohne Wegweiser (Prüfung 21.12.). Gespeichert wird wieder
+ * nach dem Ortswechsel (Autospeichern „Ortswechsel“) oder sobald das Fenster zu ist.
+ */
+export function speichereWeltstand(saves, slot, state, scenes, { fensterOffen } = {}) {
   if (['combat', 'combat2'].some((key) => scenes.isActive(key) || scenes.isPaused(key))) return null;
+  if (state.pendingTravel && fensterOffen?.()) return null;
   const scene = scenes.getScene('world');
   const pos = scene?.player && (!scene.leaving || scene.mapDef?.id === state.map) ? scene.playerPosition() : null;
   const w2 = scenes.getScene('world2');

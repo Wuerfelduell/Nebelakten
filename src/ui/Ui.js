@@ -1,3 +1,4 @@
+import { journalQuestVisible } from '../core/journal.js';
 import { introTourKey } from './IntroTour.js';
 import { startMenuPad } from './MenuPad.js';
 import { menuFocusKey, isMenuField, menuFocusToken, restoreMenuFocus, menuControls, focusControl, scrollMenu } from './MenuFocus.js';
@@ -177,6 +178,7 @@ export class Ui {
       if (status === 'active') this.toast(`Neuer Auftrag: ${q.title}`, 'quest', QUEST_BANNERS.active);
       if (status === 'active') this.kernszene(kernszeneFuer(state, { quest: id })); // Kernszene zum Auftakt (data/kernszenen.js)
       if (status === 'done') this.toast(`Auftrag erledigt: ${q.title}`, 'quest', QUEST_BANNERS.done);
+      if (status === 'failed' && (q.verfaellt_mit || q.abschluss_ohne_abgabe) && journalQuestVisible(state, id)) this.toast(`Auftrag verfallen: ${q.title}`, 'quest'); // nicht für Aufträge längst verlassener Städte
       if (status === 'done' && (id === 'case_01' || id === 'report_01') && istFallEinstieg(state)) setTimeout(() => this.lexikonSammelMeldung(), 0);
     });
     state.on('ending', (id) => { this.pendingEnding = id; });
@@ -480,34 +482,47 @@ export class Ui {
     return n === 2 && this.scene2?.sys?.isActive() ? this.scene2 : this.scene;
   }
 
+  /**
+   * Gamepad-Knopf neben dem Aktionshinweis (E = Spieler 1, Enter = Spieler 2), nur wenn dieser Spieler ein Gamepad hat
+   * (ui/PadInput.js padOwner): allein jedes Gamepad; lokal zu zweit gehört ein einzelnes Gamepad Spieler 2, mit zweien hat jeder seins.
+   */
+  promptPad(key) {
+    const n = typeof navigator !== 'undefined' && navigator.getGamepads ? [...navigator.getGamepads()].filter((p) => p && p.connected !== false).length : 0;
+    const koop = !!this.state.hasP2?.() && !this.onlineP2;
+    if (key === 'E' && (!koop || n >= 2)) return '<span class="key pad-only" data-pad="A">A</span>';
+    if (key === 'Enter' && koop) return '<span class="key pad-only" data-pad="A" data-pp="2">A</span>';
+    return '';
+  }
+
   /** Hinweis der rechten Hälfte (Spieler 2 im Splitscreen). */
   setPrompt2(text, key = 'Enter', kind = '') {
     const el = this.$('.prompt2');
     if (!el) return;
     if (!text || this.modal) { el.classList.add('hidden'); return; }
-    if (el.dataset.text !== text) {
-      el.dataset.text = text;
+    const stamp = `${text}|${this.promptPad(key)}`;
+    if (el.dataset.text !== stamp) {
+      el.dataset.text = stamp;
       const icon = kind === 'npc' ? 'sprechen' : kind === 'loot' ? 'hand' : 'lupe';
-      // Allein spielend handelt auch das Gamepad mit A (zu zweit mit einem Gamepad gehört es Spieler 2, siehe ui/PadInput.js padOwner)
-      const pad = key === 'E' && (!this.state.hasP2?.() || this.onlineP2) ? '<span class="key pad-only" data-pad="A">A</span>' : '';
-      el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${pad} ${esc(text)}`;
+      el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${this.promptPad(key)} ${esc(text)}`;
     }
     el.classList.remove('hidden');
   }
 
   setPrompt(text, key = 'E', kind = '') {
-    const el = this.$('.prompt:not(.prompt2)');
-    if (!text || this.modal) { el.classList.add('hidden'); return; }
-    if (el.dataset.text !== text || el.dataset.key !== key) {
+    // Der Hinweis gehört zum festen HUD. Nur die Fensterebene wird neu aufgebaut.
+    const el = this.promptEl ??= this.$('.prompt:not(.prompt2)');
+    const hidden = !text || !!this.modal;
+    el.classList.toggle('hidden', hidden);
+    if (hidden) return;
+    const pad = this.promptPad(key);
+    if (el.dataset.text !== text || el.dataset.key !== key || el.dataset.pad !== pad) {
       el.dataset.text = text;
       el.dataset.key = key;
+      el.dataset.pad = pad;
       // Grundpaket: animiertes Symbol (07_05) – sprechen, aufheben oder untersuchen
       const icon = kind === 'npc' ? 'sprechen' : kind === 'loot' || /aufheben|nehmen|einstecken|öffnen/i.test(text) ? 'hand' : 'lupe';
-      // Allein spielend handelt auch das Gamepad mit A (zu zweit mit einem Gamepad gehört es Spieler 2, siehe ui/PadInput.js padOwner)
-      const pad = key === 'E' && (!this.state.hasP2?.() || this.onlineP2) ? '<span class="key pad-only" data-pad="A">A</span>' : '';
       el.innerHTML = `${uiSprite('interact', `${icon}0`, 1 / 16, 'promptico')}<span class="key">${esc(key)}</span>${pad} ${esc(text)}`;
     }
-    el.classList.remove('hidden');
   }
 
   /** Paket BV: Ankündigungsbanner eines Festes (ui/fest_<id>_banner.png, freie Mitte 96x16 für den Text). */
@@ -944,7 +959,7 @@ export class Ui {
       : '';
     const r = s.corruptionRules();
     const footer = hit.length
-      ? `Jedes korrumpierte Stück in Gebrauch kostet ${fmtRate(r.hp_per_sec)} Leben und ${fmtRate(r.nerves_per_sec)} Nerven pro Sekunde. Ablegen im Inventar (I), reinigen bei Dr. Varga oder mit Läutersalz.`
+      ? `Jedes korrumpierte Stück in Gebrauch kostet ${fmtRate(r.hp_per_sec)} Leben und ${fmtRate(r.nerves_per_sec)} Nerven pro Sekunde. Ablegen im Inventar (I). Wer hier reinigen kann, steht oben.`
       : '';
     this.showMessage(title, text, { scene: 'kontrollverlust', extra, footer });
     this.layer.querySelector('.panel.message')?.classList.add('corruption');

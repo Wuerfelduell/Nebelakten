@@ -30,6 +30,7 @@ import { registerServiceWorker, swBereit } from './core/ServiceWorker.js';
 import { skipTraining } from './core/Lehrstunde.js';
 import { einstiegAusUrl, einstiegWahl, einstiegVariante, einstiegSetzen } from './core/Einstieg.js';
 import { OnlineHost, OnlineGuest, leseRueckkehr } from './net/Online.js';
+import { localSignalRequested } from './net/Signal.js';
 import { cleanRoomCode, validRoomCode } from './net/keys.js';
 import { createSaves, speichereWeltstand } from './core/Spielstaende.js';
 import { grabThumb } from './core/Vorschaubild.js';
@@ -123,10 +124,12 @@ watchKeyHints(document.getElementById('frame') ?? uiRoot);
 
 // --- Spielstand (localStorage, Fehler werden still ignoriert) ---------------------
 const validSave = (n) => saves.valid(n);
+/** Irgendein Fenster offen (ganze Oberfläche oder eine Splitscreen-Hälfte)? */
+const fensterOffen = () => !!ui.modal || Object.values(ui.halves ?? {}).some((h) => !!h.modal);
 function writeSave() {
   if (!started || ui.netGuest) return false;
   let ok = false;
-  try { ok = speichereWeltstand(saves, slot, state, game.scene); } catch (e) { console.error('Spielstand ließ sich nicht schreiben', e); }
+  try { ok = speichereWeltstand(saves, slot, state, game.scene, { fensterOffen }); } catch (e) { console.error('Spielstand ließ sich nicht schreiben', e); }
   if (ok === null) return; // Kampfpause beim Speichern ist kein Speicherfehler
   setSaveOk(ok);
   if (ok) maybeThumb(game.scene.getScene('world'));
@@ -656,7 +659,8 @@ if (typeof RTCPeerConnection !== 'undefined' && typeof HTMLCanvasElement !== 'un
   ui.net = {
     cleanCode: cleanRoomCode,
     validCode: validRoomCode,
-    makeHost: (onStatus) => new OnlineHost({ game, ui, state, music }, onStatus),
+    // Fremde Beitritte bestätigt der Host; nur der lokale Testtreffpunkt (?netlocal, gleicher Browser) verzichtet darauf.
+    makeHost: (onStatus) => new OnlineHost({ game, ui, state, music, confirmJoin: !localSignalRequested(location.search) }, onStatus),
     makeGuest: (onStatus) => new OnlineGuest({ game, ui, music, frame }, onStatus),
   };
   window.addEventListener('beforeunload', () => { ui.netHost?.close(); ui.netGuestConn?.leave({ reload: true }); });

@@ -576,8 +576,9 @@ test('Liegengebliebene Tiles und Requisiten: Räume nutzen ihre Bögen, Deko lie
   const tiles = { mietskaserne: 'd_wohnung', haus_morrow: 'b_interieur', schleierhaus: 'b_keller', pfandhaus: 'b_auktion', bestatter: 'b_sanatorium', wx_bahnhof: 'c_bahnhof_wx' };
   for (const [map, theme] of Object.entries(tiles)) assert.equal(content.maps[map].tiles, theme, map);
   const used = new Set(Object.values(content.maps).flatMap((m) => (m.decor ?? []).map((d) => d.sprite)));
-  // Paket BT: der Bahnhof Wexmoor zeigt die Möbel vom Wexmoor-Blatt (wx2_bahn_*), die Kettlegate-Zellen bleiben für den Koffer
-  for (const key of Object.keys(PROP_CELLS).filter((k) => /^(b|wx2_bahn)_/.test(k) && !/_dach/.test(k))) assert.ok(used.has(key), `${key} wird nirgends gezeigt`);
+  // Paket BT: der Bahnhof Wexmoor zeigt die Möbel vom Wexmoor-Blatt (wx2_bahn_*), die Kettlegate-Zellen bleiben für den Koffer.
+  // Die Säule ohne Laternenkopf ist raus (Seb 22.12.: sah aus wie eine kaputte Laterne).
+  for (const key of Object.keys(PROP_CELLS).filter((k) => /^(b|wx2_bahn)_/.test(k) && !/_dach/.test(k) && k !== 'wx2_bahn_saeule')) assert.ok(used.has(key), `${key} wird nirgends gezeigt`);
   for (const m of Object.values(content.maps)) for (const d of m.decor ?? []) {
     if (!/^(b|c_bahn|wx2_bahn)_/.test(d.sprite)) continue;
     const [x, y] = d.tile;

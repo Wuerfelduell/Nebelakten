@@ -203,7 +203,10 @@ function applyDunscar(content) {
   if (q) {
     q.steps = [
       q.steps[0],
-      { text: 'Starling am Endbahnhof stellen', done: { requires_n_flags: { n: 1, of: [K3_SIEG, 'auf_verbrannt'] } }, target: { map: 'ds_endbahnhof', id: 'ds_starling_kampf', label: 'Endbahnhof' } },
+      // Neulings-Durchlauf K3 (22.12.): Der Kampf ist erst nach dem Gespräch mit dem Mann im hellen Mantel sichtbar. Bis dahin zeigt
+      // der Wegweiser auf ihn, danach auf den Kampf (vorher stand im HUD nur „Endbahnhof · hier“)
+      { text: 'Starling am Endbahnhof stellen', done: { requires_n_flags: { n: 1, of: [K3_SIEG, 'auf_verbrannt'] } },
+        ziele: [{ map: 'ds_endbahnhof', id: 'ds_starling_kampf' }], target: { map: 'ds_endbahnhof', id: 'auf_starling_bahnsteig' } },
       // Seb 07.12. (Entscheidung 4): Nach dem Sieg fehlte der Schritt zum Schaffner, der Marker zeigte auf den noch unsichtbaren Zug
       q.steps[2],
       { ...q.steps[3], text: 'Nach oben', done: { requires_flags: ['auf_verbrannt'] } },

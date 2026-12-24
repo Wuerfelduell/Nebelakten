@@ -635,11 +635,23 @@ export class GameState {
     try {
       for (const [id, st] of Object.entries(this.quests)) {
         const q = st === 'active' ? this.quest(id) : null;
+        const ohne = q ? this.abschlussOhneAbgabe(q) : null;
         if (q?.ende_bei_schritten && q.steps?.length && q.steps.every((x) => this.meets(x.done))) this.finishQuest(id, 'done');
+        // Seb 22.12. (Zunders Mutter): `abschluss_ohne_abgabe` { wenn, title, text, status? } (oder eine Liste davon) schließt einen Auftrag
+        // ehrlich ab, wenn die Abgabe nicht mehr möglich ist. Ohne status: erledigt (die Sache wurde gefunden); status "failed": offen
+        // geblieben, ohne Lohn. Der Text steht danach im Notizbuch unter „Ausgang“ (questZusammenfassung).
+        else if (ohne) this.finishQuest(id, ohne.status === 'failed' ? 'failed' : 'done');
         // Prüfung NY (15.12.): Nebenaufträge, deren Abgabestelle mit dem Kapitelende verschwindet, verfallen statt ewig offen zu bleiben
         else if (q?.verfaellt_mit && this.flags.has(q.verfaellt_mit)) this.finishQuest(id, 'failed');
       }
     } finally { this.schrittPruefung = false; }
+  }
+
+  /** Erste passende Fassung von `abschluss_ohne_abgabe` (Objekt oder Liste) oder null. */
+  abschlussOhneAbgabe(q) {
+    const liste = q?.abschluss_ohne_abgabe;
+    if (!liste) return null;
+    return (Array.isArray(liste) ? liste : [liste]).find((v) => this.meets(v.wenn)) ?? null;
   }
 
   /** Seb 07.12. (Entscheidung 4): Die dritte Spur meldet den Bahnsteig, einmal je Spielstand. */
@@ -788,7 +800,10 @@ export class GameState {
     // Codex PH B1 (Seb 20.12.): Künftige Schritte mit `text_vorher` bleiben neutral, bis `konkret_ab` erfüllt ist (kein Täter/Ort vor dem Beleg)
     return (this.quest(id).steps ?? []).map((s) => {
       const done = this.meets(s.done);
-      return { text: s.text_vorher && !done && !this.meets(s.konkret_ab) ? s.text_vorher : s.text, done };
+      // Neulings-Durchlauf K3 (22.12.): Schritte, die mehrere Spuren sammeln („Trag drei Spuren zusammen“), zeigen den Stand
+      const nf = s.done?.requires_n_flags;
+      const zaehler = !done && nf?.n > 1 ? `${Math.min(nf.n, nf.of.filter((f) => this.flags.has(f)).length)}/${nf.n}` : null;
+      return { text: s.text_vorher && !done && !this.meets(s.konkret_ab) ? s.text_vorher : s.text, done, ...(zaehler ? { zaehler } : {}) };
     });
   }
 
@@ -1305,6 +1320,14 @@ export class GameState {
     this.loadLagerfeuer(data);
     this.syncClock(); // Tag/Nacht folgt der Spielzeit, nicht dem Spielstand
     if (this.flags.has('kapitel1_done') && !this.flags.has('k2_arrived') && this.quest('k1_abreise') && this.quests.k1_abreise === undefined) this.startQuest('k1_abreise'); // alte Stände: Wegweiser zum Zug
+    // Stände aus der Ankunftsszene eines Kapitelübergangs (vor dem Fix 21.12.): Auftrag schon erledigt, Reise nie angetreten →
+    // Wegweiser wieder öffnen, der Zug bzw. „Die Reise nach Dunscar“ steht ja noch bereit
+    // (nur, wenn die Karte noch in der Abfahrtsstadt liegt: wer schon ausgestiegen ist, aber die Ankunft noch nicht gelesen hat, ist richtig)
+    const stadt = this.content.maps[this.map]?.city ?? 'kettlegate';
+    if (this.flags.has('kapitel1_done') && !this.flags.has('k2_arrived') && stadt === 'kettlegate' && this.quests.k1_abreise === 'done') this.quests.k1_abreise = 'active';
+    if (this.flags.has('kapitel2_done') && !this.flags.has('k3_arrived') && stadt === 'wexmoor') {
+      for (const k of ['rein', 'moor', 'lichtmeister', 'meer']) if (this.flags.has(`k2_end_${k}`) && this.quests[`k2_weiter_${k}`] === 'done') this.quests[`k2_weiter_${k}`] = 'active';
+    }
     // alte Stände: Kapitel 1 vorbei, aber die Fahrkarte fehlt (z. B. bei Spieler 2 gelandet) → ohne sie gibt es keinen Zug nach Wexmoor
     if (this.flags.has('kapitel1_done') && !this.flags.has('k2_arrived') && this.item('fahrkarte_wexmoor') && !this.itemCount('fahrkarte_wexmoor')) {
       if (this.p2?.inventory?.fahrkarte_wexmoor) delete this.p2.inventory.fahrkarte_wexmoor;

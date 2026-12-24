@@ -1,0 +1,37 @@
+[
+  {
+    "url": "http://127.0.0.1:4287/sprites/ui/14_05_quest_status_icons.png",
+    "status": 200,
+    "mime": "image/png",
+    "bytes": 466,
+    "identisch": true
+  },
+  {
+    "url": "http://127.0.0.1:4287/sprites/ui/erfolge2_icons.png",
+    "status": 200,
+    "mime": "image/png",
+    "bytes": 6131,
+    "identisch": true
+  },
+  {
+    "url": "http://127.0.0.1:4287/sprites/ui/erfolge_symbole.png",
+    "status": 200,
+    "mime": "image/png",
+    "bytes": 2539,
+    "identisch": true
+  },
+  {
+    "url": "http://127.0.0.1:4287/sprites/ui/erfolge2_icons_offen.png",
+    "status": 200,
+    "mime": "image/png",
+    "bytes": 5779,
+    "identisch": true
+  },
+  {
+    "url": "http://127.0.0.1:4287/sprites/ui/07_01_dialogue_frame.png",
+    "status": 200,
+    "mime": "image/png",
+    "bytes": 503,
+    "identisch": true
+  }
+]

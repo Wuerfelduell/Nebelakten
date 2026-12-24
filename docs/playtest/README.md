@@ -2,7 +2,7 @@
 
 Alles für einen Playtest der Nebelakten in einem Ordner.
 
-Stand 16.12.2026 (EA-Plan Woche 2/3, Neuerungen seit 06.12. in [checkliste-seb.md](checkliste-seb.md#neu-seit-der-letzten-runde-stand-1612)): Getestet wird der **Early-Access-Umfang, Kapitel 1 bis 3**, und der **Übergang in Kapitel 4**. Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit PR #869 nicht mehr). Pflicht ist nur Fall 1, alles danach ist freiwillig. Die zwei Fragen der Runde:
+Stand 22.12.2026 (EA-Plan Woche 2/3, Neuerungen seit 16.12. in [checkliste-seb.md](checkliste-seb.md#neu-seit-der-letzten-runde-stand-2212), am Spiel vom 22.12. durchgegangen, PC und Handy): Getestet wird der **Early-Access-Umfang, Kapitel 1 bis 3**, und der **Übergang in Kapitel 4**. Gespielt wird **von vorne** (Spielstand-Dateien gibt es seit PR #869 nicht mehr). Pflicht ist nur Fall 1, alles danach ist freiwillig. Die zwei Fragen der Runde:
 
 1. **Kommen Fremde ohne Hilfe durch K1–K3?** (Notizen „Blocker:“ und „Verwirrt:“, Fragebogen je Kapitel)
 2. **Wirkt das Ende nach K3 bewusst, und macht der K4-Einstieg Lust auf mehr?** (Fragebogen „Kapitel 3 bis zum Ende“)
@@ -14,7 +14,7 @@ Feedback wird nach dem EA-Plan sortiert: **Blocker** (zuerst fixen), **Verwirrun
 | Datei | Für wen | Wozu |
 | --- | --- | --- |
 | [einladung.md](einladung.md) | Seb | Einladungsnachricht DE und EN zum Kopieren |
-| [anleitung-tester.md](anleitung-tester.md) | Tester | Start, Steuerung, Notizen (Blocker / Verwirrt / Wäre schön), Ende von K3, Paket schicken |
+| [anleitung-tester.md](anleitung-tester.md) | Tester | Start, Steuerung, Notizen (Blocker / Verwirrt / Wäre schön), Ende von K3, Paket schicken, Online zu zweit (Host nimmt den Beitritt an) |
 | [anleitung-tester-en.md](anleitung-tester-en.md) | Tester (EN) | Dieselbe Anleitung auf Englisch |
 | **[Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)** | Tester | Nach jedem Kapitel am Handy ausfüllen (2–3 Minuten, Kapitel als Auswahl, Bildschirmfoto möglich; Englisch mit `?lang=en`) |
 | [fragebogen.md](fragebogen.md) | Tester | Lange Fassung zum Ausdrucken (10–15 Minuten) |
@@ -25,8 +25,8 @@ Feedback wird nach dem EA-Plan sortiert: **Blocker** (zuerst fixen), **Verwirrun
 
 1. Den Link von Seb öffnen (`https://wuerfelduell.github.io/Nebelakten/?playtest=1&einstieg=…`; Chrome, Edge oder Firefox am Rechner; Handy geht auch).
 2. Neues Spiel, spielen bis Fall 1 gelöst ist, danach nur weiter, wenn du Lust hast (gern bis zum Ende von Kapitel 3 und kurz in Kapitel 4).
-3. Wenn dir etwas auffällt: **N** drücken (Handy: Stift oben rechts), zwei Sätze schreiben, Strg+Enter. Wer angemeldet ist, lädt die Notiz gleich hoch.
-4. Am Ende: **Esc → Hilfe → Playtest-Paket exportieren**. Die Datei `nebelakten-playtest-….json` an Seb schicken.
+3. Wenn dir etwas auffällt: **N** drücken (Handy: Stift oben rechts), zwei Sätze schreiben, Strg+Enter (Handy: Speichern). Wer angemeldet ist (Hauptmenü → Extras → Konto & Cloud), lädt die Notiz gleich hoch.
+4. Am Ende: **Esc → Hilfe → Playtest-Paket exportieren** (Handy: Zahnrad oben rechts statt Esc). Die Datei `nebelakten-playtest-….json` an Seb schicken.
 5. Nach jedem Kapitel den [Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html) ausfüllen (Link mit Kapitel vorgewählt: `?kapitel=einstieg`, `k1`, `k2`, `k3`; Englisch: `&lang=en`).
 
 ## Der Playtest-Modus im Spiel
@@ -36,10 +36,18 @@ Der Link mit `?playtest=1` schaltet den Playtest-Modus auf diesem Gerät ein (bl
 - Der Notiz-Knopf (**N Notiz**) steht auch am Rechner oben rechts im Bild.
 - Nach Niederlagen und Rückzügen, und nach gewonnenen Boss- oder Elitekämpfen (höchstens alle 5 Minuten), steht unter dem Kampfergebnis eine kurze Erinnerung an eine Notiz.
 - Beim ersten Betreten der Welt erscheint ein Hinweis, dass der Modus an ist.
-- Mit Konto (Hauptmenü → Konto & Cloud) gehen Notizen direkt in die Supabase-Tabelle `nebelakten_playtest_notes` (höchstens 500 je Konto). Jede Notiz trägt auch die Einstieg-Variante und die Marken (`kontext.einstieg`).
+- Mit Konto (Hauptmenü → Extras → Konto & Cloud) gehen Notizen direkt in die Supabase-Tabelle `nebelakten_playtest_notes` (höchstens 500 je Konto). Jede Notiz trägt auch die Einstieg-Variante und die Marken (`kontext.einstieg`).
 - **Playtest-Paket exportieren** (Esc → Hilfe, oder in der Notizliste) legt eine einzige Datei an mit: allen Notizen (mit Ort, Kapitel, Pfad, Sequenz, Schwierigkeit, letztem Kampf und kleinem Bildschirmfoto), dem Kampfprotokoll aller Kämpfe auf diesem Gerät, der Statistik des laufenden Spielstands und einer Zusammenfassung.
 
+Notizen und Paket gibt es nur beim Host: Ein Online-Gast kann keine Notiz schreiben (seine Taste N kommt beim Host nicht an).
+
 Das Kampfprotokoll läuft immer mit, auch ohne Playtest-Modus. Die Einzel-Exporte (Notizen als Markdown/JSON, Kampfprotokoll unter Esc → Fortschritt → Statistik) gibt es weiterhin.
+
+## Online zu zweit im Playtest
+
+Seit 22.12. (PR #495, #498) muss der **Host jeden neuen Gast annehmen**: Esc → Online zu zweit → **Beitritt annehmen** (oder Ablehnen, dann gilt ein neuer Code). Im Kampf, in Gesprächen und Szenen wartet die Anfrage. Schritt für Schritt steht es in Abschnitt 7 der Anleitung ([DE](anleitung-tester.md#7-online-zu-zweit-nur-wenn-seb-dich-darum-bittet), [EN](anleitung-tester-en.md#7-online-co-op-only-if-seb-asks-you-to)).
+
+Die Umleitung (TURN) läuft seit 22.12. über die Edge Function `nebelakten-turn`. Die Funktion ist angelegt. Bis die restlichen Einrichtungsschritte erledigt sind (siehe [checkliste-seb.md](checkliste-seb.md#online-koop-umleitung-einrichten)), klappt Online-Koop **nur bei direkter Verbindung**. Das geht meist auch zwischen zwei Haushalten mit normalem Internet; über Mobilfunk, Hotspot, Firmen- oder Schulnetz scheitert es eher. Darum steht in der Anleitung „Online nur, wenn Seb darum bittet“.
 
 ## Zwei Einstiege vergleichen (A/B)
 

@@ -330,6 +330,15 @@ export class UiNotizbuchReiter {
       ? `<strong>Quellen:</strong>${s.factStatus(detailId) === 'refuted' ? journalMark('contradicts', 'Widerlegt') : s.factSources(detailId).length > 1 ? journalMark('same_source', 'Mehrere Quellen bestätigen das') : ''}
         <ul class="sources">${s.factSources(detailId).map((c) => `<li>${sourceFace(s.content, s.clue(c), s.factStatus(detailId) === 'refuted')}<div><em>${esc(s.content.maps[s.clue(c).source]?.name ?? s.clue(c).source)}:</em> ${esc(s.clue(c).text)}</div></li>`).join('')}</ul>`
       : 'Klicke eine Information an, um ihre Quellen zu sehen. Ab zwei Quellen gilt sie als sehr wahrscheinlich. Wähle zwei Informationen und verknüpfe sie.';
+    // Neulings-Durchlauf K3 (22.12.): Fälle wie „Finde Starling“ haben weder Informationen noch Schlüsse. Der Reiter bat trotzdem
+    // ums Verknüpfen. Dann sagt er, wo es weitergeht.
+    const ohneSchluesse = !facts.length && !total && caseId !== 'side' && !Object.values(s.content.facts).some((f) => f.case === caseId);
+    if (ohneSchluesse) {
+      return `
+      <div class="actions"><button class="small" data-act="quests">← Zurück zu den Aufträgen</button></div>
+      <h4>${esc(s.content.cases.find((c) => c.id === caseId)?.title ?? 'Fallakte')}</h4>
+      <p class="muted">In dieser Akte gibt es nichts zu verknüpfen. Was als Nächstes zu tun ist, steht unter Aufträge und im Wegweiser oben links.</p>`;
+    }
     return `
       <div class="actions"><button class="small" data-act="quests">← Zurück zu den Aufträgen</button></div>
       <h4>${esc(s.content.cases.find((c) => c.id === caseId)?.title ?? 'Fallakte')}</h4>

@@ -195,13 +195,13 @@ export const LEXIKON = [
   },
   {
     id: 'leben', gruppe: 'kampf', name: 'Leben, Heilen und Niederlagen',
-    text: 'Leben kommt nicht von selbst zurück. Verbände und Fenwicks Tonikum heilen, Riechsalz bringt Nerven zurück; im Kampf benutzt du einmal pro Zug einen Gegenstand, ohne dass dein Zug endet. Schlafen auf einer Pritsche oder in einem Bett heilt nachts ganz, tagsüber reicht es nur für ein Nickerchen. Auch die sichere Kutsche über die Stadtkarte gibt etwas Leben und Nerven zurück. Verlierst du einen Kampf, ist das Spiel nicht vorbei: Du kommst mit wenig Leben wieder zu dir, in Gefahrengebieten fehlt danach ein Teil deiner Schilling.',
+    text: 'Leben kommt nicht von selbst zurück. Verbände und Fenwicks Tonikum heilen, Riechsalz bringt Nerven zurück; im Kampf benutzt du einmal pro Zug einen Gegenstand, ohne dass dein Zug endet. Schlafen auf einer Pritsche oder in einem Bett heilt nachts ganz, tagsüber reicht es nur für ein Nickerchen. Auch die sichere Kutsche über die Stadtkarte gibt etwas Leben und Nerven zurück. Verlierst du einen Kampf, ist das Spiel nicht vorbei: Du kommst mit wenig Leben wieder zu dir, in Gefahrengebieten fehlt danach ein Teil deiner Schilling. Umsonst ist ein Sturz trotzdem nicht: Als Pfadgänger nutzen die Stimmen deine Ohnmacht und deine Unruhe steigt (nie bis zum Kontrollverlust), ohne Pfad kostet er Nerven. Auf Albtraum ist ein Sturz endgültig und löscht den Spielstand.',
     siehe: ['kampf', 'schlafen', 'haendler'],
     frei: (s) => kampfErlebt(s) || (s.hp ?? 0) < (s.maxHp ?? 0),
   },
   {
     id: 'flucht', gruppe: 'kampf', name: 'Flucht',
-    text: 'Vor gewöhnlichen Gegnern fliehst du sofort. Eliten und Bosse halten dich fest: Der Rückzug beginnt, und du musst noch 2 Runden durchhalten, bevor du entkommst.',
+    text: 'Vor gewöhnlichen Gegnern fliehst du sofort. Eliten und Bosse halten dich fest: Der Rückzug beginnt, und du musst noch 2 Runden durchhalten, bevor du entkommst. Vor manchen Gegnern gibt es kein Entkommen; dann steht im Kampfmenü bei „Fliehen“ „unmöglich“.',
     siehe: ['kampf'],
     frei: kampfErlebt,
   },

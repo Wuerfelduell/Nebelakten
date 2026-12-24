@@ -669,7 +669,9 @@ export class UiNotizbuch {
     const tracked = s.tracked && s.quests[s.tracked] === 'active' ? s.tracked : null;
     const order = []; // Reihenfolge für ↑/↓
     const kindLabel = (q) => `<span class="qkind">${q.kind === 'main' ? 'Hauptfall' : 'Nebenauftrag'}</span>`;
-    const caseBtn = (q) => (s.content.cases.some((c) => c.id === q.case)
+    // Neulings-Durchlauf K3 (22.12.): Akten ohne Informationen und Schlüsse (Finde Starling, K4–K6) bekommen keinen „Schlüsse ziehen“-Knopf
+    const ohneSchluesse = (id) => !s.content.deductions.some((d) => d.case === id) && !Object.values(s.content.facts).some((f) => f.case === id);
+    const caseBtn = (q) => (s.content.cases.some((c) => c.id === q.case) && !ohneSchluesse(q.case)
       ? `<button class="small" data-quest-case="${esc(q.case)}" aria-label="${esc(q.title)}: Schlüsse ziehen">Schlüsse ziehen</button>` : '');
     const mapBtn = (id) => (this.questKarteMoeglich(id) ? `<button class="small" data-quest-map="${esc(id)}">${uiSprite('icons', 'karte', 1 / 16, 'tabico')}<span>Auf der Karte</span> <span class="key">M</span></button>` : '');
     const goalHtml = (id) => {
@@ -688,7 +690,7 @@ export class UiNotizbuch {
       return `<li class="quest active ${isT ? 'tracked' : ''} ${sel ? 'qsel' : ''}" data-qrow="${esc(id)}">
         <button class="qhead" data-track="${esc(id)}" aria-pressed="${isT}" title="${isT ? 'Nicht mehr verfolgen' : 'Verfolgen: Wegweiser zeigt hierhin'}">${uiSprite('qstatus', isT ? 'q6' : q.kind === 'main' ? 'q5' : 'q2', 1 / 12, 'qico')}${kindLabel(q)} <span class="qname">${esc(q.title)}</span>${isT ? ' <span class="badge track">verfolgt</span>' : ' <span class="qtrackhint">verfolgen</span>'}<span class="qprog">${fertig}/${steps.length}</span></button>
         ${q.summary || q.wanted ? `<div class="qsum">${q.wanted ? wantedImg(q.wanted, false) : ''}${esc(q.summary ?? '')}</div>` : ''}
-        <ul class="steps">${steps.map((x) => `<li class="${x.done ? 'done' : ''}">${x.done ? '✓' : '○'} <span>${esc(x.text)}</span></li>`).join('')}</ul>
+        <ul class="steps">${steps.map((x) => `<li class="${x.done ? 'done' : ''}">${x.done ? '✓' : '○'} <span>${esc(x.text)}</span>${x.zaehler ? ` <span class="muted">(${x.zaehler})</span>` : ''}</li>`).join('')}</ul>
         ${goalHtml(id)}<div class="qbtns">${mapBtn(id)}${caseBtn(q)}</div></li>`;
     };
     const doneRow = (id) => {
@@ -706,7 +708,7 @@ export class UiNotizbuch {
         body = `<div class="qdone-body">${q.summary ? `<div class="qsum">${esc(q.summary)}</div>` : ''}${ents}${ende}<div class="qbtns">${caseBtn(q)}</div></div>`;
       }
       return `<li class="quest done ${auf ? 'open' : ''} ${sel ? 'qsel' : ''}" data-qrow="${esc(id)}">
-        <button class="qhead" data-qopen="${esc(id)}" aria-expanded="${auf}">${uiSprite('qstatus', 'q1', 1 / 12, 'qico')}${kindLabel(q)} <span class="qname">${esc(q.title)}</span> <span class="badge likely">erledigt</span><span class="qfold">${auf ? '▾' : '▸'}</span></button>
+        <button class="qhead" data-qopen="${esc(id)}" aria-expanded="${auf}">${uiSprite('qstatus', 'q1', 1 / 12, 'qico')}${kindLabel(q)} <span class="qname">${esc(q.title)}</span> ${s.quests[id] === 'failed' ? '<span class="badge refuted">verfallen</span>' : '<span class="badge likely">erledigt</span>'}<span class="qfold">${auf ? '▾' : '▸'}</span></button>
         ${auf ? body : `<div class="qbtns">${caseBtn(q)}</div>`}</li>`;
     };
     const leadRow = (l) => {
@@ -734,7 +736,7 @@ export class UiNotizbuch {
     this.questOrder = order;
     const leer = !groups && !leads ? `<p class="empty">${this.questFilter === 'offen' ? 'Gerade keine offenen Aufträge.' : 'Keine Aufträge für diesen Filter.'}</p>` : '';
     return `<div class="questbook">${trackBox}${filters}${kapitel}
-      <p class="hintline"><span>Auftrag wählen: verfolgen (der Wegweiser zeigt hin). Erledigte klappen auf und zeigen deine Entscheidungen.</span> <span class="kbd-only"><span class="key">↑</span><span class="key">↓</span> <span>wählen</span> · <span class="key">Enter</span> <span>verfolgen/aufklappen</span> · <span class="key">M</span> <span>Karte</span></span></p>
+      <p class="hintline"><span>Auftrag wählen: verfolgen (der Wegweiser zeigt hin). Erledigte klappen auf und zeigen deine Entscheidungen.</span> <span class="kbd-only"><span class="key">↑</span><span class="key">↓</span> <span>wählen</span> · <span class="key">Enter</span> <span>verfolgen/aufklappen</span> · <span class="key">M</span> <span>Karte</span></span> <span class="pad-only"><span>Gamepad: Steuerkreuz wählen</span> · <span class="key" data-pad="A" data-pad-fest>A</span> <span>verfolgen/aufklappen</span> · <span class="key" data-k="-">←</span><span class="key" data-k="-">→</span> <span>Filter</span></span></p>
       ${leads ? `<ul class="quests">${leads}</ul>` : ''}${groups}${leer}</div>`;
   }
 

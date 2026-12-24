@@ -91,7 +91,7 @@
       },
       "wx_tower_strangers": {
         "case": "kapitel2",
-        "text": "Seit dreihundert Jahren brennt der Leuchtturm mit dem Licht von Fremden. Wexmoor holt sie her, damit das Moor sie nicht nimmt."
+        "text": "Seit dreißig Jahren brennt der Leuchtturm mit dem Licht von Fremden. Wexmoor holt sie her, damit das Moor sie nicht nimmt."
       },
       "wx_fremde_zug": {
         "case": "kapitel2",
@@ -259,8 +259,8 @@
       "wx_sedge_fremde": {
         "fact": "wx_tower_strangers",
         "source": "Mutter Sedge",
-        "name": "Dreihundert Jahre",
-        "text": "„Der Turm brennt, seit meine Urgroßmutter ein Kind war, und ihre auch. Mit Öl? Hah. Mit Fremden. Alle paar Jahre kommt einer mit dem Zug, wird berühmt, wird verfolgt, und dann geht er zum Turm. Danach ist das Moor still.“ Sie legt ein frisches Täfelchen beiseite. „Das hier ist für dich. Ich hab nur noch keinen Namen draufgeschrieben.“ „Unsere eigenen Lichter füttern das Moor. Fremde Namen kriegt es nicht runter. Darum brennt der Turm mit Fremden.“"
+        "name": "Dreißig Jahre",
+        "text": "„Früher hat der Turm mit Öl gebrannt, sagt meine Großmutter, wie jeder Turm. Und seit dreißig Jahren? Hah. Mit Fremden. Alle paar Jahre kommt einer mit dem Zug, wird berühmt, wird verfolgt, und dann geht er zum Turm. Danach ist das Moor still.“ Sie legt ein frisches Täfelchen beiseite. „Das hier ist für dich. Ich hab nur noch keinen Namen draufgeschrieben.“ „Unsere eigenen Lichter füttern das Moor. Fremde Namen kriegt es nicht runter. Darum brennt der Turm mit Fremden.“"
       },
       "wx_schrein_chronik": {
         "fact": "wx_tower_strangers",
@@ -615,7 +615,12 @@
           "target": {
             "map": "wx_kahn",
             "id": "zunder",
-            "label": "Zunder fragen, wo du dich umsehen sollst"
+            "label": "Zunder fragen, wo du dich umsehen sollst",
+            "bis": {
+              "requires_gesehen": [
+                "zunder.tipps"
+              ]
+            }
           }
         },
         {
@@ -636,7 +641,12 @@
           "target": {
             "map": "wx_bahnhof",
             "id": "druce",
-            "label": "Druce am Güterbahnhof"
+            "label": "Druce am Güterbahnhof",
+            "bis": {
+              "requires_clues": [
+                "wx_frachtbuch"
+              ]
+            }
           }
         },
         {
@@ -662,6 +672,34 @@
               "k2_in_akademie"
             ]
           },
+          "ziele": [
+            {
+              "map": "wx_oberstadt",
+              "id": "pedell",
+              "label": "Akademie-Robe beim Pedell kaufen (25 Schilling)",
+              "wenn": {
+                "hide_if_items": [
+                  "akademierobe"
+                ],
+                "hide_if_flags": [
+                  "k2_wear_akademierobe"
+                ]
+              }
+            },
+            {
+              "map": "wx_kahn",
+              "id": "haken",
+              "label": "Akademie-Robe am Kleiderhaken anziehen",
+              "wenn": {
+                "requires_items": [
+                  "akademierobe"
+                ],
+                "hide_if_flags": [
+                  "k2_wear_akademierobe"
+                ]
+              }
+            }
+          ],
           "target": {
             "map": "wx_oberstadt",
             "id": "akademie",
@@ -842,7 +880,12 @@
           "target": {
             "map": "wx_pfahldorf",
             "id": "sedge",
-            "label": "Mutter Sedge"
+            "label": "Mutter Sedge",
+            "bis": {
+              "requires_clues": [
+                "wx_sedge_fremde"
+              ]
+            }
           }
         },
         {
@@ -855,7 +898,12 @@
           "target": {
             "map": "wx_oberstadt",
             "id": "wachhaus",
-            "label": "Haftregister im Wachhaus"
+            "label": "Haftregister im Wachhaus",
+            "bis": {
+              "requires_clues": [
+                "wx_haftregister"
+              ]
+            }
           }
         },
         {
@@ -1025,7 +1073,20 @@
             "label": "Kit am Kai"
           }
         }
-      ]
+      ],
+      "abschluss_ohne_abgabe": {
+        "wenn": {
+          "requires_flags": [
+            "k2_end_meer"
+          ],
+          "hide_if_flags": [
+            "k2_s_kit_done"
+          ]
+        },
+        "status": "failed",
+        "title": "Ohne Ladung",
+        "text": "Die drei Salzkristalle hast du Kit nie gebracht. Gefragt hat er nicht mehr danach. Als du vom Leuchtturm gerannt bist, lag sein Kahn trotzdem am Fels, und er hat dich mitgenommen, ohne Ladung und ohne Rechnung.\n\nDie Kohle für seine Rückfahrt nach Kettlegate hat er nie zusammenbekommen. Dorthin fährt er jetzt ohnehin nicht mehr."
+      }
     },
     "k2_s_fenn": {
       "title": "Zunders Mutter",
@@ -1042,7 +1103,7 @@
           },
           "target": {
             "map": "wx_leuchtturm",
-            "id": "taefelchen",
+            "id": "fenn",
             "label": "Die Namenswand"
           }
         },
@@ -1058,7 +1119,20 @@
             "id": "zunder"
           }
         }
-      ]
+      ],
+      "abschluss_ohne_abgabe": {
+        "wenn": {
+          "requires_flags": [
+            "k2_fenn_found",
+            "k2_end_lichtmeister"
+          ],
+          "hide_if_flags": [
+            "k2_s_fenn_done"
+          ]
+        },
+        "title": "Gefunden, nicht erzählt",
+        "text": "Du hast Maren Fenns Namen an der Wand gefunden. Zunder erfährt es nicht von dir. Sie kommt nicht mehr zum Kahn, und an die Tür des neuen Lichtmeisters klopft sie nicht.\n\nIn deinem Notizbuch steht die Zeile jetzt zweimal: „Maren Fenn, Hutmacherin, aus Kettlegate.“ Einmal von der Wand abgeschrieben, einmal für Zunder. Die zweite wird niemand lesen."
+      }
     },
     "k2_s_druce": {
       "title": "Das siebte Tor",
@@ -1146,6 +1220,35 @@
             "label": "Mira"
           }
         }
+      ],
+      "abschluss_ohne_abgabe": [
+        {
+          "wenn": {
+            "requires_flags": [
+              "kapitel2_done",
+              "k2_stimmgabel"
+            ],
+            "hide_if_flags": [
+              "k2_s_vey_done"
+            ]
+          },
+          "title": "Ein Ton ohne Lied",
+          "text": "Die Stimmgabel aus der versunkenen Kapelle hast du geholt. Bringen kannst du sie Mira nicht mehr: Seit der Nacht am Turm findest du sie nicht mehr zwischen den Pfahlhäusern, und ihre Wäscheleine hängt leer.\n\nWenn du die Gabel anschlägst, ist der Ton klar und kalt wie Brunnenwasser. Gesungen wird dazu nicht."
+        },
+        {
+          "wenn": {
+            "requires_flags": [
+              "kapitel2_done"
+            ],
+            "hide_if_flags": [
+              "k2_stimmgabel",
+              "k2_s_vey_done"
+            ]
+          },
+          "status": "failed",
+          "title": "Kein Lied mehr",
+          "text": "Seit der Nacht am Turm findest du Mira nicht mehr zwischen den Pfahlhäusern. Ihre Wäscheleine hängt leer, und niemand fragt mehr nach einer Stimmgabel.\n\nOb sie ihren Ton anderswo wiedergefunden hat, erfährst du nicht."
+        }
       ]
     },
     "k2_s_marlowe": {
@@ -1194,7 +1297,20 @@
             "label": "Marlowe im Kahn"
           }
         }
-      ]
+      ],
+      "abschluss_ohne_abgabe": {
+        "wenn": {
+          "requires_flags": [
+            "kapitel2_done",
+            "k2_ratsbuch_found"
+          ],
+          "hide_if_flags": [
+            "k2_ratsbuch"
+          ]
+        },
+        "title": "Gefunden, nie vorgelegt",
+        "text": "Das Ratsbuch hast du aus dem versunkenen Rathaus geholt, aber nie zu Marlowe in den Kahn gebracht. Am Turm war alles entschieden, bevor sie es lesen konnte.\n\nDreihundert Jahre Verträge mit dem Lichtamt liegen jetzt bei dir. Vor Gericht hat sie niemand aufgeschlagen."
+      }
     },
     "k2_s_hale": {
       "title": "Zwölf Jahre",
@@ -2563,11 +2679,11 @@
         {
           "sprite": "wx_lok",
           "tile": [
-            6,
+            17,
             7
           ],
           "offset": [
-            0,
+            8,
             16
           ],
           "origin": [
@@ -2587,12 +2703,12 @@
         {
           "sprite": "r_bahnhof_gueterwagen",
           "tile": [
-            30,
+            22,
             7
           ],
           "offset": [
             0,
-            8
+            19
           ],
           "origin": [
             0.5,
@@ -2611,12 +2727,12 @@
         {
           "sprite": "r_bahnhof_gueterwagen",
           "tile": [
-            35,
+            25,
             7
           ],
           "offset": [
             0,
-            8
+            19
           ],
           "origin": [
             0.5,
@@ -2748,53 +2864,6 @@
           "solid": [
             12,
             8,
-            0,
-            -4
-          ],
-          "cover": true
-        },
-        {
-          "sprite": "r_bahnhof_kiste",
-          "tile": [
-            25,
-            15
-          ],
-          "offset": [
-            0,
-            8
-          ],
-          "origin": [
-            0.5,
-            1
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            12,
-            8,
-            0,
-            -4
-          ]
-        },
-        {
-          "sprite": "r_bahnhof_kohlehaufen",
-          "tile": [
-            12,
-            16
-          ],
-          "offset": [
-            0,
-            8
-          ],
-          "origin": [
-            0.5,
-            1
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            28,
-            10,
             0,
             -4
           ],
@@ -2963,29 +3032,6 @@
           ]
         },
         {
-          "sprite": "wx2_bahn_saeule",
-          "tile": [
-            12,
-            4
-          ],
-          "offset": [
-            0,
-            8
-          ],
-          "origin": [
-            0.5,
-            1
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            16,
-            8,
-            0,
-            -4
-          ]
-        },
-        {
           "sprite": "wx2_bahn_karren",
           "tile": [
             9,
@@ -3043,21 +3089,6 @@
           "tile": [
             20,
             4
-          ],
-          "alpha": 1,
-          "ysort": true,
-          "solid": [
-            12,
-            8,
-            0,
-            2
-          ]
-        },
-        {
-          "sprite": "wx2_salzfass",
-          "tile": [
-            13,
-            9
           ],
           "alpha": 1,
           "ysort": true,
@@ -9120,6 +9151,14 @@
             ]
           },
           "done_flag": "k2_fenn_found",
+          "texte": [
+            {
+              "requires_flags": [
+                "k2_end_lichtmeister"
+              ],
+              "text": "Zwischen Tausenden Namen, im Licht der Geistsicht: „Maren Fenn, Hutmacherin, aus Kettlegate.“\n\nDaneben brennt ein winziges Licht in einer Nische. Als du den Namen laut liest, flackert es, wird warm und fliegt die Treppe hinunter, hinaus, über das Moor.\n\nDu würdest es Zunder gern erzählen. Aber sie kommt nicht mehr zum Kahn, und zum Lichtmeister kommt sie erst recht nicht."
+            }
+          ],
           "title": "Maren Fenn, Hutmacherin",
           "text": "Zwischen Tausenden Namen, im Licht der Geistsicht: „Maren Fenn, Hutmacherin, aus Kettlegate.“\n\nDaneben brennt ein winziges Licht in einer Nische. Als du den Namen laut liest, flackert es, wird warm und fliegt die Treppe hinunter, hinaus, über das Moor."
         },
@@ -11759,7 +11798,7 @@
           ]
         },
         "turm": {
-          "text": "Zunder sieht aus dem Bullauge, dorthin, wo das Licht kreist. „Der brennt, seit es Wexmoor gibt. Ohne Öl, sagt man. Mein Onkel hat dreißig Jahre Lampenöl verkauft und nie einen Liter ans Lichtamt geliefert.“\n\n„Solange er brennt, bleibt das Moor draußen. Das sagen alle. Keiner fragt, womit.“",
+          "text": "Zunder sieht aus dem Bullauge, dorthin, wo das Licht kreist. „Früher hat er Öl gefressen. Seit dreißig Jahren brennt er ohne, sagt man. Mein Onkel hat dreißig Jahre Lampenöl verkauft und nie einen Liter ans Lichtamt geliefert.“\n\n„Solange er brennt, bleibt das Moor draußen. Das sagen alle. Keiner fragt, womit.“",
           "choices": [
             {
               "text": "Noch was anderes.",
@@ -13402,6 +13441,12 @@
                 "kit_arrested"
               ],
               "text": "Auf einem Kohlekahn am Kai sitzt ein Junge mit zu großer Mütze und isst einen Hering wie einen Apfel. Kit. Aus Kettlegate.\n\n„Na, Berühmtheit? Price hat mich damals deinetwegen am Kragen gehabt. Zwei Wochen Zelle, dann war mir Kettlegate zu eng. Kein Groll. Fast keiner.“"
+            },
+            {
+              "requires_flags": [
+                "star_shattered"
+              ],
+              "text": "Auf einem Kohlekahn am Kai sitzt ein Junge mit zu großer Mütze und isst einen Hering wie einen Apfel. Kit. Aus Kettlegate.\n\n„Na, Berühmtheit? Die Fahrkarte hat also gehalten. Dachte mir, ich guck mal, wo du damit gelandet bist.“"
             }
           ],
           "choices": [
@@ -13645,6 +13690,12 @@
                 ]
               },
               "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass und sieht dich an, ohne die Laterne zu heben. „Der Kettlegater. Festnehmen muss ich dich nicht mehr.“ Pause. „Aber reden will ich trotzdem mit dir.“"
+            },
+            {
+              "requires_flags": [
+                "k2_end_lichtmeister"
+              ],
+              "text": "Eine Grauspäherin mit roter Sergeantenschnur lehnt an einem Salzfass. Als sie dich sieht, nimmt sie Haltung an, und man sieht ihr an, dass sie es nicht gern tut. „Lichtmeister.“ Sie sagt es wie eine Rechnung, die sie nicht bezahlen will. „Festnehmen darf ich dich jetzt nicht mehr.“ Pause. „Reden will ich trotzdem mit dir.“"
             }
           ],
           "choices": [
@@ -16867,7 +16918,7 @@
           "sheet": "enemy_leuchtfeuer",
           "occult": true,
           "hp": 260,
-          "intro": "Das Feuer oben im Turm ist kein Feuer. Es ist ein Wesen aus dreihundert Jahren gestohlenem Licht, und es dreht sich zu dir um wie ein Leuchtfeuer zu einem Schiff.\n\nDu hörst Stimmen darin. Elias. Odile. Molly. Sie rufen nicht um Hilfe. Sie rufen deinen Namen.",
+          "intro": "Das Feuer oben im Turm ist kein Feuer. Es ist ein Wesen aus dreißig Jahren gestohlenem Licht, und es dreht sich zu dir um wie ein Leuchtfeuer zu einem Schiff.\n\nDu hörst Stimmen darin. Elias. Odile. Molly. Sie rufen nicht um Hilfe. Sie rufen deinen Namen.",
           "attacks": [
             {
               "name": "Geweihstoß",

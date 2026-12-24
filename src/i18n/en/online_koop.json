@@ -62,5 +62,12 @@
  "zurück": "back",
  "Kein offener Raum mit diesem Code gefunden. Prüfe den Code: Der Host muss im Spiel sein und den Raum offen haben. Wer den Raum verlassen hat, braucht den neuen Code vom Host.": "No open room found with this code. Check the code: the host has to be in the game with the room open. If you left the room, you need the new code from the host.",
  "In diesem Raum spielt schon jemand mit. Bitte den Host, den Raum zu schließen und neu zu öffnen.": "Someone is already playing in this room. Ask the host to close the room and open it again.",
- "Du warst eben noch in diesem Raum. Beitreten bringt dich zurück auf deinen Platz.": "You were just in this room. Join to get back to your spot."
+ "Du warst eben noch in diesem Raum. Beitreten bringt dich zurück auf deinen Platz.": "You were just in this room. Join to get back to your spot.",
+ "Beitritt annehmen": "Accept join",
+ "Jemand möchte mit deinem Code beitreten. Nimm nur an, wenn es dein Freund ist. Nach einem Nein bekommt der Raum einen neuen Code.": "Someone wants to join with your code. Only accept if it's your friend. If you decline, the room gets a new code.",
+ "Jemand möchte online mitspielen. Esc → Online zu zweit: annehmen oder ablehnen.": "Someone wants to play online with you. Esc → Play Online Together: accept or decline.",
+ "Raum gefunden. Warte, bis der Host deinen Beitritt annimmt …": "Room found. Waiting for the host to accept you …",
+ "Der Host hat deinen Beitritt nicht angenommen. Frag ihn nach dem aktuellen Code.": "The host didn't accept you. Ask them for the current code.",
+ "Jemand möchte online mitspielen. Die Anfrage wartet: Danach Esc → Online zu zweit, annehmen oder ablehnen.": "Someone wants to play online with you. The request will wait: afterwards, Esc → Play Online Together to accept or decline.",
+ "Die Beitrittsanfrage wartet noch: Esc → Online zu zweit, annehmen oder ablehnen.": "The join request is still waiting: Esc → Play Online Together to accept or decline."
 }

@@ -794,7 +794,8 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
   } else if (view === 'online') {
     const h = ui.netHost && ui.netHost.status !== 'closed' ? ui.netHost : null;
     const live = h && h.status !== 'error';
-    menu = `${live ? item('netclose', 'Raum schließen') : item('netopen', 'Raum öffnen', { cls: 'tm-primary' })}
+    menu = `${h?.status === 'ask' ? `${item('netaccept', 'Beitritt annehmen', { cls: 'tm-primary' })}${item('netreject', 'Ablehnen')}` : ''}
+      ${live ? item('netclose', 'Raum schließen') : item('netopen', 'Raum öffnen', { cls: 'tm-primary' })}
       ${item('back', 'Zurück', { cls: 'tm-back' })}`;
     side = `${live && h.code ? `<div class="net-code-big" data-no-tr>${esc(h.code)}</div>` : ''}
       <p class="pm-lead net-status">${h ? esc(netHostLabel(h.status, h.info)) : 'Öffne einen Raum und nenne deinem Freund den Code. Er wählt im Hauptmenü Zu zweit spielen → Online beitreten.'}</p>
@@ -904,6 +905,8 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
       else if (a === 'online') { showPauseMenu(ui, '', { view: 'online' }); ui.friends?.refresh().catch(() => {}); }
       else if (a === 'netinvite') inviteFriend(ui, btn);
       else if (a === 'netopen') netOpen(ui);
+      else if (a === 'netaccept') { ui.netHost?.acceptJoin(); showPauseMenu(ui, '', { view: 'online', focus: 'netclose' }); }
+      else if (a === 'netreject') { ui.netHost?.rejectJoin(); showPauseMenu(ui, '', { view: 'online', focus: 'netclose' }); }
       else if (a === 'netclose') { ui.netHost?.close(); ui.netHost = null; ui.friends?.roomClosed(); showPauseMenu(ui, '', { view: 'online' }); }
       else if (a === 'options') showPauseMenu(ui, '', { view: 'options' });
       else if (a === 'keys') showPauseMenu(ui, '', { view: 'keys', focus: 'bind' });
@@ -957,6 +960,7 @@ export function netHostLabel(status, info) {
   return {
     opening: 'Raum wird geöffnet …',
     open: 'Warte auf deinen Freund …',
+    ask: 'Jemand möchte mit deinem Code beitreten. Nimm nur an, wenn es dein Freund ist. Nach einem Nein bekommt der Raum einen neuen Code.',
     connecting: 'Dein Freund verbindet sich …',
     connected: 'Verbunden: Spieler 2 spielt online mit.',
     left: info === 'lost' ? 'Verbindung zu Spieler 2 unterbrochen. Du kannst seine Figur weitersteuern; der Raum bleibt zum Wiederverbinden offen.' : 'Dein Freund hat das Spiel verlassen. Der Raum bleibt offen.',
@@ -969,7 +973,13 @@ function netOpen(ui) {
   ui.netHost?.close();
   const host = ui.net.makeHost((status, info) => {
     if (status === 'quality') { netQualityUpdate(ui, info); return; }
-    if (ui.modal === 'pause' && ui.titleView === 'online') showPauseMenu(ui, '', { view: 'online', focus: status === 'error' ? 'netopen' : 'netclose' });
+    const imMenue = ui.modal === 'pause' && ui.titleView === 'online';
+    if (imMenue) showPauseMenu(ui, '', { view: 'online', focus: status === 'error' ? 'netopen' : status === 'ask' ? 'netaccept' : 'netclose' });
+    if (status === 'ask' && !imMenue) {
+      ui.toast?.(host.hostBusy?.() ? 'Jemand möchte online mitspielen. Die Anfrage wartet: Danach Esc → Online zu zweit, annehmen oder ablehnen.'
+        : info === 'again' ? 'Die Beitrittsanfrage wartet noch: Esc → Online zu zweit, annehmen oder ablehnen.'
+          : 'Jemand möchte online mitspielen. Esc → Online zu zweit: annehmen oder ablehnen.');
+    }
     if (status === 'connected') { ui.state.erfolgEreignis?.('online'); ui.state.checkErfolge?.(); }
     if (status === 'connected' && ui.modal !== 'pause') ui.toast?.('Spieler 2 ist online verbunden.');
     if (status === 'left' && ui.modal !== 'pause') ui.toast?.(info === 'lost' ? 'Verbindung zu Spieler 2 unterbrochen. Du kannst seine Figur weitersteuern; der Raum bleibt zum Wiederverbinden offen.' : 'Spieler 2 hat die Online-Verbindung beendet.');
@@ -1003,11 +1013,14 @@ async function inviteFriend(ui, btn) {
 
 const GUEST_LABEL = {
   joining: 'Suche den Raum …',
+  waiting: 'Raum gefunden. Warte, bis der Host deinen Beitritt annimmt …',
   connecting: 'Verbinde …',
   notfound: 'Kein offener Raum mit diesem Code gefunden. Prüfe den Code: Der Host muss im Spiel sein und den Raum offen haben. Wer den Raum verlassen hat, braucht den neuen Code vom Host.',
   full: 'In diesem Raum spielt schon jemand mit. Bitte den Host, den Raum zu schließen und neu zu öffnen.',
   ended: 'Die Verbindung wurde beendet.',
 };
+
+const GUEST_DENIED = 'Der Host hat deinen Beitritt nicht angenommen. Frag ihn nach dem aktuellen Code.';
 
 /** Einladung angenommen: Raumcode eintragen und gleich beitreten. */
 export function joinCode(ui, code) {
@@ -1022,10 +1035,10 @@ function netJoin(ui, el, direct = null) {
   const code = ui.net.cleanCode(direct ?? input?.value);
   ui.netCode = code;
   if (!ui.net.validCode(code)) { showTitleMenu(ui, 'join', { focus: 'netjoin', notice: 'Der Code hat fünf Zeichen.' }); return; }
-  if (ui.netGuest || ['joining', 'connecting'].includes(ui.netGuestConn?.status)) return;
+  if (ui.netGuest || ['joining', 'waiting', 'connecting'].includes(ui.netGuestConn?.status)) return;
   const guest = ui.net.makeGuest((status, info) => {
     if (status === 'connected' || ui.modal !== 'title' || ui.titleView !== 'join') return;
-    const notice = status === 'error' ? netErrorText(info) : GUEST_LABEL[status] ?? '';
+    const notice = status === 'error' ? netErrorText(info) : status === 'full' && info === 'denied' ? GUEST_DENIED : GUEST_LABEL[status] ?? '';
     showTitleMenu(ui, 'join', { focus: 'netjoin', notice });
   });
   ui.netGuestConn = guest;

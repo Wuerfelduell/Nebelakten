@@ -279,7 +279,7 @@
     "summary": "Greta hört nachts ein Heulen aus dem Nebel am Kanal. Etwas hat den Hund des Bäckers geholt.",
     "steps": [
       {
-        "text": "Frag in Ashgrove herum, was im Nebel lauert (optional: Kit)",
+        "text": "Optional: Frag Kit in Ashgrove, was im Nebel lauert",
         "done": {
           "requires_flags": [
             "hound_lore"
@@ -871,6 +871,19 @@
     "reward": {
       "honor": 4,
       "honor_reason": "Den Maskenspieler enttarnt"
+    },
+    "abschluss_ohne_abgabe": {
+      "wenn": {
+        "requires_flags": [
+          "pell_arrested",
+          "crabb_caught"
+        ],
+        "hide_if_flags": [
+          "mask_returned"
+        ]
+      },
+      "title": "Die Maske ohne Besitzer",
+      "text": "Den Maskenspieler hast du gestellt, und Pells weiße Halbmaske liegt bei dir. Zurückgeben kannst du sie ihm nicht: Jonas Pell sitzt im Revier, weil du ihn angeklagt hast.\n\nIn seiner Werkstatt im Theater lehnt noch die Schiefertafel am Gipsgesicht. Was zuletzt darauf stand, hat niemand abgewischt."
     }
   },
   "empty_hooks": {
@@ -912,6 +925,7 @@
   "starglass": {
     "title": "Gestohlenes Sternglas",
     "kind": "side",
+    "verfaellt_mit": "briefed_09",
     "case": "side",
     "summary": "Aus Professor Starlings Gesteinsschrank fehlen Splitter aus dem Meteoritenkrater. Sein Teleskop zeigt nachts Lichter im Uhrturm.",
     "steps": [
@@ -1221,6 +1235,14 @@
           "requires_flags": [
             "case_07_closed"
           ]
+        },
+        "ziel_aus_quests": [
+          "case_08"
+        ],
+        "ziel_aus_quests_ab": {
+          "requires_flags": [
+            "c7_zusammen"
+          ]
         }
       }
     ],
@@ -1497,6 +1519,15 @@
         }
       },
       {
+        "text": "Sichere beides mit je zwei Quellen ab",
+        "done": {
+          "requires_certain": [
+            "d9_ernte",
+            "d9_stern"
+          ]
+        }
+      },
+      {
         "text": "Optional: Wer schreibt die Briefe über dich?",
         "done": {
           "requires_conclusions": [
@@ -1558,6 +1589,20 @@
           "case_09"
         ],
         "text": "Inspektorin Marlowe hat Post bekommen, die dich betrifft. Sprich sie im Revier an.",
+        "target": {
+          "map": "revier",
+          "id": "marlowe",
+          "label": "Inspektorin Marlowe"
+        }
+      },
+      {
+        "requires_flags": [
+          "case_08_closed"
+        ],
+        "hide_if_quests": [
+          "case_09"
+        ],
+        "text": "Inspektorin Marlowe wartet auf deinen Bericht. Sprich sie im Revier an.",
         "target": {
           "map": "revier",
           "id": "marlowe",

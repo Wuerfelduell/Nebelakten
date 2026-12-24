@@ -12,6 +12,9 @@ export const TELEGRAMM_ORTE = [
   { map: 'bh_kutschenhof', flag: 'k5_arrived' },
 ];
 
+export const K4_TELEGRAMM_TEXT = 'Du schreibst nur fünf Wörter: LEBE. CALDERWICK. GEFALLEN. STARLING OBEN. Der Beamte zählt sie zweimal und tippt sie durch.\n\nDie Antwort kommt, bevor du den Schalter verlassen hast. „LEBST ALSO. GUT. IN KETTLEGATE SPRECHEN SIE VON EINEM STERN, DER NACHTS RUNTERKAM. DACHTE MIR, DASS DU DAS WARST. IN CALDERWICK WOHNEN DIE, DIE OBEN ZU LEICHT WAREN. LERN VON IHNEN, NICHT IHRE AUSREDEN. WENN STARLING OBEN IST, IST ER VON IRGENDWO HINAUFGEKOMMEN. FINDE HERAUS, WIE. SUCH DIR EIN BETT: SETZERGASSE, BUCHBINDEREI KLAMMER. SIE NIMMT LEUTE AUF, DIE FRAGEN STELLEN. DANN WERD SCHWER. DEIN SCHREIBTISCH BLEIBT FREI. M.“';
+export const K4_TELEGRAMM_KOOP = 'Ihr schreibt nur fünf Wörter: LEBEN. CALDERWICK. GEFALLEN. STARLING OBEN. Der Beamte zählt sie zweimal und tippt sie durch.\n\nDie Antwort kommt, bevor ihr den Schalter verlassen habt. „LEBT ALSO. BEIDE. GUT. IN KETTLEGATE SPRECHEN SIE VON ZWEI STERNEN, DIE NACHTS RUNTERKAMEN. DACHTE MIR, DASS IHR DAS WART. IN CALDERWICK WOHNEN DIE, DIE OBEN ZU LEICHT WAREN. LERNT VON IHNEN, NICHT IHRE AUSREDEN. WENN STARLING OBEN IST, IST ER VON IRGENDWO HINAUFGEKOMMEN. FINDET HERAUS, WIE. SUCHT EUCH EIN BETT: SETZERGASSE, BUCHBINDEREI KLAMMER. SIE NIMMT LEUTE AUF, DIE FRAGEN STELLEN. DANN WERDET SCHWER. EURE SCHREIBTISCHE BLEIBEN FREI. M.“';
+
 export const TELEGRAMM_DIALOG = {
   start: 'start',
   nodes: {
@@ -24,8 +27,10 @@ export const TELEGRAMM_DIALOG = {
         { text: 'Später.' },
       ],
     },
+    // K4-Einstieg 21.12.: Marlowe nennt das Ziel des Kapitels (wie kam Starling hinauf?) und warum gerade Klammers Werkstatt
     k4_lebst: {
-      text: 'Du schreibst nur drei Wörter: LEBE. CALDERWICK. GEFALLEN. Der Beamte zählt sie zweimal und tippt sie durch.\n\nDie Antwort kommt, bevor du den Schalter verlassen hast. „LEBST ALSO. GUT. IN KETTLEGATE SPRECHEN SIE VON EINEM STERN, DER NACHTS RUNTERKAM. DACHTE MIR, DASS DU DAS WARST. IN CALDERWICK WOHNEN DIE, DIE OBEN ZU LEICHT WAREN. LERN VON IHNEN, NICHT IHRE AUSREDEN. SUCH DIR EIN BETT, DANN WERD SCHWER. DEIN SCHREIBTISCH BLEIBT FREI. M.“',
+      text: K4_TELEGRAMM_TEXT,
+      texte: [{ requires_flags: ['koop_aktiv'], text: K4_TELEGRAMM_KOOP }],
       sets_flags: ['k4_telegramm'],
       choices: [{ text: 'Weiter.', next: 'start' }],
     },

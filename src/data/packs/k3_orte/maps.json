@@ -1366,7 +1366,7 @@
     "id": "ds_speisewagen",
     "name": "Pfiffs Speisewagen",
     "city": "dunscar",
-    "tiles": "ds_zug",
+    "tiles": "ds_zug_speisewagen",
     "tiles_wunsch": "ds_speisewagen",
     "rows": [
       "IIIIIIIIIIIIIIIIIIIIIIII",
@@ -1465,6 +1465,14 @@
         ],
         "prompt": "Geräteablage",
         "title": "Geräteablage",
+        "texte": [
+          {
+            "hide_if_flags": [
+              "k3a_signalgeraet"
+            ],
+            "text": "Drei Mulden passen zu einem Signalgerät, wie Pfiffs Leute es früher bei sich trugen. Jetzt liegen sie leer."
+          }
+        ],
         "text": "Drei Mulden passen zum Signalgerät. Pfiff füllt es kostenlos auf, auch nach einem missglückten Ausflug.",
         "marker": false,
         "done_flag": "k3o_speisewagen_gelesen4"

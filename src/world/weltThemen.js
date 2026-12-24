@@ -1,5 +1,7 @@
 // Kachel-Themen der Karten: welches Tile an welcher Stelle liegt (tileIndexFor).
-import { hash2, TILE_INDEX } from './textures.js';
+import { mitUebergang } from './kachelUebergaenge.js';
+import { weichPlan } from './weicheKanten.js';
+import { hash2, TILE_INDEX, TILE_KEYS } from './textures.js';
 import { themeKeys, BH_THEME_KEYS, CW_THEME_KEYS, VM_THEME_KEYS, VM_FLUT, facadeKeys } from './assets.js';
 
 /** Wählt deterministisch eine Variante aus einer Liste von Tile-Keys. */
@@ -51,9 +53,27 @@ function cBahnhof(theme, ch, at, v, x, y) {
   if (ch === 'P' && !water(at(0, 1)) && !water(at(0, -1))) return k('rails', 7);
   if (ch === '.' && at(0, 1) === 'P') return k('edge', 8);
   // Seb 2026-11-27: Wexmoor-Güterbahnhof ruhiger – die Bodenkacheln des Blatts zeigen Bänke, Kisten und Fassadenreste und wirkten wie Müll; ruhiges Pflaster statt dessen
-  if ((ch === '.' || ch === ',') && theme === 'c_bahnhof_wx') return pickKey(themeKeys('r_wexmoor', 'path'), x, y, 9);
+  // Seb 22.12.: Laternen stehen auf demselben Pflaster wie ihre Umgebung (vorher ein Plankenfeld unter jeder Laterne).
+  if ((ch === '.' || ch === ',' || ch === 'L') && theme === 'c_bahnhof_wx') return pickKey(themeKeys('r_wexmoor', 'path'), x, y, 9);
   if (ch === '.' || ch === ',') return k('floor', 9);
   return THEMES.r_wexmoor(ch, at, v, x, y);
+}
+
+/**
+ * Steg über Wasser: Geländer an den Längsseiten, Planken in Laufrichtung. Läuft der Steg nach Norden/Süden
+ * (Nachbar oben/unten ist Steg oder Planke), bekommt die linke/rechte Spalte das Geländer, sonst die obere/untere Reihe.
+ */
+function steg(at, self = '=') {
+  const teil = (c) => c === '=' || c === self;
+  const ns = '=P'.includes(at(0, -1) ?? '') || '=P'.includes(at(0, 1) ?? '');
+  if (ns) {
+    const [l, m, r] = themeKeys('wx_steg_ns', 'bridge');
+    const links = !teil(at(-1, 0)); const rechts = !teil(at(1, 0));
+    return links ? l : rechts ? r : m;
+  }
+  const [o, m, u] = themeKeys('wx_steg_ew', 'bridge');
+  const oben = !teil(at(0, -1)); const unten = !teil(at(0, 1));
+  return oben ? o : unten ? u : m;
 }
 
 function rWexmoor(ground) {
@@ -61,16 +81,20 @@ function rWexmoor(ground) {
   return (ch, at, v, x, y) => {
     const k = (g, seed = 0, theme = 'r_wexmoor') => pickKey(themeKeys(theme, g), x, y, seed);
     switch (ch) {
-      case '.': case ',': case 'L': return ground(ch, k, x, y);
+      // Laternen übernehmen den Boden der Nachbarn (Straße statt Planken, wenn sie auf der Straße stehen).
+      case 'L': return ground(at(-1, 0) === '.' || at(1, 0) === '.' ? '.' : ch, k, x, y);
+      case '.': case ',': return ground(ch, k, x, y);
       case 'P': {
+        // Brückenkopf: Planken direkt am Steg gehören zur Brücke (gleiches Geländer statt Bodenplanken).
+        if (at(0, 1) === '=' || at(0, -1) === '=' || at(1, 0) === '=' || at(-1, 0) === '=') {
+          const nsKopf = at(0, 1) === '=' || at(0, -1) === '=';
+          if (nsKopf) return steg(at, 'P');
+        }
         const run = at(-1, 0) === 'P' || at(1, 0) === 'P';
         return run ? k('floor', 1) : k('wood', 1);
       }
       case 'p': return k('floor', 3, 'r_torf');
-      case '=': {
-        const [h, vert] = themeKeys('r_wexmoor', 'bridge');
-        return at(-1, 0) === '=' || at(1, 0) === '=' ? h : vert;
-      }
+      case '=': return steg(at);
       case 'Q': return k(at(0, 1) === '~' ? 'quayS' : at(0, -1) === '~' ? 'quayN' : at(-1, 0) === '~' ? 'quayW' : 'quayE', 4);
       case '~': {
         const near = (dx, dy) => deck.includes(at(dx, dy) ?? '~');
@@ -169,6 +193,8 @@ const THEMES = {
   ds_innen: dsTheme('ds_innen'), // ohne helle Flecken (Seb 16.12.: wirkten wie aufgeklebte Quadrate)
   ds_teesaal: dsTheme('ds_teesaal', { mix: [['carpet', 0.3]] }),
   ds_zug: dsTheme('ds_zug', { accent: 'window' }),
+  // Seb 22.12.: im Speisewagen sind die Fenster Requisiten (Vorhänge); die zufälligen kleinen Fensterkacheln daneben wirkten wie alte Reste.
+  ds_zug_speisewagen: dsTheme('ds_zug'),
   // Paket CI (Briarholt): wie Dunscar, je kalt und warm dasselbe Zellenraster; seltene Bodenvarianten je Thema
   ...Object.fromEntries(BH_THEME_KEYS.map((t) => [t, dsTheme(t, {
     mix: { bh_promenade: [['stain', 0.04], ['wet', 0.05]], bh_kessel: [['wet', 0.06]], bh_glas: [['debris', 0.06]], bh_stille: [['wear', 0.05]], bh_klinik: [['wear', 0.06]],
@@ -486,6 +512,8 @@ const THEMES = {
       case 'P': return k('path', 2);
       case 'Y': return k('stakes', 3);
       case '~': {
+        // Seb 22.12.: die dunklen Moorwasser-Felder im „Schatten“ von Steg und Pfahl wirkten wie harte schwarze Quadrate → raus.
+        // Beide Wassergruppen laufen in animateTiles mit vier Phasen.
         const land = [at(0, -1), at(0, 1), at(-1, 0), at(1, 0)].filter((c) => c !== undefined && c !== '~').length;
         return land >= 1 ? k('water', 4) : k('deep', 4);
       }
@@ -622,6 +650,35 @@ function facadeTile(m, ch, at, x, y) {
 
 /** Wählt für ein Kartenzeichen den passenden Tile-Index (inkl. Variationen). */
 export function tileIndexFor(rows, x, y, theme = null, facade = null) {
+  const bild = (i, j) => TILE_KEYS[grundIndex(rows, i, j, theme, facade)];
+  const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);
+  const nachbar = (dx, dy) => rows[y + dy]?.[x + dx] === undefined ? null : bild(x + dx, y + dy);
+  return TILE_INDEX[mitUebergang(bild(x, y), theme, v, nachbar)];
+}
+
+/**
+ * Ganze Karte auf einmal: wie tileIndexFor, dazu der Plan für weiche Bodenkanten (weicheKanten.js).
+ * Wo die Decklage eine Kante weich zeichnet, entfällt dort die PU-Kante beider Felder (sonst doppelte Linie).
+ */
+export function kartenIndizes(rows, theme = null, facadeAt = () => null) {
+  const grund = rows.map((row, y) => [...row].map((_, x) => TILE_KEYS[grundIndex(rows, x, y, theme, facadeAt(x, y))]));
+  const plan = weichPlan(grund);
+  const data = rows.map((row, y) => [...row].map((_, x) => {
+    const facade = facadeAt(x, y);
+    const bild = (i, j) => TILE_KEYS[grundIndex(rows, i, j, theme, facade)];
+    const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);
+    const eigen = bild(x, y);
+    const nachbar = (dx, dy) => {
+      if (rows[y + dy]?.[x + dx] === undefined) return null;
+      return plan.weich(x, y, dx, dy) ? eigen : bild(x + dx, y + dy);
+    };
+    return TILE_INDEX[mitUebergang(eigen, theme, v, nachbar)];
+  }));
+  return { data, plan };
+}
+
+// PU · Nur das Grundbild der Nachbarn lesen, ohne rekursive Kantenwahl.
+function grundIndex(rows, x, y, theme, facade) {
   const ch = rows[y][x];
   const at = (dx, dy) => rows[y + dy]?.[x + dx];
   const v = (n, seed) => Math.floor(hash2(x, y, seed) * n);

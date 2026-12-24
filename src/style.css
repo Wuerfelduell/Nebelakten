@@ -108,7 +108,7 @@ body { display: grid; place-items: center; }
 .speichermarke.an:not(.fail) .sm-icon { animation: sm-schreiben 0.6s steps(3) 2; }
 .speichermarke.fail { color: #f0b0a0; border-color: #b85a4a; }
 @keyframes sm-schreiben { 50% { transform: translateY(-0.12em) rotate(-6deg); } }
-html.touch .speichermarke { right: auto; bottom: auto; left: 50%; top: 2.6em; transform: translateX(-50%); } /* unten rechts liegen am Handy die Knöpfe */
+html.touch .speichermarke { right: auto; bottom: auto; left: 50%; top: 4.2em; transform: translateX(-50%); } /* unten rechts liegen am Handy die Knöpfe */
 html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 
 /* Panels */
@@ -177,6 +177,8 @@ html.fx-aus .speichermarke .sm-icon { animation: none !important; }
 .uhr .muede-3, .uhr .muede-4 { color: #e08a5a; }
 .uhr .muede-5 { color: #ff5a5a; }
 .uhr.nebelnacht .zeit { color: #9fd0b0; }
+html.touch .uhr { font-size: 0.95em; } /* Handy: Jahreszeit und Tag waren nur ~6 px hoch (PR-507-Prüfung 22.12.) */
+html.touch .uhr .sub, html.touch .uhr .muede { font-size: 0.9em; }
 .toast.honor { border-color: var(--gold); }
 .toast.quest { border-color: #8aa6b8; }
 .muted { color: var(--muted); font-size: 0.85em; }
@@ -508,6 +510,8 @@ ul.loot .rar { margin-left: auto; font-size: 0.8em; }
 .quests li.quest[data-track]:hover { border-color: #4a4050; }
 .quests li.quest.tracked { border-color: var(--gold); background: rgba(232, 192, 112, 0.06); }
 .qgoal { font-size: 0.8em; color: var(--gold); margin-top: 0.15em; }
+/* Codex PO D5: am Handy multiplizierten sich Ziel, Liste und Zusatz auf ~6 px; Bezugsquellen behalten die Zielgröße */
+html.touch .qgoal .steps, html.touch .qgoal .steps .muted { font-size: 1em; }
 .badge.track { color: var(--gold); border-color: var(--gold); margin-left: 0.4em; }
 .citymap .pin.goal .mk { animation: goalpulse 1s ease-in-out infinite alternate; }
 @keyframes goalpulse { to { filter: drop-shadow(0 0 0.35em var(--gold)) drop-shadow(0 0.125em 0 #000); transform: translateY(-0.2em); } }
@@ -1277,6 +1281,8 @@ html.touch .talentbar .tslot { width: 3.2em; height: 3.2em; }
 .probesym { margin-right: 0.3em; vertical-align: -0.2em; }
 .probe .voices .voiceico { margin-right: 0.3em; }
 .probe .voices.tafeln li { border: none; padding: 0; }
+/* Namensprobe: sieben Täfelchen nebeneinander statt in einer Spalte (.notebook ul ist ein Raster, „columns“ griff nie) */
+.probe .voices.tafeln { grid-template-columns: repeat(auto-fill, minmax(11.5em, 1fr)); gap: 0.2em 0.4em; }
 .moortafel { display: inline-flex; align-items: center; justify-content: center; width: 12em; height: 4em; background-repeat: no-repeat; image-rendering: pixelated; color: #e8dcc0; text-shadow: 0 0.1em 0 #000; font-size: 0.9em; }
 .probe-uhr { position: relative; display: inline-block; float: right; width: 12em; height: 12em; margin: 0 0 0.5em 0.5em; }
 .probe-uhr .auk { position: absolute; left: 0; top: 0; }
@@ -1767,6 +1773,8 @@ html.touch .touch-only-inline { display: inline; }
 /* Handy: Erfolgs-Einblendung nicht über die Reiter eines offenen Fensters legen, sondern unten in die Mitte */
 /* 20.12. Neulings-Durchlauf Fall 2/3: auch am PC nicht über die Reiterleiste eines Fensters legen, das während des Banners aufgeht (z. B. Notizbuch direkt nach dem Lösen) */
 #ui:not(.in-combat):has(.layer:not(:empty)) .erfbanner, html.touch #ui:has(.layer:not(:empty)) .erfbanner { top: auto; bottom: 3.4em; }
+/* 21.12. Neulings-Durchlauf Fall 3: Gesprächsfenster stehen unten, dort lag das Banner über dem Text (Handy). Bei einem Gespräch bleibt es oben. */
+html #ui:not(.in-combat):has(.layer .panel.dialogue) .erfbanner { top: 2.6em; bottom: auto; }
 /* Codex KD-V2 (09.12.): offenes Fenster (Epilog, Kapitelbuch, Dialog) wird nicht von Erfolgs- oder Ortsmeldung verdeckt */
 #ui:has(.layer:not(:empty)) .zonebanner { display: none; }
 
@@ -2291,7 +2299,7 @@ html.fx-sanft .feuer-glut, html.fx-aus .feuer-glut { animation: none; }
 .questbook .qents .qq { color: var(--muted); }
 .questbook .qende { margin: 0.1em 0; font-size: 0.85em; }
 .questbook .qnone { font-size: 0.8em; margin: 0.3em 0; }
-html.touch .kbd-only { display: none; }
+html.touch .kbd-only, html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .kbd-only { display: none; }
 .citymap.questmap .pin.goal { z-index: 3; }
 .questbook li.quest.done:not(.open) { display: flex; align-items: center; gap: 0.4em; }
 .questbook li.quest.done:not(.open) .qhead { flex: 1; min-width: 0; }
@@ -2326,6 +2334,14 @@ html.touch #ui :is(.actions > button, .mapbar button, .pt-katbtn, button.antwort
 /* HUD-Symbolknöpfe (Zahnrad nur ~21 px breit, Schrift dort 0 → Rand in px) */
 html.touch #ui .hudbtn { position: relative; }
 html.touch #ui .hudbtn::after { content: ''; position: absolute; inset: -4px -6px; }
+/* Handy-Prüfung K2/K3 (22.12.): „?“ an der Zugreihenfolge war nur 13×12 px; Ausweichen/Parieren mit Symbol waren höher als
+   ihr 3em-Knopf, die Beschriftung lief bei 640×360 unten aus dem Bild. */
+html.touch #ui .cb-order .ord-help { position: relative; }
+html.touch #ui .cb-order .ord-help::after { content: ''; position: absolute; inset: -8px -10px; }
+html.touch .combat .cb-def { height: auto; min-height: 3em; padding: 0.25em 0.3em; }
+/* Viele Meldungen auf einmal (Zeitungen bei der Ankunft in einer Stadt) deckten am kleinen Handy die halbe Welt zu:
+   dort nur die drei neuesten zeigen, die älteren laufen unsichtbar ab. */
+@media (max-height: 460px) { html.touch .toasts .toast:nth-last-child(n+4) { display: none; } }
 /* Galerie im Hauptmenü (src/ui/GalerieUi.js): Kacheln rechts, Großansicht, Musikliste */
 .pm-side.galside { width: auto; left: 34em; max-width: 46em; }
 .galside .gal-gruppe { margin: 0.7em 0 0.3em; font-size: 0.85em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
@@ -2524,6 +2540,8 @@ html.touch .ch-tasten, html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .ch-tas
 .einstieg-tipp .et-bed { color: #9fd0b0; font-size: 0.92em; margin-bottom: 0.3em; }
 .einstieg-tipp .et-knoepfe { display: flex; gap: 0.5em; justify-content: flex-end; }
 .einstieg-tipp .et-knoepfe button { font: inherit; font-size: 0.9em; padding: 0.15em 0.6em; }
+/* Handy: „Verstanden“/„Tipps aus“ waren nur 16 px hoch */
+html.touch .einstieg-tipp .et-knoepfe button { min-height: 2.2em; padding: 0.3em 0.8em; }
 html.touch .kb-only, html:is(.pad-on, .padhilfe-an):not(.padhilfe-aus) .kb-only { display: none !important; }
 html.touch .einstieg-tipp { width: min(26em, 60%); bottom: 5.5em; }
 @keyframes et-rein { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
@@ -2625,6 +2643,7 @@ html.fx-aus .it-maske, html.fx-aus .it-ring > *, html.fx-aus .panel.intro-karte 
 .spur-karte .spk-kopf { flex: none; }
 .spur-karte.marlowe .spk-kopf { animation: nicken 0.9s ease-in-out 0.35s 1; }
 .spur-karte.out { opacity: 0; transform: translateY(0.5em); }
+.spur-karte.wartet { visibility: hidden; }
 .spur-karte.ruhig, .spur-karte.ruhig .spk-kopf { animation: none; }
 @keyframes spurkarte-in { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
 @keyframes nicken { 0%, 100% { transform: none; } 25% { transform: translateY(0.12em); } 50% { transform: none; } 75% { transform: translateY(0.12em); } }

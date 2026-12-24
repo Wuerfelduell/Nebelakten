@@ -1,0 +1,466 @@
+{
+  "sprache": "en",
+  "pc": "1280×720",
+  "faelle": [
+    {
+      "id": "f1",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 45127
+    },
+    {
+      "id": "f2",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 39,
+      "ms": 13412
+    },
+    {
+      "id": "f3",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 11175
+    },
+    {
+      "id": "f4",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10703
+    },
+    {
+      "id": "f5",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10965
+    },
+    {
+      "id": "f6",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10459
+    },
+    {
+      "id": "f7",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 8540
+    },
+    {
+      "id": "f8",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 12419
+    },
+    {
+      "id": "f9",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 9973
+    },
+    {
+      "id": "k1_flucht",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 12291
+    },
+    {
+      "id": "e1",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 8545
+    },
+    {
+      "id": "e2",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 39,
+      "ms": 9250
+    },
+    {
+      "id": "e2__lured_by_vey",
+      "soll": 28,
+      "dekodiert": 28,
+      "gesetzt": 28,
+      "geladen": 28,
+      "ms": 6374
+    },
+    {
+      "id": "e2__vey_motive",
+      "soll": 12,
+      "dekodiert": 12,
+      "gesetzt": 12,
+      "geladen": 12,
+      "ms": 6190
+    },
+    {
+      "id": "e3",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 8334
+    },
+    {
+      "id": "e4",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 8450
+    },
+    {
+      "id": "e4__felix_thief",
+      "soll": 14,
+      "dekodiert": 14,
+      "gesetzt": 14,
+      "geladen": 14,
+      "ms": 5694
+    },
+    {
+      "id": "e4__tower_lair",
+      "soll": 26,
+      "dekodiert": 26,
+      "gesetzt": 26,
+      "geladen": 26,
+      "ms": 5798
+    },
+    {
+      "id": "e5",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 8806
+    },
+    {
+      "id": "e5__voice_bell",
+      "soll": 18,
+      "dekodiert": 18,
+      "gesetzt": 18,
+      "geladen": 18,
+      "ms": 6728
+    },
+    {
+      "id": "e5__veiled_vey",
+      "soll": 22,
+      "dekodiert": 22,
+      "gesetzt": 22,
+      "geladen": 22,
+      "ms": 6430
+    },
+    {
+      "id": "e6",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 9001
+    },
+    {
+      "id": "e6__thirteenth",
+      "soll": 12,
+      "dekodiert": 12,
+      "gesetzt": 12,
+      "geladen": 12,
+      "ms": 5570
+    },
+    {
+      "id": "e6__shadow_man",
+      "soll": 12,
+      "dekodiert": 12,
+      "gesetzt": 12,
+      "geladen": 12,
+      "ms": 5659
+    },
+    {
+      "id": "e7",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 8386
+    },
+    {
+      "id": "e7__d7_child",
+      "soll": 16,
+      "dekodiert": 16,
+      "gesetzt": 16,
+      "geladen": 16,
+      "ms": 5376
+    },
+    {
+      "id": "e7__d7_canal",
+      "soll": 24,
+      "dekodiert": 24,
+      "gesetzt": 24,
+      "geladen": 24,
+      "ms": 7199
+    },
+    {
+      "id": "e8",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 9723
+    },
+    {
+      "id": "e8__d8_tea",
+      "soll": 16,
+      "dekodiert": 16,
+      "gesetzt": 16,
+      "geladen": 16,
+      "ms": 6066
+    },
+    {
+      "id": "e8__d8_thread",
+      "soll": 24,
+      "dekodiert": 24,
+      "gesetzt": 24,
+      "geladen": 23,
+      "ms": 5902
+    },
+    {
+      "id": "e9",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 9331
+    },
+    {
+      "id": "e10",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10850
+    },
+    {
+      "id": "k2_a1",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 12799
+    },
+    {
+      "id": "k2_a2",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 39,
+      "ms": 10438
+    },
+    {
+      "id": "k2_a3",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10211
+    },
+    {
+      "id": "k2_a4",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 11970
+    },
+    {
+      "id": "k2_a5",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10682
+    },
+    {
+      "id": "k3_auftakt",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10957
+    },
+    {
+      "id": "k3z_1",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10434
+    },
+    {
+      "id": "k3z_2",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10119
+    },
+    {
+      "id": "k3z_3",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10275
+    },
+    {
+      "id": "k3z_4",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 39,
+      "ms": 12200
+    },
+    {
+      "id": "k3z_5",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 37,
+      "ms": 9570
+    },
+    {
+      "id": "k3_nacht",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 12750
+    },
+    {
+      "id": "k4_auftakt",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 11485
+    },
+    {
+      "id": "k3_bahnsteig",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 17227
+    },
+    {
+      "id": "k2e_erwartet",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 11647
+    },
+    {
+      "id": "k2e_turm",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10847
+    },
+    {
+      "id": "k2e_rechnung",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 13489
+    },
+    {
+      "id": "k2e_jagd",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 12223
+    },
+    {
+      "id": "k2e_brandt",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 10728
+    },
+    {
+      "id": "k2e_ausgeliefert",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 12831
+    },
+    {
+      "id": "k2e_fremde",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 9157
+    },
+    {
+      "id": "k2e_warum",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 17330
+    },
+    {
+      "id": "k3e_vorhauer",
+      "soll": 40,
+      "dekodiert": 40,
+      "gesetzt": 40,
+      "geladen": 40,
+      "ms": 11901
+    },
+    {
+      "id": "k3_thron_s",
+      "soll": 80,
+      "dekodiert": 80,
+      "gesetzt": 80,
+      "geladen": 80,
+      "ms": 19682
+    },
+    {
+      "id": "k3_thron_n",
+      "soll": 80,
+      "dekodiert": 80,
+      "gesetzt": 80,
+      "geladen": 80,
+      "ms": 17097
+    }
+  ],
+  "fehler": [],
+  "titelknopf": "New Game",
+  "soll": 57,
+  "enFehlt": []
+}

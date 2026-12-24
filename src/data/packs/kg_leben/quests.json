@@ -112,6 +112,18 @@
       "kgl_ev_tasche_spur1"
      ]
     },
+    "ziele": [
+     {
+      "map": "altmarkt",
+      "id": "kgl_ev_tasche",
+      "label": "Drei Ecken Vorsprung",
+      "wenn": {
+       "hide_if_flags": [
+        "kgl_ev_tasche_route"
+       ]
+      }
+     }
+    ],
     "target": {
      "map": "ashgrove",
      "id": "kgl_ev_tasche_hinweis1",
@@ -125,6 +137,18 @@
       "kgl_ev_tasche_spur2"
      ]
     },
+    "ziele": [
+     {
+      "map": "altmarkt",
+      "id": "kgl_ev_tasche",
+      "label": "Drei Ecken Vorsprung",
+      "wenn": {
+       "hide_if_flags": [
+        "kgl_ev_tasche_route"
+       ]
+      }
+     }
+    ],
     "target": {
      "map": "docks",
      "id": "kgl_ev_tasche_hinweis2",

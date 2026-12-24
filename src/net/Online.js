@@ -30,6 +30,9 @@ import { readPads, padEdges } from '../ui/PadInput.js';
 const UI_EVERY = 33; // ms: so oft höchstens ein Oberflächen-Update
 const JOIN_EVERY = 1500;
 const JOIN_TIMEOUT = 15000;
+const ASK_TIMEOUT = 90000; // so lange wartet eine Beitrittsanfrage auf das Ja des Hosts
+const WAIT_SILENCE = 20000; // Host meldet „warte“ bei jedem Anklopfen; bleibt das so lange aus, gibt der Gast auf
+const ASK_TICK = 1000;
 const REJOIN_TIMEOUT = 60000; // so lange versucht der Gast nach einem Abriss, wieder in den Raum zu kommen
 const STALL = 8000; // so lange darf die Verbindung „disconnected“ hängen, dann gilt sie als abgerissen
 const CONNECT_TIMEOUT = 25000; // so lange darf der Aufbau dauern (ohne direkten Weg hängt er sonst ewig)
@@ -152,6 +155,12 @@ export class OnlineHost {
     // Nach dem ersten Verbinden gehört der Raum diesem Gast: Nur er kommt mit seinem Nachweis wieder herein. Geht er
     // regulär oder kommt er nach einem Abriss nicht zurück, bekommt der Raum einen neuen Code (Sicherheitsbericht Nr. 08).
     this.bound = null; // { id, secret }
+    // Fremder Beitritt braucht das Ja des Hosts (Raumcodes können weitergegeben oder erraten werden). Nur der lokale
+    // Testtreffpunkt (?netlocal) verzichtet darauf. Einmal angenommene Gäste kommen ohne neue Frage wieder herein.
+    this.confirmJoin = !!ctx.confirmJoin;
+    this.approved = new Set();
+    this.denied = new Set();
+    this.asking = null; // { from, request }
     this.retiredRequests = new Set();
     this.rawDown = new Set();
     this.held = new Set(); // vom Gast gehaltene Pfeiltasten (beim Trennen loslassen)
@@ -246,6 +255,7 @@ export class OnlineHost {
         if (this.request === request && this.offer && this.status === 'connecting') this.sig?.send(this.offer);
         return;
       }
+      if (this.confirmJoin && !this.approved.has(m.from)) { this.askJoin(m.from, request); return; }
       await this.startPeer(m.from, request);
     } else if (m.from === this.guest && this.pc) {
       // Gebündelte ICE-Kandidaten können dem gerade geöffneten Kanal nachlaufen.
@@ -275,6 +285,62 @@ export class OnlineHost {
         }
       } else if (m.type === 'bye') this.dropGuest(m.reload ? 'lost' : 'leave');
     }
+  }
+
+  /** Unbekannter Gast klopft an: Host fragen, Gast warten lassen. Es gibt immer nur eine offene Anfrage. */
+  askJoin(from, request) {
+    const to = { to: from, ...(request === null ? {} : { request }) };
+    if (this.denied.has(from) || this.asking && this.asking.from !== from) { this.sig?.send({ type: 'full', ...to }); return; }
+    const first = !this.asking;
+    this.asking = { from, request };
+    this.sig?.send({ type: 'wait', ...to });
+    if (!first) return;
+    clearTimeout(this.askTimer);
+    // Die Frist läuft nur, solange der Host das Pausemenü öffnen kann: Im Kampf, in Gesprächen und Szenen geht Esc nicht.
+    // Dort bleibt die Anfrage stehen; danach erinnert ein neuer Hinweis daran (Koop-Prüfung 22.12.).
+    let left = ASK_TIMEOUT, warBusy = false;
+    const tick = () => {
+      if (this.asking?.from !== from) return;
+      const busy = this.hostBusy();
+      if (warBusy && !busy && this.status === 'ask') this.setStatus('ask', 'again');
+      warBusy = busy;
+      if (!busy) left -= ASK_TICK;
+      if (left <= 0) { this.rejectJoin({ renew: false }); return; }
+      this.askTimer = setTimeout(tick, ASK_TICK);
+    };
+    this.askTimer = setTimeout(tick, ASK_TICK);
+    this.setStatus('ask');
+  }
+
+  /** Host kann gerade nicht ins Pausemenü (Kampf, Gespräch, Szene): Beitrittsfrage wartet. */
+  hostBusy() {
+    const ui = this.ctx.ui;
+    return !!(ui?.combatScene || ui?.modal && ui.modal !== 'pause');
+  }
+
+  /** Host sagt Ja: Verbindung zu genau diesem Gast aufbauen. */
+  acceptJoin() {
+    const a = this.asking;
+    if (!a || this.status !== 'ask') return false;
+    this.asking = null;
+    clearTimeout(this.askTimer);
+    this.approved.add(a.from);
+    this.startPeer(a.from, a.request);
+    return true;
+  }
+
+  /** Host sagt Nein (oder die Frage läuft ab). Nach einem Nein gilt ein neuer Code, damit der alte nicht weiter anklopft. */
+  rejectJoin({ renew = true } = {}) {
+    const a = this.asking;
+    if (!a) return false;
+    this.asking = null;
+    clearTimeout(this.askTimer);
+    this.denied.add(a.from);
+    this.sig?.send({ type: 'full', to: a.from, ...(a.request === null ? {} : { request: a.request }) });
+    if (this.status === 'ask') this.status = 'open';
+    if (renew) this.renewCode();
+    else this.setStatus(this.status, this.info);
+    return true;
   }
 
   async startPeer(guestId, request) {
@@ -698,9 +764,19 @@ export class OnlineHost {
     if (!this.currentUi(rev) || !Array.isArray(path)) return;
     const el = this.guestTarget(path);
     if (!el) return;
-    const r = el.getBoundingClientRect();
-    const opts = { bubbles: true, cancelable: true, clientX: r.left + r.width * fx, clientY: r.top + r.height * fy, button: 0 };
-    if (!el.contains(el.ownerDocument.elementFromPoint(opts.clientX, opts.clientY))) return;
+    const punkt = () => {
+      const r = el.getBoundingClientRect();
+      return { bubbles: true, cancelable: true, clientX: r.left + r.width * fx, clientY: r.top + r.height * fy, button: 0 };
+    };
+    let opts = punkt();
+    const getroffen = () => el.contains(el.ownerDocument.elementFromPoint(opts.clientX, opts.clientY));
+    if (!getroffen()) {
+      // Der Gast scrollt seine Kopie selbst: Knöpfe weiter unten (Ritual im Pfad-Tab, lange Listen) liegen beim Host dann
+      // außerhalb des sichtbaren Bereichs. Erst dorthin scrollen; verdeckte Elemente bleiben weiter gesperrt (Koop-Prüfung 22.12.).
+      el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      opts = punkt();
+      if (!getroffen()) return;
+    }
     const event = new MouseEvent('click', opts);
     event.fromGuest = true;
     el.dispatchEvent(event);
@@ -811,6 +887,8 @@ export class OnlineHost {
     if (this.status === 'closed') return;
     this.signalToken = null;
     clearTimeout(this.unbindTimer);
+    clearTimeout(this.askTimer);
+    this.asking = null;
     this.bound = null;
     clearInterval(this.signalWatch);
     try { this.send?.({ t: 'bye' }); } catch { /* egal */ }
@@ -901,10 +979,21 @@ export class OnlineGuest {
       return;
     }
     if (m.to !== this.id || m.request !== this.request) return;
+    if (m.type === 'wait') {
+      // Host muss den Beitritt erst bestätigen: weiter anklopfen, aber länger Geduld haben.
+      // Der Host wiederholt „warte“ bei jedem Anklopfen, solange seine Frage offen ist (auch während er kämpft); erst wenn
+      // das ausbleibt, gibt der Gast auf.
+      if (this.peerToken || !['joining', 'waiting'].includes(this.status)) return;
+      clearTimeout(this.giveUp);
+      this.giveUp = setTimeout(() => { if (this.status === 'waiting') { this.leave(); this.setStatus('full', 'denied'); } }, WAIT_SILENCE);
+      if (this.status !== 'waiting') this.setStatus('waiting');
+      return;
+    }
     if (m.type === 'full') {
-      if (this.peerToken || (this.status !== 'joining' && this.status !== 'rejoining')) return;
+      if (this.peerToken || !['joining', 'rejoining', 'waiting'].includes(this.status)) return;
+      const denied = this.status === 'waiting';
       this.leave();
-      if (this.inView) this.finalEnd('full'); else this.setStatus('full');
+      if (this.inView) this.finalEnd('full'); else this.setStatus('full', denied ? 'denied' : undefined);
       return;
     }
     if (m.type === 'offer') {

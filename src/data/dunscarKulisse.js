@@ -387,11 +387,12 @@ function kulisse(m, k, taken) {
     m.decor.push({ sprite, tile: [x, y], offset: [0, 8], origin: [0.5, 1], alpha: 1, ysort: true, ...(opt.solid ? { solid: [40, 8, 0, -4] } : {}) });
     if (opt.light) m.lights.push({ tile: [x, y - 2], radius: 46, intensity: 0.5, color: opt.light, flicker: 0.1 });
   }
-  // Streugut: einzelne Bodenzellen (Schutt, Kalkpfützen), fest je Kachel ausgewürfelt
+  // Streugut: einzelne Bodenzellen (Schutt, Kalkpfützen), fest je Kachel ausgewürfelt. `boden`: liegt flach auf dem Boden,
+  // die Decklage für weiche Kanten (world/weicheKanten.js) zeichnet es mit runden Rändern statt als Quadrat.
   for (const [sheet, frames, anteil] of k.streu ?? []) {
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
       const r = Math.abs(Math.sin(x * 12.9898 + y * 78.233 + frames[0] * 3.7) * 43758.5453) % 1;
-      if (r < anteil && frei(x, y)) m.decor.push({ sprite: sheet, frame: frames[Math.floor(r * 1000) % frames.length], tile: [x, y], alpha: 1, depth: 40 });
+      if (r < anteil && frei(x, y)) m.decor.push({ sprite: sheet, frame: frames[Math.floor(r * 1000) % frames.length], tile: [x, y], alpha: 1, depth: 40, boden: true });
     }
   }
   // Flecken: zusammenhängende Bodenstellen (Rost, Schlacke, Kalkstaub) statt gleichmäßigem Rauschen, fest ausgewürfelt
@@ -404,7 +405,7 @@ function kulisse(m, k, taken) {
       for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) {
         const rand = Math.abs(Math.sin(x * 3.1 + y * 5.7 + i) * 9182.3) % 1;
         if (Math.hypot(x - cx, y - cy) > r - rand * 0.9 || !frei(x, y)) continue;
-        m.decor.push({ sprite: sheet, frame: frames[Math.floor(rand * 97) % frames.length], tile: [x, y], alpha: 1, depth: 39 });
+        m.decor.push({ sprite: sheet, frame: frames[Math.floor(rand * 97) % frames.length], tile: [x, y], alpha: 1, depth: 39, boden: true });
       }
     }
   }

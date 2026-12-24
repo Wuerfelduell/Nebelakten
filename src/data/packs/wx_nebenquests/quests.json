@@ -525,7 +525,22 @@
           "label": "Zunder"
         }
       }
-    ]
+    ],
+    "abschluss_ohne_abgabe": {
+      "wenn": {
+        "requires_flags": [
+          "k2_end_lichtmeister",
+          "k2n_liste_hesper",
+          "k2n_liste_druce",
+          "k2n_liste_pedell"
+        ],
+        "hide_if_flags": [
+          "k2n_zunders_liste_done"
+        ]
+      },
+      "title": "Drei Zeilen, kein Ofen",
+      "text": "Hesper, Druce und Ruprecht Lamm haben ihre Umschläge. Die drei Zeilen auf Zunders Liste sind bezahlt.\n\nDen Ofen im Kahn richtet niemand mehr ein. Zunder kommt nicht mehr zum Kahn, seit der Siegelring an deinem Finger steckt. Ob sie die drei Zeilen noch durchgestrichen hat, erfährst du nicht."
+    }
   },
   "k2n_letztes_licht": {
     "title": "Das letzte Dienstlicht",

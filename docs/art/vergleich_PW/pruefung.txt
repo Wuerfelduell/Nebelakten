@@ -1,0 +1,32 @@
+Prüfung PW gegen origin/main
+
+public/sprites/characters/fig_cwz_aschehaendler_walk.png  [überschrieben]  64x128, 27 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_cwz_bleisetzer_walk.png  [überschrieben]  64x128, 25 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_cwz_kassenwart_walk.png  [überschrieben]  64x128, 29 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_cwz_kesselflicker_walk.png  [überschrieben]  64x128, 25 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_cwz_letternfrau_walk.png  [überschrieben]  64x128, 26 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_cwz_pfandmeister_walk.png  [überschrieben]  64x128, 28 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_cwz_sammlerin_walk.png  [überschrieben]  64x128, 27 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_cwz_schaetzerin_walk.png  [überschrieben]  64x128, 24 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_cwz_schneiderin_walk.png  [überschrieben]  64x128, 29 Farben; 98 % Pixel geändert
+public/sprites/characters/fig_cwz_tuersteherin_walk.png  [überschrieben]  64x128, 26 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_cwz_waffenwart_walk.png  [überschrieben]  64x128, 29 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_dsa_apothekerin_walk.png  [überschrieben]  64x128, 28 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_dsg_heizer_walk.png  [überschrieben]  64x128, 26 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_dsg_naeherin_walk.png  [überschrieben]  64x128, 26 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_haus_maklerin_walk.png  [überschrieben]  64x128, 24 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_nebel_kraemerin_walk.png  [überschrieben]  64x128, 25 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_vme_fischer_walk.png  [überschrieben]  64x128, 26 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_vme_muschelsammlerin_walk.png  [überschrieben]  64x128, 28 Farben; 98 % Pixel geändert
+public/sprites/characters/fig_vme_netzflickerin_walk.png  [überschrieben]  64x128, 23 Farben; 97 % Pixel geändert
+public/sprites/characters/fig_vme_pegelwaerter_walk.png  [überschrieben]  64x128, 26 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_vme_registerschreiber_walk.png  [überschrieben]  64x128, 28 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_vme_schauermann_walk.png  [überschrieben]  64x128, 30 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_vme_schlicklaeuferin_walk.png  [überschrieben]  64x128, 25 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_vme_wrackgaenger_walk.png  [überschrieben]  64x128, 27 Farben; 100 % Pixel geändert
+public/sprites/characters/fig_vme_zaunwaechter_walk.png  [überschrieben]  64x128, 28 Farben; 98 % Pixel geändert
+public/sprites/characters/fig_vme_zoellnerin_walk.png  [überschrieben]  64x128, 25 Farben; 99 % Pixel geändert
+public/sprites/characters/fig_wx_schneiderin_walk.png  [überschrieben]  64x128, 28 Farben; 100 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

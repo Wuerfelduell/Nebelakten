@@ -566,7 +566,13 @@
       },
       {
        "text": "Was kann ich tun?",
-       "next": "hilfe"
+       "next": "hilfe",
+       "requires_heimkehr": true
+      },
+      {
+       "text": "Was kann ich tun?",
+       "next": "hilfe_spaeter",
+       "requires_heimkehr": false
       },
       {
        "text": "Fortschritt besprechen.",
@@ -693,6 +699,19 @@
      "choices": [
       {
        "text": "Weiter."
+      }
+     ]
+    },
+    "hilfe_spaeter": {
+     "text": "„Die Spur geht durch drei Städte, auch durch Kettlegate und Wexmoor. Solange für dich kein Zug dorthin fährt, verlierst du sie nach dem ersten Halt. Komm wieder, wenn du zurückkannst.“",
+     "choices": [
+      {
+       "text": "Gut.",
+       "next": "hub"
+      },
+      {
+       "text": "Ich gehe.",
+       "next": "abschied"
       }
      ]
     }
@@ -1070,7 +1089,13 @@
       },
       {
        "text": "Was kann ich tun?",
-       "next": "hilfe"
+       "next": "hilfe",
+       "requires_heimkehr": true
+      },
+      {
+       "text": "Was kann ich tun?",
+       "next": "hilfe_spaeter",
+       "requires_heimkehr": false
       },
       {
        "text": "Fortschritt besprechen.",
@@ -1197,6 +1222,19 @@
      "choices": [
       {
        "text": "Weiter."
+      }
+     ]
+    },
+    "hilfe_spaeter": {
+     "text": "„Die Spur geht durch drei Städte, auch durch Kettlegate und Wexmoor. Solange für dich kein Zug dorthin fährt, verlierst du sie nach dem ersten Halt. Komm wieder, wenn du zurückkannst.“",
+     "choices": [
+      {
+       "text": "Gut.",
+       "next": "hub"
+      },
+      {
+       "text": "Ich gehe.",
+       "next": "abschied"
       }
      ]
     }
@@ -1574,7 +1612,13 @@
       },
       {
        "text": "Was kann ich tun?",
-       "next": "hilfe"
+       "next": "hilfe",
+       "requires_heimkehr": true
+      },
+      {
+       "text": "Was kann ich tun?",
+       "next": "hilfe_spaeter",
+       "requires_heimkehr": false
       },
       {
        "text": "Fortschritt besprechen.",
@@ -1701,6 +1745,19 @@
      "choices": [
       {
        "text": "Weiter."
+      }
+     ]
+    },
+    "hilfe_spaeter": {
+     "text": "„Die Spur geht durch drei Städte, auch durch Kettlegate und Wexmoor. Solange für dich kein Zug dorthin fährt, verlierst du sie nach dem ersten Halt. Komm wieder, wenn du zurückkannst.“",
+     "choices": [
+      {
+       "text": "Gut.",
+       "next": "hub"
+      },
+      {
+       "text": "Ich gehe.",
+       "next": "abschied"
       }
      ]
     }

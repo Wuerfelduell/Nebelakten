@@ -1,0 +1,296 @@
+[
+  {
+    "pfad": "/audio/musik/ort_ashcombe.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 2900499,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_ashgrove.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 2212231,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_ebba.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 3069364,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_giesserei.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 3033469,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_kanalhafen.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 3282112,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_sternwarte.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 2973451,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_theater.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 3119486,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_thorne.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 1902770,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/ort_waisenhaus.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 3097314,
+    "identisch": true
+  },
+  {
+    "pfad": "/audio/musik/the_typewriters_rhythm.mp3",
+    "http": 200,
+    "typ": "audio/mpeg",
+    "bytes": 2570472,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/07_01_dialogue_frame.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 503,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/14_05_quest_status_icons.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 466,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/erfolge2_icons.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 6131,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/erfolge2_icons_offen.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 5779,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/erfolge_symbole.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 2539,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_13.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 33800,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_14.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 33880,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_15.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 33898,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_16.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34234,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_17.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34372,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_18.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34348,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_19.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34368,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_20.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34553,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_21.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34738,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_22.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34963,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_23.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34937,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_24.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 34916,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_25.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 25729,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_26.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 25821,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_27.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26111,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_28.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26346,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_29.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26639,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_30.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26692,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_31.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26738,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_32.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26886,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_33.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26898,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_34.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26692,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_35.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 26788,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_36.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 27005,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_37.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 27052,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_38.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 27130,
+    "identisch": true
+  },
+  {
+    "pfad": "/sprites/ui/scenes/kernszenen/ov_f4_turmuhr_39.png",
+    "http": 200,
+    "typ": "image/png",
+    "bytes": 27021,
+    "identisch": true
+  }
+]

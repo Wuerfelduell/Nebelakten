@@ -769,6 +769,14 @@
       },
       "barnaby": {
         "text": "Wieder Rook? ... Gut. Holt soll ihn rauslassen. Und Barnaby bekommt eine Entschuldigung vom Revier. Schriftlich.",
+        "texte": [
+          {
+            "requires_flags": [
+              "holt_suspended"
+            ],
+            "text": "Wieder Rook? ... Gut. Ich schließe ihm selbst auf, Holt ist ja nicht mehr da. Und Barnaby bekommt eine Entschuldigung vom Revier. Schriftlich."
+          }
+        ],
         "sets_flags": [
           "barnaby_free"
         ],
@@ -1335,10 +1343,13 @@
       },
       "wren7": {
         "text": "Marlowe sieht dich lange an. „Wenn das stimmt, ist das nicht nur Thornes Fall. Dann gehört Nans Fall dazu.“",
+        "sets_flags": [
+          "c7_zusammen"
+        ],
         "choices": [
           {
             "text": "Ja. Lösen wir beide zusammen.",
-            "next": "hub",
+            "next": "accuse78",
             "requires_quests_active": [
               "case_08"
             ]
@@ -1461,6 +1472,14 @@
         ]
       },
       "epilogue78": {
+        "texte": [
+          {
+            "requires_flags": [
+              "edmund_arrested"
+            ],
+            "text": "Miss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\nEdmund Thorne habe ich heute Morgen freigelassen, mit einer Entschuldigung des Reviers. Er hat sie nicht angenommen, und ich kann es ihm nicht verdenken. Seine drei Zeugen aus dem Ankerhof hatten recht.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)"
+          }
+        ],
         "text": "Zwei Akten, ein Deckel. So etwas hatte ich in zwanzig Jahren nicht. Price hat gefragt, wie du darauf gekommen bist. Ich habe gesagt: Er liest die Akten, die nicht zusammengehören.\n\nMiss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)",
         "sets_flags": [
           "epilogue78_seen"
@@ -2123,7 +2142,7 @@
         ]
       },
       "rook": {
-        "text": "Rook? Neu hier. Kam vor einem halben Jahr aus der alten Kapellengemeinde von St. Ebba. Fleißig, immer als Erster da und als Letzter weg. Wieso fragst du?",
+        "text": "Rook? Neu hier. Kam vor einem halben Jahr aus der alten Kapellengemeinde von St. Ebba. Hat mal erzählt, er habe als Junge im Chor gesungen. Fleißig, immer als Erster da und als Letzter weg. Wieso fragst du?",
         "choices": [
           {
             "text": "Nur so.",

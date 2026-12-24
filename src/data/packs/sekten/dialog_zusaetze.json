@@ -30,7 +30,12 @@
       "next": "sk_zusatz_marlowe_annehmen",
       "hide_if_quests": [
        "sk_asche_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -81,7 +86,12 @@
       "next": "sk_zusatz_holt_annehmen",
       "hide_if_quests": [
        "sk_asche_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -132,7 +142,12 @@
       "next": "sk_zusatz_greta_annehmen",
       "hide_if_quests": [
        "sk_asche_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -197,7 +212,12 @@
       "next": "sk_zusatz_zunder_annehmen",
       "hide_if_quests": [
        "sk_asche_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -248,7 +268,12 @@
       "next": "sk_zusatz_hale_annehmen",
       "hide_if_quests": [
        "sk_flut_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -299,7 +324,12 @@
       "next": "sk_zusatz_k3a_pfiff_annehmen",
       "hide_if_quests": [
        "sk_chor_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -350,7 +380,12 @@
       "next": "sk_zusatz_k3p_hedda_annehmen",
       "hide_if_quests": [
        "sk_chor_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -401,7 +436,12 @@
       "next": "sk_zusatz_kittering_annehmen",
       "hide_if_quests": [
        "sk_flut_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -452,7 +492,12 @@
       "next": "sk_zusatz_k3n_secondhaendler_annehmen",
       "hide_if_quests": [
        "sk_chor_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."
@@ -503,7 +548,12 @@
       "next": "sk_zusatz_varga_annehmen",
       "hide_if_quests": [
        "sk_flut_kette"
-      ]
+      ],
+      "requires_heimkehr": true
+     },
+     {
+      "text": "Die Spur führt zurück nach Kettlegate und Wexmoor. Dorthin fährt für mich gerade kein Zug.",
+      "requires_heimkehr": false
      },
      {
       "text": "Ich sehe später nach."

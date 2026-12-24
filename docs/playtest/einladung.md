@@ -1,6 +1,6 @@
 # Einladung an Tester (Vorlage)
 
-Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus [checkliste-seb.md](checkliste-seb.md) ersetzen, `[DATUM]` und `[KANAL]` ausfüllen. Die Varianten bitte nicht erwähnen.
+Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus [checkliste-seb.md](checkliste-seb.md) ersetzen, `[DATUM]` und `[KANAL]` ausfüllen. Den Absatz zum Online-Spiel nur drinlassen, wenn ihr online zu zweit spielt. Die Varianten bitte nicht erwähnen.
 
 ## Deutsch
 
@@ -17,6 +17,8 @@ Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus 
 > Wenn dir etwas auffällt, drück **N** und schreib einen Satz dazu, vor allem wenn du **nicht weiterkommst** (Blocker), **verwirrt** bist oder dir **etwas wünschst**. Nach jedem Kapitel bitte kurz den Fragebogen ausfüllen (2–3 Minuten). Am Ende **Esc → Hilfe → Playtest-Paket exportieren** und mir die Datei über [KANAL] schicken.
 >
 > Anleitung und Fragebogen: [Anleitung](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester.md) · [Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html)
+>
+> Falls wir online zu zweit spielen: Du bekommst von mir einen Code, gibst ihn im Hauptmenü unter **Zu zweit spielen → Online beitreten** ein, und ich nehme dich im Spiel an. Am besten beide mit normalem Internet zu Hause, nicht über mobile Daten.
 >
 > Bitte vorher nichts nachlesen und sei gern gnadenlos ehrlich. Danke dir!
 
@@ -35,6 +37,8 @@ Zum Kopieren in Mail oder Messenger. `[LINK]` je Tester durch Link A oder B aus 
 > Whenever something stands out, press **N** and write a sentence, especially when you're **stuck** (blocker), **confused**, or **wish for something**. After each chapter, please fill out the short questionnaire (2–3 minutes). At the end, use **Esc → Help → Export playtest package** and send me the file via [CHANNEL].
 >
 > Instructions and questionnaire: [Instructions](https://github.com/Wuerfelduell/Nebelakten/blob/main/docs/playtest/anleitung-tester-en.md) · [Questionnaire](https://wuerfelduell.github.io/Nebelakten/fragebogen.html?lang=en)
+>
+> If we play online together: I'll send you a code, you enter it in the main menu under **Play Together → Join Online**, and I accept you in the game. Ideally both on normal home internet, not mobile data.
 >
 > Please don't look anything up beforehand, and feel free to be brutally honest. Thank you!
 
