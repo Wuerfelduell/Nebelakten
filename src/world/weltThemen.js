@@ -140,7 +140,7 @@ function dsTheme(theme, { floorChars = '.sgw', walls = theme, mix = [], accent =
     if (ch !== 'I') return null;
     const wall = (c) => c === undefined || c === 'I';
     // Innenräume: Fenster nur in der Außenwand (oberste Reihe), nie in Trennwänden mitten im Raum
-    if (!wall(at(0, 1))) return accent && (!accentNurAussen || y === 0) && hash2(x, y, 82) > 0.8 ? k(walls, accent, 3) : k(walls, 'wallFace', 3);
+    if (!wall(at(0, 1))) return accent && (!accentNurAussen || y <= 1) && hash2(x, y, 82) > 0.8 ? k(walls, accent, 3) : k(walls, 'wallFace', 3);
     if (!wall(at(0, 2))) return k(walls, 'wallTop', 4);
     // CE1 (Calderwick): die oberste Reihe freistehender Häuserblöcke bekommt ebenfalls ein Dach statt Schwarz
     if (cap && !wall(at(0, -1))) return k(walls, 'wallTop', 5);
@@ -410,7 +410,9 @@ const THEMES = {
       case 'I': {
         const below = at(0, 1);
         if (below !== undefined && !'IE'.includes(below)) return k('wallFace', 2);
-        if (at(0, 2) !== undefined && !'IE'.includes(at(0, 2))) return hash2(x, y, 72) > 0.85 ? k('window', 3) : k('wallTop', 3);
+        // Fenster nur in durchgehenden Wänden: an der Stirnseite einer Trennwand zwischen Küche und Schlafsaal sah man sonst ein Fenster im Mauerkopf
+        const quer = [at(-1, 0), at(1, 0)].every((c) => c === undefined || 'IE'.includes(c));
+        if (at(0, 2) !== undefined && !'IE'.includes(at(0, 2))) return quer && hash2(x, y, 72) > 0.85 ? k('window', 3) : k('wallTop', 3);
         return k('wallTop', 4);
       }
       default: return THEMES.tavern(ch, at, v, x, y);

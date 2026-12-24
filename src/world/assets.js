@@ -3147,9 +3147,9 @@ ANIM_SHEETS.cwt_fundament = ['tilesets/cw_fundament.png', 16, 16];
 /** Calderwick-Kulisse (data/calderwickKulisse.js): die übrigen CE1-Blätter ebenso als Einzelzellen (Häuser, Möbelblöcke, Rohrpost). */
 for (const [key, file] of Object.entries(CW_KULISSE_BLAETTER)) ANIM_SHEETS[key] = [file, 16, 16];
 MANIFEST_IDS.cwt_fundament = 'cw_fundament'; // Animation namensnische (türkis glimmende Namensnische)
-/** Karte → Thema (CD-Orte; Gefahrengebiete: Setzerei = Druckerei, Sortiergrube = Blechgang, Nullfundament = Fundament). */
+/** Karte → Thema (CD-Orte; Gefahrengebiete: Setzerei = Druckerei, Sortiergrube = Blechgang, Nullfundament = Fundament; Pfandhaus seit 24.12. Amtsboden ohne Lettern). */
 export const CW_MAP_THEMES = { cw_gleisfuss: 'cw_terrasse', cw_setzergasse: 'cw_terrasse', cw_quittungsmarkt: 'cw_terrasse', cw_roehrenhof: 'cw_terrasse', cw_witwenterrasse: 'cw_terrasse',
-  cw_kronenarchiv: 'cw_terrasse', cw_buchbinderei: 'cw_druckerei', cw_gepaeckhalle: 'cw_sortierhalle', cw_pfandhaus: 'cw_druckerei', cw_sortierhalle: 'cw_sortierhalle', cw_kueche: 'cw_kueche',
+  cw_kronenarchiv: 'cw_terrasse', cw_buchbinderei: 'cw_druckerei', cw_gepaeckhalle: 'cw_sortierhalle', cw_pfandhaus: 'cw_amt', cw_sortierhalle: 'cw_sortierhalle', cw_kueche: 'cw_kueche',
   cw_archivsaal: 'cw_archivsaal', cw_villa: 'cw_archivsaal', cw_druckkammer: 'cw_druckerei', cw_alte_setzerei: 'cw_druckerei', cw_sortiergrube: 'cw_sortierhalle', cw_nullfundament: 'cw_fundament' };
 /** CE1: sieben Props-Blätter, Regionen als `cwp_<blatt>_<region>` (Animationen gleichnamig: cwp_gleisfuss_aufzug, cwp_setzergasse_druckerpresse …). */
 export const CW_PROP_SHEETS = ['gleisfuss', 'setzergasse', 'quittungsmarkt', 'roehrenhof', 'witwenterrasse', 'kronenarchiv', 'buchbinderei'];
