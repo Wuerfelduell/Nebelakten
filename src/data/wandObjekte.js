@@ -16,6 +16,7 @@ export const WAND_SPRITES = new Map(Object.entries({
   s_lichtlose_props_carving: [32, 1], ar_wandbriefkasten: [32, 1], i_orte_mourning_portrait: [32, 8], r_innen_props_spiegel: [32, 8],
   i_schleier_mirror: [32, 1], i_schleier_cracked_mirror_1: [32, 1], i_schleier_cracked_mirror_2: [32, 1], s_salz_props_banner: [32, 1],
   i2_speisewagen_zugtuer: [32, 1], noticeboard: [32, 1], mirror: [32, 0], r_innen_props_stadtplan: [32, 2], r_vergessmoor_props_namenstafel_0: [16, 6], r_vergessmoor_props_namenstafel_1: [16, 6],
+  bhp_stillenhaeuser_kinderzeichnung: [32, 6],
 }));
 
 /** Dunscarer Innenräume mit einreihiger Rückwand (Vorlage `raum` in dunscarAusbau.js). */
@@ -45,6 +46,8 @@ const UMZUG = [
   ['nordtor', 'b_revier_steckbriefe', [33, 10], [34, 3]], // … und mitten auf der Straße am Nordtor: jetzt an der Hauswand
   ['treffen_schichtbund', 'i2_pendeluhr', [22, 4], [14, 2]], // Pendeluhr stand frei im Zirkelraum
   ['wx_wachhaus', 'r_innen_props_stadtplan', [15, 3], [16, 2]], // Stadtplan eine Reihe vor der Wand; direkt darüber stünde er vor dem Zellengitter
+  ['bh_stillenhaeuser', 'bhp_stillenhaeuser_kinderzeichnung', [36, 4], [29, 9]], // Kinderzeichnung stand mitten auf der Straße: an die Hausfront
+  ['bh_stillenhaeuser__warm', 'bhp_stillenhaeuser_kinderzeichnung', [36, 4], [29, 9]],
 ];
 
 /** Hängt Wandobjekte an die Wand; gibt die Liste der umgehängten Stücke zurück (für Tests). */
