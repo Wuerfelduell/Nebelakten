@@ -263,7 +263,9 @@ export function weicheKantenZeichnen(scene, plan, data, decals = []) {
   for (const [x, y] of zellen) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   const bw = (x1 - x0 + 1) * 16;
   const bh = (y1 - y0 + 1) * 16;
-  const key = 'weicheKanten';
+  // Eigener Schlüssel je Szene: im Splitscreen (Kapitel 4) bauen 'world' und 'world2' gleichzeitig ihre Karte,
+  // ein gemeinsamer Schlüssel würde der anderen Hälfte die Decklage unter den Füßen wegnehmen.
+  const key = `weicheKanten_${scene.scene?.key ?? 'world'}`;
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const tex = scene.textures.createCanvas(key, bw, bh);
   const ctx = tex.getContext();
