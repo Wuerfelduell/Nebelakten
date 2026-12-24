@@ -33,8 +33,11 @@ SZENEN = {
     "pa_k2e_turm": range(31, 40),
     "pc_k4_auftakt": range(18, 27),
 }
+# Kontor: die Tür selbst bewegt sich, dort die Bandschätzung großflächig glätten
+GLATT = {"ow_f7_kontor": 41}
 GUELTIG = 60      # |neu - B| darunter: Pixel taugt zum Schätzen des Bandes
 FEIN = 10         # im Bewegungsbereich: so nah an einem alten Wert = einrasten
+NACHBAR = 45      # freigelegter Hintergrund: so nah am Nachbar-Schlüsselbild = übernehmen
 SNAP = 30         # |korrigiert - B| darunter: exakt alten Hintergrund setzen
 
 
@@ -81,7 +84,7 @@ def _fuellen(werte, ok):
     return v, abst
 
 
-def band_karte(n, B, gueltig):
+def band_karte(n, B, gueltig, glatt=7):
     """Bandtönung je Pixel.
 
     Auf gültigen Hintergrundpixeln: 5x5-Mittel der gemessenen Tönung.
@@ -118,6 +121,8 @@ def band_karte(n, B, gueltig):
         besser = f < best_fehler
         best_fehler = np.where(besser, f, best_fehler)
         D_fort[besser] = m[besser]
+    # Richtungswahl je Pixel streut: Fortsetzung glätten, damit keine Sprenkel entstehen
+    D_fort = np.stack([ndimage.median_filter(D_fort[..., c], size=glatt) for c in range(3)], -1)
     sicher = nen > 0.3
     D = np.where(sicher[..., None], lokal, D_fort)
     rest = ~sicher & (best_fehler >= 1e8)
@@ -125,6 +130,16 @@ def band_karte(n, B, gueltig):
         idx = ndimage.distance_transform_edt(rest, return_distances=False, return_indices=True)
         D = D[idx[0], idx[1]]
     return D
+
+
+def zusammen(maske, mindest=60):
+    """Nur zusammenhängende Flächen einrasten: einzelne Pixel würden sprenkeln."""
+    m = ndimage.binary_opening(maske, iterations=2)
+    lab, k = ndimage.label(m)
+    if not k:
+        return m
+    groesse = ndimage.sum(m, lab, range(1, k + 1))
+    return np.isin(lab, 1 + np.flatnonzero(groesse >= mindest))
 
 
 def palette_quant(rgb, vorlage):
@@ -153,7 +168,7 @@ def main(alt_dir, neu_dir, out_dir):
             # 1) Band grob schätzen: dort, wo die alte Einstellung ruhig war und neu nah dran ist
             ruhig_alt = (stapel == B0[None]).all(-1).all(0)
             g0 = ruhig_alt & (np.abs(n - B0).max(2) < 45)
-            D = band_karte(n, B0, g0)
+            D = band_karte(n, B0, g0, GLATT.get(szene, 7))
             korr = np.clip(n - np.rint(D).astype(np.int16), 0, 255)
             # 2) Bewegungsbereich: wo sich die alte Einstellung bewegt oder neu klar abweicht
             bewegt_alt = ~ruhig_alt
@@ -167,18 +182,26 @@ def main(alt_dir, neu_dir, out_dir):
             vg = ndimage.binary_closing(vg, iterations=2)
             vg = ndimage.binary_fill_holes(vg)
             vg = ndimage.binary_dilation(vg, iterations=1)
+            # neue Pose als feste Fläche: weicht von beiden Nachbar-Schlüsselbildern ab;
+            # dort wird nichts eingerastet (sonst Flecken aus Brettern/alten Posen)
+            keys = [lade(alt_dir / f"{szene}_{nb:02d}.png")[1] for nb in (nrs.start - 1, nrs.stop) if nb in shot]
+            if keys:
+                fern = np.min([np.abs(kb - korr).max(2) for kb in keys], axis=0) >= NACHBAR
+                fest = ndimage.binary_fill_holes(ndimage.binary_closing(vg & fern, iterations=3))
+            else:
+                fest = np.zeros_like(vg)
             # Restrauschen: im Bewegungsbereich auf einen alten Wert einrasten, wenn fast gleich
             dist = np.abs(stapel - korr[None]).max(-1)
             k = dist.argmin(0)
             h, w = k.shape
             kand = stapel[k, np.arange(h)[:, None], np.arange(w)[None, :]]
-            rast = vg & (dist.min(0) <= FEIN)
+            rast = zusammen(vg & ~fest & (dist.min(0) <= FEIN))
             korr = np.where(rast[..., None], kand, korr)
             # freigelegter Hintergrund: an das Nachbar-Schlüsselbild davor/danach anlehnen
             for nb in (nrs.start - 1, nrs.stop):
                 if nb in shot:
                     _, kb = lade(alt_dir / f"{szene}_{nb:02d}.png")
-                    nah = vg & ~rast & (np.abs(kb - korr).max(2) < SNAP)
+                    nah = zusammen(vg & ~fest & ~rast & (np.abs(kb - korr).max(2) < NACHBAR))
                     korr = np.where(nah[..., None], kb, korr)
             out = np.where(vg[..., None], korr, B0)
             q = palette_quant(out, vorlage)
