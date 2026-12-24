@@ -17,7 +17,9 @@ export const DACH_FRAMES = ['innen_a', 'innen_b', 'innen_detail', 'oben', 'unten
 export const BH_INNEN = {
   bh_labor: { tausch: [['bhp_wurzelkranz_pumpenrad', 'bhk_laborregal', 0]], dazu: [['bhk_labortisch', 17, 9, { fest: [40, 10] }]] },
   bh_mutterhaus: { tausch: [['bhp_stillenhaeuser_teewagen', 'bhk_planschrank', 0], ['bhp_stillenhaeuser_kinderzeichnung', 'bhk_rollenstaender', 0]] },
-  bh_aktenraum: { dazu: [['bhk_aktenschrank', 11, 2, { frame: 0, fest: [26, 10] }], ['bhk_aktenschrank', 18, 2, { frame: 1, fest: [26, 10] }], ['bhk_aktenschrank', 21, 9, { frame: 0, fest: [26, 10] }]] },
+  // Seb 24.12.: ein Archiv mit drei Schränken war zu leer – eine Schrankreihe in der Mitte des Raums (wo früher die Mauerblöcke standen)
+  bh_aktenraum: { dazu: [['bhk_aktenschrank', 11, 2, { frame: 0, fest: [26, 10] }], ['bhk_aktenschrank', 18, 2, { frame: 1, fest: [26, 10] }], ['bhk_aktenschrank', 21, 9, { frame: 0, fest: [26, 10] }],
+    ['bhk_aktenschrank', 13, 6, { frame: 1, fest: [26, 10] }], ['bhk_aktenschrank', 15, 6, { frame: 0, fest: [26, 10] }], ['bhk_aktenschrank', 18, 6, { frame: 1, fest: [26, 10] }]] },
   // die Stapel sind breiter als die Kohlenkisten: 12 px nach rechts, damit sie nicht über den Bänken liegen (Feld und Kollision bleiben)
   // Runde 4: Laternen je Viertel statt der Promenaden-Gaslaterne, Probenkisten statt Kohlenkisten, Gepäck statt Kohlenkisten am Kutschenhof
   bh_glasgaerten: { tausch: [['bhp_promenade_gaslaterne', 'bhk_glashauslaterne', 0]] },

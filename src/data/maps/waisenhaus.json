@@ -629,9 +629,9 @@
       "alpha": 1
     },
     {
-      "sprite": "b_moebel_esstisch",
+      "sprite": "b_moebel_schrank",
       "tile": [
-        2,
+        19,
         2
       ],
       "offset": [
@@ -652,10 +652,10 @@
       ]
     },
     {
-      "sprite": "b_moebel_schrank",
+      "sprite": "b_moebel_esstisch",
       "tile": [
-        18,
-        2
+        4,
+        7
       ],
       "offset": [
         0,

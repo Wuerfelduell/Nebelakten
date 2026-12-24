@@ -102,6 +102,22 @@ export function innenRaster(m) {
 }
 
 /**
+ * Seb 24.12. (zweiter Durchgang): Ein Speisesaal mit einem einzigen Tisch, die Stühle zwei Felder daneben. Jetzt vier Tische,
+ * die Stühle stehen davor (die Lehnen zum Betrachter, man sitzt zum Tisch hin).
+ */
+const SAAL_TISCHE = [[14, 6], [19, 6], [14, 9], [19, 9]];
+function innenMoebel(m, base) {
+  if (base !== 'bh_speisesaal') return;
+  const tisch = m.decor.find((d) => d.sprite === 'bhp_stillenhaeuser_speisesaal_tisch');
+  const stuehle = m.decor.find((d) => d.sprite === 'bhp_stillenhaeuser_speisesaal_stuehle');
+  if (!tisch || !stuehle) return;
+  m.decor = m.decor.filter((d) => d !== tisch && d !== stuehle);
+  for (const [x, y] of SAAL_TISCHE) {
+    m.decor.push({ ...tisch, tile: [x, y], solid: [44, 12] }, { ...stuehle, tile: [x, y + 1], solid: [28, 8] });
+  }
+}
+
+/**
  * Wandmöbel drinnen: Die Zellen der Briarholt-Blätter haben einen festen Hintergrund. Heizkörper, Garderobe, Postkartenfuß,
  * Hebelbank, Ausguss, Pumpe und Dampfauslass sind Wandkacheln (grauer Putz): auf dem Boden standen sie als graue Mauerstücke
  * im Raum (Seb 24.12.). Auf den Boden kommen nur Stücke mit Bodenhintergrund, die Wandkacheln hängen an der Wandfläche.
@@ -189,9 +205,9 @@ const REQ = {
     ['bhp_kesselgrund_kiste', 3, { fest: true }]],
   bh_buegelraum: [['bhp_kesselgrund_kiste', 2, { fest: true }]],
   bh_kutschenhalle: [['bhp_kesselgrund_kiste', 3, { fest: true }]], // keine Straßenlaternen drinnen (16.12.)
-  bh_pavillon: [['bhp_promenade_kurgaeste_bank', 1, { fest: true }], [pal, 2, { fest: true }]],
+  bh_pavillon: [['bhp_promenade_kurgaeste_bank', 1, { fest: true }]], // drei Palmen stehen schon in der Reihe; zwei weitere landeten vor der Bank (24.12.)
   bh_verkaufshalle: [['bhp_glasgaerten_kapselhalter_leer', 2, { fest: true }], ['bhp_glasgaerten_sprechende_pflanze', 1, { nurWarm: true, licht: '#c8ff9a' }]],
-  bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, { an: [16, 2] }]], // Bild an die Rückwand (hing an einem Mauerblock mitten im Raum); wandObjekte.js hängt es
+  bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, { an: [13, 2] }]], // Bild an die Rückwand, zwischen den Fenstern (hing an einem Mauerblock mitten im Raum); wandObjekte.js hängt es
   bh_labor: [['bhp_wurzelkranz_pumpenrad', 1, { fest: true }]],
   bh_mutterhaus: [['bhp_stillenhaeuser_teewagen', 1, { fest: true }]],
   bh_verteilanlage: [['bhp_wurzelkranz_pumpenrad', 2, { fest: true }]],
@@ -218,7 +234,7 @@ export function applyBriarholtKulisse(content) {
     const warm = m.tiles.endsWith('_warm');
     const base = m.id.replace(/__warm$/, '');
     if (BH_INNEN[base]) m.tiles = `${BH_INNEN[base]}_${warm ? 'warm' : 'kalt'}`;
-    if (base in BH_INNEN) innenRaster(m);
+    if (base in BH_INNEN) { innenRaster(m); innenMoebel(m, base); }
     const set = SET_OF[m.tiles.replace(/_(kalt|warm)$/, '')];
     if (!set) continue;
     kulisse(m, set, warm, base);
@@ -336,7 +352,7 @@ function kulisse(m, set, warm, base) {
     if (!fuss.every(([fx, fy]) => boden(fx, fy) && !belegt.has(key(fx, fy)) && !nah.has(key(fx, fy)) && !fest.has(key(fx, fy)))) continue;
     if (!boden(x, y + 1) || !boden(x, y - 1)) continue;
     // hohe Stücke ragen bis zwei Reihen nach oben: nicht vor ein Wandmöbel oder anderes Stück (Palme auf der Bank, Gepäck vor der Bank)
-    if ([x - 1, x, x + 1].some((fx) => belegt.has(key(fx, y - 1)) || belegt.has(key(fx, y - 2)))) continue;
+    if ([x - 1, x, x + 1].some((fx) => belegt.has(key(fx, y - 1)) || belegt.has(key(fx, y - 2)) || (innen && belegt.has(key(fx, y - 3))))) continue; // drinnen: Palme nicht vor die Bank (24.12.)
     plaetze.push([x, y]);
   }
   const gesetzt = objekte.map(([x, y]) => [x, y]);

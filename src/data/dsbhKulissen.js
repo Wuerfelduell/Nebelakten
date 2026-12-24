@@ -19,7 +19,7 @@ export const DS_BH_DAZU = [
   // Prellböcke an den Gleisenden (Gleisdeko dst_bahn, Endstücke bei x=2 und x=41, Reihen 18-19)
   ['ds_endbahnhof', 'dsk_prellbock', 2, { fest: [24, 8], tiles: [[2, 19], [41, 19]] }],
   ['ds_letzter_bahnsteig', 'dsk_prellbock', 2, { fest: [24, 8], tiles: [[2, 19], [41, 19]] }],
-  ['ds_runddepot', 'dsk_prellbock', 1, { fest: [24, 8] }],
+  // Runddepot: kein Prellbock mehr (ohne Gleis stand er mitten im Wasserkran, 24.12.)
   ['ds_rufschlucht', 'dsk_laeutewerk', 3, { fest: [10, 6] }],
   ['ds_rangierwueste', 'dsk_laeutewerk', 2, { fest: [10, 6] }],
   ['ds_schlackengrube', 'dsk_schlackenkuebel', 3, { fest: [36, 10], licht: { dy: -34, radius: 56, intensity: 0.85, color: GLUT } }],
