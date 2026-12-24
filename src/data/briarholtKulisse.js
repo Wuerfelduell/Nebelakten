@@ -47,7 +47,14 @@ export const BH_INNEN = {
 const KAPPE = { bh_kesselinnen: 'waescherei_traufe', bh_promenadeinnen: 'kurhaus_gesims', bh_stilleinnen: 'wand_oben', bh_glas: 'glaswand_traufe',
   bh_labor: 'fliesenwand_oben', bh_mutterhaus: 'tapete_oben', bh_klinik: 'gusswand_oben' };
 /** Streustücke, die auch drinnen Sinn ergeben (Rest: Straße). */
-const INNEN_STREU = { kessel: ['gitterrost', 'abflussgitter', 'kondensat_pfuetze'], promenade: [], stille: [], klinik: [] }; // Fleck und Teppich sind Fliesenzellen und wirkten auf Dielen wie graue Quadrate
+const INNEN_STREU = { kessel: ['gitterrost', 'abflussgitter', 'kondensat_pfuetze'], promenade: [], stille: [], klinik: [], glas: ['kies_laub'] }; // Fleck und Teppich sind Fliesenzellen und wirkten auf Dielen wie graue Quadrate
+// Seb 24.12. Briarholt-Innenräume logisch: Saatreihen und Trittplatten lagen als harte Erdquadrate im Verkaufsraum (glas hatte keine Innenliste).
+/** Wandmöbel je Raum, wo die des Tilesets nicht passen (Pumpe und Ausguss im Planungsbüro, Nachttisch im Speisesaal). */
+const WAND_JE_ORT = {
+  bh_mutterhaus: [['zeichenpult'], ['zeichenschrank_unten']],
+  bh_aktenraum: [['aktenregal'], ['heizkoerper'], ['stuhl']],
+  bh_speisesaal: [['teeschrank'], ['heizkoerper'], ['bank'], ['garderobe']],
+};
 /** Wandmöbel, die drinnen nicht passen. */
 const INNEN_OHNE_WAND = new Set(['beet', 'kohlenhaufen', 'kohlenrutsche']);
 /** Dachkacheln aus dem Vorrat future200 (Textur-Keys, in assets.js als 16er-Blätter registriert). */
@@ -131,7 +138,7 @@ const REQ = {
   bh_kutschenhalle: [['bhp_kesselgrund_kiste', 3, { fest: true }]], // keine Straßenlaternen drinnen (16.12.)
   bh_pavillon: [['bhp_promenade_kurgaeste_bank', 1, { fest: true }], [pal, 2, { fest: true }]],
   bh_verkaufshalle: [['bhp_glasgaerten_kapselhalter_leer', 2, { fest: true }], ['bhp_glasgaerten_sprechende_pflanze', 1, { nurWarm: true, licht: '#c8ff9a' }]],
-  bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, {}]],
+  bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, { an: [15, 7] }]], // Bild an die Trennwand (stand frei im Raum); wandObjekte.js hängt es
   bh_labor: [['bhp_wurzelkranz_pumpenrad', 1, { fest: true }]],
   bh_mutterhaus: [['bhp_stillenhaeuser_teewagen', 1, { fest: true }]],
   bh_verteilanlage: [['bhp_wurzelkranz_pumpenrad', 2, { fest: true }]],
@@ -179,7 +186,7 @@ function kulisse(m, set, warm, base) {
   const innen = base in BH_INNEN;
   const thema = m.tiles.replace(/_(kalt|warm)$/, '');
   const stil = innen ? { ...STIL[set], streu: STIL[set].streu.filter(([n]) => !INNEN_STREU[set] || INNEN_STREU[set].includes(n)),
-    wand: STIL[set].wand.filter((st) => !st.some((n) => INNEN_OHNE_WAND.has(n))) } : STIL[set];
+    wand: WAND_JE_ORT[base] ?? STIL[set].wand.filter((st) => !st.some((n) => INNEN_OHNE_WAND.has(n))) } : STIL[set];
   const at = (x, y) => rows[y]?.[x];
   const wand = (x, y) => { const c = at(x, y); return c === undefined || c === 'I'; };
   const boden = (x, y) => '.swg'.includes(at(x, y) ?? 'I');
@@ -267,6 +274,8 @@ function kulisse(m, set, warm, base) {
     const fuss = [[x - 1, y], [x, y], [x + 1, y]];
     if (!fuss.every(([fx, fy]) => boden(fx, fy) && !belegt.has(key(fx, fy)) && !nah.has(key(fx, fy)) && !fest.has(key(fx, fy)))) continue;
     if (!boden(x, y + 1) || !boden(x, y - 1)) continue;
+    // hohe Stücke ragen bis zwei Reihen nach oben: nicht vor ein Wandmöbel oder anderes Stück (Palme auf der Bank, Gepäck vor der Bank)
+    if ([x - 1, x, x + 1].some((fx) => belegt.has(key(fx, y - 1)) || belegt.has(key(fx, y - 2)))) continue;
     plaetze.push([x, y]);
   }
   const gesetzt = objekte.map(([x, y]) => [x, y]);
@@ -277,6 +286,10 @@ function kulisse(m, set, warm, base) {
   for (const [spr, anzahl, opt] of REQ[base] ?? []) {
     if ((opt.nurWarm && !warm) || (opt.nurKalt && warm)) continue;
     const sprite = typeof spr === 'function' ? spr(warm) : spr;
+    if (opt.an) { // fester Platz an einer Wand, ohne Kollision
+      if (boden(...opt.an) && !belegt.has(key(...opt.an))) { m.decor.push({ sprite, tile: [...opt.an], origin: [0.5, 1], offset: [0, 8], alpha: 1, ysort: true }); belegt.add(key(...opt.an)); belegtNr[opt.an[1] * W + opt.an[0]] = 1; }
+      continue;
+    }
     for (let i = 0; i < anzahl; i++) {
       let best = null;
       let bestD = -1;
