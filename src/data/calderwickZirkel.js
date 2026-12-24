@@ -195,16 +195,19 @@ const SEATS = [[12, 4], [5, 7], [19, 7], [8, 10], [16, 10]];
 
 function room(id, z) {
   return {
-    id: `treffen_${id}`, name: z.mapName, city: 'calderwick', tiles: 'cw_druckerei',
+    id: `treffen_${id}`, name: z.mapName, city: 'calderwick', tiles: id === 'cw_pfandrunde' ? 'cw_amt' : 'cw_druckerei', // Lettern nur im Bleisatz
     rows: ['IIIIIIIIIIIIIIIIIIIIIIII', ...Array(12).fill('I......................I'), 'IIIIIIIIIIIIIIIIIIIIIIII'],
     spawns: { default: [3, 11] },
     lights: [{ tile: [12, 6], radius: 100, intensity: 0.7, color: z.light }],
     ambient: { night: 0.6, fog: 0 },
     npcs: z.members.map((m, i) => ({ id: m.id, tile: SEATS[i] })),
     interactables: [{ id: `${id}_ausgang`, kind: 'door', tile: [3, 12], to: z.exit, spawn: 'default', prompt: 'Hinaus nach Calderwick', marker: true }],
-    decor: [],
+    // Seb 24.12. Logikprüfung: Der Zirkel traf sich in einem leeren Raum. Ein Tisch in der Mitte, um den die Mitglieder stehen
+    // (Setzertisch im Bleisatz, Quittungsstand in der Pfandrunde); fest, die Sitzplätze bleiben frei.
+    decor: [{ sprite: TISCH[id] ?? 'cwk_setzertisch', tile: [11, 7], offset: [16, 8], origin: [0.5, 1], alpha: 1, ysort: true, solid: [44, 12, 0, -6] }],
   };
 }
+const TISCH = { cw_bleisatz: 'cwk_setzertisch', cw_pfandrunde: 'cwk_quittungsstand' };
 
 /** In buildContent nach der Calderwick-Kulisse: Zirkel, Räume, Figuren, Gespräche, Gegenstände, Stadtkarte. */
 export function applyCalderwickZirkel(content) {

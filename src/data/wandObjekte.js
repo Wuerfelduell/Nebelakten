@@ -72,8 +72,18 @@ export function applyWandObjekte(content) {
         d.wand = true;
         gehaengt.push(`${id}:${d.sprite}`);
       }
-      if (istWand(m.rows, x, y) || !istWand(m.rows, x, y - 1) || !istWand(m.rows, x, y - 2)) continue;
-      if (d.origin?.[1] !== 1) continue;
+      // auch unter einreihigen Trennwänden (Wanduhr im Revier, Aushang im Uhrturm): deren Reihe ist selbst die Wandfläche
+      if (istWand(m.rows, x, y) || !istWand(m.rows, x, y - 1)) continue;
+      if (d.origin?.[1] !== 1) {
+        // kleine Stücke ohne Fußpunkt (mittig auf ihrem Feld) unter einer einreihigen Wand: ganz auf die Wandfläche
+        if (!d.origin && WAND_SPRITES.get(d.sprite)[0] === 16 && !istWand(m.rows, x, y - 2) && !(d.offset?.[1] < 0)) {
+          d.offset = [d.offset?.[0] ?? 0, (d.offset?.[1] ?? 0) - 16];
+          delete d.solid;
+          if (!d.wand) gehaengt.push(`${id}:${d.sprite}`);
+          d.wand = true;
+        }
+        continue;
+      }
       const [ox, oy] = d.offset ?? [0, 0];
       const [hoehe, oben] = WAND_SPRITES.get(d.sprite);
       // Fuß auf der Unterkante der Wandfläche (Reihe y−1); das Bild darf oben nicht über deren Oberkante hinaus.

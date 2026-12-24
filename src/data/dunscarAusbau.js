@@ -129,7 +129,8 @@ function moeblieren(content) {
   ], [{ tile: [14, 5], radius: 40, intensity: 0.45, color: '#ffc782', flicker: 0.06 }]);
   add('ds_pruefhaus', [
     M(`${PH}acoustic_horn`, 8, 8), M(`${PH}wax_cylinder_shelving`, 13, 8), M(`${PH}brass_measuring_instrument`, 18, 8),
-    M(`${PH}victorian_headphones`, 14, 12, { solid: false }), M('i2_akademie_lesepult', 10, 12, { small: true, half: true }),
+    // Seb 24.12. Logikprüfung: der Kopfhörer lag drei Felder breit auf dem Boden (größer als ein Mensch) – weg
+    M('i2_akademie_lesepult', 10, 12, { small: true, half: true }),
   ]);
   add('ds_lohnbuero', [
     M(`${LB}filing_cabinets`, 8, 8), M(`${LB}standing_writing_desk`, 13, 8), M(`${LB}wage_envelope_shelf`, 18, 8),
@@ -238,7 +239,7 @@ function apotheke() {
       M(`${PH}wax_cylinder_shelving`, 6, 4), M(`${PH}wax_cylinder_shelving`, 16, 4),
       M('i2_laden_theke', 10, 7, { small: true, half: true }), M('i2_laden_waage', 13, 7, { small: true }),
       M('i2_laden_vitrine', 19, 8, { small: true }), M('i2_laden_regal_flaschen', 21, 4, { small: true }),
-      M(`${PH}brass_measuring_instrument`, 15, 11), M('cauldron', 9, 11, { small: true, solid: [14, 8, 0, -4] }),
+      M('cauldron', 9, 11, { small: true, solid: [14, 8, 0, -4] }),
     ],
     interactables: [
       { id: 'dsa_nach_kalkmarkt', kind: 'door', tile: [4, 12], to: 'ds_kalkmarkt', spawn: `von_${id}`, prompt: 'Nach Kalkmarkt', marker: true, label: 'Kalkmarkt' },

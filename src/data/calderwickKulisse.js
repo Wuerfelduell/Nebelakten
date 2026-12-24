@@ -30,7 +30,7 @@ const INNEN = {
   cw_amt: { oben: [4], mitte: [5], links: 6, rechts: 7, fassade: [8, 11, 5], streu: [[2, 0.01]], wand: [[6, 7]] },
   cw_sortierhalle: { oben: [20], mitte: [21], fassade: [8, 10, 11, 21], streu: [[18, 0.02], [19, 0.008]], wand: [[20]] },
   cw_archivsaal: { oben: [4], mitte: [5], links: 6, rechts: 7, fassade: [5, 11, 8], streu: [], wand: [[6, 7]] },
-  cw_kueche: { oben: [12], mitte: [13], fassade: [14, 15, 13], streu: [[2, 0.02]], wand: [[14], [15], [8, 9, 10]] },
+  cw_kueche: { oben: [12], mitte: [13], fassade: [14, 15, 13], streu: [], wand: [[14], [15], [8, 9, 10]] }, // Streu-Zelle 2 lag als graues Quadrat im hellen Küchenboden (24.12.)
   cw_fundament: { oben: [4], mitte: [5], links: 6, rechts: 7, unten: 10, fassade: [8, 9, 10, 14], streu: [[3, 0.012]], wand: [[20]] },
 };
 
@@ -74,7 +74,14 @@ function hash2(x, y, seed = 0) {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
 }
 
+/**
+ * Seb 24.12. Logikprüfung: Lotties Pfandhaus lag auf dem Druckerei-Boden mit verstreuten Bleilettern. Ein Pfandhaus ist keine
+ * Setzerei: es bekommt den Amtsboden (Dielen ohne Lettern, Regale statt Setzkästen).
+ */
+const TILES_JE_ORT = { cw_pfandhaus: 'cw_amt' };
+
 export function applyCalderwickKulisse(content) {
+  for (const [id, t] of Object.entries(TILES_JE_ORT)) if (content.maps[id]) content.maps[id].tiles = t;
   for (const m of Object.values(content.maps)) {
     if (!m.rows?.length) continue;
     if (m.id?.startsWith('cw_') && BLATT[m.tiles]) kulisse(m, { theme: m.tiles });
@@ -207,6 +214,7 @@ function kulisse(m, { theme, dach, pfad = false }) {
     } else {
       const f = innen.fassade[Math.floor(hash2(x, y, 621) * innen.fassade.length)];
       zell(f, x, y, f === 10 && theme === 'cw_fundament' ? { anim: ['cwt_fundament', 'namensnische'] } : {});
+      belegt.add(key(x, y));
       if (f === 10 && theme === 'cw_fundament') m.lights.push({ tile: [x, y], radius: 30, intensity: 0.4, color: TUERKIS, flicker: 0.1 });
     }
   }
@@ -217,21 +225,21 @@ function kulisse(m, { theme, dach, pfad = false }) {
   // 4) Rohrpost unter der Nordwand, Abzweige zu den Häusern
   if (terr?.rohr) rohrpost(terr.rohr);
 
-  // 5) Möbel vor der Nordwand (innen)
+  // 5) Möbel an der Nordwand (innen). Seb 24.12.: Die Zellen (Regale, Pulte, Borde) haben grauen Wandputz als Hintergrund und
+  // standen in Reihe 1 als graue Mauerstücke auf dem Boden. Sie gehören in die Wandfläche selbst (Reihe 0), ohne Kollision.
   if (innen?.wand?.length) {
     let luecke = 0;
-    const y = 1;
+    const y = 0;
     for (let x = 1; x < W - 1; x++) {
-      if (!wand(x, 0) || !boden(x, y)) { luecke = 0; continue; }
-      if (++luecke < 3 || hash2(x, y, 630) > 0.45) continue;
-      const stueck = innen.wand[Math.floor(hash2(x, y, 631) * innen.wand.length)];
+      if (!wand(x, y) || !boden(x, y + 1)) { luecke = 0; continue; }
+      if (++luecke < 3 || hash2(x, 1, 630) > 0.45) continue;
+      const stueck = innen.wand[Math.floor(hash2(x, 1, 631) * innen.wand.length)];
       const felder = stueck.map((_, i) => [x + i, y]);
-      if (!felder.every(([fx, fy]) => boden(fx, fy) && wand(fx, fy - 1) && boden(fx, fy + 1) && boden(fx, fy + 2) && !nah.has(key(fx, fy)) && !belegt.has(key(fx, fy)))) continue;
+      if (!felder.every(([fx, fy]) => wand(fx, fy) && boden(fx, fy + 1) && !belegt.has(key(fx, fy)))) continue;
       stueck.forEach((f, i) => {
         const [fx, fy] = felder[i];
-        m.decor.push({ sprite: blatt, frame: f, tile: [fx, fy], alpha: 1, depth: 41, kulisse: true, moebel: true });
+        m.decor.push({ sprite: blatt, frame: f, tile: [fx, fy], alpha: 1, depth: 41, kulisse: true });
         belegt.add(key(fx, fy));
-        fest.add(key(fx, fy));
       });
       luecke = -stueck.length;
     }

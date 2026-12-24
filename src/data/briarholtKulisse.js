@@ -51,10 +51,63 @@ const INNEN_STREU = { kessel: ['gitterrost', 'abflussgitter', 'kondensat_pfuetze
 // Seb 24.12. Briarholt-Innenräume logisch: Saatreihen und Trittplatten lagen als harte Erdquadrate im Verkaufsraum (glas hatte keine Innenliste).
 /** Wandmöbel je Raum, wo die des Tilesets nicht passen (Pumpe und Ausguss im Planungsbüro, Nachttisch im Speisesaal). */
 const WAND_JE_ORT = {
-  bh_mutterhaus: [['zeichenpult'], ['zeichenschrank_unten']],
-  bh_aktenraum: [['aktenregal'], ['heizkoerper'], ['stuhl']],
-  bh_speisesaal: [['teeschrank'], ['heizkoerper'], ['bank'], ['garderobe']],
+  bh_mutterhaus: [['zeichenschrank_unten']],
+  bh_aktenraum: [['aktenregal'], ['stuhl']],
+  bh_speisesaal: [['teeschrank'], ['bank'], ['stuhl']],
 };
+/**
+ * Seb 24.12. „technisch sauber, aber logisch nicht geprüft“: Alle neun Innenräume kamen aus derselben Vorlage (24 × 14) mit
+ * zwei frei stehenden Mauerblöcken in Reihe 5–6 und einer Rückwand von nur einer Reihe. Die Blöcke hatten keinen Zweck
+ * (die Kinderzeichnung hing an einem davon mitten im Speisesaal), und an der einreihigen Rückwand konnte nichts hängen.
+ * Jetzt: Rückwand zwei Reihen (Kappe + Wandfläche, wie Dunscar und Kettlegate), frei stehende Mauerblöcke werden Boden.
+ */
+export function innenRaster(m) {
+  const H = m.rows.length;
+  const W = m.rows[0].length;
+  const belegt = (y) => [...(m.interactables ?? []), ...(m.npcs ?? [])].some((o) => o.tile?.[1] === y) || Object.values(m.spawns ?? {}).some((t) => t?.[1] === y);
+  const rows = m.rows.map((r) => r.split(''));
+  const bodenZeichen = (() => {
+    const n = {};
+    for (const r of rows.slice(2, -1)) for (const c of r) if (c !== 'I') n[c] = (n[c] ?? 0) + 1;
+    return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 's';
+  })();
+  // frei stehende Blöcke: zusammenhängende Wandfelder, die den Rand nicht berühren
+  const seen = new Set();
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    if (rows[y][x] !== 'I' || seen.has(`${x},${y}`)) continue;
+    const block = [];
+    const q = [[x, y]];
+    seen.add(`${x},${y}`);
+    let rand = false;
+    while (q.length) {
+      const [bx, by] = q.pop();
+      block.push([bx, by]);
+      if (bx === 0 || by === 0 || bx === W - 1 || by === H - 1) rand = true;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = bx + dx;
+        const ny = by + dy;
+        if (rows[ny]?.[nx] !== 'I' || seen.has(`${nx},${ny}`)) continue;
+        seen.add(`${nx},${ny}`);
+        q.push([nx, ny]);
+      }
+    }
+    if (!rand) for (const [bx, by] of block) rows[by][bx] = bodenZeichen;
+  }
+  if (!belegt(1) && rows[0].every((c) => c === 'I')) {
+    for (let x = 0; x < W; x++) rows[1][x] = 'I';
+    for (const d of m.decor ?? []) if (d.tile?.[1] === 1) d.tile = [d.tile[0], 2];
+    for (const l of m.lights ?? []) if (l.tile?.[1] === 1) l.tile = [l.tile[0], 2];
+  }
+  m.rows = rows.map((r) => r.join(''));
+}
+
+/**
+ * Wandmöbel drinnen: Die Zellen der Briarholt-Blätter haben einen festen Hintergrund. Heizkörper, Garderobe, Postkartenfuß,
+ * Hebelbank, Ausguss, Pumpe und Dampfauslass sind Wandkacheln (grauer Putz): auf dem Boden standen sie als graue Mauerstücke
+ * im Raum (Seb 24.12.). Auf den Boden kommen nur Stücke mit Bodenhintergrund, die Wandkacheln hängen an der Wandfläche.
+ */
+const INNEN_WAND_BODEN = { stille: [['bank'], ['stuhl'], ['teeschrank'], ['nachttisch']], promenade: [['bank_links', 'bank_rechts']], kessel: [['werkbank']], klinik: [], glas: [] };
+const INNEN_FASSADE_DAZU = { stille: [['heizkoerper'], ['garderobe']], kessel: [['dampfaustritt']], klinik: [['hebelbank'], ['ausguss']], promenade: [], glas: [] };
 /** Wandmöbel, die drinnen nicht passen. */
 const INNEN_OHNE_WAND = new Set(['beet', 'kohlenhaufen', 'kohlenrutsche']);
 /** Dachkacheln aus dem Vorrat future200 (Textur-Keys, in assets.js als 16er-Blätter registriert). */
@@ -138,7 +191,7 @@ const REQ = {
   bh_kutschenhalle: [['bhp_kesselgrund_kiste', 3, { fest: true }]], // keine Straßenlaternen drinnen (16.12.)
   bh_pavillon: [['bhp_promenade_kurgaeste_bank', 1, { fest: true }], [pal, 2, { fest: true }]],
   bh_verkaufshalle: [['bhp_glasgaerten_kapselhalter_leer', 2, { fest: true }], ['bhp_glasgaerten_sprechende_pflanze', 1, { nurWarm: true, licht: '#c8ff9a' }]],
-  bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, { an: [15, 7] }]], // Bild an die Trennwand (stand frei im Raum); wandObjekte.js hängt es
+  bh_speisesaal: [['bhp_stillenhaeuser_kinderzeichnung', 1, { an: [16, 2] }]], // Bild an die Rückwand (hing an einem Mauerblock mitten im Raum); wandObjekte.js hängt es
   bh_labor: [['bhp_wurzelkranz_pumpenrad', 1, { fest: true }]],
   bh_mutterhaus: [['bhp_stillenhaeuser_teewagen', 1, { fest: true }]],
   bh_verteilanlage: [['bhp_wurzelkranz_pumpenrad', 2, { fest: true }]],
@@ -165,6 +218,7 @@ export function applyBriarholtKulisse(content) {
     const warm = m.tiles.endsWith('_warm');
     const base = m.id.replace(/__warm$/, '');
     if (BH_INNEN[base]) m.tiles = `${BH_INNEN[base]}_${warm ? 'warm' : 'kalt'}`;
+    if (base in BH_INNEN) innenRaster(m);
     const set = SET_OF[m.tiles.replace(/_(kalt|warm)$/, '')];
     if (!set) continue;
     kulisse(m, set, warm, base);
@@ -186,7 +240,7 @@ function kulisse(m, set, warm, base) {
   const innen = base in BH_INNEN;
   const thema = m.tiles.replace(/_(kalt|warm)$/, '');
   const stil = innen ? { ...STIL[set], streu: STIL[set].streu.filter(([n]) => !INNEN_STREU[set] || INNEN_STREU[set].includes(n)),
-    wand: WAND_JE_ORT[base] ?? STIL[set].wand.filter((st) => !st.some((n) => INNEN_OHNE_WAND.has(n))) } : STIL[set];
+    wand: WAND_JE_ORT[base] ?? INNEN_WAND_BODEN[set] ?? [], fassade: [...STIL[set].fassade, ...(INNEN_FASSADE_DAZU[set] ?? [])] } : STIL[set];
   const at = (x, y) => rows[y]?.[x];
   const wand = (x, y) => { const c = at(x, y); return c === undefined || c === 'I'; };
   const boden = (x, y) => '.swg'.includes(at(x, y) ?? 'I');
@@ -196,9 +250,15 @@ function kulisse(m, set, warm, base) {
   // Belegt: Objekte, Figuren, Eingänge, Gegner und vorhandene Deko; „nah“ hält Möbel und Requisiten ein Feld von Objekten fern
   const objekte = [...(m.interactables ?? []).map((i) => i.tile), ...(m.npcs ?? []).map((n) => n.tile), ...Object.values(m.spawns ?? {}), ...(m.roamers ?? []).map((r) => r.tile)];
   const belegt = new Set(objekte.map(([x, y]) => key(x, y)));
-  for (const d of m.decor) belegt.add(key(...d.tile));
+  for (const d of m.decor) {
+    belegt.add(key(...d.tile));
+    // drinnen sind die Requisiten breit (Zeichentisch, Modell, Kiosk): Nachbarfelder und die Reihe dahinter zählen mit,
+    // sonst stand ein Schrank halb im Modell oder eine Bank hinter dem Kiosk (Seb 24.12.)
+    if (innen && (d.ysort || d.solid)) for (let dx = -1; dx <= 1; dx++) for (let dy = -2; dy <= 0; dy++) belegt.add(key(d.tile[0] + dx, d.tile[1] + dy));
+  }
   const nah = new Set();
   for (const [x, y] of objekte) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) nah.add(key(x + dx, y + dy));
+  for (const [, , opt] of REQ[base] ?? []) if (opt.an) nah.add(key(...opt.an)); // feste Wandplätze freihalten
   const flach = new Set(); // Bodenfelder, die schon ein flaches Stück tragen
   const fest = new Set(); // Felder mit neuer Kollision
   const zell = (name, x, y, extra = {}) => {
@@ -224,7 +284,7 @@ function kulisse(m, set, warm, base) {
   const fenster = [];
   for (let y = 0; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     if (!wand(x, y) || !boden(x, y + 1)) continue;
-    if (innen && y > 0) continue; // Trennwände drinnen ohne Fenster und Fassadenstücke
+    if (innen && y !== 1) continue; // drinnen nur die Wandfläche der Rückwand (Reihe 1), keine Trennwände
     if (hash2(x, y, 82) > 0.8) { fenster.push([x, y]); continue; } // Fenster des Kachel-Layers (dsTheme accent)
     const r = hash2(x, y, 401);
     if (r > 0.3) continue;
@@ -244,10 +304,11 @@ function kulisse(m, set, warm, base) {
   let luecke = 0;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     if (!wand(x, y - 1) || !boden(x, y)) { luecke = 0; continue; }
-    if (++luecke < 4 || hash2(x, y, 410) > 0.35 || (W >= 40 && y <= 2)) continue; // oben verläuft die Leitung
+    if (!stil.wand.length || ++luecke < 4 || hash2(x, y, 410) > 0.35 || (W >= 40 && y <= 2)) continue; // oben verläuft die Leitung
     const stueck = stil.wand[Math.floor(hash2(x, y, 411) * stil.wand.length)];
     const felder = stueck.map((_, i) => [x + i, y]);
-    if (!felder.every(([fx, fy]) => boden(fx, fy) && wand(fx, fy - 1) && boden(fx, fy + 1) && boden(fx, fy + 2) && !nah.has(key(fx, fy)) && !belegt.has(key(fx, fy)))) continue;
+    if (!felder.every(([fx, fy]) => boden(fx, fy) && wand(fx, fy - 1) && boden(fx, fy + 1) && boden(fx, fy + 2) && !nah.has(key(fx, fy)) && !belegt.has(key(fx, fy))
+      && (!innen || (!belegt.has(key(fx, fy + 1)) && !belegt.has(key(fx, fy + 2)))))) continue;
     stueck.forEach((name, i) => {
       const [fx, fy] = felder[i];
       zell(name, fx, fy, { depth: 41 });
