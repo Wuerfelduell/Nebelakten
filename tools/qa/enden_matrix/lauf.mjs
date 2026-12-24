@@ -333,7 +333,14 @@ function wexmoor(r, p, index) {
       setze('won_namenlose');
       gespraech('lichtmann', ['warum', 'lichter', p.zeuge ? 'zeuge' : 'gehen']);
     }
-    if (a === 4) setze(p.hale && 'k2_hale_ally', p.price && 'k2_price_ally', 'k2_marlowe_here', !p.zeuge && 'k2_ratsbuch');
+    if (a === 4) {
+      // leerer Kahn: Zunders Verhaftung (Kernszene k2_zunder, Logikprüfung 24.12.) läuft an der Flagge, nicht zum Auftakt
+      setze('k2_zunder_gone', 'k2_kahn_leer');
+      const zunder = kernszeneNachFlagge(s);
+      fordere(zunder?.id === 'k2_zunder', 'Zunder-Szene fehlt');
+      r.szene(zunder);
+      setze('k2_zunder_free', p.hale && 'k2_hale_ally', p.price && 'k2_price_ally', 'k2_marlowe_here', !p.zeuge && 'k2_ratsbuch');
+    }
     setze('k2_akt' + a + '_done');
     s.finishQuest('k2_akt' + a, 'done');
     s.startQuest('k2_akt' + (a + 1));

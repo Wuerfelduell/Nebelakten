@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { KERNSZENEN, kernszeneFuer, kernszeneNachFlagge, kernszeneBauen, ksAlleTexte, ksAlleIds, KS_FLAG, thronShots } from '../src/data/kernszenen.js';
+import { KERNSZENEN, KS_OHNE, ausschnitt, ohneBilder, folge as folgeBauen, kernszeneFuer, kernszeneNachFlagge, kernszeneBauen, ksAlleTexte, ksAlleIds, KS_FLAG, thronShots } from '../src/data/kernszenen.js';
 import { shotDauer } from '../src/ui/Zwischenszene.js';
 
 const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/en/kernszenen.json', import.meta.url)));
@@ -36,7 +36,13 @@ test('Kernszenen laufen einmal, nur im richtigen Kapitel', () => {
   for (let i = 1; i <= 5; i++) assert.equal(kernszeneFuer(st(['kapitel2_done']), { quest: `k3z_akt${i}` })?.id, `k3z_${i}`);
   assert.equal(kernszeneFuer(st(['kapitel3_done']), { quest: 'k4_aufstieg' })?.id, 'k4_auftakt');
   // Alle Szenen sind jetzt lange Folgen mit 40 Bildern (keine kurzen OT-Folgen mehr)
-  for (const k of KERNSZENEN) for (const s of k.shots()) if (s.folge) assert.equal(s.folge.bilder.length, 40, k.id);
+  // Ausnahmen (Logikprüfung 24.12.): Akt 4 in Wexmoor ist auf Auftakt (1–14) und Verhaftung (15–40) geteilt, KS_OHNE lässt Bilder aus
+  const teilweise = { k2_a4: 14, k2_zunder: 26, k2e_warum: 40 - KS_OHNE.pb_k2e_warum.length };
+  for (const k of KERNSZENEN) for (const s of k.shots()) if (s.folge) assert.equal(s.folge.bilder.length, teilweise[k.id] ?? 40, k.id);
+  // Zunders Verhaftung erst mit dem leeren Kahn, nicht schon zum Auftakt von Akt 4
+  assert.equal(kernszeneFuer(st([]), { quest: 'k2_akt4' })?.shots[0].folge.bilder.at(-1).kern, 'pa_k2_wache_14');
+  assert.equal(kernszeneNachFlagge(st(['k2_kahn_leer']))?.id, 'k2_zunder');
+  assert.equal(kernszeneNachFlagge(st(['k2_kahn_leer', 'k2_zunder_free'])), null);
   for (const s of [...thronShots(true), ...thronShots(false, true)]) assert.equal(s.folge?.bilder.length, 40, 'Thron');
 });
 
@@ -137,4 +143,15 @@ test('Codex PH C1: Lange Lesezeit dehnt den Bildtakt (höchstens ×1,5), das Sch
   // Kurze Zeile zu langer Folge: bleibt unverändert
   const kurz = thronShots(true)[0];
   assert.equal(folgeGedehnt(kurz), kurz);
+});
+
+test('Ausgelassene Bilder: Takt bleibt je Wechsel, Ausschnitte zählen nach Liefernummer', () => {
+  const f = ohneBilder(folgeBauen('x', 10, { takt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }), [3, 4]);
+  assert.deepEqual(f.bilder.map((b) => b.nr), [1, 2, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(f.takt, [1, 2, 5, 6, 7, 8, 9]);
+  const a = ausschnitt(f, 2, 6);
+  assert.deepEqual(a.bilder.map((b) => b.nr), [2, 5, 6]);
+  assert.deepEqual(a.takt, [2, 5]);
+  const w = kernszeneBauen('k2e_warum').shots[0].folge;
+  assert.ok(!w.bilder.some((b) => ['pb_k2e_warum_09', 'pb_k2e_warum_12'].includes(b.kern)));
 });
