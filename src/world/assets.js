@@ -11,6 +11,7 @@ import { KFX_SHEETS } from './SkillFx.js';
 import { BH_DACH_TEXTUREN } from '../data/briarholtKulisse.js';
 import { CW_KULISSEN_SPRITES } from '../data/calderwickKlotze.js';
 import { DS_BH_SPRITES } from '../data/dsbhKulissen.js';
+import { PZ_SPRITES } from '../data/pzMoebel.js';
 import { INNEN2_SPRITES } from '../data/innen2.js';
 import { VM_TAG_KULISSEN } from '../data/vmTage.js';
 import { KG_MAERKTE_SPRITES } from '../data/kettlegateMaerkte.js';
@@ -3123,6 +3124,8 @@ const CW_THEME_SPECS = {
   cw_terrasse: { fallback: 'cobble0', floor: [0, 1, 2, 3], wet: [6], debris: [30], wallTop: [15], wallFace: [16], window: [19, 20, 21], door: [22], tube: [23, 24, 25, 26, 27, 28] },
   cw_gleis: { fallback: 'cobble0', floor: [0], rails: [0, 1], bend: [2, 3, 4, 5], ramp: [9, 10, 11, 12], stop: [8], sign: [18, 19, 20], grooves: [21, 22], wallTop: [19], wallFace: [19] },
   cw_druckerei: { fallback: 'wood0', floor: [0], debris: [1], wallTop: [6], wallFace: [7], window: [16, 17], press: [2, 3, 4, 5], paper: [10, 11], bench: [12, 13] },
+  // Paket PZ: Buchbinderei mit Werkstattdielen (Druckereiblatt + vier PZ-Dielen ohne Schnipsel in den Zellen 18–21, eine mit Schnipsel als seltene Streu in 22) statt Lettern auf dem Boden
+  cw_werkstatt: { fallback: 'wood0', floor: [18, 19, 20, 21], debris: [22], wallTop: [6], wallFace: [7], window: [16, 17] },
   cw_amt: { fallback: 'stone', floor: [0, 1], wear: [2], wallTop: [4], wallFace: [5], window: [8, 9], tube: [8, 9, 10, 11] },
   cw_sortierhalle: { sheet: 'cw_amt', fallback: 'stone', floor: [16, 17], debris: [18], wear: [19], wallTop: [20], wallFace: [21], window: [8, 10] },
   cw_archivsaal: { sheet: 'cw_amt', fallback: 'wood0', floor: [12], edge: [13, 15], wallTop: [4], wallFace: [5], window: [8, 11] },
@@ -3149,7 +3152,7 @@ for (const [key, file] of Object.entries(CW_KULISSE_BLAETTER)) ANIM_SHEETS[key] 
 MANIFEST_IDS.cwt_fundament = 'cw_fundament'; // Animation namensnische (türkis glimmende Namensnische)
 /** Karte → Thema (CD-Orte; Gefahrengebiete: Setzerei = Druckerei, Sortiergrube = Blechgang, Nullfundament = Fundament; Pfandhaus seit 24.12. Amtsboden ohne Lettern). */
 export const CW_MAP_THEMES = { cw_gleisfuss: 'cw_terrasse', cw_setzergasse: 'cw_terrasse', cw_quittungsmarkt: 'cw_terrasse', cw_roehrenhof: 'cw_terrasse', cw_witwenterrasse: 'cw_terrasse',
-  cw_kronenarchiv: 'cw_terrasse', cw_buchbinderei: 'cw_druckerei', cw_gepaeckhalle: 'cw_sortierhalle', cw_pfandhaus: 'cw_amt', cw_sortierhalle: 'cw_sortierhalle', cw_kueche: 'cw_kueche',
+  cw_kronenarchiv: 'cw_terrasse', cw_buchbinderei: 'cw_werkstatt', cw_gepaeckhalle: 'cw_sortierhalle', cw_pfandhaus: 'cw_amt', cw_sortierhalle: 'cw_sortierhalle', cw_kueche: 'cw_kueche',
   cw_archivsaal: 'cw_archivsaal', cw_villa: 'cw_archivsaal', cw_druckkammer: 'cw_druckerei', cw_alte_setzerei: 'cw_druckerei', cw_sortiergrube: 'cw_sortierhalle', cw_nullfundament: 'cw_fundament' };
 /** CE1: sieben Props-Blätter, Regionen als `cwp_<blatt>_<region>` (Animationen gleichnamig: cwp_gleisfuss_aufzug, cwp_setzergasse_druckerpresse …). */
 export const CW_PROP_SHEETS = ['gleisfuss', 'setzergasse', 'quittungsmarkt', 'roehrenhof', 'witwenterrasse', 'kronenarchiv', 'buchbinderei'];
@@ -3743,6 +3746,9 @@ for (const [key, [w, h]] of Object.entries(CW_KULISSEN_SPRITES)) ANIM_SHEETS[key
 
 // --- Je fünf Requisiten für Dunscar und Briarholt (tools/art/ds_bh_kulissen/assets.py, data/dsbhKulissen.js, data/briarholtKulisse2.js) ---------
 for (const [key, [w, h]] of Object.entries(DS_BH_SPRITES)) ANIM_SHEETS[key] = ['props/' + key + '.png', w, h];
+
+// --- Paket PZ: Innenraum-Möbel (Astra, manifest-pz.json, data/pzMoebel.js) ---------------------------------------------------------
+for (const [key, [w, h]] of Object.entries(PZ_SPRITES)) ANIM_SHEETS[key] = ['props/' + key + '.png', w, h];
 
 // --- Mutterhaus, Labor und Dunscarer Zirkelräume (tools/art/innen2/assets.py, data/innen2.js) ---------------------------------------------
 for (const [key, [w, h]] of Object.entries(INNEN2_SPRITES)) ANIM_SHEETS[key] = ['props/' + key + '.png', w, h];

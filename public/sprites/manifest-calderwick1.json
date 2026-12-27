@@ -678,6 +678,209 @@
       "sha256": "65aac50dcbb7eaa2d5b6d657a39e868bec6a5089d13c0c8d42fee91228de1cda"
     },
     {
+      "id": "cw_werkstatt",
+      "file": "tilesets/cw_werkstatt.png",
+      "kind": "tiles",
+      "width": 128,
+      "height": 48,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 8,
+      "rows": 3,
+      "transparent": true,
+      "animations": {},
+      "cells": {
+        "wood_floor_clean": {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "wood_floor_loose_metal_type": {
+          "index": 1,
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "printing_press_foundation_nw": {
+          "index": 2,
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "printing_press_foundation_ne": {
+          "index": 3,
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "printing_press_foundation_sw": {
+          "index": 4,
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "printing_press_foundation_se": {
+          "index": 5,
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "type_case_wall_top": {
+          "index": 6,
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "type_case_wall_center": {
+          "index": 7,
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "type_case_wall_left": {
+          "index": 8,
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "type_case_wall_right": {
+          "index": 9,
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paper_stack_small": {
+          "index": 10,
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paper_stack_large": {
+          "index": 11,
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "workbench_left": {
+          "index": 12,
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "workbench_right": {
+          "index": 13,
+          "x": 80,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "book_press_top": {
+          "index": 14,
+          "x": 96,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "book_press_bottom": {
+          "index": 15,
+          "x": 112,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "case_pinboard_left": {
+          "index": 16,
+          "x": 0,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "case_pinboard_right": {
+          "index": 17,
+          "x": 16,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "pz_werkstatt_diele_a": {
+          "index": 18,
+          "x": 32,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "pz_werkstatt_diele_b": {
+          "index": 19,
+          "x": 48,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "pz_werkstatt_diele_c": {
+          "index": 20,
+          "x": 64,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "pz_werkstatt_diele_d": {
+          "index": 21,
+          "x": 80,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "pz_werkstatt_diele_schnipsel": {
+          "index": 22,
+          "x": 96,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "tileNames": [
+        "wood_floor_clean",
+        "wood_floor_loose_metal_type",
+        "printing_press_foundation_nw",
+        "printing_press_foundation_ne",
+        "printing_press_foundation_sw",
+        "printing_press_foundation_se",
+        "type_case_wall_top",
+        "type_case_wall_center",
+        "type_case_wall_left",
+        "type_case_wall_right",
+        "paper_stack_small",
+        "paper_stack_large",
+        "workbench_left",
+        "workbench_right",
+        "book_press_top",
+        "book_press_bottom",
+        "case_pinboard_left",
+        "case_pinboard_right",
+        "pz_werkstatt_diele_a",
+        "pz_werkstatt_diele_b",
+        "pz_werkstatt_diele_c",
+        "pz_werkstatt_diele_d",
+        "pz_werkstatt_diele_schnipsel"
+      ],
+      "sha256": "cfcc6b5f1c0c7f4d1574eb839914015017d629ad7fc1be83726e08e94120c7c3",
+      "herkunft": "Paket PZ (Claude): cw_druckerei + vier Werkstattdielen aus props/pz_cw_werkstattboden.png"
+    },
+    {
       "id": "cw_amt",
       "file": "tilesets/cw_amt.png",
       "kind": "tiles",
