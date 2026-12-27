@@ -1,8 +1,8 @@
 // Kachel-Themen der Karten: welches Tile an welcher Stelle liegt (tileIndexFor).
 import { mitUebergang } from './kachelUebergaenge.js';
 import { weichPlan } from './weicheKanten.js';
-import { hash2, TILE_INDEX, TILE_KEYS } from './textures.js';
-import { themeKeys, BH_THEME_KEYS, CW_THEME_KEYS, VM_THEME_KEYS, VM_FLUT, facadeKeys } from './assets.js';
+import { hash2, TILE_INDEX, TILE_KEYS, SOLID_KEYS } from './textures.js';
+import { THEME_TILE_LIST, themeKeys, BH_THEME_KEYS, CW_THEME_KEYS, VM_THEME_KEYS, VM_FLUT, facadeKeys } from './assets.js';
 
 /** Wählt deterministisch eine Variante aus einer Liste von Tile-Keys. */
 const pickKey = (keys, x, y, seed) => keys[Math.floor(hash2(x, y, seed) * keys.length)];
@@ -231,7 +231,7 @@ const THEMES = {
   schlachthof: roomTheme('schlachthof', {
     floorChars: '.s',
     extra: (ch, at, x, y) => (ch === 'w' ? pickKey(themeKeys('schlachthof', 'wood'), x, y, 4) : null),
-    floorMix: (x, y) => pickKey(themeKeys('schlachthof', hash2(x, y, 8) > 0.85 ? 'wet' : 'floor'), x, y, 0),
+    floorMix: (x, y) => pickKey(themeKeys('schlachthof', 'floor'), x, y, 0), // Seb 27.12. (Optik M15): keine hellblauen Nassflecken
   }),
   gaskanaele: roomTheme('gaskanaele', { extra: (ch) => (ch === '~' ? themeKeys('gaskanaele', 'water')[0] : null) }),
   sternwarte: roomTheme('sternwarte'),
@@ -246,7 +246,7 @@ const THEMES = {
       case '~':
         if (land(at(0, -1))) return k('shoreN', 3);
         if (land(at(0, 1))) return k('shoreS', 3);
-        return hash2(x, y, 41) > 0.97 ? k('gas', 4) : k('water', 4);
+        return k('water', 4); // Seb 27.12. (Optik M16): keine dunklen Gaskästchen im Wasser
       case 'r': return k('rocks', 5);
       case 'Y': return k('reeds', 6);
       case 'G': return k('rocks', 7);
@@ -278,15 +278,31 @@ const THEMES = {
   j_giesserei(ch, at, v, x, y) {
     const k = (g, seed = 0) => pickKey(themeKeys('j_giesserei', g), x, y, seed);
     switch (ch) {
-      case 's': { const r = hash2(x, y, 51); return r > 0.94 ? k('slag', 1) : r > 0.86 ? k('sand', 1) : k('floor'); }
+      // Seb 27.12. (Optik M14): keine verstreuten Sand-/Schlackeflecken und kein hartes Sandrechteck als Gießgrube mehr
+      case 's': return k('floor');
       case 'I': {
         const below = at(0, 1);
         if (below === undefined || 'IE'.includes(below)) return k('wallTop', 2);
         return hash2(x, y, 52) > 0.9 ? k('window', 3) : k('wallFace', 3);
       }
-      case 'C': return runOf(at, 'C').len >= 6 ? k('sand', 4) : k('crate', 4); // breite Blöcke sind die Gießgrube
+      case 'C': return runOf(at, 'C').len >= 6 ? k('floor') : k('crate', 4); // breite Blöcke (Gießgrube) bleiben schlichter Boden
       case 'B': return k('shelf', 5);
       case 'T': return k('bench', 6);
+      default: return null;
+    }
+  },
+  // Seb 27.12. (Optik M22): die abgebrannte Kapelle in Ebba war ein dunkles Rechteck aus einer einzigen Brandkachel
+  // (Blattmuster wiederholt sich) mit einem Kerzenbord auf schwarzem Kasten. Jetzt franst der Brandboden zum Gras hin aus,
+  // der Altarrest ist Schutt (fest wie vorher).
+  ebba(ch, at, v, x, y) {
+    switch (ch) {
+      case 'c': {
+        const rand = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].some(([dx, dy]) => at(dx, dy) === 'g');
+        const r = hash2(x, y, 57);
+        if (rand && r > 0.4) return `grass${v(2, 9)}`;
+        return 'charred';
+      }
+      case 'A': return 'rubble';
       default: return null;
     }
   },
@@ -296,7 +312,11 @@ const THEMES = {
       case 'w': return hash2(x, y, 53) > 0.9 ? k('wear', 1) : k('floor');
       case 'I': {
         const below = at(0, 1);
-        if (below === undefined || 'IE'.includes(below)) return k('wallTop', 2);
+        if (below === undefined || 'IE'.includes(below)) {
+          // Seb 27.12. (Optik M33): die grüne Tapetenkante nur direkt über einer Wandfront, außen herum der normale Mauerkopf
+          const below2 = at(0, 2);
+          return below2 !== undefined && !'IE'.includes(below2) ? k('wallTop', 2) : THEMES.tavern(ch, at, v, x, y);
+        }
         return hash2(x, y, 54) > 0.9 ? k('picture', 3) : k('wallFace', 3);
       }
       case 'B': return k('cabinet', 4);
@@ -329,9 +349,10 @@ const THEMES = {
     const keys = (g) => themeKeys('k_atelier', g);
     const k = (g, seed = 0) => pickKey(keys(g), x, y, seed);
     const dark = x >= 16;
-    if ('wC'.includes(ch) && x >= 3 && x <= 5 && y >= 3 && y <= 5) return keys('checker')[(x - 3) + (y - 3) * 3]; // Posierfläche
+    // Seb 27.12. (Optik M2): kein Schwarz-Weiß-Schachbrett als Posierfläche, keine grünen Flecken in der Dunkelkammer
+    if ('wC'.includes(ch) && x >= 3 && x <= 5 && y >= 3 && y <= 5) return k('floor'); // Posierfläche bleibt begehbar
     switch (ch) {
-      case 'w': return dark ? (hash2(x, y, 61) > 0.8 ? k('stain', 1) : k('dark')) : k('floor');
+      case 'w': return dark ? k('dark') : k('floor');
       case 'I': {
         const below = at(0, 1);
         if (below !== undefined && !'IE'.includes(below)) return !dark && y === 1 && x >= 6 && x <= 9 ? keys('skylight')[x - 6] : k('wallFace', 2);
@@ -374,7 +395,7 @@ const THEMES = {
     switch (ch) {
       case 'w':
         if (y >= 2 && y <= 3 && x >= 10 && x <= 14) return k('chalk', 1); // Kreidezeichen um den Gast
-        return hash2(x, y, 63) > 0.97 ? keys('arrow')[0] : k('floor');
+        return k('floor'); // Seb 27.12. (Optik M21): keine Pfeilschilder mehr am Boden
       case 'I': {
         const below = at(0, 1);
         if (below !== undefined && !'IE'.includes(below)) return k('wallFace', 2);
@@ -679,6 +700,24 @@ export function kartenIndizes(rows, theme = null, facadeAt = () => null) {
   return { data, plan };
 }
 
+let feste = null;
+/** Alle Kachelbilder, die blockieren (Grundkacheln und Themenkacheln). */
+function festeBilder() {
+  feste ??= new Set([...SOLID_KEYS, ...THEME_TILE_LIST.filter((t) => t.solid).map((t) => t.key)]);
+  return feste;
+}
+
+/** Boden des Raumthemas am ersten begehbaren Nachbarfeld (für Zeichen, die das Thema selbst nicht kennt). */
+function themenBoden(theme, at, v, x, y) {
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) {
+    const c = at(dx, dy);
+    if (!c || !'.wsg,'.includes(c)) continue;
+    const boden = THEMES[theme]?.(c, (ax, ay) => at(dx + ax, dy + ay), v, x + dx, y + dy);
+    if (boden && TILE_INDEX[boden] !== undefined && !festeBilder().has(boden)) return TILE_INDEX[boden];
+  }
+  return null;
+}
+
 // PU · Nur das Grundbild der Nachbarn lesen, ohne rekursive Kantenwahl.
 function grundIndex(rows, x, y, theme, facade) {
   const ch = rows[y][x];
@@ -695,6 +734,10 @@ function grundIndex(rows, x, y, theme, facade) {
       const n = [at(-1, 0), at(1, 0)];
       if (n.includes('p')) return TILE_INDEX.path;
       if (n.includes('g')) return TILE_INDEX[`grass${v(2, 9)}`];
+      // Seb 27.12. (Optik M23): in Räumen mit eigenem Thema stand die Lampe sonst auf einem braunen Gehweg-Quadrat →
+      // sie übernimmt den Boden des Raums (erstes Nachbarfeld, das das Thema als begehbaren Boden zeichnet)
+      const boden = theme && themenBoden(theme, at, v, x, y);
+      if (boden !== undefined && boden !== null) return boden;
       return TILE_INDEX[hash2(x, y, 3) > 0.8 ? 'walk1' : 'walk0'];
     }
     case ',': return TILE_INDEX[hash2(x, y, 3) > 0.8 ? 'walk1' : 'walk0'];
@@ -708,7 +751,12 @@ function grundIndex(rows, x, y, theme, facade) {
       if (at(-1, 0) !== '=') return TILE_INDEX.bridgeLeft;
       if (at(1, 0) !== '=') return TILE_INDEX.bridgeRight;
       return TILE_INDEX.bridgeMid;
-    case 'w': case 'O': return TILE_INDEX[`wood${v(2, 7)}`];
+    case 'w': case 'O': {
+      // Seb 27.12. (Optik M23): Lampenplätze 'O' in Steinräumen mit eigenem Thema lagen als braunes Dielenquadrat da
+      const boden = ch === 'O' && theme && themenBoden(theme, at, v, x, y);
+      if (boden !== undefined && boden !== null && boden !== false) return boden;
+      return TILE_INDEX[`wood${v(2, 7)}`];
+    }
     case 'I': return TILE_INDEX[at(0, 1) === 'I' || at(0, 1) === 'E' || at(0, 1) === undefined ? 'wallTop' : 'wallFace'];
     case 'E': return TILE_INDEX.wallDoor;
     case 'T': return TILE_INDEX[gcMoebel('desk', at, ch, x, y)];

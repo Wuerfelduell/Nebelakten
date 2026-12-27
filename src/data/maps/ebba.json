@@ -1,6 +1,7 @@
 {
   "id": "ebba",
   "name": "Ruine von St. Ebba",
+  "tiles": "ebba",
   "ambient": {
     "night": 0.9,
     "fog": 0.5
