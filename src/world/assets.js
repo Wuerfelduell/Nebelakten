@@ -299,6 +299,8 @@ export const THEME_TILES = {
   ds_zug: { sheet: 'ds_zug', fallback: 'wood0', floor: [0, 1], wallTop: [31], wallFace: [11], window: [12, 13, 14, 15] },
   // Speisewagen (Seb 22.12.): dieselben Kacheln wie ds_zug, aber ohne zufällige Fensterkacheln (weltThemen.js); nur als bekanntes Thema eingetragen.
   ds_zug_speisewagen: { sheet: 'ds_zug', fallback: 'wood0', floor: [0] },
+  // Friedhof Ebba (Seb 27.12., Optik M22): Thema nur für die ausfransende Brandfläche (weltThemen.js), Bilder bleiben die alten Kacheln.
+  ebba: { sheet: 'ebba', fallback: 'grass0', floor: [3] },
   warehouse: {
     sheet: 'lagerhaus', base: 'floor_1', fallback: 'wood0',
     floor: ['floor_1', 'floor_2', 'floor_3'], debris: ['floor_broken', 'tile_04', 'tile_05', 'tile_06', 'tile_07'],
