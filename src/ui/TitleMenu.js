@@ -17,7 +17,7 @@ import { abortPadCapture } from '../core/PadMap.js';
 import { TITLE_LAYERS, CANAL_TITLE_LAYERS, dmTitleLayers, spielstandUrl, DM_CITIES, P2_LOOKS } from '../world/assets.js';
 import { fotoStart } from './Fotomodus.js';
 import { berichtAktion } from './FehlerberichtUi.js';
-import { notizStart, ptmUmschalten, paketExport } from './PlaytestUi.js';
+import { notizStart, ptmUmschalten, paketExport, fragebogenOeffnen } from './PlaytestUi.js';
 import { ptmAn } from '../core/PlaytestModus.js';
 import { esc } from './esc.js';
 import { bestiarTitelHtml, bindBestiarTitel } from './BestiarTitel.js';
@@ -775,6 +775,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
     menu = `${berichtEintraege(item)}
       ${item('controls', 'Steuerung')}
       ${item('lexikon', 'Lexikon', { sub: 'Spielsysteme nachschlagen (im Notizbuch)' })}
+      ${item('fragebogen', 'Playtest-Fragebogen', { sub: 'Kurzer Bogen nach jedem Kapitel (2–3 Min), kommt direkt bei uns an' })}
       ${item('notiz', 'Playtest-Notiz', { sub: 'Notiz mit Ort, Kapitel und Pfad festhalten, Liste und Export' })}
       ${item('ptmodus', ptmAn() ? 'Playtest-Modus: an' : 'Playtest-Modus: aus', { sub: 'Notiz-Knopf im Bild und Erinnerung nach schweren Kämpfen' })}
       ${item('ptpaket', 'Playtest-Paket exportieren', { sub: 'Notizen, Kampfprotokoll und Statistik in einer Datei zum Verschicken' })}
@@ -887,6 +888,7 @@ export function showPauseMenu(ui, feedback = '', { view = 'main', focus = null, 
       else if (a === 'p2') ui.togglePlayer2();
       else if (a === 'foto') { if (!fotoStart(ui)) ui.toast?.('Der Fotomodus geht gerade nicht.'); }
       else if (a === 'notiz') notizStart(ui);
+      else if (a === 'fragebogen') fragebogenOeffnen(ui);
       else if (a === 'ptmodus') { ptmUmschalten(ui); showPauseMenu(ui, '', { view: 'hilfe', focus: 'ptmodus' }); }
       else if (a === 'ptpaket') { if (!paketExport(ui)) ui.toast?.('Noch keine Notizen und Kämpfe, die Datei ist fast leer.'); else ui.toast?.('Playtest-Paket gespeichert. Schick die Datei an Seb.'); }
       else if (a === 'controls') showPauseMenu(ui, '', { view: 'controls' });

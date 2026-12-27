@@ -86,7 +86,7 @@ Kapitel 3 endet mit dem Kampf gegen Starling am Endbahnhof von Dunscar. Ob du ge
 1. **Esc → Hilfe → Playtest-Paket exportieren** (Handy: Zahnrad oben rechts → Hilfe → Playtest-Paket exportieren)
 2. Der Browser lädt **eine** Datei herunter: `nebelakten-playtest-JJJJMMTT-hhmm.json` (meist im Ordner *Downloads*, am iPhone in der App *Dateien*).
 3. Schick diese Datei an Seb (so wie abgesprochen). Sie enthält deine Notizen, das Kampfprotokoll und die Statistik. Keine persönlichen Daten außer dem, was du selbst in Notizen schreibst.
-4. Fülle nach jedem Kapitel den [Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html) aus, solange alles frisch ist (2–3 Minuten, geht am Handy).
+4. Fülle nach jedem Kapitel den [Online-Fragebogen](https://wuerfelduell.github.io/Nebelakten/fragebogen.html) aus, solange alles frisch ist (2–3 Minuten, geht am Handy). Im Spiel findest du ihn auch unter **Esc → Hilfe → Playtest-Fragebogen** (Kapitel und Sprache sind dann schon vorgewählt).
 
 **Optional, mit Konto:** Wenn du dich unter Hauptmenü → **Extras** → **Konto & Cloud** anmeldest (E-Mail und Passwort), heißt der Knopf in der Notiz „Speichern und hochladen“, und deine Notizen landen sofort bei Seb. Notizen, die du vorher nur gespeichert hast, schickst du in der Notizliste (N → Alle Notizen) mit **Hochladen** hinterher. Das Paket am Ende bitte trotzdem schicken, weil nur darin das Kampfprotokoll steckt.
 

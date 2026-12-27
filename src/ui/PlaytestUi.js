@@ -2,9 +2,9 @@ import { download } from './Download.js';
 // Playtest-Notizen: Eingabe, Liste, Export und Upload (Logik in core/Playtest.js, Upload in net/PlaytestCloud.js).
 // Öffnen: Taste N (belegbar, Aktion p1_note), Pausenmenü „Playtest-Notiz“ oder der Stift-Knopf am Handy.
 // Zwei Fenster: 'notiz' (neue Notiz) und 'notizen' (Liste). Aus dem Pausenmenü geöffnet, geht es dorthin zurück.
-import { tr } from '../core/I18n.js';
+import { tr, getLang } from '../core/I18n.js';
 import { esc } from './esc.js';
-import { PT_KATEGORIEN, PT_KAT_NAMEN, PT_MAX_TEXT, ptKontext, ptNeu, ptOffen, ptLaden, ptSpeichern, ptKurz, ptMarkdown, ptJson, ptDateiname } from '../core/Playtest.js';
+import { PT_KATEGORIEN, PT_KAT_NAMEN, PT_MAX_TEXT, ptKapitel, ptKontext, ptNeu, ptOffen, ptLaden, ptSpeichern, ptKurz, ptMarkdown, ptJson, ptDateiname } from '../core/Playtest.js';
 import { ptKonto, ptHochladen, ptFehlerText } from '../net/PlaytestCloud.js';
 import { openPadKeyboard } from './PadKeyboard.js';
 import { SEASON_NAMES } from '../core/Wetter.js';
@@ -275,6 +275,30 @@ export function paketExport(ui) {
   download(ptmPaketDateiname(), JSON.stringify(paket, null, 1), 'application/json');
   ui.sfx?.('ui_erfolg');
   return paket.zusammenfassung.notizen + paket.zusammenfassung.kaempfe > 0;
+}
+
+/**
+ * Adresse des Playtest-Fragebogens (public/fragebogen.html) mit vorgewähltem Teil und Sprache.
+ * Kapitel 1–3 → k1/k2/k3, später k3 (EA endet nach K3), ohne Spielstand nichts vorgewählt.
+ */
+export function fragebogenUrl(flags, lang = 'de', basis = 'https://wuerfelduell.github.io/Nebelakten/') {
+  const u = new URL('fragebogen.html', basis);
+  if (flags) u.searchParams.set('kapitel', `k${Math.min(3, ptKapitel(flags))}`);
+  if (lang === 'en') u.searchParams.set('lang', 'en');
+  return u.toString();
+}
+
+/** Fragebogen in neuem Tab öffnen (Pausenmenü → Hilfe). Gibt false zurück, wenn der Browser das Fenster blockt. */
+export function fragebogenOeffnen(ui) {
+  let basis = 'https://wuerfelduell.github.io/Nebelakten/';
+  try { if (/^https?:$/.test(location.protocol)) basis = location.href; } catch { /* ohne DOM */ }
+  const url = fragebogenUrl(ui.state && !ui.booting ? ui.state.flags : null, getLang(), basis);
+  let w = null;
+  try { w = window.open(url, '_blank', 'noopener'); } catch { /* blockiert */ }
+  ui.sfx?.('ui_klick');
+  // noopener liefert in manchen Browsern null, obwohl der Tab aufging: dann nur die Adresse nennen
+  if (!w) ui.toast?.(`${tr('Fragebogen:')} ${url}`);
+  return !!w;
 }
 
 /** Zeile unter dem Kampfergebnis: im Playtest-Modus nach Niederlage, Rückzug und Boss-/Elitekampf an eine Notiz erinnern. */
