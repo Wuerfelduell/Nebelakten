@@ -102,7 +102,7 @@
     "flee_text": "Du ziehst dich über den öffentlichen Fußweg zurück."
   },
   "ez_ds_streckenlaeufer": {
-    "name": "Der Streckenläufer, der Streckenläufer",
+    "name": "Der Streckenläufer",
     "sprite": "npc:ez_ds_streckenlaeufer",
     "sheet": "enemy_ez_ds_streckenlaeufer",
     "loner": true,
