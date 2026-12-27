@@ -17,7 +17,7 @@ import { briarholtKulisseFuer, erreichbarMit, abstandsFeld } from './briarholtKu
 /** Zellen der CE1-Blätter (Index = Position im 8-spaltigen Blatt, laut manifest-calderwick1.json). */
 const T = { gully: 6, rinne: 4, beet_trocken: 30, gelaender: 7, sockel: 12, fassade: 16, f_links: 17, f_rechts: 18, fenster_dunkel: 19, fenster_licht: 20, fenster_trueb: 21,
   tuer: 22, rohr_v: 23, rohr_h: 24, rohr_ne: 25, rohr_sw: 26, rohr_t: 27, klappe: 28, schild: 29, russ: 31 };
-const BLATT = { cw_terrasse: 'cwt_terrasse', cw_druckerei: 'cwt_druckerei', cw_amt: 'cwt_amt', cw_sortierhalle: 'cwt_amt', cw_archivsaal: 'cwt_amt', cw_kueche: 'cwt_kueche', cw_fundament: 'cwt_fundament' };
+const BLATT = { cw_terrasse: 'cwt_terrasse', cw_druckerei: 'cwt_druckerei', cw_werkstatt: 'cwt_druckerei', cw_amt: 'cwt_amt', cw_sortierhalle: 'cwt_amt', cw_archivsaal: 'cwt_amt', cw_kueche: 'cwt_kueche', cw_fundament: 'cwt_fundament' };
 /** Blätter, die assets.js zusätzlich als 16er-Spritesheets registriert (cwt_gleis und cwt_fundament gab es schon). */
 export const CW_KULISSE_BLAETTER = { cwt_terrasse: 'tilesets/cw_terrasse.png', cwt_druckerei: 'tilesets/cw_druckerei.png', cwt_amt: 'tilesets/cw_amt.png', cwt_kueche: 'tilesets/cw_kueche.png' };
 
@@ -27,6 +27,8 @@ export const CW_KULISSE_BLAETTER = { cwt_terrasse: 'tilesets/cw_terrasse.png', c
  */
 const INNEN = {
   cw_druckerei: { oben: [6], mitte: [7], links: 8, rechts: 9, fassade: [16, 17, 7], streu: [[1, 0.03], [10, 0.012]], wand: [[12, 13], [11], [10]] },
+  // Paket PZ: Buchbinderei auf Werkstattdielen; keine Streu-Zellen (die Druckerei-Zellen tragen den Letternboden mit)
+  cw_werkstatt: { oben: [6], mitte: [7], links: 8, rechts: 9, fassade: [16, 17, 7], streu: [], wand: [[12, 13], [11], [10]] },
   cw_amt: { oben: [4], mitte: [5], links: 6, rechts: 7, fassade: [8, 11, 5], streu: [[2, 0.01]], wand: [[6, 7]] },
   cw_sortierhalle: { oben: [20], mitte: [21], fassade: [8, 10, 11, 21], streu: [[18, 0.02], [19, 0.008]], wand: [[20]] },
   cw_archivsaal: { oben: [4], mitte: [5], links: 6, rechts: 7, fassade: [5, 11, 8], streu: [], wand: [[6, 7]] },
@@ -78,7 +80,7 @@ function hash2(x, y, seed = 0) {
  * Seb 24.12. Logikprüfung: Lotties Pfandhaus lag auf dem Druckerei-Boden mit verstreuten Bleilettern. Ein Pfandhaus ist keine
  * Setzerei: es bekommt den Amtsboden (Dielen ohne Lettern, Regale statt Setzkästen).
  */
-const TILES_JE_ORT = { cw_pfandhaus: 'cw_amt' };
+const TILES_JE_ORT = { cw_pfandhaus: 'cw_amt', cw_buchbinderei: 'cw_werkstatt' };
 
 export function applyCalderwickKulisse(content) {
   for (const [id, t] of Object.entries(TILES_JE_ORT)) if (content.maps[id]) content.maps[id].tiles = t;

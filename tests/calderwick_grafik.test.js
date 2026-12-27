@@ -15,13 +15,14 @@ const asset = (id) => [...m1.assets, ...m2.assets].find((a) => a.id === id);
 const CW_MAPS = Object.keys(content.maps).filter((id) => id.startsWith('cw_'));
 
 test('CE1/CE2: alle 13 + 22 Dateien der Manifeste liegen vor', () => {
-  assert.equal(m1.assets.length, 13);
+  assert.equal(m1.assets.length, 14); // 13 + cw_werkstatt (Paket PZ, 27.12.)
   assert.equal(m2.assets.length, 22);
   for (const a of [...m1.assets, ...m2.assets]) assert.ok(existsSync(sprite(a.file)), a.file);
 });
 
 test('CE1: acht Themen zeigen auf die sechs Calderwick-Blätter, Zellen liegen im Raster, Boden/Wand/Fenster vorhanden', () => {
-  assert.equal(CW_THEME_KEYS.length, 8);
+  // + cw_werkstatt (Paket PZ, 27.12.): Buchbinderei auf eigenen Dielen
+  assert.equal(CW_THEME_KEYS.length, 9);
   for (const key of CW_THEME_KEYS) {
     const spec = THEME_TILES[key];
     const def = asset(spec.sheet);
