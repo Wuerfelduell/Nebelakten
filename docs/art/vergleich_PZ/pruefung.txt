@@ -1,0 +1,37 @@
+Prüfung PZ gegen origin/main
+
+public/sprites/props/pz_bh_kutsche.png  [neu]  64x48, 27 Farben
+public/sprites/props/pz_bh_kutsche_plane.png  [neu]  64x40, 20 Farben
+public/sprites/props/pz_buehne_links.png  [neu]  32x40, 15 Farben
+public/sprites/props/pz_buehne_mitte.png  [neu]  32x40, 14 Farben
+public/sprites/props/pz_buehne_rechts.png  [neu]  32x40, 14 Farben
+public/sprites/props/pz_cw_buecherwand.png  [neu]  32x48, 24 Farben
+public/sprites/props/pz_cw_direktorentisch.png  [neu]  48x32, 24 Farben
+public/sprites/props/pz_cw_ohrensessel.png  [neu]  24x32, 18 Farben
+public/sprites/props/pz_cw_sichtfenster_flach.png  [neu]  32x16, 13 Farben
+public/sprites/props/pz_cw_werkstattboden.png  [neu]  64x16, 9 Farben
+public/sprites/props/pz_ds_etagenbett.png  [neu]  32x40, 14 Farben
+public/sprites/props/pz_ds_kachelofen.png  [neu]  32x40, 24 Farben
+public/sprites/props/pz_ds_kanonenofen.png  [neu]  48x32, 16 Farben
+public/sprites/props/pz_ds_kantinentisch.png  [neu]  48x32, 20 Farben
+public/sprites/props/pz_ds_rundtisch.png  [neu]  32x32, 19 Farben
+public/sprites/props/pz_ds_spind.png  [neu]  48x40, 17 Farben
+public/sprites/props/pz_ds_stuhl.png  [neu]  32x24, 9 Farben
+public/sprites/props/pz_ds_wanduhr_stempel.png  [neu]  16x32, 17 Farben
+public/sprites/props/pz_ds_waschtisch.png  [neu]  24x32, 14 Farben
+public/sprites/props/pz_ds_werkzeugregal.png  [neu]  32x40, 19 Farben
+public/sprites/props/pz_gilde_bank.png  [neu]  48x24, 14 Farben
+public/sprites/props/pz_gilde_pult.png  [neu]  32x32, 19 Farben
+public/sprites/props/pz_namensregister.png  [neu]  32x48, 19 Farben
+public/sprites/props/pz_schreibpult_morrow.png  [neu]  32x32, 29 Farben
+public/sprites/props/pz_stellwerk_gleistafel.png  [neu]  48x32, 20 Farben
+public/sprites/props/pz_stellwerk_signallaterne.png  [neu]  16x32, 14 Farben
+public/sprites/props/pz_stellwerk_streckenbuch.png  [neu]  24x32, 17 Farben
+public/sprites/props/pz_theaterbank.png  [neu]  96x24, 23 Farben
+public/sprites/props/pz_treppe_zimmer_ds.png  [neu]  32x48, 20 Farben
+public/sprites/props/pz_treppe_zimmer_kg.png  [neu]  32x48, 14 Farben
+public/sprites/props/pz_vorhang_links.png  [neu]  32x56, 19 Farben
+public/sprites/props/pz_vorhang_rechts.png  [neu]  32x56, 20 Farben
+
+Auffälligkeiten: 0
+ERGEBNIS: OK

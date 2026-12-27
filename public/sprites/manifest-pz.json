@@ -1,0 +1,327 @@
+{
+ "version": 1,
+ "batch": "pz",
+ "origin": "unten mittig",
+ "assets": [
+  {
+   "id": "pz_treppe_zimmer_kg",
+   "file": "props/pz_treppe_zimmer_kg.png",
+   "width": 32,
+   "height": 48,
+   "frames": 1,
+   "zweck": "Schmale Holztreppe mit Messinglampe, Geländer und Schlüsselbrett mit drei Haken",
+   "orte": "tavern",
+   "sha256": "abb6e5bf171162a7bf71387f590deb9eb80bfd6bd150b63e9c0f97426c933cbf"
+  },
+  {
+   "id": "pz_buehne_links",
+   "file": "props/pz_buehne_links.png",
+   "width": 32,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Linker Abschluss des Dielenpodests mit zwei Rampenlichtern",
+   "orte": "theater",
+   "sha256": "59fb3e7a1ec384216475a7299cbdf7c99bda82986e0e12ff32fd0b0113a32185"
+  },
+  {
+   "id": "pz_buehne_mitte",
+   "file": "props/pz_buehne_mitte.png",
+   "width": 32,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Wiederholbares Mittelstück mit Dielen und zwei Rampenlichtern",
+   "orte": "theater",
+   "sha256": "d5d16037e627f9224909760341eb9b238590a6f8ea180e5240287567383d0f54"
+  },
+  {
+   "id": "pz_buehne_rechts",
+   "file": "props/pz_buehne_rechts.png",
+   "width": 32,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Rechter Abschluss des Dielenpodests mit zwei Rampenlichtern",
+   "orte": "theater",
+   "sha256": "f39ff33743ab574f46f48205d915f4cc908aa6ced673cb3a6f1fc1ca5927e942"
+  },
+  {
+   "id": "pz_vorhang_links",
+   "file": "props/pz_vorhang_links.png",
+   "width": 32,
+   "height": 56,
+   "frames": 1,
+   "zweck": "Linker Samtvorhang mit goldener Kordel und Quasten",
+   "orte": "theater",
+   "sha256": "c0f88dc7b2ac1c7919a32f7e465b7bff6af8021ebc83201a2a4cbbb1dc55f412"
+  },
+  {
+   "id": "pz_vorhang_rechts",
+   "file": "props/pz_vorhang_rechts.png",
+   "width": 32,
+   "height": 56,
+   "frames": 1,
+   "zweck": "Rechter Samtvorhang mit gerafften Falten und goldener Kordel",
+   "orte": "theater",
+   "sha256": "3e6099fb483dd1a2e3ea2719153abd4e99b1f88ff8d64ebd1cd66eff43c47c11"
+  },
+  {
+   "id": "pz_theaterbank",
+   "file": "props/pz_theaterbank.png",
+   "width": 48,
+   "height": 24,
+   "frames": 2,
+   "zweck": "Gepolsterte Zuschauerbank mit Rückenlehne, erst leer, dann mit Programmheft",
+   "orte": "theater",
+   "sha256": "9529433201c7cd19fbe3d85bd401c52128d39d9a21e1e6992e20664fa9f2c506"
+  },
+  {
+   "id": "pz_schreibpult_morrow",
+   "file": "props/pz_schreibpult_morrow.png",
+   "width": 32,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Sekretär mit offenem Brief, Tintenfass, Kerzenleuchter und Aktenstapel",
+   "orte": "haus_morrow",
+   "sha256": "b85d1953ff87a8d3889747d26627311f5cea0ab73ee127235222b05a83e8b094"
+  },
+  {
+   "id": "pz_gilde_pult",
+   "file": "props/pz_gilde_pult.png",
+   "width": 32,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Niedriges Rednerpult aus Mooreiche mit Aschespur und verhängter Laterne",
+   "orte": "treffen_namensgilde",
+   "sha256": "1b5eff52b8d23fd7ef82879dba3fa32c9d30323d6787659007bcbe9bae1ae631"
+  },
+  {
+   "id": "pz_namensregister",
+   "file": "props/pz_namensregister.png",
+   "width": 32,
+   "height": 48,
+   "frames": 1,
+   "zweck": "Offenes Namensbuch mit Strichzeilen und Torffaserband auf einem Dreifuß",
+   "orte": "treffen_namensgilde",
+   "sha256": "9636d78602e4254754907a2e4e5763a77c3914a5e127c0dfa2a8e1da4db4c1ab"
+  },
+  {
+   "id": "pz_gilde_bank",
+   "file": "props/pz_gilde_bank.png",
+   "width": 48,
+   "height": 24,
+   "frames": 1,
+   "zweck": "Raue Moorholzbank mit einer gefransten Decke über der Sitzfläche",
+   "orte": "treffen_namensgilde",
+   "sha256": "38b80f3b6854ea52ca65657a6420a58ee69a6076dd4e002d42bed993a418a41d"
+  },
+  {
+   "id": "pz_ds_kanonenofen",
+   "file": "props/pz_ds_kanonenofen.png",
+   "width": 24,
+   "height": 32,
+   "frames": 2,
+   "zweck": "Schlanker Eisenofen mit Rauchrohr, erst mit Glut, dann erloschen",
+   "orte": "Dunscar – Lohnbüro, Runddepot, Arbeiterwohnungen",
+   "sha256": "649a7012fbc266fbbfda9f31932e61e21c85efa9d496acff2404f841d4925199"
+  },
+  {
+   "id": "pz_ds_kachelofen",
+   "file": "props/pz_ds_kachelofen.png",
+   "width": 32,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Heller Kalkkachelofen mit rußiger Tür und vorgelagerter Bank",
+   "orte": "Dunscar – Teesaal, Gasthaus, Arbeiterwohnungen",
+   "sha256": "ac36ebea228b477ec62b97485546efccdbc6690c2d7c10ea63efdaa0f7a564b2"
+  },
+  {
+   "id": "pz_ds_kantinentisch",
+   "file": "props/pz_ds_kantinentisch.png",
+   "width": 48,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Langer Arbeitertisch mit Blechbechern und Brot",
+   "orte": "Dunscar – Runddepot, Gasthaus, Arbeiterwohnungen",
+   "sha256": "7a9e539e41ecdf8e39621ee278e86acaf550bc683888abf36c57c97502b6c07e"
+  },
+  {
+   "id": "pz_ds_rundtisch",
+   "file": "props/pz_ds_rundtisch.png",
+   "width": 32,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Kleiner Rundtisch mit Spielkarten und Aschenbecher",
+   "orte": "Dunscar – Teesaal, Gasthaus",
+   "sha256": "63545a44ddb0f04f868d1a0af8213633a7013a5896023d6b3f7824a284abbd9e"
+  },
+  {
+   "id": "pz_ds_stuhl",
+   "file": "props/pz_ds_stuhl.png",
+   "width": 16,
+   "height": 24,
+   "frames": 2,
+   "zweck": "Schlichter Holzstuhl mit Blick nach unten und nach oben",
+   "orte": "Dunscar – Lohnbüro, Teesaal, Prüfhaus, Gasthaus, Arbeiterwohnungen",
+   "sha256": "ee4d7b09dbab0007b1de168928d93f77841653ba61ef18ebc108204f414072bf"
+  },
+  {
+   "id": "pz_ds_etagenbett",
+   "file": "props/pz_ds_etagenbett.png",
+   "width": 32,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Zweistöckiges Eisenbett mit grauen Decken",
+   "orte": "Dunscar – Arbeiterwohnungen, Gasthaus",
+   "sha256": "ca301faf13e8f6806a77869e9efb4a208e5dc5f62f97893dbab9420b18d52fe2"
+  },
+  {
+   "id": "pz_ds_spind",
+   "file": "props/pz_ds_spind.png",
+   "width": 24,
+   "height": 40,
+   "frames": 2,
+   "zweck": "Schmaler Blechspind, erst geschlossen, dann offen mit Jacke",
+   "orte": "Dunscar – Runddepot, Prüfhaus, Arbeiterwohnungen",
+   "sha256": "6ddc897f7d79d7d3dbed7f559e5259059683d656ca88932e43ea32edb3971278"
+  },
+  {
+   "id": "pz_ds_werkzeugregal",
+   "file": "props/pz_ds_werkzeugregal.png",
+   "width": 32,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Wandregal mit Schraubenschlüsseln, Ölkanne und Laterne",
+   "orte": "Dunscar – Prüfhaus, Runddepot",
+   "sha256": "bbabfb5c57355d26c327f5f2f0a7d8a9c4f71a708b573a3ae6e7c5b0ace503fd"
+  },
+  {
+   "id": "pz_ds_waschtisch",
+   "file": "props/pz_ds_waschtisch.png",
+   "width": 24,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Emaillebecken auf Eisengestell mit Krug und Spiegelscherbe",
+   "orte": "Dunscar – Apotheke, Gasthaus, Arbeiterwohnungen",
+   "sha256": "c5f5010aff30fddc8324a8cad4361f6b4cba8f9be040b19e734e31d1b5cde3f8"
+  },
+  {
+   "id": "pz_ds_wanduhr_stempel",
+   "file": "props/pz_ds_wanduhr_stempel.png",
+   "width": 16,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Pendeluhr mit darunterliegendem Stempelkasten",
+   "orte": "Dunscar – Lohnbüro, Prüfhaus, Runddepot",
+   "sha256": "56d056807aa0952145694e2f24d5cec34ee8bb1455a3e58d8534cce931dd941a"
+  },
+  {
+   "id": "pz_treppe_zimmer_ds",
+   "file": "props/pz_treppe_zimmer_ds.png",
+   "width": 32,
+   "height": 48,
+   "frames": 1,
+   "zweck": "Helle Kalktreppe mit rußigen Stufen und eisernem Geländer",
+   "orte": "ds_gasthaus",
+   "sha256": "d2777ecdaf891b9adfc4d606da4aac15c4d99a8830e3872eac25e02bb5419a31"
+  },
+  {
+   "id": "pz_stellwerk_gleistafel",
+   "file": "props/pz_stellwerk_gleistafel.png",
+   "width": 48,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Gleisplan mit zwei bernsteinfarbenen, einer roten und einer erloschenen Lampe",
+   "orte": "treffen_stellwerk",
+   "sha256": "f3d00baccc46be6da3a74627983eb8c7cd42cfd9f4a8f939ab4d38389ce5994b"
+  },
+  {
+   "id": "pz_stellwerk_streckenbuch",
+   "file": "props/pz_stellwerk_streckenbuch.png",
+   "width": 24,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Dienstbuch auf schrägem Pult mit Bleistift an einer Schnur",
+   "orte": "treffen_stellwerk",
+   "sha256": "388b447cad083fde2f33fce13ae49e5157369ddc2a4882823b40a543dc73fc5a"
+  },
+  {
+   "id": "pz_stellwerk_signallaterne",
+   "file": "props/pz_stellwerk_signallaterne.png",
+   "width": 16,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Handsignallaterne mit Bernsteinglas auf einem Halter",
+   "orte": "treffen_stellwerk",
+   "sha256": "9a931d4bc777c39ccbb50434b722e84853e7597a14a57dc4a4c6630030b54f6d"
+  },
+  {
+   "id": "pz_cw_direktorentisch",
+   "file": "props/pz_cw_direktorentisch.png",
+   "width": 48,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Schwerer Schreibtisch mit grüner Lederauflage, Siegel und Briefstapel",
+   "orte": "cw_villa",
+   "sha256": "6d4d3f7730b973210684975c15c12b4cd8c7b096cf863d89d7cb46df219a02ff"
+  },
+  {
+   "id": "pz_cw_buecherwand",
+   "file": "props/pz_cw_buecherwand.png",
+   "width": 32,
+   "height": 48,
+   "frames": 1,
+   "zweck": "Hohes Bücherregal mit angelehnter Leiter",
+   "orte": "cw_villa",
+   "sha256": "ae88648373815300a1e3ae54ffbdbe76e91a6eac25bb1e86829447df363278ca"
+  },
+  {
+   "id": "pz_cw_ohrensessel",
+   "file": "props/pz_cw_ohrensessel.png",
+   "width": 24,
+   "height": 32,
+   "frames": 1,
+   "zweck": "Dunkler Leder-Ohrensessel mit Messingnieten",
+   "orte": "cw_villa",
+   "sha256": "589690cdd5a54ab883cad942d51cdef9938b1d5112294aabc74a14667d7979ed"
+  },
+  {
+   "id": "pz_cw_sichtfenster_flach",
+   "file": "props/pz_cw_sichtfenster_flach.png",
+   "width": 32,
+   "height": 16,
+   "frames": 1,
+   "zweck": "Niedriges Sprossenfenster mit Glanzlichtern im Messingrahmen für eine Wandreihe",
+   "orte": "cw_sortierhalle",
+   "sha256": "9c2f7fb47390d9ed5e82b07d30cf2905b513d866fd725b1ee771fcafbc077090"
+  },
+  {
+   "id": "pz_cw_werkstattboden",
+   "file": "props/pz_cw_werkstattboden.png",
+   "width": 16,
+   "height": 16,
+   "frames": 4,
+   "zweck": "Vier kachelbare Dielen mit Leimspuren und Papierschnipseln im Streifen von 64 × 16 px",
+   "orte": "cw_buchbinderei",
+   "sha256": "b1172e30b3cedeb7a7a7004d02a2df3b274dd7f21acefbc9f60bcd5494ba96c1"
+  },
+  {
+   "id": "pz_bh_kutsche",
+   "file": "props/pz_bh_kutsche.png",
+   "width": 64,
+   "height": 48,
+   "frames": 1,
+   "zweck": "Geschlossene Reisekutsche mit Deichsel, Kupferbeschlägen und Frost an den Rädern",
+   "orte": "bh_kutschenhalle",
+   "sha256": "e72f20b091f8d5aa425127fc6d93cab67225e882b15b1b7358da907b8dbc5873"
+  },
+  {
+   "id": "pz_bh_kutsche_plane",
+   "file": "props/pz_bh_kutsche_plane.png",
+   "width": 64,
+   "height": 40,
+   "frames": 1,
+   "zweck": "Dieselbe Kutsche unter einer Plane mit freiliegenden Rädern",
+   "orte": "bh_kutschenhalle",
+   "sha256": "82a289ba8396e9767ae9b58c38ed33779a3806206543613c36782e4c4cb4e3bb"
+  }
+ ]
+}
