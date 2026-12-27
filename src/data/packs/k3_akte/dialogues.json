@@ -87,7 +87,8 @@
               "k3a_54_geschlossen"
             ],
             "hide_if_flags": [
-              "k3a_bilanz5"
+              "k3a_bilanz5",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -540,7 +541,7 @@
         ]
       },
       "k3a_11_s4": {
-        "text": "Nellie öffnet den Fahrkartenschrank vor dir. Er enthält weder Blankokarten noch Vorratsstempel, doch gerade eben ist dein Billett daraus gefallen.",
+        "text": "Nellie öffnet den Fahrkartenschrank vor dir. Er enthält weder Blankokarten noch Vorratsstempel, und doch ist heute früh dein Billett daraus gefallen.",
         "choices": [
           {
             "text": "Zur Untersuchung zurück.",
@@ -2632,6 +2633,13 @@
             "next": "k3a_41_s2"
           },
           {
+            "text": "Gibt es eine Gegenabschrift?",
+            "next": "k3a_41_wo",
+            "hide_if_clues": [
+              "k3a_41_c3"
+            ]
+          },
+          {
             "text": "Lagerabschrift untersuchen.",
             "next": "k3a_41_s3",
             "requires_clues": [
@@ -2747,6 +2755,15 @@
         ],
         "sets_flags": [
           "k3a_esther_gestellt"
+        ]
+      },
+      "k3a_41_wo": {
+        "text": "Esther zuckt mit den Schultern. „Jeder Auftrag hat eine Gegenabschrift. Die liegt nicht bei mir, sondern im Materiallager am Schwellenring. Sieh selbst nach.“",
+        "choices": [
+          {
+            "text": "Zurück zu den Belegen.",
+            "next": "k3a_41_start"
+          }
         ]
       }
     }
@@ -4081,7 +4098,7 @@
         "ending": "k3_gegenstimme"
       },
       "k3a_urteil_vollzaehlig": {
-        "text": "Du bestätigst Gallowmeres Rundruf trotz der Warnung. Die sechs getrennten Wege werden für deinen Befehl wieder zusammengeschaltet. Einwohner verlassen ihre Häuser zur Arbeit, auch zuvor Herausgeholte bleiben von deinem neuen Befehl nicht ausgenommen. Deine Karte trägt „Aufsicht“. Am Morgen hat die Schlucht sechs neue Eingänge.\n\nDies ist die endgültige Konsequenz deiner Wahl.",
+        "text": "Du bestätigst Gallowmeres Rundruf trotz der Warnung. Alle sechs Wege werden für deinen Befehl zusammengeschaltet. Einwohner verlassen ihre Häuser zur Arbeit, und niemand ist von deinem Befehl ausgenommen. Deine Karte trägt „Aufsicht“. Am Morgen hat die Schlucht sechs neue Eingänge.\n\nDies ist die endgültige Konsequenz deiner Wahl.",
         "choices": [
           {
             "text": "Dieses Ende endgültig bestätigen.",
@@ -4103,7 +4120,7 @@
         ]
       },
       "k3a_urteil_vollzaehlig_ja": {
-        "text": "Du bestätigst Gallowmeres Rundruf trotz der Warnung. Die sechs getrennten Wege werden für deinen Befehl wieder zusammengeschaltet. Einwohner verlassen ihre Häuser zur Arbeit, auch zuvor Herausgeholte bleiben von deinem neuen Befehl nicht ausgenommen. Deine Karte trägt „Aufsicht“. Am Morgen hat die Schlucht sechs neue Eingänge.",
+        "text": "Du bestätigst Gallowmeres Rundruf trotz der Warnung. Alle sechs Wege werden für deinen Befehl zusammengeschaltet. Einwohner verlassen ihre Häuser zur Arbeit, und niemand ist von deinem Befehl ausgenommen. Deine Karte trägt „Aufsicht“. Am Morgen hat die Schlucht sechs neue Eingänge.",
         "choices": [
           {
             "text": "Für jetzt genug."

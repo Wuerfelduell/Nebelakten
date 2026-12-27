@@ -251,6 +251,9 @@
             ],
             "hide_if_clues": [
               "anselm_rook"
+            ],
+            "hide_if_flags": [
+              "case_03_closed"
             ]
           },
           {
@@ -399,6 +402,9 @@
             ],
             "hide_if_clues": [
               "moll_confession"
+            ],
+            "hide_if_flags": [
+              "case_02_closed"
             ]
           },
           {
@@ -407,6 +413,9 @@
             "requires_honor": 50,
             "hide_if_clues": [
               "moll_confession"
+            ],
+            "hide_if_flags": [
+              "case_02_closed"
             ]
           },
           {
@@ -607,6 +616,14 @@
     "nodes": {
       "start": {
         "text": "Eine alte Frau in Schwarz legt Blumen auf ein Grab. „Hier liegt mein Mann. Er hat die Orgel gespielt, früher, für den Chor.“",
+        "texte": [
+          {
+            "requires_flags": [
+              "agnes_arrested"
+            ],
+            "text": "Eine alte Frau in Schwarz legt Blumen auf ein Grab. Sie sieht dich kühl an. „Zwei Tage haben sie mich in der Zelle behalten, wegen ein paar Kerzen. Dann haben sie mich gehen lassen. Hier liegt mein Mann. Er hat die Orgel gespielt, früher, für den Chor.“"
+          }
+        ],
         "choices": [
           {
             "text": "Du warst im Chor?",
@@ -649,12 +666,23 @@
       },
       "late": {
         "text": "Agnes Crane blickt nicht von dem Grab auf. „Du kommst wegen Miriam. Alle kommen jetzt wegen Miriam.“",
+        "texte": [
+          {
+            "requires_flags": [
+              "agnes_arrested"
+            ],
+            "text": "Agnes Crane blickt nicht von dem Grab auf. „Erst die Zelle wegen meiner Kerzen, und jetzt kommst du wegen Miriam. Alle kommen jetzt wegen Miriam.“"
+          }
+        ],
         "choices": [
           {
             "text": "Kennst du Thomas Rook?",
             "next": "rook",
             "hide_if_clues": [
               "agnes_rook"
+            ],
+            "hide_if_flags": [
+              "case_03_closed"
             ]
           },
           {
@@ -662,6 +690,9 @@
             "next": "bell",
             "hide_if_clues": [
               "agnes_bell"
+            ],
+            "hide_if_flags": [
+              "case_03_closed"
             ]
           },
           {

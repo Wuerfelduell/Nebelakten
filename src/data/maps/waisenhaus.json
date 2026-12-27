@@ -117,7 +117,8 @@
         }
       },
       "visible_if": {
-        "requires_quests_active": [
+        "requires_any_quests_active": [
+          "case_07",
           "case_08"
         ]
       }

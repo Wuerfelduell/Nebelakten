@@ -170,6 +170,8 @@ export function gateStarlingHinweise(content) {
     }
     for (const n of Object.values(d.nodes)) for (const c of n.choices ?? []) {
       if (gibt.has(c.next) && !(c.requires_flags ?? []).includes(SUCHE_FLAG)) c.requires_flags = [...(c.requires_flags ?? []), SUCHE_FLAG];
+      // Logikprüfung 27.12.: Wer Starling am Bahnsteig gesehen hat, bekommt keine Gerüchte über die Suche mehr (Pendelzug zurück nach Dunscar)
+      if (gibt.has(c.next) && !(c.hide_if_flags ?? []).includes('auf_starling_gesehen')) c.hide_if_flags = [...(c.hide_if_flags ?? []), 'auf_starling_gesehen'];
     }
     // Jede Stimme ist eine eigene Spur (Storybericht 02.12.: Ein einzelnes Gerücht führte bisher direkt zum Bahnsteig)
     for (const id of gibt) if (!d.nodes[id].sets_flags.includes(spurFlag(did))) d.nodes[id].sets_flags = [...d.nodes[id].sets_flags, spurFlag(did)];

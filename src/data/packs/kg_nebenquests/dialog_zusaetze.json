@@ -1576,7 +1576,7 @@
         ]
       },
       "kg_kodizill_offen": {
-        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält weder das Geld noch eine Entlastung in ihren anderen Verfahren.",
+        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält das Geld nicht.",
         "sets_flags": [
           "kg_kodizill_done",
           "kg_kodizill_offen"
@@ -1632,7 +1632,7 @@
         ]
       },
       "kg_kodizill_offen_erinnerung": {
-        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält weder das Geld noch eine Entlastung in ihren anderen Verfahren.",
+        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält das Geld nicht.",
         "choices": [
           {
             "text": "Weiter."

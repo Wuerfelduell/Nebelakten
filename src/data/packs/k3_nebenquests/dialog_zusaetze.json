@@ -752,6 +752,19 @@
         ],
         "hide_if_quests": [
           "k3n_falsche_zeit"
+        ],
+        "hide_if_flags": [
+          "k3z_aktiv"
+        ]
+      },
+      {
+        "text": "Eine Minute außerhalb der Schicht.",
+        "next": "k3n_falsche_zeit_beginn",
+        "requires_flags": [
+          "k3z_akt2_done"
+        ],
+        "hide_if_quests": [
+          "k3n_falsche_zeit"
         ]
       }
     ],
@@ -969,7 +982,7 @@
         }
       },
       "k3n_brief_aus_wexmoor_brief_lichtmeister": {
-        "text": "„Die Bestellung wurde vor deinem neuen Amt bezahlt. Du bekommst keinen Rat von mir und keine Empfehlung für deinen Fahrmeister. Liefere ab. Die Quittung geht an die Küche, nicht an mich. Zunder.“ Das Paket enthält Ware und Rechnung, kein persönliches Geschenk.",
+        "text": "„Die Bestellung wurde vor deiner Abreise bezahlt. Du bekommst keinen Rat von mir und keine Empfehlung. Liefere ab. Die Quittung geht an die Küche, nicht an mich. Zunder.“ Das Paket enthält Ware und Rechnung, kein persönliches Geschenk.",
         "gives_clues": [
           "k3n_brief_aus_wexmoor_spur1"
         ],
@@ -2038,6 +2051,19 @@
         "next": "k3n_letzte_lohnliste_beginn",
         "requires_flags": [
           "k3a_akt4_done"
+        ],
+        "hide_if_quests": [
+          "k3n_letzte_lohnliste"
+        ],
+        "hide_if_flags": [
+          "k3z_aktiv"
+        ]
+      },
+      {
+        "text": "Die Lohnblätter den Familien bringen.",
+        "next": "k3n_letzte_lohnliste_beginn",
+        "requires_flags": [
+          "k3z_akt4_done"
         ],
         "hide_if_quests": [
           "k3n_letzte_lohnliste"

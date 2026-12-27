@@ -105,7 +105,7 @@ test('Paket AT: zwölf Dunscarer Nebenaufträge mit Gerede, Bestiarium, Lesestü
   assert.equal(content.newspapers.filter((n) => n.id.startsWith('k3n_') && n.zeitung === 'dunscarer_kalkblatt').length, 8);
 });
 
-test('Paket AT: der Wartungssteg verbindet Schwellenring und Bruchstufen erst nach der Drehscheibe', () => {
+test('Paket AT: der Wartungssteg verbindet Schwellenring und Bruchstufen ab der Ankunft (Drehscheiben-Auftrag gestrichen, Logikprüfung 27.12.)', () => {
   const s = new GameState(content);
   for (const [from, to] of [['ds_schwellenring', 'ds_bruchstufen'], ['ds_bruchstufen', 'ds_schwellenring']]) {
     const door = content.maps[from].interactables.find((i) => i.to === to && i.id.startsWith('k3o_steg'));
@@ -113,7 +113,7 @@ test('Paket AT: der Wartungssteg verbindet Schwellenring und Bruchstufen erst na
     assert.ok(!s.meets(door.visible_if));
     assert.ok(content.maps[to].spawns[door.spawn], `${to}/${door.spawn}`);
   }
-  s.flags.add('k3n_drehscheibe_offen');
+  s.flags.add('k3_arrived');
   assert.ok(content.maps.ds_schwellenring.interactables.filter((i) => i.id.startsWith('k3o_steg')).every((d) => s.meets(d.visible_if)));
 });
 

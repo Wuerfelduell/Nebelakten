@@ -471,7 +471,7 @@
         ],
         "visible_if": {
           "requires_flags": [
-            "k3n_drehscheibe_offen"
+            "k3_arrived"
           ]
         }
       }
@@ -1103,7 +1103,7 @@
         ],
         "visible_if": {
           "requires_flags": [
-            "k3n_drehscheibe_offen"
+            "k3_arrived"
           ]
         }
       }

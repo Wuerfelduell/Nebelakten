@@ -566,8 +566,9 @@
       ],
       "facing": "left",
       "visible_if": {
-        "requires_quests_active": [
-          "pickpocket"
+        "requires_any_quests_active": [
+          "pickpocket",
+          "case_01"
         ],
         "hide_if_flags": [
           "kit_resolved"

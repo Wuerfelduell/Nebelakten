@@ -214,7 +214,11 @@ export class CombatRunde {
       } else {
         each((f) => { s.hp = Math.max(1, f.hpBefore); });
       }
-      text = (s.hasP2?.() && enc.lose_text_koop) || (enc.lose_text ?? (enc.practice ? 'Du liegst auf dem Rücken. Holt reicht dir die Hand.' : 'Dir wird schwarz vor Augen.'));
+      // `lose_text_varianten` [{...bedingungen, text}] am Kampf oder an seinem Gebiet: erste passende ersetzt den festen Text
+      // (z. B. Wexmoor ohne Zunder, wenn sie in der Zelle sitzt oder nach dem Lichtmeister-Ende nicht mehr kommt)
+      const zoneVar = enc.lose_text === s.content.zones?.[enc.zone]?.lose_text ? s.content.zones?.[enc.zone]?.lose_text_varianten : null;
+      const loseVar = (enc.lose_text_varianten ?? zoneVar ?? []).find((v) => s.meets(v));
+      text = (s.hasP2?.() && enc.lose_text_koop) || loseVar?.text || (enc.lose_text ?? (enc.practice ? 'Du liegst auf dem Rücken. Holt reicht dir die Hand.' : 'Dir wird schwarz vor Augen.'));
       // Seb 07.12.: Wer im Kampf fällt (zaehltAlsTod), dem sitzen die Stimmen im Nacken, nie bis zum Kontrollverlust; ohne
       // Pfad kostet es Nerven. Auf Albtraum stattdessen: Spielstand weg (albtraumTod, Text und Meldung am Ende von finish).
       this.permatod = albtraumTod(s, enc, this);

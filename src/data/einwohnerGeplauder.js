@@ -71,7 +71,7 @@ const SAETZE = {
     { text: T('Man redet vom neuen Gesicht im Revier. Bringt die Toten zum Reden, sagt man.', 'People talk about the new face at the station. Makes the dead talk, they say.'), if: { requires_quests_done: ['case_02'] } },
     { text: T('Das Revier hat gründlich ausgemistet. Keiner singt mehr für Vey.', 'The station’s had a proper clear-out. Nobody sings for Vey anymore.'), if: { requires_quests_done: ['case_03'], hide_if_flags: ['c3_wrong'] } }, // falsch gelöst: Holt fliegt, Rook bleibt
     { text: T('Die Uhr am Nordtor schlägt wieder richtig. Um 3:33 schau ich trotzdem weg.', 'The North Gate clock strikes right again. At 3:33 I still look away.'), if: { requires_quests_done: ['case_04'], requires_flags: ['voices_returned'] } }, // Codex PP M5: sonst singt die Uhr weiter
-    { text: T('Die Gießerei am Kanal ist kalt. Endlich schläft man wieder.', 'The foundry by the canal has gone cold. You can finally sleep again.'), if: { requires_quests_done: ['case_05'] } },
+    { text: T('Die Gießerei am Kanal ist kalt. Endlich schläft man wieder.', 'The foundry by the canal has gone cold. You can finally sleep again.'), if: { requires_quests_done: ['case_05'], hide_if_flags: ['bell_rang'] } }, // bei c5_early/c5_rust hat die Glocke geschlagen
     { text: T('Die Ashcombes werfen wieder Schatten. Sagt das Dienstmädchen.', 'The Ashcombes cast shadows again. So the maid says.'), if: { requires_quests_done: ['case_06'], requires_flags: ['shadows_returned'] } }, // Codex PP M6
     { text: T('Ertrunken im trockenen Kontor. Und Price wollte den Neffen hängen.', 'Drowned in a dry counting house. And Price wanted to hang the nephew.'), if: { requires_quests_done: ['case_07'] } },
     { text: T('Die Kinder von St. Brigid schlafen wieder. In ihren Betten.', 'The St Brigid children sleep again. In their own beds.'), if: { requires_quests_done: ['case_08'], requires_flags: ['wren_arrested'] } }, // Codex PP S2: mit dem Rattenfänger wandern sie weiter
@@ -81,7 +81,7 @@ const SAETZE = {
     { text: T('Mag Ashdown ist erledigt? Dann wird Schnaps bald teurer.', 'Mag Ashdown is finished? Then gin will be dearer soon.'), if: { requires_quests_done: ['kopfgeld_koenigin'] } },
     { text: T('Unten in den Gaskanälen quakt nichts mehr. Mott ist ganz gerührt.', 'Nothing croaks down in the gas canals anymore. Mott’s quite touched.'), if: { requires_quests_done: ['toad'] } },
     { text: T('Greta hat wieder einen Hund. Und schließt nachts trotzdem ab.', 'Greta has a dog again. And still locks up at night.'), if: { requires_quests_done: ['fog_hound'] } },
-    { text: T('Marlowe grüßt dich auf der Straße. Das macht sie sonst bei keinem.', 'Marlowe greets you in the street. She doesn’t do that for anyone else.'), if: { requires_flags: ['marlowe_trusts'] } },
+    { text: T('Marlowe grüßt dich auf der Straße. Das macht sie sonst bei keinem.', 'Marlowe greets you in the street. She doesn’t do that for anyone else.'), if: { requires_flags: ['marlowe_trusts', 'k2_arrived'] } }, // erst bei der Rückkehr, vorher wirst du gesucht
     { text: T('Du warst doch fort, in Wexmoor? Man riecht das Moor noch an dir.', 'Weren’t you gone, to Wexmoor? You still smell of the bog.'), if: { requires_flags: ['kapitel2_done'] } },
     { text: T('Man erzählt, du warst oben. Ganz oben. Erzähl mir nichts, ich will’s nicht wissen.', 'They say you’ve been up. All the way up. Don’t tell me, I don’t want to know.'), if: { requires_flags: ['k4_arrived'] } },
     { text: T('Der Kanal stinkt heute nach Wachs. Das tut er nur, wenn wieder einer fehlt.', 'The canal stinks of wax today. It only does that when someone else is missing.'), wann: ['morgen', 'abend'] },
@@ -124,7 +124,7 @@ const SAETZE = {
     { text: T('Der Sturm treibt Kalk durch jede Ritze. Morgen husten alle.', 'The storm drives lime through every crack. Tomorrow everyone coughs.'), wetter: ['sturm'] },
     { text: T('Klarer Tag. Dann sieht man von hier oben die Gleise bis ans Ende.', 'A clear day. Then from up here you can see the tracks right to the end.'), wetter: ['klar'], wann: TAG },
     { text: T('Unter dem Fels schläft was. Und wer zu laut gräbt, weckt es.', 'Something sleeps under the rock. And whoever digs too loud wakes it.'), if: { requires_flags: ['k3r_gott_gehoert'] } },
-    { text: T('Du suchst den Professor, hört man. Such leise.', 'You’re looking for the professor, I hear. Look quietly.'), if: { requires_flags: ['k3_starling_suche'] } },
+    { text: T('Du suchst den Professor, hört man. Such leise.', 'You’re looking for the professor, I hear. Look quietly.'), if: { requires_flags: ['k3_starling_suche'], hide_if_flags: ['auf_starling_gesehen'] } },
     { text: T('Man sagt, du hast ihn am Bahnsteig gesehen. Starling. Und lebst noch.', 'They say you saw him on the platform. Starling. And you’re still alive.'), if: { requires_flags: ['auf_starling_gesehen'] } },
     { text: T('Der Hauer aus dem Klopfbruch ist wieder oben. Er redet nicht drüber.', 'The hewer from the Knock Quarry is back up. He won’t talk about it.'), if: { requires_quests_done: ['nba_hauer'] } },
     { text: T('Die Lohntüten haben wieder Namen. Meine stimmt sogar.', 'The pay packets have names again. Mine’s even right.'), if: { requires_quests_done: ['nba_lohntueten'] } },
@@ -205,8 +205,8 @@ const GESPRAECHE = {
     { zeilen: [T('Bleib im Licht heute.', 'Stay in the light today.'), T('Welches Licht?', 'What light?'), T('Eben.', 'Exactly.')], wetter: ['nebel'] },
     { zeilen: [T('Silas schenkt heute aus, bis der Letzte umfällt.', 'Silas is pouring tonight till the last one falls over.'), T('Dann bin ich der Letzte.', 'Then I’ll be the last.')], wann: ABEND },
     { zeilen: [T('Hast du den neuen Stern gesehen?', 'Have you seen the new star?'), T('Sieht aus wie ein Auge.', 'Looks like an eye.'), T('Schau nicht so lange hin.', 'Don’t look at it too long.')], if: { requires_quests_active: ['case_09'] } },
-    { zeilen: [T('Die Kinder im Waisenhaus schlafen wieder durch.', 'The children at the orphanage sleep through again.'), T('Und Benji?', 'And Benji?'), T('Frag lieber nicht.', 'Better not ask.')], if: { requires_quests_done: ['case_08'], requires_flags: ['wren_arrested'] } },
-    { zeilen: [T('Wo ist eigentlich das neue Gesicht aus dem Revier hin?', 'Where did that new face from the station go, anyway?'), T('Mit dem Nachtzug fort, heißt es. Ins Moor.', 'Off on the night train, they say. Into the moor.')], if: { requires_flags: ['kapitel1_done'] } },
+    { zeilen: [T('Die Kinder im Waisenhaus schlafen wieder durch.', 'The children at the orphanage sleep through again.'), T('Und Benji?', 'And Benji?'), T('Frag lieber nicht.', 'Better not ask.')], if: { requires_quests_done: ['case_08'], requires_flags: ['wren_arrested'], hide_if_flags: ['benji_found'] } },
+    { zeilen: [T('Wo ist eigentlich das neue Gesicht aus dem Revier hin?', 'Where did that new face from the station go, anyway?'), T('Mit dem Nachtzug fort, heißt es. Ins Moor.', 'Off on the night train, they say. Into the moor.')], if: { requires_flags: ['k2_arrived'] } }, // erst nach der Abreise (kapitel1_done fällt schon am Ende von Fall 9)
     { zeilen: [T('Bald ist Laternennacht.', 'Lantern Night soon.'), T('Ich bau dieses Jahr ein Kerzenboot mit Segel.', 'This year I’m building a candle boat with a sail.'), T('Das sinkt.', 'That’ll sink.')], if: { requires_flags: ['fs_laternennacht_ankuendigung'] } },
   ],
   wexmoor: [
@@ -225,7 +225,7 @@ const GESPRAECHE = {
   dunscar: [
     { zeilen: [T('Wie viele waren heute unten?', 'How many were down today?'), T('Vierzig.', 'Forty.'), T('Und oben?', 'And back up?'), T('Frag nicht.', 'Don’t ask.')], wann: ABEND },
     { zeilen: [T('Hast du den Alten unter dem Fels schon mal gehört?', 'Ever heard the Old One under the rock?'), T('Einmal. Seitdem schlaf ich mit Licht.', 'Once. I’ve slept with a light ever since.')], if: { requires_flags: ['k3r_gott_gehoert'] } },
-    { zeilen: [T('Da fragt jemand nach Starling.', 'Someone’s asking about Starling.'), T('Mutig.', 'Brave.'), T('Oder dumm.', 'Or daft.')], if: { requires_flags: ['k3_starling_suche'] } },
+    { zeilen: [T('Da fragt jemand nach Starling.', 'Someone’s asking about Starling.'), T('Mutig.', 'Brave.'), T('Oder dumm.', 'Or daft.')], if: { requires_flags: ['k3_starling_suche'], hide_if_flags: ['auf_starling_gesehen'] } },
     { zeilen: [T('Ganz schön kalt heute.', 'Pretty cold today.'), T('Im Bruch ist es wärmer.', 'It’s warmer in the quarry.'), T('Im Bruch ist alles wärmer. Auch das Sterben.', 'Everything’s warmer in the quarry. Dying too.')], wetter: ['frost'] },
     { zeilen: [T('Regnet’s?', 'Raining?'), T('Hier? In Dunscar?', 'Here? In Dunscar?'), T('Dann ist es Kalk, der vom Himmel fällt.', 'Then it’s lime falling from the sky.')], wetter: ['regen'] },
     { zeilen: [T('Die Lohntüten stimmen wieder.', 'The pay packets are right again.'), T('Wer hat das gerichtet?', 'Who fixed that?'), T('Jemand Fremdes. Hat nicht mal was dafür genommen.', 'Some outsider. Didn’t even take anything for it.')], if: { requires_quests_done: ['nba_lohntueten'] } },

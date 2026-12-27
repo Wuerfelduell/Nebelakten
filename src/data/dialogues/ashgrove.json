@@ -662,6 +662,12 @@
   "price": {
     "start": [
       {
+        "node": "gesucht",
+        "requires_flags": [
+          "kapitel1_done"
+        ]
+      },
+      {
         "node": "after",
         "requires_flags": [
           "case_01_closed"
@@ -935,7 +941,7 @@
         ]
       },
       "rook": {
-        "text": "Rook. Um Mitternacht. Zweimal ist er nicht gekommen, genau in den Nächten, als das Mädchen verschwand. Ich hab's nicht gemeldet. Man verpfeift keinen Kollegen.\n\n... Jetzt hab ich's doch getan, oder?",
+        "text": "Rook. Um Mitternacht. Zweimal ist er nicht gekommen: in der Nacht, als Elias in den Kanal ging, und in der Nacht, als das Mädchen verschwand. Ich hab's nicht gemeldet. Man verpfeift keinen Kollegen.\n\n... Jetzt hab ich's doch getan, oder?",
         "gives_clues": [
           "price_rook"
         ],
@@ -956,6 +962,14 @@
           {
             "text": "Ich war es nicht, Price.",
             "next": "after"
+          }
+        ]
+      },
+      "gesucht": {
+        "text": "Price legt die Hand an den Knüppel, sieht sich um und nimmt sie wieder weg. „Ich hab Befehl, dich festzunehmen“, sagt er leise. „Ich zähl bis zehn. Lass dich in Ashgrove nicht mehr blicken.“",
+        "choices": [
+          {
+            "text": "Ich bin schon weg."
           }
         ]
       }
@@ -1048,6 +1062,18 @@
           }
         ]
       },
+      "heard_caught": {
+        "text": "So'n Singsang, ganz leise, vom Wasser her. Mitten in der Nacht. Mir is' richtig kalt geworden. Und dann war die Laterne an der Brücke aus. ... Hilft dir das? Dann vergiss die Kasse, ja?",
+        "gives_clues": [
+          "kit_heard"
+        ],
+        "choices": [
+          {
+            "text": "Erst die Kasse.",
+            "next": "caught"
+          }
+        ]
+      },
       "bluff": {
         "text": "Beweis es doch! Wer sagt das? Eine Aussage, pfff. Das kann jeder sein.",
         "choices": [
@@ -1060,6 +1086,13 @@
       "caught": {
         "text": "Die Münzen, der Mantelfetzen, und Greta hat mich gesehen? ... Okay, okay. Hier. Is' eh fast nix drin.",
         "choices": [
+          {
+            "text": "Vorher noch: Was hast du letzte Nacht am Kanal gehört?",
+            "next": "heard_caught",
+            "hide_if_clues": [
+              "kit_heard"
+            ]
+          },
           {
             "text": "Du kommst mit zu Constable Price.",
             "next": "arrest"
@@ -1182,7 +1215,20 @@
         "choices": [
           {
             "text": "Eine Hexe namens Miriam Vey entführt Kinder für ein Ritual.",
-            "next": "vey"
+            "next": "vey",
+            "requires_conclusions": [
+              "lured_by_vey"
+            ],
+            "hide_if_flags": [
+              "case_02_closed"
+            ]
+          },
+          {
+            "text": "Eine Hexe namens Miriam Vey entführt Kinder für ein Ritual.",
+            "next": "vey",
+            "requires_flags": [
+              "case_02_closed"
+            ]
           },
           {
             "text": "Der Ermittler hat den Nebelhund vom Kanal vertrieben.",

@@ -243,7 +243,8 @@
         "k2_akt1_done"
       ],
       "hide_if_flags": [
-        "k2a_tinte_done"
+        "k2a_tinte_done",
+        "k2a_tinte_gestellt"
       ]
     }
   },
@@ -533,7 +534,8 @@
         "k2_akt2_done"
       ],
       "hide_if_flags": [
-        "k2a_bittere_mittel_done"
+        "k2a_bittere_mittel_done",
+        "k2a_bittere_mittel_gestellt"
       ]
     }
   },
@@ -823,7 +825,8 @@
         "k2_akt2_done"
       ],
       "hide_if_flags": [
-        "k2a_hafenrecht_done"
+        "k2a_hafenrecht_done",
+        "k2a_hafenrecht_gestellt"
       ]
     }
   },

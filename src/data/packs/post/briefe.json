@@ -398,7 +398,8 @@
     "ausloeser": {
       "requires_flags": [
         "k3_arrived",
-        "post_kontakt_elsbeth"
+        "post_kontakt_elsbeth",
+        "k2_rowe_frei"
       ],
       "tage_nach": 0,
       "beziehung_min": 0,

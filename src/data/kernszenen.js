@@ -166,7 +166,7 @@ export const KERNSZENEN = [
     ['k3z_4', 'k3z_akt4', 'pc_k3z_rundruf', 'Dunscar', ['staub'], ['Was hat die alte Leitung über die Verschollenen verschwiegen?', 'Und warum bebt die Schlucht unter der Stadt bei jedem Ruf?'], 'kapitel3_done'],
     ['k3z_5', 'k3z_akt5', 'pc_k3z_feierabend', 'Dunscar', [], ['Hol die Lebenden heraus.', 'Am letzten Bahnsteig entscheidest du über den Nachtzug.'], 'kapitel3_done'],
     ['k3_nacht', 'k3_starling', 'pc_k3_nacht', 'Dunscar, Signalhang', [], ['In der Nacht deines Aufstiegs springen alle Signale auf Grün.', 'Ein Zug ohne Lok ruft zum ersten Mal deinen echten Namen. Starling weiß es.'], 'kapitel3_done'],
-    ['k4_auftakt', 'k4_aufstieg', 'pc_k4_auftakt', 'Calderwick', ['staub'], ['Calderwick, die Stadt der Gefallenen.', 'Hier unten verschwinden Gefallene, und die Spur führt zu Starling.'], 'kapitel4_done'],
+    ['k4_auftakt', 'k4_aufstieg', 'pc_k4_auftakt', 'Calderwick', ['staub'], ['Calderwick, die Stadt der Gefallenen.', 'Hier unten verschwinden Gefallene, und Starling ist dir wieder einen Schritt voraus.'], 'kapitel4_done'],
   ].map(([id, quest, name, ort, fx, zeilen, bis = 'kapitel2_done']) => ({
     id, quest, wann: (f) => !f(bis),
     shots: () => [{ folge: k1(name), ort, fx, zeilen: zeilen.map(z) }],

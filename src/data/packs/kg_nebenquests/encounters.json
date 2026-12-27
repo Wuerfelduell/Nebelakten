@@ -88,7 +88,7 @@
       "map": "gaskanaele",
       "spawn": "default"
     },
-    "lose_text": "Du kommst auf der Pritsche im Revier zu dir. Der Auftrag bleibt offen; nach einer Pause kannst du zurückkehren.",
+    "lose_text": "Du kommst am Fuß der Leiter in den Gaskanälen zu dir. Der Auftrag bleibt offen; nach einer Pause kannst du zurückkehren.",
     "flee_text": "Du ziehst dich zurück. Du kannst den Ort später erneut aufsuchen.",
     "win_text": "Der Geist zerfällt. Du ziehst Orrin vom undichten Ventil zur Leiter und übergibst ihn Hale.",
     "occult": true

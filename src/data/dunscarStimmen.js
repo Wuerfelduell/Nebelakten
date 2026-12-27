@@ -394,7 +394,18 @@ const FIGUREN = {
     themen: [
       { label: L('Worauf wartest du hier?', 'What are you waiting for here?'),
         text: L('„Auf die letzte Schicht.“ Gallowmere sieht auf die Gleise. „Sie wurde nie abgemeldet. Solange einer fehlt, ist die Liste offen. Solange die Liste offen ist, bin ich im Dienst.“ Er lächelt nicht. „Es ist eine sehr lange Schicht.“',
-          '“For the last shift.” Gallowmere looks at the tracks. “It was never signed off. As long as one is missing, the list stays open. As long as the list is open, I am on duty.” He does not smile. “It is a very long shift.”') },
+          '“For the last shift.” Gallowmere looks at the tracks. “It was never signed off. As long as one is missing, the list stays open. As long as the list is open, I am on duty.” He does not smile. “It is a very long shift.”'),
+        // Nach einem Nachtzug-Ende ist die Schicht nicht mehr „offen“: je Ende eine eigene Antwort.
+        texte: [
+          { requires_flags: ['k3a_end_feierabend'], text: L('„Auf nichts mehr.“ Gallowmere hält die Liste, als wisse er nicht, wohin damit. „Die Schicht ist abgemeldet. Ich stehe trotzdem hier. Siebzig Jahre gewöhnt man sich nicht in einer Nacht ab.“',
+            '“For nothing any more.” Gallowmere holds the list as if he does not know where to put it. “The shift has been signed off. I stand here anyway. You do not unlearn seventy years in one night.”') },
+          { requires_flags: ['k3a_end_stilllegung'], text: L('„Auf einen Zug, der nicht mehr kommt.“ Gallowmeres Echo ist dünner geworden. „Die Leitung ist getrennt. Ich bin eine Ansage ohne Strecke.“',
+            '“For a train that no longer comes.” Gallowmere’s echo has grown thinner. “The line is cut. I am an announcement without a route.”') },
+          { requires_flags: ['k3a_end_gegenstimme'], text: L('„Auf deine Zustimmung.“ Gallowmere tippt auf eine Zeile in Bleistift. „Ohne dich fährt nichts. Ich warte, wie es die Vorschrift verlangt.“',
+            '“For your consent.” Gallowmere taps a line written in pencil. “Without you, nothing runs. I wait, as regulations require.”') },
+          { requires_flags: ['k3a_end_vollzaehlig'], text: L('„Auf nichts. Die Liste ist vollzählig.“ Gallowmere salutiert vor dir. „Die Schicht wartet auf deinen Befehl, Aufsicht.“',
+            '“For nothing. The list is complete.” Gallowmere salutes you. “The shift awaits your order, Supervisor.”') },
+        ] },
       { label: L('Für wen hast du die Liste wirklich geführt?', 'Who did you really keep the list for?'), gott: true,
         text: L('Gallowmeres Hand bleibt über der Liste stehen. „Für den Abnehmer. Jede Schicht, jeder Name, abgezeichnet und nach unten durchgereicht.“ Sein Echo klingt einen Augenblick wie eine andere, viel ältere Stimme. „Starling hat meinen Posten gekauft. Ich bin nur noch die Ansage.“',
           'Gallowmere’s hand stops above the list. “For the recipient. Every shift, every name, signed off and passed down.” For a moment his echo sounds like another, far older voice. “Starling bought my post. I am only the announcement now.”') },
@@ -447,6 +458,7 @@ function applyHauptfiguren(content) {
       d.nodes[id] = {
         text: t.text,
         ...(t.gott ? { sets_flags: ['k3r_gott_gehoert'] } : {}),
+        ...(t.texte ? { texte: t.texte } : {}),
         choices: [{ text: f.weiter, next: key }, { text: f.abschied }],
       };
       node.choices.splice(Math.max(0, node.choices.length - 1), 0, { text: t.label, next: id });

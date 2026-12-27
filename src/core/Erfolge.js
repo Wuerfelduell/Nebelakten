@@ -104,7 +104,8 @@ const COUNTERS = {
   rivale_sieg: (s) => (rivalen(s).some((r) => r.status === 'erledigt' && r.bogen >= 4) ? 1 : 0),
   nebelkaempfe: (s) => z(s, 'nebel'),
   // Runde 2 (Seb 04.12.2026)
-  kg_beste: (s) => Object.entries(KG_BESTE).filter(([fall, id]) => s.endings?.[fall] === id).length,
+  // Fall 7 löst man am besten zusammen mit Fall 8 (c8_perfect schließt beide, setzt aber nur endings.case_08)
+  kg_beste: (s) => Object.entries(KG_BESTE).filter(([fall, id]) => s.endings?.[fall] === id || (fall === 'case_07' && s.endings?.case_08 === 'c8_perfect')).length,
   kg_schwarz: (s) => (Object.entries(s.endings ?? {}).some(([fall, id]) => /^case_0\d$/.test(fall) && (s.content.endings?.[id]?.honor ?? 0) < 0) ? 1 : 0),
   wx_akten: (s) => Object.keys(s.endings ?? {}).filter((fall) => fall.startsWith('k2a_')).length,
   bestiar_arten: (s) => Object.values(s.bestiar ?? {}).filter((e) => e?.seen || e?.wins > 0).length,
