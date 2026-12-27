@@ -89,7 +89,7 @@ Chapter 3 ends with the fight against Starling at the Dunscar end station. Wheth
 1. **Esc → Help → Export playtest package** (phone: gear at the top right → Help → Export playtest package)
 2. The browser downloads **one** file: `nebelakten-playtest-YYYYMMDD-hhmm.json` (usually in *Downloads*, on an iPhone in the *Files* app).
 3. Send this file to Seb (as agreed). It contains your notes, the combat log and statistics. No personal data except what you write in notes yourself.
-4. After each chapter, fill out the [online questionnaire](https://wuerfelduell.github.io/Nebelakten/fragebogen.html?lang=en) while everything is fresh (2–3 minutes, works on a phone).
+4. After each chapter, fill out the [online questionnaire](https://wuerfelduell.github.io/Nebelakten/fragebogen.html?lang=en) while everything is fresh (2–3 minutes, works on a phone). In the game you also find it under **Esc → Help → Playtest questionnaire** (chapter and language are then preselected).
 
 **Optional, with an account:** if you sign in under main menu → **Extras** → **Account & Cloud** (email and password), the note button reads "Save and upload", and your notes reach Seb right away. Notes you saved earlier can be sent from the note list (N → All notes) with **Upload**. Please still send the package at the end, because only it contains the combat log.
 
