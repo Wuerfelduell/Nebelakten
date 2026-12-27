@@ -3321,6 +3321,8 @@ for (const id of ['wx_pfandleiherin', 'k2a_senn', 'k2a_veit', 'k2a_noll']) {
 }
 /** Senn, Veit und Noll kämpfen jetzt mit eigenen Blättern (64x64, Reihen idle/attack1/attack2/hurt/defeated). */
 for (const id of ['k2a_senn', 'k2a_veit', 'k2a_noll']) BATTLE_SHEETS[`enemy_${id}`] = [`battle/enemy_${id}.png`, 64];
+// Optik-Durchsicht 27.12.: Die drei Blätter haben nur attack1/attack2, ohne Alias spielte der Angriff keine Animation.
+for (const id of ['k2a_senn', 'k2a_veit', 'k2a_noll']) ANIM_ALIASES[`enemy_${id}`] = { attack: 'attack1', special: 'attack2', cast: 'attack2' };
 Object.assign(ENCOUNTER_SHEETS, { k2a_tinte_kampf: 'enemy_k2a_senn', k2a_bittere_mittel_kampf: 'enemy_k2a_veit', k2a_hafenrecht_kampf: 'enemy_k2a_noll' });
 /** Zwei Stände (48x32): Mauds Pfandtisch am Salzmarkt, Minas Reisebedarf am Quittungsmarkt (Deko in den Kartendaten). */
 for (const id of ['wx_pfandtisch', 'cwo_marktstand_tisch']) { WHOLE_PROPS[id] = `props/${id}.png`; SHEETS[id] = `props/${id}.png`; }
