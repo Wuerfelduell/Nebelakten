@@ -1120,19 +1120,35 @@
           }
         }
       ],
-      "abschluss_ohne_abgabe": {
-        "wenn": {
-          "requires_flags": [
-            "k2_fenn_found",
-            "k2_end_lichtmeister"
-          ],
-          "hide_if_flags": [
-            "k2_s_fenn_done"
-          ]
+      "abschluss_ohne_abgabe": [
+        {
+          "wenn": {
+            "requires_flags": [
+              "k2_fenn_found",
+              "k2_end_lichtmeister",
+              "k2v_fenn_erzaehlt"
+            ],
+            "hide_if_flags": [
+              "k2_s_fenn_done"
+            ]
+          },
+          "title": "Am Steg erzählt",
+          "text": "Du hast Zunder am Steg gesagt, dass Marens Name an der Wand steht. Mehr Zeit blieb nicht. Sie kommt nicht mehr zum Kahn, und an die Tür des neuen Lichtmeisters klopft sie nicht.\n\nIn deinem Notizbuch steht die Zeile: „Maren Fenn, Hutmacherin, aus Kettlegate.“ Das lange Gespräch über ihre Mutter wollte Zunder im Kahn führen. Dazu kommt es nicht mehr."
         },
-        "title": "Gefunden, nicht erzählt",
-        "text": "Du hast Maren Fenns Namen an der Wand gefunden. Zunder erfährt es nicht von dir. Sie kommt nicht mehr zum Kahn, und an die Tür des neuen Lichtmeisters klopft sie nicht.\n\nIn deinem Notizbuch steht die Zeile jetzt zweimal: „Maren Fenn, Hutmacherin, aus Kettlegate.“ Einmal von der Wand abgeschrieben, einmal für Zunder. Die zweite wird niemand lesen."
-      }
+        {
+          "wenn": {
+            "requires_flags": [
+              "k2_fenn_found",
+              "k2_end_lichtmeister"
+            ],
+            "hide_if_flags": [
+              "k2_s_fenn_done"
+            ]
+          },
+          "title": "Gefunden, nicht erzählt",
+          "text": "Du hast Maren Fenns Namen an der Wand gefunden. Zunder erfährt es nicht von dir. Sie kommt nicht mehr zum Kahn, und an die Tür des neuen Lichtmeisters klopft sie nicht.\n\nIn deinem Notizbuch steht die Zeile jetzt zweimal: „Maren Fenn, Hutmacherin, aus Kettlegate.“ Einmal von der Wand abgeschrieben, einmal für Zunder. Die zweite wird niemand lesen."
+        }
+      ]
     },
     "k2_s_druce": {
       "title": "Das siebte Tor",
@@ -13574,11 +13590,23 @@
           "choices": [
             {
               "text": "Du kommst mit. Als Zeuge.",
-              "next": "zeuge"
+              "next": "zeuge",
+              "requires_flags": [
+                "k2_price_done"
+              ]
             },
             {
               "text": "Geh. Ins Licht, wohin auch immer.",
-              "next": "gehen"
+              "next": "gehen",
+              "requires_flags": [
+                "k2_price_done"
+              ]
+            },
+            {
+              "text": "Noch nicht. Erst muss Price aus Kettlegate verschwinden.",
+              "hide_if_flags": [
+                "k2_price_done"
+              ]
             }
           ]
         },
@@ -16852,7 +16880,24 @@
         "boss": 1.4
       },
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Ein Torfstecher zieht dich an einem Seil aus dem Schlick. „Du hast deinen Namen geschrien“, sagt er. „Gut so. Wer ihn noch weiß, kommt zurück.“"
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Ein Torfstecher zieht dich an einem Seil aus dem Schlick. „Du hast deinen Namen geschrien“, sagt er. „Gut so. Wer ihn noch weiß, kommt zurück.“"
+        }
+      ]
     },
     "wx_leuchtturm": {
       "name": "Der Leuchtturm",
@@ -17205,7 +17250,24 @@
         "boss": 1.4
       },
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, ein nasses Tuch über den Augen. Wer es dir umgebunden hat, weißt du nicht. Ins Licht siehst du so schnell nicht wieder."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, ein nasses Tuch über den Augen. Wer es dir umgebunden hat, weißt du nicht. Ins Licht siehst du so schnell nicht wieder."
+        }
+      ]
     },
     "wx_salzwatt": {
       "name": "Das Salzwatt",
@@ -17615,7 +17677,24 @@
         "boss": 1.4
       },
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Ein Fischer zieht dich halb ertrunken ins Boot und setzt dich am Torfstich ab. Er flucht eine halbe Stunde und kocht dann Tee."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Ein Fischer zieht dich halb ertrunken ins Boot und setzt dich am Torfstich ab. Er flucht eine halbe Stunde und kocht dann Tee."
+        }
+      ]
     },
     "wx_altstadt": {
       "name": "Die Versunkene Altstadt",
@@ -17990,7 +18069,24 @@
         "boss": 1.4
       },
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Mutter Sedge zieht dich an einem Seil durch die Bohlen nach oben und gibt dir eine Ohrfeige. Dann schickt sie dich heim."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Mutter Sedge zieht dich an einem Seil durch die Bohlen nach oben und gibt dir eine Ohrfeige. Dann schickt sie dich heim."
+        }
+      ]
     }
   },
   "encounters": {
@@ -18048,7 +18144,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Hagen Wisp legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Hagen Wisp legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "ez_brennerin": {
       "name": "Mara Docht, die Brennerin",
@@ -18104,7 +18217,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Mara Docht legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Mara Docht legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "ez_spinnerin": {
       "name": "Agathe Garn, die Spinnerin",
@@ -18160,7 +18290,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Agathe Garn legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Agathe Garn legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "ez_baender": {
       "name": "Tobin Krell, der Bänder",
@@ -18216,7 +18363,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Tobin Krell legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Tobin Krell legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "ez_maskenwirt": {
       "name": "Ambrose Fell, der Maskenwirt",
@@ -18272,7 +18436,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Ambrose Fell legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Ambrose Fell legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "ez_glockenfischer": {
       "name": "Ole Tamsen, der Glockenfischer",
@@ -18328,7 +18509,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Ole Tamsen legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Ole Tamsen legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "ez_schleusendieb": {
       "name": "Fitz Hallow, der Schleusendieb",
@@ -18384,7 +18582,24 @@
       "ramp": 0.02,
       "hp_mult": 1.8,
       "dmg_mult": 1.5,
-      "duo_full": true
+      "duo_full": true,
+      "lose_text_varianten": [
+        {
+          "requires_flags": [
+            "k2_end_lichtmeister"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Fitz Hallow legt man sich nicht an. Das weiß hier jedes Kind."
+        },
+        {
+          "requires_flags": [
+            "k2_zunder_gone"
+          ],
+          "hide_if_flags": [
+            "k2_zunder_free"
+          ],
+          "text": "Du wachst im Kahn auf, allein. Wer dich hergebracht hat, weißt du nicht. Mit Fitz Hallow legt man sich nicht an. Das weiß hier jedes Kind."
+        }
+      ]
     },
     "price_wx_fight": {
       "name": "Constable Price",

@@ -62,6 +62,8 @@ const GEREDE_ART = ['laterne', 'laterne', 'laterne', 'faden', 'faden', 'maske', 
 const ZEITUNG_ART = ['laterne', 'faden', 'maske', 'waage', 'moor'];
 const BLATT = { wexmoor: 'bote', dunscar: 'dunscarer_kalkblatt', calderwick: 'calderwicker_anzeiger', briarholt: 'briarholter_kurblatt' };
 const GEREDE_STAEDTE = Object.keys(BLATT);
+/** Gerede/Meldungen, die Moor, Watt oder Hafen nennen, passen nur nach Wexmoor (Dunscar, Calderwick, Briarholt haben nichts davon). */
+const NUR_WEXMOOR = /\b(Moor|Watt|Hafen\w*)\b/;
 
 export const pct = (s) => String(s ?? '').replaceAll('{pct}', String(DR_PCT));
 const fill = (s, vars = {}) => Object.entries(vars).reduce((t, [k, v]) => t.replaceAll(`{${k}}`, String(v)), pct(s));
@@ -169,6 +171,7 @@ function applyGerede(content, n) {
     const kind = GEREDE_ART[i];
     if (!kind) return;
     for (const city of GEREDE_STAEDTE) {
+      if (city !== 'wexmoor' && NUR_WEXMOOR.test(text)) continue;
       const own = (content.gossip[city] ??= {});
       for (const map of Object.keys(own)) own[map] = [...own[map], { text, requires_flags: [`hg_gerede_${kind}`] }];
     }
@@ -178,6 +181,7 @@ function applyGerede(content, n) {
     const kind = ZEITUNG_ART[i];
     if (!kind) return;
     for (const [city, zeitung] of Object.entries(BLATT)) {
+      if (city !== 'wexmoor' && NUR_WEXMOOR.test(`${z.ueberschrift} ${z.text}`)) continue;
       papers.push({ id: `s4r_zeitung_${kind}_${city}`, zeitung, city, requires_flags: [`hg_gerede_${kind}`, `hg_in_${city}`], hide_if_flags: [`hg_zeitung_${kind}`], title: z.ueberschrift, text: z.text, kurz: [z.ueberschrift] });
     }
   });

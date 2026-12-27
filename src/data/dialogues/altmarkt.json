@@ -541,7 +541,15 @@
         ]
       },
       "night": {
-        "text": "Ned summt drei Töne, ganz leise. Dir läuft es kalt den Rücken hinunter. Du hast sie schon einmal gehört, in der Krypta von St. Ebba.",
+        "text": "Ned summt drei Töne, ganz leise. Dir läuft es kalt den Rücken hinunter. Du kennst die Melodie nicht, aber sie geht dir nicht mehr aus dem Kopf.",
+        "texte": [
+          {
+            "requires_flags": [
+              "hester_found"
+            ],
+            "text": "Ned summt drei Töne, ganz leise. Dir läuft es kalt den Rücken hinunter. Du hast sie schon einmal gehört, in der Krypta von St. Ebba."
+          }
+        ],
         "gives_clues": [
           "ned_song"
         ],

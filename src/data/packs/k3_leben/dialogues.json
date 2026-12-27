@@ -281,7 +281,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -291,7 +292,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -301,7 +303,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -311,7 +314,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -321,7 +325,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -331,7 +336,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1000,7 +1006,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1010,7 +1017,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1020,7 +1028,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1030,7 +1039,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1040,7 +1050,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1050,7 +1061,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1717,7 +1729,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1727,7 +1740,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1737,7 +1751,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1747,7 +1762,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1757,7 +1773,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -1767,7 +1784,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -2207,7 +2225,8 @@
             ],
             "hide_if_flags": [
               "kapitel3_done",
-              "k3e_ausgabe_5_gekauft"
+              "k3e_ausgabe_5_gekauft",
+              "k3a_akt5_done"
             ],
             "requires_money": 1
           },
@@ -2534,7 +2553,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -2544,7 +2564,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -2554,7 +2575,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -2564,7 +2586,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -2574,7 +2597,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -2584,7 +2608,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -3388,7 +3413,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -3398,7 +3424,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -3408,7 +3435,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -3418,7 +3446,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -3428,7 +3457,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -3438,7 +3468,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4110,7 +4141,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4120,7 +4152,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4130,7 +4163,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4140,7 +4174,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4150,7 +4185,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4160,7 +4196,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4827,7 +4864,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4837,7 +4875,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4847,7 +4886,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4857,7 +4897,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4867,7 +4908,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -4877,7 +4919,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -5540,7 +5583,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -5550,7 +5594,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -5560,7 +5605,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -5570,7 +5616,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -5580,7 +5627,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {
@@ -5590,7 +5638,8 @@
               "k3a_akt4_done"
             ],
             "hide_if_flags": [
-              "kapitel3_done"
+              "kapitel3_done",
+              "k3a_akt5_done"
             ]
           },
           {

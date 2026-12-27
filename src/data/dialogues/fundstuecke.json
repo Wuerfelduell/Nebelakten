@@ -100,7 +100,7 @@
     "start": "start",
     "nodes": {
       "start": {
-        "text": "Die Glocke ist kleiner als eine Hand und schwer wie ein Stein. Sie summt das Wiegenlied, wenn du sie bewegst, und hört auf, wenn du still hältst.",
+        "text": "Die Glocke ist kaum größer als ein Kinderkopf und schwer wie ein Stein. Sie summt das Wiegenlied, wenn du sie bewegst, und hört auf, wenn du still hältst.",
         "choices": [
           {
             "text": "Ans Ohr halten",

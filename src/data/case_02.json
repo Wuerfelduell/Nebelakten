@@ -80,10 +80,10 @@
   "endings": {
     "c2_perfect": { "case": "case_02", "title": "Das Lied verstummt", "honor": 30,
       "sets_flags": ["case_02_closed", "hester_saved", "ritual_broken"], "complete_quests": ["case_02"],
-      "text": "Constables tragen Hester aus der Krypta. Sie wacht am Morgen auf und erinnert sich kaum an mehr als an ein Lied. Moll sitzt in der Zelle neben Barnaby.\n\nWeil du die Spieldose zerstört hast, ist das Ritual gebrochen. Irgendwo in der Stadt schreit in dieser Nacht eine Frau im grauen Mantel auf. In der Spieldose steckte ein Stück von ihr. Und Hesters Stimme sollte der Ton werden, der dem Chor noch fehlte: Lilians.\n\nMarlowe legt dir eine neue Akte hin. Darauf: das Auge im Kreis." },
+      "text": "Constables tragen Hester aus der Krypta. Sie wacht am Morgen auf und erinnert sich kaum an mehr als an ein Lied. Moll sitzt im Revier in einer Zelle.\n\nWeil du die Spieldose zerstört hast, ist das Ritual gebrochen. Irgendwo in der Stadt schreit in dieser Nacht eine Frau im grauen Mantel auf. In der Spieldose steckte ein Stück von ihr. Und Hesters Stimme sollte der Ton werden, der dem Chor noch fehlte: Lilians.\n\nMarlowe legt dir eine neue Akte hin. Darauf: das Auge im Kreis." },
     "c2_good": { "case": "case_02", "title": "Hester gerettet", "honor": 20,
       "sets_flags": ["case_02_closed", "hester_saved"], "complete_quests": ["case_02"],
-      "text": "Constables tragen Hester aus der Krypta, Moll wird verhaftet. Doch die Spieldose ist verschwunden, als die Constables zurückkehren.\n\nMiriam Vey hat, was sie wollte. Sie wird es wieder versuchen." },
+      "text": "Constables tragen Hester aus der Krypta, Moll wird verhaftet. Doch was Miriam Vey mit Hester vorhatte, steht in keiner Akte.\n\nMiriam Vey hat nicht bekommen, was sie wollte. Sie wird es wieder versuchen." },
     "c2_runaway": { "case": "case_02", "title": "Akte: Ausreißerin", "honor": -8,
       "sets_flags": ["case_02_closed", "hester_lost"], "complete_quests": ["case_02"],
       "text": "Du hast dem Revier geglaubt: Hester sei weggelaufen. Niemand sucht weiter.\n\nEine Woche später findet Ivy ihre Schwester an den Stufen der Ruine. Hester atmet, aber sie spricht nie wieder. Sie summt nur." },

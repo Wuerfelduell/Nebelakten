@@ -255,7 +255,8 @@ const RAENGE = [
     ['Inspektorin Marlowe hat einem Ermittler ein eigenes Büro im hinteren Flügel überlassen, mit Lagerschrank. Für das Revier ist das ungefähr so viel wie ein Orden. Am Altmarkt wird der Name inzwischen genannt, wenn Kinder Detektiv spielen. Der Kurier rät dennoch zur Vorsicht: Berühmte Leute haben berühmte Feinde.',
       'Inspector Marlowe has given an investigator an office of their own in the back wing, with a storage cupboard. For the precinct, that is about as much as a medal. At the Old Market, the name is now called out when children play detective. The Courier nonetheless advises caution: famous people have famous enemies.']],
 ];
-for (const [min, titel, text] of RAENGE) meldung(`ruf_${min}`, 'kurier', { requires_honor: min }, titel, text);
+// Nach Fall 9 wirst du gesucht: keine Beförderungsmeldungen mehr (Ansehen aus dem Fall-9-Ende käme sonst mit dem Steckbrief)
+for (const [min, titel, text] of RAENGE) meldung(`ruf_${min}`, 'kurier', { requires_honor: min, hide_if_flags: ['kapitel1_done'] }, titel, text);
 
 // --- Fahndung und Festnahme (core/Wanted.js) ---------------------------------------------------------------------------
 meldung('gesucht_kettlegate', 'kurier', { requires_flags: ['kapitel1_done', 'hg_in_kettlegate'], requires_wanted: 3, sets_flags: ['ze_gesucht_kettlegate'], hide_if_flags: ['ze_gesucht_kettlegate'] },

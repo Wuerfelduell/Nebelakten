@@ -476,7 +476,7 @@
     "title": "Der Ertrunkene vom Kanalhafen",
     "kind": "side",
     "case": "side",
-    "summary": "Tobias' Bruder Nate ist vor einer Woche in den Kanal gestürzt. Seitdem riecht es nachts am Steg nach Wachs, und das Wasser ist eiskalt.",
+    "summary": "Tobias' Bruder Nate ist vor ein paar Wochen in den Kanal gestürzt. Seitdem riecht es nachts am Steg nach Wachs, und das Wasser ist eiskalt.",
     "steps": [
       {
         "text": "Untersuche den Steg (Geistsicht?)",
@@ -1005,6 +1005,8 @@
       },
       {
         "text": "Finde heraus, wer hinter dem Schleier steckt (Haus Vey in Ashgrove)",
+        "text_vorher": "Finde heraus, wer hinter dem Schleier steckt",
+        "konkret_ab": {"requires_any_clues": ["ledger_mv", "brannock_lady", "nan_face", "oda_face"]},
         "done": {
           "requires_conclusions": [
             "veiled_vey"
@@ -1013,6 +1015,8 @@
       },
       {
         "text": "Sichere beides mit je zwei Quellen ab (Veys Gesicht: Oda Vey in Ashgrove und Nan Kettle am Nachtmarkt)",
+        "text_vorher": "Sichere beides mit je zwei Quellen ab",
+        "konkret_ab": {"requires_any_clues": ["ledger_mv", "nan_face", "oda_face"]},
         "done": {
           "requires_certain": [
             "voice_bell",
@@ -1231,6 +1235,8 @@
       },
       {
         "text": "Berichte Marlowe, wer Thorne getötet hat. Sie braucht auch den Grund, und der liegt im Waisenhaus St. Brigid (Nan Kettles Fall)",
+        "text_vorher": "Berichte Marlowe, wer Thorne getötet hat und warum",
+        "konkret_ab": {"requires_any_clues": ["pfaendung_letter", "clara_protest"]},
         "done": {
           "requires_flags": [
             "case_07_closed"

@@ -350,7 +350,7 @@
       "marker": false,
       "prompt": "Am Endbahnhof umsehen",
       "title": "Kapitel 3: Rache an Starling",
-      "text": "Die Bänke sind sauber, der Fahrplan ist siebzig Jahre alt. Ein pensionierter Signalwart nickt dir zu. „Pfiff. Mein Speisewagen steht am Schwellenring, da hast du ein Bett.“ Du bist nicht wegen der Züge hier. Starling ist dir entkommen, und in Wexmoor hast du begriffen, warum: Etwas Uraltes, älter als jede Stadt, hält die Hand über ihn. So wie du jetzt bist, kommst du nicht an ihn heran. Werde stärker. Dunscar steht dir offen, Aufträge bringen Geld und Ansehen, aber niemand zwingt dich dazu.",
+      "text": "Die Bänke sind sauber, der Fahrplan ist siebzig Jahre alt. Ein pensionierter Signalwart nickt dir zu. „Pfiff. Mein Speisewagen steht am Schwellenring, da hast du ein Bett.“ Du bist nicht wegen der Züge hier. Starling ist dir entkommen, und schon im Zug hast du flüstern hören, warum: Etwas Uraltes, älter als jede Stadt, hält die Hand über ihn. So wie du jetzt bist, kommst du nicht an ihn heran. Werde stärker. Dunscar steht dir offen, Aufträge bringen Geld und Ansehen, aber niemand zwingt dich dazu.",
       "done_flag": "k3_arrived",
       "effects": {
         "sets_flags": [
@@ -1869,6 +1869,7 @@
     "interactable": {
       "id": "k3a_lagerabschrift",
       "kind": "read",
+      "marker": true,
       "title": "Materiallager: Gegenabschrift",
       "prompt": "Lagerabschrift prüfen",
       "text": "Im Materiallager ist der Ziegelauftrag unter derselben Befehlsnummer abgelegt. Er wurde unabhängig vom Lohnbüro geführt.",
@@ -1878,6 +1879,27 @@
           "k3a_41_c3"
         ]
       }
+    }
+  },
+  {
+    "map": "ds_schwellenring",
+    "tile": [
+      24,
+      11
+    ],
+    "visible_if": {
+      "requires_flags": [
+        "k3z_akt1_done"
+      ],
+      "hide_if_flags": [
+        "k3a_akt5_done"
+      ]
+    },
+    "interactable": {
+      "id": "k3a_14_station",
+      "kind": "dialogue",
+      "dialogue": "k3a_14_dialog",
+      "prompt": "Der Ruf durch die Wand"
     }
   }
 ]

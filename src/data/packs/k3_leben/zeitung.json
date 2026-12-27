@@ -134,7 +134,8 @@
       "k3a_akt4_done"
     ],
     "hide_if_flags": [
-      "kapitel3_done"
+      "kapitel3_done",
+      "k3a_akt5_done"
     ],
     "title": "Brot für Wartende",
     "text": "Am Arbeiterbogen werden Brote für wartende Familien geteilt. Ob jemand eine Rede halten möchte, spielt bei der Ausgabe keine Rolle.",
@@ -149,7 +150,8 @@
       "k3a_akt4_done"
     ],
     "hide_if_flags": [
-      "kapitel3_done"
+      "kapitel3_done",
+      "k3a_akt5_done"
     ],
     "title": "Stadt wartet auf Entscheidung",
     "text": "Viele Haushalte warten auf Nachrichten vom Bahngelände. Das Kalkblatt hält Raum für überprüfte Ergebnisse frei. Eine fertige Schlagzeile ersetzt keine Heimkehr.",

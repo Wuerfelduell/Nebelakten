@@ -369,6 +369,9 @@
                 }
               ]
             }
+          ],
+          "sets_flags": [
+            "k2v_fenn_erzaehlt"
           ]
         },
         "k2v_abschied_nah": {

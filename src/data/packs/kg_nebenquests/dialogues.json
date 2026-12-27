@@ -493,6 +493,14 @@
           {
             "text": "Ein anderes Mal."
           }
+        ],
+        "texte": [
+          {
+            "requires_flags": [
+              "c8_wrong"
+            ],
+            "text": "Edmund wird zum Besuchstisch gebracht. Sein Anwalt wartet noch auf die Zeugen aus dem Ankerhof. „Mein Nachlassverwalter hat einen neuen Nachtrag gefunden. Wenn ich schon hier sitze, sollen wenigstens die Kohlen nicht ebenfalls eingesperrt bleiben.“ Er lässt dich den blauen Umschlag öffnen und schildert Wrens persönlichen Anspruch auf den Brenngeldfonds."
+          }
         ]
       },
       "kg_kodizill_annehmen": {
@@ -561,7 +569,7 @@
         ]
       },
       "kg_kodizill_offen": {
-        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält weder das Geld noch eine Entlastung in ihren anderen Verfahren.",
+        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält das Geld nicht.",
         "sets_flags": [
           "kg_kodizill_done",
           "kg_kodizill_offen"
@@ -625,7 +633,7 @@
         ]
       },
       "kg_kodizill_offen_erinnerung": {
-        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält weder das Geld noch eine Entlastung in ihren anderen Verfahren.",
+        "text": "Du lässt den vollständigen Nachtrag beim Revier hinterlegen. Ein unabhängiger Verwalter bezahlt die Kohle und übernimmt die dreißig Lichterabende; Edmund zahlt dir 24 Schilling für die Prüfung. Wren erhält das Geld nicht.",
         "choices": [
           {
             "text": "Weiter."
@@ -829,7 +837,7 @@
         ]
       },
       "kg_rattenkoenig_nachher": {
-        "text": "Jasper hat den Drahtreifen geradegebogen. „Manchmal ist die Krone das, was einen festhält.“ Mit seiner Flöte spielt er heute nur einen einzigen Ton.",
+        "text": "Jasper hat den Drahtreifen geradegebogen. „Manchmal ist die Krone das, was einen festhält.“ Ohne seine Flöte summt er heute nur einen einzigen Ton.",
         "choices": [
           {
             "text": "Noch einmal das Ergebnis ansehen.",
@@ -841,7 +849,7 @@
         ]
       },
       "kg_rattenkoenig_lohn_frei": {
-        "text": "Jasper legt den Reifen in seinen Sack. „Kein König, keine Prämie. Aber gute Arbeit.“ Er zahlt dir 16 Schilling aus eigener Tasche und gibt dir einen Verband für die zerkratzten Hände.",
+        "text": "Jasper schiebt den Reifen durchs Besuchsgitter zu Dunn, zur Verwahrung. „Kein König, keine Prämie. Aber gute Arbeit.“ Er zahlt dir 16 Schilling aus eigener Tasche und gibt dir einen Verband für die zerkratzten Hände.",
         "sets_flags": [
           "kg_rattenkoenig_done",
           "kg_rattenkoenig_lohn_frei"
@@ -861,7 +869,7 @@
         ]
       },
       "kg_rattenkoenig_lohn_kampf": {
-        "text": "Der Schlachthof bestätigt die Beseitigung, Jasper reicht dir 32 Schilling weiter. „Vernichtet steht hier. Fort reicht mir.“ Er legt den Draht in den Sack, bevor ihn jemand als Trophäe nimmt.",
+        "text": "Der Schlachthof bestätigt die Beseitigung, Jasper reicht dir 32 Schilling weiter. „Vernichtet steht hier. Fort reicht mir.“ Er lässt den Draht bei Dunn verwahren, bevor ihn jemand als Trophäe nimmt.",
         "sets_flags": [
           "kg_rattenkoenig_done",
           "kg_rattenkoenig_lohn_kampf"
@@ -908,7 +916,7 @@
         ]
       },
       "kg_rattenkoenig_lohn_frei_erinnerung": {
-        "text": "Jasper legt den Reifen in seinen Sack. „Kein König, keine Prämie. Aber gute Arbeit.“ Er zahlt dir 16 Schilling aus eigener Tasche und gibt dir einen Verband für die zerkratzten Hände.",
+        "text": "Jasper schiebt den Reifen durchs Besuchsgitter zu Dunn, zur Verwahrung. „Kein König, keine Prämie. Aber gute Arbeit.“ Er zahlt dir 16 Schilling aus eigener Tasche und gibt dir einen Verband für die zerkratzten Hände.",
         "choices": [
           {
             "text": "Weiter."
@@ -916,7 +924,7 @@
         ]
       },
       "kg_rattenkoenig_lohn_kampf_erinnerung": {
-        "text": "Der Schlachthof bestätigt die Beseitigung, Jasper reicht dir 32 Schilling weiter. „Vernichtet steht hier. Fort reicht mir.“ Er legt den Draht in den Sack, bevor ihn jemand als Trophäe nimmt.",
+        "text": "Der Schlachthof bestätigt die Beseitigung, Jasper reicht dir 32 Schilling weiter. „Vernichtet steht hier. Fort reicht mir.“ Er lässt den Draht bei Dunn verwahren, bevor ihn jemand als Trophäe nimmt.",
         "choices": [
           {
             "text": "Weiter."

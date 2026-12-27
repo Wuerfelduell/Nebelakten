@@ -225,7 +225,7 @@
       "kind": "read",
       "title": "Eintrag am Friedhofstor",
       "prompt": "Eintrag am Friedhofstor",
-      "text": "Im öffentlich ausgehängten Gräberregister stehen Enoch und Ruth Bell in derselben Zeile. Beide starben beim Kesselbruch am Bahnhof, drei Tage vor der vorgesehenen Beisetzung. Der Fahrgast wartet auf die Ankunft bei einer Frau, die nicht mehr auf ihn warten kann.",
+      "text": "Im öffentlich ausgehängten Gräberregister stehen Enoch und Ruth Bell in derselben Zeile. Ruth starb im Herbst an Fieber. Enoch kam drei Tage vor ihrer Beisetzung beim Kesselbruch am Bahnhof ums Leben. Der Fahrgast wartet auf die Ankunft bei einer Frau, die nicht mehr auf ihn warten kann.",
       "footer": "Im Notizbuch festgehalten.",
       "done_flag": "kg_bell_register_gelesen",
       "effects": {}

@@ -182,9 +182,9 @@
     },
     "k3a_11_c4": {
       "fact": "k3a_11_f2",
-      "source": "Ansel „Pfiff“ Cedrow",
+      "source": "Nellie Swarth",
       "name": "Leere Schublade",
-      "text": "Nellie öffnet den Fahrkartenschrank vor dir. Er enthält weder Blankokarten noch Vorratsstempel, doch gerade eben ist dein Billett daraus gefallen."
+      "text": "Nellie öffnet den Fahrkartenschrank vor dir. Er enthält weder Blankokarten noch Vorratsstempel, und doch ist heute früh dein Billett daraus gefallen."
     },
     "k3a_12_c1": {
       "fact": "k3a_12_f1",
@@ -997,7 +997,7 @@
       "complete_quests": [
         "k3z_akt5"
       ],
-      "text": "Du bestätigst Gallowmeres Rundruf trotz der Warnung. Die sechs getrennten Wege werden für deinen Befehl wieder zusammengeschaltet. Einwohner verlassen ihre Häuser zur Arbeit, auch zuvor Herausgeholte bleiben von deinem neuen Befehl nicht ausgenommen. Deine Karte trägt „Aufsicht“. Am Morgen hat die Schlucht sechs neue Eingänge.",
+      "text": "Du bestätigst Gallowmeres Rundruf trotz der Warnung. Alle sechs Wege werden für deinen Befehl zusammengeschaltet. Einwohner verlassen ihre Häuser zur Arbeit, und niemand ist von deinem Befehl ausgenommen. Deine Karte trägt „Aufsicht“. Am Morgen hat die Schlucht sechs neue Eingänge.",
       "gives_items": {
         "k3a_aufsichtsmarke": 1
       },

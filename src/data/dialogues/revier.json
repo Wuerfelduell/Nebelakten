@@ -124,7 +124,19 @@
           "wren_arrested"
         ],
         "hide_if_flags": [
-          "epilogue78_seen"
+          "epilogue78_seen",
+          "c8_wrong"
+        ]
+      },
+      {
+        "node": "epilogue7_wren",
+        "requires_flags": [
+          "case_07_closed",
+          "c8_wrong",
+          "wren_arrested"
+        ],
+        "hide_if_flags": [
+          "epilogue7w_seen"
         ]
       },
       {
@@ -463,6 +475,20 @@
             "hide_if_flags": [
               "case_78_showdown"
             ]
+          },
+          {
+            "text": "Marktwart Grimes kassiert am Altmarkt Schutzgeld.",
+            "next": "grimes",
+            "requires_likely": [
+              "grimes_bribes"
+            ],
+            "requires_quests_active": [
+              "greta_stall"
+            ],
+            "requires_flags": [
+              "holt_suspended"
+            ],
+            "requires_honor": 20
           },
           {
             "text": "Nichts weiter."
@@ -1477,7 +1503,13 @@
             "requires_flags": [
               "edmund_arrested"
             ],
-            "text": "Miss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\nEdmund Thorne habe ich heute Morgen freigelassen, mit einer Entschuldigung des Reviers. Er hat sie nicht angenommen, und ich kann es ihm nicht verdenken. Seine drei Zeugen aus dem Ankerhof hatten recht.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)"
+            "text": "Miss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\nEdmund Thornes Entlassung habe ich heute Morgen unterschrieben, mit einer Entschuldigung des Reviers. Er hat sie nicht angenommen, und ich kann es ihm nicht verdenken. Seine drei Zeugen aus dem Ankerhof hatten recht. Price lässt sich mit dem Papier Zeit, aber Edmund kommt frei.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)"
+          },
+          {
+            "requires_flags": [
+              "benji_lost"
+            ],
+            "text": "Miss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe. Thornes Akte habe ich zu ihrer gelegt. Beweisen kann ich es nicht, aber es passt.\n\nBenji ist nicht aufgetaucht. Nan sucht jede Nacht nach ihm.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)"
           }
         ],
         "text": "Zwei Akten, ein Deckel. So etwas hatte ich in zwanzig Jahren nicht. Price hat gefragt, wie du darauf gekommen bist. Ich habe gesagt: Er liest die Akten, die nicht zusammengehören.\n\nMiss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe.\n\n(Ende von Fall 7 und 8. Sprich Marlowe noch einmal an.)",
@@ -1508,7 +1540,7 @@
         ]
       },
       "epilogue8_bad": {
-        "text": "Der Rattenfänger sitzt in der Zelle neben dem Neffen von Thorne, falls du den auch geholt hast. Er spielt nicht mehr. Nan war hier und hat mich angeschrien.\n\nIn Ashgrove wandern die Kinder weiter.",
+        "text": "Der Rattenfänger sitzt unten in der Zelle. Er spielt nicht mehr. Nan war hier und hat mich angeschrien.\n\nIn Ashgrove wandern die Kinder weiter.",
         "sets_flags": [
           "epilogue8_seen"
         ],
@@ -1516,6 +1548,14 @@
           {
             "text": "Es tut mir leid.",
             "next": "hub"
+          }
+        ],
+        "texte": [
+          {
+            "requires_flags": [
+              "edmund_arrested"
+            ],
+            "text": "Der Rattenfänger sitzt in der Zelle neben dem Neffen von Thorne. Er spielt nicht mehr. Nan war hier und hat mich angeschrien.\n\nIn Ashgrove wandern die Kinder weiter."
           }
         ]
       },
@@ -1705,6 +1745,40 @@
         "choices": [
           {
             "text": "Verstanden.",
+            "next": "hub"
+          }
+        ]
+      },
+      "grimes": {
+        "text": "Marlowe liest deine Notizen zweimal. Dann greift sie nach der Feder.\n\n„Holt hätte das gern selbst erledigt. Er hat Grimes nie getraut.“\n\nAm Abend hat der Altmarkt einen neuen Marktwart, und Greta bekommt ihren Stand umsonst.",
+        "sets_flags": [
+          "grimes_gone",
+          "greta_stall_open"
+        ],
+        "complete_quests": [
+          "greta_stall"
+        ],
+        "honor": 3,
+        "honor_reason": "Einen korrupten Constable gemeldet",
+        "choices": [
+          {
+            "text": "Danke, Inspektorin.",
+            "next": "hub"
+          }
+        ]
+      },
+      "epilogue7_wren": {
+        "text": "Miss Wren summt in ihrer Zelle. Fenwick lässt keine Tasse Tee in ihre Nähe. Thornes Akte ist zu.\n\nUnd seit sie fort ist, wandert in Ashgrove kein Kind mehr. Den Rattenfänger habe ich also umsonst einsperren lassen. Seine Entlassung liegt beim Richter, und Price hat es nicht eilig.\n\n(Ende von Fall 7. Sprich Marlowe noch einmal an.)",
+        "sets_flags": [
+          "epilogue7w_seen"
+        ],
+        "choices": [
+          {
+            "text": "Wie stehe ich im Revier?",
+            "next": "standing"
+          },
+          {
+            "text": "Danke.",
             "next": "hub"
           }
         ]
@@ -2481,7 +2555,7 @@
             ]
           },
           {
-            "text": "Wo warst du in den Nächten, als Hester verschwand?",
+            "text": "Wo warst du in den Nächten, als Elias und Hester verschwanden?",
             "next": "case3_nights",
             "requires_any_clues": [
               "duty_roster",

@@ -166,8 +166,8 @@ export const STIMMEN = {
   grauspaeher: L('Der Grauspäher tritt beiseite und senkt den Blick. Hinter seiner Maske hörst du, wie er zu atmen vergisst.',
     'The Grey Scout steps aside and lowers his gaze. Behind his mask you hear him forget to breathe.'),
   // Dunscar
-  k3_pfiff: L('Pfiff lässt den Becher fallen. Er fängt ihn, bevor er aufschlägt, und lacht dabei, als hätte er dich gefangen. „Du bist runtergekommen. Freiwillig. Das hat noch keiner gemacht.“',
-    'Whistle drops his mug. He catches it before it hits the floor and laughs as though he had caught you. "You came down. Of your own accord. Nobody has ever done that."'),
+  k3_pfiff: L('Pfiff lässt den Becher fallen. Er fängt ihn, bevor er aufschlägt, und lacht dabei, als hätte er dich gefangen. „So weit oben warst du, und du kommst freiwillig wieder runter. Das hat noch keiner gemacht.“',
+    'Whistle drops his mug. He catches it before it hits the floor and laughs as though he had caught you. "You got that far up, and you come back down of your own accord. Nobody has ever done that."'),
   k3_nellie: L('Nellie Swarth starrt dich an, dann den Himmel, dann wieder dich. „Du warst oben. Du warst wirklich oben. Wie ist es? Nein. Sag es nicht.“',
     'Nellie Swarth stares at you, then at the sky, then at you again. "You were up there. You were really up there. What\'s it like? No. Don\'t tell me."'),
   k3_huxford: L('Dr. Huxford legt das Stethoskop weg, bevor er dich überhaupt anfasst. „Ich höre dein Herz von hier. Es schlägt nicht mehr ganz in diesem Takt.“',
@@ -184,8 +184,8 @@ export const STIMMEN = {
     'Oren Fallowby wipes his hands on his apron again and again. "The depot is running. Everything is running. You needn\'t touch anything. Please don\'t touch anything."'),
   k3_willa: L('Willa Trentfold umarmt dich, bevor sie es sich anders überlegen kann, und tritt dann erschrocken zurück. „Du bist warm. Wie ein Ofen. Wie eine Lok.“',
     'Willa Trentfold hugs you before she can think better of it, then steps back startled. "You\'re warm. Like a stove. Like an engine."'),
-  k3_gallowmere: L('Perrin Gallowmere zieht den Hut. „Der letzte Bahnsteig hat seit deiner Abfahrt keinen Zug mehr gesehen. Ich glaube, er wartet auf deine Rückfahrt.“',
-    'Perrin Gallowmere raises his hat. "The last platform hasn\'t seen a train since you left. I think it\'s waiting for your return journey."'),
+  k3_gallowmere: L('Perrin Gallowmere zieht den Hut. „Auf meiner Liste stehst du noch, in Bleistift. Dass einer von so weit oben zurückkommt, steht in keinem Fahrplan.“',
+    'Perrin Gallowmere raises his hat. "You are still on my list, in pencil. No timetable says anyone comes back from that far up."'),
 };
 
 // --- Kulisse: Schreine und Steckbriefe ----------------------------------------------------------------------------

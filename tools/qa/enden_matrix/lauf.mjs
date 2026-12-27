@@ -304,7 +304,8 @@ function kettlegate(r, p, index) {
   marlowe(/^epilogue(78|8_bad)$/);
   if (p.sieben === 'c7_wren') {
     schluss(7, p.sieben);
-    marlowe(/^epilogue78$/);
+    // Fall 8 falsch geschlossen: eigener Fall-7-Epilog statt des gemeinsamen (Logikprüfung 27.12.)
+    marlowe(s.flags.has('c8_wrong') ? /^epilogue7_wren$/ : /^epilogue78$/);
   }
   fordere(s.flags.has('case_07_closed'), 'Fall 7 offen');
   zeile('## Fall 9');
@@ -330,7 +331,8 @@ function wexmoor(r, p, index) {
     schluesse(spuren[a - 1].map((x) => 'dk2_' + x));
     if (a === 2) setze('k2_kit_boot', p.rowe && 'k2_rowe_frei');
     if (a === 3) {
-      setze('won_namenlose');
+      // Lucent schickt dich erst weiter, wenn Price aus Kettlegate fort ist (Logikprüfung 27.12.)
+      setze('won_namenlose', 'k2_price_done');
       gespraech('lichtmann', ['warum', 'lichter', p.zeuge ? 'zeuge' : 'gehen']);
     }
     if (a === 4) {

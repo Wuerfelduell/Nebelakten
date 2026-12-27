@@ -210,7 +210,7 @@ export function applyDunscarAnschlag(content) {
   });
   content.quests[sp.quest] = {
     title: 'Die Spur des Alten', kind: 'side', case: 'kapitel3',
-    summary: 'Ezra Pell sammelt seit Jahren, was über den bleichen Mann am Brett hängt. Starling hat dem Alten unter dem Fels Opfer gebracht. Wer die Opferstellen findet, findet seine Diener.',
+    summary: 'Ezra Pell sammelt seit Wochen, was über den bleichen Mann am Brett hängt. Starling hat dem Alten unter dem Fels Opfer gebracht. Wer die Opferstellen findet, findet seine Diener.',
     reward: { gives_money: 0 },
     steps: [
       ...markenOk.map((m) => ({ text: `Opfermarke finden: ${m.title}.`, done: { requires_flags: [markeFlag(m)] }, target: { map: m.map, id: `dan_${m.id}`, label: m.title } })),
@@ -225,7 +225,7 @@ export function applyDunscarAnschlag(content) {
   nodes.spur_ende = { text: 'Ezra Pell hört zu, ohne zu schreiben. Dann nimmt er den ältesten Zettel aus der Mappe und heftet ihn ganz oben ans Brett. „Jetzt weiß er, dass jemand kommt. Gut. Soll er sich fürchten.“',
     sets_flags: ['dan_spur_berichtet'], complete_quests: [sp.quest], gives_money: 2000, choices: back };
   choices.push(
-    { text: 'Die Spur des Alten', next: 'spur', requires_flags: ['k3_arrived', 'k3r_gott_gehoert'], hide_if_quests: [sp.quest] },
+    { text: 'Die Spur des Alten', next: 'spur', requires_flags: ['k3_arrived', 'k3r_gott_gehoert'], hide_if_quests: [sp.quest], hide_if_flags: ['auf_starling_gesehen'] }, // danach ist Starling nicht mehr in Dunscar
     { text: 'Vom Hüter berichten.', next: 'spur_ende', requires_flags: ['dan_hueter_besiegt'], requires_quests_active: [sp.quest] });
 
   // --- Die leeren Lohnlisten (HV 06.12.2026) ------------------------------------------------
