@@ -93,7 +93,7 @@
   "map": "bh_kutschenhalle",
   "tile": [
    4,
-   3
+   4
   ],
   "visible_if": {
    "requires_quests_active": [
@@ -692,8 +692,8 @@
  {
   "map": "bh_kesselgrund",
   "tile": [
-   5,
-   3
+   6,
+   4
   ],
   "visible_if": {
    "requires_quests_active": [

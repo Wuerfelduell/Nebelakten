@@ -406,7 +406,7 @@ export function applyHeimkehr(content) {
     m.interactables.push({ id: `${fertig}_ziel`, kind: 'read', tile: freieKachel(m, { seed: `hk|gebet|${id}`, minDist: 5 }), prompt: zielPrompt, title: zielPrompt, marker: true, text: zielText,
       visible_if: { ...HK, requires_quests_active: [fertig], ...(hoer < 3 ? { requires_einer_seq: hoer } : {}) },
       effects: { sets_flags: [fertig], nachhall: `gebet_${id}`, gives_money: BITTE_LOHN, complete_quests: [fertig], glaeubiger: id } });
-    content.quests[fertig] = { title: GEBET_STADT[city], kind: 'side', case: 'kapitel4_aufstieg', summary: bitte,
+    content.quests[fertig] = { title: `${GEBET_STADT[city]} · ${zielPrompt}`, kind: 'side', case: 'kapitel4_aufstieg', summary: bitte,
       steps: [{ text: hoer >= 3 ? GEBET_WARTEN : zielPrompt, done: { requires_flags: [fertig] }, target: { map, id: `${fertig}_ziel`, label: zielPrompt } }] };
   }
   // Rache: Trupp, danach der Anführer

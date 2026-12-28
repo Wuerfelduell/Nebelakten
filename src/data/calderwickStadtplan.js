@@ -245,6 +245,17 @@ function umbauen(maps, m, plan) {
     }
     if (best) setze(gr, best);
   }
+  // Hesk und die Sitzfeder sind gleichzeitig ansprechbar. Erst nach der Verteilung trennen,
+  // damit die übrigen Fundorte im Röhrenhof unverändert bleiben.
+  if (m.id === 'cw_roehrenhof') {
+    const hesk = m.npcs.find((n) => n.id === 'cw_hesk');
+    const feder = m.interactables.find((i) => i.id === 'cwa_13_obj2');
+    if (hesk && feder && key(...hesk.tile) === key(...feder.tile)) {
+      const [x, y] = hesk.tile;
+      const frei = [[x + 2, y + 1], [x - 2, y + 1]].find(([a, b]) => boden(g, a, b) && !belegt.has(key(a, b)) && !tuerVor.has(key(a, b)));
+      if (frei) hesk.tile = frei;
+    }
+  }
   // Feste Requisiten dürfen keinen Weg versperren
   const zu = new Set();
   for (const d of alt) if (d.solid) zu.add(key(...d.tile));
