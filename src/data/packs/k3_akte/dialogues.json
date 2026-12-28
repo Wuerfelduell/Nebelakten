@@ -144,7 +144,8 @@
           }
         ],
         "sets_flags": [
-          "k3z_akt1_done"
+          "k3z_akt1_done",
+          "k3w_stufe1"
         ],
         "complete_quests": [
           "k3z_akt1"
@@ -173,7 +174,8 @@
           }
         ],
         "sets_flags": [
-          "k3z_akt2_done"
+          "k3z_akt2_done",
+          "k3w_stufe2"
         ],
         "complete_quests": [
           "k3z_akt2"
@@ -205,7 +207,8 @@
           }
         ],
         "sets_flags": [
-          "k3z_akt3_done"
+          "k3z_akt3_done",
+          "k3w_stufe3"
         ],
         "complete_quests": [
           "k3z_akt3"
@@ -237,7 +240,8 @@
           }
         ],
         "sets_flags": [
-          "k3z_akt4_done"
+          "k3z_akt4_done",
+          "k3w_stufe4"
         ],
         "complete_quests": [
           "k3z_akt4"

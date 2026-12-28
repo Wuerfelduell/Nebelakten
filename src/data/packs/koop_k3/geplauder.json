@@ -24,7 +24,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ]
   },
   {
@@ -52,7 +52,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ]
   },
   {
@@ -80,7 +80,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ]
   },
   {
@@ -108,7 +108,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ]
   },
   {
@@ -136,7 +136,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ]
   },
   {
@@ -164,7 +164,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ]
   },
   {
@@ -173,7 +173,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -192,7 +192,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ]
   },
   {
@@ -201,7 +201,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -220,7 +220,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ]
   },
   {
@@ -229,7 +229,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -248,7 +248,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ]
   },
   {
@@ -257,7 +257,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -276,7 +276,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ]
   },
   {
@@ -285,7 +285,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -304,7 +304,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ]
   },
   {
@@ -313,7 +313,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -332,7 +332,7 @@
       }
     ],
     "hide_if_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ]
   },
   {
@@ -341,7 +341,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {
@@ -369,7 +369,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {
@@ -397,7 +397,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {
@@ -425,7 +425,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {
@@ -453,7 +453,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {
@@ -481,7 +481,7 @@
     "requires_flags": [
       "koop_aktiv",
       "k3_arrived",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {
@@ -508,7 +508,7 @@
     "map": "ds_speisewagen",
     "requires_flags": [
       "koop_aktiv",
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ],
     "zeilen": [
       {
@@ -535,7 +535,7 @@
     "map": "ds_speisewagen",
     "requires_flags": [
       "koop_aktiv",
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "zeilen": [
       {
@@ -562,7 +562,7 @@
     "map": "ds_speisewagen",
     "requires_flags": [
       "koop_aktiv",
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ],
     "zeilen": [
       {
@@ -589,7 +589,7 @@
     "map": "ds_speisewagen",
     "requires_flags": [
       "koop_aktiv",
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "zeilen": [
       {

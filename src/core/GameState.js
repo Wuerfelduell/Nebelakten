@@ -104,6 +104,9 @@ export const GESTRICHENE_AUFTRAEGE = ['k3n_drehscheibe', 'koop_ds_horchen', 'koo
 // Seb 2026-11-27: die Zug-Geschichte ist als freiwillige Nebengeschichte zurück (k3z_akt1–5, Start bei Pfiff, Fallakte k3_nachtzug, kein Kapitelende)
 /** Flags, die Dunscars Welt so stellen, als liefe die Zug-Geschichte ohne dich weiter (öffnet Prüfungen, Aufträge, Gerede). */
 export const DUNSCAR_WELT_FLAGS = ['k3a_akt1_done', 'k3a_akt2_done', 'k3a_akt3_done', 'k3a_akt4_done'];
+// Seb 28.12.: Gerede, Einwohner, Zeitung und der Hüterkampf am Bahnhof folgen dem Stand der Nachtzug-Geschichte (k3w_stufe1–4,
+// gesetzt mit k3z_akt1–4_done), nicht mehr der Ankunft. Prüfungen, Aufträge, Kopfgelder und Figuren bleiben ab der Ankunft offen.
+export const nachtzugStufen = (flags) => [1, 2, 3, 4].filter((n) => flags.has(`k3z_akt${n}_done`) && !flags.has(`k3w_stufe${n}`)).map((n) => `k3w_stufe${n}`);
 
 export class GameState {
   constructor(content) {
@@ -688,6 +691,7 @@ export class GameState {
     // Seb 2026-11-12: Trichter-/Drehscheiben-Aufträge und die ganze Zug-/Hör-Story gestrichen, laufende verschwinden aus dem Notizbuch
     for (const q of GESTRICHENE_AUFTRAEGE) if (this.quests[q] === 'active') { delete this.quests[q]; if (this.tracked === q) this.tracked = null; }
     const neu = ['treffen_schichtbund', 'k3h_aufnahme_done', ...DUNSCAR_WELT_FLAGS].filter((f) => !this.flags.has(f));
+    for (const f of nachtzugStufen(this.flags)) this.flags.add(f); // alte Stände mit gespielten Nachtzug-Akten
     if (neu.length) this.applyEffects({ sets_flags: neu });
     // Stände mit Aufnahmeflag schließt load() schon still (ohne zweiten Lohn); nur historische Stände ohne Flag bekommen hier den Abschluss.
     if (this.quests.k3h_aufnahme === 'active') this.finishQuest('k3h_aufnahme', 'done');

@@ -379,7 +379,19 @@
               "k3o_gallowmere_phase1_done"
             ],
             "requires_flags": [
-              "k3a_akt4_done"
+              "k3w_stufe4"
+            ]
+          },
+          {
+            "text": "Den Hüter herausfordern.",
+            "next": "k3o_kampf",
+            "hide_if_flags": [
+              "k3o_gallowmere_geloest",
+              "k3o_gallowmere_phase1_done",
+              "k3w_stufe4"
+            ],
+            "requires_flags": [
+              "kapitel3_done"
             ]
           },
           {

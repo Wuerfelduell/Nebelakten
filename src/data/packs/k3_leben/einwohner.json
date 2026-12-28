@@ -168,7 +168,7 @@
       ],
       "hide_if_flags": [
         "k3a_end_vollzaehlig",
-        "k3a_akt3_done"
+        "k3w_stufe3"
       ]
     }
   },
@@ -197,7 +197,7 @@
     },
     "visible_if": {
       "requires_flags": [
-        "k3a_akt3_done"
+        "k3w_stufe3"
       ],
       "hide_if_flags": [
         "kapitel3_done"
@@ -507,7 +507,7 @@
       ],
       "hide_if_flags": [
         "k3a_end_vollzaehlig",
-        "k3a_akt3_done"
+        "k3w_stufe3"
       ]
     }
   },
@@ -536,7 +536,7 @@
     },
     "visible_if": {
       "requires_flags": [
-        "k3a_akt3_done"
+        "k3w_stufe3"
       ],
       "hide_if_flags": [
         "kapitel3_done"

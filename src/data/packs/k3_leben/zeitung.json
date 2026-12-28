@@ -6,7 +6,7 @@
       "k3_arrived"
     ],
     "hide_if_flags": [
-      "k3a_akt1_done",
+      "k3w_stufe1",
       "kapitel3_done"
     ],
     "title": "Wäsche bleibt grau",
@@ -22,7 +22,7 @@
       "k3_arrived"
     ],
     "hide_if_flags": [
-      "k3a_akt1_done",
+      "k3w_stufe1",
       "kapitel3_done"
     ],
     "title": "Besucher am Endbahnhof",
@@ -35,10 +35,10 @@
     "id": "k3e_blatt_akt_03",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ],
     "hide_if_flags": [
-      "k3a_akt2_done",
+      "k3w_stufe2",
       "kapitel3_done"
     ],
     "title": "Teekannen länger besetzt",
@@ -51,10 +51,10 @@
     "id": "k3e_blatt_akt_04",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt1_done"
+      "k3w_stufe1"
     ],
     "hide_if_flags": [
-      "k3a_akt2_done",
+      "k3w_stufe2",
       "kapitel3_done"
     ],
     "title": "Nächtliche Arbeit im Gespräch",
@@ -67,10 +67,10 @@
     "id": "k3e_blatt_akt_05",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "hide_if_flags": [
-      "k3a_akt3_done",
+      "k3w_stufe3",
       "kapitel3_done"
     ],
     "title": "Flickstube verlängert Annahme",
@@ -83,10 +83,10 @@
     "id": "k3e_blatt_akt_06",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt2_done"
+      "k3w_stufe2"
     ],
     "hide_if_flags": [
-      "k3a_akt3_done",
+      "k3w_stufe3",
       "kapitel3_done"
     ],
     "title": "Familien bitten um Zurückhaltung",
@@ -99,10 +99,10 @@
     "id": "k3e_blatt_akt_07",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ],
     "hide_if_flags": [
-      "k3a_akt4_done",
+      "k3w_stufe4",
       "kapitel3_done"
     ],
     "title": "Gemeinsamer Heimweg",
@@ -115,10 +115,10 @@
     "id": "k3e_blatt_akt_08",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt3_done"
+      "k3w_stufe3"
     ],
     "hide_if_flags": [
-      "k3a_akt4_done",
+      "k3w_stufe4",
       "kapitel3_done"
     ],
     "title": "Unruhe vor dem Abend",
@@ -131,7 +131,7 @@
     "id": "k3e_blatt_akt_09",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "hide_if_flags": [
       "kapitel3_done",
@@ -147,7 +147,7 @@
     "id": "k3e_blatt_akt_10",
     "zeitung": "dunscarer_kalkblatt",
     "requires_flags": [
-      "k3a_akt4_done"
+      "k3w_stufe4"
     ],
     "hide_if_flags": [
       "kapitel3_done",

@@ -217,13 +217,13 @@ export const RUNDEN = [
     ['k3_pfiff', 'Ich konnte jede Lok am Pfiff erkennen, durch den ganzen Berg. Die Rangierlok von Schacht drei klang wie ein Kind, das nicht schlafen will.', 'I could tell every engine by its whistle, right through the mountain. The shunter from shaft three sounded like a child that will not go to sleep.'],
     ['k3_pfiff', 'Neulich hab ich einen Pfiff gehört, den ich nicht kenne. Das ist mir in fünfzig Jahren nicht passiert.', 'The other day I heard a whistle I did not know. That has not happened to me in fifty years.'],
   ] },
-  { id: 'k3_walze', karte: 'ds_speisewagen', wer: ['k3_pfiff'], wenn: { requires_flags: ['k3a_akt3_done'] }, zeilen: [
+  { id: 'k3_walze', karte: 'ds_speisewagen', wer: ['k3_pfiff'], wenn: { requires_flags: ['k3w_stufe3'] }, zeilen: [
     ['k3_pfiff', 'Ich hab mir die Walze gestern noch einmal angehört. Ihre Stimme. Sie sagt immer denselben Satz, den Fahrplan für den Zug um sechs.', 'I listened to the cylinder again yesterday. Her voice. She always says the same sentence, the timetable for the six o\'clock train.'],
     ['ich', 'Tut es weh?', 'Does it hurt?'],
     ['k3_pfiff', 'Es tut gut, und das ist schlimmer. Man will immer noch einmal hin.', 'It feels good, and that is worse. You always want to go back once more.'],
     ['k3_pfiff', 'Danke, dass du mir gesagt hast, was ich da höre. Eine Lüge hätte ich dir länger geglaubt. Und danach nie wieder etwas.', 'Thank you for telling me what I was hearing. I would have believed a lie from you for longer. And after that, never anything again.'],
   ] },
-  { id: 'k3_weiche', karte: 'ds_speisewagen', wer: ['k3_pfiff'], wenn: { requires_flags: ['k3a_akt4_done'] }, zeilen: [
+  { id: 'k3_weiche', karte: 'ds_speisewagen', wer: ['k3_pfiff'], wenn: { requires_flags: ['k3w_stufe4'] }, zeilen: [
     ['k3_pfiff', 'Als Signalwart lernst du eins: Jede Weiche, die du stellst, schickt einen Zug woandershin. Es gibt keine Weiche, die alle glücklich macht.', 'As a signalman you learn one thing: every set of points you throw sends a train somewhere else. There are no points that make everyone happy.'],
     ['ich', 'Und wie entscheidest du?', 'So how do you decide?'],
     ['k3_pfiff', 'Laut. Ich sage, wer den Preis zahlt, bevor ich den Hebel ziehe. Wer das nicht über die Lippen bringt, sollte keinen Hebel anfassen.', 'Out loud. I say who pays the price before I pull the lever. Anyone who cannot bring themselves to say it should not touch a lever.'],

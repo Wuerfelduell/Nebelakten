@@ -7,7 +7,7 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
@@ -16,67 +16,67 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
         "text": "Die Botin läuft jetzt mit zwei Uhren, aber keine beruhigt sie.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Wer nachts heimkommt, soll zuerst die Schuhe ausziehen und dann erzählen.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Der Rücklaufkasten schluckt mehr Antworten als Briefe.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Gestern fragte jemand nach einer stillen Fahrkarte; der Schalter blieb höflich stumm.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Die Leitungen über dem Dach laufen alle zum Hang.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Ein Telegramm ist erst angekommen, wenn jemand es wirklich gelesen hat.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Ich hole meinen Bruder zu Fuß ab, Schienen hat er genug gesehen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -85,7 +85,7 @@
       {
         "text": "Wir warten heute auf Menschen, nicht auf eine pünktliche Pfeife.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -99,7 +99,7 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
@@ -108,67 +108,67 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
         "text": "Die frischen Späne kommen nicht von totem Werkzeug.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Oren schläft neben seiner Werkzeugtasche, als könnte sie fortfahren.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Der Hilfsfonds hat eine Presse, aber noch keinen ehrlichen Stempel.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Wenn eine Mutter aus einer Pfeife ruft, hört man die Schrauben nicht mehr.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Der Wartungssteg ist eine andere Baustelle als der alte Durchgang.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Ein fester Anschlag ist mir lieber als ein freundliches Versprechen.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Heute bringen wir Suppe über den Einschnitt, keine Schichtarbeiter.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -177,7 +177,7 @@
       {
         "text": "Für Feierabend gibt es keinen Ersatznagel, sagt Oren.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -191,7 +191,7 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
@@ -200,67 +200,67 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
         "text": "Der Arzt schreibt Erholung, meine Hände schreiben etwas anderes.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Eine Unterschrift kann ordentlich sein und trotzdem nicht stimmen.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Ein Gespräch bei Tageslicht zählt mehr als drei Rufe durchs Fenster.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Wir fragen jetzt, wer gegessen hat, bevor wir von Heimkehr reden.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "In jedem Haus fehlt jemand anders, das passt auf keinen Sammelzettel.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Meine Großmutter will keinen Redner, nur einen eigenen Stuhl.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Wenn die Lohnblätter kommen, darf man den Umschlag auch geschlossen lassen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -269,7 +269,7 @@
       {
         "text": "Niemand soll für einen Familiennamen wieder zur Schicht gehen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -283,7 +283,7 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
@@ -292,67 +292,67 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
         "text": "Ruths Platten kennen angeblich jeden, das macht mich misstrauisch.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Eine Garantie in frischer Tinte verjüngt keine Stimme.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Ich behalte die Aufnahme, aber ich frage sie nichts Neues mehr.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Ein blanker Stein ist keine Einladung, den nächsten Namen draufzusetzen.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Der Lieferzettel nennt zwei Summen für einen Sack, ein äußerst begabter Sack.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Ich nehme die Rechnung mit, der Nebel hat schon genug verschluckt.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Ein anonymisierter Betrag muss nicht auch eine anonyme Schuld bedeuten.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -361,7 +361,7 @@
       {
         "text": "Heute kaufen sie Kreide für Namen, morgen hoffentlich für Einkaufslisten.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -375,7 +375,7 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
@@ -384,67 +384,67 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
         "text": "Ein Bolzen hat weniger Fantasie als ein Schalltrichter.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Wer die Strecke kennt, muss seinen Namen nicht hineinrufen.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Adaine misst jetzt auch die Stille zwischen zwei Peilungen.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Ein gerader Strich auf Papier macht den Abgrund nicht flach.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Die neue Messlinie ist sichtbar, das ist eine Verbesserung gegenüber Zuversicht.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Den Kindern zeigen wir den sicheren Weg, nicht die lauteste Abkürzung.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Wir holen jeden einzeln heraus, damit keiner als Summe zurückbleibt.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -453,7 +453,7 @@
       {
         "text": "Mein Vater wollte seinen Stiefel ersetzt haben, nicht seinen ganzen Menschen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -467,7 +467,7 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
@@ -476,67 +476,67 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ]
       },
       {
         "text": "Eine falsche Empfangszeit macht noch keinen freien Abend.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Nellie sagt, der Rücklauf prüft Zahlen gründlicher als Menschen.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ]
       },
       {
         "text": "Eine Aufnahme kann wahr sein, ohne mit uns zu sprechen.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Esther bindet die Lohnblätter einzeln, sie kennt die Leute dahinter.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ]
       },
       {
         "text": "Sechs Leitungen sind sechs Gründe, zweimal hinzusehen.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Wer hier einen Namen ruft, sollte vorher wissen, wem die Antwort gilt.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ]
       },
       {
         "text": "Eine Quittung sagt angekommen, nicht einverstanden.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
@@ -545,7 +545,7 @@
       {
         "text": "Die letzte Schicht soll keine neuen Leute brauchen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "k3a_akt5_done"
