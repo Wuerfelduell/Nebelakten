@@ -1,0 +1,1419 @@
+{
+  "id": "qi",
+  "files": [
+    {
+      "id": "F_ow_nba_hauer_elite_qi",
+      "file": "qi/figuren/F_ow_nba_hauer_elite_qi.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "F_ow_schichtgaenger_qi",
+      "file": "qi/figuren/F_ow_schichtgaenger_qi.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "F_ow_sg_glutschwellenhund_qi",
+      "file": "qi/figuren/F_ow_sg_glutschwellenhund_qi.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "F_ow_sg_ofenpanzer_qi",
+      "file": "qi/figuren/F_ow_sg_ofenpanzer_qi.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "I_ow_schleier_seherin",
+      "file": "qi/figuren/I_ow_schleier_seherin.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "anselm_walk",
+      "file": "qi/figuren/anselm_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "barnaby_walk",
+      "file": "qi/figuren/barnaby_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "ds_ok_kalkmarkt_walk",
+      "file": "qi/figuren/ds_ok_kalkmarkt_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_laternennacht_gast_1_walk",
+      "file": "qi/figuren/fs_laternennacht_gast_1_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_laternennacht_gast_2_walk",
+      "file": "qi/figuren/fs_laternennacht_gast_2_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_laternennacht_gast_3_walk",
+      "file": "qi/figuren/fs_laternennacht_gast_3_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_laternennacht_gast_4_walk",
+      "file": "qi/figuren/fs_laternennacht_gast_4_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_salzsegen_gast_1_walk",
+      "file": "qi/figuren/fs_salzsegen_gast_1_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_salzsegen_gast_2_walk",
+      "file": "qi/figuren/fs_salzsegen_gast_2_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_salzsegen_gast_3_walk",
+      "file": "qi/figuren/fs_salzsegen_gast_3_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_salzsegen_gast_4_walk",
+      "file": "qi/figuren/fs_salzsegen_gast_4_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_schichtwechsel_gast_1_walk",
+      "file": "qi/figuren/fs_schichtwechsel_gast_1_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_schichtwechsel_gast_2_walk",
+      "file": "qi/figuren/fs_schichtwechsel_gast_2_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_schichtwechsel_gast_3_walk",
+      "file": "qi/figuren/fs_schichtwechsel_gast_3_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "fs_schichtwechsel_gast_4_walk",
+      "file": "qi/figuren/fs_schichtwechsel_gast_4_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_aufseher_a_walk",
+      "file": "qi/figuren/k3e_aufseher_a_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_aufseher_b_walk",
+      "file": "qi/figuren/k3e_aufseher_b_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_bahnbettler_walk",
+      "file": "qi/figuren/k3e_bahnbettler_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_kalkjunge_walk",
+      "file": "qi/figuren/k3e_kalkjunge_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_schichtwitwe_walk",
+      "file": "qi/figuren/k3e_schichtwitwe_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_signalkind_walk",
+      "file": "qi/figuren/k3e_signalkind_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_steinmetzgeselle_walk",
+      "file": "qi/figuren/k3e_steinmetzgeselle_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_teesaalgast_walk",
+      "file": "qi/figuren/k3e_teesaalgast_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_wagenputzer_walk",
+      "file": "qi/figuren/k3e_wagenputzer_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3e_zeitungsfrau_walk",
+      "file": "qi/figuren/k3e_zeitungsfrau_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "k3h_troedlerin_walk",
+      "file": "qi/figuren/k3h_troedlerin_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "kutscher_walk",
+      "file": "qi/figuren/kutscher_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sabeth_walk",
+      "file": "qi/figuren/sabeth_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_asche_aussteiger_tobin_walk",
+      "file": "qi/figuren/sk_asche_aussteiger_tobin_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_asche_opfer_wenz_walk",
+      "file": "qi/figuren/sk_asche_opfer_wenz_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_asche_sprecher_ida_walk",
+      "file": "qi/figuren/sk_asche_sprecher_ida_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_chor_aussteiger_rike_walk",
+      "file": "qi/figuren/sk_chor_aussteiger_rike_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_chor_opfer_jost_walk",
+      "file": "qi/figuren/sk_chor_opfer_jost_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_chor_sprecher_ansgar_walk",
+      "file": "qi/figuren/sk_chor_sprecher_ansgar_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_flut_aussteiger_pell_walk",
+      "file": "qi/figuren/sk_flut_aussteiger_pell_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_flut_opfer_lotte_walk",
+      "file": "qi/figuren/sk_flut_opfer_lotte_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "sk_flut_sprecher_maren_walk",
+      "file": "qi/figuren/sk_flut_sprecher_maren_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "wxn_krabbe_walk",
+      "file": "qi/figuren/wxn_krabbe_walk.png",
+      "width": 64,
+      "height": 128,
+      "frameWidth": 16,
+      "frameHeight": 32
+    },
+    {
+      "id": "archivkiste",
+      "file": "qi/props/archivkiste.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "ds_moebel",
+      "file": "qi/props/ds_moebel.png",
+      "width": 128,
+      "height": 96,
+      "regions": {
+        "speisewagen_tisch": {
+          "x": 0,
+          "y": 40,
+          "width": 32,
+          "height": 24
+        },
+        "speisewagen_ofen": {
+          "x": 32,
+          "y": 40,
+          "width": 24,
+          "height": 32
+        },
+        "speisewagen_koje": {
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 40
+        },
+        "speisewagen_grammophon": {
+          "x": 32,
+          "y": 72,
+          "width": 16,
+          "height": 24
+        },
+        "speisewagen_ermittlungswand": {
+          "x": 56,
+          "y": 40,
+          "width": 32,
+          "height": 32
+        },
+        "speisewagen_truhe": {
+          "x": 0,
+          "y": 64,
+          "width": 24,
+          "height": 16
+        },
+        "pruefhaus_hoerrohr": {
+          "x": 112,
+          "y": 40,
+          "width": 16,
+          "height": 32
+        },
+        "pruefhaus_walzenregal": {
+          "x": 32,
+          "y": 0,
+          "width": 32,
+          "height": 40
+        },
+        "pruefhaus_messinstrument": {
+          "x": 48,
+          "y": 72,
+          "width": 24,
+          "height": 24
+        },
+        "lohnbuero_umschlagregal": {
+          "x": 64,
+          "y": 0,
+          "width": 32,
+          "height": 40
+        },
+        "lohnbuero_aktenschrank": {
+          "x": 96,
+          "y": 0,
+          "width": 24,
+          "height": 40
+        },
+        "lohnbuero_stehpult": {
+          "x": 88,
+          "y": 40,
+          "width": 24,
+          "height": 32
+        }
+      }
+    },
+    {
+      "id": "dsk_kalkbrecher",
+      "file": "qi/props/dsk_kalkbrecher.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "id": "dsk_kalkkarren",
+      "file": "qi/props/dsk_kalkkarren.png",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "id": "dsk_laeutewerk",
+      "file": "qi/props/dsk_laeutewerk.png",
+      "width": 24,
+      "height": 48
+    },
+    {
+      "id": "dsk_prellbock",
+      "file": "qi/props/dsk_prellbock.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "dsk_schlackenkuebel",
+      "file": "qi/props/dsk_schlackenkuebel.png",
+      "width": 48,
+      "height": 40
+    },
+    {
+      "id": "gedenkstein_1",
+      "file": "qi/props/gedenkstein_1.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "gedenkstein_2",
+      "file": "qi/props/gedenkstein_2.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "gedenkstein_3",
+      "file": "qi/props/gedenkstein_3.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "gedenkstein_4",
+      "file": "qi/props/gedenkstein_4.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "giessform",
+      "file": "qi/props/giessform.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "giessform_zu",
+      "file": "qi/props/giessform_zu.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "hausvey_spiegel",
+      "file": "qi/props/hausvey_spiegel.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "kerzenbord",
+      "file": "qi/props/kerzenbord.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "kerzenbord_rost",
+      "file": "qi/props/kerzenbord_rost.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "kisten_faesser",
+      "file": "qi/props/kisten_faesser.png",
+      "width": 80,
+      "height": 32,
+      "regions": {
+        "kiste_1": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "kiste_2": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "kiste_3": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "kistenstapel": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 32
+        },
+        "fass_1": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "fass_2": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "fass_3": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "fassreihe": {
+          "x": 32,
+          "y": 16,
+          "width": 32,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "kraterbaum_1",
+      "file": "qi/props/kraterbaum_1.png",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "id": "kraterbaum_2",
+      "file": "qi/props/kraterbaum_2.png",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "id": "kraterbaum_3",
+      "file": "qi/props/kraterbaum_3.png",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "id": "lesezettel",
+      "file": "qi/props/lesezettel.png",
+      "width": 64,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16
+    },
+    {
+      "id": "pfahl_1",
+      "file": "qi/props/pfahl_1.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "pfahl_2",
+      "file": "qi/props/pfahl_2.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "pfahl_3",
+      "file": "qi/props/pfahl_3.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "salzwatt_nebel_a",
+      "file": "qi/props/salzwatt_nebel_a.png",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "id": "salzwatt_nebel_b",
+      "file": "qi/props/salzwatt_nebel_b.png",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "id": "salzwatt_nebel_c",
+      "file": "qi/props/salzwatt_nebel_c.png",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "id": "schilf_1",
+      "file": "qi/props/schilf_1.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "schilf_2",
+      "file": "qi/props/schilf_2.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "schilf_3",
+      "file": "qi/props/schilf_3.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "schilf_4",
+      "file": "qi/props/schilf_4.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "schilf_5",
+      "file": "qi/props/schilf_5.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "schilf_6",
+      "file": "qi/props/schilf_6.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "trauerbank",
+      "file": "qi/props/trauerbank.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "turmuhr",
+      "file": "qi/props/turmuhr.png",
+      "width": 96,
+      "height": 48,
+      "frameWidth": 48,
+      "frameHeight": 48
+    },
+    {
+      "id": "waisenhaus_bett_benutzt",
+      "file": "qi/props/waisenhaus_bett_benutzt.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "waisenhaus_bett_gemacht",
+      "file": "qi/props/waisenhaus_bett_gemacht.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "waisenhaus_hinkekaestchen",
+      "file": "qi/props/waisenhaus_hinkekaestchen.png",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "id": "wandlampe",
+      "file": "qi/props/wandlampe.png",
+      "width": 16,
+      "height": 24
+    },
+    {
+      "id": "wxr_gradierwerk",
+      "file": "qi/props/wxr_gradierwerk.png",
+      "width": 48,
+      "height": 40
+    },
+    {
+      "id": "wxr_plombenpresse",
+      "file": "qi/props/wxr_plombenpresse.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "wxr_sargstapel",
+      "file": "qi/props/wxr_sargstapel.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "wxr_torfpresse",
+      "file": "qi/props/wxr_torfpresse.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "altstadt_haus",
+      "file": "qi/kacheln/altstadt_haus.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "dachfirst_a_1": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "dachfirst_b_1": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "dachflaeche_a_1": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "dachflaeche_b_1": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "fassade_a_1": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "fassade_b_1": {
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "fenster_hell_1": {
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "fenster_dunkel_1": {
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "dachfirst_a_2": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "dachfirst_b_2": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "dachflaeche_a_2": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "dachflaeche_b_2": {
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "fassade_a_2": {
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "fassade_b_2": {
+          "x": 80,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "fenster_hell_2": {
+          "x": 96,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "fenster_dunkel_2": {
+          "x": 112,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "brandboden",
+      "file": "qi/kacheln/brandboden.png",
+      "width": 64,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "asche_1": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "asche_2": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "dielen": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "fundament": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "cw_pflaster",
+      "file": "qi/kacheln/cw_pflaster.png",
+      "width": 64,
+      "height": 16,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "pflaster_1": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "pflaster_2": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "pflaster_3": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "pflaster_4": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "fassade_slum",
+      "file": "qi/kacheln/fassade_slum.png",
+      "width": 128,
+      "height": 96,
+      "frameWidth": 16,
+      "frameHeight": 16
+    },
+    {
+      "id": "grasbeet",
+      "file": "qi/kacheln/grasbeet.png",
+      "width": 48,
+      "height": 64,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "oben_links": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "oben": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "oben_rechts": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "links": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "mitte": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "rechts": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "unten_links": {
+          "x": 0,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "unten": {
+          "x": 16,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "unten_rechts": {
+          "x": 32,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "gras": {
+          "x": 0,
+          "y": 48,
+          "width": 16,
+          "height": 16
+        },
+        "laub": {
+          "x": 16,
+          "y": 48,
+          "width": 16,
+          "height": 16
+        },
+        "kahl": {
+          "x": 32,
+          "y": 48,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "kraterwald_boden",
+      "file": "qi/kacheln/kraterwald_boden.png",
+      "width": 64,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "asche_1": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "asche_2": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "asche_3": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "asche_4": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "waldboden_1": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "waldboden_2": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "waldboden_3": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "waldboden_4": {
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "revier_gitter",
+      "file": "qi/kacheln/revier_gitter.png",
+      "width": 16,
+      "height": 48,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "oben": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "mitte": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "unten": {
+          "x": 0,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "revier_gitter_tuer",
+      "file": "qi/kacheln/revier_gitter_tuer.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "schlackenhalde",
+      "file": "qi/kacheln/schlackenhalde.png",
+      "width": 48,
+      "height": 64,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "regions": {
+        "oben_links": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "oben": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "oben_rechts": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "links": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "mitte": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "rechts": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "unten_links": {
+          "x": 0,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "unten": {
+          "x": 16,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "unten_rechts": {
+          "x": 32,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "boeschung_1": {
+          "x": 0,
+          "y": 48,
+          "width": 16,
+          "height": 16
+        },
+        "boeschung_2": {
+          "x": 16,
+          "y": 48,
+          "width": 16,
+          "height": 16
+        },
+        "boeschung_3": {
+          "x": 32,
+          "y": 48,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    {
+      "id": "vs_abzeichen",
+      "file": "qi/icons/vs_abzeichen.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_ascheurne",
+      "file": "qi/icons/vs_ascheurne.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_augentalisman",
+      "file": "qi/icons/vs_augentalisman.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_bannnagel",
+      "file": "qi/icons/vs_bannnagel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_blinder_spiegel",
+      "file": "qi/icons/vs_blinder_spiegel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_dornenkrone",
+      "file": "qi/icons/vs_dornenkrone.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_duellsaebel",
+      "file": "qi/icons/vs_duellsaebel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_eisenkette",
+      "file": "qi/icons/vs_eisenkette.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_enterhaken",
+      "file": "qi/icons/vs_enterhaken.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_fluestermuschel",
+      "file": "qi/icons/vs_fluestermuschel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_gasmaske",
+      "file": "qi/icons/vs_gasmaske.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_geisterglocke",
+      "file": "qi/icons/vs_geisterglocke.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_goldbarren",
+      "file": "qi/icons/vs_goldbarren.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_handarmbrust",
+      "file": "qi/icons/vs_handarmbrust.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_jagdmesser",
+      "file": "qi/icons/vs_jagdmesser.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_kameenanhaenger",
+      "file": "qi/icons/vs_kameenanhaenger.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_kettenhaube",
+      "file": "qi/icons/vs_kettenhaube.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_manschettenknoepfe",
+      "file": "qi/icons/vs_manschettenknoepfe.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_mondamulett",
+      "file": "qi/icons/vs_mondamulett.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_opferkerze",
+      "file": "qi/icons/vs_opferkerze.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_orakelkugel",
+      "file": "qi/icons/vs_orakelkugel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_parierdolch",
+      "file": "qi/icons/vs_parierdolch.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_perlenkette",
+      "file": "qi/icons/vs_perlenkette.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_reisemantel",
+      "file": "qi/icons/vs_reisemantel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_ritualkelch",
+      "file": "qi/icons/vs_ritualkelch.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_rohsaphir",
+      "file": "qi/icons/vs_rohsaphir.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_rubinbrosche",
+      "file": "qi/icons/vs_rubinbrosche.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_runenknochen",
+      "file": "qi/icons/vs_runenknochen.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_schicksalsspindel",
+      "file": "qi/icons/vs_schicksalsspindel.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_schnupftabakdose",
+      "file": "qi/icons/vs_schnupftabakdose.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_schutzbrille",
+      "file": "qi/icons/vs_schutzbrille.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_seelenlaterne",
+      "file": "qi/icons/vs_seelenlaterne.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_siegelring",
+      "file": "qi/icons/vs_siegelring.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_silbertaschenuhr",
+      "file": "qi/icons/vs_silbertaschenuhr.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_smaragd",
+      "file": "qi/icons/vs_smaragd.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_spieldose",
+      "file": "qi/icons/vs_spieldose.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_spitzhacke",
+      "file": "qi/icons/vs_spitzhacke.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_steinschleuder",
+      "file": "qi/icons/vs_steinschleuder.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_sternenscherbe",
+      "file": "qi/icons/vs_sternenscherbe.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_totenuhr",
+      "file": "qi/icons/vs_totenuhr.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "vs_wollschal",
+      "file": "qi/icons/vs_wollschal.png",
+      "width": 16,
+      "height": 16
+    }
+  ]
+}
