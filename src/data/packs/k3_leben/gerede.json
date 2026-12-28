@@ -7,44 +7,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Von offener Schicht reden sie. Mein Laden ist nur bis Abend offen.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Die Nachbarin sagt, sie habe geantwortet. Jetzt schämt sie sich fürs Zuhören.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Heute bleibt die Küchentür offen. Allein essen mag keiner.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Wenn es endet, koche ich morgen nur für die Lebenden.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -100,44 +100,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Eine offene Schicht lässt den Tee schneller kalt werden.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Am Nebentisch behaupten sie, jemand habe geantwortet. Ich war nicht dabei.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Heute bleiben wir zusammen, bis Mabel abschließt.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Ich wünsche mir morgen Streit über den Zuckerpreis.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -195,44 +195,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Die Großen reden von Schichten. Ich rede lieber von Pausen.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Gestern hat jemand zum Fenster hinausgerufen. Heute ist es vernagelt.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Heute zeige ich dir den Weg schnell. Ich muss heim.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Morgen will ich wieder Kreide verschwenden dürfen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -290,44 +290,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Offene Schicht? Meine Hände sind schon offen genug.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Ich habe wohl etwas gesagt. An wen, weiß ich nicht mehr.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Falls du mich nachts siehst: Ich wollte eigentlich schlafen.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Ich möchte den letzten Wagen von außen sehen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -383,44 +383,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Offene Schicht, geschlossene Hand. So erzählen sie es mir.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Wer geantwortet hat, erzählt mir selten worauf.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Heute sitze ich näher am Speisewagen.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Wenn die Stadt zur Ruhe kommt, bleibe ich trotzdem arm.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -478,44 +478,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Die offene Schicht füllt inzwischen jede Unterhaltung.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Heute will jeder wissen, wer nachts gesprochen hat. Ich drucke keine Namensliste.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Wir liefern heute vor Einbruch der Dunkelheit.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Die letzte Spalte bleibt frei, bis wirklich etwas geschehen ist.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -571,44 +571,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Eine offene Schicht klingt nach unbezahlten Stunden.",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Vielleicht habe ich ja gesagt. Ich dachte, jemand brauche Hilfe.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Wenn ich nachts arbeite, ist das kein freiwilliger Zusatzlohn.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Ich will den Hammer morgen selbst in die Hand nehmen.",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",
@@ -666,44 +666,44 @@
           "k3_arrived"
         ],
         "hide_if_flags": [
-          "k3a_akt1_done",
+          "k3w_stufe1",
           "kapitel3_done"
         ]
       },
       {
         "text": "Wenn die Schicht offen ist, warum schließen alle die Fenster?",
         "requires_flags": [
-          "k3a_akt1_done"
+          "k3w_stufe1"
         ],
         "hide_if_flags": [
-          "k3a_akt2_done",
+          "k3w_stufe2",
           "kapitel3_done"
         ]
       },
       {
         "text": "Ich habe niemanden gerufen. Nur gefragt, ob Mutter da ist.",
         "requires_flags": [
-          "k3a_akt2_done"
+          "k3w_stufe2"
         ],
         "hide_if_flags": [
-          "k3a_akt3_done",
+          "k3w_stufe3",
           "kapitel3_done"
         ]
       },
       {
         "text": "Heute wartet Mutter unten auf mich.",
         "requires_flags": [
-          "k3a_akt3_done"
+          "k3w_stufe3"
         ],
         "hide_if_flags": [
-          "k3a_akt4_done",
+          "k3w_stufe4",
           "kapitel3_done"
         ]
       },
       {
         "text": "Darf die Fahne morgen wieder nur eine Fahne sein?",
         "requires_flags": [
-          "k3a_akt4_done"
+          "k3w_stufe4"
         ],
         "hide_if_flags": [
           "kapitel3_done",

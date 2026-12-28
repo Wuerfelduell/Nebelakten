@@ -18,7 +18,7 @@ const DS_MAPS = Object.values(content.maps).filter((m) => m.id.startsWith('ds_')
 function arrived({ act = 1, end = null, night = false } = {}) {
   const s = new GameState(content);
   s.flags.add('k3_arrived');
-  for (let i = 1; i < act; i++) s.flags.add(`k3a_akt${i}_done`);
+  for (let i = 1; i < act; i++) s.flags.add(`k3a_akt${i}_done`).add(`k3w_stufe${Math.min(i, 4)}`);
   if (end) ['kapitel3_done', 'k3a_akt5_done', `k3a_end_${end}`].forEach((f) => s.flags.add(f));
   if (night) s.tickGatherings(DAY_NIGHT_SECONDS + 1);
   return s;
