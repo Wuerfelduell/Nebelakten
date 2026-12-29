@@ -19,5 +19,6 @@ test('PT-Mischung: alle Ausschnitte liegen im Sammelblatt, durchgehende Kacheln 
   const h = png.readUInt32BE(20);
   for (const [k, [x, y, bw, bh]] of Object.entries(PT_ALT)) assert.ok(x >= 0 && y >= 0 && x + bw <= w && y + bh <= h, k);
   for (const k of ['r_bahnhof_gleis', 'r_oberstadt_hecke', 'r_torfstich_graben_north']) assert.ok(!PT_ALT[k], k);
-  assert.ok(Object.keys(PT_ALT).length >= 50);
+  // Paket QI (28.12.): zwölf Requisiten mit neuer QI-Fassung sind aus der Mischung genommen
+  assert.ok(Object.keys(PT_ALT).length >= 38);
 });
