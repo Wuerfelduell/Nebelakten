@@ -1,0 +1,99 @@
+Prüfung QJA gegen origin/main
+
+public/sprites/battle/bg_altstadt.png  [überschrieben]  480x270, 38 Farben; 100 % Pixel geändert
+public/sprites/battle/bg_hg_schwelle.png  [überschrieben]  480x270, 38 Farben; 100 % Pixel geändert
+public/sprites/battle/bg_vergessmoor.png  [überschrieben]  480x270, 39 Farben; 100 % Pixel geändert
+public/sprites/battle/enemy_archive_rats_qj.png  [neu]  384x320, 27 Farben; Figur 33–37 px in 64er-Zelle
+public/sprites/battle/enemy_bn_schlickhund_koenig_qj.png  [neu]  384x320, 27 Farben; Figur 43–47 px in 64er-Zelle
+public/sprites/battle/enemy_dan_vorarbeiterin_qj.png  [neu]  288x240, 29 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_ertrunkener_ml.png  [überschrieben]  384x320, 22 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_gesangbuchgeist_qj.png  [neu]  384x320, 36 Farben; Figur 49–53 px in 64er-Zelle
+public/sprites/battle/enemy_glockenhund_mj.png  [überschrieben]  384x320, 26 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_irrlicht_mm.png  [überschrieben]  384x320, 13 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_kerzenfresser__kerzenfresser_elite.png  [überschrieben]  384x320, 32 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_kerzenfresser_mm.png  [überschrieben]  384x320, 29 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_kg_kanalrettung_qj.png  [neu]  288x240, 16 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_kg_rattenschwarm_qj.png  [neu]  384x320, 35 Farben; Figur 34–38 px in 64er-Zelle
+public/sprites/battle/enemy_kg_schlotgeist_qj.png  [neu]  288x240, 28 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_knochenwurm__knochenwurm_elite.png  [überschrieben]  384x320, 32 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_knochenwurm_mm.png  [überschrieben]  384x320, 24 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_kopfgeld_laternendieb_qj.png  [neu]  288x240, 34 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_lichtbrut_elite_qj.png  [neu]  384x320, 36 Farben; Figur 51–55 px in 64er-Zelle
+public/sprites/battle/enemy_lichtbrut_qj.png  [neu]  384x320, 29 Farben; Figur 42–46 px in 64er-Zelle
+public/sprites/battle/enemy_moorleiche_elite_qj.png  [neu]  384x320, 31 Farben; Figur 51–55 px in 64er-Zelle
+public/sprites/battle/enemy_nba_salzkiste_ziel_qj.png  [neu]  288x240, 25 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_nba_schreiber_ziel_qj.png  [neu]  384x320, 36 Farben; Figur 49–53 px in 64er-Zelle
+public/sprites/battle/enemy_nebelaal_qj.png  [neu]  384x320, 27 Farben; Figur 45–48 px in 64er-Zelle
+public/sprites/battle/enemy_nebelhund.png  [überschrieben]  384x320, 22 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_nebelhund__reise_nebelhund.png  [überschrieben]  384x320, 26 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/battle/enemy_rivale_jagd_5_qj.png  [neu]  288x240, 30 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_rivale_jagd_6_qj.png  [neu]  288x240, 26 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_schattenpuppe_qj.png  [neu]  288x240, 22 Farben; Figur 39–43 px in 48er-Zelle
+public/sprites/battle/enemy_schlickaal_qj.png  [neu]  384x320, 35 Farben; Figur 49–53 px in 64er-Zelle
+public/sprites/battle/enemy_schlickhund_elite_qj.png  [neu]  384x320, 33 Farben; Figur 35–39 px in 64er-Zelle
+public/sprites/battle/enemy_schlickhund_qj.png  [neu]  384x320, 21 Farben; Figur 34–38 px in 64er-Zelle
+public/sprites/battle/enemy_sg_glutschwellenhund_qj.png  [neu]  576x576, 30 Farben; Figur 59–63 px in 96er-Zelle
+public/sprites/battle/enemy_torfgaenger_qj.png  [neu]  384x320, 30 Farben; Figur 48–52 px in 64er-Zelle
+public/sprites/battle/enemy_weisslicht_elite_qj.png  [neu]  384x320, 34 Farben; Figur 38–42 px in 64er-Zelle
+public/sprites/battle/enemy_wx_grauspaeher_fight_qj.png  [neu]  384x320, 35 Farben; Figur 43–43 px in 64er-Zelle
+public/sprites/characters/F_ow_archive_rats_qj.png  [neu]  64x128, 21 Farben
+public/sprites/characters/F_ow_bn_schlickhund_koenig_qj.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_dan_vorarbeiterin_qj.png  [neu]  64x128, 26 Farben
+public/sprites/characters/F_ow_gesangbuchgeist_qj.png  [neu]  64x128, 33 Farben
+public/sprites/characters/F_ow_kg_kanalrettung_qj.png  [neu]  64x128, 11 Farben
+public/sprites/characters/F_ow_kg_rattenschwarm_qj.png  [neu]  64x128, 26 Farben
+public/sprites/characters/F_ow_kg_schlotgeist_qj.png  [neu]  64x128, 20 Farben
+public/sprites/characters/F_ow_kopfgeld_laternendieb_qj.png  [neu]  64x128, 24 Farben
+public/sprites/characters/F_ow_lichtbrut_elite_qj.png  [neu]  64x128, 32 Farben
+public/sprites/characters/F_ow_lichtbrut_qj.png  [neu]  64x128, 30 Farben
+public/sprites/characters/F_ow_moorleiche_elite_qj.png  [neu]  64x128, 23 Farben
+public/sprites/characters/F_ow_nba_salzkiste_ziel_qj.png  [neu]  64x128, 26 Farben
+public/sprites/characters/F_ow_nba_schreiber_ziel_qj.png  [neu]  64x128, 34 Farben
+public/sprites/characters/F_ow_nebelaal_qj.png  [neu]  64x128, 18 Farben
+public/sprites/characters/F_ow_rivale_jagd_5_qj.png  [neu]  64x128, 21 Farben
+public/sprites/characters/F_ow_rivale_jagd_6_qj.png  [neu]  64x128, 24 Farben
+public/sprites/characters/F_ow_schattenpuppe_qj.png  [neu]  64x128, 16 Farben
+public/sprites/characters/F_ow_schlickaal_qj.png  [neu]  64x128, 31 Farben
+public/sprites/characters/F_ow_schlickhund_elite_qj.png  [neu]  64x128, 28 Farben
+public/sprites/characters/F_ow_schlickhund_qj.png  [neu]  64x128, 14 Farben
+public/sprites/characters/F_ow_sg_glutschwellenhund_qj.png  [neu]  64x128, 23 Farben
+public/sprites/characters/F_ow_torfgaenger_qj.png  [neu]  64x128, 23 Farben
+public/sprites/characters/F_ow_weisslicht_elite_qj.png  [neu]  64x128, 27 Farben
+public/sprites/characters/F_ow_wx_grauspaeher_fight_qj.png  [neu]  64x128, 30 Farben
+public/sprites/ui/bestiar/bn_schlickhund_koenig.png  [überschrieben]  64x64, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/AN_grubenlicht.png  [überschrieben]  96x128, 32 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/AN_schlickhund.png  [überschrieben]  96x128, 21 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/AN_torfleiche.png  [überschrieben]  96x128, 27 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/AN_torfwurm.png  [überschrieben]  96x128, 27 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_archive_rats.png  [überschrieben]  96x128, 27 Farben; 96 % Pixel geändert
+public/sprites/ui/bestiary/F_dan_eiserner_kessel_elite.png  [neu]  96x128, 31 Farben
+public/sprites/ui/bestiary/F_dan_vorarbeiterin_elite.png  [neu]  96x128, 28 Farben
+public/sprites/ui/bestiary/F_ez_ds_kalkbrennerin.png  [überschrieben]  96x128, 27 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_rangierer.png  [überschrieben]  96x128, 29 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_schrankenkind.png  [überschrieben]  96x128, 27 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_streckenlaeufer.png  [überschrieben]  96x128, 28 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_ez_ds_walzenstimme.png  [überschrieben]  96x128, 32 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/F_kg_kanalrettung.png  [überschrieben]  96x128, 19 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/F_kg_rattenschwarm.png  [überschrieben]  96x128, 34 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/F_kg_schlotgeist.png  [überschrieben]  96x128, 25 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/F_moorleiche_elite.png  [neu]  96x128, 26 Farben
+public/sprites/ui/bestiary/F_schattenpuppe.png  [überschrieben]  96x128, 29 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/F_wx_grauspaeher_fight.png  [überschrieben]  96x128, 36 Farben; 92 % Pixel geändert
+public/sprites/ui/bestiary/L_nebelaal.png  [überschrieben]  96x128, 28 Farben; 97 % Pixel geändert
+public/sprites/ui/bestiary/S_lichtbrut.png  [überschrieben]  96x128, 30 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/S_schlickaal.png  [überschrieben]  96x128, 33 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/S_torfgaenger.png  [überschrieben]  96x128, 30 Farben; 99 % Pixel geändert
+public/sprites/ui/bestiary/X_gesangbuchgeist.png  [überschrieben]  96x128, 34 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/gr_bn_schaffner_ohne_zug__auf_schaffner.png  [überschrieben]  96x128, 34 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_bn_schwellenhund_weiss__sg_glutschwellenhund.png  [überschrieben]  96x128, 28 Farben; 92 % Pixel geändert
+public/sprites/ui/bestiary/gr_falschgeldpraeger__kopfgeld_falschgeldpraeger.png  [überschrieben]  96x128, 27 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_laternendieb__kopfgeld_laternendieb.png  [überschrieben]  96x128, 29 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_salzgeist__nba_salzkiste_ziel.png  [überschrieben]  96x128, 28 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_vielrufer__ds_gb_schluchtrufer.png  [überschrieben]  96x128, 34 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/gr_weisslicht__nba_schreiber_ziel.png  [überschrieben]  96x128, 34 Farben; 94 % Pixel geändert
+public/sprites/ui/bestiary/gr_za_fehr.png  [überschrieben]  96x128, 30 Farben; 95 % Pixel geändert
+public/sprites/ui/bestiary/ha_rivale_jagd_5.png  [überschrieben]  96x128, 28 Farben; 100 % Pixel geändert
+public/sprites/ui/bestiary/ha_rivale_jagd_6.png  [überschrieben]  96x128, 28 Farben; 100 % Pixel geändert
+
+Auffälligkeiten: 9
+ERGEBNIS: NACHBESSERN
