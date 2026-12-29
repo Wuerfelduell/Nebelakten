@@ -447,8 +447,22 @@
         "text": "Ein hagerer Mann mit Ledersack und Holzflöte tritt aus dem Schatten. Etwas raschelt in dem Sack. „Jasper Reed, Ratten und Ungeziefer. Du bist der Polizist, der mich sucht?“",
         "choices": [
           {
+            "text": "Nachts spielt jemand Flöte bei St. Brigid. Bist du das?",
+            "next": "home",
+            "hide_if_clues": [
+              "piper_home",
+              "wren_piper"
+            ],
+            "requires_quests_active": [
+              "case_08"
+            ]
+          },
+          {
             "text": "Miss Wren sagt, du lockst die Kinder weg.",
             "next": "home",
+            "requires_clues": [
+              "wren_piper"
+            ],
             "hide_if_clues": [
               "piper_home"
             ],

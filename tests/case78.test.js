@@ -57,7 +57,7 @@ function case8(s) {
   use(s, 'waisenhaus', 'tea');
   assert.equal(s.combine('sleep_tea', 'sleepwalk').result, 'new');
   talk(s, 'gouvernante', ['wandeln']);
-  talk(s, 'rattenfaenger', ['Miss Wren']);
+  talk(s, 'rattenfaenger', [{ next: 'home' }]); // Wren-Vorwurf oder Flöten-Frage (QA-K1-03)
   assert.equal(s.factStatus('piper_lure'), 'refuted');
   talk(s, 'rattenfaenger', ['Kanal']);
   use(s, 'waisenhaus', 'gowns');
@@ -259,7 +259,7 @@ test('Fall 8 (Hoa 09.12.): Wer nur dem Wegweiser folgt, kommt ohne Sackgasse und
   let t = ziel();
   assert.equal(t.id, 'rattenfaenger');
   assert.equal(t.because, undefined);
-  talk(s, 'rattenfaenger', ['Miss Wren']);
+  talk(s, 'rattenfaenger', [{ next: 'home' }]); // Wren-Vorwurf oder Flöten-Frage (QA-K1-03)
   talk(s, 'rattenfaenger', ['Kanal']);
   talk(s, 'rattenfaenger', ['Wohin']);
   s.combine('dream_thread', 'sleepwalk');

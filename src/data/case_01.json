@@ -35,7 +35,7 @@
     "greta_grey_woman": { "fact": "vey_key", "source": "Greta", "name": "Greta: Die Frau im grauen Mantel",
       "text": "„Gestern Abend fragte eine Frau im grauen Mantel nach Elias. Ob er den alten Silberschlüssel noch hat. Sie nannte sich Vey.“" },
     "lamp_logbook": { "fact": "vey_key", "source": "Elias' Dienstbuch", "name": "Elias' Dienstbuch",
-      "text": "Letzter Eintrag in Elias' Handschrift: „Die Frau im grauen Mantel war wieder da. Will den Schlüssel. Sagt, die Laternen gehörten ihr.“" },
+      "text": "Letzter Eintrag in Elias' Handschrift: „Die Frau im grauen Mantel war wieder da, diese Vey. Will den Schlüssel. Sagt, die Laternen gehörten ihr.“" },
     "dropped_pole": { "fact": "pole_climb", "source": "Eigene Beobachtung", "name": "Verbogene Anzünderstange",
       "text": "Elias' Anzünderstange liegt am Südufer, der Messinghaken ist verbogen und bis zum Griff nass." },
     "wall_scratches": { "fact": "pole_climb", "source": "Eigene Beobachtung", "name": "Kratzspuren am Geländer",
@@ -67,7 +67,7 @@
     { "id": "unnatural_cold", "case": "case_01", "pairs": [["lamp_frozen", "lullaby"]], "name": "Kein Unfall",
       "text": "Das Lied und der Frost gehören zusammen. Etwas hat das Licht der Laterne verschlungen. Das war ein Ritual." },
     { "id": "vey_sigil", "case": "case_01", "pairs": [["seal_at_bridge", "vey_key"]], "name": "Die Spur führt zu M. Vey",
-      "text": "Das Siegel des Chors an der Brücke und die Frau, die Elias' Schlüssel wollte: Miriam Vey stand letzte Nacht an der Brücke." },
+      "text": "Das Augen-Siegel an der Brücke und die Frau, die Elias' Schlüssel wollte, führen zur selben Spur: zu einer Frau namens Vey. Ob sie letzte Nacht selbst an der Brücke stand, ist noch offen." },
     { "id": "elias_alive", "case": "case_01", "pairs": [["pole_climb", "to_pawnshop"]], "name": "Elias ist nicht ertrunken",
       "text": "Elias hat sich aus dem Wasser gezogen und ist zum Pfandhaus gelaufen." }
   ],

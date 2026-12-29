@@ -98,13 +98,13 @@
       "fact": "felix_choir",
       "source": "Eigene Beobachtung",
       "name": "Im Souffleurkasten",
-      "text": "Unter dem Textbuch im Souffleurkasten liegt ein altes Notenblatt von St. Ebba. Am Rand ein Auge im Kreis und eine Liste mit Namen von Sängerinnen. „O. Varenne“ ist sauber durchgestrichen."
+      "text": "Unter dem Textbuch im Souffleurkasten liegt ein altes Notenblatt von St. Ebba. Am Rand ein Auge im Kreis und eine Liste mit Namen von Sängerinnen. „O. Varenne“ ist sauber durchgestrichen. Oben in der Ecke steht in Kinderschrift: „F. D., Knabensopran, Chor von St. Ebba“."
     },
     "diva_felix": {
       "fact": "felix_choir",
       "source": "Madame Varenne",
       "name": "Felix singt mit",
-      "text": "Sie schreibt: „Felix flüstert die Texte so schön. Manchmal summt er mit, ganz leise. Eine alte Kirchenmelodie, drei Töne. Ich habe ihn ausgelacht.“"
+      "text": "Sie schreibt: „Felix flüstert die Texte so schön. Manchmal summt er mit, ganz leise. Eine alte Kirchenmelodie, drei Töne. Die habe er als Chorknabe in St. Ebba gesungen, sagt er. Ich habe ihn ausgelacht.“"
     },
     "trapdoor_marks": {
       "fact": "tunnel_route",
