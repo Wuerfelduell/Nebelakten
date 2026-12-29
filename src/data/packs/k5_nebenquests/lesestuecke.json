@@ -218,7 +218,7 @@
  {
   "map": "bh_pavillon",
   "tile": [
-   6,
+   9,
    3
   ],
   "visible_if": {
@@ -380,7 +380,7 @@
  {
   "map": "bh_speisesaal",
   "tile": [
-   5,
+   7,
    3
   ],
   "visible_if": {
@@ -515,7 +515,7 @@
  {
   "map": "bh_mutterhaus",
   "tile": [
-   4,
+   6,
    3
   ],
   "visible_if": {

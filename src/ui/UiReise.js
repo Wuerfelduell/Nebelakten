@@ -312,7 +312,10 @@ export class UiReise {
     this.sfx(worldSound('travel', { mode, city: cityOf(s, s.map) })); // Y: Kutsche rumpelt, in Wexmoor rudert man die Abkürzung
     if (mode === 'sicher') {
       const r = this.as(() => travelSafe(s));
-      const parts = [`Die Kutsche rumpelt über das Kopfsteinpflaster nach ${d.name}. Du lehnst dich zurück und schlägst dein Journal auf.`];
+      // Die Pfadviertel tragen den Artikel im Namen („Das Nietenviertel“).
+      const parts = d.map.startsWith('o3_')
+        ? [d.name, 'Die Kutsche rumpelt über das Kopfsteinpflaster. Du lehnst dich zurück und schlägst dein Journal auf.']
+        : [`Die Kutsche rumpelt über das Kopfsteinpflaster nach ${d.name}. Du lehnst dich zurück und schlägst dein Journal auf.`];
       if (r.hint) parts.push(`${r.hint.quest}: ${r.hint.text}`);
       if (!r.hint) parts.push('Keine offenen Fragen. Du genießt den Blick auf die nebligen Straßen.');
       const gains = [r.healed > 0 ? `+${r.healed} Leben` : '', r.nerves > 0 ? `+${r.nerves} Nerven` : ''].filter(Boolean).join(', ');
