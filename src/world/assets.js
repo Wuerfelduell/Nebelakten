@@ -3827,6 +3827,9 @@ for (const id of ['ds_ok_bruchstufen', 'ds_ok_signalhang']) {
   SHEETS[id] = `characters/${id}_walk.png`;
   CHARACTER_SHEETS['npc_' + id] = id;
 }
+/** Paket QI (28.12.): Marktruferin Paula Kreid am Kalkmarkt läuft mit eigenem Blatt statt der Vorratsfigur ds_einwohner_4. */
+SHEETS.ds_ok_kalkmarkt = 'qi/figuren/ds_ok_kalkmarkt_walk.png';
+CHARACTER_SHEETS.npc_ds_ok_kalkmarkt = 'ds_ok_kalkmarkt';
 /** Codex FD: Auftrittsbilder (ui/FD_boss_<id>.png, 160x160) für Bosse, die bisher ohne Auftritt kamen. */
 export const FD_BOSSE = ['wrackmutter', 'leuchtfeuerwaechter', 'pegelherrin', 'pegelherrin_register', 'k5s_sammler', 'enemy_sk_asche_haupt', 'enemy_sk_chor_haupt', 'enemy_sk_flut_haupt',
   'k4s_wetherby', 'hs_engel_1', 'hs_engel_2', 'hs_engel_3', 'hs2_engel_1', 'hs2_engel_2', 'hs2_engel_3',
