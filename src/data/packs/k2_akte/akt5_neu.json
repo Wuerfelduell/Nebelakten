@@ -125,7 +125,7 @@
           ]
         },
         "k2v_boot_polizei": {
-          "text": "Der Grauspäher fragt nach dem Ziel und hebt die Laterne. Zunder hält die Hände offen auf den Rudern. Du kannst Hales bekanntes Zeichen zeigen oder die Fahrt während der gewöhnlichen Frachtkontrolle abwarten.",
+          "text": "Der Grauspäher fragt nach dem Ziel und hebt die Laterne. Zunder hält die Hände offen auf den Rudern.",
           "choices": [
             {
               "text": "Hales vereinbartes Dienstzeichen zeigen.",
