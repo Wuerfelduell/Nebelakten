@@ -473,6 +473,13 @@ export class Ui {
   /** Kapitel 4: Splitscreen an/aus (Hinweise links und rechts statt in der Mitte). */
   setSplit(on) {
     if (this.isHalf) return this.base.setSplit(on);
+    // Auch solo können lange Hinweise in K4/K5 das letzte Talent verdecken.
+    const city = this.state?.content?.maps?.[this.state.map]?.city;
+    const hoch = on || city === 'calderwick' || city === 'briarholt';
+    if (hoch || this.hoheHinweise) {
+      for (const el of this.root.querySelectorAll('.prompt')) el.style.bottom = hoch ? '4em' : '';
+    }
+    this.hoheHinweise = hoch;
     this.root?.classList?.toggle('split', !!on);
     if (!on) { this.scene2 = null; this.setPrompt2(null); this.dropHalves(); }
   }

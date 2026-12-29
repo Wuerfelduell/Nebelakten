@@ -364,6 +364,7 @@
     "facing": "down",
     "visible_if": {
      "hide_if_flags": [
+      "bha_reise_frei",
       "k5_arrived"
      ]
     }
@@ -905,6 +906,7 @@
     "facing": "down",
     "visible_if": {
      "hide_if_flags": [
+      "bha_reise_frei",
       "k5_arrived"
      ]
     }
