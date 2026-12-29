@@ -1,0 +1,6 @@
+Prüfung QJB gegen origin/main
+
+public/sprites/battle/enemy_wx_brandt_qj.png  [neu]  576x576, 37 Farben; Figur 62–65 px in 96er-Zelle
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
