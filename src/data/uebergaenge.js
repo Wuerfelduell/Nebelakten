@@ -144,7 +144,7 @@ const k3Anreise = (k) => ({
     },
     [`k3a_anreise_${k}_fenster`]: {
       nerves: 3,
-      text: 'Draußen ziehen die weißen Halden vorbei. Du denkst an Kettlegate, an die Lichter über den Dächern, an Wexmoor und das Feuer. Jedes Mal war Starling einen Schritt voraus. Jedes Mal hat er gelächelt.\n\nDiesmal nicht. Du zählst die Fördertürme, bis dein Atem ruhig wird.',
+      text: 'Draußen ziehen die weißen Halden vorbei. Du denkst an Kettlegate, an die Lichter über den Dächern, an Wexmoor und das Feuer. Jedes Mal war Starling einen Schritt voraus.\n\nDiesmal nicht. Du zählst die Fördertürme, bis dein Atem ruhig wird.',
       choices: [{ text: 'Weiter.', next: `k3a_anreise_${k}_ankunft` }],
     },
     [`k3a_anreise_${k}_ankunft`]: {

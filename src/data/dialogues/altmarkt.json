@@ -820,7 +820,17 @@
           },
           {
             "text": "Ich weiß, dass du Schutzgeld kassierst.",
-            "next": "evidence",
+            "next": [
+              {
+                "node": "evidence",
+                "requires_clues": [
+                  "grimes_ledger"
+                ]
+              },
+              {
+                "node": "evidence_ohne_heft"
+              }
+            ],
             "requires_likely": [
               "grimes_bribes"
             ],
@@ -869,7 +879,44 @@
           },
           {
             "text": "Sergeant Holt interessiert sich bestimmt dafür.",
-            "next": "holt"
+            "next": "holt",
+            "hide_if_flags": [
+              "holt_suspended"
+            ]
+          },
+          {
+            "text": "Inspektorin Marlowe interessiert sich bestimmt dafür.",
+            "next": "marlowe_droh",
+            "requires_flags": [
+              "holt_suspended"
+            ]
+          },
+          {
+            "text": "Wir sprechen uns noch."
+          }
+        ]
+      },
+      "evidence_ohne_heft": {
+        "text": "Du zählst auf: die Freitagsrunden, die umgestoßenen Stände. Grimes’ Gesicht wird fleckig.\n\n„Und? Glaubst du, das Revier interessiert sich für ein paar Schilling?“",
+        "choices": [
+          {
+            "text": "Du lässt Greta umsonst verkaufen. Und alle anderen auch.",
+            "next": "yield",
+            "requires_honor": 50
+          },
+          {
+            "text": "Sergeant Holt interessiert sich bestimmt dafür.",
+            "next": "holt",
+            "hide_if_flags": [
+              "holt_suspended"
+            ]
+          },
+          {
+            "text": "Inspektorin Marlowe interessiert sich bestimmt dafür.",
+            "next": "marlowe_droh",
+            "requires_flags": [
+              "holt_suspended"
+            ]
           },
           {
             "text": "Wir sprechen uns noch."
@@ -887,6 +934,14 @@
         "choices": [
           {
             "text": "Schön, dass wir uns einig sind."
+          }
+        ]
+      },
+      "marlowe_droh": {
+        "text": "„Die Inspektorin.“ Grimes schluckt. „Die hat noch weniger Humor als Holt.“\n\nEr dreht sich weg und tut, als müsse er ein Fass zählen.",
+        "choices": [
+          {
+            "text": "Wir werden sehen."
           }
         ]
       },

@@ -123,7 +123,7 @@ export const KERNSZENEN = [
       lured_by_vey: [1, 28, 'Hester ist nicht weggelaufen. Veys Wiegenlied für Lilian hat sie in die Ruine gelockt.'],
       vey_motive: [29, 40, 'Miriam Vey will ihre tote Tochter Lilian zurückholen. Hester sollte dafür bezahlen.'],
     }],
-    ['e3', ['rook_mole'], 'ox_e3_rook', 'Constable Rook sang als Junge in Veys Chor. Er trug Hester in die Krypta.'],
+    ['e3', ['rook_mole'], 'ox_e3_rook', 'Constable Rook ist Veys Mann im Revier. Er trug Hester in die Krypta.'],
     // Zeile 2 sagte früher „Die Turmuhr soll sie alle zugleich singen lassen“: das ist die dritte, freiwillige Schlussfolgerung (vials_choir)
     ['e4', ['felix_thief', 'tower_lair'], 'ox_e4_phiolen', 'Der Souffleur Felix sammelt Stimmen in Sternglas. Durch den alten Gaskanal bringt er sie in den Uhrturm.', {
       felix_thief: [1, 14, 'Der Souffleur Felix stiehlt die Stimmen. Als Junge sang er in Veys Chor.'],
@@ -134,7 +134,7 @@ export const KERNSZENEN = [
       veiled_vey: [19, 40, 'Die verschleierte Mieterin der Gießerei ist Miriam Vey. Sie trägt ein geliehenes Gesicht.'],
     }],
     ['e6', ['thirteenth', 'shadow_man'], 'oy_e6_schattenmann', 'Der dreizehnte Gast hat keinen eigenen Schatten. Er setzt sich aus den Schatten der Gäste zusammen.', {
-      thirteenth: [29, 40, 'Der dreizehnte Gast ist Lucan Mews. Er wirft keinen eigenen Schatten.'],
+      thirteenth: [29, 40, 'Der dreizehnte Gast ist Lucan Mews. Er nimmt sich die Schatten der Gäste.'],
       shadow_man: [17, 28, 'Der dreizehnte Gast setzt sich aus den Schatten der Gäste zusammen.'],
     }],
     ['e7', ['d7_child', 'd7_canal'], 'oy_e7_kohlenschacht', 'Ein Kind kam durch den Kohlenschacht. Das Wasser in Thornes Lunge stammt aus dem Kanal von Ashgrove.', {
@@ -194,7 +194,7 @@ export const KERNSZENEN = [
     ['k2e_brandt', 'dk2_brandt', 'pb_k2e_brandt', ['L. ist Ilse Brandt, Lichtmeisterin und Starlings alte Lehrerin.', 'Starling gibt die Anweisungen, sie liefert.']],
     ['k2e_ausgeliefert', 'dk2_ausgeliefert', 'pb_k2e_ausgeliefert', ['Der Nachtzug bringt sie, der Steckbrief macht sie bekannt.', 'Die Wache fängt sie, das Lichtamt holt sie ab. Danach brennt der Turm heller.']],
     ['k2e_fremde', 'dk2_fremde', 'pb_k2e_fremde', ['Du bist nicht der erste Fremde, der in Wexmoor erwartet wurde.', 'Und keiner fuhr zurück.']],
-    ['k2e_warum', 'dk2_warum', 'pb_k2e_warum', ['Dich soll Brandt nicht verbrennen, sondern reif brennen.', 'Du bist der hellste Fremde, den Starling je gefunden hat.']],
+    ['k2e_warum', 'dk2_warum', 'pb_k2e_warum', ['Dich hat der Turm nicht genommen. Noch nicht.', 'Du bist der hellste Fremde, den Starling je gefunden hat.']],
     ['k3e_vorhauer', 'k3a_33_d', 'pc_k3e_vorhauer', ['Die Verschollenen warteten noch auf Hilfe.', 'Dann hat jemand den Ausgang absichtlich verschlossen.'], 'kapitel3_done'],
   ].map(([id, schluss, name, zeilen, bis = 'kapitel2_done']) => ({
     id, schluss: [schluss], wann: (f) => !f(bis),

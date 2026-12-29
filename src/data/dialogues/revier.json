@@ -746,7 +746,17 @@
             "next": "end_holt"
           },
           {
+            "text": "Constable Rook.",
+            "next": "unsure3",
+            "hide_if_conclusions": [
+              "choir_docks"
+            ]
+          },
+          {
             "text": "Constable Rook. Und der Chor trifft sich im Lagerhaus 7 am Kanalhafen.",
+            "requires_conclusions": [
+              "choir_docks"
+            ],
             "next": [
               {
                 "node": "raid",
@@ -1413,7 +1423,7 @@
             "next": "end_piper"
           },
           {
-            "text": "Miss Wren führt die Kinder an Traumfäden. Benji hat Thorne im Schlaf das Wasser gebracht, weil Thorne St. Brigid räumen wollte.",
+            "text": "Miss Wren führt die Kinder an Traumfäden. Eines von ihnen hat Thorne im Schlaf das Wasser gebracht, weil Thorne St. Brigid räumen wollte.",
             "next": [
               {
                 "node": "showdown78",

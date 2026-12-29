@@ -200,7 +200,7 @@
         "fact": "wx_lucent",
         "source": "Zunder",
         "name": "Die Lieferliste",
-        "text": "Zunder blättert in einem fettigen Heft. „Oberstadt, Nummer 9. Mr. Lucent. Zwei Fass die Woche, immer nach Mitternacht, Geld liegt unter der Matte. Seit einem Monat. Und letzte Woche hat er doppelt bestellt.“\n\n„Ein Toter, der doppelt bestellt? Glaub ich nicht.“"
+        "text": "Zunder blättert in einem fettigen Heft. „Oberstadt, Nummer 9. Mr. Lucent. Zwei Fass die Woche, immer nach Mitternacht, Geld liegt unter der Matte. Seit einem Monat. Und letzte Nacht, nachdem sie die Leiche gefunden hatten, hat er doppelt bestellt. Die Fässer sind abgeholt, das Geld lag unter der Matte.“\n\n„Ein Toter, der doppelt bestellt? Glaub ich nicht.“"
       },
       "wx_hesper_lucent": {
         "fact": "wx_lucent",
@@ -371,7 +371,7 @@
           ]
         ],
         "name": "Der Schüler und L.",
-        "text": "Starling hat Wexmoor nach dem Rauswurf nie losgelassen. Jemand an der Akademie oder im Lichtamt, der mit L. unterschreibt, nimmt seine Befehle entgegen. Der Schüler gibt die Anweisungen, L. liefert. Umsonst tut das niemand."
+        "text": "Starling hat Wexmoor nach dem Rauswurf nie losgelassen. Seine Post ging an L., über die Akademie ins Lichtamt. Wer dort mit L. unterschreibt, hält bis heute Verbindung zu ihm, und umsonst tut das niemand."
       },
       {
         "id": "dk2_lucent",
@@ -383,7 +383,7 @@
           ]
         ],
         "name": "Mr. Lucent",
-        "text": "Starling ist nicht tot. Er lebt als Mr. Lucent in der Oberstadt, halb aus dem Licht, das er gesammelt hat."
+        "text": "Der Tote im Moor passt nicht zu dem, was in der Oberstadt geschieht. Ein Mr. Lucent lebt dort vom Lampenöl, und die Lichter über dem Wasser zeigen, wovon so einer zehrt. Lebt Starling als Mr. Lucent, halb aus dem Licht, das er gesammelt hat?"
       },
       {
         "id": "dk2_jagd",
@@ -407,7 +407,7 @@
           ]
         ],
         "name": "L. ist die Lichtmeisterin",
-        "text": "Starlings Briefe und die Befehle an die Wache führen zur selben Hand. L. ist Ilse Brandt, Lichtmeisterin von Wexmoor, Starlings alte Lehrerin. Starling gibt die Anweisungen, sie liefert, weil nur sein Licht das Moor still hält. Sie hat dich herholen lassen."
+        "text": "Starlings Briefe an L. landeten im Lichtamt, und vom Lichtamt kommen die Befehle an die Wache. Alles führt zur selben Person: L. ist Ilse Brandt, Lichtmeisterin von Wexmoor, Starlings alte Lehrerin. Starling gibt die Anweisungen, sie liefert, weil nur sein Licht das Moor still hält. Sie hat dich herholen lassen."
       },
       {
         "id": "dk2_warum",
@@ -419,7 +419,7 @@
           ]
         ],
         "name": "Die letzte Ernte",
-        "text": "Starling hat in Kettlegate Licht ernten lassen, und das Lichtamt verbrennt es im Turm. Dich soll Brandt nicht verbrennen, sondern reif brennen. Der hellste Fremde, den Starling je gefunden hat, bist du. Er hebt dich für später auf. Jeder Fall, den du in Kettlegate gelöst hast, hat einen Abdruck seines Lichts an dir gelassen. Wer Lichter freimacht, wird dabei selbst zum Brennglas."
+        "text": "Starling hat in Kettlegate Licht ernten lassen, und das Lichtamt verbrennt es im Turm. Dich hat der Turm noch nicht genommen. Der hellste Fremde, den Starling je gefunden hat, bist du. Er hebt dich für später auf. Jeder Fall, den du in Kettlegate gelöst hast, hat einen Abdruck seines Lichts an dir gelassen. Wer Lichter freimacht, wird dabei selbst zum Brennglas."
       },
       {
         "id": "dk2_fremde",
@@ -527,7 +527,7 @@
           "k2_akt5"
         ],
         "gives_money": 150,
-        "text": "„Die Stadt braucht das Feuer“, sagst du. „Aber nicht dich.“\n\nBrandt liegt auf den Stufen und sieht zu, wie du ihr den Siegelring vom Finger ziehst. Er passt dir, als wäre er für dich gemacht. „Lucius hat immer gesagt, du gewinnst“, sagt sie. „Er hat nie gesagt, was.“\n\nSie geht die Treppe hinunter ins Dunkel. Das Feuer dreht sich zu dir um und wird ruhig, wie ein Hund, der seinen neuen Herrn erkennt. Auf der Linse liegt ein Brief, der vorher nicht da war: „Willkommen im Dienst. L. S.“",
+        "text": "„Die Stadt braucht das Feuer“, sagst du. „Aber nicht dich.“\n\nBrandt liegt auf den Stufen und sieht zu, wie du den Siegelring aufhebst, der ihr vom Finger gerutscht ist. Er passt dir, als wäre er für dich gemacht. „Lucius hat immer gesagt, du gewinnst“, sagt sie. „Er hat nie gesagt, was.“\n\nSie geht die Treppe hinunter ins Dunkel. Das Feuer dreht sich zu dir um und wird ruhig, wie ein Hund, der seinen neuen Herrn erkennt. Auf der Linse liegt ein Brief, der vorher nicht da war: „Willkommen im Dienst. L. S.“",
         "chapter": {
           "title": "Ende von Kapitel 2: Die Moorstadt",
           "text": "Am nächsten Morgen hängt dein Steckbrief nicht mehr. An seiner Stelle hängt eine Bekanntmachung des Lichtamts, und unten steht dein Name.\n\nZunder kommt nicht mehr zum Kahn. Sie schickt einen Zettel: „Ich hab dir Öl verkauft. Jetzt verkauf ich dir keins mehr.“\n\nIn Kettlegate verschwinden wieder Menschen. Du weißt, wohin.",
@@ -14172,7 +14172,7 @@
           ]
         },
         "moor_kampf": {
-          "text": "„Nein.“ Zum ersten Mal klingt sie nicht freundlich. Die Lichter im Turm drehen sich nach dir um, hunderte Stimmen, und Brandt zieht sie an sich wie einen Mantel. „Vierzig Jahre habe ich gehalten. Das nimmst du mir nicht in einer Nacht.“",
+          "text": "„Nein.“ Zum ersten Mal klingt sie nicht freundlich. Die Lichter im Turm drehen sich nach dir um, hunderte Stimmen, und Brandt zieht sie an sich wie einen Mantel. „Ich habe diese Stadt gehalten, Jahr um Jahr. Das nimmst du mir nicht in einer Nacht.“",
           "combat": "wx_brandt_moor",
           "choices": [
             {

@@ -34,7 +34,7 @@
     "halloway_candles": { "fact": "barnaby_innocent", "source": "Mr. Halloway", "name": "Die Leuchter im Schaufenster", "text": "„Die Silberleuchter? Stehen seit Wochen bei mir im Schaufenster. Hat mir der Küster gebracht. Wieso?“" }
   },
   "deductions": [
-    { "id": "rook_mole", "case": "case_03", "honor": 4, "pairs": [["mole", "rook_choir"], ["mole", "rook_nights"]], "name": "Rook ist Veys Mann im Revier", "text": "Ein Constable trug Hester in die Krypta. Rook war Veys Chorknabe und in beiden Nächten nicht auf Posten." },
+    { "id": "rook_mole", "case": "case_03", "honor": 4, "pairs": [["mole", "rook_choir"], ["mole", "rook_nights"]], "name": "Rook ist Veys Mann im Revier", "text": "Ein Constable trug Hester in die Krypta, und alles, was du über Rook weißt, zeigt auf ihn. Rook ist Veys Mann im Revier." },
     { "id": "choir_docks", "case": "case_03", "honor": 3, "pairs": [["docks", "rook_choir"], ["docks", "rook_nights"]], "name": "Rooks Nächte führen zum Kanalhafen", "text": "Der Chor sammelt sich im Lagerhaus 7. Dorthin verschwindet Rook, wenn er nicht auf Wache ist." },
     { "id": "vey_bell", "case": "case_03", "honor": 3, "pairs": [["ritual_bell", "docks"]], "name": "Die Glocke ist im Lagerhaus", "text": "Vey hat die Glocke von St. Ebba in das Lagerhaus 7 bringen lassen. Ohne sie kann sie das Ritual nicht vollenden." },
     { "id": "holt_guilty", "case": "case_03", "honor": 0, "pairs": [["mole", "holt_mole"]], "name": "Holt ist der Maulwurf", "text": "Holt hat Hester getragen und arbeitet für Vey." },
