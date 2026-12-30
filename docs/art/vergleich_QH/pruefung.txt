@@ -1,0 +1,676 @@
+Prüfung QH gegen origin/main
+
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_15.png  [überschrieben]  480x270, 230 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_16.png  [überschrieben]  480x270, 230 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_17.png  [überschrieben]  480x270, 226 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_18.png  [überschrieben]  480x270, 224 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_19.png  [überschrieben]  480x270, 221 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_20.png  [überschrieben]  480x270, 220 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_21.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_22.png  [überschrieben]  480x270, 222 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_23.png  [überschrieben]  480x270, 223 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_24.png  [überschrieben]  480x270, 223 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_25.png  [überschrieben]  480x270, 226 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_26.png  [überschrieben]  480x270, 213 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_27.png  [überschrieben]  480x270, 220 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_28.png  [überschrieben]  480x270, 212 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_29.png  [überschrieben]  480x270, 216 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_30.png  [überschrieben]  480x270, 216 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_31.png  [überschrieben]  480x270, 217 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_32.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_33.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_34.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_35.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_36.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_37.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_38.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_39.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f2_kindergrab_40.png  [überschrieben]  480x270, 219 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_17.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_18.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_19.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_20.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_21.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_22.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_23.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_24.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_25.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f5_glocke_26.png  [überschrieben]  480x270, 46 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_17.png  [überschrieben]  480x270, 48 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_18.png  [überschrieben]  480x270, 48 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_19.png  [überschrieben]  480x270, 48 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_20.png  [überschrieben]  480x270, 48 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_21.png  [überschrieben]  480x270, 63 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_22.png  [überschrieben]  480x270, 64 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_23.png  [überschrieben]  480x270, 68 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_24.png  [überschrieben]  480x270, 72 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_25.png  [überschrieben]  480x270, 72 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_26.png  [überschrieben]  480x270, 70 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_27.png  [überschrieben]  480x270, 71 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_28.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_29.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_30.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_31.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_32.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_33.png  [überschrieben]  480x270, 70 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_34.png  [überschrieben]  480x270, 70 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_35.png  [überschrieben]  480x270, 70 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_36.png  [überschrieben]  480x270, 70 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_37.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_38.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_39.png  [überschrieben]  480x270, 69 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f6_fotoplatte_40.png  [überschrieben]  480x270, 67 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_01.png  [überschrieben]  480x270, 102 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_02.png  [überschrieben]  480x270, 102 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_03.png  [überschrieben]  480x270, 106 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_04.png  [überschrieben]  480x270, 110 Farben; 18 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_05.png  [überschrieben]  480x270, 110 Farben; 18 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_06.png  [überschrieben]  480x270, 110 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_07.png  [überschrieben]  480x270, 111 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_08.png  [überschrieben]  480x270, 111 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_09.png  [überschrieben]  480x270, 111 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_10.png  [überschrieben]  480x270, 111 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_11.png  [überschrieben]  480x270, 110 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_12.png  [überschrieben]  480x270, 111 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_13.png  [überschrieben]  480x270, 111 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_14.png  [überschrieben]  480x270, 111 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_15.png  [überschrieben]  480x270, 111 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_16.png  [überschrieben]  480x270, 110 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_17.png  [überschrieben]  480x270, 111 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_18.png  [überschrieben]  480x270, 111 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_19.png  [überschrieben]  480x270, 110 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_20.png  [überschrieben]  480x270, 84 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_21.png  [überschrieben]  480x270, 84 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ow_f8_schlafsaal_22.png  [überschrieben]  480x270, 84 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_01.png  [überschrieben]  480x270, 53 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_02.png  [überschrieben]  480x270, 53 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_03.png  [überschrieben]  480x270, 53 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_04.png  [überschrieben]  480x270, 53 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_05.png  [überschrieben]  480x270, 53 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_06.png  [überschrieben]  480x270, 53 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_07.png  [überschrieben]  480x270, 53 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_08.png  [überschrieben]  480x270, 53 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_09.png  [überschrieben]  480x270, 53 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_10.png  [überschrieben]  480x270, 53 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_11.png  [überschrieben]  480x270, 53 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_12.png  [überschrieben]  480x270, 53 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_13.png  [überschrieben]  480x270, 53 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_14.png  [überschrieben]  480x270, 53 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_15.png  [überschrieben]  480x270, 53 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_16.png  [überschrieben]  480x270, 53 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_17.png  [überschrieben]  480x270, 53 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_18.png  [überschrieben]  480x270, 53 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_19.png  [überschrieben]  480x270, 53 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_20.png  [überschrieben]  480x270, 53 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_21.png  [überschrieben]  480x270, 53 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_22.png  [überschrieben]  480x270, 53 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_23.png  [überschrieben]  480x270, 33 Farben; 48 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_24.png  [überschrieben]  480x270, 34 Farben; 48 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_25.png  [überschrieben]  480x270, 43 Farben; 47 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_26.png  [überschrieben]  480x270, 59 Farben; 47 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_27.png  [überschrieben]  480x270, 74 Farben; 46 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_28.png  [überschrieben]  480x270, 80 Farben; 45 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_29.png  [überschrieben]  480x270, 81 Farben; 42 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_30.png  [überschrieben]  480x270, 84 Farben; 40 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_31.png  [überschrieben]  480x270, 85 Farben; 37 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_32.png  [überschrieben]  480x270, 87 Farben; 34 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_33.png  [überschrieben]  480x270, 89 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_34.png  [überschrieben]  480x270, 84 Farben; 32 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_35.png  [überschrieben]  480x270, 83 Farben; 31 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_36.png  [überschrieben]  480x270, 77 Farben; 29 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_37.png  [überschrieben]  480x270, 74 Farben; 27 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_38.png  [überschrieben]  480x270, 76 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_39.png  [überschrieben]  480x270, 77 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/ox_e3_rook_40.png  [überschrieben]  480x270, 75 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_29.png  [überschrieben]  480x270, 66 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_30.png  [überschrieben]  480x270, 66 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_31.png  [überschrieben]  480x270, 66 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_32.png  [überschrieben]  480x270, 66 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_33.png  [überschrieben]  480x270, 66 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_34.png  [überschrieben]  480x270, 66 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_35.png  [überschrieben]  480x270, 66 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_36.png  [überschrieben]  480x270, 66 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_37.png  [überschrieben]  480x270, 66 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_38.png  [überschrieben]  480x270, 66 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_39.png  [überschrieben]  480x270, 66 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e6_schattenmann_40.png  [überschrieben]  480x270, 66 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_01.png  [überschrieben]  480x270, 108 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_02.png  [überschrieben]  480x270, 108 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_03.png  [überschrieben]  480x270, 108 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_04.png  [überschrieben]  480x270, 108 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_05.png  [überschrieben]  480x270, 108 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_06.png  [überschrieben]  480x270, 108 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_07.png  [überschrieben]  480x270, 111 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_08.png  [überschrieben]  480x270, 111 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_09.png  [überschrieben]  480x270, 111 Farben; 57 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_10.png  [überschrieben]  480x270, 111 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_11.png  [überschrieben]  480x270, 111 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_12.png  [überschrieben]  480x270, 111 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_13.png  [überschrieben]  480x270, 108 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_14.png  [überschrieben]  480x270, 108 Farben; 55 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_15.png  [überschrieben]  480x270, 108 Farben; 57 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e8_traumfaden_16.png  [überschrieben]  480x270, 108 Farben; 57 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_15.png  [überschrieben]  480x270, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_16.png  [überschrieben]  480x270, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_17.png  [überschrieben]  480x270, 44 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_18.png  [überschrieben]  480x270, 56 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_19.png  [überschrieben]  480x270, 56 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_20.png  [überschrieben]  480x270, 56 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_21.png  [überschrieben]  480x270, 56 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_22.png  [überschrieben]  480x270, 56 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_23.png  [überschrieben]  480x270, 56 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_24.png  [überschrieben]  480x270, 51 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_25.png  [überschrieben]  480x270, 51 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oz_e10_briefe_26.png  [überschrieben]  480x270, 51 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_01.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_02.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_03.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_04.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_05.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_06.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_07.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_08.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_09.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_10.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_11.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_12.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_13.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_14.png  [überschrieben]  480x270, 85 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_15.png  [überschrieben]  480x270, 79 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_16.png  [überschrieben]  480x270, 79 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_17.png  [überschrieben]  480x270, 79 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_18.png  [überschrieben]  480x270, 79 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_19.png  [überschrieben]  480x270, 79 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_20.png  [überschrieben]  480x270, 79 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_21.png  [überschrieben]  480x270, 79 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_22.png  [überschrieben]  480x270, 79 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_23.png  [überschrieben]  480x270, 79 Farben; 25 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_24.png  [überschrieben]  480x270, 79 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_25.png  [überschrieben]  480x270, 79 Farben; 20 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2_lichtmann_26.png  [überschrieben]  480x270, 79 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_27.png  [überschrieben]  480x270, 32 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_28.png  [überschrieben]  480x270, 32 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_29.png  [überschrieben]  480x270, 32 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_30.png  [überschrieben]  480x270, 32 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_31.png  [überschrieben]  480x270, 32 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_32.png  [überschrieben]  480x270, 32 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_33.png  [überschrieben]  480x270, 32 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_34.png  [überschrieben]  480x270, 34 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_35.png  [überschrieben]  480x270, 34 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_36.png  [überschrieben]  480x270, 34 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_37.png  [überschrieben]  480x270, 34 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_38.png  [überschrieben]  480x270, 34 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_39.png  [überschrieben]  480x270, 34 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_erwartet_40.png  [überschrieben]  480x270, 34 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_15.png  [überschrieben]  480x270, 88 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_16.png  [überschrieben]  480x270, 88 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_17.png  [überschrieben]  480x270, 88 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_18.png  [überschrieben]  480x270, 88 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_19.png  [überschrieben]  480x270, 88 Farben; 10 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_20.png  [überschrieben]  480x270, 88 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_21.png  [überschrieben]  480x270, 88 Farben; 9 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_22.png  [überschrieben]  480x270, 88 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_23.png  [überschrieben]  480x270, 88 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_24.png  [überschrieben]  480x270, 88 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_25.png  [überschrieben]  480x270, 88 Farben; 8 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_26.png  [überschrieben]  480x270, 88 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_27.png  [überschrieben]  480x270, 88 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_28.png  [überschrieben]  480x270, 88 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_29.png  [überschrieben]  480x270, 88 Farben; 7 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_30.png  [überschrieben]  480x270, 88 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_31.png  [überschrieben]  480x270, 88 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_32.png  [überschrieben]  480x270, 88 Farben; 6 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_33.png  [überschrieben]  480x270, 88 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_34.png  [überschrieben]  480x270, 88 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_35.png  [überschrieben]  480x270, 88 Farben; 5 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_36.png  [überschrieben]  480x270, 88 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_37.png  [überschrieben]  480x270, 88 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_38.png  [überschrieben]  480x270, 88 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_39.png  [überschrieben]  480x270, 88 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pa_k2e_jagd_40.png  [überschrieben]  480x270, 88 Farben; 4 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_11.png  [überschrieben]  480x270, 89 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_12.png  [überschrieben]  480x270, 89 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_13.png  [überschrieben]  480x270, 89 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_14.png  [überschrieben]  480x270, 89 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_15.png  [überschrieben]  480x270, 89 Farben; 98 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_16.png  [überschrieben]  480x270, 89 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_17.png  [überschrieben]  480x270, 89 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_18.png  [überschrieben]  480x270, 89 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_19.png  [überschrieben]  480x270, 92 Farben; 40 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_20.png  [überschrieben]  480x270, 92 Farben; 40 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_21.png  [überschrieben]  480x270, 92 Farben; 41 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_22.png  [überschrieben]  480x270, 92 Farben; 39 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_23.png  [überschrieben]  480x270, 92 Farben; 38 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_24.png  [überschrieben]  480x270, 92 Farben; 36 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_25.png  [überschrieben]  480x270, 92 Farben; 39 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_26.png  [überschrieben]  480x270, 92 Farben; 40 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_27.png  [überschrieben]  480x270, 92 Farben; 44 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_ausgeliefert_28.png  [überschrieben]  480x270, 92 Farben; 42 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_21.png  [überschrieben]  480x270, 233 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_22.png  [überschrieben]  480x270, 235 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_23.png  [überschrieben]  480x270, 235 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_24.png  [überschrieben]  480x270, 238 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_25.png  [überschrieben]  480x270, 242 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_26.png  [überschrieben]  480x270, 240 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_27.png  [überschrieben]  480x270, 240 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_28.png  [überschrieben]  480x270, 243 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_29.png  [überschrieben]  480x270, 248 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_30.png  [überschrieben]  480x270, 249 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_31.png  [überschrieben]  480x270, 250 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_32.png  [überschrieben]  480x270, 251 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_33.png  [überschrieben]  480x270, 253 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_34.png  [überschrieben]  480x270, 253 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_35.png  [überschrieben]  480x270, 252 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_36.png  [überschrieben]  480x270, 247 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_37.png  [überschrieben]  480x270, 245 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_38.png  [überschrieben]  480x270, 245 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_39.png  [überschrieben]  480x270, 245 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k2e_fremde_40.png  [überschrieben]  480x270, 246 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_15.png  [überschrieben]  480x270, 84 Farben; 100 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_16.png  [überschrieben]  480x270, 84 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_17.png  [überschrieben]  480x270, 84 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_18.png  [überschrieben]  480x270, 84 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_19.png  [überschrieben]  480x270, 84 Farben; 99 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_20.png  [überschrieben]  480x270, 84 Farben; 98 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_21.png  [überschrieben]  480x270, 84 Farben; 98 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_22.png  [überschrieben]  480x270, 84 Farben; 97 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_23.png  [überschrieben]  480x270, 84 Farben; 97 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_24.png  [überschrieben]  480x270, 84 Farben; 97 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_25.png  [überschrieben]  480x270, 49 Farben; 97 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pb_k3_auftakt_26.png  [überschrieben]  480x270, 48 Farben; 97 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_21.png  [überschrieben]  480x270, 39 Farben; 3 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_22.png  [überschrieben]  480x270, 58 Farben; 12 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_23.png  [überschrieben]  480x270, 72 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_24.png  [überschrieben]  480x270, 82 Farben; 21 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_25.png  [überschrieben]  480x270, 82 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_26.png  [überschrieben]  480x270, 82 Farben; 27 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_27.png  [überschrieben]  480x270, 82 Farben; 30 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_28.png  [überschrieben]  480x270, 82 Farben; 33 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_29.png  [überschrieben]  480x270, 82 Farben; 35 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_30.png  [überschrieben]  480x270, 82 Farben; 38 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_31.png  [überschrieben]  480x270, 82 Farben; 40 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_32.png  [überschrieben]  480x270, 82 Farben; 42 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_33.png  [überschrieben]  480x270, 82 Farben; 43 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_34.png  [überschrieben]  480x270, 82 Farben; 44 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_35.png  [überschrieben]  480x270, 82 Farben; 45 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_36.png  [überschrieben]  480x270, 82 Farben; 46 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_37.png  [überschrieben]  480x270, 82 Farben; 47 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_38.png  [überschrieben]  480x270, 82 Farben; 48 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_39.png  [überschrieben]  480x270, 82 Farben; 49 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3_zug_himmel_40.png  [überschrieben]  480x270, 82 Farben; 50 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_01.png  [überschrieben]  480x270, 94 Farben; 19 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_02.png  [überschrieben]  480x270, 94 Farben; 20 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_03.png  [überschrieben]  480x270, 94 Farben; 20 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_04.png  [überschrieben]  480x270, 93 Farben; 21 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_05.png  [überschrieben]  480x270, 94 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_06.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_07.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_08.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_09.png  [überschrieben]  480x270, 94 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_10.png  [überschrieben]  480x270, 94 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_11.png  [überschrieben]  480x270, 93 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_12.png  [überschrieben]  480x270, 94 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_13.png  [überschrieben]  480x270, 93 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_14.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_15.png  [überschrieben]  480x270, 93 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_16.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_17.png  [überschrieben]  480x270, 92 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_18.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_19.png  [überschrieben]  480x270, 92 Farben; 22 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_20.png  [überschrieben]  480x270, 94 Farben; 24 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_21.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_feierabend_22.png  [überschrieben]  480x270, 92 Farben; 23 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_21.png  [überschrieben]  480x270, 103 Farben; 18 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_22.png  [überschrieben]  480x270, 103 Farben; 17 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_23.png  [überschrieben]  480x270, 103 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_24.png  [überschrieben]  480x270, 103 Farben; 16 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_25.png  [überschrieben]  480x270, 103 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_26.png  [überschrieben]  480x270, 103 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_27.png  [überschrieben]  480x270, 102 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_28.png  [überschrieben]  480x270, 102 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_29.png  [überschrieben]  480x270, 102 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_30.png  [überschrieben]  480x270, 102 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_31.png  [überschrieben]  480x270, 102 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_32.png  [überschrieben]  480x270, 102 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_33.png  [überschrieben]  480x270, 102 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_34.png  [überschrieben]  480x270, 102 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_35.png  [überschrieben]  480x270, 103 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_36.png  [überschrieben]  480x270, 103 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_37.png  [überschrieben]  480x270, 103 Farben; 13 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_38.png  [überschrieben]  480x270, 103 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_39.png  [überschrieben]  480x270, 103 Farben; 14 % Pixel geändert; UNTER 40 %
+public/sprites/ui/scenes/kernszenen/pc_k3z_stimmen_40.png  [überschrieben]  480x270, 103 Farben; 15 % Pixel geändert; UNTER 40 %
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01.png  [überschrieben]  480x270, 13 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01a.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01b.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_01c.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02a.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02b.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_02c.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03.png  [überschrieben]  480x270, 20 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03a.png  [überschrieben]  480x270, 16 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03b.png  [überschrieben]  480x270, 16 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_03c.png  [überschrieben]  480x270, 18 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04.png  [überschrieben]  480x270, 18 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04a.png  [überschrieben]  480x270, 19 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04b.png  [überschrieben]  480x270, 22 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_04c.png  [überschrieben]  480x270, 22 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05.png  [überschrieben]  480x270, 21 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05a.png  [überschrieben]  480x270, 21 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05b.png  [überschrieben]  480x270, 17 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_05c.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_06.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_l2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_l3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx1_l4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_l2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_l3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx2_l4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx3_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_felix/cs_k1_felix_auftritt_fx3_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01.png  [überschrieben]  480x270, 15 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01a.png  [überschrieben]  480x270, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01b.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_01c.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02a.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02b.png  [überschrieben]  480x270, 24 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_02c.png  [überschrieben]  480x270, 24 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03.png  [überschrieben]  480x270, 24 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03a.png  [überschrieben]  480x270, 24 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03b.png  [überschrieben]  480x270, 24 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_03c.png  [überschrieben]  480x270, 24 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04.png  [überschrieben]  480x270, 22 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04a.png  [überschrieben]  480x270, 22 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04b.png  [überschrieben]  480x270, 23 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_04c.png  [überschrieben]  480x270, 23 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05.png  [überschrieben]  480x270, 25 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05a.png  [überschrieben]  480x270, 22 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05b.png  [überschrieben]  480x270, 22 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_05c.png  [überschrieben]  480x270, 24 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_06.png  [überschrieben]  480x270, 24 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_ab1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_ab2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_auf1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_auf2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_l2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_l3.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx1_l4.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_ab1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_ab2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_auf1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_auf2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_l2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_l3.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx2_l4.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx3.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx3_ab1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_gast/cs_k1_gast_auftritt_fx3_ab2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01.png  [überschrieben]  480x270, 12 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01a.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01b.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_01c.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02.png  [überschrieben]  480x270, 24 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02a.png  [überschrieben]  480x270, 27 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02b.png  [überschrieben]  480x270, 27 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_02c.png  [überschrieben]  480x270, 27 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03.png  [überschrieben]  480x270, 24 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03a.png  [überschrieben]  480x270, 26 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03b.png  [überschrieben]  480x270, 24 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_03c.png  [überschrieben]  480x270, 27 Farben; 89 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04.png  [überschrieben]  480x270, 27 Farben; 87 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04a.png  [überschrieben]  480x270, 27 Farben; 88 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04b.png  [überschrieben]  480x270, 24 Farben; 87 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_04c.png  [überschrieben]  480x270, 26 Farben; 85 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05.png  [überschrieben]  480x270, 24 Farben; 81 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05a.png  [überschrieben]  480x270, 27 Farben; 84 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05b.png  [überschrieben]  480x270, 27 Farben; 81 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_05c.png  [überschrieben]  480x270, 27 Farben; 72 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_06.png  [überschrieben]  480x270, 27 Farben; 11 % Pixel geändert; UNTER 40 %
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_ab1.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_ab2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_auf1.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_auf2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_l2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_l3.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx1_l4.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_ab1.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_ab2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_auf1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_auf2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_l2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_l3.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx2_l4.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx3.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx3_ab1.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_koenigin/cs_k1_koenigin_auftritt_fx3_ab2.png  [überschrieben]  480x270, 4 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_01.png  [überschrieben]  480x270, 19 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_01a.png  [überschrieben]  480x270, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_01b.png  [überschrieben]  480x270, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_01c.png  [überschrieben]  480x270, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_02.png  [überschrieben]  480x270, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_02a.png  [überschrieben]  480x270, 23 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_02b.png  [überschrieben]  480x270, 23 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_02c.png  [überschrieben]  480x270, 23 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_03.png  [überschrieben]  480x270, 23 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_03a.png  [überschrieben]  480x270, 23 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_03b.png  [überschrieben]  480x270, 23 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_03c.png  [überschrieben]  480x270, 23 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_04.png  [überschrieben]  480x270, 23 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_04a.png  [überschrieben]  480x270, 23 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_04b.png  [überschrieben]  480x270, 23 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_04c.png  [überschrieben]  480x270, 23 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_05.png  [überschrieben]  480x270, 23 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_05a.png  [überschrieben]  480x270, 23 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_05b.png  [überschrieben]  480x270, 23 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_05c.png  [überschrieben]  480x270, 23 Farben; 92 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_06.png  [überschrieben]  480x270, 23 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_ab3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_ab4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_auf3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx1_auf4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_ab3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_ab4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_auf3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_auftritt_fx2_auf4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_01.png  [überschrieben]  480x270, 23 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_01a.png  [überschrieben]  480x270, 24 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_01b.png  [überschrieben]  480x270, 25 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_01c.png  [überschrieben]  480x270, 25 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_02.png  [überschrieben]  480x270, 25 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_02a.png  [überschrieben]  480x270, 25 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_02b.png  [überschrieben]  480x270, 25 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_02c.png  [überschrieben]  480x270, 25 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_03.png  [überschrieben]  480x270, 26 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_03a.png  [überschrieben]  480x270, 26 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_03b.png  [überschrieben]  480x270, 26 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_03c.png  [überschrieben]  480x270, 26 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_04.png  [überschrieben]  480x270, 27 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_04a.png  [überschrieben]  480x270, 27 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_04b.png  [überschrieben]  480x270, 29 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_04c.png  [überschrieben]  480x270, 29 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_05.png  [überschrieben]  480x270, 30 Farben; 91 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_05a.png  [überschrieben]  480x270, 30 Farben; 89 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_05b.png  [überschrieben]  480x270, 30 Farben; 92 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_05c.png  [überschrieben]  480x270, 30 Farben; 92 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_06.png  [überschrieben]  480x270, 30 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx1_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k1_starling/cs_k1_starling_verwandlung_fx2_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_01.png  [überschrieben]  480x270, 19 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_01a.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_01b.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_01c.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_02.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_02a.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_02b.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_02c.png  [überschrieben]  480x270, 26 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_03.png  [überschrieben]  480x270, 26 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_03a.png  [überschrieben]  480x270, 26 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_03b.png  [überschrieben]  480x270, 26 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_03c.png  [überschrieben]  480x270, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_04.png  [überschrieben]  480x270, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_04a.png  [überschrieben]  480x270, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_04b.png  [überschrieben]  480x270, 26 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_04c.png  [überschrieben]  480x270, 26 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_05.png  [überschrieben]  480x270, 26 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_05a.png  [überschrieben]  480x270, 26 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_05b.png  [überschrieben]  480x270, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_05c.png  [überschrieben]  480x270, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_06.png  [überschrieben]  480x270, 26 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_l2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_l3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx1_l4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_l2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_l3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx2_l4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx3_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_buergermeister/cs_k2_buergermeister_auftritt_fx3_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01.png  [überschrieben]  480x270, 16 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01a.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01b.png  [überschrieben]  480x270, 21 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_01c.png  [überschrieben]  480x270, 21 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02a.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02b.png  [überschrieben]  480x270, 21 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_02c.png  [überschrieben]  480x270, 21 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03.png  [überschrieben]  480x270, 22 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03a.png  [überschrieben]  480x270, 22 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03b.png  [überschrieben]  480x270, 21 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_03c.png  [überschrieben]  480x270, 21 Farben; 98 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04.png  [überschrieben]  480x270, 21 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04a.png  [überschrieben]  480x270, 19 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04b.png  [überschrieben]  480x270, 20 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_04c.png  [überschrieben]  480x270, 19 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05a.png  [überschrieben]  480x270, 19 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05b.png  [überschrieben]  480x270, 21 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_05c.png  [überschrieben]  480x270, 19 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_06.png  [überschrieben]  480x270, 21 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_ab1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_ab2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_auf1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_auf2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_l2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_l3.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx1_l4.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_ab1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_ab2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_auf1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_auf2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_l2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_l3.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx2_l4.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx3.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx3_ab1.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k2_namenlose/cs_k2_namenlose_auftritt_fx3_ab2.png  [überschrieben]  480x270, 3 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_01.png  [überschrieben]  480x270, 8 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_01a.png  [überschrieben]  480x270, 16 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_01b.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_01c.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_02.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_02a.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_02b.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_02c.png  [überschrieben]  480x270, 20 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_03.png  [überschrieben]  480x270, 20 Farben; 99 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_03a.png  [überschrieben]  480x270, 20 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_03b.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_03c.png  [überschrieben]  480x270, 20 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_04.png  [überschrieben]  480x270, 20 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_04a.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_04b.png  [überschrieben]  480x270, 20 Farben; 97 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_04c.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_05.png  [überschrieben]  480x270, 20 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_05a.png  [überschrieben]  480x270, 20 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_05b.png  [überschrieben]  480x270, 20 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_05c.png  [überschrieben]  480x270, 20 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_06.png  [überschrieben]  480x270, 20 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_l2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_l3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx1_l4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_l2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_l3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx2_l4.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx3.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx3_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_gallowmere/cs_k3_gallowmere_auftritt_fx3_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_01.png  [überschrieben]  480x270, 23 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_01b.png  [überschrieben]  480x270, 23 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_02.png  [überschrieben]  480x270, 24 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_02b.png  [überschrieben]  480x270, 24 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_03.png  [überschrieben]  480x270, 26 Farben; 94 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_03b.png  [überschrieben]  480x270, 26 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_04.png  [überschrieben]  480x270, 26 Farben; 92 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_04b.png  [überschrieben]  480x270, 26 Farben; 93 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_05.png  [überschrieben]  480x270, 27 Farben; 96 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_05b.png  [überschrieben]  480x270, 28 Farben; 95 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_06.png  [überschrieben]  480x270, 28 Farben; 92 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx1_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_ab1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_ab2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_auf1.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+public/sprites/ui/zwischenszenen/k3_starling/cs_k3_starling_verwandlung_fx2_auf2.png  [überschrieben]  480x270, 2 Farben; 100 % Pixel geändert
+
+Auffälligkeiten: 217
+ERGEBNIS: NACHBESSERN
