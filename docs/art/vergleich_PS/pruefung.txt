@@ -1,0 +1,60 @@
+Prüfung PS gegen origin/main
+
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_30.png  [überschrieben]  480x270, 31 Farben; 60 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_31.png  [überschrieben]  480x270, 31 Farben; 59 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_32.png  [überschrieben]  480x270, 31 Farben; 61 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_33.png  [überschrieben]  480x270, 31 Farben; 64 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_34.png  [überschrieben]  480x270, 32 Farben; 67 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_35.png  [überschrieben]  480x270, 33 Farben; 70 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_36.png  [überschrieben]  480x270, 33 Farben; 70 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_37.png  [überschrieben]  480x270, 33 Farben; 69 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_38.png  [überschrieben]  480x270, 33 Farben; 66 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ov_f3_spur_revier_39.png  [überschrieben]  480x270, 33 Farben; 62 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ow_f7_kontor_08.png  [überschrieben]  480x270, 31 Farben; 63 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ow_f7_kontor_09.png  [überschrieben]  480x270, 31 Farben; 63 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ow_f7_kontor_10.png  [überschrieben]  480x270, 31 Farben; 61 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ow_f7_kontor_11.png  [überschrieben]  480x270, 31 Farben; 54 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_20.png  [überschrieben]  480x270, 29 Farben; 72 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_21.png  [überschrieben]  480x270, 29 Farben; 73 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_22.png  [überschrieben]  480x270, 29 Farben; 74 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_23.png  [überschrieben]  480x270, 29 Farben; 72 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_24.png  [überschrieben]  480x270, 29 Farben; 70 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/ox_e5_schleier_25.png  [überschrieben]  480x270, 29 Farben; 69 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_02.png  [überschrieben]  480x270, 26 Farben; 52 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_03.png  [überschrieben]  480x270, 26 Farben; 51 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_04.png  [überschrieben]  480x270, 26 Farben; 52 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_05.png  [überschrieben]  480x270, 26 Farben; 52 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_06.png  [überschrieben]  480x270, 26 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_07.png  [überschrieben]  480x270, 29 Farben; 58 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_08.png  [überschrieben]  480x270, 29 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_09.png  [überschrieben]  480x270, 30 Farben; 45 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_10.png  [überschrieben]  480x270, 31 Farben; 47 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/oy_e9_ernte_11.png  [überschrieben]  480x270, 31 Farben; 48 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_19.png  [überschrieben]  480x270, 27 Farben; 61 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_20.png  [überschrieben]  480x270, 28 Farben; 71 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_21.png  [überschrieben]  480x270, 27 Farben; 76 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_22.png  [überschrieben]  480x270, 28 Farben; 81 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_23.png  [überschrieben]  480x270, 26 Farben; 82 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_24.png  [überschrieben]  480x270, 31 Farben; 73 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2_ankunft_25.png  [überschrieben]  480x270, 31 Farben; 61 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_31.png  [überschrieben]  480x270, 38 Farben; 58 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_32.png  [überschrieben]  480x270, 38 Farben; 58 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_33.png  [überschrieben]  480x270, 38 Farben; 67 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_34.png  [überschrieben]  480x270, 38 Farben; 64 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_35.png  [überschrieben]  480x270, 38 Farben; 61 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_36.png  [überschrieben]  480x270, 37 Farben; 67 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_37.png  [überschrieben]  480x270, 37 Farben; 65 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_38.png  [überschrieben]  480x270, 37 Farben; 65 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pa_k2e_turm_39.png  [überschrieben]  480x270, 37 Farben; 65 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_18.png  [überschrieben]  480x270, 29 Farben; 57 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_19.png  [überschrieben]  480x270, 29 Farben; 56 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_20.png  [überschrieben]  480x270, 29 Farben; 54 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_21.png  [überschrieben]  480x270, 29 Farben; 59 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_22.png  [überschrieben]  480x270, 29 Farben; 63 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_23.png  [überschrieben]  480x270, 29 Farben; 61 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_24.png  [überschrieben]  480x270, 29 Farben; 49 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_25.png  [überschrieben]  480x270, 29 Farben; 52 % Pixel geändert
+public/sprites/ui/scenes/kernszenen/pc_k4_auftakt_26.png  [überschrieben]  480x270, 29 Farben; 50 % Pixel geändert
+
+Auffälligkeiten: 0
+ERGEBNIS: OK
